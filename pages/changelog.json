@@ -1,5 +1,128 @@
 [
   {
+    "date": "2026-11-30T15:10:57Z",
+    "commit_hash": "fc21c9f8",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/skill\" target=\"_blank\">Android Profiler Skill</a>",
+        "path": "agents/skills/profilers/android-profiler/skill.md",
+        "summary": "Updated the Android profiler skill documentation to streamline the instructions. It replaced the general intent disambiguation and orchestrator routing sections with a more direct workflow-based structure, explicitly defining the `perfetto-trace-recording` and `perfetto-trace-analysis` workflows, their use cases, prerequisites, and selection criteria.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fc21c9f8_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/perfetto-trace-analysis\" target=\"_blank\">Perfetto Trace Analysis</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/perfetto-trace-analysis.md",
+        "summary": "This new documentation page defines standard workflows and diagnostic checks for analyzing Android Perfetto traces using `trace_processor` and PerfettoSQL. It provides engineers with structured methods to investigate trace health, blocked threads, display and GPU issues, janky frames, and Compose performance to find root causes.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/references/compose\" target=\"_blank\">Jetpack Compose in a trace</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/references/compose.md",
+        "summary": "This new documentation page outlines reference guidelines and Perfetto SQL queries for analyzing Jetpack Compose performance issues, such as excessive recompositions and heavy layout phases during trace analysis.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/perfetto-trace-recording\" target=\"_blank\">Java Heap Dump (ART)</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/perfetto-trace-recording.md",
+        "summary": "Added a new documentation file outlining how to use official Perfetto helper scripts to record Android performance data, including system traces, heap dumps, and CPU profiles.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/app_jank.pftxt.rawcontent\" target=\"_blank\">App jank / slow UI: framework + app atrace events, frame deadlines from</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/app_jank.pftxt.rawcontent.md",
+        "summary": "This new documentation introduces a Perfetto trace configuration file designed for diagnosing app jank and slow UI issues on Android. It captures essential framework and application atrace events, SurfaceFlinger frame timelines, and CPU scheduling contexts to help developers troubleshoot performance bottlenecks.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/cpu_profile.pftxt.rawcontent\" target=\"_blank\">CPU callstack sampling via traced_perf: periodic stack samples to find hot</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/cpu_profile.pftxt.rawcontent.md",
+        "summary": "Added a new Perfetto trace configuration reference file for CPU callstack sampling via `traced_perf`, enabling developers to capture hot functions and performance metrics for specific apps or system-wide.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/java_heap_dump.pftxt.rawcontent\" target=\"_blank\">Java heap dump (retention graph) of one app. Prefer the java_heap_dump</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/java_heap_dump.pftxt.rawcontent.md",
+        "summary": "Added a new Perfetto trace configuration file providing an example setup for capturing Java heap dumps from a specific Android application package.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/long_background.pftxt.rawcontent\" target=\"_blank\">Long / field trace: runs until stopped, keeps the most recent data in a</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/long_background.pftxt.rawcontent.md",
+        "summary": "This new reference documentation provides a Perfetto configuration template for capturing long-running background traces using a ring buffer and periodic file flushing. It matters because it enables developers to record extended performance sessions without running out of RAM or losing data.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/memory_counters.pftxt.rawcontent\" target=\"_blank\">System and per-process memory over time: meminfo/vmstat counters polled</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/memory_counters.pftxt.rawcontent.md",
+        "summary": "Added a new Perfetto trace recording configuration file that defines system and per-process memory counters, utilizing sys_stats, process_stats, and ftrace data sources to monitor memory usage and low-memory-killer activity.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/native_heap.pftxt.rawcontent\" target=\"_blank\">Native (C/C++) heap profiling via heapprofd: sampled malloc/free callstacks</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/native_heap.pftxt.rawcontent.md",
+        "summary": "Added a new Perfetto trace configuration file for native C/C++ heap profiling using heapprofd. This reference helps developers capture sampled malloc and free callstacks for Android applications.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/sched_cpu.pftxt.rawcontent\" target=\"_blank\">CPU scheduling: who ran when, on which core, at what clock speed.</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/sched_cpu.pftxt.rawcontent.md",
+        "summary": "Added a new Perfetto configuration reference file for CPU scheduling and performance investigations on Android.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/trace_config_reference\" target=\"_blank\">...more data_sources blocks, one per source...</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/trace_config_reference.md",
+        "summary": "Added a new reference documentation page detailing how to create, merge, and structure custom Perfetto trace configuration files (`config.pftxt`) for Android profiling.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/notifications/live-update\" target=\"_blank\">Create live update notifications</a>",
+        "path": "develop/ui/compose/notifications/live-update.md",
+        "summary": "Added an 'Additional resources' section containing a relevant YouTube video link at the end of the live updates documentation to help developers with further learning.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fc21c9f8_live-update.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/testing\" target=\"_blank\">Test your Compose layout</a>",
+        "path": "develop/ui/compose/testing.md",
+        "summary": "Added a documentation index link for LLMs and a helpful YouTube video link to the Compose testing documentation, improving accessibility to additional learning resources and LLM-friendly content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fc21c9f8_testing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/test/on-device-code-coverage\" target=\"_blank\">View code coverage reports (with on-device agent)</a>",
+        "path": "studio/test/on-device-code-coverage.md",
+        "summary": "The on-device code coverage documentation was updated to remove references to generated code (such as Dagger factories) being included in coverage reports and listed as a known issue, aligning the documentation with recent changes in how generated classes are handled.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fc21c9f8_on-device-code-coverage.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/issues/excessive-battery-usage\" target=\"_blank\">Excessive battery usage</a>",
+        "path": "topic/performance/issues/excessive-battery-usage.md",
+        "summary": "The documentation was updated to append '.md.txt' extensions to several internal links and resource URLs, added a link to the LLMs documentation index, and introduced a new 'Additional resources' section containing a video link. These changes improve integration with automated documentation pipelines and provide developers with extra learning material.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fc21c9f8_excessive-battery-usage.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-11-28T15:09:56Z",
     "commit_hash": "60317133",
     "entries": [

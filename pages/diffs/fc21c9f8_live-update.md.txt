@@ -1,0 +1,16 @@
+diff --git a/docs/develop/ui/compose/notifications/live-update.md b/docs/develop/ui/compose/notifications/live-update.md
+index f81edccf..22cba0b6 100644
+--- a/docs/develop/ui/compose/notifications/live-update.md
++++ b/docs/develop/ui/compose/notifications/live-update.md
+@@ -162,4 +162,8 @@ visually flags the end of the progress bar.
+ 
+ **Answer:** Custom notifications make consistent testing and UX difficult
+ as their behavior differs significantly across Android versions and device
+-manufacturers. Avoid custom notifications using `RemoteViews`.
+\ No newline at end of file
++manufacturers. Avoid custom notifications using `RemoteViews`.
++
++## Additional resources
++
++[Video](https://www.youtube.com/watch?v=_Akf_u08p7U)
+\ No newline at end of file
