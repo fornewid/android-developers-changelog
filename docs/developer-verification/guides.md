@@ -4,6 +4,8 @@ url: https://developer.android.com/developer-verification/guides
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/developer-verification/guides/llms.txt
+
 Android developer verification links real-world entities (individuals and
 organizations) with their Android applications. Android requires all apps to be
 registered by verified developers for users to install them on certified
@@ -83,7 +85,7 @@ global Console API, limited distribution, and advanced flow; September 30,
 Before you start, review these key terms:
 
 - **Android Developer Console**: A console for developers who distribute apps only outside of Google Play.
-- **App signing key** : The certificate used to [sign your APK](https://developer.android.com/studio/publish/app-signing).
+- **App signing key** : The certificate used to [sign your APK](https://developer.android.com/studio/publish/app-signing.md.txt).
 - **Certified Android devices** : Google enforces Android developer verification requirements on these devices. If your app runs on a [certified
   device](https://www.android.com/certified/), these requirements apply to you, regardless of your app's download source.
 - **Google Play Console**: The console for developers who distribute apps on Google Play. If you have a Play Console account, use it to complete the verification requirements.
@@ -98,6 +100,10 @@ situation.
 
 |---|---|
 | **If you distribute apps**... | **Next Steps** |
-| **Only on Google Play** | Use your existing [Play Console account](https://developer.android.com/developer-verification/guides/google-play-console). |
-| **Both on and off Google Play** | Use your existing [Play Console account](https://developer.android.com/developer-verification/guides/google-play-console), where there will be new functionality to register your apps outside of Google Play and keys. |
-| **Only outside of Google Play** | Create an account in the [Android Developer Console](https://developer.android.com/developer-verification/guides/android-developer-console). |
+| **Only on Google Play** | Use your existing [Play Console account](https://developer.android.com/developer-verification/guides/google-play-console.md.txt). |
+| **Both on and off Google Play** | Use your existing [Play Console account](https://developer.android.com/developer-verification/guides/google-play-console.md.txt), where there will be new functionality to register your apps outside of Google Play and keys. |
+| **Only outside of Google Play** | Create an account in the [Android Developer Console](https://developer.android.com/developer-verification/guides/android-developer-console.md.txt). |
+
+## Additional resources
+
+[Video](https://www.youtube.com/watch?v=jEATR5sF5Lo)

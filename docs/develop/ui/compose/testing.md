@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/testing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/testing/llms.txt
+
 ## Android skills
 
 [View on GitHub](https://github.com/android/skills/tree/main/testing/testing-setup)
@@ -51,6 +53,7 @@ The following are some key concepts for testing your Compose code:
 
 See the [testing cheatsheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet.md.txt) for an overview of all the key topics you should
 learn about testing in Compose.
+[Video](https://www.youtube.com/watch?v=Y9GWnwi9D0I)
 
 ## Setup
 

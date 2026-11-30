@@ -163,3 +163,7 @@ visually flags the end of the progress bar.
 **Answer:** Custom notifications make consistent testing and UX difficult
 as their behavior differs significantly across Android versions and device
 manufacturers. Avoid custom notifications using `RemoteViews`.
+
+## Additional resources
+
+[Video](https://www.youtube.com/watch?v=_Akf_u08p7U)

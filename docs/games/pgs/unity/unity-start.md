@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/unity/unity-start
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This document guides you through setting up your Unity project to use the
 Google Play Games plugin for Unity. You learn how to install the plugin and
 configure your Unity project. The document also covers how to verify the
@@ -11,20 +13,20 @@ authentication service.
 
 ## Before you begin
 
-Review the [software requirements](https://developer.android.com/games/pgs/unity/overview#requirements).
+Review the [software requirements](https://developer.android.com/games/pgs/unity/overview.md.txt#requirements).
 Set up Play Console and install the Unity Editor.
 
-- [Set up Play Console](https://developer.android.com/games/pgs/console/setup) for your game.
+- [Set up Play Console](https://developer.android.com/games/pgs/console/setup.md.txt) for your game.
 
 - Install Unity Editor and
-  [build your game in Unity](https://developer.android.com/games/engines/unity/unity-on-android).
+  [build your game in Unity](https://developer.android.com/games/engines/unity/unity-on-android.md.txt).
 
 ## Plugin Installation
 
 To download and install the Google Play Games plugin for Unity, follow these
 steps in Unity Editor:
 
-1. Download the [GitHub repo](https://github.com/playgameservices/play-games-plugin-for-unity/tree/master/current-build).
+1. Download the [GitHub repository](https://github.com/playgameservices/play-games-plugin-for-unity/tree/master/current-build).
 
 2. In the `current-build` directory, locate the `unitypackage` file. This file
    represents the plugin. For example, it should resemble the following:
@@ -77,14 +79,14 @@ Follow these steps:
    4. Click **Add key**.
 
 Note the folder name. You can use this name to
-[create a credential](https://developer.android.com/games/pgs/console/setup#create-credential) in
+[create a credential](https://developer.android.com/games/pgs/console/setup.md.txt#create-credential) in
 Google Cloud.
 
 ## Copy the Android resources from Play Console
 
 Each achievement, leaderboard, and event you create in
 Play Console includes an Android resource that you use when you
-[set up your Unity project](https://developer.android.com/games/pgs/unity/unity-start#set-up-unity-project).
+[set up your Unity project](https://developer.android.com/games/pgs/unity/unity-start.md.txt#set-up-unity-project).
 
 To get the Android resources for your game, follow these steps:
 
@@ -123,7 +125,7 @@ Add the following Android resources to your Unity project:
      To get the client ID for your game from Google Cloud, see
      [Creating client IDs](https://cloud.google.com/endpoints/docs/frameworks/java/creating-client-ids).
 
-     This is only needed if you have a [web-based backend](https://developer.android.com/games/pgs/android/server-access)
+     This is only needed if you have a [web-based backend](https://developer.android.com/games/pgs/android/server-access.md.txt)
      for your game and need a server auth code to exchange for an access token
      by the backend server, or if you need an ID token for the player to make
      other non-game API calls.
@@ -138,13 +140,13 @@ Add the following Android resources to your Unity project:
      <var translate="no">package_name</var>.
 
      Use the same <var translate="no">package_name</var> that you used in
-     [set up Unity project](https://developer.android.com/games/pgs/unity/unity-start#set-unity-player-settings).
+     [set up Unity project](https://developer.android.com/games/pgs/unity/unity-start.md.txt#set-unity-player-settings).
    - Click **Setup**.
 
 ## Choose a social platform
 
 The Google Play Games Services plugin implements Unity's
-[social interface](http://docs.unity3d.com/Documentation/ScriptReference/Social.html),
+[social interface](https://docs.unity3d.com/ScriptReference/Social.html),
 for compatibility with games that already use that interface when integrating
 with other platforms. However, some features are unique to Play Games and are
 offered as extensions to the standard social interface provided by Unity.
@@ -158,7 +160,7 @@ available.
 ### Use the plugin without overriding the default social platform
 
 When you call
-[`PlayGamesPlatform.Activate`](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform#activate),
+[`PlayGamesPlatform.Activate`](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform.md.txt#activate),
 Google Play Games Services becomes your default social platform implementation. This means
 that the Google Play Games Services plugin carries out static calls to methods in `Social` and
 `Social.Active`, which is the expected behavior for most games using the plugin.
@@ -170,21 +172,23 @@ overriding the default one. To do this:
 
 1. Call the `PlayGamesPlatform.Activate` method.
 2. If `Xyz` is the name of a method that you call on the `Social` class, don't call `Social.Xyz`. Instead, call `PlayGamesPlatform.Instance.Xyz`.
-3. Use the [`PlayGamesPlatform.Instance`](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform#instance) property instead of `Social.Active` when you interact with Google Play Games Services.
+3. Use the [`PlayGamesPlatform.Instance`](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform.md.txt#instance) property instead of `Social.Active` when you interact with Google Play Games Services.
 
 That way, you can even submit scores and achievements simultaneously to two or
 more social platforms:
 
-        // Submit achievement to original default social platform
-        Social.ReportProgress("MyAchievementIdHere", 100.0f, callback);
+```c#
+    // Submit achievement to original default social platform
+    Social.ReportProgress("MyAchievementIdHere", 100.0f, callback);
 
-        // Submit achievement to Google Play
-        PlayGamesPlatform.Instance.ReportProgress("MyGooglePlayAchievementIdHere", 100.0f, callback);
+    // Submit achievement to Google Play
+    PlayGamesPlatform.Instance.ReportProgress("MyGooglePlayAchievementIdHere", 100.0f, callback);
+```
 
 ## Verify the authentication service
 
 A connection to Play Games Services is automatically attempted using the
-[Platform authentication](https://developer.android.com/games/pgs/platform-authentication) when your game is opened. If the
+[Platform authentication](https://developer.android.com/games/pgs/platform-authentication.md.txt) when your game is opened. If the
 connection succeeds, your game displays a sign-in prompt and is ready to use the
 Google Play Games Services plugin for Unity.
 
@@ -199,21 +203,23 @@ Services features if the user is not authenticated.
 If the Unity plugin version is before `v11`, you can't use the authentication
 feature.
 
-        using GooglePlayGames;
+```c#
+    using GooglePlayGames;
 
-        public void Start() {
-          PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
-        }
+    public void Start() {
+      PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
+    }
 
-        internal void ProcessAuthentication(SignInStatus status) {
-          if (status == SignInStatus.Success) {
-            // Continue with Play Games Services
-          } else {
-            // Disable your integration with Play Games Services or show a login button
-            // to ask users to authenticate. Clicking it should call
-            // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
-          }
-        }
+    internal void ProcessAuthentication(SignInStatus status) {
+      if (status == SignInStatus.Success) {
+        // Continue with Play Games Services
+      } else {
+        // Disable your integration with Play Games Services or show a login button
+        // to ask users to authenticate. Clicking it should call
+        // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
+      }
+    }
+```
 
 The result code is an enum that you can use to identify the reason for and
 authentication failure.
@@ -221,12 +227,14 @@ authentication failure.
 If you prefer using Unity's Social platform, you can alternatively use the
 following code:
 
-      using GooglePlayGames;
+```c#
+  using GooglePlayGames;
 
-      public void Start() {
-        PlayGamesPlatform.Activate();
-        Social.localUser.Authenticate(ProcessAuthentication);
-      }
+  public void Start() {
+    PlayGamesPlatform.Activate();
+    Social.localUser.Authenticate(ProcessAuthentication);
+  }
+```
 
 You cannot make any Google Play Games Services API calls until you get a successful
 return value from `Authenticate`. As a result, we recommend that games display a
@@ -243,7 +251,7 @@ You can disable auto-triggered profile creation prompts
 through the manifest file. This allows users without a Play Games Services
 profile to continue to load the game without being prompted to create a
 Play Games Services profile.
-For more information, see [Profile creation options](https://developer.android.com/games/pgs/platform-authentication#automatic-sign-in).
+For more information, see [Profile creation options](https://developer.android.com/games/pgs/platform-authentication.md.txt#automatic-sign-in).
 
 To use this feature, ensure the following conditions are met:
 
@@ -274,24 +282,26 @@ To use this feature, ensure the following conditions are met:
    on the device who don't have an existing Play Games Services profile.
 2. To handle cases where a user is unauthenticated due to a missing
    Play Games Services profile, you can use
-   [PlayGamesPlatform.Instance.IsAuthenticated()](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform#isauthenticated). This method returns
+   [PlayGamesPlatform.Instance.IsAuthenticated()](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform.md.txt#isauthenticated). This method returns
    `false` because profile creation fails. To resolve this, start the profile
    creation process by calling
-   [PlayGamesPlatform.Instance.ManuallyAuthenticate()](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform#manuallyauthenticate).
+   [PlayGamesPlatform.Instance.ManuallyAuthenticate()](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform.md.txt#manuallyauthenticate).
 
    > [!NOTE]
    > **Note:** For users who already have a profile but failed the initial authentication, Play Games Services attempts to authenticate them again when you call `PlayGamesPlatform.Instance.ManuallyAuthenticate()`.
 
 
+   ```c#
 
-       if (!PlayGamesPlatform.Instance.IsAuthenticated()) {
-         // The user is unauthenticated, likely due to a missing Play Games profile.
-         // Calling PlayGamesPlatform.Instance.ManuallyAuthenticate() will trigger
-         // the profile creation UI.
-         PlayGamesPlatform.Instance.ManuallyAuthenticate((SignInStatus status) => {
-           // ...
-         });
-       }
+   if (!PlayGamesPlatform.Instance.IsAuthenticated()) {
+     // The user is unauthenticated, likely due to a missing Play Games profile.
+     // Calling PlayGamesPlatform.Instance.ManuallyAuthenticate() will trigger
+     // the profile creation UI.
+     PlayGamesPlatform.Instance.ManuallyAuthenticate((SignInStatus status) => {
+       // ...
+     });
+   }
+   ```
 
    <br />
 
@@ -306,7 +316,7 @@ To use this feature, ensure the following conditions are met:
 
 Google manages and protects your app's signing key using Play App Signing.
 You can use Play App Signing to sign optimized, distribution of
-[Android APP Bundle](https://developer.android.com/guide/app-bundle) (AAB) files. Play App Signing stores your
+[Android APP Bundle](https://developer.android.com/guide/app-bundle.md.txt) (AAB) files. Play App Signing stores your
 app signing key on Google's secure infrastructure.
 To use Play App Signing, you have to first create and download an AAB file from
 Unity Editor. You can then upload the AAB file to
@@ -340,7 +350,7 @@ Play Console, perform the following steps:
 7. On the **Testers** tab, click **Create email list** to add up to 100 testers.
 
    For more information,
-   see [Internal test: manage up to 100 testers](https://support.google.com/googleplay/android-developer/answer/9845334?ref_topic=7071528&sjid=2952420096171068663-AP#internal_test).
+   see [Internal test: manage up to 100 testers](https://support.google.com/googleplay/android-developer/answer/9845334#internal_test).
 8. In the **Feedback URL or email address**, enter a feedback URL or and email
    address to provide feedback.
 
@@ -376,11 +386,11 @@ To get the server side access code:
    2. In the **Configuration** page (**Grow users \> Play Games Services \> Setup and Management \>
       Configuration** ), click **Add credential**.
    3. In the **Add credential** page, select **Game server**.
-   4. [Generate an OAuth 2.0 client ID](https://developer.android.com/games/pgs/console/setup#oauth-client-id).
+   4. [Generate an OAuth 2.0 client ID](https://developer.android.com/games/pgs/console/setup.md.txt#oauth-client-id).
    5. Note the client ID value. You'll need to provide this value later.
 2. Add the web client ID to Unity hub.
 
-   1. In the Unity hub, [set up Google Play Games for Unity and authenticate](https://developer.android.com/games/pgs/unity/unity-start).
+   1. In the Unity hub, [set up Google Play Games for Unity and authenticate](https://developer.android.com/games/pgs/unity/unity-start.md.txt).
    2. In the Unity hub, go to **Window \> Google Play Games \> Setup \>
       Android Setup**.
    3. Enter the client ID value.
@@ -402,7 +412,7 @@ To get the server side access code:
    // Call RequestServerSideAccess with additional scopes and retrieve
    // authcode and grantedscopes list.
    PlayGamesPlatform.Instance.RequestServerSideAccess(
-       /* forceRefreshToken= */ false,selectedScopes
+       /* forceRefreshToken= */ false, selectedScopes,
        (AuthResponse authResponse) =>
        {
        string authCode = authResponse.GetAuthCode();
@@ -414,19 +424,19 @@ To get the server side access code:
 
 ## Set up and add features
 
-- [Enable](https://developer.android.com/games/pgs/console/enable-features) Play Games Services features.
+- [Enable](https://developer.android.com/games/pgs/console/enable-features.md.txt) Play Games Services features.
 
 - Add features to your game using the Play Games Services APIs:
 
-  - [Achievements](https://developer.android.com/games/pgs/unity/achievements)
+  - [Achievements](https://developer.android.com/games/pgs/unity/achievements.md.txt)
 
-  - [Leaderboards](https://developer.android.com/games/pgs/unity/leaderboards)
+  - [Leaderboards](https://developer.android.com/games/pgs/unity/leaderboards.md.txt)
 
-  - [Friends](https://developer.android.com/games/pgs/unity/friends)
+  - [Friends](https://developer.android.com/games/pgs/unity/friends.md.txt)
 
-  - [Save games](https://developer.android.com/games/pgs/unity/saved-games)
+  - [Save games](https://developer.android.com/games/pgs/unity/saved-games.md.txt)
 
-  - [Events](https://developer.android.com/games/pgs/unity/events)
+  - [Events](https://developer.android.com/games/pgs/unity/events.md.txt)
 
-- [Recall API for Unity](https://developer.android.com/games/pgs/recall/recall-setup#unity-sdk)
+- [Recall API for Unity](https://developer.android.com/games/pgs/recall/recall-setup.md.txt#unity-sdk)
   (supported only for Unity plugin version v11 and above)

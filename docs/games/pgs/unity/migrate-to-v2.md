@@ -4,10 +4,10 @@ url: https://developer.android.com/games/pgs/unity/migrate-to-v2
 source: md.txt
 ---
 
-This document describes how to migrate existing games from the [games v1
-SDK](https://developers.google.com/android/games_v1/reference/com/google/android/gms/games/package-summary)
-to the [games v2
-SDK](https://developers.google.com/android/reference/com/google/android/gms/games/package-summary).
+> Documentation index: https://developer.android.com/games/llms.txt
+
+This document describes how to migrate existing games from the games v1 SDK
+to the [games v2 SDK](https://developers.google.com/android/reference/com/google/android/gms/games/package-summary).
 The Play Games plugin for Unity, versions 10 and earlier, uses the games v1 SDK.
 
 ## Before you begin
@@ -17,7 +17,7 @@ The Play Games plugin for Unity, versions 10 and earlier, uses the games v1 SDK.
 ## Download the Google Play Games plugin for Unity
 
 To benefit from the latest features in the Play Games Services, download and
-install the latest plugin version. Download it from the [gitHub
+install the latest plugin version. Download it from the [GitHub
 repository](https://github.com/playgameservices/play-games-plugin-for-unity/tree/master/current-build).
 
 ## Remove the old plugin
@@ -64,9 +64,9 @@ To import the plugin to your Unity project, follow these steps:
    later.
 
    ![The player settings in your Unity project](https://developer.android.com/static/images/games/unity-hub-project-setting.png) The player settings in your Unity project.
-9. [Copy the Android resources from Play Console](https://developer.android.com/games/pgs/unity/unity-start#copy-android-resources)
+9. [Copy the Android resources from Play Console](https://developer.android.com/games/pgs/unity/unity-start.md.txt#copy-android-resources)
 
-10. [Add the Android resources to your Unity project](https://developer.android.com/games/pgs/unity/unity-start#set-up-unity-project)
+10. [Add the Android resources to your Unity project](https://developer.android.com/games/pgs/unity/unity-start.md.txt#set-up-unity-project)
 
 ## Migration paths
 
@@ -75,7 +75,7 @@ handles player identity. To ensure a smooth transition and prevent player data
 loss, identify the scenario that best matches your existing setup and follow the
 corresponding steps.
 
-### Option 1: For Games where IGA is bound to Play Games Services Player ID
+### Option 1: For games where IGA is bound to Play Games Services Player ID
 
 This scenario applies to games that have used the Play Games Services `Player ID` as the only
 identifier for a player's In-Game Account (IGA) and have not previously
@@ -87,218 +87,220 @@ The migration flow includes the following steps:
 
 1. When the game launches, the Play Games Services v2 SDK automatically and silently authenticates the platform.
 2. The game presents its login screen. This screen must feature a [**Sign in
-   with Google**](https://github.com/playgameservices/play-games-plugin-for-unity/tree/master/current-build) (SiWG)
+   with Google**](https://developer.android.com/identity/sign-in/credential-manager-siwg#use-sign) (SiWG)
    button, replacing the **Google Play** button. To integrate:
 
-   1. Download [CredManBridge.java](https://github.com/android/games-samples/blob/wickedcube/multi-login-credman/trivialkart/trivialkart-unity/Assets/Plugins/Android/CredManBridge.java) to your folder. This Java class acts as
+   1. Download [CredManBridge.java](https://github.com/android/games-samples/blob/main/trivialkart/trivialkart-unity/Assets/Scripts/Utils/CredManBridge.java) to your folder. This Java class acts as
       a bridge between Unity and the `androidx.credentials` library.
 
       ##### CredManBridge.java
 
+      ````java
 
-          package com.wickedcube.trivialkart;
-          import android.accounts.Account;
-          import android.content.Context;
-          import android.util.Log;
-          import android.os.CancellationSignal;
-          import androidx.credentials.CredentialManager;
-          import androidx.credentials.GetCredentialRequest;
-          import androidx.credentials.GetCredentialResponse;
-          import androidx.credentials.exceptions.GetCredentialException;
-          import androidx.credentials.exceptions.NoCredentialException;
-          import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
-          import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
-          import com.google.android.gms.auth.api.identity.AuthorizationClient;
-          import com.google.android.gms.auth.api.identity.AuthorizationRequest;
-          import com.google.android.gms.auth.api.identity.AuthorizationResult;
-          import com.google.android.gms.common.api.ApiException;
-          import com.google.android.gms.auth.api.identity.Identity;
-          import com.google.android.gms.common.api.Scope;
-          import com.unity3d.player.UnityPlayer;
-          import java.util.Collections;
-          import java.util.List;
-          import java.util.concurrent.Executor;
-          import java.util.concurrent.Executors;
+      package com.wickedcube.trivialkart;
+      import android.accounts.Account;
+      import android.content.Context;
+      import android.util.Log;
+      import android.os.CancellationSignal;
+      import androidx.credentials.CredentialManager;
+      import androidx.credentials.GetCredentialRequest;
+      import androidx.credentials.GetCredentialResponse;
+      import androidx.credentials.exceptions.GetCredentialException;
+      import androidx.credentials.exceptions.NoCredentialException;
+      import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
+      import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+      import com.google.android.gms.auth.api.identity.AuthorizationClient;
+      import com.google.android.gms.auth.api.identity.AuthorizationRequest;
+      import com.google.android.gms.auth.api.identity.AuthorizationResult;
+      import com.google.android.gms.common.api.ApiException;
+      import com.google.android.gms.auth.api.identity.Identity;
+      import com.google.android.gms.common.api.Scope;
+      import com.unity3d.player.UnityPlayer;
+      import java.util.Collections;
+      import java.util.List;
+      import java.util.concurrent.Executor;
+      import java.util.concurrent.Executors;
 
-          <br />
-
-
-
-
-
-          public class CredManBridge {
+      <br />
 
 
 
-          // --- MODE 1: SILENT SIGN-IN (Called on Awake) ---
-          // Tries to auto-select an authorized account. If it fails, it does NOT show UI.
-          public static void signInSilent(Context context, String webClientId) {
-            CredentialManager credentialManager = CredentialManager.create(context);
-            CancellationSignal cancellationSignal = new CancellationSignal();
-            Executor executor = Executors.newSingleThreadExecutor();
+
+
+      public class CredManBridge {
 
 
 
-          Log.d("CredMan", "Attempting Silent Sign-In...");
+      // --- MODE 1: SILENT SIGN-IN (Called on Awake) ---
+      // Tries to auto-select an authorized account. If it fails, it does NOT show UI.
+      public static void signInSilent(Context context, String webClientId) {
+        CredentialManager credentialManager = CredentialManager.create(context);
+        CancellationSignal cancellationSignal = new CancellationSignal();
+        Executor executor = Executors.newSingleThreadExecutor();
 
 
 
-          GetGoogleIdOption silentOption = new GetGoogleIdOption.Builder()
-              .setFilterByAuthorizedAccounts(true) // Strict: Only authorized accounts
-              .setServerClientId(webClientId)
-              .setAutoSelectEnabled(true)          // Auto-select if possible
-              .build();
+      Log.d("CredMan", "Attempting Silent Sign-In...");
 
 
 
-          GetCredentialRequest silentRequest = new GetCredentialRequest.Builder()
-              .addCredentialOption(silentOption)
-              .build();
+      GetGoogleIdOption silentOption = new GetGoogleIdOption.Builder()
+          .setFilterByAuthorizedAccounts(true) // Strict: Only authorized accounts
+          .setServerClientId(webClientId)
+          .setAutoSelectEnabled(true)          // Auto-select if possible
+          .build();
 
 
 
-          credentialManager.getCredentialAsync(
-              context,
-              silentRequest,
-              cancellationSignal,
-              executor,
-              new androidx.credentials.CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
-                  @Override
-                  public void onResult(GetCredentialResponse result) {
-                      Log.d("CredMan", "Silent Sign-In Successful!");
-                      handleSignInResult(context, result, webClientId);
-                  }
+      GetCredentialRequest silentRequest = new GetCredentialRequest.Builder()
+          .addCredentialOption(silentOption)
+          .build();
 
 
-                  @Override
-                  public void onError(GetCredentialException e) {
-                      // Send a specific error code so Unity knows to just stay on the Start Screen
-                      Log.d("CredMan", "Silent sign-in failed. Keeping UI hidden.");
-                      UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "SilentFailed");
-                  }
+
+      credentialManager.getCredentialAsync(
+          context,
+          silentRequest,
+          cancellationSignal,
+          executor,
+          new androidx.credentials.CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+              @Override
+              public void onResult(GetCredentialResponse result) {
+                  Log.d("CredMan", "Silent Sign-In Successful!");
+                  handleSignInResult(context, result, webClientId);
               }
 
 
-
-
-          );
+              @Override
+              public void onError(GetCredentialException e) {
+                  // Send a specific error code so Unity knows to just stay on the Start Screen
+                  Log.d("CredMan", "Silent sign-in failed. Keeping UI hidden.");
+                  UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "SilentFailed");
+              }
           }
 
 
 
-          // --- MODE 2: INTERACTIVE SIGN-IN (Called on Button Click) ---
-          // Forces the Account Selection / "Add Account" sheet to appear.
-          public static void signInInteractive(Context context, String webClientId) {
-            CredentialManager credentialManager = CredentialManager.create(context);
-            CancellationSignal cancellationSignal = new CancellationSignal();
-            Executor executor = Executors.newSingleThreadExecutor();
+
+      );
+      }
 
 
 
-          Log.d("CredMan", "Starting Interactive Sign-In...");
+      // --- MODE 2: INTERACTIVE SIGN-IN (Called on Button Click) ---
+      // Forces the Account Selection / "Add Account" sheet to appear.
+      public static void signInInteractive(Context context, String webClientId) {
+        CredentialManager credentialManager = CredentialManager.create(context);
+        CancellationSignal cancellationSignal = new CancellationSignal();
+        Executor executor = Executors.newSingleThreadExecutor();
 
 
 
-          GetGoogleIdOption interactiveOption = new GetGoogleIdOption.Builder()
-              .setFilterByAuthorizedAccounts(false) // Show ALL accounts (and "Add Account")
-              .setServerClientId(webClientId)
-              .setAutoSelectEnabled(false)          // Force the UI to show
-              .build();
+      Log.d("CredMan", "Starting Interactive Sign-In...");
 
 
 
-          GetCredentialRequest interactiveRequest = new GetCredentialRequest.Builder()
-              .addCredentialOption(interactiveOption)
-              .build();
+      GetGoogleIdOption interactiveOption = new GetGoogleIdOption.Builder()
+          .setFilterByAuthorizedAccounts(false) // Show ALL accounts (and "Add Account")
+          .setServerClientId(webClientId)
+          .setAutoSelectEnabled(false)          // Force the UI to show
+          .build();
 
 
 
-          credentialManager.getCredentialAsync(
-              context,
-              interactiveRequest,
-              cancellationSignal,
-              executor,
-              new androidx.credentials.CredentialManagerCallback() {
-                  @Override
-                  public void onResult(GetCredentialResponse result) {
-                      Log.d("CredMan", "Interactive Sign-In Successful!");
-                      handleSignInResult(context, result, webClientId);
-                  }
+      GetCredentialRequest interactiveRequest = new GetCredentialRequest.Builder()
+          .addCredentialOption(interactiveOption)
+          .build();
 
 
-                  @Override
-                  public void onError(GetCredentialException e) {
-                      Log.e("CredMan", "Interactive Sign-In Canceled or Failed", e);
-                      UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "Canceled");
-                  }
+
+      credentialManager.getCredentialAsync(
+          context,
+          interactiveRequest,
+          cancellationSignal,
+          executor,
+          new androidx.credentials.CredentialManagerCallback() {
+              @Override
+              public void onResult(GetCredentialResponse result) {
+                  Log.d("CredMan", "Interactive Sign-In Successful!");
+                  handleSignInResult(context, result, webClientId);
               }
 
 
-
-
-          );
+      ```c#
+          @Override
+          public void onError(GetCredentialException e) {
+              Log.e("CredMan", "Interactive Sign-In Canceled or Failed", e);
+              UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "Canceled");
           }
+      }
+      ```
+
+
+      );
+      }
 
 
 
-          private static void handleSignInResult(Context context, GetCredentialResponse result, String webClientId) {
-            try {
-              GoogleIdTokenCredential credential = GoogleIdTokenCredential.createFrom(result.getCredential().getData());
-              String email = credential.getId();
+      private static void handleSignInResult(Context context, GetCredentialResponse result, String webClientId) {
+        try {
+          GoogleIdTokenCredential credential = GoogleIdTokenCredential.createFrom(result.getCredential().getData());
+          String email = credential.getId();
 
 
-              Account account = new Account(email, "com.google");
-              // Requesting GAMES_LITE scope to check for pre-existing V1 grants
-              List<Scope> requestedScopes = Collections.singletonList(new Scope("https://www.googleapis.com/auth/games_lite"));
+      ```c#
+      Account account = new Account(email, "com.google");
+      // Requesting GAMES_LITE scope to check for pre-existing V1 grants
+      List<Scope> requestedScopes = Collections.singletonList(new Scope("https://www.googleapis.com/auth/games_lite"));
 
-              AuthorizationRequest authRequest = new AuthorizationRequest.Builder()
-                  .setRequestedScopes(requestedScopes)
-                  .setAccount(account)
-                  .requestOfflineAccess(webClientId)
-                  .build();
+      AuthorizationRequest authRequest = new AuthorizationRequest.Builder()
+          .setRequestedScopes(requestedScopes)
+          .setAccount(account)
+          .requestOfflineAccess(webClientId)
+          .build();
 
-              AuthorizationClient authClient = Identity.getAuthorizationClient(context);
+      AuthorizationClient authClient = Identity.getAuthorizationClient(context);
 
-              authClient.authorize(authRequest)
-                  .addOnSuccessListener(authorizationResult -> {
-                      if (authorizationResult.getServerAuthCode() != null) {
-                          // CASE 1: RETURNING USER (Success)
-                          // The user has already granted GAMES_LITE in the past.
-                          // We got the code directly without showing UI.
-                          Log.i("CredMan", "PGS v1: Existing grant found. Returning user detected. Auth Code retrieved.");
-                          UnityPlayer.UnitySendMessage("AuthManager", "OnSignInSuccess", authorizationResult.getServerAuthCode());
-                      }
-                      else if (authorizationResult.hasResolution()) {
-                          // CASE 2: NEW USER (PendingIntent)
-                          // The user has NOT granted GAMES_LITE before. The API returned a PendingIntent
-                          // (authorizationResult.getPendingIntent()) to show the consent screen.
-                          // As per your flow, we DISCARD this intent and do not show UI.
-                          Log.i("CredMan", "PGS v1: No existing grant (PendingIntent returned). This is a NEW user or they revoked access.");
-                          Log.i("CredMan", "PGS v1: Discarding PendingIntent. Proceeding as New User.");
+      authClient.authorize(authRequest)
+          .addOnSuccessListener(authorizationResult -> {
+              if (authorizationResult.getServerAuthCode() != null) {
+                  // CASE 1: RETURNING USER (Success)
+                  // The user has already granted GAMES_LITE in the past.
+                  // We got the code directly without showing UI.
+                  Log.i("CredMan", "PGS v1: Existing grant found. Returning user detected. Auth Code retrieved.");
+                  UnityPlayer.UnitySendMessage("AuthManager", "OnSignInSuccess", authorizationResult.getServerAuthCode());
+              }
+              else if (authorizationResult.hasResolution()) {
+                  // CASE 2: NEW USER (PendingIntent)
+                  // The user has NOT granted GAMES_LITE before. The API returned a PendingIntent
+                  // (authorizationResult.getPendingIntent()) to show the consent screen.
+                  // As per your flow, we DISCARD this intent and do not show UI.
+                  Log.i("CredMan", "PGS v1: No existing grant (PendingIntent returned). This is a NEW user or they revoked access.");
+                  Log.i("CredMan", "PGS v1: Discarding PendingIntent. Proceeding as New User.");
 
-                          // Notify Unity that this is a "New User" so it can trigger V2 logic instead of failing
-                          UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "NewUser_NoGrant");
-                      }
-                      else {
-                          // Edge Case: No code and no resolution?
-                          Log.e("CredMan", "PGS v1: Authorization success but no Auth Code or Resolution returned.");
-                          UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "No Auth Code returned");
-                      }
-                  })
-                  .addOnFailureListener(e -> {
-                      // CASE 3: GENERIC FAILURE
-                      Log.e("CredMan", "PGS v1: Authorization failed completely.", e);
-                      UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "Authorization Failed: " + e.getMessage());
-                  });
+                  // Notify Unity that this is a "New User" so it can trigger V2 logic instead of failing
+                  UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "NewUser_NoGrant");
+              }
+              else {
+                  // Edge Case: No code and no resolution?
+                  Log.e("CredMan", "PGS v1: Authorization success but no Auth Code or Resolution returned.");
+                  UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "No Auth Code returned");
+              }
+          })
+          .addOnFailureListener(e -> {
+              // CASE 3: GENERIC FAILURE
+              Log.e("CredMan", "PGS v1: Authorization failed completely.", e);
+              UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "Authorization Failed: " + e.getMessage());
+          });
+      ```
 
-
-
-          `} catch (Exception e) {
-              UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "Parsing Error: " + e.getMessage());
-          }
-          }
-          }
-          `
+      `} catch (Exception e) {
+          UnityPlayer.UnitySendMessage("AuthManager", "OnSignInError", "Parsing Error: " + e.getMessage());
+      }
+      }
+      }
+      `
+      ````
 
       <br />
 
@@ -308,7 +310,7 @@ The migration flow includes the following steps:
       - Use `setFilterByAuthorizedAccounts(false)` for interactive sign-ins to allow users to select an account or add a new one.
    3. **Scope Request:**
 
-      - After obtaining the base Google credential, it creates an `AuthorizationRequest` requesting the specific legacy scope: <https://www.googleapis.com/auth/games_lite>.
+      - After obtaining the base Google credential, it creates an `AuthorizationRequest` requesting the specific legacy scope: `https://www.googleapis.com/auth/games_lite`.
       - This scope is critical as it grants the server permission to look up the user's legacy PlayerID.
    4. **Result Handling:**
 
@@ -353,12 +355,12 @@ You can perform step 4 using a game client-side implementation.
    1. Use the response token to call Play Games Services servers and retrieve Play Games Services `Player ID`.
    2. The developer verifies if the Play Games Services `Player ID` was linked with an in-game account.
       1. The developer knows this is a returning user from Play Games Services v1.
-   3. The developer can link the new gaia ID with the previous Play Games Services v1 account.
+   3. The developer can link the new Google Account ID with the previous Play Games Services v1 account.
 6. Or, if the account doesn't have a pre-existing grant on the `GAMES_LITE` scope, the Authorization API returns a PendingIntent.
    1. The developer knows the user doesn't have an existing account from Play Games Services v1.
    2. The developer can safely discard the PendingIntent without showing any UI.
 
-### Option 2: For Games already binding IGA to OpenID
+### Option 2: For games already binding IGA to OpenID
 
 Developers in this group have the most straightforward migration path. If your
 game's in-game account is already primarily bound to the OpenID, you only need
@@ -370,71 +372,75 @@ steps.
 Replace the `PlayGamesClientConfiguration` initialization class with the
 `PlayGamesPlatform.Instance.Authenticate()` class.
 The initialization and activation of
-[`PlayGamesPlatform`](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform)
+[`PlayGamesPlatform`](https://developer.android.com/games/services/unity/v2/api/class/google-play-games/play-games-platform.md.txt)
 is not required. Calling `PlayGamesPlatform.Instance.Authenticate()` fetches the
 result of automatic sign-in.
 For more information about the recommended authentication flow with Play Games Services v2
-integration, see [User experience guideline for ideal authentication flow](https://developer.android.com/games/pgs/platform-authentication#ux-auth-guidelines).
+integration, see [User experience guideline for ideal authentication flow](https://developer.android.com/games/pgs/platform-authentication.md.txt#ux-auth-guidelines).
 
 ### C#
 
 In the Unity Editor, locate the files with
 `PlayGamesClientConfiguration` class.
 
-    using GooglePlayGames;
-    using GooglePlayGames.BasicApi;
-    using UnityEngine.SocialPlatforms;
+```c#
+using GooglePlayGames;
+using GooglePlayGames.BasicApi;
+using UnityEngine.SocialPlatforms;
 
-    public void Start() {
-        PlayGamesClientConfiguration config =
-            new PlayGamesClientConfiguration.Builder()
-        // Enables saving game progress
-        .EnableSavedGames()
-        // Requests the email address of the player be available
-        // will bring up a prompt for consent
-        .RequestEmail()
-        // Requests a server auth code be generated so it can be passed to an
-        // associated backend server application and exchanged for an OAuth token
-        .RequestServerAuthCode(false)
-        // Requests an ID token be generated. This OAuth token can be used to
-        // identify the player to other services such as Firebase.
-        .RequestIdToken()
-        .Build();
+public void Start() {
+    PlayGamesClientConfiguration config =
+        new PlayGamesClientConfiguration.Builder()
+    // Enables saving game progress
+    .EnableSavedGames()
+    // Requests the email address of the player be available
+    // will bring up a prompt for consent
+    .RequestEmail()
+    // Requests a server auth code be generated so it can be passed to an
+    // associated backend server application and exchanged for an OAuth token
+    .RequestServerAuthCode(false)
+    // Requests an ID token be generated. This OAuth token can be used to
+    // identify the player to other services such as Firebase.
+    .RequestIdToken()
+    .Build();
 
-        PlayGamesPlatform.InitializeInstance(config);
-        // recommended for debugging:
-        PlayGamesPlatform.DebugLogEnabled = true;
-        // Activate the Google Play Games platform
-        PlayGamesPlatform.Activate();
-    }
+    PlayGamesPlatform.InitializeInstance(config);
+    // recommended for debugging:
+    PlayGamesPlatform.DebugLogEnabled = true;
+    // Activate the Google Play Games platform
+    PlayGamesPlatform.Activate();
+}
+```
 
 And update it to this:
 
-    using GooglePlayGames;
+```c#
+using GooglePlayGames;
 
-    public void Start() {
-        PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
-    }
+public void Start() {
+    PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
+}
 
-    internal void ProcessAuthentication(SignInStatus status) {
-        if (status == SignInStatus.Success) {
-            // Continue with Play Games Services
-        } else {
-            // Disable your integration with Play Games Services or show a login
-            // button to ask users to sign-in. Clicking it should call
-            // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
-        }
+internal void ProcessAuthentication(SignInStatus status) {
+    if (status == SignInStatus.Success) {
+        // Continue with Play Games Services
+    } else {
+        // Disable your integration with Play Games Services or show a login
+        // button to ask users to sign-in. Clicking it should call
+        // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
     }
+}
+```
 
 ## Choose a social platform
 
 To choose a social platform, see
-[choose a social platform](https://developer.android.com/games/pgs/unity/unity-start#choose-social-platform).
+[choose a social platform](https://developer.android.com/games/pgs/unity/unity-start.md.txt#choose-social-platform).
 
 ## Retrieve server authentication codes
 
 To get server side access codes,
-see [retrieve server authentication codes](https://developer.android.com/games/pgs/unity/unity-start#retrieve_server_authentication_codes).
+see [retrieve server authentication codes](https://developer.android.com/games/pgs/unity/unity-start.md.txt#retrieve-auth-codes).
 
 ## Remove sign-out code
 
@@ -445,8 +451,10 @@ Remove the code shown in the following example:
 
 ### C#
 
-    // sign out
-    PlayGamesPlatform.Instance.SignOut();
+```c#
+// Sign out
+PlayGamesPlatform.Instance.SignOut();
+```
 
 ## Test your game
 
@@ -510,10 +518,10 @@ they work the same as before the migration:
 
 Complete the following steps after you have migrated to games v2 SDK.
 
-1. [Use Play App Signing](https://developer.android.com/games/pgs/unity/unity-start#create-test-release)
+1. [Use Play App Signing](https://developer.android.com/games/pgs/unity/unity-start.md.txt#create-test-release)
 
-2. [Create an AAB file](https://developer.android.com/games/pgs/unity/unity-start#create_an_aab_file)
+2. [Create an AAB file](https://developer.android.com/games/pgs/unity/unity-start.md.txt#create-aab)
 
-3. [Create an internal testing release](https://developer.android.com/games/pgs/unity/unity-start#create_an_internal_testing_release)
+3. [Create an internal testing release](https://developer.android.com/games/pgs/unity/unity-start.md.txt#internal-release)
 
-4. [Verify your App signing credentials](https://developer.android.com/games/pgs/unity/unity-start#set-up-app-signin)
+4. [Verify your App signing credentials](https://developer.android.com/games/pgs/unity/unity-start.md.txt#set-up-app-signin)

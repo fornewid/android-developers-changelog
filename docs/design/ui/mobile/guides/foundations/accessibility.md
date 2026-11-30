@@ -88,3 +88,7 @@ Manually test by [exploring switch access](https://developer.android.com/guide/t
 ![The UI on the left lets the user delete only by swiping,
 while the UI on the right also provides an additional affordance in the form
 of a trash icon button.](https://developer.android.com/static/images/design/ui/mobile/accessibility-motor-skill.png) **Figure 3:**The UI on the left lets the user delete only by swiping, while the UI on the right also provides an additional affordance in the form of a trash icon button.
+
+## Additional resources
+
+[Video](https://www.youtube.com/watch?v=EDqgZS8q2rA)

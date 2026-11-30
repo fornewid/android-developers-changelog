@@ -4,23 +4,27 @@ url: https://developer.android.com/about/versions/17/features
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/17/features/llms.txt
+
 <br />
+
+[Video](https://www.youtube.com/watch?v=8rbub6oDBtg)
 
 Android 17 introduces great new features and APIs for developers. The following
 sections summarize these features to help you get started with the related APIs.
 
 For a detailed list of new, modified, and removed APIs, read the [API diff
-report](https://developer.android.com/sdk/api_diff/c-beta2/changes). For details on new APIs visit the [Android API reference](https://developer.android.com/reference) --- new
+report](https://developer.android.com/sdk/api_diff/c-beta2/changes). For details on new APIs visit the [Android API reference](https://developer.android.com/reference.md.txt) --- new
 APIs are highlighted for visibility.
 
 You should also review areas where platform changes might affect your apps. For
 more information, see the following pages:
 
-- [Behavior changes that affect apps when they target Android 17](https://developer.android.com/about/versions/17/behavior-changes-17)
-- [Behavior changes that affect all apps regardless of `targetSdkVersion`](https://developer.android.com/about/versions/17/behavior-changes-all).
+- [Behavior changes that affect apps when they target Android 17](https://developer.android.com/about/versions/17/behavior-changes-17.md.txt)
+- [Behavior changes that affect all apps regardless of `targetSdkVersion`](https://developer.android.com/about/versions/17/behavior-changes-all.md.txt).
 
 > [!NOTE]
-> **Note:** This page lists some of the more important new features. For more detailed information, see the [Android 17 release notes](https://developer.android.com/about/versions/17/release-notes).
+> **Note:** This page lists some of the more important new features. For more detailed information, see the [Android 17 release notes](https://developer.android.com/about/versions/17/release-notes.md.txt).
 
 ## Core functionality
 
@@ -29,29 +33,29 @@ functionality.
 
 ### New ProfilingManager triggers
 
-Android 17 adds several new system triggers to [`ProfilingManager`](https://developer.android.com/topic/performance/tracing/profiling-manager/overview) to
+Android 17 adds several new system triggers to [`ProfilingManager`](https://developer.android.com/topic/performance/tracing/profiling-manager/overview.md.txt) to
 help you collect in-depth data to debug performance issues.
 
 The new triggers are:
 
-- [`TRIGGER_TYPE_COLD_START`](https://developer.android.com/reference/android/os/ProfilingTrigger#TRIGGER_TYPE_COLD_START): Trigger occurs during app cold start. It provides both a call stack sample and a system trace in the response.
-- [`TRIGGER_TYPE_OOM`](https://developer.android.com/reference/android/os/ProfilingTrigger#TRIGGER_TYPE_OOM): Trigger occurs when an app throws an [`OutOfMemoryError`](https://developer.android.com/reference/java/lang/OutOfMemoryError) and provides a Java Heap Dump in response.
-- [`TRIGGER_TYPE_KILL_EXCESSIVE_CPU_USAGE`](https://developer.android.com/reference/android/os/ProfilingTrigger#TRIGGER_TYPE_KILL_EXCESSIVE_CPU_USAGE): Trigger occurs when an app is killed due to abnormal and excessive CPU usage and provides a snapshot of a running background system trace in response.
-- [`TRIGGER_TYPE_ANOMALY`](https://developer.android.com/reference/android/os/ProfilingTrigger#TRIGGER_TYPE_ANOMALY): Detect system performance anomalies such as excessive binder calls and excessive memory usage.
+- [`TRIGGER_TYPE_COLD_START`](https://developer.android.com/reference/android/os/ProfilingTrigger.md.txt#TRIGGER_TYPE_COLD_START): Trigger occurs during app cold start. It provides both a call stack sample and a system trace in the response.
+- [`TRIGGER_TYPE_OOM`](https://developer.android.com/reference/android/os/ProfilingTrigger.md.txt#TRIGGER_TYPE_OOM): Trigger occurs when an app throws an [`OutOfMemoryError`](https://developer.android.com/reference/java/lang/OutOfMemoryError.md.txt) and provides a Java Heap Dump in response.
+- [`TRIGGER_TYPE_KILL_EXCESSIVE_CPU_USAGE`](https://developer.android.com/reference/android/os/ProfilingTrigger.md.txt#TRIGGER_TYPE_KILL_EXCESSIVE_CPU_USAGE): Trigger occurs when an app is killed due to abnormal and excessive CPU usage and provides a snapshot of a running background system trace in response.
+- [`TRIGGER_TYPE_ANOMALY`](https://developer.android.com/reference/android/os/ProfilingTrigger.md.txt#TRIGGER_TYPE_ANOMALY): Detect system performance anomalies such as excessive binder calls and excessive memory usage.
 
 To understand how to set up the system trigger, see the documentation on
-[trigger-based profiling](https://developer.android.com/topic/performance/tracing/profiling-manager/trigger-based-capture) and how to [retrieve and upload
-profiles](https://developer.android.com/topic/performance/tracing/profiling-manager/upload-worker) and [analyze profiling data](https://developer.android.com/topic/performance/tracing/profiling-manager/retrieve-and-analyze).
+[trigger-based profiling](https://developer.android.com/topic/performance/tracing/profiling-manager/trigger-based-capture.md.txt) and how to [retrieve and upload
+profiles](https://developer.android.com/topic/performance/tracing/profiling-manager/upload-worker) and [analyze profiling data](https://developer.android.com/topic/performance/tracing/profiling-manager/retrieve-and-analyze.md.txt).
 
 #### Profiling trigger for app anomalies
 
 Android 17
 introduces an on-device anomaly detection service that monitors for
 resource-intensive behaviors and potential compatibility regressions. Integrated
-with [`ProfilingManager`](https://developer.android.com/topic/performance/tracing/profiling-manager/overview), this service allows your app to receive profiling
+with [`ProfilingManager`](https://developer.android.com/topic/performance/tracing/profiling-manager/overview.md.txt), this service allows your app to receive profiling
 artifacts triggered by specific system-detected events.
 
-Use the [`TRIGGER_TYPE_ANOMALY`](https://developer.android.com/reference/android/os/ProfilingTrigger#TRIGGER_TYPE_ANOMALY) trigger to detect system performance issues
+Use the [`TRIGGER_TYPE_ANOMALY`](https://developer.android.com/reference/android/os/ProfilingTrigger.md.txt#TRIGGER_TYPE_ANOMALY) trigger to detect system performance issues
 such as excessive binder calls and excessive memory usage. When an app breaches
 OS-defined memory limits, the anomaly trigger allows developers to receive
 app-specific heap dumps to help identify and fix memory issues. Additionally,
@@ -62,25 +66,27 @@ This API callback occurs prior to any system imposed enforcements. For
 example, it can help developers collect debug data before the app is
 terminated by the system for exceeding memory limits.
 
-    fun registerAnomalyTrigger(context: Context) {
-        val profilingManager =
-            context.getSystemService(ProfilingManager::class.java) ?: return
-        val triggers = listOf(
-            ProfilingTrigger.Builder(ProfilingTrigger.TRIGGER_TYPE_ANOMALY).build()
-        )
-        val callbackExecutor: Executor = Executors.newSingleThreadExecutor()
-        val resultCallback = Consumer<ProfilingResult> { profilingResult ->
-            if (profilingResult.errorCode == ProfilingResult.ERROR_NONE) {
-                // Upload profile result to server for further analysis
-                profilingResult.resultFilePath?.let { setupProfileUploadWorker(it) }
-            }
+```kotlin
+fun registerAnomalyTrigger(context: Context) {
+    val profilingManager =
+        context.getSystemService(ProfilingManager::class.java) ?: return
+    val triggers = listOf(
+        ProfilingTrigger.Builder(ProfilingTrigger.TRIGGER_TYPE_ANOMALY).build()
+    )
+    val callbackExecutor: Executor = Executors.newSingleThreadExecutor()
+    val resultCallback = Consumer<ProfilingResult> { profilingResult ->
+        if (profilingResult.errorCode == ProfilingResult.ERROR_NONE) {
+            // Upload profile result to server for further analysis
+            profilingResult.resultFilePath?.let { setupProfileUploadWorker(it) }
         }
-        profilingManager.registerForAllProfilingResults(
-            callbackExecutor,
-            resultCallback
-        )
-        profilingManager.addProfilingTriggers(triggers)
     }
+    profilingManager.registerForAllProfilingResults(
+        callbackExecutor,
+        resultCallback
+    )
+    profilingManager.addProfilingTriggers(triggers)
+}
+```
 
 ### JobDebugInfo APIs
 
@@ -91,8 +97,8 @@ other aggregated information.
 The first method of the expanded JobDebugInfo APIs is
 `getPendingJobReasonStats()`, which returns a map of [reasons why the job was in
 a pending execution state](https://developer.android.com/reference/android/app/job/JobScheduler#constants_1) and their respective cumulative pending
-durations. This method joins the [`getPendingJobReasonsHistory()`](https://developer.android.com/reference/android/app/job/JobScheduler#getPendingJobReasonsHistory(int)) and
-[`getPendingJobReasons()`](https://developer.android.com/reference/android/app/job/JobScheduler#getPendingJobReasons(int)) methods to give you insight into why a scheduled
+durations. This method joins the [`getPendingJobReasonsHistory()`](https://developer.android.com/reference/android/app/job/JobScheduler.md.txt#getPendingJobReasonsHistory(int)) and
+[`getPendingJobReasons()`](https://developer.android.com/reference/android/app/job/JobScheduler.md.txt#getPendingJobReasons(int)) methods to give you insight into why a scheduled
 job is not running as expected, but simplifies information retrieval by making
 both duration and job reason available in a single method.
 
@@ -104,8 +110,8 @@ satisfied.
 ### Reduce wake locks with listener support for allow-while-idle alarms
 
 Android 17
-introduces a new variant of [`AlarmManager.setExactAndAllowWhileIdle`](https://developer.android.com/reference/android/app/AlarmManager#setExactAndAllowWhileIdle(int,%20long,%20java.lang.String,%20java.util.concurrent.Executor,%20android.app.AlarmManager.OnAlarmListener)) that
-accepts an [`OnAlarmListener`](https://developer.android.com/reference/android/app/AlarmManager.OnAlarmListener) instead of a `PendingIntent`. This new
+introduces a new variant of [`AlarmManager.setExactAndAllowWhileIdle`](https://developer.android.com/reference/android/app/AlarmManager.md.txt#setExactAndAllowWhileIdle(int,%20long,%20java.lang.String,%20java.util.concurrent.Executor,%20android.app.AlarmManager.OnAlarmListener)) that
+accepts an [`OnAlarmListener`](https://developer.android.com/reference/android/app/AlarmManager.OnAlarmListener.md.txt) instead of a `PendingIntent`. This new
 callback-based mechanism is ideal for apps that currently rely on continuous
 wakelocks to perform periodic tasks, such as messaging apps maintaining socket
 connections.
@@ -124,19 +130,19 @@ difficult for network intermediaries to identify the specific domain an app is
 connecting to.
 
 The platform now includes the necessary APIs for networking libraries to
-implement ECH. This includes new capabilities in [`DnsResolver`](https://developer.android.com/reference/android/net/DnsResolver) to query for
+implement ECH. This includes new capabilities in [`DnsResolver`](https://developer.android.com/reference/android/net/DnsResolver.md.txt) to query for
 HTTPS DNS records containing ECH configurations, and new methods in Conscrypt's
 SSLEngines and SSLSockets to enable ECH by passing in these configurations when
 connecting to a domain. Developers can configure ECH preferences, such as
 enabling it opportunistically or mandating its use, through the new
-[`<domainEncryption>`](https://developer.android.com/privacy-and-security/security-config#domainEncryption) element within the Network Security Configuration file,
+[`<domainEncryption>`](https://developer.android.com/privacy-and-security/security-config.md.txt#domainEncryption) element within the Network Security Configuration file,
 applicable globally or on a per-domain basis.
 
 Popular networking libraries such as HttpEngine, WebView, and OkHttp are
 expected to integrate these platform APIs in future updates, making it easier
 for apps to adopt ECH and enhance user privacy.
 
-For more information, see the [Encrypted Client Hello](https://developer.android.com/privacy-and-security/security-config#EncryptedClientHelloSummary) documentation.
+For more information, see the [Encrypted Client Hello](https://developer.android.com/privacy-and-security/security-config.md.txt#EncryptedClientHelloSummary) documentation.
 
 ### Android contacts picker
 
@@ -151,7 +157,7 @@ ensuring granular control while providing a consistent user experience with
 built-in search, profile switching, and multi-selection capabilities without
 having to build or maintain the UI.
 
-For more information, see the [contact picker documentation](https://developer.android.com/about/versions/17/features/contact-picker).
+For more information, see the [contact picker documentation](https://developer.android.com/about/versions/17/features/contact-picker.md.txt).
 
 ## Security
 
@@ -170,7 +176,7 @@ These core configurations include blocking app installation from unknown sources
 (sideloading), restricting USB data signaling, and mandating Google Play Protect
 scanning, which significantly reduces the device's attack surface area.
 Developers can integrate with this feature using the
-[`AdvancedProtectionManager`](https://developer.android.com/reference/android/security/advancedprotection/AdvancedProtectionManager) API to detect the mode's status, enabling
+[`AdvancedProtectionManager`](https://developer.android.com/reference/android/security/advancedprotection/AdvancedProtectionManager.md.txt) API to detect the mode's status, enabling
 applications to automatically adopt a hardened security posture or restrict
 high-risk functionality when a user has opted in.
 
@@ -215,12 +221,12 @@ Android 17 includes the following changes to improve user experience.
 ### Dedicated Assistant volume stream
 
 Android 17 introduces a dedicated Assistant volume stream for Assistant apps,
-for playback with [`USAGE_ASSISTANT`](https://developer.android.com/reference/android/media/AudioAttributes#USAGE_ASSISTANT). This change decouples Assistant audio
+for playback with [`USAGE_ASSISTANT`](https://developer.android.com/reference/android/media/AudioAttributes.md.txt#USAGE_ASSISTANT). This change decouples Assistant audio
 from the standard media stream, providing users with isolated control over both
 volumes. This enables scenarios such as muting media playback while maintaining
 audibility for Assistant responses, and the other way around.
 
-Assistant apps with access to the new [`MODE_ASSISTANT_CONVERSATION`](https://developer.android.com/reference/android/media/AudioManager#MODE_ASSISTANT_CONVERSATION) audio
+Assistant apps with access to the new [`MODE_ASSISTANT_CONVERSATION`](https://developer.android.com/reference/android/media/AudioManager.md.txt#MODE_ASSISTANT_CONVERSATION) audio
 mode can further improve the volume control consistency. Assistant apps can use
 this mode to provide a hint to the system about an active Assistant session,
 ensuring the Assistant stream can be controlled outside of the active
@@ -244,11 +250,11 @@ Handoff.
 
 Handoff support is implemented on a per-activity basis. To enable Handoff, call
 the
-[`setHandoffEnabled()`](https://developer.android.com/reference/android/app/Activity#setHandoffEnabled(boolean,%20android.app.HandoffActivityParams))
+[`setHandoffEnabled()`](https://developer.android.com/reference/android/app/Activity.md.txt#setHandoffEnabled(boolean,%20android.app.HandoffActivityParams))
 method for the activity. Additional data may need to be passed along with the
 handoff so the recreated activity on the receiving device can restore
 appropriate state. Implement the
-[`onHandoffActivityDataRequested()`](https://developer.android.com/reference/android/app/Activity#onHandoffActivityDataRequested(android.app.HandoffActivityDataRequestInfo))
+[`onHandoffActivityDataRequested()`](https://developer.android.com/reference/android/app/Activity.md.txt#onHandoffActivityDataRequested(android.app.HandoffActivityDataRequestInfo))
 callback to return a
 [`HandoffActivityData`](https://developer.android.com/reference/android/app/HandoffActivityData) object which
 contains details that specify how Handoff should handle and recreate the
@@ -256,7 +262,7 @@ activity on the receiving device.
 
 ### Live Update - Semantic color API
 
-With Android 17, [Live Update](https://developer.android.com/develop/ui/views/notifications/live-update) launches the Semantic Coloring APIs to
+With Android 17, [Live Update](https://developer.android.com/develop/ui/views/notifications/live-update.md.txt) launches the Semantic Coloring APIs to
 support colors with universal meaning.
 
 The following classes support semantic coloring:
@@ -275,24 +281,26 @@ The following classes support semantic coloring:
 
 The following example shows how to apply semantic styles to text in a notification:
 
-      val ssb = SpannableStringBuilder()
-            .append("Colors: ")
-            .append("NONE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_UNSPECIFIED), 0)
-            .append(", ")
-            .append("INFO", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_INFO), 0)
-            .append(", ")
-            .append("SAFE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_SAFE), 0)
-            .append(", ")
-            .append("CAUTION", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_CAUTION), 0)
-            .append(", ")
-            .append("DANGER", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_DANGER), 0)
+```kotlin
+  val ssb = SpannableStringBuilder()
+        .append("Colors: ")
+        .append("NONE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_UNSPECIFIED), 0)
+        .append(", ")
+        .append("INFO", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_INFO), 0)
+        .append(", ")
+        .append("SAFE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_SAFE), 0)
+        .append(", ")
+        .append("CAUTION", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_CAUTION), 0)
+        .append(", ")
+        .append("DANGER", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_DANGER), 0)
 
-        Notification.Builder(context, channelId)
-              .setSmallIcon(R.drawable.ic_icon)
-              .setContentTitle("Hello World!")
-              .setContentText(ssb)
-              .setOngoing(true)
-                  .setRequestPromotedOngoing(true)
+    Notification.Builder(context, channelId)
+          .setSmallIcon(R.drawable.ic_icon)
+          .setContentTitle("Hello World!")
+          .setContentText(ssb)
+          .setOngoing(true)
+              .setRequestPromotedOngoing(true)
+```
 
 ### UWB Downlink-TDoA API for Android 17
 

@@ -4,6 +4,10 @@ url: https://developer.android.com/tools/agents/android-cli
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/llms.txt
+
+[Video](https://www.youtube.com/watch?v=AhrXPjk22OE)
+
 Android CLI is a command-line interface that lets you build for Android more
 efficiently using any tool of your choice. It standardizes
 core development competencies for agent-first workflows, providing an entry
@@ -16,25 +20,25 @@ testing it on a device to profiling its performance and investigating how it
 behaves in the field. For example, an agent or script can use the CLI to do
 tasks such as the following:
 
-- Automate environment and [Android SDK setup](https://developer.android.com/tools/agents/android-cli/commands/sdk)
-- [Scaffold new projects](https://developer.android.com/tools/agents/android-cli/commands/create) from templates
-- [Build](https://developer.android.com/tools/agents/android-cli/commands/build), [install](https://developer.android.com/tools/agents/android-cli/commands/install), and [run](https://developer.android.com/tools/agents/android-cli/commands/run) your app on a connected device or emulator
-- [Manage virtual devices](https://developer.android.com/tools/agents/android-cli/commands/emulator), [mirror and control connected devices in
-  a desktop window](https://developer.android.com/tools/agents/android-cli/commands/device_hub), and [inspect](https://developer.android.com/tools/agents/android-cli/commands/screen) and [interact with](https://developer.android.com/tools/agents/android-cli/commands/input) live device screens and UI hierarchies directly from your terminal
-- [Render Jetpack Compose previews](https://developer.android.com/tools/agents/android-cli/commands/preview) to images on your machine, with no device or Android Studio required
-- [Connect to running Android Studio instances](https://developer.android.com/tools/agents/android-cli/commands/studio) for semantic code analysis, Compose preview rendering, and dependency version lookups
-- Test your app with [Journeys](https://developer.android.com/tools/agents/android-cli/journeys)
-- [Profile your app](https://developer.android.com/tools/agents/android-cli/commands/profiler) by recording system traces and capturing heap dumps on a connected device or emulator
-- [Analyze APKs, app bundles, and libraries](https://developer.android.com/tools/agents/android-cli/commands/analyze) to report their sizes, R8 shrinking and optimization metrics, and keep rule warnings
-- [Investigate crashes, ANRs, and non-fatal issues](https://developer.android.com/tools/agents/android-cli/commands/signals) that Firebase Crashlytics reports for your app in the field, including the heap dumps that Crashlytics collects on out-of-memory crashes
+- Automate environment and [Android SDK setup](https://developer.android.com/tools/agents/android-cli/commands/sdk.md.txt)
+- [Scaffold new projects](https://developer.android.com/tools/agents/android-cli/commands/create.md.txt) from templates
+- [Build](https://developer.android.com/tools/agents/android-cli/commands/build.md.txt), [install](https://developer.android.com/tools/agents/android-cli/commands/install.md.txt), and [run](https://developer.android.com/tools/agents/android-cli/commands/run.md.txt) your app on a connected device or emulator
+- [Manage virtual devices](https://developer.android.com/tools/agents/android-cli/commands/emulator.md.txt), [mirror and control connected devices in
+  a desktop window](https://developer.android.com/tools/agents/android-cli/commands/device_hub), and [inspect](https://developer.android.com/tools/agents/android-cli/commands/screen.md.txt) and [interact with](https://developer.android.com/tools/agents/android-cli/commands/input.md.txt) live device screens and UI hierarchies directly from your terminal
+- [Render Jetpack Compose previews](https://developer.android.com/tools/agents/android-cli/commands/preview.md.txt) to images on your machine, with no device or Android Studio required
+- [Connect to running Android Studio instances](https://developer.android.com/tools/agents/android-cli/commands/studio.md.txt) for semantic code analysis, Compose preview rendering, and dependency version lookups
+- Test your app with [Journeys](https://developer.android.com/tools/agents/android-cli/journeys.md.txt)
+- [Profile your app](https://developer.android.com/tools/agents/android-cli/commands/profiler.md.txt) by recording system traces and capturing heap dumps on a connected device or emulator
+- [Analyze APKs, app bundles, and libraries](https://developer.android.com/tools/agents/android-cli/commands/analyze.md.txt) to report their sizes, R8 shrinking and optimization metrics, and keep rule warnings
+- [Investigate crashes, ANRs, and non-fatal issues](https://developer.android.com/tools/agents/android-cli/commands/signals.md.txt) that Firebase Crashlytics reports for your app in the field, including the heap dumps that Crashlytics collects on out-of-memory crashes
 
 Android CLI also gives your agents access to
-[Android skills](https://developer.android.com/tools/agents/android-skills)
-and the specialized [Android Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources) to help ensure that
+[Android skills](https://developer.android.com/tools/agents/android-skills.md.txt)
+and the specialized [Android Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources.md.txt) to help ensure that
 your projects apply Android-recommended patterns and best practices.
 
 For a complete description of Android CLI commands and options, see the
-[Android CLI command reference](https://developer.android.com/tools/agents/android-cli/commands).
+[Android CLI command reference](https://developer.android.com/tools/agents/android-cli/commands.md.txt).
 
 ## Install Android CLI
 
@@ -45,10 +49,12 @@ To install Android CLI, follow these steps:
 2. To make sure you're using the latest version, update
    Android CLI:
 
-       android update
+   ```bash
+   android update
+   ```
 
    > [!TIP]
-   > **Tip:** Run [`android update`](https://developer.android.com/tools/agents/android-cli/commands/update) regularly to keep up with the latest features.
+   > **Tip:** Run [`android update`](https://developer.android.com/tools/agents/android-cli/commands/update.md.txt) regularly to keep up with the latest features.
 
 To check if Android CLI is already installed on your machine, run
 `which android` or `command -v android`: if it returns a path, then it's
@@ -56,7 +62,7 @@ installed.
 
 ### Set up for agents
 
-To help agents understand and use Android CLI, run [`android init`](https://developer.android.com/tools/agents/android-cli/commands/init) to
+To help agents understand and use Android CLI, run [`android init`](https://developer.android.com/tools/agents/android-cli/commands/init.md.txt) to
 install the `android-cli` skill.
 
 
@@ -107,9 +113,11 @@ location, depending on your operating system:
 Add the flags you want to apply automatically to the file, one per line.
 
 For example, to make Android CLI use a specific Android SDK by default
-every time, add the [`--sdk`](https://developer.android.com/tools/agents/android-cli#sdk) flag to your file:
+every time, add the [`--sdk`](https://developer.android.com/tools/agents/android-cli.md.txt#sdk) flag to your file:
 
-    --sdk=<path-to-sdk>
+```bash
+--sdk=<path-to-sdk>
+```
 
 ## Global options
 
@@ -134,9 +142,9 @@ question.
 **Description:** The path to the Android SDK that you want to use for the
 command that follows. You can use the `--sdk` setting to temporarily override
 the default Android SDK instead of changing your
-[global environment variables](https://developer.android.com/tools/variables#envar) every time you want to
+[global environment variables](https://developer.android.com/tools/variables.md.txt#envar) every time you want to
 switch. To check which Android SDK you're using by default, run
-[`android info`](https://developer.android.com/tools/agents/android-cli/commands/info).
+[`android info`](https://developer.android.com/tools/agents/android-cli/commands/info.md.txt).
 
 **Example:** `android --sdk=<path/to/sdk> sdk list`
 
@@ -156,4 +164,4 @@ increase verbosity (for example, `-v`, `-vv`, or `-vvv`).
 ## Commands
 
 For a complete description of Android CLI commands and options, see the
-[Android CLI command reference](https://developer.android.com/tools/agents/android-cli/commands).
+[Android CLI command reference](https://developer.android.com/tools/agents/android-cli/commands.md.txt).

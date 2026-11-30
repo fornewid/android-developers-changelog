@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/issues/excessive-battery-us
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/issues/llms.txt
+
 When battery usage for a Wear OS watch face exceeds 4.44% per hour when devices
 aren't charging and no apps are in use, the watch won't last a full day on a
 single charge. This harms users and the Wear OS ecosystem.
@@ -12,7 +14,7 @@ To maximize battery life, aim for battery usage under 3.2% per hour for 80% of
 sessions and less than 1% excessive battery usage overall.
 
 > [!NOTE]
-> **Note:** For information on how Android Play Vitals tracks and reports this issue, see [Excessive battery usage in Android vitals](https://developer.android.com/google/play/vitals/excessive-battery-usage).
+> **Note:** For information on how Android Play Vitals tracks and reports this issue, see [Excessive battery usage in Android vitals](https://developer.android.com/google/play/vitals/excessive-battery-usage.md.txt).
 
 ## Contributing factors
 
@@ -21,7 +23,7 @@ These are key factors affecting your app's battery usage:
 - **Excessive CPU usage:** Watch face sessions that use the CPU for 90 seconds or more per hour.
 - **Excessive partial wakelocks:** Watch face sessions that use wakelocks for 18.5 seconds or more per hour.
 
-Use [Battery Historian](https://developer.android.com/topic/performance/power/battery-historian) to investigate further.
+Use [Battery Historian](https://developer.android.com/topic/performance/power/battery-historian.md.txt) to investigate further.
 
 ## Reduce battery usage
 
@@ -29,7 +31,7 @@ Use the following suggestions to reduce your app's battery usage.
 
 ### Use Watch Face Format
 
-[Watch Face Format](https://developer.android.com/training/wearables/wff) uses declarative XML instead of executable code to
+[Watch Face Format](https://developer.android.com/training/wearables/wff.md.txt) uses declarative XML instead of executable code to
 simplify app creation and reduces battery usage.
 
 ### Handle Always on display (AoD) mode
@@ -50,7 +52,7 @@ battery usage.
 > [!TIP]
 > **Tip:** Use the [Watch Face Format Optimizer](https://github.com/google/watchface/tree/main/tools/wff-optimizer) to automatically apply some optimizations.
 
-See [Optimize memory usage](https://developer.android.com/training/wearables/wff/memory-usage) for more suggestions.
+See [Optimize memory usage](https://developer.android.com/training/wearables/wff/memory-usage.md.txt) for more suggestions.
 
 ### Limit animations
 
@@ -65,11 +67,15 @@ To reduce their impact:
 
 ### Avoid wakelocks
 
-Publish your app using [Watch Face Format](https://developer.android.com/training/wearables/wff) to avoid wakelocks.
+Publish your app using [Watch Face Format](https://developer.android.com/training/wearables/wff.md.txt) to avoid wakelocks.
+
+## Additional resources
+
+[Video](https://www.youtube.com/watch?v=-6mEvkLOlno)
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Watch Face Format](https://developer.android.com/training/wearables/wff)
+- [Watch Face Format](https://developer.android.com/training/wearables/wff.md.txt)
 - [Power considerations](https://developer.android.com/design/ui/wear/guides/surfaces/watch-faces#power_considerations)
-- [Battery Historian](https://developer.android.com/topic/performance/power/battery-historian)
+- [Battery Historian](https://developer.android.com/topic/performance/power/battery-historian.md.txt)

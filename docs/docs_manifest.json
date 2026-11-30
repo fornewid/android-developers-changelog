@@ -896,8 +896,8 @@
     },
     "develop/ui/compose/testing.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/testing",
-      "hash": "3b5b3e4d42976ece47c7ec36d0fe2c39b13113b385dd1a345ab8c87036f2b1ba",
-      "last_updated": "2026-11-11T15:06:31.413966",
+      "hash": "342c9e1844da7ae890c16b51f64e3b62b8980e39f6074d996278110a50f46f1e",
+      "last_updated": "2026-11-30T15:06:31.116389",
       "fetch_method": "md.txt"
     },
     "studio/releases/past-releases/as-4-1-0-release-notes.md": {
@@ -1838,8 +1838,8 @@
     },
     "design/ui/mobile/guides/foundations/accessibility.md": {
       "original_url": "https://developer.android.com/design/ui/mobile/guides/foundations/accessibility",
-      "hash": "8c16476e6bc2e5038a337f2df8456245fa6d99a58caf5e169ad7450b38535d9b",
-      "last_updated": "2026-11-20T15:04:29.735210",
+      "hash": "b3a5502f745232326543076c251ec51f13243b9d3f608cbc943a97d5b110594d",
+      "last_updated": "2026-11-30T15:04:59.104501",
       "fetch_method": "md.txt"
     },
     "media/media3/exoplayer/drm.md": {
@@ -2642,8 +2642,8 @@
     },
     "guide/practices/page-sizes.md": {
       "original_url": "https://developer.android.com/guide/practices/page-sizes",
-      "hash": "f352bef24108f87d0293e260c00c4457b1857c11cdcb32743c7bead8f573b46c",
-      "last_updated": "2026-11-04T15:02:41.649017",
+      "hash": "3c9c4bdeea4631ed27921acfa752cda2a113f206d249bc8ed1004ff1ee16d6d5",
+      "last_updated": "2026-11-30T15:03:45.903653",
       "fetch_method": "md.txt"
     },
     "develop/ui/compose/quick-guides/collections/optimize-for-large-screens.md": {
@@ -6074,8 +6074,8 @@
     },
     "guide/navigation/navigation-3.md": {
       "original_url": "https://developer.android.com/guide/navigation/navigation-3",
-      "hash": "9bc9200da8fa90650a135d19b5b36a7ac88c2f80396ca7b538afe7a129f4c705",
-      "last_updated": "2026-09-15T15:05:28.527809",
+      "hash": "63f08dd6a95de0e3277e1eb922034f01570f2494ac32f5c0111136f18da33eb8",
+      "last_updated": "2026-11-30T15:08:56.886464",
       "fetch_method": "md.txt"
     },
     "games/services/management/api/rooms.md": {
@@ -11138,8 +11138,8 @@
     },
     "games/pgs/unity/migrate-to-v2.md": {
       "original_url": "https://developer.android.com/games/pgs/unity/migrate-to-v2",
-      "hash": "8c67d7faa95b6efe7f3b2a823f3623b0678da52257d533fb426b85b5ea3d1ea8",
-      "last_updated": "2026-09-01T15:09:05.143086",
+      "hash": "0aa2fd4f9fbc14801a3005000a6e115c9e94a57185b16652862a6b7e3bcc20d2",
+      "last_updated": "2026-11-30T15:10:45.405610",
       "fetch_method": "md.txt"
     },
     "games/services/unity/v2/api/namespace/google-play-games/basic-api/nearby.md": {
@@ -16190,8 +16190,8 @@
     },
     "developer-verification/guides.md": {
       "original_url": "https://developer.android.com/developer-verification/guides",
-      "hash": "aabf90365bf8a41cef31bc4c1c1d7f0adeec8fe37149a55b07caac9dd56edb18",
-      "last_updated": "2026-08-19T15:08:12.829699",
+      "hash": "99b24a0228c0beafe01ee17aa70f251d3ab6d681231e9eb2e8d2edd4102e5caa",
+      "last_updated": "2026-11-30T15:09:02.208105",
       "fetch_method": "md.txt"
     },
     "develop/ui/views/animations/vp2-migration.md": {
@@ -19904,8 +19904,8 @@
     },
     "games/pgs/unity/unity-start.md": {
       "original_url": "https://developer.android.com/games/pgs/unity/unity-start",
-      "hash": "4ec6b0fd1b0b89eb6b770d6481801bf96c60e2cecdca43476d44152755ae8761",
-      "last_updated": "2026-10-08T15:04:55.891242",
+      "hash": "604bb6749ee4937a0bbee3ad5aaf0daa332d177c8fe13ca8fb8fd6e3126588c3",
+      "last_updated": "2026-11-30T15:03:29.374007",
       "fetch_method": "md.txt"
     },
     "topic/performance/tracing/profiling-manager/trigger-based-capture.md": {
@@ -21710,8 +21710,8 @@
     },
     "about/versions/17/features.md": {
       "original_url": "https://developer.android.com/about/versions/17/features",
-      "hash": "59c9e2de73a8ccf81ef3d38a682bdc1bc5f2322ce42b4bbc799bae8a73341b6e",
-      "last_updated": "2026-11-05T15:03:08.663338",
+      "hash": "adfa9cb6f52157a97e440dd1324ed94f47a1de72ba24e22d3035240db04b55f6",
+      "last_updated": "2026-11-30T15:03:40.985257",
       "fetch_method": "md.txt"
     },
     "jetpack/androidx/versions/rc-channel.md": {
@@ -28112,8 +28112,8 @@
     },
     "tools/agents/android-cli.md": {
       "original_url": "https://developer.android.com/tools/agents/android-cli",
-      "hash": "1d58da655906964d803cf75164e792d63be5705aee6597f9554d78d2444eeb8f",
-      "last_updated": "2026-10-28T15:04:04.463132",
+      "hash": "535793e3e327c0b4306d410b40641e5da721cbfcb262456beb0cf45f02d99dac",
+      "last_updated": "2026-11-30T15:04:23.703114",
       "fetch_method": "md.txt"
     },
     "identity/digital-credentials/credential-holder/credential-holder.md": {
@@ -28580,8 +28580,8 @@
     },
     "develop/ui/compose/notifications/live-update.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/notifications/live-update",
-      "hash": "8eec59e99a784432edd187c66a73d1faccb9ea821eb27009f4a9f54dfdf856ae",
-      "last_updated": "2026-11-19T15:08:04.230062",
+      "hash": "138eb8c3966ce27cb3006f4fcca7fd9407d13a8286f5c97e21363bfccaad6f82",
+      "last_updated": "2026-11-30T15:08:53.764776",
       "fetch_method": "md.txt"
     },
     "topic/architecture/views/ui-layer.md": {
@@ -33476,8 +33476,8 @@
     },
     "topic/performance/issues/excessive-battery-usage.md": {
       "original_url": "https://developer.android.com/topic/performance/issues/excessive-battery-usage",
-      "hash": "b18a7a694a5efd6860976f01f319aa82c679eaba8cf0cb19b4b75120c668e7d0",
-      "last_updated": "2026-09-22T15:06:42.182230",
+      "hash": "6e3bd7c280f70bf641ea94ac37750c6544c44d26f8612cc8803dad969c7f24ab",
+      "last_updated": "2026-11-30T15:05:08.548715",
       "fetch_method": "md.txt"
     },
     "google/play/vitals/permissions.md": {
@@ -34802,8 +34802,8 @@
     },
     "agents/skills/profilers/android-profiler/skill.md": {
       "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/skill",
-      "hash": "d8f9353677d3cf0ac1d7c191d5355c507566f983673db96cbb9155bae1717a68",
-      "last_updated": "2026-11-24T15:05:18.612219",
+      "hash": "e88c61a1884dd7f7e9a506471b95d5f4873f7c4126ff2a1e2257acfc2e38df93",
+      "last_updated": "2026-11-30T15:05:53.004545",
       "fetch_method": "md.txt"
     },
     "agents/skills/profilers/android-profiler/references/perfetto/bin/trace_processor.rawcontent.md": {
@@ -35492,8 +35492,8 @@
     },
     "studio/test/on-device-code-coverage.md": {
       "original_url": "https://developer.android.com/studio/test/on-device-code-coverage",
-      "hash": "fbf3a9d5bea3e80d884276265f8885d657dc5d89cc7124f9c7ab70221bec7e55",
-      "last_updated": "2026-11-11T15:07:27.873015",
+      "hash": "edf76d1f6635f4b4835464dcf6b34f73017b79f6397ab8a57e406f61c7ee224b",
+      "last_updated": "2026-11-30T15:07:14.298602",
       "fetch_method": "md.txt"
     },
     "agents/skills/performance/r8-analyzer/references/FULL_BUILD_CONFIG_ANALYZER.md": {
@@ -37514,10 +37514,76 @@
     },
     "develop/ui/views/layout/webapps/trace-webview.md": {
       "original_url": "https://developer.android.com/develop/ui/views/layout/webapps/trace-webview",
-      "hash": "7c17adbf47f646beca895ec0c42d723de116ab1577e332608a8483adf7e3e45e",
-      "last_updated": "2026-11-28T15:07:25.020958",
-      "fetch_method": "html-scrape"
+      "hash": "9ed1c15bdba0269e491e27994ee4d3c2c0d60c67482353b8256a3a7a73c45fff",
+      "last_updated": "2026-11-30T15:08:15.639853",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/perfetto-trace-analysis.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/perfetto-trace-analysis",
+      "hash": "5fcb64b0ff9e2ce73890dba2dc856802688973b6d3b458b60062ada4e4fc1f4f",
+      "last_updated": "2026-11-30T15:03:44.069432",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/references/compose.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-analysis/references/compose",
+      "hash": "fd3e1875d0a064feefc8574f08519f217badc8d249daf400494573e2dd580c1c",
+      "last_updated": "2026-11-30T15:04:23.073747",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/native_heap.pftxt.rawcontent.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/native_heap.pftxt.rawcontent",
+      "hash": "6d2e5cf24cddfe1242212a95fcfa7d2b9ba4823176e08a3db9875498a718e1e2",
+      "last_updated": "2026-11-30T15:04:57.367925",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/java_heap_dump.pftxt.rawcontent.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/java_heap_dump.pftxt.rawcontent",
+      "hash": "c460ef5e17896826cd971cc1dd712751a755d946a6809d86936697c37869cb6c",
+      "last_updated": "2026-11-30T15:06:34.890673",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/memory_counters.pftxt.rawcontent.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/memory_counters.pftxt.rawcontent",
+      "hash": "3cc24ce8d4cd65397bb7a38f55ac7bcd025b829508b6760cfd71026da47d88c6",
+      "last_updated": "2026-11-30T15:06:37.282786",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/trace_config_reference.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/trace_config_reference",
+      "hash": "e445cbfff5b743e593955ab28a93e3b5287c1566f7c216c2a1861e95d31118a4",
+      "last_updated": "2026-11-30T15:08:49.651779",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/long_background.pftxt.rawcontent.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/long_background.pftxt.rawcontent",
+      "hash": "e559bf759a8aa33f3b46003adf05ef7b7bbab4ca2b7f22fc9faa28e1318e577b",
+      "last_updated": "2026-11-30T15:08:54.636560",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/app_jank.pftxt.rawcontent.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/app_jank.pftxt.rawcontent",
+      "hash": "b992a2c0bc040c18305a3517c4d5dc49cc946103c097f72beff689374fcced1e",
+      "last_updated": "2026-11-30T15:09:37.922352",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/cpu_profile.pftxt.rawcontent.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/cpu_profile.pftxt.rawcontent",
+      "hash": "899d7152f9148bcfd13e410228b1691e9642c650466a7317ae467924579b948e",
+      "last_updated": "2026-11-30T15:09:45.479045",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/perfetto-trace-recording.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/perfetto-trace-recording",
+      "hash": "b2c3f6835d3e0a4241265633ce2864edc9aef4288fc3b8c7c601ca12997de97c",
+      "last_updated": "2026-11-30T15:09:46.446611",
+      "fetch_method": "md.txt"
+    },
+    "agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/sched_cpu.pftxt.rawcontent.md": {
+      "original_url": "https://developer.android.com/agents/skills/profilers/android-profiler/workflows/perfetto-trace-recording/references/example-configs/sched_cpu.pftxt.rawcontent",
+      "hash": "e94969d11d79952e39bb24bfaf1c952af61504095ffbfcc24613e4ff9f66a1be",
+      "last_updated": "2026-11-30T15:09:57.695223",
+      "fetch_method": "md.txt"
     }
   },
-  "last_updated": "2026-11-28T15:09:56.200802"
+  "last_updated": "2026-11-30T15:10:56.776689"
 }
