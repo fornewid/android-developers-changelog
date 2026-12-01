@@ -1,0 +1,81 @@
+diff --git a/docs/media/legacy/audio/mediabrowser.md b/docs/media/legacy/audio/mediabrowser.md
+index e937f20f..569c56e8 100644
+--- a/docs/media/legacy/audio/mediabrowser.md
++++ b/docs/media/legacy/audio/mediabrowser.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/media/legacy/audio/mediabrowser
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/media/legacy/audio/llms.txt
++
+ To complete the client/server design, you must build an activity component that contains your UI code, an associated MediaController, and a MediaBrowser.
+ 
+ The MediaBrowser performs two important functions: It connects to a MediaBrowserService, and upon connecting it creates the MediaController for your UI.
+@@ -11,9 +13,9 @@ The MediaBrowser performs two important functions: It connects to a MediaBrowser
+ <br />
+ 
+ **Note:** The recommended implementation of MediaBrowser
+-is `https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat`,
++is `MediaBrowserCompat`,
+ which is defined in the
+-[Media-Compat support library](https://developer.android.com/topic/libraries/support-library/features.html#v4-media-compat).
++[Media-Compat support library](https://developer.android.com/topic/libraries/support-library/features.md.txt#v4-media-compat).
+ Throughout this page the term "MediaBrowser" refers to an instance
+ of MediaBrowserCompat.
+ 
+@@ -114,9 +116,9 @@ public class MediaPlayerActivity extends AppCompatActivity {
+ When your activity constructs MediaBrowserCompat, you must create an instance of ConnectionCallback. Modify its `onConnected()` method to retrieve the media session token from the MediaBrowserService and use the token to create a MediaControllerCompat.
+ 
+ Use the convenience method
+-`https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat#setMediaController(android.app.Activity, android.support.v4.media.session.MediaControllerCompat)`
++`MediaControllerCompat.setMediaController()`
+ to save a link to the controller. This enables handling of [media buttons](https://developer.android.com/guide/topics/media-apps/mediabuttons). It also allows you to call
+-`https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat#getMediaController()` to retrieve the controller when building the transport controls.
++`MediaControllerCompat.getMediaController()` to retrieve the controller when building the transport controls.
+ 
+ The following code sample shows how to modify the `onConnected()` method.
+ 
+@@ -191,7 +193,7 @@ private final MediaBrowserCompat.ConnectionCallback connectionCallbacks =
+ ## Connect your UI to the media controller
+ 
+ In the ConnectionCallback sample code above, includes a call to `buildTransportControls()` to flesh out your UI. You'll need to set onClickListeners for the UI elements that control the player. Choose the appropriate
+-`https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls` method for each one.
++`MediaControllerCompat.TransportControls` method for each one.
+ 
+ Your code will look something like this, with an onClickListener for each button:
+ 
+@@ -260,14 +262,14 @@ void buildTransportControls()
+ ```
+ 
+ The TransportControls methods send callbacks to your service's media session. Make sure you've defined a corresponding
+-`https://developer.android.com/reference/android/support/v4/media/session/MediaSessionCompat.Callback` method for each control.
++`MediaSessionCompat.Callback` method for each control.
+ 
+ ## Stay in sync with the media session
+ 
+ The UI should display the current state of the media session, as described by its PlaybackState and Metadata. When you create the transport controls, you can grab the current state of the session, display it in your UI, and enable and disable transport controls based on the state and its available actions.
+ 
+ To receive callbacks from the media session every time its state or metadata changes, define a
+-`https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.Callback`, with these two methods:
++`MediaControllerCompat.Callback`, with these two methods:
+ 
+ ### Kotlin
+ 
+@@ -298,7 +300,7 @@ Register the callback when you build the transport controls (see the `buildTrans
+ ## Disconnect when the media session is destroyed
+ 
+ If the media session becomes invalid, the
+-[`onSessionDestroyed()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.Callback#onSessionDestroyed())
++[`onSessionDestroyed()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.Callback.md.txt#onSessionDestroyed())
+ callback is issued. When that happens, the session cannot become functional
+ again within the lifetime of the `MediaBrowserService`. Although functions
+ related to `MediaBrowser` might continue to work, a user cannot view or control
+@@ -307,7 +309,7 @@ your application.
+ 
+ Therefore, when the session is destroyed, you *must* disconnect from the
+ `MediaBrowserService` by calling
+-[`disconnect()`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat#disconnect()).
++[`disconnect()`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.md.txt#disconnect()).
+ This ensures that the browser service has no bound clients and
+ [can be destroyed by the
+ OS](https://developer.android.com/guide/topics/media-apps/audio-app/building-a-mediabrowserservice#service-lifecycle).

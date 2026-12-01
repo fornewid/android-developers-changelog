@@ -1,0 +1,150 @@
+diff --git a/docs/privacy-and-security/risks/zip-path-traversal.md b/docs/privacy-and-security/risks/zip-path-traversal.md
+index b031feac..262c343c 100644
+--- a/docs/privacy-and-security/risks/zip-path-traversal.md
++++ b/docs/privacy-and-security/risks/zip-path-traversal.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/privacy-and-security/risks/zip-path-traversal
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/privacy-and-security/risks/llms.txt
++
+ <br />
+ 
+ **OWASP category:** [MASVS-STORAGE: Storage](https://mas.owasp.org/MASVS/05-MASVS-STORAGE)
+@@ -26,75 +28,83 @@ To mitigate this issue, before extracting each entry, you should always verify t
+ 
+ ### Kotlin
+ 
+-    companion object {
+-        @Throws(IOException::class)
+-        fun newFile(targetPath: File, zipEntry: ZipEntry): File {
+-            val name: String = zipEntry.name
+-            val f = File(targetPath, name)
+-            val canonicalPath = f.canonicalPath
+-            if (!canonicalPath.startsWith(
+-                    targetPath.canonicalPath + File.separator)) {
+-                throw ZipException("Illegal name: $name")
+-            }
+-            return f
++```kotlin
++companion object {
++    @Throws(IOException::class)
++    fun newFile(targetPath: File, zipEntry: ZipEntry): File {
++        val name: String = zipEntry.name
++        val f = File(targetPath, name)
++        val canonicalPath = f.canonicalPath
++        if (!canonicalPath.startsWith(
++                targetPath.canonicalPath + File.separator)) {
++            throw ZipException("Illegal name: $name")
+         }
++        return f
+     }
++}
++```
+ 
+ ### Java
+ 
+-    public static File newFile(File targetPath, ZipEntry zipEntry) throws IOException {
+-        String name = zipEntry.getName();
+-        File f = new File(targetPath, name);
+-        String canonicalPath = f.getCanonicalPath();
+-        if (!canonicalPath.startsWith(targetPath.getCanonicalPath() + File.separator)) {
+-          throw new ZipException("Illegal name: " + name);
+-        }
+-        return f;
+-     }
++```java
++public static File newFile(File targetPath, ZipEntry zipEntry) throws IOException {
++    String name = zipEntry.getName();
++    File f = new File(targetPath, name);
++    String canonicalPath = f.getCanonicalPath();
++    if (!canonicalPath.startsWith(targetPath.getCanonicalPath() + File.separator)) {
++      throw new ZipException("Illegal name: " + name);
++    }
++    return f;
++ }
++```
+ 
+ To avoid accidentally overwriting existing files, you should also make sure that the destination directory is empty before starting the extraction process. Otherwise you risk potential app crashes, or in extreme cases, an application compromise.
+ 
+ ### Kotlin
+ 
+-    @Throws(IOException::class)
+-    fun unzip(inputStream: InputStream?, destinationDir: File) {
+-        if (!destinationDir.isDirectory) {
+-            throw IOException("Destination is not a directory.")
+-        }
+-        val files = destinationDir.list()
+-        if (files != null && files.isNotEmpty()) {
+-            throw IOException("Destination directory is not empty.")
+-        }
+-        ZipInputStream(inputStream).use { zipInputStream ->
+-            var zipEntry: ZipEntry
+-            while (zipInputStream.nextEntry.also { zipEntry = it } != null) {
+-                val targetFile = File(destinationDir, zipEntry.name)
+-                // ...
+-            }
++```kotlin
++@Throws(IOException::class)
++fun unzip(inputStream: InputStream?, destinationDir: File) {
++    if (!destinationDir.isDirectory) {
++        throw IOException("Destination is not a directory.")
++    }
++    val files = destinationDir.list()
++    if (files != null && files.isNotEmpty()) {
++        throw IOException("Destination directory is not empty.")
++    }
++    ZipInputStream(inputStream).use { zipInputStream ->
++        var zipEntry: ZipEntry
++        while (zipInputStream.nextEntry.also { zipEntry = it } != null) {
++            val targetFile = File(destinationDir, zipEntry.name)
++            // ...
+         }
+     }
++}
++```
+ 
+ ### Java
+ 
+-    void unzip(final InputStream inputStream, File destinationDir)
+-          throws IOException {
+-      if(!destinationDir.isDirectory()) { 
+-        throw IOException("Destination is not a directory.");
+-      }
+-
+-      String[] files = destinationDir.list();
+-      if(files != null && files.length != 0) { 
+-        throw IOException("Destination directory is not empty.");
+-      }
+-
+-      try (ZipInputStream zipInputStream = new ZipInputStream(inputStream)) {
+-        ZipEntry zipEntry;
+-        while ((zipEntry = zipInputStream.getNextEntry()) != null) {
+-          final File targetFile = new File(destinationDir, zipEntry);
+-            ...
+-        }
+-      }
++```java
++void unzip(final InputStream inputStream, File destinationDir)
++      throws IOException {
++  if(!destinationDir.isDirectory()) { 
++    throw IOException("Destination is not a directory.");
++  }
++
++  String[] files = destinationDir.list();
++  if(files != null && files.length != 0) { 
++    throw IOException("Destination directory is not empty.");
++  }
++
++  try (ZipInputStream zipInputStream = new ZipInputStream(inputStream)) {
++    ZipEntry zipEntry;
++    while ((zipEntry = zipInputStream.getNextEntry()) != null) {
++      final File targetFile = new File(destinationDir, zipEntry);
++        ...
+     }
++  }
++}
++```
+ 
+ ## Resources
+ 

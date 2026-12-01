@@ -1,0 +1,341 @@
+diff --git a/docs/topic/performance/memory/guide/system-wide-memory.md b/docs/topic/performance/memory/guide/system-wide-memory.md
+index 617c6e8e..6a557102 100644
+--- a/docs/topic/performance/memory/guide/system-wide-memory.md
++++ b/docs/topic/performance/memory/guide/system-wide-memory.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/memory/guide/system-wide-me
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/topic/performance/memory/guide/llms.txt
++
+ Memory issues often involve multiple components across the entire system.
+ Understanding how the kernel manages memory and how processes compete for
+ resources is key to resolving complex issues.
+@@ -36,29 +38,32 @@ To capture these per-process counters in a trace, your Perfetto configuration
+    instantaneous changes in RSS (Resident Set Size) as the kernel updates them.
+    It provides high-resolution data for `rss.anon`, `rss.file`, and `swap`.
+ 
+-       data_sources: {
+-           config {
+-               name: "linux.ftrace"
+-               ftrace_config {
+-                   ftrace_events: "kmem/rss_stat"
+-                   # ... other events
+-               }
++   ```text
++   data_sources: {
++       config {
++           name: "linux.ftrace"
++           ftrace_config {
++               ftrace_events: "kmem/rss_stat"
++               # ... other events
+            }
+        }
+-
++   }
++   ```
+ 2. **`linux.process_stats`**: This polled source provides the initial state of
+    memory for all processes and periodic updates. It's essential for seeing the
+    absolute memory values at the start of the trace.
+ 
+-       data_sources: {
+-           config {
+-               name: "linux.process_stats"
+-               process_stats_config {
+-                   scan_all_processes_on_start: true
+-                   proc_stats_poll_ms: 1000 # Optional periodic polling
+-               }
++   ```text
++   data_sources: {
++       config {
++           name: "linux.process_stats"
++           process_stats_config {
++               scan_all_processes_on_start: true
++               proc_stats_poll_ms: 1000 # Optional periodic polling
+            }
+        }
++   }
++   ```
+ 
+ ## Pressure Stall Information (PSI)
+ 
+@@ -70,7 +75,9 @@ memory resources.
+ 
+ You can inspect PSI values via ADB:
+ 
+-    adb shell cat /proc/pressure/memory
++```bash
++adb shell cat /proc/pressure/memory
++```
+ 
+ ## Low Memory Killer (LMK)
+ 
+@@ -78,11 +85,13 @@ The LMK is responsible for killing processes to free up memory when the system
+ is under pressure. On modern Android versions, the userspace `lmkd` daemon logs
+ to `logcat`, while kernel-level `oom_kill` events are logged to `dmesg`.
+ 
+-    # Check userspace LMKD
+-    adb logcat | grep -i "lmkd"
++```bash
++# Check userspace LMKD
++adb logcat | grep -i "lmkd"
+ 
+-    # Check kernel OOM killer
+-    adb shell dmesg | grep -i "oom_kill"
++# Check kernel OOM killer
++adb shell dmesg | grep -i "oom_kill"
++```
+ 
+ In Perfetto, LMK events appear as markers in the system-wide tracks. Each event
+ includes the PID of the killed process and the reason (e.g., "cache too low").
+@@ -113,32 +122,38 @@ usually only) swap device.
+ - **Global Totals** : Use `/proc/meminfo` to see how much ZRAM is configured
+   and how much is currently used.
+ 
+-      adb shell cat /proc/meminfo | grep Swap
+-      # Example output:
+-      # SwapCached:          0 kB
+-      # SwapTotal:     2097148 kB
+-      # SwapFree:      1850244 kB
++  ```bash
++  adb shell cat /proc/meminfo | grep Swap
++  # Example output:
++  # SwapCached:          0 kB
++  # SwapTotal:     2097148 kB
++  # SwapFree:      1850244 kB
++  ```
+ 
+   `SwapTotal` is the total size of the ZRAM device. `SwapTotal - SwapFree` is
+   the amount of **compressed** data currently stored in ZRAM.
+ - **Compression Ratio**: To see how effective the compression is, compare the
+   original size of the data to its compressed size on the ZRAM device.
+ 
+-      # Original (uncompressed) size of stored data
+-      adb shell cat /sys/block/zram0/orig_data_size
+-      # 524288000 (500 MB)
++  ```bash
++  # Original (uncompressed) size of stored data
++  adb shell cat /sys/block/zram0/orig_data_size
++  # 524288000 (500 MB)
+ 
+-      # Compressed size of stored data
+-      adb shell cat /sys/block/zram0/compr_data_size
+-      # 104857600 (100 MB)
++  # Compressed size of stored data
++  adb shell cat /sys/block/zram0/compr_data_size
++  # 104857600 (100 MB)
++  ```
+ 
+   In this hypothetical example, the data is compressed at a **5:1 ratio**. The
+   actual compression ratio depends on the entropy in the uncompressed data.
+ - **Physical RAM Overhead**: ZRAM itself uses RAM to manage the compressed
+   blocks.
+ 
+-      adb shell cat /sys/block/zram0/mem_used_total
+-      # 115343360 (110 MB)
++  ```bash
++  adb shell cat /sys/block/zram0/mem_used_total
++  # 115343360 (110 MB)
++  ```
+ 
+   This is the actual amount of physical RAM currently occupied by the ZRAM
+   device (compressed data + metadata).
+@@ -152,9 +167,10 @@ app memory.
+ 1. **Prepare** : Ensure **MemoryLab** is running. Tap **Free All Allocations**.
+ 2. **Baseline** : Note the current ZRAM stats in `mm_stat`:
+ 
+-       adb shell cat /sys/block/zram0/mm_stat
+-       # Columns: orig_data_size, compr_data_size, mem_used_total, ...
+-
++   ```bash
++   adb shell cat /sys/block/zram0/mm_stat
++   # Columns: orig_data_size, compr_data_size, mem_used_total, ...
++   ```
+ 3. **Random Data (\~1x ratio)** : Tap **Allocate Native Memory (1GB
+    Incompressible)** . Wait for swap-out (check `vmstat` or wait 10 seconds).
+ 
+@@ -162,7 +178,7 @@ app memory.
+ 4. **All 1's (\~4x ratio)** : Tap **Free All Allocations** , then tap **Allocate
+    Native (1GB Ones)** (`0xFF`).
+ 
+-   - **Observation** : The `compr_data_size` will increase by only about 250MB. This is is an ideal case for compression. The algorithm (usually LZO or LZ4) easily identifies the repeating pattern.
++   - **Observation** : The `compr_data_size` will increase by only about 250MB. This is an ideal case for compression. The algorithm (usually LZO or LZ4) easily identifies the repeating pattern.
+ 5. **All 0's (\>100x ratio)** : Tap **Free All Allocations** , then tap **Allocate
+    Native (1GB Zeros)** (`0x00`).
+ 
+@@ -206,11 +222,13 @@ File-backed memory (DEX, libraries, assets) is managed via the **page cache**.
+ - **Global Totals** : `/proc/meminfo` shows how much memory is dedicated to the
+   page cache.
+ 
+-      adb shell cat /proc/meminfo | grep -E "^(Cached|Active\(file\)|Inactive\(file\))"
+-      # Example output:
+-      # Cached:          1234567 kB
+-      # Active(file):     456789 kB
+-      # Inactive(file):   777778 kB
++  ```bash
++  adb shell cat /proc/meminfo | grep -E "^(Cached|Active\(file\)|Inactive\(file\))"
++  # Example output:
++  # Cached:          1234567 kB
++  # Active(file):     456789 kB
++  # Inactive(file):   777778 kB
++  ```
+ 
+   The kernel prefers to evict `Inactive(file)` pages first. If `Active(file)`
+   is significantly larger than `Inactive(file)`, it suggests most of the page
+@@ -218,10 +236,12 @@ File-backed memory (DEX, libraries, assets) is managed via the **page cache**.
+ - **Cumulative Faults**: Monitor how many times the system has had to load
+   pages from storage.
+ 
+-      adb shell cat /proc/vmstat | grep -E "pgfault|pgmajfault"
+-      # Example output:
+-      # pgfault 12345678    # Total page faults (including minor/re-faults)
+-      # pgmajfault 1234     # Major faults (actually required disk I/O)
++  ```bash
++  adb shell cat /proc/vmstat | grep -E "pgfault|pgmajfault"
++  # Example output:
++  # pgfault 12345678    # Total page faults (including minor/re-faults)
++  # pgmajfault 1234     # Major faults (actually required disk I/O)
++  ```
+ 
+   "Memory Thrashing" is when significant time is spent swapping pages in and
+   out of RAM rather than executing code and making progress towards the user's
+@@ -232,11 +252,13 @@ File-backed memory (DEX, libraries, assets) is managed via the **page cache**.
+ 
+ To see swap and eviction happening in real-time, use `vmstat`.
+ 
+-    adb shell vmstat 1
+-    # Example output:
+-    # procs ---memory--- ---swap-- ---io--- -system-- ---cpu---
+-    #  r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+-    #  1  0 246904 123456  12345 800000    0    0   120     0 1234 5678  5  2 92  1  0
++```bash
++adb shell vmstat 1
++# Example output:
++# procs ---memory--- ---swap-- ---io--- -system-- ---cpu---
++#  r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
++#  1  0 246904 123456  12345 800000    0    0   120     0 1234 5678  5  2 92  1  0
++```
+ 
+ Key columns for activity:
+ 
+@@ -269,7 +291,9 @@ appears low.
+ The `swappiness` parameter decides whether the kernel should prefer to swap out
+ anonymous memory or evict file-backed memory.
+ 
+-    adb shell cat /proc/sys/vm/swappiness
++```bash
++adb shell cat /proc/sys/vm/swappiness
++```
+ 
+ - **Range** : On modern Linux kernels (5.8+), the range is **0 to 200** .
+   - **0**: The kernel will only swap in extreme emergencies.
+@@ -304,11 +328,13 @@ existing page cache.
+ > [!NOTE]
+ > **Note:** `drop_caches` requires your device be running a userdebug build with root access.
+ 
+-    # Stop the app to release its existing mappings
+-    adb shell am force-stop com.android.memorylab
++```bash
++# Stop the app to release its existing mappings
++adb shell am force-stop com.android.memorylab
+ 
+-    # Drop all clean caches
+-    adb shell "echo 3 > /proc/sys/vm/drop_caches"
++# Drop all clean caches
++adb shell "echo 3 > /proc/sys/vm/drop_caches"
++```
+ 
+ ### 3. Record a Perfetto trace
+ 
+@@ -316,17 +342,19 @@ Use a configuration that captures `vmstat` counters and page cache events.
+ 
+ Start a background Perfetto trace capturing `vmstat` counters and page cache events:
+ 
+-    adb shell perfetto -c - --txt \
+-      -o /data/misc/perfetto-traces/swap_exercise.perfetto-trace --background <<EOF
+-    buffers: { size_kb: 131072 }
+-    data_sources: {
+-        config {
+-            name: "linux.sys_stats"
+-            sys_stats_config { vmstat_period_ms: 250 }
+-        }
++```bash
++adb shell perfetto -c - --txt \
++  -o /data/misc/perfetto-traces/swap_exercise.perfetto-trace --background <<EOF
++buffers: { size_kb: 131072 }
++data_sources: {
++    config {
++        name: "linux.sys_stats"
++        sys_stats_config { vmstat_period_ms: 250 }
+     }
+-    duration_ms: 60000
+-    EOF
++}
++duration_ms: 60000
++EOF
++```
+ 
+ ### 4. Trigger memory pressure
+ 
+@@ -397,8 +425,10 @@ the `i_ino` (inode number). This identifies the specific file.
+ 
+ You can resolve an inode to a file path manually:
+ 
+-    # Replace <INODE_NUMBER> with the value from Perfetto
+-    adb shell find /system /data /apex /data/user/0 -inum <INODE_NUMBER>
++```bash
++# Replace <INODE_NUMBER> with the value from Perfetto
++adb shell find /system /data /apex /data/user/0 -inum <INODE_NUMBER>
++```
+ 
+ #### Handy script: batch resolve inodes
+ 
+@@ -407,28 +437,33 @@ inodes from the trace and resolve them automatically using a helper script.
+ 
+ 1. **Extract Inodes** : Use `trace_processor` to get unique `i_ino` values:
+ 
+-       ./trace_processor -Q "SELECT DISTINCT int_value FROM args t JOIN raw r ON r.arg_set_id = t.arg_set_id WHERE r.name = 'mm_filemap_add_to_page_cache' AND t.key = 'i_ino'" \
+-         trace.perfetto-trace > inodes.txt
+-
++   ```bash
++   ./trace_processor -Q "SELECT DISTINCT int_value FROM args t JOIN raw r ON r.arg_set_id = t.arg_set_id WHERE r.name = 'mm_filemap_add_to_page_cache' AND t.key = 'i_ino'" \
++     trace.perfetto-trace > inodes.txt
++   ```
+ 2. **Resolve**: Resolve the inodes directly from your terminal with a quick
+    shell loop:
+ 
+-       while read -r inode; do
+-         echo "Inode $inode -> $(adb shell find /system /data /apex /data/user/0 \
+-             -maxdepth 4 -inum "$inode" 2>/dev/null)"
+-       done < inodes.txt
++   ```bash
++   while read -r inode; do
++     echo "Inode $inode -> $(adb shell find /system /data /apex /data/user/0 \
++         -maxdepth 4 -inum "$inode" 2>/dev/null)"
++   done < inodes.txt
++   ```
+ 
+ **Example output from a Pixel 10a:**
+ 
+-    Resolving 10 unique inodes for device localhost:27198...
+-    Inode 14051 -> /data/user/0/com.android.memorylab/files/thrash_test.bin
+-    Inode 1382 -> /system/framework/framework.jar
+-    Inode 203 -> /system/bin/cmd
+-    Inode 17998 -> /data/misc/logd/logcat
++```text
++Resolving 10 unique inodes for device localhost:27198...
++Inode 14051 -> /data/user/0/com.android.memorylab/files/thrash_test.bin
++Inode 1382 -> /system/framework/framework.jar
++Inode 203 -> /system/bin/cmd
++Inode 17998 -> /data/misc/logd/logcat
++```
+ 
+ > [!NOTE]
+ > **Note:** Your results will vary depending on your device and background activity.
+ 
+ *** ** * ** ***
+ 
+-**[← Service bindings](https://developer.android.com/topic/performance/memory/guide/service-bindings) \| [↑ Up](https://developer.android.com/topic/performance/memory/guide) \| [Reclaim →](https://developer.android.com/topic/performance/memory/guide/reclaim)**
+\ No newline at end of file
++**[← Service bindings](https://developer.android.com/topic/performance/memory/guide/service-bindings.md.txt) \| [↑ Up](https://developer.android.com/topic/performance/memory/guide.md.txt) \| [Reclaim →](https://developer.android.com/topic/performance/memory/guide/reclaim.md.txt)**
+\ No newline at end of file

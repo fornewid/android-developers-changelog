@@ -1,0 +1,236 @@
+diff --git a/docs/guide/navigation/design/deep-link.md b/docs/guide/navigation/design/deep-link.md
+index 6534d92b..e8d01242 100644
+--- a/docs/guide/navigation/design/deep-link.md
++++ b/docs/guide/navigation/design/deep-link.md
+@@ -4,17 +4,19 @@ url: https://developer.android.com/guide/navigation/design/deep-link
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/guide/navigation/design/llms.txt
++
+ In Android, a deep link is a link that takes you directly to a specific
+ destination within an app.
+ 
+ You can support two different types of deep links in your app: *explicit* and
+ *implicit* . How you implement deep links varies depending on which graph
+-type---[`XML or programmatic`](https://developer.android.com/guide/navigation/design#frameworks)---your app uses.
++type---[`XML or programmatic`](https://developer.android.com/guide/navigation/design.md.txt#frameworks)---your app uses.
+ 
+ ## Create an explicit deep link
+ 
+ An [explicit deep link](https://developer.android.com/training/app-links/deep-linking) is a single instance
+-of a deep link that uses a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent)
++of a deep link that uses a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt)
+ to take users to a specific location within your app. You might surface an
+ explicit deep link as part of a notification or an app widget,
+ for example.
+@@ -40,27 +42,29 @@ create the deep link `PendingIntent`.
+ > [!NOTE]
+ > **Note:** While it is technically possible to use `NavDeepLinkBuilder` with the `setGraph(NavGraph)` overload, this requires constructing your entire programmatic navigation graph, even in background components like a `BroadcastReceiver` or `Service` where doing so is inefficient and undesirable.
+ 
+-    val id = "exampleId"
+-    val context = LocalContext.current
+-    val deepLinkIntent = Intent(
+-        Intent.ACTION_VIEW,
+-        "https://www.example.com/profile/$id".toUri(),
+-        context,
+-        MyActivity::class.java
+-    )
+-
+-    val pendingIntent: PendingIntent? = TaskStackBuilder.create(context).run {
+-        addNextIntentWithParentStack(deepLinkIntent)
+-        getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT)
+-    }
++```kotlin
++val id = "exampleId"
++val context = LocalContext.current
++val deepLinkIntent = Intent(
++    Intent.ACTION_VIEW,
++    "https://www.example.com/profile/$id".toUri(),
++    context,
++    MyActivity::class.java
++)
++
++val pendingIntent: PendingIntent? = TaskStackBuilder.create(context).run {
++    addNextIntentWithParentStack(deepLinkIntent)
++    getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT)
++}
++```
+ 
+ ### XML graphs
+ 
+-You can use the [`NavDeepLinkBuilder`](https://developer.android.com/reference/androidx/navigation/NavDeepLinkBuilder)
+-class to construct a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent),
++You can use the [`NavDeepLinkBuilder`](https://developer.android.com/reference/androidx/navigation/NavDeepLinkBuilder.md.txt)
++class to construct a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt),
+ as shown in the example below. Note that if the provided context is not an
+ `Activity`, the constructor uses
+-[`PackageManager.getLaunchIntentForPackage()`](https://developer.android.com/reference/android/content/pm/PackageManager#getLaunchIntentForPackage(java.lang.String))
++[`PackageManager.getLaunchIntentForPackage()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#getLaunchIntentForPackage(java.lang.String))
+ as the default activity to launch, if available.
+ 
+ ### Kotlin
+@@ -110,7 +114,7 @@ PendingIntent pendingIntent = new NavDeepLinkBuilder(context)
+         .createPendingIntent();
+ ```
+ 
+-If you have a [`ComponentName`](https://developer.android.com/reference/android/content/ComponentName),
++If you have a [`ComponentName`](https://developer.android.com/reference/android/content/ComponentName.md.txt),
+ you can pass it directly to the builder:
+ 
+ ### Kotlin
+@@ -139,9 +143,9 @@ PendingIntent pendingIntent = new NavDeepLinkBuilder(context)
+         .createPendingIntent();
+ ```
+ 
+-If you have an existing [`NavController`](https://developer.android.com/reference/androidx/navigation/NavController),
++If you have an existing [`NavController`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt),
+ you can also create a deep link by using
+-[`NavController.createDeepLink()`](https://developer.android.com/reference/androidx/navigation/NavController#createDeepLink()).
++[`NavController.createDeepLink()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#createDeepLink()).
+ 
+ ## Create an implicit deep link
+ 
+@@ -164,37 +168,41 @@ or the Kotlin DSL), you define deep links in code.
+ 
+ In Navigation Compose, you can define deep links as part of the `composable()`
+ destination builder using the `deepLinks` parameter. It accepts a list of
+-[`NavDeepLink`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDeepLink) objects, which you can create using the
+-[`navDeepLink()`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary#navDeepLink(kotlin.Function1)) function:
++[`NavDeepLink`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDeepLink.md.txt) objects, which you can create using the
++[`navDeepLink()`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary.md.txt#navDeepLink(kotlin.Function1)) function:
+ 
+-    @Serializable
+-    data class Profile(val id: String)
+-
+-    val uri = "https://www.example.com"
+-
+-    composable<Profile>(
+-      deepLinks = listOf(
+-        navDeepLink<Profile>(basePath = "$uri/profile")
+-      )
+-    ) { backStackEntry ->
+-      val profile: Profile = backStackEntry.toRoute()
+-      ProfileScreen(id = profile.id)
+-    }
++```kotlin
++@Serializable
++data class Profile(val id: String)
++
++val uri = "https://www.example.com"
++
++composable<Profile>(
++  deepLinks = listOf(
++    navDeepLink<Profile>(basePath = "$uri/profile")
++  )
++) { backStackEntry ->
++  val profile: Profile = backStackEntry.toRoute()
++  ProfileScreen(id = profile.id)
++}
++```
+ 
+ #### Kotlin DSL
+ 
+ When using the Kotlin DSL, you can define deep links using the
+-[`deepLink()`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDestinationBuilder#deepLink(kotlin.String)) builder function within the destination
++[`deepLink()`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDestinationBuilder.md.txt#deepLink(kotlin.String)) builder function within the destination
+ block:
+ 
+-    @Serializable
+-    data class Profile(val id: String)
++```kotlin
++@Serializable
++data class Profile(val id: String)
+ 
+-    val uri = "https://www.example.com"
++val uri = "https://www.example.com"
+ 
+-    fragment<ProfileFragment, Profile> {
+-        deepLink<Profile>(basePath = "$uri/profile")
+-    }
++fragment<ProfileFragment, Profile> {
++    deepLink<Profile>(basePath = "$uri/profile")
++}
++```
+ 
+ #### Add intent filters for programmatic graphs
+ 
+@@ -206,12 +214,14 @@ in your `AndroidManifest.xml`. Instead, you must manually add the appropriate
+ To enable the deep link in the preceding examples, add the following inside the
+ corresponding `<activity>` element in your manifest:
+ 
+-    <activity ...>
+-      <intent-filter>
+-        ...
+-        <data android:scheme="https" android:host="www.example.com" />
+-      </intent-filter>
+-    </activity>
++```xml
++<activity ...>
++  <intent-filter>
++    ...
++    <data android:scheme="https" android:host="www.example.com" />
++  </intent-filter>
++</activity>
++```
+ 
+ ### XML graphs
+ 
+@@ -220,13 +230,15 @@ To create an implicit deep link in an XML-based graph, you can define the
+ 
+ Here's an example deep link that contains a URI, an action, and a MIME type:
+ 
+-    <fragment android:id="@+id/a"
+-              android:name="com.example.myapplication.FragmentA"
+-              tools:layout="@layout/a">
+-            <deepLink app:uri="www.example.com"
+-                    app:action="android.intent.action.MY_ACTION"
+-                    app:mimeType="type/subtype"/>
+-    </fragment>
++```xml
++<fragment android:id="@+id/a"
++          android:name="com.example.myapplication.FragmentA"
++          tools:layout="@layout/a">
++        <deepLink app:uri="www.example.com"
++                app:action="android.intent.action.MY_ACTION"
++                app:mimeType="type/subtype"/>
++</fragment>
++```
+ 
+ You can also use the Navigation Editor to create an implicit deep link to a
+ destination as follows:
+@@ -254,7 +266,9 @@ destination as follows:
+ 6. Click the **Code** tab to toggle to the XML view. A nested `<deepLink>`
+    element has been added to the destination:
+ 
+-       <deepLink app:uri="https://www.google.com" />
++   ```xml
++   <deepLink app:uri="https://www.google.com" />
++   ```
+ 
+ To enable implicit deep linking for XML-based graphs, you must also make
+ additions to your app's `manifest.xml` file. Add a single `<nav-graph>`
+@@ -288,19 +302,19 @@ in the navigation graph.
+ 
+ When triggering an implicit deep link, the state of the back stack depends on
+ whether the implicit `Intent` was launched with the
+-[`Intent.FLAG_ACTIVITY_NEW_TASK`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_TASK)
++[`Intent.FLAG_ACTIVITY_NEW_TASK`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_ACTIVITY_NEW_TASK)
+ flag:
+ 
+-- If the flag is set, the task back stack is cleared and replaced with the deep link destination. As with [explicit deep linking](https://developer.android.com/guide/navigation/design/deep-link#explicit), when [nesting graphs](https://developer.android.com/guide/navigation/navigation-nested-graphs), the start destination from each level of nesting---that is, the start destination from each `<navigation>` element in the hierarchy---is also added to the stack. This means that when a user presses the Back button from a deep link destination, they navigate back up the navigation stack just as though they entered your app from its entry point.
++- If the flag is set, the task back stack is cleared and replaced with the deep link destination. As with [explicit deep linking](https://developer.android.com/guide/navigation/design/deep-link.md.txt#explicit), when [nesting graphs](https://developer.android.com/guide/navigation/navigation-nested-graphs), the start destination from each level of nesting---that is, the start destination from each `<navigation>` element in the hierarchy---is also added to the stack. This means that when a user presses the Back button from a deep link destination, they navigate back up the navigation stack just as though they entered your app from its entry point.
+ - If the flag is not set, you remain on the task stack of the previous app where the implicit deep link was triggered. In this case, the Back button takes you back to the previous app, while the Up button starts your app's task on the hierarchical parent destination within your navigation graph.
+ 
+ ## Handle deep links
+ 
+ It is strongly recommended to always use the default
+-[`launchMode`](https://developer.android.com/guide/topics/manifest/activity-element#lmode) of `standard`
++[`launchMode`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#lmode) of `standard`
+ when using Navigation. When using `standard` launch mode, Navigation
+ automatically handles deep links by calling
+-[`handleDeepLink()`](https://developer.android.com/reference/androidx/navigation/NavController#handleDeepLink(android.content.Intent))
++[`handleDeepLink()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#handleDeepLink(android.content.Intent))
+ to process any explicit or implicit deep links within the `Intent`. However,
+ this does not happen automatically if the `Activity` is re-used when using
+ an alternate `launchMode` such as `singleTop`. In this case, it is necessary

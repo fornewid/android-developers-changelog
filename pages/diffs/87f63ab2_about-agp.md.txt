@@ -1,0 +1,13 @@
+diff --git a/docs/build/releases/about-agp.md b/docs/build/releases/about-agp.md
+index 1b751bf1..62f1a839 100644
+--- a/docs/build/releases/about-agp.md
++++ b/docs/build/releases/about-agp.md
+@@ -257,6 +257,8 @@ The minimum versions of Android Studio and AGP are as follows:
+ 
+ | API level | Minimum Android Studio version | Minimum AGP version |
+ |---|---|---|
++| 37.2 | Quail 4 \| 2026.1.4 | 9.4.0 |
++| 37.1 | Quail 4 \| 2026.1.4 | 9.3.1 |
+ | 37.0 | Panda 3 \| 2025.3.3 Patch 1 | 9.1.1 |
+ | 36.1 | Narwhal 3 Feature Drop \| 2025.1.3 | 8.13.0 |
+ | 36 | Meerkat \| 2024.3.1 Patch 1 | 8.9.1 |

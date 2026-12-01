@@ -1,0 +1,13 @@
+diff --git a/docs/training/wearables/wff/setup.md b/docs/training/wearables/wff/setup.md
+index b9c69acf..1976178d 100644
+--- a/docs/training/wearables/wff/setup.md
++++ b/docs/training/wearables/wff/setup.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/setup
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/wearables/wff/llms.txt
++
+ **Note** : This page shows you a step of the process for manually managing your
+ watch face configuration. If you want to design your watch face using a WYSIWYG
+ (what you see is what you get) style tool instead, check out the [Watch Face

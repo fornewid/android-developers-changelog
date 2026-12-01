@@ -1,0 +1,191 @@
+diff --git a/docs/develop/ui/compose/performance/stability/fix.md b/docs/develop/ui/compose/performance/stability/fix.md
+index 3833ad1c..818c27b4 100644
+--- a/docs/develop/ui/compose/performance/stability/fix.md
++++ b/docs/develop/ui/compose/performance/stability/fix.md
+@@ -4,16 +4,18 @@ url: https://developer.android.com/develop/ui/compose/performance/stability/fix
+ source: md.txt
+ ---
+ 
+-When faced with an [unstable class](https://developer.android.com/develop/ui/compose/performance/stability/diagnose) that causes performance issues, you
++> Documentation index: https://developer.android.com/develop/ui/compose/performance/stability/llms.txt
++
++When faced with an [unstable class](https://developer.android.com/develop/ui/compose/performance/stability/diagnose.md.txt) that causes performance issues, you
+ should optimize how Compose compares or instantiates it. This document outlines
+ several techniques you can use to do so.
+ 
+ > [!IMPORTANT]
+-> **Important:** Before you fix stability issues, you should learn to properly diagnose them and verify with benchmarks that recomposition is actually causing a performance bottleneck. For information, see the [Diagnose stability issues](https://developer.android.com/develop/ui/compose/performance/stability/diagnose) guide.
++> **Important:** Before you fix stability issues, you should learn to properly diagnose them and verify with benchmarks that recomposition is actually causing a performance bottleneck. For information, see the [Diagnose stability issues](https://developer.android.com/develop/ui/compose/performance/stability/diagnose.md.txt) guide.
+ 
+ ## Enable strong skipping
+ 
+-[Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) is enabled by default starting in Kotlin 2.0.20.
++[Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt) is enabled by default starting in Kotlin 2.0.20.
+ Strong skipping mode allows composables with unstable parameters to be skipped
+ by comparing unstable parameters using instance equality (`===`), while stable
+ parameters continue to be compared using structural equality
+@@ -24,7 +26,7 @@ first. If strong skipping mode is already enabled and a composable is still
+ recomposing unnecessarily, check whether new instances of unstable parameters
+ are being allocated on every recomposition pass.
+ 
+-See [Strong skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) for more information.
++See [Strong skipping](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt) for more information.
+ 
+ ## Make the class immutable
+ 
+@@ -44,22 +46,24 @@ infer its stability automatically.
+ ## Collections and stability
+ 
+ A common reason why Compose considers a class unstable is collections. As noted
+-in the [Diagnose stability issues](https://developer.android.com/develop/ui/compose/performance/stability/diagnose) page, the Compose compiler cannot be
++in the [Diagnose stability issues](https://developer.android.com/develop/ui/compose/performance/stability/diagnose.md.txt) page, the Compose compiler cannot be
+ completely sure that collection interfaces such as `List`, `Map`, and `Set` are
+ truly immutable and therefore marks them as unstable.
+ 
+-Consider this class from the [Diagnose stability issues](https://developer.android.com/develop/ui/compose/performance/stability/diagnose) guide:
++Consider this class from the [Diagnose stability issues](https://developer.android.com/develop/ui/compose/performance/stability/diagnose.md.txt) guide:
+ 
+-    unstable class Snack {
+-      ...
+-      unstable val tags: Set<String>
+-      ...
+-    }
++```kotlin
++unstable class Snack {
++  ...
++  unstable val tags: Set<String>
++  ...
++}
++```
+ 
+ > [!NOTE]
+-> **Note:** This snippet is the output from the Compose compiler, not the class definition. For more information, see the [stability guide](https://developer.android.com/develop/ui/compose/performance/stability).
++> **Note:** This snippet is the output from the Compose compiler, not the class definition. For more information, see the [stability guide](https://developer.android.com/develop/ui/compose/performance/stability.md.txt).
+ 
+-With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) enabled (the default in Kotlin 2.0.20 and
++With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt) enabled (the default in Kotlin 2.0.20 and
+ higher), **unstable collections and classes containing collections already skip
+ recomposition** using instance equality (`===`) whenever the same reference is
+ passed.
+@@ -77,18 +81,20 @@ checking `.equals()` on every item can take longer than recomposing. This cost
+ doubles if you pass an `ImmutableList` property from a `data class` to a child
+ composable:
+ 
+-    data class SnackCategory(
+-        val name: String,
+-        val snacks: ImmutableList<Snack>
+-    )
+-
+-    @Composable
+-    fun CategorySection(category: SnackCategory) {
+-        Text(category.name)
+-        // Compose compares category.snacks twice: once in SnackCategory.equals()
+-        // for CategorySection, and again for HighlightedSnacks.
+-        HighlightedSnacks(snacks = category.snacks)
+-    }
++```kotlin
++data class SnackCategory(
++    val name: String,
++    val snacks: ImmutableList<Snack>
++)
++
++@Composable
++fun CategorySection(category: SnackCategory) {
++    Text(category.name)
++    // Compose compares category.snacks twice: once in SnackCategory.equals()
++    // for CategorySection, and again for HighlightedSnacks.
++    HighlightedSnacks(snacks = category.snacks)
++}
++```
+ 
+ Instead of forcing structural equality on collections, preserve the collection's
+ instance reference across emissions (for example, by caching transformations in
+@@ -108,13 +114,13 @@ A possible path to resolving stability issues for small classes with inexpensive
+ > [!WARNING]
+ > **Warning:** These annotations don't make a class immutable or stable on its own. Instead, by using these annotations you are opting in to a contract with the compiler. Incorrectly annotating a class could cause recomposition to break or degrade performance.
+ 
+-Annotating a class is overriding what the compiler would otherwise [infer](https://developer.android.com/develop/ui/compose/performance/stability)
++Annotating a class is overriding what the compiler would otherwise [infer](https://developer.android.com/develop/ui/compose/performance/stability.md.txt)
+ about your class. It is similar to the [`!!`](https://kotlinlang.org/docs/null-safety.html#the-operator) [operator in Kotlin](https://kotlinlang.org/docs/null-safety.html#the-operator). You
+ should be very careful about how you use these annotations. Overriding the
+ compiler behavior could lead you to unforeseen bugs, such as your composable not
+ recomposing when you expect it to.
+ 
+-With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) enabled, follow these guidelines when deciding
++With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt) enabled, follow these guidelines when deciding
+ whether to add `@Stable` or `@Immutable`:
+ 
+ - **Don't annotate classes that are already inferred as stable** : Classes with `val` properties of stable types in modules built with the Compose compiler are already inferred as stable.
+@@ -126,12 +132,14 @@ The following snippet provides a minimal example of a flat data class (without
+ collection properties) annotated as immutable when defined in a module where the
+ compiler cannot infer stability:
+ 
+-    @Immutable
+-    data class SnackSummary(
+-        val id: Long,
+-        val name: String,
+-        val price: Long
+-    )
++```kotlin
++@Immutable
++data class SnackSummary(
++    val id: Long,
++    val name: String,
++    val price: Long
++)
++```
+ 
+ Whether you use the `@Immutable` or `@Stable` annotation, the Compose compiler
+ marks the `SnackSummary` class as stable and compares it using
+@@ -141,18 +149,20 @@ marks the `SnackSummary` class as stable and compares it using
+ 
+ Consider a composable that includes a parameter of type `List<Snack>`:
+ 
+-    restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun HighlightedSnacks(
+-      stable index: Int
+-      unstable snacks: List<Snack>
+-      stable onSnackClick: Function1<Long, Unit>
+-      stable modifier: Modifier? = @static Companion
+-    )
++```kotlin
++restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun HighlightedSnacks(
++  stable index: Int
++  unstable snacks: List<Snack>
++  stable onSnackClick: Function1<Long, Unit>
++  stable modifier: Modifier? = @static Companion
++)
++```
+ 
+ Even if `Snack` is stable or annotated with `@Immutable`, the Compose compiler
+ still marks the `snacks` parameter in `HighlightedSnacks` as `unstable` because
+ `List` is an interface.
+ 
+-With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) enabled, `HighlightedSnacks` is still marked
++With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt) enabled, `HighlightedSnacks` is still marked
+ `skippable` and skips recomposition using instance equality (`===`) when the
+ same `List` instance is passed. You can make the `snacks` parameter `stable` by
+ wrapping `List<Snack>` in an `@Immutable` wrapper class, replacing `List<Snack>`
+@@ -194,9 +204,11 @@ To enable this feature, pass the path of the configuration file to the
+ `composeCompiler` options block of the [Compose compiler Gradle plugin](https://developer.android.com/develop/ui/compose/compiler)
+ configuration.
+ 
+-    composeCompiler {
+-      stabilityConfigurationFile = rootProject.layout.projectDirectory.file("stability_config.conf")
+-    }
++```kotlin
++composeCompiler {
++  stabilityConfigurationFile = rootProject.layout.projectDirectory.file("stability_config.conf")
++}
++```
+ 
+ As the Compose compiler runs on each module in your project separately, you can
+ provide different configurations to different modules if needed. Alternatively,
+@@ -252,6 +264,6 @@ Don't over-index on recomposition counts alone. Focus on making composables
+ lightweight to execute, deferring rapidly changing state reads to the Layout or
+ Draw phases, and verifying changes with benchmarks. When a composable is
+ skippable, it adds a small overhead which may not be worth it. You can even
+-annotate your composable to be [non-restartable](https://developer.android.com/reference/kotlin/androidx/compose/runtime/NonRestartableComposable) or [non-skippable](https://developer.android.com/reference/kotlin/androidx/compose/runtime/NonSkippableComposable) in
++annotate your composable to be [non-restartable](https://developer.android.com/reference/kotlin/androidx/compose/runtime/NonRestartableComposable.md.txt) or [non-skippable](https://developer.android.com/reference/kotlin/androidx/compose/runtime/NonSkippableComposable.md.txt) in
+ cases where you determine that being restartable or skippable is more overhead
+ than it's worth.
+\ No newline at end of file

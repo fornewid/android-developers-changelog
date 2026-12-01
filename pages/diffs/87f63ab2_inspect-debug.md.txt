@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/compose/accessibility/inspect-debug.md b/docs/develop/ui/compose/accessibility/inspect-debug.md
+index 4a81e530..26f39303 100644
+--- a/docs/develop/ui/compose/accessibility/inspect-debug.md
++++ b/docs/develop/ui/compose/accessibility/inspect-debug.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/accessibility/inspect-debu
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/accessibility/llms.txt
++
+ ## Inspect
+ 
+ Several tools can help you quickly inspect your content from an accessibility

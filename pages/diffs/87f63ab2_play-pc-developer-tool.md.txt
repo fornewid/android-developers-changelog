@@ -1,0 +1,53 @@
+diff --git a/docs/games/playgames/native-pc/publish/play-pc-developer-tool.md b/docs/games/playgames/native-pc/publish/play-pc-developer-tool.md
+index c6742033..8193a4a8 100644
+--- a/docs/games/playgames/native-pc/publish/play-pc-developer-tool.md
++++ b/docs/games/playgames/native-pc/publish/play-pc-developer-tool.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/publish/play-pc-dev
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/playgames/native-pc/llms.txt
++
+ The Play PC developer tool is an offline desktop tool designed to streamline
+ workstation onboarding, game configuration selection, and WAB generation for
+ Installer Publishing for PC Native game publishers. By replacing manual XML
+@@ -19,7 +21,7 @@ within your CI/CD pipelines to generate WABs as part of your game build process.
+ 
+ To open and run the tool on your Windows workstation, follow these steps:
+ 
+-1. Download the [Play PC developer tool](https://developer.android.com/games/playgames/native-pc/downloads#play-pc-developer-tool) and extract its contents into a local directory.
++1. Download the [Play PC developer tool](https://developer.android.com/games/playgames/native-pc/downloads.md.txt#play-pc-developer-tool) and extract its contents into a local directory.
+ 2. Open the extracted directory in your file explorer and double-click `play_pc_developer_tool.exe` to launch the main desktop user interface.
+ 
+ ## Main dashboard
+@@ -41,9 +43,9 @@ lists.
+ 
+ To interact with the local Google PC SDK, early-access workstations must have a
+ validated partner ID under appropriate system registry paths.
+-> **Note:** To enable the GUID during your development build, you need to
+-> request your Play partners to allowlist the GUID. For more details, refer to
+-> the [Guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode#prerequisites).
++
++> [!NOTE]
++> **Note:** To set up the GUID for your development build, ask your Play partner to enable it. **Prepared to start onboarding?** Reach out by email to [google-play-games-pc@google.com](mailto:google-play-games-pc@google.com). The onboarding specialists will assist you with the next steps. For additional information, see the [developer mode guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt#prerequisites).
+ 
+ - **Registry check on load and target path**: On startup, the onboarding
+   screen queries the system registry to search for an existing registered
+@@ -99,12 +101,12 @@ To build standard Windows App Bundle (WAB) package, the tool implements a
+ structured compilation chain using the following process:
+ 
+ 1. It generates the publishing metadata XML file locally and saves it to your storage path.
+-2. It passes this XML configuration path and destination parameters directly to the underlying packaging compiler tool [`play_publishing_tool.exe`](https://developer.android.com/games/playgames/native-pc/downloads#play-publishing-tool) to generate the final Windows App Bundle (WAB) package, saving it to local files.
++2. It passes this XML configuration path and destination parameters directly to the underlying packaging compiler tool [`play_publishing_tool.exe`](https://developer.android.com/games/playgames/native-pc/downloads.md.txt#play-publishing-tool) to generate the final Windows App Bundle (WAB) package, saving it to local files.
+ 
+ The wizard monitors standard output and exit streams closely. It notifies the
+ developer of compilation progress and exit statuses.
+ 
+ ## Additional resources
+ 
+-- [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed)
+-- [Play Managed Publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation)
+\ No newline at end of file
++- [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt)
++- [Play Managed Publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation.md.txt)
+\ No newline at end of file

@@ -1,0 +1,29 @@
+diff --git a/docs/topic/performance/issues/slow-session.md b/docs/topic/performance/issues/slow-session.md
+index 200df912..04c0c0a7 100644
+--- a/docs/topic/performance/issues/slow-session.md
++++ b/docs/topic/performance/issues/slow-session.md
+@@ -150,9 +150,8 @@ Vulkan offers the following advantages over OpenGL ES:
+ 
+ ### How to use Vulkan in native Android projects
+ 
+-The [Getting started with Vulkan on Android](https://developer.android.com/codelabs/beginning-vulkan-on-android) codelab guides you through setting up
+-your Vulkan rendering pipeline and then rendering a textured, rotating triangle
+-on the screen. Use the codelab to learn how to render your game graphics.
++See [Get started with Vulkan](https://developer.android.com/ndk/guides/graphics/getting-started.md.txt) to set up
++your Vulkan rendering pipeline on Android and render your game graphics.
+ 
+ ### How to use Vulkan in Unity game engine
+ 
+@@ -207,9 +206,9 @@ Here are the main ADPF features:
+ 
+ ### How to use ADPF in native Android projects
+ 
+-The [Integrating Adaptability Features Into Your Native Game](https://developer.android.com/adaptability-codelab) codelab guides you to integrate ADPF features into your
+-game with steps that you can follow at your own pace. At the end of the
+-codelab, you will have integrated the following features:
++Use the [Android Dynamic Performance Framework (ADPF)](https://developer.android.com/games/optimize/adpf.md.txt) to
++integrate dynamic thermal, performance, and game-state signals into your native
++game:
+ 
+ - [Thermal API](https://developer.android.com/games/optimize/adpf.md.txt#thermal): Listen to device thermal condition and react before the device falls into thermal throttling state.
+ - [Game Mode API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions.md.txt): Understand player optimization preferences (maximize performance or preserve battery) and adjust accordingly.

@@ -1,0 +1,44 @@
+diff --git a/docs/studio/releases/past-releases/as-3-4-0-release-notes.md b/docs/studio/releases/past-releases/as-3-4-0-release-notes.md
+index 7a40a0fc..4d3c6c09 100644
+--- a/docs/studio/releases/past-releases/as-3-4-0-release-notes.md
++++ b/docs/studio/releases/past-releases/as-3-4-0-release-notes.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-3-4-0-releas
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
++
+ <br />
+ 
+ # Android Studio 3.4 (April 2019)
+@@ -249,7 +251,7 @@ Manager allows you to do the following:
+ <br />
+ 
+ To learn more, read the guide about how to
+-[Manage app resources](https://developer.android.com/studio/write/resource-manager).
++[Manage app resources](https://developer.android.com/studio/write/resource-manager.md.txt).
+ 
+ <br />
+ 
+@@ -339,12 +341,15 @@ You can disable R8 by adding one of the following lines to your project's
+ 
+ <br />
+ 
+-        # Disables R8 for Android Library modules only.
+-        android.enableR8.libraries = false
+-        # Disables R8 for all modules.
+-        android.enableR8 = false
+-        
+-      
++```none
++    # Disables R8 for Android Library modules only.
++    android.enableR8.libraries = false
++    # Disables R8 for all modules.
++    android.enableR8 = false
++    
++  
++```
++
+ <br />
+ 
+ <br />

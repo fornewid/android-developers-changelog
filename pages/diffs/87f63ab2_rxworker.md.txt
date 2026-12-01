@@ -1,0 +1,69 @@
+diff --git a/docs/develop/background-work/background-tasks/persistent/threading/rxworker.md b/docs/develop/background-work/background-tasks/persistent/threading/rxworker.md
+index b350a7f7..fea49e58 100644
+--- a/docs/develop/background-work/background-tasks/persistent/threading/rxworker.md
++++ b/docs/develop/background-work/background-tasks/persistent/threading/rxworker.md
+@@ -4,53 +4,36 @@ url: https://developer.android.com/develop/background-work/background-tasks/pers
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/background-work/background-tasks/persistent/threading/llms.txt
++
+ We provide interoperability between WorkManager and RxJava. To get started,
+-include [`work-rxjava3` dependency in addition to `work-runtime`](https://developer.android.com/jetpack/androidx/releases/work#declaring_dependencies) in your gradle file.
++include [`work-rxjava3` dependency in addition to `work-runtime`](https://developer.android.com/jetpack/androidx/releases/work.md.txt#declaring_dependencies) in your gradle file.
+ There is also a `work-rxjava2` dependency that supports rxjava2 instead.
+ 
+ Then, instead of extending `Worker`, you should extend`RxWorker`. Finally
+-override the [`RxWorker.createWork()`](https://developer.android.com/reference/androidx/work/RxWorker#createWork())
+-method to return a `Single<Result>` indicating the [`Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result) of your execution, as
++override the [`RxWorker.createWork()`](https://developer.android.com/reference/androidx/work/RxWorker.md.txt#createWork())
++method to return a `Single<Result>` indicating the [`Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result.md.txt) of your execution, as
+ follows:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ class RxDownloadWorker(
+-        context: Context,
+-        params: WorkerParameters
++    context: Context,
++    params: WorkerParameters
+ ) : RxWorker(context, params) {
+     override fun createWork(): Single<Result> {
+-        return Observable.range(0, 100)
+-                .flatMap { download("https://www.example.com") }
+-                .toList()
+-                .map { Result.success() }
+-    }
+-}
+-```
+-
+-### Java
+-
+-```java
+-public class RxDownloadWorker extends RxWorker {
+-
+-    public RxDownloadWorker(Context context, WorkerParameters params) {
+-        super(context, params);
+-    }
+-
+-    @NonNull
+-    @Override
+-    public Single<Result> createWork() {
+         return Observable.range(0, 100)
+             .flatMap { download("https://www.example.com") }
+             .toList()
+-            .map { Result.success() };
++            .map { Result.success() }
+     }
+ }
+ ```
+ 
++<br />
++
+ Note that `RxWorker.createWork()` is *called* on the main thread, but the return
+-value is *subscribed* on a background thread by default. You can override [`RxWorker.getBackgroundScheduler()`](https://developer.android.com/reference/androidx/work/RxWorker#getBackgroundScheduler()) to change the
++value is *subscribed* on a background thread by default. You can override [`RxWorker.getBackgroundScheduler()`](https://developer.android.com/reference/androidx/work/RxWorker.md.txt#getBackgroundScheduler()) to change the
+ subscribing thread.
+ 
+ When an `RxWorker` is `onStopped()`, the subscription will get disposed of, so

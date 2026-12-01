@@ -1,0 +1,736 @@
+diff --git a/docs/guide/playcore/feature-delivery/on-demand.md b/docs/guide/playcore/feature-delivery/on-demand.md
+index a973ba88..36867092 100644
+--- a/docs/guide/playcore/feature-delivery/on-demand.md
++++ b/docs/guide/playcore/feature-delivery/on-demand.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/playcore/feature-delivery/on-demand
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/guide/playcore/feature-delivery/llms.txt
++
+ Feature modules allow you to separate certain features and resources
+ from the base module of your app and include them in your app bundle. Through
+ Play Feature Delivery, users can, for example, later download and install those
+@@ -28,13 +30,13 @@ enabling advanced delivery options, such as on demand deliver, instead
+ 
+ This page helps you add a feature module to your app project and
+ configure it for on demand delivery. Before you begin, make sure you're
+-using [Android Studio 3.5](https://developer.android.com/studio) or higher and Android Gradle Plugin 3.5.0
++using [Android Studio 3.5](https://developer.android.com/studio.md.txt) or higher and Android Gradle Plugin 3.5.0
+ or higher.
+ 
+ ## Configure a new module for on demand delivery
+ 
+ The easiest way to create a new feature module is by using
+-[Android Studio 3.5](https://developer.android.com/studio) or higher.
++[Android Studio 3.5](https://developer.android.com/studio.md.txt) or higher.
+ Because feature modules have an
+ inherent dependency on the base app module, you can add them only to existing
+ app projects.
+@@ -47,7 +49,7 @@ proceed as follows:
+ 3. In the **Create New Module** dialog, select **Dynamic Feature Module** and click **Next**.
+ 4. In the **Configure your new module** section, complete the following:
+    1. Select the **Base application module** for your app project from the dropdown menu.
+-   2. Specify a **Module name** . The IDE uses this name to identify the module as a Gradle subproject in your [Gradle settings file](https://developer.android.com/studio/build#settings-file). When you build your app bundle, Gradle uses the last element of the subproject name to inject the `<manifest split>` attribute in the [feature module's manifest](https://developer.android.com/guide/playcore/feature-delivery#feature-module-manifest).
++   2. Specify a **Module name** . The IDE uses this name to identify the module as a Gradle subproject in your [Gradle settings file](https://developer.android.com/studio/build#settings-file). When you build your app bundle, Gradle uses the last element of the subproject name to inject the `<manifest split>` attribute in the [feature module's manifest](https://developer.android.com/guide/playcore/feature-delivery.md.txt#feature-module-manifest).
+    3. Specify the module's **package name**. By default, Android Studio suggests a package name that combines the root package name of the base module and the module name you specified in the previous step.
+    4. Select the **Minimum API level** you want the module to support. This value should match that of the base module.
+ 5. Click **Next**.
+@@ -57,15 +59,17 @@ proceed as follows:
+       uses this title to identify the module to users when, for example,
+       confirming whether the user wants to download the module. For this
+       reason, your app's base module must include the module title as a
+-      [string resource](https://developer.android.com/guide/topics/resources/string-resource), which you
++      [string resource](https://developer.android.com/guide/topics/resources/string-resource.md.txt), which you
+       can translate. When creating the module using Android Studio, the IDE
+       adds the string resource to the base module for you and injects the
+       following entry in the feature module's manifest:
+ 
+-          <dist:module
+-              ...
+-              dist:title="@string/feature_title">
+-          </dist:module>
++      ```xml
++      <dist:module
++          ...
++          dist:title="@string/feature_title">
++      </dist:module>
++      ```
+ 
+       > [!NOTE]
+       > **Note:** If you enable resource shrinking, such as for your release builds, the shrinker may remove the module title string resource if code in your base module does not reference it. To make sure the string resource remains in the build output, include the resource in a [custom resource keep file](https://developer.android.com/studio/build/shrink-code#keep-resources).
+@@ -74,12 +78,13 @@ proceed as follows:
+       include module at install-time**. Android Studio injects the
+       following in the module's manifest to reflect your choice:
+ 
+-          <dist:module ... >
+-            <dist:delivery>
+-                <dist:on-demand/>
+-            </dist:delivery>
+-          </dist:module>
+-
++      ```xml
++      <dist:module ... >
++        <dist:delivery>
++            <dist:on-demand/>
++        </dist:delivery>
++      </dist:module>
++      ```
+    3. Check the box next to **Fusing** if you want this module to be available
+       to devices running Android 4.4 (API level 20) and lower and included in
+       multi-APKs. This means you can enable on demand behavior for this module
+@@ -87,10 +92,11 @@ proceed as follows:
+       downloading and installing split APKs. Android Studio injects the
+       following in the module's manifest to reflect your choice:
+ 
+-          <dist:module ...>
+-              <dist:fusing dist:include="true | false" />
+-          </dist:module>
+-
++      ```xml
++      <dist:module ...>
++          <dist:fusing dist:include="true | false" />
++      </dist:module>
++      ```
+ 7. Click **Finish**.
+ 
+ After Android Studio finishes creating your module, inspect its contents
+@@ -103,13 +109,13 @@ Next, you will need to implement the on demand install functionality using the P
+ ## Include the Play Feature Delivery Library in your project
+ 
+ Before you can start, you need to first
+-[add the Play Feature Delivery Library](https://developer.android.com/guide/playcore#java-kotlin-feature-delivery) to your project.
++[add the Play Feature Delivery Library](https://developer.android.com/guide/playcore.md.txt#java-kotlin-feature-delivery) to your project.
+ 
+ ## Request an on demand module
+ 
+ When your app needs to use a feature module, it can request one while
+ it's in the foreground through the
+-[`SplitInstallManager`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager)
++[`SplitInstallManager`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.md.txt)
+ class. When making a
+ request, your app needs to specify the name of the module as defined by the
+ `split` element in the target module's manifest. When you
+@@ -117,7 +123,7 @@ request, your app needs to specify the name of the module as defined by the
+ using Android Studio, the build system uses the **Module name** you provide
+ to inject this property into the module's manifest at compile time.
+ For more information, read about the
+-[feature module manifests](https://developer.android.com/guide/playcore/feature-delivery#feature-module-manifest).
++[feature module manifests](https://developer.android.com/guide/playcore/feature-delivery.md.txt#feature-module-manifest).
+ 
+ For example, consider an app that has an on demand module to capture and send
+ picture messages using the device's camera, and this on demand module
+@@ -128,7 +134,7 @@ module (along with an additional module for some promotional filters):
+ ### Kotlin
+ 
+ ```kotlin
+-// Creates an instance of https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.
++// Creates an instance of SplitInstallManager.
+ val splitInstallManager = SplitInstallManagerFactory.create(context)
+ 
+ // Creates a request to install a module.
+@@ -149,7 +155,7 @@ splitInstallManager
+     .startInstall(request)
+     // You should also be able to gracefully handle
+     // request state changes and errors. To learn more, go to
+-    // the section about how to https://developer.android.com/guide/playcore/feature-delivery/on-demand#monitor_requests.
++    // the section about how to Monitor the request state.
+     .addOnSuccessListener { sessionId -> ... }
+     .addOnFailureListener { exception ->  ... }
+ ```
+@@ -157,7 +163,7 @@ splitInstallManager
+ ### Java
+ 
+ ```java
+-// Creates an instance of https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.
++// Creates an instance of SplitInstallManager.
+ SplitInstallManager splitInstallManager =
+     SplitInstallManagerFactory.create(context);
+ 
+@@ -179,7 +185,7 @@ splitInstallManager
+     .startInstall(request)
+     // You should also be able to gracefully handle
+     // request state changes and errors. To learn more, go to
+-    // the section about how to https://developer.android.com/guide/playcore/feature-delivery/on-demand#monitor_requests.
++    // the section about how to Monitor the request state.
+     .addOnSuccessListener(sessionId -> { ... })
+     .addOnFailureListener(exception -> { ... });
+ ```
+@@ -198,10 +204,10 @@ instantly considers the request as completed if it detects the module is already
+ installed. Additionally, after a module is installed, Google Play keeps it updated
+ automatically. That is, when you upload a new version of your app bundle, the platform
+ updates all installed APKs that belong to your app. For more information, read
+-[Manage app updates](https://developer.android.com/guide/app-bundle/configure-base#manage_app_updates).
++[Manage app updates](https://developer.android.com/guide/app-bundle/configure-base.md.txt#version_and_updates).
+ 
+ To have access to the module's code and resources, your app needs to
+-[enable SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand#access_downloaded_modules). Note that SplitCompat is not
++[enable SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#access_downloaded_modules). Note that SplitCompat is not
+ required for Android Instant Apps.
+ 
+ ### Defer installation of on demand modules
+@@ -211,10 +217,10 @@ module, you can defer installation for when the app is in the background. For
+ example, if you want to preload some promotional material for a later launch of
+ your app.
+ 
+-You can specify a module to be download later using the
+-[`deferredInstall()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager#deferredinstall)
++You can specify a module to be downloaded later using the
++[`deferredInstall()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.md.txt#deferredInstall(java.util.List%3Cjava.lang.String%3E))
+ method, as shown below. And, unlike
+-[`SplitInstallManager.startInstall()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager#startinstall),
++[`SplitInstallManager.startInstall()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.md.txt#startInstall(com.google.android.play.core.splitinstall.SplitInstallRequest)),
+ your app does not need to be in the foreground to initiate a request for a
+ deferred installation.
+ 
+@@ -237,7 +243,7 @@ splitInstallManager.deferredInstall(Arrays.asList("promotionalFilters"));
+ Requests for deferred installs are best-effort and you cannot track their
+ progress. So, before trying to access a module you have specified for deferred
+ installation, you should
+-[check that the module has been installed](https://developer.android.com/guide/playcore/feature-delivery/on-demand#manage_installed_modules). If you
++[check that the module has been installed](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#manage_installed_modules). If you
+ need the module to be available immediately, instead use
+ `SplitInstallManager.startInstall()` to request it, as shown in the previous
+ section.
+@@ -259,7 +265,7 @@ var mySessionId = 0
+ // Creates a listener for request status updates.
+ val listener = SplitInstallStateUpdatedListener { state ->
+     if (state.sessionId() == mySessionId) {
+-      // Read the status of the request to https://developer.android.com/guide/playcore/feature-delivery/on-demand#handle_state_updates.
++      // Read the status of the request to handle the state update.
+     }
+ }
+ 
+@@ -277,7 +283,7 @@ splitInstallManager
+     // You should also add the following listener to handle any errors
+     // processing the request.
+     .addOnFailureListener { exception ->
+-        // https://developer.android.com/guide/playcore/feature-delivery/on-demand#handle_request_errors.
++        // Handle request errors.
+     }
+ 
+ // When your app no longer requires further updates, unregister the listener.
+@@ -293,7 +299,7 @@ int mySessionId = 0;
+ // Creates a listener for request status updates.
+ SplitInstallStateUpdatedListener listener = state -> {
+     if (state.sessionId() == mySessionId) {
+-      // Read the status of the request to https://developer.android.com/guide/playcore/feature-delivery/on-demand#handle_state_updates.
++      // Read the status of the request to handle the state update.
+     }
+ };
+ 
+@@ -311,7 +317,7 @@ splitInstallManager
+     // You should also add the following listener to handle any errors
+     // processing the request.
+     .addOnFailureListener(exception -> {
+-        // https://developer.android.com/guide/playcore/feature-delivery/on-demand#handle_request_errors.
++        // Handle request errors.
+     });
+ 
+ // When your app no longer requires further updates, unregister the listener.
+@@ -325,7 +331,7 @@ just like app installation doesn't always succeed. Failure to install can be due
+ to issues like low device storage, no network connectivity, or the user not being
+ signed in to the Google Play Store. For suggestions on how to handle these situations
+ gracefully from the user's perspective, check out our
+-[UX guidelines for on demand delivery](https://developer.android.com/guide/playcore/feature-delivery/ux-guidelines).
++[UX guidelines for on demand delivery](https://developer.android.com/guide/playcore/feature-delivery/ux-guidelines.md.txt).
+ 
+ Code-wise, you should handle failures downloading or installing a module
+ using `addOnFailureListener()`, as shown below:
+@@ -355,7 +361,7 @@ fun checkForActiveDownloads() {
+                 // Check for active sessions.
+                 for (state in task.result) {
+                     if (state.status() == SplitInstallSessionStatus.DOWNLOADING) {
+-                        // https://developer.android.com/guide/playcore/feature-delivery/on-demand#cancel_request, or request a https://developer.android.com/guide/playcore/feature-delivery/on-demand#deferred_install.
++                        // Cancel the request, or request a deferred installation.
+                     }
+                 }
+             }
+@@ -376,7 +382,9 @@ splitInstallManager
+                 break;
+             case SplitInstallErrorCode.ACTIVE_SESSIONS_LIMIT_EXCEEDED:
+                 checkForActiveDownloads();
++                break;
+             ...
++        }
+     });
+ 
+ void checkForActiveDownloads() {
+@@ -388,7 +396,7 @@ void checkForActiveDownloads() {
+                 // Check for active sessions.
+                 for (SplitInstallSessionState state : task.getResult()) {
+                     if (state.status() == SplitInstallSessionStatus.DOWNLOADING) {
+-                        // https://developer.android.com/guide/playcore/feature-delivery/on-demand#cancel_request, or request a https://developer.android.com/guide/playcore/feature-delivery/on-demand#deferred_install.
++                        // Cancel the request, or request a deferred installation.
+                     }
+                 }
+             }
+@@ -404,7 +412,7 @@ The table below describes the error states your app may need to handle:
+ | MODULE_UNAVAILABLE | Google Play is unable to find the requested module based on the current installed version of the app, device, and user's Google Play account. | If the user does not have access to the module, notify them. |
+ | INVALID_REQUEST | Google Play received the request, but the request is not valid. | Verify that the information included in the request is complete and accurate. |
+ | SESSION_NOT_FOUND | A session for a given session ID was not found. | If you're trying to monitor the state of a request by its session ID, make sure that the session ID is correct. |
+-| API_NOT_AVAILABLE | The Play Feature Delivery Library is not supported on the current device. That is, the device is not able to download and install features on demand. | For devices running Android 4.4 (API level 20) or lower, you should include feature modules at install time using the `dist:fusing` manifest property. To learn more, read about the [feature module manifest](https://developer.android.com/guide/playcore/feature-delivery#feature-module-manifest). |
++| API_NOT_AVAILABLE | The Play Feature Delivery Library is not supported on the current device. That is, the device is not able to download and install features on demand. | For devices running Android 4.4 (API level 20) or lower, you should include feature modules at install time using the `dist:fusing` manifest property. To learn more, read about the [feature module manifest](https://developer.android.com/guide/playcore/feature-delivery.md.txt#feature-module-manifest). |
+ | NETWORK_ERROR | The request failed because of a network error. | Prompt the user to either establish a network connection or change to a different network. |
+ | ACCESS_DENIED | The app is unable to register the request because of insufficient permissions. | This typically occurs when the app is in the background. Attempt the request when the app returns to the foreground. |
+ | INCOMPATIBLE_WITH_EXISTING_SESSION | The request contains one or more modules that have already been requested but have not yet been installed. | Either create a new request that does not include modules that your app has already requested, or wait for all currently requested modules to finish installing before retrying the request. Keep in mind, requesting a module that has already been installed does not resolve in an error. |
+@@ -412,7 +420,7 @@ The table below describes the error states your app may need to handle:
+ | INSUFFICIENT_STORAGE | The device does not have enough free storage to install the feature module. | Notify the user that they do not have enough storage to install this feature. |
+ | SPLITCOMPAT_VERIFICATION_ERROR, SPLITCOMPAT_EMULATION_ERROR, SPLITCOMPAT_COPY_ERROR | SplitCompat could not load the feature module. | These errors should automatically resolve themselves after the next app restart. |
+ | PLAY_STORE_NOT_FOUND | The Play Store app is not installed on the device. | Let the user know that the Play Store app is required to download this feature. |
+-| APP_NOT_OWNED | The app has not been installed by Google Play and the feature cannot be downloaded. This error can only occur for deferred installs. | If you want the user to acquire the app on Google Play, use `startInstall()` which can obtain the necessary [user confirmation](https://developer.android.com/guide/playcore/feature-delivery/on-demand#obtain_confirmation). |
++| APP_NOT_OWNED | The app has not been installed by Google Play and the feature cannot be downloaded. This error can only occur for deferred installs. | If you want the user to acquire the app on Google Play, use `startInstall()` which can obtain the necessary [user confirmation](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#obtain_confirmation). |
+ | INTERNAL_ERROR | An internal error occurred within the Play Store. | Retry the request. |
+ 
+ If a user requests downloading an on demand module and an error occurs,
+@@ -428,7 +436,7 @@ directs users to the
+ ### Handle state updates
+ 
+ After you register a listener and record the session ID for your request,
+-use [`StateUpdatedListener.onStateUpdate()`](https://developer.android.com/reference/com/google/android/play/core/listener/StateUpdatedListener#onStateUpdate(StateT))
++use [`StateUpdatedListener.onStateUpdate()`](https://developer.android.com/reference/com/google/android/play/core/listener/StateUpdatedListener.md.txt#onStateUpdate(StateT))
+ to handle state changes, as shown below.
+ 
+ ### Kotlin
+@@ -450,12 +458,12 @@ override fun onStateUpdate(state : SplitInstallSessionState) {
+             SplitInstallSessionStatus.INSTALLED -> {
+ 
+               // After a module is installed, you can start accessing its content or
+-              // https://developer.android.com/guide/components/intents-filters to start an activity in the installed module.
+-              // For other use cases, see https://developer.android.com/guide/playcore/feature-delivery/on-demand#access_installed_modules.
++              // fire an intent to start an activity in the installed module.
++              // For other use cases, see access code and resources from installed modules.
+ 
+               // If the request is an on demand module for an Android Instant App
+               // running on Android 8.0 (API level 26) or higher, you need to
+-              // https://developer.android.com/guide/playcore/feature-delivery/on-demand#aia_update_context using the SplitInstallHelper API.
++              // update the app context using the SplitInstallHelper API.
+             }
+         }
+     }
+@@ -468,27 +476,27 @@ override fun onStateUpdate(state : SplitInstallSessionState) {
+ @Override
+ public void onStateUpdate(SplitInstallSessionState state) {
+     if (state.status() == SplitInstallSessionStatus.FAILED
+-        && state.errorCode() == SplitInstallErrorCode.SERVICE_DIES) {
++        && state.errorCode() == SplitInstallErrorCode.SERVICE_DIED) {
+        // Retry the request.
+        return;
+     }
+     if (state.sessionId() == mySessionId) {
+         switch (state.status()) {
+             case SplitInstallSessionStatus.DOWNLOADING:
+-              int totalBytes = state.totalBytesToDownload();
+-              int progress = state.bytesDownloaded();
++              long totalBytes = state.totalBytesToDownload();
++              long progress = state.bytesDownloaded();
+               // Update progress bar.
+               break;
+ 
+             case SplitInstallSessionStatus.INSTALLED:
+ 
+               // After a module is installed, you can start accessing its content or
+-              // https://developer.android.com/guide/components/intents-filters to start an activity in the installed module.
+-              // For other use cases, see https://developer.android.com/guide/playcore/feature-delivery/on-demand#access_installed_modules.
++              // fire an intent to start an activity in the installed module.
++              // For other use cases, see access code and resources from installed modules.
+ 
+               // If the request is an on demand module for an Android Instant App
+               // running on Android 8.0 (API level 26) or higher, you need to
+-              // https://developer.android.com/guide/playcore/feature-delivery/on-demand#aia_update_context using the SplitInstallHelper API.
++              // update the app context using the SplitInstallHelper API.
+         }
+     }
+ }
+@@ -499,13 +507,13 @@ The possible states for your install request are described in the table below.
+ | Request state | Description | Suggested action |
+ |---|---|---|
+ | PENDING | The request has been accepted and the download should start soon. | Initialize UI components, such as a progress bar, to provide the user feedback on the download. |
+-| REQUIRES_USER_CONFIRMATION | The download requires user confirmation. Most commonly this status occurs if the app has not been installed through Google Play. | Prompt the user to confirm the feature download through Google Play. To learn more, go to the section about how to [obtain user confirmation](https://developer.android.com/guide/playcore/feature-delivery/on-demand#obtain_confirmation). |
++| REQUIRES_USER_CONFIRMATION | The download requires user confirmation. Most commonly this status occurs if the app has not been installed through Google Play. | Prompt the user to confirm the feature download through Google Play. To learn more, go to the section about how to [obtain user confirmation](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#obtain_confirmation). |
+ | DOWNLOADING | Download is in progress. | If you provide a progress bar for the download, use the `SplitInstallSessionState.bytesDownloaded()` and `SplitInstallSessionState.totalBytesToDownload()` methods to update the UI (see the code sample above this table). |
+-| DOWNLOADED | The device has downloaded the module but installation has not yet begun. | Apps should [enable SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand#access_downloaded_modules) to have access to downloaded modules and avoid seeing this state. This is required in order to access the feature module's code and resources. |
++| DOWNLOADED | The device has downloaded the module but installation has not yet begun. | Apps should [enable SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#access_downloaded_modules) to have access to downloaded modules and avoid seeing this state. This is required in order to access the feature module's code and resources. |
+ | INSTALLING | The device is currently installing the module. | Update the progress bar. This state is typically short. |
+-| INSTALLED | The module is installed on the device. | [Access code and resource in the module](https://developer.android.com/guide/playcore/feature-delivery/on-demand#access_installed_modules) to continue the user journey. If the module is for an Android Instant App running on Android 8.0 (API level 26) or higher, you need to use `splitInstallHelper` to [update app components with the new module](https://developer.android.com/guide/playcore/feature-delivery/on-demand#aia_update_context). |
++| INSTALLED | The module is installed on the device. | [Access code and resource in the module](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#access_installed_modules) to continue the user journey. If the module is for an Android Instant App running on Android 8.0 (API level 26) or higher, you need to use `splitInstallHelper` to [update app components with the new module](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#aia_update_context). |
+ | FAILED | The request failed before the module was installed on the device. | Prompt the user to either retry the request or cancel it. |
+-| CANCELING | The device is in the process of cancelling the request. | To learn more, go to the section about how to [cancel an install request](https://developer.android.com/guide/playcore/feature-delivery/on-demand#cancel_request). |
++| CANCELING | The device is in the process of cancelling the request. | To learn more, go to the section about how to [cancel an install request](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#cancel_request). |
+ | CANCELED | The request has been cancelled. |   |
+ 
+ ### Obtain user confirmation
+@@ -521,7 +529,7 @@ prompt the user as follows:
+ ### Kotlin
+ 
+ ```kotlin
+-override fun onSessionStateUpdate(state: SplitInstallSessionState) {
++override fun onStateUpdate(state: SplitInstallSessionState) {
+     if (state.status() == SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION) {
+         // Displays a confirmation for the user to confirm the request.
+         splitInstallManager.startConfirmationDialogForResult(
+@@ -536,7 +544,8 @@ override fun onSessionStateUpdate(state: SplitInstallSessionState) {
+ ### Java
+ 
+ ```java
+-@Override void onSessionStateUpdate(SplitInstallSessionState state) {
++@Override
++public void onStateUpdate(SplitInstallSessionState state) {
+     if (state.status() == SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION) {
+         // Displays a confirmation for the user to confirm the request.
+         splitInstallManager.startConfirmationDialogForResult(
+@@ -549,8 +558,8 @@ override fun onSessionStateUpdate(state: SplitInstallSessionState) {
+ ```
+ 
+ You can register an activity result launcher using the builtin
+-[`ActivityResultContracts.StartIntentSenderForResult`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.StartIntentSenderForResult)
+-contract. See [Activity Result APIs](https://developer.android.com/training/basics/intents/result).
++[`ActivityResultContracts.StartIntentSenderForResult`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.StartIntentSenderForResult.md.txt)
++contract. See [Activity Result APIs](https://developer.android.com/training/basics/intents/result.md.txt).
+ 
+ The status for the request is updated depending on the user response:
+ 
+@@ -564,10 +573,9 @@ ActivityResultCallback as shown below.
+ ### Kotlin
+ 
+ ```kotlin
+-registerForActivityResult(StartIntentSenderForResult()) { result: ActivityResult -> {
+-        // Handle the user's decision. For example, if the user selects "Cancel",
+-        // you may want to disable certain functionality that depends on the module.
+-    }
++registerForActivityResult(StartIntentSenderForResult()) { result: ActivityResult ->
++    // Handle the user's decision. For example, if the user selects "Cancel",
++    // you may want to disable certain functionality that depends on the module.
+ }
+ ```
+ 
+@@ -610,7 +618,7 @@ splitInstallManager
+ 
+ To access code and resources from a downloaded module after it is downloaded,
+ your app needs to enable the
+-[SplitCompat Library](https://developer.android.com/reference/com/google/android/play/core/splitcompat/SplitCompat)
++[SplitCompat Library](https://developer.android.com/reference/com/google/android/play/core/splitcompat/SplitCompat.md.txt)
+ for both your app and each activity in the feature modules your app
+ downloads.
+ 
+@@ -634,13 +642,15 @@ want your app to have access to.
+ #### Declare SplitCompatApplication in the manifest
+ 
+ The simplest way to enable SplitCompat is to declare `SplitCompatApplication`
+-as the [`Application`](https://developer.android.com/reference/android/app/Application) subclass in
++as the [`Application`](https://developer.android.com/reference/android/app/Application.md.txt) subclass in
+ your app's manifest, as shown below:
+ 
+-    <application
+-        ...
+-        android:name="com.google.android.play.core.splitcompat.SplitCompatApplication">
+-    </application>
++```xml
++<application
++    ...
++    android:name="com.google.android.play.core.splitcompat.SplitCompatApplication">
++</application>
++```
+ 
+ After the app is installed on a device, you can access code and resources from
+ downloaded feature modules automatically.
+@@ -651,9 +661,9 @@ You can also enable SplitCompat in specific activities or services at runtime.
+ Enabling SplitCompat this way is required to launch activities included in
+ feature modules. To do this, override `attachBaseContext` as seen below.
+ 
+-If you have a custom [Application](https://developer.android.com/reference/android/app/Application) class,
++If you have a custom [Application](https://developer.android.com/reference/android/app/Application.md.txt) class,
+ have it instead extend
+-[`SplitCompatApplication`](https://developer.android.com/reference/com/google/android/play/core/splitcompat/SplitCompatApplication)
++[`SplitCompatApplication`](https://developer.android.com/reference/com/google/android/play/core/splitcompat/SplitCompatApplication.md.txt)
+ in order to enable SplitCompat for your app, as shown below:
+ 
+ ### Kotlin
+@@ -758,7 +768,7 @@ protected void attachBaseContext(Context base) {
+ ### Start an activity defined in a feature module
+ 
+ You can launch activities defined in feature modules using
+-[`startActivity()`](https://developer.android.com/reference/android/app/Activity#startActivity(android.content.Intent))
++[`startActivity()`](https://developer.android.com/reference/android/app/Activity.md.txt#startActivity(android.content.Intent))
+ after enabling SplitCompat.
+ 
+ ### Kotlin
+@@ -781,12 +791,12 @@ The first parameter to `setClassName` is the package name of the app and the
+ second parameter is the full class name of the activity.
+ 
+ When you have an activity in a feature module you downloaded on-demand, you must
+-[enable SplitCompat in the activity](https://developer.android.com/guide/playcore/feature-delivery/on-demand#activity_splitcompat).
++[enable SplitCompat in the activity](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#activity_splitcompat).
+ 
+ ### Start a service defined in a feature module
+ 
+ You can launch services defined in feature modules using
+-[`startService()`](https://developer.android.com/reference/android/content/Context#startService(android.content.Intent))
++[`startService()`](https://developer.android.com/reference/android/content/Context.md.txt#startService(android.content.Intent))
+ after enabling SplitCompat.
+ 
+ ### Kotlin
+@@ -816,7 +826,7 @@ when invoked from another app.
+ 
+ This is not a problem for internal components; they are accessed only
+ by the app, so the app can
+-[check that the module is installed](https://developer.android.com/guide/playcore/feature-delivery/on-demand#manage_installed_modules) before accessing
++[check that the module is installed](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#manage_installed_modules) before accessing
+ the component.
+ 
+ If you need an exported component, and you want its content to be in an optional
+@@ -831,7 +841,7 @@ caller app.
+ 
+ ## Access code and resources from installed modules
+ 
+-If you [enable SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand#access_downloaded_modules) for your base
++If you [enable SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#access_downloaded_modules) for your base
+ application context and the activities in your feature module, you can use the
+ code and resources from a feature module as if it were a part of the base APK,
+ once the optional module is installed.
+@@ -903,7 +913,7 @@ module in the standard way, with two caveats:
+ 
+ - If you are accessing a resource from a different module, the module will not have access to the resource identifier, though the resource can still be accessed by name. Note that the package to use to reference the resource is the package of the module where the resource is defined.
+ - If you want to access assets or resources that exist in a newly installed module from a different installed module of your app, you must do so [using the
+-  application context](https://developer.android.com/guide/topics/resources/providing-resources#Accessing). The context of the component that's trying to access the resources will not yet be updated. Alternatively, you can recreate that component (for instance calling [Activity.recreate()](https://developer.android.com/reference/android/app/Activity#recreate())) or [reinstall SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand#activity_splitcompat) on it after the feature module installation.
++  application context](https://developer.android.com/guide/topics/resources/providing-resources#Accessing). The context of the component that's trying to access the resources will not yet be updated. Alternatively, you can recreate that component (for instance calling [Activity.recreate()](https://developer.android.com/reference/android/app/Activity.md.txt#recreate())) or [reinstall SplitCompat](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#activity_splitcompat) on it after the feature module installation.
+ 
+ ### Load native code in an app using on-demand delivery
+ 
+@@ -917,7 +927,7 @@ feature module. You can learn more about ReLinker in the
+ 
+ Once a split is installed, we recommend loading its native code through
+ [ReLinker](https://github.com/KeepSafe/ReLinker).
+-For instant apps you should use [this special method](https://developer.android.com/guide/playcore/feature-delivery/on-demand#load_native_libs).
++For instant apps you should use [this special method](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#load_native_libs).
+ 
+ If you are using `System.loadLibrary()` to load your native code and your native
+ library has a dependency on another library in the module, you must manually
+@@ -936,11 +946,11 @@ native code into Java.
+ 
+ After an Android Instant App module reports as `INSTALLED`, you can access its
+ code and resources using a refreshed app
+-[Context](https://developer.android.com/reference/android/content/Context). A
++[Context](https://developer.android.com/reference/android/content/Context.md.txt). A
+ context that your app creates *before* installing a module (for example, one
+ that's already stored in a variable) does not contain the content of the new
+ module. But a fresh context does---this can be obtained, for example, using
+-[`createPackageContext`](https://developer.android.com/reference/android/content/Context#createPackageContext(java.lang.String,%20int)).
++[`createPackageContext`](https://developer.android.com/reference/android/content/Context.md.txt#createPackageContext(java.lang.String,%20int)).
+ 
+ ### Kotlin
+ 
+@@ -953,7 +963,7 @@ override fun onStateUpdate(state: SplitInstallSessionState ) {
+             ...
+             SplitInstallSessionStatus.INSTALLED -> {
+                 val newContext = context.createPackageContext(context.packageName, 0)
+-                // If you use https://developer.android.com/reference/android/content/res/AssetManager to access your app's raw asset files, you'll need
++                // If you use AssetManager to access your app's raw asset files, you'll need
+                 // to generate a new AssetManager instance from the updated context.
+                 val am = newContext.assets
+             }
+@@ -974,7 +984,7 @@ public void onStateUpdate(SplitInstallSessionState state) {
+             ...
+             case SplitInstallSessionStatus.INSTALLED:
+                 Context newContext = context.createPackageContext(context.getPackageName(), 0);
+-                // If you use https://developer.android.com/reference/android/content/res/AssetManager to access your app's raw asset files, you'll need
++                // If you use AssetManager to access your app's raw asset files, you'll need
+                 // to generate a new AssetManager instance from the updated context.
+                 AssetManager am = newContext.getAssets();
+         }
+@@ -987,11 +997,11 @@ public void onStateUpdate(SplitInstallSessionState state) {
+ When requesting an on demand module for an Android Instant App on Android 8.0
+ (API level 26) and higher, after an install request reports as `INSTALLED`, you
+ need to update the app with the context of the new module through a call to
+-[`SplitInstallHelper.updateAppInfo(Context context)`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallHelper#updateAppInfo(android.content.Context)).
++[`SplitInstallHelper.updateAppInfo(Context context)`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallHelper.md.txt#updateAppInfo(android.content.Context)).
+ Otherwise, the app is not yet aware of the module's code
+ and resources. After updating the app's metadata, you should load the module's
+ contents during the next main thread event by invoking a new
+-[`Handler`](https://developer.android.com/reference/android/os/Handler), as shown below:
++[`Handler`](https://developer.android.com/reference/android/os/Handler.md.txt), as shown below:
+ 
+ ### Kotlin
+ 
+@@ -1008,7 +1018,7 @@ override fun onStateUpdate(state: SplitInstallSessionState ) {
+                     // installed module.
+                     SplitInstallHelper.updateAppInfo(context)
+                     Handler().post {
+-                        // Loads contents from the module using https://developer.android.com/reference/android/content/res/AssetManager
++                        // Loads contents from the module using AssetManager
+                         val am = context.assets
+                         ...
+                     }
+@@ -1036,7 +1046,7 @@ public void onStateUpdate(SplitInstallSessionState state) {
+                 SplitInstallHelper.updateAppInfo(context);
+                 new Handler().post(new Runnable() {
+                     @Override public void run() {
+-                        // Loads contents from the module using https://developer.android.com/reference/android/content/res/AssetManager
++                        // Loads contents from the module using AssetManager
+                         AssetManager am = context.getAssets();
+                         ...
+                     }
+@@ -1051,7 +1061,7 @@ public void onStateUpdate(SplitInstallSessionState state) {
+ 
+ If you want to load C/C++ libraries from a module that the device has already
+ downloaded in an Instant App, use
+-[`SplitInstallHelper.loadLibrary(Context context, String libName)`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallHelper#loadLibrary(android.content.Context,%20java.lang.String)),
++[`SplitInstallHelper.loadLibrary(Context context, String libName)`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallHelper.md.txt#loadLibrary(android.content.Context,%20java.lang.String)),
+ as shown below:
+ 
+ ### Kotlin
+@@ -1100,7 +1110,7 @@ public void onStateUpdate(SplitInstallSessionState state) {
+ 
+ To check which feature modules are currently installed on the device,
+ you can call
+-[`SplitInstallManager.getInstalledModules()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager#getInstalledModules()),
++[`SplitInstallManager.getInstalledModules()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.md.txt#getInstalledModules()),
+ which returns a `Set<String>` of the names of the installed modules, as shown
+ below.
+ 
+@@ -1122,7 +1132,7 @@ Set<String> installedModules = splitInstallManager.getInstalledModules();
+ ### Uninstall modules
+ 
+ You can request the device to uninstall modules by invoking
+-[`SplitInstallManager.deferredUninstall(List<String> moduleNames)`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager#deferreduninstall),
++[`SplitInstallManager.deferredUninstall(List<String> moduleNames)`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.md.txt#deferredUninstall(java.util.List%3Cjava.lang.String%3E)),
+ as shown below.
+ 
+ ### Kotlin
+@@ -1143,7 +1153,7 @@ Module uninstalls do not occur immediately. That is,
+ the device uninstalls them in the background as needed to save storage space.
+ You can confirm that the device has
+ deleted a module by invoking
+-[`SplitInstallManager.getInstalledModules()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager#getinstalledmodules)
++[`SplitInstallManager.getInstalledModules()`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallManager.md.txt#getInstalledModules())
+ and inspecting the result, as described in the previous section.
+ 
+ ## Download additional language resources
+@@ -1172,7 +1182,7 @@ val request = SplitInstallRequest.newBuilder()
+         // Note that country codes are ignored. That is, if your app
+         // includes resources for "fr-FR" and "fr-CA", resources for both
+         // country codes are downloaded when requesting resources for "fr".
+-        .addLanguage(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)))
++        .addLanguage(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, "") ?: ""))
+         .build()
+ 
+ // Submits the request to install the additional language resources.
+@@ -1194,7 +1204,7 @@ SplitInstallRequest request =
+         // Note that country codes are ignored. That is, if your app
+         // includes resources for "fr-FR" and "fr-CA", resources for both
+         // country codes are downloaded when requesting resources for "fr".
+-        .addLanguage(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)))
++        .addLanguage(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, "")))
+         .build();
+ 
+ // Submits the request to install the additional language resources.
+@@ -1202,7 +1212,7 @@ splitInstallManager.startInstall(request);
+ ```
+ 
+ The request is handled as if it were a request for a feature module. That is,
+-you can [monitor the request state](https://developer.android.com/guide/playcore/feature-delivery/on-demand#monitor_requests) like you normally would.
++you can [monitor the request state](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#monitor_requests) like you normally would.
+ 
+ If your app doesn't require the additional language resources immediately, you
+ can defer the installation for when the app is in the background, as shown
+@@ -1212,14 +1222,15 @@ below.
+ 
+ ```kotlin
+ splitInstallManager.deferredLanguageInstall(
+-    Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)))
++    listOf(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, "") ?: "")))
+ ```
+ 
+ ### Java
+ 
+ ```java
+ splitInstallManager.deferredLanguageInstall(
+-    Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)));
++    Collections.singletonList(
++        Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, ""))));
+ ```
+ 
+ ### Access downloaded language resources
+@@ -1249,14 +1260,14 @@ protected void attachBaseContext(Context base) {
+ 
+ For each activity you want to use language resources your app has downloaded,
+ update the base context and set a new locale through its
+-[`Configuration`](https://developer.android.com/reference/android/content/res/Configuration):
++[`Configuration`](https://developer.android.com/reference/android/content/res/Configuration.md.txt):
+ 
+ ### Kotlin
+ 
+ ```kotlin
+ override fun attachBaseContext(base: Context) {
+   val configuration = Configuration()
+-  configuration.setLocale(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)))
++  configuration.setLocale(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, "") ?: ""))
+   val context = base.createConfigurationContext(configuration)
+   super.attachBaseContext(context)
+   SplitCompat.install(this)
+@@ -1269,7 +1280,7 @@ override fun attachBaseContext(base: Context) {
+ @Override
+ protected void attachBaseContext(Context base) {
+   Configuration configuration = new Configuration();
+-  configuration.setLocale(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)));
++  configuration.setLocale(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, "")));
+   Context context = base.createConfigurationContext(configuration);
+   super.attachBaseContext(context);
+   SplitCompat.install(this);
+@@ -1330,14 +1341,15 @@ You can then decide which languages to uninstall using the
+ 
+ ```kotlin
+ splitInstallManager.deferredLanguageUninstall(
+-    Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)))
++    listOf(Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, "") ?: "")))
+ ```
+ 
+ ### Java
+ 
+ ```java
+ splitInstallManager.deferredLanguageUninstall(
+-    Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION)));
++    Collections.singletonList(
++        Locale.forLanguageTag(sharedPrefs.getString(LANGUAGE_SELECTION, ""))));
+ ```
+ 
+ ## Locally test module installs
+@@ -1347,7 +1359,7 @@ following, without connecting to the Play Store:
+ 
+ - Request and monitor module installs.
+ - Handle install errors.
+-- Use [`SplitCompat`](https://developer.android.com/reference/com/google/android/play/core/splitcompat/SplitCompat) to [access modules](https://developer.android.com/guide/playcore/dynamic-delivery#access_downloaded_modules).
++- Use [`SplitCompat`](https://developer.android.com/reference/com/google/android/play/core/splitcompat/SplitCompat.md.txt) to [access modules](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#access_downloaded_modules).
+ 
+ This page describes how to deploy your app's split APKs to your test device so
+ that Play Feature Delivery automatically uses those APKs to simulate requesting, downloading,
+@@ -1385,7 +1397,7 @@ installing feature modules, without connecting to the Play Store.
+ 
+ ### Deploy your app to the device
+ 
+-After you [build a set of APKs](https://developer.android.com/guide/playcore/feature-delivery/on-demand#build-apks) using the `--local-testing` flag,
++After you [build a set of APKs](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#build-apks) using the `--local-testing` flag,
+ use `bundletool` to install the base version of your app and transfer additional
+ APKs to your device's local storage. You can perform both actions with the
+ following command:
+@@ -1402,9 +1414,9 @@ transferred to the device's local storage.
+ 
+ To simulate module installs from the Play Store, the Play Feature Delivery Library uses an
+ alternative to the `SplitInstallManager`, called
+-[`FakeSplitInstallManager`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/testing/FakeSplitInstallManager),
++[`FakeSplitInstallManager`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/testing/FakeSplitInstallManager.md.txt),
+ to request the module. When you use `bundletool` with the `--local-testing` flag
+-to [build a set of APKs](https://developer.android.com/guide/playcore/feature-delivery/on-demand#build-apks) and deploy them to your test device, it
++to [build a set of APKs](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#build-apks) and deploy them to your test device, it
+ includes metadata that instructs the Play Feature Delivery Library to automatically switch
+ your app's API calls to invoke `FakeSplitInstallManager`, instead of
+ `SplitInstallManager`.
+@@ -1413,7 +1425,7 @@ your app's API calls to invoke `FakeSplitInstallManager`, instead of
+ simulate a network error the next time your app requests to install a module. To
+ access `FakeSplitInstallManager` in your tests, you can get an instance of it
+ using the
+-[`FakeSplitInstallManagerFactory`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/testing/FakeSplitInstallManagerFactory),
++[`FakeSplitInstallManagerFactory`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/testing/FakeSplitInstallManagerFactory.md.txt),
+ as shown below:
+ 
+ ### Kotlin

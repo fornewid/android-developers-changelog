@@ -1,0 +1,48 @@
+diff --git a/docs/studio/platform/projects/rust.md b/docs/studio/platform/projects/rust.md
+index d43ea259..c8b1d716 100644
+--- a/docs/studio/platform/projects/rust.md
++++ b/docs/studio/platform/projects/rust.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/platform/projects/rust
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/studio/platform/projects/llms.txt
++
+ ## Overview
+ 
+ Rust is a modern systems programming language focused on performance and safety,
+@@ -32,15 +34,17 @@ project:
+    ![Rust checkbox in new project setup wizard.](https://developer.android.com/static/studio/platform/images/rust-new_project.png) Rust checkbox in new project setup wizard.
+    - For existing projects, open your `.asfp-project` configuration file and add `rust` to `other_languages`:
+ 
+-           other_languages:
+-             -   cpp
+-             -   rust
+-           ```
++   ````yaml
++       other_languages:
++         -   cpp
++         -   rust
++       ```
+ 
+-       <figure>
+-             <img src="/studio/platform/images/1-modify_asfp_project_languages.png" alt="Modifying the .asfp-project file to add rust to other_languages" class="screenshot">
+-             <figcaption>Adding Rust support in the <code>.asfp-project</code> file.</figcaption>
+-           </figure>
++   <figure>
++         <img src="/studio/platform/images/1-modify_asfp_project_languages.png" alt="Modifying the .asfp-project file to add rust to other_languages" class="screenshot">
++         <figcaption>Adding Rust support in the <code>.asfp-project</code> file.</figcaption>
++       </figure>
++   ````
+ 
+ <!-- -->
+ 
+@@ -66,7 +70,7 @@ After you complete these steps, verify the following results:
+ 
+ ## Key Rust IDE features
+ 
+-- **Built-in LLDB debugging and variable visualizers** : Debug running Rust device services from **Run \> Attach to Android Process** . You can also launch `rust_test` or `rust_test_host` targets directly from `Android.bp` gutter icons using ASfP's built-in LLDB debugger (`lldb-dap`), with automatic pretty-printers for `String`, `Vec`, `HashMap`, and `Option`. For more information, see [Debug Rust code](https://developer.android.com/studio/platform/debug#rust-debugging).
++- **Built-in LLDB debugging and variable visualizers** : Debug running Rust device services from **Run \> Attach to Android Process** . You can also launch `rust_test` or `rust_test_host` targets directly from `Android.bp` gutter icons using ASfP's built-in LLDB debugger (`lldb-dap`), with automatic pretty-printers for `String`, `Vec`, `HashMap`, and `Option`. For more information, see [Debug Rust code](https://developer.android.com/studio/platform/debug.md.txt#rust-debugging).
+ - **Code completion**: Get intelligent suggestions for Rust code, including
+   items from other modules.
+ 

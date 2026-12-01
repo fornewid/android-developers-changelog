@@ -1,0 +1,22 @@
+diff --git a/docs/develop/sensors-and-location/sensors/gnss-spoof-jam.md b/docs/develop/sensors-and-location/sensors/gnss-spoof-jam.md
+index fca2d7de..0949488b 100644
+--- a/docs/develop/sensors-and-location/sensors/gnss-spoof-jam.md
++++ b/docs/develop/sensors-and-location/sensors/gnss-spoof-jam.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/sensors-and-location/sensors/gnss-spo
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/sensors-and-location/llms.txt
++
+ GNSS interference can be broken down into the following two categories:
+ 
+ - Jamming
+@@ -23,7 +25,7 @@ users wrong information.
+ ## About GNSS spoofing or jamming
+ 
+ Signal strength, or carrier-to-noise ratio (C/N0), of the signal as well as the
+-[automatic gain control (AGC)](https://developer.android.com/reference/android/location/GnssAutomaticGainControl) of the GNSS radio in the phone can be a good
++[automatic gain control (AGC)](https://developer.android.com/reference/android/location/GnssAutomaticGainControl.md.txt) of the GNSS radio in the phone can be a good
+ indicator of interference.
+ 
+ The AGC tends to dip when spoofing or jamming is observed. When the radio

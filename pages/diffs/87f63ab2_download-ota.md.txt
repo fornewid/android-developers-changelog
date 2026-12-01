@@ -1,0 +1,13 @@
+diff --git a/docs/about/versions/17/qpr3/download-ota.md b/docs/about/versions/17/qpr3/download-ota.md
+index fda27bf5..52b4a2a8 100644
+--- a/docs/about/versions/17/qpr3/download-ota.md
++++ b/docs/about/versions/17/qpr3/download-ota.md
+@@ -11,7 +11,7 @@ for an Android 17 Beta build but wouldn't start up
+ after the update was installed. If you are trying to get Android 17 on your
+ device but you aren't trying to recover from a failed OTA update, see [Get
+ Android 17](https://developer.android.com/about/versions/17/get) instead.
+-Building on the [initial release of Android 17](https://developer.android.com/about/versions/17), we continue to update the platform with fixes and improvements that are then rolled out to supported devices. These releases happen on a quarterly cadence through *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to Google Pixel devices as part of *Feature Drops* .
++Building on the [initial release of Android 17](https://developer.android.com/about/versions/17.md.txt), we continue to update the platform with fixes and improvements that are then rolled out to supported devices. These releases happen on a quarterly cadence through *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to Google Pixel devices as part of *Feature Drops* .
+ 
+ <br />
+ 

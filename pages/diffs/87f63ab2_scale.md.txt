@@ -1,0 +1,128 @@
+diff --git a/docs/develop/ui/views/touch-and-input/gestures/scale.md b/docs/develop/ui/views/touch-and-input/gestures/scale.md
+index 6440d289..78b81ce1 100644
+--- a/docs/develop/ui/views/touch-and-input/gestures/scale.md
++++ b/docs/develop/ui/views/touch-and-input/gestures/scale.md
+@@ -4,16 +4,18 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/gestures/sca
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/gestures/llms.txt
++
+ Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use touch and input in Compose. [Drag, swipe, and fling →](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/drag-swipe-fling) ![](https://developer.android.com/static/images/android-compose-ui-logo.png) [Video](https://www.youtube.com/watch?v=WOm76wSfkbU)
+ 
+ This document describes how to use touch gestures to drag and scale on-screen
+ objects, using
+-`https://developer.android.com/reference/android/view/View#onTouchEvent(android.view.MotionEvent)`
++`onTouchEvent()`
+ to intercept touch events.
+ 
+ ## Drag an object
+ 
+-**Important:** We recomment using [Receive rich content](https://developer.android.com/develop/ui/views/receive-rich-content) to implement drag and drop.
++**Important:** We recomment using [Receive rich content](https://developer.android.com/develop/ui/views/receive-rich-content.md.txt) to implement drag and drop.
+ 
+ A common operation for a touch gesture is to use it to drag an object across
+ the screen.
+@@ -27,10 +29,10 @@ location.
+ 
+ To prevent this from happening, your app needs to distinguish between the
+ original pointer and any subsequent pointers. To do this, it tracks the
+-`https://developer.android.com/reference/android/view/MotionEvent#ACTION_POINTER_DOWN`
++`ACTION_POINTER_DOWN`
+ and
+-`https://developer.android.com/reference/android/view/MotionEvent#ACTION_POINTER_UP`
+-events as described in [Handle multi-touch gestures](https://developer.android.com/develop/ui/views/touch-and-input/gestures/multi).
++`ACTION_POINTER_UP`
++events as described in [Handle multi-touch gestures](https://developer.android.com/develop/ui/views/touch-and-input/gestures/multi.md.txt).
+ `ACTION_POINTER_DOWN` and `ACTION_POINTER_UP` are passed
+ to the `onTouchEvent()` callback whenever a secondary pointer goes
+ down or up.
+@@ -39,7 +41,7 @@ In the `ACTION_POINTER_UP` case, you can extract this index and
+ ensure that the active pointer ID isn't referring to a pointer that is no longer
+ touching the screen. If it is, you can select a different pointer to be active
+ and save its current X and Y position. Use this saved position in the
+-`https://developer.android.com/reference/android/view/MotionEvent#ACTION_MOVE`
++`ACTION_MOVE`
+ case to calculate the distance to move the on-screen object. This way, the app
+ always calculates the distance to move using data from the correct pointer.
+ 
+@@ -49,9 +51,9 @@ pointer travels, and moves the object to the new position. It also correctly
+ manages the possibility of additional pointers.
+ 
+ The snippet uses the
+-`https://developer.android.com/reference/android/view/MotionEvent#getActionMasked()`
++`getActionMasked()`
+ method. Always use this method to retrieve the action of a
+-`https://developer.android.com/reference/android/view/MotionEvent`.
++`MotionEvent`.
+ 
+ ### Kotlin
+ 
+@@ -207,16 +209,16 @@ causes scrolling in both the X- and Y-axes. The preceding snippet directly
+ intercepts the `MotionEvent` actions to implement dragging. The
+ snippet in this section takes advantage of the platform's built-in support for
+ common gestures by overriding
+-`https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener#onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float)`
++`onScroll()`
+ in
+-`https://developer.android.com/reference/android/view/GestureDetector.SimpleOnGestureListener`.
++`GestureDetector.SimpleOnGestureListener`.
+ 
+ To provide more context, `onScroll()` is called when a user drags
+ a finger to pan the content. `onScroll()` is only called when a
+ finger is down. As soon as the finger is lifted from the screen, either the
+ gesture either ends or a fling gesture starts, if the finger is moving with some
+ speed just before it is lifted. For more information about scrolling versus
+-flinging, see [Animate a scroll gesture](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll).
++flinging, see [Animate a scroll gesture](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll.md.txt).
+ 
+ The following is the code snippet for `onScroll()`:
+ 
+@@ -361,20 +363,20 @@ private void setViewportBottomLeft(float x, float y) {
+ 
+ ## Use touch to perform scaling
+ 
+-As discussed in [Detect common gestures](https://developer.android.com/develop/ui/views/touch-and-input/gestures/detector),
++As discussed in [Detect common gestures](https://developer.android.com/develop/ui/views/touch-and-input/gestures/detector.md.txt),
+ use
+-`https://developer.android.com/reference/android/view/GestureDetector`
++`GestureDetector`
+ to detect common gestures used by Android, such as scrolling, flinging, and
+ touch and hold. For scaling, Android provides
+-`https://developer.android.com/reference/android/view/ScaleGestureDetector`.
++`ScaleGestureDetector`.
+ You can use `GestureDetector` and `ScaleGestureDetector`
+ together when you want a view to recognize additional gestures.
+ 
+ To report detected gesture events, gesture detectors use listener objects
+ passed to their constructors. `ScaleGestureDetector` uses
+-`https://developer.android.com/reference/android/view/ScaleGestureDetector.OnScaleGestureListener`.
++`ScaleGestureDetector.OnScaleGestureListener`.
+ Android provides
+-`https://developer.android.com/reference/android/view/ScaleGestureDetector.SimpleOnScaleGestureListener`
++`ScaleGestureDetector.SimpleOnScaleGestureListener`
+ as a helper class that you can extend if you don't need all of the reported
+ events.
+ 
+@@ -471,16 +473,16 @@ private class ScaleListener
+ 
+ The following is a more complex example from the
+ `InteractiveChart` sample shown in
+-[Animate a scroll gesture](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll).
++[Animate a scroll gesture](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll.md.txt).
+ The
+ `InteractiveChart` sample supports scrolling, panning, and scaling
+ with multiple fingers, using the `ScaleGestureDetector` span
+-(`https://developer.android.com/reference/android/view/ScaleGestureDetector#getCurrentSpanX()`
++(`getCurrentSpanX`
+ and
+-`https://developer.android.com/reference/android/view/ScaleGestureDetector#getCurrentSpanY()`)
++`getCurrentSpanY`)
+ and "focus"
+-(`https://developer.android.com/reference/android/view/ScaleGestureDetector#getFocusX()`
+-and `https://developer.android.com/reference/android/view/ScaleGestureDetector#getFocusY()`)
++(`getFocusX`
++and `getFocusY`)
+ features.
+ 
+ ### Kotlin

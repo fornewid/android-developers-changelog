@@ -1,0 +1,85 @@
+diff --git a/docs/develop/ui/compose/state.md b/docs/develop/ui/compose/state.md
+index 39ba8b5a..652cc62f 100644
+--- a/docs/develop/ui/compose/state.md
++++ b/docs/develop/ui/compose/state.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/state
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/llms.txt
++
+ [Video](https://www.youtube.com/watch?v=mymWGMy9pYI)
+ 
+ State in an app is any value that can change over time. This is a very broad
+@@ -177,7 +179,7 @@ appropriate [artifact(s)](https://developer.android.com/jetpack/androidx/release
+ ```kotlin
+ dependencies {
+       ...
+-      implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
++      implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
+ }
+ ```
+ 
+@@ -186,7 +188,7 @@ dependencies {
+ ```groovy
+ dependencies {
+       ...
+-      implementation "androidx.lifecycle:lifecycle-runtime-compose:2.11.0"
++      implementation "androidx.lifecycle:lifecycle-runtime-compose:2.11.1"
+ }
+ ```
+ 
+@@ -212,7 +214,7 @@ dependencies {
+ ```kotlin
+ dependencies {
+       ...
+-      implementation("androidx.compose.runtime:runtime-livedata:1.12.1")
++      implementation("androidx.compose.runtime:runtime-livedata:1.13.0")
+ }
+ ```
+ 
+@@ -221,7 +223,7 @@ dependencies {
+ ```groovy
+ dependencies {
+       ...
+-      implementation "androidx.compose.runtime:runtime-livedata:1.12.1"
++      implementation "androidx.compose.runtime:runtime-livedata:1.13.0"
+ }
+ ```
+ 
+@@ -238,7 +240,7 @@ dependencies {
+ ```kotlin
+ dependencies {
+       ...
+-      implementation("androidx.compose.runtime:runtime-rxjava2:1.12.1")
++      implementation("androidx.compose.runtime:runtime-rxjava2:1.13.0")
+ }
+ ```
+ 
+@@ -247,7 +249,7 @@ dependencies {
+ ```groovy
+ dependencies {
+       ...
+-      implementation "androidx.compose.runtime:runtime-rxjava2:1.12.1"
++      implementation "androidx.compose.runtime:runtime-rxjava2:1.13.0"
+ }
+ ```
+ 
+@@ -264,7 +266,7 @@ dependencies {
+ ```kotlin
+ dependencies {
+       ...
+-      implementation("androidx.compose.runtime:runtime-rxjava3:1.12.1")
++      implementation("androidx.compose.runtime:runtime-rxjava3:1.13.0")
+ }
+ ```
+ 
+@@ -273,7 +275,7 @@ dependencies {
+ ```groovy
+ dependencies {
+       ...
+-      implementation "androidx.compose.runtime:runtime-rxjava3:1.12.1"
++      implementation "androidx.compose.runtime:runtime-rxjava3:1.13.0"
+ }
+ ```
+ 

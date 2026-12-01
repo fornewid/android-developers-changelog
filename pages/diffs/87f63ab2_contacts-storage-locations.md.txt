@@ -1,0 +1,418 @@
+diff --git a/docs/identity/providers/contacts-provider/contacts-storage-locations.md b/docs/identity/providers/contacts-provider/contacts-storage-locations.md
+index 50829db8..6476a359 100644
+--- a/docs/identity/providers/contacts-provider/contacts-storage-locations.md
++++ b/docs/identity/providers/contacts-provider/contacts-storage-locations.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/providers/contacts-provider/contacts
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/identity/providers/contacts-provider/llms.txt
++
+ Apps may allow users to create and store contacts. These contacts can typically
+ be saved in two locations:
+ 
+@@ -21,33 +23,37 @@ device.
+ ### Retrieve the default account
+ 
+ To determine the default account for new contacts, use the
+-[`ContactsContract.RawContacts.DefaultAccount`](https://developer.android.com/reference/android/provider/ContactsContract.RawContacts.DefaultAccount)
++[`ContactsContract.RawContacts.DefaultAccount`](https://developer.android.com/reference/android/provider/ContactsContract.RawContacts.DefaultAccount.md.txt)
+ 
+-Call [`getDefaultAccountForNewContacts()`](https://developer.android.com/reference/android/provider/ContactsContract.RawContacts.DefaultAccount#getDefaultAccountForNewContacts(android.content.ContentResolver)) to get the
+-[`ContactsContrast.RawContacts.DefaultAccount.DefaultAccountAndState`](https://developer.android.com/reference/android/provider/ContactsContract.RawContacts.DefaultAccount.DefaultAccountAndState)
++Call [`getDefaultAccountForNewContacts()`](https://developer.android.com/reference/android/provider/ContactsContract.RawContacts.DefaultAccount.md.txt#getDefaultAccountForNewContacts(android.content.ContentResolver)) to get the
++[`ContactsContrast.RawContacts.DefaultAccount.DefaultAccountAndState`](https://developer.android.com/reference/android/provider/ContactsContract.RawContacts.DefaultAccount.DefaultAccountAndState.md.txt)
+ object. This object contains information about the default account setting.
+ 
+ ### Kotlin
+ 
+-    import ContactsContrast.RawContacts
+-    import ContactsContrast.RawContacts.DefaultAccount
+-    import ContactsContrast.RawContacts.DefaultAccount.DefaultAccountAndState
++```kotlin
++import ContactsContrast.RawContacts
++import ContactsContrast.RawContacts.DefaultAccount
++import ContactsContrast.RawContacts.DefaultAccount.DefaultAccountAndState
+ 
+-    val defaultAccountAndState: DefaultAccountAndState =
+-      DefaultAccount.getDefaultAccountForNewContacts(
+-          getContentResolver()
+-      )
++val defaultAccountAndState: DefaultAccountAndState =
++  DefaultAccount.getDefaultAccountForNewContacts(
++      getContentResolver()
++  )
++```
+ 
+ ### Java
+ 
+-    import ContactsContrast.RawContacts;
+-    import ContactsContrast.RawContacts.DefaultAccount;
+-    import ContactsContrast.RawContacts.DefaultAccount.DefaultAccountAndState;
++```java
++import ContactsContrast.RawContacts;
++import ContactsContrast.RawContacts.DefaultAccount;
++import ContactsContrast.RawContacts.DefaultAccount.DefaultAccountAndState;
+ 
+-    DefaultAccountAndState defaultAccountAndState =
+-      DefaultAccount.getDefaultAccountForNewContacts(
+-        getContentResolver()
+-      );
++DefaultAccountAndState defaultAccountAndState =
++  DefaultAccount.getDefaultAccountForNewContacts(
++    getContentResolver()
++  );
++```
+ 
+ The `DefaultAccountAndState` object contains:
+ 
+@@ -61,52 +67,56 @@ Here's an example of how to parse the `DefaultAccountAndState` object:
+ 
+ ### Kotlin
+ 
+-    // Retrieves the state of default account.
+-    val defaultAccountState = defaultAccountAndState.state
+-    var defaultAccountName: String? = null
+-    var defaultAccountType: String? = null
+-
+-    when (defaultAccountState) {
+-        // Default account is set to a cloud or a SIM account.
+-        DefaultAccountState.DEFAULT_ACCOUNT_STATE_CLOUD,
+-        DefaultAccountState.DEFAULT_ACCOUNT_STATE_SIM -> {
+-            defaultAccountName = defaultAccountAndState.account?.name
+-            defaultAccountType = defaultAccountAndState.account?.type
+-        }
+-        // Default account is set to the local account on the device.
+-        DefaultAccountState.DEFAULT_ACCOUNT_STATE_LOCAL -> {
+-            defaultAccountName = RawContacts.getLocalAccountType()
+-            defaultAccountType = RawContacts.getLocalAccountName()
+-        }
+-        // Default account is not set.
+-        DefaultAccountState.DEFAULT_ACCOUNT_STATE_NOT_SET -> {
+-        }
++```kotlin
++// Retrieves the state of default account.
++val defaultAccountState = defaultAccountAndState.state
++var defaultAccountName: String? = null
++var defaultAccountType: String? = null
++
++when (defaultAccountState) {
++    // Default account is set to a cloud or a SIM account.
++    DefaultAccountState.DEFAULT_ACCOUNT_STATE_CLOUD,
++    DefaultAccountState.DEFAULT_ACCOUNT_STATE_SIM -> {
++        defaultAccountName = defaultAccountAndState.account?.name
++        defaultAccountType = defaultAccountAndState.account?.type
++    }
++    // Default account is set to the local account on the device.
++    DefaultAccountState.DEFAULT_ACCOUNT_STATE_LOCAL -> {
++        defaultAccountName = RawContacts.getLocalAccountType()
++        defaultAccountType = RawContacts.getLocalAccountName()
++    }
++    // Default account is not set.
++    DefaultAccountState.DEFAULT_ACCOUNT_STATE_NOT_SET -> {
+     }
++}
++```
+ 
+ ### Java
+ 
+-    // Retrieves the state of default account.
+-    var defaultAccountState = defaultAccountAndState.getState();
+-    String defaultAccountName = null;
+-    String defaultAccountType = null;
+-
+-    switch (defaultAccountState) {
+-      // Default account is set to a cloud or a SIM account.
+-      case DefaultAccountState.DEFAULT_ACCOUNT_STATE_CLOUD:
+-      case DefaultAccountState.DEFAULT_ACCOUNT_STATE_SIM:
+-        defaultAccountName = defaultAccountAndState.getAccount().name;
+-        defaultAccountType = defaultAccountAndState.getAccount().type;
+-        break;
+-      // Default account is set to the local account on the device.
+-      case  DefaultAccountState.DEFAULT_ACCOUNT_STATE_LOCAL:
+-        defaultAccountName = RawContacts.getLocalAccountType();
+-        defaultAccountType = RawContacts.getLocalAccountName();
+-        break;
+-
+-      // Default account is not set.
+-      case DefaultAccountState.DEFAULT_ACCOUNT_STATE_NOT_SET:
+-        break;
+-    }
++```java
++// Retrieves the state of default account.
++var defaultAccountState = defaultAccountAndState.getState();
++String defaultAccountName = null;
++String defaultAccountType = null;
++
++switch (defaultAccountState) {
++  // Default account is set to a cloud or a SIM account.
++  case DefaultAccountState.DEFAULT_ACCOUNT_STATE_CLOUD:
++  case DefaultAccountState.DEFAULT_ACCOUNT_STATE_SIM:
++    defaultAccountName = defaultAccountAndState.getAccount().name;
++    defaultAccountType = defaultAccountAndState.getAccount().type;
++    break;
++  // Default account is set to the local account on the device.
++  case  DefaultAccountState.DEFAULT_ACCOUNT_STATE_LOCAL:
++    defaultAccountName = RawContacts.getLocalAccountType();
++    defaultAccountType = RawContacts.getLocalAccountName();
++    break;
++
++  // Default account is not set.
++  case DefaultAccountState.DEFAULT_ACCOUNT_STATE_NOT_SET:
++    break;
++}
++```
+ 
+ ### Create contacts without specifying an account
+ 
+@@ -120,12 +130,16 @@ holds the operations to insert the raw contact and its associated data.
+ 
+ ### Kotlin
+ 
+-    val ops = ArrayList<ContentProviderOperation>()
++```kotlin
++val ops = ArrayList<ContentProviderOperation>()
++```
+ 
+ ### Java
+ 
+-    ArrayList<ContentProviderOperation> ops =
+-            new ArrayList<ContentProviderOperation>();
++```java
++ArrayList<ContentProviderOperation> ops =
++        new ArrayList<ContentProviderOperation>();
++```
+ 
+ Create a new `ContentProviderOperation` to insert the raw contact. Since you're
+ not specifying an account, you don't need to include the `ACCOUNT_TYPE` and
+@@ -133,18 +147,22 @@ not specifying an account, you don't need to include the `ACCOUNT_TYPE` and
+ 
+ ### Kotlin
+ 
+-    val op = ContentProviderOperation.newInsert(
+-        ContactsContract.RawContacts.CONTENT_URI
+-    )
+-    ops.add(op.build())
++```kotlin
++val op = ContentProviderOperation.newInsert(
++    ContactsContract.RawContacts.CONTENT_URI
++)
++ops.add(op.build())
++```
+ 
+ ### Java
+ 
+-    ContentProviderOperation.Builder op =
+-        ContentProviderOperation.newInsert(
+-            ContactsContract.RawContacts.CONTENT_URI
+-        );
+-    ops.add(op.build());
++```java
++ContentProviderOperation.Builder op =
++    ContentProviderOperation.newInsert(
++        ContactsContract.RawContacts.CONTENT_URI
++    );
++ops.add(op.build());
++```
+ 
+ Add other `ContentProviderOperation` objects to the ops list to include the
+ contact fields (like name, phone number, email). Then execute the batch
+@@ -152,23 +170,27 @@ operation to create the contact.
+ 
+ ### Kotlin
+ 
+-    try {
+-        getContentResolver().applyBatch(
+-            ContactsContract.AUTHORITY, ops
+-        )
+-    } catch (e: Exception) {
+-        // Handle exceptions
+-    }
++```kotlin
++try {
++    getContentResolver().applyBatch(
++        ContactsContract.AUTHORITY, ops
++    )
++} catch (e: Exception) {
++    // Handle exceptions
++}
++```
+ 
+ ### Java
+ 
+-    try {
+-        getContentResolver().applyBatch(
+-            ContactsContract.AUTHORITY, ops
+-        );
+-    } catch (Exception e) {
+-        // Handle exceptions
+-    }
++```java
++try {
++    getContentResolver().applyBatch(
++        ContactsContract.AUTHORITY, ops
++    );
++} catch (Exception e) {
++    // Handle exceptions
++}
++```
+ 
+ ### Create contacts in a cloud account
+ 
+@@ -179,12 +201,16 @@ Create a new `ArrayList` of `ContentProviderOperation` objects.
+ 
+ ### Kotlin
+ 
+-    val ops = ArrayList<ContentProviderOperation>()
++```kotlin
++val ops = ArrayList<ContentProviderOperation>()
++```
+ 
+ ### Java
+ 
+-    ArrayList<ContentProviderOperation> ops =
+-        new ArrayList<ContentProviderOperation>();
++```java
++ArrayList<ContentProviderOperation> ops =
++    new ArrayList<ContentProviderOperation>();
++```
+ 
+ Create a new `ContentProviderOperation` to insert the raw contact. Use the
+ `withValue()` method to specify the account type and account name of the
+@@ -192,34 +218,38 @@ selected cloud account.
+ 
+ ### Kotlin
+ 
+-    val op = ContentProviderOperation.newInsert(
++```kotlin
++val op = ContentProviderOperation.newInsert(
++    ContactsContract.RawContacts.CONTENT_URI
++)
++    .withValue(
++        ContactsContract.RawContacts.ACCOUNT_TYPE,
++        selectedAccount.type
++    )
++    .withValue(
++        ContactsContract.RawContacts.ACCOUNT_NAME,
++        selectedAccount.name
++    )
++ops.add(op.build())
++```
++
++### Java
++
++```java
++ContentProviderOperation.Builder op =
++    ContentProviderOperation.newInsert(
+         ContactsContract.RawContacts.CONTENT_URI
+     )
+         .withValue(
+             ContactsContract.RawContacts.ACCOUNT_TYPE,
+-            selectedAccount.type
++            selectedAccount.getType()
+         )
+         .withValue(
+             ContactsContract.RawContacts.ACCOUNT_NAME,
+-            selectedAccount.name
+-        )
+-    ops.add(op.build())
+-
+-### Java
+-
+-    ContentProviderOperation.Builder op =
+-        ContentProviderOperation.newInsert(
+-            ContactsContract.RawContacts.CONTENT_URI
+-        )
+-            .withValue(
+-                ContactsContract.RawContacts.ACCOUNT_TYPE,
+-                selectedAccount.getType()
+-            )
+-            .withValue(
+-                ContactsContract.RawContacts.ACCOUNT_NAME,
+-                selectedAccount.getName()
+-            );
+-    ops.add(op.build());
++            selectedAccount.getName()
++        );
++ops.add(op.build());
++```
+ 
+ Add other `ContentProviderOperation` objects to the ops list to include the
+ contact fields and execute the batch operation to create the contact.
+@@ -237,12 +267,16 @@ Create a new `ArrayList` of `ContentProviderOperation` objects.
+ 
+ ### Kotlin
+ 
+-    val ops = ArrayList<ContentProviderOperation>()
++```kotlin
++val ops = ArrayList<ContentProviderOperation>()
++```
+ 
+ ### Java
+ 
+-    ArrayList<ContentProviderOperation> ops =
+-        new ArrayList<ContentProviderOperation>();
++```java
++ArrayList<ContentProviderOperation> ops =
++    new ArrayList<ContentProviderOperation>();
++```
+ 
+ Create a new `ContentProviderOperation` to insert the raw contact. Use
+ `ContactsContract.RawContacts.getLocalAccountName()` and
+@@ -251,7 +285,26 @@ information for the local account.
+ 
+ ### Kotlin
+ 
+-    val op = ContentProviderOperation.newInsert(
++```kotlin
++val op = ContentProviderOperation.newInsert(
++    ContactsContract.RawContacts.CONTENT_URI
++)
++    .withValue(
++        ContactsContract.RawContacts.ACCOUNT_TYPE,
++        ContactsContract.RawContacts.getLocalAccountType()
++    )
++    .withValue(
++        ContactsContract.RawContacts.ACCOUNT_NAME,
++        ContactsContract.RawContacts.getLocalAccountName()
++    )
++ops.add(op.build())
++```
++
++### Java
++
++```java
++ContentProviderOperation.Builder op =
++    ContentProviderOperation.newInsert(
+         ContactsContract.RawContacts.CONTENT_URI
+     )
+         .withValue(
+@@ -261,24 +314,9 @@ information for the local account.
+         .withValue(
+             ContactsContract.RawContacts.ACCOUNT_NAME,
+             ContactsContract.RawContacts.getLocalAccountName()
+-        )
+-    ops.add(op.build())
+-
+-### Java
+-
+-    ContentProviderOperation.Builder op =
+-        ContentProviderOperation.newInsert(
+-            ContactsContract.RawContacts.CONTENT_URI
+-        )
+-            .withValue(
+-                ContactsContract.RawContacts.ACCOUNT_TYPE,
+-                ContactsContract.RawContacts.getLocalAccountType()
+-            )
+-            .withValue(
+-                ContactsContract.RawContacts.ACCOUNT_NAME,
+-                ContactsContract.RawContacts.getLocalAccountName()
+-            );
+-    ops.add(op.build());
++        );
++ops.add(op.build());
++```
+ 
+ Add other `ContentProviderOperation` objects to the ops list to include the
+ contact fields, and execute the batch operations to create the contact.
+\ No newline at end of file

@@ -1,0 +1,22 @@
+diff --git a/docs/kotlin/flow.md b/docs/kotlin/flow.md
+index d2bd5042..e5a03246 100644
+--- a/docs/kotlin/flow.md
++++ b/docs/kotlin/flow.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/kotlin/flow
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/kotlin/flow/llms.txt
++
+ [Video](https://www.youtube.com/watch?v=fSB6_KE95bU)
+ 
+ In coroutines, a *flow* is a type that can emit multiple values
+@@ -177,7 +179,7 @@ terminal operator is called on the flow. In the previous example,
+ having multiple flow collectors causes the data source to fetch the
+ latest news multiple times on different fixed intervals. To optimize and
+ share a flow when multiple consumers collect at the same time, use the
+-[`shareIn`](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow.md.txt#sharein) operator.
++[`shareIn`](https://kotlinlang.org/docs/coroutines-flow.html#convert-cold-flows-to-hot-flows) operator.
+ 
+ ## Catching unexpected exceptions
+ 

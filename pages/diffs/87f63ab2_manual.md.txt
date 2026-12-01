@@ -1,0 +1,378 @@
+diff --git a/docs/training/dependency-injection/manual.md b/docs/training/dependency-injection/manual.md
+index ae9d1788..bc1b846c 100644
+--- a/docs/training/dependency-injection/manual.md
++++ b/docs/training/dependency-injection/manual.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/dependency-injection/manual
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
++
+ [Android's recommended app architecture](https://developer.android.com/jetpack/docs/guide#recommended-app-arch) encourages dividing your code into
+ classes to benefit from separation of concerns, a principle where each class of
+ the hierarchy has a single defined responsibility. This leads to more, smaller
+@@ -24,7 +26,7 @@ depends on a repository, you can pass different implementations of `Repository`
+ with either fakes or mocks to test the different cases.
+ 
+ > [!NOTE]
+-> **Note:** When possible, it's recommended to use [Hilt](https://developer.android.com/training/dependency-injection/hilt-android) rather than manual dependency injection.
++> **Note:** When possible, it's recommended to use [Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt) rather than manual dependency injection.
+ 
+ ## Basics of manual dependency injection
+ 
+@@ -32,7 +34,7 @@ This section covers how to apply manual dependency injection in a real Android
+ app scenario. It walks through an iterated approach of how you might start using
+ dependency injection in your app. The approach improves until it reaches a point
+ that is very similar to what Dagger would automatically generate for you. For
+-more information about Dagger, read [Dagger basics](https://developer.android.com/training/dependency-injection/dagger-basics).
++more information about Dagger, read [Dagger basics](https://developer.android.com/training/dependency-injection/dagger-basics.md.txt).
+ 
+ Consider a **flow** to be a group of screens in your app that correspond to a
+ feature. Login, registration, and checkout are all examples of flows.
+@@ -49,49 +51,53 @@ with all its dependencies.
+ 
+ The `Repository` and `DataSource` classes of the flow look like this:
+ 
+-    class UserRepository(
+-        private val localDataSource: UserLocalDataSource,
+-        private val remoteDataSource: UserRemoteDataSource
+-    ) { ... }
++```kotlin
++class UserRepository(
++    private val localDataSource: UserLocalDataSource,
++    private val remoteDataSource: UserRemoteDataSource
++) { ... }
+ 
+-    class UserLocalDataSource { ... }
+-    class UserRemoteDataSource(
+-        private val loginService: LoginRetrofitService
+-    ) { ... }
++class UserLocalDataSource { ... }
++class UserRemoteDataSource(
++    private val loginService: LoginRetrofitService
++) { ... }
++```
+ 
+ In Compose, `ComponentActivity` is the entry point; the dependency wiring
+ happens once in `onCreate`, and the UI is described by composables called from
+ `setContent`:
+ 
+-    class ApiService {
+-        /* Your API implementation here */
+-    }
++```kotlin
++class ApiService {
++    /* Your API implementation here */
++}
+ 
+-    class UserRepository(private val apiService: ApiService) {
+-        /* Your implementation here */
+-    }
++class UserRepository(private val apiService: ApiService) {
++    /* Your implementation here */
++}
++
++class LoginActivity : ComponentActivity() {
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        // Satisfy the dependencies of LoginViewModel recursively,
++        // then pass what the UI needs into setContent.
++        val apiService = ApiService()
++        val userRepository = UserRepository(apiService)
+ 
+-    class LoginActivity : ComponentActivity() {
+-        override fun onCreate(savedInstanceState: Bundle?) {
+-            super.onCreate(savedInstanceState)
+-            // Satisfy the dependencies of LoginViewModel recursively,
+-            // then pass what the UI needs into setContent.
+-            val apiService = ApiService()
+-            val userRepository = UserRepository(apiService)
+-
+-            setContent {
+-                LoginScreen(userRepository)
+-            }
++        setContent {
++            LoginScreen(userRepository)
+         }
+     }
++}
+ 
+-    @Composable
+-    fun LoginScreen(userRepository: UserRepository) {
+-        val viewModel: LoginViewModel = viewModel(
+-            factory = LoginViewModelFactory(userRepository)
+-        )
+-        // ...
+-    }
++@Composable
++fun LoginScreen(userRepository: UserRepository) {
++    val viewModel: LoginViewModel = viewModel(
++        factory = LoginViewModelFactory(userRepository)
++    )
++    // ...
++}
++```
+ 
+ There are issues with this approach:
+ 
+@@ -107,26 +113,30 @@ this container can be public. In the example, because you only need an instance
+ of `UserRepository`, you can make its dependencies private with the option of
+ making them public in the future if they need to be provided:
+ 
+-    // Container of objects shared across the whole app
+-    class AppContainer {
++```kotlin
++// Container of objects shared across the whole app
++class AppContainer {
+ 
+-        // apiService and userRepository aren't private and will be exposed
+-        val apiService = ApiService()
+-        val userRepository = UserRepository(apiService)
+-    }
++    // apiService and userRepository aren't private and will be exposed
++    val apiService = ApiService()
++    val userRepository = UserRepository(apiService)
++}
++```
+ 
+ Because these dependencies are used across the whole application, they need to
+-be placed in a common place all activities can use: the [`Application`](https://developer.android.com/reference/android/app/Application)
++be placed in a common place all activities can use: the [`Application`](https://developer.android.com/reference/android/app/Application.md.txt)
+ class. Create a custom `Application` class that contains an `AppContainer`
+ instance.
+ 
+-    // Custom Application class that needs to be specified
+-    // in the AndroidManifest.xml file
+-    class MyApplication : Application() {
++```kotlin
++// Custom Application class that needs to be specified
++// in the AndroidManifest.xml file
++class MyApplication : Application() {
+ 
+-        // Instance of AppContainer that will be used by all the Activities of the app
+-        val appContainer = AppContainer()
+-    }
++    // Instance of AppContainer that will be used by all the Activities of the app
++    val appContainer = AppContainer()
++}
++```
+ 
+ > [!NOTE]
+ > **Note:** `AppContainer` is just a regular class with a unique instance shared across the app placed in your `Application` class. However, `AppContainer` is not following the [singleton](https://en.wikipedia.org/wiki/Singleton_pattern) pattern; in Kotlin, it's not an `object`, and in Java, it's not accessed with the typical `Singleton.getInstance` method.
+@@ -135,28 +145,30 @@ With Compose, the same `AppContainer` is still created in the `Application`
+ subclass. You access it either in the activity, before calling `setContent`, or
+ from within a composable, using `LocalContext`:
+ 
+-    class LoginActivity : ComponentActivity() {
+-        override fun onCreate(savedInstanceState: Bundle?) {
+-            super.onCreate(savedInstanceState)
++```kotlin
++class LoginActivity : ComponentActivity() {
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
+ 
+-            val appContainer = (application as MyApplication).appContainer
++        val appContainer = (application as MyApplication).appContainer
+ 
+-            setContent {
+-                LoginScreen(appContainer.userRepository)
+-            }
++        setContent {
++            LoginScreen(appContainer.userRepository)
+         }
+     }
+-
+-    // Alternatively, read AppContainer from inside a composable:
+-    @Composable
+-    fun LoginScreen() {
+-        val context = LocalContext.current
+-        val appContainer = (context.applicationContext as MyApplication).appContainer
+-        val viewModel: LoginViewModel = viewModel(
+-            factory = LoginViewModelFactory(appContainer.userRepository)
+-        )
+-        // ...
+-    }
++}
++
++// Alternatively, read AppContainer from inside a composable:
++@Composable
++fun LoginScreen() {
++    val context = LocalContext.current
++    val appContainer = (context.applicationContext as MyApplication).appContainer
++    val viewModel: LoginViewModel = viewModel(
++        factory = LoginViewModelFactory(appContainer.userRepository)
++    )
++    // ...
++}
++```
+ 
+ We recommend passing dependencies as composable parameters over reaching into
+ `LocalContext` from deep in the tree. This keeps composables testable and their
+@@ -173,48 +185,52 @@ You can move the creation of `LoginViewModel` to the container and provide new
+ objects of that type with a factory. The code for a `LoginViewModelFactory`
+ looks like this:
+ 
+-    // Definition of a Factory interface with a function to create objects of a type
+-    interface Factory<T> {
+-        fun create(): T
+-    }
+-
+-    // Factory for LoginViewModel.
+-    // Since LoginViewModel depends on UserRepository, in order to create instances of
+-    // LoginViewModel, you need an instance of UserRepository that you pass as a parameter.
+-    class LoginViewModelFactory(private val userRepository: UserRepository) : Factory<LoginViewModel> {
+-        override fun create(): LoginViewModel {
+-            return LoginViewModel(userRepository)
+-        }
++```kotlin
++// Definition of a Factory interface with a function to create objects of a type
++interface Factory<T> {
++    fun create(): T
++}
++
++// Factory for LoginViewModel.
++// Since LoginViewModel depends on UserRepository, in order to create instances of
++// LoginViewModel, you need an instance of UserRepository that you pass as a parameter.
++class LoginViewModelFactory(private val userRepository: UserRepository) : Factory<LoginViewModel> {
++    override fun create(): LoginViewModel {
++        return LoginViewModel(userRepository)
+     }
++}
++```
+ 
+ With Compose, the `AppContainer` update still exposes the factory. The factory
+ is then consumed by the `viewModel` composable so the `ViewModel` is scoped to
+ the nearest `ViewModelStoreOwner` (typically the host activity or, with
+ Navigation Compose, a nav entry):
+ 
+-    // AppContainer exposing the factory (unchanged from the snippet above)
+-    class AppContainer {
+-        // ...
+-        val userRepository = UserRepository(localDataSource, remoteDataSource)
+-        val loginViewModelFactory = LoginViewModelFactory(userRepository)
+-    }
+-
+-    // Compose entry point + screen composable
+-    class LoginActivity : ComponentActivity() {
+-        override fun onCreate(savedInstanceState: Bundle?) {
+-            super.onCreate(savedInstanceState)
+-            val appContainer = (application as MyApplication).appContainer
+-            setContent {
+-                LoginScreen(appContainer.loginViewModelFactory)
+-            }
++```kotlin
++// AppContainer exposing the factory (unchanged from the snippet above)
++class AppContainer {
++    // ...
++    val userRepository = UserRepository(localDataSource, remoteDataSource)
++    val loginViewModelFactory = LoginViewModelFactory(userRepository)
++}
++
++// Compose entry point + screen composable
++class LoginActivity : ComponentActivity() {
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        val appContainer = (application as MyApplication).appContainer
++        setContent {
++            LoginScreen(appContainer.loginViewModelFactory)
+         }
+     }
++}
+ 
+-    @Composable
+-    fun LoginScreen(factory: LoginViewModelFactory) {
+-        val viewModel: LoginViewModel = viewModel(factory = factory)
+-        // ...
+-    }
++@Composable
++fun LoginScreen(factory: LoginViewModelFactory) {
++    val viewModel: LoginViewModel = viewModel(factory = factory)
++    // ...
++}
++```
+ 
+ This approach is better than the previous one, but there are still some
+ challenges to consider:
+@@ -248,21 +264,23 @@ multiple instances of `LoginContainer` in the app, so instead of making it a
+ singleton, make it a class with the dependencies the login flow needs from the
+ `AppContainer`.
+ 
+-    class LoginContainer(val userRepository: UserRepository) {
++```kotlin
++class LoginContainer(val userRepository: UserRepository) {
+ 
+-        val loginData = LoginUserData()
++    val loginData = LoginUserData()
+ 
+-        val loginViewModelFactory = LoginViewModelFactory(userRepository)
+-    }
++    val loginViewModelFactory = LoginViewModelFactory(userRepository)
++}
+ 
+-    // AppContainer contains LoginContainer now
+-    class AppContainer {
+-        ...
+-        val userRepository = UserRepository(localDataSource, remoteDataSource)
++// AppContainer contains LoginContainer now
++class AppContainer {
++    ...
++    val userRepository = UserRepository(localDataSource, remoteDataSource)
+ 
+-        // LoginContainer will be null when the user is NOT in the login flow
+-        var loginContainer: LoginContainer? = null
+-    }
++    // LoginContainer will be null when the user is NOT in the login flow
++    var loginContainer: LoginContainer? = null
++}
++```
+ 
+ In Compose, the flow container's lifetime is tied to the composition rather than
+ the host `Activity`. You don't need to mutate a shared
+@@ -274,19 +292,21 @@ parameters or read them from a hoisted `ViewModel`. You have two options:
+ 2. **`remember` at the screen root (for a single-screen flow or when you aren't
+    using Navigation Compose).** Construct the container inside `remember` so it is created once per entry into the composition and garbage-collected when the composable leaves:
+ 
+-    @Composable
+-    fun LoginFlow(appContainer: AppContainer) {
+-        val loginContainer = remember(appContainer) {
+-            LoginContainer(appContainer.userRepository)
+-        }
+-        val viewModel: LoginViewModel = viewModel(
+-            factory = loginContainer.loginViewModelFactory
+-        )
+-        // Render the login flow using loginContainer.loginData and viewModel.
++```kotlin
++@Composable
++fun LoginFlow(appContainer: AppContainer) {
++    val loginContainer = remember(appContainer) {
++        LoginContainer(appContainer.userRepository)
+     }
++    val viewModel: LoginViewModel = viewModel(
++        factory = loginContainer.loginViewModelFactory
++    )
++    // Render the login flow using loginContainer.loginData and viewModel.
++}
++```
+ 
+ > [!NOTE]
+-> **Note:** If you need the container to survive configuration changes, follow the [Saving UI States guide](https://developer.android.com/topic/libraries/architecture/saving-states). You need to handle it the same way you handle process death; otherwise, your app might lose state on devices with less memory.
++> **Note:** If you need the container to survive configuration changes, follow the [Saving UI States guide](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt). You need to handle it the same way you handle process death; otherwise, your app might lose state on devices with less memory.
+ 
+ ## Conclusion
+ 
+@@ -301,11 +321,11 @@ manage the scope and lifecycle of the containers yourself, optimizing and
+ discarding containers that are no longer needed in order to free up memory.
+ Doing this incorrectly can lead to subtle bugs and memory leaks in your app.
+ 
+-In the [Dagger section](https://developer.android.com/training/dependency-injection/dagger-basics), you'll learn how you can use Dagger to automate this
++In the [Dagger section](https://developer.android.com/training/dependency-injection/dagger-basics.md.txt), you'll learn how you can use Dagger to automate this
+ process and generate the same code you would have written by hand otherwise.
+ 
+ ## Additional resources
+ 
+ ### Views content
+ 
+-- [Manual dependency injection (Views)](https://developer.android.com/topic/architecture/views/dependency-injection/manual-views)
+\ No newline at end of file
++- [Manual dependency injection (Views)](https://developer.android.com/topic/architecture/views/dependency-injection/manual-views.md.txt)
+\ No newline at end of file

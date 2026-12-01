@@ -1,0 +1,13 @@
+diff --git a/docs/guide/navigation/navigation-3/recipes/basicparcelable.md b/docs/guide/navigation/navigation-3/recipes/basicparcelable.md
+index 8c656a5d..cfd15017 100644
+--- a/docs/guide/navigation/navigation-3/recipes/basicparcelable.md
++++ b/docs/guide/navigation/navigation-3/recipes/basicparcelable.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/basicpa
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
++
+ # Basic Parcelable Recipe
+ 
+ This recipe shows a basic example of how to create a persistent back stack that survives configuration changes, without using `kotlinx.serialization`. Instead, it uses Android's `Parcelable` and the [`kotlin-parcelize`](https://developer.android.com/kotlin/parcelize.md.txt) plugin to save and restore the navigation state.

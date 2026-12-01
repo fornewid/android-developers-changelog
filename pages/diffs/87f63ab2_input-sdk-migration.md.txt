@@ -1,0 +1,248 @@
+diff --git a/docs/games/playgames/input-sdk-migration.md b/docs/games/playgames/input-sdk-migration.md
+index d1ae9c5e..02527752 100644
+--- a/docs/games/playgames/input-sdk-migration.md
++++ b/docs/games/playgames/input-sdk-migration.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/input-sdk-migration
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/llms.txt
++
+ This guide describes how to migrate your game to use the latest
+ Input SDK. The 1.0.0-beta SDK has substantial improvements over the
+ previous 0.0.4 preview. You should migrate from the earlier previews as soon as
+@@ -38,19 +40,23 @@ Remove `()` from the class definition since there's no constructor to invoke in
+ 
+ Locate your `InputMappingProvider` implementation:
+ 
+-    class MyInputMapProvider : InputMappingProvider() {
+-        override fun onProvideInputMap(): InputMap {
+-            TODO("Not yet implemented")
+-        }
++```kotlin
++class MyInputMapProvider : InputMappingProvider() {
++    override fun onProvideInputMap(): InputMap {
++        TODO("Not yet implemented")
+     }
++}
++```
+ 
+ And update it to this:
+ 
+-    class MyInputMapProvider : InputMappingProvider {
+-        override fun onProvideInputMap(): InputMap {
+-            TODO("Not yet implemented")
+-        }
++```kotlin
++class MyInputMapProvider : InputMappingProvider {
++    override fun onProvideInputMap(): InputMap {
++        TODO("Not yet implemented")
+     }
++}
++```
+ 
+ <br />
+ 
+@@ -63,23 +69,27 @@ interface rather than extending a class.
+ 
+ Locate where you extend `InputMappingProvider`:
+ 
+-    public class MyInputMapProvider extends InputMappingProvider {
+-        @NonNull
+-        @Override
+-        public InputMap onProvideInputMap() {
+-            // TODO: return an InputMap
+-        }
++```java
++public class MyInputMapProvider extends InputMappingProvider {
++    @NonNull
++    @Override
++    public InputMap onProvideInputMap() {
++        // TODO: return an InputMap
+     }
++}
++```
+ 
+ And change it to implement `InputMappingProvider`:
+ 
+-    public class MyInputMapProvider implements InputMappingProvider {
+-        @NonNull
+-        @Override
+-        public InputMap onProvideInputMap() {
+-            // TODO: return an InputMap
+-        }
++```java
++public class MyInputMapProvider implements InputMappingProvider {
++    @NonNull
++    @Override
++    public InputMap onProvideInputMap() {
++        // TODO: return an InputMap
+     }
++}
++```
+ 
+ <br />
+ 
+@@ -100,45 +110,53 @@ To register your input map provider, locate your call to `registerInputMappingPr
+ 
+ <br />
+ 
+-    private val myInputMapProvider by lazy {
+-        MyInputMapProvider()
+-    }
++```kotlin
++private val myInputMapProvider by lazy {
++    MyInputMapProvider()
++}
+ 
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        setContentView(R.layout.activity_main)
++override fun onCreate(savedInstanceState: Bundle?) {
++    super.onCreate(savedInstanceState)
++    setContentView(R.layout.activity_main)
+ 
+-        val inputMappingClient = Input.getInputMappingClient(this)
+-        inputMappingClient.registerInputMappingProvider(myInputMapProvider)
+-    }
++    val inputMappingClient = Input.getInputMappingClient(this)
++    inputMappingClient.registerInputMappingProvider(myInputMapProvider)
++}
++```
+ 
+ And replace it with `setInputMappingProvider`:
+ 
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        setContentView(R.layout.activity_main)
++```kotlin
++override fun onCreate(savedInstanceState: Bundle?) {
++    super.onCreate(savedInstanceState)
++    setContentView(R.layout.activity_main)
+ 
+-        val inputMappingClient = Input.getInputMappingClient(this)
+-        inputMappingClient.setInputMappingProvider(MyInputMapProvider())
+-    }
++    val inputMappingClient = Input.getInputMappingClient(this)
++    inputMappingClient.setInputMappingProvider(MyInputMapProvider())
++}
++```
+ 
+ To clear your input map, locate your call to `unregisterInputMappingProvider`:
+ 
+-    override fun onDestroy() {
+-        val inputMappingClient = Input.getInputMappingClient(this)
+-        inputMappingClient.unregisterInputMappingProvider(myInputMapProvider)
++```kotlin
++override fun onDestroy() {
++    val inputMappingClient = Input.getInputMappingClient(this)
++    inputMappingClient.unregisterInputMappingProvider(myInputMapProvider)
+ 
+-        super.onDestroy()
+-    }
++    super.onDestroy()
++}
++```
+ 
+ And replace it with `clearInputMappingprovider`:
+ 
+-    override fun onDestroy() {
+-        val inputMappingClient = Input.getInputMappingClient(this)
+-        inputMappingClient.clearInputMappingProvider()
++```kotlin
++override fun onDestroy() {
++    val inputMappingClient = Input.getInputMappingClient(this)
++    inputMappingClient.clearInputMappingProvider()
+ 
+-        super.onDestroy()
+-    }
++    super.onDestroy()
++}
++```
+ 
+ <br />
+ 
+@@ -149,48 +167,56 @@ And replace it with `clearInputMappingprovider`:
+ To register your input map provider, locate your call to
+ `registerInputMappingProvider`:
+ 
+-    private final MyInputMapProvider myInputMapProvider = new MyInputMapProvider();
++```java
++private final MyInputMapProvider myInputMapProvider = new MyInputMapProvider();
+ 
+-    @Override
+-    protected void onCreate(Bundle savedInstanceState) {
+-        super.onCreate(savedInstanceState);
+-        setContentView(R.layout.activity_main);
++@Override
++protected void onCreate(Bundle savedInstanceState) {
++    super.onCreate(savedInstanceState);
++    setContentView(R.layout.activity_main);
+ 
+-        InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
+-        inputMappingClient.registerInputMappingProvider(myInputMapProvider);
+-    }
++    InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
++    inputMappingClient.registerInputMappingProvider(myInputMapProvider);
++}
++```
+ 
+ And replace it with `setInputMappingProvider`:
+ 
+-    @Override
+-    protected void onCreate(Bundle savedInstanceState) {
+-        super.onCreate(savedInstanceState);
+-        setContentView(R.layout.activity_main);
++```java
++@Override
++protected void onCreate(Bundle savedInstanceState) {
++    super.onCreate(savedInstanceState);
++    setContentView(R.layout.activity_main);
+ 
+-        InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
+-        inputMappingClient.setInputMappingProvider(new MyInputMapProvider());
+-    }
++    InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
++    inputMappingClient.setInputMappingProvider(new MyInputMapProvider());
++}
++```
+ 
+ To clear your input mapping provider, locate your call to
+ `unregisterInputMappingProvider`:
+ 
+-    @Override
+-    protected void onDestroy() {
+-        InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
+-        inputMappingClient.unregisterInputMappingProvider(myInputMapProvider);
++```java
++@Override
++protected void onDestroy() {
++    InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
++    inputMappingClient.unregisterInputMappingProvider(myInputMapProvider);
+ 
+-        super.onDestroy();
+-    }
++    super.onDestroy();
++}
++```
+ 
+ And replace it with `clearInputMappingProvider`:
+ 
+-    @Override
+-    protected void onDestroy() {
+-        InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
+-        inputMappingClient.clearInputMappingProvider();
++```java
++@Override
++protected void onDestroy() {
++    InputMappingClient inputMappingClient = Input.getInputMappingClient(this);
++    inputMappingClient.clearInputMappingProvider();
+ 
+-        super.onDestroy();
+-    }
++    super.onDestroy();
++}
++```
+ 
+ <br />
+ 

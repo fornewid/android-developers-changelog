@@ -1,0 +1,36 @@
+diff --git a/docs/develop/sensors-and-location/location/permissions/background.md b/docs/develop/sensors-and-location/location/permissions/background.md
+index 0f3b7ccf..1134e845 100644
+--- a/docs/develop/sensors-and-location/location/permissions/background.md
++++ b/docs/develop/sensors-and-location/location/permissions/background.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/sensors-and-location/location/permiss
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/sensors-and-location/location/permissions/llms.txt
++
+ This page discusses the following:
+ 
+ - How to request background location access.
+@@ -33,11 +35,11 @@ permission depends on your app's target SDK version.
+ ### App targets Android 11 or higher
+ 
+ If your app hasn't been granted the `ACCESS_BACKGROUND_LOCATION` permission, and
+-[`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) returns `true`, show an
++[`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) returns `true`, show an
+ educational UI to users that includes the following:
+ 
+ - A clear explanation of why your app's feature needs access to background location.
+-- The user-visible label of the settings option that grants background location (for example, **Allow all the time** in figure 7). You can call [`getBackgroundPermissionOptionLabel()`](https://developer.android.com/reference/android/content/pm/PackageManager#getBackgroundPermissionOptionLabel()) to get this label. The return value of this method is localized to the user's device language preference.
++- The user-visible label of the settings option that grants background location (for example, **Allow all the time** in figure 7). You can call [`getBackgroundPermissionOptionLabel()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#getBackgroundPermissionOptionLabel()) to get this label. The return value of this method is localized to the user's device language preference.
+ - An option for users to decline the permission. If users decline background location access, they should be able to continue using your app.
+ 
+ ![Users can tap the system notification to change location
+@@ -54,7 +56,7 @@ permissions, you don't need to make any changes to support this behavior.
+ 
+ ## User can affect background location accuracy
+ 
+-If the [user requests approximate location](https://developer.android.com/develop/sensors-and-location/location/permissions/runtime#approximate-request), the user's choices in the
++If the [user requests approximate location](https://developer.android.com/develop/sensors-and-location/location/permissions/runtime.md.txt#approximate-request), the user's choices in the
+ location permissions dialog also apply to background location. In other words,
+ if the user grants your app the `ACCESS_BACKGROUND_LOCATION` permission but
+ grants only approximate location access in the foreground, your app has only

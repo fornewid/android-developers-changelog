@@ -1,0 +1,22 @@
+diff --git a/docs/games/playgames/native-pc/checklist.md b/docs/games/playgames/native-pc/checklist.md
+index 46ad16a5..b4d6e855 100644
+--- a/docs/games/playgames/native-pc/checklist.md
++++ b/docs/games/playgames/native-pc/checklist.md
+@@ -24,7 +24,7 @@ practices before you submit it for review on Google Play Games on PC.
+ - **Add Play Install Referrer:** Integrate the Install Referrer API if you need to track user acquisition sources for PC. For more information, see the [Install Referrer guide](https://developer.android.com/games/playgames/native-pc/install_referrer.md.txt).
+ - **Handle initialization errors:** To use the SDK, call `GooglePlayInitialize` (C++) or `GooglePlayInitialization.InitializeAsync` (C#) to initialize the API. You must call this and verify that the continuation callback completes with `InitializeResult::ok()` (C++) or `Result.IsOk` (C#) returns `true` before you can use any other API.
+ - **Handle mandatory shutdown:** Handle `kActionRequiredShutdownClientProcess` by shutting down the client process as soon as possible.
+-- **Handle Google Play Games installation requirements:** Handle `kSdkRuntimeUnavailable` by informing users that Google Play Games and the SDK runtime must be installed to proceed.
++- **Handle Google Play Games installation requirements:** Handle `kSdkRuntimeNotInstalled` by informing users that Google Play Games and the SDK runtime must be installed to proceed.
+ - **Handle Google Play Games updates:** Handle `kSdkRuntimeUpdateRequired` by notifying users that a Google Play Games runtime update is required.
+ 
+ > [!NOTE]
+@@ -51,7 +51,7 @@ practices before you submit it for review on Google Play Games on PC.
+ ## Package, test, and publish your game
+ 
+ - **Package the WAB:** Use the Play Publishing Tool to package your game into a Windows App Bundle (WAB). The WAB file must be under the 10 GB file size limit for Installer Publishing and 200 GB for Play Managed Publishing. For more information, see [Play Managed Publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation.md.txt) or [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt).
+-- **Use the latest SDKs and tools:** Compile and package your release with the [latest versions](https://developer.android.com/games/playgames/native-pc/downloads) of the Play Games PC SDK, Play Games PC Unity SDK, Play PC developer tool, and Play publishing tool.
++- **Use the latest SDKs and tools:** Compile and package your release with the [latest versions](https://developer.android.com/games/playgames/native-pc/downloads.md.txt) of the Play Games PC SDK, Play Games PC Unity SDK, Play PC developer tool, and Play publishing tool.
+ - **Confirm if elevation is required:** If your Installer, Launcher, or Uninstaller needs to be run as admin every time it is launched, remember to check whether you have set `INSTALLER_REQUIRES_ELEVATION`, `LAUNCHER_REQUIRES_ELEVATION`, or `UNINSTALLER_REQUIRES_ELEVATION` to `true`. Otherwise, they won't run with admin privileges, which will lead to startup failure. See [WAB Config File Format](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt#convert-wab) for more details.
+ - **Submit third-party launcher installers:** If you use a third-party launcher, submit its installer inside the WAB. For more information, see the [Installer publishing guide](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt).
+ - **Handle Auto-Play session token:** If you enable Auto-Play by setting `acceptsCommandLineArguments="true"` in `play_publishing_config.xml`, verify that your installer extracts the `--g_session_token=<token>` command-line argument and uses it to launch the game. Make sure your installer handles the fallback case where the token isn't present. For more information, see the [Launcher FAQ](https://developer.android.com/games/playgames/native-pc/faq.md.txt#Launcher).

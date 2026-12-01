@@ -1,0 +1,269 @@
+diff --git a/docs/guide/topics/resources/more-resources.md b/docs/guide/topics/resources/more-resources.md
+index 333c3e41..73cb780a 100644
+--- a/docs/guide/topics/resources/more-resources.md
++++ b/docs/guide/topics/resources/more-resources.md
+@@ -6,27 +6,27 @@ source: md.txt
+ 
+ This page defines the following types of resources that you can externalize:
+ 
+-[Bool](https://developer.android.com/guide/topics/resources/more-resources#Bool)
++[Bool](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Bool)
+ :   XML resource that carries a boolean value.
+ 
+-[Color](https://developer.android.com/guide/topics/resources/more-resources#Color)
++[Color](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color)
+ :   XML resource that carries a color value (a hexadecimal color).
+ 
+-[Dimension](https://developer.android.com/guide/topics/resources/more-resources#Dimension)
++[Dimension](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension)
+ :   XML resource that carries a dimension value (with a unit of measure).
+ 
+-[ID](https://developer.android.com/guide/topics/resources/more-resources#Id)
++[ID](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Id)
+ :   XML resource that provides a unique identifier for application resources and
+     components.
+ 
+-[Integer](https://developer.android.com/guide/topics/resources/more-resources#Integer)
++[Integer](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Integer)
+ :   XML resource that carries an integer value.
+ 
+-[Integer array](https://developer.android.com/guide/topics/resources/more-resources#IntegerArray)
++[Integer array](https://developer.android.com/guide/topics/resources/more-resources.md.txt#IntegerArray)
+ :   XML resource that provides an array of integers.
+ 
+-[Typed array](https://developer.android.com/guide/topics/resources/more-resources#TypedArray)
+-:   XML resource that provides a `https://developer.android.com/reference/android/content/res/TypedArray` (which you can use
++[Typed array](https://developer.android.com/guide/topics/resources/more-resources.md.txt#TypedArray)
++:   XML resource that provides a `TypedArray` (which you can use
+     for an array of drawables).
+ 
+ ## Bool
+@@ -95,13 +95,16 @@ example:
+ 
+     ### Kotlin
+ 
+-        val screenIsSmall: Boolean = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#getBoolean(int)(R.bool.screen_small)
++    ```kotlin
++    val screenIsSmall: Boolean = resources.getBoolean(R.bool.screen_small)
++    ```
+ 
+     ### Java
+ 
+-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
+-        boolean screenIsSmall = res.https://developer.android.com/reference/android/content/res/Resources#getBoolean(int)(R.bool.screen_small);
+-
++    ```java
++    Resources res = getResources();
++    boolean screenIsSmall = res.getBoolean(R.bool.screen_small);
++    ```
+ 
+     The following layout XML uses the boolean for an attribute:
+ 
+@@ -188,13 +191,16 @@ example:
+ 
+     ### Kotlin
+ 
+-        val color: Int = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#getColor(int)(R.color.opaque_red)
++    ```kotlin
++    val color: Int = resources.getColor(R.color.opaque_red)
++    ```
+ 
+     ### Java
+ 
+-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
+-        int color = res.https://developer.android.com/reference/android/content/res/Resources#getColor(int,%20android.content.res.Resources.Theme)(R.color.opaque_red);
+-
++    ```java
++    Resources res = getResources();
++    int color = res.getColor(R.color.opaque_red);
++    ```
+ 
+     The following layout XML applies the color to an attribute:
+ 
+@@ -304,13 +310,16 @@ example:
+ 
+     ### Kotlin
+ 
+-        val fontSize: Float = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#getDimension(int)(R.dimen.font_size)
++    ```kotlin
++    val fontSize: Float = resources.getDimension(R.dimen.font_size)
++    ```
+ 
+     ### Java
+ 
+-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
+-        float fontSize = res.https://developer.android.com/reference/android/content/res/Resources#getDimension(int)(R.dimen.font_size);
+-
++    ```java
++    Resources res = getResources();
++    float fontSize = res.getDimension(R.dimen.font_size);
++    ```
+ 
+     The following layout XML applies dimensions to attributes:
+ 
+@@ -325,7 +334,7 @@ example:
+ 
+ A unique resource ID defined in XML. Using the name you provide in the `<item>`
+ element, the Android developer tools create a unique integer in your project's `R.java` class, which you can use as an
+-identifier for an application resources, such as a `https://developer.android.com/reference/android/view/View` in your UI layout,
++identifier for an application resources, such as a `View` in your UI layout,
+ or a unique integer for use in your application code, such as an ID for a dialog or a
+ result code.
+ 
+@@ -406,40 +415,48 @@ example:
+ 
+     ### Kotlin
+ 
+-        https://developer.android.com/reference/android/app/Activity#showDialog(int)(R.id.dialog_exit)
++    ```kotlin
++    showDialog(R.id.dialog_exit)
++    ```
+ 
+     ### Java
+ 
+-        https://developer.android.com/reference/android/app/Activity#showDialog(int)(R.id.dialog_exit);
++    ```java
++    showDialog(R.id.dialog_exit);
++    ```
+ 
+     In the same application, the `"dialog_exit"` ID is compared when creating a dialog:
+ 
+     ### Kotlin
+ 
+-        override fun https://developer.android.com/reference/android/app/Activity#onCreateDialog(int)(id: Int): Dialog? {
+-            return when(id) {
+-                R.id.dialog_exit -> {
+-                    ...
+-                }
+-                else -> {
+-                    null
+-                }
++    ```kotlin
++    override fun onCreateDialog(id: Int): Dialog? {
++        return when(id) {
++            R.id.dialog_exit -> {
++                ...
++            }
++            else -> {
++                null
+             }
+         }
++    }
++    ```
+ 
+     ### Java
+ 
+-        protected Dialog https://developer.android.com/reference/android/app/Activity#onCreateDialog(int)(int id) {
+-            Dialog dialog;
+-            switch(id) {
+-            case R.id.dialog_exit:
+-                ...
+-                break;
+-            default:
+-                dialog = null;
+-            }
+-            return dialog;
++    ```java
++    protected Dialog onCreateDialog(int id) {
++        Dialog dialog;
++        switch(id) {
++        case R.id.dialog_exit:
++            ...
++            break;
++        default:
++            dialog = null;
+         }
++        return dialog;
++    }
++    ```
+ 
+ ## Integer
+ 
+@@ -505,12 +522,16 @@ example:
+ 
+     ### Kotlin
+ 
+-        val maxSpeed: Int = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#getInteger(int)(R.integer.max_speed)
++    ```kotlin
++    val maxSpeed: Int = resources.getInteger(R.integer.max_speed)
++    ```
+ 
+     ### Java
+ 
+-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
+-        int maxSpeed = res.https://developer.android.com/reference/android/content/res/Resources#getInteger(int)(R.integer.max_speed);
++    ```java
++    Resources res = getResources();
++    int maxSpeed = res.getInteger(R.integer.max_speed);
++    ```
+ 
+ ## Integer array
+ 
+@@ -594,17 +615,20 @@ example:
+ 
+     ### Kotlin
+ 
+-        val bits: IntArray = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#getIntArray(int)(R.array.bits)
++    ```kotlin
++    val bits: IntArray = resources.getIntArray(R.array.bits)
++    ```
+ 
+     ### Java
+ 
+-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
+-        int[] bits = res.https://developer.android.com/reference/android/content/res/Resources#getIntArray(int)(R.array.bits);
+-
++    ```java
++    Resources res = getResources();
++    int[] bits = res.getIntArray(R.array.bits);
++    ```
+ 
+ ## Typed array
+ 
+-A `https://developer.android.com/reference/android/content/res/TypedArray` defined in XML. You can use
++A `TypedArray` defined in XML. You can use
+ this to create an array of other resources, such as drawables. The array isn't required to be homogeneous, so you can create an array of mixed resource types, but
+ be aware of what and where the data types are in the array so that you can properly obtain
+ each item with the `TypedArray` class's `get...()` methods.
+@@ -621,7 +645,7 @@ file location:
+     resource ID.
+ 
+ compiled resource datatype:
+-:   Resource pointer to a `https://developer.android.com/reference/android/content/res/TypedArray`.
++:   Resource pointer to a `TypedArray`.
+ 
+ resource reference:
+ :
+@@ -690,17 +714,21 @@ example:
+ 
+     ### Kotlin
+ 
+-        val icons: TypedArray = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#obtainTypedArray(int)(R.array.icons)
+-        val drawable: Drawable = icons.https://developer.android.com/reference/android/content/res/TypedArray#getDrawable(int)(0)
++    ```kotlin
++    val icons: TypedArray = resources.obtainTypedArray(R.array.icons)
++    val drawable: Drawable = icons.getDrawable(0)
+ 
+-        val colors: TypedArray = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#obtainTypedArray(int)(R.array.colors)
+-        val color: Int = colors.https://developer.android.com/reference/android/content/res/TypedArray#getColor(int, int)(0,0)
++    val colors: TypedArray = resources.obtainTypedArray(R.array.colors)
++    val color: Int = colors.getColor(0,0)
++    ```
+ 
+     ### Java
+ 
+-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
+-        TypedArray icons = res.https://developer.android.com/reference/android/content/res/Resources#obtainTypedArray(int)(R.array.icons);
+-        Drawable drawable = icons.https://developer.android.com/reference/android/content/res/TypedArray#getDrawable(int)(0);
++    ```java
++    Resources res = getResources();
++    TypedArray icons = res.obtainTypedArray(R.array.icons);
++    Drawable drawable = icons.getDrawable(0);
+ 
+-        TypedArray colors = res.https://developer.android.com/reference/android/content/res/Resources#obtainTypedArray(int)(R.array.colors);
+-        int color = colors.https://developer.android.com/reference/android/content/res/TypedArray#getColor(int, int)(0,0);
+\ No newline at end of file
++    TypedArray colors = res.obtainTypedArray(R.array.colors);
++    int color = colors.getColor(0,0);
++    ```
+\ No newline at end of file

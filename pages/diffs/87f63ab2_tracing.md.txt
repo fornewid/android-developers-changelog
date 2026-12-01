@@ -1,0 +1,189 @@
+diff --git a/docs/develop/ui/compose/tooling/tracing.md b/docs/develop/ui/compose/tooling/tracing.md
+index 1bafb2db..baf9e92a 100644
+--- a/docs/develop/ui/compose/tooling/tracing.md
++++ b/docs/develop/ui/compose/tooling/tracing.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/tooling/tracing
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/tooling/llms.txt
++
+ Traces are often the best source of information when first looking into a
+ performance issue. They allow you to form a hypothesis of what the issue is and
+ where to start looking.
+@@ -42,16 +44,20 @@ The device or emulator you run your trace on must also be at minimum API level
+ 
+ Additionally, you need to add a new dependency on Compose Runtime Tracing:
+ 
+-    implementation("androidx.compose.runtime:runtime-tracing:1.12.1")
++```groovy
++implementation("androidx.compose.runtime:runtime-tracing:1.13.0")
++```
+ 
+-If you are using the [Compose BOM](https://developer.android.com/develop/ui/compose/bom), you don't have to specify the version:
++If you are using the [Compose BOM](https://developer.android.com/develop/ui/compose/bom.md.txt), you don't have to specify the version:
+ 
+-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+-    implementation(composeBom)
+-    // ...
++```kotlin
++val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
++implementation(composeBom)
++// ...
+ 
+-    // dependency without a version
+-    implementation("androidx.compose.runtime:runtime-tracing")
++// dependency without a version
++implementation("androidx.compose.runtime:runtime-tracing")
++```
+ 
+ With this dependency, when you take a system trace that includes recomposition,
+ you can see the composable functions automatically.
+@@ -116,7 +122,7 @@ following Proguard rule:
+     }
+ 
+ These functions may change in the future, but any changes will be mentioned in
+-the Compose [release notes](https://developer.android.com/jetpack/androidx/releases/compose-compiler).
++the Compose [release notes](https://developer.android.com/jetpack/androidx/releases/compose-compiler.md.txt).
+ 
+ Note that keeping the functions in, while incurring some APK size cost, ensures
+ that the APK being profiled is the same one that the app users run.
+@@ -124,7 +130,7 @@ that the APK being profiled is the same one that the app users run.
+ ### Accurate timing
+ 
+ For accurate profiling, like with any performance testing, you need to make the
+-app `profileable` and `non-debuggable` as per [Profileable applications](https://developer.android.com/studio/profile#profileable-apps).
++app `profileable` and `non-debuggable` as per [Profileable applications](https://developer.android.com/studio/profile.md.txt#profileable-apps).
+ 
+ ## Capture a trace from terminal
+ 
+@@ -135,8 +141,10 @@ to perform the steps that Android Studio normally does for you automatically.
+ 
+ First, add the additional dependencies to your app.
+ 
+-    implementation("androidx.tracing:tracing-perfetto:1.0.0")
+-    implementation("androidx.tracing:tracing-perfetto-binary:1.0.0")
++```groovy
++implementation("androidx.tracing:tracing-perfetto:1.0.0")
++implementation("androidx.tracing:tracing-perfetto-binary:1.0.0")
++```
+ 
+ > [!WARNING]
+ > **Warning:** Don't ship `androidx.tracing:tracing-perfetto-binary` with your production app as it has a large effect on your app size.
+@@ -146,44 +154,47 @@ First, add the additional dependencies to your app.
+ 1. Generate a record command using in [Perfetto](https://ui.perfetto.dev/#!/record/instructions).
+ 2. Manually add the `track_event` data source section as per following example:
+ 
+-       adb shell perfetto \
+-         -c - --txt \
+-         -o /data/misc/perfetto-traces/trace \
+-       <<EOF
+-       buffers: {
+-           size_kb: 63488
+-           fill_policy: RING_BUFFER
+-       }
+-       buffers: {
+-           size_kb: 2048
+-           fill_policy: RING_BUFFER
+-       }
+-       data_sources: {
+-           config {
+-               name: "track_event"
+-           }
+-       }
+-       duration_ms: 10000
+-       flush_period_ms: 30000
+-       incremental_state_config {
+-           clear_period_ms: 5000
++   ```bash
++   adb shell perfetto \
++     -c - --txt \
++     -o /data/misc/perfetto-traces/trace \
++   <<EOF
++   buffers: {
++       size_kb: 63488
++       fill_policy: RING_BUFFER
++   }
++   buffers: {
++       size_kb: 2048
++       fill_policy: RING_BUFFER
++   }
++   data_sources: {
++       config {
++           name: "track_event"
+        }
+-       EOF
++   }
++   duration_ms: 10000
++   flush_period_ms: 30000
++   incremental_state_config {
++       clear_period_ms: 5000
++   }
++   EOF
++   ```
+ 
+ ### Capture a trace
+ 
+ 1. Launch the app and prepare the section you want to trace.
+ 2. Enable tracing in the app by issuing a broadcast.
+ 
+-       # set app package variable, e.g. com.google.samples.apps.nowinandroid.debug
+-       # can be found through `adb shell ps -ef` or `adb shell cmd package list packages`
+-       package=<your app process>
+-
+-       # issue a broadcast to enable tracing
+-       adb shell am broadcast \
+-       -a androidx.tracing.perfetto.action.ENABLE_TRACING \
+-       $package/androidx.tracing.perfetto.TracingReceiver
++   ```bash
++   # set app package variable, e.g. com.google.samples.apps.nowinandroid.debug
++   # can be found through `adb shell ps -ef` or `adb shell cmd package list packages`
++   package=<your app process>
+ 
++   # issue a broadcast to enable tracing
++   adb shell am broadcast \
++   -a androidx.tracing.perfetto.action.ENABLE_TRACING \
++   $package/androidx.tracing.perfetto.TracingReceiver
++   ```
+ 3. Start your recording command you created previously.
+ 
+ ### Open the trace
+@@ -201,9 +212,10 @@ macrobenchmarks, you need to:
+ 
+ 1. Add these additional dependencies to the **Macrobenchmark** test module:
+ 
+-       implementation("androidx.tracing:tracing-perfetto:1.0.0")
+-       implementation("androidx.tracing:tracing-perfetto-binary:1.0.0")
+-
++   ```groovy
++   implementation("androidx.tracing:tracing-perfetto:1.0.0")
++   implementation("androidx.tracing:tracing-perfetto-binary:1.0.0")
++   ```
+ 2. Add `androidx.benchmark.fullTracing.enable=true` instrumentation argument
+    before running benchmarks. Check [Macrobenchmark instrumentation
+    arguments](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-instrumentation-args#fulltracing) for more information about Macrobenchmark
+@@ -224,8 +236,10 @@ to debug recompositions, not to measure performance.
+ Add a dependency on Compose Runtime Tracing 1.13.0 or higher to your app
+ module:
+ 
+-    // Compose BOM 2026.11.00+ (runtime-tracing 1.13.0+)
+-    implementation("androidx.compose.runtime:runtime-tracing")
++```kotlin
++// Compose BOM 2026.11.00+ (runtime-tracing 1.13.0+)
++implementation("androidx.compose.runtime:runtime-tracing")
++```
+ 
+ The device or emulator you run your trace on must be at API level 29 or higher.
+ 
+@@ -237,8 +251,9 @@ script to capture a recomposition trace from the terminal.
+ 1. Launch the app and prepare the section you want to trace.
+ 2. Start recording:
+ 
+-       ./record_recomposition_trace.py -p <your app package>
+-
++   ```bash
++   ./record_recomposition_trace.py -p <your app package>
++   ```
+ 3. Use your app to cause recomposition, and then press <kbd>Control+C</kbd> to
+    stop recording. To record for a fixed duration instead, pass the duration in
+    seconds with `-t`, for example `-t 10`.

@@ -1,0 +1,35 @@
+diff --git a/docs/studio/preview/features.md b/docs/studio/preview/features.md
+index 4fc341ce..2b068e56 100644
+--- a/docs/studio/preview/features.md
++++ b/docs/studio/preview/features.md
+@@ -158,4 +158,27 @@ Signed App Bundle flow. This integration supports uploading an initial
+ release of a brand-new app to a Play Console internal test track. You can
+ also use this feature to upload releases of existing apps to other types of
+ test tracks. You need to be registered on Google Play Console to take
+-advantage of this functionality.
+\ No newline at end of file
++advantage of this functionality.
++
++### Editor tabs for profiler tasks and a redesigned Home tab
++
++Starting with Android Studio Stingray 1, profiler tasks open as editor tabs
++instead of inside the **Profiler** tool window. You can work with recordings the
++same way you work with source files: keep several recordings open at once, split
++a tab to compare two recordings side by side, or move a tab to a separate
++window.
++
++- **Recorded tasks:** System Trace, Method Trace, Stack Sampling, Heap Dump, and Native Allocations each open in their own editor tab, as do recordings you reopen from **Past Recordings**.
++- **Live tasks:** Live Telemetry, Java/Kotlin Allocations, and LeakCanary also run in an editor tab. One live task runs at a time; if you split or move its tab, the view moves to the new location instead of being duplicated. Closing the tab stops the task, and the recording is available in **Past Recordings**.
++- **Faster trace viewing:** System Trace and Method Trace recordings open in a new trace viewer that loads and renders large traces faster and more reliably. You can now open much larger method traces than before.
++
++The redesigned **Profiler Home** tab helps you choose the right task. Each task
++has a clearer name and description, and you can hover over a task to see when to
++use it and its tradeoffs, such as the overhead that method tracing adds to
++timing measurements. The **Home** tab also updates several task names: **Live
++View** is now **Live Telemetry** , **Callstack Sample** is now **Stack
++Sampling** , and **Java/Kotlin Method Recording** is now **Method Trace**.
++![](https://developer.android.com/static/studio/releases/assistant/images/profiler-home-tab.png)
++
++To learn more, see [Profile your app performance](https://developer.android.com/studio/profile.md.txt). If you have
++feedback or encounter issues, [report a bug](https://developer.android.com/studio/report-bugs.md.txt).
+\ No newline at end of file

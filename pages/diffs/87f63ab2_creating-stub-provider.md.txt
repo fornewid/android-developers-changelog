@@ -1,0 +1,64 @@
+diff --git a/docs/training/sync-adapters/creating-stub-provider.md b/docs/training/sync-adapters/creating-stub-provider.md
+index 111e18bf..765c3843 100644
+--- a/docs/training/sync-adapters/creating-stub-provider.md
++++ b/docs/training/sync-adapters/creating-stub-provider.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/sync-adapters/creating-stub-provider
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/sync-adapters/llms.txt
++
+ The sync adapter framework is designed to work with device data managed by the flexible and
+ highly secure content provider framework. For this reason, the sync adapter framework expects
+ that an app that uses the framework has already defined a content provider for its local data.
+@@ -15,7 +17,7 @@ If you're developing a new app that transfers data from a server to the device,
+ strongly consider storing the local data in a content provider. Besides their importance for
+ sync adapters, content providers offer a variety of security benefits and are specifically
+ designed to handle data storage on Android systems. To learn more about creating a content
+-provider, see [Creating a Content Provider](https://developer.android.com/guide/topics/providers/content-provider-creating).
++provider, see [Creating a Content Provider](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt).
+ 
+ 
+ However, if you're already storing local data in another form, you can still use a sync
+@@ -28,7 +30,7 @@ mechanism you choose.
+ 
+ If you already have a content provider in your app, you don't need a stub content provider.
+ In that case, you can skip this lesson and proceed to the lesson
+-[Creating a Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter). If you don't yet have a
++[Creating a Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter.md.txt). If you don't yet have a
+ content provider, this lesson shows you how to add a stub content provider that allows you to
+ plug your sync adapter into the framework.
+ 
+@@ -36,7 +38,7 @@ plug your sync adapter into the framework.
+ 
+ 
+ To create a stub content provider for your app, extend the class
+-`https://developer.android.com/reference/android/content/ContentProvider` and stub out its required methods. The following
++`ContentProvider` and stub out its required methods. The following
+ snippet shows you how to create the stub provider:
+ 
+ ### Kotlin
+@@ -160,7 +162,7 @@ public class StubProvider extends ContentProvider {
+ 
+ The sync adapter framework verifies that your app has a content provider by checking that your
+ app has declared a provider in its app manifest. To declare the stub provider in the
+-manifest, add a `https://developer.android.com/guide/topics/manifest/provider-element` element with the following attributes:
++manifest, add a `<provider>` element with the following attributes:
+ 
+ 
+ `android:name="com.example.android.datasync.provider.StubProvider"`
+@@ -186,12 +188,12 @@ manifest, add a `https://developer.android.com/guide/topics/manifest/provider-el
+ `android:syncable="true"`
+ :
+     Sets a flag that indicates that the provider is syncable. If you set this flag to
+-    `true`, you don't have to call `https://developer.android.com/reference/android/content/ContentResolver#setIsSyncable(android.accounts.Account, java.lang.String, int)` in your code. The flag allows the sync adapter framework to make data
++    `true`, you don't have to call `setIsSyncable()` in your code. The flag allows the sync adapter framework to make data
+     transfers with the content provider, but transfers only occur if you do them explicitly.
+ 
+ 
+ The following snippet shows you how to add the
+-`https://developer.android.com/guide/topics/manifest/provider-element` element to the app manifest:
++`<provider>` element to the app manifest:
+ 
+ ```xml
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"

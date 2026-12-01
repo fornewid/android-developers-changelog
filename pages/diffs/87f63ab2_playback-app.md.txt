@@ -1,0 +1,24 @@
+diff --git a/docs/media/implement/playback-app.md b/docs/media/implement/playback-app.md
+index b108cd89..d325a4d3 100644
+--- a/docs/media/implement/playback-app.md
++++ b/docs/media/implement/playback-app.md
+@@ -91,8 +91,7 @@ You shouldn't perform these steps before the app is in the foreground. If your
+ player is in an `Activity` or `Fragment`, this means preparing the player in the
+ `onStart()` lifecycle method on API level 24 and higher or the `onResume()`
+ lifecycle method on API level 23 and below. For a player that's in a `Service`,
+-you can prepare it in `onCreate()`. Refer to the [Exoplayer codelab](https://developer.android.com/codelabs/exoplayer-intro#playeractivity.kt_4) for an
+-example of how to implement lifecycle methods.
++you can prepare it in `onCreate()`.
+ 
+ ### Control the player
+ 
+@@ -115,8 +114,7 @@ resources when the player is no longer needed.
+ If your player is in an `Activity` or `Fragment`, release the player in the
+ `onStop()` lifecycle method on API level 24 and higher or the `onPause()` method
+ on API level 23 and below. For a player that's in a `Service`, you can release
+-it in `onDestroy()`. Refer to the [Exoplayer codelab](https://developer.android.com/codelabs/exoplayer-intro#playeractivity.kt_6) for an example of how
+-to implement lifecycle methods.
++it in `onDestroy()`.
+ 
+ ## Managing playback with a media session
+ 

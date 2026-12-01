@@ -1,0 +1,20 @@
+diff --git a/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/iconsizes-source.md b/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/iconsizes-source.md
+index 0439c958..b427c37b 100644
+--- a/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/iconsizes-source.md
++++ b/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/iconsizes-source.md
+@@ -50,7 +50,14 @@ public class IconSizes(
+     public val large: Dp = 48.dp,
+ ) {
+ 
+-    /** Returns a copy of this IconSizes, optionally overriding some of the values. */
++    /**
++     * Returns a copy of this IconSizes, optionally overriding some of the values.
++     *
++     * @param small the size of a small icon.
++     * @param medium the size of a medium icon. This is the default icon size.
++     * @param large the size of a large icon.
++     * @return a copy of this instance
++     */
+     public fun copy(
+         small: Dp = this.small,
+         medium: Dp = this.medium,

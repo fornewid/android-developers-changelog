@@ -1,0 +1,13 @@
+diff --git a/docs/training/cars/samples.md b/docs/training/cars/samples.md
+index 93fd1dd4..73bc0101 100644
+--- a/docs/training/cars/samples.md
++++ b/docs/training/cars/samples.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/samples
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/cars/llms.txt
++
+ ### Android for Cars samples
+ 
+ Explore our collection of sample apps and codelabs for Android for Cars. [![](http://developer.android.com/static/training/cars/images/showcase-demo.png)](https://github.com/android/car-samples/tree/main/car_app_library)

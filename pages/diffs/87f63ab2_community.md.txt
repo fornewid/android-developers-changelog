@@ -1,0 +1,31 @@
+diff --git a/docs/health-and-fitness/community.md b/docs/health-and-fitness/community.md
+index 09ffebe0..eea5862d 100644
+--- a/docs/health-and-fitness/community.md
++++ b/docs/health-and-fitness/community.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/community
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/health-and-fitness/community/llms.txt
++
+ ![](http://developer.android.com/static/images/cluster-illustrations/communal-experiences.svg)
+ 
+ ### Android Health \& Fitness community resources
+@@ -90,13 +92,13 @@ The Google Fit Android API has been marked as deprecated and will be supported u
+ 
+ ## Latest newsletters
+ 
+-[![](http://developer.android.com/static/images/health-and-fitness/community/newsletters/2025/08/health-and-fitness-august-2025-newsletter.png)](http://developer.android.com/health-and-fitness/community/newsletters/2025/08) Newsletter
++[![](http://developer.android.com/static/images/health-and-fitness/community/newsletters/2025/08/health-and-fitness-august-2025-newsletter.png)](http://developer.android.com/health-and-fitness/community/newsletters/2025/08.md.txt) Newsletter
+ 
+-### [Health \& Fitness Google Developer Newsletter August 2025](http://developer.android.com/health-and-fitness/community/newsletters/2025/08)
++### [Health \& Fitness Google Developer Newsletter August 2025](http://developer.android.com/health-and-fitness/community/newsletters/2025/08.md.txt)
+ 
+-**August 21, 2025** [![](http://developer.android.com/static/images/health-and-fitness/community/newsletters/2025/05/health-and-fitness-may-2025-newsletter.png)](http://developer.android.com/health-and-fitness/community/newsletters/2025/05) Newsletter
++**August 21, 2025** [![](http://developer.android.com/static/images/health-and-fitness/community/newsletters/2025/05/health-and-fitness-may-2025-newsletter.png)](http://developer.android.com/health-and-fitness/community/newsletters/2025/05.md.txt) Newsletter
+ 
+-### [Health \& Fitness Google Developer Newsletter May 2025](http://developer.android.com/health-and-fitness/community/newsletters/2025/05)
++### [Health \& Fitness Google Developer Newsletter May 2025](http://developer.android.com/health-and-fitness/community/newsletters/2025/05.md.txt)
+ 
+ **May 30, 2025**
+ 

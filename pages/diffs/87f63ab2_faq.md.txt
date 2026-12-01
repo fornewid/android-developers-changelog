@@ -1,0 +1,13 @@
+diff --git a/docs/training/app-links/faq.md b/docs/training/app-links/faq.md
+index 284e6908..e6e0b8a6 100644
+--- a/docs/training/app-links/faq.md
++++ b/docs/training/app-links/faq.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links/faq
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/app-links/llms.txt
++
+ ### What happens on devices running lower versions of Android?
+ 
+ Dynamic App Links on Android 15+ uses the same `handle_all_urls` relation type

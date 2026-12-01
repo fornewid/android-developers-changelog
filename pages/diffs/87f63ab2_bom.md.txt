@@ -1,0 +1,126 @@
+diff --git a/docs/develop/ui/compose/bom.md b/docs/develop/ui/compose/bom.md
+index 18502d88..990febc3 100644
+--- a/docs/develop/ui/compose/bom.md
++++ b/docs/develop/ui/compose/bom.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/bom
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/bom/llms.txt
++
+ The Compose Bill of Materials (BOM) lets you manage all of your Compose library
+ versions by specifying only the BOM's version. The BOM itself has links to the
+ stable versions of the different Compose libraries, in such a way that they work
+@@ -17,7 +19,7 @@ new versions.
+ ```kotlin
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
++    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
+     implementation(composeBom)
+     testImplementation(composeBom)
+     androidTestImplementation(composeBom)
+@@ -36,7 +38,7 @@ dependencies {
+ ```groovy
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    Dependency composeBom = platform('androidx.compose:compose-bom:2026.09.00')
++    Dependency composeBom = platform('androidx.compose:compose-bom:2026.11.01')
+     implementation composeBom
+     testImplementation composeBom
+     androidTestImplementation composeBom
+@@ -51,7 +53,7 @@ dependencies {
+ ```
+ 
+ To find out which Compose library versions are mapped to a specific BOM version,
+-check out the [BOM to library version mapping](https://developer.android.com/develop/ui/compose/bom/bom-mapping).
++check out the [BOM to library version mapping](https://developer.android.com/develop/ui/compose/bom/bom-mapping.md.txt).
+ 
+ ## Why isn't the Compose Compiler library included in the BOM?
+ 
+@@ -66,7 +68,7 @@ configuration details.
+ 
+ In versions lower than Kotlin 2.0, consult the [Compose to Kotlin Compatibility
+ Map](https://developer.android.com/jetpack/androidx/releases/compose-kotlin) to identify a compiler version that's compatible
+-with your Kotlin version and see [Compose Compiler](https://developer.android.com/jetpack/androidx/releases/compose-compiler) for
++with your Kotlin version and see [Compose Compiler](https://developer.android.com/jetpack/androidx/releases/compose-compiler.md.txt) for
+ guidance on configuring it.
+ 
+ ## How do I use a different library version than what's designated in the BOM?
+@@ -81,11 +83,11 @@ of the animation library, no matter what version is designated in the BOM:
+ ```kotlin
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
++    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
+     implementation(composeBom)
+ 
+     // Override the BOM version when needed
+-    implementation("androidx.compose.animation:animation:1.13.0-alpha03")
++    implementation("androidx.compose.animation:animation:1.14.0-alpha01")
+ 
+     // ..
+ }
+@@ -96,11 +98,11 @@ dependencies {
+ ```groovy
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    Dependency composeBom = platform("androidx.compose:compose-bom:2026.09.00")
++    Dependency composeBom = platform("androidx.compose:compose-bom:2026.11.01")
+     implementation composeBom
+ 
+     // Override the BOM version when needed
+-    implementation 'androidx.compose.animation:animation:1.13.0-alpha03'
++    implementation 'androidx.compose.animation:animation:1.14.0-alpha01'
+ 
+     // ..
+ }
+@@ -138,9 +140,11 @@ stable versions at the same time.
+ Yes. You can include the BOM itself in the version catalog, and omit the other
+ Compose library versions:
+ 
+-    [libraries]
+-    androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "androidxComposeBom" }
+-    androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
++```toml
++[libraries]
++androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "androidxComposeBom" }
++androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
++```
+ 
+ Don't forget to import the BOM in your module's `build.gradle`:
+ 
+@@ -188,8 +192,8 @@ The Alpha and Beta versions of the BOM are specified by adding `-alpha` and
+ ```kotlin
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    val composeBom = platform("androidx.compose:compose-bom-alpha:2026.09.00")
+-    //            or platform("androidx.compose:compose-bom-beta:2026.09.00")
++    val composeBom = platform("androidx.compose:compose-bom-alpha:2026.11.01")
++    //            or platform("androidx.compose:compose-bom-beta:2026.11.01")
+     implementation(composeBom)
+     // ..
+ }
+@@ -200,8 +204,8 @@ dependencies {
+ ```groovy
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    Dependency composeBom = platform('androidx.compose:compose-bom-alpha:2026.09.00')
+-    //                   or platform('androidx.compose:compose-bom-beta:2026.09.00')
++    Dependency composeBom = platform('androidx.compose:compose-bom-alpha:2026.11.01')
++    //                   or platform('androidx.compose:compose-bom-beta:2026.11.01')
+     implementation composeBom
+     // ..
+ }
+@@ -214,6 +218,6 @@ You can file issues on our [issue tracker](https://issuetracker.google.com/issue
+ ## Recommended for you
+ 
+ - Note: link text is displayed when JavaScript is off
+-- [Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
+-- [ConstraintLayout in Compose](https://developer.android.com/develop/ui/compose/layouts/constraintlayout)
+-- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources)
+\ No newline at end of file
++- [Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3.md.txt)
++- [ConstraintLayout in Compose](https://developer.android.com/develop/ui/compose/layouts/constraintlayout.md.txt)
++- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources.md.txt)
+\ No newline at end of file

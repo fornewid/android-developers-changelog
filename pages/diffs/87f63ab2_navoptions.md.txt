@@ -1,0 +1,110 @@
+diff --git a/docs/guide/navigation/use-graph/navoptions.md b/docs/guide/navigation/use-graph/navoptions.md
+index c39f099e..70734fe7 100644
+--- a/docs/guide/navigation/use-graph/navoptions.md
++++ b/docs/guide/navigation/use-graph/navoptions.md
+@@ -38,8 +38,8 @@ to `navigate()` in context.
+ The following is an example graph consisting of two screens along with an action
+ to navigate from one to the other:
+ 
++
+ ```xml
+-<?xml version="1.0" encoding="utf-8"?>
+ <navigation xmlns:android="http://schemas.android.com/apk/res/android"
+             xmlns:app="http://schemas.android.com/apk/res-auto"
+             xmlns:tools="http://schemas.android.com/tools"
+@@ -74,6 +74,8 @@ to navigate from one to the other:
+ </navigation>
+ ```
+ 
++<br />
++
+ When the navigation graph is inflated, these actions are parsed, and
+ corresponding `NavAction` objects are generated with the configurations defined
+ in the graph. For example, `action_b_to_a` is defined as navigating from
+@@ -84,10 +86,13 @@ settings are captured as `NavOptions` and are attached to the `NavAction`.
+ To follow this `NavAction`, use `NavController.navigate()`, passing the ID of
+ the action, as shown in the following example:
+ 
++
+ ```kotlin
+-    navController.navigate(R.id.action_b_to_a)
++navController.navigate(R.id.action_b_to_a)
+ ```
+ 
++<br />
++
+ ### Apply options programmatically
+ 
+ The previous examples show how to specify `NavOptions` within the navigation
+@@ -95,34 +100,21 @@ graph XML. However, specific options can vary depending on constraints that are
+ unknown at build time. In such cases, the `NavOptions` must be created and set
+ programmatically, as shown in the following example:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ findNavController().navigate(
+-R.id.action_fragmentOne_to_fragmentTwo,
+-null,
+-navOptions { // Use the Kotlin DSL for building NavOptions
+-    anim {
+-        enter = android.R.animator.fade_in
+-        exit = android.R.animator.fade_out
++    R.id.action_fragmentOne_to_fragmentTwo,
++    null,
++    navOptions { // Use the Kotlin DSL for building NavOptions
++        anim {
++            enter = android.R.animator.fade_in
++            exit = android.R.animator.fade_out
++        }
+     }
+-  }
+ )
+ ```
+ 
+-### Java
+-
+-```java
+-NavController navController = NavHostFragment.findNavController(this);
+-  navController.navigate(
+-    R.id.action_fragmentOne_to_fragmentTwo,
+-    null,
+-    new NavOptions.Builder()
+-      .setEnterAnim(android.R.animator.fade_in)
+-      .setExitAnim(android.R.animator.fade_out)
+-      .build()
+-  );
+-```
++<br />
+ 
+ This example uses an extended form of [`navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(int,%20android.os.Bundle,%20androidx.navigation.NavOptions)) and contains additional
+ `Bundle` and `NavOptions` arguments. All variants of `navigate()` have extended
+@@ -134,7 +126,6 @@ versions that accept a `NavOptions` argument.
+ You can also programmatically apply `NavOptions` when navigating to implicit
+ deep links:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ findNavController().navigate(
+@@ -148,18 +139,7 @@ findNavController().navigate(
+ )
+ ```
+ 
+-### Java
+-
+-```java
+-NavController navController = NavHostFragment.findNavController(this);
+-navController.navigate(
+-        deepLinkUri,
+-        new NavOptions.Builder()
+-                .setEnterAnim(android.R.animator.fade_in)
+-                .setExitAnim(android.R.animator.fade_out)
+-                .build()
+-);
+-```
++<br />
+ 
+ This variant of [`navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(android.net.Uri,%20androidx.navigation.NavOptions)) takes a [`Uri`](https://developer.android.com/reference/android/net/Uri.md.txt) for the implicit deep
+ link, as well as the `NavOptions` instance.
+\ No newline at end of file

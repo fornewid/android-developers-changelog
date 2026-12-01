@@ -1,0 +1,40 @@
+diff --git a/docs/studio/write/app-link-indexing.md b/docs/studio/write/app-link-indexing.md
+index 14fbaf59..05ee731b 100644
+--- a/docs/studio/write/app-link-indexing.md
++++ b/docs/studio/write/app-link-indexing.md
+@@ -29,7 +29,7 @@ For more information about how app links work and the benefits they offer, read
+ ## Add intent filters
+ 
+ The App Links Assistant in Android Studio can help you create
+-[intent filters](https://developer.android.com/training/app-links/deep-linking#adding-filters)
++[intent filters](https://developer.android.com/training/app-links/create-deeplinks.md.txt#add-intent)
+ in your manifest and map existing URLs from your website to activities in your app. The App Links
+ Assistant also adds template code in each corresponding activity to handle the
+ intent.
+@@ -61,7 +61,7 @@ To add intent filters and URL handling, follow these steps:
+    `AndroidManifest.xml` file and highlights the changes in the
+    **Preview** field. If you'd like to make any changes, click **Open
+    AndroidManifest.xml** to edit the intent filter. To learn more, see [intent
+-   filters for incoming links](https://developer.android.com/training/app-links/deep-linking#adding-filters).
++   filters for incoming links](https://developer.android.com/training/app-links/create-deeplinks#add-intent).
+ 
+    The main App Links Assistant tool window also displays all existing deep links in the
+    `AndroidManifest.xml` file and lets you quickly fix any misconfigurations by clicking
+@@ -136,7 +136,7 @@ private fun handleIntent(intent: Intent) {
+ After setting up URL support for your app, the App Links Assistant generates a Digital Assets
+ Links file you can use to
+ [associate your website with
+-your app](https://developer.android.com/training/app-links/verify-android-applinks#web-assoc).
++your app](https://developer.android.com/training/app-links/configure-assetlinks#declare-website).
+ 
+ As an alternative to using the Digital Asset Links file, you can
+ [associate your site and app in
+@@ -190,7 +190,7 @@ errors.
+ 
+ Learn more about associating your website with your app through the Digital Asset Links file in
+ [Declare website
+-associations](https://developer.android.com/training/app-links/verify-android-applinks#web-assoc).
++associations](https://developer.android.com/training/app-links/configure-assetlinks#declare-website).
+ 
+ ## Test your Android App Links
+ 

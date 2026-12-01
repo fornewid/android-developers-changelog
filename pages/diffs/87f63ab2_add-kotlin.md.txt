@@ -1,0 +1,364 @@
+diff --git a/docs/kotlin/add-kotlin.md b/docs/kotlin/add-kotlin.md
+index 0d7eeff1..cda1175c 100644
+--- a/docs/kotlin/add-kotlin.md
++++ b/docs/kotlin/add-kotlin.md
+@@ -4,16 +4,18 @@ url: https://developer.android.com/kotlin/add-kotlin
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/kotlin/llms.txt
++
+ Android Studio provides [full support for Kotlin](https://developer.android.com/kotlin), enabling you to add
+ Kotlin files to your existing project and convert Java language code to Kotlin.
+ You can then use all of Android Studio's existing tools with your Kotlin code,
+ including autocomplete, lint checking, refactoring, debugging, and more.
+ 
+ If you're starting a new project and want to use Kotlin, see
+-[Create a project](https://developer.android.com/studio/projects/create-project).
++[Create a project](https://developer.android.com/studio/projects/create-project.md.txt).
+ 
+ For samples, check out our
+-[Kotlin code samples](https://developer.android.com/samples?language=kotlin).
++[Kotlin code samples](https://developer.android.com/samples.md.txt?language=kotlin).
+ 
+ ## Add Kotlin to an existing project
+ 
+@@ -42,11 +44,15 @@ choose **Class** , Android Studio creates a new Kotlin source file with the give
+ name and a matching class definition. If you choose **Interface**, an interface
+ is declared in the file, and so on.
+ 
++> [!NOTE]
++> **Note:** Android Gradle plugin (AGP) 9.0 and higher enables [built-in Kotlin support](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt) and adds an automatic dependency on the Kotlin standard library, so you don't need to apply the `org.jetbrains.kotlin.android` plugin in your build files.
++
+ If this is the first time you have added a new Kotlin class or file to your
+-project directly (not using the Android templates), Android Studio displays a
+-warning that Kotlin is not configured in the project, as shown in figure 3.
+-Configure Kotlin by clicking **Configure** either in the upper right corner of
+-the editor or in the **event log alert** that pops up in the lower-right corner.
++project directly (not using the Android templates) and Kotlin isn't configured
++yet (for example, on AGP 8.x or when built-in Kotlin is disabled), Android
++Studio displays a warning, as shown in figure 3. Configure Kotlin by clicking
++**Configure** either in the upper right corner of the editor or in the **event
++log alert** that pops up in the lower-right corner.
+ ![warning dialog that prompts you to configure Kotlin for your
+ project](https://developer.android.com/static/images/kotlin/configure-kotlin.png) Figure 3. Android Studio displays a warning dialog when Kotlin isn't configured for your project.
+ 
+@@ -54,99 +60,89 @@ Choose the option to configure Kotlin for **All modules containing Kotlin
+ files** when prompted, as shown in figure 4:
+ ![choose to configure Kotlin for all modules that contain Kotlin code](https://developer.android.com/static/images/kotlin/all-modules.png) Figure 4. Choose to configure Kotlin for all modules that contain Kotlin code.
+ 
+-Once you click **OK** , Android Studio adds Kotlin to your project classpath and
+-applies the Kotlin Android plugin to each module that contains Kotlin files.
+-Your `build.gradle` files should look similar to the examples below:
++If your project uses AGP 8.x or has built-in Kotlin disabled, clicking **OK**
++configures the `org.jetbrains.kotlin.android` plugin for your project. If your
++project uses a [version catalog](https://developer.android.com/build/migrate-to-catalogs.md.txt#migrate-plugins), your configuration looks similar to the
++following examples:
+ 
+-### Groovy
++```toml
++# gradle/libs.versions.toml
++[versions]
++kotlin = "2.4.10"
+ 
+-```groovy
+-// Project build.gradle file.
+-buildscript {
+-    ext.kotlin_version = '1.4.10'
+-    ...
+-    dependencies {
+-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+-    }
+-}
++[plugins]
++kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+ ```
+ 
+ ### Kotlin
+ 
+ ```kotlin
+-// Project build.gradle.kts file.
+-buildscript {
+-    extra["kotlin_version"] = "1.4.10"
+-    ...
+-    dependencies {
+-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+-    }
++// Top-level build.gradle.kts
++plugins {
++    alias(libs.plugins.kotlin.android) apply false
+ }
+ ```
+ 
+ ### Groovy
+ 
+ ```groovy
+-// Inside each module using kotlin
++// Top-level build.gradle
+ plugins {
+-    ...
+-    id 'kotlin-android'
+-}
+-
+-...
+-
+-dependencies {
+-    implementation 'androidx.core:core-ktx:1.3.2'
+-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
++    alias(libs.plugins.kotlin.android) apply false
+ }
+ ```
+ 
+ ### Kotlin
+ 
+ ```kotlin
+-// Inside each module using kotlin
++// Module-level build.gradle.kts, in each module that uses Kotlin
+ plugins {
+-    ...
+-    kotlin("android")
++    alias(libs.plugins.kotlin.android)
+ }
++```
+ 
+-...
+-
+-val kotlin_version: String by rootProject.extra
++### Groovy
+ 
+-dependencies {
+-    implementation("androidx.core:core-ktx:1.3.2")
+-    implementation("org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version")
++```groovy
++// Module-level build.gradle, in each module that uses Kotlin
++plugins {
++    alias(libs.plugins.kotlin.android)
+ }
+ ```
+ 
++The Kotlin Gradle plugin also adds the Kotlin standard library (`kotlin-stdlib`)
++automatically, so you don't need to declare it in `dependencies`.
++
+ ## Source organization
+ 
+-By default, new Kotlin files are saved in `src/main/java/`, which makes it easy
+-to see both Kotlin and Java files in one location. If you'd prefer to separate
+-your Kotlin files from your Java files, you can put Kotlin files under
+-`src/main/kotlin/` instead. If you do this, then you also need to include this
+-directory in your [`sourceSets`](https://developer.android.com/build#sourcesets)
+-configuration, as shown below:
++By default, new Kotlin files are saved in `src/main/java/`, which lets you view
++Kotlin and Java files in one location. If you prefer to separate your Kotlin
++files from your Java files, you can put Kotlin files under `src/main/kotlin/`
++instead. AGP includes both `src/main/java/` and `src/main/kotlin/` in the `main`
++[`sourceSets`](https://developer.android.com/build.md.txt#sourcesets) configuration by default.
+ 
+-### Groovy
++If you store Kotlin files in a custom directory outside the default paths, add
++that directory to `AndroidSourceSet.kotlin` in your `sourceSets` block. If you
++previously added Kotlin directories to `java` or `kotlin.sourceSets`, see
++[Migrate to built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt#migration-steps-migrate-kotlin-source-sets). On AGP 8.5 and higher, use
++`kotlin.directories`:
+ 
+-```groovy
++### Kotlin
++
++```kotlin
+ android {
+-    sourceSets {
+-        main.java.srcDirs += 'src/main/kotlin'
++    sourceSets.named("main") {
++        kotlin.directories += "src/custom/kotlin"
+     }
+ }
+ ```
+ 
+-### Kotlin
++### Groovy
+ 
+-```kotlin
++```groovy
+ android {
+-    sourceSets {
+-        getByName("main") {
+-            java.srcDir("src/main/kotlin")
+-        }
++    sourceSets.named("main") {
++        kotlin.directories.add("src/custom/kotlin")
+     }
+ }
+ ```
+@@ -169,40 +165,45 @@ that compiles and runs. However, it's likely that you need to make additional
+ optimizations to the converted code. For example, you might want to refine how
+ the converted code handles nullable types.
+ 
++> [!NOTE]
++> **Note:** For new UI code in Kotlin, build screens with [Jetpack Compose](https://developer.android.com/compose.md.txt) (or [migrate XML Views to Jetpack Compose](https://developer.android.com/develop/ui/compose/migrate/migrate-xml-views-to-jetpack-compose.md.txt) incrementally) instead of creating new fragments and views. The following `Fragment` example shows how Android Studio converts existing view-based Java code.
++
+ In Android, it is common to delay initialization of `View` objects and other
+ components until the fragment or activity they are attached to reaches the
+ appropriate lifecycle state. For example, you may have a reference to a
+ button in one of your fragments, as demonstrated in the following snippet:
+ 
+-    public class JavaFragment extends Fragment {
+-
+-        // Null until onCreateView.
+-        private Button button;
++```java
++public class JavaFragment extends Fragment {
+ 
+-        @Override
+-        public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
+-                Bundle savedInstanceState) {
+-            View root = inflater.inflate(R.layout.fragment_content, container,false);
++    // Null until onCreateView.
++    private Button button;
+ 
+-            // Get a reference to the button in the view, only after the root view is inflated.
+-            button = root.findViewById(R.id.button);
++    @Override
++    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
++            Bundle savedInstanceState) {
++        View root = inflater.inflate(R.layout.fragment_content, container,false);
+ 
+-            return root;
+-        }
++        // Get a reference to the button in the view, only after the root view is inflated.
++        button = root.findViewById(R.id.button);
+ 
+-        @Override
+-        public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+-            super.onViewCreated(view, savedInstanceState);
++        return root;
++    }
+ 
+-            // Not null at this point of time when onViewCreated runs
+-            button.setOnClickListener(new View.OnClickListener() {
+-                @Override
+-                public void onClick(View v) {
+-                    ...
+-                }
+-            });
+-        }
++    @Override
++    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
++        super.onViewCreated(view, savedInstanceState);
++
++        // Not null at this point of time when onViewCreated runs
++        button.setOnClickListener(new View.OnClickListener() {
++            @Override
++            public void onClick(View v) {
++                ...
++            }
++        });
+     }
++}
++```
+ 
+ Even though the button variable is nullable, for all practical purposes it
+ should never be null when used in this example. However, since its value is not
+@@ -210,38 +211,66 @@ assigned at the point of construction, the generated Kotlin code treats `Button`
+ as a nullable type and uses the non-null assertion operator to unwrap the button
+ when adding a click listener, as shown below:
+ 
+-    class JavaFragment : Fragment() {
++```kotlin
++class JavaFragment : Fragment() {
+ 
+-        // Null until onCreateView.
+-        private var button: Button? = null
++    // Null until onCreateView.
++    private var button: Button? = null
+ 
+-        override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+-                savedInstanceState: Bundle?): View? {
+-            ...
+-            // Get a reference to the button in the view, only after the root view is inflated.
+-            button = root.findViewById(R.id.button)
+-            ...
+-        }
++    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
++            savedInstanceState: Bundle?): View? {
++        ...
++        // Get a reference to the button in the view, only after the root view is inflated.
++        button = root.findViewById(R.id.button)
++        ...
++    }
+ 
+-        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+-            super.onViewCreated(view, savedInstanceState)
++    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
++        super.onViewCreated(view, savedInstanceState)
+ 
+-            // Not null at the point of time when onViewCreated fires 
+-            // but force unwrapped nonetheless
+-            button!!.setOnClickListener { }
+-        }
++        // Not null at the point of time when onViewCreated fires 
++        // but force unwrapped nonetheless
++        button!!.setOnClickListener { }
+     }
++}
++```
++
++For properties that share the lifecycle of their containing class, declaring
++the property with `lateinit` avoids unwrapping the reference on every access.
++The following snippet illustrates `lateinit` syntax on the converted class,
++though it isn't the recommended pattern for `Fragment` views because fragments
++can outlive their views:
+ 
+-This conversion is less ideal than using `lateinit` for this case, because you
+-are forced to unwrap the button reference with a non-null assertion or safe-call
+-operator in every place it is accessed.
++```kotlin
++class JavaFragment : Fragment() {
++
++    // Illustrates lateinit syntax only; don't store Fragment views in lateinit
++    // properties because fragments can outlive their views.
++    private lateinit var button: Button
++
++    override fun onCreateView(
++        inflater: LayoutInflater,
++        container: ViewGroup?,
++        savedInstanceState: Bundle?
++    ): View {
++        val root = inflater.inflate(R.layout.fragment_content, container, false)
++        button = root.findViewById(R.id.button)
++        return root
++    }
++
++    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
++        super.onViewCreated(view, savedInstanceState)
++        button.setOnClickListener { }
++    }
++}
++```
+ 
+ > [!NOTE]
+-> **Note:** This example doesn't mean that you should always avoid nullable types. Generally, this pattern of using `lateinit` applies to variables which are never expected to be `null` but cannot be initialized where they are defined, as is the case with `View` references inside of the fragment or activity in which they live.
++> **Note:** Use `lateinit` only when the property has the same lifecycle as its containing object, such as an `Activity` view initialized in `onCreate`. Because fragments outlive their views, storing a `View` in a `Fragment` `lateinit` property can retain a detached `View` on the back stack. In fragments, look up views locally in `onViewCreated`, use [view binding](https://developer.android.com/topic/libraries/view-binding.md.txt#fragments), or clear a nullable reference in `onDestroyView`.
+ 
+ In other cases, where `null` is a valid variable assignment based on your
+-application's use case, using a safe-call (?.) operator with a terminating elvis
+-operator (?:) operator may be a more appropriate way to safely unwrap the
++application's use case, using a safe-call (`?.`) operator with an Elvis (`?:`)
++operator may be a more appropriate way to safely unwrap the
+ nullable object or coerce to a sensible non-null default value. Android Studio
+ does not have enough information to make this determination during the
+ conversion process. While it defaults to the non-null assertion, you should
+@@ -250,10 +279,10 @@ follow up and adjust the converted code as needed.
+ ## More information
+ 
+ For more information about using both Kotlin and Java code in your project, see
+-[Calling Java code from Kotlin](https://kotlinlang.org/docs/java-interop.html).
++[Calling Java from Kotlin](https://kotlinlang.org/docs/java-interop.html).
+ 
+ For more information about using Kotlin in enterprise scenarios, see
+-[Adopting Kotlin for large teams](https://developer.android.com/kotlin/adopt-for-large-teams).
++[Adopt Kotlin for large teams](https://developer.android.com/kotlin/adopt-for-large-teams.md.txt).
+ 
+ For information about idiomatic Kotlin wrappers for existing Android APIs, see
+-[Android KTX](https://developer.android.com/kotlin/ktx).
+\ No newline at end of file
++[Android KTX](https://developer.android.com/kotlin/ktx.md.txt).
+\ No newline at end of file

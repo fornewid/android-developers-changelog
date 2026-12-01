@@ -1,0 +1,21 @@
+diff --git a/docs/courses/pathways/android-basics-compose-unit-6-pathway-2.md b/docs/courses/pathways/android-basics-compose-unit-6-pathway-2.md
+index 487dc85e..2fbdd53b 100644
+--- a/docs/courses/pathways/android-basics-compose-unit-6-pathway-2.md
++++ b/docs/courses/pathways/android-basics-compose-unit-6-pathway-2.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/pathways/android-basics-compose-unit-
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/courses/llms.txt
++
+ # Use Room for data persistence
+ 
+ 
+@@ -71,4 +73,4 @@ Great job! You completed this pathway and learned about persisting data with the
+ ## Quiz
+ 
+ Test your knowledge and earn your Room badge.
+-[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-2/android-basics-compose-unit-6-pathway-2)
+\ No newline at end of file
++[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-2/android-basics-compose-unit-6-pathway-2.md.txt)
+\ No newline at end of file

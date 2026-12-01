@@ -1,0 +1,13 @@
+diff --git a/docs/courses/quizzes/android-ai-overview.md b/docs/courses/quizzes/android-ai-overview.md
+index 9679368c..bb7a370b 100644
+--- a/docs/courses/quizzes/android-ai-overview.md
++++ b/docs/courses/quizzes/android-ai-overview.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/quizzes/android-ai-overview
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/courses/llms.txt
++
+ # Android AI-ML overview quiz
+ 
+ <br />

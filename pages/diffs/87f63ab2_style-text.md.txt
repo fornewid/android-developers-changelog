@@ -1,0 +1,106 @@
+diff --git a/docs/develop/ui/compose/text/style-text.md b/docs/develop/ui/compose/text/style-text.md
+index 9edfdcbe..7d84771b 100644
+--- a/docs/develop/ui/compose/text/style-text.md
++++ b/docs/develop/ui/compose/text/style-text.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/style-text
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
++
+ The `Text` composable has multiple optional parameters to style its content.
+ Below, we've listed parameters that cover the most common use cases with text.
+ For all the parameters of `Text`, see the [Compose Text
+@@ -103,11 +105,10 @@ fun TextShadow() {
+     )
+ }
+ ```
++![The words 'Hello world!' with a blurred blue shadow offset below and to the right.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_text_shadow.png)
+ 
+ <br />
+ 
+-![The words](https://developer.android.com/static/develop/ui/compose/images/text-shadow.png)
+-
+ ## Add multiple styles in text
+ 
+ To set different styles within the same [`Text`](https://developer.android.com/reference/kotlin/androidx/compose/material/Text.composable.md.txt#Text(androidx.compose.ui.text.AnnotatedString,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.font.FontStyle,androidx.compose.ui.text.font.FontWeight,androidx.compose.ui.text.font.FontFamily,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.style.TextDecoration,androidx.compose.ui.text.style.TextAlign,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.style.TextOverflow,kotlin.Boolean,kotlin.Int,kotlin.Int,kotlin.collections.Map,kotlin.Function1,androidx.compose.ui.text.TextStyle))
+@@ -225,7 +226,6 @@ use `TextStyle` or `SpanStyle`, you can now also use `Brush`.
+ Configure your text using a built-in brush within `TextStyle`. For example, you
+ can configure a [`linearGradient`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Brush.md.txt#linearGradient(kotlin.Array,androidx.compose.ui.geometry.Offset,androidx.compose.ui.geometry.Offset,androidx.compose.ui.graphics.TileMode)) brush to your text as follows:
+ 
+-
+ ```kotlin
+ val gradientColors = listOf(Cyan, LightBlue, Purple /*...*/)
+ 
+@@ -238,10 +238,7 @@ Text(
+     )
+ )
+ ```
+-
+-<br />
+-
+-![Using Brush API’s `linearGradient` function with a defined list of colors.](https://developer.android.com/static/develop/ui/compose/images/text-designmain.png) **Figure 3.** Using Brush API's `linearGradient` function with a defined list of colors.
++![Text that reads, 'Do not allow people to dim your shine because they are blinded. Tell them to put some sunglasses on.', colored with a linear gradient from cyan through blue to purple.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_text_brush.png) **Figure 3.** Using Brush API's `linearGradient` function with a defined list of colors.
+ 
+ You are not limited to this particular color scheme or style of coloring. While
+ we have provided a simple example to highlight, use any of the built-in
+@@ -263,7 +260,6 @@ If you only want to apply a brush to parts of your text, use
+ [`buildAnnotatedString`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/package-summary.md.txt#buildAnnotatedString(kotlin.Function1)) and the [`SpanStyle`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/SpanStyle.md.txt) API, along with your brush
+ and gradient of choice.
+ 
+-
+ ```kotlin
+ Text(
+     text = buildAnnotatedString {
+@@ -281,10 +277,7 @@ Text(
+     }
+ )
+ ```
+-
+-<br />
+-
+-![Using a default brush with linearGradient as a style for Text.](https://developer.android.com/static/develop/ui/compose/images/text-style.png) **Figure 4.** Using a default brush with `linearGradient` as a style for `Text`.
++![Three lines of text where only the middle line, 'because they are blinded.', is colored with a rainbow linear gradient.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_text_annotatedstring_brush.png) **Figure 4.** Using a default brush with `linearGradient` as a style for `Text`.
+ 
+ ##### Opacity in a span of text
+ 
+@@ -294,7 +287,6 @@ both parts of a text, and change the alpha parameter in the corresponding span.
+ In the code sample, the first span of text displays at half opacity
+ (`alpha =.5f`) while the second displays at full opacity (`alpha = 1f`).
+ 
+-
+ ```kotlin
+ val brush = Brush.linearGradient(colors = rainbowColors)
+ 
+@@ -315,10 +307,7 @@ buildAnnotatedString {
+     }
+ }
+ ```
+-
+-<br />
+-
+-![Using buildAnnotatedString and SpanStyle’s alpha parameter, along with linearGradient to add opacity to a span of text.](https://developer.android.com/static/develop/ui/compose/images/text-opacity.png) **Figure 5.** Using `buildAnnotatedString` and `SpanStyle`'s alpha parameter, along with `linearGradient` to add opacity to a span of text.
++![The text 'Text in Compose' and a heart emoji, colored with a rainbow gradient, where 'Text in' is drawn at half opacity.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_text_alpha_brush.png) **Figure 5.** Using `buildAnnotatedString` and `SpanStyle`'s alpha parameter, along with `linearGradient` to add opacity to a span of text.
+ 
+ ## Apply marquee effect to text
+ 
+@@ -330,7 +319,6 @@ modify these parameters to customize the effect.
+ 
+ The following snippet implements a basic marquee effect on a `Text` composable:
+ 
+-
+ ```kotlin
+ @Composable
+ fun BasicMarqueeSample() {
+@@ -344,10 +332,7 @@ fun BasicMarqueeSample() {
+     }
+ }
+ ```
+-
+-<br />
+-
+-**Figure 6.** The `basicMarquee` modifier applied to text.
++![Large text inside an outlined 400 dp wide box, scrolling horizontally with the basicMarquee modifier because it's too wide to fit.](https://developer.android.com/static/develop/ui/compose/images/text/previews/android_compose_text_marquee.png) **Figure 6.** The `basicMarquee` modifier applied to text.
+ 
+ ## Additional resources
+ 

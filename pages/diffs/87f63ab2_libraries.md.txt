@@ -1,0 +1,31 @@
+diff --git a/docs/develop/ui/compose/libraries.md b/docs/develop/ui/compose/libraries.md
+index 7bbd0baf..31391ada 100644
+--- a/docs/develop/ui/compose/libraries.md
++++ b/docs/develop/ui/compose/libraries.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/libraries
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/llms.txt
++
+ You can use your favorite libraries in Compose. This section describes how to
+ incorporate a few of the most useful libraries.
+ 
+@@ -130,7 +132,7 @@ function. Add the following dependency to your Gradle file:
+ 
+ ```groovy
+ dependencies {
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1'
+ }
+ ```
+ 
+@@ -138,7 +140,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
++    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
+ }
+ ```
+ 

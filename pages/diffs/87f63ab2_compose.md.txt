@@ -1,0 +1,139 @@
+diff --git a/docs/training/tv/playback/compose.md b/docs/training/tv/playback/compose.md
+index 92fd4c5d..f4ca342e 100644
+--- a/docs/training/tv/playback/compose.md
++++ b/docs/training/tv/playback/compose.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/compose
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/tv/playback/compose/llms.txt
++
+ [Video](https://www.youtube.com/watch?v=_X4tswgV67Y)
+ 
+ Compose for TV is the modern approach for building Android TV user
+@@ -47,7 +49,7 @@ This prompt asks for guidance around adding Android TV support to your app using
+ 
+ AI prompts are intended to be used within Gemini in Android Studio.
+ 
+-Learn more about Gemini in Studio here: [https://developer.android.com/studio/gemini/overview](https://developer.android.com/studio/gemini/overview)
++Learn more about Gemini in Studio here: [https://developer.android.com/studio/gemini/overview](https://developer.android.com/studio/gemini/overview.md.txt)
+ <button class="devsite-dialog-close">Close</button> <button class="button icon-button android-ai-prompt-help-button" data-modal-dialog-id="ai-prompt_help_modal__learn-how-to-add-support-for-android-tv"> </button> <button class="button google-feedback" data-p="5207477" data-b="llm-prompts" data-context="learn-how-to-add-support-for-android-tv"> Share your thoughts </button>
+ 
+ <br />
+@@ -56,7 +58,7 @@ Learn more about Gemini in Studio here: [https://developer.android.com/studio/ge
+ 
+ Compose for TV works on Android TVs with Android 5.0 (API level 21)
+ or higher. Using version 1.0 of Compose for TV requires version
+-1.3.0 of [androidx.compose](https://developer.android.com/jetpack/androidx/releases/compose) libraries and Kotlin 1.7.10.
++1.3.0 of [androidx.compose](https://developer.android.com/jetpack/androidx/releases/compose.md.txt) libraries and Kotlin 1.7.10.
+ 
+ ## Setup
+ 
+@@ -64,8 +66,8 @@ Using Jetpack Compose on Android TV is similar to using Jetpack Compose for any
+ other Android project. The main difference is that Compose for TV
+ adds libraries that offer TV-optimized components and make it easier to create
+ user interfaces tailored to TV. In some cases those components share the same
+-name as their non-TV counterparts, such as [`androidx.tv.material3.Button`](https://developer.android.com/reference/kotlin/androidx/tv/material3/package-summary#Button(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.tv.material3.ButtonScale,androidx.tv.material3.ButtonGlow,androidx.tv.material3.ButtonShape,androidx.tv.material3.ButtonColors,androidx.compose.ui.unit.Dp,androidx.tv.material3.ButtonBorder,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1))
+-and [`androidx.compose.material3.Button`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Button.composable#Button(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)).
++name as their non-TV counterparts, such as [`androidx.tv.material3.Button`](https://developer.android.com/reference/kotlin/androidx/tv/material3/package-summary.md.txt#Button(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.tv.material3.ButtonScale,androidx.tv.material3.ButtonGlow,androidx.tv.material3.ButtonShape,androidx.tv.material3.ButtonColors,androidx.compose.ui.unit.Dp,androidx.tv.material3.ButtonBorder,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1))
++and [`androidx.compose.material3.Button`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Button.composable.md.txt#Button(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)).
+ 
+ ## Jetpack Compose toolkit dependencies
+ 
+@@ -74,44 +76,48 @@ in your app's `build.gradle` file as follows:
+ 
+ ### Kotlin (build.gradle.kts)
+ 
+-    dependencies {
+-       val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+-       implementation(composeBom)
++```kotlin
++dependencies {
++   val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
++   implementation(composeBom)
+ 
+-       // General compose dependencies.
+-       implementation("androidx.activity:activity-compose:1.13.0")
++   // General compose dependencies.
++   implementation("androidx.activity:activity-compose:1.13.0")
+ 
+-       implementation("androidx.compose.ui:ui-tooling-preview")
+-       debugImplementation("androidx.compose.ui:ui-tooling")
++   implementation("androidx.compose.ui:ui-tooling-preview")
++   debugImplementation("androidx.compose.ui:ui-tooling")
+ 
+-       // Compose for TV dependencies.
+-       implementation("androidx.tv:tv-material:1.0.0")
+-    }
++   // Compose for TV dependencies.
++   implementation("androidx.tv:tv-material:1.1.0")
++}
++```
+ 
+ ### Groovy (build.gradle)
+ 
+-    dependencies {
+-       def composeBom = platform('androidx.compose:compose-bom:2026.09.00')
+-       implementation composeBom
++```groovy
++dependencies {
++   def composeBom = platform('androidx.compose:compose-bom:2026.11.01')
++   implementation composeBom
+ 
+-       // General compose dependencies.
+-       implementation 'androidx.activity:activity-compose:1.13.0'
++   // General compose dependencies.
++   implementation 'androidx.activity:activity-compose:1.13.0'
+ 
+-       implementation 'androidx.compose.ui:ui-tooling-preview'
+-       debugImplementation 'androidx.compose.ui:ui-tooling'
++   implementation 'androidx.compose.ui:ui-tooling-preview'
++   debugImplementation 'androidx.compose.ui:ui-tooling'
+ 
+-       // Compose for TV dependencies.
+-       implementation 'androidx.tv:tv-material:1.0.0'
+-    }
++   // Compose for TV dependencies.
++   implementation 'androidx.tv:tv-material:1.1.0'
++}
++```
+ 
+ ## What's different
+ 
+ The TV material components are designed for the living room, with **clear focus
+ indicators** and **remote-friendly input behavior** . For details on how
+-to use these specific components, check the [TV UI design guides](https://developer.android.com/design/ui/tv/guides/components).
++to use these specific components, check the [TV UI design guides](https://developer.android.com/design/ui/tv/guides/components.md.txt).
+ ![](https://developer.android.com/static/training/tv/images/tv-material.svg) **Figure 1.** Sample components from the TV material library.
+ 
+-Use the [TV version](https://developer.android.com/reference/kotlin/androidx/tv/material3/package-summary) of APIs wherever possible to benefit from
++Use the [TV version](https://developer.android.com/reference/kotlin/androidx/tv/material3/package-summary.md.txt) of APIs wherever possible to benefit from
+ these features.
+ 
+ While it is technically possible to use the mobile version of Compose Material,
+@@ -126,11 +132,11 @@ Mobile:
+ 
+ | **TV Dependency** (androidx.tv.\*) | **Comparison** | **Mobile Dependency** (androidx.compose.\*) |
+ |---|---|---|
+-| [androidx.tv:tv-material](https://developer.android.com/reference/kotlin/androidx/tv/material3/package-summary) | ***instead of*** | androidx.compose.material3:material3 |
++| [androidx.tv:tv-material](https://developer.android.com/reference/kotlin/androidx/tv/material3/package-summary.md.txt) | ***instead of*** | androidx.compose.material3:material3 |
+ 
+ ## Additional resources
+ 
+-- [TV design guides](https://developer.android.com/design/ui/tv/guides/components)   
++- [TV design guides](https://developer.android.com/design/ui/tv/guides/components.md.txt)   
+ 
+   An overview of dedicated TV components for building user interfaces with
+   links to relevant developer resources.
+@@ -154,6 +160,6 @@ Mobile:
+ 
+ Explore these guides to learn about building great TV-optimized experiences for:
+ 
+-- [Create a catalog browser](https://developer.android.com/training/tv/playback/compose/browse)
+-- [Build a details screen](https://developer.android.com/training/tv/playback/compose/details)
+-- [Create scrollable layouts](https://developer.android.com/training/tv/playback/compose/lists)
+\ No newline at end of file
++- [Create a catalog browser](https://developer.android.com/training/tv/playback/compose/browse.md.txt)
++- [Build a details screen](https://developer.android.com/training/tv/playback/compose/details.md.txt)
++- [Create scrollable layouts](https://developer.android.com/training/tv/playback/compose/lists.md.txt)
+\ No newline at end of file

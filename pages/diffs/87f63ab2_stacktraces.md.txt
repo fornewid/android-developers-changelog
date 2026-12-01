@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/compose/tooling/stacktraces.md b/docs/develop/ui/compose/tooling/stacktraces.md
+index 112cc035..9032a0dd 100644
+--- a/docs/develop/ui/compose/tooling/stacktraces.md
++++ b/docs/develop/ui/compose/tooling/stacktraces.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/tooling/stacktraces
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/tooling/llms.txt
++
+ Jetpack Compose executes your code in multiple different phases, which causes
+ some parts of the `@Composable` function to be executed separately from each
+ other. Crashes in these phases can result in stack traces that are hard to

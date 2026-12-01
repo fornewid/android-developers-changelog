@@ -1,0 +1,31 @@
+diff --git a/docs/studio/releases/past-releases/as-2-1-0-release-notes.md b/docs/studio/releases/past-releases/as-2-1-0-release-notes.md
+index 421dc7a0..d2e36044 100644
+--- a/docs/studio/releases/past-releases/as-2-1-0-release-notes.md
++++ b/docs/studio/releases/past-releases/as-2-1-0-release-notes.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-2-1-0-releas
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
++
+ <br />
+ 
+ # Android Studio 2.1 (April 2016)
+@@ -47,7 +49,7 @@ Android N Preview.
+ 
+ This update includes a number of small changes and bug fixes:
+ 
+-- [Instant Run](https://developer.android.com/studio/run#instant-run) updates and bug fixes.
++- [Instant Run](https://developer.android.com/studio/run.md.txt#instant-run) updates and bug fixes.
+ - Improvements to LLDB performance and crash notifications.
+ - Fixed a regression in the Android Studio 2.1.1 security update that caused `git rebase` to fail.
+ 
+@@ -63,7 +65,7 @@ Security release update.
+ 
+ <br />
+ 
+-The Android N platform adds support for [Java 8 language features](https://developer.android.com/studio/write/java8-support), which
++The Android N platform adds support for [Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt), which
+ require a new experimental compiler called Jack. The latest version of Jack is
+ currently supported only in Android Studio 2.1. So if you want to use Java 8
+ language features, you need to use Android Studio 2.1 to build your app.

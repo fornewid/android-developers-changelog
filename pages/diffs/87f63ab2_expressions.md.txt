@@ -1,0 +1,13 @@
+diff --git a/docs/training/wearables/wff/expressions.md b/docs/training/wearables/wff/expressions.md
+index 8a4324e0..6d3673d9 100644
+--- a/docs/training/wearables/wff/expressions.md
++++ b/docs/training/wearables/wff/expressions.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/expressions
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/wearables/wff/llms.txt
++
+ WFF uses an expression language to enable:
+ 
+ - Transforming the appearance using `Transform` or `Gyro`

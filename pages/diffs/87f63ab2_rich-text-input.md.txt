@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/compose/text/rich-text-input.md b/docs/develop/ui/compose/text/rich-text-input.md
+index 15827f6e..a145da99 100644
+--- a/docs/develop/ui/compose/text/rich-text-input.md
++++ b/docs/develop/ui/compose/text/rich-text-input.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/rich-text-input
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
++
+ > [!NOTE]
+ > **Note:** The APIs discussed on this page are available starting in Compose Foundation `1.12.0` and Material 3 `1.5.0-alpha28`. Styles are saved and restored across configuration changes and process death starting in Compose Foundation `1.13.0-alpha01`.
+ 

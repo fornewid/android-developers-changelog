@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/views/layout/use-window-size-classes.md b/docs/develop/ui/views/layout/use-window-size-classes.md
+index 04c9ac7c..b47df34f 100644
+--- a/docs/develop/ui/views/layout/use-window-size-classes.md
++++ b/docs/develop/ui/views/layout/use-window-size-classes.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/use-window-size-class
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/llms.txt
++
+ Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use window size classes in Compose. [Window size classes in Compose →](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+ 
+ <br />

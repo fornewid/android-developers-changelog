@@ -1,0 +1,31 @@
+diff --git a/docs/guide/playcore/in-app-updates/unity.md b/docs/guide/playcore/in-app-updates/unity.md
+index 5afaba9b..951a8450 100644
+--- a/docs/guide/playcore/in-app-updates/unity.md
++++ b/docs/guide/playcore/in-app-updates/unity.md
+@@ -113,7 +113,7 @@ Use [`ClientVersionStalenessDays`](https://developer.android.com/reference/unity
+ update became available through the Play Store:
+ 
+ ```c#
+-var stalenessDays = appUpdateInfoOperation.ClientVersionStalenessDays;
++var stalenessDays = appUpdateInfoResult.ClientVersionStalenessDays;
+ ```
+ 
+ ### Check update priority
+@@ -153,7 +153,7 @@ In your app's code, you can check the priority level for a given update using
+ [`UpdatePriority`](https://developer.android.com/reference/unity/class/Google/Play/AppUpdate/AppUpdateInfo.md.txt#updatepriority):
+ 
+ ```c#
+-var priority = appUpdateInfoOperation.UpdatePriority;
++var priority = appUpdateInfoResult.UpdatePriority;
+ ```
+ 
+ ## Start an update
+@@ -201,7 +201,7 @@ var appUpdateOptions =
+ ```
+ 
+ > [!NOTE]
+-> **Note:** Use the `AllowAssetPackDeletion` API option with care to avoid accidentally deleting assets. Before setting this option to `true`, you should check `AppUpdateManager.IsUpdateTypeAllowed()` with the `AllowAssetPackDeletion` option set to `false`.
++> **Note:** Use the `AllowAssetPackDeletion` API option with care to avoid accidentally deleting assets. Before setting this option to `true`, you should check `AppUpdateInfo.IsUpdateTypeAllowed()` with the `AllowAssetPackDeletion` option set to `false`.
+ 
+ The next steps depend on whether you are requesting a [flexible update](https://developer.android.com/guide/playcore/in-app-updates/unity.md.txt#flexible) or
+ an [immediate update](https://developer.android.com/guide/playcore/in-app-updates/unity.md.txt#immediate).

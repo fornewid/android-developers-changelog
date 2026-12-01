@@ -1,0 +1,22 @@
+diff --git a/docs/kotlin/coroutines.md b/docs/kotlin/coroutines.md
+index 423b81e2..d633d2a2 100644
+--- a/docs/kotlin/coroutines.md
++++ b/docs/kotlin/coroutines.md
+@@ -54,7 +54,7 @@ to your app's `build.gradle` file:
+ 
+ ```groovy
+ dependencies {
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
+ }
+ ```
+ 
+@@ -62,7 +62,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
++    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+ }
+ ```
+ 

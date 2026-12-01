@@ -1,0 +1,97 @@
+diff --git a/docs/training/cars/media/distraction-safeguards.md b/docs/training/cars/media/distraction-safeguards.md
+index 91b7f31a..6a8f1358 100644
+--- a/docs/training/cars/media/distraction-safeguards.md
++++ b/docs/training/cars/media/distraction-safeguards.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/media/distraction-safeguards
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/cars/media/llms.txt
++
+ Because a user's phone is connected to a car's speakers when using Android
+ Auto, you must take additional precautions to prevent driver distraction.
+ 
+@@ -28,17 +30,17 @@ unless the user starts playback by, for example, pressing a **Play** button.
+ Even a user-scheduled alarm from your media app must not start playing music
+ through the car speakers.
+ 
+-To fulfill this requirement, your app can use [`CarConnection`](https://developer.android.com/reference/androidx/car/app/connection/CarConnection)
++To fulfill this requirement, your app can use [`CarConnection`](https://developer.android.com/reference/androidx/car/app/connection/CarConnection.md.txt)
+ as a signal before playing any audio. Your app can check if the phone is
+-projecting to a car screen. Observe the `LiveData` for the [connection type](https://developer.android.com/reference/androidx/car/app/connection/CarConnection#getType()).
+-Confirm the value is equal to [`CONNECTION_TYPE_PROJECTION`](https://developer.android.com/reference/androidx/car/app/connection/CarConnection#CONNECTION_TYPE_PROJECTION()).
++projecting to a car screen. Observe the `LiveData` for the [connection type](https://developer.android.com/reference/androidx/car/app/connection/CarConnection.md.txt#getType()).
++Confirm the value is equal to [`CONNECTION_TYPE_PROJECTION`](https://developer.android.com/reference/androidx/car/app/connection/CarConnection.md.txt#CONNECTION_TYPE_PROJECTION()).
+ 
+ If the user's phone is projecting, media apps that support alarms must perform
+ one of these actions:
+ 
+ - Disable the alarm.
+ 
+-- Re-play the alarm [`STREAM_ALARM`](https://developer.android.com/reference/android/media/AudioManager#STREAM_ALARM) and provide a UI on the phone screen
++- Re-play the alarm [`STREAM_ALARM`](https://developer.android.com/reference/android/media/AudioManager.md.txt#STREAM_ALARM) and provide a UI on the phone screen
+   to disable the alarm.
+ 
+ ## Handle media advertisements
+@@ -51,32 +53,36 @@ prevent Android Auto from displaying a notification, set the media metadata key
+ 
+ ### Kotlin
+ 
+-    import androidx.media.utils.MediaConstants
+-
+-    override fun onPlayFromMediaId(mediaId: String, extras: Bundle?) {
+-        MediaMetadataCompat.Builder().apply {
+-            if (isAd(mediaId)) {
+-                putLong(
+-                    MediaConstants.METADATA_KEY_IS_ADVERTISEMENT,
+-                    MediaConstants.METADATA_VALUE_ATTRIBUTE_PRESENT)
+-            }
+-            // ...add any other properties you normally would.
+-            mediaSession.setMetadata(build())
++```kotlin
++import androidx.media.utils.MediaConstants
++
++override fun onPlayFromMediaId(mediaId: String, extras: Bundle?) {
++    MediaMetadataCompat.Builder().apply {
++        if (isAd(mediaId)) {
++            putLong(
++                MediaConstants.METADATA_KEY_IS_ADVERTISEMENT,
++                MediaConstants.METADATA_VALUE_ATTRIBUTE_PRESENT)
+         }
++        // ...add any other properties you normally would.
++        mediaSession.setMetadata(build())
+     }
++}
++```
+ 
+ ### Java
+ 
+-    import androidx.media.utils.MediaConstants;
++```java
++import androidx.media.utils.MediaConstants;
+ 
+-    @Override
+-    public void onPlayFromMediaId(String mediaId, Bundle extras) {
+-        MediaMetadataCompat.Builder builder = new MediaMetadataCompat.Builder();
+-        if (isAd(mediaId)) {
+-            builder.putLong(
+-                MediaConstants.METADATA_KEY_IS_ADVERTISEMENT,
+-                MediaConstants.METADATA_VALUE_ATTRIBUTE_PRESENT);
+-        }
+-        // ...add any other properties you normally would.
+-        mediaSession.setMetadata(builder.build());
+-    }
+\ No newline at end of file
++@Override
++public void onPlayFromMediaId(String mediaId, Bundle extras) {
++    MediaMetadataCompat.Builder builder = new MediaMetadataCompat.Builder();
++    if (isAd(mediaId)) {
++        builder.putLong(
++            MediaConstants.METADATA_KEY_IS_ADVERTISEMENT,
++            MediaConstants.METADATA_VALUE_ATTRIBUTE_PRESENT);
++    }
++    // ...add any other properties you normally would.
++    mediaSession.setMetadata(builder.build());
++}
++```
+\ No newline at end of file

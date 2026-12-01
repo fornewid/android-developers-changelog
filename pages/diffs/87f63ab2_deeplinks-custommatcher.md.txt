@@ -1,0 +1,13 @@
+diff --git a/docs/guide/navigation/navigation-3/recipes/deeplinks-custommatcher.md b/docs/guide/navigation/navigation-3/recipes/deeplinks-custommatcher.md
+index 92e6c995..f9a30e92 100644
+--- a/docs/guide/navigation/navigation-3/recipes/deeplinks-custommatcher.md
++++ b/docs/guide/navigation/navigation-3/recipes/deeplinks-custommatcher.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/deeplin
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
++
+ # Custom DeepLinkMatcher Recipe
+ 
+ This recipe demonstrates how to create a custom `DeepLinkMatcher` in Navigation 3 using custom request extras and Kotlinx Serialization.

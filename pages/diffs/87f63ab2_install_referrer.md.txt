@@ -1,0 +1,22 @@
+diff --git a/docs/games/playgames/native-pc/unity/install_referrer.md b/docs/games/playgames/native-pc/unity/install_referrer.md
+index 4b057b1e..502dd8a1 100644
+--- a/docs/games/playgames/native-pc/unity/install_referrer.md
++++ b/docs/games/playgames/native-pc/unity/install_referrer.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/unity/install_refer
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
++
+ Make informed marketing decisions by identifying your most valuable user
+ acquisition channels for your game. Use the Google Play Install Referrer API for
+ a reliable way to track your apps' referral information.
+@@ -74,7 +76,7 @@ After the user installs and launches the game, your app can determine the
+ traffic source that led to the installation using the Install Referrer API.
+ 
+ Query the referrer details using
+-[`GetInstallReferrerAsync`](https://developer.android.com/games/playgames/native-pc/unity/api_reference#playpcsdkmanaged-installreferrer). The response contains the
++[`GetInstallReferrerAsync`](https://developer.android.com/games/playgames/native-pc/unity/api_reference.md.txt#playpcsdkmanaged-installreferrer). The response contains the
+ same string passed into the `referrer` query parameter of your store listing
+ page.
+ 

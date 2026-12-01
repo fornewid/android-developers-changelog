@@ -1,0 +1,297 @@
+diff --git a/docs/develop/ui/views/text-and-emoji/emoji2.md b/docs/develop/ui/views/text-and-emoji/emoji2.md
+index 09fb65b3..13a3e805 100644
+--- a/docs/develop/ui/views/text-and-emoji/emoji2.md
++++ b/docs/develop/ui/views/text-and-emoji/emoji2.md
+@@ -4,12 +4,14 @@ url: https://developer.android.com/develop/ui/views/text-and-emoji/emoji2
+ source: md.txt
+ ---
+ 
+-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to support emoji in Compose. [Support emoji →](https://developer.android.com/develop/ui/views/text-and-emoji/emoji2#emoji-compose) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
++> Documentation index: https://developer.android.com/develop/ui/llms.txt
++
++Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to support emoji in Compose. [Support emoji →](https://developer.android.com/develop/ui/views/text-and-emoji/emoji2.md.txt#emoji-compose) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+ 
+ <br />
+ 
+ > [!IMPORTANT]
+-> **Important:** This page describes the [`androidx.emoji2:emoji2`](https://developer.android.com/jetpack/androidx/releases/emoji2) library, which replaces the deprecated androidx.emoji:emoji library.
++> **Important:** This page describes the [`androidx.emoji2:emoji2`](https://developer.android.com/jetpack/androidx/releases/emoji2.md.txt) library, which replaces the deprecated androidx.emoji:emoji library.
+ 
+ The standard set of emoji is [refreshed annually by
+ Unicode](https://emojipedia.org/new/), as emoji usage is increasing
+@@ -38,12 +40,12 @@ The following are examples of modern emoji.
+ 
+ The `androidx.emoji2:emoji2` library provides simpler backward-compatibility
+ with lower versions of Android. The `emoji2` library is a dependency of the
+-[`AppCompat`](https://developer.android.com/jetpack/androidx/releases/appcompat) library and requires no
++[`AppCompat`](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt) library and requires no
+ further configuration to work.
+ 
+ ## Emoji support in Compose
+ 
+-[BOM March 2023](https://developer.android.com/jetpack/compose/bom/bom) ([Compose UI 1.4](https://developer.android.com/jetpack/androidx/releases/compose-ui#version_14_2))) brings support for the latest emoji
++[BOM March 2023](https://developer.android.com/jetpack/compose/bom/bom) ([Compose UI 1.4](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#version_14_2))) brings support for the latest emoji
+ version, including backwards compatibility with older Android versions down to
+ API 21. This page covers how to configure modern emoji in the View system. See
+ the [Emoji in Compose](https://developer.android.com/jetpack/compose/text/emoji) page for more.
+@@ -61,16 +63,17 @@ can display for testing.
+ To use `AppCompat` to support emoji, do the following:
+ 
+ 1. Check that your module depends on the `AppCompat` library version
+-   [1.4.0-alpha01](https://developer.android.com/jetpack/androidx/releases/appcompat#1.4.0-alpha01) or
++   [1.4.0-alpha01](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#1.4.0-alpha01) or
+    higher.
+ 
+-       build.gradle
+-
+-       // Ensure version is 1.4.0-alpha01 or higher.
+-       implementation "androidx.appcompat:appcompat.$appcompatVersion"
++   ```groovy
++   build.gradle
+ 
++   // Ensure version is 1.4.0-alpha01 or higher.
++   implementation "androidx.appcompat:appcompat.$appcompatVersion"
++   ```
+ 2. Ensure all activities that display text extend the
+-   [`AppCompatActivity`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity)
++   [`AppCompatActivity`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity.md.txt)
+    class.
+ 
+    ### Kotlin
+@@ -160,8 +163,9 @@ To verify that a compatible version is installed, do the following:
+ 
+ 1. Run the following command:
+ 
+-       adb shell dumpsys package com.google.android.gms | grep version
+-
++   ```bash
++   adb shell dumpsys package com.google.android.gms | grep version
++   ```
+ 2. Check that the `versionCode` is higher than `211200000`.
+ 
+ ## Support emoji without AppCompat
+@@ -173,29 +177,33 @@ To support emoji without the `AppCompat` library, do the following:
+ 
+ 1. In your app's `build.gradle` file, include `emoji2` and `emoji2-views`.
+ 
+-       build.gradle
++   ```groovy
++   build.gradle
+ 
+-       def emojiVersion = "1.0.0-alpha03"
+-       implementation "androidx.emoji2:emoji2:$emojiVersion"
+-       implementation "androidx.emoji2:emoji2-views:$emojiVersion"
++   def emojiVersion = "1.0.0-alpha03"
++   implementation "androidx.emoji2:emoji2:$emojiVersion"
++   implementation "androidx.emoji2:emoji2-views:$emojiVersion"
++   ```
+ 
+    The `emoji2-views` module provides
+-   [subclasses](https://developer.android.com/reference/androidx/emoji2/widget/package-summary) of
++   [subclasses](https://developer.android.com/reference/androidx/emoji2/widget/package-summary.md.txt) of
+    `TextView`, `Button`, and `EditText` that implement
+-   [`EmojiCompat`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat). Don't use it
++   [`EmojiCompat`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt). Don't use it
+    in an app that includes `AppCompat`, because it already implements
+    `EmojiCompat`.
+ 2. In XML and code---wherever you use `TextView`, `EditText`, or
+    `Button`---use
+-   [`EmojiTextView`](https://developer.android.com/reference/androidx/emoji2/widget/EmojiTextView),
+-   [`EmojiEditText`](https://developer.android.com/reference/androidx/emoji2/widget/EmojiEditText), or
+-   [`EmojiButton`](https://developer.android.com/reference/androidx/emoji2/widget/EmojiButton) instead.
++   [`EmojiTextView`](https://developer.android.com/reference/androidx/emoji2/widget/EmojiTextView.md.txt),
++   [`EmojiEditText`](https://developer.android.com/reference/androidx/emoji2/widget/EmojiEditText.md.txt), or
++   [`EmojiButton`](https://developer.android.com/reference/androidx/emoji2/widget/EmojiButton.md.txt) instead.
+ 
+-       activity_main.xml
++   ```xml
++   activity_main.xml
+ 
+-       <androidx.emoji2.widget.EmojiTextView ... />
+-       <androidx.emoji2.widget.EmojiEditText ... />
+-       <androidx.emoji2.widget.EmojiButton ... />
++   <androidx.emoji2.widget.EmojiTextView ... />
++   <androidx.emoji2.widget.EmojiEditText ... />
++   <androidx.emoji2.widget.EmojiButton ... />
++   ```
+ 
+    By including the `emoji2` module, the system uses the default downloadable
+    fonts provider to [load the emoji font
+@@ -216,10 +224,10 @@ To support emoji without the `AppCompat` library, do the following:
+ 
+ ### Use EmojiCompat without widgets
+ 
+-`EmojiCompat` uses [`EmojiSpan`](https://developer.android.com/reference/androidx/emoji2/text/EmojiSpan) to
++`EmojiCompat` uses [`EmojiSpan`](https://developer.android.com/reference/androidx/emoji2/text/EmojiSpan.md.txt) to
+ render correct images. Therefore, it has to convert any given
+-[`CharSequence`](https://developer.android.com/reference/java/lang/CharSequence) object into a
+-[`Spanned`](https://developer.android.com/reference/android/text/Spanned) object with `EmojiSpan` objects.
++[`CharSequence`](https://developer.android.com/reference/java/lang/CharSequence.md.txt) object into a
++[`Spanned`](https://developer.android.com/reference/android/text/Spanned.md.txt) object with `EmojiSpan` objects.
+ The EmojiCompat class provides the `process()` method to convert `CharSequences`
+ into `Spanned` instances. Using this method, you can call `process()` in the
+ background and cache the results, which improves the performance of your app.
+@@ -241,19 +249,19 @@ CharSequence processed = EmojiCompat.get().process("neutral face \uD83D\uDE10");
+ The `EmojiCompat` class lets keyboards render the emoji supported by the app
+ they are interacting with. [Input method editors
+ (IMEs)](https://developer.android.com/guide/topics/text/creating-input-method) can use the
+-[`getEmojiMatch()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#getEmojiMatch(java.lang.CharSequence,int))
++[`getEmojiMatch()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#getEmojiMatch(java.lang.CharSequence,int))
+ method to check whether an instance of `EmojiCompat` is capable of rendering an
+-emoji. This method takes a [`CharSequence`](https://developer.android.com/reference/java/lang/CharSequence)
++emoji. This method takes a [`CharSequence`](https://developer.android.com/reference/java/lang/CharSequence.md.txt)
+ of an emoji and returns `true` if `EmojiCompat` can detect and render the emoji.
+ 
+ The keyboard can also check the version of `EmojiCompat` that the app supports
+ to determine which emoji to render in the palette. To check the version, if
+ available, the keyboard can look for the following keys in the
+-[`EditorInfo.extras`](https://developer.android.com/reference/android/view/inputmethod/EditorInfo#extras)
++[`EditorInfo.extras`](https://developer.android.com/reference/android/view/inputmethod/EditorInfo.md.txt#extras)
+ bundle:
+ 
+-- [`EDITOR_INFO_METAVERSION_KEY`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#EDITOR_INFO_METAVERSION_KEY()): represents the version of the emoji metadata that the app uses. If this key doesn't exist, then the app isn't using `EmojiCompat`.
+-- [`EDITOR_INFO_REPLACE_ALL_KEY`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#EDITOR_INFO_REPLACE_ALL_KEY()): if the key exists and is set to `true`, then the app configures `EmojiCompat` to replace all emoji, even if they are present in the system.
++- [`EDITOR_INFO_METAVERSION_KEY`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#EDITOR_INFO_METAVERSION_KEY()): represents the version of the emoji metadata that the app uses. If this key doesn't exist, then the app isn't using `EmojiCompat`.
++- [`EDITOR_INFO_REPLACE_ALL_KEY`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#EDITOR_INFO_REPLACE_ALL_KEY()): if the key exists and is set to `true`, then the app configures `EmojiCompat` to replace all emoji, even if they are present in the system.
+ 
+ Learn more about how to [configure an instance of
+ EmojiCompat](https://developer.android.com/develop/ui/views/text-and-emoji/emoji2#modify-behavior).
+@@ -298,12 +306,13 @@ Complete the following steps to support custom views for apps that don't use
+ 
+ 1. Add the `emoji2-views-helper` library:
+ 
+-       implementation "androidx.emoji2:emoji2-views-helper:$emojiVersion"
+-
++   ```groovy
++   implementation "androidx.emoji2:emoji2-views-helper:$emojiVersion"
++   ```
+ 2. Follow the instructions to include
+-   [`EmojiTextViewHelper`](https://developer.android.com/reference/androidx/emoji2/viewsintegration/EmojiTextViewHelper)
++   [`EmojiTextViewHelper`](https://developer.android.com/reference/androidx/emoji2/viewsintegration/EmojiTextViewHelper.md.txt)
+    or
+-   [`EmojiEditTextHelper`](https://developer.android.com/reference/androidx/emoji2/viewsintegration/EmojiEditTextHelper)
++   [`EmojiEditTextHelper`](https://developer.android.com/reference/androidx/emoji2/viewsintegration/EmojiEditTextHelper.md.txt)
+    in your app's custom views.
+ 
+ 3. Test your integration by launching your app on a device running Android 10
+@@ -333,7 +342,7 @@ To configure `emoji2` to use a different font or downloadable font provider, do
+ the following:
+ 
+ 1. Disable the
+-   [`EmojiCompatInitializer`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompatInitializer)
++   [`EmojiCompatInitializer`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompatInitializer.md.txt)
+    by adding the following to your manifest:
+ 
+    ```xml
+@@ -349,15 +358,15 @@ the following:
+ 2. Do one of the following:
+ 
+    - Use the default configuration by calling
+-     [`DefaultEmojiCompatConfiguration.create(context)`](https://developer.android.com/reference/androidx/emoji2/text/DefaultEmojiCompatConfig#create(android.content.Context)).
++     [`DefaultEmojiCompatConfiguration.create(context)`](https://developer.android.com/reference/androidx/emoji2/text/DefaultEmojiCompatConfig.md.txt#create(android.content.Context)).
+ 
+    - Create your own configuration to load fonts from another source using
+-     [`EmojiCompat.Config`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config).
++     [`EmojiCompat.Config`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config.md.txt).
+      This class provides several options to modify your `EmojiCompat`
+      behavior, as described in the following section.
+ 
+ > [!CAUTION]
+-> **Caution:** If you disable the default configuration, verify that emoji appear correctly in your app. Call `EmojiCompat.init` shortly after startup. You can safely call `init()` from `Application.onCreate()`, passing in [`LOAD_STRATEGY_MANUAL`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#LOAD_STRATEGY_MANUAL()), and then later call [`EmojiCompat.load()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#load()) from a background thread.
++> **Caution:** If you disable the default configuration, verify that emoji appear correctly in your app. Call `EmojiCompat.init` shortly after startup. You can safely call `init()` from `Application.onCreate()`, passing in [`LOAD_STRATEGY_MANUAL`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#LOAD_STRATEGY_MANUAL()), and then later call [`EmojiCompat.load()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#load()) from a background thread.
+ 
+ #### Modify your EmojiCompat behavior
+ 
+@@ -365,15 +374,15 @@ You can use an instance of `EmojiCompat.Config` to modify `EmojiCompat`
+ behavior.
+ 
+ The most important configuration option is
+-[`setMetadataLoadStrategy()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config#setMetadataLoadStrategy(int)),
++[`setMetadataLoadStrategy()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config.md.txt#setMetadataLoadStrategy(int)),
+ which controls when `EmojiCompat` loads the font. Font loading begins as soon as
+ `EmojiCompat.load()` is called, and this triggers any necessary downloads. The
+ system creates a thread for font downloading unless your app provides one.
+ 
+ `LOAD_STRATEGY_MANUAL` lets you control when `EmojiCompat.load()` is called, and
+-[`LOAD_STRATEGY_DEFAULT`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#LOAD_STRATEGY_DEFAULT())
++[`LOAD_STRATEGY_DEFAULT`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#LOAD_STRATEGY_DEFAULT())
+ makes loading start synchronously in the call to
+-[`EmojiCompat.init()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#init(androidx.emoji2.text.EmojiCompat.Config)).
++[`EmojiCompat.init()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#init(androidx.emoji2.text.EmojiCompat.Config)).
+ 
+ Most apps use `LOAD_STRATEGY_MANUAL` so they can control the thread and timing
+ of font loading. Your app must defer until after the first screen displays to
+@@ -383,38 +392,38 @@ practice and defers loading the emoji font until after the first screen resumes.
+ Use the following methods from the base class to set other aspects of the
+ configuration:
+ 
+-- [`setReplaceAll()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config#setReplaceAll(boolean)): determines whether `EmojiCompat` replaces all emoji it finds with instances of `EmojiSpan`. By default, when `EmojiCompat` infers that the system can render an emoji, it doesn't replace that emoji. When set to `true`, `EmojiCompat` replaces all emoji with `EmojiSpan` objects.
+-- [`setEmojiSpanIndicatorEnabled()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config#setEmojiSpanIndicatorEnabled(boolean)): indicates whether `EmojiCompat` replaces an emoji with an `EmojiSpan` object. When set to `true`, `EmojiCompat` draws a background for the `EmojiSpan`. This method is mainly used for debugging purposes.
+-- [`setEmojiSpanIndicatorColor`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config#setEmojiSpanIndicatorColor(int)): sets the color to indicate an `EmojiSpan`. The default value is [`GREEN`](https://developer.android.com/reference/android/graphics/Color#GREEN).
+-- [`registerInitCallback()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config#registerInitCallback(androidx.emoji2.text.EmojiCompat.InitCallback)): informs an app about the state of the `EmojiCompat` initialization.
++- [`setReplaceAll()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config.md.txt#setReplaceAll(boolean)): determines whether `EmojiCompat` replaces all emoji it finds with instances of `EmojiSpan`. By default, when `EmojiCompat` infers that the system can render an emoji, it doesn't replace that emoji. When set to `true`, `EmojiCompat` replaces all emoji with `EmojiSpan` objects.
++- [`setEmojiSpanIndicatorEnabled()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config.md.txt#setEmojiSpanIndicatorEnabled(boolean)): indicates whether `EmojiCompat` replaces an emoji with an `EmojiSpan` object. When set to `true`, `EmojiCompat` draws a background for the `EmojiSpan`. This method is mainly used for debugging purposes.
++- [`setEmojiSpanIndicatorColor`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config.md.txt#setEmojiSpanIndicatorColor(int)): sets the color to indicate an `EmojiSpan`. The default value is [`GREEN`](https://developer.android.com/reference/android/graphics/Color.md.txt#GREEN).
++- [`registerInitCallback()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.Config.md.txt#registerInitCallback(androidx.emoji2.text.EmojiCompat.InitCallback)): informs an app about the state of the `EmojiCompat` initialization.
+ 
+ ### Add initialization listeners
+ 
+ `EmojiCompat` and `EmojiCompat.Config` classes provide the
+-[`registerInitCallback()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#registerInitCallback(androidx.emoji2.text.EmojiCompat.InitCallback))
++[`registerInitCallback()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#registerInitCallback(androidx.emoji2.text.EmojiCompat.InitCallback))
+ and
+-[`unregisterInitCallback()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#unregisterInitCallback(androidx.emoji2.text.EmojiCompat.InitCallback))
++[`unregisterInitCallback()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#unregisterInitCallback(androidx.emoji2.text.EmojiCompat.InitCallback))
+ methods to register and unregister initialization callbacks. Your app uses these
+ callbacks to wait until `EmojiCompat` is initialized before you process emoji on
+ a background thread or in a custom view.
+ 
+ To use these methods, create an instance of the
+-[`EmojiCompat.InitCallback`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.InitCallback)
++[`EmojiCompat.InitCallback`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.InitCallback.md.txt)
+ class. Call these methods and pass in the instance of the
+ `EmojiCompat.InitCallback` class. When the initialization is successful, the
+ `EmojiCompat` class calls the
+-[`onInitialized()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.InitCallback#onInitialized())
++[`onInitialized()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.InitCallback.md.txt#onInitialized())
+ method. If the library fails to initialize, the `EmojiCompat` class calls the
+-[`onFailed()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.InitCallback#onFailed(java.lang.Throwable))
++[`onFailed()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.InitCallback.md.txt#onFailed(java.lang.Throwable))
+ method.
+ 
+ To check the initialization state at any point, call the
+-[`getLoadState()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#getLoadState())
++[`getLoadState()`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#getLoadState())
+ method. This method returns one of the following values:
+-[`LOAD_STATE_LOADING`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#LOAD_STATE_LOADING()),
+-[`LOAD_STATE_SUCCEEDED`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#LOAD_STATE_SUCCEEDED()),
++[`LOAD_STATE_LOADING`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#LOAD_STATE_LOADING()),
++[`LOAD_STATE_SUCCEEDED`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#LOAD_STATE_SUCCEEDED()),
+ or
+-[`LOAD_STATE_FAILED`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat#LOAD_STATE_FAILED()).
++[`LOAD_STATE_FAILED`](https://developer.android.com/reference/androidx/emoji2/text/EmojiCompat.md.txt#LOAD_STATE_FAILED()).
+ 
+ ### Support bundled fonts with emoji2
+ 
+@@ -428,8 +437,10 @@ To use the `emoji2-bundled` artifact, do the following:
+ 
+ 1. Include `emoji2-bundled` and `emoji2` artifacts:
+ 
+-       implementation "androidx.emoji2:emoji2:$emojiVersion"
+-       implementation "androidx.emoji2:emoji2-bundled:$emojiVersion"
++   ```groovy
++   implementation "androidx.emoji2:emoji2:$emojiVersion"
++   implementation "androidx.emoji2:emoji2-bundled:$emojiVersion"
++   ```
+ 
+    > [!CAUTION]
+    > **Caution:** Including the `emoji2-bundled` artifact disables the `EmojiCompatInitializer`, so your app must call `EmojiCompat.init()`.
+@@ -464,7 +475,7 @@ To use the `emoji2-bundled` artifact, do the following:
+ 
+ The system applies default configuration using the startup library,
+ `EmojiCompatInitializer`, and
+-[`DefaultEmojiCompatConfig`](https://developer.android.com/reference/androidx/emoji2/text/DefaultEmojiCompatConfig).
++[`DefaultEmojiCompatConfig`](https://developer.android.com/reference/androidx/emoji2/text/DefaultEmojiCompatConfig.md.txt).
+ 
+ After the first activity resumes in your app, the initializer schedules emoji
+ font loading. This brief delay lets your app display its initial content without

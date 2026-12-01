@@ -1,0 +1,13 @@
+diff --git a/docs/health-and-fitness/health-connect/metadata.md b/docs/health-and-fitness/health-connect/metadata.md
+index ea171044..2c8b77e6 100644
+--- a/docs/health-and-fitness/health-connect/metadata.md
++++ b/docs/health-and-fitness/health-connect/metadata.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/metadata
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
++
+ <br />
+ 
+ > This guide is compatible with Health Connect version [1.2.0-alpha05](https://developer.android.com/jetpack/androidx/releases/health-connect.md.txt#1.2.0-alpha05) or later.

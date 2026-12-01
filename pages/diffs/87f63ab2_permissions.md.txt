@@ -1,0 +1,92 @@
+diff --git a/docs/training/wearables/apps/permissions.md b/docs/training/wearables/apps/permissions.md
+index d1bd2622..ed2142ec 100644
+--- a/docs/training/wearables/apps/permissions.md
++++ b/docs/training/wearables/apps/permissions.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/apps/permissions
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/wearables/apps/llms.txt
++
+ Requesting permissions on Wear OS is similar to requesting permissions in mobile
+ apps, with a couple of additional use cases. This document assumes you
+ understand how Android permissions work. If you don't, review how [permissions
+@@ -45,9 +47,9 @@ device, the system displays a dialog to prompt the user for that permission. In
+ your app, request permissions only when it is clear to the user why the
+ permissions are needed to perform a given operation.
+ 
+-Review the [permission principles](https://developer.android.com/training/permissions/requesting#principles) to make sure you provide the best
++Review the [permission principles](https://developer.android.com/training/permissions/requesting.md.txt#principles) to make sure you provide the best
+ experience for your users, and remember to check
+-[`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) and [provide additional
++[`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) and [provide additional
+ information](https://developer.android.com/training/permissions/requesting#explain) as needed.
+ 
+ If an app or watch face requires more than one permission at a time, permission
+@@ -73,7 +75,7 @@ If the user is in a phone app and the app requires a wearable
+ permission---for example, to preload music in case the phone gets
+ disconnected---the phone app sends the user to the wearable device to accept
+ the permission. The wearable version of the app uses the
+-[`requestPermissions`](https://developer.android.com/reference/androidx/core/app/ActivityCompat#requestPermissions(android.app.Activity,%20java.lang.String%5B%5D,%20int)) method to trigger the system permissions dialog.
++[`requestPermissions`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#requestPermissions(android.app.Activity,%20java.lang.String%5B%5D,%20int)) method to trigger the system permissions dialog.
+ ![The phone app sends the user to the wearable to grant permission.](https://developer.android.com/static/images/training/wear/phone_requests_wear.png) **Figure 3.** Send the user to the wearable to grant permission.
+ 
+ ### Phone app requests multiple permissions at once
+@@ -88,11 +90,11 @@ into one step.
+ The bundled permissions are granted to the companion app once the device
+ connects, and last only while the device is associated. Deleting the app or
+ removing the association removes the permissions. For details, see
+-[`AssociationRequest.Builder.setDeviceProfile()`](https://developer.android.com/reference/android/companion/AssociationRequest.Builder#setDeviceProfile(java.lang.String)).
++[`AssociationRequest.Builder.setDeviceProfile()`](https://developer.android.com/reference/android/companion/AssociationRequest.Builder.md.txt#setDeviceProfile(java.lang.String)).
+ 
+ 
+ > [!NOTE]
+-> **Note:** To use companion device profiles, your devices must be connected using [`CompanionDeviceManager`](https://developer.android.com/reference/android/companion/CompanionDeviceManager). If your app isn't already using `CompanionDeviceManager`, see [Companion device pairing](https://developer.android.com/guide/topics/connectivity/companion-device-pairing) to get started.
++> **Note:** To use companion device profiles, your devices must be connected using [`CompanionDeviceManager`](https://developer.android.com/reference/android/companion/CompanionDeviceManager.md.txt). If your app isn't already using `CompanionDeviceManager`, see [Companion device pairing](https://developer.android.com/guide/topics/connectivity/companion-device-pairing) to get started.
+ 
+ ## Permission-request patterns
+ 
+@@ -129,7 +131,7 @@ the activity---location detection---is locked. When the user taps the
+ cue, a permission-request screen appears, letting the user unlock location
+ detection.
+ 
+-Use the [`shouldShowRequestPermissionRationale`](https://developer.android.com/reference/androidx/core/app/ActivityCompat#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) method to help your app
++Use the [`shouldShowRequestPermissionRationale`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) method to help your app
+ decide whether to provide more information. For additional details, see [Request
+ app permissions](https://developer.android.com/training/permissions/requesting#explain). Alternatively, you can examine how the speaker sample
+ application on GitHub handles [showing information](https://github.com/android/wear-os-samples/blob/main/WearSpeakerSample/wear/src/main/java/com/example/android/wearable/speaker/SpeakerApp.kt#L117).
+@@ -152,11 +154,11 @@ then the only way for them to grant this permission in the future is to go into
+ the wearable's Settings app.
+ ![The system offers to stop requesting permission.](https://developer.android.com/static/images/training/wear/ask_again.png) **Figure 8.** The user can access a permission request that has previously been denied twice through Settings.
+ 
+-Learn more about how to [handle permission denial](https://developer.android.com/training/permissions/requesting#handle-denial).
++Learn more about how to [handle permission denial](https://developer.android.com/training/permissions/requesting.md.txt#handle-denial).
+ 
+ ## Permissions for services
+ 
+-Only an activity can call the [`requestPermissions`](https://developer.android.com/reference/androidx/core/app/ActivityCompat#requestPermissions(android.app.Activity,%20java.lang.String%5B%5D,%20int)) method, so if the
++Only an activity can call the [`requestPermissions`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#requestPermissions(android.app.Activity,%20java.lang.String%5B%5D,%20int)) method, so if the
+ user interacts with your app using a service---for example, through a watch
+ face---the service must open an activity before requesting the permission.
+ In this activity, provide additional education on why the permission is needed.
+@@ -169,7 +171,7 @@ complication.
+ 
+ A user can change a Wear app's permissions in Settings at any time. When the
+ user tries to do something that requires a permission, first call the
+-[`checkSelfPermission`](https://developer.android.com/reference/androidx/core/content/ContextCompat#checkSelfPermission(android.content.Context,%20java.lang.String)) method to see whether the app has permission to
++[`checkSelfPermission`](https://developer.android.com/reference/androidx/core/content/ContextCompat.md.txt#checkSelfPermission(android.content.Context,%20java.lang.String)) method to see whether the app has permission to
+ perform the operation.
+ 
+ Perform this check even if the user has previously granted the permission,
+@@ -179,6 +181,6 @@ because the user might have subsequently revoked it.
+ ## Recommended for you
+ 
+ - Note: link text is displayed when JavaScript is off
+-- [Request runtime permissions](https://developer.android.com/training/permissions/requesting)
+-- [Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions)
+-- [Communicate in the background](https://developer.android.com/develop/connectivity/bluetooth/ble/background)
+\ No newline at end of file
++- [Request runtime permissions](https://developer.android.com/training/permissions/requesting.md.txt)
++- [Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions.md.txt)
++- [Communicate in the background](https://developer.android.com/develop/connectivity/bluetooth/ble/background.md.txt)
+\ No newline at end of file

@@ -1,0 +1,63 @@
+diff --git a/docs/games/develop/multiplatform/support-large-screen-resizability.md b/docs/games/develop/multiplatform/support-large-screen-resizability.md
+index 19191f13..bc5641f7 100644
+--- a/docs/games/develop/multiplatform/support-large-screen-resizability.md
++++ b/docs/games/develop/multiplatform/support-large-screen-resizability.md
+@@ -6,7 +6,7 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/games/llms.txt
+ 
+-Expanding from phones to different large screen form factors introduces considerations for how your game handles window management. On [Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/overview.md.txt), [ChromeOS](https://chromeos.dev/en/games/optimizing-games-windowing), and [Google Play Games on PC](https://developer.android.com/games/playgames/graphics.md.txt), your game can run in a windowed mode over a main desktop interface. On [new Android tablets and foldables](https://developer.android.com/guide/practices/screens-distribution#maxAspectRatio) running Android 12L (API level 32) or higher with screen width \> 600dp, your game can run side by side in [split-screen mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt#split-screen_mode) with other applications, be resized, and even be moved between the inner and outer display on [foldable devices](https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware.md.txt) resulting in a configuration change for window size and, on some devices, orientation.
++Expanding from phones to different large screen form factors introduces considerations for how your game handles window management. On [Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/overview.md.txt), [ChromeOS](https://chromeos.dev/en/games/optimizing-games-windowing), and [Google Play Games on PC](https://developer.android.com/games/playgames/graphics.md.txt), your game can run in a windowed mode over a main desktop interface. On [new Android tablets and foldables](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt) running Android 12L (API level 32) or higher with screen width \> 600dp, your game can run side by side in [split-screen mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt) with other applications, be resized, and even be moved between the inner and outer display on [foldable devices](https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware.md.txt) resulting in a configuration change for window size and, on some devices, orientation.
+ 
+ [Resizability with Unity games](https://developer.android.com/games/engines/unity/unity-large-screen.md.txt)
+ 
+@@ -35,7 +35,7 @@ For more information and best practices, see [Configure graphics for Google Play
+ 
+ ### Large screens
+ 
+-To maximize the viewable area for your game in full screen on large screen tablets, foldables, Googlebook, ChromeOS, and connected displays, support [full-screen immersive mode](https://developer.android.com/develop/ui/views/layout/immersive.md.txt) and hide the system bars by setting flags on [`decorView`](https://developer.android.com/reference/kotlin/android/view/Window.md.txt#getdecorview), system UI visibility, or through the [`WindowInsetsCompat`](https://developer.android.com/reference/kotlin/androidx/core/view/WindowInsetsCompat.md.txt) API. You'll also want to gracefully handle rotation and resizing configuration events or prevent them from happening.
++To maximize the viewable area for your game in full screen on large screen tablets, foldables, Googlebook, ChromeOS, and connected displays, support [full-screen immersive mode](https://developer.android.com/develop/ui/views/layout/immersive.md.txt) and hide the system bars by setting flags on [`decorView`](https://developer.android.com/reference/kotlin/android/view/Window.md.txt#getDecorView()), system UI visibility, or through the [`WindowInsetsCompat`](https://developer.android.com/reference/kotlin/androidx/core/view/WindowInsetsCompat.md.txt) API. You'll also want to gracefully handle rotation and resizing configuration events or prevent them from happening.
+ 
+ Even after requesting immersive full-screen mode, extend your background canvas
+ edge to edge while querying actual visible window insets (display cutouts,
+@@ -46,7 +46,7 @@ buttons and text aren't obscured:
+ |---|---|
+ | ![Not recommended: Camera punch-hole cutout, top status bar, and bottom taskbar directly overlap and obscure interactive HUD buttons.](https://developer.android.com/static/images/games/multiplatform/insets-antipattern.jpg) | ![Recommended: Background renders edge to edge past the camera cutout and taskbar while interactive HUD controls stay padded inside window insets.](https://developer.android.com/static/images/games/multiplatform/insets-best-practice.jpg) |
+ 
+-Note that on large screen Android devices, your game can run in configurations that you might not already handle. If your game doesn't support all window size and orientation configurations, the platform letterboxes your game in [compatibility mode](https://developer.android.com/guide/topics/large-screens/large-screen-compatibility-mode) and, if necessary, prompts the player before changing to an unsupported configuration.
++Note that on large screen Android devices, your game can run in configurations that you might not already handle. If your game doesn't support all window size and orientation configurations, the platform letterboxes your game in [compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt) and, if necessary, prompts the player before changing to an unsupported configuration.
+ ![](https://developer.android.com/static/images/games/multiplatform/configuration_compatibility_dialog.png) **Figure 1.** Configuration compatibility dialog.
+ 
+ On some devices, when a player moves to an unsupported configuration, they might be prompted with an option to reload the game and recreate the activity to best fit the new window layout, which disrupts the play experience. Test your game in various multi-window mode configurations (2/3, 1/2, 1/3 window size) and verify no gameplay or UI elements become cut off or inaccessible. Additionally, test how your game responds to foldable continuity when moving between the inner and outer screen on foldable devices. If you see issues, explicitly handle these configuration events and add advanced large screen resizability support.
+@@ -68,7 +68,7 @@ To get out of compatibility mode and avoid activity recreation, do the following
+    <android:configChanges="screenSize | smallestScreenSize | screenLayout | orientation | keyboard |
+                            keyboardHidden | density" />
+    ```
+-3. Override [`onConfigurationChanged()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#onconfigurationchanged) and handle the configuration event, including the current orientation, window size, width, and height:
++3. Override [`onConfigurationChanged()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onConfigurationChanged(android.content.res.Configuration)) and handle the configuration event, including the current orientation, window size, width, and height:
+ 
+    ### Kotlin
+ 
+@@ -128,11 +128,11 @@ resetting players back to an initial loading screen:
+ |---|---|
+ | ![Not recommended: Missing configuration change handling recreates the activity on unfold and resets the player back to the initial loading screen, losing battle progress.](https://developer.android.com/static/images/games/multiplatform/continuity-antipattern.jpg) | ![Recommended: Game handles the unfold configuration change seamlessly, preserving active Turn 4 boss battle progress across the full unfolded display.](https://developer.android.com/static/images/games/multiplatform/continuity-best-practice.jpg) |
+ 
+-Additionally, larger screens usually mean bigger pixels, because you have the same number of pixels for a much larger area. This can cause pixelation for downsized render buffers or lower resolution assets. Use your highest quality assets on large screen devices and [performance profile your game](https://developer.android.com/agi) to ensure there are no issues. If your game supports multiple quality levels, ensure that it accounts for large screen devices.
++Additionally, larger screens usually mean bigger pixels, because you have the same number of pixels for a much larger area. This can cause pixelation for downsized render buffers or lower resolution assets. Use your highest quality assets on large screen devices and [performance profile your game](https://developer.android.com/agi.md.txt) to ensure there are no issues. If your game supports multiple quality levels, ensure that it accounts for large screen devices.
+ 
+ ### Multi-window mode
+ 
+-[Multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt) enables multiple apps to share the same screen simultaneously. Multi‑window mode does not change the [activity lifecycle](https://developer.android.com/training/basics/activity-lifecycle); however, the resumed state of apps in multiple windows differs on different versions of Android (see [Activity lifecycle in multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt#lifecycle) in [Support multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt)).
++[Multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt) enables multiple apps to share the same screen simultaneously. Multi‑window mode does not change the [activity lifecycle](https://developer.android.com/guide/components/activities/activity-lifecycle.md.txt); however, the resumed state of apps in multiple windows differs on different versions of Android (see [Activity lifecycle in multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt#lifecycle) in [Support multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt)).
+ 
+ When the player puts an app or game into multi-window mode, the system notifies the activity of a configuration change as specified in the [Advanced large screen resizability](https://developer.android.com/games/develop/multiplatform/support-large-screen-resizability.md.txt#advanced_large_screen_resizability) section. A configuration change also happens when the player resizes the game or puts the game back into full‑screen mode.
+ 
+@@ -142,7 +142,7 @@ pause your game, don't rely on the acquire focus event
+ ([`onWindowFocusChanged()`](https://developer.android.com/reference/android/app/Activity.md.txt#onWindowFocusChanged(boolean)) with focus value as true) to resume the game.
+ Instead, use other event handlers or state change handlers such as
+ `onConfigurationChanged()` or `onResume()`. Note that you can always use the
+-[`isInMultiWindowMode()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#isinmultiwindowmode) method to detect whether the current activity is
++[`isInMultiWindowMode()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#isInMultiWindowMode()) method to detect whether the current activity is
+ running in multi-window mode.
+ 
+ Scale HUD layouts cleanly inside 50/50 split-screen panes and handle unfocused

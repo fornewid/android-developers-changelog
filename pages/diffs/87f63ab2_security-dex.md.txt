@@ -1,0 +1,13 @@
+diff --git a/docs/privacy-and-security/security-dex.md b/docs/privacy-and-security/security-dex.md
+index e1569964..88b65ef9 100644
+--- a/docs/privacy-and-security/security-dex.md
++++ b/docs/privacy-and-security/security-dex.md
+@@ -17,7 +17,7 @@ following:
+ 
+ - Set the `android::useEmbeddedDex` attribute to
+   `true` in the
+-  `https://developer.android.com/guide/topics/manifest/application-element`
++  `<application>`
+   element of your app's manifest file.
+ 
+ - Set `useLegacyPackaging` to `false` in the

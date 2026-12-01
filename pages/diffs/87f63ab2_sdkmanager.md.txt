@@ -1,0 +1,36 @@
+diff --git a/docs/tools/sdkmanager.md b/docs/tools/sdkmanager.md
+index c3ea4115..14ab61d4 100644
+--- a/docs/tools/sdkmanager.md
++++ b/docs/tools/sdkmanager.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/tools/sdkmanager
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/llms.txt
++
+ The `sdkmanager` is a command-line tool that lets you view, install,
+ update, and uninstall packages for the Android SDK. If you're using Android
+ Studio, then you don't need to use this tool, and you can instead [manage your
+@@ -12,11 +14,11 @@ SDK packages from the IDE](https://developer.android.com/studio/intro/update#sdk
+ 
+ ## Android CLI
+ 
+-[Download the Android CLI](https://developer.android.com/tools/agents)
++[Download the Android CLI](https://developer.android.com/tools/agents.md.txt)
+ 
+ ### Use Android CLI to manage packages for the Android SDK
+ 
+-The `sdkmanager` tool is deprecated. Instead, use the Android CLI [`android sdk`](https://developer.android.com/tools/agents/android-cli/commands/sdk) command.
++The `sdkmanager` tool is deprecated. Instead, use the Android CLI [`android sdk`](https://developer.android.com/tools/agents/android-cli/commands/sdk.md.txt) command.
+ 
+     android sdk [install|list|update|remove]
+ 
+@@ -27,7 +29,7 @@ The `sdkmanager` tool is provided in the
+ To use the SDK Manager to install a version of the command-line tools,
+ follow these steps:
+ 
+-1. Download the latest [command line tools package](https://developer.android.com/studio#command-line-tools-only) from the [Android Studio](https://developer.android.com/studio) page and extract the package.
++1. Download the latest [command line tools package](https://developer.android.com/studio.md.txt#command-line-tools-only) from the [Android Studio](https://developer.android.com/studio.md.txt) page and extract the package.
+ 2. Move the unzipped `cmdline-tools` directory into a new directory of your choice, such as <var translate="no">android_sdk</var>. This new directory is your Android SDK directory.
+ 3. In the unzipped `cmdline-tools` directory, create a sub-directory called `latest`.
+ 4. Move the original `cmdline-tools` directory contents, including the `lib` directory, `bin` directory, `NOTICE.txt` file, and `source.properties` file, into the newly created `latest` directory. You can now use the command-line tools from this location.

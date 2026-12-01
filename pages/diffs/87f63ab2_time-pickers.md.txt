@@ -1,0 +1,60 @@
+diff --git a/docs/develop/ui/compose/components/time-pickers.md b/docs/develop/ui/compose/components/time-pickers.md
+index b19e301c..cce92daf 100644
+--- a/docs/develop/ui/compose/components/time-pickers.md
++++ b/docs/develop/ui/compose/components/time-pickers.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/time-pickers
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
++
+ [Time pickers](https://m3.material.io/components/time-pickers/overview) provide a way for users to select a time. You can
+ use the [`TimePicker`](https://developer.android.com/reference/kotlin/androidx/compose/material3/TimePicker.composable.md.txt#TimePicker(androidx.compose.material3.TimePickerState,androidx.compose.ui.Modifier,androidx.compose.material3.TimePickerColors,androidx.compose.material3.TimePickerLayoutType)) and [`TimeInput`](https://developer.android.com/reference/kotlin/androidx/compose/material3/TimeInput.composable.md.txt#TimeInput(androidx.compose.material3.TimePickerState,androidx.compose.ui.Modifier,androidx.compose.material3.TimePickerColors)) composables to implement a time
+ picker in your app.
+@@ -52,12 +54,11 @@ This snippet demonstrates how to implement a basic dial time picker.
+ fun DialExample(
+     onConfirm: () -> Unit,
+     onDismiss: () -> Unit,
++    initialTime: LocalTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time,
+ ) {
+-    val currentTime = Calendar.getInstance()
+-
+     val timePickerState = rememberTimePickerState(
+-        initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
+-        initialMinute = currentTime.get(Calendar.MINUTE),
++        initialHour = initialTime.hour,
++        initialMinute = initialTime.minute,
+         is24Hour = true,
+     )
+ 
+@@ -98,12 +99,11 @@ This snippet demonstrates how to implement a basic input style time picker.
+ fun InputExample(
+     onConfirm: () -> Unit,
+     onDismiss: () -> Unit,
++    initialTime: LocalTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time,
+ ) {
+-    val currentTime = Calendar.getInstance()
+-
+     val timePickerState = rememberTimePickerState(
+-        initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
+-        initialMinute = currentTime.get(Calendar.MINUTE),
++        initialHour = initialTime.hour,
++        initialMinute = initialTime.minute,
+         is24Hour = true,
+     )
+ 
+@@ -147,11 +147,11 @@ fun DialUseStateExample(
+     onConfirm: (TimePickerState) -> Unit,
+     onDismiss: () -> Unit,
+ ) {
+-    val currentTime = Calendar.getInstance()
++    val currentTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
+ 
+     val timePickerState = rememberTimePickerState(
+-        initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
+-        initialMinute = currentTime.get(Calendar.MINUTE),
++        initialHour = currentTime.hour,
++        initialMinute = currentTime.minute,
+         is24Hour = true,
+     )
+ 

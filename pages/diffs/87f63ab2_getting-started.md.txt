@@ -1,0 +1,45 @@
+diff --git a/docs/guide/slices/getting-started.md b/docs/guide/slices/getting-started.md
+index 5a229726..bb7a293e 100644
+--- a/docs/guide/slices/getting-started.md
++++ b/docs/guide/slices/getting-started.md
+@@ -4,8 +4,10 @@ url: https://developer.android.com/guide/slices/getting-started
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/guide/slices/llms.txt
++
+ This page shows you how to set up your environment and build
+-[Slices](https://developer.android.com/guide/slices) in your app.
++[Slices](https://developer.android.com/guide/slices.md.txt) in your app.
+ 
+ **Note**: Android Studio 3.2 or later contains additional
+ tools and functionality that can help you with Slice development:
+@@ -233,9 +235,9 @@ Slice to view it in the Slice Viewer.
+ ## Interactive Slices
+ 
+ Similar to notifications, you can handle clicks within your Slice by attaching
+-[`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent) objects that are
++[`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt) objects that are
+ triggered on user interaction. The example below starts an
+-[`Activity`](https://developer.android.com/reference/android/app/Activity) that can receive and handle those
++[`Activity`](https://developer.android.com/reference/android/app/Activity.md.txt) that can receive and handle those
+ intents:
+ 
+ ### Kotlin
+@@ -484,7 +486,7 @@ public PendingIntent createToastAndIncrementIntent(String s) {
+ In this example, while the count is shown, it doesn't update on its own. You can
+ modify your broadcast receiver to notify the system that a change has occurred
+ by using
+-[`ContentResolver#notifyChange`](https://developer.android.com/reference/android/content/ContentResolver#notifychange).
++[`ContentResolver#notifyChange`](https://developer.android.com/reference/android/content/ContentResolver.md.txt#notifychange).
+ 
+ ### Kotlin
+ 
+@@ -540,4 +542,4 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
+ ## Templates
+ 
+ Slices support a variety of templates. For more details on template options and
+-behaviors, see [Templates](https://developer.android.com/guide/slices/templates).
+\ No newline at end of file
++behaviors, see [Templates](https://developer.android.com/guide/slices/templates.md.txt).
+\ No newline at end of file

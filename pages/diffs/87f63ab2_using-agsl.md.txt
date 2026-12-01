@@ -1,0 +1,120 @@
+diff --git a/docs/develop/ui/views/graphics/agsl/using-agsl.md b/docs/develop/ui/views/graphics/agsl/using-agsl.md
+index 79990948..82f471fc 100644
+--- a/docs/develop/ui/views/graphics/agsl/using-agsl.md
++++ b/docs/develop/ui/views/graphics/agsl/using-agsl.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/graphics/agsl/using-agsl
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/views/graphics/agsl/llms.txt
++
+ This page covers AGSL basics, and different ways to use AGSL in your Android
+ app.
+ 
+@@ -31,7 +33,7 @@ private static final String COLOR_SHADER_SRC =
+    "}";
+ ```
+ 
+-The next step is to create a [`RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader)
++The next step is to create a [`RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader.md.txt)
+ object initialized with your shader string. This also compiles the shader.
+ 
+ ### Kotlin
+@@ -48,7 +50,7 @@ RuntimeShader fixedColorShader = new RuntimeShader(COLOR_SHADER_SRC);
+ 
+ Your `RuntimeShader` can be used anywhere a standard Android shader can. As an
+ example, you can use it to draw into a custom `View` using a
+-[`Canvas`](https://developer.android.com/reference/android/graphics/Canvas).
++[`Canvas`](https://developer.android.com/reference/android/graphics/Canvas.md.txt).
+ 
+ ### Kotlin
+ 
+@@ -213,7 +215,7 @@ private static final String COLOR_SHADER_SRC =
+ ```
+ 
+ From the custom view source code, a
+-[`ValueAnimator`](https://developer.android.com/reference/android/animation/ValueAnimator) updates the
++[`ValueAnimator`](https://developer.android.com/reference/android/animation/ValueAnimator.md.txt) updates the
+ `iTime` uniform.
+ 
+ ### Kotlin
+@@ -260,8 +262,8 @@ shaderAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+ 
+ You don't have to draw the shader to fill the background; it can be
+ used in any place that accepts a
+-[`Paint`](https://developer.android.com/reference/android/graphics/Paint) object, such as
+-[`drawText`](https://developer.android.com/reference/android/graphics/Canvas#drawText(java.lang.String,%20float,%20float,%20android.graphics.Paint)).
++[`Paint`](https://developer.android.com/reference/android/graphics/Paint.md.txt) object, such as
++[`drawText`](https://developer.android.com/reference/android/graphics/Canvas.md.txt#drawText(java.lang.String,%20float,%20float,%20android.graphics.Paint)).
+ 
+ ### Kotlin
+ 
+@@ -283,7 +285,7 @@ canvas.drawText(ANIMATED_TEXT, TEXT_MARGIN_DP, TEXT_MARGIN_DP + bounds.height(),
+ You can apply additional `Canvas` transformations on your shaded text, such as
+ rotation. In the `ValueAnimator`, you can update a matrix for 3D rotations
+ using the built-in
+-[`android.graphics.Camera`](https://developer.android.com/reference/android/graphics/Camera) class.
++[`android.graphics.Camera`](https://developer.android.com/reference/android/graphics/Camera.md.txt) class.
+ 
+ ### Kotlin
+ 
+@@ -349,33 +351,34 @@ before:
+     }"""
+ 
+ You can apply that shader to a
+-[`ShaderBrush`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/ShaderBrush). You
++[`ShaderBrush`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/ShaderBrush.md.txt). You
+ then use the `ShaderBrush` as a parameter to the drawing commands within your
+ `Canvas`'s draw scope.
+ 
+-    // created as top level constants
+-    val colorShader = RuntimeShader(COLOR_SHADER_SRC)
+-    val shaderBrush = ShaderBrush(colorShader)
+-
+-    Canvas(
+-       modifier = Modifier.fillMaxSize()
+-    ) {
+-       colorShader.setFloatUniform("iResolution",
+-       size.width, size.height)
+-       drawCircle(brush = shaderBrush)
+-    }
+-
++```kotlin
++// created as top level constants
++val colorShader = RuntimeShader(COLOR_SHADER_SRC)
++val shaderBrush = ShaderBrush(colorShader)
++
++Canvas(
++   modifier = Modifier.fillMaxSize()
++) {
++   colorShader.setFloatUniform("iResolution",
++   size.width, size.height)
++   drawCircle(brush = shaderBrush)
++}
++```
+ ![AGSL Compose gradient circle](https://developer.android.com/static/images/guide/topics/graphics/agsl/agsl-compose-gradient-circle.png) Red and green gradient circle
+ 
+ ## Using RuntimeShader with RenderEffect
+ 
+ You can use
+-[`RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect) to apply a
+-[`RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader) to a parent `View`
++[`RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect.md.txt) to apply a
++[`RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader.md.txt) to a parent `View`
+ *and* all child views. This is more expensive than drawing a custom `View`. but
+ it allows you to easily create an effect that incorporates what would have
+ originally been drawn using
+-[`createRuntimeShaderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect#createRuntimeShaderEffect(android.graphics.RuntimeShader,%20java.lang.String)).
++[`createRuntimeShaderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect.md.txt#createRuntimeShaderEffect(android.graphics.RuntimeShader,%20java.lang.String)).
+ 
+ ### Kotlin
+ 
+@@ -392,7 +395,7 @@ view.setRenderEffect(RenderEffect.createRuntimeShaderEffect(myShader, "backgroun
+ The second parameter is the name of a shader uniform that you can `eval` with a
+ coordinate parameter (such as the passed in fragCoord) to get the original color
+ of the
+-[`RenderNode`](https://developer.android.com/reference/android/graphics/RenderNode) (the View and its child
++[`RenderNode`](https://developer.android.com/reference/android/graphics/RenderNode.md.txt) (the View and its child
+ views), allowing you to perform all sorts of effects.
+ 
+     uniform shader background;       // Root node of View tree to be altered

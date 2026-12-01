@@ -1,0 +1,13 @@
+diff --git a/docs/developer-verification.md b/docs/developer-verification.md
+index ea91aa52..b90ba924 100644
+--- a/docs/developer-verification.md
++++ b/docs/developer-verification.md
+@@ -64,7 +64,7 @@ Learn how to register both existing and new open source apps for distribution. [
+ 
+ ### [Limited distribution accounts are now available](https://developer.android.com/developer-verification/guides/limited-distribution.md.txt)
+ 
+-Learn how students, teachers, and hobbyists can share apps with up to 20 devices without a government-issued ID or registration fee. [![](http://developer.android.com/static/developer-verification/assets/blogicon.png)](http://android-developers.googleblog.com/2026/06/android-developer-verification.html) Blog
++Learn how students, teachers, and hobbyists can share apps with up to 50 devices without a government-issued ID or registration fee. [![](http://developer.android.com/static/developer-verification/assets/blogicon.png)](http://android-developers.googleblog.com/2026/06/android-developer-verification.html) Blog
+ 
+ ### [Android developer verification: Building a safer ecosystem together](http://android-developers.googleblog.com/2026/06/android-developer-verification.html)
+ 

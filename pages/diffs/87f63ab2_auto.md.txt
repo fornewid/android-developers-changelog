@@ -1,0 +1,53 @@
+diff --git a/docs/training/cars/media/auto.md b/docs/training/cars/media/auto.md
+index 9fc72f51..d5e0d59b 100644
+--- a/docs/training/cars/media/auto.md
++++ b/docs/training/cars/media/auto.md
+@@ -4,32 +4,38 @@ url: https://developer.android.com/training/cars/media/auto
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/cars/media/llms.txt
++
+ You need to make a few changes to your app's manifest so that Android Auto
+ can discover and interact with your app's media browser service.
+ 
+ > [!IMPORTANT]
+-> **Important:** This guide assumes that you have already [built a media browser service](https://developer.android.com/training/cars/media/create-media-browser/content-hierarchy) and you want to add support for Android Auto to your existing project. If you are new to app development for cars, see the [Android for Cars overview page](https://developer.android.com/training/cars).
++> **Important:** This guide assumes that you have already [built a media browser service](https://developer.android.com/training/cars/media/create-media-browser/content-hierarchy.md.txt) and you want to add support for Android Auto to your existing project. If you are new to app development for cars, see the [Android for Cars overview page](https://developer.android.com/training/cars.md.txt).
+ 
+ ## Declare media support for Android Auto
+ 
+ Use the following manifest entry to declare that your phone app supports
+ Android Auto:
+ 
+-    <application>
+-        ...
+-        <meta-data android:name="com.google.android.gms.car.application"
+-            android:resource="@xml/automotive_app_desc"/>
+-        ...
+-    </application>
++```xml
++<application>
++    ...
++    <meta-data android:name="com.google.android.gms.car.application"
++        android:resource="@xml/automotive_app_desc"/>
++    ...
++</application>
++```
+ 
+ This manifest entry refers to an XML file that declares what automotive
+ capabilities your app supports. To indicate that you have a media app, add an
+ XML file named `automotive_app_desc.xml` to the `res/xml/` directory in your
+ project. This file should include the following content:
+ 
+-    <automotiveApp>
+-        <uses name="media"/>
+-    </automotiveApp>
++```xml
++<automotiveApp>
++    <uses name="media"/>
++</automotiveApp>
++```
+ 
+ ## Report an Android Auto Media issue
+ 

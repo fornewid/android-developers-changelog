@@ -1,0 +1,34 @@
+diff --git a/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source.md b/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source.md
+index a76db9c2..5bfa391b 100644
+--- a/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source.md
++++ b/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source.md
+@@ -38,6 +38,7 @@ import android.os.Build
+ import androidx.annotation.RequiresApi
+ import androidx.annotation.VisibleForTesting
+ import androidx.xr.projected.experimental.ExperimentalProjectedApi
++import kotlin.coroutines.ContinuationInterceptor
+ import kotlin.coroutines.CoroutineContext
+ import kotlinx.coroutines.CoroutineDispatcher
+ import kotlinx.coroutines.asExecutor
+@@ -160,8 +161,8 @@ public object ProjectedContext {
+      *   object.
+      * @param coroutineContext The CoroutineContext that includes CoroutineDispatcher which is where
+      *   the Projected device connectivity observer is executed on.
+-     * @throws IllegalArgumentException if provided coroutineContext doesn't include
+-     *   CoroutineDispatcher.
++     * @throws IllegalArgumentException when the returned flow is collected, if the provided
++     *   [coroutineContext] doesn't include a [CoroutineDispatcher].
+      */
+     @JvmStatic
+     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
+@@ -171,9 +172,8 @@ public object ProjectedContext {
+     ): Flow<Boolean> {
+         val hostContext = createHostDeviceContext(context)
+         return callbackFlow {
+-            @OptIn(ExperimentalStdlibApi::class)
+             val coroutineDispatcher =
+-                coroutineContext[CoroutineDispatcher]
++                coroutineContext[ContinuationInterceptor] as? CoroutineDispatcher
+                     ?: throw IllegalArgumentException(
+                         "CoroutineContext must contain a CoroutineDispatcher."
+                     )
