@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/sensors-and-location/llms.txt
+
 The Android platform provides four sensors that let you monitor various environmental properties.
 You can use these sensors to monitor relative ambient humidity, illuminance, ambient pressure, and
 ambient temperature near an Android-powered device. All four environment sensors are hardware-based
@@ -14,7 +16,7 @@ verify at runtime whether an environment sensor exists before you attempt to acq
 it.
 
 Unlike most motion sensors and position sensors, which return a multi-dimensional array of sensor
-values for each `https://developer.android.com/reference/android/hardware/SensorEvent`, environment sensors return a single sensor
+values for each `SensorEvent`, environment sensors return a single sensor
 value for each data event. For example, the temperature in °C or the pressure in hPa.
 Also, unlike motion sensors and position sensors, which often require high-pass or low-pass
 filtering, environment sensors do not typically require any data filtering or data processing. Table
@@ -25,11 +27,11 @@ filtering, environment sensors do not typically require any data filtering or da
 
 | Sensor | Sensor event data | Units of measure | Data description |
 |---|---|---|---|
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_AMBIENT_TEMPERATURE` | `event.values[0]` | °C | Ambient air temperature. |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_LIGHT` | `event.values[0]` | lx | Illuminance. |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_PRESSURE` | `event.values[0]` | hPa or mbar | Ambient air pressure. |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_RELATIVE_HUMIDITY` | `event.values[0]` | % | Ambient relative humidity. |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_TEMPERATURE` | `event.values[0]` | °C | Device temperature.^1^ |
+| `TYPE_AMBIENT_TEMPERATURE` | `event.values[0]` | °C | Ambient air temperature. |
+| `TYPE_LIGHT` | `event.values[0]` | lx | Illuminance. |
+| `TYPE_PRESSURE` | `event.values[0]` | hPa or mbar | Ambient air pressure. |
+| `TYPE_RELATIVE_HUMIDITY` | `event.values[0]` | % | Ambient relative humidity. |
+| `TYPE_TEMPERATURE` | `event.values[0]` | °C | Device temperature.^1^ |
 
 ^**1**^ Implementations vary from device to
 device. This sensor was deprecated in Android 4.0 (API Level 14).
@@ -38,8 +40,8 @@ device. This sensor was deprecated in Android 4.0 (API Level 14).
 
 The raw data you acquire from the light, pressure, and temperature sensors usually requires no
 calibration, filtering, or modification, which makes them some of the easiest sensors to use. To
-acquire data from these sensors you first create an instance of the `https://developer.android.com/reference/android/hardware/SensorManager` class, which you can use to get an instance of a physical sensor.
-Then you register a sensor listener in the `https://developer.android.com/reference/android/app/Activity#onResume()` method, and start handling incoming sensor data in the `https://developer.android.com/reference/android/hardware/SensorEventListener#onSensorChanged(android.hardware.SensorEvent)` callback method. The
+acquire data from these sensors you first create an instance of the `SensorManager` class, which you can use to get an instance of a physical sensor.
+Then you register a sensor listener in the `onResume()` method, and start handling incoming sensor data in the `onSensorChanged()` callback method. The
 following code shows you how to do this:
 
 ### Kotlin
@@ -128,7 +130,7 @@ public class SensorActivity extends Activity implements SensorEventListener {
 }
 ```
 
-You must always include implementations of both the `https://developer.android.com/reference/android/hardware/SensorEventListener#onAccuracyChanged(android.hardware.Sensor, int)` and `https://developer.android.com/reference/android/hardware/SensorEventListener#onSensorChanged(android.hardware.SensorEvent)` callback methods. Also, be
+You must always include implementations of both the `onAccuracyChanged()` and `onSensorChanged()` callback methods. Also, be
 sure that you always unregister a sensor when an activity pauses. This prevents a sensor from
 continually sensing data and draining the battery.
 
@@ -136,7 +138,7 @@ continually sensing data and draining the battery.
 
 You can acquire raw relative humidity data by using the humidity sensor the same way that you use
 the light, pressure, and temperature sensors. However, if a device has both a humidity sensor
-(`https://developer.android.com/reference/android/hardware/Sensor#TYPE_RELATIVE_HUMIDITY`) and a temperature sensor (`https://developer.android.com/reference/android/hardware/Sensor#TYPE_AMBIENT_TEMPERATURE`) you can use these two data streams to calculate
+(`TYPE_RELATIVE_HUMIDITY`) and a temperature sensor (`TYPE_AMBIENT_TEMPERATURE`) you can use these two data streams to calculate
 the dew point and the absolute humidity.
 
 #### Dew point

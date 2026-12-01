@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links/add-applinks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/app-links/llms.txt
+
 App Links are deep links that use the HTTP or HTTPS scheme and are verified by
 Android as associated with your website. To register to handle App Links, follow
 these steps:
@@ -15,27 +17,29 @@ these steps:
 The following is an example of an App Link declaration with schemes and hosts as
 well as `autoVerify="true`":
 
-    <activity
-        android:name=".MainActivity"
-        android:exported="true"
-        ...>
-        <!-- Make sure you explicitly set android:autoVerify to "true". -->
-        <intent-filter android:autoVerify="true">
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
+```xml
+<activity
+    android:name=".MainActivity"
+    android:exported="true"
+    ...>
+    <!-- Make sure you explicitly set android:autoVerify to "true". -->
+    <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
 
-            <!-- If a user clicks on a link that uses the "http" scheme, your
-                 app should be able to delegate that traffic to "https". -->
-            <!-- Do not include other schemes, as this will prevent verification. -->
-            <data android:scheme="http" />
-            <data android:scheme="https" />
+        <!-- If a user clicks on a link that uses the "http" scheme, your
+             app should be able to delegate that traffic to "https". -->
+        <!-- Do not include other schemes, as this will prevent verification. -->
+        <data android:scheme="http" />
+        <data android:scheme="https" />
 
-            <!-- Include one or more domains that should be verified. -->
-            <data android:host="www.example.com" />
-            <data android:host="*.example.com" />
-        </intent-filter>
-    </activity>
+        <!-- Include one or more domains that should be verified. -->
+        <data android:host="www.example.com" />
+        <data android:host="*.example.com" />
+    </intent-filter>
+</activity>
+```
 
 ## Key points about the code
 
@@ -96,29 +100,31 @@ only for `https://www.example.com` if an `assetlinks.json` file were found at
 `https://www.example.com/.well-known/assetlinks.json` but not
 `https://www.example.net/.well-known/assetlinks.json`:
 
-    <application>
+```xml
+<application>
 
-      <activity android:name="MainActivity">
-        <intent-filter android:autoVerify="true">
-          <action android:name="android.intent.action.VIEW" />
-          <category android:name="android.intent.category.DEFAULT" />
-          <category android:name="android.intent.category.BROWSABLE" />
-          <data android:scheme="http" />
-          <data android:scheme="https" />
-          <data android:host="www.example.com" />
-        </intent-filter>
-      </activity>
-      <activity android:name="SecondActivity">
-        <intent-filter>
-          <action android:name="android.intent.action.VIEW" />
-          <category android:name="android.intent.category.DEFAULT" />
-          <category android:name="android.intent.category.BROWSABLE" />
-          <data android:scheme="https" />
-         <data android:host="www.example.net" />
-        </intent-filter>
-      </activity>
+  <activity android:name="MainActivity">
+    <intent-filter android:autoVerify="true">
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.DEFAULT" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="http" />
+      <data android:scheme="https" />
+      <data android:host="www.example.com" />
+    </intent-filter>
+  </activity>
+  <activity android:name="SecondActivity">
+    <intent-filter>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.DEFAULT" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="https" />
+     <data android:host="www.example.net" />
+    </intent-filter>
+  </activity>
 
-    </application>
+</application>
+```
 
 > [!NOTE]
 > **Note:** All `<data>` elements in the same intent filter are merged together to account for all variations of their combined attributes. For example, the first intent filter includes a `<data>` element that only declares the HTTPS scheme. But it is combined with the other `<data>` element so that the intent filter supports both `http://www.example.com` and `https://www.example.com`. As such, you must create separate intent filters when you want to define specific combinations of URI schemes and domains.
@@ -133,19 +139,21 @@ For example, the following intent filter includes `www.example.com` and
 must be published at both `https://www.example.com/.well-known/assetlinks.json`
 and `https://mobile.example.com/.well-known/assetlinks.json`.
 
-    <application>
-      <activity android:name="MainActivity">
-        <intent-filter android:autoVerify="true">
-          <action android:name="android.intent.action.VIEW" />
-          <category android:name="android.intent.category.DEFAULT" />
-          <category android:name="android.intent.category.BROWSABLE" />
-          <data android:scheme="https" />
-          <data android:scheme="https" />
-          <data android:host="www.example.com" />
-          <data android:host="mobile.example.com" />
-        </intent-filter>
-      </activity>
-    </application>
+```xml
+<application>
+  <activity android:name="MainActivity">
+    <intent-filter android:autoVerify="true">
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.DEFAULT" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="https" />
+      <data android:scheme="https" />
+      <data android:host="www.example.com" />
+      <data android:host="mobile.example.com" />
+    </intent-filter>
+  </activity>
+</application>
+```
 
 Alternatively, if you declare your hostname with a wildcard (such as
 `*.example.com`), you must publish your `assetlinks.json` file at the root
@@ -154,17 +162,19 @@ will pass verification for any sub-name of `example.com` (such as
 `foo.example.com`) as long as the `assetlinks.json` file is published at
 `https://example.com/.well-known/assetlinks.json`:
 
-    <application>
-      <activity android:name="MainActivity">
-        <intent-filter android:autoVerify="true">
-          <action android:name="android.intent.action.VIEW" />
-          <category android:name="android.intent.category.DEFAULT" />
-          <category android:name="android.intent.category.BROWSABLE" />
-          <data android:scheme="https" />
-          <data android:host="*.example.com" />
-        </intent-filter>
-      </activity>
-    </application>
+```xml
+<application>
+  <activity android:name="MainActivity">
+    <intent-filter android:autoVerify="true">
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.DEFAULT" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="https" />
+      <data android:host="*.example.com" />
+    </intent-filter>
+  </activity>
+</application>
+```
 
 ### Check for multiple apps associated with the same domain
 
@@ -175,9 +185,9 @@ an app, only the app that was installed most recently can resolve web intents
 for that domain.
 
 In a case like this, check for possible conflicting apps on the user's device,
-provided that you have the necessary [package visibility](https://developer.android.com/training/package-visibility). Then, in your app,
+provided that you have the necessary [package visibility](https://developer.android.com/training/package-visibility.md.txt). Then, in your app,
 show a custom chooser dialog that contains the results from calling
-[`queryIntentActivities`](https://developer.android.com/reference/android/content/pm/PackageManager#queryIntentActivities)(). The user can select their preferred app from the
+[`queryIntentActivities`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#queryIntentActivities)(). The user can select their preferred app from the
 list of matching apps that appear in the dialog.
 
 > [!NOTE]
@@ -211,27 +221,29 @@ doesn't match all paths on lower versions.
 
 Example:
 
-    <activity
-        android:name=".MainActivity"
-        android:exported="true"
-        ...>
-        <intent-filter android:autoVerify="true">
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
+```xml
+<activity
+    android:name=".MainActivity"
+    android:exported="true"
+    ...>
+    <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
 
-            <data android:scheme="http" />
-            <data android:scheme="https" />
-            <data android:host="www.example.com" />
+        <data android:scheme="http" />
+        <data android:scheme="https" />
+        <data android:host="www.example.com" />
 
-            <!-- Add a non-matching path for backward compatibility -->
-            <data android:path="/no_match_for_older_android_versions" />
+        <!-- Add a non-matching path for backward compatibility -->
+        <data android:path="/no_match_for_older_android_versions" />
 
-            <uri-relative-filter-group android:allow="true">
-              <data android:pathPattern="/.*"/>
-            </uri-relative-filter-group>
-        </intent-filter>
-    </activity>
+        <uri-relative-filter-group android:allow="true">
+          <data android:pathPattern="/.*"/>
+        </uri-relative-filter-group>
+    </intent-filter>
+</activity>
+```
 
 By adding `<data android:path="/no_match_for_older_android_versions" />`, you
 ensure that on Android 14 and lower, this intent filter doesn't match any
@@ -260,26 +272,28 @@ However, you must carefully consider how Android 15 and higher evaluates the
 
 **Example of a hybrid configuration:**
 
-    <intent-filter android:autoVerify="true">
-        <action android:name="android.intent.action.VIEW" />
-        <category android:name="android.intent.category.DEFAULT" />
-        <category android:name="android.intent.category.BROWSABLE" />
+```xml
+<intent-filter android:autoVerify="true">
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
 
-        <data android:scheme="https" />
-        <data android:host="www.example.com" />
+    <data android:scheme="https" />
+    <data android:host="www.example.com" />
 
-        <!-- Legacy rule: Android 14 and lower use this. Android 15 and higher
-             also use this. -->
-        <data android:pathPrefix="/store" />
+    <!-- Legacy rule: Android 14 and lower use this. Android 15 and higher
+         also use this. -->
+    <data android:pathPrefix="/store" />
 
-        <!--
-          Dynamic rule: Android 14 and lower ignore this. Android 15 and higher
-          evaluate this as a union between all paths and the configuration
-          specified in the assetlinks.json file. Make sure to apply further
-          refinements in the assetlinks.json file to prevent all URL paths from
-          opening in the app.
-        -->
-        <uri-relative-filter-group android:allow="true">
-            <data android:pathPrefix="/" />
-        </uri-relative-filter-group>
-    </intent-filter>
+    <!--
+      Dynamic rule: Android 14 and lower ignore this. Android 15 and higher
+      evaluate this as a union between all paths and the configuration
+      specified in the assetlinks.json file. Make sure to apply further
+      refinements in the assetlinks.json file to prevent all URL paths from
+      opening in the app.
+    -->
+    <uri-relative-filter-group android:allow="true">
+        <data android:pathPrefix="/" />
+    </uri-relative-filter-group>
+</intent-filter>
+```

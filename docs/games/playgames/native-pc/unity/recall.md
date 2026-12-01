@@ -4,13 +4,15 @@ url: https://developer.android.com/games/playgames/native-pc/unity/recall
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
+
 Seamlessly sign users into your game while continuing to use your own account
 system. With Play Games Services Recall APIs you can link in-game accounts with
 a Google Play Games Services account. Then when a user plays your game across
 different devices (or the same device after reinstalling your game), you query
 the linked in-game account and streamline the sign-in flow.
 
-If you have integrated with the [Android Recall APIs](https://developer.android.com/games/pgs/recall/recall-setup), these
+If you have integrated with the [Android Recall APIs](https://developer.android.com/games/pgs/recall/recall-setup.md.txt), these
 Recall APIs should look familiar. Any server-side integrations with Play Games
 Services Recall can be reused by PC titles as they are the same across both
 Android and PC.
@@ -21,9 +23,9 @@ Android and PC.
 
 ## Prerequisites
 
-- Read the overview of [Play Games Services Recall API](https://developer.android.com/games/pgs/recall).
+- Read the overview of [Play Games Services Recall API](https://developer.android.com/games/pgs/recall.md.txt).
 
-- Complete [Google Play Games Services setup](https://developer.android.com/games/pgs/console/setup) in the Play Console.
+- Complete [Google Play Games Services setup](https://developer.android.com/games/pgs/console/setup.md.txt) in the Play Console.
 
 ## Add your Play Games Services project ID in the manifest
 
@@ -37,20 +39,20 @@ Example `manifest.xml` contents:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<?Manifest version="1">
-   <?Application>
-     <?PackageName>com.example.package<?/PackageName>
-     <?PlayGamesServices>
-          <?ProjectId>123456789<?/ProjectId>
-     <?/PlayGamesServices>
-   <?/Application>
-<?/Manifest>
+<Manifest version="1">
+   <Application>
+     <PackageName>com.example.package</PackageName>
+     <PlayGamesServices>
+          <ProjectId>123456789</ProjectId>
+     </PlayGamesServices>
+   </Application>
+</Manifest>
 ```
 
 **Note:** If you want to use the PC SDK while developing in the Unity Editor
 without needing to digitally sign your game executable or launch it from Google
 Play Games. For additional manifest configuration steps, see
-[developer mode setup guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode).
+[developer mode setup guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt).
 
 ## Create the client
 
@@ -98,7 +100,7 @@ public class RecallManager : MonoBehaviour
 
 When your game is handling a sign-in flow, for example adding an in-game
 account, request Recall access using
-[`RequestRecallAccessAsync`](https://developer.android.com/games/playgames/native-pc/unity/api_reference#playpcsdkmanaged-recall).
+[`RequestRecallAccessAsync`](https://developer.android.com/games/playgames/native-pc/unity/api_reference.md.txt#playpcsdkmanaged-recall).
 
 This call returns a **session ID** that is used by your backend to make
 server-side calls to Google for linking and unlinking your in-game accounts
@@ -138,12 +140,12 @@ public async Task RequestRecallAccessAsync()
 ## Process the Recall session ID
 
 Once your game has the Recall session ID and has passed it to your backend game
-server, use the [Play Games server-side REST APIs](https://developer.android.com/games/services/web/api/rest/v1/recall) to:
+server, use the [Play Games server-side REST APIs](https://developer.android.com/games/services/web/api/rest/v1/recall.md.txt) to:
 
-- Query for existing linked in-game accounts using [`recall.retrieveTokens`](https://developer.android.com/games/services/web/api/rest/v1/recall/retrieveTokens)
-- Add or update linked in-game accounts using [`recall.linkPersona`](https://developer.android.com/games/services/web/api/rest/v1/recall/linkPersona)
-- Delete linked in-game accounts using [`recall.unlinkPersona`](https://developer.android.com/games/services/web/api/rest/v1/recall/unlinkPersona)
+- Query for existing linked in-game accounts using [`recall.retrieveTokens`](https://developer.android.com/games/services/web/api/rest/v1/recall/retrieveTokens.md.txt)
+- Add or update linked in-game accounts using [`recall.linkPersona`](https://developer.android.com/games/services/web/api/rest/v1/recall/linkPersona.md.txt)
+- Delete linked in-game accounts using [`recall.unlinkPersona`](https://developer.android.com/games/services/web/api/rest/v1/recall/unlinkPersona.md.txt)
 
 For a more detailed guide covering the server-side integration, see the
 documentation covering how to
-[use the Recall API within your game server](https://developer.android.com/games/pgs/recall/recall-setup#using-recall).
+[use the Recall API within your game server](https://developer.android.com/games/pgs/recall/recall-setup.md.txt#using-recall).

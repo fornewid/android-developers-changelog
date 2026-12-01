@@ -4,7 +4,9 @@ url: https://developer.android.com/media/camera/camera-extensions
 source: md.txt
 ---
 
-[Camera2](https://developer.android.com/media/camera/camera2) and [CameraX](https://developer.android.com/media/camera/camerax) provide an Extensions API that lets your app
+> Documentation index: https://developer.android.com/media/llms.txt
+
+[Camera2](https://developer.android.com/media/camera/camera2.md.txt) and [CameraX](https://developer.android.com/media/camera/camerax.md.txt) provide an Extensions API that lets your app
 access the following extensions that vendors have implemented on Android
 devices:
 
@@ -14,8 +16,8 @@ devices:
 - **HDR (High Dynamic Range):** widens exposure range, resulting in more vivid photos. In HDR mode, the camera takes several photos with various exposure values and merges them into one.
 - **Night:** brightens photos in low-light situations. The camera takes several photos at various exposure values and merge them into one. This process can take several seconds, and the user should hold the phone still while the camera captures photos.
 
-The [Camera2](https://developer.android.com/media/camera/camera2/extensions-api) and [CameraX](https://developer.android.com/media/camera/camerax/extensions-api) Extension APIs expose the same set of
-extensions, which are available on many [supported devices](https://developer.android.com/media/camera/supported-devices).
+The [Camera2](https://developer.android.com/media/camera/camera2/extensions-api.md.txt) and [CameraX](https://developer.android.com/media/camera/camerax/extensions-api.md.txt) Extension APIs expose the same set of
+extensions, which are available on many [supported devices](https://developer.android.com/media/camera/supported-devices.md.txt).
 
 > [!NOTE]
 > **Note:** Camera2 and CameraX extensions are only available for the preview and image capture use cases, not video capture.
@@ -25,13 +27,13 @@ extensions, which are available on many [supported devices](https://developer.an
 Not all devices support extensions, and even if a device has extensions support,
 it does not support all extensions.
 
-For a list of known devices that support extensions, see [Supported devices](https://developer.android.com/media/camera/supported-devices).
+For a list of known devices that support extensions, see [Supported devices](https://developer.android.com/media/camera/supported-devices.md.txt).
 To check if an extension is available on your device, see the [Camera2
-Extensions API](https://developer.android.com/media/camera/camera2/extensions-api) and [CameraX Extensions API](https://developer.android.com/media/camera/camerax/extensions-api) documentation, respectively.
+Extensions API](https://developer.android.com/media/camera/camera2/extensions-api) and [CameraX Extensions API](https://developer.android.com/media/camera/camerax/extensions-api.md.txt) documentation, respectively.
 
 ## Next steps
 
 Learn how to enable camera extensions for your app:
 
-- [Camera2 Extensions API documentation](https://developer.android.com/media/camera/camera2/extensions-api).
-- [CameraX Extensions API documentation](https://developer.android.com/media/camera/camerax/extensions-api).
+- [Camera2 Extensions API documentation](https://developer.android.com/media/camera/camera2/extensions-api.md.txt).
+- [CameraX Extensions API documentation](https://developer.android.com/media/camera/camerax/extensions-api.md.txt).

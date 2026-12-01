@@ -221,7 +221,7 @@ feature.
     }
 ```
 
-The result code is an enum that you can use to identify the reason for and
+The result code is an enum that you can use to identify the reason for an
 authentication failure.
 
 If you prefer using Unity's Social platform, you can alternatively use the
@@ -351,7 +351,7 @@ Play Console, perform the following steps:
 
    For more information,
    see [Internal test: manage up to 100 testers](https://support.google.com/googleplay/android-developer/answer/9845334#internal_test).
-8. In the **Feedback URL or email address**, enter a feedback URL or and email
+8. In the **Feedback URL or email address**, enter a feedback URL or an email
    address to provide feedback.
 
 9. Click **Save**.

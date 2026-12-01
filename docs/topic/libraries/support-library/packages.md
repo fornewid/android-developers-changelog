@@ -4,11 +4,13 @@ url: https://developer.android.com/topic/libraries/support-library/packages
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/support-library/llms.txt
+
 **Note:** With the release of Support Library 28.0.0, the `android.support`-packaged
 libraries are deprecated and replaced by individually-versioned [Jetpack](https://developer.android.com/jetpack)
-libraries packaged as [`androidx`](https://developer.android.com/jetpack/androidx). The initial 1.0.0
+libraries packaged as [`androidx`](https://developer.android.com/jetpack/androidx.md.txt). The initial 1.0.0
 release of the Jetpack libraries provides parity with Support Library 28.0.0 and provides a
-starting point for [migrating](https://developer.android.com/jetpack/androidx/migrate) to the new `androidx`
+starting point for [migrating](https://developer.android.com/jetpack/androidx/migrate.md.txt) to the new `androidx`
 packaging.
 
 <br />
@@ -18,14 +20,14 @@ The existing `android.support`-packaged libraries will continue to work; however
 will not receive any updates beyond 28.0.0 and will not be compatible with new Jetpack libraries.
 Historical artifacts (those versioned 27 and earlier, and packaged as `android.support`)
 will remain available on Google Maven. All new artifacts will be packaged as `androidx`
-and will require [migration](https://developer.android.com/jetpack/androidx/migrate) from `android.support`
+and will require [migration](https://developer.android.com/jetpack/androidx/migrate.md.txt) from `android.support`
 to `androidx`.
 
 <br />
 
 
 We recommend using the `androidx` libraries in all new projects. You should also
-consider [migrating](https://developer.android.com/jetpack/androidx/migrate) existing projects to ensure they
+consider [migrating](https://developer.android.com/jetpack/androidx/migrate.md.txt) existing projects to ensure they
 continue to receive bug fixes and other library improvements.
 
 The Android Support Library contains several library packages that can be included
@@ -53,7 +55,7 @@ utilities.
 
 
 For complete, detailed information about the classes and methods provided by
-the v4 support libraries, see the `https://developer.android.com/reference/android/support/v4/app/package-summary` package in the API reference.
+the v4 support libraries, see the `android.support.v4` package in the API reference.
 
 
 **Note:** Prior to Support Library revision 24.2.0, there was a
@@ -79,7 +81,7 @@ com.android.support:support-compat:28.0.0
 ### v4 core-utils library
 
 
-Provides a number of utility classes, such as `https://developer.android.com/reference/androidx/loader/content/AsyncTaskLoader` and `https://developer.android.com/reference/androidx/core/content/PermissionChecker`.
+Provides a number of utility classes, such as `AsyncTaskLoader` and `PermissionChecker`.
 
 
 The Gradle build script dependency identifier for this library is as follows:
@@ -91,7 +93,7 @@ com.android.support:support-core-utils:28.0.0
 ### v4 core-ui library
 
 
-Implements a variety of UI-related components, such as `https://developer.android.com/reference/androidx/viewpager/widget/ViewPager`, `https://developer.android.com/reference/androidx/core/widget/NestedScrollView`, and `https://developer.android.com/reference/androidx/customview/widget/ExploreByTouchHelper`.
+Implements a variety of UI-related components, such as `ViewPager`, `NestedScrollView`, and `ExploreByTouchHelper`.
 
 
 The Gradle build script dependency identifier for this library is as follows:
@@ -103,8 +105,8 @@ com.android.support:support-core-ui:28.0.0
 ### v4 media-compat library
 
 
-Backports portions of the [media](https://developer.android.com/reference/android/media/package-summary) framework,
-including `https://developer.android.com/reference/android/media/browse/MediaBrowser` and `https://developer.android.com/reference/android/media/session/MediaSession`.
+Backports portions of the [media](https://developer.android.com/reference/android/media/package-summary.md.txt) framework,
+including `MediaBrowser` and `MediaSession`.
 
 
 The Gradle build script dependency identifier for this library is as follows:
@@ -119,15 +121,15 @@ com.android.support:support-media-compat:28.0.0
 Adds support for encapsulation of user interface and functionality with
 [fragments](https://developer.android.com/guide/components/fragments),
 enabling applications to provide layouts that adjust between small and
-large-screen devices. This module has dependencies on [compat](https://developer.android.com/topic/libraries/support-library/packages#v4-compat), [core-utils](https://developer.android.com/topic/libraries/support-library/packages#v4-core-utils), [core-ui](https://developer.android.com/topic/libraries/support-library/packages#v4-core-ui), and [media-compat](https://developer.android.com/topic/libraries/support-library/packages#v4-media-compat).
+large-screen devices. This module has dependencies on [compat](https://developer.android.com/topic/libraries/support-library/packages.md.txt#v4-compat), [core-utils](https://developer.android.com/topic/libraries/support-library/packages.md.txt#v4-core-utils), [core-ui](https://developer.android.com/topic/libraries/support-library/packages.md.txt#v4-core-ui), and [media-compat](https://developer.android.com/topic/libraries/support-library/packages.md.txt#v4-media-compat).
 
-**Note:** The [v13 support library](https://developer.android.com/topic/libraries/support-library/packages#v13)
-provides a `https://developer.android.com/reference/android/support/v13/app/FragmentCompat` class. The v4
-`https://developer.android.com/reference/androidx/fragment/app/Fragment` class is a standalone class that
+**Note:** The [v13 support library](https://developer.android.com/topic/libraries/support-library/packages.md.txt#v13)
+provides a `FragmentCompat` class. The v4
+`Fragment` class is a standalone class that
 provides bugfixes which were added in later platform versions, whereas the
-v13 `https://developer.android.com/reference/android/support/v13/app/FragmentCompat` class provides
+v13 `FragmentCompat` class provides
 compatibility shims for the framework implementation of the
-`https://developer.android.com/reference/android/app/Fragment` class.
+`Fragment` class.
 
 
 The Gradle build script dependency identifier for this library is as follows:
@@ -159,7 +161,7 @@ independently from each other.
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 **Note:** The appcompat library has migrated into the
-[AndroidX](https://developer.android.com/jetpack/androidx) library, which is an [Android
+[AndroidX](https://developer.android.com/jetpack/androidx.md.txt) library, which is an [Android
 Jetpack](https://developer.android.com/jetpack) component. See it in use in the
 [Sunflower](https://github.com/android/sunflower) demo app.
 
@@ -175,10 +177,10 @@ This library depends on the v4 Support Library.
 
 Here are a few of the key classes included in the v7 appcompat library:
 
-- `https://developer.android.com/reference/androidx/appcompat/app/ActionBar` - Provides an implementation of the action bar [user interface pattern](https://developer.android.com/design/patterns/actionbar). For more information on using the Action Bar, see the [Action Bar](https://developer.android.com/guide/topics/ui/actionbar) developer guide.
-- `https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity` - Adds an application activity class that can be used as a base class for activities that use the Support Library action bar implementation.
-- `https://developer.android.com/reference/androidx/appcompat/app/AppCompatDialog` - Adds a dialog class that can be used as a base class for AppCompat themed dialogs.
-- `https://developer.android.com/reference/androidx/appcompat/widget/ShareActionProvider` - Adds support for a standardized sharing action (such as email or posting to social applications) that can be included in an action bar.
+- `ActionBar` - Provides an implementation of the action bar [user interface pattern](https://developer.android.com/design/patterns/actionbar). For more information on using the Action Bar, see the [Action Bar](https://developer.android.com/guide/topics/ui/actionbar) developer guide.
+- `AppCompatActivity` - Adds an application activity class that can be used as a base class for activities that use the Support Library action bar implementation.
+- `AppCompatDialog` - Adds a dialog class that can be used as a base class for AppCompat themed dialogs.
+- `ShareActionProvider` - Adds support for a standardized sharing action (such as email or posting to social applications) that can be included in an action bar.
 
 The Gradle build script dependency identifier for this library is as follows:
 
@@ -188,7 +190,7 @@ com.android.support:appcompat-v7:28.0.0
 
 ### v7 cardview library
 
-This library adds support for the `https://developer.android.com/reference/androidx/cardview/widget/CardView`
+This library adds support for the `CardView`
 widget, which lets you show information inside cards that have a consistent look
 on any app. These cards are useful for material design
 implementations, and are used extensively in layouts for TV apps.
@@ -202,10 +204,10 @@ com.android.support:cardview-v7:28.0.0
 ### v7 gridlayout library
 
 After you download the Android Support Libraries, this library adds support for the
-`https://developer.android.com/reference/androidx/gridlayout/widget/GridLayout` class, which
+`GridLayout` class, which
 allows you to arrange user interface elements using a grid of rectangular cells.
 For detailed information about the v7 gridlayout library APIs, see the
-`https://developer.android.com/reference/android/support/v7/widget/package-summary` package in the API reference.
+`android.support.v7.widget` package in the API reference.
 
 The Gradle build script dependency identifier for this library is as follows:
 
@@ -215,7 +217,7 @@ com.android.support:gridlayout-v7:28.0.0
 
 ### v7 mediarouter library
 
-This library provides `https://developer.android.com/reference/androidx/mediarouter/media/MediaRouter`, `https://developer.android.com/reference/androidx/mediarouter/media/MediaRouteProvider`, and related media classes that
+This library provides `MediaRouter`, `MediaRouteProvider`, and related media classes that
 support [Google Cast](https://developers.google.com/cast/).
 
 In general, the APIs in the v7 mediarouter library provide a means of
@@ -224,7 +226,7 @@ external screens, speakers, and other destination devices. The library includes
 APIs for publishing app-specific media route providers, for discovering and
 selecting destination devices, for checking media status, and more. For detailed
 information about the v7 mediarouter library APIs, see the
-`https://developer.android.com/reference/android/support/v7/media/package-summary` package in the API
+`android.support.v7.media` package in the API
 reference.
 
 The Gradle build script dependency identifier for this library is as follows:
@@ -240,9 +242,9 @@ time, we recommend using the library only in connection with [Google Cast](https
 ### v7 palette library
 
 The v7 palette support library includes the
-`https://developer.android.com/reference/androidx/palette/graphics/Palette` class, which lets you extract
+`Palette` class, which lets you extract
 prominent colors from an image. For example, a music app could use a
-`https://developer.android.com/reference/androidx/palette/graphics/Palette` object to extract the major colors
+`Palette` object to extract the major colors
 from an album cover, and use those colors to build a color-coordinated song
 title card.
 
@@ -254,7 +256,7 @@ com.android.support:palette-v7:28.0.0
 
 ### v7 recyclerview library
 
-The recyclerview library adds the `https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView`
+The recyclerview library adds the `RecyclerView`
 class. This class provides support for the
 [RecyclerView](https://developer.android.com/training/material/lists-cards)
 widget, a view for efficiently displaying large data sets by providing a
@@ -269,17 +271,17 @@ com.android.support:recyclerview-v7:28.0.0
 ### v7 Preference Support Library
 
 The
-[preference](https://developer.android.com/reference/android/support/v7/preference/package-summary)
+[preference](https://developer.android.com/reference/android/support/v7/preference/package-summary.md.txt)
 package provides APIs to support adding preference objects, such as
-`https://developer.android.com/reference/androidx/preference/CheckBoxPreference` and
-`https://developer.android.com/reference/androidx/preference/ListPreference`, for
+`CheckBoxPreference` and
+`ListPreference`, for
 users to modify UI settings.
 
 The v7 Preference library adds support for interfaces, such as
-`https://developer.android.com/reference/androidx/preference/Preference.OnPreferenceChangeListener` and
-`https://developer.android.com/reference/androidx/preference/Preference.OnPreferenceClickListener`, and classes,
-such as `https://developer.android.com/reference/androidx/preference/CheckBoxPreference` and
-`https://developer.android.com/reference/androidx/preference/ListPreference`.
+`Preference.OnPreferenceChangeListener` and
+`Preference.OnPreferenceClickListener`, and classes,
+such as `CheckBoxPreference` and
+`ListPreference`.
 
 The Gradle build script dependency identifier for this library is as follows:
 
@@ -295,12 +297,12 @@ independently from other libraries.
 ### v8 renderscript library
 
 This library adds support for
-the [RenderScript](https://developer.android.com/guide/topics/renderscript/compute) computation
-framework. These APIs are included in the `https://developer.android.com/reference/android/renderscript/package-summary` package. You
+the [RenderScript](https://developer.android.com/guide/topics/renderscript/compute.md.txt) computation
+framework. These APIs are included in the `android.support.v8.renderscript` package. You
 should be aware that the steps for including these APIs in your application is *very
 different* from other support library APIs. For more information about using these APIs
 in your application, see the
-[RenderScript](https://developer.android.com/guide/topics/renderscript/compute#access-rs-apis)
+[RenderScript](https://developer.android.com/guide/topics/renderscript/compute.md.txt#access-rs-apis)
 developer guide.
 
 
@@ -321,18 +323,18 @@ defaultConfig {
 
 This library adds support
 for the [Fragment](https://developer.android.com/guide/components/fragments) user interface pattern
-with the (`https://developer.android.com/reference/android/support/v13/app/FragmentCompat`) class and additional fragment support
+with the (`FragmentCompat`) class and additional fragment support
 classes. For more information about fragments, see the
 [Fragments](https://developer.android.com/guide/components/fragments) developer guide. For detailed
-information about the v13 Support Library APIs, see the `https://developer.android.com/reference/android/support/v13/app/package-summary` package in the API reference.
+information about the v13 Support Library APIs, see the `android.support.v13` package in the API reference.
 
-**Note:** The [v4 fragment library](https://developer.android.com/topic/libraries/support-library/packages#v4-fragment)
-provides a `https://developer.android.com/reference/androidx/fragment/app/Fragment` class. The v4
-`https://developer.android.com/reference/androidx/fragment/app/Fragment` class is a standalone class that
+**Note:** The [v4 fragment library](https://developer.android.com/topic/libraries/support-library/packages.md.txt#v4-fragment)
+provides a `Fragment` class. The v4
+`Fragment` class is a standalone class that
 provides bugfixes which were added in later platform versions, whereas the
-v13 `https://developer.android.com/reference/android/support/v13/app/FragmentCompat` class provides
+v13 `FragmentCompat` class provides
 compatibility shims for the framework implementation of the
-`https://developer.android.com/reference/android/app/Fragment` class.
+`Fragment` class.
 
 The Gradle build script dependency identifier for this library is as follows:
 
@@ -342,16 +344,16 @@ com.android.support:support-v13:28.0.0
 
 ## v14 Preference Support Library
 
-The `https://developer.android.com/reference/android/support/v14/preference/package-summary` package provides APIs to add support
+The `android.support.v14.preference` package provides APIs to add support
 for preference interfaces such as
-`https://developer.android.com/reference/androidx/preference/PreferenceFragment.OnPreferenceStartFragmentCallback`
+`PreferenceFragment.OnPreferenceStartFragmentCallback`
 and
-`https://developer.android.com/reference/androidx/preference/PreferenceFragment.OnPreferenceStartScreenCallback`,
+`PreferenceFragment.OnPreferenceStartScreenCallback`,
 along with classes, such as
-`https://developer.android.com/reference/androidx/preference/MultiSelectListPreference` and
-`https://developer.android.com/reference/androidx/preference/PreferenceFragment`. For detailed
+`MultiSelectListPreference` and
+`PreferenceFragment`. For detailed
 information about the v14 Preference Support Library APIs, see the
-[preference](https://developer.android.com/reference/android/support/v14/preference/package-summary)
+[preference](https://developer.android.com/reference/android/support/v14/preference/package-summary.md.txt)
 package in the API reference.
 
 The Gradle build script dependency identifier for this library is as follows:
@@ -362,14 +364,14 @@ com.android.support:preference-v14:28.0.0
 
 ## v17 Preference Support Library for TV
 
-The `https://developer.android.com/reference/android/support/v17/preference/package-summary` package provides APIs for providing preference
+The `android.support.v17.preference` package provides APIs for providing preference
 interfaces on TV devices, including support for the
-`https://developer.android.com/reference/androidx/leanback/preference/LeanbackListPreferenceDialogFragment.ViewHolder.OnItemClickListener`
+`LeanbackListPreferenceDialogFragment.ViewHolder.OnItemClickListener`
 interface and classes, such as
-`https://developer.android.com/reference/androidx/leanback/preference/BaseLeanbackPreferenceFragment` and
-`https://developer.android.com/reference/androidx/leanback/preference/LeanbackPreferenceFragment`. For detailed
+`BaseLeanbackPreferenceFragment` and
+`LeanbackPreferenceFragment`. For detailed
 information about the v17 Preference Support Library APIs, see the
-[preference](https://developer.android.com/reference/android/support/v17/preference/package-summary)
+[preference](https://developer.android.com/reference/android/support/v17/preference/package-summary.md.txt)
 package in the API reference.
 
 This package requires API level 17 or higher. The Gradle build script
@@ -381,14 +383,14 @@ dependency identifier for this library is as follows:
 
 ## v17 Leanback Library
 
-The `https://developer.android.com/reference/android/support/v17/leanback/package-summary` package provides APIs to support
+The `android.support.v17.leanback` package provides APIs to support
 building user interfaces
 on TV devices. It provides a number of important widgets for TV apps. Some of the notable classes include:
 
-- `https://developer.android.com/reference/androidx/leanback/app/BrowseFragment` - A fragment for creating a primary layout for browsing categories and rows of media items.
-- `https://developer.android.com/reference/androidx/leanback/app/DetailsFragment` - A wrapper fragment for Leanback details screens.
-- `https://developer.android.com/reference/android/support/v17/leanback/app/PlaybackFragment` - A subclass of `https://developer.android.com/reference/androidx/leanback/app/DetailsFragment` for displaying playback controls and related content.
-- `https://developer.android.com/reference/androidx/leanback/app/SearchFragment` - A fragment to handle searches. The fragment receives the user's search request and passes it to the application-provided `https://developer.android.com/reference/androidx/leanback/app/SearchFragment.SearchResultProvider`. The `https://developer.android.com/reference/androidx/leanback/app/SearchFragment.SearchResultProvider` returns the search results to the `https://developer.android.com/reference/androidx/leanback/app/SearchFragment`, which renders them into a `https://developer.android.com/reference/androidx/leanback/app/RowsFragment`.
+- `BrowseFragment` - A fragment for creating a primary layout for browsing categories and rows of media items.
+- `DetailsFragment` - A wrapper fragment for Leanback details screens.
+- `PlaybackOverlayFragment` - A subclass of `DetailsFragment` for displaying playback controls and related content.
+- `SearchFragment` - A fragment to handle searches. The fragment receives the user's search request and passes it to the application-provided `SearchResultProvider`. The `SearchResultProvider` returns the search results to the `SearchFragment`, which renders them into a `RowsFragment`.
 
 This package requires API level 17 or higher. The Gradle build script
 dependency identifier for this library is as follows:
@@ -421,7 +423,7 @@ com.android.support:animated-vector-drawable:28.0.0
 
 ## Annotations Support Library
 
-The [Annotation](https://developer.android.com/reference/android/support/annotation/package-summary)
+The [Annotation](https://developer.android.com/reference/android/support/annotation/package-summary.md.txt)
 package provides APIs to support adding annotation metadata to your apps.
 
 The Gradle build script dependency identifier for this library is as follows:
@@ -433,7 +435,7 @@ com.android.support:support-annotations:28.0.0
 ## Design Support Library
 
 The
-[Design](https://developer.android.com/reference/android/support/design/package-summary) package
+[Design](https://developer.android.com/reference/android/support/design/package-summary.md.txt) package
 provides APIs to support adding material design components and patterns to your apps.
 
 The Design Support library adds support for various material design components and patterns for
@@ -449,7 +451,7 @@ com.android.support:design:28.0.0
 ## Custom Tabs Support Library
 
 The
-[Custom Tabs](https://developer.android.com/reference/android/support/customtabs/package-summary)
+[Custom Tabs](https://developer.android.com/reference/android/support/customtabs/package-summary.md.txt)
 package provides APIs to support adding and managing custom tabs in your apps.
 
 The Custom Tabs Support library adds support for various classes, such as
@@ -469,21 +471,21 @@ com.android.support:customtabs:28.0.0
 ## Percent Support Library
 
 The
-[Percent](https://developer.android.com/reference/android/support/percent/package-summary)
+[Percent](https://developer.android.com/reference/android/support/percent/package-summary.md.txt)
 package provides APIs to support adding and managing percentage based
 dimensions in your app.
 
 
 **Note:** As of release 26.0.0, the Percent Support library is deprecated.
-Clients of this module should migrate to the new [`ConstraintLayout`](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
+Clients of this module should migrate to the new [`ConstraintLayout`](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout.md.txt)
 widget, which is provided as a separate artifact in SDK Manager.
 
 The Percent Support library adds support for the
-[PercentLayoutHelper.PercentLayoutParams](https://developer.android.com/reference/androidx/percentlayout/widget/PercentLayoutHelper.PercentLayoutParams) interface
+[PercentLayoutHelper.PercentLayoutParams](https://developer.android.com/reference/androidx/percentlayout/widget/PercentLayoutHelper.PercentLayoutParams.md.txt) interface
 and various classes, such as
-[PercentFrameLayout](https://developer.android.com/reference/androidx/percentlayout/widget/PercentFrameLayout)
+[PercentFrameLayout](https://developer.android.com/reference/androidx/percentlayout/widget/PercentFrameLayout.md.txt)
 and
-[PercentRelativeLayout](https://developer.android.com/reference/androidx/percentlayout/widget/PercentRelativeLayout).
+[PercentRelativeLayout](https://developer.android.com/reference/androidx/percentlayout/widget/PercentRelativeLayout.md.txt).
 
 The Gradle build script dependency identifier for this library is as follows:
 
@@ -495,7 +497,7 @@ com.android.support:percent:28.0.0
 
 
 Exif tags store information such as the orientation, date and time, camera
-information, and the location directly in a JPEG or RAW file. The [`ExifInterface`](https://developer.android.com/reference/androidx/exifinterface/media/ExifInterface)
+information, and the location directly in a JPEG or RAW file. The [`ExifInterface`](https://developer.android.com/reference/androidx/exifinterface/media/ExifInterface.md.txt)
 class unbundles support for reading Exif information from JPEG
 and raw (DNG, CR2, NEF, NRW, ARW, RW2, ORF, PEF, SRW and RAF) formatted
 files, and setting the Exif information on JPEG image files.
@@ -515,10 +517,10 @@ Recommendation](https://developer.android.com/reference/android/support/app/reco
 package provides APIs to support adding content recommendations in your app running on TV devices.
 
 The App library adds support for annotations, such as
-[ContentRecommendation.ContentMaturity](https://developer.android.com/reference/androidx/recommendation/app/ContentRecommendation.ContentMaturity) and various classes, such as
-[ContentRecommendation](https://developer.android.com/reference/androidx/recommendation/app/ContentRecommendation)
+[ContentRecommendation.ContentMaturity](https://developer.android.com/reference/androidx/recommendation/app/ContentRecommendation.ContentMaturity.md.txt) and various classes, such as
+[ContentRecommendation](https://developer.android.com/reference/androidx/recommendation/app/ContentRecommendation.md.txt)
 and
-[RecommendationExtender](https://developer.android.com/reference/androidx/recommendation/app/RecommendationExtender).
+[RecommendationExtender](https://developer.android.com/reference/androidx/recommendation/app/RecommendationExtender.md.txt).
 
 This package requires API level 21 or higher.
 The Gradle build script dependency identifier for this library is as follows:
@@ -531,7 +533,7 @@ com.android.support:recommendation:28.0.0
 
 This library has APIs for building user interfaces for Wear apps.
 The APIs, available in the
-[android.support.wear.widget](https://developer.android.com/reference/android/support/wear/widget/package-summary) package,
+[android.support.wear.widget](https://developer.android.com/reference/android/support/wear/widget/package-summary.md.txt) package,
 replace the corresponding APIs in the Wearable Support Library.
 
 For more information, see

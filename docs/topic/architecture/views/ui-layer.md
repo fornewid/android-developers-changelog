@@ -1,23 +1,12 @@
 ---
-title: UI layer (Views)  |  Android Developers
+title: https://developer.android.com/topic/architecture/views/ui-layer
 url: https://developer.android.com/topic/architecture/views/ui-layer
-source: html-scrape
+source: md.txt
 ---
 
-* [Android Developers](https://developer.android.com/)
-* [Develop](https://developer.android.com/develop)
-* [Core areas](https://developer.android.com/develop/core-areas)
-* [UI](https://developer.android.com/develop/ui)
-* [Views](https://developer.android.com/develop/ui/views/layout/declaring-layout)
-* [Guides](https://developer.android.com/topic/architecture/views/recommendations-views)
+> Documentation index: https://developer.android.com/topic/architecture/views/ui-layer/llms.txt
 
-# UI layer (Views) Stay organized with collections Save and categorize content based on your preferences.
-
-
-
-
-
-[Concepts and Jetpack Compose implementationarrow\_forward](/topic/architecture/ui-layer)
+[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/architecture/ui-layer.md.txt)
 
 The role of the UI is to display the application data on the screen and also to
 serve as the primary point of user interaction. Whenever the data changes,
@@ -40,7 +29,7 @@ it.*
 After you define your UI state and determine how you will manage the production
 of that state, the next step is to present the produced state to the UI. Because
 you're using UDF to manage the production of state, you can consider the
-produced state to be a stream—in other words, multiple versions of the state
+produced state to be a stream---in other words, multiple versions of the state
 will be produced over time. As a result, you should expose the UI state in an
 observable data holder like `LiveData` or `StateFlow`. The reason for this is so
 that the UI can react to any changes made in the state without having to
@@ -48,18 +37,18 @@ manually pull data directly from the ViewModel. These types also have the
 benefit of always having the latest version of the UI state cached, which is
 useful for quick state restoration after configuration changes.
 
-```
+```kotlin
 class NewsViewModel(...) : ViewModel() {
 
-    val uiState: StateFlow<NewsUiState> = …
+    val uiState: StateFlow<NewsUiState> = ...
 }
 ```
 
 A common way of creating a stream of `UiState` is by exposing a backing mutable
-stream as an immutable stream from the ViewModel—for example, exposing a
+stream as an immutable stream from the ViewModel---for example, exposing a
 `MutableStateFlow<UiState>` as a `StateFlow<UiState>`.
 
-```
+```kotlin
 class NewsViewModel(...) : ViewModel() {
 
     private val _uiState = MutableStateFlow(NewsUiState())
@@ -73,10 +62,10 @@ class NewsViewModel(...) : ViewModel() {
 The ViewModel can then expose methods that internally mutate the state,
 publishing updates for the UI to consume. Take, for example, the case where an
 asynchronous action needs to be performed; a coroutine can be launched using the
-[`viewModelScope`](/topic/libraries/architecture/coroutines#viewmodelscope), and
+[`viewModelScope`](https://developer.android.com/topic/libraries/architecture/coroutines.md.txt#viewmodelscope), and
 the mutable state can be updated upon completion.
 
-```
+```kotlin
 class NewsViewModel(
     private val repository: NewsRepository,
     ...
@@ -118,7 +107,7 @@ When using `LiveData`, the `LifecycleOwner` implicitly takes care of lifecycle
 concerns. When using flows, it's best to handle this with the appropriate
 coroutine scope and the `repeatOnLifecycle` API:
 
-```
+```kotlin
 class NewsActivity : AppCompatActivity() {
 
     private val viewModel: NewsViewModel by viewModels()
@@ -137,18 +126,15 @@ class NewsActivity : AppCompatActivity() {
 }
 ```
 
-**Note:** The specific `StateFlow` objects used in this example don't stop
-performing work when they have no active collectors, but when you're working
-with flows you might not know how they're implemented. Using lifecycle-aware
-flow collection lets you make these kinds of changes to the ViewModel flows
-later without revisiting downstream collector code.
+> [!NOTE]
+> **Note:** The specific `StateFlow` objects used in this example don't stop performing work when they have no active collectors, but when you're working with flows you might not know how they're implemented. Using lifecycle-aware flow collection lets you make these kinds of changes to the ViewModel flows later without revisiting downstream collector code.
 
 ### Show in-progress operations
 
 A simple way to represent loading states in a `UiState` class is with a
 boolean field:
 
-```
+```kotlin
 data class NewsUiState(
     val isFetchingArticles: Boolean = false,
     ...
@@ -158,7 +144,7 @@ data class NewsUiState(
 This flag's value represents the presence or absence of a progress bar in the
 UI.
 
-```
+```kotlin
 class NewsActivity : AppCompatActivity() {
 
     private val viewModel: NewsViewModel by viewModels()
@@ -186,16 +172,16 @@ In order to provide fluid and smooth top-level navigation transitions, you might
 want to wait for the second screen to load data before starting the animation.
 The Android view framework provides hooks to delay transitions between fragment
 destinations with the
-[`postponeEnterTransition()`](/reference/androidx/fragment/app/Fragment#postponeEnterTransition())
+[`postponeEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#postponeEnterTransition())
 and
-[`startPostponedEnterTransition()`](/reference/androidx/fragment/app/Fragment#startPostponedEnterTransition())
+[`startPostponedEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#startPostponedEnterTransition())
 APIs. These APIs provide a way to ensure that the UI elements on the second
 screen (typically an image fetched from the network) are ready to be displayed
 before the UI animates the transition to that screen.
 
 ## Recommended for you
 
-* Note: link text is displayed when JavaScript is off
-* [UI State production](/topic/architecture/ui-layer/state-production)
-* [State holders and UI State {:#mad-arch}](/topic/architecture/ui-layer/stateholders)
-* [Guide to app architecture](/topic/architecture)
+- Note: link text is displayed when JavaScript is off
+- [UI State production](https://developer.android.com/topic/architecture/ui-layer/state-production.md.txt)
+- [State holders and UI State {:#mad-arch}](https://developer.android.com/topic/architecture/ui-layer/stateholders.md.txt)
+- [Guide to app architecture](https://developer.android.com/topic/architecture.md.txt)

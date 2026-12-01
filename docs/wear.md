@@ -4,9 +4,11 @@ url: https://developer.android.com/wear
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/wear/llms.txt
+
 ## Build apps for the wrist with Wear OS
 
-Write apps that help users live more present, healthy, and productive lives with Wear OS. With major improvements to the core experience and big changes to the platform, there's a lot to be excited about. [![](http://developer.android.com/static/wear/images/hero/code.svg)](http://developer.android.com/wear/gallery) [Explore the Wear OS gallery](http://developer.android.com/wear/gallery) [Develop your app](http://developer.android.com/training/wearables/get-started/creating) ![](http://developer.android.com/static/images/picto-icons/personal.svg)
+Write apps that help users live more present, healthy, and productive lives with Wear OS. With major improvements to the core experience and big changes to the platform, there's a lot to be excited about. [![](http://developer.android.com/static/wear/images/hero/code.svg)](http://developer.android.com/wear/gallery.md.txt) [Explore the Wear OS gallery](http://developer.android.com/wear/gallery.md.txt) [Develop your app](http://developer.android.com/training/wearables/get-started/creating.md.txt) ![](http://developer.android.com/static/images/picto-icons/personal.svg)
 
 ### Reach more users
 
@@ -30,13 +32,13 @@ The updated design guidelines for Wear OS cover the Wear OS design systems, UI c
 
 ### [Create watch faces](http://developer.android.com/training/wearables/watch-faces)
 
-Design a watch face using Watch Face Studio, or use the Watch Face Format to develop tools for watch faces. [![](http://developer.android.com/static/images/spot-icons/interface.svg)](http://developer.android.com/training/wearables/user-interfaces)
+Design a watch face using Watch Face Studio, or use the Watch Face Format to develop tools for watch faces. [![](http://developer.android.com/static/images/spot-icons/interface.svg)](http://developer.android.com/training/wearables/user-interfaces.md.txt)
 
-### [Explore Wear OS surfaces](http://developer.android.com/training/wearables/user-interfaces)
+### [Explore Wear OS surfaces](http://developer.android.com/training/wearables/user-interfaces.md.txt)
 
-Learn to build for multiple surfaces for your wear OS app. [![](http://developer.android.com/static/images/picto-icons/quality.svg)](http://developer.android.com/docs/quality-guidelines/wear-app-quality)
+Learn to build for multiple surfaces for your wear OS app. [![](http://developer.android.com/static/images/picto-icons/quality.svg)](http://developer.android.com/docs/quality-guidelines/wear-app-quality.md.txt)
 
-### [Improve your app quality](http://developer.android.com/docs/quality-guidelines/wear-app-quality)
+### [Improve your app quality](http://developer.android.com/docs/quality-guidelines/wear-app-quality.md.txt)
 
 Find out how to assess the quality of your app and fulfill the upcoming requirements on Google Play Store.
 

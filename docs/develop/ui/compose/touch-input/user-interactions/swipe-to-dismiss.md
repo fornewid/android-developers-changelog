@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/user-interacti
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 The [`SwipeToDismissBox`](https://developer.android.com/reference/kotlin/androidx/compose/material3/SwipeToDismissBox.composable.md.txt) component allows a user to dismiss or update an
 item by swiping it to the left or right.
 

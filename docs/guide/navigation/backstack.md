@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/backstack
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/backstack/llms.txt
+
 The `NavController` holds a "back stack" that contains the destinations the user
 has visited. As the user navigates to screens throughout your app, the
 `NavController` adds and removes destinations to and from the back stack.
@@ -21,12 +23,12 @@ These are the core facts you should consider regarding the behavior of the back
 stack:
 
 - **First destination:** When the user opens the app, the `NavController` pushes the first destination to the top of the back stack.
-- **Pushing to the stack:** Each call [`NavController.navigate()`](https://developer.android.com/reference/androidx/navigation/NavController#navigate(int)) pushes the given destination to the top of the stack.
-- **Popping top destination:** Tapping **Up** or **Back** calls the [`NavController.navigateUp()`](https://developer.android.com/reference/androidx/navigation/NavController#navigateUp()) and [`NavController.popBackStack()`](https://developer.android.com/reference/androidx/navigation/NavController#popBackStack()) methods, respectively. They pop the top destination off the stack. See the [Principles of Navigation](https://developer.android.com/guide/navigation/principles) page for more information about the difference between **Up** and **Back**.
+- **Pushing to the stack:** Each call [`NavController.navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(int)) pushes the given destination to the top of the stack.
+- **Popping top destination:** Tapping **Up** or **Back** calls the [`NavController.navigateUp()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigateUp()) and [`NavController.popBackStack()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#popBackStack()) methods, respectively. They pop the top destination off the stack. See the [Principles of Navigation](https://developer.android.com/guide/navigation/principles.md.txt) page for more information about the difference between **Up** and **Back**.
 
 ## Pop back
 
-The [`NavController.popBackStack()`](https://developer.android.com/reference/androidx/navigation/NavController#popBackStack()) method attempts to pop the current
+The [`NavController.popBackStack()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#popBackStack()) method attempts to pop the current
 destination off the back stack and navigate to the previous destination. This
 effectively moves the user back one step in their navigation history. It returns
 a boolean indicating whether it successfully popped back to the destination.
@@ -45,7 +47,12 @@ after having navigated to it.
 
 Consider this brief snippet for an example:
 
-    navController.popBackStack(R.id.destinationId, true)
+
+```kotlin
+navController.popBackStack(R.id.destinationId, true)
+```
+
+<br />
 
 Here the `NavController` pops back to the destination with the integer id
 `destinationId`. As the value of the `inclusive` argument is `true`, the
@@ -66,23 +73,17 @@ This can occur in the following cases:
 To resolve this, you must then navigate to a new destination or call `finish()`
 on your activity to end it. The following snippet demonstrates this:
 
-### kotlin
 
-    ...
+```kotlin
+// ...
 
-    if (!navController.popBackStack()) {
-        // Call finish() on your Activity
-        finish()
-    }
+if (!navController.popBackStack()) {
+    // Call finish() on your Activity
+    finish()
+}
+```
 
-### java
-
-    ...
-
-    if (!navController.popBackStack()) {
-        // Call finish() on your Activity
-        finish();
-    }
+<br />
 
 > [!NOTE]
 > **Note:** The most common case when `popBackStack()` returns `false` is when you have manually popped the start destination off the back stack as that should be the last destination left on the back stack.
@@ -101,7 +102,7 @@ to indicate that the destination you have specified in `popUpTo()` should also
 pop off back stack.
 
 To implement this programmatically, pass `popUpTo()` to `navigate()` as part of
-[`NavOptions`](https://developer.android.com/guide/navigation/use-graph/navoptions) with `inclusive` set to `true`. This works in both Compose and
+[`NavOptions`](https://developer.android.com/guide/navigation/use-graph/navoptions.md.txt) with `inclusive` set to `true`. This works in both Compose and
 Views.
 
 > [!NOTE]
@@ -113,7 +114,7 @@ When you use `popUpTo` to navigate to a destination, you can optionally save the
 back stack and the states of all destinations popped off the back stack. You can
 then restore the back stack and destinations when navigating to that destination
 at a later time. This lets you preserve state for a given destination and have
-[multiple back stacks](https://developer.android.com/guide/navigation/backstack/multi-back-stacks).
+[multiple back stacks](https://developer.android.com/guide/navigation/backstack/multi-back-stacks.md.txt).
 
 To do this programmatically, specify `saveState = true` when adding `popUpTo` to
 your navigation options.
@@ -124,13 +125,18 @@ destination.
 
 For example:
 
-    navController.navigate(
-        route = route,
-        navOptions =  navOptions {
-            popUpTo<A>{ saveState = true }
-            restoreState = true
-        }
-    )
+
+```kotlin
+navController.navigate(
+    route = route,
+    navOptions = navOptions {
+        popUpTo<A> { saveState = true }
+        restoreState = true
+    }
+)
+```
+
+<br />
 
 To enable saving and restoring state in XML, define `popUpToSaveState` as `true`
 and `restoreState` as `true` respectively in the associated `action`.
@@ -139,83 +145,98 @@ and `restoreState` as `true` respectively in the associated `action`.
 
 The following is a complete example of the same in Compose:
 
-    @Composable
-    fun MyAppNavHost(
-        modifier: Modifier = Modifier,
-        navController: NavHostController = rememberNavController(),
-        startDestination: Any = A
+
+```kotlin
+@Composable
+fun MyAppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController(),
+    startDestination: Any = A
+) {
+    NavHost(
+        modifier = modifier,
+        navController = navController,
+        startDestination = startDestination
     ) {
-        NavHost(
-            modifier = modifier,
-            navController = navController,
-            startDestination = startDestination
-        ) {
-            composable<A> {
-                DestinationA(
-                    onNavigateToB = {
+        composable<A> {
+            DestinationA(
+                onNavigateToB = {
                     // Pop everything up to, and including, the A destination off
                     // the back stack, saving the back stack and the state of its
                     // destinations.
                     // Then restore any previous back stack state associated with
                     // the B destination.
                     // Finally navigate to the B destination.
-                        navController.navigate(route = B) {
-                            popUpTo<A> {
-                                inclusive = true
-                                saveState = true
-                            }
-                            restoreState = true
+                    navController.navigate(route = B) {
+                        popUpTo<A> {
+                            inclusive = true
+                            saveState = true
                         }
-                    },
-                )
-            }
-            composable<B> { DestinationB(/* ... */) }
+                        restoreState = true
+                    }
+                },
+            )
         }
+        composable<B> { DestinationB(/* ... */) }
     }
+}
 
-    @Composable
-    fun DestinationA(onNavigateToB: () -> Unit) {
-        Button(onClick = onNavigateToB) {
-            Text("Go to A")
-        }
+@Composable
+fun DestinationA(onNavigateToB: () -> Unit) {
+    Button(onClick = onNavigateToB) {
+        Text("Go to A")
     }
+}
+```
+
+<br />
 
 More granularly, you can change how you call `NavController.navigate()` in the
 following ways:
 
-    // Pop everything up to the destination_a destination off the back stack before
-    // navigating to the "destination_b" destination
-    navController.navigate("destination_b") {
-        popUpTo("destination_a")
-    }
 
-    // Pop everything up to and including the "destination_a" destination off
-    // the back stack before navigating to the "destination_b" destination
-    navController.navigate("destination_b") {
-        popUpTo("destination_a") { inclusive = true }
-    }
+```kotlin
+// Pop everything up to the destination_a destination off the back stack before
+// navigating to the "destination_b" destination
+navController.navigate("destination_b") {
+    popUpTo("destination_a")
+}
 
-    // Navigate to the "search" destination only if we're not already on
-    // the "search" destination, avoiding multiple copies on the top of the
-    // back stack
-    navController.navigate("search") {
-        launchSingleTop = true
-    }
+// Pop everything up to and including the "destination_a" destination off
+// the back stack before navigating to the "destination_b" destination
+navController.navigate("destination_b") {
+    popUpTo("destination_a") { inclusive = true }
+}
+
+// Navigate to the "search" destination only if we're not already on
+// the "search" destination, avoiding multiple copies on the top of the
+// back stack
+navController.navigate("search") {
+    launchSingleTop = true
+}
+```
+
+<br />
 
 For general information about passing options to `NavController.navigate()`, see
-the [Navigate with options guide](https://developer.android.com/guide/navigation/use-graph/navoptions).
+the [Navigate with options guide](https://developer.android.com/guide/navigation/use-graph/navoptions.md.txt).
 
 ### XML example
 
 Here is an example of `popUpTo` in XML, using an action:
 
-    <action
-      android:id="@+id/action_a_to_b"
-      app:destination="@id/b"
-      app:popUpTo="@+id/a"
-      app:popUpToInclusive="true"
-      app:restoreState="true"
-      app:popUpToSaveState="true"/>
+
+```xml
+<action
+  android:id="@+id/action_a_to_b"
+  app:destination="@id/b"
+  app:popUpTo="@+id/a"
+  app:popUpToInclusive="true"
+  app:restoreState="true"
+  app:popUpToSaveState="true"/>
+```
+
+<br />
 
 ## Pop using actions
 
@@ -229,5 +250,5 @@ flow.
 
 For more information, read the following pages:
 
-- **[Circular navigation](https://developer.android.com/guide/navigation/backstack/circular)**: Learn how you can avoid an overstuffed back stack in cases where navigation flows are circular.
-- **[Dialog destinations](https://developer.android.com/guide/navigation/backstack/dialog)**: Read about how dialog destinations introduce unique considerations to how you manage your back stack.
+- **[Circular navigation](https://developer.android.com/guide/navigation/backstack/circular.md.txt)**: Learn how you can avoid an overstuffed back stack in cases where navigation flows are circular.
+- **[Dialog destinations](https://developer.android.com/guide/navigation/backstack/dialog.md.txt)**: Read about how dialog destinations introduce unique considerations to how you manage your back stack.

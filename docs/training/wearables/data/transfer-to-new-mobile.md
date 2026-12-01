@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/data/transfer-to-new-mobil
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 When users [set up a Wear OS device](https://support.google.com/wearos/answer/6056630), they connect the Wear OS device to a
 particular mobile device. The user might later decide to get a new mobile device
 and connect their existing Wear OS device to this new mobile device. Some data

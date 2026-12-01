@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/embed-web-con
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 Android lets you build on the power of the web within your app. So, you can
 benefit from the flexibility and efficiency of displaying certain types of
 content.

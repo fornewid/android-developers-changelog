@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/media/create-media-browser/cont
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/media/create-media-browser/llms.txt
+
 Android Auto and Android Automotive OS (AAOS) call your app's media browser
 service to discover which content is available. To support this, you implement
 these two methods in your media browser service.
@@ -17,37 +19,41 @@ method. This code snippet shows an implementation of the `onGetRoot` method:
 
 ### Kotlin
 
-    override fun onGetRoot(
-        clientPackageName: String,
-        clientUid: Int,
-        rootHints: Bundle?
-    ): BrowserRoot? =
-        // Verify that the specified package is allowed to access your
-        // content. You'll need to write your own logic to do this.
-        if (!isValid(clientPackageName, clientUid)) {
-            // If the request comes from an untrusted package, return null.
-            // No further calls will be made to other media browsing methods.
+```kotlin
+override fun onGetRoot(
+    clientPackageName: String,
+    clientUid: Int,
+    rootHints: Bundle?
+): BrowserRoot? =
+    // Verify that the specified package is allowed to access your
+    // content. You'll need to write your own logic to do this.
+    if (!isValid(clientPackageName, clientUid)) {
+        // If the request comes from an untrusted package, return null.
+        // No further calls will be made to other media browsing methods.
 
-            null
-        } else MediaBrowserServiceCompat.BrowserRoot(MY_MEDIA_ROOT_ID, null)
+        null
+    } else MediaBrowserServiceCompat.BrowserRoot(MY_MEDIA_ROOT_ID, null)
+```
 
 ### Java
 
-    @Override
-    public BrowserRoot onGetRoot(String clientPackageName, int clientUid,
-        Bundle rootHints) {
+```java
+@Override
+public BrowserRoot onGetRoot(String clientPackageName, int clientUid,
+    Bundle rootHints) {
 
-        // Verify that the specified package is allowed to access your
-        // content. You'll need to write your own logic to do this.
-        if (!isValid(clientPackageName, clientUid)) {
-            // If the request comes from an untrusted package, return null.
-            // No further calls will be made to other media browsing methods.
+    // Verify that the specified package is allowed to access your
+    // content. You'll need to write your own logic to do this.
+    if (!isValid(clientPackageName, clientUid)) {
+        // If the request comes from an untrusted package, return null.
+        // No further calls will be made to other media browsing methods.
 
-            return null;
-        }
-
-        return new MediaBrowserServiceCompat.BrowserRoot(MY_MEDIA_ROOT_ID, null);
+        return null;
     }
+
+    return new MediaBrowserServiceCompat.BrowserRoot(MY_MEDIA_ROOT_ID, null);
+}
+```
 
 For a detailed example of this method, see [`onGetRoot`](https://github.com/googlesamples/android-UniversalMusicPlayer/blob/47da058112cee0b70442bcd0370c1e46e830c66b/media/src/main/java/com/example/android/uamp/media/MusicService.kt#L189) in the Universal
 Android Music Player sample app on GitHub.
@@ -77,21 +83,23 @@ support AAOS.
 This code snippet shows how your service can validate that the calling package
 is a system app:
 
-    fun isKnownCaller(
-        callingPackage: String,
-        callingUid: Int
-    ): Boolean {
-        ...
-        val isCallerKnown = when {
-           // If the system is making the call, allow it.
-           callingUid == Process.SYSTEM_UID -> true
-           // If the app was signed by the same certificate as the platform
-           // itself, also allow it.
-           callerSignature == platformSignature -> true
-           // ... more cases
-        }
-        return isCallerKnown
+```kotlin
+fun isKnownCaller(
+    callingPackage: String,
+    callingUid: Int
+): Boolean {
+    ...
+    val isCallerKnown = when {
+       // If the system is making the call, allow it.
+       callingUid == Process.SYSTEM_UID -> true
+       // If the app was signed by the same certificate as the platform
+       // itself, also allow it.
+       callerSignature == platformSignature -> true
+       // ... more cases
     }
+    return isCallerKnown
+}
+```
 
 This code snippet is an excerpt from the [`PackageValidator`](https://github.com/android/uamp/blob/7080a323ae5181cc44d11b319feab81fd4e568d1/common/src/main/java/com/example/android/uamp/media/PackageValidator.kt#L50) class in the
 Universal Android Music Player sample app on GitHub. See that class for a more
@@ -100,7 +108,7 @@ detailed example of how to implement package validation for your service's
 
 In addition to allowing system apps, you must allow Gemini or Google Assistant
 connect to your `MediaBrowserService`. Google Assistant uses
-[different package names](https://developer.android.com/media/implement/assistant#signatures) for its mobile and AAOS apps.
+[different package names](https://developer.android.com/media/implement/assistant.md.txt#signatures) for its mobile and AAOS apps.
 
 > [!CAUTION]
 > **Caution:** Don't perform checks for user authentication or other slow processes within your service's `onGetRoot` implementation. Your service must quickly return a non-null `BrowserRoot` when `onGetRoot` is called so that the calling service doesn't timeout. Handle user authentication and other business logic for slow processes in the [`onLoadChildren`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat#onLoadChildren(java.lang.String,%20android.support.v4.media.MediaBrowserServiceCompat.Result%3Cjava.util.List%3Candroid.support.v4.media.MediaBrowserCompat.MediaItem%3E%3E,%20android.os.Bundle)) method instead.
@@ -116,7 +124,7 @@ using descendant node objects.
 > **Note:** Android Auto and AAOS don't support pagination. If you build your app with `MediaLibraryService` and `MediaLibrarySession`, don't rely on the `page` or `pageSize` parameters of the `onGetChildren` callback.
 
 Each node in your content hierarchy is represented by a
-[`MediaBrowserCompat.MediaItem`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem) object. Each of these media items is
+[`MediaBrowserCompat.MediaItem`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.md.txt) object. Each of these media items is
 identified by a unique ID string. Client apps treat these ID strings as opaque
 tokens.
 
@@ -131,49 +139,53 @@ This code snippet shows an implementation of `onLoadChildren`
 
 ### Kotlin
 
-    override fun onLoadChildren(
-        parentMediaId: String,
-        result: Result<List<MediaBrowserCompat.MediaItem>>
-    ) {
-        // Assume for example that the music catalog is already loaded/cached.
+```kotlin
+override fun onLoadChildren(
+    parentMediaId: String,
+    result: Result<List<MediaBrowserCompat.MediaItem>>
+) {
+    // Assume for example that the music catalog is already loaded/cached.
 
-        val mediaItems: MutableList&lt;MediaBrowserCompat.MediaItem> = mutableListOf()
+    val mediaItems: MutableList&lt;MediaBrowserCompat.MediaItem> = mutableListOf()
 
-        // Check if this is the root menu:
-        if (MY_MEDIA_ROOT_ID == parentMediaId) {
+    // Check if this is the root menu:
+    if (MY_MEDIA_ROOT_ID == parentMediaId) {
 
-            // Build the MediaItem objects for the top level
-            // and put them in the mediaItems list.
-        } else {
+        // Build the MediaItem objects for the top level
+        // and put them in the mediaItems list.
+    } else {
 
-            // Examine the passed parentMediaId to see which submenu we're at
-            // and put the descendants of that menu in the mediaItems list.
-        }
-        result.sendResult(mediaItems)
+        // Examine the passed parentMediaId to see which submenu we're at
+        // and put the descendants of that menu in the mediaItems list.
     }
+    result.sendResult(mediaItems)
+}
+```
 
 ### Java
 
-    @Override
-    public void onLoadChildren(final String parentMediaId,
-        final Result&lt;List&lt;MediaBrowserCompat.MediaItem>> result) {
+```java
+@Override
+public void onLoadChildren(final String parentMediaId,
+    final Result&lt;List&lt;MediaBrowserCompat.MediaItem>> result) {
 
-        // Assume for example that the music catalog is already loaded/cached.
+    // Assume for example that the music catalog is already loaded/cached.
 
-        List&lt;MediaBrowserCompat.MediaItem> mediaItems = new ArrayList&lt;>();
+    List&lt;MediaBrowserCompat.MediaItem> mediaItems = new ArrayList&lt;>();
 
-        // Check if this is the root menu:
-        if (MY_MEDIA_ROOT_ID.equals(parentMediaId)) {
+    // Check if this is the root menu:
+    if (MY_MEDIA_ROOT_ID.equals(parentMediaId)) {
 
-            // Build the MediaItem objects for the top level
-            // and put them in the mediaItems list.
-        } else {
+        // Build the MediaItem objects for the top level
+        // and put them in the mediaItems list.
+    } else {
 
-            // Examine the passed parentMediaId to see which submenu we're at
-            // and put the descendants of that menu in the mediaItems list.
-        }
-        result.sendResult(mediaItems);
+        // Examine the passed parentMediaId to see which submenu we're at
+        // and put the descendants of that menu in the mediaItems list.
     }
+    result.sendResult(mediaItems);
+}
+```
 
 To view an example of this method, see the [`onLoadChildren`](https://github.com/googlesamples/android-UniversalMusicPlayer/blob/47da058112cee0b70442bcd0370c1e46e830c66b/media/src/main/java/com/example/android/uamp/media/MusicService.kt#L215) in the
 Universal Android Music Player sample app on GitHub.
@@ -199,10 +211,10 @@ less discoverable. These hints are transmitted:
   number to be four, meaning that only four (or fewer) tabs can be shown.
 
 - [Supported flags on the root children](https://github.com/androidx/media/blob/release/libraries/session/src/main/java/androidx/media3/session/legacy/MediaConstants.java): Expect this value to be
-  [`MediaItem#FLAG_BROWSABLE`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem#FLAG_BROWSABLE()), which means only browsable items
+  [`MediaItem#FLAG_BROWSABLE`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.md.txt#FLAG_BROWSABLE()), which means only browsable items
   (not playable items) can be shown as tabs.
 
-- [Limit on the number of custom browse actions](https://developer.android.com/training/cars/media/create-media-browser/custom-browse-actions#parse-actions-limit): Check how many custom
+- [Limit on the number of custom browse actions](https://developer.android.com/training/cars/media/create-media-browser/custom-browse-actions.md.txt#parse-actions-limit): Check how many custom
   browse actions are supported.
 
 > [!CAUTION]
@@ -210,42 +222,46 @@ less discoverable. These hints are transmitted:
 
 ### Kotlin
 
-    import androidx.media.utils.MediaConstants
+```kotlin
+import androidx.media.utils.MediaConstants
 
-    override fun onGetRoot(
-        clientPackageName: String,
-        clientUid: Int,
-        rootHints: Bundle
-    ): BrowserRoot {
+override fun onGetRoot(
+    clientPackageName: String,
+    clientUid: Int,
+    rootHints: Bundle
+): BrowserRoot {
 
-      val maximumRootChildLimit = rootHints.getInt(
-          MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_LIMIT,
-          /* defaultValue= */ 4)
-      val supportedRootChildFlags = rootHints.getInt(
-          MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_SUPPORTED_FLAGS,
-          /* defaultValue= */ MediaItem.FLAG_BROWSABLE)
+  val maximumRootChildLimit = rootHints.getInt(
+      MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_LIMIT,
+      /* defaultValue= */ 4)
+  val supportedRootChildFlags = rootHints.getInt(
+      MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_SUPPORTED_FLAGS,
+      /* defaultValue= */ MediaItem.FLAG_BROWSABLE)
 
-      // Rest of method...
-    }
+  // Rest of method...
+}
+```
 
 ### Java
 
-    import androidx.media.utils.MediaConstants;
+```java
+import androidx.media.utils.MediaConstants;
 
-    // Later, in your MediaBrowserServiceCompat.
-    @Override
-    public BrowserRoot onGetRoot(
-        String clientPackageName, int clientUid, Bundle rootHints) {
+// Later, in your MediaBrowserServiceCompat.
+@Override
+public BrowserRoot onGetRoot(
+    String clientPackageName, int clientUid, Bundle rootHints) {
 
-        int maximumRootChildLimit = rootHints.getInt(
-            MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_LIMIT,
-            /* defaultValue= */ 4);
-        int supportedRootChildFlags = rootHints.getInt(
-            MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_SUPPORTED_FLAGS,
-            /* defaultValue= */ MediaItem.FLAG_BROWSABLE);
+    int maximumRootChildLimit = rootHints.getInt(
+        MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_LIMIT,
+        /* defaultValue= */ 4);
+    int supportedRootChildFlags = rootHints.getInt(
+        MediaConstants.BROWSER_ROOT_HINTS_KEY_ROOT_CHILDREN_SUPPORTED_FLAGS,
+        /* defaultValue= */ MediaItem.FLAG_BROWSABLE);
 
-        // Rest of method...
-    }
+    // Rest of method...
+}
+```
 
 You can choose to branch the logic for the structure of your content hierarchy
 based on the values of these hints, particularly if your hierarchy varies among

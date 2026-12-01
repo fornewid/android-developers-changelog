@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/stylus-input/a
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/stylus-input/llms.txt
+
 Android and ChromeOS provide a variety of APIs to help you build apps that offer
 users an exceptional stylus experience. The
 [`MotionEvent`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt) class exposes

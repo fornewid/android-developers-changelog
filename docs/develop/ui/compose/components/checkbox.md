@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/checkbox
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 Checkboxes let users select one or more items from a list. You might use a
 checkbox to let the user do the following:
 

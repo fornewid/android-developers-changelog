@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/privacy/storage
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/privacy/llms.txt
+
 Android 11 (API level 30) further enhances the platform, giving better
 protection to app and user data on external storage. This release introduces
 several enhancements, such as raw file path access, batch edit
@@ -19,7 +21,7 @@ storage model.
 
 Apps that run on Android 11 but target Android 10
 (API level 29) can still request the
-[`requestLegacyExternalStorage`](https://developer.android.com/reference/android/R.attr#requestLegacyExternalStorage)
+[`requestLegacyExternalStorage`](https://developer.android.com/reference/android/R.attr.md.txt#requestLegacyExternalStorage)
 attribute. This flag allows apps to [temporarily opt out of the
 changes](https://developer.android.com/training/data-storage/use-cases#opt-out-scoped-storage) associated
 with scoped storage, such as granting access to different directories and
@@ -38,7 +40,7 @@ on devices that run Android 10.
 
 If your app uses the legacy storage model and previously targeted Android 10 or
 lower, you might be storing data in a directory that your app cannot access when
-the [scoped storage](https://developer.android.com/training/data-storage#scoped-storage) model is enabled.
+the [scoped storage](https://developer.android.com/training/data-storage.md.txt#scoped-storage) model is enabled.
 Before you target Android 11, [migrate
 data](https://developer.android.com/training/data-storage/use-cases#migrate-legacy-storage) to a directory
 that's compatible with scoped storage.
@@ -48,8 +50,8 @@ that's compatible with scoped storage.
 To enable scoped storage in your app, regardless of your app's target SDK
 version and manifest flag values, enable the following app compatibility flags:
 
-- [`DEFAULT_SCOPED_STORAGE`](https://developer.android.com/about/versions/11/reference/compat-framework-changes#default_scoped_storage) (enabled for all apps by default)
-- [`FORCE_ENABLE_SCOPED_STORAGE`](https://developer.android.com/about/versions/11/reference/compat-framework-changes#force_enable_scoped_storage) (disabled for all apps by default)
+- [`DEFAULT_SCOPED_STORAGE`](https://developer.android.com/about/versions/11/reference/compat-framework-changes.md.txt#default_scoped_storage) (enabled for all apps by default)
+- [`FORCE_ENABLE_SCOPED_STORAGE`](https://developer.android.com/about/versions/11/reference/compat-framework-changes.md.txt#force_enable_scoped_storage) (disabled for all apps by default)
 
 To **disable** scoped storage and use the legacy storage model instead,
 **unset** both flags.
@@ -61,10 +63,10 @@ can access only their own app-specific cache files. If your app needs to manage
 device storage, follow the instructions on how to [query free
 space](https://developer.android.com/training/data-storage/app-specific#query-free-space).
 
-1. Check for free space by invoking the [`ACTION_MANAGE_STORAGE`](https://developer.android.com/reference/kotlin/android/os/storage/StorageManager#action_manage_storage) intent action.
+1. Check for free space by invoking the [`ACTION_MANAGE_STORAGE`](https://developer.android.com/reference/kotlin/android/os/storage/StorageManager.md.txt#action_manage_storage) intent action.
 2. If there isn't enough free space on the device, prompt the user to give your
    app consent to clear all caches. To do so, invoke the
-   [`ACTION_CLEAR_APP_CACHE`](https://developer.android.com/reference/kotlin/android/os/storage/StorageManager#action_clear_app_cache) intent action.
+   [`ACTION_CLEAR_APP_CACHE`](https://developer.android.com/reference/kotlin/android/os/storage/StorageManager.md.txt#action_clear_app_cache) intent action.
 
    > [!CAUTION]
    > **Caution:** The `ACTION_CLEAR_APP_CACHE` intent action can substantially affect device battery life and might remove a large number of files from the device.
@@ -72,9 +74,9 @@ space](https://developer.android.com/training/data-storage/app-specific#query-fr
 ## App-specific directory on external storage
 
 Starting in Android 11, apps cannot create their own
-[app-specific directory on external storage](https://developer.android.com/training/data-storage/app-specific#external). To
+[app-specific directory on external storage](https://developer.android.com/training/data-storage/app-specific.md.txt#external). To
 access the directory that the system provides for your app, call
-[`getExternalFilesDirs()`](https://developer.android.com/reference/android/content/Context#getExternalFilesDirs(java.lang.String)).
+[`getExternalFilesDirs()`](https://developer.android.com/reference/android/content/Context.md.txt#getExternalFilesDirs(java.lang.String)).
 
 ## Media file access
 
@@ -91,12 +93,12 @@ groups of media files](https://developer.android.com/training/data-storage/share
 
 To help your app work more smoothly with third-party media libraries,
 Android 11 allows you to use APIs other than the
-[`MediaStore`](https://developer.android.com/reference/android/provider/MediaStore) API to access
+[`MediaStore`](https://developer.android.com/reference/android/provider/MediaStore.md.txt) API to access
 media files from shared storage using [direct file
 paths](https://developer.android.com/training/data-storage/shared/media#direct-file-paths). These APIs
 include the following:
 
-- The [`File`](https://developer.android.com/reference/java/io/File) API.
+- The [`File`](https://developer.android.com/reference/java/io/File.md.txt) API.
 - Native libraries, such as `fopen()`.
 
 ## Access to data from other apps
@@ -135,7 +137,7 @@ Android 11 or higher.
 ### Access to directories
 
 You can no longer use the
-[`ACTION_OPEN_DOCUMENT_TREE`](https://developer.android.com/training/data-storage/shared/documents-files#grant-access-directory)
+[`ACTION_OPEN_DOCUMENT_TREE`](https://developer.android.com/training/data-storage/shared/documents-files.md.txt#grant-access-directory)
 intent action to request access to the following directories:
 
 - The root directory of the internal storage volume.
@@ -145,9 +147,9 @@ intent action to request access to the following directories:
 ### Access to files
 
 You can no longer use the
-[`ACTION_OPEN_DOCUMENT_TREE`](https://developer.android.com/training/data-storage/shared/documents-files#grant-access-directory)
+[`ACTION_OPEN_DOCUMENT_TREE`](https://developer.android.com/training/data-storage/shared/documents-files.md.txt#grant-access-directory)
 or the
-[`ACTION_OPEN_DOCUMENT`](https://developer.android.com/training/data-storage/shared/documents-files#open-file)
+[`ACTION_OPEN_DOCUMENT`](https://developer.android.com/training/data-storage/shared/documents-files.md.txt#open-file)
 intent action to request that the user select individual files from the
 following directories:
 
@@ -160,7 +162,7 @@ To test this behavior change, do the following:
 
 1. Invoke an intent with the `ACTION_OPEN_DOCUMENT` action. Check that the `Android/data/` and `Android/obb/` directories both don't appear.
 2. Do one of the following:
-   - Enable the [`RESTRICT_STORAGE_ACCESS_FRAMEWORK`](https://developer.android.com/about/versions/11/reference/compat-framework-changes#restrict_storage_access_framework) app compatibility flag.
+   - Enable the [`RESTRICT_STORAGE_ACCESS_FRAMEWORK`](https://developer.android.com/about/versions/11/reference/compat-framework-changes.md.txt#restrict_storage_access_framework) app compatibility flag.
    - Target Android 11 or higher.
 3. Invoke an intent with the `ACTION_OPEN_DOCUMENT_TREE` action. Check that the `Download` directory appears and the action button associated with the directory is grayed out.
 
@@ -178,9 +180,9 @@ The following changes take effect in Android 11, regardless of your app's target
 - The **Storage** runtime permission is renamed to **Files \&
   Media**.
 - If your app hasn't opted out of
-  [scoped storage](https://developer.android.com/training/data-storage#scoped-storage) and
+  [scoped storage](https://developer.android.com/training/data-storage.md.txt#scoped-storage) and
   requests the
-  [`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE)
+  [`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_EXTERNAL_STORAGE)
   permission, users see a different dialog compared to Android 10. The dialog
   indicates that your app is requesting access to photos and media, as shown in
   Figure 1.
@@ -191,7 +193,7 @@ The following changes take effect in Android 11, regardless of your app's target
   permission is listed under **Allowed for all files** . If your app targets
   Android 11, keep in mind that this access to "all files" is
   read-only. To read **and write** to all files in
-  [shared storage](https://developer.android.com/training/data-storage/shared) using this app, you
+  [shared storage](https://developer.android.com/training/data-storage/shared.md.txt) using this app, you
   need to have the [all files
   access](https://developer.android.com/about/versions/11/privacy/storage#all-files-access) permission.
 
@@ -221,7 +223,7 @@ situations. To learn more, see the guide on how to [manage all
 files](https://developer.android.com/training/data-storage/manage-all-files) on a storage device.
 
 > [!NOTE]
-> **Note:** If you publish your app to Google Play, carefully read the [notice](https://developer.android.com/training/data-storage/manage-all-files#all-files-access-google-play). If you target Android 11 and declare *All files access*, it can affect your ability to publish and update your app on Google Play.
+> **Note:** If you publish your app to Google Play, carefully read the [notice](https://developer.android.com/training/data-storage/manage-all-files.md.txt#all-files-access-google-play). If you target Android 11 and declare *All files access*, it can affect your ability to publish and update your app on Google Play.
 
 ## Additional resources
 

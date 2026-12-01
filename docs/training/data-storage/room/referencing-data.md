@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/referencing-data
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/llms.txt
+
 Room can convert primitive and boxed types, but doesn't allow object references
 between entities. Learn how to use type converters and why Room doesn't support
 object references.
@@ -14,12 +16,12 @@ Sometimes, you need your app to store a custom data type in a single database
 column. You support custom types by providing *type converters* . These are
 functions that tell Room how to convert custom types to and from known types
 that Room can persist. You identify type converters by using the
-[`@ColumnTypeConverter`](https://developer.android.com/reference/kotlin/androidx/room3/ColumnTypeConverter) annotation.
+[`@ColumnTypeConverter`](https://developer.android.com/reference/kotlin/androidx/room3/ColumnTypeConverter.md.txt) annotation.
 
 > [!NOTE]
 > **Note:** Room includes a default type converter for persisting enums. Existing type converters take precedence over the default. However, if you haven't defined a type converter for enums, you don't need to define one.
 
-Suppose you need to persist instances of [`Date`](https://developer.android.com/reference/java/util/Date) in
+Suppose you need to persist instances of [`Date`](https://developer.android.com/reference/java/util/Date.md.txt) in
 your Room database. Room can't natively persist `Date` objects, so you need
 to define type converters:
 
@@ -45,7 +47,7 @@ object to a `Long` object, and one that converts a `Long` object back to a
 `Date` object. Because Room can persist `Long` objects, it can use these
 converters to persist `Date` objects.
 
-Next, you add the [`@ColumnTypeConverters`](https://developer.android.com/reference/kotlin/androidx/room3/ColumnTypeConverters)
+Next, you add the [`@ColumnTypeConverters`](https://developer.android.com/reference/kotlin/androidx/room3/ColumnTypeConverters.md.txt)
 annotation to the `AppDatabase` class so that Room can use the converter
 class that you've defined:
 
@@ -91,7 +93,7 @@ converters to specific entities or DAOs instead, annotate your `@Entity` or
 Ordinarily, Room instantiates type converters for you. However, if you need to
 pass additional dependencies to your type converter classes, your app must
 directly control their initialization. In that case, annotate your converter
-class with [`@ProvidedColumnTypeConverter`](https://developer.android.com/reference/kotlin/androidx/room3/ProvidedColumnTypeConverter):
+class with [`@ProvidedColumnTypeConverter`](https://developer.android.com/reference/kotlin/androidx/room3/ProvidedColumnTypeConverter.md.txt):
 
 
 ```kotlin
@@ -112,7 +114,7 @@ class ExampleConverter {
 <br />
 
 In addition to declaring your converter class in `@ColumnTypeConverters`, use
-the [`RoomDatabase.Builder.addColumnTypeConverter`](https://developer.android.com/reference/kotlin/androidx/room3/RoomDatabase.Builder#addColumnTypeConverter(kotlin.Any)) function to pass an
+the [`RoomDatabase.Builder.addColumnTypeConverter`](https://developer.android.com/reference/kotlin/androidx/room3/RoomDatabase.Builder.md.txt#addColumnTypeConverter(kotlin.Any)) function to pass an
 instance of your converter class to the `RoomDatabase` builder:
 
 
@@ -158,7 +160,9 @@ of the `author` property queries the database. Some time later, you realize
 that you need to display the author name in your app's UI, as well. You can
 access this name, as shown in the following code snippet:
 
-    Text(text = book.author.name)
+```kotlin
+Text(text = book.author.name)
+```
 
 However, this seemingly innocent change causes the `Author` table to be queried
 on the main thread.

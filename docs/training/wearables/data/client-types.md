@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/data/client-types
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 The Wear OS data layer APIs consist of several different types of clients, which
 are useful for different types of data and during different connectivity
 conditions.

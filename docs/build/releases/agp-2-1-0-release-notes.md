@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-2-1-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android Gradle Plugin 2.1.0 (April 2016)
@@ -20,7 +22,7 @@ performance improvements, new features, and an important [security fix](https://
 Dependencies:
 New:
 :
-    - Added support for the N Developer Preview, JDK 8, and [Java 8 language features](https://developer.android.com/preview/j8-jack) using the Jack toolchain. To find out more, read the [N Preview guide](https://developer.android.com/about/versions/nougat).
+    - Added support for the N Developer Preview, JDK 8, and [Java 8 language features](https://developer.android.com/preview/j8-jack) using the Jack toolchain. To find out more, read the [N Preview guide](https://developer.android.com/about/versions/nougat.md.txt).
 
 
       **Note:** [Instant

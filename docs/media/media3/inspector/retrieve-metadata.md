@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/inspector/retrieve-metadata
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/inspector/llms.txt
+
 The [`MetadataRetriever`](https://developer.android.com/reference/androidx/media3/inspector/MetadataRetriever.md.txt) retrieves information (such as duration, video
 resolution, codecs, available tracks, and sampling rates) from a [`MediaItem`](https://developer.android.com/reference/androidx/media3/common/MediaItem.md.txt)
 without playback.

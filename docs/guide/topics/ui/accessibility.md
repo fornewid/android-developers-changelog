@@ -4,11 +4,13 @@ url: https://developer.android.com/guide/topics/ui/accessibility
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/topics/ui/accessibility/llms.txt
+
 ![](http://developer.android.com/static/images/guide/topics/ui/accessibility/hero-accessibility.svg)
 
 ### Build accessible apps
 
-Practicing accessible engineering is the right thing to do. It's also required for anyone designing apps for governments or large institutions. Ensure your apps are as accessible as they can be. [Start building accessible apps](http://developer.android.com/guide/topics/ui/accessibility/apps) ![](http://developer.android.com/static/images/picto-icons/earth.svg)
+Practicing accessible engineering is the right thing to do. It's also required for anyone designing apps for governments or large institutions. Ensure your apps are as accessible as they can be. [Start building accessible apps](http://developer.android.com/guide/topics/ui/accessibility/apps.md.txt) ![](http://developer.android.com/static/images/picto-icons/earth.svg)
 
 ### Increase your app's reach
 
@@ -24,23 +26,23 @@ Many countries now require all products used by government employees to be acces
 
 *** ** * ** ***
 
-[![](http://developer.android.com/static/images/guide/topics/ui/accessibility/getting-started.svg)](http://developer.android.com/courses/pathways/make-your-android-app-accessible)
+[![](http://developer.android.com/static/images/guide/topics/ui/accessibility/getting-started.svg)](http://developer.android.com/courses/pathways/make-your-android-app-accessible.md.txt)
 
-### [Getting started](http://developer.android.com/courses/pathways/make-your-android-app-accessible)
+### [Getting started](http://developer.android.com/courses/pathways/make-your-android-app-accessible.md.txt)
 
-Learn about color contrast, touch target size, content labeling, and other practices that make a big difference to your users. Find out what it means to build accessible apps on Android. [Accessibility Pathway](http://developer.android.com/courses/pathways/make-your-android-app-accessible) [![](http://developer.android.com/static/images/guide/topics/ui/accessibility/design.png)](https://m3.material.io/foundations/overview/principles)
+Learn about color contrast, touch target size, content labeling, and other practices that make a big difference to your users. Find out what it means to build accessible apps on Android. [Accessibility Pathway](http://developer.android.com/courses/pathways/make-your-android-app-accessible.md.txt) [![](http://developer.android.com/static/images/guide/topics/ui/accessibility/design.png)](https://m3.material.io/foundations/overview/principles)
 
 ### [Design](https://m3.material.io/foundations/overview/principles)
 
-Building accessible experiences starts from the beginning. Accessibility in design allows users of diverse abilities to navigate, understand, and use your UI. [Design accessible apps](https://m3.material.io/foundations/overview/principles) [![](http://developer.android.com/static/images/guide/topics/ui/accessibility/develop.svg)](http://developer.android.com/guide/topics/ui/accessibility/apps)
+Building accessible experiences starts from the beginning. Accessibility in design allows users of diverse abilities to navigate, understand, and use your UI. [Design accessible apps](https://m3.material.io/foundations/overview/principles) [![](http://developer.android.com/static/images/guide/topics/ui/accessibility/develop.svg)](http://developer.android.com/guide/topics/ui/accessibility/apps.md.txt)
 
-### [Develop](http://developer.android.com/guide/topics/ui/accessibility/apps)
+### [Develop](http://developer.android.com/guide/topics/ui/accessibility/apps.md.txt)
 
-As you create your app, follow basic accessibility principles that make a big difference to your users, such as succinctly describing each UI element and ensuring all user flows are accessible. [Develop Accessible Apps](http://developer.android.com/guide/topics/ui/accessibility/apps) [![](http://developer.android.com/static/images/guide/topics/ui/accessibility/test.png)](http://developer.android.com/guide/topics/ui/accessibility/testing)
+As you create your app, follow basic accessibility principles that make a big difference to your users, such as succinctly describing each UI element and ensuring all user flows are accessible. [Develop Accessible Apps](http://developer.android.com/guide/topics/ui/accessibility/apps.md.txt) [![](http://developer.android.com/static/images/guide/topics/ui/accessibility/test.png)](http://developer.android.com/guide/topics/ui/accessibility/testing.md.txt)
 
-### [Test](http://developer.android.com/guide/topics/ui/accessibility/testing)
+### [Test](http://developer.android.com/guide/topics/ui/accessibility/testing.md.txt)
 
-Use guidelines, such as Material Design; tools, like the Accessibility Scanner; and automated checks to find ways to improve your app's accessibility. [Testing for accessibility](http://developer.android.com/guide/topics/ui/accessibility/testing)
+Use guidelines, such as Material Design; tools, like the Accessibility Scanner; and automated checks to find ways to improve your app's accessibility. [Testing for accessibility](http://developer.android.com/guide/topics/ui/accessibility/testing.md.txt)
 
 ### Samples
 

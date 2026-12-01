@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/hls
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 ExoPlayer supports HLS with multiple container formats. The contained audio and
 video sample formats must also be supported (see the [sample formats](https://developer.android.com/media/media3/exoplayer/supported-formats.md.txt#sample-formats)
 section for details). We strongly encourage HLS content producers to generate

@@ -4,8 +4,10 @@ url: https://developer.android.com/develop/background-work/services/fgs/handle-u
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/services/fgs/llms.txt
+
 Starting in Android 13 (API level 33), users can complete a workflow from the
-[notification drawer](https://developer.android.com/develop/ui/views/notifications#bar-and-drawer)
+[notification drawer](https://developer.android.com/develop/ui/views/notifications.md.txt#bar-and-drawer)
 to stop an app that has an ongoing foreground services, regardless of that app's
 target SDK version. This affordance, called the
 *Task Manager*, shows a list of apps that are
@@ -32,7 +34,7 @@ Task Manager, then the following actions occur:
 - Alarms go off at their scheduled time or time window.
 
 > [!NOTE]
-> **Note:** The system doesn't send your app any callbacks when the user taps the **Stop** button. When your app starts back up, it's helpful to check for the [`REASON_USER_REQUESTED`](https://developer.android.com/reference/android/app/ApplicationExitInfo#REASON_USER_REQUESTED) reason that's part of the `ApplicationExitInfo` API.
+> **Note:** The system doesn't send your app any callbacks when the user taps the **Stop** button. When your app starts back up, it's helpful to check for the [`REASON_USER_REQUESTED`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#REASON_USER_REQUESTED) reason that's part of the `ApplicationExitInfo` API.
 
 To test that your app behaves as expected while and after a user stops your
 app, run the following ADB command in a terminal window:

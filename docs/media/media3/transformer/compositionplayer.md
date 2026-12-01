@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/compositionplayer
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 The Jetpack Media3 library provides the [`CompositionPlayer`](https://developer.android.com/reference/kotlin/androidx/media3/transformer/CompositionPlayer.md.txt) API, a
 powerful [`Player`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt) implementation for previewing video edits in real time.
 If your app lets users edit videos, such as applying effects, trimming, or

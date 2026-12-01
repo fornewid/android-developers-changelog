@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/cmcd
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 Media player clients can transmit valuable information to Content Delivery
 Networks (CDNs) with each object request. Transmitting that data can improve QoS
 monitoring, adaptive traffic optimization, and delivery performance, ultimately

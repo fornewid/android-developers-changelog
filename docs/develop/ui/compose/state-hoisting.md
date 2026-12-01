@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/state-hoisting
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 In a Compose application, where you hoist [UI state](https://developer.android.com/topic/architecture/ui-layer.md.txt#define-ui-state) depends on whether UI
 logic or business logic requires it. This document lays out these two main
 scenarios.

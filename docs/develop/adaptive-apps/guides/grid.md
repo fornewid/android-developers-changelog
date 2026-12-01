@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/grid
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/adaptive-apps/guides/grid/llms.txt
+
 [`Grid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Grid.composable.md.txt#Grid(kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Function1)) is a Jetpack Compose API
 that lets you flexibly implement a two-dimensional layout.
 With this API, you can display items in multi-column

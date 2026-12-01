@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/accessing-data
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/llms.txt
+
 When you use the Room persistence library to store your app's data, you interact
 with the stored data by defining *data access objects*, or DAOs. Each DAO
 includes functions that offer abstract access to your app's database. At compile

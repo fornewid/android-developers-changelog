@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/modifiers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Modifiers allow you to decorate or augment a composable. Modifiers let you do
 these sorts of things:
 

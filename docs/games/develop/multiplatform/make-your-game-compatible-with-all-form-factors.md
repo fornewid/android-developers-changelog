@@ -50,7 +50,7 @@ To make your game compatible with as many devices as possible, follow these do's
 
 For more information about manifest compatibility, see the following:
 
-- Android Automotive OS: [Configure your app's manifest file](https://developer.android.com/training/cars/parked.md.txt#config-manifest)
+- Android Automotive OS: [Configure your app's manifest file](https://developer.android.com/training/cars/parked/automotive-os.md.txt#config-manifest)
 - ChromeOS: [App manifest compatibility for Chromebooks](https://developer.android.com/topic/arc/manifest)
 - Google Play Games on PC: [PC compatibility and optimization for Google Play Games on PC](https://developer.android.com/games/playgames/pc-compatibility.md.txt#unsupported-android-features)
 

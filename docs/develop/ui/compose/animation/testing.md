@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/testing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Compose offers `ComposeTestRule` that lets you write tests for animations
 in a deterministic manner with full control over the test clock. This lets you
 verify intermediate animation values. In addition, a test can run quicker

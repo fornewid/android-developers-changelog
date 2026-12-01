@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/draw/shadows
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 [Video](https://www.youtube.com/watch?v=TUfcjjYstD4)
 
 Shadows visually elevate your UI, indicate interactivity to users, and provide

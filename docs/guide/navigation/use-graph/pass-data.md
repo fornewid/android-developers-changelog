@@ -31,14 +31,17 @@ destination that receives it by following these steps:
    to toggle to XML view, and notice that your argument was added to the
    destination that receives the argument. An example is shown in the following:
 
+
    ```xml
-    <fragment android:id="@+id/myFragment" >
-        <argument
-            android:name="myArg"
-            app:argType="integer"
-            android:defaultValue="0" />
-    </fragment>
+   <fragment android:id="@+id/myFragment" >
+       <argument
+           android:name="myArg"
+           app:argType="integer"
+           android:defaultValue="0" />
+   </fragment>
    ```
+
+   <br />
 
 ### Supported argument types
 
@@ -97,6 +100,7 @@ declared in the destination.
 The following XML declares an action with an argument that overrides the
 destination-level argument from the preceding example:
 
+
 ```xml
 <action android:id="@+id/startMyFragment"
     app:destination="@+id/myFragment">
@@ -106,6 +110,8 @@ destination-level argument from the preceding example:
         android:defaultValue="1" />
 </action>
 ```
+
+<br />
 
 ## Use Safe Args to pass data with type safety
 
@@ -220,8 +226,6 @@ The following example shows you how to use these methods to set an argument and
 pass it to the [`navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(kotlin.Int))
 method:
 
-### Kotlin
-
 ```kotlin
 override fun onClick(v: View) {
    val amountTv: EditText = view!!.findViewById(R.id.editTextAmount)
@@ -231,26 +235,9 @@ override fun onClick(v: View) {
 }
 ```
 
-### Java
-
-```java
-@Override
-public void onClick(View view) {
-   EditText amountTv = (EditText) getView().findViewById(R.id.editTextAmount);
-   int amount = Integer.parseInt(amountTv.getText().toString());
-   ConfirmationAction action =
-           SpecifyAmountFragmentDirections.confirmationAction();
-   action.setAmount(amount);
-   Navigation.findNavController(view).navigate(action);
-}
-```
-
-In the code for the receiving destination, use the [`getArguments()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#getArguments()) method
-to retrieve the bundle and use its contents. When using the `-ktx` dependencies,
-Kotlin users can also use the `by navArgs()` property delegate to access
-arguments.
-
-### Kotlin
+In the code for the receiving destination, use the `by navArgs()` property
+delegate to access arguments. This delegate is available when you use the
+`-ktx` dependencies.
 
 ```kotlin
 val args: ConfirmationFragmentArgs by navArgs()
@@ -262,17 +249,6 @@ override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 }
 ```
 
-### Java
-
-```java
-@Override
-public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
-    TextView tv = view.findViewById(R.id.textViewAmount);
-    int amount = ConfirmationFragmentArgs.fromBundle(getArguments()).getAmount();
-    tv.setText(amount + "");
-}
-```
-
 ### Use Safe Args with a global action
 
 When using Safe Args with a
@@ -280,18 +256,20 @@ When using Safe Args with a
 you must provide an `android:id` value for your root `<navigation>` element, as
 shown in the following example:
 
+
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:app="http://schemas.android.com/apk/res-auto"
             xmlns:tools="http://schemas.android.com/tools"
             xmlns:android="http://schemas.android.com/apk/res/android"
             android:id="@+id/main_nav"
             app:startDestination="@id/mainFragment">
 
-    ...
+    <!-- ... -->
 
 </navigation>
 ```
+
+<br />
 
 Navigation generates a `Directions` class for the `<navigation>` element that is
 based on the `android:id` value. For example, if you have a `<navigation>`
@@ -306,36 +284,17 @@ If you aren't using Gradle, you can still pass arguments between destinations by
 using `Bundle` objects. Create a `Bundle` object and pass it to the destination
 using [`navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(kotlin.Int)), as in the following example:
 
-### Kotlin
-
 ```kotlin
 val bundle = bundleOf("amount" to amount)
 view.findNavController().navigate(R.id.confirmationAction, bundle)
 ```
 
-### Java
-
-```java
-Bundle bundle = new Bundle();
-bundle.putString("amount", amount);
-Navigation.findNavController(view).navigate(R.id.confirmationAction, bundle);
-```
-
 In your receiving destination's code, use the [`getArguments()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#getArguments()) method to
 retrieve the `Bundle` and use its contents:
-
-### Kotlin
 
 ```kotlin
 val tv = view.findViewById<TextView>(R.id.textViewAmount)
 tv.text = arguments?.getString("amount")
-```
-
-### Java
-
-```java
-TextView tv = view.findViewById(R.id.textViewAmount);
-tv.setText(getArguments().getString("amount"));
 ```
 
 ## Pass data to the start destination
@@ -371,24 +330,12 @@ The following subsections outline these approaches.
 
 The following example adds [`@Keep`](https://developer.android.com/reference/kotlin/androidx/annotation/Keep.md.txt) annotations to model class definitions:
 
-### Kotlin
-
 ```kotlin
 @Keep class ParcelableArg : Parcelable { ... }
 
 @Keep class SerializableArg : Serializable { ... }
 
 @Keep enum class EnumArg { ... }
-```
-
-### Java
-
-```java
-@Keep public class ParcelableArg implements Parcelable { ... }
-
-@Keep public class SerializableArg implements Serializable { ... }
-
-@Keep public enum EnumArg { ... }
 ```
 
 ### Use keepnames rules

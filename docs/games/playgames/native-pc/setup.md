@@ -24,10 +24,13 @@ Ready to get started?
   [Google Play Games for PC](https://play.google.com/googleplaygames) and sign in with
   your Google Account.
 
+> [!NOTE]
+> **Note:** **Prepared to start onboarding?** Reach out by email to [google-play-games-pc@google.com](mailto:google-play-games-pc@google.com). The onboarding specialists will assist you with the next steps.
+
 ## **Step 1**: Add the SDK to your project
 
 > [!NOTE]
-> **Note:** Make sure to use the [latest versions](https://developer.android.com/games/playgames/native-pc/downloads) of the Play Games PC SDK, Play Games PC Unity SDK, Play PC developer tool, and Play publishing tool.
+> **Note:** Make sure to use the [latest versions](https://developer.android.com/games/playgames/native-pc/downloads.md.txt) of the Play Games PC SDK, Play Games PC Unity SDK, Play PC developer tool, and Play publishing tool.
 
 > [!NOTE]
 > **Note:** This page contains instructions for both Native C++ games and Unity C# games. All steps must be completed but watch out for unique steps that apply to only Native C++ project or Unity C# project and follow the steps that are relevant to the language you are using.
@@ -66,8 +69,8 @@ associate your game executable with the Play package name that you claimed
 inside of the Play Console. This done by adding a `manifest.xml` file in the
 same directory as your game's executable.
 
-> [!CAUTION]
-> **Caution:** While there's a Manifest version, you will need to implement a self-update mechanism for your game executable or launcher. In the future, update functionality will be offered under a new Play-Managed-Installs feature.
+> [!NOTE]
+> **Note:** [Play Managed Publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation.md.txt) automatically manages game updates. You only need to implement your own self-update mechanism for your game executable or launcher if you use [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt).
 
 Example `manifest.xml` contents:
 
@@ -102,7 +105,9 @@ For instructions on how to sign an executable see the
 [documentation on the SignTool](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool) .
 
 When you have completed the process for digitally signing your game, send the
-certificate information to your Google representative for configuration.
+certificate information to your Google representative (or reach out by email to
+[google-play-games-pc@google.com](mailto:google-play-games-pc@google.com) during onboarding) for
+configuration.
 
 > [!WARNING]
 > **Warning:** Safeguard your certificate properly. You must sign all updates to your game using the same certificate.

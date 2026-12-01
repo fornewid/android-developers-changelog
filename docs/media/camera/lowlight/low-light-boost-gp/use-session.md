@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/lowlight/low-light-boost-gp/use-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/lowlight/low-light-boost-gp/llms.txt
+
 Use a low light boost session to turn Google Low Light Boost on and off.
 
 ### Kotlin

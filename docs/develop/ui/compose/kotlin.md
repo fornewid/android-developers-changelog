@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/kotlin
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Jetpack Compose is built around Kotlin. In some cases, Kotlin provides special
 idioms that make it easier to write good Compose code. If you think in another
 programming language and mentally translate that language to Kotlin, you're

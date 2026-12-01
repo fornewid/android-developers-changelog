@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/now-playing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/llms.txt
+
 TV apps that play audio may continue to do so after the user returns to the home screen or
 switches to another app. To do so, the app must provide a **Now Playing** card on the home
 screen. This card lets users understand where the audio is coming from and return to your app to

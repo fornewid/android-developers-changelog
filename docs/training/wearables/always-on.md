@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/always-on
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 This guide explains how to make your app always-on, how to react to power state
 transitions, and how to manage application behavior to provide a good user
 experience while [conserving battery](https://developer.android.com/training/wearables/apps/power.md.txt).

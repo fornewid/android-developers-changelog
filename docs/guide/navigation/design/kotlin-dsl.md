@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/design/kotlin-dsl
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/design/llms.txt
+
 The Navigation component provides a Kotlin-based domain-specific language, or
 DSL, that relies on Kotlin's [type-safe
 builders](https://kotlinlang.org/docs/reference/type-safe-builders.html)
@@ -57,28 +59,30 @@ connects them.](https://developer.android.com/static/images/guide/navigation/nav
 
 Before you can build your app's navigation graph, you need a place to host the
 graph. This example uses fragments, so it hosts the graph in a
-[`NavHostFragment`](https://developer.android.com/reference/androidx/navigation/fragment/NavHostFragment)
+[`NavHostFragment`](https://developer.android.com/reference/androidx/navigation/fragment/NavHostFragment.md.txt)
 inside of a
-[`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView):
+[`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView.md.txt):
 
-    <!-- activity_garden.xml -->
-    <FrameLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+```xml
+<!-- activity_garden.xml -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host"
+        android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        app:defaultNavHost="true" />
 
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host"
-            android:name="androidx.navigation.fragment.NavHostFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:defaultNavHost="true" />
-
-    </FrameLayout>
+</FrameLayout>
+```
 
 Notice that the `app:navGraph` attribute is not set in this example. The graph
-isn't defined as a [resource](https://developer.android.com/guide/topics/resources/providing-resources) in
+isn't defined as a [resource](https://developer.android.com/guide/topics/resources/providing-resources.md.txt) in
 the `res/navigation` folder so it needs to be set as part of the `onCreate()`
 process in the activity.
 
@@ -91,7 +95,7 @@ graph.
 
 ### Create routes for your graph
 
-[XML-based navigation graphs](https://developer.android.com/guide/navigation/design#xml) are parsed as part
+[XML-based navigation graphs](https://developer.android.com/guide/navigation/design.md.txt#xml) are parsed as part
 of the Android build process. A numeric constant is created for each `id`
 attribute defined in the graph. These build time generated static IDs are not
 available when building your navigation graph at runtime so the Navigation DSL
@@ -103,32 +107,39 @@ When dealing with arguments, these are [built into the route
 type](https://developer.android.com/jetpack/compose/navigation#nav-with-args). This lets you have type safety
 for your navigation arguments.
 
-    @Serializable data object Home
-    @Serializable data class Plant(val id: String)
+
+```kotlin
+@Serializable data object Home
+@Serializable data class Plant(val id: String)
+```
+
+<br />
 
 ### Build a graph with the NavGraphBuilder DSL
 
 Once you've defined your routes, you can build the navigation graph.
 
-    val navController = findNavController(R.id.nav_host_fragment)
-    navController.graph = navController.createGraph(
-        startDestination = Home
-    ) {
-        fragment<HomeFragment, Home> {
-            label = resources.getString(R.string.home_title)
-        }
-        fragment<PlantDetailFragment, PlantDetail> {
-            label = resources.getString(R.string.plant_detail_title)
-        }
+```kotlin
+val navController = findNavController(R.id.nav_host_fragment)
+navController.graph = navController.createGraph(
+    startDestination = Home
+) {
+    fragment<HomeFragment, Home> {
+        label = resources.getString(R.string.home_title)
     }
+    fragment<PlantDetailFragment, PlantDetail> {
+        label = resources.getString(R.string.plant_detail_title)
+    }
+}
+```
 
 In this example, two fragment destinations are defined using the
-[`fragment()`](https://developer.android.com/reference/kotlin/androidx/navigation/fragment/package-summary#(androidx.navigation.NavGraphBuilder).fragment(kotlin.collections.Map,kotlin.Function1))
+[`fragment()`](https://developer.android.com/reference/kotlin/androidx/navigation/fragment/package-summary.md.txt#(androidx.navigation.NavGraphBuilder).fragment(kotlin.collections.Map,kotlin.Function1))
 DSL builder function. This function requires two [type
 arguments](https://kotlinlang.org/docs/generics.html#generic-functions)
 .
 
-First, a [`Fragment`](https://developer.android.com/reference/kotlin/androidx/fragment/app/Fragment) class
+First, a [`Fragment`](https://developer.android.com/reference/kotlin/androidx/fragment/app/Fragment.md.txt) class
 that provides the UI for this destination. Setting this has the same effect as
 setting the `android:name` attribute on fragment destinations that are defined
 using XML.
@@ -144,28 +155,37 @@ arguments and deep links.
 ### Navigating with your Kotlin DSL graph
 
 Finally, you can navigate from `home` to `plant_detail` using
-[`NavController.navigate()`](https://developer.android.com/reference/androidx/navigation/NavController#navigate(kotlin.Any,kotlin.Function1))
+[`NavController.navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(kotlin.Any,kotlin.Function1))
 calls:
 
-    private fun navigateToPlant(plantId: String) {
-       findNavController().navigate(route = PlantDetail(id = plantId))
-    }
+
+```kotlin
+private fun navigateToPlant(plantId: String) {
+    findNavController().navigate(route = PlantDetail(id = plantId))
+}
+```
+
+<br />
 
 In `PlantDetailFragment`, you can obtain the navigation arguments by obtaining
 the current
-[`NavBackStackEntry`](https://developer.android.com/reference/kotlin/androidx/navigation/NavBackStackEntry)
+[`NavBackStackEntry`](https://developer.android.com/reference/kotlin/androidx/navigation/NavBackStackEntry.md.txt)
 and calling
-[`toRoute`](https://developer.android.com/reference/kotlin/androidx/navigation/NavBackStackEntry#(androidx.navigation.NavBackStackEntry).toRoute())
+[`toRoute`](https://developer.android.com/reference/kotlin/androidx/navigation/NavBackStackEntry.md.txt#(androidx.navigation.NavBackStackEntry).toRoute())
 on it to obtain the route instance.
 
-    val plantDetailRoute = findNavController().getBackStackEntry<PlantDetail>().toRoute<PlantDetail>()
-    val plantId = plantDetailRoute.id
+```kotlin
+val plantDetailRoute = findNavController().getBackStackEntry<PlantDetail>().toRoute<PlantDetail>()
+val plantId = plantDetailRoute.id
+```
 
 If `PlantDetailFragment` is using a `ViewModel`, obtain the route instance using
-[`SavedStateHandle.toRoute`](https://developer.android.com/reference/kotlin/androidx/lifecycle/SavedStateHandle#(androidx.lifecycle.SavedStateHandle).toRoute(kotlin.collections.Map)).
+[`SavedStateHandle.toRoute`](https://developer.android.com/reference/kotlin/androidx/lifecycle/SavedStateHandle.md.txt#(androidx.lifecycle.SavedStateHandle).toRoute(kotlin.collections.Map)).
 
-    val plantDetailRoute = savedStateHandle.toRoute<PlantDetail>()
-    val plantId = plantDetailRoute.id
+```kotlin
+val plantDetailRoute = savedStateHandle.toRoute<PlantDetail>()
+val plantId = plantDetailRoute.id
+```
 
 The rest of this guide describes common navigation graph elements, destinations,
 and how to use them when building your graph.
@@ -180,21 +200,23 @@ destination.
 ### Fragment destinations
 
 The
-[`fragment()`](https://developer.android.com/reference/kotlin/androidx/navigation/fragment/package-summary#(androidx.navigation.NavGraphBuilder).fragment(kotlin.collections.Map,kotlin.Function1))
+[`fragment()`](https://developer.android.com/reference/kotlin/androidx/navigation/fragment/package-summary.md.txt#(androidx.navigation.NavGraphBuilder).fragment(kotlin.collections.Map,kotlin.Function1))
 DSL function can be parameterized with the fragment class for the UI and the
 route type used to uniquely identify this destination, followed by a lambda
 where you can provide additional configuration as described in the [Navigating
 with your Kotlin DSL graph](https://developer.android.com/guide/navigation/design/kotlin-dsl#navigate) section.
 
-    fragment<MyFragment, MyRoute> {
-       label = getString(R.string.fragment_title)
-       // custom argument types, deepLinks
-    }
+```kotlin
+fragment<MyFragment, MyRoute> {
+   label = getString(R.string.fragment_title)
+   // custom argument types, deepLinks
+}
+```
 
 ### Activity destination
 
 The
-[`activity()`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary#(androidx.navigation.NavGraphBuilder).activity(kotlin.collections.Map,kotlin.Function1))
+[`activity()`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary.md.txt#(androidx.navigation.NavGraphBuilder).activity(kotlin.collections.Map,kotlin.Function1))
 DSL function takes a type parameter for the route but is not parameterized to
 any implementing activity class. Instead, you set an optional `activityClass` in
 a trailing lambda. This flexibility lets you define an activity destination for
@@ -203,17 +225,19 @@ intent](https://developer.android.com/guide/components/intents-filters#ExampleSe
 activity class wouldn't make sense. As with fragment destinations, you can also
 configure a label, custom arguments, and deep links.
 
-    activity<MyRoute> {
-       label = getString(R.string.activity_title)
-       // custom argument types, deepLinks...
+```kotlin
+activity<MyRoute> {
+   label = getString(R.string.activity_title)
+   // custom argument types, deepLinks...
 
-       activityClass = MyActivity::class
-    }
+   activityClass = MyActivity::class
+}
+```
 
 ### Navigation graph destination
 
 The
-[`navigation()`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary#(androidx.navigation.NavGraphBuilder).navigation(kotlin.Any,kotlin.collections.Map,kotlin.Function1))
+[`navigation()`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary.md.txt#(androidx.navigation.NavGraphBuilder).navigation(kotlin.Any,kotlin.collections.Map,kotlin.Function1))
 DSL function can be used to build a [nested navigation
 graph](https://developer.android.com/guide/navigation/navigation-nested-graphs). This function takes a type
 parameter for the route to assign to this graph. It also takes two arguments:
@@ -224,33 +248,45 @@ destination](https://developer.android.com/reference/kotlin/androidx/navigation/
 This label can be useful for binding the navigation graph to UI components using
 [`NavigationUI`](https://developer.android.com/guide/navigation/navigation-ui).
 
-    @Serializable data object HomeGraph
-    @Serializable data object Home
+```kotlin
+@Serializable data object HomeGraph
+@Serializable data object Home
 
-    navigation<HomeGraph>(startDestination = Home) {
-       // label, other destinations, deep links
-    }
+navigation<HomeGraph>(startDestination = Home) {
+   // label, other destinations, deep links
+}
+```
 
 ### Supporting custom destinations
 
 If you're using a [new destination type](https://developer.android.com/guide/navigation/navigation-add-new)
 that does not directly support the Kotlin DSL, you can add these destinations to
 your Kotlin DSL using
-[`addDestination()`](https://developer.android.com/reference/androidx/navigation/NavGraph#addDestination(androidx.navigation.NavDestination)):
+[`addDestination()`](https://developer.android.com/reference/androidx/navigation/NavGraph.md.txt#addDestination(androidx.navigation.NavDestination)):
 
-    // The NavigatorProvider is retrieved from the NavController
-    val customDestination = navigatorProvider[CustomNavigator::class].createDestination().apply {
-        route = Graph.CustomDestination.route
-    }
-    addDestination(customDestination)
+
+```kotlin
+// The NavigatorProvider is retrieved from the NavController
+val customDestination = navigatorProvider[CustomNavigator::class].createDestination().apply {
+    route = Graph.CustomDestination.route
+}
+addDestination(customDestination)
+```
+
+<br />
 
 As an alternative, you can also use the unary plus operator to add a newly
 constructed destination directly to the graph:
 
-    // The NavigatorProvider is retrieved from the NavController
-    +navigatorProvider[CustomNavigator::class].createDestination().apply {
-        route = Graph.CustomDestination.route
-    }
+
+```kotlin
+// The NavigatorProvider is retrieved from the NavController
++navigatorProvider[CustomNavigator::class].createDestination().apply {
+    route = Graph.CustomDestination.route
+}
+```
+
+<br />
 
 ### Providing destination arguments
 
@@ -274,14 +310,16 @@ automatically generates serialization methods for [basic
 types](https://kotlinlang.org/docs/basic-types.html) when the
 `@Serializable` annotation is added to an object.
 
-    @Serializable
-    data class MyRoute(
-      val id: String,
-      val myList: List<Int>,
-      val optionalArg: String? = null
-    )
+```kotlin
+@Serializable
+data class MyRoute(
+  val id: String,
+  val myList: List<Int>,
+  val optionalArg: String? = null
+)
 
-    fragment<MyFragment, MyRoute>
+fragment<MyFragment, MyRoute>
+```
 
 #### Providing custom types
 
@@ -291,57 +329,70 @@ lets you control exactly how your type is parsed from a route or deep link.
 For example, a route used to define a search screen could contain a class that
 represents the search parameters:
 
-    @Serializable
-    data class SearchRoute(val parameters: SearchParameters)
+```kotlin
+@Serializable
+data class SearchRoute(val parameters: SearchParameters)
 
-    @Serializable
-    @Parcelize
-    data class SearchParameters(
-      val searchQuery: String,
-      val filters: List<String>
-    )
+@Serializable
+@Parcelize
+data class SearchParameters(
+  val searchQuery: String,
+  val filters: List<String>
+)
+```
 
 A custom `NavType` could be written as:
 
-    val SearchParametersType = object : NavType<SearchParameters>(
-      isNullableAllowed = false
-    ) {
-      override fun put(bundle: Bundle, key: String, value: SearchParameters) {
-        bundle.putParcelable(key, value)
-      }
-      override fun get(bundle: Bundle, key: String): SearchParameters {
-        return bundle.getParcelable(key) as SearchParameters
-      }
+```kotlin
+val SearchParametersType = object : NavType<SearchParameters>(
+  isNullableAllowed = false
+) {
+  override fun put(bundle: Bundle, key: String, value: SearchParameters) {
+    bundle.putParcelable(key, value)
+  }
+  override fun get(bundle: Bundle, key: String): SearchParameters {
+    return bundle.getParcelable(key) as SearchParameters
+  }
 
-      override fun serializeAsValue(value: SearchParameters): String {
-        // Serialized values must always be Uri encoded
-        return Uri.encode(Json.encodeToString(value))
-      }
+  override fun serializeAsValue(value: SearchParameters): String {
+    // Serialized values must always be Uri encoded
+    return Uri.encode(Json.encodeToString(value))
+  }
 
-      override fun parseValue(value: String): SearchParameters {
-        // Navigation takes care of decoding the string
-        // before passing it to parseValue()
-        return Json.decodeFromString<SearchParameters>(value)
-      }
-    }
+  override fun parseValue(value: String): SearchParameters {
+    // Navigation takes care of decoding the string
+    // before passing it to parseValue()
+    return Json.decodeFromString<SearchParameters>(value)
+  }
+}
+```
 
 This can then be used in your Kotlin DSL like any other type:
 
-    fragment<SearchFragment, SearchRoute>(
-        typeMap = mapOf(typeOf<SearchParameters>() to SearchParametersType)
-    ) {
-        label = getString(R.string.plant_search_title)
-    }
+```kotlin
+fragment<SearchFragment, SearchRoute>(
+    typeMap = mapOf(typeOf<SearchParameters>() to SearchParametersType)
+) {
+    label = getString(R.string.plant_search_title)
+}
+```
 
 When navigating to the destination, create an instance of your route:
 
-    val params = SearchParameters("rose", listOf("available"))
-    navController.navigate(route = SearchRoute(params))
+
+```kotlin
+val params = SearchParameters("rose", listOf("available"))
+navController.navigate(route = SearchRoute(params))
+```
+
+<br />
 
 The parameter can be obtained from the route in the destination:
 
-    val searchRoute = navController().getBackStackEntry<SearchRoute>().toRoute<SearchRoute>()
-    val params = searchRoute.parameters
+```kotlin
+val searchRoute = navController().getBackStackEntry<SearchRoute>().toRoute<SearchRoute>()
+val params = searchRoute.parameters
+```
 
 ## Deep links
 
@@ -363,21 +414,23 @@ the destination's lambda. It accepts the route as a parameterized type, and a
 parameter `basePath` for the base path of the URL used for the deep link.
 
 You can also add an action and mimetype using the
-[`deepLinkBuilder`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDeepLinkDslBuilder)
+[`deepLinkBuilder`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDeepLinkDslBuilder.md.txt)
 trailing lambda.
 
 The following example creates a deep link URI for the `Home` destination.
 
-    @Serializable data object Home
+```kotlin
+@Serializable data object Home
 
-    fragment<HomeFragment, Home>{
-      deepLink<Home>(basePath = "www.example.com/home"){
-        // Optionally, specify the action and/or mime type that this destination
-        // supports
-        action = "android.intent.action.MY_ACTION"
-        mimeType = "image/*"
-      }
-    }
+fragment<HomeFragment, Home>{
+  deepLink<Home>(basePath = "www.example.com/home"){
+    // Optionally, specify the action and/or mime type that this destination
+    // supports
+    action = "android.intent.action.MY_ACTION"
+    mimeType = "image/*"
+  }
+}
+```
 
 ### URI format
 
@@ -392,19 +445,21 @@ using the following rules:
 
 For example, the following route type:
 
-    @Serializable data class PlantDetail(
-      val id: String,
-      val name: String,
-      val colors: List<String>,
-      val latinName: String? = null,
-    )
+```kotlin
+@Serializable data class PlantDetail(
+  val id: String,
+  val name: String,
+  val colors: List<String>,
+  val latinName: String? = null,
+)
+```
 
 has a generated URI format of:
 
 `basePath/{id}/{name}/?colors={color1}&colors={color2}&latinName={latinName}`
 
 There is no limit to the number of deep links you can add. Each time you call
-[`deepLink()`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDestinationBuilder#deepLink(kotlin.String))
+[`deepLink()`](https://developer.android.com/reference/kotlin/androidx/navigation/NavDestinationBuilder.md.txt#deepLink(kotlin.String))
 a new deep link is appended to a list that is maintained for that destination.
 
 ## Limitations

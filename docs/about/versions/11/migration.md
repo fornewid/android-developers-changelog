@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/migration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/llms.txt
+
 With each release of Android, we introduce new features as well as behavior
 changes aimed at making the Android more helpful, more secure, and better
 performing. In many cases your app will work exactly as expected out of the box,
@@ -26,7 +28,7 @@ A typical migration has two phases, which can be concurrent:
 - Targeting the new platform features and APIs (as soon as possible after final release)
 
 This page outlines the general steps for each of those phases. When you're ready
-to get started, read [Get Android 11](https://developer.android.com/about/versions/11/get).
+to get started, read [Get Android 11](https://developer.android.com/about/versions/11/get.md.txt).
 
 ## Ensure compatibility with Android 11
 
@@ -53,7 +55,7 @@ changes](https://developer.android.com/about/versions/11/behavior-changes-all) t
 For the most part, testing compatibility with Android 11 is
 similar to the type of testing you otherwise perform when preparing to release
 your app. This is a good time to review the [core app quality guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and
-[best practices for testing](https://developer.android.com/training/testing).
+[best practices for testing](https://developer.android.com/training/testing.md.txt).
 
 Just install your current published app on a device running
 Android 11 and work through all the flows and functionality
@@ -66,7 +68,7 @@ changes.
 Also make sure to review and **test for uses of restricted non-SDK interfaces**
 and move to public SDK or NDK equivalents instead. Watch for logcat warnings
 that highlight these accesses and use the StrictMode method
-[`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#detectNonSdkApiUsage()) to catch them programmatically.
+[`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder.md.txt#detectNonSdkApiUsage()) to catch them programmatically.
 
 Last, make sure to fully **test the libraries and SDKs in your app** to make
 sure they work as expected on Android 11 and follow best
@@ -93,7 +95,7 @@ to start is reviewing the [behavior changes that apply to apps targeting
 Android 11](https://developer.android.com/about/versions/11/behavior-changes-11). These *targeted behavior changes* may cause
 functional issues that you may need to address. In some cases, they can require
 significant development, so it's best to learn about them early. To help you
-assess the impacts, you can also use the [compatibility toggles](https://developer.android.com/about/versions/11/migration#using_app_compatibility_toggles) to test
+assess the impacts, you can also use the [compatibility toggles](https://developer.android.com/about/versions/11/migration.md.txt#using_app_compatibility_toggles) to test
 your current app with selected changes enabled.
 
 The following steps describe how to fully support Android 11.
@@ -105,7 +107,7 @@ The following steps describe how to fully support Android 11.
 To get started with full Android 11 support, first download the
 Android 11 SDK (and any other tools needed) into Android Studio.
 Next change the app's `targetSdkVersion` and `compileSdkVersion` to `"30"`and
-re-compile the app. See the [setup guide](https://developer.android.com/about/versions/11/setup-sdk) for details.
+re-compile the app. See the [setup guide](https://developer.android.com/about/versions/11/setup-sdk.md.txt) for details.
 
 ### Test your Android 11 app
 
@@ -117,15 +119,15 @@ changes](https://developer.android.com/about/versions/11/behavior-changes-11) be
 
 As with basic compatibility testing, work through all the flows and
 functionality looking for issues. Focus your testing on the
-**[behavior changes for apps targeting Android 11](https://developer.android.com/about/versions/11/behavior-changes-11)** . In
-particular, make sure to review the [privacy changes](https://developer.android.com/about/versions/11/privacy) and test any fixes that
+**[behavior changes for apps targeting Android 11](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt)** . In
+particular, make sure to review the [privacy changes](https://developer.android.com/about/versions/11/privacy.md.txt) and test any fixes that
 you implement to accommodate the changes. It's also a good time to check your
 app against the [core app quality guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and [best practices for
 testing](https://developer.android.com/training/testing).
 
-Make sure to review and **test for uses of [restricted non-SDK interfaces](https://developer.android.com/about/versions/11/non-sdk-11)**
+Make sure to review and **test for uses of [restricted non-SDK interfaces](https://developer.android.com/about/versions/11/non-sdk-11.md.txt)**
 that may apply. Watch for logcat warnings that highlight these accesses and use
-the StrictMode method [`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#detectNonSdkApiUsage()) to catch them
+the StrictMode method [`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder.md.txt#detectNonSdkApiUsage()) to catch them
 programmatically.
 
 Last, make sure to fully **test the libraries and SDKs in your app** to make

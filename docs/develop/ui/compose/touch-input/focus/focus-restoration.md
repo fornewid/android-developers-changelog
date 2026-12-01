@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/focus-re
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 When users navigate complex user interfaces using a hardware keyboard or D-pad,
 they frequently move between different sections of the screen---such as
 jumping from a side navigation rail to a content list,

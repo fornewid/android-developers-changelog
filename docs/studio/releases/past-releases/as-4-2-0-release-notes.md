@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-4-2-0-releas
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 <br />
 
 # Android Studio 4.2 (April 2021)
@@ -121,7 +123,7 @@ upgrade.
 
 ## System Trace: Improved metrics for memory and graphics
 
-In the CPU profiler, the [System Trace](https://developer.android.com/studio/profile/cpu-profiler#system-trace)
+In the CPU profiler, the [System Trace](https://developer.android.com/studio/profile/cpu-profiler.md.txt#system-trace)
 feature now includes new metrics for analyzing app performance and includes
 the following:
 
@@ -146,7 +148,7 @@ the following:
 
   ![System Trace Process Memory (RSS)](https://developer.android.com/static/studio/images/releases/system-trace-process-memory.png)
 
-For more details, see [Inspect CPU activity with CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler#system-trace).
+For more details, see [Inspect CPU activity with CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt#system-trace).
 
 <br />
 
@@ -196,7 +198,7 @@ stack trace.
 You can download this package with the SDK manager, which installs
 R8 retrace in `android_sdk/cmdline-tools`.
 Alternatively, you can
-[download the standalone command-line tools package](https://developer.android.com/studio#command-tools).
+[download the standalone command-line tools package](https://developer.android.com/studio.md.txt#command-tools).
 
 For usage information, see
 [R8 retrace](https://developer.android.com/studio/command-line/retrace) in the user guide.
@@ -285,7 +287,7 @@ project or module.
 
 The option to **Import .JAR/.AAR Package** from the **New Module** wizard has
 also been removed. To import a JAR or AAR into your project,
-[use the Project Structure Dialog](https://developer.android.com/studio/projects/android-library#psd-add-library-dependency)
+[use the Project Structure Dialog](https://developer.android.com/studio/projects/android-library.md.txt#psd-add-library-dependency)
 instead.
 
 <br />
@@ -315,7 +317,7 @@ replaced with `ANDROID_PREFS_ROOT`. For more information, see
 ## Known Issues with Android Studio 4.2
 
 This section describes known issues that exist in Android Studio 4.2. For a
-complete list, go to the [Known issues](https://developer.android.com/studio/known-issues) page.
+complete list, go to the [Known issues](https://developer.android.com/studio/known-issues.md.txt) page.
 
 <br />
 
@@ -344,8 +346,10 @@ and attempt to configure app signing for an app bundle or an APK,
 entering different passwords for the key and keystore may result in the
 following error:
 
-    Key was created with errors:
-    Warning: Different store and Key passwords not supported for PKCS12 Key stores
+```none
+Key was created with errors:
+Warning: Different store and Key passwords not supported for PKCS12 Key stores
+```
 
 To work around this issue, enter the same password for both the key and
 keystore.
@@ -378,7 +382,7 @@ found in the following locations:
 `~/.config/Google/AndroidStudio4.2/studio64.vmoptions`
 
 If Studio still doesn't start after trying this workaround,
-see [Studio doesn't start after upgrade](https://developer.android.com/studio/known-issues#studio-config-directories)
+see [Studio doesn't start after upgrade](https://developer.android.com/studio/known-issues.md.txt#studio-config-directories)
 below.
 
 <br />

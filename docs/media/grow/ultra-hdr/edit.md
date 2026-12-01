@@ -4,6 +4,8 @@ url: https://developer.android.com/media/grow/ultra-hdr/edit
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/grow/ultra-hdr/llms.txt
+
 The [Ultra HDR image format](https://developer.android.com/guide/topics/media/platform/hdr-image-format) encodes luminosity information
 that lets devices display brighter
 images with more intense colors. When your app edits an Ultra HDR image, you
@@ -49,7 +51,7 @@ primary image.
 
 ### Basic Ultra HDR edits
 
-If you use the Android [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) APIs to make
+If you use the Android [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt) APIs to make
 basic transformations to an Ultra HDR image, the methods make the appropriate
 changes to the gain map. The following `Bitmap` operations are supported:
 
@@ -76,17 +78,17 @@ but it might not be appropriate for the modified image.
 If the original gain map is appropriate for the edited image, you don't have to
 do anything. If you *do* want to modify the gain map, the usual workflow is:
 
-1. **Fetch the image's current gain map** by calling [`Bitmap.getGainmap()`](https://developer.android.com/reference/android/graphics/Bitmap#getGainmap()) and cache it.
+1. **Fetch the image's current gain map** by calling [`Bitmap.getGainmap()`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt#getGainmap()) and cache it.
 2. **Modify the primary image as desired.**
 3. **Make corresponding edits to the cached gain map.** For example, if you
    pasted an emoji onto the primary image, you might set the corresponding
-   portion of the gain map to a neutral value, like [`Color.GRAY`](https://developer.android.com/reference/android/graphics/Color#GRAY).
+   portion of the gain map to a neutral value, like [`Color.GRAY`](https://developer.android.com/reference/android/graphics/Color.md.txt#GRAY).
 
    > [!IMPORTANT]
    > **Important:** The gain map might not have the same pixel dimensions as the primary image. For this reason, you need to calculate the appropriate pixels on the gain map that correspond to the edited areas on the primary image. For example, suppose the primary image is 8,000×4,000 pixels, and the gain map is 2,000×1,000 pixels. If you edit pixel (500,600) on the primary image, the corresponding pixel on the gain map would be at location (125,150).
 
 4. **Apply the modified gain map back to the image** by calling
-   [`Bitmap.setGainmap()`](https://developer.android.com/reference/android/graphics/Bitmap#setGainmap(android.graphics.Gainmap))).
+   [`Bitmap.setGainmap()`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt#setGainmap(android.graphics.Gainmap))).
 
 ### Additional resources
 

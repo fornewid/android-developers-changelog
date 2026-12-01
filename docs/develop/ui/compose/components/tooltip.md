@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/tooltip
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 Use [tooltips](https://m3.material.io/components/tooltips/overview) to add context to a button or other UI element.
 There are two types of tooltips:
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/focused-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 A focused state provides a clear visual cue to help users understand which UI
 element currently holds input focus. All interactive Material 3 components
 provide built-in focus indications by default.

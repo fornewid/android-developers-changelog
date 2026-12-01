@@ -4,12 +4,14 @@ url: https://developer.android.com/media/platform/mediarecorder
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/platform/llms.txt
+
 The Android multimedia framework includes support for capturing and encoding a variety of common
-audio and video formats. You can use the `https://developer.android.com/reference/android/media/MediaRecorder` APIs if supported
+audio and video formats. You can use the `MediaRecorder` APIs if supported
 by the device hardware.
 
 This document shows you how to use `MediaRecorder` to write an application that captures audio from a device
-microphone, save the audio, and play it back (with `https://developer.android.com/reference/android/media/MediaPlayer`). To record video you'll need to
+microphone, save the audio, and play it back (with `MediaPlayer`). To record video you'll need to
 use the device's camera along with `MediaRecorder`. This is described in the [Camera](https://developer.android.com/guide/topics/media/camera) guide.
 
 **Note:** The Android Emulator cannot record
@@ -30,24 +32,24 @@ because it may pose a risk to the user's privacy. Starting with Android 6.0 (API
 that uses a dangerous permission must ask the user for approval at run time. After the user has
 granted permission, the app should remember and not ask again. The sample code below shows how to
 implement this behavior using
-`https://developer.android.com/reference/androidx/core/app/ActivityCompat#requestPermissions(android.app.Activity, java.lang.String[], int)`.
+`ActivityCompat.requestPermissions()`.
 
 ## Creating and running a MediaRecorder
 
-Initialize a new instance of `https://developer.android.com/reference/android/media/MediaRecorder`
+Initialize a new instance of `MediaRecorder`
 with the following calls:
 
-- Set the audio source using `https://developer.android.com/reference/android/media/MediaRecorder#setAudioSource(int)`. You'll probably use `https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#MIC`.
+- Set the audio source using `setAudioSource()`. You'll probably use `MIC`.
 
   **Note:** Most of the audio sources (including `DEFAULT`) apply processing to the
   audio signal. To record raw audio select
-  `https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#UNPROCESSED`. Some devices do not support unprocessed
-  input. Call `https://developer.android.com/reference/android/media/AudioManager#getProperty(java.lang.String)` first to verify it's available.
-  If it is not, try using `https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#VOICE_RECOGNITION` instead,
+  `UNPROCESSED`. Some devices do not support unprocessed
+  input. Call `AudioManager.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)` first to verify it's available.
+  If it is not, try using `VOICE_RECOGNITION` instead,
   which does not employ AGC or noise suppression. You can use `UNPROCESSED`
   as an audio source even when the property is not supported, but there is no guarantee whether
   the signal will be unprocessed or not in that case.
-- Set the output file format using `https://developer.android.com/reference/android/media/MediaRecorder#setOutputFormat(int)`. Note that starting with Android 8.0 (API level 26) `MediaRecorder` supports the MPEG2_TS format, which is useful for streaming:
+- Set the output file format using `setOutputFormat()`. Note that starting with Android 8.0 (API level 26) `MediaRecorder` supports the MPEG2_TS format, which is useful for streaming:
 
   ### Kotlin
 
@@ -60,18 +62,18 @@ with the following calls:
   ```java
   mediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_2_TS);
   ```
-- Set the output file name using `https://developer.android.com/reference/android/media/MediaRecorder#setOutputFile(java.io.File)`. You must specify a file descriptor that represents an actual file.
-- Set the audio encoder using `https://developer.android.com/reference/android/media/MediaRecorder#setAudioEncoder(int)`.
-- Complete the initialization by calling `https://developer.android.com/reference/android/media/MediaRecorder#prepare()`.
+- Set the output file name using `setOutputFile()`. You must specify a file descriptor that represents an actual file.
+- Set the audio encoder using `setAudioEncoder()`.
+- Complete the initialization by calling `prepare()`.
 
 Start and stop the recorder by calling
-`https://developer.android.com/reference/android/media/MediaRecorder#start()` and
-`https://developer.android.com/reference/android/media/MediaRecorder#start()`
+`start()` and
+`stop()`
 respectively.
 
 When you are done with the `MediaRecorder` instance free its resources
 as soon as possible by calling
-`https://developer.android.com/reference/android/media/MediaRecorder#release()`.
+`release()`.
 
 **Note:** On devices running Android 9 (API level 28) or
 higher, apps running in the background cannot access the microphone. Therefore,
@@ -81,11 +83,11 @@ include an instance of `MediaRecorder` in a
 
 ## Using MediaMuxer to record multiple channels
 
-Starting with Android 8.0 (API level 26) you can use a `https://developer.android.com/reference/android/media/MediaMuxer`
+Starting with Android 8.0 (API level 26) you can use a `MediaMuxer`
 to record multiple simultaneous audio and video streams. In earlier versions of Android you can only
 record one audio track and/or one video track at a time.
 
-Use the `https://developer.android.com/reference/android/media/MediaMuxer#addTrack(android.media.MediaFormat)`
+Use the `addTrack()`
 method to mix multiple tracks together.
 
 You can also add one or more metadata tracks with custom information for each frame, but
@@ -102,14 +104,14 @@ When you add a metadata track, the track's mime format must start with the prefi
 `application/`. Writing metadata is the same as writing video or audio data, except
 that the data does not come from a `MediaCodec`. Instead, the app passes a
 `ByteBuffer` with an associated timestamp to the
-`https://developer.android.com/reference/android/media/MediaMuxer#writeSampleData(int, java.nio.ByteBuffer, android.media.MediaCodec.BufferInfo)` method.
+`writeSampleData()` method.
 The timestamp must be in the same time base as the video and audio tracks.
 
 
 The generated MP4 file uses the `TextMetaDataSampleEntry` defined in section 12.3.3.2
 of the [ISO BMFF](https://en.wikipedia.org/wiki/ISO_base_media_file_format) specification
-to signal the metadata's mime format. When you use a `https://developer.android.com/reference/android/media/MediaExtractor` to extract a file that contains metadata tracks, the metadata's mime
-format appears as an instance of `https://developer.android.com/reference/android/media/MediaFormat`.
+to signal the metadata's mime format. When you use a `MediaExtractor` to extract a file that contains metadata tracks, the metadata's mime
+format appears as an instance of `MediaFormat`.
 
 ## Sample code
 

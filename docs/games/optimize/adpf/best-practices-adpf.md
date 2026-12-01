@@ -4,14 +4,16 @@ url: https://developer.android.com/games/optimize/adpf/best-practices-adpf
 source: md.txt
 ---
 
-The [Android Dynamic Performance Framework (ADPF)](https://developer.android.com/games/optimize/adpf) helps developers
+> Documentation index: https://developer.android.com/games/optimize/adpf/llms.txt
+
+The [Android Dynamic Performance Framework (ADPF)](https://developer.android.com/games/optimize/adpf.md.txt) helps developers
 proactively manage device thermals and performance by letting games interact
 with the system, receive thermal insights (like predicted headroom), and
 influence behavior. Intelligent adaptation using ADPF prevents severe throttling
 and enables smoother, longer gameplay. This guide provides practical strategies
 to use ADPF effectively. It focuses on custom, granular scaling tied
 directly to your game's specific quality settings and driven by ADPF thermal
-data. By implementing these practices, you can proactively manage thermalsand
+data. By implementing these practices, you can proactively manage thermals and
 create games that perform better for longer-which results in a more reliable
 and enjoyable experience for players.
 
@@ -46,7 +48,7 @@ to thermal conditions. Here are some tips when adjusting settings:
 - **Decouple settings**: Modify settings like shadows, resolution, and particles independently and sequentially as needed.
 - **Smooth transitions**: Where feasible, transition visual settings gradually over a few frames to be less jarring.
 
-Check how [Netmarble used the ADPF to optimize "Game of Thrones: Kingsroad"](https://developer.android.com/stories/games/netmarble-got-adpf).
+Check how [Netmarble used the ADPF to optimize "Game of Thrones: Kingsroad"](https://developer.android.com/stories/games/netmarble-got-adpf.md.txt).
 They implemented dynamic resolution scaling and adaptive frame rate adjustments.
 
 ## Provide user control
@@ -63,7 +65,7 @@ to disable ADPF-driven scaling:
 Android hardware varies significantly in thermal capacity and performance. Test
 thoroughly across different device types:
 
-- **[Define device tiers](https://developer.android.com/games/distribute/guide-launch-game)**: Test on representative high-end, mid-range, and low-end devices from various manufacturers and SoC vendors.
+- **[Define device tiers](https://developer.android.com/games/distribute/guide-launch-game.md.txt)**: Test on representative high-end, mid-range, and low-end devices from various manufacturers and SoC vendors.
 - **Test thermal response**: Observe how different devices handle load and how effective your ADPF logic (and the user toggle) is on each tier.
 - **Validate performance targets**: Ensure the game meets performance goals on each tier with ADPF active, and behaves predictably when disabled.
 - **Gather feedback**: Use beta programs to collect performance and thermal data from diverse real-world devices.

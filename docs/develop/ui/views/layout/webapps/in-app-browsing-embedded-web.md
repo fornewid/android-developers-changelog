@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/in-app-browsi
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 In-app browsers give your users a full web experience without making them leave
 your app. Android offers two primary APIs for implementing in-app browsers:
 [Custom Tabs](https://developer.android.com/develop/ui/views/layout/webapps/overview-of-android-custom-tabs.md.txt) and [WebViews](https://developer.android.com/reference/android/webkit/WebView.md.txt). Use an in-app browser when you

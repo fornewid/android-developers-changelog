@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-4-1-0-releas
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 # Android Studio 4.1 (August 2020)
 
 <br />
@@ -61,7 +63,7 @@ from the menu bar.
 
 ![](https://developer.android.com/static/studio/images/inspect/database-inspector.gif)
 
-To learn more, see [Debug your database with the Database Inspector](https://developer.android.com/studio/inspect/database).
+To learn more, see [Debug your database with the Database Inspector](https://developer.android.com/studio/inspect/database.md.txt).
 
 <br />
 
@@ -85,7 +87,7 @@ workflow in a single application window.
 <br />
 
 To learn more, see the
-[Android Emulator documentation](https://developer.android.com/studio/run/advanced-emulator-usage#standalone-window).
+[Android Emulator documentation](https://developer.android.com/studio/run/advanced-emulator-usage.md.txt#standalone-window).
 
 <br />
 
@@ -289,8 +291,8 @@ improvements:
   ![](https://developer.android.com/static/studio/images/releases/profiler-system-trace-summary-panel.png)
 
 For basic usage instructions on how to record a system trace, see the
-[Record traces](https://developer.android.com/studio/profile/cpu-profiler#method_traces) section of
-[Inspect CPU activity with CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler).
+[Record traces](https://developer.android.com/studio/profile/cpu-profiler.md.txt#method_traces) section of
+[Inspect CPU activity with CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt).
 
 <br />
 
@@ -299,7 +301,7 @@ For basic usage instructions on how to record a system trace, see the
 > [!NOTE]
 > **Windows users:** If labels are missing in the thread
 > activity timeline when you profile your app, see the
-> [known issues](https://developer.android.com/studio/known-issues#system-trace-labels)
+> [known issues](https://developer.android.com/studio/known-issues.md.txt#system-trace-labels)
 > for a workaround. This issue is fixed in the 4.2 release.
 
 <br />
@@ -471,7 +473,7 @@ the IDE on which Android Studio is based.
 
 If Studio doesn't restart after an upgrade, you may need to delete the
 configuration directory from a previous Studio version. See the
-[known issues](https://developer.android.com/studio/known-issues#studio-config-directories) page
+[known issues](https://developer.android.com/studio/known-issues.md.txt#studio-config-directories) page
 for more information.
 
 <br />
@@ -499,8 +501,8 @@ the [1.3.72 Kotlin changelog](https://github.com/JetBrains/kotlin/blob/1.3.70/Ch
 <br />
 
 When creating a custom view (for example, by extending the
-[`View`](https://developer.android.com/reference/android/view/View) or
-[`Button`](https://developer.android.com/reference/android/widget/Button) class),
+[`View`](https://developer.android.com/reference/android/view/View.md.txt) or
+[`Button`](https://developer.android.com/reference/android/widget/Button.md.txt) class),
 Android Studio now shows you a preview of your custom view. Use the dropdown
 menu in the toolbar to switch between multiple custom views, or click the
 buttons to wrap vertically or horizontally to the content.
@@ -577,7 +579,7 @@ using either **Apply Code Changes**
 <br />
 
 To learn more about the difference between these two actions, see
-[Apply Changes](https://developer.android.com/studio/run#apply-changes).
+[Apply Changes](https://developer.android.com/studio/run.md.txt#apply-changes).
 
 <br />
 

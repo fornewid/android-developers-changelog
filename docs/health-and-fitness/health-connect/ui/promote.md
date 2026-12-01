@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/ui/promote
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 Showcasing Health Connect in your app depends on the UX patterns and
 conventions established in your UI.
 

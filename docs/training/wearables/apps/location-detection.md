@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/apps/location-detection
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/apps/llms.txt
+
 A watch's small, glanceable form factor makes Wear OS an ideal platform for apps
 that record, report, and respond to user location. As examples, you can build
 apps that give users real-time updates on their distance, speed, and direction,

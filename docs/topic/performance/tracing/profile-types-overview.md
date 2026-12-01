@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/tracing/profile-types-overv
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/tracing/llms.txt
+
 You can record several types of performance profiles in Android. Collecting a
 profile helps you debug issues related to how fast your app runs, how much
 memory it uses, how much power it consumes, and more.
@@ -26,8 +28,8 @@ System traces contain the following code-driven events that can be either system
 or user defined. Code-driven events are events that users can trigger through
 function calls.
 
-- Trace slices: represent the time between different points in your code. They can be added with [`Trace.beginSection`](https://developer.android.com/reference/kotlin/androidx/tracing/Trace#beginSection(java.lang.String)) and [`Trace.endSection`](https://developer.android.com/reference/kotlin/androidx/tracing/Trace#endSection()) APIs.
-- Trace counters: numeric values that represent metrics, for example heap size. They can be added with [`Trace.setCounter`](https://developer.android.com/reference/androidx/tracing/Trace#setCounter(kotlin.String,kotlin.Int)) API.
+- Trace slices: represent the time between different points in your code. They can be added with [`Trace.beginSection`](https://developer.android.com/reference/kotlin/androidx/tracing/Trace.md.txt#beginSection(java.lang.String)) and [`Trace.endSection`](https://developer.android.com/reference/kotlin/androidx/tracing/Trace.md.txt#endSection()) APIs.
+- Trace counters: numeric values that represent metrics, for example heap size. They can be added with [`Trace.setCounter`](https://developer.android.com/reference/androidx/tracing/Trace.md.txt#setCounter(kotlin.String,kotlin.Int)) API.
 
 System traces also contain metrics which can be created from PerfettoSQL queries
 and can be used to perform analyses or compare traces.

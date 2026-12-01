@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/get-started/hardware
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/get-started/llms.txt
+
 TV hardware is substantially different from other Android devices. TVs don't
 include some of the hardware features found on other Android devices, such as touchscreens,
 cameras, and GPS receivers. TVs are also completely dependent on secondary hardware devices:

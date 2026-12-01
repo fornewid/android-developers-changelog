@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-2-0-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android Gradle Plugin 2.0.0 (April 2016)
@@ -82,7 +84,7 @@ Changed behavior:
     - When `minSdkVersion` is set to 18 or higher, APK signing uses SHA256.
     - DSA and ECDSA keys can now sign APK packages.
       **Note:** The [Android keystore](https://developer.android.com/training/articles/keystore) provider no
-      longer supports [DSA keys on Android 6.0](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-keystore) (API level 23) and higher.
+      longer supports [DSA keys on Android 6.0](https://developer.android.com/about/versions/marshmallow/android-6.0-changes.md.txt#behavior-keystore) (API level 23) and higher.
 
 
 Fixed issues:

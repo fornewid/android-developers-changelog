@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/user-input/voice
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 Every Wear OS device comes with a microphone, so users can use their voice to interact with the
 device. You can divide these into three types of interactions:
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/12/deprecations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/12/llms.txt
+
 With each release, specific Android APIs may become obsolete or need to be
 refactored to provide a better developer experience or support new platform
 capabilities. In these cases, Android will officially deprecate the obsolete
@@ -19,11 +21,11 @@ deprecations in this release of Android. To see other deprecations, refer to the
 Starting with Android 12, the RenderScript APIs are deprecated. They will
 continue to function, but we expect that device and component manufacturers will
 stop providing hardware acceleration support over time. To take full advantage
-of GPU acceleration, we recommend [migrating away from RenderScript](https://developer.android.com/guide/topics/renderscript/migrate).
+of GPU acceleration, we recommend [migrating away from RenderScript](https://developer.android.com/guide/topics/renderscript/migrate.md.txt).
 
 ## Android playlists
 
-Android [playlists](https://developer.android.com/reference/android/provider/MediaStore.Audio.Playlists) are
+Android [playlists](https://developer.android.com/reference/android/provider/MediaStore.Audio.Playlists.md.txt) are
 deprecated. The API is no longer maintained but the current functionality
 remains for compatibility.
 
@@ -37,24 +39,24 @@ large screens, tablets, and foldables. In order to render content appropriately
 for each device, your app needs to determine the screen or display size. Over
 time Android provided different APIs for retrieving this information. In
 Android 11 we introduced the
-[`WindowMetrics`](https://developer.android.com/reference/android/view/WindowMetrics) API and deprecated
+[`WindowMetrics`](https://developer.android.com/reference/android/view/WindowMetrics.md.txt) API and deprecated
 these methods:
 
-- [`Display.getSize()`](https://developer.android.com/reference/android/view/Display#getSize(android.graphics.Point))
-- [`Display.getMetrics()`](https://developer.android.com/reference/android/view/Display#getMetrics(android.util.DisplayMetrics))
+- [`Display.getSize()`](https://developer.android.com/reference/android/view/Display.md.txt#getSize(android.graphics.Point))
+- [`Display.getMetrics()`](https://developer.android.com/reference/android/view/Display.md.txt#getMetrics(android.util.DisplayMetrics))
 
 In Android 12 we continue to recommend using `WindowMetrics`
 and are deprecating these methods:
 
-- [`Display.getRealSize()`](https://developer.android.com/reference/android/view/Display#getRealSize(android.graphics.Point))
-- [`Display.getRealMetrics()`](https://developer.android.com/reference/android/view/Display#getRealMetrics(android.util.DisplayMetrics))
+- [`Display.getRealSize()`](https://developer.android.com/reference/android/view/Display.md.txt#getRealSize(android.graphics.Point))
+- [`Display.getRealMetrics()`](https://developer.android.com/reference/android/view/Display.md.txt#getRealMetrics(android.util.DisplayMetrics))
 
 Apps should use the `WindowMetrics` APIs to query the bounds of their window, or
-[`Configuration.densityDpi`](https://developer.android.com/reference/android/content/res/Configuration#densityDpi)
+[`Configuration.densityDpi`](https://developer.android.com/reference/android/content/res/Configuration.md.txt#densityDpi)
 to query the current density.
 
-Note that the Jetpack [`WindowManager`](https://developer.android.com/jetpack/androidx/releases/window)
-library includes a [`WindowMetrics`](https://developer.android.com/reference/androidx/window/layout/WindowMetrics)
+Note that the Jetpack [`WindowManager`](https://developer.android.com/jetpack/androidx/releases/window.md.txt)
+library includes a [`WindowMetrics`](https://developer.android.com/reference/androidx/window/layout/WindowMetrics.md.txt)
 class that supports Android 4.0.1 (API level 14) and higher.
 
 #### Examples
@@ -66,7 +68,7 @@ First, be sure your app can make its activities
 
 An activity should rely upon `WindowMetrics` from an activity context for
 any UI-related work, particularly
-[`WindowManager.getCurrentWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager#getCurrentWindowMetrics()).
+[`WindowManager.getCurrentWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager.md.txt#getCurrentWindowMetrics()).
 
 If your app creates a `MediaProjection`, the bounds must be correctly sized
 since the projection captures the display. If the app is fully resizable, the
@@ -89,7 +91,7 @@ WindowMetrics projectionMetrics = activityContext
 If the app is not fully resizable, it must query the bounds from a
 `WindowContext` instance, and retrieve the WindowMetrics of the maximum display
 area available to the application using
-[`WindowManager.getMaximumWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager#getMaximumWindowMetrics())
+[`WindowManager.getMaximumWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager.md.txt#getMaximumWindowMetrics())
 
 ### Kotlin
 

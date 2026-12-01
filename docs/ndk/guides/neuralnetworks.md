@@ -4,6 +4,8 @@ url: https://developer.android.com/ndk/guides/neuralnetworks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ndk/guides/neuralnetworks/llms.txt
+
 > [!WARNING]
 > **Warning:** NNAPI is deprecated.
 > While you can continue to use NNAPI, we expect the majority of devices in
@@ -12,7 +14,7 @@ source: md.txt
 > the TF Lite GPU runtime.
 >
 > For more information, see the
-> [NNAPI Migration Guide](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide).
+> [NNAPI Migration Guide](https://developer.android.com/ndk/guides/neuralnetworks/migration-guide.md.txt).
 
 The Android Neural Networks API (NNAPI) is an Android C API designed for running
 computationally intensive operations for machine learning on Android devices.
@@ -77,9 +79,9 @@ machine learning framework), forms the model for NNAPI runtime evaluation.
 
 NNAPI uses four main abstractions:
 
-- **Model** : A computation graph of mathematical operations and the constant values learned through a training process. These operations are specific to neural networks. They include 2-dimensional (2D) [convolution](https://en.wikipedia.org/wiki/Convolution), logistic ([sigmoid](https://en.wikipedia.org/wiki/Sigmoid_function)) activation, [rectified linear](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)) (ReLU) activation, and more. Creating a model is a synchronous operation. Once successfully created, it can be reused across threads and compilations. In NNAPI, a model is represented as an [`ANeuralNetworksModel`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel) instance.
-- **Compilation** : Represents a configuration for compiling an NNAPI model into lower-level code. Creating a compilation is a synchronous operation. Once successfully created, it can be reused across threads and executions. In NNAPI, each compilation is represented as an [`ANeuralNetworksCompilation`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation) instance.
-- **Memory** : Represents shared memory, memory mapped files, and similar memory buffers. Using a memory buffer lets the NNAPI runtime transfer data to drivers more efficiently. An app typically creates one shared memory buffer that contains every tensor needed to define a model. You can also use memory buffers to store the inputs and outputs for an execution instance. In NNAPI, each memory buffer is represented as an [`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory) instance.
+- **Model** : A computation graph of mathematical operations and the constant values learned through a training process. These operations are specific to neural networks. They include 2-dimensional (2D) [convolution](https://en.wikipedia.org/wiki/Convolution), logistic ([sigmoid](https://en.wikipedia.org/wiki/Sigmoid_function)) activation, [rectified linear](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)) (ReLU) activation, and more. Creating a model is a synchronous operation. Once successfully created, it can be reused across threads and compilations. In NNAPI, a model is represented as an [`ANeuralNetworksModel`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel) instance.
+- **Compilation** : Represents a configuration for compiling an NNAPI model into lower-level code. Creating a compilation is a synchronous operation. Once successfully created, it can be reused across threads and executions. In NNAPI, each compilation is represented as an [`ANeuralNetworksCompilation`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation) instance.
+- **Memory** : Represents shared memory, memory mapped files, and similar memory buffers. Using a memory buffer lets the NNAPI runtime transfer data to drivers more efficiently. An app typically creates one shared memory buffer that contains every tensor needed to define a model. You can also use memory buffers to store the inputs and outputs for an execution instance. In NNAPI, each memory buffer is represented as an [`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory) instance.
 - **Execution**: Interface for applying an NNAPI model to a set of inputs and to
   gather the results. Execution can be performed synchronously or asynchronously.
 
@@ -88,7 +90,7 @@ NNAPI uses four main abstractions:
   released.
 
   In NNAPI, each execution is represented as an
-  [`ANeuralNetworksExecution`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution)
+  [`ANeuralNetworksExecution`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution)
   instance.
 
 Figure 2 shows the basic programming flow.
@@ -104,40 +106,42 @@ perform computation, compile the model, and execute the compiled model.
 
 Your trained weights and biases data are likely stored in a file. To provide the
 NNAPI runtime with efficient access to this data, create an
-[`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory)
+[`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory)
 instance by calling the
-[`ANeuralNetworksMemory_createFromFd()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory_createfromfd)
+[`ANeuralNetworksMemory_createFromFd()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory_createfromfd)
 function and passing in the file descriptor of the opened data file. You also
 specify memory protection flags and an offset where the shared memory region
 starts in the file.
 
-    // Create a memory buffer from the file that contains the trained data
-    ANeuralNetworksMemory* mem1 = NULL;
-    int fd = open("training_data", O_RDONLY);
-    ANeuralNetworksMemory_createFromFd(file_size, PROT_READ, fd, 0, &mem1);
+```c++
+// Create a memory buffer from the file that contains the trained data
+ANeuralNetworksMemory* mem1 = NULL;
+int fd = open("training_data", O_RDONLY);
+ANeuralNetworksMemory_createFromFd(file_size, PROT_READ, fd, 0, &mem1);
+```
 
 Although in this example we use only one
-[`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory)
+[`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory)
 instance for all our weights, it's possible to use more than one
 `ANeuralNetworksMemory` instance for multiple files.
 
 #### Use native hardware buffers
 
-You can use [native hardware buffers](https://developer.android.com/ndk/reference/group/a-hardware-buffer)
+You can use [native hardware buffers](https://developer.android.com/ndk/reference/group/a-hardware-buffer.md.txt)
 for model inputs, outputs, and constant operand values. In certain cases, an
 NNAPI accelerator can access
-[`AHardwareBuffer`](https://developer.android.com/ndk/reference/group/a-hardware-buffer#ahardwarebuffer)
+[`AHardwareBuffer`](https://developer.android.com/ndk/reference/group/a-hardware-buffer.md.txt#ahardwarebuffer)
 objects without the driver needing to copy the data. `AHardwareBuffer` has many
 different configurations, and not every NNAPI accelerator may support all of
 these configurations. Because of this limitation, refer to the constraints
 listed in
-[`ANeuralNetworksMemory_createFromAHardwareBuffer` reference documentation](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory_createfromahardwarebuffer)
+[`ANeuralNetworksMemory_createFromAHardwareBuffer` reference documentation](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory_createfromahardwarebuffer)
 and test ahead of time on target devices to ensure compilations and executions
 that use `AHardwareBuffer` behave as expected, using
-[device assignment](https://developer.android.com/ndk/guides/neuralnetworks#device-assignment) to specify the accelerator.
+[device assignment](https://developer.android.com/ndk/guides/neuralnetworks.md.txt#device-assignment) to specify the accelerator.
 
 To allow the NNAPI runtime to access an `AHardwareBuffer` object, create an
-[`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory)
+[`ANeuralNetworksMemory`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory)
 instance by calling the
 `ANeuralNetworksMemory_createFromAHardwareBuffer` function and passing in the
 `AHardwareBuffer` object, as shown in the following code sample:
@@ -189,7 +193,7 @@ A scalar represents a single value. NNAPI supports scalar values in boolean,
 
 Most operations in NNAPI involve tensors. Tensors are n-dimensional arrays.
 NNAPI supports tensors with 16-bit floating point, 32-bit floating point, 8-bit
-[quantized](https://developer.android.com/ndk/guides/neuralnetworks#quantized_tensors), 16-bit quantized, 32-bit integer, and 8-bit
+[quantized](https://developer.android.com/ndk/guides/neuralnetworks.md.txt#quantized_tensors), 16-bit quantized, 32-bit integer, and 8-bit
 boolean values.
 
 For example, figure 3 represents a model with two operations: an addition
@@ -214,7 +218,7 @@ Every operand must either be a model input, a constant, or the output operand of
 exactly one operation.
 
 For additional information on using operands, see
-[More about operands](https://developer.android.com/ndk/guides/neuralnetworks#more_operands).
+[More about operands](https://developer.android.com/ndk/guides/neuralnetworks.md.txt#more_operands).
 
 #### Operations
 
@@ -240,38 +244,38 @@ The operations that NNAPI supports are summarized in the table below:
 
 | Category | Operations |
 |---|---|
-| Element-wise mathematical operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a8ecc424dd6710f89683edaf12ce38e39` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ad681988001e5f8ab73230a311f4ab034` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a139794099b4137599bbc73af18b0d42a` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a4af31ebf58c6845d36fe26cf1a794d2c` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a32bd40860ff7c3d91f5e62980bb52bc2` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0acdb4a57160153118dc6f87af0e4eccc5` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0afe61c7102e8fa16d19c2d7d8f4f15360` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a3327f787f234f2a21f1fe14876ba85aa` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a858bf52c76d31c41a8df611017a96db0` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0acf4d4d24685a6267d28f4873e7a43ae1` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ad22137e675fafa6d72da7b52952cfb78` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a3e5d914633b5520c00b1668d2244b911` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0acb90aff5615d001708e9e4c6545b2b3c` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a132ac3197242be5700d62b0037701718` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aad00698dac694a7c1233dede8e8de91e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a8738794be11b7a43e5c83010f582e0a6` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ab34ca99890c827b536ce66256a803d7a` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a3418665f9871dca43e3cb2efcac3990b` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a7b79220811dd60b3c9afaabdc6ea6842` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0af04a05fbde5ec0d2e4e088750a8451ad` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ac48dc0e528086e4d241d42d2923467da` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0af16ba8e2a692bce91fb53c0cd64eed11` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0acf8329b28ec9fd0aa9d0e6a41aaba628` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a06a4248fe5ec71820ab95b87613780be` |
-| Tensor manipulation | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0af78048ff71a1e79bbc6034d30cad7cbc` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a89be86ff36e83254e9b3d0954e7e0729` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a2bdfefbdc6409b4bbcacc16c72002703` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a0a1bde5b34668d90eec4cfa4944e241d` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a5b993c1211c4b1bc52fb595a3025251d` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a44cbea825c4b224dd3ea757e9b1f65ed` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a34253f8b844b4c143f0fa36be3ba3f7a` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ad4c9300b061d9d14669bd5acdc7538e2` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a2ac3c3daa1904f202589bef8c1c1860a` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a4bcb358f8c49e45e386a0a75405d5763` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a047fe95a35b27f45c05432b6ca18eb6c` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aaced01fc41e401b81cefcf53780558d1` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0afe2c4f9e541dcc278509921fd2c8a502` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a60e0015c8f08ed26d59afe92f728068d` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0af34811ac80385eaf39f79a97d99fb49e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a216dc116d754af120bc0cfbea4c17d7d` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a257a84d4cfa9f6eef0997ddd591e9584` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ab5934984ee3e89ffb703b0cac7d6a2f8` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aea51a05dfc337082df51b4a263eb0c5c` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aa2b7674dd559dd3233523688ad71cb3e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a535e7e99383ee49456c8671843b93a59` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a13adfb1d5d7bce0e342a7a16e1a1be3e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a91f17c92abe95e211de39c3715acd535` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a90099ec472f6571a932b111d979dcccd` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0afb787314a8631fe847f1fd93cfd576a7` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a1207019989837ee9d10c5b6663504933` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a89695302f8b1e7ae7ce8f4d8c0b8a752` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aae56dc75c058291cee272a537978ecd3` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0afb989792e22adaaa6fb540ae8415f562` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a92d7bc95eb68525334b6cfe80cd271ee` |
-| Image operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a42bd92518e273b6716ecd56b571fcd3e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a633997ea5224dc4063d35b9f2b2ab84b` |
-| Lookup operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a8d2ada77adb74357fc0770405bca0e3c` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aca92716c8c73c1f0fa7f0757916fee26` |
-| Normalization operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a1e47d64cc1ac622e6fc515d602e1cd55` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0abf295dee59560ff29d435226ec4c24bd` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a876ccb0f3e6555637c5e278a7715fc05` |
-| Convolution operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a34a73b5eaf458b67db5eda71557d1d01` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a2b49a44b7ebba243fad01556c1f0392e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a847acf8d9f3d2343328c3dbe6d447c50` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a5ac65e772b035ddb27c18236752aa1fd` |
-| Pooling operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a12e6b53aadbd3736c38f1a159adea788` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a2fb636e30d8853f9fa1a395e30660e92` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a0f227a4d98ad5af31f7fd4d255d246ce` |
-| Activation operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a9e6c534786db67a647aeefcdafc3af0e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a82a340eb540933f638db420369650483` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a82e7e7c709ad117a0178203217be30cf` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0abb2f979866b131c5089ba0caaecee656` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a73b9a2ded1dda2925d2e73aec44d2e2e` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a04a24c2d6f0aac4c3f5324c1d7764714` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a2bfbb83a537701e2843a3d5004250c2c` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a4b63c9caab823f112d82d853a77381e5` |
-| Other operations | - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0afd7603dd54060e6a52f5861674448528` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a492a71cb7aa50b9a1a834a3cb269d778` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a487fc5ae247de828f13e62b99f259f3c` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a2d81e878c19e15700dad111ba6c0be89` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0abd6365933837275bb1f5cde1fd9b8234` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aaada7a3dbaf4676aba560c933ff610c5` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a72484020f2c41c814de0a7bf93dbbfd4` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a5ffccf92d127766a741225ff7ad6f743` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a800cdcec5d7ba776789cb2d1ef669965` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ad0377e8c305e596fb7f64ff896671fc5` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a6cb5032c09d3c4b542d18495c247b5b4` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a42edb5ab6f1c74f4a756eb1ed0183a16` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0acd2684ac9c73bb29767b534e78a332e8` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a2848b39dd4bfba78f2438fda0d9397a4` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a6736198af337b2efbdb0b6b64dee7fe4` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a49b2dc37ea9219789a6d82f281499dbb` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a7096de21038c1ce49d354a00cba7b552` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aaf30e491ad0b1fc7602cbde695b2c859` - `https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ae11aa1d461d2abaa117f6ee2cb503dd8` |
+| Element-wise mathematical operations | - `ANEURALNETWORKS_ABS` - `ANEURALNETWORKS_ADD` - `ANEURALNETWORKS_DIV` - `ANEURALNETWORKS_EQUAL` - `ANEURALNETWORKS_EXP` - `ANEURALNETWORKS_FLOOR` - `ANEURALNETWORKS_GREATER` - `ANEURALNETWORKS_GREATER_OR_EQUAL` - `ANEURALNETWORKS_LESS` - `ANEURALNETWORKS_LESS_OR_EQUAL` - `ANEURALNETWORKS_LOG` - `ANEURALNETWORKS_LOGICAL_AND` - `ANEURALNETWORKS_LOGICAL_NOT` - `ANEURALNETWORKS_LOGICAL_OR` - `ANEURALNETWORKS_MAXIMUM` - `ANEURALNETWORKS_MINIMUM` - `ANEURALNETWORKS_MUL` - `ANEURALNETWORKS_NEG` - `ANEURALNETWORKS_NOT_EQUAL` - `ANEURALNETWORKS_POW` - `ANEURALNETWORKS_RSQRT` - `ANEURALNETWORKS_SIN` - `ANEURALNETWORKS_SQRT` - `ANEURALNETWORKS_SUB` |
+| Tensor manipulation | - `ANEURALNETWORKS_ARGMAX` - `ANEURALNETWORKS_ARGMIN` - `ANEURALNETWORKS_BATCH_TO_SPACE_ND` - `ANEURALNETWORKS_CAST` - `ANEURALNETWORKS_CHANNEL_SHUFFLE` - `ANEURALNETWORKS_CONCATENATION` - `ANEURALNETWORKS_DEPTH_TO_SPACE` - `ANEURALNETWORKS_DEQUANTIZE` - `ANEURALNETWORKS_EXPAND_DIMS` - `ANEURALNETWORKS_GATHER` - `ANEURALNETWORKS_MEAN` - `ANEURALNETWORKS_PAD` - `ANEURALNETWORKS_PAD_V2` - `ANEURALNETWORKS_QUANTIZE` - `ANEURALNETWORKS_REDUCE_ALL` - `ANEURALNETWORKS_REDUCE_ANY` - `ANEURALNETWORKS_REDUCE_MAX` - `ANEURALNETWORKS_REDUCE_MIN` - `ANEURALNETWORKS_REDUCE_PROD` - `ANEURALNETWORKS_REDUCE_SUM` - `ANEURALNETWORKS_RESHAPE` - `ANEURALNETWORKS_SLICE` - `ANEURALNETWORKS_SPACE_TO_BATCH_ND` - `ANEURALNETWORKS_SPACE_TO_DEPTH` - `ANEURALNETWORKS_SPLIT` - `ANEURALNETWORKS_SQUEEZE` - `ANEURALNETWORKS_STRIDED_SLICE` - `ANEURALNETWORKS_TILE` - `ANEURALNETWORKS_TOPK_V2` - `ANEURALNETWORKS_TRANSPOSE` |
+| Image operations | - `ANEURALNETWORKS_RESIZE_BILINEAR` - `ANEURALNETWORKS_RESIZE_NEAREST_NEIGHBOR` |
+| Lookup operations | - `ANEURALNETWORKS_EMBEDDING_LOOKUP` - `ANEURALNETWORKS_HASHTABLE_LOOKUP` |
+| Normalization operations | - `ANEURALNETWORKS_INSTANCE_NORMALIZATION` - `ANEURALNETWORKS_L2_NORMALIZATION` - `ANEURALNETWORKS_LOCAL_RESPONSE_NORMALIZATION` |
+| Convolution operations | - `ANEURALNETWORKS_CONV_2D` - `ANEURALNETWORKS_DEPTHWISE_CONV_2D` - `ANEURALNETWORKS_GROUPED_CONV_2D` - `ANEURALNETWORKS_TRANSPOSE_CONV_2D` |
+| Pooling operations | - `ANEURALNETWORKS_AVERAGE_POOL_2D` - `ANEURALNETWORKS_L2_POOL_2D` - `ANEURALNETWORKS_MAX_POOL_2D` |
+| Activation operations | - `ANEURALNETWORKS_LOG_SOFTMAX` - `ANEURALNETWORKS_LOGISTIC` - `ANEURALNETWORKS_PRELU` - `ANEURALNETWORKS_RELU` - `ANEURALNETWORKS_RELU1` - `ANEURALNETWORKS_RELU6` - `ANEURALNETWORKS_SOFTMAX` - `ANEURALNETWORKS_TANH` |
+| Other operations | - `ANEURALNETWORKS_AXIS_ALIGNED_BBOX_TRANSFORM` - `ANEURALNETWORKS_BIDIRECTIONAL_SEQUENCE_LSTM` - `ANEURALNETWORKS_BIDIRECTIONAL_SEQUENCE_RNN` - `ANEURALNETWORKS_BOX_WITH_NMS_LIMIT` - `ANEURALNETWORKS_DETECTION_POSTPROCESSING` - `ANEURALNETWORKS_FULLY_CONNECTED` - `ANEURALNETWORKS_GENERATE_PROPOSALS` - `ANEURALNETWORKS_HEATMAP_MAX_KEYPOINT` - `ANEURALNETWORKS_LSH_PROJECTION` - `ANEURALNETWORKS_LSTM` - `ANEURALNETWORKS_RANDOM_MULTINOMIAL` - `ANEURALNETWORKS_QUANTIZED_16BIT_LSTM` - `ANEURALNETWORKS_RNN` - `ANEURALNETWORKS_ROI_ALIGN` - `ANEURALNETWORKS_ROI_POOLING` - `ANEURALNETWORKS_SELECT` - `ANEURALNETWORKS_SVDF` - `ANEURALNETWORKS_UNIDIRECTIONAL_SEQUENCE_LSTM` - `ANEURALNETWORKS_UNIDIRECTIONAL_SEQUENCE_RNN` |
 
 
 **Known issue in API level 28:** When passing
-`https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298a07984961d5c7c12f0f8c811bedd85dc3`
+`ANEURALNETWORKS_TENSOR_QUANT8_ASYMM`
 tensors to the
-`https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0aaced01fc41e401b81cefcf53780558d1`
+`ANEURALNETWORKS_PAD`
 operation, which is available on Android 9 (API level 28) and higher, the
 output from NNAPI may not match output from higher-level machine learning
 frameworks, such as
 [TensorFlow Lite](https://www.tensorflow.org/lite). You
 should instead pass only
-[`ANEURALNETWORKS_TENSOR_FLOAT32`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298aee4bc05d71c31e22e39e05470e965447).
+[`ANEURALNETWORKS_TENSOR_FLOAT32`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298aee4bc05d71c31e22e39e05470e965447).
 The issue is resolved in Android 10 (API level 29) and higher.
 
 #### Build models
 
 In the following example, we create the two-operation model found in
-[figure 3](https://developer.android.com/ndk/guides/neuralnetworks#operands).
+[figure 3](https://developer.android.com/ndk/guides/neuralnetworks.md.txt#operands).
 
 To build the model, follow these steps:
 
 1. Call the
-   [`ANeuralNetworksModel_create()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_create)
+   [`ANeuralNetworksModel_create()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_create)
    function to define an empty model.
 
    ```c++
@@ -279,9 +283,9 @@ To build the model, follow these steps:
    ANeuralNetworksModel_create(&model);
    ```
 2. Add the operands to your model by calling
-   [`ANeuralNetworks_addOperand()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_addoperand).
+   [`ANeuralNetworks_addOperand()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_addoperand).
    Their data types are defined using the
-   [`ANeuralNetworksOperandType`](https://developer.android.com/ndk/reference/struct/a-neural-networks-operand-type#struct_a_neural_networks_operand_type)
+   [`ANeuralNetworksOperandType`](https://developer.android.com/ndk/reference/struct/a-neural-networks-operand-type.md.txt#struct_a_neural_networks_operand_type)
    data structure.
 
    ```c++
@@ -315,9 +319,9 @@ To build the model, follow these steps:
    ```
 3. For operands that have constant values, such as weights and biases that your
    app obtains from a training process, use the
-   [`ANeuralNetworksModel_setOperandValue()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_setoperandvalue)
+   [`ANeuralNetworksModel_setOperandValue()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_setoperandvalue)
    and
-   [`ANeuralNetworksModel_setOperandValueFromMemory()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_setoperandvaluefrommemory)
+   [`ANeuralNetworksModel_setOperandValueFromMemory()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_setoperandvaluefrommemory)
    functions.
 
    In the following example, we set constant values from the training data file
@@ -339,11 +343,11 @@ To build the model, follow these steps:
    ```
 4. For each operation in the directed graph you want to compute, add the
    operation to your model by calling the
-   [`ANeuralNetworksModel_addOperation()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_addoperation)
+   [`ANeuralNetworksModel_addOperation()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_addoperation)
    function.
 
    As parameters to this call, your app must provide:
-   - the [operation type](https://developer.android.com/ndk/guides/neuralnetworks#operations)
+   - the [operation type](https://developer.android.com/ndk/guides/neuralnetworks.md.txt#operations)
    - the count of input values
    - the array of the indexes for input operands
    - the count of output values
@@ -367,7 +371,7 @@ To build the model, follow these steps:
    ```
 5. Identify which operands the model should treat as its inputs and outputs by
    calling the
-   [`ANeuralNetworksModel_identifyInputsAndOutputs()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_identifyinputsandoutputs)
+   [`ANeuralNetworksModel_identifyInputsAndOutputs()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_identifyinputsandoutputs)
    function.
 
    ```c++
@@ -377,15 +381,15 @@ To build the model, follow these steps:
    ANeuralNetworksModel_identifyInputsAndOutputs(model, 1, modelInputIndexes, 1 modelOutputIndexes);
    ```
 6. Optionally, specify whether
-   [`ANEURALNETWORKS_TENSOR_FLOAT32`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298aee4bc05d71c31e22e39e05470e965447)
+   [`ANEURALNETWORKS_TENSOR_FLOAT32`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298aee4bc05d71c31e22e39e05470e965447)
    is allowed to be calculated with range or precision as low as that of the
    IEEE 754 16-bit floating-point format by calling
-   [`ANeuralNetworksModel_relaxComputationFloat32toFloat16()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_relaxcomputationfloat32tofloat16).
+   [`ANeuralNetworksModel_relaxComputationFloat32toFloat16()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_relaxcomputationfloat32tofloat16).
 
-7. Call [`ANeuralNetworksModel_finish()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_finish)
+7. Call [`ANeuralNetworksModel_finish()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_finish)
    to finalize the definition of your model. If there are no errors, this
    function returns a result code of
-   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
+   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
 
    ```c++
    ANeuralNetworksModel_finish(model);
@@ -443,7 +447,7 @@ will run on.
 To compile a model, follow these steps:
 
 1. Call the
-   [`ANeuralNetworksCompilation_create()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_create)
+   [`ANeuralNetworksCompilation_create()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_create)
    function to create a new compilation instance.
 
    ```c++
@@ -452,11 +456,11 @@ To compile a model, follow these steps:
    ANeuralNetworksCompilation_create(model, &compilation);
    ```
 
-   Optionally, you can use [device assignment](https://developer.android.com/ndk/guides/neuralnetworks#device-assignment) to explicitly
+   Optionally, you can use [device assignment](https://developer.android.com/ndk/guides/neuralnetworks.md.txt#device-assignment) to explicitly
    choose what devices to execute on.
 2. You can optionally influence how the runtime trades off between battery power
    usage and execution speed. You can do so by calling
-   [`ANeuralNetworksCompilation_setPreference()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_setpreference).
+   [`ANeuralNetworksCompilation_setPreference()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_setpreference).
 
    ```c++
    // Ask to optimize for low power consumption
@@ -464,24 +468,24 @@ To compile a model, follow these steps:
    ```
 
    The preferences you can specify include:
-   - [`ANEURALNETWORKS_PREFER_LOW_POWER`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1gga034380829226e2d980b2a7e63c992f18a370c42db64448662ad79116556bcec01): Prefer executing in a way that minimizes battery drain. This is desirable for compilations that are executed often.
-   - [`ANEURALNETWORKS_PREFER_FAST_SINGLE_ANSWER`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1gga034380829226e2d980b2a7e63c992f18af7fff807061a3e9358364a502691d887): Prefer returning a single answer as fast as possible, even if this causes more power consumption. This is the default.
-   - [`ANEURALNETWORKS_PREFER_SUSTAINED_SPEED`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1gga034380829226e2d980b2a7e63c992f18af727c25f1e2d8dcc693c477aef4ea5f5): Prefer maximizing the throughput of successive frames, such as when processing successive frames coming from the camera.
+   - [`ANEURALNETWORKS_PREFER_LOW_POWER`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1gga034380829226e2d980b2a7e63c992f18a370c42db64448662ad79116556bcec01): Prefer executing in a way that minimizes battery drain. This is desirable for compilations that are executed often.
+   - [`ANEURALNETWORKS_PREFER_FAST_SINGLE_ANSWER`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1gga034380829226e2d980b2a7e63c992f18af7fff807061a3e9358364a502691d887): Prefer returning a single answer as fast as possible, even if this causes more power consumption. This is the default.
+   - [`ANEURALNETWORKS_PREFER_SUSTAINED_SPEED`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1gga034380829226e2d980b2a7e63c992f18af727c25f1e2d8dcc693c477aef4ea5f5): Prefer maximizing the throughput of successive frames, such as when processing successive frames coming from the camera.
 3. You can optionally set up compilation caching by calling
-   [`ANeuralNetworksCompilation_setCaching`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_setcaching).
+   [`ANeuralNetworksCompilation_setCaching`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_setcaching).
 
    ```c++
    // Set up compilation caching
    ANeuralNetworksCompilation_setCaching(compilation, cacheDir, token);
    ```
 
-   Use [`getCodeCacheDir()`](https://developer.android.com/reference/android/content/Context#getCodeCacheDir())
+   Use [`getCodeCacheDir()`](https://developer.android.com/reference/android/content/Context.md.txt#getCodeCacheDir())
    for the `cacheDir`. The `token` specified must be unique to each model within
    the application.
 4. Finalize the compilation definition by calling
-   [`ANeuralNetworksCompilation_finish()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_finish).
+   [`ANeuralNetworksCompilation_finish()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_finish).
    If there are no errors, this function returns a result code of
-   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
+   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
 
    ```c++
    ANeuralNetworksCompilation_finish(compilation);
@@ -501,27 +505,27 @@ device on which they are deployed.
 ##### Device discovery
 
 Use
-[`ANeuralNetworks_getDeviceCount`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworks_getdevicecount)
+[`ANeuralNetworks_getDeviceCount`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworks_getdevicecount)
 to get the number of available devices. For each device, use
-[`ANeuralNetworks_getDevice`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworks_getdevice)
+[`ANeuralNetworks_getDevice`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworks_getdevice)
 to set an `ANeuralNetworksDevice` instance to a reference to that device.
 
 Once you have a device reference, you can find out additional information about
 that device using the following functions:
 
-- [`ANeuralNetworksDevice_getFeatureLevel`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksdevice_getfeaturelevel)
-- [`ANeuralNetworksDevice_getName`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksdevice_getname)
-- [`ANeuralNetworksDevice_getType`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksdevice_gettype)
-- [`ANeuralNetworksDevice_getVersion`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksdevice_getversion)
+- [`ANeuralNetworksDevice_getFeatureLevel`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksdevice_getfeaturelevel)
+- [`ANeuralNetworksDevice_getName`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksdevice_getname)
+- [`ANeuralNetworksDevice_getType`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksdevice_gettype)
+- [`ANeuralNetworksDevice_getVersion`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksdevice_getversion)
 
 ##### Device assignment
 
 Use
-[`ANeuralNetworksModel_getSupportedOperationsForDevices`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_getsupportedoperationsfordevices)
+[`ANeuralNetworksModel_getSupportedOperationsForDevices`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_getsupportedoperationsfordevices)
 to discover which operations of a model can be run on specific devices.
 
 To control which accelerators to use for execution, call
-[`ANeuralNetworksCompilation_createForDevices`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_createfordevices)
+[`ANeuralNetworksCompilation_createForDevices`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_createfordevices)
 in place of `ANeuralNetworksCompilation_create`.
 Use the resulting `ANeuralNetworksCompilation` object, as normal.
 The function returns an error if the provided model contains operations that are
@@ -539,11 +543,11 @@ used to handle the failure cases for model compilation and execution.
 It is an application's responsibility to partition a model into sub-models that
 can run on the specified devices. Applications that don't need to do manual
 partitioning should continue to call the simpler
-[`ANeuralNetworksCompilation_create`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_create)
+[`ANeuralNetworksCompilation_create`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_create)
 to use all available devices (including the CPU) to accelerate the
 model. If the model couldn't be fully supported by the devices you specified
 using `ANeuralNetworksCompilation_createForDevices`,
-[`ANEURALNETWORKS_BAD_DATA`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a27e8dff6d655275b20c35d80d26d202a)
+[`ANEURALNETWORKS_BAD_DATA`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a27e8dff6d655275b20c35d80d26d202a)
 is returned.
 
 #### Model partitioning
@@ -598,7 +602,7 @@ allocated.
 To execute a compiled model, follow these steps:
 
 1. Call the
-   [`ANeuralNetworksExecution_create()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_create)
+   [`ANeuralNetworksExecution_create()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_create)
    function to create a new execution instance.
 
    ```c++
@@ -609,9 +613,9 @@ To execute a compiled model, follow these steps:
 2. Specify where your app reads the input values for the computation. Your app
    can read input values from either a user buffer or an allocated memory space
    by calling
-   [`ANeuralNetworksExecution_setInput()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setinput)
+   [`ANeuralNetworksExecution_setInput()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setinput)
    or
-   [`ANeuralNetworksExecution_setInputFromMemory()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setinputfrommemory)
+   [`ANeuralNetworksExecution_setInputFromMemory()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setinputfrommemory)
    respectively.
 
    ```c++
@@ -621,12 +625,12 @@ To execute a compiled model, follow these steps:
    ```
 
    > [!CAUTION]
-   > **Important:** The indexes you specify when setting execution inputs and outputs are indexes into the lists of inputs and outputs of the model as specified by [`ANeuralNetworksModel_identifyInputsAndOutputs()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_identifyinputsandoutputs). Don't confuse them with the operand indexes used when creating the model. For example, for a model with three inputs, we should see three calls to [`ANeuralNetworksExecution_setInput()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setinput): one with an index of 0, one with an index of 1, and one with an index of 2.
+   > **Important:** The indexes you specify when setting execution inputs and outputs are indexes into the lists of inputs and outputs of the model as specified by [`ANeuralNetworksModel_identifyInputsAndOutputs()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_identifyinputsandoutputs). Don't confuse them with the operand indexes used when creating the model. For example, for a model with three inputs, we should see three calls to [`ANeuralNetworksExecution_setInput()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setinput): one with an index of 0, one with an index of 1, and one with an index of 2.
 
 3. Specify where your app writes the output values. Your app can write output values to either a
    user buffer or an allocated memory space, by calling
-   [`ANeuralNetworksExecution_setOutput()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setoutput) or
-   [`ANeuralNetworksExecution_setOutputFromMemory()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setoutputfrommemory)
+   [`ANeuralNetworksExecution_setOutput()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setoutput) or
+   [`ANeuralNetworksExecution_setOutputFromMemory()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setoutputfrommemory)
    respectively.
 
    ```c++
@@ -635,19 +639,19 @@ To execute a compiled model, follow these steps:
    ANeuralNetworksExecution_setOutput(run1, 0, NULL, myOutput, sizeof(myOutput));
    ```
 4. Schedule the execution to start, by calling the
-   [`ANeuralNetworksExecution_startCompute()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_startcompute)
+   [`ANeuralNetworksExecution_startCompute()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_startcompute)
    function. If there are no errors, this function returns a result code of
-   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
+   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
 
    ```c++
    // Starts the work. The work proceeds asynchronously
    ANeuralNetworksEvent* run1_end = NULL;
    ANeuralNetworksExecution_startCompute(run1, &run1_end);
    ```
-5. Call the [`ANeuralNetworksEvent_wait()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksevent_wait)
+5. Call the [`ANeuralNetworksEvent_wait()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksevent_wait)
    function to wait for the execution to complete. If the execution was
    successful, this function returns a result code of
-   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
+   [`ANEURALNETWORKS_NO_ERROR`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggad8097859ab1bdd06be52a8421df152d4a3d43394f34347d3a8de3c98dbd8a0365).
    Waiting can be done on a different thread than the one starting the execution.
 
    ```c++
@@ -658,7 +662,7 @@ To execute a compiled model, follow these steps:
    ```
 6. Optionally, you can apply a different set of inputs to the compiled model by
    using the same compilation instance to create a new
-   [`ANeuralNetworksExecution`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution)
+   [`ANeuralNetworksExecution`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution)
    instance.
 
    ```c++
@@ -685,9 +689,9 @@ To improve latency, you can instead direct an application to make a synchronous
 inference call to the runtime. That call will return only once an inference has
 been completed rather than returning once an inference has been started. Instead
 of calling
-[`ANeuralNetworksExecution_startCompute`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_startcompute)
+[`ANeuralNetworksExecution_startCompute`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_startcompute)
 for an asynchronous inference call to the runtime, the application calls
-[`ANeuralNetworksExecution_compute`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_compute)
+[`ANeuralNetworksExecution_compute`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_compute)
 to make a synchronous call to the runtime. A call to
 `ANeuralNetworksExecution_compute` does not take an `ANeuralNetworksEvent` and
 is not paired with a call to `ANeuralNetworksEvent_wait`.
@@ -699,7 +703,7 @@ is not paired with a call to `ANeuralNetworksEvent_wait`.
 
 On Android devices running Android 10 (API level 29) and higher, the NNAPI supports burst
 executions through the
-[`ANeuralNetworksBurst`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksburst)
+[`ANeuralNetworksBurst`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksburst)
 object. Burst executions are a sequence of executions of the same compilation
 that occur in rapid succession, such as those operating on frames of a camera
 capture or successive audio samples. Using `ANeuralNetworksBurst` objects may
@@ -709,7 +713,7 @@ high-performance state for the duration of the burst.
 
 `ANeuralNetworksBurst` introduces only a small change in the normal execution
 path. You create a burst object using
-[`ANeuralNetworksBurst_create`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksburst_create),
+[`ANeuralNetworksBurst_create`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksburst_create),
 as shown in the following code snippet:
 
 ```c++
@@ -719,11 +723,11 @@ ANeuralNetworksBurst_create(compilation, &burst);
 ```
 
 Burst executions are synchronous. However, instead of using
-[`ANeuralNetworksExecution_compute`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_compute)
+[`ANeuralNetworksExecution_compute`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_compute)
 to perform each inference, you pair the various
-[`ANeuralNetworksExecution`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution)
+[`ANeuralNetworksExecution`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution)
 objects with the same `ANeuralNetworksBurst` in calls to the function
-[`ANeuralNetworksExecution_burstCompute`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_burstcompute).
+[`ANeuralNetworksExecution_burstCompute`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_burstcompute).
 
 ```c++
 // Create and configure first execution object
@@ -746,7 +750,7 @@ ANeuralNetworksExecution_burstCompute(execution2, burst);
 ```
 
 Free the `ANeuralNetworksBurst` object with
-[`ANeuralNetworksBurst_free`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksburst_free)
+[`ANeuralNetworksBurst_free`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksburst_free)
 when it is no longer needed.
 
 ```c++
@@ -758,7 +762,7 @@ ANeuralNetworksBurst_free(burst);
 
 In Android 11 and higher, NNAPI supports an additional way to schedule
 asynchronous execution through the
-[`ANeuralNetworksExecution_startComputeWithDependencies()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_startcomputewithdependencies)
+[`ANeuralNetworksExecution_startComputeWithDependencies()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_startcomputewithdependencies)
 method. When you use this method, the execution waits for all of the depending
 events to be signaled before starting the evaluation. Once the execution has
 completed and the outputs are ready to be consumed, the returned event is
@@ -767,21 +771,21 @@ signaled.
 Depending on which devices handle the execution, the event might be backed by a
 [sync fence](https://source.android.com/devices/graphics/sync#sync_fence). You
 must call
-[`ANeuralNetworksEvent_wait()`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1gab6569a95097d55d2bd04e789faca1a78)
+[`ANeuralNetworksEvent_wait()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1gab6569a95097d55d2bd04e789faca1a78)
 to wait for the event and recuperate the resources that the execution used. You
 can import sync fences to an event object using
-[`ANeuralNetworksEvent_createFromSyncFenceFd()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksevent_createfromsyncfencefd),
+[`ANeuralNetworksEvent_createFromSyncFenceFd()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksevent_createfromsyncfencefd),
 and you can export sync fences from an event object using
-[`ANeuralNetworksEvent_getSyncFenceFd()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksevent_getsyncfencefd).
+[`ANeuralNetworksEvent_getSyncFenceFd()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksevent_getsyncfencefd).
 
 ### Dynamically sized outputs
 
 To support models where the size of the output depends on the input
 data---that is, where the size cannot be determined at model execution
 time---use
-[`ANeuralNetworksExecution_getOutputOperandRank`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_getoutputoperandrank)
+[`ANeuralNetworksExecution_getOutputOperandRank`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_getoutputoperandrank)
 and
-[`ANeuralNetworksExecution_getOutputOperandDimensions`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_getoutputoperanddimensions).
+[`ANeuralNetworksExecution_getOutputOperandDimensions`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_getoutputoperanddimensions).
 
 The following code sample shows how to do this:
 
@@ -860,7 +864,7 @@ frequent CPU access on the client side, use shared memory pools instead.
 To allocate an opaque memory, perform the following steps:
 
 1. Call the
-   [`ANeuralNetworksMemoryDesc_create()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemorydesc_create)
+   [`ANeuralNetworksMemoryDesc_create()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemorydesc_create)
    function to create a new memory descriptor:
 
    ```c++
@@ -869,9 +873,9 @@ To allocate an opaque memory, perform the following steps:
    ANeuralNetworksMemoryDesc_create(&desc);
    ```
 2. Specify all of the intended input and output roles by calling
-   [`ANeuralNetworksMemoryDesc_addInputRole()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemorydesc_addinputrole)
+   [`ANeuralNetworksMemoryDesc_addInputRole()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemorydesc_addinputrole)
    and
-   [`ANeuralNetworksMemoryDesc_addOutputRole()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemorydesc_addoutputrole).
+   [`ANeuralNetworksMemoryDesc_addOutputRole()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemorydesc_addoutputrole).
 
    ```c++
    // Specify that the memory may be used as the first input and the first output
@@ -880,7 +884,7 @@ To allocate an opaque memory, perform the following steps:
    ANeuralNetworksMemoryDesc_addOutputRole(desc, compilation, 0, 1.0f);
    ```
 3. Optionally, specify the memory dimensions by calling
-   [`ANeuralNetworksMemoryDesc_setDimensions()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemorydesc_setdimensions).
+   [`ANeuralNetworksMemoryDesc_setDimensions()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemorydesc_setdimensions).
 
    ```c++
    // Specify the memory dimensions
@@ -888,13 +892,13 @@ To allocate an opaque memory, perform the following steps:
    ANeuralNetworksMemoryDesc_setDimensions(desc, 2, dims);
    ```
 4. Finalize the descriptor definition by calling
-   [`ANeuralNetworksMemoryDesc_finish()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemorydesc_finish).
+   [`ANeuralNetworksMemoryDesc_finish()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemorydesc_finish).
 
    ```c++
    ANeuralNetworksMemoryDesc_finish(desc);
    ```
 5. Allocate as many memories as you need by passing the descriptor to
-   [`ANeuralNetworksMemory_createFromDesc()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory_createfromdesc).
+   [`ANeuralNetworksMemory_createFromDesc()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory_createfromdesc).
 
    ```c++
    // Allocate two opaque memories with the descriptor
@@ -913,7 +917,7 @@ The client may only use the created `ANeuralNetworksMemory` object with
 specified in the `ANeuralNetworksMemoryDesc` object. The offset and length
 arguments must be set to 0, indicating that the whole memory is used. The client
 may also explicitly set or extract the contents of the memory by using
-[`ANeuralNetworksMemory_copy()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmemory_copy).
+[`ANeuralNetworksMemory_copy()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmemory_copy).
 
 You can create opaque memories with roles of unspecified dimensions or rank.
 In that case, the memory creation might fail with the
@@ -939,9 +943,9 @@ When you want to determine total execution time through the runtime, you can use
 the synchronous execution API and measure the time taken by the call. When you
 want to determine total execution time through a lower level of the software
 stack, you can use
-[`ANeuralNetworksExecution_setMeasureTiming`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setmeasuretiming)
+[`ANeuralNetworksExecution_setMeasureTiming`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setmeasuretiming)
 and
-[`ANeuralNetworksExecution_getDuration`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_getduration)
+[`ANeuralNetworksExecution_getDuration`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_getduration)
 to get:
 
 - execution time on an accelerator (not in the driver, which runs on the host processor).
@@ -973,7 +977,7 @@ When using this functionality, bear in mind the following:
 ### Profile your application with Android Systrace
 
 Starting with Android 10, NNAPI automatically generates
-[systrace](https://developer.android.com/topic/performance/tracing/) events that
+[systrace](https://developer.android.com/topic/performance/tracing.md.txt) events that
 you can use to profile your application.
 
 The NNAPI Source comes with a `parse_systrace` utility to process the
@@ -996,7 +1000,9 @@ following steps:
 
 1. Start the Android systrace with the following command:
 
-    $ANDROID_BUILD_TOP/external/chromium-trace/systrace.py  -o trace.html -a org.tensorflow.lite.examples.classification nnapi hal freq sched idle load binder_driver
+```bash
+$ANDROID_BUILD_TOP/external/chromium-trace/systrace.py  -o trace.html -a org.tensorflow.lite.examples.classification nnapi hal freq sched idle load binder_driver
+```
 
 The `-o trace.html` parameter indicates that the traces will be
 written in the `trace.html`. When profiling own application you will need to
@@ -1018,7 +1024,9 @@ selecting NNAPI as target device in the app configuration dialog.
 
 2. Run the `systrace_parser` utility generate cumulative statistics:
 
-    $ANDROID_BUILD_TOP/frameworks/ml/nn/tools/systrace_parser/parse_systrace.py --total-times trace.html
+```bash
+$ANDROID_BUILD_TOP/frameworks/ml/nn/tools/systrace_parser/parse_systrace.py --total-times trace.html
+```
 
 The parser accepts the following parameters:
 - `--total-times`: shows the total time spent in a layer including the time
@@ -1126,7 +1134,7 @@ In Android 11 and higher, NNAPI enables better quality of service (QoS) by
 allowing an application to indicate the relative priorities of its models, the
 maximum amount of time expected to prepare a given model, and the maximum amount
 of time expected to complete a given computation. Android 11 also introduces
-additional NNAPI [result codes](https://developer.android.com/ndk/reference/group/neural-networks#resultcode)
+additional NNAPI [result codes](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#resultcode)
 that enable applications to understand failures such as missed execution
 deadlines.
 
@@ -1136,15 +1144,15 @@ deadlines.
 ### Set the priority of a workload
 
 To set the priority of an NNAPI workload, call
-[`ANeuralNetworksCompilation_setPriority()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_setpriority)
+[`ANeuralNetworksCompilation_setPriority()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_setpriority)
 prior to calling `ANeuralNetworksCompilation_finish()`.
 
 ### Set deadlines
 
 Applications can set deadlines for both model compilation and inference.
 
-- To set the compilation timeout, call [`ANeuralNetworksCompilation_setTimeout()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworkscompilation_settimeout) prior to calling `ANeuralNetworksCompilation_finish()`.
-- To set the inference timeout, call [`ANeuralNetworksExecution_setTimeout()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_settimeout) prior to [starting the compilation](https://developer.android.com/ndk/guides/neuralnetworks#compiling).
+- To set the compilation timeout, call [`ANeuralNetworksCompilation_setTimeout()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworkscompilation_settimeout) prior to calling `ANeuralNetworksCompilation_finish()`.
+- To set the inference timeout, call [`ANeuralNetworksExecution_setTimeout()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_settimeout) prior to [starting the compilation](https://developer.android.com/ndk/guides/neuralnetworks.md.txt#compiling).
 
 ## More about operands
 
@@ -1182,32 +1190,32 @@ increased granularity of each value. For each quantized tensor, the scale and
 zeroPoint values are determined during the training process.
 
 In NNAPI, you define quantized tensor types by setting the type field of the
-[`ANeuralNetworksOperandType`](https://developer.android.com/ndk/reference/struct/a-neural-networks-operand-type)
+[`ANeuralNetworksOperandType`](https://developer.android.com/ndk/reference/struct/a-neural-networks-operand-type.md.txt)
 data structure to
-[`ANEURALNETWORKS_TENSOR_QUANT8_ASYMM`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298a07984961d5c7c12f0f8c811bedd85dc3).
+[`ANEURALNETWORKS_TENSOR_QUANT8_ASYMM`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298a07984961d5c7c12f0f8c811bedd85dc3).
 You also specify the scale and zeroPoint value of the tensor in that data
 structure.
 
 In addition to 8-bit asymmetric quantized tensors, NNAPI supports the following:
 
-- [`ANEURALNETWORKS_TENSOR_QUANT8_SYMM_PER_CHANNEL`](https://developer.android.com/ndk/reference/struct/a-neural-networks-symm-per-channel-quant-params) which you can use for representing weights to `CONV/DEPTHWISE_CONV/TRANSPOSED_CONV` operations.
-- [`ANEURALNETWORKS_TENSOR_QUANT16_ASYMM`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298a750fa6aa30c71eb8d093ee1c44d25a12) which you can use for the internal state of [`QUANTIZED_16BIT_LSTM`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a42edb5ab6f1c74f4a756eb1ed0183a16).
-- [`ANEURALNETWORKS_TENSOR_QUANT8_SYMM`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298a7a907ab82a0229f28bd188dd37a1ef52) which can be an input to [`ANEURALNETWORKS_DEQUANTIZE`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ad4c9300b061d9d14669bd5acdc7538e2).
+- [`ANEURALNETWORKS_TENSOR_QUANT8_SYMM_PER_CHANNEL`](https://developer.android.com/ndk/reference/struct/a-neural-networks-symm-per-channel-quant-params.md.txt) which you can use for representing weights to `CONV/DEPTHWISE_CONV/TRANSPOSED_CONV` operations.
+- [`ANEURALNETWORKS_TENSOR_QUANT16_ASYMM`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298a750fa6aa30c71eb8d093ee1c44d25a12) which you can use for the internal state of [`QUANTIZED_16BIT_LSTM`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a42edb5ab6f1c74f4a756eb1ed0183a16).
+- [`ANEURALNETWORKS_TENSOR_QUANT8_SYMM`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaf06d1affd33f3bc698d0c04eceb23298a7a907ab82a0229f28bd188dd37a1ef52) which can be an input to [`ANEURALNETWORKS_DEQUANTIZE`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0ad4c9300b061d9d14669bd5acdc7538e2).
 
 ### Optional operands
 
 A few operations, like
-[`ANEURALNETWORKS_LSH_PROJECTION`](https://developer.android.com/ndk/reference/group/neural-networks#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a800cdcec5d7ba776789cb2d1ef669965),
+[`ANEURALNETWORKS_LSH_PROJECTION`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#group___neural_networks_1ggaabbe492c60331b13038e39d4207940e0a800cdcec5d7ba776789cb2d1ef669965),
 take optional operands. To indicate in the model that the optional operand is
 omitted, call the
-[`ANeuralNetworksModel_setOperandValue()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksmodel_setoperandvalue)
+[`ANeuralNetworksModel_setOperandValue()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksmodel_setoperandvalue)
 function, passing `NULL` for the buffer and 0 for the length.
 
 If the decision on whether the operand is present or not varies for each
 execution, you indicate that the operand is omitted by using the
-[`ANeuralNetworksExecution_setInput()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setinput)
+[`ANeuralNetworksExecution_setInput()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setinput)
 or
-[`ANeuralNetworksExecution_setOutput()`](https://developer.android.com/ndk/reference/group/neural-networks#aneuralnetworksexecution_setoutput)
+[`ANeuralNetworksExecution_setOutput()`](https://developer.android.com/ndk/reference/group/neural-networks.md.txt#aneuralnetworksexecution_setoutput)
 functions, passing `NULL` for the buffer and 0 for the length.
 
 ### Tensors of unknown rank
@@ -1215,7 +1223,7 @@ functions, passing `NULL` for the buffer and 0 for the length.
 Android 9 (API level 28) introduced model operands of unknown dimensions but
 known rank (the number of dimensions). Android 10 (API level 29) introduced
 tensors of unknown rank, as shown in
-[ANeuralNetworksOperandType](https://developer.android.com/ndk/reference/struct/a-neural-networks-operand-type).
+[ANeuralNetworksOperandType](https://developer.android.com/ndk/reference/struct/a-neural-networks-operand-type.md.txt).
 
 ## NNAPI benchmark
 

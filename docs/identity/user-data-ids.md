@@ -4,10 +4,12 @@ url: https://developer.android.com/identity/user-data-ids
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/llms.txt
+
 This document provides guidance for selecting appropriate identifiers for your
 app based on your use case.
 
-For a general look at Android permissions, see [Permissions overview](https://developer.android.com/guide/topics/permissions/overview). For
+For a general look at Android permissions, see [Permissions overview](https://developer.android.com/guide/topics/permissions/overview.md.txt). For
 specific best practices for working with Android permissions, see [App
 permissions best practices](https://developer.android.com/training/permissions/usage-notes).
 
@@ -41,7 +43,7 @@ satisfies your app's use case. In particular, follow these best practices:
 
 6. ***Use APIs that are appropriate for your use case to minimize privacy
    risk.*** Use the [DRM API](https://source.android.com/devices/drm) for high-value content protection and the
-   [Play Integrity APIs](https://developer.android.com/google/play/integrity/overview) for abuse protection. The Play Integrity APIs are
+   [Play Integrity APIs](https://developer.android.com/google/play/integrity/overview.md.txt) for abuse protection. The Play Integrity APIs are
    the easiest way to determine whether a device is genuine without incurring
    privacy risk.
 
@@ -160,16 +162,20 @@ by generating your own GUID using the following code:
 
 ### Kotlin
 
-    var uniqueID = UUID.randomUUID().toString()
+```kotlin
+var uniqueID = UUID.randomUUID().toString()
+```
 
 ### Java
 
-    String uniqueID = UUID.randomUUID().toString();
+```java
+String uniqueID = UUID.randomUUID().toString();
+```
 
 Because the identifier is globally unique, it can be used to identify a specific
 app instance. To avoid concerns related to linking the identifier across apps,
 store GUIDs in internal storage instead of external (shared) storage. For more
-information, see the [Data and file storage overview](https://developer.android.com/training/data-storage) page.
+information, see the [Data and file storage overview](https://developer.android.com/training/data-storage.md.txt) page.
 
 
 ## Don't work with MAC addresses
@@ -194,7 +200,7 @@ following fields:
 
 In addition, non-privileged apps can't access the device's MAC address; only
 network interfaces with an IP address are visible. This impacts the
-[`getifaddrs()`](https://android.googlesource.com/platform/bionic/+/master/libc/include/ifaddrs.h#83) and [`NetworkInterface.getHardwareAddress()`](https://developer.android.com/reference/java/net/NetworkInterface#getHardwareAddress()) methods,
+[`getifaddrs()`](https://android.googlesource.com/platform/bionic/+/master/libc/include/ifaddrs.h#83) and [`NetworkInterface.getHardwareAddress()`](https://developer.android.com/reference/java/net/NetworkInterface.md.txt#getHardwareAddress()) methods,
 as well as sending `RTM_GETLINK` Netlink messages.
 
 The following is a list of the ways that apps are affected by this change:
@@ -205,12 +211,12 @@ The following is a list of the ways that apps are affected by this change:
 - Apps cannot send `RTM_GETLINK` messages.
 
 Note that most developers should use the higher-level APIs of
-[`ConnectivityManager`](https://developer.android.com/reference/android/net/ConnectivityManager) rather than lower-level APIs like
-[`NetworkInterface`](https://developer.android.com/reference/java/net/NetworkInterface), [`getifaddrs()`](https://android.googlesource.com/platform/bionic/+/master/libc/include/ifaddrs.h#83), or Netlink sockets. For example,
+[`ConnectivityManager`](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt) rather than lower-level APIs like
+[`NetworkInterface`](https://developer.android.com/reference/java/net/NetworkInterface.md.txt), [`getifaddrs()`](https://android.googlesource.com/platform/bionic/+/master/libc/include/ifaddrs.h#83), or Netlink sockets. For example,
 an app that needs up-to-date information on the current routes can get this
 information by listening for network changes using
-[`ConnectivityManager.registerNetworkCallback()`](https://developer.android.com/reference/android/net/ConnectivityManager#registerNetworkCallback(android.net.NetworkRequest,%20android.net.ConnectivityManager.NetworkCallback)) and calling the network's
-associated [`LinkProperties.getRoutes()`](https://developer.android.com/reference/android/net/LinkProperties#getRoutes()).
+[`ConnectivityManager.registerNetworkCallback()`](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt#registerNetworkCallback(android.net.NetworkRequest,%20android.net.ConnectivityManager.NetworkCallback)) and calling the network's
+associated [`LinkProperties.getRoutes()`](https://developer.android.com/reference/android/net/LinkProperties.md.txt#getRoutes()).
 
 ## Identifier characteristics
 
@@ -317,7 +323,7 @@ service subscriptions on the device. For example, you may have a requirement to
 verify access to certain premium app features based on the device's mobile
 subscriptions tied to the SIM.*
 
-**Recommended identifier to use:** [Subscription ID API](https://developer.android.com/reference/android/telephony/SubscriptionInfo#getSubscriptionId()) to identify SIMs
+**Recommended identifier to use:** [Subscription ID API](https://developer.android.com/reference/android/telephony/SubscriptionInfo.md.txt#getSubscriptionId()) to identify SIMs
 that are used on the device.
 
 The Subscription ID provides an index value (starting at 1) for uniquely
@@ -329,15 +335,15 @@ SIM has a different Subscription ID on different devices or different SIMs have
 the same ID on different devices.
 
 > [!NOTE]
-> **Note:** Access to this ID requires the [`READ_PHONE_STATE`](https://developer.android.com/reference/android/Manifest.permission#READ_PHONE_STATE) permission.
+> **Note:** Access to this ID requires the [`READ_PHONE_STATE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_PHONE_STATE) permission.
 
 **Why this recommendation?**
 
-Some apps may be currently using the [ICC ID](https://developer.android.com/reference/android/telephony/SubscriptionInfo#getIccId%28%29) for this purpose. Because the
+Some apps may be currently using the [ICC ID](https://developer.android.com/reference/android/telephony/SubscriptionInfo.md.txt#getIccId%28%29) for this purpose. Because the
 ICC ID is globally unique and non-resettable, the access has been restricted to
 apps with the `READ_PRIVILEGED_PHONE_STATE` permission since Android 10.
 Beginning with Android 11, Android further restricted access to the ICCID
-through the [`getIccId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo#getIccId%28%29) API, regardless of the app's target API level.
+through the [`getIccId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo.md.txt#getIccId%28%29) API, regardless of the app's target API level.
 Affected apps should migrate to use the Subscription ID instead.
 
 #### Single sign-on

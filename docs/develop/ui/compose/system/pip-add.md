@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/pip-add
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 To enter PiP mode through a button click, call
 [`enterPictureInPictureMode()`](https://developer.android.com/reference/android/app/Activity.md.txt#enterPictureInPictureMode(android.app.PictureInPictureParams)) on `findActivity()`.
 

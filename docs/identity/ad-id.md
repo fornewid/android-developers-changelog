@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/ad-id
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/llms.txt
+
 # Get a user-resettable advertising ID Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 > [!NOTE]
@@ -15,7 +17,7 @@ uniquely identifies a particular user for advertising use cases, such as ad
 personalization.
 
 To support a standardized ad-tracking solution across the devices running your
-app, you can use the [Advertising ID library](https://developer.android.com/jetpack/androidx/releases/ads). This library, which is
+app, you can use the [Advertising ID library](https://developer.android.com/jetpack/androidx/releases/ads.md.txt). This library, which is
 available on devices running Android 4.0 (API level 14) and higher, defines an
 interface to interact with system-level ad providers. This interface lets your
 app receive consistent advertising ID values.
@@ -96,74 +98,78 @@ MyAdIdClient
 
 ### Kotlin
 
-    // Used for the call to addCallback() within this snippet.
-    import com.google.common.util.concurrent.Futures.addCallback
+```kotlin
+// Used for the call to addCallback() within this snippet.
+import com.google.common.util.concurrent.Futures.addCallback
 
-    private fun determineAdvertisingInfo() {
-        if (AdvertisingIdClient.isAdvertisingIdProviderAvailable()) {
-            val advertisingIdInfoListenableFuture =
-                    AdvertisingIdClient.getAdvertisingIdInfo(applicationContext)
+private fun determineAdvertisingInfo() {
+    if (AdvertisingIdClient.isAdvertisingIdProviderAvailable()) {
+        val advertisingIdInfoListenableFuture =
+                AdvertisingIdClient.getAdvertisingIdInfo(applicationContext)
 
-            addCallback(advertisingIdInfoListenableFuture,
-                    object : FutureCallback<AdvertisingIdInfo> {
-                override fun onSuccess(adInfo: AdvertisingIdInfo?) {
-                    val id: String = adInfo?.id
-                    val providerPackageName: String = adInfo?.providerPackageName
-                    val isLimitTrackingEnabled: Boolean =
-                                    adInfo?.isLimitTrackingEnabled
-                }
+        addCallback(advertisingIdInfoListenableFuture,
+                object : FutureCallback<AdvertisingIdInfo> {
+            override fun onSuccess(adInfo: AdvertisingIdInfo?) {
+                val id: String = adInfo?.id
+                val providerPackageName: String = adInfo?.providerPackageName
+                val isLimitTrackingEnabled: Boolean =
+                                adInfo?.isLimitTrackingEnabled
+            }
 
-                // Any exceptions thrown by getAdvertisingIdInfo()
-                // cause this method to be called.
-                override fun onFailure(t: Throwable) {
-                    Log.e("MY_APP_TAG",
-                            "Failed to connect to Advertising ID provider.")
-                    // Try to connect to the Advertising ID provider again or fall
-                    // back to an ad solution that doesn't require using the
-                    // Advertising ID library.
-                }
-            }, Executors.newSingleThreadExecutor())
-        } else {
-            // The Advertising ID client library is unavailable. Use a different
-            // library to perform any required ad use cases.
-        }
+            // Any exceptions thrown by getAdvertisingIdInfo()
+            // cause this method to be called.
+            override fun onFailure(t: Throwable) {
+                Log.e("MY_APP_TAG",
+                        "Failed to connect to Advertising ID provider.")
+                // Try to connect to the Advertising ID provider again or fall
+                // back to an ad solution that doesn't require using the
+                // Advertising ID library.
+            }
+        }, Executors.newSingleThreadExecutor())
+    } else {
+        // The Advertising ID client library is unavailable. Use a different
+        // library to perform any required ad use cases.
     }
+}
+```
 
 ### Java
 
-    // Used for the call to addCallback() within this snippet.
-    import com.google.common.util.concurrent.Futures;
+```java
+// Used for the call to addCallback() within this snippet.
+import com.google.common.util.concurrent.Futures;
 
-    private void determineAdvertisingInfo() {
-        if (AdvertisingIdClient.isAdvertisingIdProviderAvailable()) {
-            ListenableFuture<AdvertisingIdInfo> advertisingIdInfoListenableFuture =
-                    AdvertisingIdClient.getAdvertisingIdInfo(getApplicationContext());
-            Futures.addCallback(advertisingIdInfoListenableFuture,
-                    new FutureCallback<AdvertisingIdInfo>() {
-                        @Override
-                        public void onSuccess(AdvertisingIdInfo adInfo) {
-                            String id = adInfo.getId();
-                            String providerPackageName =
-                                    adInfo.getProviderPackageName();
-                            boolean isLimitTrackingEnabled =
-                                    adInfo.isLimitTrackingEnabled();
+private void determineAdvertisingInfo() {
+    if (AdvertisingIdClient.isAdvertisingIdProviderAvailable()) {
+        ListenableFuture<AdvertisingIdInfo> advertisingIdInfoListenableFuture =
+                AdvertisingIdClient.getAdvertisingIdInfo(getApplicationContext());
+        Futures.addCallback(advertisingIdInfoListenableFuture,
+                new FutureCallback<AdvertisingIdInfo>() {
+                    @Override
+                    public void onSuccess(AdvertisingIdInfo adInfo) {
+                        String id = adInfo.getId();
+                        String providerPackageName =
+                                adInfo.getProviderPackageName();
+                        boolean isLimitTrackingEnabled =
+                                adInfo.isLimitTrackingEnabled();
 
-                        // Any exceptions thrown by getAdvertisingIdInfo()
-                        // cause this method to be called.
-                        @Override
-                        public void onFailure(Throwable throwable) {
-                            Log.e("MY_APP_TAG",
-                                    "Failed to connect to Advertising ID provider.");
-                            // Try to connect to the Advertising ID provider again
-                            // or fall back to an ad solution that doesn't require
-                            // using the Advertising ID library.
-                        }
-                    });
-        } else {
-            // The Advertising ID client library is unavailable. Use a different
-            // library to perform any required ad use cases.
-        }
+                    // Any exceptions thrown by getAdvertisingIdInfo()
+                    // cause this method to be called.
+                    @Override
+                    public void onFailure(Throwable throwable) {
+                        Log.e("MY_APP_TAG",
+                                "Failed to connect to Advertising ID provider.");
+                        // Try to connect to the Advertising ID provider again
+                        // or fall back to an ad solution that doesn't require
+                        // using the Advertising ID library.
+                    }
+                });
+    } else {
+        // The Advertising ID client library is unavailable. Use a different
+        // library to perform any required ad use cases.
     }
+}
+```
 
 ## Advertising ID library architecture
 

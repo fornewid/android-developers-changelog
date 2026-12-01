@@ -4,6 +4,8 @@ url: https://developer.android.com/privacy-and-security/risks/content-resolver
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/privacy-and-security/risks/llms.txt
+
 <br />
 
 **OWASP category:** [MASVS-PLATFORM: Platform Interaction](https://mas.owasp.org/MASVS/09-MASVS-PLATFORM)
@@ -11,7 +13,7 @@ source: md.txt
 
 ## Overview
 
-According to the [documentation](https://developer.android.com/reference/android/content/ContentResolver), `ContentResolver` is a *"class that provides applications access to the content model"*. ContentResolvers expose methods to interact, fetch, or modify content provided from the following:
+According to the [documentation](https://developer.android.com/reference/android/content/ContentResolver.md.txt), `ContentResolver` is a *"class that provides applications access to the content model"*. ContentResolvers expose methods to interact, fetch, or modify content provided from the following:
 
 - Installed apps (`content://` URI scheme)
 - File systems (`file://` URI scheme)
@@ -21,7 +23,7 @@ To summarize, vulnerabilities related to `ContentResolver` belong to the [confus
 
 ## Risk: Abuse based on untrusted file:// URI
 
-The abuse of `ContentResolver` using the `file://` URI vulnerability exploits the capability of `ContentResolver` to return file descriptors described by the URI. This vulnerability affects functions like `openFile()`, `openFileDescriptor()`, `openInputStream()`, `openOutputStream()`, or `openAssetFileDescriptor()` from the `ContentResolver` [API](https://developer.android.com/reference/android/content/ContentResolver). The vulnerability can be abused with a fully or partially attacker-controlled `file://` URI to force the application to access files that weren't intended to be accessible, such as internal databases or shared preferences.
+The abuse of `ContentResolver` using the `file://` URI vulnerability exploits the capability of `ContentResolver` to return file descriptors described by the URI. This vulnerability affects functions like `openFile()`, `openFileDescriptor()`, `openInputStream()`, `openOutputStream()`, or `openAssetFileDescriptor()` from the `ContentResolver` [API](https://developer.android.com/reference/android/content/ContentResolver.md.txt). The vulnerability can be abused with a fully or partially attacker-controlled `file://` URI to force the application to access files that weren't intended to be accessible, such as internal databases or shared preferences.
 
 One of the possible attack scenarios would be to create a malicious gallery or file picker that, when used by a vulnerable app, would return a malicious URI.
 
@@ -45,81 +47,86 @@ To mitigate this vulnerability, use the algorithm below to validate the file des
 
 ### Kotlin
 
-    fun isValidFile(ctx: Context, pfd: ParcelFileDescriptor, fileUri: Uri): Boolean {
-        // Canonicalize to resolve symlinks and path traversals.
-        val fdCanonical = File(fileUri.path!!).canonicalPath
+```kotlin
+fun isValidFile(ctx: Context, pfd: ParcelFileDescriptor, fileUri: Uri): Boolean {
+    // Canonicalize to resolve symlinks and path traversals.
+    val fdCanonical = File(fileUri.path!!).canonicalPath
 
-        val pfdStat: StructStat = Os.fstat(pfd.fileDescriptor)
+    val pfdStat: StructStat = Os.fstat(pfd.fileDescriptor)
 
-        // Lstat doesn't follow the symlink.
-        val canonicalFileStat: StructStat = Os.lstat(fdCanonical)
+    // Lstat doesn't follow the symlink.
+    val canonicalFileStat: StructStat = Os.lstat(fdCanonical)
 
-        // Since we canonicalized (followed the links) the path already,
-        // the path shouldn't point to symlink unless it was changed in the
-        // meantime.
-        if (OsConstants.S_ISLNK(canonicalFileStat.st_mode)) {
-            return false
-        }
-
-        val sameFile =
-            pfdStat.st_dev == canonicalFileStat.st_dev &&
-            pfdStat.st_ino == canonicalFileStat.st_ino
-
-        if (!sameFile) {
-            return false
-        }
-
-        return !isBlockedPath(ctx, fdCanonical)
+    // Since we canonicalized (followed the links) the path already,
+    // the path shouldn't point to symlink unless it was changed in the
+    // meantime.
+    if (OsConstants.S_ISLNK(canonicalFileStat.st_mode)) {
+        return false
     }
 
-    fun isBlockedPath(ctx: Context, fdCanonical: String): Boolean {
+    val sameFile =
+        pfdStat.st_dev == canonicalFileStat.st_dev &&
+        pfdStat.st_ino == canonicalFileStat.st_ino
+
+    if (!sameFile) {
+        return false
+    }
+
+    return !isBlockedPath(ctx, fdCanonical)
+}
+
+fun isBlockedPath(ctx: Context, fdCanonical: String): Boolean {
+    // Paths that should rarely be exposed
+    if (fdCanonical.startsWith("/proc/") ||
+        fdCanonical.startsWith("/data/misc/")) {
+        return true
+    }
+
+    // Implement logic to block desired directories. For example, specify
+    // the entire app data/ directory to block all access.
+}
+```
+
+### Java
+
+```java
+boolean isValidFile(Context ctx, ParcelFileDescriptor pfd, Uri fileUri) {
+    // Canonicalize to resolve symlinks and path traversals
+    String fdCanonical = new File(fileUri.getPath()).getCanonicalPath();
+
+    StructStat pfdStat = Os.fstat(pfd.getFileDescriptor());
+
+    // Lstat doesn't follow the symlink. 
+    StructStat canonicalFileStat = Os.lstat(fdCanonical);
+
+    // Since we canonicalized (followed the links) the path already, 
+    // the path shouldn't point to symlink unless it was changed in the meantime
+    if (OsConstants.S_ISLNK(canonicalFileStat.st_mode)) {
+        return false;
+    }
+
+    boolean sameFile =
+        pfdStat.stDev == canonicalFileStat.stDev && pfdStat.stIno == canonicalFileStat.stIno;
+
+    if (!sameFile) {
+        return false;
+    }
+
+    return !isBlockedPath(ctx, fdCanonical);
+} 
+
+boolean isBlockedPath(Context ctx, String fdCanonical) {
+        
         // Paths that should rarely be exposed
-        if (fdCanonical.startsWith("/proc/") ||
-            fdCanonical.startsWith("/data/misc/")) {
-            return true
+        if (fdCanonical.startsWith("/proc/") || fdCanonical.startsWith("/data/misc/")) {
+            return true;
         }
 
         // Implement logic to block desired directories. For example, specify
         // the entire app data/ directory to block all access.
-    }
+}
 
-### Java
-
-    boolean isValidFile(Context ctx, ParcelFileDescriptor pfd, Uri fileUri) {
-        // Canonicalize to resolve symlinks and path traversals
-        String fdCanonical = new File(fileUri.getPath()).getCanonicalPath();
-
-        StructStat pfdStat = Os.fstat(pfd.getFileDescriptor());
-
-        // Lstat doesn't follow the symlink. 
-        StructStat canonicalFileStat = Os.lstat(fdCanonical);
-
-        // Since we canonicalized (followed the links) the path already, 
-        // the path shouldn't point to symlink unless it was changed in the meantime
-        if (OsConstants.S_ISLNK(canonicalFileStat.st_mode)) {
-            return false;
-        }
-
-        boolean sameFile =
-            pfdStat.stDev == canonicalFileStat.stDev && pfdStat.stIno == canonicalFileStat.stIno;
-
-        if (!sameFile) {
-            return false;
-        }
-
-        return !isBlockedPath(ctx, fdCanonical);
-    } 
-
-    boolean isBlockedPath(Context ctx, String fdCanonical) {
-            
-            // Paths that should rarely be exposed
-            if (fdCanonical.startsWith("/proc/") || fdCanonical.startsWith("/data/misc/")) {
-                return true;
-            }
-
-            // Implement logic to block desired directories. For example, specify
-            // the entire app data/ directory to block all access.
-    }
+```
 
 *** ** * ** ***
 
@@ -150,65 +157,77 @@ Check, if URI targets your app:
 
 ### Kotlin
 
-    fun belongsToCurrentApplication(ctx: Context, uri: Uri): Boolean {
-        val authority: String = uri.authority.toString()
-        val info: ProviderInfo =
-            ctx.packageManager.resolveContentProvider(authority, 0)!!
+```kotlin
+fun belongsToCurrentApplication(ctx: Context, uri: Uri): Boolean {
+    val authority: String = uri.authority.toString()
+    val info: ProviderInfo =
+        ctx.packageManager.resolveContentProvider(authority, 0)!!
 
-        return ctx.packageName.equals(info.packageName)
-    }
+    return ctx.packageName.equals(info.packageName)
+}
+```
 
 ### Java
 
-    boolean belongsToCurrentApplication(Context ctx, Uri uri){
-        String authority = uri.getAuthority();
-        ProviderInfo info = ctx.getPackageManager().resolveContentProvider(authority, 0);
+```java
+boolean belongsToCurrentApplication(Context ctx, Uri uri){
+    String authority = uri.getAuthority();
+    ProviderInfo info = ctx.getPackageManager().resolveContentProvider(authority, 0);
 
-        return ctx.getPackageName().equals(info.packageName);
-    }
+    return ctx.getPackageName().equals(info.packageName);
+}
+```
 
 Or if targeted provider is exported:
 
 ### Kotlin
 
-    fun isExported(ctx: Context, uri: Uri): Boolean {
-        val authority = uri.authority.toString()
-        val info: ProviderInfo =
-                ctx.packageManager.resolveContentProvider(authority, 0)!!
+```kotlin
+fun isExported(ctx: Context, uri: Uri): Boolean {
+    val authority = uri.authority.toString()
+    val info: ProviderInfo =
+            ctx.packageManager.resolveContentProvider(authority, 0)!!
 
-        return info.exported
-    }
+    return info.exported
+}
+```
 
 ### Java
 
-    boolean isExported(Context ctx, Uri uri){
-        String authority = uri.getAuthority();
-        ProviderInfo info = ctx.getPackageManager().resolveContentProvider(authority, 0);       
+```java
+boolean isExported(Context ctx, Uri uri){
+    String authority = uri.getAuthority();
+    ProviderInfo info = ctx.getPackageManager().resolveContentProvider(authority, 0);       
 
-        return info.exported;
-    }
+    return info.exported;
+}
+```
 
 Or if granted explicit permission to the URI - this check is base on assumption that if granted explicit permission to access the data, the URI isn't malicious:
 
 ### Kotlin
 
-    // grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
-    fun wasGrantedPermission(ctx: Context, uri: Uri?, grantFlag: Int): Boolean {
-        val pid: Int = Process.myPid()
-        val uid: Int = Process.myUid()
-        return ctx.checkUriPermission(uri, pid, uid, grantFlag) ==
-                PackageManager.PERMISSION_GRANTED
-    }
+```kotlin
+// grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
+fun wasGrantedPermission(ctx: Context, uri: Uri?, grantFlag: Int): Boolean {
+    val pid: Int = Process.myPid()
+    val uid: Int = Process.myUid()
+    return ctx.checkUriPermission(uri, pid, uid, grantFlag) ==
+            PackageManager.PERMISSION_GRANTED
+}
+```
 
 ### Java
 
-    // grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
-    boolean wasGrantedPermission(Context ctx, Uri uri, int grantFlag){
-        int pid = Process.myPid();
-        int uid = Process.myUid();
+```java
+// grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
+boolean wasGrantedPermission(Context ctx, Uri uri, int grantFlag){
+    int pid = Process.myPid();
+    int uid = Process.myUid();
 
-        return ctx.checkUriPermission(uri, pid, uid, grantFlag) == PackageManager.PERMISSION_GRANTED;
-    }
+    return ctx.checkUriPermission(uri, pid, uid, grantFlag) == PackageManager.PERMISSION_GRANTED;
+}
+```
 
 #### URI targets a permission-protected ContentProvider that belongs to another app which trusts the vulnerable app.
 
@@ -221,23 +240,27 @@ Test if the URI permission has been granted:
 
 ### Kotlin
 
-    // grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
-    fun wasGrantedPermission(ctx: Context, uri: Uri?, grantFlag: Int): Boolean {
-        val pid: Int = Process.myPid()
-        val uid: Int = Process.myUid()
-        return ctx.checkUriPermission(uri, pid, uid, grantFlag) ==
-                PackageManager.PERMISSION_GRANTED
-    }
+```kotlin
+// grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
+fun wasGrantedPermission(ctx: Context, uri: Uri?, grantFlag: Int): Boolean {
+    val pid: Int = Process.myPid()
+    val uid: Int = Process.myUid()
+    return ctx.checkUriPermission(uri, pid, uid, grantFlag) ==
+            PackageManager.PERMISSION_GRANTED
+}
+```
 
 ### Java
 
-    // grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
-    boolean wasGrantedPermission(Context ctx, Uri uri, int grantFlag){
-        int pid = Process.myPid();
-        int uid = Process.myUid();
+```java
+// grantFlag is one of: FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
+boolean wasGrantedPermission(Context ctx, Uri uri, int grantFlag){
+    int pid = Process.myPid();
+    int uid = Process.myUid();
 
-        return ctx.checkUriPermission(uri, pid, uid, grantFlag) == PackageManager.PERMISSION_GRANTED;
-    }
+    return ctx.checkUriPermission(uri, pid, uid, grantFlag) == PackageManager.PERMISSION_GRANTED;
+}
+```
 
 If usage of other content providers doesn't require a permission grant - such as when the app allows all apps from the ecosystem to access all data - then explicitly forbid usage of these authorities.
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/gestures/mov
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/gestures/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use touch and input in Compose. [Gestures →](https://developer.android.com/jetpack/compose/touch-input/pointer-input) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
@@ -11,13 +13,13 @@ Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. L
 This lesson describes how to track movement in touch events.
 
 A new
-[`onTouchEvent()`](https://developer.android.com/reference/android/view/View#onTouchEvent(android.view.MotionEvent))
+[`onTouchEvent()`](https://developer.android.com/reference/android/view/View.md.txt#onTouchEvent(android.view.MotionEvent))
 is triggered with an
-[`ACTION_MOVE`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_MOVE) event
+[`ACTION_MOVE`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_MOVE) event
 whenever the current touch contact position, pressure, or size changes. As
 described in [Detect common gestures](https://developer.android.com/training/gestures/detector), all
 these events are recorded in the
-[`MotionEvent`](https://developer.android.com/reference/android/view/MotionEvent) parameter of
+[`MotionEvent`](https://developer.android.com/reference/android/view/MotionEvent.md.txt) parameter of
 `onTouchEvent()`.
 
 Because finger-based touch isn't always the most precise form of interaction,
@@ -34,7 +36,7 @@ the needs of your application. The following are examples:
 
 - The starting and ending position of a pointer, such as moving an on-screen object from point A to point B.
 - The direction the pointer is traveling in, as determined by the X and Y coordinates.
-- History. You can find the size of a gesture's history by calling the `MotionEvent` method [`getHistorySize()`](https://developer.android.com/reference/android/view/MotionEvent#getHistorySize()). You can then obtain the positions, sizes, time, and pressures of each of the historical events by using the motion event's `getHistorical\<Value\>` methods. History is useful when rendering a trail of the user's finger, such as for touch drawing. See the `MotionEvent` reference for details.
+- History. You can find the size of a gesture's history by calling the `MotionEvent` method [`getHistorySize()`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#getHistorySize()). You can then obtain the positions, sizes, time, and pressures of each of the historical events by using the motion event's `getHistorical\<Value\>` methods. History is useful when rendering a trail of the user's finger, such as for touch drawing. See the `MotionEvent` reference for details.
 - The velocity of the pointer as it moves across the touchscreen.
 
 Refer to the following related resources:
@@ -49,7 +51,7 @@ You can have a movement-based gesture that is based on the distance or direction
 the pointer travels. However, velocity is often a determining factor in tracking
 a gesture's characteristics or deciding whether the gesture occurred. To make
 velocity calculation easier, Android provides the
-[`VelocityTracker`](https://developer.android.com/reference/android/view/VelocityTracker) class.
+[`VelocityTracker`](https://developer.android.com/reference/android/view/VelocityTracker.md.txt) class.
 `VelocityTracker` helps you track the velocity of touch events. This is useful
 for gestures in which velocity is part of the criteria for the gesture, such as
 a fling.
@@ -153,7 +155,7 @@ public class MainActivity extends Activity {
 ```
 
 > [!NOTE]
-> **Note:** Calculate velocity after an `ACTION_MOVE` event, not after [`ACTION_UP`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_UP). After an `ACTION_UP`, the X and Y velocities are 0.
+> **Note:** Calculate velocity after an `ACTION_MOVE` event, not after [`ACTION_UP`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_UP). After an `ACTION_UP`, the X and Y velocities are 0.
 
 ## Use pointer capture
 
@@ -167,13 +169,13 @@ delivering all mouse events to a focused view in your app.
 A view in your app can request pointer capture only when the view hierarchy that
 contains it has focus. For this reason, request pointer capture when there's a
 specific user action on the view, such as during an
-[`onClick()`](https://developer.android.com/reference/android/view/View.OnClickListener#onClick(android.view.View))
+[`onClick()`](https://developer.android.com/reference/android/view/View.OnClickListener.md.txt#onClick(android.view.View))
 event or in the
-[`onWindowFocusChanged()`](https://developer.android.com/reference/android/app/Activity#onWindowFocusChanged(boolean))
+[`onWindowFocusChanged()`](https://developer.android.com/reference/android/app/Activity.md.txt#onWindowFocusChanged(boolean))
 event handler of your activity.
 
 To request pointer capture, call the
-[`requestPointerCapture()`](https://developer.android.com/reference/android/view/View#requestPointerCapture())
+[`requestPointerCapture()`](https://developer.android.com/reference/android/view/View.md.txt#requestPointerCapture())
 method on the view. The following code example shows how to request pointer
 capture when the user clicks a view:
 
@@ -195,11 +197,11 @@ public void onClick(View view) {
 ```
 
 Once the request to capture the pointer is successful, Android calls
-[`onPointerCaptureChange(true)`](https://developer.android.com/reference/android/view/View#onPointerCaptureChange(boolean)).
+[`onPointerCaptureChange(true)`](https://developer.android.com/reference/android/view/View.md.txt#onPointerCaptureChange(boolean)).
 The system delivers the mouse events to the focused view in your app as long as
 it's in the same view hierarchy as the view that requested the capture. Other
 apps stop receiving mouse events until the capture is released, including
-[`ACTION_OUTSIDE`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_OUTSIDE)
+[`ACTION_OUTSIDE`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_OUTSIDE)
 events. Android delivers pointer events from sources other than the mouse as
 normal, but the mouse pointer is no longer visible.
 
@@ -209,11 +211,11 @@ Once a view successfully acquires the pointer capture, Android delivers the
 mouse events. Your focused view can handle the events by performing one of the
 following tasks:
 
-- If you're using a custom view, override [`onCapturedPointerEvent(MotionEvent)`](https://developer.android.com/reference/android/view/View#onCapturedPointerEvent(android.view.MotionEvent)).
-- Otherwise, register an [`OnCapturedPointerListener`](https://developer.android.com/reference/android/view/View.OnCapturedPointerListener).
+- If you're using a custom view, override [`onCapturedPointerEvent(MotionEvent)`](https://developer.android.com/reference/android/view/View.md.txt#onCapturedPointerEvent(android.view.MotionEvent)).
+- Otherwise, register an [`OnCapturedPointerListener`](https://developer.android.com/reference/android/view/View.OnCapturedPointerListener.md.txt).
 
 The following code example shows how to implement
-[`onCapturedPointerEvent(MotionEvent)`](https://developer.android.com/reference/android/view/View#onCapturedPointerEvent(android.view.MotionEvent)):
+[`onCapturedPointerEvent(MotionEvent)`](https://developer.android.com/reference/android/view/View.md.txt#onCapturedPointerEvent(android.view.MotionEvent)):
 
 ### Kotlin
 
@@ -241,7 +243,7 @@ public boolean onCapturedPointerEvent(MotionEvent motionEvent) {
 ```
 
 The following code example shows how to register an
-[`OnCapturedPointerListener`](https://developer.android.com/reference/android/view/View.OnCapturedPointerListener):
+[`OnCapturedPointerListener`](https://developer.android.com/reference/android/view/View.OnCapturedPointerListener.md.txt):
 
 ### Kotlin
 
@@ -274,13 +276,13 @@ Whether you use a custom view or register a listener, your view receives a
 `MotionEvent` with pointer coordinates that specify relative movements such as X
 or Y deltas, similar to the coordinates delivered by a trackball device. You can
 retrieve the coordinates by using
-[`getX()`](https://developer.android.com/reference/android/view/MotionEvent#getX()) and
-[`getY()`](https://developer.android.com/reference/android/view/MotionEvent#getY()).
+[`getX()`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#getX()) and
+[`getY()`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#getY()).
 
 ### Release pointer capture
 
 The view in your app can release the pointer capture by calling
-[`releasePointerCapture()`](https://developer.android.com/reference/android/view/View#releasePointerCapture()),
+[`releasePointerCapture()`](https://developer.android.com/reference/android/view/View.md.txt#releasePointerCapture()),
 as shown in the following code example:
 
 ### Kotlin

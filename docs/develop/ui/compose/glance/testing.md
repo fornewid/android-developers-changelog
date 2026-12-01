@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/testing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 The Glance unit test API lets you test your Glance code without inflating views
 or needing a UI automator. For example, the unit test API lets you verify
 conditions, such as whether elements are in a list or whether boxes have been
@@ -24,8 +26,8 @@ following examples:
 ```groovy
 // Other Glance and Compose runtime dependencies.
 ...
-testImplementation 'androidx.glance:glance-testing:1.1.1'
-testImplementation 'androidx.glance:glance-appwidget-testing:1.1.1'
+testImplementation 'androidx.glance:glance-testing:1.2.0'
+testImplementation 'androidx.glance:glance-appwidget-testing:1.2.0'
 ...
 // You may include additional dependencies, such as Robolectric, if your test
 // needs to set a LocalContext.

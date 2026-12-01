@@ -5,7 +5,7 @@ source: md.txt
 ---
 
 If your app targets Android 11 (API level 30) or higher, and the user doesn't
-[interact with your app](https://developer.android.com/topic/performance/app-hibernation#app-usage) for a few months, the system places your
+[interact with your app](https://developer.android.com/topic/performance/app-hibernation.md.txt#app-usage) for a few months, the system places your
 app in a *hibernation* state. The system optimizes for storage space instead of
 performance, and the system protects user data. This system behavior is similar
 to what occurs when the user manually force-stops your app from system settings.
@@ -17,7 +17,7 @@ version, as well as the device on which your app is running:
 
 | Target SDK version | Characteristics of device | Hibernation effects |
 |---|---|---|
-| Android 12 or higher | Runs Android 12 or higher | Your app's [runtime permissions](https://developer.android.com/guide/topics/permissions/overview#runtime) are reset. This action has the same effect as if the user viewed a permission in system settings and changed your app's access level to **Deny**. Your app can't run jobs or alerts from the background. Your app can't receive push notifications, including high-priority messages that are sent through [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging). Any files in your [app's cache](https://developer.android.com/training/data-storage/app-specific#internal-create-cache) are removed. |
+| Android 12 or higher | Runs Android 12 or higher | Your app's [runtime permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt#runtime) are reset. This action has the same effect as if the user viewed a permission in system settings and changed your app's access level to **Deny**. Your app can't run jobs or alerts from the background. Your app can't receive push notifications, including high-priority messages that are sent through [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging). Any files in your [app's cache](https://developer.android.com/training/data-storage/app-specific.md.txt#internal-create-cache) are removed. |
 | Android 11 | Runs Android 11 | Your app's runtime permissions are reset. |
 | Android 11 | Runs Android 6.0 (API level 23) to Android 10 (API level 29), inclusive, and is [powered by Google Play services](https://developers.google.com/android) | Your app's runtime permissions are reset. This behavior takes effect in December 2021. Learn more in this blog post about [making permissions auto-reset available to billions more devices](https://android-developers.googleblog.com/2021/09/making-permissions-auto-reset-available.html). |
 [**Table 1.** Effects of hibernation on your app]
@@ -38,7 +38,7 @@ However, the system doesn't do the following for your app:
    To support this workflow more easily, use
    [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager). You can also add
    rescheduling logic in the
-   [`ACTION_BOOT_COMPLETED`](https://developer.android.com/reference/android/content/Intent#ACTION_BOOT_COMPLETED)
+   [`ACTION_BOOT_COMPLETED`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_BOOT_COMPLETED)
    broadcast receiver, which is invoked when your app leaves hibernation and
    after the device boots up.
 
@@ -49,7 +49,7 @@ actions that the system doesn't consider to be app usage.
 
 ### Examples of app usage
 
-When an [activity](https://developer.android.com/guide/components/activities/intro-activities) in your app is
+When an [activity](https://developer.android.com/guide/components/activities/intro-activities.md.txt) in your app is
 resumed, the system considers this event to be a user interaction. Therefore,
 the system extends the amount of time before your app enters hibernation.
 
@@ -79,15 +79,15 @@ considered app usage. Some examples of this include:
 If your app only ever exhibits the behaviors described in the following list,
 your app enters hibernation after a few months:
 
-- Runs a scheduled job using [`JobScheduler`](https://developer.android.com/reference/android/app/job/JobScheduler).
+- Runs a scheduled job using [`JobScheduler`](https://developer.android.com/reference/android/app/job/JobScheduler.md.txt).
 - Receives an implicit [broadcast](https://developer.android.com/guide/components/broadcasts).
-- [Schedules alarms](https://developer.android.com/reference/android/app/AlarmManager).
+- [Schedules alarms](https://developer.android.com/reference/android/app/AlarmManager.md.txt).
 
 ## System exemptions from hibernation
 
 Android grants system-level exemptions from app hibernation in certain use cases.
 If your app falls into one of the following categories, it is exempt
-from the [app usage standards](https://developer.android.com/topic/performance/app-hibernation#app-usage) and will not hibernate.
+from the [app usage standards](https://developer.android.com/topic/performance/app-hibernation.md.txt#app-usage) and will not hibernate.
 
 <br />
 
@@ -100,7 +100,7 @@ Work profile apps
     profile app is exempt.
 
 Device policy controllers
-:   Apps that control [local device policies](https://developer.android.com/work/dpc/build-dpc) and system applications on devices.
+:   Apps that control [local device policies](https://developer.android.com/work/dpc/build-dpc.md.txt) and system applications on devices.
 
 Carrier privileged apps
 :   Any app that mobile phone carriers pre-load on devices and deem necessary for
@@ -126,7 +126,7 @@ your app does any of the following:
 - Pair to companion devices, such as a watch.
 
 > [!NOTE]
-> **Note:** If your app is a [device policy controller](https://developer.android.com/work/dpc/build-dpc) that implements [`DeviceAdminService`](https://developer.android.com/reference/android/app/admin/DeviceAdminService), runs in the [device owner or profile owner mode of
+> **Note:** If your app is a [device policy controller](https://developer.android.com/work/dpc/build-dpc.md.txt) that implements [`DeviceAdminService`](https://developer.android.com/reference/android/app/admin/DeviceAdminService.md.txt), runs in the [device owner or profile owner mode of
 > operation](https://developers.google.com/android/work/play/emm-api/prov-devices#modes_of_operation), or is a [carrier-privileged
 > app](https://source.android.com/devices/tech/config/carrier), the system never places your app into a hibernation state.
 
@@ -135,7 +135,7 @@ To request an exemption, complete the steps in the following sections.
 ### Check whether the user has already disabled hibernation for your app
 
 To check whether the user has already disabled hibernation for your app,
-use the [`getUnusedAppRestrictionsStatus()`](https://developer.android.com/reference/androidx/core/content/PackageManagerCompat#getUnusedAppRestrictionsStatus(android.content.Context))
+use the [`getUnusedAppRestrictionsStatus()`](https://developer.android.com/reference/androidx/core/content/PackageManagerCompat.md.txt#getUnusedAppRestrictionsStatus(android.content.Context))
 API.
 
 For additional details on how to use this API in your app, see the [API
@@ -147,8 +147,8 @@ If the user hasn't already disabled hibernation for your app, you can send a
 request to the user. To do so, complete these steps:
 
 1. Display a UI that explains to the user why they need to disable hibernation for your app.
-2. Invoke the [`createManageUnusedAppRestrictionsIntent()`](https://developer.android.com/reference/androidx/core/content/IntentCompat#createManageUnusedAppRestrictionsIntent(android.content.Context,%20java.lang.String))
-   API, as shown in the [API code example](https://developer.android.com/topic/performance/app-hibernation#api-code-example).
+2. Invoke the [`createManageUnusedAppRestrictionsIntent()`](https://developer.android.com/reference/androidx/core/content/IntentCompat.md.txt#createManageUnusedAppRestrictionsIntent(android.content.Context,%20java.lang.String))
+   API, as shown in the [API code example](https://developer.android.com/topic/performance/app-hibernation.md.txt#api-code-example).
    This API creates an intent that loads the **App info** screen in Settings.
    From here, the user can turn off hibernation for your app.
 
@@ -225,8 +225,8 @@ Android versions. Therefore, we don't recommend using the API.
 If you need to continue using the API temporarily for compatibility purposes,
 the following list shows how to use it:
 
-- To check if hibernation is disabled for your app: [`isAutoRevokeWhitelisted()`](https://developer.android.com/reference/android/content/pm/PackageManager#isAutoRevokeWhitelisted(java.lang.String))
-- To send the user to the hibernation settings page: create an Intent using [`ACTION_APPLICATION_DETAILS_SETTINGS`](https://developer.android.com/reference/android/provider/Settings#ACTION_APPLICATION_DETAILS_SETTINGS)
+- To check if hibernation is disabled for your app: [`isAutoRevokeWhitelisted()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#isAutoRevokeWhitelisted(java.lang.String))
+- To send the user to the hibernation settings page: create an Intent using [`ACTION_APPLICATION_DETAILS_SETTINGS`](https://developer.android.com/reference/android/provider/Settings.md.txt#ACTION_APPLICATION_DETAILS_SETTINGS)
 
 ## Manually invoke hibernation behavior
 

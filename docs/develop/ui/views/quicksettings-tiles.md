@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/quicksettings-tiles
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/quicksettings-tiles/llms.txt
+
 Quick Settings are tiles displayed in the [Quick Settings panel](https://support.google.com/android/answer/9083864),
 representing actions, that users can tap to quickly complete recurring tasks.
 Your app can provide a custom tile to users through the [`TileService`](https://developer.android.com/reference/android/service/quicksettings/TileService.md.txt)

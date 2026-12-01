@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/device-control
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 In Android 11 and higher, the Quick Access Device Controls feature
 lets users quickly view and control external devices such as lights,
 thermostats, and cameras from a user affordance within three interactions from a

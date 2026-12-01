@@ -7,7 +7,7 @@ source: md.txt
 A content provider manages access to a central repository of data. You implement a
 provider as one or more classes in an Android application, along with elements in
 the manifest file. One of your classes implements a subclass of
-`https://developer.android.com/reference/android/content/ContentProvider`, which is the interface between your provider and
+`ContentProvider`, which is the interface between your provider and
 other applications.
 
 Although content providers are meant to make data available to other
@@ -28,15 +28,15 @@ Before you start building a provider, consider the following:
   - You want to let users copy complex data from your app into other apps.
   - You want to provide custom search suggestions using the search framework.
   - You want to expose your application data to widgets.
-  - You want to implement the `https://developer.android.com/reference/android/content/AbstractThreadedSyncAdapter`, `https://developer.android.com/reference/android/widget/CursorAdapter`, or `https://developer.android.com/reference/android/content/CursorLoader` classes.
+  - You want to implement the `AbstractThreadedSyncAdapter`, `CursorAdapter`, or `CursorLoader` classes.
 
 
   You *don't* need a provider to use databases or other types of
   persistent storage if the use is entirely within your own application
   and you don't need any of the preceding features listed. Instead, you can
   use one of the storage systems described in
-  [Data and file storage overview](https://developer.android.com/training/data-storage).
-- If you haven't done so already, read [Content provider basics](https://developer.android.com/guide/topics/providers/content-provider-basics) to learn more about providers and how they work.
+  [Data and file storage overview](https://developer.android.com/training/data-storage.md.txt).
+- If you haven't done so already, read [Content provider basics](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt) to learn more about providers and how they work.
 
 
 Next, follow these steps to build your provider:
@@ -60,10 +60,10 @@ Next, follow these steps to build your provider:
        some data for the entity, such a person's name or an item's price. A common way to
        store this type of data is in a SQLite database, but you can use any type of
        persistent storage. To learn more about the storage types available in the
-       Android system, see the [Design data storage](https://developer.android.com/guide/topics/providers/content-provider-creating#DataStorage) section.
-2. Define a concrete implementation of the `https://developer.android.com/reference/android/content/ContentProvider` class and its required methods. This class is the interface between your data and the rest of the Android system. For more information about this class, see the [Implement the ContentProvider class](https://developer.android.com/guide/topics/providers/content-provider-creating#ContentProvider) section.
-3. Define the provider's authority string, content URIs, and column names. If you want the provider's application to handle intents, also define intent actions, extras data, and flags. Also define the permissions that you require for applications that want to access your data. Consider defining all these values as constants in a separate contract class. Later, you can expose this class to other developers. For more information about content URIs, see the [Design content URIs](https://developer.android.com/guide/topics/providers/content-provider-creating#ContentURI) section. For more information about intents, see the [Intents and data access](https://developer.android.com/guide/topics/providers/content-provider-creating#Intents) section.
-4. Add other optional pieces, such as sample data or an implementation of `https://developer.android.com/reference/android/content/AbstractThreadedSyncAdapter` that can synchronize data between the provider and cloud-based data.
+       Android system, see the [Design data storage](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#DataStorage) section.
+2. Define a concrete implementation of the `ContentProvider` class and its required methods. This class is the interface between your data and the rest of the Android system. For more information about this class, see the [Implement the ContentProvider class](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#ContentProvider) section.
+3. Define the provider's authority string, content URIs, and column names. If you want the provider's application to handle intents, also define intent actions, extras data, and flags. Also define the permissions that you require for applications that want to access your data. Consider defining all these values as constants in a separate contract class. Later, you can expose this class to other developers. For more information about content URIs, see the [Design content URIs](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#ContentURI) section. For more information about intents, see the [Intents and data access](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#Intents) section.
+4. Add other optional pieces, such as sample data or an implementation of `AbstractThreadedSyncAdapter` that can synchronize data between the provider and cloud-based data.
 
 ## Design data storage
 
@@ -76,7 +76,7 @@ like, and then design the interface to read and write the data as necessary.
 These are some of the data storage technologies available on Android:
 
 - If you are working with structured data, then consider either a relational database such as SQLite or a non-relational key-value datastore such as [LevelDB](https://github.com/google/leveldb). If you are working with unstructured data such as audio, image, or video media, then consider storing the data as files. You can mix and match several different types of storage and expose them using a single content provider if necessary.
-- The Android system can interact with the Room persistence library, which provides access to the SQLite database API that Android's own providers use to store table-oriented data. To create a database using this library, instantiate a subclass of [`RoomDatabase`](https://developer.android.com/reference/androidx/room/RoomDatabase), as described in [Save data in a local database using Room](https://developer.android.com/training/data-storage/room).
+- The Android system can interact with the Room persistence library, which provides access to the SQLite database API that Android's own providers use to store table-oriented data. To create a database using this library, instantiate a subclass of [`RoomDatabase`](https://developer.android.com/reference/androidx/room/RoomDatabase.md.txt), as described in [Save data in a local database using Room](https://developer.android.com/training/data-storage/room.md.txt).
 
 
   You don't have to use a database to implement your repository. A provider
@@ -84,7 +84,7 @@ These are some of the data storage technologies available on Android:
   not a requirement for the provider's internal implementation.
 - For storing file data, Android has a variety of file-oriented APIs. To learn more about file storage, read the [Data and file storage overview](https://developer.android.com/guide/topics/data/data-storage). If you're designing a provider that offers media-related data such as music or videos, you can have a provider that combines table data and files.
 - In rare cases, you might benefit from implementing more than one content provider for a single application. For example, you might want to share some data with a widget using one content provider, and expose a different set of data for sharing with other applications.
-- For working with network-based data, use classes in `https://developer.android.com/reference/java/net/package-summary` and `https://developer.android.com/reference/android/net/package-summary`. You can also synchronize network-based data to a local data store such as a database, and then offer the data as tables or files.
+- For working with network-based data, use classes in `java.net` and `android.net`. You can also synchronize network-based data to a local data store such as a database, and then offer the data as tables or files.
 
 
 **Note**: If you make a change to your repository that isn't
@@ -99,8 +99,8 @@ app that has an incompatible content provider.
 
 Here are some tips for designing your provider's data structure:
 
-- Table data must always have a "primary key" column that the provider maintains as a unique numeric value for each row. You can use this value to link the row to related rows in other tables (using it as a "foreign key"). Although you can use any name for this column, using `https://developer.android.com/reference/android/provider/BaseColumns#_ID` is the best choice, because linking the results of a provider query to a `https://developer.android.com/reference/android/widget/ListView` requires one of the retrieved columns to have the name `_ID`.
-- If you want to provide bitmap images or other very large pieces of file-oriented data, store the data in a file and then provide it indirectly rather than storing it directly in a table. If you do this, you need to tell users of your provider that they need to use a `https://developer.android.com/reference/android/content/ContentResolver` file method to access the data.
+- Table data must always have a "primary key" column that the provider maintains as a unique numeric value for each row. You can use this value to link the row to related rows in other tables (using it as a "foreign key"). Although you can use any name for this column, using `BaseColumns._ID` is the best choice, because linking the results of a provider query to a `ListView` requires one of the retrieved columns to have the name `_ID`.
+- If you want to provide bitmap images or other very large pieces of file-oriented data, store the data in a file and then provide it indirectly rather than storing it directly in a table. If you do this, you need to tell users of your provider that they need to use a `ContentResolver` file method to access the data.
 - Use the binary large object (BLOB) data type to store data that varies in size or has a varying structure. For example, you can use a BLOB column to store a [protocol buffer](http://code.google.com/p/protobuf) or [JSON structure](http://www.json.org).
 
 
@@ -109,7 +109,7 @@ Here are some tips for designing your provider's data structure:
   more generic columns as BLOB. The meaning of the data in the BLOB columns is indicated
   by the value in the MIME type column. This lets you store different row types in
   the same table. The Contacts Provider's "data" table
-  `https://developer.android.com/reference/android/provider/ContactsContract.Data` is an example of a schema-independent
+  `ContactsContract.Data` is an example of a schema-independent
   table.
 
 ## Design content URIs
@@ -119,12 +119,12 @@ A *content URI* is a URI that identifies data in a provider. Content URIs includ
 the symbolic name of the entire provider (its *authority* ) and a
 name that points to a table or file (a *path* ). The optional ID part points to
 an individual row in a table. Every data access method of
-`https://developer.android.com/reference/android/content/ContentProvider` has a content URI as an argument. This lets you
+`ContentProvider` has a content URI as an argument. This lets you
 determine the table, row, or file to access.
 
 
 For information about content URIs, see
-[Content provider basics](https://developer.android.com/guide/topics/providers/content-provider-basics).
+[Content provider basics](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt).
 
 ### Design an authority
 
@@ -160,15 +160,15 @@ row that matches.
 
 
 This convention facilitates a common design pattern for apps accessing a provider. The app
-does a query against the provider and displays the resulting `https://developer.android.com/reference/android/database/Cursor`
-in a `https://developer.android.com/reference/android/widget/ListView` using a `https://developer.android.com/reference/android/widget/CursorAdapter`.
+does a query against the provider and displays the resulting `Cursor`
+in a `ListView` using a `CursorAdapter`.
 The definition of `CursorAdapter` requires one of the columns in the
 `Cursor` to be `_ID`
 
 
 The user then picks one of the displayed rows from the UI in order to look at or modify the
 data. The app gets the corresponding row from the `Cursor` backing the
-`https://developer.android.com/reference/android/widget/ListView`, gets the `_ID` value for this row, appends it to
+`ListView`, gets the `_ID` value for this row, appends it to
 the content URI, and sends the access request to the provider. The provider can then do the
 query or modification against the exact row the user picked.
 
@@ -176,7 +176,7 @@ query or modification against the exact row the user picked.
 
 
 To help you choose which action to take for an incoming content URI, the provider API includes
-the convenience class `https://developer.android.com/reference/android/content/UriMatcher`, which maps content URI patterns to
+the convenience class `UriMatcher`, which maps content URI patterns to
 integer values. You can use the integer values in a `switch` statement that
 chooses the desired action for the content URI or URIs that match a particular pattern.
 
@@ -224,15 +224,15 @@ The following content URI patterns are possible:
     `6`.
 
 
-The following code snippet shows how the methods in `https://developer.android.com/reference/android/content/UriMatcher` work.
+The following code snippet shows how the methods in `UriMatcher` work.
 This code handles URIs for an entire table differently from URIs for a
 single row by using the content URI pattern
 `content://<authority>/<path>` for tables and
 `content://<authority>/<path>/<id>` for single rows.
 
 
-The method `https://developer.android.com/reference/android/content/UriMatcher#addURI(java.lang.String, java.lang.String, int)` maps an
-authority and path to an integer value. The method `https://developer.android.com/reference/android/content/UriMatcher#match(android.net.Uri)` returns the integer value for a URI. A `switch` statement
+The method `addURI()` maps an
+authority and path to an integer value. The method `match()` returns the integer value for a URI. A `switch` statement
 chooses between querying the entire table and querying for a single record.
 
 ### Kotlin
@@ -363,65 +363,65 @@ public class ExampleProvider extends ContentProvider {
 ```
 
 
-Another class, `https://developer.android.com/reference/android/content/ContentUris`, provides convenience methods for working
-with the `id` part of content URIs. The classes `https://developer.android.com/reference/android/net/Uri` and
-`https://developer.android.com/reference/android/net/Uri.Builder` include convenience methods for parsing existing
+Another class, `ContentUris`, provides convenience methods for working
+with the `id` part of content URIs. The classes `Uri` and
+`Uri.Builder` include convenience methods for parsing existing
 `Uri` objects and building new ones.
 
 ## Implement the ContentProvider class
 
 
-The `https://developer.android.com/reference/android/content/ContentProvider` instance manages access
+The `ContentProvider` instance manages access
 to a structured set of data by handling requests from other applications. All forms
-of access eventually call `https://developer.android.com/reference/android/content/ContentResolver`, which then calls a concrete
+of access eventually call `ContentResolver`, which then calls a concrete
 method of `ContentProvider` to get access.
 
 ### Required methods
 
 
-The abstract class `https://developer.android.com/reference/android/content/ContentProvider` defines six abstract methods that
+The abstract class `ContentProvider` defines six abstract methods that
 you implement as part of your concrete subclass. All these methods except
-`https://developer.android.com/reference/android/content/ContentProvider#onCreate()` are called by a client application
+`onCreate()` are called by a client application
 that is attempting to access your content provider.
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#query(android.net.Uri, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String)`
+`query()`
 :
     Retrieve data from your provider. Use the arguments to select the table to
     query, the rows and columns to return, and the sort order of the result.
-    Return the data as a `https://developer.android.com/reference/android/database/Cursor` object.
+    Return the data as a `Cursor` object.
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#insert(android.net.Uri, android.content.ContentValues)`
+`insert()`
 :
     Insert a new row into your provider. Use the arguments to select the
     destination table and to get the column values to use. Return a content URI for the
     newly inserted row.
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#update(android.net.Uri, android.content.ContentValues, java.lang.String, java.lang.String[])`
+`update()`
 :
     Update existing rows in your provider. Use the arguments to select the table and rows
     to update and to get the updated column values. Return the number of rows updated.
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#delete(android.net.Uri, java.lang.String, java.lang.String[])`
+`delete()`
 :
     Delete rows from your provider. Use the arguments to select the table and the rows to
     delete. Return the number of rows deleted.
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#getType(android.net.Uri)`
+`getType()`
 :
     Return the MIME type corresponding to a content URI. This method is described in more
-    detail in the [Implement content provider MIME types](https://developer.android.com/guide/topics/providers/content-provider-creating#MIMETypes) section.
+    detail in the [Implement content provider MIME types](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#MIMETypes) section.
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#onCreate()`
+`onCreate()`
 :
     Initialize your provider. The Android system calls this method immediately after it
     creates your provider. Your provider isn't created until a
-    `https://developer.android.com/reference/android/content/ContentResolver` object tries to access it.
+    `ContentResolver` object tries to access it.
 
 
 These methods have the same signature as the identically named
@@ -430,42 +430,42 @@ These methods have the same signature as the identically named
 
 Your implementation of these methods needs to account for the following:
 
-- All of these methods except `onCreate()` can be called by multiple threads at once, so they need to be thread-safe. To learn more about multiple threads, see the [Processes and threads overview](https://developer.android.com/guide/components/processes-and-threads).
-- Avoid doing lengthy operations in `onCreate()`. Defer initialization tasks until they are actually needed. The section about [implementing the onCreate() method](https://developer.android.com/guide/topics/providers/content-provider-creating#OnCreate) discusses this in more detail.
+- All of these methods except `onCreate()` can be called by multiple threads at once, so they need to be thread-safe. To learn more about multiple threads, see the [Processes and threads overview](https://developer.android.com/guide/components/processes-and-threads.md.txt).
+- Avoid doing lengthy operations in `onCreate()`. Defer initialization tasks until they are actually needed. The section about [implementing the onCreate() method](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#OnCreate) discusses this in more detail.
 - Although you must implement these methods, your code doesn't have to do anything except return the expected data type. For example, you can prevent other applications from inserting data into some tables by ignoring the call to `insert()` and returning 0.
 
 ### Implement the query() method
 
 
 The
-`https://developer.android.com/reference/android/content/ContentProvider#query(android.net.Uri, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String)` method must return a `https://developer.android.com/reference/android/database/Cursor` object or, if it
-fails, throw an `https://developer.android.com/reference/java/lang/Exception`. If you are using a SQLite database as your data
+`ContentProvider.query()` method must return a `Cursor` object or, if it
+fails, throw an `Exception`. If you are using a SQLite database as your data
 storage, you can return the `Cursor` returned by one of the
-`query()` methods of the `https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase` class.
+`query()` methods of the `SQLiteDatabase` class.
 
 If the query doesn't match any rows, return a `Cursor`
-instance whose `https://developer.android.com/reference/android/database/Cursor#getCount()` method returns 0.
+instance whose `getCount()` method returns 0.
 Return `null` only if an internal error occurred during the query process.
 
 
 If you aren't using a SQLite database as your data storage, use one of the concrete subclasses
-of `Cursor`. For example, the `https://developer.android.com/reference/android/database/MatrixCursor` class
-implements a cursor in which each row is an array of `https://developer.android.com/reference/java/lang/Object` instances. With this class,
-use `https://developer.android.com/reference/android/database/MatrixCursor#addRow(java.lang.Object[])` to add a new row.
+of `Cursor`. For example, the `MatrixCursor` class
+implements a cursor in which each row is an array of `Object` instances. With this class,
+use `addRow()` to add a new row.
 
 
 The Android system must be able to communicate the `Exception`
 across process boundaries. Android can do this for the following exceptions that are useful
 in handling query errors:
 
-- `https://developer.android.com/reference/java/lang/IllegalArgumentException`. You can choose to throw this if your provider receives an invalid content URI.
-- `https://developer.android.com/reference/java/lang/NullPointerException`
+- `IllegalArgumentException`. You can choose to throw this if your provider receives an invalid content URI.
+- `NullPointerException`
 
 ### Implement the insert() method
 
 
-The `https://developer.android.com/reference/android/content/ContentProvider#insert(android.net.Uri, android.content.ContentValues)` method adds a
-new row to the appropriate table, using the values in the `https://developer.android.com/reference/android/content/ContentValues`
+The `insert()` method adds a
+new row to the appropriate table, using the values in the `ContentValues`
 argument. If a column name isn't in the `ContentValues` argument, you
 might want to provide a default value for it either in your provider code or in your database
 schema.
@@ -473,12 +473,12 @@ schema.
 
 This method returns the content URI for the new row. To construct this, append the new
 row's primary key, usually the `_ID` value, to the table's content URI, using
-`https://developer.android.com/reference/android/content/ContentUris#withAppendedId(android.net.Uri, long)`.
+`withAppendedId()`.
 
 ### Implement the delete() method
 
 
-The `https://developer.android.com/reference/android/content/ContentProvider#delete(android.net.Uri, java.lang.String, java.lang.String[])` method
+The `delete()` method
 doesn't have to delete rows from your data storage. If you are using a sync adapter
 with your provider, consider marking a deleted row
 with a "delete" flag rather than removing the row entirely. The sync adapter can
@@ -487,17 +487,17 @@ check for deleted rows and remove them from the server before deleting them from
 ### Implement the update() method
 
 
-The `https://developer.android.com/reference/android/content/ContentProvider#update(android.net.Uri, android.content.ContentValues, java.lang.String, java.lang.String[])` method takes the same `https://developer.android.com/reference/android/content/ContentValues` argument used by
-`https://developer.android.com/reference/android/content/ContentProvider#insert(android.net.Uri, android.content.ContentValues)` and the
+The `update()` method takes the same `ContentValues` argument used by
+`insert()` and the
 same `selection` and `selectionArgs` arguments used by
-`https://developer.android.com/reference/android/content/ContentProvider#delete(android.net.Uri, java.lang.String, java.lang.String[])` and
-`https://developer.android.com/reference/android/content/ContentProvider#query(android.net.Uri, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String)`.
+`delete()` and
+`ContentProvider.query()`.
 This might let you reuse code between these methods.
 
 ### Implement the onCreate() method
 
 
-The Android system calls `https://developer.android.com/reference/android/content/ContentProvider#onCreate()`
+The Android system calls `onCreate()`
 when it starts up the provider. Perform only fast-running initialization
 tasks in this method and defer database creation and data loading until the provider actually
 receives a request for the data. If you do lengthy tasks in
@@ -508,7 +508,7 @@ applications.
 
 The following two snippets demonstrate the interaction between
 `ContentProvider.onCreate()` and
-[`Room.databaseBuilder()`](https://developer.android.com/reference/androidx/room/Room#databasebuilder). The first
+[`Room.databaseBuilder()`](https://developer.android.com/reference/androidx/room/Room.md.txt#databasebuilder). The first
 snippet shows the implementation of
 `ContentProvider.onCreate()` where the
 database object is built and handles to the data access objects are created:
@@ -580,24 +580,24 @@ public class ExampleProvider extends ContentProvider
 ## Implement ContentProvider MIME types
 
 
-The `https://developer.android.com/reference/android/content/ContentProvider` class has two methods for returning MIME types:
+The `ContentProvider` class has two methods for returning MIME types:
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#getType(android.net.Uri)`
+`getType()`
 :
     One of the required methods that you implement for any provider.
 
 
-`https://developer.android.com/reference/android/content/ContentProvider#getStreamTypes(android.net.Uri, java.lang.String)`
+`getStreamTypes()`
 :
     A method that you're expected to implement if your provider offers files.
 
 ### MIME types for tables
 
 
-The `https://developer.android.com/reference/android/content/ContentProvider#getType(android.net.Uri)` method returns a
-`https://developer.android.com/reference/java/lang/String` in MIME format that describes the type of data returned by the content
-URI argument. The `https://developer.android.com/reference/android/net/Uri` argument can be a pattern rather than a specific URI.
+The `getType()` method returns a
+`String` in MIME format that describes the type of data returned by the content
+URI argument. The `Uri` argument can be a pattern rather than a specific URI.
 In this case, return the type of data associated with content URIs that match the
 pattern.
 
@@ -648,8 +648,8 @@ vnd.android.cursor.item/vnd.com.example.provider.table1
 
 
 If your provider offers files, implement
-`https://developer.android.com/reference/android/content/ContentProvider#getStreamTypes(android.net.Uri, java.lang.String)`.
-The method returns a `https://developer.android.com/reference/java/lang/String` array of MIME types for the files your provider
+`getStreamTypes()`.
+The method returns a `String` array of MIME types for the files your provider
 can return for a given content URI. Filter the MIME types you offer by the MIME type
 filter argument, so that you return only those MIME types that the client wants to handle.
 
@@ -699,7 +699,7 @@ Developers can't access the contract class's class file from your application, b
 statically compile it into their application from a JAR file you provide.
 
 
-The `https://developer.android.com/reference/android/provider/ContactsContract` class and its nested classes are examples of
+The `ContactsContract` class and its nested classes are examples of
 contract classes.
 
 ## Implement content provider permissions
@@ -712,7 +712,7 @@ describes the security and permissions in effect for various types of storage.
 In brief, the important points are the following:
 
 - By default, data files stored on the device's internal storage are private to your application and provider.
-- `https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase` databases you create are private to your application and provider.
+- `SQLiteDatabase` databases you create are private to your application and provider.
 - By default, data files that you save to external storage are *public* and *world-readable*. You can't use a content provider to restrict access to files in external storage, because other applications can use other API calls to read and write them.
 - The method calls for opening or creating files or SQLite databases on your device's internal storage can potentially give both read and write access to all other applications. If you use an internal file or database as your provider's repository and you give it "world-readable" or "world-writeable" access, the permissions you set for your provider in its manifest don't protect your data. The default access for files and databases in internal storage is "private"; don't change this for your provider's repository.
 
@@ -727,14 +727,17 @@ on a remote server, and keep files and databases private to your application.
 By default, all applications can read from or write to your provider, even if the underlying data is
 private, because by default your provider doesn't have permissions set. To change this,
 set permissions for your provider in your manifest file, using attributes or child
-elements of the `https://developer.android.com/guide/topics/manifest/provider-element` element. You can set permissions that apply to the entire provider,
+elements of the `
+<provider>` element. You can set permissions that apply to the entire provider,
 to certain tables, to certain records, or all three.
 
 
 You define permissions for your provider with one or more
-`https://developer.android.com/guide/topics/manifest/permission-element` elements in your manifest file. To make the
+`
+<permission>` elements in your manifest file. To make the
 permission unique to your provider, use Java-style scoping for the
-`https://developer.android.com/guide/topics/manifest/permission-element#nm` attribute. For example, name the read permission
+`
+android:name` attribute. For example, name the read permission
 `com.example.app.provider.permission.READ_PROVIDER`.
 
 
@@ -746,25 +749,33 @@ More fine-grained permissions take precedence over ones with larger scope.
 Single read-write provider-level permission
 :
     One permission that controls both read and write access to the entire provider, specified
-    with the `https://developer.android.com/guide/topics/manifest/provider-element#prmsn` attribute of the
-    `https://developer.android.com/guide/topics/manifest/provider-element` element.
+    with the `
+    android:permission` attribute of the
+    `
+    <provider>` element.
 
 
 Separate read and write provider-level permissions
 :
     A read permission and a write permission for the entire provider. You specify them
-    with the `https://developer.android.com/guide/topics/manifest/provider-element#rprmsn` and
-    `https://developer.android.com/guide/topics/manifest/provider-element#wprmsn` attributes of the
-    `https://developer.android.com/guide/topics/manifest/provider-element` element. They take precedence over the permission required by
-    `https://developer.android.com/guide/topics/manifest/provider-element#prmsn`.
+    with the `
+    android:readPermission` and
+    `
+    android:writePermission` attributes of the
+    `
+    <provider>` element. They take precedence over the permission required by
+    `
+    android:permission`.
 
 
 Path-level permission
 :
     Read, write, or read/write permission for a content URI in your provider. You specify
     each URI you want to control with a
-    `https://developer.android.com/guide/topics/manifest/path-permission-element` child element of the
-    `https://developer.android.com/guide/topics/manifest/provider-element` element. For each content URI you specify, you can specify a
+    `
+    <path-permission>` child element of the
+    `
+    <provider>` element. For each content URI you specify, you can specify a
     read/write permission, a read permission, a write permission, or all three. The read and
     write permissions take precedence over the read/write permission. Also, path-level
     permission takes precedence over provider-level permissions.
@@ -772,7 +783,13 @@ Path-level permission
 
 Temporary permission
 
-:   A permission level that grants temporary access to an application, even if the application doesn't have the permissions that are normally required. The temporary access feature reduces the number of permissions an application has to request in its manifest. When you turn on temporary permissions, the only applications that need permanent permissions for your provider are ones that continually access all your data.<br />
+:
+    A permission level that grants temporary access to an application, even if the application
+    doesn't have the permissions that are normally required. The temporary
+    access feature reduces the number of permissions an application has to request in
+    its manifest. When you turn on temporary permissions, the only applications that need
+    permanent permissions for your provider are ones that continually access all
+    your data.
 
 
     For example, consider the permissions you need if you are implementing an email provider and app and you
@@ -788,11 +805,14 @@ Temporary permission
 
 
     To turn on temporary permissions, either set the
-    `https://developer.android.com/guide/topics/manifest/provider-element#gprmsn` attribute of the
-    `https://developer.android.com/guide/topics/manifest/provider-element` element or add one or more
-    `https://developer.android.com/guide/topics/manifest/grant-uri-permission-element` child elements to your
+    `
+    android:grantUriPermissions` attribute of the
+    `
+    <provider>` element or add one or more
+    `
+    <grant-uri-permission>` child elements to your
     `<provider>` element. Call
-    `https://developer.android.com/reference/android/content/Context#revokeUriPermission(android.net.Uri, int)` whenever you remove support for a content URI associated with a temporary permission from your
+    `Context.revokeUriPermission()` whenever you remove support for a content URI associated with a temporary permission from your
     provider.
 
 
@@ -809,9 +829,9 @@ Temporary permission
 
 
     To delegate temporary access to an application, an intent must contain
-    the `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION` flag, the
-    `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_WRITE_URI_PERMISSION` flag, or both. These
-    are set with the `https://developer.android.com/reference/android/content/Intent#setFlags(int)` method.
+    the `FLAG_GRANT_READ_URI_PERMISSION` flag, the
+    `FLAG_GRANT_WRITE_URI_PERMISSION` flag, or both. These
+    are set with the `setFlags()` method.
 
 
     If the `android:grantUriPermissions` attribute isn't present, it's assumed to be
@@ -820,27 +840,28 @@ Temporary permission
 ## The \<provider\> element
 
 
-Like `https://developer.android.com/reference/android/app/Activity` and `https://developer.android.com/reference/android/app/Service` components,
-a subclass of `https://developer.android.com/reference/android/content/ContentProvider`
+Like `Activity` and `Service` components,
+a subclass of `ContentProvider`
 is defined in the manifest file for its application, using the
-`https://developer.android.com/guide/topics/manifest/provider-element` element. The Android system gets the following information from
+`
+<provider>` element. The Android system gets the following information from
 the element:
 
 
 Authority
-([`android:authorities`](https://developer.android.com/guide/topics/manifest/provider-element#auth))
+([`android:authorities`](https://developer.android.com/guide/topics/manifest/provider-element.md.txt#auth))
 :
     Symbolic names that identify the entire provider within the system. This
     attribute is described in more detail in the
-    [Design content URIs](https://developer.android.com/guide/topics/providers/content-provider-creating#ContentURI) section.
+    [Design content URIs](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#ContentURI) section.
 
 
 Provider class name
-(`https://developer.android.com/guide/topics/manifest/provider-element#nm`)
+(`android:name`)
 :
-    The class that implements `https://developer.android.com/reference/android/content/ContentProvider`. This class is
+    The class that implements `ContentProvider`. This class is
     described in more detail in the
-    [Implement the ContentProvider class](https://developer.android.com/guide/topics/providers/content-provider-creating#ContentProvider) section.
+    [Implement the ContentProvider class](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#ContentProvider) section.
 
 
 Permissions
@@ -848,15 +869,19 @@ Permissions
     Attributes that specify the permissions that other applications must have in order to access
     the provider's data:
 
-    - `https://developer.android.com/guide/topics/manifest/provider-element#gprmsn`: temporary permission flag
-    - `https://developer.android.com/guide/topics/manifest/provider-element#prmsn`: single provider-wide read/write permission
-    - `https://developer.android.com/guide/topics/manifest/provider-element#rprmsn`: provider-wide read permission
-    - `https://developer.android.com/guide/topics/manifest/provider-element#wprmsn`: provider-wide write permission
+    - `
+      android:grantUriPermissions`: temporary permission flag
+    - `
+      android:permission`: single provider-wide read/write permission
+    - `
+      android:readPermission`: provider-wide read permission
+    - `
+      android:writePermission`: provider-wide write permission
 
 
     Permissions and their corresponding attributes are described in more
     detail in the
-    [Implement content provider permissions](https://developer.android.com/guide/topics/providers/content-provider-creating#Permissions) section.
+    [Implement content provider permissions](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#Permissions) section.
 
 
 Startup and control attributes
@@ -864,39 +889,49 @@ Startup and control attributes
     These attributes determine how and when the Android system starts the provider, the
     process characteristics of the provider, and other runtime settings:
 
-    - `https://developer.android.com/guide/topics/manifest/provider-element#enabled`: flag letting the system start the provider
-    - `https://developer.android.com/guide/topics/manifest/provider-element#exported`: flag letting other applications use this provider
-    - `https://developer.android.com/guide/topics/manifest/provider-element#init`: the order in which this provider is started, relative to other providers in the same process
-    - `https://developer.android.com/guide/topics/manifest/provider-element#multi`: flag letting the system start the provider in the same process as the calling client
-    - `https://developer.android.com/guide/topics/manifest/provider-element#proc`: the name of the process in which the provider runs
-    - `https://developer.android.com/guide/topics/manifest/provider-element#sync`: flag indicating that the provider's data is to be synced with data on a server
+    - `
+      android:enabled`: flag letting the system start the provider
+    - `
+      android:exported`: flag letting other applications use this provider
+    - `
+      android:initOrder`: the order in which this provider is started, relative to other providers in the same process
+    - `
+      android:multiProcess`: flag letting the system start the provider in the same process as the calling client
+    - `
+      android:process`: the name of the process in which the provider runs
+    - `
+      android:syncable`: flag indicating that the provider's data is to be synced with data on a server
 
 
     These attributes are fully documented in the guide to the
-    `https://developer.android.com/guide/topics/manifest/provider-element` element.
+    `
+    <provider>` element.
 
 
 Informational attributes
 :
     An optional icon and label for the provider:
 
-    - `https://developer.android.com/guide/topics/manifest/provider-element#icon`: a drawable resource containing an icon for the provider. The icon appears next to the provider's label in the list of apps in **Settings** \> **Apps** \> **All**.
-    - `https://developer.android.com/guide/topics/manifest/provider-element#label`: an informational label describing the provider, its data, or both. The label appears in the list of apps in **Settings** \> **Apps** \> **All**.
+    - `
+      android:icon`: a drawable resource containing an icon for the provider. The icon appears next to the provider's label in the list of apps in **Settings** \> **Apps** \> **All**.
+    - `
+      android:label`: an informational label describing the provider, its data, or both. The label appears in the list of apps in **Settings** \> **Apps** \> **All**.
 
 
     These attributes are fully documented in the guide to the
-    `https://developer.android.com/guide/topics/manifest/provider-element` element.
+    `
+    <provider>` element.
 
 **Note:** If you are targeting Android 11 or higher, check out the
-[package visibility documentation](https://developer.android.com/training/package-visibility/declaring#provider-authority)
+[package visibility documentation](https://developer.android.com/training/package-visibility/declaring.md.txt#provider-authority)
 for further configuration needs.
 
 ## Intents and data access
 
 
-Applications can access a content provider indirectly with an `https://developer.android.com/reference/android/content/Intent`.
-The application doesn't call any of the methods of `https://developer.android.com/reference/android/content/ContentResolver` or
-`https://developer.android.com/reference/android/content/ContentProvider`. Instead, it sends an intent that starts an activity,
+Applications can access a content provider indirectly with an `Intent`.
+The application doesn't call any of the methods of `ContentResolver` or
+`ContentProvider`. Instead, it sends an intent that starts an activity,
 which is often part of the provider's own application. The destination activity is in charge of
 retrieving and displaying the data in its UI.
 
@@ -919,7 +954,7 @@ modify the data with their code.
 
 Handling an incoming intent that wants to modify your provider's data is no different from
 handling other intents. You can learn more about using intents by reading
-[Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters).
+[Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters.md.txt).
 
 For additional related information, refer to the
 [Calendar provider overview](https://developer.android.com/guide/topics/providers/calendar-provider).

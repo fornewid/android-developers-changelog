@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/intro/accessibility
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/intro/llms.txt
+
 This document describes accessibility features available in Android Studio,
 including keyboard navigation.
 
@@ -27,7 +29,7 @@ user guide](http://www.nvaccess.org/files/nvda/documentation/userGuide.html).
 
 This section includes useful keyboard shortcuts for navigating around
 Android Studio. For a complete guide to the default Android Studio keyboard
-shortcuts, read [Keyboard shortcuts](https://developer.android.com/studio/intro/keyboard-shortcuts).
+shortcuts, read [Keyboard shortcuts](https://developer.android.com/studio/intro/keyboard-shortcuts.md.txt).
 
 ### Activate the main menu
 

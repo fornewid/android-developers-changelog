@@ -40,9 +40,9 @@ relevant ads, without needing to declare any permissions.
 
 If you decide that your app must access restricted data or perform restricted
 actions to fulfill a use case, declare the appropriate permissions. Some
-permissions, known as [install-time permissions](https://developer.android.com/guide/topics/permissions/overview#install-time), are
+permissions, known as [install-time permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt#install-time), are
 automatically granted when your app is installed. Other permissions, known as
-[runtime permissions](https://developer.android.com/guide/topics/permissions/overview#runtime), require your app to go a step further and
+[runtime permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt#runtime), require your app to go a step further and
 request the permission at runtime.
 
 Figure 1 illustrates the workflow for using app permissions:
@@ -56,7 +56,7 @@ type indicates the scope of restricted data that your app can access, and the
 scope of restricted actions that your app can perform, when the system grants
 your app that permission. The protection level for each permission is based on
 its type and is shown on the
-[permissions API reference](https://developer.android.com/reference/android/Manifest.permission) page.
+[permissions API reference](https://developer.android.com/reference/android/Manifest.permission.md.txt) page.
 
 ### Install-time permissions
 
@@ -142,7 +142,7 @@ The system assigns the `appop` protection level to special permissions.
 
 ### Permission groups
 
-Permissions can belong to [permission groups](https://developer.android.com/guide/topics/manifest/permission-group-element.html).
+Permissions can belong to [permission groups](https://developer.android.com/guide/topics/manifest/permission-group-element.md.txt).
 Permission groups consist of a set of logically related permissions. For
 example, permissions to send and receive SMS messages might belong to the same
 group, as they both relate to the application's interaction with SMS.
@@ -201,7 +201,7 @@ so users can make informed decisions.
 
 When you access sensitive data or hardware, such as the camera or microphone,
 provide a continuous indication in your app if the system doesn't already
-[provide these indicators](https://developer.android.com/training/permissions/explaining-access#indicators).
+[provide these indicators](https://developer.android.com/training/permissions/explaining-access.md.txt#indicators).
 This reminder helps users understand exactly when your app accesses restricted
 data or performs restricted actions.
 

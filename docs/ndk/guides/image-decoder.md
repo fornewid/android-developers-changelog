@@ -4,11 +4,13 @@ url: https://developer.android.com/ndk/guides/image-decoder
 source: md.txt
 ---
 
-The NDK [`ImageDecoder`](https://developer.android.com/ndk/reference/group/image-decoder) API provides a
+> Documentation index: https://developer.android.com/ndk/guides/llms.txt
+
+The NDK [`ImageDecoder`](https://developer.android.com/ndk/reference/group/image-decoder.md.txt) API provides a
 standard API for Android C/C++ apps to decode images directly. App developers no
 longer need to use the Java APIs (via JNI) or third-party image decoding
 libraries. This API, along with encoding functions in the
-[Bitmap](https://developer.android.com/ndk/reference/group/bitmap) module, enables the following:
+[Bitmap](https://developer.android.com/ndk/reference/group/bitmap.md.txt) module, enables the following:
 
 - Native apps and libraries can be smaller because they no longer have to link their own decoding libraries.
 - Apps and libraries automatically benefit from platform security updates to decoding libraries.
@@ -45,9 +47,9 @@ In order to cover all usages of the decoded raw images, this API does not
 provide higher level objects like those built on top of decoded images inside
 the Java framework, such as:
 
-- [`Drawable` objects](https://developer.android.com/reference/android/graphics/drawable/Drawable).
-- [`NinePatch`](https://developer.android.com/reference/android/graphics/NinePatch): If present in an encoded image, NinePatch chunks are ignored.
-- [Bitmap density](https://developer.android.com/reference/android/graphics/Bitmap#getDensity()): `AImageDecoder` does not do any automatic size adjustment based on the screen's density, but it does allow decoding to a different size via [`AImageDecoder_setTargetSize()`](https://developer.android.com/ndk/reference/group/image-decoder#aimagedecoder_settargetsize).
+- [`Drawable` objects](https://developer.android.com/reference/android/graphics/drawable/Drawable.md.txt).
+- [`NinePatch`](https://developer.android.com/reference/android/graphics/NinePatch.md.txt): If present in an encoded image, NinePatch chunks are ignored.
+- [Bitmap density](https://developer.android.com/reference/android/graphics/Bitmap.md.txt#getDensity()): `AImageDecoder` does not do any automatic size adjustment based on the screen's density, but it does allow decoding to a different size via [`AImageDecoder_setTargetSize()`](https://developer.android.com/ndk/reference/group/image-decoder.md.txt#aimagedecoder_settargetsize).
 - Animations: Only decodes the first frame of an animated GIF or WebP file.
 
 ## Decode an image
@@ -55,7 +57,7 @@ the Java framework, such as:
 Decoding starts with some form of input representing the encoded image.
 `AImageDecoder` accepts multiple types of input:
 
-- [`AAsset`](https://developer.android.com/ndk/reference/group/asset) (shown below)
+- [`AAsset`](https://developer.android.com/ndk/reference/group/asset.md.txt) (shown below)
 - File descriptor
 - Buffer
 
@@ -64,38 +66,40 @@ and then properly dispose of the decoder and asset. To see an example of
 rendering the decoded image, see the
 [teapot sample](https://github.com/android/ndk-samples/tree/develop/teapots/image-decoder/src/main/cpp/Texture.cpp#30).
 
-    AAssetManager* nativeManager = AAssetManager_fromJava(env, jAssets);
-    const char* file = // Filename
-    AAsset* asset = AAssetManager_open(nativeManager, file, AASSET_MODE_STREAMING);
-    AImageDecoder* decoder;
-    int result = AImageDecoder_createFromAAsset(asset, &decoder);
-    if (result != ANDROID_IMAGE_DECODER_SUCCESS) {
-      // An error occurred, and the file could not be decoded.
-    }
+```c
+AAssetManager* nativeManager = AAssetManager_fromJava(env, jAssets);
+const char* file = // Filename
+AAsset* asset = AAssetManager_open(nativeManager, file, AASSET_MODE_STREAMING);
+AImageDecoder* decoder;
+int result = AImageDecoder_createFromAAsset(asset, &decoder);
+if (result != ANDROID_IMAGE_DECODER_SUCCESS) {
+  // An error occurred, and the file could not be decoded.
+}
 
-    const AImageDecoderHeaderInfo* info = AImageDecoder_getHeaderInfo(decoder);
-    int32_t width = AImageDecoderHeaderInfo_getWidth(info);
-    int32_t height = AImageDecoderHeaderInfo_getHeight(info);
-    AndroidBitmapFormat format =
-           (AndroidBitmapFormat) AImageDecoderHeaderInfo_getAndroidBitmapFormat(info);
-    size_t stride = AImageDecoder_getMinimumStride(decoder);  // Image decoder does not
-                                                              // use padding by default
-    size_t size = height * stride;
-    void* pixels = malloc(size);
+const AImageDecoderHeaderInfo* info = AImageDecoder_getHeaderInfo(decoder);
+int32_t width = AImageDecoderHeaderInfo_getWidth(info);
+int32_t height = AImageDecoderHeaderInfo_getHeight(info);
+AndroidBitmapFormat format =
+       (AndroidBitmapFormat) AImageDecoderHeaderInfo_getAndroidBitmapFormat(info);
+size_t stride = AImageDecoder_getMinimumStride(decoder);  // Image decoder does not
+                                                          // use padding by default
+size_t size = height * stride;
+void* pixels = malloc(size);
 
-    result = AImageDecoder_decodeImage(decoder, pixels, stride, size);
-    if (result != ANDROID_IMAGE_DECODER_SUCCESS) {
-      // An error occurred, and the file could not be decoded.
-    }
+result = AImageDecoder_decodeImage(decoder, pixels, stride, size);
+if (result != ANDROID_IMAGE_DECODER_SUCCESS) {
+  // An error occurred, and the file could not be decoded.
+}
 
-    // We're done with the decoder, so now it's safe to delete it.
-    AImageDecoder_delete(decoder);
+// We're done with the decoder, so now it's safe to delete it.
+AImageDecoder_delete(decoder);
 
-    // The decoder is no longer accessing the AAsset, so it is safe to
-    // close it.
-    AAsset_close(asset);
+// The decoder is no longer accessing the AAsset, so it is safe to
+// close it.
+AAsset_close(asset);
 
-    // Draw the pixels somewhere
+// Draw the pixels somewhere
 
-    // Free the pixels when done drawing with them
-    free(pixels);
+// Free the pixels when done drawing with them
+free(pixels);
+```

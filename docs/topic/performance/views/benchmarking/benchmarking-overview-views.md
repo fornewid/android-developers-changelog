@@ -4,7 +4,7 @@ url: https://developer.android.com/topic/performance/views/benchmarking/benchmar
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/performance/benchmarking/benchmarking-overview)
+[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/performance/benchmarking/benchmarking-overview.md.txt)
 
 Benchmarking is a way to inspect and monitor the performance of your app. You
 can regularly run benchmarks to analyze and debug performance problems and help
@@ -47,7 +47,7 @@ performance of the layout-and-measure pass of your `View` class.
 However, you can't measure how the benchmarked cases contribute to the overall
 user experience. In some scenarios, benchmarking doesn't tell you if you're
 improving a bottleneck like dropped frames or app startup time. For this reason,
-it's crucial to identify those bottlenecks first with the [Android Profiler](https://developer.android.com/studio/profile).
+it's crucial to identify those bottlenecks first with the [Android Profiler](https://developer.android.com/studio/profile.md.txt).
 After you find the code you want to investigate and optimize, the benchmarked
 loop can run repeatedly to create less noisy results. This lets you focus on one
 area of improvement.
@@ -68,6 +68,6 @@ specific to the app, not ones that might relate to overall system issues.
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Create Baseline Profiles {:#creating-profile-rules}](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile)
-- [JankStats Library](https://developer.android.com/topic/performance/jankstats)
-- [Overview of measuring app performance](https://developer.android.com/topic/performance/measuring-performance)
+- [Create Baseline Profiles {:#creating-profile-rules}](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile.md.txt)
+- [JankStats Library](https://developer.android.com/topic/performance/jankstats.md.txt)
+- [Overview of measuring app performance](https://developer.android.com/topic/performance/measuring-performance.md.txt)

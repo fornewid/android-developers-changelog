@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/animations/fling-animation
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/animations/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use Animations in Compose. [Spring AnimationSpec →](https://developer.android.com/jetpack/compose/animation#spring) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 
@@ -52,9 +54,9 @@ as follows:
 ## Create a fling animation
 
 
-The `https://developer.android.com/reference/androidx/dynamicanimation/animation/FlingAnimation` class lets you create
+The `FlingAnimation` class lets you create
 a fling animation for an object. To build a fling animation, create an
-instance of the `https://developer.android.com/reference/androidx/dynamicanimation/animation/FlingAnimation` class and
+instance of the `FlingAnimation` class and
 provide an object and the object's property that you want to animate.
 
 ### Kotlin
@@ -94,8 +96,8 @@ the velocity in pixels per second. The method returns the fling object on
 which the velocity is set.
 
 **Note:** Use the
-`https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener` and the
-`https://developer.android.com/reference/android/view/VelocityTracker` classes to retrieve and compute
+`GestureDetector.OnGestureListener` and the
+`VelocityTracker` classes to retrieve and compute
 the velocity of touch gestures, respectively.
 
 ### Set an animation value range
@@ -166,7 +168,7 @@ minimal change of animation value that is visible to users. It
 determines a reasonable threshold for ending the animation.
 
 It isn't necessary to call this method when animating
-`https://developer.android.com/reference/androidx/dynamicanimation/animation/DynamicAnimation.ViewProperty` because the
+`DynamicAnimation.ViewProperty` because the
 minimum visible change is derived from the property. For example:
 
 - The default minimum visible change value is 1 pixel for view properties such as `TRANSLATION_X`, `TRANSLATION_Y`, `TRANSLATION_Z`, `SCROLL_X`, and `SCROLL_Y`.
@@ -179,7 +181,7 @@ To set the minimum visible change for an animation, call the
 one of the minimum visible constants or a value that you need to calculate
 for a custom property. For more information on calculating this value,
 refer to the
-[Calculating a minimum visible change value](https://developer.android.com/develop/ui/views/animations/fling-animation#calculating-mvc-value)
+[Calculating a minimum visible change value](https://developer.android.com/develop/ui/views/animations/fling-animation.md.txt#calculating-mvc-value)
 section.
 
 ### Kotlin

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/keyboard-animations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 You can apply `Modifier.imeNestedScroll()` to a scrolling container to open and
 close the IME automatically when scrolling to the bottom of the container.
 

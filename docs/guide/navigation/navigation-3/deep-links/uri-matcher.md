@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/deep-links/uri-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/deep-links/llms.txt
+
 For matching hierarchical URIs against patterns and extracting arguments, use
 [`UriDeepLinkMatcher`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/deeplink/UriDeepLinkMatcher.md.txt). It relies on `kotlinx.serialization` to deserialize
 matched arguments into your key classes.

@@ -4,18 +4,20 @@ url: https://developer.android.com/develop/ui/views/layout/constraint-layout
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 # Build a responsive UI with ConstraintLayout
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 
-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with layouts in Compose. [ConstraintLayout in Compose →](https://developer.android.com/develop/ui/compose/layouts/constraintlayout) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with layouts in Compose. [ConstraintLayout in Compose →](https://developer.android.com/develop/ui/compose/layouts/constraintlayout.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
 
-[`ConstraintLayout`](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
+[`ConstraintLayout`](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout.md.txt)
 lets you create large, complex layouts with a flat view hierarchy---no
 nested view groups. It's similar to
-[`RelativeLayout`](https://developer.android.com/reference/android/widget/RelativeLayout)
+[`RelativeLayout`](https://developer.android.com/reference/android/widget/RelativeLayout.md.txt)
 in that all views are laid out according to relationships between sibling views
 and the parent layout, but it's more flexible than `RelativeLayout`
 and easier to use with Android Studio's Layout Editor.
@@ -69,7 +71,7 @@ errors and other warnings, click **Show Warnings and Errors**
 ![](https://developer.android.com/static/studio/images/buttons/layout-editor-errors.png).
 To help you avoid missing constraints, the Layout Editor automatically adds
 constraints for you with the
-[Autoconnect and infer constraints](https://developer.android.com/develop/ui/views/layout/constraint-layout#use-autoconnect-and-infer-constraints)
+[Autoconnect and infer constraints](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#use-autoconnect-and-infer-constraints)
 features.
 
 ## Add ConstraintLayout to your project
@@ -177,7 +179,7 @@ side of the parent.
      connections.
 
 When the constraint is created, the editor gives it a
-[default margin](https://developer.android.com/develop/ui/views/layout/constraint-layout#adjust-the-view-margins) to separate the two views.
+[default margin](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#adjust-the-view-margins) to separate the two views.
 
 When creating constraints, remember the following rules:
 
@@ -212,9 +214,9 @@ coiled like a spring to indicate the opposing forces, as shown in video 2. The
 effect is most visible when the view size is set to "fixed" or "wrap content,"
 in which case the view is centered between the constraints. If you instead want
 the view to stretch its size to meet the constraints,
-[switch the size](https://developer.android.com/develop/ui/views/layout/constraint-layout#adjust-the-view-size) to "match constraints." If
+[switch the size](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#adjust-the-view-size) to "match constraints." If
 you want to keep the current size but move the view so that it's not centered,
-[adjust the constraint bias](https://developer.android.com/develop/ui/views/layout/constraint-layout#adjust-the-constraint-bias).
+[adjust the constraint bias](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#adjust-the-constraint-bias).
 
 You can use constraints to achieve different types of layout behavior, as
 described in the following sections.
@@ -341,7 +343,7 @@ bias by dragging the bias slider in the **Attributes** window or by dragging
 the view, as shown in video 3.
 
 If you instead want the view to stretch its size to meet the constraints,
-[switch the size](https://developer.android.com/develop/ui/views/layout/constraint-layout#adjust-the-view-size) to "match constraints."
+[switch the size](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#adjust-the-view-size) to "match constraints."
 
 **Video 3.** Adjusting the constraint bias.
 
@@ -390,7 +392,7 @@ between these settings:
 
   However, if the given dimension has only one constraint, then the view
   expands to fit its contents. Using this mode on either the height or width also
-  lets you [set a size ratio](https://developer.android.com/develop/ui/views/layout/constraint-layout#set-size-as-a-ratio).
+  lets you [set a size ratio](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#set-size-as-a-ratio).
 
 > [!NOTE]
 > **Note** : You can't use `match_parent` for any view in a `ConstraintLayout`. Instead, use "match constraints" (`0dp`).
@@ -486,7 +488,7 @@ Here are a few things to consider when using chains:
 
 - A view can be a part of both a horizontal and a vertical chain, so you can build flexible grid layouts.
 - A chain works properly only if each end of the chain is constrained to another object on the same axis, as shown in figure 14.
-- Although the orientation of a chain is vertical or horizontal, using one doesn't align the views in that direction. To achieve the proper position for each view in the chain, include other constraints, such as [alignment constraints](https://developer.android.com/develop/ui/views/layout/constraint-layout#alignment).
+- Although the orientation of a chain is vertical or horizontal, using one doesn't align the views in that direction. To achieve the proper position for each view in the chain, include other constraints, such as [alignment constraints](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#alignment).
 
 ## Automatically create constraints
 
@@ -518,9 +520,9 @@ in the Layout Editor toolbar.
 
 Within a `ConstraintLayout`, you can animate changes to the size
 and position of elements by using
-`https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintSet`
+`ConstraintSet`
 and
-`https://developer.android.com/reference/android/transition/TransitionManager`.
+`TransitionManager`.
 
 A `ConstraintSet` is a lightweight object that represents the
 constraints, margins, and padding of all child elements within a
@@ -539,20 +541,22 @@ displayed `ConstraintLayout`.
 The following code example shows how to animate moving a single button to the
 bottom of the screen.
 
-    // MainActivity.kt
+```kotlin
+// MainActivity.kt
 
-    fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.keyframe_one)
-        constraintLayout = findViewById(R.id.constraint_layout) // member variable
-    }
+fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.keyframe_one)
+    constraintLayout = findViewById(R.id.constraint_layout) // member variable
+}
 
-    fun animateToKeyframeTwo() {
-        val constraintSet = ConstraintSet()
-        constraintSet.load(this, R.layout.keyframe_two)
-        TransitionManager.beginDelayedTransition()
-        constraintSet.applyTo(constraintLayout)
-    }
+fun animateToKeyframeTwo() {
+    val constraintSet = ConstraintSet()
+    constraintSet.load(this, R.layout.keyframe_two)
+    TransitionManager.beginDelayedTransition()
+    constraintSet.applyTo(constraintLayout)
+}
+```
 
 ```xml
 // layout/keyframe1.xml
@@ -598,7 +602,7 @@ bottom of the screen.
 ```
 
 > [!NOTE]
-> **Note:** With Android Studio 3.6 and higher, the [view binding](https://developer.android.com/topic/libraries/view-binding) feature can replace `findViewById()` calls. It also provides compile-time type safety for code that interacts with views. Consider using view binding instead of `findViewById()`.
+> **Note:** With Android Studio 3.6 and higher, the [view binding](https://developer.android.com/topic/libraries/view-binding.md.txt) feature can replace `findViewById()` calls. It also provides compile-time type safety for code that interacts with views. Consider using view binding instead of `findViewById()`.
 
 ## Additional resources
 

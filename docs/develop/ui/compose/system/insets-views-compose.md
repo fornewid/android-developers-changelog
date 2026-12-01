@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/insets-views-compos
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 If your app contains both Compose and View code, you may need to be explicit
 about which system insets each one should consume and ensure that insets are
 dispatched to sibling views.

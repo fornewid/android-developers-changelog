@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/dialog
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Dialog Recipe
 
 This recipe demonstrates how to display a destination as a dialog.

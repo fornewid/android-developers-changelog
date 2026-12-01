@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-7-1-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 # Android Gradle Plugin 7.1.0 (January 2022)
 
 Android Gradle plugin 7.1.0 is a major release that includes a variety of
@@ -51,9 +53,9 @@ To see a list of bug fixes included in this release, see the
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 7.2 | 7.2 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 30.0.3 | 30.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 21.4.7075529 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 11 | 11 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
+| SDK Build Tools | 30.0.3 | 30.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 21.4.7075529 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 11 | 11 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
 
 <br />
 
@@ -90,56 +92,68 @@ communicate the headers and libraries between Gradle modules.
 - The *consuming* module must enable `prefab` in
   the `build.gradle` file.
 
-    android {
-      buildFeatures {
-        prefab true
-      }
-    }
+```gradle
+android {
+  buildFeatures {
+    prefab true
+  }
+}
+```
 
 - The *publishing* module must enable `prefabPublishing` in the `build.gradle` file.
 
-    android {
-      buildFeatures {
-        prefabPublishing true
-      }
-    }
+```gradle
+android {
+  buildFeatures {
+    prefabPublishing true
+  }
+}
+```
 
 - The *consuming* module must reference the *publishing* module by adding a line in the `build.gradle` file `dependencies` block. For example:
 
-    dependencies {
-      implementation project(':mylibrary')
-    }
+```gradle
+dependencies {
+  implementation project(':mylibrary')
+}
+```
 
 - The *publishing* module must expose a package using a `prefab` section. For example:
 
-    android {
-      prefab {
-        mylibrary {
-          libraryName "libmylibrary"
-          headers "src/main/cpp/include"
-        }
-      }
+```gradle
+android {
+  prefab {
+    mylibrary {
+      libraryName "libmylibrary"
+      headers "src/main/cpp/include"
     }
+  }
+}
+```
 
 - The consuming module's `CMakeLists.txt` file may use `find_package()` to locate the package published by the producing module. For example:
 
-    find_package(mylibrary REQUIRED CONFIG)
-    target_link_libraries(
-      myapplication
-      mylibrary::mylibrary)
+```gradle
+find_package(mylibrary REQUIRED CONFIG)
+target_link_libraries(
+  myapplication
+  mylibrary::mylibrary)
+```
 
 - There must be [one
   STL for the entire application](https://developer.android.com/ndk/guides/cpp-support#one_stl_per_app). So, for example, both consuming and publishing modules can use C++ shared STL.
 
-       android {
-          defaultConfig {
-            externalNativeBuild {
-              cmake {
-                arguments '-DANDROID_STL=c++_shared'
-              }
-            }
+```gradle
+   android {
+      defaultConfig {
+        externalNativeBuild {
+          cmake {
+            arguments '-DANDROID_STL=c++_shared'
           }
         }
+      }
+    }
+```
 
 For further explanation of how to configure C/C++ AAR consumers and
 producers with AGP, see
@@ -152,35 +166,39 @@ When a new project is created in Android Studio Bumblebee, the top-level
 `build.gradle` file contains the `plugins` block,
 followed by code to clean your build directory:
 
-    plugins {
-        id 'com.android.application' version '7.1.0-beta02' apply false
-        id 'com.android.library' version '7.1.0-beta02' apply false
-        id 'org.jetbrains.kotlin.android' version '1.5.30' apply false
-    }
-    task clean(type: Delete) {
-      delete rootProject.buildDir
-    }
+```groovy
+plugins {
+    id 'com.android.application' version '7.1.0-beta02' apply false
+    id 'com.android.library' version '7.1.0-beta02' apply false
+    id 'org.jetbrains.kotlin.android' version '1.5.30' apply false
+}
+task clean(type: Delete) {
+  delete rootProject.buildDir
+}
+```
 
 The repository settings that were previously in the top-level
 `build.gradle` file are now in the `settings.gradle`
 file:
 
-    pluginManagement {
-      repositories {
-        gradlePluginPortal()
-        google()
-        mavenCentral()
-      }
-    }
-    dependencyResolutionManagement {
-      repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-      repositories {
-        google()
-        mavenCentral()
-      }
-    }
-    rootProject.name = 'GradleManagedDeviceTestingNew'
-    include ':app'
+```groovy
+pluginManagement {
+  repositories {
+    gradlePluginPortal()
+    google()
+    mavenCentral()
+  }
+}
+dependencyResolutionManagement {
+  repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+  repositories {
+    google()
+    mavenCentral()
+  }
+}
+rootProject.name = 'GradleManagedDeviceTestingNew'
+include ':app'
+```
 
 The module-level `build.gradle` file has not changed. So, use the top-level
 `build.gradle` file and the `settings.gradle` file to define build
@@ -261,9 +279,9 @@ issue---`enable`, `disable`/`ignore`,
 `informational`, `warning`, `error`,
 `fatal`---now respect the order of configuration. For example,
 setting an issue as fatal in
-[`finalizeDsl()`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/extension/AndroidComponentsExtension#finalizedsl)
+[`finalizeDsl()`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/extension/AndroidComponentsExtension.md.txt#finalizedsl)
 now overrides disabling it in the main DSL. For more information, see the
-[`lint{}`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/Lint)
+[`lint{}`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/Lint.md.txt)
 block reference docs and
 [Android build
 flow and extension points](https://developer.android.com/studio/build/extend-agp#build-flow-extension-points).

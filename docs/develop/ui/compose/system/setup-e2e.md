@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/setup-e2e
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Edge-to-edge display allows your app to draw its UI behind the system bars---the
 status bar, caption bar, and navigation bar---to achieve a more immersive user
 experience. If you target devices running Android 15 (API level 35) or higher,

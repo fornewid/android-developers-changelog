@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/blur/examples
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 The following sections show how to combine [`Modifier.blur`](https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier.md.txt),
 [`BlurRadiusSpec`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/blur/BlurRadiusSpec.md.txt), [`BlurStop`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/blur/BlurStop.md.txt), and [`BlurScope`](https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/BlurScope.md.txt) for common UI
 patterns. For an introduction to these APIs, see [Blurring in Compose](https://developer.android.com/develop/ui/compose/graphics/blur/overview.md.txt).

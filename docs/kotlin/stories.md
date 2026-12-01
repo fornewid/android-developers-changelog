@@ -4,46 +4,37 @@ url: https://developer.android.com/kotlin/stories
 source: md.txt
 ---
 
-# Kotlin Developer Stories
+> Documentation index: https://developer.android.com/kotlin/llms.txt
 
-[![](http://developer.android.com/static/images/cluster-illustrations/developer-stories.svg)](http://developer.android.com/kotlin/adopt-for-large-teams)  
+[![](http://developer.android.com/static/images/cluster-illustrations/developer-stories.svg)](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt)
 
-### [Developer Stories](http://developer.android.com/kotlin/adopt-for-large-teams)
+### [Developer Stories](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt)
 
-Kotlin has helped development teams increase productivity, improve app quality, and increase developer satisfaction. Read more to see why over 95% of the top 1000 Android apps use Kotlin.  
-[Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams)[Try Kotlin now](http://developer.android.com/training/kotlinplayground)
+Kotlin has helped development teams increase productivity, improve app quality, and increase developer satisfaction. Read more to see why over 95% of the top 1000 Android apps use Kotlin. [Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt) [Try Kotlin now](http://developer.android.com/training/kotlinplayground)
 
 ## Testimonials
 
-![](http://developer.android.com/static/images/kotlin/stories/flipkart-testimonial-icon.svg)  
-Android Tech Lead
+![](http://developer.android.com/static/images/kotlin/stories/flipkart-testimonial-icon.svg) Android Tech Lead
 
 ### Flipkart
 
-"During an internal survey, 50% of developers mentioned that they'd provide smaller estimates \[to complete a feature\] if the module was written in Kotlin"  
-![](http://developer.android.com/static/images/kotlin/stories/swiggy-testimonial-icon.svg)  
+"During an internal survey, 50% of developers mentioned that they'd provide smaller estimates \[to complete a feature\] if the module was written in Kotlin" ![](http://developer.android.com/static/images/kotlin/stories/swiggy-testimonial-icon.svg)
 
 ### Swiggy
 
-74% of the app is written in Kotlin. Since moving all new feature development to Kotlin, they've had a 50% reduction in crashes.![](http://developer.android.com/static/images/kotlin/stories/pintrest-testimonial-icon.svg)  
-Software Engineer
+74% of the app is written in Kotlin. Since moving all new feature development to Kotlin, they've had a 50% reduction in crashes. ![](http://developer.android.com/static/images/kotlin/stories/pintrest-testimonial-icon.svg) Software Engineer
 
 ### Pinterest
 
-"Kotlin and languages like it help us offload things that we're not that good at ... Creative and critical thinking tasks are now where we get to focus more."  
-![](http://developer.android.com/static/images/kotlin/stories/trip-advisor-testimonial-icon.svg)  
-Senior Software Engineer
+"Kotlin and languages like it help us offload things that we're not that good at ... Creative and critical thinking tasks are now where we get to focus more." ![](http://developer.android.com/static/images/kotlin/stories/trip-advisor-testimonial-icon.svg) Senior Software Engineer
 
 ### Trip Advisor
 
-"Having less code is good for reducing errors and lowering maintenance costs. Therefore, we care a lot that Kotlin promises to allow us to write more succinct code and reduce boilerplate."![](http://developer.android.com/static/images/kotlin/stories/expedia-testimonial-icon.svg)  
-Software Engineer
+"Having less code is good for reducing errors and lowering maintenance costs. Therefore, we care a lot that Kotlin promises to allow us to write more succinct code and reduce boilerplate." ![](http://developer.android.com/static/images/kotlin/stories/expedia-testimonial-icon.svg) Software Engineer
 
 ### Expedia
 
-"Using Kotlin at Expedia has helped us write more succinct and easier-to-read code. It's also helped make our developers a lot happier."  
-![](http://developer.android.com/static/images/kotlin/stories/duolingo-testimonial-icon.svg)  
-Senior Software Engineer
+"Using Kotlin at Expedia has helped us write more succinct and easier-to-read code. It's also helped make our developers a lot happier." ![](http://developer.android.com/static/images/kotlin/stories/duolingo-testimonial-icon.svg) Senior Software Engineer
 
 ### Duolingo
 
@@ -88,6 +79,6 @@ Over 95% of the top 1000 Android apps contain Kotlin code.
 - [![Headspace](https://developer.android.com/static/images/kotlin/apps/headspace.png)](https://play.google.com/store/apps/details?id=com.getsomeheadspace.android)
 - [![Adobe Acrobat Reader](https://developer.android.com/static/images/kotlin/apps/adobe-acrobat-reader.png)](https://play.google.com/store/apps/details?id=com.adobe.reader)
 
-### [Have your team get started with adding Kotlin into your app](http://developer.android.com/kotlin/adopt-for-large-teams)
+### [Have your team get started with adding Kotlin into your app](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt)
 
-[Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams)[Try Kotlin now](http://developer.android.com/training/kotlinplayground)
+[Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt) [Try Kotlin now](http://developer.android.com/training/kotlinplayground)

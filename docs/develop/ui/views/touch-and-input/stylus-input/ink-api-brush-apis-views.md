@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/stylus-input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/stylus-input/llms.txt
+
 The [Ink `Brush` APIs](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush.md.txt) provide a way to create and
 customize brushes for drawing on a canvas.
 

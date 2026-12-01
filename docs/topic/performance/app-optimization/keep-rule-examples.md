@@ -182,7 +182,7 @@ call.
   - **`-keepclassmembers class * implements
     com.example.library.StartupTask`** : This preserves specific members (methods, fields) of the class that implements `StartupTask` interface, but only if the implemented class itself is being kept.
   - **`{ <init>(); }`** : This is the member selector. `<init>` is the special internal name for a constructor in Java bytecode. This part specifically targets the default, no-argument constructor.
-  - This rule is critical because your code calls `getDeclaredConstructor().newInstance()` without any arguments, which reflectively invokes the default constructor. Without this rule, R8 sees that no code directly calls `new PreCacheTask()`, assumes that the constructor is unused, and removes it. This causes your app to crash at runtime with an`InstantiationException`.
+  - This rule is critical because your code calls `getDeclaredConstructor().newInstance()` without any arguments, which reflectively invokes the default constructor. Without this rule, R8 sees that no code directly calls `new PreCacheTask()`, assumes that the constructor is unused, and removes it. This causes your app to crash at runtime with an `InstantiationException`.
 
 > [!NOTE]
 > **Note:** Keeping the `run` method is not necessary because the library calls the `run` method directly.

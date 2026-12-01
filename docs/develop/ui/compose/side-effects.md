@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/side-effects
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 A **side-effect** is a change to the state of the app that happens outside the
 scope of a composable function.
 Due to composables' lifecycle and properties such as unpredictable

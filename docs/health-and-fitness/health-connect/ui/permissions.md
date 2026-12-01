@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/ui/permissi
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 Your app's Settings screen should provide users with options to manage their
 connection to Health Connect. This gives users control over data
 synchronization and access to their data.

@@ -4,6 +4,8 @@ url: https://developer.android.com/jetpack/androidx/releases/interpolator
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Interpolator
 
 [User Guide](https://developer.android.com/guide/topics/graphics/prop-animation#interpolators) Use animation interpolators on older platforms.

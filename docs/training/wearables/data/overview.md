@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/data/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 ![The cloud-based node is controlled by a Google-owned server](https://developer.android.com/static/images/training/wear/data-layer-node-network.svg) **Figure 1.** A sample of network of nodes with handheld and Wear OS devices.
 
 The Wearable Data Layer API, which is part of Google Play services, provides a

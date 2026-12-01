@@ -869,7 +869,7 @@ You can now create **groups of Renderscript scripts** and
 execute them all with a single call as though they were part of a single script.
 This allows Renderscript to optimize execution of the scripts in ways that it
 could not do if the scripts were executed individually.
-![Renderscipt optimizations chart](https://developer.android.com/static/images/jb-rs-chart-versions.png)
+![Renderscript optimizations chart](https://developer.android.com/static/images/jb-rs-chart-versions.png)
 
 Renderscript image-processing
 benchmarks run on different Android platform versions (Android 4.0, 4.1, and 4.2)

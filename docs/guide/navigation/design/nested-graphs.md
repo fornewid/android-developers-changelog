@@ -120,9 +120,12 @@ To [navigate](https://developer.android.com/guide/navigation/use-graph/navigate.
 to any other destination. This is because routes are a global concept used to
 identify destinations that any screen can navigate to:
 
+
 ```kotlin
 navController.navigate(route = Match)
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** You should encapsulate the creation of your destinations and navigation events in separate files. For more on this, see [Encapsulate your code](https://developer.android.com/guide/navigation/design/encapsulate.md.txt)
@@ -150,63 +153,62 @@ To do so follow these steps:
    elements along with its own ID and a `startDestination` attribute that
    points to the first destination in the nested graph:
 
+
    ```xml
-   <?xml version="1.0" encoding="utf-8"?>
    <navigation xmlns:app="http://schemas.android.com/apk/res-auto"
-      xmlns:tools="http://schemas.android.com/tools"
-      xmlns:android="http://schemas.android.com/apk/res/android"
-      app:startDestination="@id/mainFragment">
-      <fragment
-          android:id="@+id/mainFragment"
-          android:name="com.example.cashdog.cashdog.MainFragment"
-          android:label="fragment_main"
-          tools:layout="@layout/fragment_main" >
-          <action
-              android:id="@+id/action_mainFragment_to_sendMoneyGraph"
-              app:destination="@id/sendMoneyGraph" />
-          <action
-              android:id="@+id/action_mainFragment_to_viewBalanceFragment"
-              app:destination="@id/viewBalanceFragment" />
-      </fragment>
-      <fragment
-          android:id="@+id/viewBalanceFragment"
-          android:name="com.example.cashdog.cashdog.ViewBalanceFragment"
-          android:label="fragment_view_balance"
-          tools:layout="@layout/fragment_view_balance" />
-      <navigation android:id="@+id/sendMoneyGraph" app:startDestination="@id/chooseRecipient">
-          <fragment
-              android:id="@+id/chooseRecipient"
-              android:name="com.example.cashdog.cashdog.ChooseRecipient"
-              android:label="fragment_choose_recipient"
-              tools:layout="@layout/fragment_choose_recipient">
-              <action
-                  android:id="@+id/action_chooseRecipient_to_chooseAmountFragment"
-                  app:destination="@id/chooseAmountFragment" />
-          </fragment>
-          <fragment
-              android:id="@+id/chooseAmountFragment"
-              android:name="com.example.cashdog.cashdog.ChooseAmountFragment"
-              android:label="fragment_choose_amount"
-              tools:layout="@layout/fragment_choose_amount" />
-      </navigation>
+       xmlns:tools="http://schemas.android.com/tools"
+       xmlns:android="http://schemas.android.com/apk/res/android"
+       app:startDestination="@id/mainFragment">
+       <fragment
+           android:id="@+id/mainFragment"
+           android:name="com.example.cashdog.cashdog.MainFragment"
+           android:label="fragment_main"
+           tools:layout="@layout/fragment_main" >
+           <action
+               android:id="@+id/action_mainFragment_to_sendMoneyGraph"
+               app:destination="@id/sendMoneyGraph" />
+           <action
+               android:id="@+id/action_mainFragment_to_viewBalanceFragment"
+               app:destination="@id/viewBalanceFragment" />
+       </fragment>
+       <fragment
+           android:id="@+id/viewBalanceFragment"
+           android:name="com.example.cashdog.cashdog.ViewBalanceFragment"
+           android:label="fragment_view_balance"
+           tools:layout="@layout/fragment_view_balance" />
+       <navigation android:id="@+id/sendMoneyGraph" app:startDestination="@id/chooseRecipient">
+           <fragment
+               android:id="@+id/chooseRecipient"
+               android:name="com.example.cashdog.cashdog.ChooseRecipient"
+               android:label="fragment_choose_recipient"
+               tools:layout="@layout/fragment_choose_recipient">
+               <action
+                   android:id="@+id/action_chooseRecipient_to_chooseAmountFragment"
+                   app:destination="@id/chooseAmountFragment" />
+           </fragment>
+           <fragment
+               android:id="@+id/chooseAmountFragment"
+               android:name="com.example.cashdog.cashdog.ChooseAmountFragment"
+               android:label="fragment_choose_amount"
+               tools:layout="@layout/fragment_choose_amount" />
+       </navigation>
    </navigation>
    ```
+
+   <br />
+
 6. In your code, pass the resource ID of the action connecting the root graph
    to the nested graph:
 
-### Kotlin
 
-```kotlin
-view.findNavController().navigate(R.id.action_mainFragment_to_sendMoneyGraph)
-```
+   ```kotlin
+   view.findNavController().navigate(R.id.action_mainFragment_to_sendMoneyGraph)
+   ```
 
-### Java
+   <br />
 
-```java
-Navigation.findNavController(view).navigate(R.id.action_mainFragment_to_sendMoneyGraph);
-```
-
-1. Back in the **Design** tab, return to the root graph by clicking **Root**.
+7. Back in the **Design** tab, return to the root graph by clicking
+   **Root**.
 
 ### Reference other navigation graphs with include
 
@@ -217,9 +219,9 @@ altogether, which maximizes reusability.
 
 The following snippet demonstrates how you can use `<include>`:
 
+
 ```xml
 <!-- (root) nav_graph.xml -->
-<?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -238,13 +240,15 @@ The following snippet demonstrates how you can use `<include>`:
             app:destination="@id/second_graph" />
     </fragment>
 
-    ...
+    <!-- ... -->
 </navigation>
 ```
 
+<br />
+
+
 ```xml
 <!-- included_graph.xml -->
-<?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -258,3 +262,5 @@ The following snippet demonstrates how you can use `<include>`:
         tools:layout="@layout/fragment_included_start" />
 </navigation>
 ```
+
+<br />

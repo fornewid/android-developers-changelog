@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/im
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 ![](https://developer.android.com/static/images/design/ui/mobile/immersive-content-hero.png)
 
 You can use [immersive mode](https://developer.android.com/develop/ui/views/layout/immersive.md.txt) to hide the system bars for a full-screen

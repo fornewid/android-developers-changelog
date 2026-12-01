@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/use-window-size-class
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use window size classes in Compose. [Window size classes in Compose →](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />

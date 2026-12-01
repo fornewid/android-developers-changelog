@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/user-interacti
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 User interface components give feedback to the device user by the way they
 respond to user interactions. Every component has its own way of responding to
 interactions, which helps the user know what their interactions are doing. For

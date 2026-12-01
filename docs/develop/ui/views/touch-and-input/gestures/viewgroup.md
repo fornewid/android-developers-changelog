@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/gestures/vie
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/gestures/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn about gestures in Compose. [Gestures →](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures.md.txt#event-propagation) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 Handling touch events in a

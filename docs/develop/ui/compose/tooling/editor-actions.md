@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/tooling/editor-actions
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/tooling/llms.txt
+
 Android Studio has features inside the editor area to improve your productivity
 with Jetpack Compose.
 
@@ -55,6 +57,6 @@ picker](https://developer.android.com/static/develop/ui/compose/images/tooling-r
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Compose layout basics](https://developer.android.com/develop/ui/compose/layouts/basics)
-- [Compose modifiers](https://developer.android.com/develop/ui/compose/modifiers)
-- [Lists and grids](https://developer.android.com/develop/ui/compose/lists)
+- [Compose layout basics](https://developer.android.com/develop/ui/compose/layouts/basics.md.txt)
+- [Compose modifiers](https://developer.android.com/develop/ui/compose/modifiers.md.txt)
+- [Lists and grids](https://developer.android.com/develop/ui/compose/lists.md.txt)

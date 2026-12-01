@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/autofill
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/autofill/llms.txt
+
 The autofill framework is available in Android 8.0 (API level 26) and higher.
 
 Some apps, such as password managers, can fill out the views in other apps with
@@ -29,8 +31,8 @@ The autofill framework contains the following high-level components:
 - **Android system:** the OS that defines the workflow and provides the infrastructure that makes services and clients work together.
 
 For a detailed explanation of the autofill workflow, see the
-[`AutofillService`](https://developer.android.com/reference/android/service/autofill/AutofillService) and
-[`AutofillManager`](https://developer.android.com/reference/android/view/autofill/AutofillManager) reference
+[`AutofillService`](https://developer.android.com/reference/android/service/autofill/AutofillService.md.txt) and
+[`AutofillManager`](https://developer.android.com/reference/android/view/autofill/AutofillManager.md.txt) reference
 documentation.
 
 ## Guides

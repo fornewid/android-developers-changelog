@@ -116,7 +116,7 @@ can easily create a new mock by hiding and adjusting each view.
 
 **Figure 5.**View hierarchy after profiling.
 
-Now that you know your way around the tool, you can use it to profile your view hiearchy
+Now that you know your way around the tool, you can use it to profile your view hierarchy
 and interpret the results.
 
 1. In the **Tree View** or the **Layout View**, click on the view node whose children you want to profile.

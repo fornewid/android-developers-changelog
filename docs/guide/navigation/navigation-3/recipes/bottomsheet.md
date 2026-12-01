@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/bottoms
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Bottom Sheet Recipe
 
 This recipe demonstrates how to display a destination as a modal bottom sheet.

@@ -4,6 +4,8 @@ url: https://developer.android.com/work/managed-configurations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/work/llms.txt
+
 If you are developing apps for the enterprise market, you may need
 to satisfy particular requirements set by a organization's policies.
 Managed configurations, previously known as *application restrictions*,
@@ -26,7 +28,7 @@ If you're an enterprise mobility management (EMM) developer, refer to the [Andro
 
 **Note:** For historical reasons, these configuration settings are known as
 *restrictions,* and are implemented with files and classes that use this
-term (such as `https://developer.android.com/reference/android/content/RestrictionsManager`). However, these
+term (such as `RestrictionsManager`). However, these
 restrictions can actually implement a wide range of configuration options,
 not just restrictions on app functionality.
 
@@ -48,8 +50,8 @@ configuration provider app. That app, in turn, changes the configurations on you
 To provide externally managed configurations:
 
 - Declare the managed configurations in your app manifest. Doing so allows the IT admin to read the app's configurations through Google Play APIs.
-- Whenever the app resumes, use the `https://developer.android.com/reference/android/content/RestrictionsManager` object to check the current managed configurations, and change your app's UI and behavior to conform with those configurations.
-- Listen for the `https://developer.android.com/reference/android/content/Intent#ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent. When you receive this broadcast, check the `https://developer.android.com/reference/android/content/RestrictionsManager` to see what the current managed configurations are, and make any necessary changes to your app's behavior.
+- Whenever the app resumes, use the `RestrictionsManager` object to check the current managed configurations, and change your app's UI and behavior to conform with those configurations.
+- Listen for the `ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent. When you receive this broadcast, check the `RestrictionsManager` to see what the current managed configurations are, and make any necessary changes to your app's behavior.
 
 ## Define managed configurations
 
@@ -63,7 +65,7 @@ can read your app's configurations by using Google Play APIs.
 
 To define your app's remote configuration options, put the following element
 in your manifest's
-[`<application>`](https://developer.android.com/guide/topics/manifest/application-element) element:
+[`<application>`](https://developer.android.com/guide/topics/manifest/application-element.md.txt) element:
 
 ```xml
 <meta-data android:name="android.content.APP_RESTRICTIONS"
@@ -73,7 +75,7 @@ in your manifest's
 
 Create a file named `app_restrictions.xml` in your app's
 `res/xml` directory. The structure of that file is described in
-the reference for `https://developer.android.com/reference/android/content/RestrictionsManager`. The file has a
+the reference for `RestrictionsManager`. The file has a
 single top-level `<restrictions>` element, which contains
 one `<restriction>` child element for every configuration
 option the app has.
@@ -125,12 +127,12 @@ each configuration must have a unique key string, and the string
 **Note:** In a production app, `android:title` and
 `android:description` should be drawn from a localized resource
 file, as described in
-[Localizing with Resources](https://developer.android.com/guide/topics/resources/localization).
+[Localizing with Resources](https://developer.android.com/guide/topics/resources/localization.md.txt).
 
 
-An app defines restrictions using bundles within a `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_BUNDLE_ARRAY`.
+An app defines restrictions using bundles within a `bundle_array`.
 For example, an app with multiple VPN connection options could define each VPN server
-configuration in a `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_BUNDLE`, with multiple
+configuration in a `bundle`, with multiple
 bundles grouped together in a bundle array:
 
 ```xml
@@ -160,22 +162,22 @@ bundles grouped together in a bundle array:
 
 
 The supported types for the `android:restrictionType` element
-are listed in [Table 1](https://developer.android.com/work/managed-configurations#restriction-types) and documented in
-the reference for `https://developer.android.com/reference/android/content/RestrictionsManager` and
-`https://developer.android.com/reference/android/content/RestrictionEntry`.
+are listed in [Table 1](https://developer.android.com/work/managed-configurations.md.txt#restriction-types) and documented in
+the reference for `RestrictionsManager` and
+`RestrictionEntry`.
 
 
 **Table 1.** Restriction entry types and usage.
 
 | Type | android:restrictionType | Typical usage |
 |---|---|---|
-| `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_BOOLEAN` | `"bool"` | A boolean value, true or false. |
-| `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_STRING` | `"string"` | A string value, such as a name. |
-| `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_INTEGER` | `"integer"` | An integer with a value from `https://developer.android.com/reference/java/lang/Integer#MIN_VALUE` to `https://developer.android.com/reference/java/lang/Integer#MAX_VALUE`. |
-| `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_CHOICE` | `"choice"` | A string value selected from `android:entryValues`, typically presented as a single-select list. |
-| `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_MULTI_SELECT` | `"multi-select"` | A string array with values selected from `android:entryValues`. Use this for presenting a multi-select list where more than one entry can be selected, such as for choosing specific titles to allowlist. |
-| `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_NULL` | `"hidden"` | Hidden restriction type. Use this type for information that needs to be transferred across but shouldn't be presented to the user in the UI. Stores a single string value. |
-| `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_BUNDLE_ARRAY` | `"bundle_array"` | Use this for storing arrays of restriction `https://developer.android.com/reference/android/os/Bundle`. Available in Android 6.0 (API level 23). |
+| `TYPE_BOOLEAN` | `"bool"` | A boolean value, true or false. |
+| `TYPE_STRING` | `"string"` | A string value, such as a name. |
+| `TYPE_INTEGER` | `"integer"` | An integer with a value from `MIN_VALUE` to `MAX_VALUE`. |
+| `TYPE_CHOICE` | `"choice"` | A string value selected from `android:entryValues`, typically presented as a single-select list. |
+| `TYPE_MULTI_SELECT` | `"multi-select"` | A string array with values selected from `android:entryValues`. Use this for presenting a multi-select list where more than one entry can be selected, such as for choosing specific titles to allowlist. |
+| `TYPE_NULL` | `"hidden"` | Hidden restriction type. Use this type for information that needs to be transferred across but shouldn't be presented to the user in the UI. Stores a single string value. |
+| `TYPE_BUNDLE_ARRAY` | `"bundle_array"` | Use this for storing arrays of restriction `bundles`. Available in Android 6.0 (API level 23). |
 
 
 **Note:** `android:entryValues` are machine readable and cannot be
@@ -193,17 +195,17 @@ app is running.
 
 
 To find out the current configuration settings, your app uses a
-`https://developer.android.com/reference/android/content/RestrictionsManager` object. Your app should
+`RestrictionsManager` object. Your app should
 check for the current managed configurations at the following times:
 
-- When the app starts or resumes, in its `https://developer.android.com/reference/android/app/Activity#onResume()` method
+- When the app starts or resumes, in its `onResume()` method
 - When the app is notified of a configuration change, as described in [Listen for Managed Configuration
   Changes](https://developer.android.com/work/managed-configurations#listen-configuration)
 
 
-To get a `https://developer.android.com/reference/android/content/RestrictionsManager` object, get the current
-activity with `https://developer.android.com/reference/android/app/Fragment#getActivity()`, then
-call that activity's `https://developer.android.com/reference/android/content/Context#getSystemService(java.lang.Class<T>)` method:
+To get a `RestrictionsManager` object, get the current
+activity with `getActivity()`, then
+call that activity's `Activity.getSystemService()` method:
 
 ### Kotlin
 
@@ -221,9 +223,9 @@ RestrictionsManager myRestrictionsMgr =
 ```
 
 
-Once you have a `https://developer.android.com/reference/android/content/RestrictionsManager`, you can get the
+Once you have a `RestrictionsManager`, you can get the
 current configuration settings by calling its
-`https://developer.android.com/reference/android/content/RestrictionsManager#getApplicationRestrictions()` method:
+`getApplicationRestrictions()` method:
 
 ### Kotlin
 
@@ -239,34 +241,34 @@ Bundle appRestrictions = myRestrictionsMgr.getApplicationRestrictions();
 
 
 **Note:** For convenience, you can also fetch the current
-configurations with a `https://developer.android.com/reference/android/os/UserManager`, by calling
-`https://developer.android.com/reference/android/os/UserManager#getApplicationRestrictions(java.lang.String)`. This method behaves exactly the
-same as `https://developer.android.com/reference/android/content/RestrictionsManager#getApplicationRestrictions()`.
+configurations with a `UserManager`, by calling
+`UserManager.getApplicationRestrictions()`. This method behaves exactly the
+same as `RestrictionsManager.getApplicationRestrictions()`.
 
 
-The `https://developer.android.com/reference/android/content/RestrictionsManager#getApplicationRestrictions()` method requires reading from data storage, so
+The `getApplicationRestrictions()` method requires reading from data storage, so
 it should be done sparingly. Do not call this method every time you need to
 know the current configuration. Instead, you should call it once when your app
 starts or resumes, and cache the fetched managed configurations bundle. Then listen
-for the `https://developer.android.com/reference/android/content/Intent#ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent to find out if the configuration
+for the `ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent to find out if the configuration
 change while your app is active, as described in
-[Listen for Managed Configuration Changes](https://developer.android.com/work/managed-configurations#listen-configuration).
+[Listen for Managed Configuration Changes](https://developer.android.com/work/managed-configurations.md.txt#listen-configuration).
 
 ### Reading and applying managed configurations
 
 
-The `https://developer.android.com/reference/android/content/RestrictionsManager#getApplicationRestrictions()` method returns a `https://developer.android.com/reference/android/os/Bundle`
+The `getApplicationRestrictions()` method returns a `Bundle`
 containing a key-value pair for each configuration that has been set. The
 values are all of type `Boolean`, `int`,
 `String`, and `String[]`. Once you have the
-managed configurations `https://developer.android.com/reference/android/os/Bundle`, you can check the current
-configuration settings with the standard `https://developer.android.com/reference/android/os/Bundle` methods for
-those data types, such as `https://developer.android.com/reference/android/os/BaseBundle#getBoolean(java.lang.String)`
+managed configurations `Bundle`, you can check the current
+configuration settings with the standard `Bundle` methods for
+those data types, such as `getBoolean()`
 or
-`https://developer.android.com/reference/android/os/BaseBundle#getString(java.lang.String)`.
+`getString()`.
 
 
-**Note:** The managed configurations `https://developer.android.com/reference/android/os/Bundle`
+**Note:** The managed configurations `Bundle`
 contains one item for every configuration that has been explicitly set by a
 managed configurations provider. However, you *cannot* assume that a
 configuration will be present in the bundle just because you defined a default
@@ -316,10 +318,10 @@ if (!appCanUseCellular) {
 ```
 
 
-To apply multiple [nested restrictions](https://developer.android.com/work/managed-configurations#nested-restrictions), read
-the `https://developer.android.com/reference/android/content/RestrictionEntry#TYPE_BUNDLE_ARRAY`
-restriction entry as a collection of `https://developer.android.com/reference/android/os/Parcelable` objects
-and cast as a `https://developer.android.com/reference/android/os/Bundle`. In this example, each VPN's configuration
+To apply multiple [nested restrictions](https://developer.android.com/work/managed-configurations.md.txt#nested-restrictions), read
+the `bundle_array`
+restriction entry as a collection of `Parcelable` objects
+and cast as a `Bundle`. In this example, each VPN's configuration
 data is parsed and used to build a list of server connection choices:
 
 ### Kotlin
@@ -377,12 +379,12 @@ if (!vpnConfigs.isEmpty()) {
 
 
 Whenever an app's managed configurations are changed, the system fires the
-`https://developer.android.com/reference/android/content/Intent#ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent. Your app has to listen for
+`ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent. Your app has to listen for
 this intent so you can change the app's behavior when the configuration settings
 change.
 
 
-**Note:** The `https://developer.android.com/reference/android/content/Intent#ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent is sent only to listeners
+**Note:** The `ACTION_APPLICATION_RESTRICTIONS_CHANGED` intent is sent only to listeners
 that are dynamically registered, *not* to listeners that are declared
 in the app manifest.
 
@@ -434,7 +436,7 @@ registerReceiver(restrictionsReceiver, restrictionsFilter);
 about configuration changes when it is paused. Instead, you should unregister
 your broadcast receiver when the app is paused. When the app resumes, you
 first check for the current managed configurations (as discussed in
-[Check Managed Configurations](https://developer.android.com/work/managed-configurations#check-configuration)), then register
+[Check Managed Configurations](https://developer.android.com/work/managed-configurations.md.txt#check-configuration)), then register
 your broadcast receiver to make sure you're notified about configuration changes
 that happen while the app is active.
 
@@ -447,7 +449,7 @@ feedback can act as confirmation that your app set managed configurations succes
 include an error message if your app failed to apply the specified changes.
 
 EMM providers are capable of retrieving this feedback and displaying it in their consoles for IT
-admins to view. See [Send app feedback to EMMs](https://developer.android.com/work/app-feedback/overview) for more
+admins to view. See [Send app feedback to EMMs](https://developer.android.com/work/app-feedback/overview.md.txt) for more
 information on the topic, including a detailed guide on how to add feedback support to your app.
 
 ## Additional code samples

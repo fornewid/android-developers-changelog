@@ -12,7 +12,7 @@ equivalents using the Health Connect library.
 
 **Official Reference Links:**
 
-- [Health Connect overview \| Android Developers](https://developer.android.com/health-and-fitness/health-connect)
+- [Health Connect overview \| Android Developers](https://developer.android.com/health-and-fitness/health-connect.md.txt)
 - [Get started with Health Connect \| Android Developers](https://developer.android.com/health-and-fitness/health-connect/get-started.md.txt)
 - [Read data \| Health Connect \| Android Developers](https://developer.android.com/health-and-fitness/health-connect/read-data.md.txt)
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/mental-model
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 [Video](https://www.youtube.com/watch?v=4zf30a34OOA)
 
 Jetpack Compose is a modern declarative UI Toolkit for Android. Compose

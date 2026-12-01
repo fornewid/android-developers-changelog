@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/la
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 ![Hero layout basics illustration](https://developer.android.com/static/images/design/ui/mobile/layout-basics-hero.png)
 
 A layout defines the visual structure for a user to interface with your app,

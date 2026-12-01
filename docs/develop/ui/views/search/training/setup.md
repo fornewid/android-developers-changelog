@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/search/training/setup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/search/training/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add search functionality in Compose. [Filter a list →](https://developer.android.com/develop/ui/compose/quick-guides/content/filter-list-while-typing.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png) [Video](https://www.youtube.com/watch?v=9OWmnYPX1uc)
 
 We recommend using the

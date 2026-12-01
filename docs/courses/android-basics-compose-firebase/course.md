@@ -4,9 +4,9 @@ url: https://developer.android.com/courses/android-basics-compose-firebase/cours
 source: md.txt
 ---
 
-# Android Basics with Compose and Firebase course
+> Documentation index: https://developer.android.com/courses/llms.txt
 
-![](http://developer.android.com/static/courses/android-basics-compose-firebase/images/hero-assets/course-logo.svg)  
+![](http://developer.android.com/static/courses/android-basics-compose-firebase/images/hero-assets/course-logo.svg)
 
 ### Android Basics with Compose and Firebase
 
@@ -14,23 +14,10 @@ Welcome to Android Basics with Compose and Firebase! In this course, you'll lear
 
 All units are now available!
 
-### [Unit 1: Your first Android app](https://developer.android.com/courses/android-basics-compose-firebase/unit-1)
+### [Unit 1: Your first Android app](https://developer.android.com/courses/android-basics-compose-firebase/unit-1.md.txt)
 
-Learn programming basics and create your first Android app.  
 
-#### earnable badges
-
-- 
-- 
-- 
-
-*** ** * ** ***
-
-[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-1)  
-
-### [Unit 2: Building app UI](https://developer.android.com/courses/android-basics-compose-firebase/unit-2)
-
-Continue learning the fundamentals of Kotlin, and start building more interactive apps.  
+Learn programming basics and create your first Android app.
 
 #### earnable badges
 
@@ -40,25 +27,12 @@ Continue learning the fundamentals of Kotlin, and start building more interactiv
 
 *** ** * ** ***
 
-[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-2)  
+[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-1.md.txt)
 
-### [Unit 3: Display lists and use Material Design](https://developer.android.com/courses/android-basics-compose-firebase/unit-3)
+### [Unit 2: Building app UI](https://developer.android.com/courses/android-basics-compose-firebase/unit-2.md.txt)
 
-Build apps that display a list of data and learn how to make your apps more beautiful with Material Design.  
 
-#### earnable badges
-
-- 
-- 
-- 
-
-*** ** * ** ***
-
-[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-3)  
-
-### [Unit 4: Navigation and app architecture](https://developer.android.com/courses/android-basics-compose-firebase/unit-4)
-
-Learn the best practices of app architecture to build more complex apps.  
+Continue learning the fundamentals of Kotlin, and start building more interactive apps.
 
 #### earnable badges
 
@@ -68,11 +42,42 @@ Learn the best practices of app architecture to build more complex apps.
 
 *** ** * ** ***
 
-[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-4)  
+[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-2.md.txt)
 
-### [Unit 5: Add Firebase to an Android app](https://developer.android.com/courses/android-basics-compose-firebase/unit-5)
+### [Unit 3: Display lists and use Material Design](https://developer.android.com/courses/android-basics-compose-firebase/unit-3.md.txt)
 
-Learn how to build an Android app that follows Android app architecture and add Firebase to gain access to a set of easy-to-use services such as Cloud Firestore, Firebase Authentication, Remote Config and Performance Monitoring.  
+
+Build apps that display a list of data and learn how to make your apps more beautiful with Material Design.
+
+#### earnable badges
+
+- 
+- 
+- 
+
+*** ** * ** ***
+
+[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-3.md.txt)
+
+### [Unit 4: Navigation and app architecture](https://developer.android.com/courses/android-basics-compose-firebase/unit-4.md.txt)
+
+
+Learn the best practices of app architecture to build more complex apps.
+
+#### earnable badges
+
+- 
+- 
+- 
+
+*** ** * ** ***
+
+[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-4.md.txt)
+
+### [Unit 5: Add Firebase to an Android app](https://developer.android.com/courses/android-basics-compose-firebase/unit-5.md.txt)
+
+
+Learn how to build an Android app that follows Android app architecture and add Firebase to gain access to a set of easy-to-use services such as Cloud Firestore, Firebase Authentication, Remote Config and Performance Monitoring.
 
 #### earnable badges
 
@@ -80,4 +85,4 @@ Learn how to build an Android app that follows Android app architecture and add 
 
 *** ** * ** ***
 
-[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-5)
+[Explore](https://developer.android.com/courses/android-basics-compose-firebase/unit-5.md.txt)

@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/input-mouse
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This topic covers how to implement mouse input for Google Play Games on PC for
 games where input translation mode doesn't provide an ideal player experience.
 
@@ -32,19 +34,21 @@ improve your game for all Android players.
 
 ## Disable input translation mode
 
-In your [`AndroidManifest.xml`](https://developer.android.com/guide/topics/manifest/manifest-intro) file,
+In your [`AndroidManifest.xml`](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt) file,
 declare the
-`android.hardware.type.pc` [feature](https://developer.android.com/guide/topics/manifest/manifest-intro#uses-feature).
+`android.hardware.type.pc` [feature](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#uses-feature).
 This indicates that your game uses PC hardware and disables input translation
 mode. In addition, adding `required="false"` helps ensure that your game can
 still be installed on phones and tablets without a mouse. For example:
 
-    <manifest ...>
-      <uses-feature
-          android:name="android.hardware.type.pc"
-          android:required="false" />
-      ...
-    </manifest>
+```xml
+<manifest ...>
+  <uses-feature
+      android:name="android.hardware.type.pc"
+      android:required="false" />
+  ...
+</manifest>
+```
 
 The production version of Google Play Games on PC switches to the correct
 mode when a game launches. When running in the developer emulator, you need to
@@ -53,7 +57,7 @@ right-click the task bar icon, select **Developer Options** , and then
 
 ![Screenshot of the "PC mode(KiwiMouse)" selected in the context menu](https://developer.android.com/static/images/games/playgames/input-mouse-kiwi-mouse.png)
 
-After you do this, the mouse movement is reported by [View.onGenericMotionEvent](https://developer.android.com/reference/android/view/View#onGenericMotionEvent(android.view.MotionEvent)) with the source [`SOURCE_MOUSE`](https://developer.android.com/reference/android/view/InputDevice#SOURCE_MOUSE)
+After you do this, the mouse movement is reported by [View.onGenericMotionEvent](https://developer.android.com/reference/android/view/View.md.txt#onGenericMotionEvent(android.view.MotionEvent)) with the source [`SOURCE_MOUSE`](https://developer.android.com/reference/android/view/InputDevice.md.txt#SOURCE_MOUSE)
 indicating that it's a mouse event.
 
 ### Kotlin
@@ -86,8 +90,8 @@ For details on handling mouse input, see the
 
 ## Handling mouse movement
 
-To detect mouse movement, listen to the [`ACTION_HOVER_ENTER`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_HOVER_ENTER), [`ACTION_HOVER_EXIT`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_HOVER_EXIT), and
-[`ACTION_HOVER_MOVE`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_HOVER_MOVE)
+To detect mouse movement, listen to the [`ACTION_HOVER_ENTER`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_HOVER_ENTER), [`ACTION_HOVER_EXIT`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_HOVER_EXIT), and
+[`ACTION_HOVER_MOVE`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_HOVER_MOVE)
 events.
 
 This is best used to detect the user hovering over buttons or objects in a
@@ -287,13 +291,13 @@ gameView.setOnGenericMotionListener((view, motionEvent) -> {
 
 Some games need to take full control of the mouse cursor such as first or third
 person action games that map mouse movement to camera movement. To take
-exclusive control of the mouse, invoke [`View.requestPointerCapture()`](https://developer.android.com/reference/android/view/View#requestPointerCapture()).
+exclusive control of the mouse, invoke [`View.requestPointerCapture()`](https://developer.android.com/reference/android/view/View.md.txt#requestPointerCapture()).
 
 `requestPointerCapture()` only works when the view hierarchy containing your
 view has focus. For this reason, you cannot acquire pointer capture in the
 `onCreate` callback. You should either wait for player interaction to capture
 the mouse pointer, such as when interacting with the main menu, or use the
-[`onWindowFocusChanged`](https://developer.android.com/reference/android/app/Activity#onWindowFocusChanged(boolean))
+[`onWindowFocusChanged`](https://developer.android.com/reference/android/app/Activity.md.txt#onWindowFocusChanged(boolean))
 callback. For example:
 
 ### Kotlin
@@ -322,7 +326,7 @@ public void onWindowFocusChanged(boolean hasFocus) {
 }
 ```
 
-Events captured by [`requestPointerCapture()`](https://developer.android.com/reference/android/view/View#requestPointerCapture())
+Events captured by [`requestPointerCapture()`](https://developer.android.com/reference/android/view/View.md.txt#requestPointerCapture())
 are dispatched to the focusable view that registered
 `OnCapturedPointerListener`. For example:
 
@@ -347,4 +351,4 @@ gameView.setOnCapturedPointerListener((view, motionEvent) -> {
 ```
 
 In order to release exclusive mouse capture, such as to allow players to
-interact with a pause menu, invoke [`View.releasePointerCapture()`](https://developer.android.com/reference/android/view/View#releasePointerCapture()).
+interact with a pause menu, invoke [`View.releasePointerCapture()`](https://developer.android.com/reference/android/view/View.md.txt#releasePointerCapture()).

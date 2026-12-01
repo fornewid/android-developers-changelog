@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/session/control-playback
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/llms.txt
+
 Media sessions provide a universal way of interacting with an audio or video
 player. In Media3, the default player is the `ExoPlayer` class, which implements
 the `Player` interface. Connecting the media session to the player allows an app

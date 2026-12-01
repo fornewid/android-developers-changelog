@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/focus-gr
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 You can group multiple focus targets together using the [`focusGroup`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).focusGroup()) modifier.
 Grouping lets you manage focus hierarchies, isolate logical UI regions (such as
 toolbars, dialog actions, or card lists), and intercept when focus enters or

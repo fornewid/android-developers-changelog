@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/ui/customization
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/llms.txt
+
 Media3 provides a default [`PlayerView`](https://developer.android.com/guide/topics/media/ui/playerview) that provides some customization
 options.
 

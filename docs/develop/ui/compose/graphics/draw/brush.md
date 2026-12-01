@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/draw/brush
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 [Video](https://www.youtube.com/watch?v=qh72KAX6TSI)
 
 A [`Brush`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Brush.md.txt) in Compose describes how something is drawn on screen: it

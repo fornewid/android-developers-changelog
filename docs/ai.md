@@ -20,11 +20,11 @@ Make your app's capabilities available to qualified agents using AppFunctions or
 
 ### [Bring intelligence into your app with Gemini models](http://developer.android.com/ai/overview.md.txt)
 
-Implement on-device features with Gemini Nano and ML Kit GenAI APIs, or harness the full power of Cloud and Hybrid AI with Firebase AI Logic. [![](http://developer.android.com/static/images/picto-icons/machine-learning.svg)](http://developer.android.com/tools/agents)
+Implement on-device features with Gemini Nano and ML Kit GenAI APIs, or harness the full power of Cloud and Hybrid AI with Firebase AI Logic. [![](http://developer.android.com/static/images/picto-icons/machine-learning.svg)](http://developer.android.com/tools/agents.md.txt)
 
-### [Use AI to build intelligent Android apps](http://developer.android.com/tools/agents)
+### [Use AI to build intelligent Android apps](http://developer.android.com/tools/agents.md.txt)
 
-Leverage agentic tools for Android development, including Gemini in Android Studio, Android CLI, and the official suite of Android skills, to accelerate your workflow. [Download Android CLI download](http://developer.android.com/tools/agents) [Get started with AI on Android arrow_right_alt](http://developer.android.com/ai/overview.md.txt) ![](http://developer.android.com/static/images/picto-icons/stars.svg)
+Leverage agentic tools for Android development, including Gemini in Android Studio, Android CLI, and the official suite of Android skills, to accelerate your workflow. [Download Android CLI download](http://developer.android.com/tools/agents.md.txt) [Get started with AI on Android arrow_right_alt](http://developer.android.com/ai/overview.md.txt) ![](http://developer.android.com/static/images/picto-icons/stars.svg)
 
 ## New Android intelligent features
 
@@ -96,15 +96,15 @@ Deploy and manage your custom ML and GenAI models for on-device AI features effi
 
 ## Accelerate your development
 
-AI-powered tools can automate repetitive tasks, suggest code, debug errors, and more---which lets you focus on higher-level problem-solving and innovation. [![](http://developer.android.com/static/images/logos/android-studio-round.svg)](http://developer.android.com/ai-in-android.md.txt)
+AI-powered tools can automate repetitive tasks, suggest code, debug errors, and more---which lets you focus on higher-level problem-solving and innovation. [![](http://developer.android.com/static/images/logos/android-studio-round.svg)](http://developer.android.com/ai-in-android)
 
-### [Gemini in Android Studio](http://developer.android.com/ai-in-android.md.txt)
+### [Gemini in Android Studio](http://developer.android.com/ai-in-android)
 
-Gemini in Android Studio is your coding companion for Android development. It can generate code, find relevant resources, learn best practices, troubleshoot errors, and save time. [Learn more](http://developer.android.com/ai-in-android.md.txt) [![](http://developer.android.com/static/images/logos/android.svg)](http://developer.android.com/tools/agents)
+Gemini in Android Studio is your coding companion for Android development. It can generate code, find relevant resources, learn best practices, troubleshoot errors, and save time. [Learn more](http://developer.android.com/ai-in-android) [![](http://developer.android.com/static/images/logos/android.svg)](http://developer.android.com/tools/agents.md.txt)
 
-### [Android CLI](http://developer.android.com/tools/agents)
+### [Android CLI](http://developer.android.com/tools/agents.md.txt)
 
-Android CLI makes it faster and easier to build Android apps using the agents and developer environments of your choice. [Learn more](http://developer.android.com/tools/agents) [![](http://developer.android.com/static/images/ai/aicore-logo.png)](http://developer.android.com/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md.txt)
+Android CLI makes it faster and easier to build Android apps using the agents and developer environments of your choice. [Learn more](http://developer.android.com/tools/agents.md.txt) [![](http://developer.android.com/static/images/ai/aicore-logo.png)](http://developer.android.com/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md.txt)
 
 ### [Join the AICore Developer Preview](http://developer.android.com/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md.txt)
 

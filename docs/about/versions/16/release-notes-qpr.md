@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/release-notes-qpr
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 ### Beta 3.1
 
 |---|---|
@@ -96,7 +98,7 @@ will be offered an over-the-air (OTA) update to Beta 3.1.
 
 ## About Android 16 QPR1 Beta 3 (July 2025)
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -126,7 +128,7 @@ devices:
 - Pixel 9, 9 Pro, 9 Pro XL, and 9 Pro Fold
 - Pixel 9a
 
-See [Get Android 16 QPR beta builds](https://developer.android.com/about/versions/16/get-qpr) for details on how to get started.
+See [Get Android 16 QPR beta builds](https://developer.android.com/about/versions/16/get-qpr.md.txt) for details on how to get started.
 Note: All eligible devices enrolled in the [Android Beta for Pixel program](https://g.co/androidbeta)
 will be offered an over-the-air (OTA) update to Beta 3.
 
@@ -147,7 +149,7 @@ with Android 16 QPR1. The channel you should use to get support depends on where
 you are encountering your issue.
 
 - **Support for device-specific issues, system issues, and issues with Google
-  apps** : Use the Issue Tracker to create new issues and to view and track issues that you and other developers have submitted. Before creating your own issue, check the known issues listed on this page and search the lists of [top open issues](https://developer.android.com/about/versions/16/top-issues-qpr) and [recently created issues](https://developer.android.com/about/versions/16/recent-issues-qpr) to see if someone else has already reported it. You can subscribe and vote for an issue by clicking **star this issue** ![](https://developer.android.com/static/images/shared/star-issue.svg) See [Where to report issues](https://developer.android.com/about/versions/16/feedback-qpr#templates) to find an issue template that best matches the type of issue that you are encountering.
+  apps** : Use the Issue Tracker to create new issues and to view and track issues that you and other developers have submitted. Before creating your own issue, check the known issues listed on this page and search the lists of [top open issues](https://developer.android.com/about/versions/16/top-issues-qpr) and [recently created issues](https://developer.android.com/about/versions/16/recent-issues-qpr) to see if someone else has already reported it. You can subscribe and vote for an issue by clicking **star this issue** ![](https://developer.android.com/static/images/shared/star-issue.svg) See [Where to report issues](https://developer.android.com/about/versions/16/feedback-qpr.md.txt#templates) to find an issue template that best matches the type of issue that you are encountering.
 - **Support for issues with other apps** : Contact the app developer directly. To discuss issues or ideas with other developers working with the Android 16 QPR Beta, join the [android_beta community on Reddit](https://developer.android.com/about/versions/16/dev-community).
 
 ## Top resolved issues
@@ -173,7 +175,7 @@ make sure you're using the latest preview build.
 
 ## About Android 16 QPR1 Beta 2 (June 2025)
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -225,7 +227,7 @@ will be offered an over-the-air (OTA) update to QPR Beta 2.1.
 
 ## About Android 16 QPR1 Beta 1 (May 2025)
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to

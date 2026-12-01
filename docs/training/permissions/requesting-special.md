@@ -6,7 +6,7 @@ source: md.txt
 
 A *special permission* guards access to system resources that are particularly
 sensitive or not directly related to user privacy. These permissions are
-different than [install-time permissions](https://developer.android.com/guide/topics/permissions/overview#install-time) and [runtime permissions](https://developer.android.com/guide/topics/permissions/overview#runtime).
+different than [install-time permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt#install-time) and [runtime permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt#runtime).
 ![Android system settings 'Special app access' screen, showing a list of apps and their special permission statuses.](https://developer.android.com/static/images/training/permissions/special-app-access.svg) **Figure 1.** The **Special app access** screen in system settings.
 
 Some examples of special permissions include:
@@ -26,9 +26,9 @@ user must navigate to this page: **Settings \> Apps \> Special app access**.
 
 To request a special permission, do the following:
 
-1. In your app's manifest file, [Declare the special permissions](https://developer.android.com/training/permissions/declaring) that your app might need to request.
+1. In your app's manifest file, [Declare the special permissions](https://developer.android.com/training/permissions/declaring.md.txt) that your app might need to request.
 2. Design your app's user experience (UX) so that specific actions in your app are associated with specific special permissions. Let users know which actions might require them to grant permission for your app to access private user data.
-3. [Wait for the user to invoke the task or action](https://developer.android.com/training/permissions/requesting#principles) in your app that requires access to specific private user data. At that time, your app can request the special permission that's required for accessing that data.
+3. [Wait for the user to invoke the task or action](https://developer.android.com/training/permissions/requesting.md.txt#principles) in your app that requires access to specific private user data. At that time, your app can request the special permission that's required for accessing that data.
 4. Check whether the user has already granted the special permission that your app requires. To do so, use each permission's [custom checking
    function](https://developer.android.com/training/permissions/requesting-special#check-method). If granted, your app can access the private user data. If not, continue to the next step. Note: You must check whether you have the permission every time you perform an operation that requires that permission.
 5. Present a rationale to the user in a UI element that clearly explains what data your app is trying to access and what benefits the app can provide to the user if they grant the special permission. In addition, since your app sends users to system settings to grant the permission, also include brief instructions that explain how users can grant the permission there. The rationale UI should provide a clear option for the user to opt-out of granting the permission. After the user acknowledges the rationale, continue to the next step.
@@ -42,42 +42,46 @@ To request a special permission, do the following:
 
 ## Request special permissions
 
-Unlike [runtime permissions](https://developer.android.com/guide/topics/permissions/overview#runtime), the user must grant special permissions from
+Unlike [runtime permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt#runtime), the user must grant special permissions from
 the **Special App Access** page in system settings. Apps can send users there
 using an intent, which pauses the app and launches the corresponding settings
 page for a given special permission. After the user returns to the app, the app
 can check if the permission has been granted in the `onResume()` function.
 
 The following sample code shows how to request the
-[`SCHEDULE_EXACT_ALARMS`](https://developer.android.com/reference/android/Manifest.permission#SCHEDULE_EXACT_ALARM) special permission from users:
+[`SCHEDULE_EXACT_ALARMS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#SCHEDULE_EXACT_ALARM) special permission from users:
 
-    val alarmManager = getSystemService<AlarmManager>()!!
-    when {
-       // if permission is granted, proceed with scheduling exact alarms...
-       alarmManager.canScheduleExactAlarms() -> {
-           alarmManager.setExact(...)
-       }
-       else -> {
-           // ask users to grant the permission in the corresponding settings page
-           startActivity(Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
-       }
-    }
+```kotlin
+val alarmManager = getSystemService<AlarmManager>()!!
+when {
+   // if permission is granted, proceed with scheduling exact alarms...
+   alarmManager.canScheduleExactAlarms() -> {
+       alarmManager.setExact(...)
+   }
+   else -> {
+       // ask users to grant the permission in the corresponding settings page
+       startActivity(Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+   }
+}
+```
 
 Sample code to check the permission and handle user decisions in `onResume()`:
 
-    override fun onResume() {
-        // ...
+```kotlin
+override fun onResume() {
+    // ...
 
-        if (alarmManager.canScheduleExactAlarms()) {
-            // proceed with the action (setting exact alarms)
-            alarmManager.setExact(...)
-        }
-        else {
-            // permission not yet approved. Display user notice and gracefully
-            // degrade your app experience.
-            alarmManager.setWindow(...)
-        }
+    if (alarmManager.canScheduleExactAlarms()) {
+        // proceed with the action (setting exact alarms)
+        alarmManager.setExact(...)
     }
+    else {
+        // permission not yet approved. Display user notice and gracefully
+        // degrade your app experience.
+        alarmManager.setWindow(...)
+    }
+}
+```
 
 ## Tips for requesting special permissions
 
@@ -86,13 +90,13 @@ permissions.
 
 ### Each permission has its own check method
 
-Special permissions operate differently than [runtime permissions](https://developer.android.com/training/permissions/requesting#request-permission). Instead,
-refer to the [permissions API reference page](https://developer.android.com/reference/android/Manifest.permission) and use the custom access check
+Special permissions operate differently than [runtime permissions](https://developer.android.com/training/permissions/requesting.md.txt#request-permission). Instead,
+refer to the [permissions API reference page](https://developer.android.com/reference/android/Manifest.permission.md.txt) and use the custom access check
 functions for each special permission. Examples include
-[`AlarmManager#canScheduleExactAlarms()`](https://developer.android.com/reference/android/app/AlarmManager#canScheduleExactAlarms()) for the
-[`SCHEDULE_EXACT_ALARMS`](https://developer.android.com/reference/android/Manifest.permission#SCHEDULE_EXACT_ALARM) permission and
-[`Environment#isExternalStorageManager()`](https://developer.android.com/reference/android/os/Environment#isExternalStorageManager()) for the
-[`MANAGE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#MANAGE_EXTERNAL_STORAGE) permission.
+[`AlarmManager#canScheduleExactAlarms()`](https://developer.android.com/reference/android/app/AlarmManager.md.txt#canScheduleExactAlarms()) for the
+[`SCHEDULE_EXACT_ALARMS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#SCHEDULE_EXACT_ALARM) permission and
+[`Environment#isExternalStorageManager()`](https://developer.android.com/reference/android/os/Environment.md.txt#isExternalStorageManager()) for the
+[`MANAGE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#MANAGE_EXTERNAL_STORAGE) permission.
 
 ### Request in-context
 

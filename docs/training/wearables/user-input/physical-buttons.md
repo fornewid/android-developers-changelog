@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/user-input/physical-button
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 A wearable device typically contains multiple physical buttons, also known as
 *stems* . Wear OS devices always have, at minimum, one button: the power button.
 Beyond that, zero or more multifunction buttons might be present.

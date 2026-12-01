@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/download-ota
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 OTA images are available for the following Pixel devices:
 
 - Pixel 6 and 6 Pro
@@ -35,7 +37,7 @@ Download an OTA device image from the following table and apply it by following
 the [updating instructions](https://developers.google.com/android/ota#instructions) listed on [Full OTA Images for Nexus and Pixel
 Devices](https://developers.google.com/android/ota).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/download-ota#public) at any time.
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/download-ota.md.txt#public) at any time.
 
 <br />
 

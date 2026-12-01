@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/connectivity/network-ops/reading-netw
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/connectivity/network-ops/llms.txt
+
 Android enables apps to learn about dynamic changes in connectivity. Use the
 following classes to track and respond to connectivity changes:
 

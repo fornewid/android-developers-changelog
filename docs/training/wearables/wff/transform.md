@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/transform
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/transform/llms.txt
+
 You may want to change the appearance of parts of the watch face, for example,
 change the position, size, visibility, often in response to [input data
 sources](https://developer.android.com/training/wearables/wff/common/attributes/source-type) such as the time of day or the accelerometer.

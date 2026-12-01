@@ -4,8 +4,10 @@ url: https://developer.android.com/training/package-visibility/testing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/package-visibility/llms.txt
+
 If your app relies on interactions with other apps to complete its use cases,
-it's useful to test how [package visibility](https://developer.android.com/training/package-visibility)
+it's useful to test how [package visibility](https://developer.android.com/training/package-visibility.md.txt)
 changes in Android 11 (API level 30) and higher affect your app.
 
 This guide also gives some suggestions on how to test the behavior changes
@@ -17,13 +19,13 @@ level how your app might be affected.
 To test whether this behavior change affects your app, complete the
 following steps:
 
-1. Install [Android Studio 3.6.1](https://developer.android.com/studio) or higher.
+1. Install [Android Studio 3.6.1](https://developer.android.com/studio.md.txt) or higher.
 2. Install the latest version of Gradle that Android Studio supports.
 3. Set your app's `targetSdkVersion` to `30` or higher.
 4. Don't include the `<queries>` element in your app's manifest file.
-5. Call [`getInstalledApplications()`](https://developer.android.com/reference/android/content/pm/PackageManager#getInstalledApplications(int)) or [`getInstalledPackages()`](https://developer.android.com/reference/android/content/pm/PackageManager#getInstalledPackages(int)). Both methods return a filtered list when they are successful.
+5. Call [`getInstalledApplications()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#getInstalledApplications(int)) or [`getInstalledPackages()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#getInstalledPackages(int)). Both methods return a filtered list when they are successful.
 6. See which features of your app aren't working.
-7. Introduce appropriate [`<queries>`](https://developer.android.com/guide/topics/manifest/queries-element) entries to fix those features.
+7. Introduce appropriate [`<queries>`](https://developer.android.com/guide/topics/manifest/queries-element.md.txt) entries to fix those features.
 
 ## Configure log messages for package filtering
 

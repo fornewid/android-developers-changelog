@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/llms.txt
+
 Enabling users to physically drag components across a screen is fundamental to
 modern Android apps. Whether you're building a custom slider, a swipe-to-dismiss
 component, or an interactive canvas, Jetpack Compose provides a comprehensive

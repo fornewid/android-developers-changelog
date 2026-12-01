@@ -181,7 +181,7 @@ each Android API, and where to find details on which Java APIs are available.
 | 14 (API 34) | 17 | [Core libraries](https://developer.android.com/about/versions/14/features.md.txt#core-libraries) |
 | 13 (API 33) | 11 | [Core libraries](https://developer.android.com/about/versions/13/features.md.txt#core-libraries) |
 | 12 (API 32) | 11 | [Java API](https://developer.android.com/about/versions/12/features.md.txt#java-api) |
-| 11 and lower |   | [Android versions](https://developer.android.com/about/versions) |
+| 11 and lower |   | [Android versions](https://developer.android.com/about/versions.md.txt) |
 
 ## Which JDK compiles my Java source code?
 

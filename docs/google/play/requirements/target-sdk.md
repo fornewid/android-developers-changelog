@@ -34,8 +34,8 @@ manifest attribute (also known as the target API level).
 Configuring your app to target a recent API level ensures that users can benefit
 from these improvements, while your app can still run on older Android versions.
 Targeting a recent API level also allows your app to take advantage of the
-platform's [latest features](https://developer.android.com/google/play/requirements/target-sdk#modernize) to delight your users. Furthermore, as of
-Android 10 (API level 29), users [see a warning](https://developer.android.com/about/versions/10/behavior-changes-all#low-target-sdk-warnings) when they start an app for
+platform's [latest features](https://developer.android.com/google/play/requirements/target-sdk.md.txt#modernize) to delight your users. Furthermore, as of
+Android 10 (API level 29), users [see a warning](https://developer.android.com/about/versions/10/behavior-changes-all.md.txt#low-target-sdk-warnings) when they start an app for
 the first time if the app targets Android 5.1 (API level 22) or lower.
 
 This document highlights important points you need to know in updating your
@@ -43,37 +43,37 @@ target API level to meet the [Google Play requirement](https://support.google.co
 in the following sections, depending on which version you are migrating to.
 
 > [!NOTE]
-> **Note:** If your Gradle file contains manifest entries, you can confirm or change the current value of `targetSdkVersion` in your app's Gradle file, as described in [Configure your build](https://developer.android.com/studio/build#module-level). Alternatively, you can use the `android:targetSdkVersion` attribute in the manifest file, as described in the documentation for the [`<uses-sdk>`](https://developer.android.com/guide/topics/manifest/uses-sdk-element) manifest element.
+> **Note:** If your Gradle file contains manifest entries, you can confirm or change the current value of `targetSdkVersion` in your app's Gradle file, as described in [Configure your build](https://developer.android.com/studio/build#module-level). Alternatively, you can use the `android:targetSdkVersion` attribute in the manifest file, as described in the documentation for the [`<uses-sdk>`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt) manifest element.
 
 ## Migrate from Android 12 and higher (API level 31) to a more recent version
 
 To update your app to target a more recent version of Android, follow the
 relevant behavior changes list:
 
-- [Android 13 behavior changes](https://developer.android.com/about/versions/13/behavior-changes-13)
-- [Android 14 behavior changes](https://developer.android.com/about/versions/14/behavior-changes-14)
-- [Android 15 behavior changes](https://developer.android.com/about/versions/15/behavior-changes-15)
-- [Android 16 behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16)
+- [Android 13 behavior changes](https://developer.android.com/about/versions/13/behavior-changes-13.md.txt)
+- [Android 14 behavior changes](https://developer.android.com/about/versions/14/behavior-changes-14.md.txt)
+- [Android 15 behavior changes](https://developer.android.com/about/versions/15/behavior-changes-15.md.txt)
+- [Android 16 behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt)
 
 ## Migrate from Android 11 (API level 30) to Android 12 (API level 31)
 
 **Security and Permissions**
 
-- [Bluetooth](https://developer.android.com/guide/topics/connectivity/bluetooth/permissions): You must replace declarations for the [`BLUETOOTH`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH) and [`BLUETOOTH_ADMIN`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_ADMIN) permissions with [`BLUETOOTH_SCAN`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_SCAN), [`BLUETOOTH_ADVERTISE`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_ADVERTISE), or [`BLUETOOTH_CONNECT`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_CONNECT) permissions. You no longer need to make `LOCATION` runtime permission requests for Bluetooth operations.
-- Location: Users can request apps to retrieve only approximate location information. You must request the [`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_COARSE_LOCATION) permission any time you request [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION).
-  - Intent filters: If your app contains [activities](https://developer.android.com/guide/components/activities/intro-activities), [services](https://developer.android.com/guide/components/services), or [broadcast receivers](https://developer.android.com/guide/components/broadcasts) that use [intent filters](https://developer.android.com/guide/components/intents-filters#Receiving), you must explicitly declare the [android:exported](https://developer.android.com/guide/topics/manifest/activity-element#exported) attribute for these components.
+- [Bluetooth](https://developer.android.com/guide/topics/connectivity/bluetooth/permissions): You must replace declarations for the [`BLUETOOTH`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH) and [`BLUETOOTH_ADMIN`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_ADMIN) permissions with [`BLUETOOTH_SCAN`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_SCAN), [`BLUETOOTH_ADVERTISE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_ADVERTISE), or [`BLUETOOTH_CONNECT`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_CONNECT) permissions. You no longer need to make `LOCATION` runtime permission requests for Bluetooth operations.
+- Location: Users can request apps to retrieve only approximate location information. You must request the [`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_COARSE_LOCATION) permission any time you request [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION).
+  - Intent filters: If your app contains [activities](https://developer.android.com/guide/components/activities/intro-activities.md.txt), [services](https://developer.android.com/guide/components/services), or [broadcast receivers](https://developer.android.com/guide/components/broadcasts) that use [intent filters](https://developer.android.com/guide/components/intents-filters.md.txt#Receiving), you must explicitly declare the [android:exported](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#exported) attribute for these components.
 - Hibernation: Apps may be put into hibernation mode if they are not used over a period of time. In hibernation mode your app's runtime permissions and cache are reset, and you can't run jobs or alerts. You can check your [app's
   hibernation status](https://developer.android.com/topic/performance/app-hibernation).
-- [Pending intent mutability](https://developer.android.com/about/versions/12/behavior-changes-12#pending-intent-mutability): You must specify the mutability of each PendingIntent object that your app creates.
+- [Pending intent mutability](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt#pending-intent-mutability): You must specify the mutability of each PendingIntent object that your app creates.
 
 **User Experience**
 
-- [Custom notifications](https://developer.android.com/about/versions/12/behavior-changes-12#custom-notifications): Notifications with custom content views will no longer use the full notification area; instead, the system applies a standard template. This template ensures that custom notifications have the same decoration as other notifications in all states. This behavior is nearly identical to the behavior of `Notification.DecoratedCustomViewStyle`.
-- [Android App Links verification changes](https://developer.android.com/about/versions/12/behavior-changes-12#android-app-links-verification-changes): When using Android App Link verification, make sure that your intent filters include the BROWSABLE category and support the HTTPS scheme.
+- [Custom notifications](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt#custom-notifications): Notifications with custom content views will no longer use the full notification area; instead, the system applies a standard template. This template ensures that custom notifications have the same decoration as other notifications in all states. This behavior is nearly identical to the behavior of `Notification.DecoratedCustomViewStyle`.
+- [Android App Links verification changes](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt#android-app-links-verification-changes): When using Android App Link verification, make sure that your intent filters include the BROWSABLE category and support the HTTPS scheme.
 
 **Performance**
 
-- [Foreground service launch restrictions](https://developer.android.com/about/versions/12/behavior-changes-12#foreground-service-launch-restrictions): To target Android 12 or
+- [Foreground service launch restrictions](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt#foreground-service-launch-restrictions): To target Android 12 or
   higher, your app can't start foreground services while it runs in the
   background, except for a few special cases. If an app attempts to start a
   foreground service while running in the background, an exception occurs
@@ -82,7 +82,7 @@ relevant behavior changes list:
   Consider using WorkManager to schedule and start [expedited work](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#expedited) while
   your app runs in the background. To complete time-sensitive actions that the
   user requests, start foreground services within an exact alarm.
-- [Notification trampoline restrictions](https://developer.android.com/about/versions/12/behavior-changes-12#notification-trampolines): When users tap notifications,
+- [Notification trampoline restrictions](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt#notification-trampolines): When users tap notifications,
   some apps respond by launching an app component that starts the activity
   that the user sees and interacts with. This app component is known as a
   notification trampoline.
@@ -105,7 +105,7 @@ See the respective Behavior Changes page for each of the following releases to e
 
 - [Android 5.0 (API level 21)](https://developer.android.com/about/versions/android-5.0)
 - [Android 4.4 (API level 19)](https://developer.android.com/about/versions/android-4.4).
-- [Android 4.1.x (API level 16)](https://developer.android.com/about/versions/android-4.1).
+- [Android 4.1.x (API level 16)](https://developer.android.com/about/versions/android-4.1.md.txt).
 
 Continue by following the instructions in the next section.
 
@@ -113,14 +113,14 @@ Continue by following the instructions in the next section.
 
 The following considerations apply to apps targeting Android 6.0 and higher versions of the platform:
 
-- [Runtime Permissions](https://developer.android.com/training/permissions/requesting)
+- [Runtime Permissions](https://developer.android.com/training/permissions/requesting.md.txt)
 
   - Dangerous permissions are only granted at runtime. Your UI flows must provide affordances for granting these permissions.
 
   - Wherever possible, ensure your app is prepared to handle rejection of permission requests. For example, if a user declines a request to access the device's GPS, ensure your app has another way to proceed.
 
 
-For an exhaustive list of changes introduced in Android 6.0 (API level 23), see the [Behavior Changes](https://developer.android.com/about/versions/marshmallow/android-6.0-changes)
+For an exhaustive list of changes introduced in Android 6.0 (API level 23), see the [Behavior Changes](https://developer.android.com/about/versions/marshmallow/android-6.0-changes.md.txt)
 page for that version of the platform.
 
 Continue by following the instructions in the next section.
@@ -131,7 +131,7 @@ The following considerations apply to apps targeting Android 7.0 and higher vers
 
 - Doze and App Standby
 
-  Design for behaviors described in [Optimizing for Doze and App Standby](https://developer.android.com/training/monitoring-device-state/doze-standby), which encompasses incremental changes introduced across several platform releases.
+  Design for behaviors described in [Optimizing for Doze and App Standby](https://developer.android.com/training/monitoring-device-state/doze-standby.md.txt), which encompasses incremental changes introduced across several platform releases.
 
   When a device is in Doze and App Standby Mode, the system behaves as follows:
   - Restricts network access
@@ -141,13 +141,13 @@ The following considerations apply to apps targeting Android 7.0 and higher vers
 - Permission Changes
 
   - The system restricts access to app private directories.
-  - Exposing a `file://` URI outside of your app triggers a `FileUriExposedException`. If you need to share files outside of your app, implement [`FileProvider`](https://developer.android.com/training/secure-file-sharing/setup-sharing)
+  - Exposing a `file://` URI outside of your app triggers a `FileUriExposedException`. If you need to share files outside of your app, implement [`FileProvider`](https://developer.android.com/training/secure-file-sharing/setup-sharing.md.txt)
 -
-  The system [forbids linking](https://developer.android.com/about/versions/nougat/android-7.0-changes#ndk)
+  The system [forbids linking](https://developer.android.com/about/versions/nougat/android-7.0-changes.md.txt#ndk)
   to non-NDK libraries.
 
 
-For an exhaustive list of changes introduced in Android 7.0 (API level 24), see the [Behavior Changes](https://developer.android.com/about/versions/nougat/android-7.0-changes)
+For an exhaustive list of changes introduced in Android 7.0 (API level 24), see the [Behavior Changes](https://developer.android.com/about/versions/nougat/android-7.0-changes.md.txt)
 page for that version of the platform.
 
 Continue by following the instructions in the next section.
@@ -156,40 +156,40 @@ Continue by following the instructions in the next section.
 
 The following considerations apply to apps targeting Android 8.0 and higher versions of the platform:
 
-- [Background Execution Limits](https://developer.android.com/about/versions/oreo/background)
+- [Background Execution Limits](https://developer.android.com/about/versions/oreo/background.md.txt)
   - The system restricts services for apps not running in the foreground.
-    - [`startService()`](https://developer.android.com/reference/kotlin/android/content/Context#startService(android.content.Intent)) now throws an exception when an app tries to invoke it while `startService()` is prohibited.
-    - To start foreground services, an app must use [`startForeground()`](https://developer.android.com/reference/kotlin/android/app/Service#startForeground(int, android.app.Notification)) and [`startForegroundService()`](https://developer.android.com/reference/kotlin/android/content/Context#startForegroundService(android.content.Intent)).
-    - Carefully review the changes made to the JobScheduler API, as documented on the Android 8.0 (API level 26) [Behavior Changes page](https://developer.android.com/about/versions/oreo/android-8.0#jobscheduler).
+    - [`startService()`](https://developer.android.com/reference/kotlin/android/content/Context.md.txt#startService(android.content.Intent)) now throws an exception when an app tries to invoke it while `startService()` is prohibited.
+    - To start foreground services, an app must use [`startForeground()`](https://developer.android.com/reference/kotlin/android/app/Service#startForeground(int, android.app.Notification)) and [`startForegroundService()`](https://developer.android.com/reference/kotlin/android/content/Context.md.txt#startForegroundService(android.content.Intent)).
+    - Carefully review the changes made to the JobScheduler API, as documented on the Android 8.0 (API level 26) [Behavior Changes page](https://developer.android.com/about/versions/oreo/android-8.0.md.txt#jobscheduler).
     - [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/) requires [version 10.2.1](https://developers.google.com/android/guides/releases#march_2017_-_version_1021) of the [Google Play services SDK](https://developers.google.com/android/guides/overview), or higher.
     - When using [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/), message delivery is subject to background execution limits. When background work is necessary upon message receipt, such as to perform background data sync, your app should schedule jobs using Firebase Job Dispatcher or JobIntentService instead. For more information, see the [Firebase Cloud Messaging documentation](https://firebase.google.com/docs/cloud-messaging/).
   - Implicit broadcasts
-    - Implicit broadcasts are restricted. For information about handling background events, see the documentation for the [`JobScheduler`](https://developer.android.com/reference/kotlin/android/app/job/JobScheduler) API.
+    - Implicit broadcasts are restricted. For information about handling background events, see the documentation for the [`JobScheduler`](https://developer.android.com/reference/kotlin/android/app/job/JobScheduler.md.txt) API.
   - Background Location Limits
     - Apps running in the background have limited access to location data.
       - On devices with Google Play services, use the [fused location provider](https://developers.google.com/android/reference/com/google/android/gms/location/FusedLocationProviderClient) to get periodic location updates.
-- [Notification Channels](https://developer.android.com/about/versions/oreo/android-8.0#notifications)
+- [Notification Channels](https://developer.android.com/about/versions/oreo/android-8.0.md.txt#notifications)
   - You should define [notification interruption properties](https://developer.android.com/training/notify-user/channels#importance) on a per-channel basis.
   - You must assign notifications to a channel for the notifications to appear.
-  - This version of the platform supports [`NotificationCompat.Builder`](https://developer.android.com/reference/kotlin/androidx/core/app/NotificationCompat.Builder).
-- [Privacy](https://developer.android.com/about/versions/oreo/android-8.0-changes#privacy-all)
-  - [ANDROID_ID](https://developer.android.com/reference/kotlin/android/provider/Settings.Secure#ANDROID_ID) is scoped per app signing key.
+  - This version of the platform supports [`NotificationCompat.Builder`](https://developer.android.com/reference/kotlin/androidx/core/app/NotificationCompat.Builder.md.txt).
+- [Privacy](https://developer.android.com/about/versions/oreo/android-8.0-changes.md.txt#privacy-all)
+  - [ANDROID_ID](https://developer.android.com/reference/kotlin/android/provider/Settings.Secure.md.txt#ANDROID_ID) is scoped per app signing key.
 
 
-For an exhaustive list of changes introduced in Android 8.0 (API level 26), see the [Behavior Changes](https://developer.android.com/about/versions/oreo/android-8.0-changes)
+For an exhaustive list of changes introduced in Android 8.0 (API level 26), see the [Behavior Changes](https://developer.android.com/about/versions/oreo/android-8.0-changes.md.txt)
 page for that version of the platform.
 
 ### Migrate from Android 8 (API 26) to Android 9 (API 28)
 
-- [Power Management](https://developer.android.com/about/versions/pie/power)
-  - [App Standby buckets](https://developer.android.com/about/versions/pie/power#buckets) bring new background restrictions based on app engagement, such as deferred jobs, alarms and quotas on high-priority messages
-  - [Battery saver improvements](https://developer.android.com/about/versions/pie/power#battery-saver) increase the limitations on app standby apps
-- [Foreground service permission](https://developer.android.com/about/versions/pie/android-9.0-changes-28#fg-svc)
-  - Need to request the normal permission [`FOREGROUND_SERVICE`](https://developer.android.com/reference/kotlin/android/Manifest.permission#FOREGROUND_SERVICE) (not runtime permission)
-- [Privacy changes](https://developer.android.com/about/versions/pie/android-9.0-changes-all#privacy-changes-all)
-  - [Limited access to background sensors](https://developer.android.com/about/versions/pie/android-9.0-changes-all#bg-sensor-access)
-  - Restricted access to call logs, now in [`CALL_LOG`](https://developer.android.com/reference/kotlin/android/Manifest.permission_group#CALL_LOG) permission group
-  - Restricted access to phone numbers, requiring [`READ_CALL_LOG`](https://developer.android.com/reference/kotlin/android/Manifest.permission#READ_CALL_LOG) permission
+- [Power Management](https://developer.android.com/about/versions/pie/power.md.txt)
+  - [App Standby buckets](https://developer.android.com/about/versions/pie/power.md.txt#buckets) bring new background restrictions based on app engagement, such as deferred jobs, alarms and quotas on high-priority messages
+  - [Battery saver improvements](https://developer.android.com/about/versions/pie/power.md.txt#battery-saver) increase the limitations on app standby apps
+- [Foreground service permission](https://developer.android.com/about/versions/pie/android-9.0-changes-28.md.txt#fg-svc)
+  - Need to request the normal permission [`FOREGROUND_SERVICE`](https://developer.android.com/reference/kotlin/android/Manifest.permission.md.txt#FOREGROUND_SERVICE) (not runtime permission)
+- [Privacy changes](https://developer.android.com/about/versions/pie/android-9.0-changes-all.md.txt#privacy-changes-all)
+  - [Limited access to background sensors](https://developer.android.com/about/versions/pie/android-9.0-changes-all.md.txt#bg-sensor-access)
+  - Restricted access to call logs, now in [`CALL_LOG`](https://developer.android.com/reference/kotlin/android/Manifest.permission_group.md.txt#CALL_LOG) permission group
+  - Restricted access to phone numbers, requiring [`READ_CALL_LOG`](https://developer.android.com/reference/kotlin/android/Manifest.permission.md.txt#READ_CALL_LOG) permission
   - Restricted access to Wi-Fi information
 
 
@@ -201,46 +201,46 @@ changes](https://developer.android.com/about/versions/pie/android-9.0-changes-28
 
 - [Notifications
   with a full-screen intent](https://developer.android.com/training/notify-user/build-notification#urgent-message)
-  - Need to request the normal permission [`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission#USE_FULL_SCREEN_INTENT) (not runtime permission).
+  - Need to request the normal permission [`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission.md.txt#USE_FULL_SCREEN_INTENT) (not runtime permission).
 - Support for [foldables](https://developer.android.com/guide/topics/ui/foldables) and large screen devices
   - Multiple activities can now be in the "resumed" state at the same time, but only one actually has focus.
-    - This change affects [`onResume()`](https://developer.android.com/reference/android/app/Activity#onResume()) and [`onPause()`](https://developer.android.com/reference/android/app/Activity#onPause()) behavior.
-    - New lifecycle concept of "topmost resumed" which can be detected by subscribing to [`onTopResumedActivityChanged()`](https://developer.android.com/reference/android/app/Activity#onTopResumedActivityChanged(boolean)).
+    - This change affects [`onResume()`](https://developer.android.com/reference/android/app/Activity.md.txt#onResume()) and [`onPause()`](https://developer.android.com/reference/android/app/Activity.md.txt#onPause()) behavior.
+    - New lifecycle concept of "topmost resumed" which can be detected by subscribing to [`onTopResumedActivityChanged()`](https://developer.android.com/reference/android/app/Activity.md.txt#onTopResumedActivityChanged(boolean)).
       - Only one activity can be "topmost resumed."
-  - When [`resizeableActivity`](https://developer.android.com/guide/topics/ui/multi-window#resizeableActivity) is set to `false`, apps can additionally specify a [`minAspectRatio`](https://developer.android.com/reference/android/R.attr#minAspectRatio) which automatically letterboxes the app on narrower aspect ratios.
-- [Privacy changes](https://developer.android.com/about/versions/10/privacy/changes)
-  - [Scoped storage](https://developer.android.com/training/data-storage#scoped-storage)
+  - When [`resizeableActivity`](https://developer.android.com/guide/topics/ui/multi-window#resizeableActivity) is set to `false`, apps can additionally specify a [`minAspectRatio`](https://developer.android.com/reference/android/R.attr.md.txt#minAspectRatio) which automatically letterboxes the app on narrower aspect ratios.
+- [Privacy changes](https://developer.android.com/about/versions/10/privacy/changes.md.txt)
+  - [Scoped storage](https://developer.android.com/training/data-storage.md.txt#scoped-storage)
     - External storage access is limited only to an app-specific directory and to specific types of media that the app has created.
-  - Restricted access to location while the app is in the background, requiring [`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_BACKGROUND_LOCATION) permission.
+  - Restricted access to location while the app is in the background, requiring [`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_BACKGROUND_LOCATION) permission.
   - Restricted access to non-resettable identifiers such as IMEI and serial number.
-  - Restricted access to physical activity information such as the user's step count, requiring [`ACTIVITY_RECOGNITION`](https://developer.android.com/reference/android/Manifest.permission#ACTIVITY_RECOGNITION) permission.
+  - Restricted access to physical activity information such as the user's step count, requiring [`ACTIVITY_RECOGNITION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACTIVITY_RECOGNITION) permission.
   - Restricted access to [some
-    telephony, Bluetooth, and Wi-Fi APIs](https://developer.android.com/about/versions/10/privacy/changes#location-telephony-bluetooth-wifi), requiring [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION) permission.
+    telephony, Bluetooth, and Wi-Fi APIs](https://developer.android.com/about/versions/10/privacy/changes#location-telephony-bluetooth-wifi), requiring [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION) permission.
   - Restricted access to Wi-Fi settings
     - Apps can no longer directly enable or disable Wi-Fi and need to do it [using
       settings panels](https://developer.android.com/about/versions/10/features#settings-panels).
-    - Restrictions on initiating a connection to a Wi-Fi network, requiring the use of either [`WifiNetworkSpecifier`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier) or [`WifiNetworkSuggestion`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSuggestion).
+    - Restrictions on initiating a connection to a Wi-Fi network, requiring the use of either [`WifiNetworkSpecifier`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.md.txt) or [`WifiNetworkSuggestion`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSuggestion.md.txt).
 
 ### Migrate from Android 10 (API level 29) to Android 11 (API level 30)
 
 - Privacy
-  - [Scoped storage enforcement](https://developer.android.com/about/versions/11/privacy/storage) : Apps should adopt the scoped storage model where app-specific, media, and other file types are saved and accessed using dedicated locations.
-  - [Permissions auto-reset](https://developer.android.com/about/versions/11/privacy/permissions#auto-reset): If users haven't interacted with an app for a few months, the system auto-resets the app's sensitive permissions. This shouldn't affect most apps. If your app primarily works in the background without user interactions, you may consider [requesting users to disable
+  - [Scoped storage enforcement](https://developer.android.com/about/versions/11/privacy/storage.md.txt) : Apps should adopt the scoped storage model where app-specific, media, and other file types are saved and accessed using dedicated locations.
+  - [Permissions auto-reset](https://developer.android.com/about/versions/11/privacy/permissions.md.txt#auto-reset): If users haven't interacted with an app for a few months, the system auto-resets the app's sensitive permissions. This shouldn't affect most apps. If your app primarily works in the background without user interactions, you may consider [requesting users to disable
     auto reset.](https://developer.android.com/guide/topics/permissions/overview#auto-reset-permissions-unused-apps)
-  - [Background location access](https://developer.android.com/about/versions/11/privacy/location#background-location): Apps must request foreground and background location permission separately. [Granting access to background location permission can only be done in app settings](https://developer.android.com/training/location/permissions#request-background-location) instead of runtime permission dialogs.
+  - [Background location access](https://developer.android.com/about/versions/11/privacy/location.md.txt#background-location): Apps must request foreground and background location permission separately. [Granting access to background location permission can only be done in app settings](https://developer.android.com/training/location/permissions#request-background-location) instead of runtime permission dialogs.
   - [Package Visibility](https://developer.android.com/training/basics/intents/package-visibility-use-cases): When an app queries for the list of installed apps and services on the device, the returned list is filtered.
-    - If you use [Text-to-speech](https://developer.android.com/about/versions/11/behavior-changes-11#tts-engines) or [Speech Recognition](https://developer.android.com/about/versions/11/behavior-changes-11#speech-recognition) services, you will need to add queries elements for services to the manifest file.
+    - If you use [Text-to-speech](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt#tts-engines) or [Speech Recognition](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt#speech-recognition) services, you will need to add queries elements for services to the manifest file.
 - Security
   - [Compressed \`resource.arsc\` files
     are no longer supported](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file)
-  - [APK Signature Scheme v2 now required.](https://developer.android.com/about/versions/11/behavior-changes-11#minimum-signature-scheme) For backward compatibility reasons, developers should also continue to sign with APK Signature Scheme v1.
+  - [APK Signature Scheme v2 now required.](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt#minimum-signature-scheme) For backward compatibility reasons, developers should also continue to sign with APK Signature Scheme v1.
   - Non-SDK interface restriction. Using non-SDK interfaces is not recommended for apps targeting API level 30, as some of these non-SDK interfaces are now blocked. See [Non-SDK interfaces that
     are now blocked in Android 11](https://developer.android.com/about/versions/11/non-sdk-11#new-blocked) for a comprehensive list of blocked non-SDK interfaces.
 
 For an exhaustive list of changes introduced in Android 11 (API level 30), see
-the [Behavior Changes](https://developer.android.com/about/versions/11/behavior-changes-11) page.
+the [Behavior Changes](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt) page.
 
-Continue to update to API 31 by following the instructions in [the previous section](https://developer.android.com/google/play/requirements/target-sdk#pre12).
+Continue to update to API 31 by following the instructions in [the previous section](https://developer.android.com/google/play/requirements/target-sdk.md.txt#pre12).
 
 ## Modernize your apps
 
@@ -250,18 +250,18 @@ platform features to modernize your apps and delight your users.
 - Consider using [CameraX](https://developer.android.com/camerax), which is in Beta, to make the most of using the camera.
 - Use [Jetpack](https://developer.android.com/jetpack) components to help you follow best practices, free you from writing boilerplate code, and simplify complex tasks so that you can focus on the code you care about.
 - Use [Kotlin](https://developer.android.com/kotlin) to write better apps faster, and with less code.
-- Ensure you are following [privacy](https://developer.android.com/privacy) requirements and best practices.
+- Ensure you are following [privacy](https://developer.android.com/privacy.md.txt) requirements and best practices.
 - Add [dark theme](https://developer.android.com/guide/topics/ui/look-and-feel/darktheme) support to your apps.
 - Add [gesture navigation](https://developer.android.com/guide/navigation/gesturenav) support to your apps.
 - [Migrate your app](https://developers.google.com/cloud-messaging/android/android-migrate-fcm) from Google Cloud Messaging (GCM) to the latest version of Firebase Cloud Messaging.
 - Take advantage of advanced window management.
   - Support larger aspect ratios (more than 16:9) to take advantage of recent advances in hardware. Ensure that your app resizes to fill the available screen space. Only declare a maximum aspect ratio as a last resort. For more information about maximum aspect ratios, see [Declare
     Restricted Screen Support](https://developer.android.com/guide/practices/screens-distribution#MaxAspectRatio).
-  - Add [multi-window support](https://developer.android.com/guide/topics/ui/multi-window) to help your app increase productivity, and to manage [multiple displays](https://developer.android.com/about/versions/oreo/android-8.0#mds).
+  - Add [multi-window support](https://developer.android.com/guide/topics/ui/multi-window) to help your app increase productivity, and to manage [multiple displays](https://developer.android.com/about/versions/oreo/android-8.0.md.txt#mds).
   - If a great minimized app experience would improve the user experience, add support for [Picture-in-Picture](https://developer.android.com/guide/topics/ui/picture-in-picture).
     - Optimize for devices with display cutout.
-    - Don't assume status bar height. Instead, use [`WindowInsets`](https://developer.android.com/reference/kotlin/android/view/WindowInsets) and [`View.OnApplyWindowInsetsListener`](https://developer.android.com/reference/kotlin/android/view/View.OnApplyWindowInsetsListener). To learn more, see the [droidcon NYC 2017](https://www.youtube.com/watch?v=_mGDMVRO3iE) video. for an explanation.
-    - Don't assume that the app has the entire window. Instead, confirm its location by using [`View.getLocationInWindow()`](https://developer.android.com/reference/kotlin/android/view/View#getLocationInWindow(int%5B%5D)), not [`View.getLocationOnScreen()`](https://developer.android.com/reference/kotlin/android/view/View#getLocationOnScreen(int%5B%5D)). \* When handling `MotionEvent`, use [`MotionEvent.getX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent#getX()) and [`MotionEvent.getY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent#getY()), not [`MotionEvent.getRawX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent#getRawX()), [`MotionEvent.getRawY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent#getRawY()).
+    - Don't assume status bar height. Instead, use [`WindowInsets`](https://developer.android.com/reference/kotlin/android/view/WindowInsets.md.txt) and [`View.OnApplyWindowInsetsListener`](https://developer.android.com/reference/kotlin/android/view/View.OnApplyWindowInsetsListener.md.txt). To learn more, see the [droidcon NYC 2017](https://www.youtube.com/watch?v=_mGDMVRO3iE) video. for an explanation.
+    - Don't assume that the app has the entire window. Instead, confirm its location by using [`View.getLocationInWindow()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#getLocationInWindow(int%5B%5D)), not [`View.getLocationOnScreen()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#getLocationOnScreen(int%5B%5D)). \* When handling `MotionEvent`, use [`MotionEvent.getX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getX()) and [`MotionEvent.getY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getY()), not [`MotionEvent.getRawX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getRawX()), [`MotionEvent.getRawY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getRawY()).
 
 ## Check and update your SDKs and libraries
 
@@ -308,7 +308,7 @@ to guide your testing process. We suggest testing:
     - Test any use cases that use Alarms.
 - Handles new photos / video being taken
 
-  - Check that your app [handles the restricted](https://developer.android.com/topic/performance/background-optimization#media-broadcasts) [`ACTION_NEW_PICTURE`](https://developer.android.com/topic/performance/background-optimization#media-broadcasts) [and](https://developer.android.com/topic/performance/background-optimization#media-broadcasts) [`ACTION_NEW_VIDEO`](https://developer.android.com/topic/performance/background-optimization#media-broadcasts) broadcasts correctly (that is, moved to JobScheduler jobs).
+  - Check that your app [handles the restricted](https://developer.android.com/topic/performance/background-optimization.md.txt#media-broadcasts) [`ACTION_NEW_PICTURE`](https://developer.android.com/topic/performance/background-optimization.md.txt#media-broadcasts) [and](https://developer.android.com/topic/performance/background-optimization.md.txt#media-broadcasts) [`ACTION_NEW_VIDEO`](https://developer.android.com/topic/performance/background-optimization.md.txt#media-broadcasts) broadcasts correctly (that is, moved to JobScheduler jobs).
   - Ensure that any critical use cases that depend on these events still work.
 - Handles sharing files to other apps
   - Test any use case that shares file data with any other app (even

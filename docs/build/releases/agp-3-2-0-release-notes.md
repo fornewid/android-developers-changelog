@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-3-2-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android Gradle Plugin 3.2.0 (September 2018)
@@ -13,7 +15,7 @@ This version of the Android plugin requires the following:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 4.6 | 4.6 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
+| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
 
 **3.2.1 (October 2018)**
 
@@ -31,7 +33,7 @@ Tools. The Android Gradle plugin now uses version 28.0.3 by default.
   deferring APK generation and signing to the Google Play Store. You no longer
   have to build, sign, and manage multiple APKs, and users get smaller downloads
   that are optimized for their device. To learn more, read
-  [About Android App Bundles](https://developer.android.com/guide/app-bundle).
+  [About Android App Bundles](https://developer.android.com/guide/app-bundle.md.txt).
 
 - **Support for improved incremental build speeds when using annotation processors:**
   The [`AnnotationProcessorOptions`](https://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.AnnotationProcessorOptions.html)

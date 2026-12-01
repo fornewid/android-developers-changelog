@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/gestures/ges
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/gestures/llms.txt
+
 Beginning with Android 10 (API level 29), the Android system supports fully
 gesture-based navigation. There are two things app developers must do to ensure
 their apps are compatible with this feature:
@@ -38,8 +40,8 @@ right edge of the screen. This might interfere with app navigation elements in
 those areas. To maintain functionality of elements on the left and right edges
 of the screen, opt out of the back gesture selectively by indicating to the
 system which regions need to receive touch input. You can do this by passing a
-`List<Rect>` to the [`View.setSystemGestureExclusionRects()`](https://developer.android.com/reference/android/view/View#setSystemGestureExclusionRects(java.util.List%3Candroid.graphics.Rect%3E))
-API introduced in Android 10. This method is also available in [`ViewCompat`](https://developer.android.com/reference/androidx/core/view/ViewCompat) as of
+`List<Rect>` to the [`View.setSystemGestureExclusionRects()`](https://developer.android.com/reference/android/view/View.md.txt#setSystemGestureExclusionRects(java.util.List%3Candroid.graphics.Rect%3E))
+API introduced in Android 10. This method is also available in [`ViewCompat`](https://developer.android.com/reference/androidx/core/view/ViewCompat.md.txt) as of
 `androidx.core:core:1.1.0-dev01`.
 
 For example:
@@ -88,14 +90,14 @@ bottom of the screen in the space previously occupied by the nav bar. Apps
 can't opt out of these gestures as they can with the back gesture.
 
 To mitigate this problem, Android 10 introduces the
-[`WindowInsets.getMandatorySystemGestureInsets()`](https://developer.android.com/reference/android/view/WindowInsets.Type#mandatorySystemGestures())
+[`WindowInsets.getMandatorySystemGestureInsets()`](https://developer.android.com/reference/android/view/WindowInsets.Type.md.txt#mandatorySystemGestures())
 API, which informs apps of the touch recognition thresholds.
 
 ### Games and other non-View apps
 
 Games and other apps that don't have a view hierarchy often require the user to
 swipe near the system gesture areas. In those cases, games can use
-[`Window.setSystemGestureExclusionRects()`](https://developer.android.com/reference/android/view/Window#setSystemGestureExclusionRects(java.util.List%3Candroid.graphics.Rect%3E))
+[`Window.setSystemGestureExclusionRects()`](https://developer.android.com/reference/android/view/Window.md.txt#setSystemGestureExclusionRects(java.util.List%3Candroid.graphics.Rect%3E))
 to exclude areas that overlap with areas reserved for system gestures. Games
 must make sure to only exclude these areas when necessary, such as during
 gameplay.

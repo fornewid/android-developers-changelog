@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/sharedv
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Shared ViewModel Recipe
 
 This recipe demonstrates how to share a `ViewModel` between different screens (entries) in Navigation 3 using a custom `NavEntryDecorator`.

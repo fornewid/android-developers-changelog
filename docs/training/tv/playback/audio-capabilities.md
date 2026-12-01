@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/audio-capabilities
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/llms.txt
+
 Android TV supports multiple concurrent audio outputs: TV speakers, HDMI home
 cinema, Bluetooth, and more. These devices support varying encodings (like Dolby
 Digital+, DTS, PCM), sample rates, and channels. HDMI-connected TVs support many

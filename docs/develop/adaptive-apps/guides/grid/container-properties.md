@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/grid/container-p
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/adaptive-apps/guides/grid/llms.txt
+
 You can define a Grid container configuration to create flexible layouts
 that respond to different screen sizes and content types.
 This page describes how to do the following:

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/blur/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 Blur effects soften visual details, create photographic depth of field, and
 draw focus to foreground UI elements. In Jetpack Compose, use
 [`Modifier.blur`](https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier.md.txt) to blur the content drawn inside a composable, including

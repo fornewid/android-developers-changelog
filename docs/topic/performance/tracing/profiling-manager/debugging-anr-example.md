@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/tracing/profiling-manager/d
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/tracing/llms.txt
+
 This page walks through how to debug an [Application Not Responding (ANR)](https://developer.android.com/topic/performance/anrs/keep-your-app-responsive.md.txt)
 error using `ProfilingManager` with an example system trace.
 

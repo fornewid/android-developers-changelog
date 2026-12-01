@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/migration-scenario
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/llms.txt
+
 [`RecyclerView`](https://developer.android.com/develop/ui/views/layout/recyclerview.md.txt) is a View component that makes it easy to efficiently display
 large sets of data. Instead of creating views for each item in the data set,
 `RecyclerView` improves the performance of your app by keeping a small pool of

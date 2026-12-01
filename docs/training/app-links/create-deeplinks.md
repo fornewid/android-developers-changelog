@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links/create-deeplinks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/app-links/llms.txt
+
 Deep linking lets you bring users directly into your app from web browsers,
 notifications, social media, ads, and other sources. Deep links provide direct
 app-to-app and web-to-app transitions that can help you increase engagement
@@ -66,30 +68,30 @@ There are three types of deep links you can support on Android:
 To create a link to your app content, add an intent filter that contains these
 elements and attribute values in your manifest:
 
-[`<action>`](https://developer.android.com/guide/topics/manifest/action-element)
+[`<action>`](https://developer.android.com/guide/topics/manifest/action-element.md.txt)
 
-Specify the [`ACTION_VIEW`](https://developer.android.com/reference/android/content/Intent#ACTION_VIEW) intent action so that the intent filter can be
+Specify the [`ACTION_VIEW`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_VIEW) intent action so that the intent filter can be
 reached from Google Search.
 
-[`<data>`](https://developer.android.com/guide/topics/manifest/data-element)
+[`<data>`](https://developer.android.com/guide/topics/manifest/data-element.md.txt)
 
-Add one or more [`<data>`](https://developer.android.com/guide/topics/manifest/data-element) tags, each of which represents a URI format that
-resolves to the activity. At minimum, the [`<data>`](https://developer.android.com/guide/topics/manifest/data-element) tag must include the
-[`android:scheme`](https://developer.android.com/guide/topics/manifest/data-element#scheme) attribute.
+Add one or more [`<data>`](https://developer.android.com/guide/topics/manifest/data-element.md.txt) tags, each of which represents a URI format that
+resolves to the activity. At minimum, the [`<data>`](https://developer.android.com/guide/topics/manifest/data-element.md.txt) tag must include the
+[`android:scheme`](https://developer.android.com/guide/topics/manifest/data-element.md.txt#scheme) attribute.
 
 You can add more attributes to further refine the type of URI that the activity
 accepts. For example, you might have multiple activities that accept similar
 URIs, but which differ based on the path. In this case, use the
-[`android:path`](https://developer.android.com/guide/topics/manifest/data-element#path) attribute or its `pathPattern` or `pathPrefix` variants to
+[`android:path`](https://developer.android.com/guide/topics/manifest/data-element.md.txt#path) attribute or its `pathPattern` or `pathPrefix` variants to
 differentiate which activity the system should open for different URI paths.
 
-[`<category>`](https://developer.android.com/guide/topics/manifest/category-element)
+[`<category>`](https://developer.android.com/guide/topics/manifest/category-element.md.txt)
 
-Include the [`BROWSABLE`](https://developer.android.com/reference/android/content/Intent#CATEGORY_BROWSABLE) category. It is required in order for the intent
+Include the [`BROWSABLE`](https://developer.android.com/reference/android/content/Intent.md.txt#CATEGORY_BROWSABLE) category. It is required in order for the intent
 filter to be accessible from a web browser. Without it, clicking a link in a
 browser cannot resolve to your app.
 
-Also include the [`DEFAULT`](https://developer.android.com/reference/android/content/Intent#CATEGORY_DEFAULT) category. This allows your app to respond to
+Also include the [`DEFAULT`](https://developer.android.com/reference/android/content/Intent.md.txt#CATEGORY_DEFAULT) category. This allows your app to respond to
 implicit intents. Without this, the activity can be started only if the intent
 specifies your app component name.
 
@@ -97,28 +99,30 @@ The following XML snippet shows how you might specify an intent filter in your
 manifest for deep linking. The URIs `"example://gizmos"` and
 `"http://www.example.com/gizmos"` both resolve to this activity.
 
-    <activity
-        android:name="com.example.android.GizmosActivity"
-        android:label="@string/title_gizmos" >
-        <intent-filter android:label="@string/filter_view_http_gizmos">
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
-            <!-- Accepts URIs that begin with "http://www.example.com/gizmos" -->
-            <data android:scheme="http"
-                  android:host="www.example.com"
-                  android:pathPrefix="/gizmos" />
-            <!-- note that the leading "/" is required for pathPrefix-->
-        </intent-filter>
-        <intent-filter android:label="@string/filter_view_example_gizmos">
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
-            <!-- Accepts URIs that begin with "example://gizmos" -->
-            <data android:scheme="example"
-                  android:host="gizmos" />
-        </intent-filter>
-    </activity>
+```xml
+<activity
+    android:name="com.example.android.GizmosActivity"
+    android:label="@string/title_gizmos" >
+    <intent-filter android:label="@string/filter_view_http_gizmos">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <!-- Accepts URIs that begin with "http://www.example.com/gizmos" -->
+        <data android:scheme="http"
+              android:host="www.example.com"
+              android:pathPrefix="/gizmos" />
+        <!-- note that the leading "/" is required for pathPrefix-->
+    </intent-filter>
+    <intent-filter android:label="@string/filter_view_example_gizmos">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <!-- Accepts URIs that begin with "example://gizmos" -->
+        <data android:scheme="example"
+              android:host="gizmos" />
+    </intent-filter>
+</activity>
+```
 
 Notice that the two intent filters only differ by the `<data>` element. Although
 it's possible to include multiple `<data>` elements in the same filter, it's
@@ -128,11 +132,13 @@ multiple `<data>` elements in the same intent filter are actually merged
 together to account for all variations of their combined attributes. For
 example, consider the following:
 
-    <intent-filter>
-      ...
-      <data android:scheme="https" android:host="www.example.com" />
-      <data android:scheme="app" android:host="open.my.app" />
-    </intent-filter>
+```xml
+<intent-filter>
+  ...
+  <data android:scheme="https" android:host="www.example.com" />
+  <data android:scheme="app" android:host="open.my.app" />
+</intent-filter>
+```
 
 It might seem as though this supports only `https://www.example.com` and
 `app://open.my.app`. However, it actually supports those two, plus these:
@@ -142,7 +148,7 @@ It might seem as though this supports only `https://www.example.com` and
 > **Caution:** If multiple activities contain intent filters that resolve to the same verified Android App Link, then there's no guarantee as to which activity handles the link.
 
 Once you've added intent filters with URIs for activity content to your app
-manifest, Android is able to route any [`Intent`](https://developer.android.com/reference/android/content/Intent) that has matching URIs to
+manifest, Android is able to route any [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) that has matching URIs to
 your app at runtime.
 
 To learn more about defining intent filters, see [Allow Other Apps to Start Your
@@ -151,35 +157,39 @@ Activity](https://developer.android.com/training/basics/intents/filters).
 ## Read data from incoming intents
 
 Once the system starts your activity through an intent filter, you can use data
-provided by the [`Intent`](https://developer.android.com/reference/android/content/Intent) to determine what you need to render. Call the
-[`getData()`](https://developer.android.com/reference/android/content/Intent#getData()) and [`getAction()`](https://developer.android.com/reference/android/content/Intent#getAction()) methods to retrieve the data and
-action associated with the incoming [`Intent`](https://developer.android.com/reference/android/content/Intent). You can call these methods
+provided by the [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) to determine what you need to render. Call the
+[`getData()`](https://developer.android.com/reference/android/content/Intent.md.txt#getData()) and [`getAction()`](https://developer.android.com/reference/android/content/Intent.md.txt#getAction()) methods to retrieve the data and
+action associated with the incoming [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt). You can call these methods
 at any time during the lifecycle of the activity, but you should generally do so
-during early callbacks such as [`onCreate()`](https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)) or [`onStart`](https://developer.android.com/reference/android/app/Activity#onStart()).
+during early callbacks such as [`onCreate()`](https://developer.android.com/reference/android/app/Activity.md.txt#onCreate(android.os.Bundle)) or [`onStart`](https://developer.android.com/reference/android/app/Activity.md.txt#onStart()).
 
-Here's a snippet that shows how to retrieve data from an [`Intent`](https://developer.android.com/reference/android/content/Intent):
+Here's a snippet that shows how to retrieve data from an [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt):
 
 ### Kotlin
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.main)
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.main)
 
-        val action: String? = intent?.action
-        val data: Uri? = intent?.data
-    }
+    val action: String? = intent?.action
+    val data: Uri? = intent?.data
+}
+```
 
 ### Java
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.main);
+```java
+@Override
+public void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.main);
 
-        Intent intent = getIntent();
-        String action = intent.getAction();
-        Uri data = intent.getData();
-    }
+    Intent intent = getIntent();
+    String action = intent.getAction();
+    Uri data = intent.getData();
+}
+```
 
 Follow these best practices to improve the user's experience:
 
@@ -212,16 +222,16 @@ associated with the specified URI.
 Starting in Android 17, you can also use the `--debug-link` flag with `am start`
 to diagnose how the system resolves a URL and inspect matching intent filters or
 Dynamic App Link rules. For more information, see
-[Diagnose link resolution with the debug-link flag](https://developer.android.com/training/app-links/test-applinks#debug-link-resolution).
+[Diagnose link resolution with the debug-link flag](https://developer.android.com/training/app-links/test-applinks.md.txt#debug-link-resolution).
 
 The manifest declaration and intent handler you set define the connection
 between your app and a website and what to do with incoming links. However, in
 order to have the system treat your app as the default handler for a set of
 URIs, you must also request that the system verify this connection.
-[Verify App Links](https://developer.android.com/training/app-links/verify-applinks) explains how to implement this verification.
+[Verify App Links](https://developer.android.com/training/app-links/verify-applinks.md.txt) explains how to implement this verification.
 
 To learn more about intents and app links, see the following resources:
 
-- [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters)
-- [Allow Other Apps to Start Your Activity](https://developer.android.com/training/basics/intents/filters)
-- [Add Android App Links with Android Studio](https://developer.android.com/studio/write/app-link-indexing)
+- [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters.md.txt)
+- [Allow Other Apps to Start Your Activity](https://developer.android.com/training/basics/intents/filters.md.txt)
+- [Add Android App Links with Android Studio](https://developer.android.com/studio/write/app-link-indexing.md.txt)

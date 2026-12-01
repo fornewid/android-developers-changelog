@@ -4,11 +4,13 @@ url: https://developer.android.com/about/versions/16/behavior-changes-all
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 <br />
 
 The Android 16 platform includes behavior changes that might affect your app.
 The following behavior changes apply to *all apps* when they run on Android 16,
-regardless of [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target). You should test your app and then modify
+regardless of [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target). You should test your app and then modify
 it as needed to support these changes, where applicable.
 
 Make sure to also review the list of [behavior changes that only affect apps
@@ -24,23 +26,23 @@ expand various core capabilities of the Android system.
 Starting in Android 16, we're adjusting regular and expedited job execution
 runtime quota based on the following factors:
 
-- **Which [app standby bucket](https://developer.android.com/topic/performance/appstandby) the application is in**: in Android 16, active standby buckets will start being enforced by a generous runtime quota.
+- **Which [app standby bucket](https://developer.android.com/topic/performance/appstandby.md.txt) the application is in**: in Android 16, active standby buckets will start being enforced by a generous runtime quota.
 - **If the job starts execution while the app is in a top state**: in Android 16, Jobs started while the app is visible to the user and continues after the app becomes invisible, will adhere to the job runtime quota.
 - **If the job is executing while running a Foreground Service** : in Android 16, jobs that are executing concurrently with a foreground service will adhere to the job runtime quota. If you're leveraging jobs for user initiated data transfer, consider using [user initiated data transfer
   jobs](https://developer.android.com/develop/background-work/background-tasks/uidt) instead.
 
 This change impacts tasks scheduled using WorkManager, JobScheduler, and
 DownloadManager. To debug why a job was stopped, we recommend logging why your
-job was stopped by calling [`WorkInfo.getStopReason()`](https://developer.android.com/reference/androidx/work/WorkInfo#getStopReason()) (for
-JobScheduler jobs, call [`JobParameters.getStopReason()`](https://developer.android.com/reference/android/app/job/JobParameters#getStopReason())).
+job was stopped by calling [`WorkInfo.getStopReason()`](https://developer.android.com/reference/androidx/work/WorkInfo.md.txt#getStopReason()) (for
+JobScheduler jobs, call [`JobParameters.getStopReason()`](https://developer.android.com/reference/android/app/job/JobParameters.md.txt#getStopReason())).
 
 For information about how your app's state affects the resources it can use,
-see [Power management resource limits](https://developer.android.com/topic/performance/power/power-details).
+see [Power management resource limits](https://developer.android.com/topic/performance/power/power-details.md.txt).
 For more information on battery-optimal best practices, refer to guidance on
-[optimize battery use for task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks/optimize-battery).
+[optimize battery use for task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks/optimize-battery.md.txt).
 
 We also recommend leveraging the new
-[`JobScheduler#getPendingJobReasonsHistory`](https://developer.android.com/about/versions/16/features#feature-pending-job-reason-history) API introduced in
+[`JobScheduler#getPendingJobReasonsHistory`](https://developer.android.com/about/versions/16/features.md.txt#feature-pending-job-reason-history) API introduced in
 Android 16 to understand why a job has not executed.
 
 ##### Testing
@@ -49,25 +51,33 @@ To test your app's behavior, you can enable override of certain job quota
 optimizations as long as the app is running on an Android 16 device.
 
 To disable enforcement of "top state will adhere to job runtime quota", run the
-following [`adb`](https://developer.android.com/tools/adb) command:
+following [`adb`](https://developer.android.com/tools/adb.md.txt) command:
 
-    adb shell am compat enable OVERRIDE_QUOTA_ENFORCEMENT_TO_TOP_STARTED_JOBS APP_PACKAGE_NAME
+```bash
+adb shell am compat enable OVERRIDE_QUOTA_ENFORCEMENT_TO_TOP_STARTED_JOBS APP_PACKAGE_NAME
+```
 
 To disable enforcement of "jobs that are executing while concurrently with a
 foreground service will adhere to the job runtime quota", run the following
 `adb` command:
 
-    adb shell am compat enable OVERRIDE_QUOTA_ENFORCEMENT_TO_FGS_JOBS APP_PACKAGE_NAME
+```bash
+adb shell am compat enable OVERRIDE_QUOTA_ENFORCEMENT_TO_FGS_JOBS APP_PACKAGE_NAME
+```
 
 To test certain app standby bucket behavior, you can set the app standby bucket
 of your app using the following `adb` command:
 
-    adb shell am set-standby-bucket APP_PACKAGE_NAME active|working_set|frequent|rare|restricted
+```bash
+adb shell am set-standby-bucket APP_PACKAGE_NAME active|working_set|frequent|rare|restricted
+```
 
 To understand the app standby bucket your app is in, you can get the app standby
 bucket of your app using the following `adb` command:
 
-    adb shell am get-standby-bucket APP_PACKAGE_NAME
+```bash
+adb shell am get-standby-bucket APP_PACKAGE_NAME
+```
 
 ### Abandoned empty jobs stop reason
 
@@ -90,7 +100,7 @@ because these APIs manage the job lifecycle on your app's behalf.
 
 #### Fully deprecating JobInfo#setImportantWhileForeground
 
-The [`JobInfo.Builder#setImportantWhileForeground(boolean)`](https://developer.android.com/reference/android/app/job/JobInfo.Builder#setImportantWhileForeground(boolean))
+The [`JobInfo.Builder#setImportantWhileForeground(boolean)`](https://developer.android.com/reference/android/app/job/JobInfo.Builder.md.txt#setImportantWhileForeground(boolean))
 method indicates the importance of a job while the scheduling app is in the
 foreground or when temporarily exempted from background restrictions.
 
@@ -99,7 +109,7 @@ Android 16, it no longer functions effectively and calling this method will be
 ignored.
 
 This removal of functionality also applies to
-[`JobInfo#isImportantWhileForeground()`](https://developer.android.com/reference/android/app/job/JobInfo#isImportantWhileForeground()). Starting in Android
+[`JobInfo#isImportantWhileForeground()`](https://developer.android.com/reference/android/app/job/JobInfo.md.txt#isImportantWhileForeground()). Starting in Android
 16, if the method is called, the method returns `false`.
 
 ### Ordered broadcast priority scope no longer global
@@ -107,9 +117,9 @@ This removal of functionality also applies to
 Android apps are allowed to define priorities on broadcast receivers to control
 the order in which the receivers receive and process the broadcast. For
 manifest-declared receivers, apps can use the
-[`android:priority`](https://developer.android.com/guide/topics/manifest/intent-filter-element#priority) attribute to define the priority and for
+[`android:priority`](https://developer.android.com/guide/topics/manifest/intent-filter-element.md.txt#priority) attribute to define the priority and for
 context-registered receivers, apps can use the
-[`IntentFilter#setPriority()`](https://developer.android.com/reference/android/content/IntentFilter#setPriority(int)) API to define the priority. When
+[`IntentFilter#setPriority()`](https://developer.android.com/reference/android/content/IntentFilter.md.txt#setPriority(int)) API to define the priority. When
 a broadcast is sent, the system delivers it to receivers in order of their
 priority, from highest to lowest.
 
@@ -119,8 +129,8 @@ guaranteed. Broadcast priorities will only be respected within the same
 application process rather than across all processes.
 
 Also, broadcast priorities will be automatically confined to the range
-([`SYSTEM_LOW_PRIORITY`](https://developer.android.com/reference/android/content/IntentFilter#SYSTEM_LOW_PRIORITY) + 1,
-[`SYSTEM_HIGH_PRIORITY`](https://developer.android.com/reference/android/content/IntentFilter#SYSTEM_HIGH_PRIORITY) - 1). Only system components will be
+([`SYSTEM_LOW_PRIORITY`](https://developer.android.com/reference/android/content/IntentFilter.md.txt#SYSTEM_LOW_PRIORITY) + 1,
+[`SYSTEM_HIGH_PRIORITY`](https://developer.android.com/reference/android/content/IntentFilter.md.txt#SYSTEM_HIGH_PRIORITY) - 1). Only system components will be
 allowed to set `SYSTEM_LOW_PRIORITY`, `SYSTEM_HIGH_PRIORITY` as broadcast
 priority.
 
@@ -145,7 +155,7 @@ structures of ART might not work correctly on devices running Android 16, along
 with earlier Android versions that update the ART module through Google Play
 system updates.
 
-Relying on internal structures (such as [non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces)) can
+Relying on internal structures (such as [non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt)) can
 always lead to compatibility problems, but it's particularly important to avoid
 relying on code (or libraries containing code) that leverages internal ART
 structures, since ART changes aren't tied to the platform version the device is
@@ -153,7 +163,7 @@ running on and they go out to over a billion devices through Google Play system
 updates.
 
 All developers should check whether their app is impacted by testing their apps
-thoroughly on Android 16. In addition, check the [known issues](https://developer.android.com/about/versions/16/release-notes#art-impacted-libraries) to
+thoroughly on Android 16. In addition, check the [known issues](https://developer.android.com/about/versions/16/release-notes.md.txt#art-impacted-libraries) to
 see if your app depends on any libraries that we've identified that rely on
 internal ART structures. If you do have app code or library dependencies that
 are affected, seek public API alternatives whenever possible and request public
@@ -173,7 +183,7 @@ compatibility mode and display a notification dialog to the user. Setting the
 `android:pageSizeCompat` property in the `AndroidManifest.xml` to enable the
 backwards compatibility mode will prevent the display of the dialog when your
 app launches. To use the `android:pageSizeCompat` property, compile your app
-using the [Android 16 SDK](https://developer.android.com/about/versions/16/setup-sdk).
+using the [Android 16 SDK](https://developer.android.com/about/versions/16/setup-sdk.md.txt).
 
 For best performance, reliability, and stability,
 your app should still be 16 KB aligned. Check out
@@ -189,21 +199,21 @@ to create a more consistent, intuitive user experience.
 ### Deprecating disruptive accessibility announcements
 
 Android 16 deprecates accessibility announcements, characterized by the use of
-[`announceForAccessibility`](https://developer.android.com/reference/android/view/View#announceForAccessibility(java.lang.CharSequence)) or the dispatch of
-[`TYPE_ANNOUNCEMENT`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#TYPE_ANNOUNCEMENT) accessibility events. These can create
+[`announceForAccessibility`](https://developer.android.com/reference/android/view/View.md.txt#announceForAccessibility(java.lang.CharSequence)) or the dispatch of
+[`TYPE_ANNOUNCEMENT`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#TYPE_ANNOUNCEMENT) accessibility events. These can create
 inconsistent user experiences for users of TalkBack and Android's screen reader,
 and alternatives better serve a broader range of user needs across a variety of
 Android's assistive technologies.
 
 Examples of alternatives:
 
-- For significant UI changes like window changes, use [`Activity.setTitle(CharSequence)`](https://developer.android.com/reference/android/app/Activity#setTitle(java.lang.CharSequence)) and [`setAccessibilityPaneTitle(java.lang.CharSequence)`](https://developer.android.com/reference/android/view/View#setAccessibilityPaneTitle(java.lang.CharSequence)). In Compose, use [`Modifier.semantics { paneTitle = "paneTitle" }`](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary#(androidx.compose.ui.semantics.SemanticsPropertyReceiver).liveRegion())
-- To inform the user of changes to critical UI, use [`setAccessibilityLiveRegion(int)`](https://developer.android.com/reference/android/view/View#setAccessibilityLiveRegion(int)). In Compose, use [`Modifier.semantics { liveRegion =
+- For significant UI changes like window changes, use [`Activity.setTitle(CharSequence)`](https://developer.android.com/reference/android/app/Activity.md.txt#setTitle(java.lang.CharSequence)) and [`setAccessibilityPaneTitle(java.lang.CharSequence)`](https://developer.android.com/reference/android/view/View.md.txt#setAccessibilityPaneTitle(java.lang.CharSequence)). In Compose, use [`Modifier.semantics { paneTitle = "paneTitle" }`](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary.md.txt#(androidx.compose.ui.semantics.SemanticsPropertyReceiver).liveRegion())
+- To inform the user of changes to critical UI, use [`setAccessibilityLiveRegion(int)`](https://developer.android.com/reference/android/view/View.md.txt#setAccessibilityLiveRegion(int)). In Compose, use [`Modifier.semantics { liveRegion =
   LiveRegionMode.[Polite|Assertive]}`](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary#(androidx.compose.ui.semantics.SemanticsPropertyReceiver).liveRegion()) . These should be used sparingly as they may generate announcements every time a View is updated.
-- To notify users about errors, send an `AccessibilityEvent` of type [`AccessibilityEvent#CONTENT_CHANGE_TYPE_ERROR`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#CONTENT_CHANGE_TYPE_ERROR) and set [`AccessibilityNodeInfo#setError(CharSequence)`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setError(java.lang.CharSequence)), or use [`TextView#setError(CharSequence)`](https://developer.android.com/reference/android/widget/TextView#setError(java.lang.CharSequence)).
+- To notify users about errors, send an `AccessibilityEvent` of type [`AccessibilityEvent#CONTENT_CHANGE_TYPE_ERROR`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#CONTENT_CHANGE_TYPE_ERROR) and set [`AccessibilityNodeInfo#setError(CharSequence)`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#setError(java.lang.CharSequence)), or use [`TextView#setError(CharSequence)`](https://developer.android.com/reference/android/widget/TextView.md.txt#setError(java.lang.CharSequence)).
 
 The reference documentation for the deprecated
-[`announceForAccessibility`](https://developer.android.com/reference/android/view/View#announceForAccessibility(java.lang.CharSequence)) API includes more details about
+[`announceForAccessibility`](https://developer.android.com/reference/android/view/View.md.txt#announceForAccessibility(java.lang.CharSequence)) API includes more details about
 suggested alternatives.
 
 ### Support for 3-button navigation
@@ -225,7 +235,7 @@ Beginning with Android 16 QPR 2, Android automatically applies themes to app
 icons to create a cohesive home screen experience. This occurs if an app does
 not provide its own themed app icon. Apps can control the design of their
 themed app icon by including a monochrome layer within their adaptive icon
-and previewing what their app icon will look like in [Android Studio](https://developer.android.com/studio/releases/past-releases/as-meerkat-feature-drop-release-notes#themed-icon-support).
+and previewing what their app icon will look like in [Android Studio](https://developer.android.com/studio/releases/past-releases/as-meerkat-feature-drop-release-notes.md.txt#themed-icon-support).
 
 ## Device form factors
 
@@ -276,7 +286,7 @@ redirection exploits. In most cases, apps that use intents normally won't
 experience any compatibility issues; we've gathered metrics throughout our
 development process to monitor which apps might experience breakages.
 
-[*Intent redirection*](https://developer.android.com/privacy-and-security/risks/intent-redirection) in Android occurs when an attacker can partly or fully
+[*Intent redirection*](https://developer.android.com/privacy-and-security/risks/intent-redirection.md.txt) in Android occurs when an attacker can partly or fully
 control the contents of an intent used to launch a new component in the context
 of a vulnerable app, while the victim app launches an untrusted sub-level intent
 in an extras field of an ("top-level") Intent. This can lead to the attacker app
@@ -298,10 +308,12 @@ security behavior interferes with legitimate app use cases.
 You can directly use the `removeLaunchSecurityProtection()` method on the Intent
 object.
 
-    val i = intent
-    val iSublevel: Intent? = i.getParcelableExtra("sub_intent")
-    iSublevel?.removeLaunchSecurityProtection() // Opt out from hardening
-    iSublevel?.let { startActivity(it) }
+```kotlin
+val i = intent
+val iSublevel: Intent? = i.getParcelableExtra("sub_intent")
+iSublevel?.removeLaunchSecurityProtection() // Opt out from hardening
+iSublevel?.let { startActivity(it) }
+```
 
 ##### For applications compiling against Android 15 (API level 35) or lower
 
@@ -311,26 +323,28 @@ While not recommended, you can use reflection to access the
 > [!CAUTION]
 > **Caution:** Using reflection can make your code more fragile and prone to errors, especially if the underlying API changes in future Android versions. Whenever possible, update your compile SDK to target Android 16 (API level 36) or higher to use the API directly.
 
-    val i = intent
-    val iSublevel: Intent? = i.getParcelableExtra("sub_intent", Intent::class.java)
-    try {
-        val removeLaunchSecurityProtection = Intent::class.java.getDeclaredMethod("removeLaunchSecurityProtection")
-        removeLaunchSecurityProtection.invoke(iSublevel)
-    } catch (e: Exception) {
-        // Handle the exception, e.g., log it
-    } // Opt-out from the security hardening using reflection
-    iSublevel?.let { startActivity(it) }
+```kotlin
+val i = intent
+val iSublevel: Intent? = i.getParcelableExtra("sub_intent", Intent::class.java)
+try {
+    val removeLaunchSecurityProtection = Intent::class.java.getDeclaredMethod("removeLaunchSecurityProtection")
+    removeLaunchSecurityProtection.invoke(iSublevel)
+} catch (e: Exception) {
+    // Handle the exception, e.g., log it
+} // Opt-out from the security hardening using reflection
+iSublevel?.let { startActivity(it) }
+```
 
 ### Companion apps no longer notified of discovery timeouts
 
 Android 16 introduces a new behavior during
-[companion device pairing flow](https://developer.android.com/develop/connectivity/bluetooth/companion-device-pairing) to protect the user's location
+[companion device pairing flow](https://developer.android.com/develop/connectivity/bluetooth/companion-device-pairing.md.txt) to protect the user's location
 privacy from malicious apps. All companion apps running on Android 16 are no
 longer directly notified of discovery timeout using
-[`RESULT_DISCOVERY_TIMEOUT`](https://developer.android.com/reference/android/companion/CompanionDeviceManager#RESULT_DISCOVERY_TIMEOUT). Instead, the user is
+[`RESULT_DISCOVERY_TIMEOUT`](https://developer.android.com/reference/android/companion/CompanionDeviceManager.md.txt#RESULT_DISCOVERY_TIMEOUT). Instead, the user is
 notified of timeout events with a visual dialog. When the user dismisses
 the dialog, the app is alerted of the association failure with
-[`RESULT_USER_REJECTED`](https://developer.android.com/reference/android/companion/CompanionDeviceManager#RESULT_USER_REJECTED).
+[`RESULT_USER_REJECTED`](https://developer.android.com/reference/android/companion/CompanionDeviceManager.md.txt#RESULT_USER_REJECTED).
 
 The search duration has also been extended from the original 20 seconds,
 and the device discovery can be stopped by the user at any point during the

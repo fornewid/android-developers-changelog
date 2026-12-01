@@ -4,7 +4,9 @@ url: https://developer.android.com/guide/fragments/create
 source: md.txt
 ---
 
-A [fragment](https://developer.android.com/guide/fragments) represents a modular portion of the user
+> Documentation index: https://developer.android.com/guide/fragments/llms.txt
+
+A [fragment](https://developer.android.com/guide/fragments.md.txt) represents a modular portion of the user
 interface within an activity. A fragment has its own lifecycle, receives its
 own input events, and you can add or remove fragments while the containing
 activity is running.
@@ -14,7 +16,7 @@ This document describes how to create a fragment and include it in an activity.
 ## Setup your environment
 
 Fragments require a dependency on the
-[AndroidX Fragment library](https://developer.android.com/jetpack/androidx/releases/fragment). You need to
+[AndroidX Fragment library](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt). You need to
 add the [Google Maven repository](https://developer.android.com/studio/build/dependencies#google-maven)
 to your project's `settings.gradle` file in order to include this dependency.
 
@@ -74,9 +76,9 @@ dependencies {
 ## Create a fragment class
 
 To create a fragment, extend the AndroidX
-[`Fragment`](https://developer.android.com/reference/androidx/fragment/app/Fragment) class, and override
+[`Fragment`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt) class, and override
 its methods to insert your app logic, similar to the way you would create
-an [`Activity`](https://developer.android.com/reference/android/app/Activity) class. To create a minimal
+an [`Activity`](https://developer.android.com/reference/android/app/Activity.md.txt) class. To create a minimal
 fragment that defines its own layout, provide your fragment's layout resource
 to the base constructor, as shown in the following example:
 
@@ -98,27 +100,27 @@ class ExampleFragment extends Fragment {
 
 The Fragment library also provides more specialized fragment base classes:
 
-[`DialogFragment`](https://developer.android.com/reference/androidx/fragment/app/DialogFragment)
+[`DialogFragment`](https://developer.android.com/reference/androidx/fragment/app/DialogFragment.md.txt)
 :   Displays a floating dialog. Using this class to create a dialog is a good
     alternative to using the dialog helper methods in the
-    [`Activity`](https://developer.android.com/reference/android/app/Activity) class, as fragments
+    [`Activity`](https://developer.android.com/reference/android/app/Activity.md.txt) class, as fragments
     automatically handle the creation and cleanup of the `Dialog`.
-    See [Displaying dialogs with `DialogFragment`](https://developer.android.com/guide/fragments/dialogs)
+    See [Displaying dialogs with `DialogFragment`](https://developer.android.com/guide/fragments/dialogs.md.txt)
     for more details.
 
-[`PreferenceFragmentCompat`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat)
+[`PreferenceFragmentCompat`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat.md.txt)
 :   Displays a hierarchy of
-    [`Preference`](https://developer.android.com/reference/androidx/preference/Preference) objects as a
+    [`Preference`](https://developer.android.com/reference/androidx/preference/Preference.md.txt) objects as a
     list. You can use `PreferenceFragmentCompat` to
-    [create a settings screen](https://developer.android.com/develop/ui/views/components/settings) for your app.
+    [create a settings screen](https://developer.android.com/develop/ui/views/components/settings.md.txt) for your app.
 
 ## Add a fragment to an activity
 
 Generally, your fragment must be embedded within an AndroidX
-[`FragmentActivity`](https://developer.android.com/reference/androidx/fragment/app/FragmentActivity) to
+[`FragmentActivity`](https://developer.android.com/reference/androidx/fragment/app/FragmentActivity.md.txt) to
 contribute a portion of UI to that activity's layout. `FragmentActivity`
 is the base class for
-[`AppCompatActivity`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity),
+[`AppCompatActivity`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity.md.txt),
 so if you're already subclassing `AppCompatActivity` to provide backward
 compatibility in your app, then you do not need to change your activity
 base class.
@@ -128,7 +130,7 @@ defining the fragment in your activity's layout file or by defining a
 fragment container in your activity's layout file and then
 programmatically adding the fragment from within your activity. In either case, you need
 to add a
-[`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView)
+[`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView.md.txt)
 that defines the location where the fragment should be placed within the
 activity's view hierarchy. It is strongly recommended to always use a
 `FragmentContainerView` as the container for fragments, as
@@ -143,18 +145,20 @@ To declaratively add a fragment to your activity layout's XML, use a
 Here's an example activity layout containing a single
 `FragmentContainerView`:
 
-    <!-- res/layout/example_activity.xml -->
-    <androidx.fragment.app.FragmentContainerView
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        android:id="@+id/fragment_container_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:name="com.example.ExampleFragment" />
+```xml
+<!-- res/layout/example_activity.xml -->
+<androidx.fragment.app.FragmentContainerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fragment_container_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:name="com.example.ExampleFragment" />
+```
 
 The `android:name` attribute specifies the class name of the `Fragment` to
 instantiate. When the activity's layout is inflated, the specified fragment
 is instantiated,
-[`onInflate()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#onInflate(android.content.Context,%2520android.util.AttributeSet,%2520android.os.Bundle))
+[`onInflate()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#onInflate(android.content.Context,%2520android.util.AttributeSet,%2520android.os.Bundle))
 is called on the newly instantiated fragment, and a `FragmentTransaction`
 is created to add the fragment to the `FragmentManager`.
 
@@ -167,26 +171,28 @@ To programmatically add a fragment to your activity's layout, the layout
 should include a `FragmentContainerView` to serve as a fragment container,
 as shown in the following example:
 
-    <!-- res/layout/example_activity.xml -->
-    <androidx.fragment.app.FragmentContainerView
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        android:id="@+id/fragment_container_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+```xml
+<!-- res/layout/example_activity.xml -->
+<androidx.fragment.app.FragmentContainerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fragment_container_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+```
 
 Unlike the XML approach, the `android:name` attribute isn't used on the
 `FragmentContainerView` here, so no specific fragment is automatically
 instantiated. Instead, a
-[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction)
+[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt)
 is used to instantiate a fragment and add it to the activity's layout.
 
 While your activity is running, you can make fragment transactions such as
 adding, removing, or replacing a fragment. In your `FragmentActivity`, you can
 get an instance of the
-[`FragmentManager`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager), which
+[`FragmentManager`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt), which
 can be used to create a `FragmentTransaction`. Then, you can instantiate your
 fragment within your activity's `onCreate()` method using
-[`FragmentTransaction.add()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#add(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle)),
+[`FragmentTransaction.add()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#add(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle)),
 passing in the `ViewGroup` ID of the container in your layout and the fragment
 class you want to add and then commit the transaction, as shown in the
 following example:
@@ -228,7 +234,7 @@ public class ExampleActivity extends AppCompatActivity {
 ```
 
 > [!NOTE]
-> **Note:** You should **always** use `setReorderingAllowed(true)` when performing a `FragmentTransaction`. For more information on reordered transactions, see [Fragment transactions](https://developer.android.com/guide/fragments/transactions#reordering).
+> **Note:** You should **always** use `setReorderingAllowed(true)` when performing a `FragmentTransaction`. For more information on reordered transactions, see [Fragment transactions](https://developer.android.com/guide/fragments/transactions.md.txt#reordering).
 
 In the previous example, note that the fragment transaction is only created
 when `savedInstanceState` is `null`. This is to ensure that the fragment
@@ -238,7 +244,7 @@ configuration change occurs and the activity is recreated,
 to be added a second time, as the fragment is automatically restored
 from the `savedInstanceState`.
 
-If your fragment requires some initial data, arguments can be passed to your fragment by providing a `https://developer.android.com/reference/android/os/Bundle` in the call to `FragmentTransaction.add()`, as shown below:
+If your fragment requires some initial data, arguments can be passed to your fragment by providing a `Bundle` in the call to `FragmentTransaction.add()`, as shown below:
 
 ### Kotlin
 
@@ -282,7 +288,7 @@ public class ExampleActivity extends AppCompatActivity {
 
 The arguments `Bundle` can then be retrieved from within your fragment by
 calling
-[`requireArguments()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#requireArguments()),
+[`requireArguments()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#requireArguments()),
 and the appropriate `Bundle` getter methods can be used to retrieve
 each argument.
 
@@ -316,4 +322,4 @@ class ExampleFragment extends Fragment {
 ## See also
 
 Fragment transactions and the `FragmentManager` are covered in more detail
-in the [Fragment manager guide](https://developer.android.com/guide/fragments/fragmentmanager).
+in the [Fragment manager guide](https://developer.android.com/guide/fragments/fragmentmanager.md.txt).

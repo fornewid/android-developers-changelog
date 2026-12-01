@@ -4,6 +4,8 @@ url: https://developer.android.com/media/ai-enhancement/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/llms.txt
+
 Modern mobile applications rely heavily on user-generated media to drive
 engagement and retention. Apps observe natural variability in content quality
 due to the wide spectrum of device capabilities, lighting conditions, and user

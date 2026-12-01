@@ -4,6 +4,8 @@ url: https://developer.android.com/games/community
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 ![](http://developer.android.com/static/images/cluster-illustrations/communal-experiences.svg)
 
 ### Android Games community resources
@@ -30,9 +32,9 @@ Use mobile game stats and analysis to understand your customers and improve your
 
 ### [Android Developers blog](https://android-developers.googleblog.com/search/label/Games)
 
-Games articles on the Android Developers blog [![](http://developer.android.com/static/images/picto-icons/newsletter.svg)](http://developer.android.com/newsletter#games-quarterly)
+Games articles on the Android Developers blog [![](http://developer.android.com/static/images/picto-icons/newsletter.svg)](http://developer.android.com/newsletter.md.txt#games-quarterly)
 
-### [Mobile games newsletter](http://developer.android.com/newsletter#games-quarterly)
+### [Mobile games newsletter](http://developer.android.com/newsletter.md.txt#games-quarterly)
 
 Quarterly game development news and tips [![](http://developer.android.com/static/images/picto-icons/play.svg)](https://support.google.com/googleplay/android-developer/community)
 

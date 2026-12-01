@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/vectors
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Animating vectors in Compose is possible in a few different ways. You can use
 any of the following:
 

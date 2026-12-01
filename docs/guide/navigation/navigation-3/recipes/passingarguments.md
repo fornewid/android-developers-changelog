@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/passing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Passing Arguments to ViewModels (Hilt)
 
 This recipe demonstrates how to pass navigation arguments (keys) to a `ViewModel` using Hilt for dependency injection.

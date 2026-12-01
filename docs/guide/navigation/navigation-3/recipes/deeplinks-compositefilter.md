@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/deeplin
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Composite DeepLinkMatcher.Filter Recipe
 
 This recipe demonstrates how to combine multiple `DeepLinkMatcher.Filter` instances using infix functions (`and`, `or`) to create composite filtering logic in Navigation 3.

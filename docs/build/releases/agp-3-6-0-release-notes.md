@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-3-6-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android Gradle Plugin 3.6.0 (February 2020)
@@ -13,7 +15,7 @@ This version of the Android plugin requires the following:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 5.6.4 | 5.6.4 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
+| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
 
 **3.6.4 (July 2020)**
 
@@ -24,7 +26,7 @@ features for
 in Android 11](https://developer.android.com/about/versions/11/privacy/package-visibility).
 
 
-See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-3-6-0-release-notes#4.0.1) for details.
+See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-3-6-0-release-notes.md.txt#4.0.1) for details.
 
 ## New features
 
@@ -77,12 +79,15 @@ When building the debug version of your app, the plugin uses a new
 packaging tool, called *zipflinger* , to build your APK. This new
 tool should provide build speed improvements. If the new packaging tool
 doesn't work as you expect,
-please [report a bug](https://developer.android.com/studio/report-bugs). You can revert to
+please [report a bug](https://developer.android.com/studio/report-bugs.md.txt). You can revert to
 using the old packaging tool by including the following in your
 `gradle.properties` file:
 
-            android.useNewApkCreator=false
-          
+```none
+        android.useNewApkCreator=false
+      
+```
+
 ### Native build attribution
 
 You can now determine the length of time it takes Clang to build and
@@ -132,12 +137,15 @@ benefit from the following:
 If you want the Android Gradle plugin to instead package compressed
 native libraries, include the following in your app's manifest:
 
-            <application
-              android:extractNativeLibs="true"
-              ... >
-            </application>
-            
-          
+```xml
+        <application
+          android:extractNativeLibs="true"
+          ... >
+        </application>
+        
+      
+```
+
 **Note:** The `extractNativeLibs` manifest
 attribute has been replaced by the `useLegacyPackaging` DSL
 option. For more information, see the release note
@@ -247,11 +255,14 @@ exception. To resolve this issue, do one of the following:
 
 - Define your own constants, as shown below:
 
-                  public final class CustomPermissions {
-                    public static final class permission {
-                      public static final String DEADLY_ACTIVITY="com.example.myapp.permission.DEADLY_ACTIVITY";
-                    }
-                  }
-                  
-                
+  ```java
+              public final class CustomPermissions {
+                public static final class permission {
+                  public static final String DEADLY_ACTIVITY="com.example.myapp.permission.DEADLY_ACTIVITY";
+                }
+              }
+              
+            
+  ```
+
 <br />

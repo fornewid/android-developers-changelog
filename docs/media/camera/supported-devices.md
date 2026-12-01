@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/supported-devices
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/llms.txt
+
 This page lists known devices with [camera extensions](https://developer.android.com/training/camera/camera-extensions) support. Use the filter field to search for a device.
 
 > [!NOTE]

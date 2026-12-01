@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/lowlight/low-light-boost-ae
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/lowlight/llms.txt
+
 Android 15 introduces *Low Light Boost Auto Exposure (AE) Mode* , a new
 auto-exposure mode available to both [Camera 2](https://developer.android.com/media/camera/camera2.md.txt) and the [night mode camera
 extension](https://developer.android.com/reference/android/hardware/camera2/CameraExtensionCharacteristics#EXTENSION_NIGHT). Low Light Boost AE Mode automatically adjusts the brightness of

@@ -37,8 +37,8 @@ has the following key characteristics:
 
 A player ID is an identifier for a Play Games Services player account. Your
 game can retrieve a player ID for any player that signs into your game using
-Play Games Services authentication. Your [game client integration](https://developer.android.com/games/pgs/android/server-access.md.txt#get-auth-code),
-[game server integration](https://developer.android.com/games/guidelines.md.txt#gameplay-continuity), and
+Play Games Services authentication. Your [game client integration](https://developer.android.com/games/pgs/android/android-signin.md.txt),
+[game server integration](https://developer.android.com/games/pgs/android/server-access.md.txt), and
 [cloud-save service](https://developer.android.com/games/pgs/savedgames.md.txt) can use the ID to securely access
 player data from Play Games Services.
 
@@ -92,8 +92,8 @@ Users who don't have a Play Games Services profile are prompted to
 
 Players need a Play Games Services profile to engage with the platform. Some
 players might not have a Play Games Services profile when they start your game.
-These players will be asked to create one.
-You can decide the right experience for your users by picking one of the
+These players are asked to create one.
+You can decide the right experience for your users by choosing one of the
 following options:
 
 ### Auto-triggered profile creation prompts
@@ -106,7 +106,7 @@ launch a game without a Play Games Services profile.
 
 Disable profile prompts at launch by configuring the manifest file to prevent
 auto-triggered prompts. This lets users without a Play Games Services profile
-to continue to load the game without being prompted to create a
+continue to load the game without being prompted to create a
 Play Games Services profile.
 
 While users can sign in with any identity provider, you should display a profile
@@ -138,7 +138,7 @@ depending on the current game state:
 ### OAuth scopes
 
 Play Games Services relies on the
-[OAuth system](https://developers.google.com/identity/protocols/OAuth2)
+[OAuth system](https://developers.google.com/identity/protocols/oauth2)
 to allow players to give your game access to their account. Play Games Services
 has a unique scope for games (`games-lite`) and relies on another scope
 (`drive.appdata`) if your game uses the saved games feature. The saved games
@@ -146,7 +146,7 @@ feature gives access to the user's Google Drive account, which is where the game
 data is stored.
 
 When using the Play Games Services v2 SDK, you can request extra
-[OAuth scopes](https://developers.google.com/identity/protocols/googlescopes).
+[OAuth scopes](https://developers.google.com/identity/protocols/oauth2/scopes).
 If you need extra OAuth scopes, we recommend calling `requestServerSideAccess`.
 For more information, see
 [get the server auth code](https://developer.android.com/games/pgs/android/server-access.md.txt#get-auth-code) or [retrieve server authentication codes](https://developer.android.com/games/pgs/unity/unity-start.md.txt#retrieve-auth-codes).

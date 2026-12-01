@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/downloads
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/llms.txt
+
 ### Downloads for Native PC Game Development
 
 Get tools and libraries from Google Play to help you build and distribute your games.

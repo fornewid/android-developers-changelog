@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/alternative/alternative-b
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/alternative/llms.txt
+
 > [!NOTE]
 > **Note:** Manual reporting of alternative billing only is being sunset. Please find more details about migration deadlines [here](https://support.google.com/googleplay/android-developer/answer/13821247) . To learn about what transactions need to be migrated and how to migrate see [Migrating from manual
 > reporting](https://developer.android.com/google/play/billing/alternative/backend#migrating-manual) for more information.

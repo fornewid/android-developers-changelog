@@ -4,6 +4,8 @@ url: https://developer.android.com/work/versions/android-12
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/work/versions/llms.txt
+
 This page provides an overview of the new enterprise APIs, features, and
 behavior changes introduced in Android 12 (API level 31).
 
@@ -23,8 +25,8 @@ devices with a work profile:
 - Work profile security challenge onboarding has been streamlined. Setup now takes into account whether device passcode meets admin requirements, and makes it easy for the user to choose whether to increase the strength of their device passcode or to use the work profile security challenge.
 - [An enrollment-specific
   ID](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setOrganizationId(java.lang.String)) provides a unique ID that identifies the work profile enrollment in a particular organization, and will remain stable across factory resets. Access to other hardware identifiers of the device (IMEI, MEID, serial number) are removed for personal devices with a work profile in Android 12.
-- [Company-owned devices](https://developer.android.com/work/versions/android-12#company-owned), with and without work profiles, can adopt the features listed in the preceding list items, but are not required to adopt them in Android 12.
-- You can [set](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setNetworkLoggingEnabled(android.content.ComponentName,%20boolean)) and [retrieve](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#retrieveNetworkLogs(android.content.ComponentName,%20long)) work profile network logging. You can [delegate](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#DELEGATION_NETWORK_LOGGING) network logging on the work profile to another work application. You can't use network logging to monitor traffic in the personal profile.
+- [Company-owned devices](https://developer.android.com/work/versions/android-12.md.txt#company-owned), with and without work profiles, can adopt the features listed in the preceding list items, but are not required to adopt them in Android 12.
+- You can [set](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#setNetworkLoggingEnabled(android.content.ComponentName,%20boolean)) and [retrieve](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#retrieveNetworkLogs(android.content.ComponentName,%20long)) work profile network logging. You can [delegate](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#DELEGATION_NETWORK_LOGGING) network logging on the work profile to another work application. You can't use network logging to monitor traffic in the personal profile.
 - Users have additional privacy controls for work profile apps. Users can grant the following permissions to work profile apps unless denied by their IT administrator. For each app in the work profile, the user can allow or deny the following permissions:
   - Location
   - Camera
@@ -55,9 +57,9 @@ company-owned](https://developer.android.com/reference/android/app/admin/DeviceP
 
 - In Android 12 you can create a delegation scope. Enable and collect security
   log events by calling
-  [`setDelegatedScopes()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setDelegatedScopes(android.content.ComponentName,%20java.lang.String,%20java.util.List%3Cjava.lang.String%3E))
+  [`setDelegatedScopes()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#setDelegatedScopes(android.content.ComponentName,%20java.lang.String,%20java.util.List%3Cjava.lang.String%3E))
   and passing
-  [`DELEGATION_SECURITY_LOGGING`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#DELEGATION_SECURITY_LOGGING).
+  [`DELEGATION_SECURITY_LOGGING`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#DELEGATION_SECURITY_LOGGING).
   Security logging helps organizations gather usage data from devices that can be parsed and programmatically evaluated for malicious or risky behavior. Delegate apps can [enable security
   logging](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setSecurityLoggingEnabled(android.content.ComponentName,%20boolean)),
   [verify that logging is
@@ -98,11 +100,11 @@ deny permissions.
 
 ### Network configuration
 
-A [device policy controller](https://developer.android.com/work/dpc/build-dpc) (DPC) can get the list of a
+A [device policy controller](https://developer.android.com/work/dpc/build-dpc.md.txt) (DPC) can get the list of a
 device's configured networks without requiring the location permission by using
-a new API [getCallerConfiguredNetworks](https://developer.android.com/reference/android/net/wifi/WifiManager#getCallerConfiguredNetworks())
+a new API [getCallerConfiguredNetworks](https://developer.android.com/reference/android/net/wifi/WifiManager.md.txt#getCallerConfiguredNetworks())
 rather than using the existing API
-[getConfiguredNetworks](https://developer.android.com/reference/android/net/wifi/WifiManager#getConfiguredNetworks())
+[getConfiguredNetworks](https://developer.android.com/reference/android/net/wifi/WifiManager.md.txt#getConfiguredNetworks())
 (which requires location permission). The list of networks returned is limited
 to work networks.
 
@@ -111,9 +113,9 @@ configured on the device, also without requiring the location permission.
 
 Administrators can use the keys generated in secure hardware for Wi-Fi
 authentication by
-[granting](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#grantKeyPairToWifiAuth(java.lang.String))
+[granting](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#grantKeyPairToWifiAuth(java.lang.String))
 a KeyChain key to the Wi-Fi subsystem for authentication and
-[configuring](https://developer.android.com/reference/android/net/wifi/WifiEnterpriseConfig#getClientKeyPairAlias())
+[configuring](https://developer.android.com/reference/android/net/wifi/WifiEnterpriseConfig.md.txt#getClientKeyPairAlias())
 an enterprise Wi-Fi network with that key.
 
 ### Connected apps auto-granting
@@ -154,5 +156,5 @@ Android 12 includes the following notable API deprecations:
 ## Learn more
 
 To learn about other changes that might affect your app, read the Android 12
-behavior changes pages (for [apps targeting Android 12](https://developer.android.com/about/versions/12/behavior-changes-12)
-and [for all apps](https://developer.android.com/about/versions/12/behavior-changes-all)).
+behavior changes pages (for [apps targeting Android 12](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt)
+and [for all apps](https://developer.android.com/about/versions/12/behavior-changes-all.md.txt)).

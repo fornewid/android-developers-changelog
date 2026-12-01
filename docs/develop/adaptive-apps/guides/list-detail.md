@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/list-detail
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 List-detail is a UI pattern that consists of a dual-pane layout where one pane
 presents a list of items and another pane displays the details of items selected
 from the list.

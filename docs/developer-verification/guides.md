@@ -66,7 +66,7 @@ Complete these steps:
 |---|---|---|---|
 | **Best for** | Organizations and professional developers with wide distribution. | Students, hobbyists, and other personal use. | Developers who are not verified. |
 | **Identity verification required?** | Yes | No | No |
-| **Distribution** | Distribute from any app store or channels you choose (your company website, etc.) | Distribute to up to 20 devices | Distribute from any channels you choose (outside of app stores that require verification). |
+| **Distribution** | Distribute from any app store or channels you choose (your company website, etc.) | Distribute to up to 50 devices | Distribute from any channels you choose (outside of app stores that require verification). |
 | **Your users' experience** | Nothing changes from today's experience | Accept invitation to install from a developer you know | Use advanced flow to sideload unregistered apps with extra safeguards that gives critical time and space needed to break the cycle of potential coercion. |
 
 ## Key milestones

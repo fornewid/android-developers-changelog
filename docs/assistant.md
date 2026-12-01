@@ -10,7 +10,7 @@ source: md.txt
 Unlock user engagement for your Android applications by enabling hands-free usage and
 proactive assistance to increase discovery, engagement and retention of your applications
 across your users primary and companion devices.
-[Build with App Actions](http://developer.android.com/develop/devices/assistant/overview)
+[Build with App Actions](http://developer.android.com/develop/devices/assistant/overview.md.txt)
 
 ## Integrate into a more helpful Google
 
@@ -24,15 +24,15 @@ Phones, cars and watches each put your user in a different context or situation.
 
 ### Leverage familiar Android developer tools
 
-Use familiar Android development tooling such as app widgets, shortcuts.xml and Android Studio. With the Assistant plugin to create a preview of your App Actions before deploying the production version of your app to the Google Play Console. [![](http://developer.android.com/static/images/spot-icons/interface.svg)](http://developer.android.com/develop/devices/assistant/widgets) Getting Started
+Use familiar Android development tooling such as app widgets, shortcuts.xml and Android Studio. With the Assistant plugin to create a preview of your App Actions before deploying the production version of your app to the Google Play Console. [![](http://developer.android.com/static/images/spot-icons/interface.svg)](http://developer.android.com/develop/devices/assistant/widgets.md.txt) Getting Started
 
-### [Widgets](http://developer.android.com/develop/devices/assistant/widgets)
+### [Widgets](http://developer.android.com/develop/devices/assistant/widgets.md.txt)
 
-Embed application views across Android form factors to drive discovery, engagement and retention of your Android applications. [View documentation](http://developer.android.com/develop/devices/assistant/widgets) [![](http://developer.android.com/static/images/spot-icons/discover.svg)](http://developer.android.com/develop/devices/assistant/action-schema) Getting Started
+Embed application views across Android form factors to drive discovery, engagement and retention of your Android applications. [View documentation](http://developer.android.com/develop/devices/assistant/widgets.md.txt) [![](http://developer.android.com/static/images/spot-icons/discover.svg)](http://developer.android.com/develop/devices/assistant/action-schema.md.txt) Getting Started
 
-### [Shortcuts](http://developer.android.com/develop/devices/assistant/action-schema)
+### [Shortcuts](http://developer.android.com/develop/devices/assistant/action-schema.md.txt)
 
-Identify in-app functionality of your Android applications and enable query fulfillment via Google Assistant. [View documentation](http://developer.android.com/develop/devices/assistant/action-schema)
+Identify in-app functionality of your Android applications and enable query fulfillment via Google Assistant. [View documentation](http://developer.android.com/develop/devices/assistant/action-schema.md.txt)
 
 ## Integrate your app with Assistant-enabled Android devices
 
@@ -40,21 +40,21 @@ Identify in-app functionality of your Android applications and enable query fulf
 
 ### Bring Google Assistant powered query fulfillment to your Android app
 
-As users gravitate to faster and more natural ways to get things done on their phones, ensure your app is eligible for query fulfillment by surfacing your app's intents via App Actions. [App Actions for Mobile](http://developer.android.com/develop/devices/assistant/get-started) ![](http://developer.android.com/static/assistant/images/app-actions-wear.png)
+As users gravitate to faster and more natural ways to get things done on their phones, ensure your app is eligible for query fulfillment by surfacing your app's intents via App Actions. [App Actions for Mobile](http://developer.android.com/develop/devices/assistant/get-started.md.txt) ![](http://developer.android.com/static/assistant/images/app-actions-wear.png)
 
 ### Enable voice commands for your Wear apps
 
-Enable quick and glanceable help for your users on-the-go. With App Actions for Wear, you can make it even easier for users to engage with your Wear app via voice. [App Actions for Wear](http://developer.android.com/develop/devices/assistant/wear) ![](http://developer.android.com/static/assistant/images/app-actions-cars.png)
+Enable quick and glanceable help for your users on-the-go. With App Actions for Wear, you can make it even easier for users to engage with your Wear app via voice. [App Actions for Wear](http://developer.android.com/develop/devices/assistant/wear.md.txt) ![](http://developer.android.com/static/assistant/images/app-actions-cars.png)
 
 ### Extend your Android car app
 
-Help your users get things done in a simple, seamless, and hands-free way by integrating Gemini or Google Assistant with car apps developed with Android Auto or Android Automotive OS. [App Actions for Cars](http://developer.android.com/develop/devices/assistant/cars) ![](http://developer.android.com/static/images/picto-icons/learning-resources.svg)
+Help your users get things done in a simple, seamless, and hands-free way by integrating Gemini or Google Assistant with car apps developed with Android Auto or Android Automotive OS. [App Actions for Cars](http://developer.android.com/develop/devices/assistant/cars.md.txt) ![](http://developer.android.com/static/images/picto-icons/learning-resources.svg)
 
 ## Browse additional Assistant resources
 
 Here are some additional resources to help you learn more about Google Assistant. Plug-in
 
-### [Google Assistant plug-in for Android Studio](http://developer.android.com/develop/devices/assistant/test-tool)
+### [Google Assistant plug-in for Android Studio](http://developer.android.com/develop/devices/assistant/test-tool.md.txt)
 
 Test App Actions within Android Studio. Playlist
 
@@ -62,7 +62,7 @@ Test App Actions within Android Studio. Playlist
 
 This playlist covers everything you need to know about designing, developing, and building App Actions. Documentation
 
-### [Built-In Intents Index](http://developer.android.com/reference/app-actions/built-in-intents/bii-index)
+### [Built-In Intents Index](http://developer.android.com/reference/app-actions/built-in-intents/bii-index.md.txt)
 
 Browse the list of Built-in Intents (BIIs) to model some of the common ways users invoke the tasks they are trying to accomplish. Learning Pathway
 

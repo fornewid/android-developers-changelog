@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/17/setup-sdk
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/llms.txt
+
 To develop with Android 17 APIs and test your app with the Android 17 behavior
 changes, you need to set up the Android 17 SDK. Follow the instructions on this
 page to set up the Android 17 SDK in Android Studio and build and run your app
@@ -17,7 +19,7 @@ versions of Android Studio. For the best development experience with the Android
 
 <br />
 
-[Get Android Studio](https://developer.android.com/studio)
+[Get Android Studio](https://developer.android.com/studio.md.txt)
 
 ## Update your app's build configuration
 
@@ -83,8 +85,8 @@ Within Android Studio, you can install the Android 17 SDK as follows:
 To learn about the changes that might affect your app, and to learn how to test
 these changes in your app, read the following topics:
 
-- [Behavior changes that affect all apps](https://developer.android.com/about/versions/17/behavior-changes-all)
-- [Behavior changes that affect only apps that target Android 17](https://developer.android.com/about/versions/17/behavior-changes-17)
+- [Behavior changes that affect all apps](https://developer.android.com/about/versions/17/behavior-changes-all.md.txt)
+- [Behavior changes that affect only apps that target Android 17](https://developer.android.com/about/versions/17/behavior-changes-17.md.txt)
 
 To learn more about new APIs and features available in Android 17, read [Android
 17 features](https://developer.android.com/about/versions/17/features).

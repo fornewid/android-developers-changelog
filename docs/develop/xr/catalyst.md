@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/xr/catalyst
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 ## Accelerate Your Vision with the
 Android XR Developer Catalyst Program
 
@@ -45,11 +47,11 @@ Please submit your application by June 30th by 11:59 PM PDT. July 15, 2026
 
 #### Selection Notification
 
-Applicants will receive notification decisions no later than July 15, 2026. [![](http://developer.android.com/static/images/develop/xr/catalyst/xr-cluster.svg)](http://developer.android.com/develop/xr/experiments)
+Applicants will receive notification decisions no later than July 15, 2026. [![](http://developer.android.com/static/images/develop/xr/catalyst/xr-cluster.svg)](http://developer.android.com/develop/xr/experiments.md.txt)
 
-### [See What's Possible](http://developer.android.com/develop/xr/experiments)
+### [See What's Possible](http://developer.android.com/develop/xr/experiments.md.txt)
 
-Need inspiration before you apply? Explore our XR Experiments page and Samples pages to see how others are using the Android XR SDK to create everything from spatial music compositions to sports companions. [Explore XR Experiments](http://developer.android.com/develop/xr/experiments) [Explore XR Samples](http://developer.android.com/develop/xr/samples) ![](http://developer.android.com/static/images/picto-icons/help.svg)
+Need inspiration before you apply? Explore our XR Experiments page and Samples pages to see how others are using the Android XR SDK to create everything from spatial music compositions to sports companions. [Explore XR Experiments](http://developer.android.com/develop/xr/experiments.md.txt) [Explore XR Samples](http://developer.android.com/develop/xr/samples.md.txt) ![](http://developer.android.com/static/images/picto-icons/help.svg)
 
 ## Frequently Asked Questions
 
@@ -57,8 +59,8 @@ Need inspiration before you apply? Explore our XR Experiments page and Samples p
 
 We recommend submitting for the form factor that best suits your specific use case. The right choice depends on whether your experience is designed for focused, visual immersion or all-day, contextual utility.
 
-- **Choose [wired XR Glasses](https://developer.android.com/develop/xr/devices#xr-glasses):** to build experiences that leverage spatial elements and 3D content, such as immersive media or multitasking with multiple app windows. This form factor overlays digital content onto the physical world with a focused field of view and is best suited for interactions involving hand tracking or peripheral devices.
-- **Choose [display or audio glasses](https://developer.android.com/develop/xr/devices#audio-display):** for glanceable, hands-free experiences designed to accompany a user throughout their day. This form factor is ideal for conversational experiences, real-world navigation, or delivering timely, helpful information that enhances daily life without obstructing it. These rely primarily on voice interaction and touchpad inputs.
+- **Choose [wired XR Glasses](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses):** to build experiences that leverage spatial elements and 3D content, such as immersive media or multitasking with multiple app windows. This form factor overlays digital content onto the physical world with a focused field of view and is best suited for interactions involving hand tracking or peripheral devices.
+- **Choose [display or audio glasses](https://developer.android.com/develop/xr/devices.md.txt#audio-display):** for glanceable, hands-free experiences designed to accompany a user throughout their day. This form factor is ideal for conversational experiences, real-world navigation, or delivering timely, helpful information that enhances daily life without obstructing it. These rely primarily on voice interaction and touchpad inputs.
 If you have distinct ideas for wired XR glasses (immersive experiences) and audio or display glasses (augmented experiences), please submit separate applications for each.
 
 ### Are applications limited to the listed verticals?
@@ -83,14 +85,14 @@ Non-recoupable grants are awarded at different levels based on stated need and a
 
 ### What tools do I use to build for Android XR?
 
-If you are building for [audio or display glasses](https://developer.android.com/develop/xr/devices#ai-glasses), you can create augmented experiences with the [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk) and [Android Studio](https://developer.android.com/studio). Game engine support is not currently available for audio or display glasses.   
+If you are building for [audio or display glasses](https://developer.android.com/develop/xr/devices.md.txt#ai-glasses), you can create augmented experiences with the [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt) and [Android Studio](https://developer.android.com/studio.md.txt). Game engine support is not currently available for audio or display glasses.   
 If you are building for [wired XR glasses
-(XREAL's Project Aura)](https://developer.android.com/develop/xr/devices#xr-glasses), you can create immersive experiences with [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk) and [Android Studio](https://developer.android.com/studio), [XR Blocks SDK](https://xrblocks.github.io/), [Unity](https://developer.android.com/develop/xr/unity), [Godot](https://developer.android.com/develop/xr/godot) or [Unreal
+(XREAL's Project Aura)](https://developer.android.com/develop/xr/devices#xr-glasses), you can create immersive experiences with [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt) and [Android Studio](https://developer.android.com/studio.md.txt), [XR Blocks SDK](https://xrblocks.github.io/), [Unity](https://developer.android.com/develop/xr/unity.md.txt), [Godot](https://developer.android.com/develop/xr/godot.md.txt) or [Unreal
 Engine](https://developer.android.com/develop/xr/unreal).
 
 ### Where can I learn more about building for Android XR?
 
-To get started with technical guides, API documentation, and design best practices, visit the [Android XR developer site](https://developer.android.com/develop/xr).
+To get started with technical guides, API documentation, and design best practices, visit the [Android XR developer site](https://developer.android.com/develop/xr.md.txt).
 
 ### What regions are eligible to receive development kits from XREAL?
 

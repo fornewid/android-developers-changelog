@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/notifications/snackbar/actio
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/notifications/snackbar/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add notifications in Compose. [Snackbar →](https://developer.android.com/develop/ui/compose/components/snackbar.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 You can add an action to a

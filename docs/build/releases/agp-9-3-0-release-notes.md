@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-9-3-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 Android Gradle plugin 9.3 is a minor release that includes a variety of new
@@ -18,9 +20,9 @@ Here is other compatibility info:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 9.5.0 | 9.5.0 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 36.0.0 | 36.0.0 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 28.2.13676358 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
+| SDK Build Tools | 36.0.0 | 36.0.0 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 28.2.13676358 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
 
 <br />
 
@@ -30,7 +32,9 @@ Android Gradle plugin 9.3 introduces a dedicated Gradle task for running the [R8
 Configuration Analyzer](https://developer.android.com/topic/performance/app-optimization/r8-configuration-analyzer) in isolation. The R8 Configuration Analyzer helps
 you optimize your app's code shrinking and obfuscation rules.
 
-    ./gradlew :app:analyzeReleaseR8Config
+```bash
+./gradlew :app:analyzeReleaseR8Config
+```
 
 The `:app:analyzeReleaseR8Config` task generates the report without completing
 the APK or Bundle compilation pipeline. This provides a shorter feedback loop,
@@ -138,7 +142,7 @@ Fixed Issues **Android Gradle Plugin** [Issue #497456771](https://issuetracker.g
 
 ## Updated optimization DSL to configure R8 keep rules
 
-Introduces an [updated optimization DSL](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization#optimization-dsl) to configure keep rules for R8
+Introduces an [updated optimization DSL](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#optimization-dsl) to configure keep rules for R8
 optimization, supported by app modules and library module tests. To configure
 optimization with the updated DSL, use the new `optimization` block. For apps,
 configure the `optimization` block within a build type (such as `release` or
@@ -148,7 +152,7 @@ configuration simpler:
 - Turning on optimization enables both code optimization and optimized resource shrinking.
 - You no longer need to specify the default Android keep rules file.
 
-Note that the [legacy DSL](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization#legacy-optimization-dsl) continues to be supported.
+Note that the [legacy DSL](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#legacy-optimization-dsl) continues to be supported.
 
 ## Introduction of source sets to define keep rules
 

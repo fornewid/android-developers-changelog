@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/unity/api_reference
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
+
 This page lists the classes, interfaces, structures, and enumerations available
 in the Google Play Games PC SDK for Unity API.
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/edge-to-edge
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with edge-to-edge in Compose. [Edge-to-edge in Compose →](https://developer.android.com/develop/ui/compose/system/insets.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />

@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/platform/projects/create-project
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/platform/projects/llms.txt
+
 Android Studio for Platform (ASfP) helps you set up your development environment
 for the [Android Open Source Project (AOSP)](https://source.android.com/). Built on the IntelliJ
 Workspace Model, ASfP supports both manual configuration and shareable team
@@ -58,4 +60,4 @@ and select **Export to Template**.
 
 For more information about `.asfp-project` parameters, sync modes, and
 in-editor `Android.bp` actions, see
-[Projects overview and Soong workflows](https://developer.android.com/studio/platform/projects).
+[Projects overview and Soong workflows](https://developer.android.com/studio/platform/projects.md.txt).

@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camerax/configuration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/camerax/llms.txt
+
 You configure each CameraX use case to control different aspects of the use
 case's operations.
 

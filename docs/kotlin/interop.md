@@ -4,6 +4,8 @@ url: https://developer.android.com/kotlin/interop
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/kotlin/llms.txt
+
 This document is a set of rules for authoring public APIs in Java and Kotlin
 with the intent that the code will feel idiomatic when consumed from the other
 language.
@@ -19,8 +21,10 @@ Kotlin. [Soft keywords](https://kotlinlang.org/docs/reference/keyword-reference.
 
 For example, Mockito's `when` function requires backticks when used from Kotlin:
 
-    val callable = Mockito.mock(Callable::class.java)
-    Mockito.`when`(callable.call()).thenReturn(/* ... */)
+```kotlin
+val callable = Mockito.mock(Callable::class.java)
+Mockito.`when`(callable.call()).thenReturn(/* ... */)
+```
 
 ### Avoid `Any` extension names
 
@@ -46,19 +50,25 @@ Parameter types eligible for [SAM conversion](https://kotlinlang.org/docs/refere
 
 For example, RxJava 2's `Flowable.create()` method signature is defined as:
 
-    public static <T> Flowable<T> create(
-        FlowableOnSubscribe<T> source,
-        BackpressureStrategy mode) { /* ... */ }
+```java
+public static <T> Flowable<T> create(
+    FlowableOnSubscribe<T> source,
+    BackpressureStrategy mode) { /* ... */ }
+```
 
 Because FlowableOnSubscribe is eligible for SAM conversion, function calls of
 this method from Kotlin look like this:
 
-    Flowable.create({ /* ... */ }, BackpressureStrategy.LATEST)
+```kotlin
+Flowable.create({ /* ... */ }, BackpressureStrategy.LATEST)
+```
 
 If the parameters were reversed in the method signature, though, function calls
 could use the trailing-lambda syntax:
 
-    Flowable.create(BackpressureStrategy.LATEST) { /* ... */ }
+```kotlin
+Flowable.create(BackpressureStrategy.LATEST) { /* ... */ }
+```
 
 ### Property prefixes
 
@@ -68,25 +78,33 @@ prefixing must be used.
 Accessor methods require a `get` prefix or for boolean-returning methods an `is`
 prefix can be used.
 
-    public final class User {
-      public String getName() { /* ... */ }
-      public boolean isActive() { /* ... */ }
-    }
+```kotlin
+public final class User {
+  public String getName() { /* ... */ }
+  public boolean isActive() { /* ... */ }
+}
+```
 
-    val name = user.name // Invokes user.getName()
-    val active = user.isActive // Invokes user.isActive()
+```kotlin
+val name = user.name // Invokes user.getName()
+val active = user.isActive // Invokes user.isActive()
+```
 
 Associated mutator methods require a `set` prefix.
 
-    public final class User {
-      public String getName() { /* ... */ }
-      public void setName(String name) { /* ... */ }
-      public boolean isActive() { /* ... */ }
-      public void setActive(boolean active) { /* ... */ }
-    }
+```kotlin
+public final class User {
+  public String getName() { /* ... */ }
+  public void setName(String name) { /* ... */ }
+  public boolean isActive() { /* ... */ }
+  public void setActive(boolean active) { /* ... */ }
+}
+```
 
-    user.name = "Bob" // Invokes user.setName(String)
-    user.isActive = true // Invokes user.setActive(boolean)
+```kotlin
+user.name = "Bob" // Invokes user.setName(String)
+user.isActive = true // Invokes user.setActive(boolean)
+```
 
 If you want methods exposed as properties, don't use non-standard prefixes like
 `has`, `set` or non-`get`-prefixed accessors. Methods with non-standard prefixes
@@ -99,19 +117,23 @@ Be mindful of method names that allow special call-site syntax (such as
 [operator overloading](https://kotlinlang.org/docs/reference/operator-overloading.html)) in Kotlin). Ensure that methods names as
 such make sense to use with the shortened syntax.
 
-    public final class IntBox {
-      private final int value;
-      public IntBox(int value) {
-        this.value = value;
-      }
-      public IntBox plus(IntBox other) {
-        return new IntBox(value + other.value);
-      }
-    }
+```kotlin
+public final class IntBox {
+  private final int value;
+  public IntBox(int value) {
+    this.value = value;
+  }
+  public IntBox plus(IntBox other) {
+    return new IntBox(value + other.value);
+  }
+}
+```
 
-    val one = IntBox(1)
-    val two = IntBox(2)
-    val three = one + two // Invokes one.plus(two)
+```kotlin
+val one = IntBox(1)
+val two = IntBox(2)
+val three = one + two // Invokes one.plus(two)
+```
 
 ## Kotlin (for Java consumption)
 
@@ -146,42 +168,54 @@ which allows idiomatic usage from Kotlin.
 
 Consider this Kotlin definition:
 
-    fun interface GreeterCallback {
-      fun greetName(String name)
-    }
+```kotlin
+fun interface GreeterCallback {
+  fun greetName(String name)
+}
 
-    fun sayHi(greeter: GreeterCallback) = /* ... */
+fun sayHi(greeter: GreeterCallback) = /* ... */
+```
 
 When invoked from Kotlin:
 
-    sayHi { println("Hello, $it!") }
+```kotlin
+sayHi { println("Hello, $it!") }
+```
 
 When invoked from Java:
 
-    sayHi(name -> System.out.println("Hello, " + name + "!"));
+```java
+sayHi(name -> System.out.println("Hello, " + name + "!"));
+```
 
 Even when the function type does not return a `Unit` it might still be a good
 idea to make it a named interface to allow callers to implement it with a named
 class and not just lambdas (in both Kotlin and Java).
 
-    class MyGreeterCallback : GreeterCallback {
-      override fun greetName(name: String) {
-        println("Hello, $name!");
-      }
-    }
+```kotlin
+class MyGreeterCallback : GreeterCallback {
+  override fun greetName(name: String) {
+    println("Hello, $name!");
+  }
+}
+```
 
 #### Avoid function types that return `Unit`
 
 Consider this Kotlin definition:
 
-    fun sayHi(greeter: (String) -> Unit) = /* ... */
+```kotlin
+fun sayHi(greeter: (String) -> Unit) = /* ... */
+```
 
 It requires Java callers to return `Unit.INSTANCE`:
 
-    sayHi(name -> {
-      System.out.println("Hello, " + name + "!");
-      return Unit.INSTANCE;
-    });
+```java
+sayHi(name -> {
+  System.out.println("Hello, " + name + "!");
+  return Unit.INSTANCE;
+});
+```
 
 #### Avoid functional interfaces when the implementation is meant to have state
 
@@ -193,20 +227,24 @@ syntax, which allows it to have state, providing a hint to the caller.
 
 Consider this Kotlin definition:
 
-    // No "fun" prefix.
-    interface Counter {
-      fun increment()
-    }
+```kotlin
+// No "fun" prefix.
+interface Counter {
+  fun increment()
+}
+```
 
 It prevents lambda syntax in Kotlin, requiring this longer version:
 
-    runCounter(object : Counter {
-      private var increments = 0 // State
+```kotlin
+runCounter(object : Counter {
+  private var increments = 0 // State
 
-      override fun increment() {
-        increments++
-      }
-    })
+  override fun increment() {
+    increments++
+  }
+})
+```
 
 ### Avoid `Nothing` generics
 
@@ -239,35 +277,43 @@ on a static `Companion` field.
 
 *Incorrect: no annotation*
 
-    class KotlinClass {
-        companion object {
-            fun doWork() {
-                /* ... */
-            }
+```kotlin
+class KotlinClass {
+    companion object {
+        fun doWork() {
+            /* ... */
         }
     }
+}
+```
 
-    public final class JavaClass {
-        public static void main(String... args) {
-            KotlinClass.Companion.doWork();
-        }
+```java
+public final class JavaClass {
+    public static void main(String... args) {
+        KotlinClass.Companion.doWork();
     }
+}
+```
 
 *Correct:* `@JvmStatic` *annotation*
 
-    class KotlinClass {
-        companion object {
-            @JvmStatic fun doWork() {
-                /* ... */
-            }
+```kotlin
+class KotlinClass {
+    companion object {
+        @JvmStatic fun doWork() {
+            /* ... */
         }
     }
+}
+```
 
-    public final class JavaClass {
-        public static void main(String... args) {
-            KotlinClass.doWork();
-        }
+```java
+public final class JavaClass {
+    public static void main(String... args) {
+        KotlinClass.doWork();
     }
+}
+```
 
 ### Companion constants
 
@@ -281,51 +327,63 @@ which is still incorrect.
 
 *Incorrect: no annotation*
 
-    class KotlinClass {
-        companion object {
-            const val INTEGER_ONE = 1
-            val BIG_INTEGER_ONE = BigInteger.ONE
-        }
+```kotlin
+class KotlinClass {
+    companion object {
+        const val INTEGER_ONE = 1
+        val BIG_INTEGER_ONE = BigInteger.ONE
     }
+}
+```
 
-    public final class JavaClass {
-        public static void main(String... args) {
-            System.out.println(KotlinClass.INTEGER_ONE);
-            System.out.println(KotlinClass.Companion.getBIG_INTEGER_ONE());
-        }
+```java
+public final class JavaClass {
+    public static void main(String... args) {
+        System.out.println(KotlinClass.INTEGER_ONE);
+        System.out.println(KotlinClass.Companion.getBIG_INTEGER_ONE());
     }
+}
+```
 
 *Incorrect:* `@JvmStatic` *annotation*
 
-    class KotlinClass {
-        companion object {
-            const val INTEGER_ONE = 1
-            @JvmStatic val BIG_INTEGER_ONE = BigInteger.ONE
-        }
+```kotlin
+class KotlinClass {
+    companion object {
+        const val INTEGER_ONE = 1
+        @JvmStatic val BIG_INTEGER_ONE = BigInteger.ONE
     }
+}
+```
 
-    public final class JavaClass {
-        public static void main(String... args) {
-            System.out.println(KotlinClass.INTEGER_ONE);
-            System.out.println(KotlinClass.getBIG_INTEGER_ONE());
-        }
+```java
+public final class JavaClass {
+    public static void main(String... args) {
+        System.out.println(KotlinClass.INTEGER_ONE);
+        System.out.println(KotlinClass.getBIG_INTEGER_ONE());
     }
+}
+```
 
 *Correct:* `@JvmField` *annotation*
 
-    class KotlinClass {
-        companion object {
-            const val INTEGER_ONE = 1
-            @JvmField val BIG_INTEGER_ONE = BigInteger.ONE
-        }
+```kotlin
+class KotlinClass {
+    companion object {
+        const val INTEGER_ONE = 1
+        @JvmField val BIG_INTEGER_ONE = BigInteger.ONE
     }
+}
+```
 
-    public final class JavaClass {
-        public static void main(String... args) {
-            System.out.println(KotlinClass.INTEGER_ONE);
-            System.out.println(KotlinClass.BIG_INTEGER_ONE);
-        }
+```java
+public final class JavaClass {
+    public static void main(String... args) {
+        System.out.println(KotlinClass.INTEGER_ONE);
+        System.out.println(KotlinClass.BIG_INTEGER_ONE);
     }
+}
+```
 
 ### Idiomatic naming
 
@@ -337,25 +395,31 @@ naming.
 This most frequently occurs for extension functions and extension properties
 because the location of the receiver type is different.
 
-    sealed class Optional<T : Any>
-    data class Some<T : Any>(val value: T): Optional<T>()
-    object None : Optional<Nothing>()
+```kotlin
+sealed class Optional<T : Any>
+data class Some<T : Any>(val value: T): Optional<T>()
+object None : Optional<Nothing>()
 
-    @JvmName("ofNullable")
-    fun <T> T?.asOptional() = if (this == null) None else Some(this)
+@JvmName("ofNullable")
+fun <T> T?.asOptional() = if (this == null) None else Some(this)
+```
 
-    // FROM KOTLIN:
-    fun main(vararg args: String) {
-        val nullableString: String? = "foo"
-        val optionalString = nullableString.asOptional()
-    }
+```kotlin
+// FROM KOTLIN:
+fun main(vararg args: String) {
+    val nullableString: String? = "foo"
+    val optionalString = nullableString.asOptional()
+}
+```
 
-    // FROM JAVA:
-    public static void main(String... args) {
-        String nullableString = "Foo";
-        Optional<String> optionalString =
-              Optionals.ofNullable(nullableString);
-    }
+```java
+// FROM JAVA:
+public static void main(String... args) {
+    String nullableString = "Foo";
+    Optional<String> optionalString =
+          Optionals.ofNullable(nullableString);
+}
+```
 
 ### Function overloads for defaults
 
@@ -372,34 +436,42 @@ until satisfied:
 
 *Incorrect: No* `@JvmOverloads`
 
-    class Greeting {
-        fun sayHello(prefix: String = "Mr.", name: String) {
-            println("Hello, $prefix $name")
-        }
+```kotlin
+class Greeting {
+    fun sayHello(prefix: String = "Mr.", name: String) {
+        println("Hello, $prefix $name")
     }
+}
+```
 
-    public class JavaClass {
-        public static void main(String... args) {
-            Greeting greeting = new Greeting();
-            greeting.sayHello("Mr.", "Bob");
-        }
+```java
+public class JavaClass {
+    public static void main(String... args) {
+        Greeting greeting = new Greeting();
+        greeting.sayHello("Mr.", "Bob");
     }
+}
+```
 
 *Correct:* `@JvmOverloads` *annotation.*
 
-    class Greeting {
-        @JvmOverloads
-        fun sayHello(prefix: String = "Mr.", name: String) {
-            println("Hello, $prefix $name")
-        }
+```kotlin
+class Greeting {
+    @JvmOverloads
+    fun sayHello(prefix: String = "Mr.", name: String) {
+        println("Hello, $prefix $name")
     }
+}
+```
 
-    public class JavaClass {
-        public static void main(String... args) {
-            Greeting greeting = new Greeting();
-            greeting.sayHello("Bob");
-        }
+```java
+public class JavaClass {
+    public static void main(String... args) {
+        Greeting greeting = new Greeting();
+        greeting.sayHello("Bob");
     }
+}
+```
 
 ## Lint Checks
 

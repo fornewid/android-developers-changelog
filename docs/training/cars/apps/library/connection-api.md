@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/library/connection-api
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 > [!WARNING]
 > **Warning:** For apps that use the `CarConnection` API and [target](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target) Android 14 (API level 34) and higher, use Car App Library version `1.3.0-beta01` or later. Earlier versions of the library throw an exception on devices running Android 14 or later due to the requirement for [context-registered receivers to specify export behavior](https://developer.android.com/about/versions/14/behavior-changes-14.md.txt#runtime-receivers-exported).  
 >

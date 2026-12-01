@@ -376,4 +376,4 @@ that reduces your development and testing costs.
 ## Get started
 
 For complete developer resources for Android 10, visit
-[developer.android.com/10](https://developer.android.com/about/versions/10).
+[developer.android.com/10](https://developer.android.com/about/versions/10.md.txt).

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/cookbook/tabletop-postu
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![4 star rating icon](https://developer.android.com/static/develop/adaptive-apps/cookbook/images/shared/four-star-rating.png)
 
 Tabletop posture on foldable devices splits a single screen into two functional display areas divided by the physical fold (or hinge).

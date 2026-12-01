@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/spell-checke
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 The Android platform offers a spell checker framework that lets you
 implement and access spell checking in your app. The framework is one of the
 Text Service APIs.

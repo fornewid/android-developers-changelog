@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-9-5-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 Android Gradle plugin 9.5 is a minor release that includes a variety of new
@@ -18,9 +20,9 @@ Here is other compatibility info:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 9.6.0 | 9.6.0 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 36.0.0 | 36.0.0 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 28.2.13676358 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
+| SDK Build Tools | 36.0.0 | 36.0.0 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 28.2.13676358 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
 
 <br />
 
@@ -35,12 +37,22 @@ the `testOptions.backupTests` block. AGP then builds and runs JUnit 5 tests that
 add test data to your app on connected devices, back up and restore the app, and
 check that the data is intact. You can test local, cloud, and device-to-device
 transfers, and the results appear in an HTML test report. For more information,
-see [Automated backup and restore testing](https://developer.android.com/studio/preview/backup-restore-testing) and the
+see [Automated backup and restore testing](https://developer.android.com/studio/preview/backup-restore-testing.md.txt) and the
 [backup and restore testing release
 notes](https://developer.android.com/studio/preview/backup-restore-testing-release-notes).
 
 ## Fixed issues
 
+
+### Android Gradle plugin 9.5.3
+
+| Fixed Issues ||
+|---|---|
+| No public issues were marked as fixed in AGP 9.5.3 ||
+
+### Android Gradle plugin 9.5.2
+
+Fixed Issues **Android Gradle Plugin** [Issue #581925548](https://issuetracker.google.com/issues/581925548) Fat aars with multiple nested jars fail to merge Java resources starting in 9.5 [Issue #582417470](https://issuetracker.google.com/issues/582417470) Android app will soon fail under Isolated Projects with \`implementation(project(...))\`
 
 ### Android Gradle plugin 9.5.1
 

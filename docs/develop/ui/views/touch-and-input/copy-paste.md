@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/copy-paste
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use copy and paste in Compose. [Copy and paste →](https://developer.android.com/develop/ui/compose/touch-input/copy-and-paste.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 Android provides a powerful clipboard-based framework for copying and pasting. It supports simple

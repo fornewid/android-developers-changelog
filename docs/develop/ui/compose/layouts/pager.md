@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/layouts/pager
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/layouts/llms.txt
+
 [Video](https://www.youtube.com/watch?v=V2Ke-JJDnrU)
 
 To flip through content horizontally or vertically, you can use the

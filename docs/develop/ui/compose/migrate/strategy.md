@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/strategy
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/llms.txt
+
 [Video](https://www.youtube.com/watch?v=y10I6Suhvtc)
 
 If you have an existing View-based app, you may not want to rewrite its entire

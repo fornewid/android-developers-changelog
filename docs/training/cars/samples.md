@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/samples
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/llms.txt
+
 ### Android for Cars samples
 
 Explore our collection of sample apps and codelabs for Android for Cars. [![](http://developer.android.com/static/training/cars/images/showcase-demo.png)](https://github.com/android/car-samples/tree/main/car_app_library)

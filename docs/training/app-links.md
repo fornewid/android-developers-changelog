@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/app-links/llms.txt
+
 Android deep links let you bring users directly into your app content from links
 they have tapped, such as from web browsing, search, notifications and more.
 
@@ -27,5 +29,5 @@ website or domain.
 
 You should already be familiar with the following guides:
 
-- [Manifest file structure](https://developer.android.com/guide/topics/manifest/manifest-intro)
-- [Intents and intent filters](https://developer.android.com/guide/components/intents-filters)
+- [Manifest file structure](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt)
+- [Intents and intent filters](https://developer.android.com/guide/components/intents-filters.md.txt)

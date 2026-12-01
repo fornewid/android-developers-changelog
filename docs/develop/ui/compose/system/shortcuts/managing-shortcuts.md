@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/shortcuts/managing-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/system/shortcuts/llms.txt
+
 After creating shortcuts, you might need to manage them over the lifetime of
 your app. For example, you might want to optimize your app by determining how
 often your users complete specific actions with your shortcuts. In another case,

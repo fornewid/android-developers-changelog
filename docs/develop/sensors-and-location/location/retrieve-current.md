@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/sensors-and-location/location/retriev
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/sensors-and-location/location/llms.txt
+
 Using the Google Play services location APIs, your app can request the last
 known location of the user's device. In most cases, you are interested in the
 user's current location, which is usually equivalent to the last known location

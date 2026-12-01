@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/card
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 The [`Card`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Card.composable.md.txt#Card(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.material3.CardColors,androidx.compose.material3.CardElevation,androidx.compose.foundation.BorderStroke,kotlin.Function1)) composable acts as a Material Design container for your UI.
 Cards typically present a single coherent piece of content. The following
 examples show where you might use a card:

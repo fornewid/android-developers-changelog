@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/basicsa
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Basic Saveable Recipe
 
 This recipe shows a basic example of how to create a persistent back stack that survives configuration changes.

@@ -48,7 +48,7 @@ Modifier.dragAndDropSource { _ ->
 
 To allow the drag action to cross the borders of the app, the
 `DragAndDropTransferData` constructor accepts a `flags` argument. In the
-following example, the [`DRAG_FLAG_GLOBAL`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#drag_flag_global) constant specifies that data can
+following example, the [`DRAG_FLAG_GLOBAL`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#DRAG_FLAG_GLOBAL:kotlin.Int) constant specifies that data can
 be dragged from one app into another:
 
 

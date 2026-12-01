@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/library/screen-navigation
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 Apps often present a number of different screens, each possibly using
 different templates the user can navigate through as they interact with
 the interface.

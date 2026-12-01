@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-3-3-0-releas
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 <br />
 
 # Android Studio 3.3 (January 2019)
@@ -151,7 +153,7 @@ streamline the creation of new Android Studio projects.
 
 <br />
 
-For more information, see [Create a project](https://developer.android.com/studio/projects/create-project).
+For more information, see [Create a project](https://developer.android.com/studio/projects/create-project.md.txt).
 
 <br />
 
@@ -233,7 +235,7 @@ modes:
 
 <br />
 
-In the [CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler), you can now inspect how
+In the [CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt), you can now inspect how
 long it takes your Java app to render each frame on the main UI thread and
 RenderThread. This data might be useful when investigating bottlenecks that
 cause UI jank and low framerates. For example, each frame that takes longer than
@@ -243,7 +245,7 @@ the 16ms required to maintain a smooth framerate is displayed in red.
 
 <br />
 
-To see frame rendering data, [record a trace](https://developer.android.com/studio/profile/cpu-profiler#method_traces)
+To see frame rendering data, [record a trace](https://developer.android.com/studio/profile/cpu-profiler.md.txt#method_traces)
 using a configuration that allows you to **Trace System Calls** . After recording
 the trace, look for info about each frame along the timeline for the recording
 under the section called **FRAMES**, as shown below.
@@ -255,7 +257,7 @@ under the section called **FRAMES**, as shown below.
 <br />
 
 To learn more about investigating and fixing framerate issues, read
-[Slow rendering](https://developer.android.com/topic/performance/issues/render).
+[Slow rendering](https://developer.android.com/topic/performance/issues/render.md.txt).
 
 <br />
 
@@ -317,7 +319,7 @@ you've previously accepted any related license agreements using the SDK Manager.
 <br />
 
 For more information, see
-[Auto-download missing packages with Gradle](https://developer.android.com/studio/intro/update#download-with-gradle).
+[Auto-download missing packages with Gradle](https://developer.android.com/studio/intro/update.md.txt#download-with-gradle).
 
 <br />
 
@@ -332,7 +334,7 @@ For more information, see
 Android Studio now includes support for static code analysis using
 [Clang-Tidy](http://clang.llvm.org/extra/clang-tidy/) for projects that include
 native code. To enable support for Clang-Tidy,
-[update your NDK](https://developer.android.com/ndk/guides#download-ndk) to r18 or higher.
+[update your NDK](https://developer.android.com/ndk/guides.md.txt#download-ndk) to r18 or higher.
 
 <br />
 
@@ -405,23 +407,26 @@ To specify a CMake version for Gradle to use, add the following to your module's
 
 <br />
 
-        android {
-            ...
-            externalNativeBuild {
-                cmake {
-                    ...
-                    version "3.10.2"
-                }
+```none
+    android {
+        ...
+        externalNativeBuild {
+            cmake {
+                ...
+                version "3.10.2"
             }
         }
-        
-      
+    }
+    
+  
+```
+
 <br />
 
 <br />
 
 For more information on configuring CMake in `build.gradle`, see
-[Manually configure Gradle](https://developer.android.com/studio/projects/gradle-external-native-builds#configure-gradle).
+[Manually configure Gradle](https://developer.android.com/studio/projects/gradle-external-native-builds.md.txt#configure-gradle).
 
 <br />
 
@@ -457,8 +462,8 @@ difficulty resolving version differences.
 
 <br />
 
-Android Studio now lets you build [Android App Bundles](https://developer.android.com/guide/app-bundle) with
-full support for [Google Play Instant](https://developer.android.com/topic/google-play-instant/overview). In
+Android Studio now lets you build [Android App Bundles](https://developer.android.com/guide/app-bundle.md.txt) with
+full support for [Google Play Instant](https://developer.android.com/topic/google-play-instant/overview.md.txt). In
 other words, you can now build and deploy both installed app and instant
 experiences from a single Android Studio project and include them in a single
 Android App Bundle.
@@ -478,12 +483,15 @@ base module:
 
 <br />
 
-        <manifest ... xmlns:dist="http://schemas.android.com/apk/distribution">
-            <dist:module dist:instant="true" />
-            ...
-        </manifest>
-        
-      
+```xml
+    <manifest ... xmlns:dist="http://schemas.android.com/apk/distribution">
+        <dist:module dist:instant="true" />
+        ...
+    </manifest>
+    
+  
+```
+
 <br />
 
 <br />
@@ -500,7 +508,7 @@ module.
 <br />
 
 To deploy your app to a local device as an instant experience,
-[edit your run configuration](https://developer.android.com/studio/run/rundebugconfig#editing) and check the
+[edit your run configuration](https://developer.android.com/studio/run/rundebugconfig.md.txt#editing) and check the
 box next to **General \> Deploy as instant app**.
 
 <br />

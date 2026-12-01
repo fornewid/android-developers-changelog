@@ -4,14 +4,16 @@ url: https://developer.android.com/develop/ui/views/components/settings/programm
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/components/settings/llms.txt
+
 # Create a hierarchy in code
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 You can create a hierarchy programmatically in
-[`onCreatePreferences()`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat#oncreatepreferences).
+[`onCreatePreferences()`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat.md.txt#oncreatepreferences).
 The following example demonstrates a programmatic approach to creating the same
 preference screen created through XML on the
-[overview](https://developer.android.com/develop/ui/views/components/settings#create_a_hierarchy) page. To
+[overview](https://developer.android.com/develop/ui/views/components/settings.md.txt#create_a_hierarchy) page. To
 create the screen programmatically, create each setting and set its relevant
 properties, then add it to the preference screen:
 
@@ -63,10 +65,10 @@ public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
 ```
 
 Adding a
-[`PreferenceCategory`](https://developer.android.com/reference/androidx/preference/PreferenceCategory) is
+[`PreferenceCategory`](https://developer.android.com/reference/androidx/preference/PreferenceCategory.md.txt) is
 similar. The following example demonstrates a programmatic approach to creating
 the preference screen seen in
-[Organize your settings](https://developer.android.com/develop/ui/views/components/settings/organize-your-settings#preference_categories).
+[Organize your settings](https://developer.android.com/develop/ui/views/components/settings/organize-your-settings.md.txt#preference_categories).
 The children are added to the `PreferenceCategory` and not to the root
 `PreferenceScreen`.
 

@@ -10,7 +10,7 @@ how to reduce your app's download size, which lets more users download your app.
 
 ## Upload your app with Android App Bundles
 
-Upload your app as an [*Android App Bundle*](https://developer.android.com/guide/app-bundle) to immediately
+Upload your app as an [*Android App Bundle*](https://developer.android.com/guide/app-bundle.md.txt) to immediately
 save app size when you publish to Google Play. Android App Bundle is an upload format that includes
 all your app's compiled code and resources but defers APK generation and signing to Google Play.
 
@@ -38,7 +38,7 @@ files include Java class files, resource files, and a file containing compiled r
 An APK contains the following directories:
 
 - `META-INF/`: contains the `CERT.SF` and `CERT.RSA` signature files, as well as the `MANIFEST.MF` manifest file.
-- `assets/`: contains the app's assets, which the app can retrieve using an `https://developer.android.com/reference/android/content/res/AssetManager` object.
+- `assets/`: contains the app's assets, which the app can retrieve using an `AssetManager` object.
 - `res/`: contains resources that aren't compiled into `resources.arsc`.
 - `lib/`: contains the compiled code that is specific to the software layer of a processor. This directory contains a subdirectory for each platform type, such as `armeabi`, `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`, and `mips`.
 
@@ -58,13 +58,13 @@ The size of your APK has an impact on how fast your app loads, how much memory i
 much power it consumes. You can make your APK smaller by reducing the number and size of the
 resources it contains. In particular, you can remove resources that your app no longer uses, and you
 can use scalable
-`https://developer.android.com/reference/android/graphics/drawable/Drawable` objects in
+`Drawable` objects in
 place of image files. This section discusses these methods and other ways you can reduce the
 resources in your app to decrease the overall size of your APK.
 
 ### Remove unused resources
 
-The [`lint`](https://developer.android.com/studio/write/lint) tool---a static code analyzer
+The [`lint`](https://developer.android.com/studio/write/lint.md.txt) tool---a static code analyzer
 included in Android Studio---detects resources in your `res/` folder that your code
 doesn't reference. When the `lint` tool discovers a potentially unused resource in your
 project, it prints a message like the following example:
@@ -122,7 +122,7 @@ APK size, see [Shrink, obfuscate, and optimize your app](https://developer.andro
 
 In Android Gradle Plugin 7.0 and later, you can declare the configurations that your app
 supports. Gradle passes this information to the build system using the
-`https://developer.android.com/reference/tools/gradle-api/7.2/com/android/build/api/dsl/BaseFlavor#resourceConfigurations()`
+`resourceConfigurations`
 flavor and the `defaultConfig` option. The build system then prevents resources from
 other unsupported configurations from appearing in the APK, reducing the APK's size. For more
 information about this feature, see
@@ -132,7 +132,7 @@ resources](https://developer.android.com/studio/build/shrink-code#unused-alt-res
 ### Minimize resource use from libraries
 
 When you develop an Android app, you usually use external libraries to improve your app's
-usability and versatility. For example, you might reference [AndroidX](https://developer.android.com/jetpack/androidx)
+usability and versatility. For example, you might reference [AndroidX](https://developer.android.com/jetpack/androidx.md.txt)
 to improve the user experience on earlier devices, or you can use
 [Google Play Services](https://developers.google.com/android/guides/overview) to retrieve
 automatic translations for text within your app.
@@ -148,15 +148,15 @@ mobile-friendly library to add specific functionality to your app.
 ### Native animated image decoding
 
 In Android 12 (API level 31), the NDK
-`https://developer.android.com/ndk/reference/group/image-decoder` API is expanded to decode
+`ImageDecoder` API is expanded to decode
 all frames and timing data from images that use the animated GIF and animated WebP file formats.
 
 Use `ImageDecoder` instead of third-party libraries to further
-[decrease APK size](https://developer.android.com/topic/performance/reduce-apk-size#minimize) and benefit from future
+[decrease APK size](https://developer.android.com/topic/performance/reduce-apk-size.md.txt#minimize) and benefit from future
 updates related to security and performance.
 
 For more details about the `ImageDecoder` API, refer to the
-`https://developer.android.com/ndk/reference/group/image-decoder` and the
+`API reference` and the
 [sample
 on GitHub](https://github.com/android/ndk-samples/tree/develop/webp/image-decoder).
 
@@ -185,7 +185,7 @@ an image in `drawable-nodpi/`. We recommend you include at least an `xxhdpi`
 image variant in your app.
 
 For more information about screen densities, see
-[Screen sizes and densities](https://developer.android.com/about/dashboards#Screens).
+[Screen sizes and densities](https://developer.android.com/about/dashboards.md.txt#Screens).
 
 ### Use drawable objects
 
@@ -270,14 +270,14 @@ format provides lossy compression and transparency, like JPG and PNG, and it can
 compression than either JPEG or PNG.
 
 You can convert existing BMP, JPG, PNG or static GIF images to WebP format using Android Studio.
-For more information, see [Create WebP images](https://developer.android.com/studio/write/convert-webp).
+For more information, see [Create WebP images](https://developer.android.com/studio/write/convert-webp.md.txt).
 
 ### Use vector graphics
 
 You can use vector graphics to create resolution-independent icons and other scalable media.
 You can use these graphics to greatly reduce your APK footprint. Vector images are represented in
 Android as
-`https://developer.android.com/reference/android/graphics/drawable/VectorDrawable`
+`VectorDrawable`
 objects. With a `VectorDrawable` object, a 100-byte file can generate a sharp image the
 size of the screen.
 
@@ -291,12 +291,12 @@ For more information about working with `VectorDrawable` objects, see
 ### Use vector graphics for animated images
 
 Don't use
-`https://developer.android.com/reference/android/graphics/drawable/AnimationDrawable`
+`AnimationDrawable`
 to create frame-by-frame animations, because doing so requires that you include a separate bitmap
 file for each frame of the animation, which drastically increases the size of your APK.
 
 Instead, use
-[`AnimatedVectorDrawableCompat`](https://developer.android.com/reference/androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat) to create
+[`AnimatedVectorDrawableCompat`](https://developer.android.com/reference/androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat.md.txt) to create
 [animated vector
 drawables](https://developer.android.com/develop/ui/views/animations/drawable-animation#AnimVector).
 
@@ -335,9 +335,9 @@ symbols from native libraries. Afterwards, you can compile your release build.
 
 When building the release version of your app, package uncompressed `.so` files in the
 APK by setting
-[`useLegacyPackaging`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging)
+[`useLegacyPackaging`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions.md.txt#uselegacypackaging)
 to `false` in your app's `build.gradle.kts` file. Disabling this flag prevents
-`https://developer.android.com/reference/android/content/pm/PackageManager` from
+`PackageManager` from
 copying `.so` files from the APK to the filesystem during installation. This method makes
 updates of your app smaller.
 
@@ -345,7 +345,7 @@ updates of your app smaller.
 
 Your APK might contain content that users download but never use, like additional language or
 per-screen-density resources. To help ensure a minimal download for your users, upload your app to
-Google Play [using Android App Bundles](https://developer.android.com/topic/performance/reduce-apk-size#app_bundle). Uploading app bundles lets Google
+Google Play [using Android App Bundles](https://developer.android.com/topic/performance/reduce-apk-size.md.txt#app_bundle). Uploading app bundles lets Google
 Play generate and serve optimized APKs for each user's device configuration so they download only
 the code and resources they need to run your app. You don't have to build, sign, and manage multiple
 APKs to support different devices, and users get smaller, more optimized downloads.

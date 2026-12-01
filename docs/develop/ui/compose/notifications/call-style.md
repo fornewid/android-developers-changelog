@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/notifications/call-style
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/notifications/llms.txt
+
 On Android 12.0 (API level 31) and later, the system provides the
 [`CallStyle`](https://developer.android.com/reference/android/app/Notification.CallStyle.md.txt) notification template to distinguish call notifications from
 other types of notifications. Use this template to create incoming or

@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 ### Beta 4.1
 
 |---|---|
@@ -114,8 +116,8 @@ the Android system and apps running on it **might not always work as expected**.
 
 Beta 4 also marks the second release since our [Platform Stability](https://developer.android.com/about/versions/16/overview#platform_stability)
 milestone, which means that Android 16 has reached final internal and external
-APIs and final app-facing behaviors. [Update your environment](https://developer.android.com/about/versions/16/setup-sdk) and start your
-final [compatibility testing](https://developer.android.com/about/versions/16/migration#compat) now so you can publish any necessary
+APIs and final app-facing behaviors. [Update your environment](https://developer.android.com/about/versions/16/setup-sdk.md.txt) and start your
+final [compatibility testing](https://developer.android.com/about/versions/16/migration.md.txt#compat) now so you can publish any necessary
 compatibility updates ahead of the final release.
 
 As with previous versions, Android 16 includes system changes. In some cases,
@@ -136,7 +138,7 @@ You can install this release on any of the following Google Pixel devices:
 - Pixel 8a
 - Pixel 9, 9a, 9 Pro, 9 Pro XL, and 9 Pro Fold
 
-See [Get Android 16](https://developer.android.com/about/versions/16/get) for details on how to get started.
+See [Get Android 16](https://developer.android.com/about/versions/16/get.md.txt) for details on how to get started.
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
@@ -146,8 +148,8 @@ Depending on your development and testing needs, you can also get Android 16 in
 the following ways:
 
 - Get Android 16 [on a partner device](https://developer.android.com/about/versions/16/devices)
-- Get Android 16 [on the Android Emulator](https://developer.android.com/about/versions/16/get#on_emulator)
-- Get a [Generic System Image](https://developer.android.com/about/versions/16/gsi-release-notes) (GSI)
+- Get Android 16 [on the Android Emulator](https://developer.android.com/about/versions/16/get.md.txt#on_emulator)
+- Get a [Generic System Image](https://developer.android.com/about/versions/16/gsi-release-notes.md.txt) (GSI)
 
 ### General advisories
 
@@ -157,7 +159,7 @@ Be aware of these general advisories about the release:
 - For users with accessibility needs, this release might not be appropriate for daily use.
 - Some apps might not function as expected when running on this release. This limitation includes Google's apps as well as other apps.
 - Android 16 Beta builds aren't [Compatibility Test Suite
-  (CTS)‑approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity) ([SafetyNet APIs are
+  (CTS)‑approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity.md.txt) ([SafetyNet APIs are
   deprecated](https://developer.android.com/privacy-and-security/safetynet/deprecation-timeline)) might not work normally on Android 16 Beta builds.
 
 ### Get support
@@ -168,7 +170,7 @@ you are encountering your issue.
 
 - **Support for device-specific issues, system issues, and issues with Google
   apps** : Use the Issue Tracker to create new issues and to view and track issues that you and other developers have submitted. Before creating your own issue, check the known issues listed on this page and search the lists of [top
-  open issues](https://developer.android.com/about/versions/16/top-issues) and [recently created issues](https://developer.android.com/about/versions/16/recent-issues) to see if someone else has already reported it. You can subscribe and vote for an issue by clicking **star this issue** . See [Where to report issues](https://developer.android.com/about/versions/16/feedback-qpr#templates) to find an issue template that best matches the type of issue that you are encountering.
+  open issues](https://developer.android.com/about/versions/16/top-issues) and [recently created issues](https://developer.android.com/about/versions/16/recent-issues) to see if someone else has already reported it. You can subscribe and vote for an issue by clicking **star this issue** . See [Where to report issues](https://developer.android.com/about/versions/16/feedback-qpr.md.txt#templates) to find an issue template that best matches the type of issue that you are encountering.
 - **Support for issues with other apps**: Contact the app developer directly.
 
 To discuss issues or ideas with other developers and users working with Android
@@ -195,7 +197,7 @@ sections and includes fixes for some issues that are not noted here.
 
 ### Apps
 
-- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all#art-changes):
+- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#art-changes):
   - HiddenApiBypass (`org.lsposed.hiddenapibypass:hiddenapibypass`)
   - FlyCore (`cn.fly:FlyCore`) before v2025.0224.1629
 
@@ -216,7 +218,7 @@ always work as expected**.
 Beta 3 also marks the [Platform
 Stability](https://developer.android.com/about/versions/16/overview#platform-stability) milestone, which
 means that Android 15 has reached final internal and external APIs and final
-app-facing behaviors. [Update your environment](https://developer.android.com/about/versions/16/setup-sdk)
+app-facing behaviors. [Update your environment](https://developer.android.com/about/versions/16/setup-sdk.md.txt)
 and start your final [compatibility
 testing](https://developer.android.com/about/versions/16/migration#compat) now so you can publish any
 necessary compatibility updates ahead of the final release.
@@ -225,7 +227,7 @@ As with previous versions, Android 16 includes system changes. In some cases,
 these changes can affect apps until they are updated to support Android 16, so
 you might see impacts ranging from minor issues to more significant limitations.
 In general, most apps will work as expected, as will most APIs and features, but
-please review any [known issues listed on this page](https://developer.android.com/about/versions/16/release-notes#ki-beta2) to get a better idea of
+please review any [known issues listed on this page](https://developer.android.com/about/versions/16/release-notes.md.txt#ki-beta2) to get a better idea of
 what to expect.
 
 #### Minor updates
@@ -272,7 +274,7 @@ will be offered an over-the-air (OTA) update to Beta 3.1.
 Android 16 Beta 3 includes new features and changes to try out
 with your apps:
 
-- [Local network permission](https://developer.android.com/privacy-and-security/local-network-permission)
+- [Local network permission](https://developer.android.com/privacy-and-security/local-network-permission.md.txt)
 - [Outline text for maximum text
   contrast](https://developer.android.com/about/versions/16/features#outline-text)
 
@@ -291,7 +293,7 @@ You can install this release on any of the following Google Pixel devices:
 - Pixel 9, 9 Pro, 9 Pro XL, and 9 Pro Fold
 - Pixel 9a
 
-If you're already running a Developer Preview or Beta build, you will automatically receive an over-the-air (OTA) update to Beta 3. Otherwise, see [Get Android 16](https://developer.android.com/about/versions/16/get) for details on how to get started.
+If you're already running a Developer Preview or Beta build, you will automatically receive an over-the-air (OTA) update to Beta 3. Otherwise, see [Get Android 16](https://developer.android.com/about/versions/16/get.md.txt) for details on how to get started.
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
@@ -304,11 +306,11 @@ the following ways:
 
 <!-- -->
 
-- Get Android 16 [on the Android Emulator](https://developer.android.com/about/versions/16/get#on_emulator).
+- Get Android 16 [on the Android Emulator](https://developer.android.com/about/versions/16/get.md.txt#on_emulator).
 
 <!-- -->
 
-- Get a [generic system image (GSI)](https://developer.android.com/about/versions/16/get#on_gsi).
+- Get a [generic system image (GSI)](https://developer.android.com/about/versions/16/get.md.txt#on_gsi).
 
 ### General advisories
 
@@ -337,7 +339,7 @@ support depends on where you are encountering your issue.
   subscribe and vote for an issue by clicking **star this issue**
   ![](https://developer.android.com/static/images/shared/star-issue.svg).
 
-  See [Where to report issues](https://developer.android.com/about/versions/16/feedback-qpr#templates) to find an issue template that best matches
+  See [Where to report issues](https://developer.android.com/about/versions/16/feedback-qpr.md.txt#templates) to find an issue template that best matches
   the type of issue that you are encountering.
 - **Support for issues with other apps**: Contact the app developer directly.
 
@@ -379,7 +381,7 @@ need to file additional reports for similar issues.
 
 ### Apps
 
-- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all#art-changes):
+- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#art-changes):
   - HiddenApiBypass (`org.lsposed.hiddenapibypass:hiddenapibypass`)
   - FlyCore (`cn.fly:FlyCore`) before v2025.0224.1629
 - The audio for the YouTube app sometimes continues playing in the background if, after the video is paused, the app is minimized, and then a video is played through another app.
@@ -400,7 +402,7 @@ As with previous versions, Android 16 includes system changes. In some cases,
 these changes can affect apps until they are updated to support Android 16, so
 you might see impacts ranging from minor issues to more significant limitations.
 In general, most apps will work as expected, as will most APIs and features, but
-please review any [known issues listed on this page](https://developer.android.com/about/versions/16/release-notes#ki-beta2) to get a better idea of
+please review any [known issues listed on this page](https://developer.android.com/about/versions/16/release-notes.md.txt#ki-beta2) to get a better idea of
 what to expect.
 
 #### Minor updates
@@ -428,22 +430,22 @@ will be offered an over-the-air (OTA) update to Beta 2.1.
 Android 16 Beta 2 includes new features and changes to try out
 with your apps:
 
-- [Abandoned empty jobs stop reason](https://developer.android.com/about/versions/16/behavior-changes-all#abandoned-job-stop-reason)
-- [16 KB page size compatibility mode](https://developer.android.com/about/versions/16/behavior-changes-all#16-kb-compatibility-mode)
-- [Improved security against Intent redirection attacks](https://developer.android.com/about/versions/16/behavior-changes-all#intent-redirect-attacks)
-- [Edge to edge opt-out going away](https://developer.android.com/about/versions/16/behavior-changes-16#edge-to-edge)
-- [Elegant font APIs deprecated and disabled](https://developer.android.com/about/versions/16/behavior-changes-16#elegant-text-height)
-- [Hybrid auto-exposure](https://developer.android.com/about/versions/16/features#hybrid-auto-exposure)
-- [Precise color temperature and tint adjustments](https://developer.android.com/about/versions/16/features#color-temperature-tint)
-- [Motion photo capture intent actions](https://developer.android.com/about/versions/16/features#motion-photos)
-- [UltraHDR image enhancements](https://developer.android.com/about/versions/16/features#ultra-hdr)
-- [Custom graphical effects with AGSL](https://developer.android.com/about/versions/16/features#agsl)
-- [Measurement system customization](https://developer.android.com/about/versions/16/features#measurement-systems)
-- [Content handling for live wallpapers](https://developer.android.com/about/versions/16/features#live-wallpapers)
-- [Headroom APIs in ADPF](https://developer.android.com/about/versions/16/features#headroom-apis)
-- [Key sharing API](https://developer.android.com/about/versions/16/features#key-sharing)
-- [Standardized picture and audio quality framework for TVs](https://developer.android.com/about/versions/16/features#media-quality-apis)
-- [Improved accessibility APIs](https://developer.android.com/about/versions/16/features#a11y-apis)
+- [Abandoned empty jobs stop reason](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#abandoned-job-stop-reason)
+- [16 KB page size compatibility mode](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#16-kb-compatibility-mode)
+- [Improved security against Intent redirection attacks](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#intent-redirect-attacks)
+- [Edge to edge opt-out going away](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#edge-to-edge)
+- [Elegant font APIs deprecated and disabled](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#elegant-text-height)
+- [Hybrid auto-exposure](https://developer.android.com/about/versions/16/features.md.txt#hybrid-auto-exposure)
+- [Precise color temperature and tint adjustments](https://developer.android.com/about/versions/16/features.md.txt#color-temperature-tint)
+- [Motion photo capture intent actions](https://developer.android.com/about/versions/16/features.md.txt#motion-photos)
+- [UltraHDR image enhancements](https://developer.android.com/about/versions/16/features.md.txt#ultra-hdr)
+- [Custom graphical effects with AGSL](https://developer.android.com/about/versions/16/features.md.txt#agsl)
+- [Measurement system customization](https://developer.android.com/about/versions/16/features.md.txt#measurement-systems)
+- [Content handling for live wallpapers](https://developer.android.com/about/versions/16/features.md.txt#live-wallpapers)
+- [Headroom APIs in ADPF](https://developer.android.com/about/versions/16/features.md.txt#headroom-apis)
+- [Key sharing API](https://developer.android.com/about/versions/16/features.md.txt#key-sharing)
+- [Standardized picture and audio quality framework for TVs](https://developer.android.com/about/versions/16/features.md.txt#media-quality-apis)
+- [Improved accessibility APIs](https://developer.android.com/about/versions/16/features.md.txt#a11y-apis)
 
 #### Top resolved issues
 
@@ -473,7 +475,7 @@ need to file additional reports for similar issues.
 
 ##### Apps
 
-- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all#art-changes):
+- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#art-changes):
   - HiddenApiBypass (`org.lsposed.hiddenapibypass:hiddenapibypass`)
   - FlyCore (`cn.fly:FlyCore`) before v2025.0224.1629
 - The audio for the YouTube app sometimes continues playing in the background if, after the video is paused, the app is minimized, and then a video is played through another app.
@@ -494,7 +496,7 @@ As with previous versions, Android 16 includes system changes. In some cases,
 these changes can affect apps until they are updated to support Android 16, so
 you might see impacts ranging from minor issues to more significant limitations.
 In general, most apps will work as expected, as will most APIs and features, but
-please review any [known issues listed on this page](https://developer.android.com/about/versions/16/release-notes#ki-beta2) to get a better idea of
+please review any [known issues listed on this page](https://developer.android.com/about/versions/16/release-notes.md.txt#ki-beta2) to get a better idea of
 what to expect.
 
 #### What's new in Beta 1
@@ -502,23 +504,23 @@ what to expect.
 Android 16 Beta 1 includes new features and changes to try out
 with your apps:
 
-- [Ordered broadcast priority scope no longer global](https://developer.android.com/about/versions/16/behavior-changes-all#ordered-broadcast-priority)
-- [ART internal changes](https://developer.android.com/about/versions/16/behavior-changes-all#art-changes)
-- [Support for 3-button navigation](https://developer.android.com/about/versions/16/behavior-changes-all#three-button-predictive-back)
-- [Virtual device owner overrides](https://developer.android.com/about/versions/16/behavior-changes-all#virtual-device-owner-overrides)
-- [Migration or opt-out required for predictive back](https://developer.android.com/about/versions/16/behavior-changes-16#predictive-back)
-- [Fixed rate work scheduling optimization](https://developer.android.com/about/versions/16/behavior-changes-16#schedule-at-fixed-rate)
-- [Adaptive layouts](https://developer.android.com/about/versions/16/behavior-changes-16#adaptive-layouts)
-- [Health and fitness permissions](https://developer.android.com/about/versions/16/behavior-changes-16#health-fitness-permissions)
-- [Progress-centric notifications](https://developer.android.com/about/versions/16/features/progress-centric-notifications)
-- [Supplemental descriptions](https://developer.android.com/about/versions/16/features#supplemental-descriptions)
-- [Required form fields](https://developer.android.com/about/versions/16/features#required-form-fields)
-- [Camera night mode scene detection](https://developer.android.com/about/versions/16/features#night-mode-scene-detection)
-- [Generic ranging APIs](https://developer.android.com/about/versions/16/features#generic-ranging)
-- [Advanced Professional Video](https://developer.android.com/about/versions/16/features#apv)
-- [Vertical text](https://developer.android.com/about/versions/16/features#vertical-text)
-- [Phone as microphone input for voice calls with LEA hearing aids](https://developer.android.com/about/versions/16/features#lea-phone-input)
-- [Ambient volume controls for LEA hearing aids](https://developer.android.com/about/versions/16/features#lea-ambient-volume)
+- [Ordered broadcast priority scope no longer global](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#ordered-broadcast-priority)
+- [ART internal changes](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#art-changes)
+- [Support for 3-button navigation](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#three-button-predictive-back)
+- [Virtual device owner overrides](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#virtual-device-owner-overrides)
+- [Migration or opt-out required for predictive back](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#predictive-back)
+- [Fixed rate work scheduling optimization](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#schedule-at-fixed-rate)
+- [Adaptive layouts](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#adaptive-layouts)
+- [Health and fitness permissions](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#health-fitness-permissions)
+- [Progress-centric notifications](https://developer.android.com/about/versions/16/features/progress-centric-notifications.md.txt)
+- [Supplemental descriptions](https://developer.android.com/about/versions/16/features.md.txt#supplemental-descriptions)
+- [Required form fields](https://developer.android.com/about/versions/16/features.md.txt#required-form-fields)
+- [Camera night mode scene detection](https://developer.android.com/about/versions/16/features.md.txt#night-mode-scene-detection)
+- [Generic ranging APIs](https://developer.android.com/about/versions/16/features.md.txt#generic-ranging)
+- [Advanced Professional Video](https://developer.android.com/about/versions/16/features.md.txt#apv)
+- [Vertical text](https://developer.android.com/about/versions/16/features.md.txt#vertical-text)
+- [Phone as microphone input for voice calls with LEA hearing aids](https://developer.android.com/about/versions/16/features.md.txt#lea-phone-input)
+- [Ambient volume controls for LEA hearing aids](https://developer.android.com/about/versions/16/features.md.txt#lea-ambient-volume)
 
 #### Top resolved issues
 
@@ -544,7 +546,7 @@ need to file additional reports for similar issues.
 
 ##### Apps
 
-- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all#art-changes):
+- Apps that depend on any of the following libraries might experience intermittent crashes and other stability issues because these libraries rely on [internal ART structures](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#art-changes):
   - HiddenApiBypass (`org.lsposed.hiddenapibypass:hiddenapibypass`)
   - FlyCore (`cn.fly:FlyCore`) before v2025.0224.1629
 - The audio for the YouTube app sometimes continues playing in the background if, after the video is paused, the app is minimized, and then a video is played through another app.
@@ -580,17 +582,17 @@ still in active development, so the Android system and apps running on it
 Android 16 Developer Preview 2 includes new features and changes to try out
 with your apps:
 
-- [JobScheduler quota optimizations](https://developer.android.com/about/versions/16/behavior-changes-all#job-quota-opt)
-- [Deprecating disruptive accessibility announcements](https://developer.android.com/about/versions/16/behavior-changes-all#disruptive-a11y)
-- [Predictive back updates](https://developer.android.com/about/versions/16/features#predictive-back-updates)
-- [Richer haptics](https://developer.android.com/about/versions/16/features#rich-haptics)
-- [System-triggered profiling](https://developer.android.com/about/versions/16/features#system-triggered-profiling)
-- [Start component in ApplicationStartInfo](https://developer.android.com/about/versions/16/features#start-component)
-- [Better job introspection](https://developer.android.com/about/versions/16/features#feature-pending-job-reason-history)
-- [Adaptive refresh rate](https://developer.android.com/about/versions/16/features#arr)
-- [Ranging with enhanced security](https://developer.android.com/about/versions/16/features#secure-ranging)
-- [Photo picker improvements](https://developer.android.com/about/versions/16/features#photo-picker-improvements)
-- [Health Connect updates](https://developer.android.com/about/versions/16/features#health-connect)
+- [JobScheduler quota optimizations](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#job-quota-opt)
+- [Deprecating disruptive accessibility announcements](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#disruptive-a11y)
+- [Predictive back updates](https://developer.android.com/about/versions/16/features.md.txt#predictive-back-updates)
+- [Richer haptics](https://developer.android.com/about/versions/16/features.md.txt#rich-haptics)
+- [System-triggered profiling](https://developer.android.com/about/versions/16/features.md.txt#system-triggered-profiling)
+- [Start component in ApplicationStartInfo](https://developer.android.com/about/versions/16/features.md.txt#start-component)
+- [Better job introspection](https://developer.android.com/about/versions/16/features.md.txt#feature-pending-job-reason-history)
+- [Adaptive refresh rate](https://developer.android.com/about/versions/16/features.md.txt#arr)
+- [Ranging with enhanced security](https://developer.android.com/about/versions/16/features.md.txt#secure-ranging)
+- [Photo picker improvements](https://developer.android.com/about/versions/16/features.md.txt#photo-picker-improvements)
+- [Health Connect updates](https://developer.android.com/about/versions/16/features.md.txt#health-connect)
 
 #### Top resolved issues
 
@@ -637,10 +639,10 @@ work as expected**.
 Android 16 Developer Preview 1 is the start of Android having more frequent API
 releases as part of our effort to drive faster innovation in apps and devices.
 
-- [Two Android API releases in 2025](https://developer.android.com/about/versions/16/features#two-android)
-- [Photo picker improvements](https://developer.android.com/about/versions/16/features#photo-picker-improvements)
-- [Health Connect updates](https://developer.android.com/about/versions/16/features#health-connect)
-- [Privacy Sandbox on Android](https://developer.android.com/about/versions/16/features#privacy-sandbox)
+- [Two Android API releases in 2025](https://developer.android.com/about/versions/16/features.md.txt#two-android)
+- [Photo picker improvements](https://developer.android.com/about/versions/16/features.md.txt#photo-picker-improvements)
+- [Health Connect updates](https://developer.android.com/about/versions/16/features.md.txt#health-connect)
+- [Privacy Sandbox on Android](https://developer.android.com/about/versions/16/features.md.txt#privacy-sandbox)
 
 #### Known issues
 

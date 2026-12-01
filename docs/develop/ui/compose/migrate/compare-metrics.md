@@ -74,7 +74,7 @@ when adopting Compose. For example, the [Play Store team](https://android-develo
 that **writing UI requires much less code, sometimes up to 50%**, thereby
 increasing productivity and maintainability of code.
 
-You can read more case studies in [Adopt Compose for Teams](https://developer.android.com/develop/ui/compose/adopt/for-large-teams).
+You can read more case studies in [Adopt Compose for Teams](https://developer.android.com/develop/ui/compose/adopt/for-large-teams.md.txt).
 
 ## Runtime performance
 

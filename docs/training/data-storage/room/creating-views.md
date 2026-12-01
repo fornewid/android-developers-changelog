@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/creating-views
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/llms.txt
+
 The [Room persistence library](https://developer.android.com/training/data-storage/room.md.txt) supports
 [SQLite database views](https://www.sqlite.org/lang_createview.html), which let you encapsulate a query
 in a class. Room refers to these query-backed classes as *views* , and you can

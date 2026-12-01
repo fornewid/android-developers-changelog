@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/compose/details
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/compose/llms.txt
+
 Many TV apps include content detail pages with relevant metadata for a given
 piece of content (i.e. a specific movie). Detail pages can be implemented as a
 composable function, taking metadata of the selected content as its argument.

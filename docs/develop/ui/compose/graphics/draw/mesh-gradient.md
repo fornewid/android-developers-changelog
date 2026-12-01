@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/draw/mesh-gradien
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 Mesh gradients create complex, multi-directional color transitions using a 2D
 grid of patches. Unlike linear or radial gradients, mesh gradients smoothly
 interpolate colors across a 2D grid. Use mesh gradients instead of stacking

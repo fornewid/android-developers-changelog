@@ -67,24 +67,24 @@ layouts for different screen sizes. If necessary, you can restrict your app's
 availability to certain devices through Google Play Store based on the following
 device characteristics:
 
-- [Device features](https://developer.android.com/guide/practices/compatibility#Features)
-- [Platform version](https://developer.android.com/guide/practices/compatibility#Versions)
-- [Screen configuration](https://developer.android.com/guide/practices/compatibility#Screens)
+- [Device features](https://developer.android.com/guide/practices/compatibility.md.txt#Features)
+- [Platform version](https://developer.android.com/guide/practices/compatibility.md.txt#Versions)
+- [Screen configuration](https://developer.android.com/guide/practices/compatibility.md.txt#Screens)
 
 ### Device features
 
 To manage your app's availability based on device features, Android defines
 *feature IDs* for any hardware or software feature that might not be
 available on all devices. For example, the feature ID for the compass sensor is
-`https://developer.android.com/reference/android/content/pm/PackageManager#FEATURE_SENSOR_COMPASS`,
+`FEATURE_SENSOR_COMPASS`,
 and the feature ID for app widgets is
-`https://developer.android.com/reference/android/content/pm/PackageManager#FEATURE_APP_WIDGETS`.
+`FEATURE_APP_WIDGETS`.
 
 If necessary, you can prevent users from installing your app when their
 devices don't provide a necessary feature by declaring the feature using a
-[`<uses-feature>`](https://developer.android.com/guide/topics/manifest/uses-feature-element)
+[`<uses-feature>`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt)
 element in your app's
-[manifest file](https://developer.android.com/guide/topics/manifest/manifest-intro).
+[manifest file](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt).
 
 For example, if your app doesn't make sense on a device that lacks a compass
 sensor, you can declare the compass sensor as a requirement with the following
@@ -105,12 +105,12 @@ app requires, the user can't install your app.
 
 However, if your app's primary functionality doesn't *require* a
 device feature, set the
-[`required`](https://developer.android.com/guide/topics/manifest/uses-feature-element#required)
+[`required`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#required)
 attribute to `"false"` and check for the device feature at runtime.
 If the app feature isn't available on the current device, gracefully degrade the
 corresponding app feature. For example, you can query whether a feature is
 available by calling
-`https://developer.android.com/reference/android/content/pm/PackageManager#hasSystemFeature(java.lang.String)`
+`hasSystemFeature()`
 like this:
 
 ### Kotlin
@@ -134,11 +134,11 @@ if (!pm.hasSystemFeature(PackageManager.FEATURE_SENSOR_COMPASS)) {
 
 For information about all the filters you can use to control the availability
 of your app through Google Play Store, see the
-[Filters on Google Play](https://developer.android.com/google/play/filters)
+[Filters on Google Play](https://developer.android.com/google/play/filters.md.txt)
 documentation.
 
 > [!NOTE]
-> **Note:** Some [system permissions](https://developer.android.com/guide/topics/permissions) implicitly require the availability of a device feature. For example, if your app requests permission to access `https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH`, this implicitly requires the `https://developer.android.com/reference/android/content/pm/PackageManager#FEATURE_BLUETOOTH` device feature. You can disable filtering based on this feature and make your app available to devices without Bluetooth by setting the `required` attribute to `"false"` in the `<uses-feature>` tag. For more information about implicitly required device features, read [Permissions
+> **Note:** Some [system permissions](https://developer.android.com/guide/topics/permissions) implicitly require the availability of a device feature. For example, if your app requests permission to access `BLUETOOTH`, this implicitly requires the `FEATURE_BLUETOOTH` device feature. You can disable filtering based on this feature and make your app available to devices without Bluetooth by setting the `required` attribute to `"false"` in the `<uses-feature>` tag. For more information about implicitly required device features, read [Permissions
 > that imply feature requirements](https://developer.android.com/guide/topics/manifest/uses-feature-element#permissions).
 
 ### Platform version
@@ -147,13 +147,13 @@ Different devices might run different versions of the Android platform, such
 as Android 12 or Android 13. Each successive platform version often adds APIs
 not available in the previous version. To indicate which set of APIs are
 available, each platform version specifies an
-[API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels).
+[API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#ApiLevels).
 For example, Android 12 is API level 31, and Android 13 is API level 33.
 
 You must specify the
-[`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#min)
+[`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#min)
 and
-[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target)
+[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target)
 values in your `build.gradle` file:
 
 ### Kotlin
@@ -206,9 +206,9 @@ runtime and gracefully degrade the corresponding features when the API level is
 too low. In this case, set the `minSdkVersion` to the lowest value
 possible for your app's primary functionality, then compare the current system's
 version,
-`https://developer.android.com/reference/android/os/Build.VERSION#SDK_INT`,
+`SDK_INT`,
 to the codename constant in
-`https://developer.android.com/reference/android/os/Build.VERSION_CODES`
+`Build.VERSION_CODES`
 that corresponds to the API level you want to check, as shown in the following
 example:
 
@@ -278,16 +278,16 @@ Filtering for technical compatibility---such as required hardware
 components---is always based on information contained within your APK or AAB
 file. But filtering for nontechnical reasons---such as geographic
 locale---is always handled in the
-[Google Play Console](https://developer.android.com/distribute/console).
+[Google Play Console](https://developer.android.com/distribute/console.md.txt).
 
 ## Additional resources:
 
-[App resources overview](https://developer.android.com/guide/topics/resources/providing-resources)
+[App resources overview](https://developer.android.com/guide/topics/resources/providing-resources.md.txt)
 :   Information about how Android apps are structured to separate app
     resources from the app code, including how you can provide alternative
     resources for specific device configurations.
 
-[Filters on Google Play](https://developer.android.com/google/play/filters)
+[Filters on Google Play](https://developer.android.com/google/play/filters.md.txt)
 :   Information about the different ways Google Play Store can prevent your
     app from being installed on different devices.
 

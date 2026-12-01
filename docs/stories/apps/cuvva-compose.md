@@ -4,6 +4,8 @@ url: https://developer.android.com/stories/apps/cuvva-compose
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/stories/llms.txt
+
 [Cuvva](https://www.cuvva.com/) is making insurance radically better
 by giving you a truly flexible way to manage your cover, all from your phone.
 The Android engineers at Cuvva got to spend some time re-architecting their app

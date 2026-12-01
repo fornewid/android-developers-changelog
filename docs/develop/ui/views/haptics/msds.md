@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/haptics/msds
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/haptics/llms.txt
+
 The page describes how to enrich applications with audio-haptic feedback
 following the guidelines from the Multisensory Design System (MSDS).
 keywords_public: \>

@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/ui/data
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 To assure users that their data is being read correctly, clearly show how your
 app obtains data, which comes from the
 [`packageName` property of the `DataOrigin` class](https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/metadata/DataOrigin.md.txt#packageName()).

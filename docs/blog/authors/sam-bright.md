@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/blog/authors/llms.txt
 
-1 post ![](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_yveuL.webp)
+1 post ![](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)
 
 # Sam Bright
 

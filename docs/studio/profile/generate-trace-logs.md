@@ -15,7 +15,7 @@ later. You can then view each trace log using the Android Studio
 [CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt).
 
 You can also
-[start and stop tracing in the CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt#method_traces)
+[start and stop tracing in the CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt)
 without instrumenting your app's code.
 
 Before you start generating trace logs, make sure your app has added logic to

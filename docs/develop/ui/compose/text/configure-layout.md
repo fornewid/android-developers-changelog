@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/configure-layout
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
+
 This page describes how to configure your text layout with parameters like
 `maxLines` and `overflow`.
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/shrinking
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 Minimizing APK size is an important aspect of developing a good Android
 app. This is particularly true when targeting developing markets, and
 also when developing an Android Instant App. For such cases, it may be desirable

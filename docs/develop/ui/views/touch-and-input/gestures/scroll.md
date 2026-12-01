@@ -4,12 +4,14 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/gestures/scr
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/gestures/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use touch and input in Compose. [Scrolling →](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/scroll) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
 
 In Android, scrolling is typically achieved by using the
-`https://developer.android.com/reference/android/widget/ScrollView`
+`ScrollView`
 class. Nest any standard layout that might extend beyond the bounds of its
 container in a `ScrollView` to provide a scrollable view managed by
 the framework. Implementing a custom scroller is only necessary for special
@@ -17,9 +19,9 @@ scenarios. This document describes how to display a scrolling effect in response
 to touch gestures using *scrollers*.
 
 Your app can use
-scrollers---`https://developer.android.com/reference/android/widget/Scroller`
+scrollers---`Scroller`
 or
-`https://developer.android.com/reference/android/widget/OverScroller`---to
+`OverScroller`---to
 collect the data needed to produce a scrolling animation in response to a touch
 event. They are similar, but `OverScroller` also includes methods for
 indicating to users when they reach the content edges after a pan or fling
@@ -29,7 +31,7 @@ gesture.
 - On Android 11 (API level 30) and earlier, the boundaries display a "glow" effect after a drag or fling gesture to the edge.
 
 The `InteractiveChart` sample in this document uses the
-`https://developer.android.com/reference/android/widget/EdgeEffect`
+`EdgeEffect`
 class to display these overscroll effects.
 
 > [!NOTE]
@@ -39,7 +41,7 @@ class to display these overscroll effects.
 >
 > You generally only need to use scrollers when implementing scrolling
 > yourself. `ScrollView` and
-> `https://developer.android.com/reference/android/widget/HorizontalScrollView`
+> `HorizontalScrollView`
 > do all of this for you if you nest your layout within them.
 
 You can use a scroller to animate scrolling over time, using
@@ -60,14 +62,14 @@ the "window" of content you're looking at. When scrolling is in both the
 `InteractiveChart` sample app in this document illustrates two
 different types of scrolling, dragging and flinging:
 
-- **Dragging:** this is the type of scrolling that occurs when a user drags their finger across the touchscreen. You can implement dragging by overriding `https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener#onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float)` in `https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener`. For more information about dragging, see [Drag and scale](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scale).
-- **Flinging:** this is the type of scrolling that occurs when a user drags and lifts their finger quickly. After the user lifts their finger, you generally want to keep moving the viewport, but decelerate until the viewport stops moving. You can implement flinging by overriding `https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener#onFling(android.view.MotionEvent, android.view.MotionEvent, float, float)` in `GestureDetector.OnGestureListener` and using a scroller object.
+- **Dragging:** this is the type of scrolling that occurs when a user drags their finger across the touchscreen. You can implement dragging by overriding `onScroll()` in `GestureDetector.OnGestureListener`. For more information about dragging, see [Drag and scale](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scale.md.txt).
+- **Flinging:** this is the type of scrolling that occurs when a user drags and lifts their finger quickly. After the user lifts their finger, you generally want to keep moving the viewport, but decelerate until the viewport stops moving. You can implement flinging by overriding `onFling()` in `GestureDetector.OnGestureListener` and using a scroller object.
 - **Panning:** scrolling simultaneously along both the *x*- and *y*-axes is called *panning*.
 
 It's common to use scroller objects in conjunction with a fling gesture, but
 you can use them in any context where you want the UI to display scrolling in
 response to a touch event. For example, you can override
-`https://developer.android.com/reference/android/view/View#onTouchEvent(android.view.MotionEvent)`
+`onTouchEvent()`
 to process touch events directly and produce a scrolling effect or a
 "snap-to-page" animation in response to those touch events.
 
@@ -76,14 +78,14 @@ to process touch events directly and produce a scrolling effect or a
 The following Android components contain built-in support for scrolling and
 overscrolling behavior:
 
-- `https://developer.android.com/reference/android/widget/GridView`
-- `https://developer.android.com/reference/android/widget/HorizontalScrollView`
-- `https://developer.android.com/reference/android/widget/ListView`
-- `https://developer.android.com/reference/androidx/core/widget/NestedScrollView`
-- `https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView`
-- `https://developer.android.com/reference/android/widget/ScrollView`
-- `https://developer.android.com/reference/kotlin/androidx/viewpager/widget/ViewPager`
-- `https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2`
+- `GridView`
+- `HorizontalScrollView`
+- `ListView`
+- `NestedScrollView`
+- `RecyclerView`
+- `ScrollView`
+- `ViewPager`
+- `ViewPager2`
 
 If your app needs to support scrolling and overscrolling inside a different
 component, complete the following steps:
@@ -97,15 +99,15 @@ component, complete the following steps:
 
 This section describes how to create your own scroller if your app uses a
 component that doesn't
-[contain built-in support](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll#components-built-in-support) for
+[contain built-in support](https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll.md.txt#components-built-in-support) for
 scrolling and overscrolling.
 
 The following snippet comes from the
 [`InteractiveChart`
 sample](https://android.googlesource.com/platform/frameworks/base/+/8c4a8243c77bcbd434fb30587be2feffd2835728/docs/html/training/gestures/scroll.jd). It uses a
-`https://developer.android.com/reference/android/view/GestureDetector`
+`GestureDetector`
 and overrides the
-`https://developer.android.com/reference/android/view/GestureDetector.SimpleOnGestureListener`
+`GestureDetector.SimpleOnGestureListener`
 method `onFling()`. It uses `OverScroller` to track the
 fling gesture. If the user reaches the content edges after they perform the
 fling gesture, the container indicates when the user reaches the end of the
@@ -116,7 +118,7 @@ runs:
 - On Android 11 and earlier, the visual elements display a glow effect.
 
 > [!NOTE]
-> **Note:** The `InteractiveChart` sample app displays a chart that you can zoom, pan, or scroll. In the following snippet, `contentRect` represents the rectangle coordinates within the view that the chart is drawn into. At any given time, a subset of the total chart domain and range are drawn into this rectangular area. `currentViewport` represents the portion of the chart that is visible on the screen. Because pixel offsets are generally treated as integers, `contentRect` is of the type `https://developer.android.com/reference/android/graphics/Rect`. Because the graph domain and range are decimal or float values, `currentViewport` is of the type `https://developer.android.com/reference/android/graphics/RectF`.
+> **Note:** The `InteractiveChart` sample app displays a chart that you can zoom, pan, or scroll. In the following snippet, `contentRect` represents the rectangle coordinates within the view that the chart is drawn into. At any given time, a subset of the total chart domain and range are drawn into this rectangular area. `currentViewport` represents the portion of the chart that is visible on the screen. Because pixel offsets are generally treated as integers, `contentRect` is of the type `Rect`. Because the graph domain and range are decimal or float values, `currentViewport` is of the type `RectF`.
 
 The first part of the following snippet shows the implementation of
 `onFling()`:
@@ -296,19 +298,19 @@ private void fling(int velocityX, int velocityY) {
 ```
 
 When `onFling()` calls
-`https://developer.android.com/reference/androidx/core/view/ViewCompat#postInvalidateOnAnimation(android.view.View)`,
+`postInvalidateOnAnimation()`,
 it triggers
-`https://developer.android.com/reference/android/view/View#computeScroll()`
+`computeScroll()`
 to update the values for *x* and *y*. This is typically done when a
 view child is animating a scroll using a scroller object, as shown the preceding
 example.
 
 Most views pass the scroller object's *x* and *y* position directly
 to
-`https://developer.android.com/reference/android/view/View#scrollTo(int, int)`.
+`scrollTo()`.
 The following implementation of `computeScroll()` takes a different
 approach: it calls
-`https://developer.android.com/reference/android/widget/OverScroller#computeScrollOffset()`
+`computeScrollOffset()`
 to get the current location of *x* and *y*. When the criteria for
 displaying an overscroll "glow" edge effect are met--- that is, the display
 is zoomed in, *x* or *y* is out of bounds, and the app isn't already

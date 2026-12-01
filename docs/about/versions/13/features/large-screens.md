@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/13/features/large-screens
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/13/features/llms.txt
+
 ![Android 13 makes Android even better on large
 screens](https://developer.android.com/static/images/about/versions/13/13-devices-screens.svg)
 
@@ -15,13 +17,13 @@ look their best on tablets and other large-screen devices.
 Get started by [setting up a virtual
 device](https://developer.android.com/about/versions/13/get#large-screen-avd) for the Android Emulator in
 Android Studio or by getting Android 13 on a large screen device from our
-[device-maker partners](https://developer.android.com/about/versions/13/features/large-screens#large-screen-partners).
+[device-maker partners](https://developer.android.com/about/versions/13/features/large-screens.md.txt#large-screen-partners).
 
 If you're just getting started with large screens development, check out [Large
 Screens and Foldables](https://developer.android.com/large-screens) guides to read the latest guidance and
 techniques for building great experiences on these devices.
 
-Here's a look at what's new and [some ideas about what to test](https://developer.android.com/about/versions/13/features/large-screens#what-to-test)
+Here's a look at what's new and [some ideas about what to test](https://developer.android.com/about/versions/13/features/large-screens.md.txt#what-to-test)
 in your app.
 
 ## An OS optimized for large screens
@@ -49,7 +51,7 @@ their choices.
 
 Starting in 12L, when the virtual display is rendered on the surface, the
 virtual display is scaled to fit the surface using a process similar to the
-[`centerInside`](https://developer.android.com/reference/android/widget/ImageView#attr_android:scaleType)
+[`centerInside`](https://developer.android.com/reference/android/widget/ImageView.md.txt#attr_android:scaleType)
 option of `ImageView`.
 
 The new scaling approach improves screen casting to televisions and other
@@ -87,7 +89,7 @@ whether they are resizable.
 
 With split-screen mode becoming more accessible, and with the change in Android
 12 that lets users launch all apps into split-screen, we strongly recommend that
-you [test your apps in split-screen mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode#api_level_31_or_higher).
+you [test your apps in split-screen mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt#api_level_31_or_higher).
 
 ### For developers: Handle dynamic changes in inset sizes
 
@@ -98,16 +100,16 @@ When used with gesture navigation, the Taskbar can be hidden and shown
 dynamically. If your app already uses the inset information to draw its UI,
 it needs to take into account the possibility that the size of the inset
 may change while the app is in the resumed state. In these cases, your app needs
-to call [`setOnApplyWindowInsetsListener`](https://developer.android.com/reference/androidx/core/view/ViewCompat#setOnApplyWindowInsetsListener(android.view.View,androidx.core.view.OnApplyWindowInsetsListener))
+to call [`setOnApplyWindowInsetsListener`](https://developer.android.com/reference/androidx/core/view/ViewCompat.md.txt#setOnApplyWindowInsetsListener(android.view.View,androidx.core.view.OnApplyWindowInsetsListener))
 and handle changes in the inset's dimensions as described in
 [System bars insets](https://developer.android.com/training/gestures/edge-to-edge#system-bars-insets).
 
 > [!NOTE]
-> **Note:** Although the Taskbar doesn't have its own inset type, its dimension can be retrieved using [`WindowInsetsCompat.Type.navigationBars()`](https://developer.android.com/reference/kotlin/androidx/core/view/WindowInsetsCompat.Type#navigationBars()) or [`WindowInsetsCompat.Type.systemBars()`](https://developer.android.com/reference/kotlin/androidx/core/view/WindowInsetsCompat.Type#systemBars()).
+> **Note:** Although the Taskbar doesn't have its own inset type, its dimension can be retrieved using [`WindowInsetsCompat.Type.navigationBars()`](https://developer.android.com/reference/kotlin/androidx/core/view/WindowInsetsCompat.Type.md.txt#navigationBars()) or [`WindowInsetsCompat.Type.systemBars()`](https://developer.android.com/reference/kotlin/androidx/core/view/WindowInsetsCompat.Type.md.txt#systemBars()).
 
 ## Improved compatibility experience
 
-[Many apps are already optimized for large screen devices](https://developer.android.com/large-screens/stories)
+[Many apps are already optimized for large screen devices](https://developer.android.com/large-screens/stories.md.txt)
 and offer great experiences through responsive layouts, support for multi-window
 mode, continuity across screen size and device posture changes, and more.
 
@@ -139,16 +141,16 @@ the palm of their hands. The touch event can be reported to your app before the
 system recognizes and disregards the event as an accidental palm touch.
 
 Prior to Android 13 (API level 33), the system canceled palm touch events by
-dispatching a [`MotionEvent`](https://developer.android.com/reference/android/view/MotionEvent) with
-[`ACTION_CANCEL`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_CANCEL). Android 13
+dispatching a [`MotionEvent`](https://developer.android.com/reference/android/view/MotionEvent.md.txt) with
+[`ACTION_CANCEL`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_CANCEL). Android 13
 enhances palm rejection identification by adding
-[`FLAG_CANCELED`](https://developer.android.com/reference/android/view/MotionEvent#FLAG_CANCELED) to the
+[`FLAG_CANCELED`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#FLAG_CANCELED) to the
 motion event object.
 
 If a palm touch is the only touch event pointer, the system cancels the event by
 setting `ACTION_CANCEL` and `FLAG_CANCELED` on the motion event object. If other
 pointers are down, Android 13 sets
-[`ACTION_POINTER_UP`](https://developer.android.com/reference/android/view/MotionEvent#ACTION_POINTER_UP) and
+[`ACTION_POINTER_UP`](https://developer.android.com/reference/android/view/MotionEvent.md.txt#ACTION_POINTER_UP) and
 `FLAG_CANCELED`.
 
 ### For developers: Update your touch event listeners and handlers
@@ -204,7 +206,7 @@ position, while foldables can be oriented based on their fold.
 Some apps request a fixed orientation in portrait or landscape and expect to
 remain in their preferred orientation regardless of the orientation of the
 device (see the
-[`screenOrientation`](https://developer.android.com/reference/android/R.attr#screenOrientation) manifest
+[`screenOrientation`](https://developer.android.com/reference/android/R.attr.md.txt#screenOrientation) manifest
 attribute). While this is still supported, device manufacturers have the option
 of overriding the app's request for a preferred orientation.
 
@@ -240,7 +242,7 @@ to you directly and handle their own enrollments and support.
 Before you start testing, [set up a virtual
 device](https://developer.android.com/about/versions/13/get#large-screen-avd) for the Android Emulator in
 Android Studio or get Android 13 on a large screen device from our
-[device-maker partners](https://developer.android.com/about/versions/13/features/large-screens#large-screen-partners). After you finish
+[device-maker partners](https://developer.android.com/about/versions/13/features/large-screens.md.txt#large-screen-partners). After you finish
 your device setup, you'll want to test your app with some common large screen
 use cases to make sure that your app responds how you want. Here are a few
 recommended areas, with links to more details about related resources that can
@@ -248,8 +250,8 @@ help you optimize your app for large screens:
 
 | What to test | Resources |
 |---|---|
-| **Screen sizes, device posture, and rotation** Check how your app responds when the size of the screen changes due to device posture changes (such as unfolding a foldable device or putting a foldable device in tabletop mode). Also try rotating the device in each of these states to ensure that your app responds optimally. | **Documentation** - [Support different display sizes](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes) - [Make your app fold aware](https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware) **Samples** - [Google I/O sample app](https://github.com/google/iosched) - [Jetnews sample app](https://github.com/android/compose-samples/tree/main/JetNews) - [Jetcaster sample app (tabletop support)](https://github.com/android/compose-samples/tree/main/Jetcaster) - [Trackr sample app](https://github.com/android/trackr) **Codelabs** - [Support foldable and dual-screen devices with Jetpack WindowManager](https://developer.android.com/codelabs/android-window-manager-dual-screen-foldables#0) **Technical talks** - [Build Android UIs for any screen size](https://www.youtube.com/watch?v=ir3LztqbeRI) - [Design beautiful apps on foldables and large screens](https://www.youtube.com/watch?v=DJeJIJKOUbI) |
-| **Taskbar interaction and split-screen mode** Check how your app responds when viewed with the taskbar on large screens. Check that your app's UI isn't cut off or blocked by the taskbar, try entering and exiting split-screen and multi-window modes using the taskbar, and test quickly switching between your app and other apps using the taskbar. If your app has a fixed orientation and is not resizable, check how your app responds to compatibility mode adjustments such as letterboxing. | **Documentation** - [Multitasking and productivity changes](https://developer.android.com/about/versions/13/features/large-screens#multitasking) - [Enhanced letterboxing](https://developer.android.com/guide/topics/large-screens/enhanced-letterboxing) - [Multi-window support](https://developer.android.com/guide/topics/ui/multi-window) **Samples** - [Google I/O sample app](https://github.com/google/iosched) - [Jetnews sample app](https://github.com/android/compose-samples/tree/main/JetNews) - [Trackr sample app](https://github.com/android/trackr) **Technical talks** - [What's new for large screens and foldables in Android and ChromeOS](https://www.youtube.com/watch?v=6-925K3hMHU) - [Build Android UIs for any screen size](https://www.youtube.com/watch?v=ir3LztqbeRI) - [Design beautiful apps on foldables and large screens](https://www.youtube.com/watch?v=DJeJIJKOUbI) |
-| **Multi-window mode** Check how your app responds when running in multi-window mode on large screens (sw \>= 600dp), especially if your app sets [`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element#resizeableActivity). If your app sets [`resizeableActivity="true"`](https://developer.android.com/guide/topics/manifest/application-element#resizeableActivity), also be sure to check how your app responds when running in multi-window mode on small screens (sw \< 600dp). If your app uses Display APIs such as [`Display.getRealSize()`](https://developer.android.com/reference/android/view/Display#getRealSize(android.graphics.Point)) and [`Display.getRealMetrics()`](https://developer.android.com/reference/android/view/Display#getRealMetrics(android.util.DisplayMetrics)), use the `WindowMetrics` APIs in the Jetpack [`WindowManager`](https://developer.android.com/jetpack/androidx/releases/window) library instead. | **Documentation** - [Changes to multi-window mode in Android 12](https://developer.android.com/about/versions/12/behavior-changes-all#multi-window-mode) - [Display API deprecations and WindowMetrics updates](https://developer.android.com/about/versions/12/behavior-changes-all#displaymetrics) - [Multi-window support](https://developer.android.com/guide/topics/ui/multi-window) **Samples** - [Google I/O sample app](https://github.com/google/iosched) - [Jetnews sample app](https://github.com/android/compose-samples/tree/main/JetNews) - [Trackr sample app](https://github.com/android/trackr) **Technical talks** - [What's new for large screens and foldables in Android and ChromeOS](https://www.youtube.com/watch?v=6-925K3hMHU) - [Build Android UIs for any screen size](https://www.youtube.com/watch?v=ir3LztqbeRI) - [Design beautiful apps on foldables and large screens](https://www.youtube.com/watch?v=DJeJIJKOUbI) |
+| **Screen sizes, device posture, and rotation** Check how your app responds when the size of the screen changes due to device posture changes (such as unfolding a foldable device or putting a foldable device in tabletop mode). Also try rotating the device in each of these states to ensure that your app responds optimally. | **Documentation** - [Support different display sizes](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt) - [Make your app fold aware](https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware.md.txt) **Samples** - [Google I/O sample app](https://github.com/google/iosched) - [Jetnews sample app](https://github.com/android/compose-samples/tree/main/JetNews) - [Jetcaster sample app (tabletop support)](https://github.com/android/compose-samples/tree/main/Jetcaster) - [Trackr sample app](https://github.com/android/trackr) **Codelabs** - [Support foldable and dual-screen devices with Jetpack WindowManager](https://developer.android.com/codelabs/android-window-manager-dual-screen-foldables#0) **Technical talks** - [Build Android UIs for any screen size](https://www.youtube.com/watch?v=ir3LztqbeRI) - [Design beautiful apps on foldables and large screens](https://www.youtube.com/watch?v=DJeJIJKOUbI) |
+| **Taskbar interaction and split-screen mode** Check how your app responds when viewed with the taskbar on large screens. Check that your app's UI isn't cut off or blocked by the taskbar, try entering and exiting split-screen and multi-window modes using the taskbar, and test quickly switching between your app and other apps using the taskbar. If your app has a fixed orientation and is not resizable, check how your app responds to compatibility mode adjustments such as letterboxing. | **Documentation** - [Multitasking and productivity changes](https://developer.android.com/about/versions/13/features/large-screens.md.txt#multitasking) - [Enhanced letterboxing](https://developer.android.com/guide/topics/large-screens/enhanced-letterboxing) - [Multi-window support](https://developer.android.com/guide/topics/ui/multi-window) **Samples** - [Google I/O sample app](https://github.com/google/iosched) - [Jetnews sample app](https://github.com/android/compose-samples/tree/main/JetNews) - [Trackr sample app](https://github.com/android/trackr) **Technical talks** - [What's new for large screens and foldables in Android and ChromeOS](https://www.youtube.com/watch?v=6-925K3hMHU) - [Build Android UIs for any screen size](https://www.youtube.com/watch?v=ir3LztqbeRI) - [Design beautiful apps on foldables and large screens](https://www.youtube.com/watch?v=DJeJIJKOUbI) |
+| **Multi-window mode** Check how your app responds when running in multi-window mode on large screens (sw \>= 600dp), especially if your app sets [`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#resizeableActivity). If your app sets [`resizeableActivity="true"`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#resizeableActivity), also be sure to check how your app responds when running in multi-window mode on small screens (sw \< 600dp). If your app uses Display APIs such as [`Display.getRealSize()`](https://developer.android.com/reference/android/view/Display.md.txt#getRealSize(android.graphics.Point)) and [`Display.getRealMetrics()`](https://developer.android.com/reference/android/view/Display.md.txt#getRealMetrics(android.util.DisplayMetrics)), use the `WindowMetrics` APIs in the Jetpack [`WindowManager`](https://developer.android.com/jetpack/androidx/releases/window.md.txt) library instead. | **Documentation** - [Changes to multi-window mode in Android 12](https://developer.android.com/about/versions/12/behavior-changes-all.md.txt#multi-window-mode) - [Display API deprecations and WindowMetrics updates](https://developer.android.com/about/versions/12/behavior-changes-all.md.txt#displaymetrics) - [Multi-window support](https://developer.android.com/guide/topics/ui/multi-window) **Samples** - [Google I/O sample app](https://github.com/google/iosched) - [Jetnews sample app](https://github.com/android/compose-samples/tree/main/JetNews) - [Trackr sample app](https://github.com/android/trackr) **Technical talks** - [What's new for large screens and foldables in Android and ChromeOS](https://www.youtube.com/watch?v=6-925K3hMHU) - [Build Android UIs for any screen size](https://www.youtube.com/watch?v=ir3LztqbeRI) - [Design beautiful apps on foldables and large screens](https://www.youtube.com/watch?v=DJeJIJKOUbI) |
 | **Media projection** If your app uses media projection, check how your app responds while playing back, streaming, or casting media on large screen devices. Be sure to account for device posture changes on foldable devices as well. | **Documentation** - [Media projection on large screens](https://developer.android.com/guide/topics/large-screens/media-projection-large-screens) - [Capture video and audio playback](https://developer.android.com/guide/topics/media/av-capture) **Samples** - [Jetcaster sample app (tabletop support)](https://github.com/android/compose-samples/tree/main/Jetcaster) **Technical talks** - [Best practices for video apps on foldable devices](https://www.youtube.com/watch?v=DBAek_P0nEw) |
-| **Camera preview** For camera apps, check how your camera preview UI responds on large screens when your app is constrained to a portion of the screen in multi-window or split-screen mode. Also check how your app responds when a foldable device's posture changes. | **Documentation** - [Changes to camera preview in Android 12](https://developer.android.com/about/versions/12/behavior-changes-all#camera-preview) - [Camera preview on large screens](https://developer.android.com/training/camera2/camera-preview-large-screens) |
+| **Camera preview** For camera apps, check how your camera preview UI responds on large screens when your app is constrained to a portion of the screen in multi-window or split-screen mode. Also check how your app responds when a foldable device's posture changes. | **Documentation** - [Changes to camera preview in Android 12](https://developer.android.com/about/versions/12/behavior-changes-all.md.txt#camera-preview) - [Camera preview on large screens](https://developer.android.com/training/camera2/camera-preview-large-screens) |

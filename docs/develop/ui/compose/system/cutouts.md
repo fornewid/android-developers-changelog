@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/cutouts
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 A *display cutout* is an area on some devices that extends into the display
 surface. It allows for an *edge-to-edge* experience while providing space for
 important sensors on the front of the device.

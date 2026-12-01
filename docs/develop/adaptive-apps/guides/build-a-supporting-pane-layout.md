@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/build-a-supporti
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 The supporting pane layout keeps the user's focus on the app's main content
 while displaying relevant supporting information. For example, the main pane
 might show details about a movie, while the supporting pane lists similar

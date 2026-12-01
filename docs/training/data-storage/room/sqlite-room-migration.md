@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/sqlite-room-migrat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/llms.txt
+
 The Room persistence library provides a number of benefits over using the SQLite
 APIs directly:
 

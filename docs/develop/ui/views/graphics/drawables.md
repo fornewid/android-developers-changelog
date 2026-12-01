@@ -4,15 +4,17 @@ url: https://developer.android.com/develop/ui/views/graphics/drawables
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/graphics/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to display graphics in Compose. [Loading Images →](https://developer.android.com/jetpack/compose/graphics/images/loading) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
-When you need to display static images in your app, you can use the `https://developer.android.com/reference/android/graphics/drawable/Drawable` class and its subclasses to draw shapes and
-images. A `https://developer.android.com/reference/android/graphics/drawable/Drawable` is a general abstraction for
+When you need to display static images in your app, you can use the `Drawable` class and its subclasses to draw shapes and
+images. A `Drawable` is a general abstraction for
 *something that can be drawn*. The various subclasses help with specific image
 scenarios, and you can extend them to define your own drawable objects
 that behave in unique ways.
 
-There are two ways to define and instantiate a `https://developer.android.com/reference/android/graphics/drawable/Drawable` besides using the class constructors:
+There are two ways to define and instantiate a `Drawable` besides using the class constructors:
 
 - Inflate an image resource (a bitmap file) saved in your project.
 - Inflate an XML resource that defines the drawable properties.
@@ -47,7 +49,7 @@ image as a bitstream in order to convert it to a bitmap, put your images in the
 `res/raw/` folder instead, where the `aapt` tool doesn't
 modify them.
 
-The following code snippet demonstrates how to build an `https://developer.android.com/reference/android/widget/ImageView` that uses
+The following code snippet demonstrates how to build an `ImageView` that uses
 an image created from a drawable resource and adds it to the layout:
 
 ### Kotlin
@@ -110,7 +112,7 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 ```
 
-In other cases, you may want to handle your image resource as a `https://developer.android.com/reference/android/graphics/drawable/Drawable` object, as shown in the following
+In other cases, you may want to handle your image resource as a `Drawable` object, as shown in the following
 example:
 
 ### Kotlin
@@ -128,14 +130,14 @@ Drawable myImage = ResourcesCompat.getDrawable(res, R.drawable.my_image, null);
 
 **Warning:** Each unique resource in your project
 can maintain only one state, no matter how many different objects you
-instantiate for it. For example, if you instantiate two `https://developer.android.com/reference/android/graphics/drawable/Drawable` objects from the same image resource and
+instantiate for it. For example, if you instantiate two `Drawable` objects from the same image resource and
 change a property (such as the alpha) for one object, then it also affects
 the other. When dealing with multiple instances of an image resource, instead
 of directly transforming the `Drawable` object you should perform a
 [tween
 animation](https://developer.android.com/guide/topics/graphics/view-animation#tween-animation).
 
-The XML snippet below shows how to add a drawable resource to an `https://developer.android.com/reference/android/widget/ImageView` in the XML layout:
+The XML snippet below shows how to add a drawable resource to an `ImageView` in the XML layout:
 
 ```xml
 <ImageView
@@ -155,7 +157,7 @@ pixel densities](https://developer.android.com/training/multiscreen/screendensit
 
 ## Create drawables from XML resources
 
-If there is a `https://developer.android.com/reference/android/graphics/drawable/Drawable`
+If there is a `Drawable`
 object that you'd like to create, which isn't initially dependent on variables defined by your
 code or user interaction, then defining the `Drawable` in XML is a good option. Even
 if you expect your `Drawable` to change its properties during the user's interaction
@@ -165,7 +167,7 @@ the object has been instantiated.
 After you've defined your `Drawable` in XML, save the file in the
 `res/drawable/` directory of your project. The following example shows the XML that
 defines a
-`https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable`
+`TransitionDrawable`
 resource, which inherits from `Drawable`:
 
 ```xml
@@ -177,20 +179,20 @@ resource, which inherits from `Drawable`:
 ```
 
 Then, retrieve and instantiate the object by calling
-`https://developer.android.com/reference/android/content/res/Resources#getDrawable(int)`
+`Resources#getDrawable()`
 and passing the resource ID of your XML file. Any
-`https://developer.android.com/reference/android/graphics/drawable/Drawable` subclass
+`Drawable` subclass
 that supports the `inflate()` method can be defined in XML and instantiated
 by your app.
 
 > [!IMPORTANT]
-> **Important:** Custom classes that extend subclasses of `Drawable` must override the `https://developer.android.com/reference/android/graphics/drawable/Drawable#getConstantState()` method. See the key point in [Custom drawables](https://developer.android.com/develop/ui/views/graphics/drawables#Custom) below.
+> **Important:** Custom classes that extend subclasses of `Drawable` must override the `getConstantState()` method. See the key point in [Custom drawables](https://developer.android.com/develop/ui/views/graphics/drawables.md.txt#Custom) below.
 
 Each drawable class that supports XML inflation utilizes specific XML attributes
 that help define the object properties. The following code instantiates the
-`https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable`
+`TransitionDrawable`
 and sets it as the content of an
-`https://developer.android.com/reference/android/widget/ImageView` object:
+`ImageView` object:
 
 ### Kotlin
 
@@ -239,20 +241,20 @@ listed above.
 
 ## Shape drawables
 
-A `https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable` object can be a good option
+A `ShapeDrawable` object can be a good option
 when you want to dynamically draw a two-dimensional graphic. You can
 programmatically draw primitive shapes on a `ShapeDrawable` object
 and apply the styles that your app needs.
 
-`https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable` is a subclass of `https://developer.android.com/reference/android/graphics/drawable/Drawable`. For this reason, you can use a
+`ShapeDrawable` is a subclass of `Drawable`. For this reason, you can use a
 `ShapeDrawable` wherever a `Drawable` is expected. For
 example, you can use a `ShapeDrawable` object to set the background
-of a view by passing it to the `https://developer.android.com/reference/android/view/View#setBackgroundDrawable(android.graphics.drawable.Drawable)` method of the view. You can also draw your shape as its
+of a view by passing it to the `setBackgroundDrawable()` method of the view. You can also draw your shape as its
 own custom view and add it to a layout in your app.
 
-Because `https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable` has its own `https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable#draw(android.graphics.Canvas)` method, you can create a
-subclass of `https://developer.android.com/reference/android/view/View` that draws the `ShapeDrawable`
-object during the `https://developer.android.com/reference/android/view/View#onDraw(android.graphics.Canvas)` event, as shown in
+Because `ShapeDrawable` has its own `draw()` method, you can create a
+subclass of `View` that draws the `ShapeDrawable`
+object during the `onDraw()` event, as shown in
 the following code example:
 
 ### Kotlin
@@ -341,7 +343,7 @@ protected void onCreate(Bundle savedInstanceState) {
 ```
 
 If you want to use the custom view in the XML layout instead, then the
-`CustomDrawableView` class must override the `https://developer.android.com/reference/android/view/View#View(android.content.Context, android.util.AttributeSet)` constructor, which is called when the class is
+`CustomDrawableView` class must override the `View(Context, AttributeSet)` constructor, which is called when the class is
 inflated from XML. The following example shows how to declare the
 `CustomDrawableView` in the XML layout:
 
@@ -352,18 +354,18 @@ inflated from XML. The following example shows how to declare the
         />
 ```
 
-The `https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable` class, like many other
-drawable types in the `https://developer.android.com/reference/android/graphics/drawable/package-summary` package, allows you to
+The `ShapeDrawable` class, like many other
+drawable types in the `android.graphics.drawable` package, allows you to
 define various properties of the object by using public methods. Some example
 properties you might want to adjust include alpha transparency, color filter,
 dither, opacity, and color.
 
 You can also define primitive drawable shapes using XML resources. For more
-information, see [Shape drawable](https://developer.android.com/guide/topics/resources/drawable-resource#Shape) in [Drawable resource types](https://developer.android.com/guide/topics/resources/drawable-resource).
+information, see [Shape drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Shape) in [Drawable resource types](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt).
 
 ## NinePatch drawables
 
-A `https://developer.android.com/reference/android/graphics/drawable/NinePatchDrawable` graphic is a
+A `NinePatchDrawable` graphic is a
 stretchable bitmap image that you can use as the background of a view. Android
 automatically resizes the graphic to accommodate the contents of the view. An
 example use of a NinePatch image is the background used by standard Android
@@ -381,7 +383,7 @@ the largest section always remains the largest.
 
 You can also define an optional drawable section of the image (effectively,
 the padding lines) by drawing a line on the right and a line on the bottom. If a
-`https://developer.android.com/reference/android/view/View` object sets the NinePatch graphic as its background
+`View` object sets the NinePatch graphic as its background
 and then specifies the view's text, it stretches itself so that all the text
 occupies only the area designated by the right and bottom lines (if included).
 If the padding lines aren't included, Android uses the left and top lines to
@@ -451,13 +453,13 @@ resource and a NinePatch graphic
 
 ## Custom drawables
 
-When you want to create some custom drawings, you can do so by extending the `https://developer.android.com/reference/android/graphics/drawable/Drawable` class (or any of its subclasses).
+When you want to create some custom drawings, you can do so by extending the `Drawable` class (or any of its subclasses).
 
-The most important method to implement is `https://developer.android.com/reference/android/graphics/drawable/Drawable#draw(android.graphics.Canvas)`
-because this provides the `https://developer.android.com/reference/android/graphics/Canvas` object you must use to provide
+The most important method to implement is `draw(Canvas)`
+because this provides the `Canvas` object you must use to provide
 your drawing instructions.
 
-The following code shows a simple subclass of `https://developer.android.com/reference/android/graphics/drawable/Drawable`
+The following code shows a simple subclass of `Drawable`
 that draws a circle:
 
 ### Kotlin
@@ -532,7 +534,7 @@ public class MyDrawable extends Drawable {
 ```
 
 Then you can add your drawable wherever you'd like, such as to an
-`https://developer.android.com/reference/android/widget/ImageView` as shown here:
+`ImageView` as shown here:
 
 ### Kotlin
 
@@ -570,7 +572,7 @@ with XML in the following ways:
   ```
 
 > [!IMPORTANT]
-> **Key point:** Custom classes that extend subclasses of `Drawable` (such as `https://developer.android.com/reference/android/graphics/drawable/ColorDrawable`) must override the `https://developer.android.com/reference/android/graphics/drawable/Drawable#getConstantState()` method and return null (or an appropriate `https://developer.android.com/reference/android/graphics/drawable/Drawable.ConstantState`) to ensure that all inflated instances of the custom class are the correct type. The first call to `Resources#getDrawable()` to inflate a custom class always correctly creates an instance that is the custom type (for example, `MyColorDrawable`). However, subsequent calls create instances that are the parent type (for example, `ColorDrawable`) if `getConstantState()` is not overridden. Custom classes that directly subclass `Drawable` do not need to override `getConstantState()`.
+> **Key point:** Custom classes that extend subclasses of `Drawable` (such as `ColorDrawable`) must override the `getConstantState()` method and return null (or an appropriate `Drawable.ConstantState`) to ensure that all inflated instances of the custom class are the correct type. The first call to `Resources#getDrawable()` to inflate a custom class always correctly creates an instance that is the custom type (for example, `MyColorDrawable`). However, subsequent calls create instances that are the parent type (for example, `ColorDrawable`) if `getConstantState()` is not overridden. Custom classes that directly subclass `Drawable` do not need to override `getConstantState()`.
 
 ## Add tint to drawables
 
@@ -579,14 +581,14 @@ alpha masks. You can tint them with color resources or theme attributes that res
 resources (for example, `?android:attr/colorPrimary`). Usually, you create these assets
 only once and color them automatically to match your theme.
 
-You can apply a tint to `https://developer.android.com/reference/android/graphics/drawable/BitmapDrawable`, `https://developer.android.com/reference/android/graphics/drawable/NinePatchDrawable` or `https://developer.android.com/reference/android/graphics/drawable/VectorDrawable`
+You can apply a tint to `BitmapDrawable`, `NinePatchDrawable` or `VectorDrawable`
 objects with the `setTint()` method. You can
 also set the tint color and mode in your layouts with the `android:tint` and
 `android:tintMode` attributes.
 
 ## Extract prominent colors from an image
 
-The Android Support Library includes the `https://developer.android.com/reference/androidx/palette/graphics/Palette` class, which lets you extract prominent colors from an image.
-You can load your drawables as a `https://developer.android.com/reference/android/graphics/Bitmap` and pass it to `https://developer.android.com/reference/androidx/palette/graphics/Palette` to access its colors.
+The Android Support Library includes the `Palette` class, which lets you extract prominent colors from an image.
+You can load your drawables as a `Bitmap` and pass it to `Palette` to access its colors.
 For more information, read [Selecting colors with
 the Palette API](https://developer.android.com/training/material/palette-colors).

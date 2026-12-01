@@ -4,12 +4,14 @@ url: https://developer.android.com/about/versions/16/get-qpr
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 ![Android brand logo](https://developer.android.com/static/images/shared/android-logo-verticallockup_primary.png)
 
 You can get Android 16 QPR1 in any of the following ways:
 
-- [Get QPR1 on a Google Pixel device](https://developer.android.com/about/versions/16/get-qpr#on_pixel)
-- [Get a generic system image (GSI)](https://developer.android.com/about/versions/16/get-qpr#on_gsi)
+- [Get QPR1 on a Google Pixel device](https://developer.android.com/about/versions/16/get-qpr.md.txt#on_pixel)
+- [Get a generic system image (GSI)](https://developer.android.com/about/versions/16/get-qpr.md.txt#on_gsi)
 
 ## Get QPR1 on a Google Pixel device
 
@@ -49,7 +51,7 @@ Pixel device is to use [Android Flash
 Tool](https://flash.android.com/preview/baklava-qpr1-beta3.1).
 
 If you'd rather flash your device manually, you can get a system image for your
-device on the [Factory images for Google Pixel](https://developer.android.com/about/versions/16/download) page. See the general
+device on the [Factory images for Google Pixel](https://developer.android.com/about/versions/16/download.md.txt) page. See the general
 instructions there for how to flash a system image to your device. This approach
 can be useful when you need more control over testing, such as for automated
 testing or regression testing.
@@ -59,12 +61,12 @@ testing or regression testing.
 
 ## Get a generic system image (GSI)
 
-Android [Generic System Image (GSI)](https://developer.android.com/topic/generic-system-image) binaries are available to developers for
-app testing and validation purposes on supported [Treble-compliant devices](https://developer.android.com/topic/generic-system-image#device-compliance).
+Android [Generic System Image (GSI)](https://developer.android.com/topic/generic-system-image.md.txt) binaries are available to developers for
+app testing and validation purposes on supported [Treble-compliant devices](https://developer.android.com/topic/generic-system-image.md.txt#device-compliance).
 You can use these images to address any compatibility issues as well as discover
 and report OS and framework issues.
 
-See the [GSI documentation](https://developer.android.com/topic/generic-system-image) for device requirements, flashing instructions,
+See the [GSI documentation](https://developer.android.com/topic/generic-system-image.md.txt) for device requirements, flashing instructions,
 and information on choosing the right image type for your device. Once you're
-ready to download a GSI binary, see the [Downloads section](https://developer.android.com/about/versions/16/gsi-release-notes#downloads) on the GSI
+ready to download a GSI binary, see the [Downloads section](https://developer.android.com/about/versions/16/gsi-release-notes.md.txt#downloads) on the GSI
 binaries page.

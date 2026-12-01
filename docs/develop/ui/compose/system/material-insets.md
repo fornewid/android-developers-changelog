@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/material-insets
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 For ease of use, many of the built-in Material 3 composables
 ([`androidx.compose.material3`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt))
 handle insets themselves, based on how the composables are placed in your app

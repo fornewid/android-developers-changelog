@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/naventrydecorat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 You can provide extra information or apply the same logic to
 destinations using the [`NavEntryDecorator`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/NavEntryDecorator.md.txt) class. This class wraps each
 [`NavEntry`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/NavEntry.md.txt) in a back stack with a composable function. Put another way,

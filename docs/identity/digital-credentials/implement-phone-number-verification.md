@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/digital-credentials/implement-phone-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/digital-credentials/llms.txt
+
 This guide details how to use the [DigitalCredential API](https://developer.android.com/reference/kotlin/androidx/credentials/DigitalCredential.md.txt) to obtain verified
 phone numbers for your users. The process involves two steps:
 
@@ -13,6 +15,19 @@ phone numbers for your users. The process involves two steps:
 
 > [!NOTE]
 > **Note:** The Phone Number Verification API can be used with a wide range of aggregators. For a Firebase solution, see [Firebase Phone Number Verification](https://firebase.google.com/docs/phone-number-verification).
+
+
+## Android skills
+
+[View on GitHub](https://github.com/android/skills/tree/main/identity/digital-credentials/phone-number-verification)
+
+### Verify phone numbers without SMS
+
+Use the phone-number-verification [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to implement carrier-based phone number verification with the DigitalCredential API and TS.43 tokens. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
+
+    android skills add phone-number-verification
+
+<br />
 
 ### Android version compatibility
 

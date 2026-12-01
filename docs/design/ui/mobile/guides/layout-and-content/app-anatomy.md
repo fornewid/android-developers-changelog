@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/ap
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 Most Android apps consist of regions referred to as the [system bars](https://developer.android.com/design/ui/mobile/guides/foundations/system-bars.md.txt),
 the navigation area, and the body.
 ![](https://developer.android.com/static/images/design/ui/mobile/app-anatomy_parts.png) **Figure 1.** : **Figure 4:** Parts of an Android app: systems bars (1), navigation area (2), and body (3)

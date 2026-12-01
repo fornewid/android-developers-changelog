@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/bottom-sheets-p
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 You can partially show a [bottom sheet](https://developer.android.com/develop/ui/compose/components/bottom-sheets.md.txt) and then let the user either make it
 full screen or dismiss it.
 

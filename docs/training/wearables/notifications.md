@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/notifications
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/notifications/llms.txt
+
 Notifications on watches use the same APIs and have the same structure as notifications on phones.
 
 

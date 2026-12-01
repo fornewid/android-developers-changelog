@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/connectivity/wifi/nsd-wifi-direct
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/connectivity/wifi/llms.txt
+
 The first lesson in this class, [Using Network Service
 Discovery](https://developer.android.com/develop/connectivity/wifi/use-nsd), showed you
 how to discover services that are connected to a local network. However, using
@@ -20,11 +22,11 @@ using Wi-Fi Direct. The lesson assumes that you're already familiar with the
 
 ## Set up the manifest
 
-In order to use Wi-Fi P2P, add the `https://developer.android.com/reference/android/Manifest.permission#CHANGE_WIFI_STATE`, `https://developer.android.com/reference/android/Manifest.permission#ACCESS_WIFI_STATE`,
-`https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION`,
-and `https://developer.android.com/reference/android/Manifest.permission#INTERNET`
+In order to use Wi-Fi P2P, add the `CHANGE_WIFI_STATE`, `ACCESS_WIFI_STATE`,
+`ACCESS_FINE_LOCATION`,
+and `INTERNET`
 permissions to your manifest. If your app targets Android 13 (API level 33) or higher, also add the
-`https://developer.android.com/reference/android/Manifest.permission#NEARBY_WIFI_DEVICES`,
+`NEARBY_WIFI_DEVICES`,
 permission to your manifest. Even though Wi-Fi Direct doesn't require an
 Internet connection, it uses standard Java sockets, and using these in Android
 requires the requested permissions.
@@ -62,9 +64,9 @@ requires the requested permissions.
 
 Besides the preceding permissions, the following APIs also require Location Mode to be enabled:
 
-- `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#discoverPeers(android.net.wifi.p2p.WifiP2pManager.Channel,%20android.net.wifi.p2p.WifiP2pManager.ActionListener)`
-- `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#discoverServices(android.net.wifi.p2p.WifiP2pManager.Channel,%2520android.net.wifi.p2p.WifiP2pManager.ActionListener)`
-- `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#requestPeers(android.net.wifi.p2p.WifiP2pManager.Channel,%2520android.net.wifi.p2p.WifiP2pManager.PeerListListener)`
+- `discoverPeers`
+- `discoverServices`
+- `requestPeers`
 
 <br />
 
@@ -76,9 +78,9 @@ automatically responds to service discovery requests from peers.
 
 To create a local service:
 
-1. Create a `https://developer.android.com/reference/android/net/wifi/p2p/nsd/WifiP2pServiceInfo` object.
+1. Create a `WifiP2pServiceInfo` object.
 2. Populate it with information about your service.
-3. Call `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#addLocalService(android.net.wifi.p2p.WifiP2pManager.Channel, android.net.wifi.p2p.nsd.WifiP2pServiceInfo, android.net.wifi.p2p.WifiP2pManager.ActionListener)` to register the local service for service discovery.
+3. Call `addLocalService()` to register the local service for service discovery.
 
 ### Kotlin
 
@@ -150,7 +152,7 @@ To create a local service:
 ## Discover nearby services
 
 Android uses callback methods to notify your application of available services, so
-the first thing to do is set those up. Create a `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager.DnsSdTxtRecordListener` to listen for
+the first thing to do is set those up. Create a `WifiP2pManager.DnsSdTxtRecordListener` to listen for
 incoming records. This record can optionally be broadcast by other
 devices. When one comes in, copy the device address and any other
 relevant information you want into a data structure external to the current
@@ -200,12 +202,12 @@ private void discoverService() {
 }
 ```
 
-To get the service information, create a `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager.DnsSdServiceResponseListener`. This
+To get the service information, create a `WifiP2pManager.DnsSdServiceResponseListener`. This
 receives the actual description and connection information. The previous code
-snippet implemented a `https://developer.android.com/reference/java/util/Map` object to pair a device address with the buddy
+snippet implemented a `Map` object to pair a device address with the buddy
 name. The service response listener uses this to link the DNS record with the
 corresponding service information. Once both
-listeners are implemented, add them to the `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager` using the `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#setDnsSdResponseListeners(android.net.wifi.p2p.WifiP2pManager.Channel, android.net.wifi.p2p.WifiP2pManager.DnsSdServiceResponseListener, android.net.wifi.p2p.WifiP2pManager.DnsSdTxtRecordListener)` method.
+listeners are implemented, add them to the `WifiP2pManager` using the `setDnsSdResponseListeners()` method.
 
 ### Kotlin
 
@@ -270,7 +272,7 @@ private void discoverService() {
 }
 ```
 
-Now create a service request and call `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#addServiceRequest(android.net.wifi.p2p.WifiP2pManager.Channel, android.net.wifi.p2p.nsd.WifiP2pServiceRequest, android.net.wifi.p2p.WifiP2pManager.ActionListener)`.
+Now create a service request and call `addServiceRequest()`.
 This method also takes a listener to report success or failure.
 
 ### Kotlin
@@ -311,7 +313,7 @@ This method also takes a listener to report success or failure.
                 });
 ```
 
-Finally, make the call to `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#discoverServices(android.net.wifi.p2p.WifiP2pManager.Channel, android.net.wifi.p2p.WifiP2pManager.ActionListener)`.
+Finally, make the call to `discoverServices()`.
 
 ### Kotlin
 
@@ -358,17 +360,17 @@ Finally, make the call to `https://developer.android.com/reference/android/net/w
 
 If all goes well, hooray, you're done! If you encounter problems, remember
 that the asynchronous calls you've made take an
-`https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager.ActionListener` as an argument, and
+`WifiP2pManager.ActionListener` as an argument, and
 this provides you with callbacks indicating success or failure. To diagnose
-problems, put debugging code in `https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager.ActionListener#onFailure(int)`. The error code
+problems, put debugging code in `onFailure()`. The error code
 provided by the method hints at the problem. Here are the possible error values
 and what they mean
 
-`https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#P2P_UNSUPPORTED`
+`P2P_UNSUPPORTED`
 :   Wi-Fi Direct isn't supported on the device running the app.
 
-`https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#BUSY`
+`BUSY`
 :   The system is too busy to process the request.
 
-`https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager#ERROR`
+`ERROR`
 :   The operation failed due to an internal error.

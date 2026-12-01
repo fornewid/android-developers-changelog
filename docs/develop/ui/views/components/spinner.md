@@ -4,13 +4,15 @@ url: https://developer.android.com/develop/ui/views/components/spinner
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Spinners provide a quick way to select one value from a set. In the default
 state, a spinner shows its currently selected value. Tapping the spinner
 displays a menu showing all other values the user can select.
 ![](https://developer.android.com/static/images/ui/spinner.png) **Figure 1.** A menu from a spinner, showing the available values.
 
 You can add a spinner to your layout with the
-`https://developer.android.com/reference/android/widget/Spinner`
+`Spinner`
 object, which you usually do in your XML layout with a
 `<Spinner>` element. This is shown in the following
 example:
@@ -23,10 +25,10 @@ example:
 ```
 
 To populate the spinner with a list of choices, specify a
-`https://developer.android.com/reference/android/widget/SpinnerAdapter`
+`SpinnerAdapter`
 in your
-`https://developer.android.com/reference/android/app/Activity` or
-`https://developer.android.com/reference/androidx/fragment/app/Fragment`
+`Activity` or
+`Fragment`
 source code.
 
 If you are using Material Design Components,
@@ -37,9 +39,9 @@ dropdown menus](https://www.material.io/components/menus/android#exposed-dropdow
 
 The choices you provide for the spinner can come from any source, but you
 must provide them through a `SpinnerAdapter`, such as an
-`https://developer.android.com/reference/android/widget/ArrayAdapter`
+`ArrayAdapter`
 if the choices are available in an array or a
-`https://developer.android.com/reference/android/widget/CursorAdapter`
+`CursorAdapter`
 if the choices are available from a database query.
 
 For example, if the available choices for your spinner are pre-determined,
@@ -101,34 +103,34 @@ spinner.setAdapter(adapter);
 ```
 
 The
-`https://developer.android.com/reference/android/widget/ArrayAdapter#createFromResource(android.content.Context, int, int)`
+`createFromResource()`
 method lets you create an `ArrayAdapter` from the string array. The
 third argument for this method is a layout resource that defines how the
 selected choice appears in the spinner control. The platform provides the
-`https://developer.android.com/reference/android/R.layout#simple_spinner_item`
+`simple_spinner_item`
 layout. This is the default layout unless you want to define your own layout for
 the spinner's appearance.
 
 Call
-`https://developer.android.com/reference/android/widget/ArrayAdapter#setDropDownViewResource(int)`
+`setDropDownViewResource(int)`
 to specify the layout the adapter uses to display the list of spinner choices.
-`https://developer.android.com/reference/android/R.layout#simple_spinner_dropdown_item`
+`simple_spinner_dropdown_item`
 is another standard layout defined by the platform.
 
 Call
-`https://developer.android.com/reference/android/widget/AdapterView#setAdapter(T)`
+`setAdapter()`
 to apply the adapter to your `Spinner`.
 
 ## Respond to user selections
 
 When the user selects an item from the spinner's menu, the
-`https://developer.android.com/reference/android/widget/Spinner` object
+`Spinner` object
 receives an on-item-selected event.
 
 To define the selection event handler for a spinner, implement the
-[`AdapterView.OnItemSelectedListener`](https://developer.android.com/reference/android/widget/AdapterView.OnItemSelectedListener)
+[`AdapterView.OnItemSelectedListener`](https://developer.android.com/reference/android/widget/AdapterView.OnItemSelectedListener.md.txt)
 interface and the corresponding
-`https://developer.android.com/reference/android/widget/AdapterView.OnItemSelectedListener#onItemSelected(android.widget.AdapterView<?>, android.view.View, int, long)`
+`onItemSelected()`
 callback method. For example, here's an implementation of the interface in an
 `Activity`:
 
@@ -168,11 +170,11 @@ public class SpinnerActivity extends Activity implements OnItemSelectedListener 
 The
 `AdapterView.OnItemSelectedListener` interface requires the
 `onItemSelected()` and
-`https://developer.android.com/reference/android/widget/AdapterView.OnItemSelectedListener#onNothingSelected(android.widget.AdapterView<?>)`
+`onNothingSelected()`
 callback methods.
 
 Specify the interface implementation by calling
-`https://developer.android.com/reference/android/widget/AdapterView#setOnItemSelectedListener(android.widget.AdapterView.OnItemSelectedListener)`:
+`setOnItemSelectedListener()`:
 
 ### Kotlin
 

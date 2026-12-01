@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/phases
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 [Video](https://www.youtube.com/watch?v=0yK7KoruhSM)
 
 Like most other UI toolkits, Compose renders a frame through several distinct

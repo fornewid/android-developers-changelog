@@ -4,6 +4,8 @@ url: https://developer.android.com/build/migrate-to-kotlin-dsl
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 Android Gradle plugin 4.0 added support for using Kotlin in your Gradle build
 configuration as a replacement for Groovy, the programming language
 traditionally used in Gradle configuration files.
@@ -35,7 +37,7 @@ see the
 
 ## Common terms
 
-**Kotlin DSL:** Refers primarily to the [Android Gradle plugin Kotlin DSL](https://developer.android.com/reference/tools/gradle-api)
+**Kotlin DSL:** Refers primarily to the [Android Gradle plugin Kotlin DSL](https://developer.android.com/reference/tools/gradle-api.md.txt)
 or, occasionally, to the
 [underlying Gradle Kotlin DSL](https://docs.gradle.org/current/userguide/kotlin_dsl.html#kotlin_dsl).
 
@@ -64,11 +66,15 @@ Groovy lets you omit parentheses in method calls, while Kotlin requires
 them. To migrate your configuration, add parentheses to these sorts of
 method calls. This code shows how to configure a setting in Groovy:
 
-    compileSdkVersion 30
+```groovy
+compileSdkVersion 30
+```
 
 This is the same code written in Kotlin:
 
-    compileSdkVersion(30)
+```kotlin
+compileSdkVersion(30)
+```
 
 ### Add `=` to assignment calls
 
@@ -79,17 +85,21 @@ The Groovy DSL lets you omit the assignment operator `=` when
 assigning properties, whereas Kotlin requires it. This code shows how to
 assign properties in Groovy:
 
-    java {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
+```groovy
+java {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+}
+```
 
 This code shows how to assign properties in Kotlin:
 
-    java {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
+```kotlin
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+```
 
 ### Convert strings
 
@@ -104,13 +114,17 @@ Here are the string differences between Groovy and Kotlin:
   example, in Groovy you can use `$project.rootDir` as shown in the following
   snippet:
 
-      myRootDirectory = "$project.rootDir/tools/proguard-rules-debug.pro"
+  ```groovy
+  myRootDirectory = "$project.rootDir/tools/proguard-rules-debug.pro"
+  ```
 
   In Kotlin, however, the preceding code calls `toString()` on `project`, not
   on `project.rootDir`. To get the value of the root directory, wrap the
   `${project.rootDir}` expression with curly braces:
 
-      myRootDirectory = "${project.rootDir}/tools/proguard-rules-debug.pro"
+  ```kotlin
+  myRootDirectory = "${project.rootDir}/tools/proguard-rules-debug.pro"
+  ```
 
   To learn more, see [String templates](https://kotlinlang.org/docs/strings.html#string-templates) in the Kotlin documentation.
 
@@ -131,11 +145,15 @@ Replace `def` with `val` or `var`, which is
 [how you define variables in Kotlin](https://kotlinlang.org/docs/basic-syntax.html#variables).
 This is a variable declaration in Groovy:
 
-    def building64Bit = false
+```groovy
+def building64Bit = false
+```
 
 This is the same code written in Kotlin:
 
-    val building64Bit = false
+```kotlin
+val building64Bit = false
+```
 
 ### Prefix boolean properties with `is`
 
@@ -147,34 +165,38 @@ that are not supported by Kotlin. For example, for
 `buildTypes` DSL boolean elements, you need to prefix them with `is`. This code
 shows how to set boolean properties in Groovy:
 
-    android {
-        buildTypes {
-            release {
-                minifyEnabled true
-                shrinkResources true
-                ...
-            }
-            debug {
-                debuggable true
-                ...
-            }
-        ...
+```groovy
+android {
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            ...
+        }
+        debug {
+            debuggable true
+            ...
+        }
+    ...
+```
 
 The following is the same code in Kotlin. Note that the properties are prefixed
 by `is`.
 
-    android {
-        buildTypes {
-            getByName("release") {
-                isMinifyEnabled = true
-                isShrinkResources = true
-                ...
-            }
-            getByName("debug") {
-                isDebuggable = true
-                ...
-            }
-        ...
+```kotlin
+android {
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            ...
+        }
+        getByName("debug") {
+            isDebuggable = true
+            ...
+        }
+    ...
+```
 
 ### Convert lists and maps
 
@@ -185,19 +207,27 @@ migrating.
 
 Here's how to define a list in Groovy versus Kotlin:
 
-    jvmOptions += ["-Xms4000m", "-Xmx4000m", "-XX:+HeapDumpOnOutOfMemoryError</code>"]
+```groovy
+jvmOptions += ["-Xms4000m", "-Xmx4000m", "-XX:+HeapDumpOnOutOfMemoryError</code>"]
+```
 
 This is the same code written in Kotlin:
 
-    jvmOptions += listOf("-Xms4000m", "-Xmx4000m", "-XX:+HeapDumpOnOutOfMemoryError")
+```kotlin
+jvmOptions += listOf("-Xms4000m", "-Xmx4000m", "-XX:+HeapDumpOnOutOfMemoryError")
+```
 
 Here's how to define a map in Groovy versus Kotlin:
 
-    def myMap = [key1: 'value1', key2: 'value2']
+```groovy
+def myMap = [key1: 'value1', key2: 'value2']
+```
 
 This is the same code written in Kotlin:
 
-    val myMap = mapOf("key1" to "value1", "key2" to "value2")
+```kotlin
+val myMap = mapOf("key1" to "value1", "key2" to "value2")
+```
 
 ### Configure build types
 
@@ -207,36 +237,40 @@ implicitly. All other custom build types must be created manually.
 In Groovy you can use the debug, release, and certain other build types without
 creating them first. The following code snippet shows a configuration with the
 `debug`, `release`, and
-[`benchmark`](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview) build
+[`benchmark`](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt) build
 types in Groovy.
 
-    buildTypes {
-     debug {
-       ...
-     }
-     release {
-       ...
-     }
-     benchmark {
-       ...
-     }
-    }
+```groovy
+buildTypes {
+ debug {
+   ...
+ }
+ release {
+   ...
+ }
+ benchmark {
+   ...
+ }
+}
+```
 
 To create the equivalent configuration in Kotlin, you must explicitly create the
 `benchmark` build type.
 
-    buildTypes {
-     debug {
-       ...
-     }
+```kotlin
+buildTypes {
+ debug {
+   ...
+ }
 
-     release {
-       ...
-     }
-     register("benchmark") {
-        ...
-     }
-    }
+ release {
+   ...
+ }
+ register("benchmark") {
+    ...
+ }
+}
+```
 
 ## Migrate from buildscript to plugins block
 
@@ -317,48 +351,52 @@ Once you know the IDs of the plugins you use, perform the following steps:
 
 For example, this setup uses the `buildscript {}` block:
 
-    // Top-level build.gradle file
-    buildscript {
-        repositories {
-            google()
-            mavenCentral()
-            gradlePluginPortal()
-        }
-        dependencies {
-            classpath("com.android.tools.build:gradle:7.4.0")
-            classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.0")
-            ...
-        }
+```groovy
+// Top-level build.gradle file
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
     }
+    dependencies {
+        classpath("com.android.tools.build:gradle:7.4.0")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.0")
+        ...
+    }
+}
 
-    // Module-level build.gradle file
-    apply(plugin: "com.android.application")
-    apply(plugin: "kotlin-android")
+// Module-level build.gradle file
+apply(plugin: "com.android.application")
+apply(plugin: "kotlin-android")
+```
 
 This is an equivalent setup using the `plugins {}` block:
 
-    // Top-level build.gradle file
-    plugins {
-       id 'com.android.application' version '7.4.0' apply false
-       id 'org.jetbrains.kotlin.android' version '1.8.0' apply false
-       ...
-    }
+```groovy
+// Top-level build.gradle file
+plugins {
+   id 'com.android.application' version '7.4.0' apply false
+   id 'org.jetbrains.kotlin.android' version '1.8.0' apply false
+   ...
+}
 
-    // Module-level build.gradle file
-    plugins {
-       id 'com.android.application'
-       id 'org.jetbrains.kotlin.android'
-       ...
-    }
+// Module-level build.gradle file
+plugins {
+   id 'com.android.application'
+   id 'org.jetbrains.kotlin.android'
+   ...
+}
 
-    // settings.gradle
-    pluginManagement {
-        repositories {
-            google()
-            mavenCentral()
-            gradlePluginPortal()
-        }
+// settings.gradle
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
     }
+}
+```
 
 ## Convert the plugins block
 
@@ -366,60 +404,68 @@ Applying plugins from the `plugins {}` block is similar in Groovy and Kotlin.
 The following code shows how to apply plugins in Groovy when you're using
 [version catalogs](https://developer.android.com/studio/build/migrate-to-catalogs):
 
-    // Top-level build.gradle file
-    plugins {
-       alias libs.plugins.android.application apply false
-       ...
-    }
+```groovy
+// Top-level build.gradle file
+plugins {
+   alias libs.plugins.android.application apply false
+   ...
+}
 
-    // Module-level build.gradle file
-    plugins {
-       alias libs.plugins.android.application
-       ...
-    }
+// Module-level build.gradle file
+plugins {
+   alias libs.plugins.android.application
+   ...
+}
+```
 
 The following code shows how to do the same in Kotlin:
 
-    // Top-level build.gradle.kts file
-    plugins {
-       alias(libs.plugins.android.application) apply false
-       ...
-    }
+```kotlin
+// Top-level build.gradle.kts file
+plugins {
+   alias(libs.plugins.android.application) apply false
+   ...
+}
 
-    // Module-level build.gradle.kts file
-    plugins {
-       alias(libs.plugins.android.application)
-       ...
-    }
+// Module-level build.gradle.kts file
+plugins {
+   alias(libs.plugins.android.application)
+   ...
+}
+```
 
 The following code shows how to apply plugins in Groovy when you're *not*
 using version catalogs:
 
-    // Top-level build.gradle file
-    plugins {
-       id 'com.android.application' version '7.3.0' apply false
-       ...
-    }
+```groovy
+// Top-level build.gradle file
+plugins {
+   id 'com.android.application' version '7.3.0' apply false
+   ...
+}
 
-    // Module-level build.gradle file
-    plugins {
-       id 'com.android.application'
-       ...
-    }
+// Module-level build.gradle file
+plugins {
+   id 'com.android.application'
+   ...
+}
+```
 
 The following code shows how to do the same in Kotlin:
 
-    // Top-level build.gradle.kts file
-    plugins {
-       id("com.android.application") version "7.3.0" apply false
-       ...
-    }
+```kotlin
+// Top-level build.gradle.kts file
+plugins {
+   id("com.android.application") version "7.3.0" apply false
+   ...
+}
 
-    // Module-level build.gradle.kts file
-    plugins {
-       id("com.android.application")
-       ...
-    }
+// Module-level build.gradle.kts file
+plugins {
+   id("com.android.application")
+   ...
+}
+```
 
 For more details about the `plugins {}` block, see [Applying plugins](https://docs.gradle.org/nightly/userguide/migrating_from_groovy_to_kotlin_dsl.html#applying_plugins)
 in the Gradle documentation.
@@ -430,7 +476,7 @@ For Kotlin code samples for other functionalities, see the following
 documentation pages:
 
 - If you have a ProGuard configuration, refer to [Enable shrinking, obfuscation, and optimization](https://developer.android.com/studio/build/shrink-code#enable).
-- If you have a `signingConfig {}` block, refer to [Remove signing information from your build files](https://developer.android.com/studio/publish/app-signing#secure-shared-keystore).
+- If you have a `signingConfig {}` block, refer to [Remove signing information from your build files](https://developer.android.com/studio/publish/app-signing.md.txt#secure-shared-keystore).
 - If you use project-wide properties, refer to [Configure project-wide properties](https://developer.android.com/studio/build#project_wide_properties).
 
 > [!CAUTION]
@@ -444,7 +490,7 @@ is that build speed might be slower with Kotlin than with Groovy.
 ## How to report issues
 
 For instructions on how to provide the info we need to triage your issue, see
-[Details for build tools and Gradle bugs](https://developer.android.com/studio/report-bugs#build-bugs). Then,
+[Details for build tools and Gradle bugs](https://developer.android.com/studio/report-bugs.md.txt#build-bugs). Then,
 file a bug using the Google
 [public issue tracker](https://issuetracker.google.com/issues/new?component=192708&template=840533).
 

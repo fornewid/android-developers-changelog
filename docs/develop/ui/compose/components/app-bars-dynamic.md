@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/app-bars-dynami
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 This guide explains how to create a dynamic top app bar in Compose that changes
 its options when items are selected from the list. You can modify the top app
 bar's title and actions based on the selection state.

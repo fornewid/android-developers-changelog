@@ -4,9 +4,11 @@ url: https://developer.android.com/training/dependency-injection/hilt-multi-modu
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
+
 Hilt code generation needs access to all the Gradle modules that use Hilt. The
 Gradle module that compiles your
-[`Application`](https://developer.android.com/reference/android/app/Application) class needs to have all Hilt
+[`Application`](https://developer.android.com/reference/android/app/Application.md.txt) class needs to have all Hilt
 modules and constructor-injected classes in its transitive dependencies.
 
 If your multi-module project is composed of regular Gradle modules, then you can
@@ -22,13 +24,13 @@ modules](https://developer.android.com/guide/app-bundle/dynamic-delivery#customi
 
 In feature modules, the way that modules usually depend on each other is inverted.
 Therefore, Hilt cannot process annotations in feature modules. You must
-use [Dagger](https://developer.android.com/training/dependency-injection/dagger-basics) to perform
+use [Dagger](https://developer.android.com/training/dependency-injection/dagger-basics.md.txt) to perform
 dependency injection in your feature modules.
 
 You must use component dependencies to solve this problem with feature modules. Follow
 these steps:
 
-1. Declare an [`@EntryPoint` interface](https://developer.android.com/training/dependency-injection/hilt-android#not-supported) in the `app` module (or in any other module that can be processed by Hilt) with the dependencies that the feature module needs.
+1. Declare an [`@EntryPoint` interface](https://developer.android.com/training/dependency-injection/hilt-android.md.txt#not-supported) in the `app` module (or in any other module that can be processed by Hilt) with the dependencies that the feature module needs.
 2. Create a Dagger component that depends on the `@EntryPoint` interface.
 3. Use Dagger as usual in the feature module.
 

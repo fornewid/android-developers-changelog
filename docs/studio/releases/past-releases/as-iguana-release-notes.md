@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-iguana-relea
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Iguana.
 
 ## Patch releases
@@ -24,7 +26,7 @@ and Android Gradle plugin 8.3.
 <br />
 
 This minor update includes
-[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1#android-studio-iguana-|-2023.2.1-patch-2).
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1.md.txt#android-studio-iguana-|-2023.2.1-patch-2).
 
 <br />
 
@@ -37,7 +39,7 @@ This minor update includes
 <br />
 
 This minor update includes
-[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1#android-studio-iguana-|-2023.2.1-patch-1).
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1.md.txt#android-studio-iguana-|-2023.2.1-patch-1).
 
 <br />
 
@@ -49,7 +51,7 @@ the Studio IDE experience. For details on the changes, see the
 
 ## Version control system integration in App Quality Insights
 
-[**App Quality Insights**](https://developer.android.com/studio/debug/app-quality-insights) now lets you
+[**App Quality Insights**](https://developer.android.com/studio/debug/app-quality-insights.md.txt) now lets you
 navigate from a Crashlytics stack trace to the relevant code---at the point in
 time when the crash happened. AGP attaches git commit hash data to crash
 reports, which helps Android Studio navigate to your code and show how it was
@@ -124,8 +126,8 @@ a variant from the dropdown. To aggregate information for all variants, select
 
 To help developers build more adaptive and accessible UIs in Jetpack Compose,
 Android Studio Iguana Canary 5 introduced a new UI Check mode in Compose
-Preview. This feature works similar to [Visual linting](https://developer.android.com/studio/releases/past-releases/as-electric-eel-release-notes#visual-linting)
-and [Accessibility checks integrations](https://developer.android.com/guide/topics/ui/accessibility/testing#accessibility-scanner)
+Preview. This feature works similar to [Visual linting](https://developer.android.com/studio/releases/past-releases/as-electric-eel-release-notes.md.txt#visual-linting)
+and [Accessibility checks integrations](https://developer.android.com/guide/topics/ui/accessibility/testing.md.txt#accessibility-scanner)
 for views. When you activate Compose UI Check mode, Android Studio automatically
 audits your Compose UI and check for adaptive and accessibility issues across
 different screen sizes, such as text stretched on large screens or low color
@@ -134,7 +136,7 @@ and lists them in the problems panel.
 
 Try out this feature today by clicking on the UI Check button
 ![](https://developer.android.com/static/studio/images/buttons/compose-ui-check-mode-icon.png)
-on Compose Preview and send your [feedback](https://developer.android.com/studio/report-bugs):
+on Compose Preview and send your [feedback](https://developer.android.com/studio/report-bugs.md.txt):
 ![](https://developer.android.com/static/studio/images/design/compose-ui-check-entry.png) Click the Compose UI Check mode button to activate the check.
 
 Known issues of UI Check Mode:
@@ -153,13 +155,13 @@ to save memory used.
 
 This feature is developed with the goal to further improve the usability of
 Previews by being able to handle more previews at the same time in a file. Try
-it out today and [submit your feedback](https://developer.android.com/studio/report-bugs).
+it out today and [submit your feedback](https://developer.android.com/studio/report-bugs.md.txt).
 ![](https://developer.android.com/static/studio/images/design/progressive-rendering.gif)
 
 ## Baseline Profiles module wizard
 
 Starting with Android Studio Iguana, you can generate
-[Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview) for your app
+[Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt) for your app
 using the **Baseline Profile Generator** template in the new module wizard
 (**File \> New \> New Module**).
 
@@ -340,8 +342,10 @@ For example, to specify that a test should only be run on devices that support
 unfolding to a flat configuration, add the following `@RequiresDeviceMode` code
 to your test:
 
-    @Test
-    @RequiresDeviceMode(mode = FLAT)
-    fun myUnfoldedTest() {
-      ...
-    }
+```kotlin
+@Test
+@RequiresDeviceMode(mode = FLAT)
+fun myUnfoldedTest() {
+  ...
+}
+```

@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/qpr2/setup-sdk
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/qpr2/llms.txt
+
 To develop with Android 16 QPR2 APIs and test your app with the Android 16 QPR2
 behavior changes, you need to set up the Android 16 QPR2 SDK. Follow the
 instructions on this page to set up the Android 16 QPR2 SDK in Android Studio

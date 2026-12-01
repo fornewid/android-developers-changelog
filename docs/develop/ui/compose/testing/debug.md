@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/testing/debug
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/testing/llms.txt
+
 The main way to solve problems in your tests is to look at the semantics tree.
 Print the tree by calling `composeTestRule.onRoot().printToLog()` at
 any point in your test. This function prints a log like this:

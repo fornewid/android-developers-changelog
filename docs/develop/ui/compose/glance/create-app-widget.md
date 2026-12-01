@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/create-app-widget
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 The following sections describe how to create a basic app widget with Glance.
 
 > [!IMPORTANT]

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks/pers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/llms.txt
+
 The [getting started guide](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started.md.txt) covered how to create a [`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt)
 and enqueue it.
 
@@ -23,19 +25,13 @@ Work is defined in WorkManager using a [`WorkRequest`](https://developer.android
 schedule any work with WorkManager you must first create a
 `WorkRequest` object and then enqueue it.
 
-### Kotlin
 
 ```kotlin
-val myWorkRequest = ...
+val myWorkRequest = OneTimeWorkRequestBuilder<MyWork>().build()
 WorkManager.getInstance(myContext).enqueue(myWorkRequest)
 ```
 
-### Java
-
-```java
-WorkRequest myWorkRequest = ...
-WorkManager.getInstance(myContext).enqueue(myWorkRequest);
-```
+<br />
 
 The `WorkRequest` object contains all of the information needed by WorkManager
 to schedule and run your work. It includes constraints which must be met for
@@ -54,37 +50,24 @@ scheduling work that repeats on some interval.
 For basic work, which requires no additional configuration, use the static
 method `from`:
 
-### Kotlin
 
 ```kotlin
 val myWorkRequest = OneTimeWorkRequest.from(MyWork::class.java)
 ```
 
-### Java
-
-```java
-WorkRequest myWorkRequest = OneTimeWorkRequest.from(MyWork.class);
-```
+<br />
 
 For more complex work, you can use a builder:
 
-### Kotlin
 
 ```kotlin
 val uploadWorkRequest: WorkRequest =
-   OneTimeWorkRequestBuilder<MyWork>()
-       // Additional configuration
-       .build()
+    OneTimeWorkRequestBuilder<MyWork>()
+        // Additional configuration.
+        .build()
 ```
 
-### Java
-
-```java
-WorkRequest uploadWorkRequest =
-   new OneTimeWorkRequest.Builder(MyWork.class)
-       // Additional configuration
-       .build();
-```
+<br />
 
 ## Schedule expedited work
 
@@ -131,25 +114,17 @@ Starting in WorkManager 2.7, your app can call `setExpedited()` to declare that
 a `WorkRequest` should run as quickly as possible using an expedited job. The
 following code snippet provides an example of how to use `setExpedited()`:
 
-### Kotlin
 
 ```kotlin
 val request = OneTimeWorkRequestBuilder<SyncWorker>()
-    <b>.setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)</b>
+    .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
     .build()
 
 WorkManager.getInstance(context)
     .enqueue(request)
 ```
 
-### Java
-
-```java
-OneTimeWorkRequest request = new OneTimeWorkRequestBuilder<T>()
-    .setInputData(inputData)
-    <b>.setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)</b>
-    .build();
-```
+<br />
 
 In this example, we initialize an instance of `OneTimeWorkRequest` and call
 `setExpedited()` on it. This request then becomes expedited work. If the quota
@@ -197,26 +172,28 @@ notification in versions of Android prior to 12.
 
 Consider the following example:
 
+
 ```kotlin
-  class ExpeditedWorker(appContext: Context, workerParams: WorkerParameters):
-   CoroutineWorker(appContext, workerParams) {
+class ExpeditedWorker(appContext: Context, workerParams: WorkerParameters) :
+    CoroutineWorker(appContext, workerParams) {
 
-   override suspend fun getForegroundInfo(): ForegroundInfo {
-       return ForegroundInfo(
-           NOTIFICATION_ID, createNotification()
-       )
-   }
-
-   override suspend fun doWork(): Result {
-       TODO()
-   }
-
-    private fun createNotification() : Notification {
-       TODO()
+    override suspend fun getForegroundInfo(): ForegroundInfo {
+        return ForegroundInfo(
+            NOTIFICATION_ID, createNotification()
+        )
     }
 
+    override suspend fun doWork(): Result {
+        TODO()
+    }
+
+    private fun createNotification(): Notification {
+        TODO()
+    }
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** You should wrap `setForeground()` in a `try/catch` block to catch a potential `IllegalStateException`. These might occur when your app is not able to run in the foreground at this point. In Android 12 and higher you can use the more detailed `ForegroundServiceStartNotAllowedException`.
@@ -247,23 +224,15 @@ app, or upload logs to a server.
 Here is how you use the [`PeriodicWorkRequest`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt) to create a
 `WorkRequest` object which executes periodically:
 
-### Kotlin
 
 ```kotlin
 val saveRequest =
-       PeriodicWorkRequestBuilder<SaveImageToFileWorker>(1, TimeUnit.HOURS)
-    // Additional configuration
-           .build()
+    PeriodicWorkRequestBuilder<SaveImageToFileWorker>(1, TimeUnit.HOURS)
+        // Additional configuration.
+        .build()
 ```
 
-### Java
-
-```java
-PeriodicWorkRequest saveRequest =
-       new PeriodicWorkRequest.Builder(SaveImageToFileWorker.class, 1, TimeUnit.HOURS)
-           // Constraints
-           .build();
-```
+<br />
 
 In this example, the work is scheduled with a one hour interval.
 
@@ -296,24 +265,16 @@ begins at `repeatInterval - flexInterval`, and goes to the end of the interval.
 The following is an example of periodic work that can run during the last 15
 minutes of every one hour period.
 
-### Kotlin
 
 ```kotlin
 val myUploadWork = PeriodicWorkRequestBuilder<SaveImageToFileWorker>(
-       1, TimeUnit.HOURS, // repeatInterval (the period cycle)
-       15, TimeUnit.MINUTES) // flexInterval
+    1, TimeUnit.HOURS, // repeatInterval (the period cycle).
+    15, TimeUnit.MINUTES // flexInterval.
+)
     .build()
 ```
 
-### Java
-
-```java
-WorkRequest saveRequest =
-       new PeriodicWorkRequest.Builder(SaveImageToFileWorker.class,
-               1, TimeUnit.HOURS,
-               15, TimeUnit.MINUTES)
-           .build();
-```
+<br />
 
 The repeat interval must be greater than or equal to
 [`PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt#MIN_PERIODIC_INTERVAL_MILLIS) and the flex
@@ -348,33 +309,20 @@ To create a set of constraints and associate it with some work, create a
 For example, the following code builds a work request which only runs when the
 user's device is both charging and on Wi-Fi:
 
-### Kotlin
 
 ```kotlin
 val constraints = Constraints.Builder()
-   .setRequiredNetworkType(NetworkType.UNMETERED)
-   .setRequiresCharging(true)
-   .build()
+    .setRequiredNetworkType(NetworkType.UNMETERED)
+    .setRequiresCharging(true)
+    .build()
 
 val myWorkRequest: WorkRequest =
-   OneTimeWorkRequestBuilder<MyWork>()
-       .setConstraints(constraints)
-       .build()
+    OneTimeWorkRequestBuilder<MyWork>()
+        .setConstraints(constraints)
+        .build()
 ```
 
-### Java
-
-```java
-Constraints constraints = new Constraints.Builder()
-       .setRequiredNetworkType(NetworkType.UNMETERED)
-       .setRequiresCharging(true)
-       .build();
-
-WorkRequest myWorkRequest =
-       new OneTimeWorkRequest.Builder(MyWork.class)
-               .setConstraints(constraints)
-               .build();
-```
+<br />
 
 When multiple constraints are specified, your work will run only when all the
 constraints are met.
@@ -393,22 +341,14 @@ your work to start after a minimum initial delay.
 Here is an example of how to set your work to run at least 10 minutes after it
 has been enqueued.
 
-### Kotlin
 
 ```kotlin
 val myWorkRequest = OneTimeWorkRequestBuilder<MyWork>()
-   .setInitialDelay(10, TimeUnit.MINUTES)
-   .build()
+    .setInitialDelay(10, TimeUnit.MINUTES)
+    .build()
 ```
 
-### Java
-
-```java
-WorkRequest myWorkRequest =
-      new OneTimeWorkRequest.Builder(MyWork.class)
-               .setInitialDelay(10, TimeUnit.MINUTES)
-               .build();
-```
+<br />
 
 While the example illustrates how to set an initial delay for a
 `OneTimeWorkRequest`, you can also set an initial delay for a
@@ -439,28 +379,18 @@ work request configuration.
 
 Here is an example of customizing the backoff delay and policy.
 
-### Kotlin
 
 ```kotlin
 val myWorkRequest = OneTimeWorkRequestBuilder<MyWork>()
-   .setBackoffCriteria(
-       BackoffPolicy.LINEAR,
-       WorkRequest.MIN_BACKOFF_MILLIS,
-       TimeUnit.MILLISECONDS)
-   .build()
+    .setBackoffCriteria(
+        BackoffPolicy.LINEAR,
+        WorkRequest.MIN_BACKOFF_MILLIS,
+        TimeUnit.MILLISECONDS
+    )
+    .build()
 ```
 
-### Java
-
-```java
-WorkRequest myWorkRequest =
-       new OneTimeWorkRequest.Builder(MyWork.class)
-               .setBackoffCriteria(
-                       BackoffPolicy.LINEAR,
-                       WorkRequest.MIN_BACKOFF_MILLIS,
-                       TimeUnit.MILLISECONDS)
-               .build();
-```
+<br />
 
 In this example, the minimum backoff delay is set to the minimum allowed value,
 10 seconds. Since the policy is `LINEAR` the retry interval will increase by
@@ -489,29 +419,21 @@ WorkInfo objects which can be used to determine the current work state.
 
 The following code shows how you can add a "cleanup" tag to your work:
 
-### Kotlin
 
 ```kotlin
 val myWorkRequest = OneTimeWorkRequestBuilder<MyWork>()
-   .addTag("cleanup")
-   .build()
+    .addTag("cleanup")
+    .build()
 ```
 
-### Java
-
-```java
-WorkRequest myWorkRequest =
-       new OneTimeWorkRequest.Builder(MyWork.class)
-       .addTag("cleanup")
-       .build();
-```
+<br />
 
 Finally, multiple tags can be added to a single work request. Internally these
 tags are stored as a set of strings. To get the set of tags associated with
-the `WorkRequest` you can use [`WorkInfo.getTags()`](https://developer.android.com/reference/androidx/work/WorkInfo.md.txt#getTags()).
+the `WorkRequest` you can use [`WorkInfo.tags`](https://developer.android.com/reference/kotlin/androidx/work/WorkInfo.md.txt#tags()).
 
 From your `Worker` class, you can retrieve its set of tags using
-[ListenableWorker.getTags()](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt#getTags()).
+[`ListenableWorker.tags`](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt#getTags()).
 
 ## Assign input data
 
@@ -522,69 +444,37 @@ input.
 Input values are stored as key-value pairs in a [`Data`](https://developer.android.com/reference/androidx/work/Data.md.txt) object
 and can be set on the work request. WorkManager will deliver the input `Data` to
 your work when it executes the work. The `Worker` class can access
-the input arguments by calling [`Worker.getInputData()`](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt#getInputData()). The
+the input arguments using [`Worker.inputData`](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt#getInputData()). The
 following code shows how you can create a `Worker` instance which
 requires input data and how to send it in your work request.
 
-### Kotlin
 
 ```kotlin
-// Define the Worker requiring input
-class UploadWork(appContext: Context, workerParams: WorkerParameters)
-   : Worker(appContext, workerParams) {
+// Define the Worker requiring input.
+class UploadWork(appContext: Context, workerParams: WorkerParameters) :
+    Worker(appContext, workerParams) {
 
-   override fun doWork(): Result {
-       val imageUriInput =
-           inputData.getString("IMAGE_URI") ?: return Result.failure()
+    override fun doWork(): Result {
+        val imageUriInput =
+            inputData.getString("IMAGE_URI") ?: return Result.failure()
 
-       uploadFile(imageUriInput)
-       return Result.success()
-   }
-   ...
+        uploadFile(imageUriInput)
+        return Result.success()
+    }
+    // ...
 }
 
-// Create a WorkRequest for your Worker and sending it input
+// Create a WorkRequest for your Worker and sending it input.
 val myUploadWork = OneTimeWorkRequestBuilder<UploadWork>()
-   .setInputData(workDataOf(
-       "IMAGE_URI" to "http://..."
-   ))
-   .build()
+    .setInputData(
+        workDataOf(
+            "IMAGE_URI" to "http://..."
+        )
+    )
+    .build()
 ```
 
-### Java
-
-```java
-// Define the Worker requiring input
-public class UploadWork extends Worker {
-
-   public UploadWork(Context appContext, WorkerParameters workerParams) {
-       super(appContext, workerParams);
-   }
-
-   @NonNull
-   @Override
-   public Result doWork() {
-       String imageUriInput = getInputData().getString("IMAGE_URI");
-       if(imageUriInput == null) {
-           return Result.failure();
-       }
-
-       uploadFile(imageUriInput);
-       return Result.success();
-   }
-   ...
-}
-
-// Create a WorkRequest for your Worker and sending it input
-WorkRequest myUploadWork =
-      new OneTimeWorkRequest.Builder(UploadWork.class)
-           .setInputData(
-               new Data.Builder()
-                   .putString("IMAGE_URI", "http://...")
-                   .build()
-           )
-           .build();
-```
+<br />
 
 Similarly, you can use the `Data` class to output a return value.
 

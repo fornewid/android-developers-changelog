@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/track-selection
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 When a media item contains multiple tracks, track selection is the process that
 determines which of them are chosen for playback. The track selection process is
 configured by [`TrackSelectionParameters`](https://developer.android.com/reference/androidx/media3/common/TrackSelectionParameters.md.txt), which allows many different

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/state-saving
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Depending on where your state is hoisted to and the logic that is required, you
 can use different APIs to store and restore your [UI state](https://developer.android.com/topic/architecture/ui-layer/stateholders.md.txt#ui-state). Every app uses a
 combination of APIs to best achieve this.

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/quick-guides/content/creat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/quick-guides/llms.txt
+
 <br />
 
 A floating action button (FAB) is a high-emphasis button that lets the user
@@ -35,7 +37,7 @@ higher.
 
 
 ```kotlin
-  implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+  implementation(platform("androidx.compose:compose-bom:2026.11.01"))
 ```
 
 <br />
@@ -44,7 +46,7 @@ higher.
 
 
 ```groovy
-  implementation platform('androidx.compose:compose-bom:2026.09.00')
+  implementation platform('androidx.compose:compose-bom:2026.11.01')
 ```
 
 <br />
@@ -180,7 +182,7 @@ broader Android development goals:
 
 ### Display interactive components
 
-Learn how composable functions can enable you to easily create beautiful UI components based on the Material Design design system. [Quick guide collection](https://developer.android.com/develop/ui/compose/quick-guides/collections/display-interactive-components) ![](https://developer.android.com/static/images/picto-icons/help.svg)
+Learn how composable functions can enable you to easily create beautiful UI components based on the Material Design design system. [Quick guide collection](https://developer.android.com/develop/ui/compose/quick-guides/collections/display-interactive-components.md.txt) ![](https://developer.android.com/static/images/picto-icons/help.svg)
 
 ## Have questions or feedback
 

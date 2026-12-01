@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/appwidgets/layouts
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/appwidgets/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to build widgets using Compose-style APIs. [Jetpack Glance →](https://developer.android.com/develop/ui/compose/glance/build-ui.md.txt#define-sizemode) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />

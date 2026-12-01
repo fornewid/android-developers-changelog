@@ -5,57 +5,57 @@ source: md.txt
 ---
 
 A drawable resource is a general concept for a graphic that can be drawn to the screen and that
-you can retrieve with APIs such as `https://developer.android.com/reference/android/content/res/Resources#getDrawable(int,%20android.content.res.Resources.Theme)` or apply
+you can retrieve with APIs such as `getDrawable(int)` or apply
 to another XML resource with attributes such as `android:drawable` and `android:icon`.
 There are several types of drawables:
 
-[Bitmap file](https://developer.android.com/guide/topics/resources/drawable-resource#Bitmap)
+[Bitmap file](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Bitmap)
 
 :   A bitmap graphic file (PNG, WEBP, JPG, or GIF).
-    Creates a `https://developer.android.com/reference/android/graphics/drawable/BitmapDrawable`.
+    Creates a `BitmapDrawable`.
 
-[Nine-patch file](https://developer.android.com/guide/topics/resources/drawable-resource#NinePatch)
-:   A PNG file with stretchable regions to let images resize based on content (`.9.png`). Creates a `https://developer.android.com/reference/android/graphics/drawable/NinePatchDrawable`.
+[Nine-patch file](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#NinePatch)
+:   A PNG file with stretchable regions to let images resize based on content (`.9.png`). Creates a `NinePatchDrawable`.
 
-[Layer list](https://developer.android.com/guide/topics/resources/drawable-resource#LayerList)
+[Layer list](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#LayerList)
 :   A drawable that manages an array of other drawables. These are drawn in array order, so the
-    element with the largest index is drawn on top. Creates a `https://developer.android.com/reference/android/graphics/drawable/LayerDrawable`.
+    element with the largest index is drawn on top. Creates a `LayerDrawable`.
 
-[State list](https://developer.android.com/guide/topics/resources/drawable-resource#StateList)
+[State list](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#StateList)
 :   An XML file that references different bitmap graphics
     for different states---for example, to use a different image when a button is tapped.
-    Creates a `https://developer.android.com/reference/android/graphics/drawable/StateListDrawable`.
+    Creates a `StateListDrawable`.
 
-[Level list](https://developer.android.com/guide/topics/resources/drawable-resource#LevelList)
+[Level list](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#LevelList)
 :   An XML file that defines a drawable that manages a number of alternate drawables, each
-    assigned a maximum numerical value. Creates a `https://developer.android.com/reference/android/graphics/drawable/LevelListDrawable`.
+    assigned a maximum numerical value. Creates a `LevelListDrawable`.
 
-[Transition drawable](https://developer.android.com/guide/topics/resources/drawable-resource#Transition)
+[Transition drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Transition)
 :   An XML file that defines a drawable that can cross-fade between two drawable resources.
-    Creates a `https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable`.
+    Creates a `TransitionDrawable`.
 
-[Inset drawable](https://developer.android.com/guide/topics/resources/drawable-resource#Inset)
+[Inset drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Inset)
 :   An XML file that defines a drawable that insets another drawable by a specified distance.
     This is useful when a view needs a background drawable that is smaller than the view's actual
     bounds.
 
-[Clip drawable](https://developer.android.com/guide/topics/resources/drawable-resource#Clip)
+[Clip drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Clip)
 :   An XML file that defines a drawable that clips another drawable based on this drawable's
-    current level value. Creates a `https://developer.android.com/reference/android/graphics/drawable/ClipDrawable`.
+    current level value. Creates a `ClipDrawable`.
 
-[Scale drawable](https://developer.android.com/guide/topics/resources/drawable-resource#Scale)
+[Scale drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Scale)
 :   An XML file that defines a drawable that changes the size of another drawable based on its
-    current level value. Creates a `https://developer.android.com/reference/android/graphics/drawable/ScaleDrawable`
+    current level value. Creates a `ScaleDrawable`
 
-[Shape drawable](https://developer.android.com/guide/topics/resources/drawable-resource#Shape).
+[Shape drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Shape).
 :   An XML file that defines a geometric shape, including colors and gradients.
-    Creates a `https://developer.android.com/reference/android/graphics/drawable/GradientDrawable`.
+    Creates a `GradientDrawable`.
 
 For information about how to
-create an `https://developer.android.com/reference/android/graphics/drawable/AnimationDrawable`,
-see the [Animation resources](https://developer.android.com/guide/topics/resources/animation-resource) document.
+create an `AnimationDrawable`,
+see the [Animation resources](https://developer.android.com/guide/topics/resources/animation-resource.md.txt) document.
 
-**Note:** A [color resource](https://developer.android.com/guide/topics/resources/more-resources#Color) can also be
+**Note:** A [color resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color) can also be
 used as a drawable in XML. For example, when creating a [state list
 drawable](https://developer.android.com/guide/topics/resources/drawable-resource#StateList), you can reference a color resource for the `android:drawable` attribute (`android:drawable="@color/green"`).
 
@@ -80,7 +80,7 @@ the `res/raw/` folder instead, where they aren't optimized.
 
 ### Bitmap file
 
-A bitmap file is a PNG, WEBP, JPG, or GIF file. Android creates a `https://developer.android.com/reference/android/graphics/drawable/Drawable`
+A bitmap file is a PNG, WEBP, JPG, or GIF file. Android creates a `Drawable`
 resource for any of these files when you save them in the `res/drawable/` directory.
 
 file location:
@@ -89,7 +89,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/BitmapDrawable`
+:   Resource pointer to a `BitmapDrawable`
 
 resource reference:
 :
@@ -108,22 +108,25 @@ example:
         android:src="@drawable/myimage" />
     ```
 
-    The following application code retrieves the image as a `https://developer.android.com/reference/android/graphics/drawable/Drawable`:
+    The following application code retrieves the image as a `Drawable`:
 
     ### Kotlin
 
-        val drawable: Drawable? = ResourcesCompat.https://developer.android.com/reference/androidx/core/content/res/ResourcesCompat#getDrawable(android.content.res.Resources, int, android.content.res.Resources.Theme)(resources, R.drawable.myimage, null)
+    ```kotlin
+    val drawable: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.myimage, null)
+    ```
 
     ### Java
 
-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
-        Drawable drawable = ResourcesCompat.https://developer.android.com/reference/androidx/core/content/res/ResourcesCompat#getDrawable(android.content.res.Resources, int, android.content.res.Resources.Theme)(res, R.drawable.myimage, null);
-
+    ```java
+    Resources res = getResources();
+    Drawable drawable = ResourcesCompat.getDrawable(res, R.drawable.myimage, null);
+    ```
 
 see also:
 :
-    - [Drawables overview](https://developer.android.com/develop/ui/views/graphics/drawables)
-    - `https://developer.android.com/reference/android/graphics/drawable/BitmapDrawable`
+    - [Drawables overview](https://developer.android.com/develop/ui/views/graphics/drawables.md.txt)
+    - `BitmapDrawable`
 
 ### XML bitmap
 
@@ -132,7 +135,7 @@ raw bitmap file. The XML can specify additional properties for the bitmap, such 
 
 **Note:** You can use a `<bitmap>` element as a child of
 an `<item>` element. For
-example, when creating a [state list](https://developer.android.com/guide/topics/resources/drawable-resource#StateList) or [layer list](https://developer.android.com/guide/topics/resources/drawable-resource#LayerList),
+example, when creating a [state list](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#StateList) or [layer list](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#LayerList),
 you can exclude the `android:drawable`
 attribute from an `<item>` element and nest a `<bitmap>` inside it
 that defines the drawable item.
@@ -143,7 +146,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/BitmapDrawable`
+:   Resource pointer to a `BitmapDrawable`
 
 resource reference:
 :
@@ -222,7 +225,7 @@ elements:
 
 
         `android:mipMap`
-        :   *Boolean* . Enables or disables the mipmap hint. See `https://developer.android.com/reference/android/graphics/Bitmap#setHasMipMap(boolean)` for more information.
+        :   *Boolean* . Enables or disables the mipmap hint. See `setHasMipMap()` for more information.
             The default value is false.
 
         `android:tileMode`
@@ -252,27 +255,27 @@ example:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/BitmapDrawable`
+    - `BitmapDrawable`
     - [Create
       alias resources](https://developer.android.com/guide/topics/resources/providing-resources#AliasResources)
 
 ## Nine-patch
 
-A `https://developer.android.com/reference/android/graphics/NinePatch` is a PNG image in which you can define stretchable regions
+A `NinePatch` is a PNG image in which you can define stretchable regions
 that Android scales when content within the view exceeds the normal image bounds. You
 typically assign this type of image as the background of a view that has at least one dimension set
 to `"wrap_content"`.
 
 When the view grows to accommodate the content, the nine-patch image
 is also scaled to match the size of the view. An example use of a nine-patch image is the
-background used by Android's standard `https://developer.android.com/reference/android/widget/Button` widget, which must stretch to
+background used by Android's standard `Button` widget, which must stretch to
 accommodate the text (or image) inside the button.
 
-As with a normal [bitmap](https://developer.android.com/guide/topics/resources/drawable-resource#Bitmap), you can reference a nine-patch file directly
+As with a normal [bitmap](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Bitmap), you can reference a nine-patch file directly
 or from a resource defined by XML.
 
 For a complete discussion about how to create a nine-patch file with stretchable regions,
-see [Create resizable bitmaps (9-patch files)](https://developer.android.com/studio/write/draw9patch).
+see [Create resizable bitmaps (9-patch files)](https://developer.android.com/studio/write/draw9patch.md.txt).
 
 ### Nine-patch file
 
@@ -282,7 +285,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/NinePatchDrawable`
+:   Resource pointer to a `NinePatchDrawable`
 
 resource reference:
 :
@@ -303,8 +306,8 @@ example:
 
 see also:
 :
-    - [Create resizable bitmaps (9-patch files)](https://developer.android.com/studio/write/draw9patch)
-    - `https://developer.android.com/reference/android/graphics/drawable/NinePatchDrawable`
+    - [Create resizable bitmaps (9-patch files)](https://developer.android.com/studio/write/draw9patch.md.txt)
+    - `NinePatchDrawable`
 
 ### XML nine-patch
 
@@ -317,7 +320,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/NinePatchDrawable`
+:   Resource pointer to a `NinePatchDrawable`
 
 resource reference:
 :
@@ -370,7 +373,7 @@ example:
 
 ## Layer list
 
-A `https://developer.android.com/reference/android/graphics/drawable/LayerDrawable` is a drawable object
+A `LayerDrawable` is a drawable object
 that manages an array of other drawables. Each drawable in the list is drawn in the order of the
 list. The last drawable in the list is drawn on top.
 
@@ -382,7 +385,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/LayerDrawable`
+:   Resource pointer to a `LayerDrawable`
 
 resource reference:
 :
@@ -435,19 +438,19 @@ elements:
             ID for this item, use the form:
             `"@+id/name"`. The plus symbol indicates that this is created as a new
             ID. You can use this identifier to
-            retrieve and modify the drawable with `https://developer.android.com/reference/android/view/View#findViewById(int)` or `https://developer.android.com/reference/android/app/Activity#findViewById(int)`.
+            retrieve and modify the drawable with `View.findViewById()` or `Activity.findViewById()`.
 
         `android:top`
-        :   *Dimension* . The top offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The top offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:right`
-        :   *Dimension* . The right offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The right offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:bottom`
-        :   *Dimension* . The bottom offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The bottom offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:left`
-        :   *Dimension* . The left offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The left offset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         All drawable items are scaled to fit the size of the containing view, by default. Thus,
         placing your images in a layer list at different positions might increase the size of the view, and
@@ -516,13 +519,13 @@ example:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/LayerDrawable`
+    - `LayerDrawable`
 
 ## State list
 
-A `https://developer.android.com/reference/android/graphics/drawable/StateListDrawable` is a drawable object defined in XML
+A `StateListDrawable` is a drawable object defined in XML
 that uses multiple images to represent the same graphic, depending on the state of
-the object. For example, the state of a `https://developer.android.com/reference/android/widget/Button` widget can be tapped, focused,
+the object. For example, the state of a `Button` widget can be tapped, focused,
 or neither; using a state list drawable, you can provide a different background image for each
 state.
 
@@ -540,7 +543,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/StateListDrawable`
+:   Resource pointer to a `StateListDrawable`
 
 resource reference:
 :
@@ -692,12 +695,12 @@ example:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/StateListDrawable`
+    - `StateListDrawable`
 
 ## Level list
 
 A drawable that manages a number of alternate drawables, each assigned a maximum numerical
-value. Setting the level value of the drawable with `https://developer.android.com/reference/android/graphics/drawable/Drawable#setLevel(int)` loads the drawable resource in the
+value. Setting the level value of the drawable with `setLevel()` loads the drawable resource in the
 level list that has an `android:maxLevel` value greater than or equal to the value
 passed to the method.
 
@@ -707,7 +710,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/LevelListDrawable`
+:   Resource pointer to a `LevelListDrawable`
 
 resource reference:
 :
@@ -771,21 +774,21 @@ example:
     </level-list>
     ```
 
-    Once this is applied to a `https://developer.android.com/reference/android/view/View`, the level can be changed with `https://developer.android.com/reference/android/graphics/drawable/Drawable#setLevel(int)` or `https://developer.android.com/reference/android/widget/ImageView#setImageLevel(int)`.
+    Once this is applied to a `View`, the level can be changed with `setLevel()` or `setImageLevel()`.
 
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/LevelListDrawable`
+    - `LevelListDrawable`
 
 ## Transition drawable
 
-A `https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable` is a drawable object
+A `TransitionDrawable` is a drawable object
 that can cross-fade between two other drawable resources.
 
 Each drawable is represented by an `<item>` element inside a single `<transition>` element. No more than two items are supported. To transition forward, call
-`https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable#startTransition(int)`. To
-transition backward, call `https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable#reverseTransition(int)`.
+`startTransition()`. To
+transition backward, call `reverseTransition()`.
 
 file location:
 :   `res/drawable/filename.xml`  
@@ -793,7 +796,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable`
+:   Resource pointer to a `TransitionDrawable`
 
 resource reference:
 :
@@ -846,7 +849,7 @@ elements:
             ID for this item, use the form:
             `"@+id/name"`. The plus symbol indicates that this is created as a new
             ID. You can use this identifier to
-            retrieve and modify the drawable with `https://developer.android.com/reference/android/view/View#findViewById(int)` or `https://developer.android.com/reference/android/app/Activity#findViewById(int)`.
+            retrieve and modify the drawable with `View.findViewById()` or `Activity.findViewById()`.
 
         `android:top`
         :   *Integer*. The top offset in pixels.
@@ -909,7 +912,7 @@ example:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/TransitionDrawable`
+    - `TransitionDrawable`
 
 ## Inset drawable
 
@@ -922,7 +925,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/InsetDrawable`
+:   Resource pointer to a `InsetDrawable`
 
 resource reference:
 :
@@ -961,16 +964,16 @@ elements:
             resource to be inset.
 
         `android:insetTop`
-        :   *Dimension* . The top inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The top inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:insetRight`
-        :   *Dimension* . The right inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The right inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:insetBottom`
-        :   *Dimension* . The bottom inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The bottom inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:insetLeft`
-        :   *Dimension* . The left inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The left inset, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
 
 example:
@@ -986,7 +989,7 @@ example:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/InsetDrawable`
+    - `InsetDrawable`
 
 ## Clip drawable
 
@@ -1001,7 +1004,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/ClipDrawable`
+:   Resource pointer to a `ClipDrawable`
 
 resource reference:
 :
@@ -1127,7 +1130,7 @@ example:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/ClipDrawable`
+    - `ClipDrawable`
 
 ## Scale drawable
 
@@ -1140,7 +1143,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/ScaleDrawable`
+:   Resource pointer to a `ScaleDrawable`
 
 resource reference:
 :
@@ -1222,7 +1225,7 @@ example:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/ScaleDrawable`
+    - `ScaleDrawable`
 
 ## Shape drawable
 
@@ -1234,7 +1237,7 @@ file location:
     The filename is the resource ID
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/android/graphics/drawable/GradientDrawable`
+:   Resource pointer to a `GradientDrawable`
 
 resource reference:
 :
@@ -1311,7 +1314,7 @@ elements:
 
         `android:innerRadius`
         :   *Dimension* . The radius for the
-            inner part of the ring (the hole in the middle), as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+            inner part of the ring (the hole in the middle), as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:innerRadiusRatio`
         :   *Float* . The radius for the inner
@@ -1320,7 +1323,7 @@ elements:
 
         `android:thickness`
         :   *Dimension* . The thickness of the
-            ring, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+            ring, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:thicknessRatio`
         :   *Float* . The thickness of the ring
@@ -1329,7 +1332,7 @@ elements:
 
         `android:useLevel`
         :   *Boolean* . True if this is used as
-            a `https://developer.android.com/reference/android/graphics/drawable/LevelListDrawable`. This normally is false,
+            a `LevelListDrawable`. This normally is false,
             or else your shape might not appear.
 
     `<corners>`
@@ -1337,20 +1340,20 @@ elements:
     :   Creates rounded corners for the shape. Applies only when the shape is a rectangle. Attributes:
 
         `android:radius`
-        :   *Dimension* . The radius for all corners, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension). This is overridden for each
+        :   *Dimension* . The radius for all corners, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension). This is overridden for each
             corner by the following attributes.
 
         `android:topLeftRadius`
-        :   *Dimension* . The radius for the top-left corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The radius for the top-left corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:topRightRadius`
-        :   *Dimension* . The radius for the top-right corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The radius for the top-right corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:bottomLeftRadius`
-        :   *Dimension* . The radius for the bottom-left corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The radius for the bottom-left corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:bottomRightRadius`
-        :   *Dimension* . The radius for the bottom-right corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The radius for the bottom-right corner, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         **Note:** Every corner must initially be provided a corner
         radius greater than 1, or else no corners are rounded. If you want specific corners
@@ -1374,18 +1377,18 @@ elements:
 
         `android:centerColor`
         :   *Color* . Optional color that comes between the start and end colors, as a
-            hexadecimal value or [color resource](https://developer.android.com/guide/topics/resources/more-resources#Color).
+            hexadecimal value or [color resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color).
 
         `android:endColor`
         :   *Color* . The ending color, as a hexadecimal
-            value or [color resource](https://developer.android.com/guide/topics/resources/more-resources#Color).
+            value or [color resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color).
 
         `android:gradientRadius`
         :   *Float* . The radius for the gradient. Only applied when `android:type="radial"`.
 
         `android:startColor`
         :   *Color* . The starting color, as a hexadecimal
-            value or [color resource](https://developer.android.com/guide/topics/resources/more-resources#Color).
+            value or [color resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color).
 
         `android:type`
         :   *Keyword* . The type of gradient pattern to apply. Valid values are:
@@ -1398,36 +1401,36 @@ elements:
 
 
         `android:useLevel`
-        :   *Boolean* . True if this is used as a `https://developer.android.com/reference/android/graphics/drawable/LevelListDrawable`.
+        :   *Boolean* . True if this is used as a `LevelListDrawable`.
 
     `<padding>`
 
     :   Padding to apply to the containing view element. This pads the position of the view content, not the shape. Attributes:
 
         `android:left`
-        :   *Dimension* . Left padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . Left padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:top`
-        :   *Dimension* . Top padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . Top padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:right`
-        :   *Dimension* . Right padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . Right padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:bottom`
-        :   *Dimension* . Bottom padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . Bottom padding, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
     `<size>`
 
     :   The size of the shape. Attributes:
 
         `android:height`
-        :   *Dimension* . The height of the shape, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The height of the shape, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:width`
-        :   *Dimension* . The width of the shape, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The width of the shape, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         **Note:** By default, the shape scales to the size of the container
-        view proportionate to the dimensions defined here. When you use the shape in an `https://developer.android.com/reference/android/widget/ImageView`, you can restrict scaling by setting the [`android:scaleType`](https://developer.android.com/reference/android/widget/ImageView#attr_android:scaleType) to `"center"`.
+        view proportionate to the dimensions defined here. When you use the shape in an `ImageView`, you can restrict scaling by setting the [`android:scaleType`](https://developer.android.com/reference/android/widget/ImageView.md.txt#attr_android:scaleType) to `"center"`.
 
     `<solid>`
 
@@ -1435,24 +1438,24 @@ elements:
 
         `android:color`
         :   *Color* . The color to apply to the shape, as a hexadecimal
-            value or [color resource](https://developer.android.com/guide/topics/resources/more-resources#Color).
+            value or [color resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color).
 
     `<stroke>`
 
     :   A stroke line for the shape. Attributes:
 
         `android:width`
-        :   *Dimension* . The thickness of the line, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension).
+        :   *Dimension* . The thickness of the line, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension).
 
         `android:color`
         :   *Color* . The color of the line, as a
-            hexadecimal value or [color resource](https://developer.android.com/guide/topics/resources/more-resources#Color).
+            hexadecimal value or [color resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color).
 
         `android:dashGap`
-        :   *Dimension* . The distance between line dashes, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension). Only valid if `android:dashWidth` is set.
+        :   *Dimension* . The distance between line dashes, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension). Only valid if `android:dashWidth` is set.
 
         `android:dashWidth`
-        :   *Dimension* . The size of each dash line, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources#Dimension). Only valid if `android:dashGap` is set.
+        :   *Dimension* . The size of each dash line, as a dimension value or [dimension resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Dimension). Only valid if `android:dashGap` is set.
 
 example:
 :   XML file saved at `res/drawable/gradient_box.xml`:
@@ -1488,20 +1491,23 @@ example:
 
     ### Kotlin
 
-        val shape: Drawable? = https://developer.android.com/reference/androidx/core/content/res/ResourcesCompat#getDrawable(android.content.res.Resources, int, android.content.res.Resources.Theme)(https://developer.android.com/reference/android/content/Context#getResources(), R.drawable.gradient_box, https://developer.android.com/reference/android/content/Context#getTheme())
+    ```kotlin
+    val shape: Drawable? = getDrawable(resources, R.drawable.gradient_box, getTheme())
 
-        val tv: TextView = findViewById(R.id.textview)
-        tv.background = shape
+    val tv: TextView = findViewById(R.id.textview)
+    tv.background = shape
+    ```
 
     ### Java
 
-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
-        Drawable shape = ResourcesCompat.https://developer.android.com/reference/androidx/core/content/res/ResourcesCompat#getDrawable(android.content.res.Resources, int, android.content.res.Resources.Theme)(res, R.drawable.gradient_box, https://developer.android.com/reference/android/content/Context#getTheme());
+    ```java
+    Resources res = getResources();
+    Drawable shape = ResourcesCompat.getDrawable(res, R.drawable.gradient_box, getTheme());
 
-        TextView tv = (TextView)findViewById(R.id.textview);
-        tv.setBackground(shape);
-
+    TextView tv = (TextView)findViewById(R.id.textview);
+    tv.setBackground(shape);
+    ```
 
 see also:
 :
-    - `https://developer.android.com/reference/android/graphics/drawable/ShapeDrawable`
+    - `ShapeDrawable`

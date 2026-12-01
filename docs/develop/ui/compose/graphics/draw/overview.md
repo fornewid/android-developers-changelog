@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/draw/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 [Video](https://www.youtube.com/watch?v=1yiuxWK74vI)
 
 Many apps need to be able to precisely control exactly what's drawn on the

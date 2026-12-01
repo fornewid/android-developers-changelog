@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/data/events
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 When you make a call to the Data Layer API, you can receive the status of the
 call when it completes. You also can listen for data events resulting from data
 changes that your app makes anywhere on the Wear OS by Google network.

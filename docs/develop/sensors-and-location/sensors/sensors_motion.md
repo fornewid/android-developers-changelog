@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/sensors-and-location/llms.txt
+
 The Android platform provides several sensors that let you monitor the motion
 of a device.
 
@@ -29,10 +31,10 @@ device position, but they can be used with other sensors, such as the geomagneti
 determine a device's position relative to the world's frame of reference (see [Position Sensors](https://developer.android.com/guide/topics/sensors/sensors_position) for more
 information).
 
-All of the motion sensors return multi-dimensional arrays of sensor values for each `https://developer.android.com/reference/android/hardware/SensorEvent`. For example, during a single sensor event the accelerometer returns
+All of the motion sensors return multi-dimensional arrays of sensor values for each `SensorEvent`. For example, during a single sensor event the accelerometer returns
 acceleration force data for the three coordinate axes, and the gyroscope returns rate of rotation
 data for the three coordinate axes. These data values are returned in a `float` array
-(`https://developer.android.com/reference/android/hardware/SensorEvent#values`) along with other `https://developer.android.com/reference/android/hardware/SensorEvent`
+(`values`) along with other `SensorEvent`
 parameters. Table 1 summarizes the motion sensors that are available on the Android platform.
 
 
@@ -40,37 +42,37 @@ parameters. Table 1 summarizes the motion sensors that are available on the Andr
 
 | Sensor | Sensor event data | Description | Units of measure |
 |---|---|---|---|
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER` | `SensorEvent.values[0]` | Acceleration force along the x axis (including gravity). | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER` | `SensorEvent.values[1]` | Acceleration force along the y axis (including gravity). | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER` | `SensorEvent.values[2]` | Acceleration force along the z axis (including gravity). | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[0]` | Measured acceleration along the X axis without any bias compensation. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[1]` | Measured acceleration along the Y axis without any bias compensation. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[2]` | Measured acceleration along the Z axis without any bias compensation. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[3]` | Estimated bias along the X axis. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[4]` | Estimated bias along the Y axis. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[5]` | Estimated bias along the Z axis. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GRAVITY` | `SensorEvent.values[0]` | Force of gravity along the x axis. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GRAVITY` | `SensorEvent.values[1]` | Force of gravity along the y axis. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GRAVITY` | `SensorEvent.values[2]` | Force of gravity along the z axis. | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE` | `SensorEvent.values[0]` | Rate of rotation around the x axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE` | `SensorEvent.values[1]` | Rate of rotation around the y axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE` | `SensorEvent.values[2]` | Rate of rotation around the z axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[0]` | Rate of rotation (without drift compensation) around the x axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[1]` | Rate of rotation (without drift compensation) around the y axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[2]` | Rate of rotation (without drift compensation) around the z axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[3]` | Estimated drift around the x axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[4]` | Estimated drift around the y axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[5]` | Estimated drift around the z axis. | rad/s |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_LINEAR_ACCELERATION` | `SensorEvent.values[0]` | Acceleration force along the x axis (excluding gravity). | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_LINEAR_ACCELERATION` | `SensorEvent.values[1]` | Acceleration force along the y axis (excluding gravity). | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_LINEAR_ACCELERATION` | `SensorEvent.values[2]` | Acceleration force along the z axis (excluding gravity). | m/s^2^ |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ROTATION_VECTOR` | `SensorEvent.values[0]` | Rotation vector component along the x axis (x \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ROTATION_VECTOR` | `SensorEvent.values[1]` | Rotation vector component along the y axis (y \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ROTATION_VECTOR` | `SensorEvent.values[2]` | Rotation vector component along the z axis (z \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ROTATION_VECTOR` | `SensorEvent.values[3]` | Scalar component of the rotation vector ((cos(θ/2)).^1^ | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_SIGNIFICANT_MOTION` | N/A | N/A | N/A |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_STEP_COUNTER` | `SensorEvent.values[0]` | Number of steps taken by the user since the last reboot while the sensor was activated. | Steps |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_STEP_DETECTOR` | N/A | N/A | N/A |
+| `TYPE_ACCELEROMETER` | `SensorEvent.values[0]` | Acceleration force along the x axis (including gravity). | m/s^2^ |
+| `TYPE_ACCELEROMETER` | `SensorEvent.values[1]` | Acceleration force along the y axis (including gravity). | m/s^2^ |
+| `TYPE_ACCELEROMETER` | `SensorEvent.values[2]` | Acceleration force along the z axis (including gravity). | m/s^2^ |
+| `TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[0]` | Measured acceleration along the X axis without any bias compensation. | m/s^2^ |
+| `TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[1]` | Measured acceleration along the Y axis without any bias compensation. | m/s^2^ |
+| `TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[2]` | Measured acceleration along the Z axis without any bias compensation. | m/s^2^ |
+| `TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[3]` | Estimated bias along the X axis. | m/s^2^ |
+| `TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[4]` | Estimated bias along the Y axis. | m/s^2^ |
+| `TYPE_ACCELEROMETER_UNCALIBRATED` | `SensorEvent.values[5]` | Estimated bias along the Z axis. | m/s^2^ |
+| `TYPE_GRAVITY` | `SensorEvent.values[0]` | Force of gravity along the x axis. | m/s^2^ |
+| `TYPE_GRAVITY` | `SensorEvent.values[1]` | Force of gravity along the y axis. | m/s^2^ |
+| `TYPE_GRAVITY` | `SensorEvent.values[2]` | Force of gravity along the z axis. | m/s^2^ |
+| `TYPE_GYROSCOPE` | `SensorEvent.values[0]` | Rate of rotation around the x axis. | rad/s |
+| `TYPE_GYROSCOPE` | `SensorEvent.values[1]` | Rate of rotation around the y axis. | rad/s |
+| `TYPE_GYROSCOPE` | `SensorEvent.values[2]` | Rate of rotation around the z axis. | rad/s |
+| `TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[0]` | Rate of rotation (without drift compensation) around the x axis. | rad/s |
+| `TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[1]` | Rate of rotation (without drift compensation) around the y axis. | rad/s |
+| `TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[2]` | Rate of rotation (without drift compensation) around the z axis. | rad/s |
+| `TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[3]` | Estimated drift around the x axis. | rad/s |
+| `TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[4]` | Estimated drift around the y axis. | rad/s |
+| `TYPE_GYROSCOPE_UNCALIBRATED` | `SensorEvent.values[5]` | Estimated drift around the z axis. | rad/s |
+| `TYPE_LINEAR_ACCELERATION` | `SensorEvent.values[0]` | Acceleration force along the x axis (excluding gravity). | m/s^2^ |
+| `TYPE_LINEAR_ACCELERATION` | `SensorEvent.values[1]` | Acceleration force along the y axis (excluding gravity). | m/s^2^ |
+| `TYPE_LINEAR_ACCELERATION` | `SensorEvent.values[2]` | Acceleration force along the z axis (excluding gravity). | m/s^2^ |
+| `TYPE_ROTATION_VECTOR` | `SensorEvent.values[0]` | Rotation vector component along the x axis (x \* sin(θ/2)). | Unitless |
+| `TYPE_ROTATION_VECTOR` | `SensorEvent.values[1]` | Rotation vector component along the y axis (y \* sin(θ/2)). | Unitless |
+| `TYPE_ROTATION_VECTOR` | `SensorEvent.values[2]` | Rotation vector component along the z axis (z \* sin(θ/2)). | Unitless |
+| `TYPE_ROTATION_VECTOR` | `SensorEvent.values[3]` | Scalar component of the rotation vector ((cos(θ/2)).^1^ | Unitless |
+| `TYPE_SIGNIFICANT_MOTION` | N/A | N/A | N/A |
+| `TYPE_STEP_COUNTER` | `SensorEvent.values[0]` | Number of steps taken by the user since the last reboot while the sensor was activated. | Steps |
+| `TYPE_STEP_DETECTOR` | N/A | N/A | N/A |
 
 **^1^** The scalar component is an optional value.
 
@@ -87,7 +89,7 @@ the accelerometer and geomagnetic field sensor or the orientation sensor.
 The Android Open Source Project (AOSP) provides three software-based motion sensors: a gravity
 sensor, a linear acceleration sensor, and a rotation vector sensor. These sensors were updated in
 Android 4.0 and now use a device's gyroscope (in addition to other sensors) to improve stability and
-performance. If you want to try these sensors, you can identify them by using the `https://developer.android.com/reference/android/hardware/Sensor#getVendor()` method and the `https://developer.android.com/reference/android/hardware/Sensor#getVersion()` method
+performance. If you want to try these sensors, you can identify them by using the `getVendor()` method and the `getVersion()` method
 (the vendor is Google LLC; the version number is 3). Identifying these sensors by vendor and
 version number is necessary because the Android system considers these three sensors to be secondary
 sensors. For example, if a device manufacturer provides their own gravity sensor, then the AOSP
@@ -258,7 +260,7 @@ triggerEventListener = new TriggerEventListener() {
 sensorManager.requestTriggerSensor(triggerEventListener, mSensor);
 ```
 
-For more information, see `https://developer.android.com/reference/android/hardware/TriggerEventListener`.
+For more information, see `TriggerEventListener`.
 
 ## Use the step counter sensor
 
@@ -267,7 +269,7 @@ while the sensor was activated. The step counter has more latency (up to 10 seco
 accuracy than the step detector sensor.
 
 **Note:** You must declare the
-[`ACTIVITY_RECOGNITION`](https://developer.android.com/reference/android/Manifest.permission#ACTIVITY_RECOGNITION)
+[`ACTIVITY_RECOGNITION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACTIVITY_RECOGNITION)
 permission in order for your app to use this sensor on devices running
 Android 10 (API level 29) or higher.
 
@@ -292,7 +294,7 @@ sensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
 ```
 
 To preserve the battery on devices running your app, you should use the
-`https://developer.android.com/reference/android/app/job/JobScheduler` class to retrieve the current value from
+`JobScheduler` class to retrieve the current value from
 the step counter sensor at a specific interval. Although different types of apps
 require different sensor-reading intervals, you should make this interval as
 long as possible unless your app requires real-time data from the sensor.
@@ -303,7 +305,7 @@ The step detector sensor triggers an event each time the user takes a step. The 
 expected to be below 2 seconds.
 
 **Note:** You must declare the
-[`ACTIVITY_RECOGNITION`](https://developer.android.com/reference/android/Manifest.permission#ACTIVITY_RECOGNITION)
+[`ACTIVITY_RECOGNITION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACTIVITY_RECOGNITION)
 permission in order for your app to use this sensor on devices running
 Android 10 (API level 29) or higher.
 
@@ -588,7 +590,7 @@ as the gravity sensor or accelerometer.
 
 #### Use the uncalibrated gyroscope
 
-The uncalibrated gyroscope is similar to the [gyroscope](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-gyro),
+The uncalibrated gyroscope is similar to the [gyroscope](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt#sensors-motion-gyro),
 except that no gyro-drift compensation is applied to the rate of rotation. Factory calibration
 and temperature compensation are still applied to the rate of rotation. The uncalibrated
 gyroscope is useful for post-processing and melding orientation data. In general,

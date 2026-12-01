@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/phone-number-hint
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/llms.txt
+
 The Phone Number Hint API, a library powered by [Google Play services](https://developers.google.com/android),
 provides a frictionless way to show a user's (SIM-based) phone numbers as a
 hint.

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/load-local-co
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 You can provide web-based content---such as HTML, JavaScript, and
 CSS---for your app to use that you statically compile into the app rather
 than fetch over the internet.

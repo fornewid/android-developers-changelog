@@ -4,6 +4,8 @@ url: https://developer.android.com/training/package-visibility/use-cases
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/package-visibility/llms.txt
+
 This document presents several common use cases in which an app interacts with
 other apps. Each section provides guidance on how to accomplish the app's
 functionality with limited package visibility, which you need to consider if
@@ -12,13 +14,13 @@ your app targets Android 11 (API level 30) or higher.
 When an app that targets Android 11 or higher uses an intent to
 start an activity in another app, the most straightforward approach is to invoke
 the intent and handle the
-[`ActivityNotFoundException`](https://developer.android.com/reference/android/content/ActivityNotFoundException)
+[`ActivityNotFoundException`](https://developer.android.com/reference/android/content/ActivityNotFoundException.md.txt)
 exception if no app is available.
 
 If part of your app depends on knowing whether the call to
-[`startActivity()`](https://developer.android.com/reference/android/app/Activity#startActivity(android.content.Intent))
+[`startActivity()`](https://developer.android.com/reference/android/app/Activity.md.txt#startActivity(android.content.Intent))
 can succeed, such as showing a UI, add an element to the
-[`<queries>`](https://developer.android.com/guide/topics/manifest/queries-element) element of your app's
+[`<queries>`](https://developer.android.com/guide/topics/manifest/queries-element.md.txt) element of your app's
 manifest. Typically, this is an `<intent>` element.
 
 ## Open URLs
@@ -29,7 +31,7 @@ Android 11 or higher.
 ### Open URLs in a browser or other app
 
 To open a URL, use an intent that contains the
-[`ACTION_VIEW`](https://developer.android.com/reference/android/content/Intent#ACTION_VIEW) intent action, as
+[`ACTION_VIEW`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_VIEW) intent action, as
 described in the guide to [loading a web
 URL](https://developer.android.com/guide/components/intents-common#ViewUrl). After you call `startActivity()`
 using this intent, one of the following happens:
@@ -80,7 +82,7 @@ without needing to add or change the `<queries>` element in your app manifest.
 However, you might want to [check whether the device has a browser that supports
 Custom Tabs](https://developers.google.com/web/android/custom-tabs/implementation-guide#opening_a_custom_tab)
 or select a specific browser to launch with Custom Tabs using
-[`CustomTabsClient.getPackageName()`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsClient#getPackageName(android.content.Context,%2520java.util.List%3Cjava.lang.String%3E)).
+[`CustomTabsClient.getPackageName()`](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsClient.md.txt#getPackageName(android.content.Context,%2520java.util.List%3Cjava.lang.String%3E)).
 In those cases, include the following `<intent>` element as part of the
 `<queries>` element in your manifest:
 
@@ -92,7 +94,7 @@ In those cases, include the following `<intent>` element as part of the
 ```
 
 > [!NOTE]
-> **Note:** The `<intent>` element shown in the preceding code snippet isn't necessary if your manifest already includes the `<intent>` element shown in the section about how to [check whether a browser is available](https://developer.android.com/training/package-visibility/use-cases#check-browser-available).
+> **Note:** The `<intent>` element shown in the preceding code snippet isn't necessary if your manifest already includes the `<intent>` element shown in the section about how to [check whether a browser is available](https://developer.android.com/training/package-visibility/use-cases.md.txt#check-browser-available).
 
 ### Let non-browser apps handle URLs
 
@@ -100,7 +102,7 @@ Even if your app can open URLs using Custom Tabs, it's recommended that you
 let a non-browser app open a URL if possible. To provide this
 capability in your app, attempt a call to `startActivity()` using an intent
 that sets the
-[`FLAG_ACTIVITY_REQUIRE_NON_BROWSER`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_REQUIRE_NON_BROWSER)
+[`FLAG_ACTIVITY_REQUIRE_NON_BROWSER`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_ACTIVITY_REQUIRE_NON_BROWSER)
 intent flag. If the system throws an `ActivityNotFoundException`, your app can
 then open the URL in a Custom Tab.
 
@@ -156,7 +158,7 @@ try {
 If you want to avoid showing the disambiguation dialog that users might see when
 they open a URL, and instead prefer to handle the URL yourself in these
 situations, you can use an intent that sets the
-[`FLAG_ACTIVITY_REQUIRE_DEFAULT`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_REQUIRE_DEFAULT)
+[`FLAG_ACTIVITY_REQUIRE_DEFAULT`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_ACTIVITY_REQUIRE_DEFAULT)
 intent flag.
 
 If an intent includes this flag, a call to `startActivity()` causes an
@@ -164,7 +166,7 @@ If an intent includes this flag, a call to `startActivity()` causes an
 disambiguation dialog to the user.
 
 If an intent includes both this flag and the
-[`FLAG_ACTIVITY_REQUIRE_NON_BROWSER`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_REQUIRE_NON_BROWSER)
+[`FLAG_ACTIVITY_REQUIRE_NON_BROWSER`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_ACTIVITY_REQUIRE_NON_BROWSER)
 intent flag, a call to `startActivity()` causes an `ActivityNotFoundException`
 to be thrown when either of the following conditions occurs:
 
@@ -249,16 +251,16 @@ with your intent.
 **Note:** Declaring URI access permissions as described in this section
 is required for apps that target Android 11 (API level 30) or higher and
 recommended for all apps, regardless of their target SDK version and whether
-they [export](https://developer.android.com/guide/topics/manifest/provider-element#exported)
+they [export](https://developer.android.com/guide/topics/manifest/provider-element.md.txt#exported)
 their content providers.
 
 For apps that target Android 11 or higher to
 access the content URI, your app's intent must declare [URI access
 permissions](https://developer.android.com/guide/topics/providers/content-provider-basics#getting-access-with-temporary-permissions)
 by setting one or both of the following intent flags:
-[`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION)
+[`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_READ_URI_PERMISSION)
 and
-[`FLAG_GRANT_WRITE_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_WRITE_URI_PERMISSION).
+[`FLAG_GRANT_WRITE_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_WRITE_URI_PERMISSION).
 
 On Android 11 and higher, the URI access permissions give the
 following capabilities to the app that receives the intent:

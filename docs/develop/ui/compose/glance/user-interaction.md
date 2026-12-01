@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/user-interaction
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 Glance simplifies handling user interaction using the `Action` classes. Glance's
 `Action` classes define the actions a user can take, and you can specify the
 operation performed in response to the action. You can apply an `Action` to any

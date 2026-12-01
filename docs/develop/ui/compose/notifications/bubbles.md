@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/notifications/bubbles
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/notifications/llms.txt
+
 Notification bubbles make it easier for users to see and participate in
 conversations.
 **Figure 1.** A chat bubble.

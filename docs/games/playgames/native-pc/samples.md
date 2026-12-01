@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/samples
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/llms.txt
+
 ### Play Games PC samples
 
 A selection of code samples to accelerate your game development.

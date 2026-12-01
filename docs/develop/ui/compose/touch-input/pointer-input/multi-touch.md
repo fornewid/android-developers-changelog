@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/llms.txt
+
 To detect multitouch gestures used for panning, zooming and rotating, you can
 use the `transformable` modifier. This modifier does not transform elements by
 itself, it only detects the gestures.

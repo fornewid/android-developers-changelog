@@ -13,7 +13,7 @@ This document helps you identify and fix key performance issues in your app.
 There are many problems that can contribute to bad performance in an app, but
 the following are some common issues to look for:
 
-[Startup latency](https://developer.android.com/topic/performance/issues/launch-time#time-full)
+[Startup latency](https://developer.android.com/topic/performance/issues/launch-time.md.txt#time-full)
 
 :   Startup latency is the amount of time it takes between
     tapping on the app icon, notification, or other entry point, and the user's
@@ -25,7 +25,7 @@ the following are some common issues to look for:
 - **Warm start in less than 200ms and hot start in less than 150ms.** A warm start occurs when the application's process is already running in the background, but the system needs to re-initialize the UI or bring the activity back to the foreground, such as when a user exits the app and re-opens it shortly after. A *hot start* is even faster because the app's activity is already cached in memory and only needs to be brought to the foreground, without the need to re-create the view hierarchy. Aim to keep warm starts under 200ms and hot starts under 150ms.
 - **P95 and P99 latencies very close to the median latency.** P95 and P99 represent the 95th and 99th percentiles of startup times, while the median is the 50th percentile. When the app takes a long time to start, it makes a poor user experience. Interprocess communications (IPCs) and unnecessary I/O during the critical path of app startup can experience lock contention and introduce inconsistencies.
 
-[Scroll jank](https://developer.android.com/topic/performance/issues/render#scrollable_lists)
+[Scroll jank](https://developer.android.com/topic/performance/issues/render.md.txt#scrollable_lists)
 
 :   *Jank* is the term that describes the visual hiccup that
     occurs when the system isn't able to build and provide frames in time to
@@ -84,8 +84,8 @@ For each of these flows, inspect what is happening using the following
 debugging tools:
 
 - [Perfetto](https://perfetto.dev/): lets you see what is happening across the entire device with precise timing data.
-- [Memory Profiler](https://developer.android.com/studio/profile/record-java-kotlin-allocations): lets you see what memory allocations are happening on the heap.
-- [Simpleperf](https://developer.android.com/ndk/guides/simpleperf): shows a flamegraph of what function calls are using the most CPU during a certain period of time. When you identify something that's taking a long time in Systrace, but you don't know why, Simpleperf can provide additional information.
+- [Memory Profiler](https://developer.android.com/studio/profile/record-java-kotlin-allocations.md.txt): lets you see what memory allocations are happening on the heap.
+- [Simpleperf](https://developer.android.com/ndk/guides/simpleperf.md.txt): shows a flamegraph of what function calls are using the most CPU during a certain period of time. When you identify something that's taking a long time in Systrace, but you don't know why, Simpleperf can provide additional information.
 
 To understand and debug these performance issues, it's critical to manually
 debug individual test runs. You can't replace the preceding steps by analyzing
@@ -95,18 +95,18 @@ collection in automated testing and in the field:
 
 - Startup flows
   - Field metrics: [Play Console startup time](https://support.google.com/googleplay/android-developer/answer/9844486#zippy=%2Capp-start-up-time)
-  - Lab tests: [test startup with Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview#startupmode)
+  - Lab tests: [test startup with Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt#startupmode)
 - Jank
   - Field metrics
     - Play Console frame vitals: within the Play Console, you can't narrow down metrics to a specific user journey. It only reports overall jank throughout the app.
-    - Custom measurement with [`FrameMetricsAggregator`](https://developer.android.com/reference/kotlin/androidx/core/app/FrameMetricsAggregator): you can use `FrameMetricsAggregator` to record jank metrics during a particular workflow.
+    - Custom measurement with [`FrameMetricsAggregator`](https://developer.android.com/reference/kotlin/androidx/core/app/FrameMetricsAggregator.md.txt): you can use `FrameMetricsAggregator` to record jank metrics during a particular workflow.
   - Lab tests
-    - [Scrolling with Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-control-app).
+    - [Scrolling with Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-control-app.md.txt).
     - Macrobenchmark collects frame timing using `dumpsys gfxinfo` commands that bracket a single user journey. This is a way to understand variation in jank over a specific user journey. The `RenderTime` metrics, which highlight how long frames are taking to draw, are more important than the count of janky frames for identifying regressions or improvements.
 
 ### App Links verification issues
 
-[App Links](https://developer.android.com/training/app-links) are deep links based on your website URL that are verified to
+[App Links](https://developer.android.com/training/app-links.md.txt) are deep links based on your website URL that are verified to
 belong to your website. App Link verifications can fail for the following
 reasons:
 
@@ -125,7 +125,7 @@ some of which are use-case specific.
 
 ### Tracepoints
 
-Apps can instrument their code with [custom trace events](https://developer.android.com/topic/performance/tracing/custom-events).
+Apps can instrument their code with [custom trace events](https://developer.android.com/topic/performance/tracing/custom-events.md.txt).
 
 While traces are being captured, tracing does incur a small overhead of roughly
 5μs per section, so don't put it around every method. Tracing larger chunks
@@ -134,14 +134,14 @@ of work, \>0.1ms, can give significant insights into bottlenecks.
 ### APK considerations
 
 > [!CAUTION]
-> **Caution:** Don't measure performance on a [debug build](https://developer.android.com/studio/debug#enable-debug).
+> **Caution:** Don't measure performance on a [debug build](https://developer.android.com/studio/debug.md.txt#enable-debug).
 
 Debug variants can be helpful for troubleshooting and symbolizing stack samples,
 but they have severe impacts on performance. Devices running Android 10 (API
-level 29) and higher can use [`profileable android:shell="true"`](https://developer.android.com/guide/topics/manifest/profileable-element) in their
+level 29) and higher can use [`profileable android:shell="true"`](https://developer.android.com/guide/topics/manifest/profileable-element.md.txt) in their
 manifest to enable profiling in release builds.
 
-Use your production-grade [code shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization) configuration. Depending on the
+Use your production-grade [code shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) configuration. Depending on the
 resources your app uses, this can have a substantial impact on performance. Some
 ProGuard configurations remove tracepoints, so consider removing those rules for
 the configuration you're running tests on.
@@ -154,7 +154,7 @@ simplicity, or `speed-profile` to more closely match production performance
 compiling the app's baseline profiles).
 
 > [!NOTE]
-> **Note:** It is recommended to use [Macrobenchmark to measure compilation states](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview#compilationmode) more closely matching production, as it automates non-trivial setup steps.
+> **Note:** It is recommended to use [Macrobenchmark to measure compilation states](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt#compilationmode) more closely matching production, as it automates non-trivial setup steps.
 
 Both `speed` and `speed-profile` reduce the amount of code running interpreted
 from dex, and consequently the amount of background just-in-time (JIT)
@@ -163,7 +163,9 @@ reduces the impact of runtime class loading from dex.
 
 The following command compiles the application using the `speed` mode:
 
-    adb shell cmd package compile -m speed -f com.example.packagename
+```bash
+adb shell cmd package compile -m speed -f com.example.packagename
+```
 
 The `speed` compilation mode compiles the app's methods completely. The
 `speed-profile` mode compiles the app's methods and classes according to a
@@ -172,7 +174,9 @@ difficult to collect profiles consistently and correctly, so if you decide to
 use them, confirm they are collecting what you expect. The profiles are located
 in the following location:
 
-    /data/misc/profiles/ref/[package-name]/primary.prof
+```bash
+/data/misc/profiles/ref/[package-name]/primary.prof
+```
 
 ### System considerations
 
@@ -261,25 +265,25 @@ in figures 5 and 6:
 **Figure 6.** A trace showing more janky frames.
 
 In some cases, you need to zoom into a tracepoint for more information about
-which UI components are being [updated](https://developer.android.com/develop/ui/compose/performance/phases) by Compose or, as in Figure 6, what
+which UI components are being [updated](https://developer.android.com/develop/ui/compose/performance/phases.md.txt) by Compose or, as in Figure 6, what
 a `LazyColumn` is doing. When diagnosing these UI bottlenecks, standard system
 tracing may not show which composables are the root cause. In these instances,
-use [Jetpack Compose composition tracing](https://developer.android.com/develop/ui/compose/tooling/tracing), which surfaces exact composable
+use [Jetpack Compose composition tracing](https://developer.android.com/develop/ui/compose/tooling/tracing.md.txt), which surfaces exact composable
 functions directly within the trace, making it easier to pinpoint unexpected
 recompositions. Figures 5 and 6 show the results of composition tracing.
 
 For more information about optimizing Compose performance, see [Jetpack Compose
 Performance](https://developer.android.com/develop/ui/compose/performance). For more information about identifying janky frames and
-debugging their causes, see [Slow rendering](https://developer.android.com/topic/performance/issues/render).
+debugging their causes, see [Slow rendering](https://developer.android.com/topic/performance/issues/render.md.txt).
 
 ### Common lazy layout mistakes
 
-Invalidating the entire backing state of a [lazy layout](https://developer.android.com/develop/ui/compose/lists) unnecessarily can
+Invalidating the entire backing state of a [lazy layout](https://developer.android.com/develop/ui/compose/lists.md.txt) unnecessarily can
 lead to excessive recompositions, long frame rendering times, and jank. To
-minimize the number of list items that need to update, use [item keys](https://developer.android.com/develop/ui/compose/lists#item-keys) for
+minimize the number of list items that need to update, use [item keys](https://developer.android.com/develop/ui/compose/lists.md.txt#item-keys) for
 your items and only mutate the specific state elements that change.
 
-See [Use lazy layout keys](https://developer.android.com/develop/ui/compose/performance/bestpractices#use-lazylist-keys) for ways to avoid costly full-list
+See [Use lazy layout keys](https://developer.android.com/develop/ui/compose/performance/bestpractices.md.txt#use-lazylist-keys) for ways to avoid costly full-list
 re-allocations, which cause content to update rather than replacing it entirely.
 
 Improper implementation of nested scrolling lists can cause performance drops.
@@ -300,21 +304,21 @@ The following are methods for debugging your app's performance.
 
 ### Debug app startup with Systrace
 
-See [App startup time](https://developer.android.com/topic/performance/issues/launch-time) for an overview of the app startup process, and see
+See [App startup time](https://developer.android.com/topic/performance/issues/launch-time.md.txt) for an overview of the app startup process, and see
 the following video for an overview of system tracing and using the Android
 Studio profiler.
 [Video](https://www.youtube.com/watch?v=ktknfQykhXU)
 
 You can disambiguate startup types in the following stages:
 
-- Cold startup: starts by creating a new process with no [saved state](https://developer.android.com/reference/kotlin/android/os/Bundle).
+- Cold startup: starts by creating a new process with no [saved state](https://developer.android.com/reference/kotlin/android/os/Bundle.md.txt).
 - Warm startup: either recreates the activity while reusing the process or recreates the process with the saved state.
 - Hot startup: restarts the activity and starts at inflation.
 
 We recommend capturing Systraces with the
-[System Tracing app on the device](https://developer.android.com/topic/performance/tracing/on-device). For Android 10 and higher, use
+[System Tracing app on the device](https://developer.android.com/topic/performance/tracing/on-device.md.txt). For Android 10 and higher, use
 [Perfetto](http://perfetto.dev/docs). For Android 9 and lower, use
-[Systrace](https://developer.android.com/topic/performance/tracing). We also recommend viewing trace files with the [web-based
+[Systrace](https://developer.android.com/topic/performance/tracing.md.txt). We also recommend viewing trace files with the [web-based
 Perfetto trace viewer](http://ui.perfetto.dev). For more information, see [Overview of system
 tracing](https://developer.android.com/topic/performance/tracing).
 
@@ -337,7 +341,7 @@ Some things to look for include the following:
 - Significant activity on other threads: these can interfere with the UI thread,
   so watch out for background work during startup.
 
-We recommend you call [`reportFullyDrawn`](https://developer.android.com/reference/kotlin/android/app/Activity#reportfullydrawn) when startup is completed from
+We recommend you call [`reportFullyDrawn`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#reportfullydrawn) when startup is completed from
 the app's perspective for improved app startup metric reporting. See the [Time
 to full display](https://developer.android.com/topic/performance/issues/launch-time#time-full) section for more information about using `reportFullyDrawn`.
 You can extract RFD-defined start times through the Perfetto trace processor,
@@ -351,7 +355,7 @@ having to plug it in or connect it to `adb`.
 
 ### Use Android Studio Memory Profiler
 
-You can use the [Android Studio Memory Profiler](https://developer.android.com/studio/profile/record-java-kotlin-allocations) to inspect memory pressure
+You can use the [Android Studio Memory Profiler](https://developer.android.com/studio/profile/record-java-kotlin-allocations.md.txt) to inspect memory pressure
 that might be caused by memory leaks or bad usage patterns. It provides a live
 view of object allocations.
 
@@ -424,6 +428,6 @@ To profile app memory, perform the following steps:
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [App startup analysis and optimization {:#app-startup-analysis-optimization}](https://developer.android.com/topic/performance/appstartup/analysis-optimization)
-- [Frozen frames](https://developer.android.com/topic/performance/issues/render#frozen-frames)
-- [Write a Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview)
+- [App startup analysis and optimization {:#app-startup-analysis-optimization}](https://developer.android.com/topic/performance/appstartup/analysis-optimization.md.txt)
+- [Frozen frames](https://developer.android.com/topic/performance/issues/render.md.txt#frozen-frames)
+- [Write a Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt)

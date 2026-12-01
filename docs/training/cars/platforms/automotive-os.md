@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/platforms/automotive-os
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/platforms/automotive-os/llms.txt
+
 ![Android Automotive OS user interface](https://developer.android.com/static/images/training/cars/android-automotive-os.png) **Figure 1**: Android Automotive OS
 
 Android Automotive OS is a version of Android optimized for in-car use that
@@ -236,6 +238,17 @@ For implicitly required features, you can do one of the following:
 Changing the feature declarations in your manifest doesn't impact the actual
 functioning of your app, so check that your app still functions properly without
 these features.
+
+## Build Android Automotive OS for vehicles
+
+This page focuses on developing and distributing apps for Android Automotive OS.
+If you're an OEM or platform engineer building the OS for a vehicle, visit
+[Android Automotive](https://source.android.com/docs/automotive) on source.android.com.
+
+Android Automotive OS (AAOS) Software Defined Vehicle (SDV) extends Android
+beyond infotainment to vehicle domains such as instrument clusters, body
+controls, and driver assistance. For more information, see [Software defined
+vehicle](https://source.android.com/docs/automotive/sdv) and [AAOS SDV system architecture](https://source.android.com/docs/automotive/sdv/sdv-system-architecture).
 
 ## Frequently asked questions
 

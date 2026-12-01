@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/defining-data
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/llms.txt
+
 When you use the [Room persistence library](https://developer.android.com/training/data-storage/room.md.txt) to store your app's data, you
 define entities to represent the objects that you want to store. Each entity
 corresponds to a table in the associated Room database, and each instance of an

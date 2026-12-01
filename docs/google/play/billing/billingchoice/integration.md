@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/billingchoice/integration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/billingchoice/llms.txt
+
 This guide describes how to integrate your app with the Play Billing Library
 APIs so that you can offer [billing choice](https://developer.android.com/google/play/billing/billingchoice.md.txt) to your users.
 

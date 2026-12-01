@@ -12,7 +12,7 @@ different destinations to navigate to the same main app screen.
 
 A global action is represented in the Navigation Editor by a small arrow that
 points to the associated destination, as shown in figure 1.
-![](https://developer.android.com/static/topic/libraries/architecture/images/navigation-global-action.png) **Figure 1.** A global action that leads to a nested graph.
+![Small arrow pointing to a nested graph in the Navigation Editor](https://developer.android.com/static/topic/libraries/architecture/images/navigation-global-action.png) **Figure 1.** A global action that leads to a nested graph.
 
 ## Create a global action
 
@@ -24,15 +24,15 @@ To create a global action, do the following:
 4. Click the **Text** tab to navigate to the XML text view. The XML for the
    global action looks similar to the following:
 
+
    ```xml
-   <?xml version="1.0" encoding="utf-8"?>
    <navigation xmlns:app="http://schemas.android.com/apk/res-auto"
                xmlns:tools="http://schemas.android.com/tools"
                xmlns:android="http://schemas.android.com/apk/res/android"
                android:id="@+id/main_nav"
                app:startDestination="@id/mainFragment">
 
-     ...
+     <!-- ... -->
 
      <action android:id="@+id/action_global_mainFragment"
              app:destination="@id/mainFragment"/>
@@ -40,13 +40,14 @@ To create a global action, do the following:
    </navigation>
    ```
 
+   <br />
+
 ## Use a global action
 
 To use a global action in your code, pass the resource ID of the global action
 to the [`navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(int))
 method for each UI element, as shown in the following example:
 
-### Kotlin
 
 ```kotlin
 viewTransactionButton.setOnClickListener { view ->
@@ -54,16 +55,7 @@ viewTransactionButton.setOnClickListener { view ->
 }
 ```
 
-### Java
-
-```java
-viewTransactionsButton.setOnClickListener(new View.OnClickListener() {
-   @Override
-   public void onClick(View view) {
-       Navigation.findNavController(view).navigate(R.id.action_global_mainFragment);
-   }
-});
-```
+<br />
 
 ## Use Safe Args with a global action
 

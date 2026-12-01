@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/dialogs
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Dialog Scene Decorator Recipe
 
 This recipe demonstrates one approach to displaying a scene within a dialog. For example, this could be used to display a list-detail settings UI as an overlay when the app is in an expanded window, but as full screen pages otherwise.
@@ -229,6 +231,8 @@ data class DialogDecoratorScene<T : Any>(
     private val onBack: () -> Unit,
     private val onDismissAll: () -> Unit
 ) : OverlayScene<T>, Scene<T> by scene {
+
+    override val key = scene::class to scene.key
 
     override val content: @Composable () -> Unit = {
         Dialog(

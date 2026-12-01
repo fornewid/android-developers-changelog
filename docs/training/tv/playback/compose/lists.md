@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/compose/lists
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/compose/llms.txt
+
 For TV apps, the browsing experience relies on efficient focus-based navigation.
 Using standard Compose Foundation lazy layouts, you can create performant
 vertical and horizontal lists that automatically handle focus-driven scrolling

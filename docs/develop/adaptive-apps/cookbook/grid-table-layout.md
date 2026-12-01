@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/cookbook/grid-table-lay
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![Four star rating icon](https://developer.android.com/static/develop/adaptive-apps/cookbook/images/shared/four-star-rating.png)
 
 This recipe shows how the [`Grid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Grid.composable.md.txt#Grid(kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Function1)) API improves code readability compared to traditional nested structures. By configuring auto-sized tracks, you can create a grid that dynamically adapts to cell width and height based on the intrinsic size of your text composables.

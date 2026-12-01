@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/12/behavior-changes-all
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/12/llms.txt
+
 The Android 12 platform includes behavior changes that may
 affect your app. The following behavior changes apply to *all apps* when they
 run on Android 12, regardless of `targetSdkVersion`. You should
@@ -39,11 +41,11 @@ implementation to Android 12](https://developer.android.com/guide/topics/ui/spla
 
 Additionally, starting in Android 12, the system always applies the new [Android
 system default splash screen](https://developer.android.com/about/versions/12/features/splash-screen) on
-[cold](https://developer.android.com/topic/performance/issues/launch-time#cold) and
-[warm starts](https://developer.android.com/topic/performance/issues/launch-time#warm) for all apps.
+[cold](https://developer.android.com/topic/performance/issues/launch-time.md.txt#cold) and
+[warm starts](https://developer.android.com/topic/performance/issues/launch-time.md.txt#warm) for all apps.
 By default, this system default splash screen is constructed using your app's
 launcher icon element and the
-[`windowBackground`](https://developer.android.com/topic/performance/issues/launch-time#solutions-3) of your
+[`windowBackground`](https://developer.android.com/topic/performance/issues/launch-time.md.txt#solutions-3) of your
 theme (if it's a single color).
 
 For more details, see the [splash screens developer guide](https://developer.android.com/guide/topics/ui/splash-screen).
@@ -95,17 +97,17 @@ Android devices are available in many different form factors, such as large
 screens, tablets, and foldables. To render content appropriately for each
 device, your app needs to determine the screen or display size. Over time,
 Android has provided different APIs for retrieving this information. In Android
-11, we introduced the [`WindowMetrics`](https://developer.android.com/reference/android/view/WindowMetrics)
+11, we introduced the [`WindowMetrics`](https://developer.android.com/reference/android/view/WindowMetrics.md.txt)
 API and deprecated these methods:
 
-- [`Display.getSize()`](https://developer.android.com/reference/android/view/Display#getSize(android.graphics.Point))
-- [`Display.getMetrics()`](https://developer.android.com/reference/android/view/Display#getMetrics(android.util.DisplayMetrics))
+- [`Display.getSize()`](https://developer.android.com/reference/android/view/Display.md.txt#getSize(android.graphics.Point))
+- [`Display.getMetrics()`](https://developer.android.com/reference/android/view/Display.md.txt#getMetrics(android.util.DisplayMetrics))
 
 In Android 12 we're continuing to recommend using `WindowMetrics`, and are
 deprecating these methods:
 
-- [`Display.getRealSize()`](https://developer.android.com/reference/android/view/Display#getRealSize(android.graphics.Point))
-- [`Display.getRealMetrics()`](https://developer.android.com/reference/android/view/Display#getRealMetrics(android.util.DisplayMetrics))
+- [`Display.getRealSize()`](https://developer.android.com/reference/android/view/Display.md.txt#getRealSize(android.graphics.Point))
+- [`Display.getRealMetrics()`](https://developer.android.com/reference/android/view/Display.md.txt#getRealMetrics(android.util.DisplayMetrics))
 
 To mitigate the behavior of applications using Display APIs to retrieve the
 application's bounds, Android 12 constrains the values returned by the APIs
@@ -113,12 +115,12 @@ for apps that are not fully resizable. This could have an impact on
 apps that are using this information with `MediaProjection`.
 
 Apps should use the `WindowMetrics` APIs to query the bounds of
-their window, and [`Configuration.densityDpi`](https://developer.android.com/reference/android/content/res/Configuration#densityDpi)
+their window, and [`Configuration.densityDpi`](https://developer.android.com/reference/android/content/res/Configuration.md.txt#densityDpi)
 to query the current density.
 
 For broader compatibility with older versions of Android, you can use the
-Jetpack [`WindowManager`](https://developer.android.com/jetpack/androidx/releases/window) library, which
-includes a [`WindowMetrics`](https://developer.android.com/reference/androidx/window/layout/WindowMetrics) class
+Jetpack [`WindowManager`](https://developer.android.com/jetpack/androidx/releases/window.md.txt) library, which
+includes a [`WindowMetrics`](https://developer.android.com/reference/androidx/window/layout/WindowMetrics.md.txt) class
 that supports Android 4.0 (API level 14) and higher.
 
 #### Examples of how to use WindowMetrics
@@ -127,9 +129,9 @@ First, be sure your app's activities are [fully resizable](https://developer.and
 
 An activity should rely upon `WindowMetrics` from an activity context for any
 UI-related work, particularly
-[`WindowManager.getCurrentWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager#getCurrentWindowMetrics())
+[`WindowManager.getCurrentWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager.md.txt#getCurrentWindowMetrics())
 or Jetpack's
-[`WindowMetricsCalculator.computeCurrentWindowMetrics()`](https://developer.android.com/reference/androidx/window/layout/WindowMetricsCalculator#computeCurrentWindowMetrics(android.app.Activity)).
+[`WindowMetricsCalculator.computeCurrentWindowMetrics()`](https://developer.android.com/reference/androidx/window/layout/WindowMetricsCalculator.md.txt#computeCurrentWindowMetrics(android.app.Activity)).
 
 If your app creates a `MediaProjection`, the bounds must be correctly sized
 since the projection captures the display partition in which the projector app
@@ -154,9 +156,9 @@ WindowMetrics projectionMetrics = activityContext
 
 If the app is not fully resizable, it must query from a `WindowContext`
 instance and retrieve the `WindowMetrics` of the activity bounds using
-[`WindowManager.getMaximumWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager#getMaximumWindowMetrics())
+[`WindowManager.getMaximumWindowMetrics()`](https://developer.android.com/reference/android/view/WindowManager.md.txt#getMaximumWindowMetrics())
 or the Jetpack method
-[`WindowMetricsCalculator.computeMaximumWindowMetrics()`](https://developer.android.com/reference/androidx/window/layout/WindowMetricsCalculator#computeMaximumWindowMetrics(android.app.Activity)).
+[`WindowMetricsCalculator.computeMaximumWindowMetrics()`](https://developer.android.com/reference/androidx/window/layout/WindowMetricsCalculator.md.txt#computeMaximumWindowMetrics(android.app.Activity)).
 
 ### Kotlin
 
@@ -185,16 +187,16 @@ Android 12 makes multi-window mode standard behavior.
 
 On large screens (sw \>= 600dp), the platform supports all apps in multi-window
 mode regardless of app configuration. If
-[`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element#resizeableActivity),
+[`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#resizeableActivity),
 the app is put into compatibility mode when necessary to accommodate display
 dimensions.
 
 On small screens (sw \< 600dp), the system checks an activity's
-[`minWidth`](https://developer.android.com/reference/android/content/pm/ActivityInfo.WindowLayout#attr_android:minWidth)
+[`minWidth`](https://developer.android.com/reference/android/content/pm/ActivityInfo.WindowLayout.md.txt#attr_android:minWidth)
 and
-[`minHeight`](https://developer.android.com/reference/android/content/pm/ActivityInfo.WindowLayout#attr_android:minHeight)
+[`minHeight`](https://developer.android.com/reference/android/content/pm/ActivityInfo.WindowLayout.md.txt#attr_android:minHeight)
 to determine whether the activity can run in multi-window mode. If
-[`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element#resizeableActivity),
+[`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#resizeableActivity),
 the app is prevented from running in multi‑window mode regardless of minimum
 width and height.
 
@@ -254,7 +256,7 @@ restrictive bucket if the user interacts directly with your app.
 #### Check whether your app is in the restricted bucket
 
 To check whether the system has placed your app in the restricted bucket, call
-[`getAppStandbyBucket()`](https://developer.android.com/reference/android/app/usage/UsageStatsManager#getAppStandbyBucket()).
+[`getAppStandbyBucket()`](https://developer.android.com/reference/android/app/usage/UsageStatsManager.md.txt#getAppStandbyBucket()).
 If the return value of this method is `STANDBY_BUCKET_RESTRICTED`, then your app
 is in the restricted bucket.
 
@@ -282,8 +284,8 @@ location deliveries.
 Apps that request location through a foreground service should take
 the following steps:
 
-1. Call [`getLocationPowerSaverMode()`](https://developer.android.com/reference/android/os/PowerManager#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active.
-2. If this returns [`LOCATION_MODE_FOREGROUND_ONLY`](https://developer.android.com/reference/android/os/PowerManager#LOCATION_MODE_FOREGROUND_ONLY), your app will continue to receive location updates while in the foreground or running a foreground service while Battery Saver is on and the screen is off.
+1. Call [`getLocationPowerSaverMode()`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active.
+2. If this returns [`LOCATION_MODE_FOREGROUND_ONLY`](https://developer.android.com/reference/android/os/PowerManager.md.txt#LOCATION_MODE_FOREGROUND_ONLY), your app will continue to receive location updates while in the foreground or running a foreground service while Battery Saver is on and the screen is off.
 
 ## Security and privacy
 
@@ -301,9 +303,9 @@ information.
 > **Note:** If your app requests `ACCESS_COARSE_LOCATION` but not `ACCESS_FINE_LOCATION`, then this change doesn't affect your app.
 
 If your app requests the
-[`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION)
+[`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION)
 runtime permission, you should also request the
-[`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_COARSE_LOCATION)
+[`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_COARSE_LOCATION)
 permission to handle the case where the user grants approximate location access
 to your app. You should include both permissions in a single [runtime
 request](https://developer.android.com/training/permissions/requesting#allow-system-manage-request-code).
@@ -326,10 +328,10 @@ pressing a single toggle option. Users can access the toggleable options from
 figure 1, or from the Privacy screen in system settings.
 
 Learn more about these
-[toggles](https://developer.android.com/training/permissions/explaining-access#toggles), and how to check
+[toggles](https://developer.android.com/training/permissions/explaining-access.md.txt#toggles), and how to check
 that your app follows best practices regarding the
-[`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA) and
-[`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#RECORD_AUDIO)
+[`CAMERA`](https://developer.android.com/reference/android/Manifest.permission.md.txt#CAMERA) and
+[`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission.md.txt#RECORD_AUDIO)
 permissions.
 
 ### Microphone and camera indicators
@@ -338,10 +340,10 @@ On devices that run Android 12 or higher, when an app accesses
 the microphone or camera, an icon appears in the status bar.
 
 Learn more about these
-[indicators](https://developer.android.com/training/permissions/explaining-access#indicators) and how to
+[indicators](https://developer.android.com/training/permissions/explaining-access.md.txt#indicators) and how to
 check that your app follows best practices regarding the
-[`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA) and
-[`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#RECORD_AUDIO)
+[`CAMERA`](https://developer.android.com/reference/android/Manifest.permission.md.txt#CAMERA) and
+[`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission.md.txt#RECORD_AUDIO)
 permissions.
 ![Quick settings tiles are labeled 'Camera access' and
 'Mic access'](https://developer.android.com/static/images/about/versions/12/mic-camera-toggles.svg) **Figure 2.** Microphone and camera toggles in Quick Settings. ![A rounded rectangle in the upper-right corner, which
@@ -356,10 +358,10 @@ Android 11 (API level 30) or higher and that call one of following methods
 receive a filtered set of results, based on the app's [package
 visibility](https://developer.android.com/training/package-visibility) into other apps:
 
-- [`getAllPermissionGroups()`](https://developer.android.com/reference/android/content/pm/PackageManager#getAllPermissionGroups(int))
-- [`getPermissionGroupInfo()`](https://developer.android.com/reference/android/content/pm/PackageManager#getPermissionGroupInfo(java.lang.String,%20int))
-- [`getPermissionInfo()`](https://developer.android.com/reference/android/content/pm/PackageManager#getPermissionInfo(java.lang.String,%20int))
-- [`queryPermissionsByGroup()`](https://developer.android.com/reference/android/content/pm/PackageManager#queryPermissionsByGroup(java.lang.String,%20int))
+- [`getAllPermissionGroups()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#getAllPermissionGroups(int))
+- [`getPermissionGroupInfo()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#getPermissionGroupInfo(java.lang.String,%20int))
+- [`getPermissionInfo()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#getPermissionInfo(java.lang.String,%20int))
+- [`queryPermissionsByGroup()`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#queryPermissionsByGroup(java.lang.String,%20int))
 
 ### BouncyCastle implementation removed
 
@@ -375,23 +377,23 @@ This change affects your app if any of the following are true:
 - **Your app uses 512-bit key sizes.** Conscrypt doesn't support this key size. If necessary, update your app's cryptography logic to use different key sizes.
 - **Your app uses invalid key sizes with `KeyGenerator`.**
   Conscrypt's implementation of
-  [`KeyGenerator`](https://developer.android.com/reference/javax/crypto/KeyGenerator) performs additional
+  [`KeyGenerator`](https://developer.android.com/reference/javax/crypto/KeyGenerator.md.txt) performs additional
   validation on key parameters, compared to BouncyCastle. For example, Conscrypt
   doesn't allow your app to generate a 64-bit AES key because AES only supports
   128-, 192-, and 256-bit keys.
 
   BouncyCastle allows keys of invalid sizes to be generated, but later fails
-  if these keys are used with a [`Cipher`](https://developer.android.com/reference/javax/crypto/Cipher).
+  if these keys are used with a [`Cipher`](https://developer.android.com/reference/javax/crypto/Cipher.md.txt).
   Conscrypt fails earlier.
 - **You initialize your Galois/Counter Mode (GCM) ciphers using a size other
   than 12 bytes.** Conscrypt's implementation of
-  [`GcmParameterSpec`](https://developer.android.com/reference/javax/crypto/spec/GCMParameterSpec) requires an
+  [`GcmParameterSpec`](https://developer.android.com/reference/javax/crypto/spec/GCMParameterSpec.md.txt) requires an
   initialization of 12 bytes, which NIST recommends.
 
 ### Clipboard access notifications
 
 On Android 12 and higher, when an app calls
-[`getPrimaryClip()`](https://developer.android.com/reference/android/content/ClipboardManager#getPrimaryClip())
+[`getPrimaryClip()`](https://developer.android.com/reference/android/content/ClipboardManager.md.txt#getPrimaryClip())
 to [access clip data from a different
 app](https://developer.android.com/guide/topics/text/copy-paste#Pasting) for the first time, a toast message
 notifies the user of this clipboard access.
@@ -400,7 +402,7 @@ The text inside the toast message contains the following format:
 `APP pasted from your clipboard.`
 
 > [!NOTE]
-> **Note:** Your app might call [`getPrimaryClipDescription()`](https://developer.android.com/reference/android/content/ClipboardManager#getPrimaryClipDescription()) to receive information about the [current data that's on the
+> **Note:** Your app might call [`getPrimaryClipDescription()`](https://developer.android.com/reference/android/content/ClipboardManager.md.txt#getPrimaryClipDescription()) to receive information about the [current data that's on the
 > clipboard](https://developer.android.com/guide/topics/text/copy-paste#ClipClasses). When your app calls this method, the system doesn't show a toast message.
 
 #### Information about text in clip description
@@ -408,19 +410,19 @@ The text inside the toast message contains the following format:
 On Android 12 and higher, `getPrimaryClipDescription()` can
 detect the following details:
 
-- Stylized text, using [`isStyledText()`](https://developer.android.com/reference/android/content/ClipDescription#isStyledText()).
-- Different classifications of text, such as URLs, using [`getConfidenceScore()`](https://developer.android.com/reference/android/content/ClipDescription#getConfidenceScore(java.lang.String)).
+- Stylized text, using [`isStyledText()`](https://developer.android.com/reference/android/content/ClipDescription.md.txt#isStyledText()).
+- Different classifications of text, such as URLs, using [`getConfidenceScore()`](https://developer.android.com/reference/android/content/ClipDescription.md.txt#getConfidenceScore(java.lang.String)).
 
 ### Apps can't close system dialogs
 
 To improve user control when interacting with apps and the system, the
-[`ACTION_CLOSE_SYSTEM_DIALOGS`](https://developer.android.com/reference/android/content/Intent#ACTION_CLOSE_SYSTEM_DIALOGS)
+[`ACTION_CLOSE_SYSTEM_DIALOGS`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_CLOSE_SYSTEM_DIALOGS)
 intent action is deprecated as of Android 12. Except for [a few
 special cases](https://developer.android.com/about/versions/12/behavior-changes-all#close-system-dialogs-exceptions), when your app tries to [invoke
 an intent](https://developer.android.com/guide/components/intents-filters) that contains this action, the
 system does one of the following based on your app's target SDK version:
 
-- If your app targets Android 12 or higher, a [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException) occurs.
+- If your app targets Android 12 or higher, a [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException.md.txt) occurs.
 - If your app targets Android 11 (API level 30) or lower, the intent doesn't
   execute, and the following message appears in
   [Logcat](https://developer.android.com/studio/command-line/logcat):
@@ -444,7 +446,7 @@ Android 12 or higher:
   drawer](https://material.io/design/platform-guidance/android-notifications#behavior).
 
   > [!NOTE]
-  > **Note:** If your app targets Android 12, you don't need to use `ACTION_CLOSE_SYSTEM_DIALOGS` in this situation. That's because, if your app calls [`startActivity()`](https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent)) while a window is on top of the notification drawer, the system closes the notification drawer automatically.
+  > **Note:** If your app targets Android 12, you don't need to use `ACTION_CLOSE_SYSTEM_DIALOGS` in this situation. That's because, if your app calls [`startActivity()`](https://developer.android.com/reference/android/content/Context.md.txt#startActivity(android.content.Intent)) while a window is on top of the notification drawer, the system closes the notification drawer automatically.
 
 - Your app targets Android 11 or lower. In addition, the user has
   interacted with a notification, possibly using the notification's [action
@@ -453,10 +455,10 @@ Android 12 or higher:
   receiver](https://developer.android.com/guide/components/broadcasts) in response to that user action.
 
 - Your app targets Android 11 or lower and has an active
-  [accessibility service](https://developer.android.com/guide/topics/ui/accessibility/service). If your app
+  [accessibility service](https://developer.android.com/guide/topics/ui/accessibility/service.md.txt). If your app
   targets Android 12 and wants to close the notification bar, use
   the
-  [`GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+  [`GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
   accessibility action instead.
 
 ### Untrusted touch events are blocked
@@ -465,16 +467,16 @@ To preserve system security and a good user experience,
 Android 12 prevents apps from consuming [touch
 events](https://developer.android.com/training/gestures) where an overlay obscures the app in an unsafe way.
 In other words, the system blocks touches that pass through certain windows,
-with [a few exceptions](https://developer.android.com/about/versions/12/behavior-changes-all#untrusted-touch-events-exceptions).
+with [a few exceptions](https://developer.android.com/about/versions/12/behavior-changes-all.md.txt#untrusted-touch-events-exceptions).
 
 #### Affected apps
 
 This change affects apps that choose to let touches pass through their windows,
 for example by using the
-[`FLAG_NOT_TOUCHABLE`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_NOT_TOUCHABLE)
+[`FLAG_NOT_TOUCHABLE`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams.md.txt#FLAG_NOT_TOUCHABLE)
 flag. Several examples include, but aren't limited to, the following:
 
-- Overlays that require the [`SYSTEM_ALERT_WINDOW`](https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW) permission, such as windows that use [`TYPE_APPLICATION_OVERLAY`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY), and use the `FLAG_NOT_TOUCHABLE` flag.
+- Overlays that require the [`SYSTEM_ALERT_WINDOW`](https://developer.android.com/reference/android/Manifest.permission.md.txt#SYSTEM_ALERT_WINDOW) permission, such as windows that use [`TYPE_APPLICATION_OVERLAY`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams.md.txt#TYPE_APPLICATION_OVERLAY), and use the `FLAG_NOT_TOUCHABLE` flag.
 - Activity windows that use the `FLAG_NOT_TOUCHABLE` flag.
 
 #### Exceptions
@@ -485,19 +487,19 @@ In the following cases, "pass-through" touches are allowed:
 - **Trusted windows.** These windows include (but aren't limited to) the
   following:
 
-  - [Accessibility windows](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_ACCESSIBILITY_OVERLAY)
-  - [Input method editor (IME) windows](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_INPUT_METHOD)
-  - [Assistant windows](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_NOT_TOUCHABLE)
+  - [Accessibility windows](https://developer.android.com/reference/android/view/WindowManager.LayoutParams.md.txt#TYPE_ACCESSIBILITY_OVERLAY)
+  - [Input method editor (IME) windows](https://developer.android.com/reference/android/view/WindowManager.LayoutParams.md.txt#TYPE_INPUT_METHOD)
+  - [Assistant windows](https://developer.android.com/reference/android/view/WindowManager.LayoutParams.md.txt#FLAG_NOT_TOUCHABLE)
 
   > [!NOTE]
-  > **Note:** Windows of type [`TYPE_APPLICATION_OVERLAY`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY) **aren't** trusted.
+  > **Note:** Windows of type [`TYPE_APPLICATION_OVERLAY`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams.md.txt#TYPE_APPLICATION_OVERLAY) **aren't** trusted.
 
 - **Invisible windows.** The window's root view is
-  [`GONE`](https://developer.android.com/reference/android/view/View#GONE) or
-  [`INVISIBLE`](https://developer.android.com/reference/android/view/View#INVISIBLE).
+  [`GONE`](https://developer.android.com/reference/android/view/View.md.txt#GONE) or
+  [`INVISIBLE`](https://developer.android.com/reference/android/view/View.md.txt#INVISIBLE).
 
 - **Completely transparent windows.** The
-  [`alpha`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#alpha) property
+  [`alpha`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams.md.txt#alpha) property
   is 0.0 for the window.
 
 - **Sufficiently translucent system alert windows.** The system considers a set
@@ -552,15 +554,15 @@ using the Home button or gesture.
 
 > [!NOTE]
 > **Note:** The system applies the new behavior only to launcher activities that are the root of their tasks---that is, to activities that declare an [Intent
-> filter](https://developer.android.com/reference/android/content/IntentFilter) with both [`ACTION_MAIN`](https://developer.android.com/reference/android/content/Intent#ACTION_MAIN) and [`CATEGORY_LAUNCHER`](https://developer.android.com/reference/android/content/Intent#CATEGORY_LAUNCHER). For other activities, the system handles Back press as it did before, by finishing the activity.
+> filter](https://developer.android.com/reference/android/content/IntentFilter) with both [`ACTION_MAIN`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_MAIN) and [`CATEGORY_LAUNCHER`](https://developer.android.com/reference/android/content/Intent.md.txt#CATEGORY_LAUNCHER). For other activities, the system handles Back press as it did before, by finishing the activity.
 
 For most apps, this change means that users who use Back to navigate out of your
-app are able to more quickly resume your app from a [warm state](https://developer.android.com/topic/performance/issues/launch-time#warm),
+app are able to more quickly resume your app from a [warm state](https://developer.android.com/topic/performance/issues/launch-time.md.txt#warm),
 instead of having to completely restart the app from a
-[cold state](https://developer.android.com/topic/performance/issues/launch-time#cold).
+[cold state](https://developer.android.com/topic/performance/issues/launch-time.md.txt#cold).
 
 We recommend testing your apps with this change. If your app currently overrides
-[`onBackPressed()`](https://developer.android.com/reference/android/app/Activity#onBackPressed()) to handle
+[`onBackPressed()`](https://developer.android.com/reference/android/app/Activity.md.txt#onBackPressed()) to handle
 Back navigation and finish the `Activity`, update your implementation to call
 through to `super.onBackPressed()` instead of finishing. Calling
 `super.onBackPressed()` moves the activity and its task to the background when
@@ -568,7 +570,7 @@ appropriate and provides a more consistent navigation experience for users
 across apps.
 
 Also note that, in general, we recommend using the AndroidX Activity APIs for
-[providing custom back navigation](https://developer.android.com/guide/navigation/navigation-custom-back),
+[providing custom back navigation](https://developer.android.com/guide/navigation/navigation-custom-back.md.txt),
 rather than overriding `onBackPressed()`. The AndroidX Activity APIs
 automatically defer to the appropriate system behavior if there are no
 components intercepting the system Back press.
@@ -578,15 +580,15 @@ components intercepting the system Back press.
 ### Improved refresh rate switching
 
 In Android 12, refresh rate changes using
-[`setFrameRate()`](https://developer.android.com/reference/android/view/Surface#setFrameRate(float,%20int,%20boolean))
+[`setFrameRate()`](https://developer.android.com/reference/android/view/Surface.md.txt#setFrameRate(float,%20int,%20boolean))
 can happen regardless of whether the display supports a seamless transition to
 the new refresh rate; a seamless transition is one that doesn't have any visual
 interruptions, such as a black screen for a second or two. Previously, if the
 display did not support a seamless transition, it would typically continue using
 the same refresh rate after `setFrameRate()` is called. You can determine in
 advance whether the transition to the new refresh will likely be seamless by
-calling [`getAlternativeRefreshRates()`](https://developer.android.com/reference/android/view/Display.Mode#getAlternativeRefreshRates()).
-Generally, the callback [`onDisplayChanged()`](https://developer.android.com/reference/android/hardware/display/DisplayManager.DisplayListener#onDisplayChanged(int))
+calling [`getAlternativeRefreshRates()`](https://developer.android.com/reference/android/view/Display.Mode.md.txt#getAlternativeRefreshRates()).
+Generally, the callback [`onDisplayChanged()`](https://developer.android.com/reference/android/hardware/display/DisplayManager.DisplayListener.md.txt#onDisplayChanged(int))
 is called after the refresh rate switch completes, but for some
 externally-connected displays, it is called during a non-seamless transition.
 
@@ -624,8 +626,8 @@ surface.setFrameRate(newRefreshRate, FRAME_RATE_COMPATIBILITY_FIXED_SOURCE, CHAN
 
 The following APIs are added in Android 12:
 
-- [`isPasspointTermsAndConditionsSupported()`](https://developer.android.com/reference/android/net/wifi/WifiManager#isPasspointTermsAndConditionsSupported()): *Terms and conditions* is a [Passpoint](https://developer.android.com/guide/topics/connectivity/passpoint) feature that allows network deployments to replace insecure captive portals, which use open networks, with a secure Passpoint network. A notification is displayed to the user when terms and conditions are required to be accepted. Apps that suggest Passpoint networks that are gated by terms and conditions must call this API first to make sure that the device supports the capability. If the device does not support the capability, it won't be able to connect to this network, and an alternative or legacy network must be suggested.
-- [`isDecoratedIdentitySupported()`](https://developer.android.com/reference/android/net/wifi/WifiManager#isDecoratedIdentitySupported()):
+- [`isPasspointTermsAndConditionsSupported()`](https://developer.android.com/reference/android/net/wifi/WifiManager.md.txt#isPasspointTermsAndConditionsSupported()): *Terms and conditions* is a [Passpoint](https://developer.android.com/guide/topics/connectivity/passpoint) feature that allows network deployments to replace insecure captive portals, which use open networks, with a secure Passpoint network. A notification is displayed to the user when terms and conditions are required to be accepted. Apps that suggest Passpoint networks that are gated by terms and conditions must call this API first to make sure that the device supports the capability. If the device does not support the capability, it won't be able to connect to this network, and an alternative or legacy network must be suggested.
+- [`isDecoratedIdentitySupported()`](https://developer.android.com/reference/android/net/wifi/WifiManager.md.txt#isDecoratedIdentitySupported()):
   When authenticating to networks with a prefix decoration, the decorated
   identity prefix allows network operators to update the Network Access
   Identifier (NAI) to perform explicit routing through multiple proxies inside
@@ -642,9 +644,9 @@ The following APIs are added in Android 12:
   and the authentication to the network might fail.
 
 To create a Passpoint suggestion, apps must use the
-[`PasspointConfiguration`](https://developer.android.com/reference/android/net/wifi/hotspot2/PasspointConfiguration),
-[`Credential`](https://developer.android.com/reference/android/net/wifi/hotspot2/pps/Credential), and
-[`HomeSp`](https://developer.android.com/reference/android/net/wifi/hotspot2/pps/HomeSp) classes. These
+[`PasspointConfiguration`](https://developer.android.com/reference/android/net/wifi/hotspot2/PasspointConfiguration.md.txt),
+[`Credential`](https://developer.android.com/reference/android/net/wifi/hotspot2/pps/Credential.md.txt), and
+[`HomeSp`](https://developer.android.com/reference/android/net/wifi/hotspot2/pps/HomeSp.md.txt) classes. These
 classes describe the Passpoint profile, which is defined in the [Wi-Fi Alliance
 Passpoint
 specification](https://www.wi-fi.org/downloads-registered-guest/Passpoint_Specification_Package_v3.2.zip/35974).
@@ -660,7 +662,7 @@ available before we restrict non-SDK interfaces.
 
 If your app does not target Android 12, some of these changes
 might not immediately affect you. However, while you can currently use some
-non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names)),
+non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names)),
 using any non-SDK method or field always carries a high risk of breaking your
 app.
 

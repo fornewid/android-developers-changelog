@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/fitness/basic-app/integrat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/fitness/llms.txt
+
 Enhance your app's health and fitness experience by expanding it onto wearable
 devices powered by [Wear OS](https://developer.android.com/wear).
 

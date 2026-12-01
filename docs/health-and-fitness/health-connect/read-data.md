@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/read-data
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 The following example shows you how to read raw data as part of the common
 workflow.
 

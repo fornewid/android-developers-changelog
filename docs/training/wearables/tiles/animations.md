@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/tiles/animations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/tiles/llms.txt
+
 Tiles support a few different animation approaches, including the following:
 
 - [Sweep transitions](https://developer.android.com/training/wearables/tiles/animations.md.txt#sweep-transition) using tween animations.

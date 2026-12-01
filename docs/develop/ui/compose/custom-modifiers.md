@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/custom-modifiers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Compose provides many [modifiers](https://developer.android.com/develop/ui/compose/modifiers.md.txt) for common behaviors right out of the box,
 but you can also create your own custom modifiers.
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/improving-layouts/loa
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/improving-layouts/llms.txt
+
 Sometimes your layout requires complex views that are rarely used. Whether
 they are item details, progress indicators, or undo messages, you can reduce
 memory usage and speed up rendering by loading the views only when they're
@@ -11,7 +13,7 @@ needed.
 
 You can defer loading resources when you have complex views that your app
 needs in the future by defining a
-`https://developer.android.com/reference/android/view/ViewStub` for
+`ViewStub` for
 complex and rarely used views.
 
 ## Define a ViewStub
@@ -64,9 +66,9 @@ The code snippets in the previous section produce something like figure
 
 When you want to load the layout specified by the `ViewStub`,
 either set it to visible by calling
-`https://developer.android.com/reference/android/view/View#setVisibility(int)`
+`setVisibility(View.VISIBLE)`
 or call
-`https://developer.android.com/reference/android/view/ViewStub#inflate()`.
+`inflate()`.
 
 The following code snippet simulates a postponed load. The screen loads as
 usual in the `Activity` and `onCreate()`, then it shows
@@ -107,7 +109,7 @@ void onCreate(savedInstanceState: Bundle?) {
 ![](https://developer.android.com/static/images/ui/viewstub_2.png) **Figure 2.** The heavy layout is visible.
 
 > [!NOTE]
-> **Note:** The `inflate()` method returns the inflated `View` after it's complete, so you don't need to call `https://developer.android.com/reference/android/app/Activity#findViewById(int)` if you need to interact with the layout.
+> **Note:** The `inflate()` method returns the inflated `View` after it's complete, so you don't need to call `findViewById()` if you need to interact with the layout.
 
 Once visible or inflated, the `ViewStub` element is no longer part
 of the view hierarchy. It is replaced by the inflated layout, and the ID for the

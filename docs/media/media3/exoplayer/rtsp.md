@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/rtsp
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 ExoPlayer supports both live and on demand RTSP. Supported sample formats and
 network types are listed below.
 

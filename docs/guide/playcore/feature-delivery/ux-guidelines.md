@@ -57,7 +57,7 @@ If a download fails or progresses slower than expected, clearly and
 transparently communicate to the user what's going on and what, if anything,
 they can do, as shown in figures 2 and 3. For example, if you
 [monitor the state of the download request](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#monitor_requests),
-and your app receives a `API_NOT_AVAILABLE` error, notify the user that their
+and your app receives an `API_NOT_AVAILABLE` error, notify the user that their
 device doesn't support on demand downloads.
 ![](https://developer.android.com/static/studio/images/projects/dynamic-delivery/failed_download.png)
 
@@ -119,7 +119,7 @@ this behavior is expected and appropriate.
 A useful capability of all feature modules is the ability to uninstall
 them, individually. If a feature module is no longer being used, you can reduce
 the size of your app on a user's device by requesting Google Play to
-[uninstall that module](https://developer.android.com/guide/playcore/dynamic-delivery#uninstall_modules).
+[uninstall that module](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#uninstall_modules).
 
 For example, your app may have a robust onboarding flow, perhaps containing rich
 media. After a user has completed the onboarding flow, or after they've been

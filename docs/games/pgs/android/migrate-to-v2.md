@@ -1076,5 +1076,5 @@ Complete the following steps after you have migrated to games v2.
 
 Build the APK(s) and publish the game in the Play Console.
 
-1. In the Android Studio menu, select **Build \> Build Bundles(s) / APK(s) \> Build APK(s)**.
+1. In the Android Studio menu, select **Build \> Build Bundle(s) / APK(s) \> Build APK(s)**.
 2. Publish your game. For more information, see [Publish private apps from the Play Console](https://support.google.com/googleplay/work/answer/6145139).

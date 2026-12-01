@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/deep-links/cust
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/deep-links/llms.txt
+
 If the [provided matchers](https://developer.android.com/guide/navigation/navigation-3/deep-links/create-matchers.md.txt#use-provided-matchers) aren't sufficient for your use cases, you can
 create your own by extending the [`DeepLinkMatcher`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/deeplink/DeepLinkMatcher.md.txt) class.
 

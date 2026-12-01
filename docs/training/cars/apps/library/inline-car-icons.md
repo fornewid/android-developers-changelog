@@ -4,8 +4,10 @@ url: https://developer.android.com/training/cars/apps/library/inline-car-icons
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 You can add icons inline with text to enrich your app's visual appeal using
-[`CarIconSpan`](https://developer.android.com/reference/kotlin/androidx/car/app/model/CarIconSpan). See the documentation for [`CarIconSpan.create`](https://developer.android.com/reference/kotlin/androidx/car/app/model/CarIconSpan#create) for more
+[`CarIconSpan`](https://developer.android.com/reference/kotlin/androidx/car/app/model/CarIconSpan.md.txt). See the documentation for [`CarIconSpan.create`](https://developer.android.com/reference/kotlin/androidx/car/app/model/CarIconSpan.md.txt#create) for more
 information on creating these spans. See [Spantastic text styling with Spans](https://medium.com/androiddevelopers/spantastic-text-styling-with-spans-17b0c16b4568)
 for an overview of how text styling with spans work.
 

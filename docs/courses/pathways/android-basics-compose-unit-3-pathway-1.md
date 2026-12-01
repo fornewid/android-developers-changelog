@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/pathways/android-basics-compose-unit-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # More Kotlin fundamentals
 
 
@@ -55,4 +57,4 @@ Practice what you learned in this pathway about Kotlin by completing this set of
 ## Quiz
 
 Test what you've learned and earn your More Kotlin fundamentals badge.
-[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-3-pathway-1/android-basics-compose-unit-3-pathway-1)
+[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-3-pathway-1/android-basics-compose-unit-3-pathway-1.md.txt)

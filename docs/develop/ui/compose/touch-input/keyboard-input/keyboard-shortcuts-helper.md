@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/keyboard-input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 Keyboard Shortcuts Helper enables users to discover keyboard shortcuts for the
 platform and open apps. Publish your app's shortcuts in Keyboard Shortcuts Helper
 to improve user productivity and ease of use.

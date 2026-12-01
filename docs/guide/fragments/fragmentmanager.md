@@ -4,15 +4,17 @@ url: https://developer.android.com/guide/fragments/fragmentmanager
 source: md.txt
 ---
 
-> [!NOTE]
-> **Note:** We strongly recommend using the [Navigation library](https://developer.android.com/guide/navigation) to manage your app's navigation. The framework follows best practices for working with fragments, the back stack, and the fragment manager. For more information about Navigation, see [Get started with the Navigation component](https://developer.android.com/guide/navigation/navigation-getting-started) and [Migrate to the Navigation component](https://developer.android.com/guide/navigation/navigation-migrate).
+> Documentation index: https://developer.android.com/guide/fragments/llms.txt
 
-[`FragmentManager`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager) is
+> [!NOTE]
+> **Note:** We strongly recommend using the [Navigation library](https://developer.android.com/guide/navigation.md.txt) to manage your app's navigation. The framework follows best practices for working with fragments, the back stack, and the fragment manager. For more information about Navigation, see [Get started with the Navigation component](https://developer.android.com/guide/navigation/navigation-getting-started) and [Migrate to the Navigation component](https://developer.android.com/guide/navigation/navigation-migrate).
+
+[`FragmentManager`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt) is
 the class responsible for performing actions on your app's fragments, such
 as adding, removing, or replacing them and adding them to the back stack.
 
 You might never interact with `FragmentManager` directly if you're using
-the [Jetpack Navigation](https://developer.android.com/guide/navigation) library, as it works with the
+the [Jetpack Navigation](https://developer.android.com/guide/navigation.md.txt) library, as it works with the
 `FragmentManager` on your behalf. However, any app using fragments is
 using `FragmentManager` at some level, so it's important to understand what
 it is and how it works.
@@ -28,19 +30,19 @@ This page covers:
 
 You can access the `FragmentManager` from an activity or from a fragment.
 
-[`FragmentActivity`](https://developer.android.com/reference/androidx/fragment/app/FragmentActivity)
+[`FragmentActivity`](https://developer.android.com/reference/androidx/fragment/app/FragmentActivity.md.txt)
 and its subclasses, such as
-[`AppCompatActivity`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity),
+[`AppCompatActivity`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity.md.txt),
 have access to the `FragmentManager` through the
-[`getSupportFragmentManager()`](https://developer.android.com/reference/androidx/fragment/app/FragmentActivity#getSupportFragmentManager())
+[`getSupportFragmentManager()`](https://developer.android.com/reference/androidx/fragment/app/FragmentActivity.md.txt#getSupportFragmentManager())
 method.
 
 Fragments can host one or more child fragments. Inside
 a fragment, you can get a reference to the `FragmentManager` that manages
 the fragment's children through
-[`getChildFragmentManager()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#getChildFragmentManager()).
+[`getChildFragmentManager()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#getChildFragmentManager()).
 If you need to access its host `FragmentManager`, you can use
-[`getParentFragmentManager()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#getParentFragmentManager()).
+[`getParentFragmentManager()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#getParentFragmentManager()).
 
 Here are a couple of examples to see the relationships between
 fragments, their hosts, and the `FragmentManager` instances associated
@@ -51,14 +53,14 @@ fragments and their host activities](https://developer.android.com/static/images
 Figure 1 shows two examples, each of which has a single activity host. The
 host activity in both of these examples displays top-level navigation to
 the user as a
-[`BottomNavigationView`](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
+[`BottomNavigationView`](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView.md.txt)
 that is responsible for swapping out the host fragment with different
 screens in the app. Each screen is implemented as a separate fragment.
 
 The host fragment in Example 1 hosts two child fragments that
 make up a split-view screen. The host fragment in Example 2 hosts a
 single child fragment that makes up the display fragment of a
-[swipe view](https://developer.android.com/guide/navigation/navigation-swipe-view-2#implement_swipe_views).
+[swipe view](https://developer.android.com/guide/navigation/navigation-swipe-view-2.md.txt#implement_swipe_views).
 
 Given this setup, you can think about each host as having a `FragmentManager`
 associated with it that manages its child fragments. This is illustrated in
@@ -99,19 +101,19 @@ The `FragmentManager` manages the fragment back stack. At runtime, the
 `FragmentManager` can perform back stack operations like adding or removing
 fragments in response to user interactions. Each set of changes is
 committed together as a single unit called a
-[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction).
+[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt).
 For a more in-depth discussion about fragment transactions, see the
-[fragment transactions guide](https://developer.android.com/guide/fragments/transactions).
+[fragment transactions guide](https://developer.android.com/guide/fragments/transactions.md.txt).
 
 When the user taps the Back button on their device, or when you call
-[`FragmentManager.popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#popBackStack()),
+[`FragmentManager.popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#popBackStack()),
 the top-most fragment transaction pops off of the stack. If there are no more fragment
 transactions on the stack, and if you aren't using child fragments, the Back
 event bubbles up to the activity. If you *are* using child fragments, see
-[special considerations for child and sibling fragments](https://developer.android.com/guide/fragments/fragmentmanager#considerations).
+[special considerations for child and sibling fragments](https://developer.android.com/guide/fragments/fragmentmanager.md.txt#considerations).
 
 When you call
-[`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addToBackStack(java.lang.String))
+[`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#addToBackStack(java.lang.String))
 on a transaction, the transaction can include any number of
 operations, such as adding multiple fragments or replacing fragments in multiple
 containers.
@@ -128,8 +130,8 @@ interleaving transactions that affect the back stack with those that don't.
 To display a fragment within a layout container, use the `FragmentManager`
 to create a `FragmentTransaction`. Within the transaction, you can then
 perform an
-[`add()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#add(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle))
-or [`replace()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#replace(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle))
+[`add()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#add(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle))
+or [`replace()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#replace(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle))
 operation on the container.
 
 For example, a simple `FragmentTransaction` might look like this:
@@ -158,28 +160,28 @@ fragmentManager.beginTransaction()
 In this example, `ExampleFragment` replaces the fragment, if any, that is
 currently in the layout container identified by the
 `R.id.fragment_container` ID. Providing the fragment's class to the
-[`replace()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#replace(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle))
+[`replace()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#replace(int,%20java.lang.Class%3C?%20extends%20androidx.fragment.app.Fragment%3E,%20android.os.Bundle))
 method lets the `FragmentManager` handle instantiation using its
-[`FragmentFactory`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory).
-For more information, see the [Provide dependencies to your fragments](https://developer.android.com/guide/fragments/fragmentmanager#dependencies)
+[`FragmentFactory`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory.md.txt).
+For more information, see the [Provide dependencies to your fragments](https://developer.android.com/guide/fragments/fragmentmanager.md.txt#dependencies)
 section.
 
-[`setReorderingAllowed(true)`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setReorderingAllowed(boolean))
+[`setReorderingAllowed(true)`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#setReorderingAllowed(boolean))
 optimizes the state changes of the fragments involved in the transaction
 so that animations and transitions work correctly. For more information on
 navigating with animations and transitions, see
-[Fragment transactions](https://developer.android.com/guide/fragments/transactions) and
+[Fragment transactions](https://developer.android.com/guide/fragments/transactions.md.txt) and
 [Navigate between fragments using animations](https://developer.android.com/training/basics/fragments/animate).
 
 Calling
-[`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addToBackStack(java.lang.String))
+[`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#addToBackStack(java.lang.String))
 commits the transaction to the back stack. The user can later reverse the
 transaction and bring back the previous fragment by tapping the Back
 button. If you added or removed multiple fragments within a single
 transaction, all those operations are undone when the back stack
 is popped. The optional name provided in the `addToBackStack()` call gives
 you the ability to pop back to a specific transaction using
-[`popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#popBackStack(java.lang.String,%20int)).
+[`popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#popBackStack(java.lang.String,%20int)).
 
 If you don't call `addToBackStack()` when you perform a transaction that
 removes a fragment, then the removed fragment is destroyed when the
@@ -187,13 +189,13 @@ transaction is committed, and the user cannot navigate back to it. If you
 do call `addToBackStack()` when removing a fragment, then the fragment is
 only `STOPPED` and is later `RESUMED` when the user navigates back. Its view
 *is* destroyed in this case. For more information, see
-[Fragment lifecycle](https://developer.android.com/guide/fragments/lifecycle).
+[Fragment lifecycle](https://developer.android.com/guide/fragments/lifecycle.md.txt).
 
 ### Find an existing fragment
 
 You can get a reference to the current fragment within a layout container
 by using
-[`findFragmentById()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#findFragmentById(int)).
+[`findFragmentById()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#findFragmentById(int)).
 Use `findFragmentById()` to look up a fragment either by the given ID when
 inflated from XML or by the container ID when added in a
 `FragmentTransaction`. Here's an example:
@@ -227,7 +229,7 @@ ExampleFragment fragment =
 
 Alternatively, you can assign a unique tag to a fragment and get a
 reference using
-[`findFragmentByTag()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#findFragmentByTag(java.lang.String)).
+[`findFragmentByTag()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#findFragmentByTag(java.lang.String)).
 You can assign a tag using the `android:tag` XML attribute on fragments that
 are defined within your layout or during an `add()` or `replace()`
 operation within a `FragmentTransaction`.
@@ -267,7 +269,7 @@ screen at the same time, or if your app uses child fragments, then one
 
 To define the primary navigation fragment inside of a fragment transaction,
 call the
-[`setPrimaryNavigationFragment()`](https://developer.android.com/reference/kotlin/androidx/fragment/app/FragmentTransaction#setPrimaryNavigationFragment(androidx.fragment.app.Fragment))
+[`setPrimaryNavigationFragment()`](https://developer.android.com/reference/kotlin/androidx/fragment/app/FragmentTransaction.md.txt#setPrimaryNavigationFragment(androidx.fragment.app.Fragment))
 method on the transaction, passing in the instance of the fragment whose
 `childFragmentManager` has primary control.
 
@@ -296,7 +298,7 @@ you support multiple back stacks with the `saveBackStack()` and
 stacks by saving one back stack and restoring a different one.
 
 > [!NOTE]
-> **Note:** Alternatively, you can use the [`NavigationUI`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI) component, which automatically handles multiple back stack support for [bottom
+> **Note:** Alternatively, you can use the [`NavigationUI`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt) component, which automatically handles multiple back stack support for [bottom
 > navigation](https://developer.android.com/guide/navigation/navigation-ui#bottom_navigation).
 
 `saveBackStack()` works similarly to calling `popBackStack()` with the optional
@@ -396,16 +398,16 @@ fragmentManager.beginTransaction()
 
 When you commit the fragment transaction, the instance of the fragment
 you created is the instance used. However, during a
-[configuration change](https://developer.android.com/guide/topics/resources/runtime-changes), your
+[configuration change](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt), your
 activity and all of its fragments are destroyed and then recreated with
 the most applicable
-[Android resources](https://developer.android.com/guide/topics/resources/providing-resources#BestMatch).
+[Android resources](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#BestMatch).
 The `FragmentManager` handles all of this for you: it recreates instances
 of your fragments, attaches them to the host, and recreates the back stack
 state.
 
 By default, the `FragmentManager` uses a
-[`FragmentFactory`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory) that
+[`FragmentFactory`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory.md.txt) that
 the framework provides to instantiate a new instance of your fragment. This
 default factory uses reflection to find and invoke a no-argument constructor
 for your fragment. This means that you can't use this default factory to
@@ -416,7 +418,7 @@ during recreation by default.
 To provide dependencies to your fragment, or to use any custom
 constructor, instead create a custom `FragmentFactory` subclass
 and then override
-[`FragmentFactory.instantiate`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory#instantiate(java.lang.ClassLoader,%20java.lang.String)).
+[`FragmentFactory.instantiate`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory.md.txt#instantiate(java.lang.ClassLoader,%20java.lang.String)).
 You can then override the default factory of the `FragmentManager` with
 your custom factory, which is then used to instantiate your fragments.
 
@@ -536,7 +538,7 @@ fragment factory set here unless overridden at a lower level.
 
 In a single activity architecture, test your fragments in
 isolation using the
-[`FragmentScenario`](https://developer.android.com/reference/androidx/fragment/app/testing/FragmentScenario)
+[`FragmentScenario`](https://developer.android.com/reference/androidx/fragment/app/testing/FragmentScenario.md.txt)
 class. Since you can't rely on the custom `onCreate` logic of your
 activity, you can instead pass the `FragmentFactory` in as an argument
 to your fragments test, as shown in the following example:

@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/quizzes/android-basics-compose-unit-3
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # More Kotlin fundamentals
 
 <br />
@@ -46,7 +48,7 @@ Return to pathway
 
    ## Given the following line of code, which of the following commands will print `Blue`? (Hint: If you are not sure, try running the code in the Kotlin Playground.)
 
-   ```text
+   ```
    val colors = listOf("Red", "Green", "Blue")
    ```
 

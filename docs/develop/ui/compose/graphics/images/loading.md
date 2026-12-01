@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/images/loading
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/images/llms.txt
+
 ## Load an image from the disk
 
 Use the [`Image`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/Image.composable.md.txt) composable to display a graphic on screen. To load an image

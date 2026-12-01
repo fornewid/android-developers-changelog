@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/drawer
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 The [navigation drawer](https://material.io/components/navigation-drawer) component is a slide-in menu that lets users navigate
 to various sections of your app. Users can activate it by swiping from the side
 or tapping a menu icon.

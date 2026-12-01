@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/return-results
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 Starting in Navigation 3 [1.2.0](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#navigation3_version_12_2), you can return
 results from destinations using the [`ResultEventBus`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/ResultEventBus.md.txt)
 API.
@@ -315,37 +317,50 @@ NavDisplay(
 
 ## Manage and clear results
 
-When a destination consumes a one-time result, clear it from the event bus using
-[`removeResult`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/ResultEventBus.md.txt#removeResult()). This prevents the bus from re-delivering
-past events to new observers when destinations re-enter composition:
+`ResultEventBus` delivers each result once. After `ResultEffect` or
+`conflateAsState` receives a result, it isn't delivered again, so in most cases
+you don't need to clear results.
+
+Call [`removeResult`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/ResultEventBus.md.txt#removeResult(kotlin.String)) to discard a pending result for a key
+that hasn't been received yet, such as when the user deselects or toggles an
+option before navigating back to the receiver destination. Clearing results
+ensures users don't see stale results if the same result key is used later.
+
+Also call `removeResult` when a key will no longer be used to send or receive
+results. Because `ResultEventBus` is hoisted above individual destinations, its
+map of channels stays in memory beyond the destinations' lifetime unless
+removed.
+
+You can remove results by explicit key
+([`resultBus.removeResult(resultKey)`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/ResultEventBus.md.txt#removeResult(kotlin.String))) or by type-derived
+key ([`resultBus.removeResult<T>()`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/ResultEventBus.md.txt#removeResult())). For details on
+key matching, see [Result keys](https://developer.android.com/guide/navigation/navigation-3/return-results.md.txt#result-keys).
 
 
 ```kotlin
-import androidx.compose.runtime.Composable
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.result.LocalResultEventBus
-import androidx.navigation3.runtime.result.ResultEffect
+    entry<CouponPickerRoute> {
+        val resultBus = LocalResultEventBus.current
 
-@Composable
-fun NotificationSettingsScreen(
-    viewModel: NotificationViewModel = viewModel()
-) {
-    val resultBus = LocalResultEventBus.current
-
-    ResultEffect<ConfirmationResult>(resultKey = "confirm_permission") { confirmation ->
-        viewModel.onPermissionConfirmed(confirmation)
-
-        // Clear the result after consumption to prevent re-delivery
-        resultBus.removeResult(resultKey = "confirm_permission")
+        CouponPickerScreen(
+            onCouponSelected = { couponCode: String ->
+                resultBus.sendResult(resultKey = "coupon", result = couponCode)
+            },
+            onCouponDeselected = {
+                // Discard the pending coupon result before returning
+                resultBus.removeResult(resultKey = "coupon")
+            },
+            onDismiss = { navigator.goBack() }
+        )
     }
-}
 ```
 
 <br />
 
-You can clear results by explicit key (`resultBus.removeResult(resultKey)`) or
-by type-derived key (`resultBus.removeResult<T>()`). For details on key
-matching, see [Result keys](https://developer.android.com/guide/navigation/navigation-3/return-results.md.txt#result-keys).
+In general, you *shouldn't* call `removeResult` in the following places:
+
+- **Inside `ResultEffect`** : The result you just received is already cleared, and calling `removeResult` discards any undelivered results for the key.
+- **In `DisposableEffect`** : `onDispose` runs whenever a composable leaves the composition. In a receiver destination, this can happen while the destination is still on the back stack (such as when the sender destination replaces the receiver on screen).
 
 ## Recipes
 

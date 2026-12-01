@@ -89,7 +89,7 @@ backend systems, typically reflecting on end-user devices within minutes.
 However, there is an hourly limit on the number of such modification requests.
 For cases where you need to create or update many products (for example, during
 initial large catalog creation), you can use batch methods with the
-`latencyTolerance`field set to
+`latencyTolerance` field set to
 [`PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT`](https://developers.google.com/android-publisher/api-ref/rest/v3/ProductUpdateLatencyTolerance). This will
 significantly increase update throughput. Latency-tolerant updates will take up
 to 24 hours to propagate to end-user devices.
@@ -247,7 +247,7 @@ time it takes to create the catalog within quota limits.
 
 For initial subscription large catalog creation, we recommend using the
 [`monetization.subscriptions.batchUpdate`](https://developers.google.com/android-publisher/api-ref/rest/v3/monetization.subscriptions/batchUpdate) method
-with the `allowMissing` field set to `true` and the `latencyTolerance`field set
+with the `allowMissing` field set to `true` and the `latencyTolerance` field set
 to [`PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT`](https://developers.google.com/android-publisher/api-ref/rest/v3/ProductUpdateLatencyTolerance). This will minimize
 the time it takes to create the catalog within quota limits.
 

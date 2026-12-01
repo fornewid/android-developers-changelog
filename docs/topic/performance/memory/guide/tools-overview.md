@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/memory/guide/tools-overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/memory/guide/llms.txt
+
 When you need to investigate memory usage, start with high-level assessment
 tools to identify which categories of memory are most significant.
 
@@ -78,19 +80,20 @@ the high SwapPss):
 
 ### Memory budget section
 
-In Android 18 and higher, `dumpsys meminfo` also prints a **Memory Budget**
-section when it dumps a single app. This section reads the [memcg
+In Android 18 and higher, `dumpsys meminfo` prints a **Memory Budget** section
+when you dump a single process or pass `--package`, `-s`, `-a`, or `-v`, except
+with `--checkin` or `--proto`. This section reads the [memcg
 statistics](https://developer.android.com/topic/performance/memory/guide/tools-overview#memcg) of the process and of the whole app (the package), so
-you don't need to find the cgroup files yourself. Here is the section from
-the MemoryLab sample app in the foreground, after three taps of **Allocate Java
-Memory (10MB)**:
+you don't need to inspect cgroup files directly or run `adb root`. Here is the
+section from the MemoryLab sample app in the foreground, after three taps of
+**Allocate Java Memory (10MB)**:
 
 ```text
  Memory Budget
                         Process(KB)       Package(KB)
                         ---       ---
   Current Usage:              83820             87976
-  Limit:                       none           4718592
+  Limit:                       none           5242880
   Limit Source:                none     MemoryLimiter
   Peak Usage:                 85136             89292
   Swap Used:                      0                 0
@@ -112,18 +115,21 @@ Memory (10MB)**:
 
 - **Current Usage** : Memory charged to the memcg (`memory.current`). This is the number that memory budgets limit. In the sample, it rose by about 36,700 KB after the three 10MB Java allocations, in line with **TOTAL
   PSS**. The package total is higher than the process total even for a single-process app when cached file pages from an earlier run haven't been reclaimed yet.
-- **Limit** : The reclaim threshold (`memory.high`) that applies right now, or `none` if there isn't one. In the sample, the package has a system memory limit and the process has no limit of its own.
-- **Limit Source** : Where the limit comes from. `AndroidManifest` is a `<memory-budget>` declared in the app manifest, `MemoryBudgetManager` is a budget that the app set at run time, `MemoryLimiter` is a system memory limit, and `am memory-limiter` is a manual override set with `adb`.
+- **Limit** : The active memory limit, or `none` if no limit applies. When Limit Source is `MemoryLimiter`, this value is the `memory.max` hard limit. For all other sources, this value is the `memory.high` reclaim threshold, although `am memory-limiter` sets both the soft and hard limits to the same value. In the sample, the package has a system memory limit and the process has no memory limit of its own.
+- **Limit Source** : Where the limit comes from. `AndroidManifest` is a `<memory-budget>` declared in the app manifest, `Process role` is a system soft limit for a process without visible UI that runs a foreground service or holds a role such as notification listener, `MemoryBudgetManager` is a budget that the app set at run time, `MemoryLimiter` is a system memory limit, `am memory-limiter` is a manual override set with `adb`, and `none` means no limit applies.
 - **Peak Usage** : The highest charge since the memcg was created (`memory.peak`). This shows `N/A` on kernels that don't support it.
 - **Swap Used** : Memory compressed into ZRAM (`memory.swap.current`).
 - **Usage Breakdown** : The main fields of `memory.stat`, such as anonymous and file-backed memory.
-- **Pressure \& Reclaim** : **Throttle Events** counts how many times the memcg went over its `memory.high` limit. **Refaults** count pages that were swapped out or evicted and then needed again. If these numbers climb while you use the app, the limit is tighter than the working set of the app.
+- **Pressure \& Reclaim** : **Throttle Events** counts how many times the memcg went over its `memory.high` limit. When Limit Source is `MemoryLimiter`, throttling starts at an implicit `memory.high` of about 90% of the **Limit** shown. **Refaults** count pages that were swapped out or evicted and then needed again. If these numbers climb while you use the app, the limit is tighter than the working set of the app.
 
-With the `-a` or `-v` flag, the section also lists every raw counter from
-`memory.stat` and `memory.events`.
+With the `-a` or `-v` flag, the section also lists raw counters from
+`memory.stat` and `memory.events.local`, falling back to `memory.events` when
+`memory.events.local` is absent. In the raw `memory.stat` list,
+`dumpsys meminfo` converts byte sizes to KB and prints event counters as raw
+counts.
 
 > [!NOTE]
-> **Note:** The Memory Budget section was added in Android 18. On devices running Android 17 QPR2 (API level 37.2), read the [memcg statistics](https://developer.android.com/topic/performance/memory/guide/tools-overview.md.txt#memcg) directly.
+> **Note:** Android 18 introduces the Memory Budget section, and it rolls out gradually during the Android 18 beta, so it might not appear on every Beta 1 device yet. If you don't see it on a Beta 1 device, or if you're testing on Android 17 QPR2 (API level 37.2), read the [memcg statistics](https://developer.android.com/topic/performance/memory/guide/tools-overview.md.txt#memcg) directly.
 
 ### Practice exercise: quick triage with meminfo
 
@@ -217,9 +223,11 @@ adb shell "cat $CG/../memory.current"
 ```
 
 An app can query its own cgroup usage in-process through
-[`MemoryBudgetManager`](https://developer.android.com/reference/android/app/MemoryBudgetManager.md.txt). If you get a permission error when inspecting
-an app's cgroup files from `adb shell`, run `adb root` on a `userdebug` build or
-an emulator image without Google Play, and then try again.
+[`MemoryBudgetManager`](https://developer.android.com/reference/android/app/MemoryBudgetManager.md.txt). Reading an app's cgroup files directly from
+`adb shell` can require root access. If you get a permission error, run
+`adb root` on a `userdebug` build or an emulator image without Google Play, or
+use the [Memory budget section](https://developer.android.com/topic/performance/memory/guide/tools-overview.md.txt#memory-budget) of `dumpsys meminfo` on
+Android 18 and higher without root access.
 
 For a guided walkthrough of these files with the MemoryLab sample app, see
 [Hands-on exercise: exploring memcg](https://developer.android.com/topic/performance/memory/guide/reclaim.md.txt#hands-on-memcg).

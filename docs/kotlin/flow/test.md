@@ -4,6 +4,8 @@ url: https://developer.android.com/kotlin/flow/test
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/kotlin/flow/llms.txt
+
 The way you test units or modules that communicate with [flow](https://developer.android.com/kotlin/flow.md.txt)
 depends on whether the subject under test uses the flow as input or output.
 

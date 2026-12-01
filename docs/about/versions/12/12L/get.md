@@ -4,14 +4,16 @@ url: https://developer.android.com/about/versions/12/12L/get
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/12/12L/llms.txt
+
 ![](https://developer.android.com/static/images/about/versions/12/12L-foldable-emulator.png)
 
 You can get the 12L feature drop in any of the following ways:
 
-- [Download the 12L emulator image through Android Studio](https://developer.android.com/about/versions/12/12L/get#set-up-avd)
-- [Get 12L on a partner device](https://developer.android.com/about/versions/12/12L/get#on_partner)
-- [Get 12L on a Google Pixel device](https://developer.android.com/about/versions/12/12L/get#on_pixel)
-- [Get a generic system image (GSI)](https://developer.android.com/about/versions/12/12L/get#on_gsi)
+- [Download the 12L emulator image through Android Studio](https://developer.android.com/about/versions/12/12L/get.md.txt#set-up-avd)
+- [Get 12L on a partner device](https://developer.android.com/about/versions/12/12L/get.md.txt#on_partner)
+- [Get 12L on a Google Pixel device](https://developer.android.com/about/versions/12/12L/get.md.txt#on_pixel)
+- [Get a generic system image (GSI)](https://developer.android.com/about/versions/12/12L/get.md.txt#on_gsi)
 
 Complete instructions are below. Setup is fast and you can try your apps on a
 variety of screen sizes.
@@ -23,7 +25,7 @@ ready](https://developer.android.com/about/versions/12/12L/summary#get-apps-read
 
 To set up a 12L virtual device, follow these steps:
 
-1. Install [Android Studio Chipmunk \| 2021.2.1 or higher](https://developer.android.com/studio).
+1. Install [Android Studio Chipmunk \| 2021.2.1 or higher](https://developer.android.com/studio.md.txt).
 
 2. In Android Studio, click **Tools \> SDK Manager**.
 
@@ -128,23 +130,23 @@ such as for automated testing or regression testing.
 
 ## Get a generic system image (GSI)
 
-Android [Generic System Image (GSI)](https://developer.android.com/topic/generic-system-image) binaries
+Android [Generic System Image (GSI)](https://developer.android.com/topic/generic-system-image.md.txt) binaries
 are available to developers for app testing and validation purposes on supported
 Treble-compliant devices. You can use these images to address any compatibility
 issues with 12L as well as discover and report OS and framework issues
 before 12L is officially released.
 
-See the [GSI documentation](https://developer.android.com/topic/generic-system-image) for device
+See the [GSI documentation](https://developer.android.com/topic/generic-system-image.md.txt) for device
 requirements, flashing instructions, and information on choosing the right image
 type for your device. Once you're ready to download a GSI binary, see the
-[Android 12 GSI section](https://developer.android.com/topic/generic-system-image/releases#android-gsi-12) on
+[Android 12 GSI section](https://developer.android.com/topic/generic-system-image/releases.md.txt#android-gsi-12) on
 the GSI releases page.
 
 ## Next steps
 
 After you have a device configured for 12L, here are some things to do next:
 
-- [Learn more about what's in 12L](https://developer.android.com/about/versions/12/12L/summary)
-- [Learn what to look for and test in your app](https://developer.android.com/about/versions/12/12L/summary#what-to-test)
+- [Learn more about what's in 12L](https://developer.android.com/about/versions/12/12L/summary.md.txt)
+- [Learn what to look for and test in your app](https://developer.android.com/about/versions/12/12L/summary.md.txt#what-to-test)
 - [Optimize your app for large screens](https://developer.android.com/large-screens)
-- [Set up the 12L SDK](https://developer.android.com/about/versions/12/12L/setup-sdk)
+- [Set up the 12L SDK](https://developer.android.com/about/versions/12/12L/setup-sdk.md.txt)

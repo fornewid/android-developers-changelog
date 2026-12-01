@@ -4,11 +4,11 @@ url: https://developer.android.com/games/develop/multiplatform/overview
 source: md.txt
 ---
 
-# Make your game great on different form factors
+> Documentation index: https://developer.android.com/games/llms.txt
 
 ### Make your game great on all form factors
 
-In today's competitive gaming market, it's more important than ever to reach as wide an audience as possible. By developing games for different form factors, such as mobile devices, tablets, and desktop, you can tap into a larger pool of potential players and increase your chances of success.
+[Video](https://www.youtube.com/watch?v=I5ubmoSgaXE) In today's competitive gaming market, it's more important than ever to reach as wide an audience as possible. By developing games for different form factors, such as mobile devices, tablets, and desktop, you can tap into a larger pool of potential players and increase your chances of success.
 
 ## Form factors for games
 
@@ -28,18 +28,18 @@ Android devices are available in a variety of form factors and window sizes. Com
 - Google Play Instant
 
 Games that already perform well on Android mobile devices can be optimized and expanded to other form factors to maximize player reach.
-![](http://developer.android.com/static/images/games/CheckIconNew.png)  
+![](http://developer.android.com/static/images/games/CheckIconNew.png)
 
 ## Get Started
 
 Resource type
 
-### [Make your game compatible with all form factors](http://developer.android.com/games/develop/multiplatform/make-your-game-compatible-with-all-form-factors)
+### [Make your game compatible with all form factors](http://developer.android.com/games/develop/multiplatform/make-your-game-compatible-with-all-form-factors.md.txt)
 
 Resource type
 
-### [Support large screen resizability](http://developer.android.com/games/develop/multiplatform/support-large-screen-resizability)
+### [Support large screen resizability](http://developer.android.com/games/develop/multiplatform/support-large-screen-resizability.md.txt)
 
 Resource type
 
-### [Enable natural input on all form factors](http://developer.android.com/games/develop/multiplatform/enable-natural-input-on-all-form-factors)
+### [Enable natural input on all form factors](http://developer.android.com/games/develop/multiplatform/enable-natural-input-on-all-form-factors.md.txt)

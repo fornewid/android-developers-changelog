@@ -4,6 +4,8 @@ url: https://developer.android.com/media/implement/surfaces/wear-os
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/implement/llms.txt
+
 Wear OS is a great platform for Android users to engage with a variety of audio
 content---such as audiobooks, music, podcasts, and radio---while on the go. [Wear OS
 by Google](https://developer.android.com/wear) lets you write apps for a variety of categories, including audio
@@ -79,8 +81,8 @@ spend much less time interacting with their watch than their phone or tablet.
 
 For more information about the general advantages of a declarative UI framework,
 see [Why Compose](https://developer.android.com/jetpack/compose/why-adopt). If you are unfamiliar with using the Jetpack Compose
-toolkit, see the [Compose pathway](https://developer.android.com/courses/jetpack-compose/course). To learn more about Compose for Wear OS,
-see the [Compose for Wear OS Pathway](https://developer.android.com/courses/pathways/wear-compose) and the
+toolkit, see the [Compose pathway](https://developer.android.com/courses/jetpack-compose/course.md.txt). To learn more about Compose for Wear OS,
+see the [Compose for Wear OS Pathway](https://developer.android.com/courses/pathways/wear-compose.md.txt) and the
 [Wear OS samples repository](https://github.com/android/wear-os-samples#readme) on GitHub.
 
 ## Wear OS media toolkit

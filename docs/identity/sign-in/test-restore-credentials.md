@@ -4,7 +4,9 @@ url: https://developer.android.com/identity/sign-in/test-restore-credentials
 source: md.txt
 ---
 
-The [Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials) feature within Credential Manager ensures a
+> Documentation index: https://developer.android.com/identity/sign-in/llms.txt
+
+The [Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials.md.txt) feature within Credential Manager ensures a
 frictionless transition for users moving to a new device. While testing the
 feature, you can use either of the following approaches:
 
@@ -20,11 +22,11 @@ devices or a single device.
 To use Android Studio's Backup and Restore feature to test Restore Credentials,
 verify the following prerequisites:
 
-- [Android Studio Otter \| 2025.2.1](https://developer.android.com/studio/releases#test-backup-restore) or higher.
-- A [virtual device](https://developer.android.com/studio/run/managing-avds) or physical device running Android 9 (API level 28) or higher with a **Google Play** system image and Google Play services version `242200000` or higher (verify with `adb shell dumpsys package
+- [Android Studio Otter \| 2025.2.1](https://developer.android.com/studio/releases.md.txt#test-backup-restore) or higher.
+- A [virtual device](https://developer.android.com/studio/run/managing-avds.md.txt) or physical device running Android 9 (API level 28) or higher with a **Google Play** system image and Google Play services version `242200000` or higher (verify with `adb shell dumpsys package
   com.google.android.gms | grep versionCode`).
 - A Google Account signed in on the test device or emulator, with a PIN, pattern, or password screen lock configured under **Settings \> Security** so cloud end-to-end encryption (E2EE) is active and `E2eeUnavailableException` isn't thrown.
-- An app built with `debuggable true` or running in [`debug`](https://developer.android.com/studio/debug) mode. Debugging is enabled by default for emulators.
+- An app built with `debuggable true` or running in [`debug`](https://developer.android.com/studio/debug.md.txt) mode. Debugging is enabled by default for emulators.
 
 ## Use Android Studio's Backup and Restore feature
 
@@ -85,6 +87,6 @@ To test the restore flow in Android Studio, complete the following steps:
 In addition to Android Studio's UI action, you can test backup and restore flows
 from the command line or in continuous integration (CI):
 
-- **Command-line testing with `bmgr`** : On a physical device or headless emulator, enable the backup manager (`adb shell bmgr enable true`), trigger a backup (`adb shell bmgr backupnow <package_name>`), reinstall the app, list available backup sets (`adb shell bmgr list sets`), and trigger a restore (`adb shell bmgr restore <token> <package_name>`). For full details, see [Test backup and restore](https://developer.android.com/identity/data/testingbackup).
+- **Command-line testing with `bmgr`** : On a physical device or headless emulator, enable the backup manager (`adb shell bmgr enable true`), trigger a backup (`adb shell bmgr backupnow <package_name>`), reinstall the app, list available backup sets (`adb shell bmgr list sets`), and trigger a restore (`adb shell bmgr restore <token> <package_name>`). For full details, see [Test backup and restore](https://developer.android.com/identity/data/testingbackup.md.txt).
 - **Automated JUnit 5 host tests (`androidx.test.backup`)** : Write automated JUnit 5 tests using `BackupRestoreController` to exercise both `BackupTransportMode.CLOUD_ENCRYPTED` and `BackupTransportMode.DEVICE_TO_DEVICE` across one or two connected devices. For setup instructions and sample tests, see [Automated backup and restore
   testing](https://developer.android.com/studio/preview/backup-restore-testing).

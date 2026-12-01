@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/custom-back
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/custom-back/llms.txt
+
 Users navigate backward through screens using *back navigation* . Most Android
 devices have a back button (physical, software, or gesture-based). Usually, you
 shouldn't add a back button to your app. However, Android Automotive OS (AAOS)

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/memory-usage
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/llms.txt
+
 Wear OS improves battery life by tracking memory use. Watch faces using the
 Watch Face Format have memory limits, as per the [Wear OS app quality
 guidelines](https://developer.android.com/docs/quality-guidelines/wear-app-quality#memory-usage):

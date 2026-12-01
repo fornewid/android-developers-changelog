@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/listening-to-player-ev
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 Changes to the Player's state (such as playback starting, buffering, or errors)
 trigger events that are sent to registered [`Player.Listener`](https://developer.android.com/reference/androidx/media3/common/Player.Listener.md.txt) instances. These
 events are represented by integer constants and are defined by [`Player.Event`](https://developer.android.com/reference/androidx/media3/common/Player.Event.md.txt)
@@ -153,7 +155,8 @@ player.addListener(
         }
       }
     }
- s.kt
+  }
+)
 ```
 
 ### Java
@@ -178,7 +181,7 @@ player.addListener(
           }
         }
       }
-   java
+    });
 ```
 
 <br />

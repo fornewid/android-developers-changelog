@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/designsystems/custom
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/designsystems/llms.txt
+
 While Material is our recommended design system and Jetpack Compose ships an
 implementation of Material, you are not forced to use it. Material is built
 entirely on public APIs, so it's possible to create your own design system in

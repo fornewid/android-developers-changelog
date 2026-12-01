@@ -16,7 +16,7 @@ maximize your updates while car docked if your background service is updating
 traffic conditions.
 
 The dock state is also broadcast as a sticky
-`https://developer.android.com/reference/android/content/Intent`,
+`Intent`,
 letting you query whether the device is docked and in which kind of dock if
 so.
 
@@ -24,9 +24,9 @@ so.
 
 The dock state details are included as an extra in a
 [sticky broadcast](https://developer.android.com/topic/security/risks/sticky-broadcast) of the
-`https://developer.android.com/reference/android/content/Intent#ACTION_DOCK_EVENT`
+`ACTION_DOCK_EVENT`
 action. Because it's sticky, you can call
-`https://developer.android.com/reference/android/content/Context#registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter)`,
+`registerReceiver()`,
 passing in `null` as the broadcast receiver. The following snippet
 shows how to complete this process:
 

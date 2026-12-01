@@ -6,17 +6,17 @@ source: md.txt
 
 An intent lets you start an activity in another app by describing an
 action you'd like to perform, such as "view a map" or "take a
-picture," in an `https://developer.android.com/reference/android/content/Intent` object. This type of intent
+picture," in an `Intent` object. This type of intent
 is called an *implicit* intent because it doesn't specify the app
 component to start, but instead specifies an *action* and provides
 some *data* with which to perform the action.
 
 
-When you call `https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent)`
-or `https://developer.android.com/reference/android/app/Activity#startActivityForResult(android.content.Intent, int)` and pass it an implicit intent, the system
+When you call `startActivity()`
+or `startActivityForResult()` and pass it an implicit intent, the system
 [resolves
 the intent](https://developer.android.com/guide/components/intents-filters#Resolution) to an app that can handle the intent and starts its
-corresponding `https://developer.android.com/reference/android/app/Activity`. If there's more than one app
+corresponding `Activity`. If there's more than one app
 that can handle the intent, the system presents the user with a dialog to
 pick which app to use.
 
@@ -28,8 +28,8 @@ filter](https://developer.android.com/guide/components/intents-filters#Receiving
 
 
 **Caution:** If there are no apps on the device that can
-receive an implicit intent, an app crashes when it calls `https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent)`. To first verify that
-an app exists to receive the intent, call `https://developer.android.com/reference/android/content/Intent#resolveActivity(android.content.pm.PackageManager)` on your `https://developer.android.com/reference/android/content/Intent` object. If the result is non-null, there is at least
+receive an implicit intent, an app crashes when it calls `startActivity()`. To first verify that
+an app exists to receive the intent, call `resolveActivity()` on your `Intent` object. If the result is non-null, there is at least
 one app that can handle the intent, and it's safe to call `startActivity()`. If the result is
 null, don't use the intent and, if possible, disable the
 feature that invokes the intent.
@@ -64,7 +64,7 @@ Google Voice Actions
 
 - "set an alarm for 7 am"
 
-To create a new alarm, use the `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SET_ALARM`
+To create a new alarm, use the `ACTION_SET_ALARM`
 action and specify alarm details such as the time and message using the following extras.
 
 **Note:** Only the hour, minutes, and message extras are available
@@ -72,7 +72,7 @@ in Android 2.3 (API level 9) and lower. The other extras are available in higher
 platform.
 
 **Action**
-:   `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SET_ALARM`
+:   `ACTION_SET_ALARM`
 
 **Data URI**
 :   None
@@ -83,31 +83,31 @@ platform.
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_HOUR`
+    `EXTRA_HOUR`
     :   The hour for the alarm.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_MINUTES`
+    `EXTRA_MINUTES`
     :   The minutes for the alarm.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_MESSAGE`
+    `EXTRA_MESSAGE`
     :   A custom message to identify the alarm.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_DAYS`
-    :   An `https://developer.android.com/reference/java/util/ArrayList` including each week day on which this alarm
-        repeats. Each day must be declared with an integer from the `https://developer.android.com/reference/java/util/Calendar`
-        class, such as `https://developer.android.com/reference/java/util/Calendar#MONDAY`.
+    `EXTRA_DAYS`
+    :   An `ArrayList` including each week day on which this alarm
+        repeats. Each day must be declared with an integer from the `Calendar`
+        class, such as `MONDAY`.
 
         For a one-time alarm, don't specify this extra.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_RINGTONE`
-    :   A `content:` URI specifying a ringtone to use with the alarm, or `https://developer.android.com/reference/android/provider/AlarmClock#VALUE_RINGTONE_SILENT` for no ringtone.
+    `EXTRA_RINGTONE`
+    :   A `content:` URI specifying a ringtone to use with the alarm, or `VALUE_RINGTONE_SILENT` for no ringtone.
 
         To use the default ringtone, don't specify this extra.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_VIBRATE`
+    `EXTRA_VIBRATE`
     :   A boolean specifying whether to vibrate for this alarm.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_SKIP_UI`
+    `EXTRA_SKIP_UI`
     :   A boolean specifying whether the responding app must skip its UI when setting the alarm.
         If true, the app must bypass any confirmation UI and set the specified alarm.
 
@@ -143,8 +143,8 @@ public void createAlarm(String message, int hour, int minutes) {
 ```
 **Note:**
 
-To invoke the `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SET_ALARM` intent, your app must have the
-`https://developer.android.com/reference/android/Manifest.permission#SET_ALARM` permission:
+To invoke the `ACTION_SET_ALARM` intent, your app must have the
+`SET_ALARM` permission:
 
 ```xml
 <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
@@ -171,14 +171,14 @@ Google Voice Actions
 - "set timer for 5 minutes"
 
 
-To create a countdown timer, use the `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SET_TIMER` action and specify timer
+To create a countdown timer, use the `ACTION_SET_TIMER` action and specify timer
 details such as the duration using the following extras.
 
 **Note:** This intent is available
 in Android 4.4 (API level 19) and higher.
 
 **Action**
-:   `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SET_TIMER`
+:   `ACTION_SET_TIMER`
 
 **Data URI**
 :   None
@@ -189,13 +189,13 @@ in Android 4.4 (API level 19) and higher.
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_LENGTH`
+    `EXTRA_LENGTH`
     :   The length of the timer in seconds.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_MESSAGE`
+    `EXTRA_MESSAGE`
     :   A custom message to identify the timer.
 
-    `https://developer.android.com/reference/android/provider/AlarmClock#EXTRA_SKIP_UI`
+    `EXTRA_SKIP_UI`
     :   A boolean specifying whether the responding app must skip its UI when setting the timer.
         If true, the app must bypass any confirmation UI and start the specified timer.
 
@@ -231,8 +231,8 @@ public void startTimer(String message, int seconds) {
 ```
 **Note:**
 
-To invoke the `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SET_TIMER` intent, your app must have the
-`https://developer.android.com/reference/android/Manifest.permission#SET_ALARM` permission:
+To invoke the `ACTION_SET_TIMER` intent, your app must have the
+`SET_ALARM` permission:
 
 ```xml
 <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
@@ -251,7 +251,7 @@ To invoke the `https://developer.android.com/reference/android/provider/AlarmClo
 
 ### Show all alarms
 
-To show the list of alarms, use the `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SHOW_ALARMS`
+To show the list of alarms, use the `ACTION_SHOW_ALARMS`
 action.
 
 Although not many apps invoke this intent, as it's primarily used by system apps,
@@ -262,7 +262,7 @@ this intent filter and respond by showing the list of current alarms.
 in Android 4.4 (API level 19) and higher.
 
 **Action**
-:   `https://developer.android.com/reference/android/provider/AlarmClock#ACTION_SHOW_ALARMS`
+:   `ACTION_SHOW_ALARMS`
 
 **Data URI**
 :   None
@@ -290,16 +290,16 @@ information in the following section.
 ### Add a calendar event
 
 To add a new event to the user's calendar, use the
-`https://developer.android.com/reference/android/content/Intent#ACTION_INSERT`
+`ACTION_INSERT`
 action and specify the data URI using
-`https://developer.android.com/reference/android/provider/CalendarContract.Events#CONTENT_URI`.
+`Events.CONTENT_URI`.
 You can then specify various event details using the following extras.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_INSERT`
+:   `ACTION_INSERT`
 
 **Data URI**
-:   `https://developer.android.com/reference/android/provider/CalendarContract.Events#CONTENT_URI`
+:   `Events.CONTENT_URI`
 
 **MIME Type**
 :   `"vnd.android.cursor.dir/event"`
@@ -307,29 +307,29 @@ You can then specify various event details using the following extras.
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/provider/CalendarContract#EXTRA_EVENT_ALL_DAY`
+    `EXTRA_EVENT_ALL_DAY`
     :   A boolean specifying whether this is an all-day event.
 
-    `https://developer.android.com/reference/android/provider/CalendarContract#EXTRA_EVENT_BEGIN_TIME`
+    `EXTRA_EVENT_BEGIN_TIME`
     :   The start time of the event (milliseconds since epoch).
 
-    `https://developer.android.com/reference/android/provider/CalendarContract#EXTRA_EVENT_END_TIME`
+    `EXTRA_EVENT_END_TIME`
     :   The end time of the event (milliseconds since epoch).
 
-    `https://developer.android.com/reference/android/provider/CalendarContract.EventsColumns#TITLE`
+    `TITLE`
     :   The event title.
 
-    `https://developer.android.com/reference/android/provider/CalendarContract.EventsColumns#DESCRIPTION`
+    `DESCRIPTION`
     :   The event description.
 
-    `https://developer.android.com/reference/android/provider/CalendarContract.EventsColumns#EVENT_LOCATION`
+    `EVENT_LOCATION`
     :   The event location.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_EMAIL`
+    `EXTRA_EMAIL`
     :   A comma-separated list of email addresses that specify the invitees.
 
     Many more event details can be specified using the constants defined in the
-    `https://developer.android.com/reference/android/provider/CalendarContract.EventsColumns` class.
+    `CalendarContract.EventsColumns` class.
 
 **Example intent:**
 
@@ -385,14 +385,14 @@ to create an intent filter to advertise your app's ability to perform each actio
 
 ### Capture a picture or video and return it
 
-To open a camera app and receive the resulting photo or video, use the `https://developer.android.com/reference/android/provider/MediaStore#ACTION_IMAGE_CAPTURE` or `https://developer.android.com/reference/android/provider/MediaStore#ACTION_VIDEO_CAPTURE` action. Also specify the URI location where you'd
-like the camera to save the photo or video, in the `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_OUTPUT`
+To open a camera app and receive the resulting photo or video, use the `ACTION_IMAGE_CAPTURE` or `ACTION_VIDEO_CAPTURE` action. Also specify the URI location where you'd
+like the camera to save the photo or video, in the `EXTRA_OUTPUT`
 extra.
 
 **Action**
-:   `https://developer.android.com/reference/android/provider/MediaStore#ACTION_IMAGE_CAPTURE` or  
+:   `ACTION_IMAGE_CAPTURE` or  
 
-    `https://developer.android.com/reference/android/provider/MediaStore#ACTION_VIDEO_CAPTURE`
+    `ACTION_VIDEO_CAPTURE`
 
 **Data URI Scheme**
 :   None
@@ -403,18 +403,18 @@ extra.
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_OUTPUT`
+    `EXTRA_OUTPUT`
     :   The URI location where the camera app saves the photo or
-        video file (as a `https://developer.android.com/reference/android/net/Uri` object).
+        video file (as a `Uri` object).
 
 When the camera app successfully returns
-focus to your activity---in other words, your app receives the `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)` callback---you
+focus to your activity---in other words, your app receives the `onActivityResult()` callback---you
 can access the photo or video at the URI you specified
-with the `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_OUTPUT` value.
+with the `EXTRA_OUTPUT` value.
 
-**Note:** When you use `https://developer.android.com/reference/android/provider/MediaStore#ACTION_IMAGE_CAPTURE`
+**Note:** When you use `ACTION_IMAGE_CAPTURE`
 to capture a photo, the camera might also return a
-downscaled copy, or thumbnail, of the photo in the result `https://developer.android.com/reference/android/content/Intent`, saved as a `https://developer.android.com/reference/android/graphics/Bitmap` in an extra field named
+downscaled copy, or thumbnail, of the photo in the result `Intent`, saved as a `Bitmap` in an extra field named
 `"data"`.
 
 **Example intent:**
@@ -504,7 +504,7 @@ private void dispatchTakePictureIntent() {
 ```
 
 For more information about how to use this intent to capture a photo, including
-how to create an appropriate `https://developer.android.com/reference/android/net/Uri` for the output location, read
+how to create an appropriate `Uri` for the output location, read
 [Take photos](https://developer.android.com/training/camera-deprecated/photobasics) or
 [Take videos](https://developer.android.com/training/camera-deprecated/videobasics).
 
@@ -520,8 +520,8 @@ how to create an appropriate `https://developer.android.com/reference/android/ne
 ```
 
 
-When handling this intent, have your activity check for the `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_OUTPUT` extra in the incoming `https://developer.android.com/reference/android/content/Intent`, then save the captured image or video at the
-location specified by that extra and call `https://developer.android.com/reference/android/app/Activity#setResult(int, android.content.Intent)` with an `Intent` that includes a compressed thumbnail in an extra
+When handling this intent, have your activity check for the `EXTRA_OUTPUT` extra in the incoming `Intent`, then save the captured image or video at the
+location specified by that extra and call `setResult()` with an `Intent` that includes a compressed thumbnail in an extra
 named `"data"`.
 
 ### Start a camera app in still image mode
@@ -533,10 +533,10 @@ Google Voice Actions
 
 - "take a picture"
 
-To open a camera app in still image mode, use the `https://developer.android.com/reference/android/provider/MediaStore#INTENT_ACTION_STILL_IMAGE_CAMERA` action.
+To open a camera app in still image mode, use the `INTENT_ACTION_STILL_IMAGE_CAMERA` action.
 
 **Action**
-:   `https://developer.android.com/reference/android/provider/MediaStore#INTENT_ACTION_STILL_IMAGE_CAMERA`
+:   `INTENT_ACTION_STILL_IMAGE_CAMERA`
 
 **Data URI Scheme**
 :   None
@@ -595,10 +595,10 @@ Google Voice Actions
 
 - "record a video"
 
-To open a camera app in video mode, use the `https://developer.android.com/reference/android/provider/MediaStore#INTENT_ACTION_VIDEO_CAMERA` action.
+To open a camera app in video mode, use the `INTENT_ACTION_VIDEO_CAMERA` action.
 
 **Action**
-:   `https://developer.android.com/reference/android/provider/MediaStore#INTENT_ACTION_VIDEO_CAMERA`
+:   `INTENT_ACTION_VIDEO_CAMERA`
 
 **Data URI Scheme**
 :   None
@@ -652,26 +652,26 @@ to create an intent filter to advertise your app's ability to perform each actio
 ### Select a contact
 
 To have the user select a contact and provide your app access to all the contact information,
-use the `https://developer.android.com/reference/android/content/Intent#ACTION_PICK` action and specify the MIME type to
-`https://developer.android.com/reference/android/provider/ContactsContract.Contacts#CONTENT_TYPE`.
+use the `ACTION_PICK` action and specify the MIME type to
+`Contacts.CONTENT_TYPE`.
 
-The result `https://developer.android.com/reference/android/content/Intent` delivered to your `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)` callback contains the
+The result `Intent` delivered to your `onActivityResult()` callback contains the
 `content:` URI pointing to the selected contact. The response grants
 your app temporary permissions to read that contact using the [Contacts Provider](https://developer.android.com/guide/topics/providers/contacts-provider) API, even if
-your app doesn't include the `https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS` permission.
+your app doesn't include the `READ_CONTACTS` permission.
 
 **Tip:** If you need access to only a specific piece of contact
 information, such as a phone number or email address, instead see the next section about how to
-[select specific contact data](https://developer.android.com/guide/components/intents-common#PickContactData).
+[select specific contact data](https://developer.android.com/guide/components/intents-common.md.txt#PickContactData).
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_PICK`
+:   `ACTION_PICK`
 
 **Data URI Scheme**
 :   None
 
 **MIME Type**
-:   `https://developer.android.com/reference/android/provider/ContactsContract.Contacts#CONTENT_TYPE`
+:   `Contacts.CONTENT_TYPE`
 
 **Example intent:**
 
@@ -727,10 +727,10 @@ for a contact](https://developer.android.com/training/contacts-provider/retrieve
 
 When you retrieve the contact URI using this intent, you generally don't
 need the
-`https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS`
+`READ_CONTACTS`
 permission to read basic details for that contact, such as display name and
 whether the contact is starred. However, if you're trying to
-[read more specific data](https://developer.android.com/guide/components/intents-common#PickContactData) about a given contact---such
+[read more specific data](https://developer.android.com/guide/components/intents-common.md.txt#PickContactData) about a given contact---such
 as their phone number or email address---you need the `READ_CONTACTS`
 permission.
 
@@ -738,26 +738,26 @@ permission.
 
 To have the user select a specific piece of information from a contact, such as
 a phone number, email address, or other data type, use the
-`https://developer.android.com/reference/android/content/Intent#ACTION_PICK` action and specify the MIME type to one
+`ACTION_PICK` action and specify the MIME type to one
 of the following content types, such as
-`https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds.Phone#CONTENT_TYPE` to get the contact's phone number.
+`CommonDataKinds.Phone.CONTENT_TYPE` to get the contact's phone number.
 
 **Note:** In many cases, your app needs to have the
-`https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS`
+`READ_CONTACTS`
 permission to view specific information about a particular contact.
 
 If you need to retrieve only one type of data from a contact, this technique with a
 `CONTENT_TYPE` from the
-`https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds` classes is more efficient than
-using the `https://developer.android.com/reference/android/provider/ContactsContract.Contacts#CONTENT_TYPE`, as shown in the preceding section. The result provides you direct
+`ContactsContract.CommonDataKinds` classes is more efficient than
+using the `Contacts.CONTENT_TYPE`, as shown in the preceding section. The result provides you direct
 access to the desired data without requiring you to perform a more complex query to [Contacts Provider](https://developer.android.com/guide/topics/providers/contacts-provider).
 
-The result `https://developer.android.com/reference/android/content/Intent` delivered to your `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)` callback contains the
+The result `Intent` delivered to your `onActivityResult()` callback contains the
 `content:` URI pointing to the selected contact data. The response grants
-your app temporary permissions to read that contact data even if your app doesn't include the `https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS` permission.
+your app temporary permissions to read that contact data even if your app doesn't include the `READ_CONTACTS` permission.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_PICK`
+:   `ACTION_PICK`
 
 **Data URI Scheme**
 :   None
@@ -765,17 +765,17 @@ your app temporary permissions to read that contact data even if your app doesn'
 **MIME Type**
 :
 
-    `https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds.Phone#CONTENT_TYPE`
+    `CommonDataKinds.Phone.CONTENT_TYPE`
     :   Pick from contacts with a phone number.
 
-    `https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds.Email#CONTENT_TYPE`
+    `CommonDataKinds.Email.CONTENT_TYPE`
     :   Pick from contacts with an email address.
 
-    `https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds.StructuredPostal#CONTENT_TYPE`
+    `CommonDataKinds.StructuredPostal.CONTENT_TYPE`
     :   Pick from contacts with a postal address.
 
     Or one of many other `CONTENT_TYPE` values
-    under `https://developer.android.com/reference/android/provider/ContactsContract`.
+    under `ContactsContract`.
 
 **Example intent:**
 
@@ -847,17 +847,17 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ### View a contact
 
-To display the details for a known contact, use the `https://developer.android.com/reference/android/content/Intent#ACTION_VIEW`
+To display the details for a known contact, use the `ACTION_VIEW`
 action and specify the contact with a `content:` URI as the intent data.
 
 There are two primary ways to initially retrieve the contact's URI:
 
-- Use the contact URI returned by the `https://developer.android.com/reference/android/content/Intent#ACTION_PICK` action shown in the preceding section. This approach doesn't require any app permissions.
+- Use the contact URI returned by the `ACTION_PICK` action shown in the preceding section. This approach doesn't require any app permissions.
 - Access the list of all contacts directly, as described in [Retrieve a list of
-  contacts](https://developer.android.com/training/contacts-provider/retrieve-names). This approach requires the `https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS` permission.
+  contacts](https://developer.android.com/training/contacts-provider/retrieve-names). This approach requires the `READ_CONTACTS` permission.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_VIEW`
+:   `ACTION_VIEW`
 
 **Data URI Scheme**
 :   `content:<URI>`
@@ -891,19 +891,19 @@ public void viewContact(Uri contactUri) {
 
 ### Edit an existing contact
 
-To edit a known contact, use the `https://developer.android.com/reference/android/content/Intent#ACTION_EDIT`
+To edit a known contact, use the `ACTION_EDIT`
 action, specify the contact with a `content:` URI
 as the intent data, and include any known contact information in extras specified by
-constants in `https://developer.android.com/reference/android/provider/ContactsContract.Intents.Insert`.
+constants in `ContactsContract.Intents.Insert`.
 
 There are two primary ways to initially retrieve the contact URI:
 
-- Use the contact URI returned by the `https://developer.android.com/reference/android/content/Intent#ACTION_PICK` action shown in the preceding section. This approach doesn't require any app permissions.
+- Use the contact URI returned by the `ACTION_PICK` action shown in the preceding section. This approach doesn't require any app permissions.
 - Access the list of all contacts directly, as described in [Retrieve a list of
-  contacts](https://developer.android.com/training/contacts-provider/retrieve-names). This approach requires the `https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS` permission.
+  contacts](https://developer.android.com/training/contacts-provider/retrieve-names). This approach requires the `READ_CONTACTS` permission.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_EDIT`
+:   `ACTION_EDIT`
 
 **Data URI Scheme**
 :   `content:<URI>`
@@ -912,7 +912,7 @@ There are two primary ways to initially retrieve the contact URI:
 :   The type is inferred from the contact URI.
 
 **Extras**
-:   One or more of the extras defined in `https://developer.android.com/reference/android/provider/ContactsContract.Intents.Insert`
+:   One or more of the extras defined in `ContactsContract.Intents.Insert`
     so you can populate fields of the contact details.
 
 **Example intent:**
@@ -949,22 +949,22 @@ contacts using intents](https://developer.android.com/training/contacts-provider
 
 ### Insert a contact
 
-To insert a new contact, use the `https://developer.android.com/reference/android/content/Intent#ACTION_INSERT` action,
-specify `https://developer.android.com/reference/android/provider/ContactsContract.Contacts#CONTENT_TYPE` as
+To insert a new contact, use the `ACTION_INSERT` action,
+specify `Contacts.CONTENT_TYPE` as
 the MIME type, and include any known contact information in extras specified by
-constants in `https://developer.android.com/reference/android/provider/ContactsContract.Intents.Insert`.
+constants in `ContactsContract.Intents.Insert`.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_INSERT`
+:   `ACTION_INSERT`
 
 **Data URI Scheme**
 :   None
 
 **MIME Type**
-:   `https://developer.android.com/reference/android/provider/ContactsContract.Contacts#CONTENT_TYPE`
+:   `Contacts.CONTENT_TYPE`
 
 **Extras**
-:   One or more of the extras defined in `https://developer.android.com/reference/android/provider/ContactsContract.Intents.Insert`.
+:   One or more of the extras defined in `ContactsContract.Intents.Insert`.
 
 **Example intent:**
 
@@ -1012,11 +1012,11 @@ To compose an email, use one of the following actions based on whether you'll in
 and include email details such as the recipient and subject using the extra keys listed.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_SENDTO` (for no attachment) or  
+:   `ACTION_SENDTO` (for no attachment) or  
 
-    `https://developer.android.com/reference/android/content/Intent#ACTION_SEND` (for one attachment) or  
+    `ACTION_SEND` (for one attachment) or  
 
-    `https://developer.android.com/reference/android/content/Intent#ACTION_SEND_MULTIPLE` (for multiple attachments)
+    `ACTION_SEND_MULTIPLE` (for multiple attachments)
 
 **Data URI Scheme**
 :   None
@@ -1030,27 +1030,27 @@ and include email details such as the recipient and subject using the extra keys
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_EMAIL`
+    `Intent.EXTRA_EMAIL`
     :   A string array of all "To" recipient email addresses.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_CC`
+    `Intent.EXTRA_CC`
     :   A string array of all "CC" recipient email addresses.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_BCC`
+    `Intent.EXTRA_BCC`
     :   A string array of all "BCC" recipient email addresses.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_SUBJECT`
+    `Intent.EXTRA_SUBJECT`
     :   A string with the email subject.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_TEXT`
+    `Intent.EXTRA_TEXT`
     :   A string with the body of the email.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_STREAM`
-    :   A `https://developer.android.com/reference/android/net/Uri` pointing to the attachment.
+    `Intent.EXTRA_STREAM`
+    :   A `Uri` pointing to the attachment.
         If using the
-        `https://developer.android.com/reference/android/content/Intent#ACTION_SEND_MULTIPLE`
+        `ACTION_SEND_MULTIPLE`
         action, this instead is an
-        `https://developer.android.com/reference/java/util/ArrayList` containing
+        `ArrayList` containing
         multiple `Uri` objects.
 
 **Example intent:**
@@ -1087,7 +1087,7 @@ public void composeEmail(String[] addresses, String subject, Uri attachment) {
 ```
 
 If you want to make sure that your intent is handled only by an email app, and not a
-text messaging or social app, then use the `https://developer.android.com/reference/android/content/Intent#ACTION_SENDTO` action
+text messaging or social app, then use the `ACTION_SENDTO` action
 and include the `"mailto:"` data scheme as shown in the following example:
 
 ### Kotlin
@@ -1144,29 +1144,29 @@ to create an intent filter to advertise your app's ability to perform each actio
 ### Retrieve a specific type of file
 
 To request that the user select a file such as a document or photo and return a reference to
-your app, use the `https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT` action and specify your desired
+your app, use the `ACTION_GET_CONTENT` action and specify your desired
 MIME type. The file reference returned to your app is transient to your activity's current
 lifecycle, so if you want to access it later you must import a copy that you can read later.
 
 This intent also lets the user create a new file in the process. For
 example, instead of selecting an existing photo, the user can capture a new photo with the camera.
 
-The result intent delivered to your `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)` method includes data with a URI pointing to the file.
+The result intent delivered to your `onActivityResult()` method includes data with a URI pointing to the file.
 The URI can be anything, such as an `http:` URI, `file:` URI, or `content:`
 URI. However, if you'd like to restrict selectable files to only those that are accessible
 from a content provider (a `content:` URI) and that are available as a file stream with
-`https://developer.android.com/reference/android/content/ContentResolver#openFileDescriptor(android.net.Uri, java.lang.String)`,
+`openFileDescriptor()`,
 add
-the `https://developer.android.com/reference/android/content/Intent#CATEGORY_OPENABLE` category to your intent.
+the `CATEGORY_OPENABLE` category to your intent.
 
 On Android 4.3 (API level 18) and higher,
 you can also let the user select multiple files by adding
-`https://developer.android.com/reference/android/content/Intent#EXTRA_ALLOW_MULTIPLE` to the intent, set to `true`.
-You can then access each of the selected files in a `https://developer.android.com/reference/android/content/ClipData`
-object returned by `https://developer.android.com/reference/android/content/Intent#getClipData()`.
+`EXTRA_ALLOW_MULTIPLE` to the intent, set to `true`.
+You can then access each of the selected files in a `ClipData`
+object returned by `getClipData()`.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT`
+:   `ACTION_GET_CONTENT`
 
 **Data URI Scheme**
 :   None
@@ -1177,19 +1177,19 @@ object returned by `https://developer.android.com/reference/android/content/Inte
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_ALLOW_MULTIPLE`
+    `EXTRA_ALLOW_MULTIPLE`
     :   A boolean that declares whether the user can select more than one file at a time.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_LOCAL_ONLY`
+    `EXTRA_LOCAL_ONLY`
     :   A boolean that declares whether the returned file must be available directly from
         the device, rather than requiring a download from a remote service.
 
 **Category** (optional)
 :
 
-    `https://developer.android.com/reference/android/content/Intent#CATEGORY_OPENABLE`
+    `CATEGORY_OPENABLE`
     :   To return only "openable" files that can be represented as a file stream
-        with `https://developer.android.com/reference/android/content/ContentResolver#openFileDescriptor(android.net.Uri, java.lang.String)`.
+        with `openFileDescriptor()`.
 
 **Example intent to get a photo:**
 
@@ -1243,24 +1243,26 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 **Example intent filter to return a photo:**
 
-    <activity ...>
-        <intent-filter>
-            <action android:name="android.intent.action.GET_CONTENT" />
-            <data android:type="image/*" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <!-- The OPENABLE category declares that the returned file is accessible
-                 from a content provider that supports https://developer.android.com/reference/android/provider/OpenableColumns
-                 and https://developer.android.com/reference/android/content/ContentResolver#openFileDescriptor(android.net.Uri, java.lang.String). -->
-            <category android:name="android.intent.category.OPENABLE" />
-        </intent-filter>
-    </activity>
+```xml
+<activity ...>
+    <intent-filter>
+        <action android:name="android.intent.action.GET_CONTENT" />
+        <data android:type="image/*" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <!-- The OPENABLE category declares that the returned file is accessible
+             from a content provider that supports OpenableColumns
+             and ContentResolver.openFileDescriptor(). -->
+        <category android:name="android.intent.category.OPENABLE" />
+    </intent-filter>
+</activity>
+```
 
 ### Open a specific type of file
 
-Instead of retrieving a copy of a file that you must import to your app, by using the `https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT` action, when running on Android
+Instead of retrieving a copy of a file that you must import to your app, by using the `ACTION_GET_CONTENT` action, when running on Android
 4.4 or higher you can instead request to *open* a file that's managed by another app by
-using the `https://developer.android.com/reference/android/content/Intent#ACTION_OPEN_DOCUMENT` action and specifying a MIME type.
-To also let the user create a new document that your app can write to, use the `https://developer.android.com/reference/android/content/Intent#ACTION_CREATE_DOCUMENT` action instead.
+using the `ACTION_OPEN_DOCUMENT` action and specifying a MIME type.
+To also let the user create a new document that your app can write to, use the `ACTION_CREATE_DOCUMENT` action instead.
 
 For example, instead of
 selecting from existing PDF documents, the `ACTION_CREATE_DOCUMENT`
@@ -1268,12 +1270,12 @@ intent lets users select where they'd like to create a new document, such as wit
 that manages the document's storage. Your app then receives the URI location of where it
 can write the new document.
 
-Whereas the intent delivered to your `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)`
+Whereas the intent delivered to your `onActivityResult()`
 method from the `ACTION_GET_CONTENT` action might
 return a URI of any type, the result intent from `ACTION_OPEN_DOCUMENT`
-and `ACTION_CREATE_DOCUMENT` always specify the chosen file as a `content:` URI that's backed by a `https://developer.android.com/reference/android/provider/DocumentsProvider`. You can open the
-file with `https://developer.android.com/reference/android/content/ContentResolver#openFileDescriptor(android.net.Uri, java.lang.String)` and
-query its details using columns from `https://developer.android.com/reference/android/provider/DocumentsContract.Document`.
+and `ACTION_CREATE_DOCUMENT` always specify the chosen file as a `content:` URI that's backed by a `DocumentsProvider`. You can open the
+file with `openFileDescriptor()` and
+query its details using columns from `DocumentsContract.Document`.
 
 The returned URI grants your app long-term read access to the file, also possibly
 with write access. The `ACTION_OPEN_DOCUMENT` action is
@@ -1281,22 +1283,22 @@ particularly useful when you want to read an existing file without making a copy
 or when you want to open and edit a file in place.
 
 You can also let the user select multiple files by adding
-`https://developer.android.com/reference/android/content/Intent#EXTRA_ALLOW_MULTIPLE` to the intent, set to `true`.
-If the user selects just one item, then you can retrieve the item from `https://developer.android.com/reference/android/content/Intent#getData()`.
+`EXTRA_ALLOW_MULTIPLE` to the intent, set to `true`.
+If the user selects just one item, then you can retrieve the item from `getData()`.
 If the user selects more than one item, then `getData()` returns null and you must instead
-retrieve each item from a `https://developer.android.com/reference/android/content/ClipData`
-object that is returned by `https://developer.android.com/reference/android/content/Intent#getClipData()`.
+retrieve each item from a `ClipData`
+object that is returned by `getClipData()`.
 
 **Note:** Your intent **must** specify a MIME type and
-**must** declare the `https://developer.android.com/reference/android/content/Intent#CATEGORY_OPENABLE` category. If
+**must** declare the `CATEGORY_OPENABLE` category. If
 appropriate, you can specify more than one MIME type by adding an array of MIME types with the
-`https://developer.android.com/reference/android/content/Intent#EXTRA_MIME_TYPES` extra---if you do so, you must set the
-primary MIME type in `https://developer.android.com/reference/android/content/Intent#setType(java.lang.String)` to `"*/*"`.
+`EXTRA_MIME_TYPES` extra---if you do so, you must set the
+primary MIME type in `setType()` to `"*/*"`.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_OPEN_DOCUMENT` or  
+:   `ACTION_OPEN_DOCUMENT` or  
 
-    `https://developer.android.com/reference/android/content/Intent#ACTION_CREATE_DOCUMENT`
+    `ACTION_CREATE_DOCUMENT`
 
 **Data URI Scheme**
 :   None
@@ -1307,28 +1309,28 @@ primary MIME type in `https://developer.android.com/reference/android/content/In
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_MIME_TYPES`
+    `EXTRA_MIME_TYPES`
     :   An array of MIME types corresponding to the types of files your app is
         requesting. When you use this extra, you must set the primary MIME type in
-        `https://developer.android.com/reference/android/content/Intent#setType(java.lang.String)` to `"*/*"`.
+        `setType()` to `"*/*"`.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_ALLOW_MULTIPLE`
+    `EXTRA_ALLOW_MULTIPLE`
     :   A boolean that declares whether the user can select more than one file at a time.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_TITLE`
-    :   For use with `https://developer.android.com/reference/android/content/Intent#ACTION_CREATE_DOCUMENT` to specify
+    `EXTRA_TITLE`
+    :   For use with `ACTION_CREATE_DOCUMENT` to specify
         an initial filename.
 
-    `https://developer.android.com/reference/android/content/Intent#EXTRA_LOCAL_ONLY`
+    `EXTRA_LOCAL_ONLY`
     :   A boolean that declares whether the returned file must be available directly from
         the device, rather than requiring a download from a remote service.
 
 **Category**
 :
 
-    `https://developer.android.com/reference/android/content/Intent#CATEGORY_OPENABLE`
+    `CATEGORY_OPENABLE`
     :   To return only "openable" files that can be represented as a file stream
-        with `https://developer.android.com/reference/android/content/ContentResolver#openFileDescriptor(android.net.Uri, java.lang.String)`.
+        with `openFileDescriptor()`.
 
 **Example intent to get a photo:**
 
@@ -1379,12 +1381,12 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ```
 
 Third-party apps can't respond to an intent with the
-`https://developer.android.com/reference/android/content/Intent#ACTION_OPEN_DOCUMENT` action. Instead, the system receives this
+`ACTION_OPEN_DOCUMENT` action. Instead, the system receives this
 intent and displays all the files available from various apps in a unified user interface.
 
 To provide your app's files in this UI and let other apps open them, you must implement
-a `https://developer.android.com/reference/android/provider/DocumentsProvider` and include an intent filter for
-`https://developer.android.com/reference/android/provider/DocumentsContract#PROVIDER_INTERFACE`
+a `DocumentsProvider` and include an intent filter for
+`PROVIDER_INTERFACE`
 (`"android.content.action.DOCUMENTS_PROVIDER"`), as shown in the following example:
 
 ```xml
@@ -1399,7 +1401,7 @@ a `https://developer.android.com/reference/android/provider/DocumentsProvider` a
 ```
 
 For more information about how to make the files managed by your app openable from other apps,
-read [Open files using storage access framework](https://developer.android.com/guide/topics/providers/document-provider).
+read [Open files using storage access framework](https://developer.android.com/guide/topics/providers/document-provider.md.txt).
 
 ## Local actions
 
@@ -1481,11 +1483,11 @@ information in the following section.
 
 ### Show a location on a map
 
-To open a map, use the `https://developer.android.com/reference/android/content/Intent#ACTION_VIEW` action and specify
+To open a map, use the `ACTION_VIEW` action and specify
 the location information in the intent data with one of the following schemes.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_VIEW`
+:   `ACTION_VIEW`
 
 **Data URI Scheme**
 :
@@ -1563,11 +1565,11 @@ to create an intent filter to advertise your app's ability to perform each actio
 
 ### Play a media file
 
-To play a music file, use the `https://developer.android.com/reference/android/content/Intent#ACTION_VIEW` action and
+To play a music file, use the `ACTION_VIEW` action and
 specify the URI location of the file in the intent data.
 
 **Action**
-:   `https://developer.android.com/reference/android/content/Intent#ACTION_VIEW`
+:   `ACTION_VIEW`
 
 **Data URI Scheme**
 :
@@ -1635,17 +1637,17 @@ Google Voice Actions
 - "play michael jackson billie jean"
 
 To play music based on a search query, use the
-`https://developer.android.com/reference/android/provider/MediaStore#INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH` intent. An app might fire
+`INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH` intent. An app might fire
 this intent in response to the user's voice command to play music. The receiving app for this
 intent performs a search within its inventory to match existing content to the given query and
 starts playing that content.
 
-In this intent, include the `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_FOCUS` string
+In this intent, include the `EXTRA_MEDIA_FOCUS` string
 extra, which specifies the intended search mode. For example, the search mode can specify whether
 the search is for an artist name or song name.
 
 **Action**
-:   `https://developer.android.com/reference/android/provider/MediaStore#INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH`
+:   `INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH`
 
 **Data URI Scheme**
 :   None
@@ -1656,13 +1658,13 @@ the search is for an artist name or song name.
 **Extras**
 :
 
-    `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_FOCUS` (required)
+    `MediaStore.EXTRA_MEDIA_FOCUS` (required)
 
     :   Indicates the search mode: whether the user is looking for a particular artist, album, song,
         or playlist. Most search modes take additional extras. For example, if the user
         is interested in listening to a particular song, the intent might have three additional extras:
         the song title, the artist, and the album. This intent supports the following search modes for
-        each value of `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_FOCUS`:
+        each value of `EXTRA_MEDIA_FOCUS`:
 
         *Any* - `"vnd.android.cursor.item/*"`
 
@@ -1671,7 +1673,7 @@ the search is for an artist name or song name.
 
             Additional extras:
 
-            - `https://developer.android.com/reference/android/app/SearchManager#QUERY` (required): an empty string. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
+            - `QUERY` (required): an empty string. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
 
         *Unstructured* - `"vnd.android.cursor.item/*"`
 
@@ -1681,40 +1683,40 @@ the search is for an artist name or song name.
 
             Additional extras:
 
-            - `https://developer.android.com/reference/android/app/SearchManager#QUERY` (required): a string that contains any combination of the artist, the album, the song name, or the genre.
+            - `QUERY` (required): a string that contains any combination of the artist, the album, the song name, or the genre.
 
         *Genre* -
-        `https://developer.android.com/reference/android/provider/MediaStore.Audio.Genres#ENTRY_CONTENT_TYPE`
+        `Audio.Genres.ENTRY_CONTENT_TYPE`
 
         :   Play music of a particular genre.
 
             Additional extras:
 
             - `"android.intent.extra.genre"` (required) - The genre.
-            - `https://developer.android.com/reference/android/app/SearchManager#QUERY` (required): the genre. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
+            - `QUERY` (required): the genre. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
 
         *Artist* -
-        `https://developer.android.com/reference/android/provider/MediaStore.Audio.Artists#ENTRY_CONTENT_TYPE`
+        `Audio.Artists.ENTRY_CONTENT_TYPE`
 
         :   Play music from a particular artist.
 
             Additional extras:
 
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_ARTIST` (required): the artist.
+            - `EXTRA_MEDIA_ARTIST` (required): the artist.
             - `"android.intent.extra.genre"`: the genre.
-            - `https://developer.android.com/reference/android/app/SearchManager#QUERY` (required): a string that contains any combination of the artist or the genre. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
+            - `QUERY` (required): a string that contains any combination of the artist or the genre. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
 
         *Album* -
-        `https://developer.android.com/reference/android/provider/MediaStore.Audio.Albums#ENTRY_CONTENT_TYPE`
+        `Audio.Albums.ENTRY_CONTENT_TYPE`
 
         :   Play music from a particular album.
 
             Additional extras:
 
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_ALBUM` (required): the album.
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_ARTIST`: the artist.
+            - `EXTRA_MEDIA_ALBUM` (required): the album.
+            - `EXTRA_MEDIA_ARTIST`: the artist.
             - `"android.intent.extra.genre"`: the genre.
-            - `https://developer.android.com/reference/android/app/SearchManager#QUERY` (required): a string that contains any combination of the album or the artist. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
+            - `QUERY` (required): a string that contains any combination of the album or the artist. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
 
         *Song* - `"vnd.android.cursor.item/audio"`
 
@@ -1722,13 +1724,13 @@ the search is for an artist name or song name.
 
             Additional extras:
 
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_ALBUM`: the album.
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_ARTIST`: the artist.
+            - `EXTRA_MEDIA_ALBUM`: the album.
+            - `EXTRA_MEDIA_ARTIST`: the artist.
             - `"android.intent.extra.genre"`: the genre.
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_TITLE` (required): the song name.
-            - `https://developer.android.com/reference/android/app/SearchManager#QUERY` (required): a string that contains any combination of the album, the artist, the genre, or the title. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
+            - `EXTRA_MEDIA_TITLE` (required): the song name.
+            - `QUERY` (required): a string that contains any combination of the album, the artist, the genre, or the title. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
 
-        *Playlist* - `https://developer.android.com/reference/android/provider/MediaStore.Audio.Playlists#ENTRY_CONTENT_TYPE`
+        *Playlist* - `Audio.Playlists.ENTRY_CONTENT_TYPE`
         :
 
             > [!NOTE]
@@ -1740,12 +1742,12 @@ the search is for an artist name or song name.
 
             Additional extras:
 
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_ALBUM`: the album.
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_ARTIST`: the artist.
+            - `EXTRA_MEDIA_ALBUM`: the album.
+            - `EXTRA_MEDIA_ARTIST`: the artist.
             - `"android.intent.extra.genre"`: the genre.
             - `"android.intent.extra.playlist"`: the playlist.
-            - `https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_TITLE`: the song name that the playlist is based on.
-            - `https://developer.android.com/reference/android/app/SearchManager#QUERY` (required): a string that contains any combination of the album, the artist, the genre, the playlist, or the title. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
+            - `EXTRA_MEDIA_TITLE`: the song name that the playlist is based on.
+            - `QUERY` (required): a string that contains any combination of the album, the artist, the genre, the playlist, or the title. This extra is always provided for backward compatibility. Existing apps that don't know about search modes can process this intent as an unstructured search.
 
 
 **Example intent:**
@@ -1795,8 +1797,8 @@ public void playSearchArtist(String artist) {
 ```
 
 When handling this intent in your activity, check the value of the
-`https://developer.android.com/reference/android/provider/MediaStore#EXTRA_MEDIA_FOCUS` extra in the incoming
-`https://developer.android.com/reference/android/content/Intent` to determine the search mode. Once your activity has identified
+`EXTRA_MEDIA_FOCUS` extra in the incoming
+`Intent` to determine the search mode. Once your activity has identified
 the search mode, read the values of the additional extras for that particular search mode.
 With this information, your app can then perform the search within its inventory to play the
 content that matches the search query. This is shown in the following example.

@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/external/integration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/external/llms.txt
+
 This guide describes how to integrate with the APIs to support external offers
 in eligible apps and regions. To learn more about the external offers program
 including eligibility requirements and geographic scope see

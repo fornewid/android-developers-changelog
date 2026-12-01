@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/shortcuts/adding-ca
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/system/shortcuts/llms.txt
+
 Capabilities in `shortcuts.xml` let you declare the types of actions users can
 take to launch your app and directly perform a specific task. A capability
 consists of the name of the action and an `intent` targeting the destination in

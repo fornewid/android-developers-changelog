@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/get-started/create
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/get-started/llms.txt
+
 TV apps use the same structure as apps for phones and tablets. This similarity means you can
 modify your existing apps to also run on TV devices or create new apps based on what you already
 know about building apps for Android.

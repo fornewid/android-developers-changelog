@@ -26,7 +26,7 @@ same certificate.
 ### App signing
 
 
-All APKs must be [signed with a certificate](https://developer.android.com/studio/publish/app-signing#certificates-keystores)
+All APKs must be [signed with a certificate](https://developer.android.com/studio/publish/app-signing.md.txt#certificates-keystores)
 whose private key is held by their developer. The certificate does *not*
 need to be signed by a certificate authority. It's allowable, and
 typical, for Android apps to use self-signed certificates. The purpose of
@@ -38,13 +38,13 @@ the same Linux identity](https://developer.android.com/guide/topics/manifest/man
 #### Grant signature permissions after device manufacturing time
 
 Starting in Android 12 (API level 31), the
-[`knownCerts`](https://developer.android.com/reference/android/R.attr#knownCerts) attribute for
+[`knownCerts`](https://developer.android.com/reference/android/R.attr.md.txt#knownCerts) attribute for
 signature-level permissions lets you refer to the digests of known signing
 certificates at declaration
 time.
 
 You can declare the `knownCerts` attribute and use the `knownSigner` flag
-in your app's [`protectionLevel`](https://developer.android.com/reference/android/R.attr#protectionLevel)
+in your app's [`protectionLevel`](https://developer.android.com/reference/android/R.attr.md.txt#protectionLevel)
 attribute
 for a particular signature-level permission. Then, the system
 grants that permission to a requesting app if any signer in the requesting app's
@@ -78,13 +78,14 @@ For more information about Android's security model, see [Android Security
 Overview](https://source.android.com/tech/security/index.html).
 
 > [!WARNING]
-> **Warning:** The `https://developer.android.com/guide/topics/manifest/manifest-element#uid` attribute in the `AndroidManifest.xml` file's [`<manifest>`](https://developer.android.com/guide/topics/manifest/manifest-element) tag for each package can be used to have multiple packages assigned the same user ID. However, shared user IDs cause non-deterministic behavior within the package manager. As such, their use is strongly discouraged and may be removed in a future version of Android. Instead, apps should use proper communication mechanisms, such as services and content providers, to facilitate interoperability between shared components. Note that existing apps can't remove this value, because migrating off a shared user ID is not supported.
+> **Warning:** The `
+> sharedUserId` attribute in the `AndroidManifest.xml` file's [`<manifest>`](https://developer.android.com/guide/topics/manifest/manifest-element) tag for each package can be used to have multiple packages assigned the same user ID. However, shared user IDs cause non-deterministic behavior within the package manager. As such, their use is strongly discouraged and may be removed in a future version of Android. Instead, apps should use proper communication mechanisms, such as services and content providers, to facilitate interoperability between shared components. Note that existing apps can't remove this value, because migrating off a shared user ID is not supported.
 
 ## Define and enforce permissions
 
 
 To enforce your own permissions, you must first declare them in your
-`AndroidManifest.xml` using one or more [`<permission>`](https://developer.android.com/guide/topics/manifest/permission-element) elements.
+`AndroidManifest.xml` using one or more [`<permission>`](https://developer.android.com/guide/topics/manifest/permission-element.md.txt) elements.
 
 ### Naming convention
 
@@ -125,14 +126,15 @@ of its activities can declare a permission for this operation as follows:
 ```
 
 
-The `https://developer.android.com/guide/topics/manifest/permission-element#plevel` attribute is required and tells the system how to
+The `
+protectionLevel` attribute is required and tells the system how to
 inform users of apps requiring the permission or what apps can
 hold the permission, as described in the linked documentation.
 
-The [`android:permissionGroup`](https://developer.android.com/guide/topics/manifest/permission-group-element)
+The [`android:permissionGroup`](https://developer.android.com/guide/topics/manifest/permission-group-element.md.txt)
 attribute is optional and only used to help the system display permissions
 to the user. In most cases, you set this to a standard system
-group (listed in `https://developer.android.com/reference/android/Manifest.permission_group`),
+group (listed in `android.Manifest.permission_group`),
 although you can define a group yourself, as described in the following section.
 We recommend using an existing group, because this simplifies the
 permission UI shown to the user.
@@ -141,9 +143,9 @@ permission UI shown to the user.
 You need to supply both a label and description for the
 permission. These are string resources that the user can see when
 they are viewing a list of permissions
-([`android:label`](https://developer.android.com/guide/topics/manifest/permission-element#label))
+([`android:label`](https://developer.android.com/guide/topics/manifest/permission-element.md.txt#label))
 or details on a single permission
-([`android:description`](https://developer.android.com/guide/topics/manifest/permission-element#desc)).
+([`android:description`](https://developer.android.com/guide/topics/manifest/permission-element.md.txt#desc)).
 The label is short: a few words describing the key piece of
 functionality the permission is protecting. The description is a
 couple of sentences describing what the permission lets a holder do. Our
@@ -153,7 +155,7 @@ that can go wrong if an app is granted the permission.
 
 
 Here is an example of a label and description for the
-`https://developer.android.com/reference/android/Manifest.permission#CALL_PHONE`
+`CALL_PHONE`
 permission:
 
 ```xml
@@ -166,16 +168,16 @@ calls on your phone bill.</string>
 ### Create a permission group
 
 As shown in the previous section, you can use the
-[`android:permissionGroup`](https://developer.android.com/guide/topics/manifest/permission-group-element) attribute to help the system describe
+[`android:permissionGroup`](https://developer.android.com/guide/topics/manifest/permission-group-element.md.txt) attribute to help the system describe
 permissions to the user. In most cases, you set this to a standard
 system group (listed in
-`https://developer.android.com/reference/android/Manifest.permission_group`),
+`android.Manifest.permission_group`),
 but you can also define your own group with
-`https://developer.android.com/guide/topics/manifest/permission-group-element`.
+`<permission-group>`.
 
 The `<permission-group>` element defines a label for a set
 of permissions---both those declared in the manifest with
-`https://developer.android.com/guide/topics/manifest/permission-element`
+`<permission>`
 elements and those declared elsewhere. This affects only how the permissions are
 grouped when presented to the user. The
 `<permission-group>`
@@ -183,13 +185,13 @@ element doesn't specify the permissions that belong to the group, but
 it gives the group a name.
 
 You can place a permission in the group by assigning the group name to the
-`https://developer.android.com/guide/topics/manifest/permission-element`
+`<permission>`
 element's
-`https://developer.android.com/guide/topics/manifest/permission-element#pgroup`
+`permissionGroup`
 attribute.
 
 The
-`https://developer.android.com/guide/topics/manifest/permission-tree-element`
+`<permission-tree>`
 element declares a namespace for a group of permissions that are defined in
 code.
 
@@ -197,7 +199,7 @@ code.
 
 
 You can define custom permissions for your apps and request custom permissions
-from other apps by defining [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element) elements.
+from other apps by defining [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element.md.txt) elements.
 However, carefully assess whether it is necessary to do so.
 
 - If you are designing a suite of apps that expose functionality to one another, try to design the apps so that each permission is defined only once. You must do this if the apps aren't all signed with the same certificate. Even if the apps are all signed with the same certificate, it's a best practice to define each permission only once.
@@ -207,13 +209,13 @@ If a custom permission is necessary, consider whether only applications signed
 by the same developer as the application performing the permission check need to
 access it---such as when implementing secure interprocess communications
 between two applications from the same developer. If so, we recommend using
-[signature permissions](https://developer.android.com/guide/topics/permissions/overview#signature).
+[signature permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt#signature).
 Signature permissions are transparent to the user and avoid user-confirmed
 permissions, which can be confusing to users.
 
 ### Continue reading about:
 
-[`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element)
+[`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element.md.txt)
 :   API reference for the manifest tag that declares your app's required system permissions.
 
 ### You might also be interested in:

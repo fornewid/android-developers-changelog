@@ -4,7 +4,9 @@ url: https://developer.android.com/develop/ui/views/layout/twopane
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with layouts in Compose. [Adaptive Layouts →](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
+Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with layouts in Compose. [Adaptive Layouts →](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
 
@@ -16,13 +18,13 @@ the layout into multiple panes. For example, you might want a screen to show a
 list of items next to a list of details of the selected item.
 
 The
-[`SlidingPaneLayout`](https://developer.android.com/reference/androidx/slidingpanelayout/widget/SlidingPaneLayout)
+[`SlidingPaneLayout`](https://developer.android.com/reference/androidx/slidingpanelayout/widget/SlidingPaneLayout.md.txt)
 component supports showing two panes side by side on larger devices and
 foldables while automatically adapting to show only one pane at a time on
 smaller devices such as phones.
 
 For device-specific guidance, see the
-[screen compatibility overview](https://developer.android.com/guide/practices/screens_support).
+[screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt).
 
 > [!NOTE]
 > **Note:** For a step-by-step, hands-on experience creating a two-pane layout, see the [Adaptive
@@ -79,40 +81,42 @@ side of the folding feature. If there isn't enough space to maintain that
 minimum size, `SlidingPaneLayout` switches back to overlapping the views.
 
 Here is an example of using a `SlidingPaneLayout` that has a
-[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView) as its
+[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt) as its
 left pane and a
-[`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView)
+[`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView.md.txt)
 as its primary detail view to display content from the left pane:
 
-    <!-- two_pane.xml -->
-    <androidx.slidingpanelayout.widget.SlidingPaneLayout
-       xmlns:android="http://schemas.android.com/apk/res/android"
-       android:id="@+id/sliding_pane_layout"
-       android:layout_width="match_parent"
-       android:layout_height="match_parent">
+```xml
+<!-- two_pane.xml -->
+<androidx.slidingpanelayout.widget.SlidingPaneLayout
+   xmlns:android="http://schemas.android.com/apk/res/android"
+   android:id="@+id/sliding_pane_layout"
+   android:layout_width="match_parent"
+   android:layout_height="match_parent">
 
-       <!-- The first child view becomes the left pane. When the combined needed
-            width, expressed using android:layout_width, doesn't fit on-screen at
-            once, the right pane is permitted to overlap the left. -->
+   <!-- The first child view becomes the left pane. When the combined needed
+        width, expressed using android:layout_width, doesn't fit on-screen at
+        once, the right pane is permitted to overlap the left. -->
 
-       <androidx.recyclerview.widget.RecyclerView
-                 android:id="@+id/list_pane"
-                 android:layout_width="280dp"
-                 android:layout_height="match_parent"
-                 android:layout_gravity="start"/>
+   <androidx.recyclerview.widget.RecyclerView
+             android:id="@+id/list_pane"
+             android:layout_width="280dp"
+             android:layout_height="match_parent"
+             android:layout_gravity="start"/>
 
-       <!-- The second child becomes the right (content) pane. In this example,
-            android:layout_weight is used to expand this detail pane to consume
-            leftover available space when the entire window is wide enough to fit
-            the left and right pane.-->
-       <androidx.fragment.app.FragmentContainerView
-           android:id="@+id/detail_container"
-           android:layout_width="300dp"
-           android:layout_weight="1"
-           android:layout_height="match_parent"
-           android:background="#ff333333"
-           android:name="com.example.SelectAnItemFragment" />
-    </androidx.slidingpanelayout.widget.SlidingPaneLayout>
+   <!-- The second child becomes the right (content) pane. In this example,
+        android:layout_weight is used to expand this detail pane to consume
+        leftover available space when the entire window is wide enough to fit
+        the left and right pane.-->
+   <androidx.fragment.app.FragmentContainerView
+       android:id="@+id/detail_container"
+       android:layout_width="300dp"
+       android:layout_weight="1"
+       android:layout_height="match_parent"
+       android:background="#ff333333"
+       android:name="com.example.SelectAnItemFragment" />
+</androidx.slidingpanelayout.widget.SlidingPaneLayout>
+```
 
 In this example, the `android:name` attribute on `FragmentContainerView` adds
 the initial fragment to the detail pane, ensuring that users on large-screen
@@ -122,9 +126,9 @@ devices don't see an empty right pane when the app first launches.
 
 In the preceding XML example, tapping an element in the `RecyclerView`
 triggers a change in the detail pane. When using fragments, this requires a
-[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction)
+[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt)
 that replaces the right pane, calling
-[`open()`](https://developer.android.com/reference/androidx/slidingpanelayout/widget/SlidingPaneLayout#open())
+[`open()`](https://developer.android.com/reference/androidx/slidingpanelayout/widget/SlidingPaneLayout.md.txt#open())
 on the `SlidingPaneLayout` to swap to the newly visible fragment:
 
 ### Kotlin
@@ -169,7 +173,7 @@ void openDetails(int itemId) {
 ```
 
 This code specifically doesn't call
-[`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addToBackStack(java.lang.String))
+[`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#addToBackStack(java.lang.String))
 on the `FragmentTransaction`. This avoids building a back stack in the detail
 pane.
 
@@ -177,9 +181,9 @@ pane.
 
 The examples in this page use `SlidingPaneLayout` directly and require you to
 manage fragment transactions manually. However, the
-[Navigation component](https://developer.android.com/guide/navigation) provides a prebuilt implementation of
+[Navigation component](https://developer.android.com/guide/navigation.md.txt) provides a prebuilt implementation of
 a two-pane layout through
-[`AbstractListDetailFragment`](https://developer.android.com/reference/androidx/navigation/fragment/AbstractListDetailFragment),
+[`AbstractListDetailFragment`](https://developer.android.com/reference/androidx/navigation/fragment/AbstractListDetailFragment.md.txt),
 an API class that uses a `SlidingPaneLayout` under the hood to manage your list
 and detail panes.
 
@@ -188,31 +192,33 @@ declaring a `SlidingPaneLayout` and both of your panes, your layout only needs a
 `FragmentContainerView` to hold your `AbstractListDetailFragment`
 implementation:
 
-    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/two_pane_container"
+        <!-- The name of your AbstractListDetailFragment implementation.-->
+        android:name="com.example.testapp.TwoPaneFragment"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/two_pane_container"
-            <!-- The name of your AbstractListDetailFragment implementation.-->
-            android:name="com.example.testapp.TwoPaneFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            <!-- The navigation graph for your detail pane.-->
-            app:navGraph="@navigation/two_pane_navigation" />
-    </FrameLayout>
+        android:layout_height="match_parent"
+        <!-- The navigation graph for your detail pane.-->
+        app:navGraph="@navigation/two_pane_navigation" />
+</FrameLayout>
+```
 
 Implement
-[`onCreateListPaneView()`](https://developer.android.com/reference/androidx/navigation/fragment/AbstractListDetailFragment#onCreateListPaneView(android.view.LayoutInflater,android.view.ViewGroup,android.os.Bundle))
+[`onCreateListPaneView()`](https://developer.android.com/reference/androidx/navigation/fragment/AbstractListDetailFragment.md.txt#onCreateListPaneView(android.view.LayoutInflater,android.view.ViewGroup,android.os.Bundle))
 and
-[`onListPaneViewCreated()`](https://developer.android.com/reference/androidx/navigation/fragment/AbstractListDetailFragment#onListPaneViewCreated(android.view.View,android.os.Bundle))
+[`onListPaneViewCreated()`](https://developer.android.com/reference/androidx/navigation/fragment/AbstractListDetailFragment.md.txt#onListPaneViewCreated(android.view.View,android.os.Bundle))
 to provide a custom view for your list pane. For the detail pane,
 `AbstractListDetailFragment` uses a
-[`NavHostFragment`](https://developer.android.com/reference/androidx/navigation/fragment/NavHostFragment).
+[`NavHostFragment`](https://developer.android.com/reference/androidx/navigation/fragment/NavHostFragment.md.txt).
 This means you can define a [navigation
 graph](https://developer.android.com/guide/navigation/navigation-design-graph) that only contains the
 destinations to be shown in the detail pane. Then, you can use
-[`NavController`](https://developer.android.com/reference/androidx/navigation/NavController) to swap your
+[`NavController`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt) to swap your
 detail pane between the destinations in the self-contained navigation graph:
 
 ### Kotlin
@@ -282,7 +288,7 @@ On smaller devices where the list and detail panes overlap, make sure the system
 back button takes the user from the detail pane back to the list pane. Do this
 by [providing custom back
 navigation](https://developer.android.com/guide/navigation/navigation-custom-back) and connecting an
-[`OnBackPressedCallback`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback) to
+[`OnBackPressedCallback`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt) to
 the current state of the `SlidingPaneLayout`:
 
 ### Kotlin
@@ -365,9 +371,9 @@ class TwoPaneOnBackPressedCallback extends OnBackPressedCallback
 ```
 
 You can add the callback to the
-[`OnBackPressedDispatcher`](https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcher)
+[`OnBackPressedDispatcher`](https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcher.md.txt)
 using
-[`addCallback()`](https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcher#addCallback(androidx.lifecycle.LifecycleOwner,%20androidx.activity.OnBackPressedCallback)):
+[`addCallback()`](https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcher.md.txt#addCallback(androidx.lifecycle.LifecycleOwner,%20androidx.activity.OnBackPressedCallback)):
 
 ### Kotlin
 
@@ -413,7 +419,7 @@ class TwoPaneFragment extends Fragment {
 ## Lock mode
 
 `SlidingPaneLayout` always lets you manually call `open()` and
-[`close()`](https://developer.android.com/reference/androidx/slidingpanelayout/widget/SlidingPaneLayout#close())
+[`close()`](https://developer.android.com/reference/androidx/slidingpanelayout/widget/SlidingPaneLayout.md.txt#close())
 to transition between the list and detail panes on phones. These methods have no
 effect if both panes are visible and don't overlap.
 
@@ -442,7 +448,7 @@ binding.getSlidingPaneLayout().setLockMode(SlidingPaneLayout.LOCK_MODE_LOCKED);
 To learn more about designing layouts for different form factors, see the
 following documentation:
 
-- [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support)
+- [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt)
 - [Design for different form factors](https://developer.android.com/guide/navigation/navigation-form-factors)
 
 ## Additional resources

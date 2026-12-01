@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/optimize-webv
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 When your app first uses a WebView, the system performs specific startup tasks.
 This startup process is heavy. By default, it happens implicitly on the UI
 thread the first time the app calls many APIs within the `android.webkit` or
@@ -26,7 +28,7 @@ Implicit startup can be triggered in the following ways:
 
 Implicit startup can also negatively affect your business metrics, such as [app
 startup time](https://developer.android.com/topic/performance/issues/launch-time) and time-to-first-display. If implicit initialization isn't
-optimal for your app, use [`startUpWebView`](https://developer.android.com/reference/androidx/webkit/WebViewCompat#startUpWebView(android.content.Context,androidx.webkit.WebViewStartUpConfig,androidx.webkit.WebViewCompat.WebViewStartUpCallback)) instead.
+optimal for your app, use [`startUpWebView`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#startUpWebView(android.content.Context,androidx.webkit.WebViewStartUpConfig,androidx.webkit.WebViewOutcomeReceiver%3Candroidx.webkit.WebViewStartUpResult,androidx.webkit.WebViewStartupException%3E)) instead.
 
 This page discusses how to optimize WebView startup performance using the
 `startUpWebView` API.
@@ -47,9 +49,11 @@ track successful initializations.
 To use this API, add the Jetpack Webkit library to your `build.gradle` file.
 Ensure you use version 1.16.0 or higher:
 
-    dependencies {
-        implementation("androidx.webkit:webkit:1.16.0")
-    }
+```kotlin
+dependencies {
+    implementation("androidx.webkit:webkit:1.18.0")
+}
+```
 
 ## Use the `startUpWebView` API
 
@@ -73,7 +77,7 @@ the background work already completed, but not the maximum benefit.
 If your app's core user journey requires a WebView immediately, you probably
 can't afford to wait for WebView startup to complete. In this scenario, you
 should still call `startUpWebView` as early as possible in the app lifecycle
-(such as in [`Application.onCreate`](https://developer.android.com/reference/android/app/Application#onCreate())), but don't wait for the callback to
+(such as in [`Application.onCreate`](https://developer.android.com/reference/android/app/Application.md.txt#onCreate())), but don't wait for the callback to
 trigger. Instead, use WebView APIs directly when they are required.
 
 To get the maximum benefit from asynchronous startup, crucially defer
@@ -109,82 +113,86 @@ The following code sample demonstrates how to use the
 
 ### Kotlin
 
-    import android.content.Context
-    import android.util.Log
-    import androidx.webkit.WebViewCompat
-    import androidx.webkit.WebViewOutcomeReceiver
-    import androidx.webkit.WebViewStartUpConfig
-    import androidx.webkit.WebViewStartUpResult
-    import androidx.webkit.WebViewStartupException
-    import java.util.concurrent.Executors
+```kotlin
+import android.content.Context
+import android.util.Log
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewOutcomeReceiver
+import androidx.webkit.WebViewStartUpConfig
+import androidx.webkit.WebViewStartUpResult
+import androidx.webkit.WebViewStartupException
+import java.util.concurrent.Executors
 
-    fun initializeWebView(context: Context) {
-        // 1. Create a startup configuration specifying the background thread
-        // that WebView will use to run its initialization tasks.
-        val startUpConfig = WebViewStartUpConfig.Builder(
-            Executors.newSingleThreadExecutor()
-        ).build()
+fun initializeWebView(context: Context) {
+    // 1. Create a startup configuration specifying the background thread
+    // that WebView will use to run its initialization tasks.
+    val startUpConfig = WebViewStartUpConfig.Builder(
+        Executors.newSingleThreadExecutor()
+    ).build()
 
-        // 2. Trigger WebView startup asynchronously
-        WebViewCompat.startUpWebView(
-            context,
-            startUpConfig,
-            object : WebViewOutcomeReceiver<WebViewStartUpResult, WebViewStartupException> {
+    // 2. Trigger WebView startup asynchronously
+    WebViewCompat.startUpWebView(
+        context,
+        startUpConfig,
+        object : WebViewOutcomeReceiver<WebViewStartUpResult, WebViewStartupException> {
 
-                override fun onResult(result: WebViewStartUpResult) {
-                    // Success: The WebView has finished its background initialization.
-                    // This callback is guaranteed to be invoked on the UI thread.
-                    setupWebView()
-                }
-
-                override fun onError(error: WebViewStartupException) {
-                    // Failure: The initialization encountered a startup exception.
-                    Log.e("WebViewStartup", "Failed to initialize WebView", error)
-                }
+            override fun onResult(result: WebViewStartUpResult) {
+                // Success: The WebView has finished its background initialization.
+                // This callback is guaranteed to be invoked on the UI thread.
+                setupWebView()
             }
-        )
-    }
+
+            override fun onError(error: WebViewStartupException) {
+                // Failure: The initialization encountered a startup exception.
+                Log.e("WebViewStartup", "Failed to initialize WebView", error)
+            }
+        }
+    )
+}
+```
 
 ### Java
 
-    import android.content.Context;
-    import android.util.Log;
-    import androidx.annotation.NonNull;
-    import androidx.webkit.WebViewCompat;
-    import androidx.webkit.WebViewOutcomeReceiver;
-    import androidx.webkit.WebViewStartUpConfig;
-    import androidx.webkit.WebViewStartUpResult;
-    import androidx.webkit.WebViewStartupException;
-    import java.util.concurrent.Executors;
+```java
+import android.content.Context;
+import android.util.Log;
+import androidx.annotation.NonNull;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewOutcomeReceiver;
+import androidx.webkit.WebViewStartUpConfig;
+import androidx.webkit.WebViewStartUpResult;
+import androidx.webkit.WebViewStartupException;
+import java.util.concurrent.Executors;
 
-    public void initializeWebView(Context context) {
-        // 1. Create the startup configuration specifying the background thread pool
-        // to handle internal non-UI initialization processes.
-        WebViewStartUpConfig startUpConfig = new WebViewStartUpConfig.Builder(
-                Executors.newSingleThreadExecutor()
-        ).build();
+public void initializeWebView(Context context) {
+    // 1. Create the startup configuration specifying the background thread pool
+    // to handle internal non-UI initialization processes.
+    WebViewStartUpConfig startUpConfig = new WebViewStartUpConfig.Builder(
+            Executors.newSingleThreadExecutor()
+    ).build();
 
-        // 2. Trigger WebView startup asynchronously
-        WebViewCompat.startUpWebView(
-                context,
-                startUpConfig,
-                new WebViewOutcomeReceiver<WebViewStartUpResult, WebViewStartupException>() {
+    // 2. Trigger WebView startup asynchronously
+    WebViewCompat.startUpWebView(
+            context,
+            startUpConfig,
+            new WebViewOutcomeReceiver<WebViewStartUpResult, WebViewStartupException>() {
 
-                    @Override
-                    public void onResult(@NonNull WebViewStartUpResult result) {
-                        // Success: The WebView has finished its background initialization.
-                        // This callback is invoked directly on the UI thread.
-                        setupWebView();
-                    }
-
-                    @Override
-                    public void onError(@NonNull WebViewStartupException error) {
-                        // Failure: Handled using the concrete WebViewStartupException
-                        Log.e("WebViewStartup", "Failed to initialize WebView", error);
-                    }
+                @Override
+                public void onResult(@NonNull WebViewStartUpResult result) {
+                    // Success: The WebView has finished its background initialization.
+                    // This callback is invoked directly on the UI thread.
+                    setupWebView();
                 }
-        );
-    }
+
+                @Override
+                public void onError(@NonNull WebViewStartupException error) {
+                    // Failure: Handled using the concrete WebViewStartupException
+                    Log.e("WebViewStartup", "Failed to initialize WebView", error);
+                }
+            }
+    );
+}
+```
 
 ## Debug asynchronous startup issues
 
@@ -219,26 +227,28 @@ find the exact class and method that triggered the initialization.
 You can inspect these locations inside your `onResult` callback to audit your
 startup path:
 
-    override fun onResult(result: WebViewStartUpResult) {
-        // Check if WebView startup was blocked on the UI thread prior to or during initialization
-        val uiBlockingLocations = result.getUiThreadBlockingStartUpLocations()
-        if (!uiBlockingLocations.isNullOrEmpty()) {
-            for (location in uiBlockingLocations) {
-                // Log the stack trace of the call site that triggered the UI-blocking startup
-                Log.w("WebViewDebug", "WebView startup blocked the UI thread here:", location.getStack())
-            }
-        } else {
-            Log.i("WebViewDebug", "Excellent! No UI-blocking WebView startup detected.")
+```kotlin
+override fun onResult(result: WebViewStartUpResult) {
+    // Check if WebView startup was blocked on the UI thread prior to or during initialization
+    val uiBlockingLocations = result.getUiThreadBlockingStartUpLocations()
+    if (!uiBlockingLocations.isNullOrEmpty()) {
+        for (location in uiBlockingLocations) {
+            // Log the stack trace of the call site that triggered the UI-blocking startup
+            Log.w("WebViewDebug", "WebView startup blocked the UI thread here:", location.getStack())
         }
-
-        // Check where background initialization tasks were executed
-        val backgroundLocations = result.getNonUiThreadBlockingStartUpLocations()
-        backgroundLocations?.forEach { location ->
-            Log.d("WebViewDebug", "WebView background startup occurred at: ${location.getStack()}")
-        }
-
-        setupWebView()
+    } else {
+        Log.i("WebViewDebug", "Excellent! No UI-blocking WebView startup detected.")
     }
+
+    // Check where background initialization tasks were executed
+    val backgroundLocations = result.getNonUiThreadBlockingStartUpLocations()
+    backgroundLocations?.forEach { location ->
+        Log.d("WebViewDebug", "WebView background startup occurred at: ${location.getStack()}")
+    }
+
+    setupWebView()
+}
+```
 
 ## How to use this data during an audit
 
@@ -278,9 +288,9 @@ benefits on newer devices without incurring a performance penalty on older ones.
 While optimizing WebView startup reduces the risk of ANR errors during app
 launch, you should also protect your app against runtime renderer crashes and
 system memory reclamation. To maintain comprehensive app stability once your
-WebView is running, see [Handle WebView termination](https://developer.android.com/develop/ui/views/layout/webapps/handle-termination). In addition, preserve
-user state across background process death by using [`WebView.saveState()`](https://developer.android.com/reference/android/webkit/WebView#saveState(android.os.Bundle))
-and following memory-safe practices in [Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state).
+WebView is running, see [Handle WebView termination](https://developer.android.com/develop/ui/views/layout/webapps/handle-termination.md.txt). In addition, preserve
+user state across background process death by using [`WebView.saveState()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#saveState(android.os.Bundle))
+and following memory-safe practices in [Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state.md.txt).
 
 If you encounter issues or have feedback about the `startUpWebView` API, file a
 bug on the [public issue tracker](https://issuetracker.google.com/issues/new?component=460423).

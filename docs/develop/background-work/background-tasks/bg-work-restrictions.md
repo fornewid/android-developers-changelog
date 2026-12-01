@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks/bg-w
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/llms.txt
+
 Background processes can be memory- and battery-intensive. For example, an
 implicit broadcast may start many background processes that have registered to
 listen for it, even if those processes may not do much work. This can have a
@@ -11,12 +13,12 @@ substantial impact on both device performance and user experience.
 
 To avoid system restrictions, make sure you use the right API for your
 background task. The
-[Background tasks overview](https://developer.android.com/develop/background-work/background-tasks) documentation helps you choose
+[Background tasks overview](https://developer.android.com/develop/background-work/background-tasks.md.txt) documentation helps you choose
 the right API for your needs.
 
 ## User-initiated restrictions
 
-If an app exhibits some of the bad behaviors described in [Android vitals](https://developer.android.com/google/play/vitals),
+If an app exhibits some of the bad behaviors described in [Android vitals](https://developer.android.com/google/play/vitals.md.txt),
 the system prompts the user to restrict that app's access to system resources.
 
 If the system notices that an app is consuming excessive resources, it notifies
@@ -35,7 +37,7 @@ the network, except when the app is in the foreground.
 
 ## Restrictions on receiving network activity broadcasts
 
-Apps don't receive [`CONNECTIVITY_ACTION`](https://developer.android.com/reference/android/net/ConnectivityManager#CONNECTIVITY_ACTION) broadcasts if they register to
+Apps don't receive [`CONNECTIVITY_ACTION`](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt#CONNECTIVITY_ACTION) broadcasts if they register to
 receive them in their manifest, and processes that depend on this broadcast
 won't start. This could pose a problem for apps that want to listen for network
 changes or perform bulk network activities when the device connects to an
@@ -44,7 +46,7 @@ exist in the Android framework, but choosing the right one depends on what you
 want your app to accomplish.
 
 > [!NOTE]
-> **Note:** A [`BroadcastReceiver`](https://developer.android.com/reference/android/content/BroadcastReceiver) registered with [`Context.registerReceiver`](https://developer.android.com/reference/android/content/Context#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)) continues to receive these broadcasts while the app is running.
+> **Note:** A [`BroadcastReceiver`](https://developer.android.com/reference/android/content/BroadcastReceiver.md.txt) registered with [`Context.registerReceiver`](https://developer.android.com/reference/android/content/Context.md.txt#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)) continues to receive these broadcasts while the app is running.
 
 ### Schedule work on unmetered connections
 
@@ -69,36 +71,36 @@ fun scheduleWork(context: Context) {
 <br />
 
 When the conditions for your work are met, your app receives a callback to run
-the [`doWork()`](https://developer.android.com/reference/androidx/work/Worker#doWork()) method in the specified `Worker` class.
+the [`doWork()`](https://developer.android.com/reference/androidx/work/Worker.md.txt#doWork()) method in the specified `Worker` class.
 
 ### Monitor network connectivity while the app is running
 
 Apps that are running can still listen for `CONNECTIVITY_CHANGE` with a
-registered [`BroadcastReceiver`](https://developer.android.com/reference/android/content/BroadcastReceiver). However, the [`ConnectivityManager`](https://developer.android.com/reference/android/net/ConnectivityManager) API
+registered [`BroadcastReceiver`](https://developer.android.com/reference/android/content/BroadcastReceiver.md.txt). However, the [`ConnectivityManager`](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt) API
 provides a more robust method to request a callback only when specified network
 conditions are met.
 
-[`NetworkRequest`](https://developer.android.com/reference/android/net/NetworkRequest) objects define the parameters of the network callback in
-terms of [`NetworkCapabilities`](https://developer.android.com/reference/android/net/NetworkCapabilities). You create [`NetworkRequest`](https://developer.android.com/reference/android/net/NetworkRequest) objects
-with the [`NetworkRequest.Builder`](https://developer.android.com/reference/android/net/NetworkRequest.Builder) class. [`registerNetworkCallback`](https://developer.android.com/reference/android/net/ConnectivityManager#registerNetworkCallback(android.net.NetworkRequest,%20android.net.ConnectivityManager.NetworkCallback))
-then passes the [`NetworkRequest`](https://developer.android.com/reference/android/net/NetworkRequest) object to the system. When the network
+[`NetworkRequest`](https://developer.android.com/reference/android/net/NetworkRequest.md.txt) objects define the parameters of the network callback in
+terms of [`NetworkCapabilities`](https://developer.android.com/reference/android/net/NetworkCapabilities.md.txt). You create [`NetworkRequest`](https://developer.android.com/reference/android/net/NetworkRequest.md.txt) objects
+with the [`NetworkRequest.Builder`](https://developer.android.com/reference/android/net/NetworkRequest.Builder.md.txt) class. [`registerNetworkCallback`](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt#registerNetworkCallback(android.net.NetworkRequest,%20android.net.ConnectivityManager.NetworkCallback))
+then passes the [`NetworkRequest`](https://developer.android.com/reference/android/net/NetworkRequest.md.txt) object to the system. When the network
 conditions are met, the app receives a callback to execute the
-[`onAvailable()`](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback#onAvailable(android.net.Network)) method defined in its
-[`ConnectivityManager.NetworkCallback`](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback) class.
+[`onAvailable()`](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback.md.txt#onAvailable(android.net.Network)) method defined in its
+[`ConnectivityManager.NetworkCallback`](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback.md.txt) class.
 
 The app continues to receive callbacks until either the app exits or it calls
-[unregisterNetworkCallback()](https://developer.android.com/reference/android/net/ConnectivityManager#unregisterNetworkCallback(android.app.PendingIntent)).
+[unregisterNetworkCallback()](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt#unregisterNetworkCallback(android.app.PendingIntent)).
 
 ## Restrictions on receiving image and video broadcasts
 
-Apps are not able to send or receive [ACTION_NEW_PICTURE](https://developer.android.com/reference/android/hardware/Camera#ACTION_NEW_PICTURE) or
-[ACTION_NEW_VIDEO](https://developer.android.com/reference/android/hardware/Camera#ACTION_NEW_VIDEO) broadcasts. This restriction helps alleviate the
+Apps are not able to send or receive [ACTION_NEW_PICTURE](https://developer.android.com/reference/android/hardware/Camera.md.txt#ACTION_NEW_PICTURE) or
+[ACTION_NEW_VIDEO](https://developer.android.com/reference/android/hardware/Camera.md.txt#ACTION_NEW_VIDEO) broadcasts. This restriction helps alleviate the
 performance and user experience impacts when several apps must wake up in order
 to process a new image or video.
 
 ### Determine which content authorities triggered work
 
-[`WorkerParameters`](https://developer.android.com/reference/androidx/work/WorkerParameters) allows your app to receive useful information about what
+[`WorkerParameters`](https://developer.android.com/reference/androidx/work/WorkerParameters.md.txt) allows your app to receive useful information about what
 content authorities and URIs triggered the work:
 
 `List<Uri> getTriggeredContentUris()`
@@ -114,7 +116,7 @@ Returns a string list of content authorities that have triggered the work. If
 the returned list is not empty, use `getTriggeredContentUris()` to retrieve
 the details of which URIs have changed.
 
-The following sample code overrides the [`CoroutineWorker.doWork()`](https://developer.android.com/reference/kotlin/androidx/work/CoroutineWorker#CoroutineWorker(android.content.Context,androidx.work.WorkerParameters)) method
+The following sample code overrides the [`CoroutineWorker.doWork()`](https://developer.android.com/reference/kotlin/androidx/work/CoroutineWorker.md.txt#CoroutineWorker(android.content.Context,androidx.work.WorkerParameters)) method
 and records the content authorities and URIs that have triggered the job:
 
 
@@ -164,5 +166,5 @@ behavior with those background processes disabled:
 ## Further optimize your app
 
 For other good ways to optimize your background tasks' behavior, see
-the [Optimize battery use for task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks/optimize-battery)
+the [Optimize battery use for task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks/optimize-battery.md.txt)
 documentation.

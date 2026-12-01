@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/games
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/llms.txt
+
 The television screen presents a number of considerations that may be new to mobile game
 developers. These areas include its large size, its control scheme, and the fact that all players
 are viewing it simultaneously.

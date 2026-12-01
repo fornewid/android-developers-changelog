@@ -4,6 +4,8 @@ url: https://developer.android.com/games/optimize/vitals/slow-session
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/optimize/vitals/llms.txt
+
 In Android vitals, a slow session is a session in which more than 25% of the
 frames are slow. A frame is slow if it is not presented less than 50ms after the
 previous frame (equivalent to 20 FPS). Android vitals also reports a second Slow
@@ -20,10 +22,10 @@ about the metric.
 ![Pie chart-like graphics that show the number of slow frames and non-slow frames.](https://developer.android.com/static/google/play/vitals/images/slow-session.png) **Figure 1.** A slow session in Android vitals.
 
 > [!NOTE]
-> **Note:** The Slow Sessions metric is computed with data collected from [SurfaceFlinger](https://source.android.com/docs/core/graphics/surfaceflinger-windowmanager#surfaceflinger). More concretely, the frame rate of a session is estimated based on the time in between frames drawn on surfaces owned by the app. The estimated frame rate includes frames rendered by OpenGL, Vulkan, as well as Android UI toolkit. This metric is available only for games. If your apps use the `View`-based UI toolkit, where the user-visible portion of the app is drawn from [`Canvas`](https://developer.android.com/reference/android/graphics/Canvas) or the `View` hierarchy, refer to [Slow Rendering](https://developer.android.com/google/play/vitals/render).
+> **Note:** The Slow Sessions metric is computed with data collected from [SurfaceFlinger](https://source.android.com/docs/core/graphics/surfaceflinger-windowmanager#surfaceflinger). More concretely, the frame rate of a session is estimated based on the time in between frames drawn on surfaces owned by the app. The estimated frame rate includes frames rendered by OpenGL, Vulkan, as well as Android UI toolkit. This metric is available only for games. If your apps use the `View`-based UI toolkit, where the user-visible portion of the app is drawn from [`Canvas`](https://developer.android.com/reference/android/graphics/Canvas.md.txt) or the `View` hierarchy, refer to [Slow Rendering](https://developer.android.com/google/play/vitals/render.md.txt).
 
 > [!NOTE]
-> **Note:** For information on how to diagnose and resolve this issue, see [Slow Sessions (games only)](https://developer.android.com/topic/performance/issues/slow-session).
+> **Note:** For information on how to diagnose and resolve this issue, see [Slow Sessions (games only)](https://developer.android.com/topic/performance/issues/slow-session.md.txt).
 
 ## How to measure FPS and detect slow frames
 
@@ -86,13 +88,13 @@ be **overheating and activating a throttled thermal state** , or there might
 be **a mismatch between the game's framerate and the device's display
 refresh rate**.
 
-Use [Android Frame Pacing (Swappy)](https://developer.android.com/games/optimize/vitals/slow-session#what_is_swappy),
-[Vulkan](https://developer.android.com/games/optimize/vitals/slow-session#what_is_vulkan), and [ADPF](https://developer.android.com/games/optimize/vitals/slow-session#what_is_adpf) to
+Use [Android Frame Pacing (Swappy)](https://developer.android.com/games/optimize/vitals/slow-session.md.txt#what_is_swappy),
+[Vulkan](https://developer.android.com/games/optimize/vitals/slow-session.md.txt#what_is_vulkan), and [ADPF](https://developer.android.com/games/optimize/vitals/slow-session.md.txt#what_is_adpf) to
 address these issues and improve your game's performance.
 
 ## What is Swappy
 
-The Android [Frame Pacing library](https://developer.android.com/games/sdk/frame-pacing), also known as Swappy, is part
+The Android [Frame Pacing library](https://developer.android.com/games/sdk/frame-pacing.md.txt), also known as Swappy, is part
 of the [AGDK libraries](https://developer.android.com/games/agdk#game-libraries). Swappy helps OpenGL and Vulkan games
 achieve smooth rendering and correct frame pacing on Android.
 
@@ -115,8 +117,8 @@ Learn how [Mir 2 used Swappy to reduce their slow session rate from 40% to
 See the following guides to integrate the Android Frame Pacing library
 into your game:
 
-- [Integrate Android Frame Pacing into your OpenGL renderer](https://developer.android.com/games/sdk/frame-pacing/opengl)
-- [Integrate Android Frame Pacing into your Vulkan renderer](https://developer.android.com/games/sdk/frame-pacing/vulkan)
+- [Integrate Android Frame Pacing into your OpenGL renderer](https://developer.android.com/games/sdk/frame-pacing/opengl.md.txt)
+- [Integrate Android Frame Pacing into your Vulkan renderer](https://developer.android.com/games/sdk/frame-pacing/vulkan.md.txt)
 
 ### How to use Swappy in Unity game engine
 
@@ -134,7 +136,7 @@ rate, creating smoother gameplay.
 ### How to use Swappy in Unreal game engine
 
 Unreal 4.25 and higher integrate the
-[Android Frame Pacing Library](https://developer.android.com/games/sdk/frame-pacing), which is part of the
+[Android Frame Pacing Library](https://developer.android.com/games/sdk/frame-pacing.md.txt), which is part of the
 [Android Game Development Kit](https://developer.android.com/games/agdk). The
 [Mobile Frame Pacing](https://docs.unrealengine.com/SharingAndReleasing/Mobile/Rendering/MobileFramePacing/) article explains how to
 enable the Android Frame Pacing Library and how to control frame pacing from
@@ -156,15 +158,13 @@ Vulkan offers the following advantages over OpenGL ES:
 
 ### How to use Vulkan in native Android projects
 
-The [Getting started with Vulkan on Android](https://developer.android.com/codelabs/beginning-vulkan-on-android) codelab guides you
-through setting up your Vulkan rendering pipeline and then rendering a
-textured, rotating triangle on the screen. Use the codelab to learn how to
-render your game graphics.
+See [Get started with Vulkan](https://developer.android.com/ndk/guides/graphics/getting-started.md.txt) to set up your Vulkan
+rendering pipeline on Android and render your game graphics.
 
 ### How to use Vulkan in Unity game engine
 
 To enable automatic device selection on Unity, follow the steps to configure
-[Auto Graphics API](https://developer.android.com/games/engines/unity/start-in-unity#auto_graphics_api).
+[Auto Graphics API](https://developer.android.com/games/engines/unity/start-in-unity.md.txt#auto_graphics_api).
 ![Unity Project Settings window with Auto Graphics API enabled.](https://developer.android.com/static/topic/performance/issues/images/unity-vulkan.png) **Figure 3.** Enable Unity Auto Graphics API.
 
 Alternatively, you can enable Vulkan manually by disabling *Auto Graphics API* ,
@@ -172,7 +172,7 @@ and put Vulkan in the highest priority in the *Graphics APIs* list. If you're
 using Unity 2021.1 or a previous version, this is the only way to use Vulkan.
 ![Unity Project Settings window with Vulkan prioritized in the Graphics APIs list.](https://developer.android.com/static/topic/performance/issues/images/unity-vulkan-2.png) **Figure 4.** Manually choose Vulkan as main Graphics API in Unity.
 
-Use the [VkQuality Unity engine plugin](https://developer.android.com/games/engines/unity/unity-vkquality) to provide launch-time
+Use the [VkQuality Unity engine plugin](https://developer.android.com/games/engines/unity/unity-vkquality.md.txt) to provide launch-time
 recommendations of the graphics API for your game to use on specific devices.
 
 ### How to use Vulkan in Unreal game engine
@@ -193,7 +193,7 @@ device drivers might fix previously known bad devices, keep your
 
 ## What is ADPF
 
-The [Android Dynamic Performance Framework (ADPF)](https://developer.android.com/games/optimize/adpf) optimizes
+The [Android Dynamic Performance Framework (ADPF)](https://developer.android.com/games/optimize/adpf.md.txt) optimizes
 games based on the dynamic thermal, CPU, and GPU management features on
 Android. The focus is on games, but you can also use the features for other
 performance-intensive apps.
@@ -205,23 +205,22 @@ optimize game performance at a sustainable level that doesn't overheat devices.
 
 Here are the main ADPF features:
 
-- [Thermal API](https://developer.android.com/games/optimize/adpf/thermal): Monitor the thermal state of a device so that the application can proactively adjust workload before it becomes unsustainable.
+- [Thermal API](https://developer.android.com/games/optimize/adpf/thermal.md.txt): Monitor the thermal state of a device so that the application can proactively adjust workload before it becomes unsustainable.
 - [CPU Performance Hint API](https://developer.android.com/games/optimize/adpf/performance-hint-api): Provide performance hints that let Android choose the right performance settings (for example, CPU operating point or core) for the workload.
-- [Game Mode API and Game State API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions): Enable game play optimization by prioritizing performance or battery life characteristics, based on user's settings and game specific configurations.
-- [Fixed Performance Mode](https://developer.android.com/games/optimize/adpf/fixed-performance-mode): Enable fixed-performance mode on a device during benchmarking to get measurements that aren't altered by dynamic CPU clocking.
-- [Power Efficiency Mode](https://developer.android.com/reference/android/os/PerformanceHintManager.Session#setPreferPowerEfficiency(boolean)): Indicate to the session that the threads in the Performance Hint Session can be safely scheduled to prefer power efficiency over performance. Available in Android 15 (API level 35).
+- [Game Mode API and Game State API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions.md.txt): Enable game play optimization by prioritizing performance or battery life characteristics, based on user's settings and game specific configurations.
+- [Fixed Performance Mode](https://developer.android.com/games/optimize/adpf/fixed-performance-mode.md.txt): Enable fixed-performance mode on a device during benchmarking to get measurements that aren't altered by dynamic CPU clocking.
+- [Power Efficiency Mode](https://developer.android.com/reference/android/os/PerformanceHintManager.Session.md.txt#setPreferPowerEfficiency(boolean)): Indicate to the session that the threads in the Performance Hint Session can be safely scheduled to prefer power efficiency over performance. Available in Android 15 (API level 35).
 
 ### How to use ADPF in native Android projects
 
-The [Integrating Adaptability Features Into Your Native Game](https://developer.android.com/codelabs/adaptability-codelab)
-codelab guides you to integrate ADPF features into your game with steps that
-you can follow at your own pace. At the end of the codelab, you will have
-integrated the following features:
+Use the [Android Dynamic Performance Framework (ADPF)](https://developer.android.com/games/optimize/adpf.md.txt) to
+integrate dynamic thermal, performance, and game-state signals into your native
+game:
 
-- [Thermal API](https://developer.android.com/games/optimize/adpf#thermal): Listen to device thermal condition and react before the device falls into thermal throttling state.
-- [Game Mode API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions): Understand player optimization preferences (maximize performance or preserve battery) and adjust accordingly.
-- [Game State API](https://developer.android.com/reference/android/app/GameState): Let the system know the state of your game (loading, playing, UI, etc.), and the system can adjust resources accordingly (boost I/O, or CPU, GPU, etc.).
-- [Performance Hint API](https://developer.android.com/reference/android/os/PerformanceHintManager): Let the system know your threading model and workload so that the system can allocate resources accordingly.
+- [Thermal API](https://developer.android.com/games/optimize/adpf.md.txt#thermal): Listen to device thermal condition and react before the device falls into thermal throttling state.
+- [Game Mode API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions.md.txt): Understand player optimization preferences (maximize performance or preserve battery) and adjust accordingly.
+- [Game State API](https://developer.android.com/reference/android/app/GameState.md.txt): Let the system know the state of your game (loading, playing, UI, etc.), and the system can adjust resources accordingly (boost I/O, or CPU, GPU, etc.).
+- [Performance Hint API](https://developer.android.com/reference/android/os/PerformanceHintManager.md.txt): Let the system know your threading model and workload so that the system can allocate resources accordingly.
 
 ### How to use ADPF in Unity game engine
 
@@ -233,7 +232,7 @@ real-time, ensuring a smooth and efficient gaming experience.
 
 [Adaptive Performance Android provider](https://docs.unity3d.com/Packages/com.unity.adaptiveperformance.google.android@1.2/manual/index.html)
 guides you through the steps to implement ADPF in Unity. See also
-[ADPF Unity Adaptive Performance and Android provider](https://developer.android.com/games/engines/unity/unity-adpf).
+[ADPF Unity Adaptive Performance and Android provider](https://developer.android.com/games/engines/unity/unity-adpf.md.txt).
 ![Unity Project Settings window showing Adaptive Performance Android provider settings.](https://developer.android.com/static/topic/performance/issues/images/unity-adpf.png) **Figure 6.** Integrate ADPF in Unity Engine.
 
 ### How to use ADPF in Unreal game engine
@@ -246,10 +245,10 @@ guides you through the steps to implement ADPF in Unity. See also
 4. Relaunch the Unreal editor.
 5. [Build and cook](https://dev.epicgames.com/documentation/en-us/unreal-engine/cooking-content-in-unreal-engine?application_version=5.0) the game.
 
-The [Android Dynamic Performance Framework](https://developer.android.com/games/optimize/adpf) (ADPF) plugin for
+The [Android Dynamic Performance Framework](https://developer.android.com/games/optimize/adpf.md.txt) (ADPF) plugin for
 [Unreal Engine](https://www.unrealengine.com/en-US) provides stable performance and
 prevents thermal throttling.
 [Download the plugin](https://github.com/android/adpf-unreal-plugin) from GitHub. This plugin
 changes features by setting
 [Unreal console values](https://docs.unrealengine.com/4.26/en-US/ProductionPipelines/DevelopmentSetup/Tools/ConsoleManager/). For more details, see
-[ADPF Unreal Engine plugin](https://developer.android.com/games/engines/unreal/unreal-adpf).
+[ADPF Unreal Engine plugin](https://developer.android.com/games/engines/unreal/unreal-adpf.md.txt).

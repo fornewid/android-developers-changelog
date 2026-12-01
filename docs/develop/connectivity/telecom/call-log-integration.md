@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/connectivity/telecom/call-log-integra
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/connectivity/telecom/llms.txt
+
 VoIP applications can integrate their calls into the system call log. This
 lets users see their VoIP call history centrally in the system dialer app
 and return calls directly from the dialer app. This guide describes the

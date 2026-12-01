@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/cookbook/wide-classic-c
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![four star rating icon](https://developer.android.com/static/develop/adaptive-apps/cookbook/images/shared/four-star-rating.png)
 
 The TV app design guidelines define a card variant

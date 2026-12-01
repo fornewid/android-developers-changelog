@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-8-1-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 Android Gradle plugin 8.1.0 is a major release that includes a variety of new
 features and improvements.
 
@@ -13,9 +15,9 @@ features and improvements.
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 8.0 | 8.0 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 33.0.1 | 33.0.1 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 25.1.8937393 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
+| SDK Build Tools | 33.0.1 | 33.0.1 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 25.1.8937393 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
 
 <br />
 
@@ -26,12 +28,12 @@ configuration. This offers a better editing experience than the Groovy DSL
 (`build.gradle`) with syntax highlighting, code completion, and navigation to
 declarations. Note that if you're using AGP 8.1 and the Kotlin DSL for build
 configuration, you should use Gradle 8.1 for the best experience. To learn more,
-see the [Kotlin DSL migration guide](https://developer.android.com/build/migrate-to-kotlin-dsl).
+see the [Kotlin DSL migration guide](https://developer.android.com/build/migrate-to-kotlin-dsl.md.txt).
 
 ## Automatic per-app language support
 
 > [!NOTE]
-> **Note:** This feature won't make changes to your project in the same way as the [manual setup process](https://developer.android.com/guide/topics/resources/app-languages). All changes from the automatic process are done in generated files. For example, you won't see an `android:localeConfig` entry in your app's manifest or a file at `res/xml/locales_config.xml`. That is expected since all of the changes are generated automatically when the app is built.
+> **Note:** This feature won't make changes to your project in the same way as the [manual setup process](https://developer.android.com/guide/topics/resources/app-languages.md.txt). All changes from the automatic process are done in generated files. For example, you won't see an `android:localeConfig` entry in your app's manifest or a file at `res/xml/locales_config.xml`. That is expected since all of the changes are generated automatically when the app is built.
 
 Starting with Android Studio Giraffe Canary 7 and AGP 8.1.0-alpha07, you can
 configure your app to support [per-app language
@@ -46,7 +48,7 @@ Note that the automatic per-app language feature supports apps that run Android
 13 (API level 33) or higher. To use the feature, you must set
 `compileSdkVersion` to 33 or higher. To configure per-app language preferences
 for prior versions of Android, you still need to
-[use the APIs and in-app language pickers](https://developer.android.com/guide/topics/resources/app-languages#api-implementation).
+[use the APIs and in-app language pickers](https://developer.android.com/guide/topics/resources/app-languages.md.txt#api-implementation).
 
 > [!CAUTION]
 > **Caution:** If you turn on automatic per-app language support for an app in production, make sure that all the locales in your app and library module dependency resources are also ready to be published with your app.
@@ -71,7 +73,7 @@ To enable automatic per-app language support, specify a default locale:
    ```
 
 AGP adds this default locale and any
-[alternative locales](https://developer.android.com/guide/topics/resources/localization#creating-alternatives)
+[alternative locales](https://developer.android.com/guide/topics/resources/localization.md.txt#creating-alternatives)
 you've specified, using `values-*` directories in the `res` folder, to the
 auto-generated `LocaleConfig` file.
 
@@ -110,7 +112,7 @@ Starting with AGP 8.1.0-alpha04, Android Lint contains bytecode targeting JVM
 and specify `jvmTarget = '17'` in your Kotlin compiler options.
 
 To learn more about the lint tool, see
-[Improve your code with lint checks](https://developer.android.com/studio/write/lint).
+[Improve your code with lint checks](https://developer.android.com/studio/write/lint.md.txt).
 
 ## C/C++ shared library compression setting moved to DSL
 

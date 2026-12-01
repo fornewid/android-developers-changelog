@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/improving-layouts/opt
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/improving-layouts/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with layouts in Compose. [Layout Inspector in Compose →](https://developer.android.com/jetpack/compose/tooling/layout-inspector) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 It's a common misconception that using the basic layout structures leads to

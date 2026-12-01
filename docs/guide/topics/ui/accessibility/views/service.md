@@ -4,7 +4,9 @@ url: https://developer.android.com/guide/topics/ui/accessibility/views/service
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/ui/accessibility/service)
+> Documentation index: https://developer.android.com/guide/topics/ui/accessibility/llms.txt
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/ui/accessibility/service.md.txt)
 
 An *accessibility service* is an app that enhances the user interface to assist
 users with disabilities or who might temporarily be unable to fully interact
@@ -25,7 +27,7 @@ either situation.
 
 ## Create your accessibility service
 
-Within your project, create a class that extends [`AccessibilityService`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService):
+Within your project, create a class that extends [`AccessibilityService`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt):
 
 ### Kotlin
 
@@ -83,7 +85,7 @@ For your app to be treated as an accessibility service, include a `service`
 element---rather than the `activity` element---within the `application`
 element in your manifest. In addition, within the `service` element, include an
 accessibility service intent filter. The manifest must also protect the service
-by adding the [`BIND_ACCESSIBILITY_SERVICE`](https://developer.android.com/reference/android/Manifest.permission#BIND_ACCESSIBILITY_SERVICE) permission to ensure that only
+by adding the [`BIND_ACCESSIBILITY_SERVICE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BIND_ACCESSIBILITY_SERVICE) permission to ensure that only
 the system can bind to it. Here's an example:
 
 ```xml
@@ -103,8 +105,8 @@ the system can bind to it. Here's an example:
 Accessibility services must provide a configuration that specifies the types of
 accessibility events that the service handles and additional information about
 the service. The configuration of an accessibility service is contained in the
-[`AccessibilityServiceInfo`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo) class. Your service can build and set a
-configuration using an instance of this class and [`setServiceInfo()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo)) at
+[`AccessibilityServiceInfo`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt) class. Your service can build and set a
+configuration using an instance of this class and [`setServiceInfo()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo)) at
 runtime. However, not all configuration options are available using this method.
 
 You can include a `<meta-data>` element in your manifest with a reference to a
@@ -142,17 +144,17 @@ For more information about the XML attributes that can be used in the
 accessibility service configuration file, see the following reference
 documentation:
 
-- [`android:description`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_description)
-- [`android:packageNames`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_packageNames)
-- [`android:accessibilityEventTypes`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_accessibilityEventTypes)
-- [`android:accessibilityFlags`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_accessibilityFlags)
-- [`android:accessibilityFeedbackType`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_accessibilityFeedbackType)
-- [`android:notificationTimeout`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_notificationTimeout)
-- [`android:canRetrieveWindowContent`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_canRetrieveWindowContent)
-- [`android:settingsActivity`](https://developer.android.com/reference/android/R.styleable#AccessibilityService_settingsActivity)
+- [`android:description`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_description)
+- [`android:packageNames`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_packageNames)
+- [`android:accessibilityEventTypes`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_accessibilityEventTypes)
+- [`android:accessibilityFlags`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_accessibilityFlags)
+- [`android:accessibilityFeedbackType`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_accessibilityFeedbackType)
+- [`android:notificationTimeout`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_notificationTimeout)
+- [`android:canRetrieveWindowContent`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_canRetrieveWindowContent)
+- [`android:settingsActivity`](https://developer.android.com/reference/android/R.styleable.md.txt#AccessibilityService_settingsActivity)
 
 For more information about which configuration settings can be dynamically set
-at runtime, see the [`AccessibilityServiceInfo`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo) reference documentation.
+at runtime, see the [`AccessibilityServiceInfo`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt) reference documentation.
 
 ## Configure your accessibility service
 
@@ -165,8 +167,8 @@ accessibility service to tell the system how and when to run:
 
 You have two options for setting these variables. The backward compatible option
 is to set them in code, using
-[`setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo)`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo)). To
-do so, override the [`onServiceConnected()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#onServiceConnected()) method and configure your
+[`setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo)`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo)). To
+do so, override the [`onServiceConnected()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#onServiceConnected()) method and configure your
 service there, as shown in the following example:
 
 ### Kotlin
@@ -235,7 +237,7 @@ public void onServiceConnected() {
 ```
 
 The second option is to configure the service using an XML file. Certain
-configuration options, like [`canRetrieveWindowContent`](https://developer.android.com/reference/android/R.attr#canRetrieveWindowContent), are only available
+configuration options, like [`canRetrieveWindowContent`](https://developer.android.com/reference/android/R.attr.md.txt#canRetrieveWindowContent), are only available
 if you configure your service using XML. The configuration options from the
 previous example look like this when defined using XML:
 
@@ -250,7 +252,7 @@ previous example look like this when defined using XML:
 />
 ```
 
-If you use XML, reference it in your manifest by adding a [`<meta-data>`](https://developer.android.com/guide/topics/manifest/meta-data-element)
+If you use XML, reference it in your manifest by adding a [`<meta-data>`](https://developer.android.com/guide/topics/manifest/meta-data-element.md.txt)
 tag to your service declaration pointing at the XML file. If you store your XML
 file in `res/xml/serviceconfig.xml`, the new tag looks like this:
 
@@ -269,8 +271,8 @@ file in `res/xml/serviceconfig.xml`, the new tag looks like this:
 An accessibility service must extend the `AccessibilityService` class and
 override the following methods from that class. These methods are presented in
 the order the Android system calls them: from when the service starts
-(`onServiceConnected()`), to while it's running ([`onAccessibilityEvent()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#onAccessibilityEvent(android.view.accessibility.AccessibilityEvent)),
-[`onInterrupt()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#onInterrupt())), to when it's shut down ([`onUnbind()`](https://developer.android.com/reference/android/app/Service#onUnbind(android.content.Intent))).
+(`onServiceConnected()`), to while it's running ([`onAccessibilityEvent()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#onAccessibilityEvent(android.view.accessibility.AccessibilityEvent)),
+[`onInterrupt()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#onInterrupt())), to when it's shut down ([`onUnbind()`](https://developer.android.com/reference/android/app/Service.md.txt#onUnbind(android.content.Intent))).
 
 - `onServiceConnected()`: (optional) the system calls this method when it
   connects to your accessibility service. Use this method to do one-time setup
@@ -280,7 +282,7 @@ the order the Android system calls them: from when the service starts
   this is a convenient location to call `setServiceInfo()`.
 
 - `onAccessibilityEvent()`: (required) the system calls back this method when
-  it detects an [`AccessibilityEvent`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent) that matches the event filtering
+  it detects an [`AccessibilityEvent`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt) that matches the event filtering
   parameters specified by your accessibility service, such as when the user
   taps a button or focuses on a user interface control in an app your
   accessibility service is providing feedback for. When the system calls this
@@ -319,14 +321,14 @@ criteria:
   events for any app. You can set this parameter in the accessibility service
   configuration files with the `android:packageNames` attribute as a
   comma-separated list or use the
-  [`AccessibilityServiceInfo.packageNames`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#packageNames) member.
+  [`AccessibilityServiceInfo.packageNames`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#packageNames) member.
 
 - **Event types:** specify the types of accessibility events you want your
   service to handle. You can set this parameter in the accessibility service
   configuration files with the `android:accessibilityEventTypes` attribute as
   a list separated by the `|` character---for example,
   `accessibilityEventTypes="typeViewClicked|typeViewFocused"`. Or you can set
-  it using the [`AccessibilityServiceInfo.eventTypes`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#eventTypes) member.
+  it using the [`AccessibilityServiceInfo.eventTypes`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#eventTypes) member.
 
 When setting up your accessibility service, carefully consider what events your
 service can handle and only register for those events. Since users can activate
@@ -337,14 +339,14 @@ events to improve the user experience.
 ### Accessibility volume
 
 Devices running Android 8.0 (API level 26) and higher include the
-[`STREAM_ACCESSIBILITY`](https://developer.android.com/reference/android/media/AudioManager#STREAM_ACCESSIBILITY) volume category, which lets you control the volume
+[`STREAM_ACCESSIBILITY`](https://developer.android.com/reference/android/media/AudioManager.md.txt#STREAM_ACCESSIBILITY) volume category, which lets you control the volume
 of your accessibility service's audio output independently of other sounds on
 the device.
 
 Accessibility services can use this stream type by setting the
-[`FLAG_ENABLE_ACCESSIBILITY_VOLUME`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#FLAG_ENABLE_ACCESSIBILITY_VOLUME) option. You can then change the
-device's accessibility audio volume by calling the [`adjustStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager#adjustStreamVolume(int,%20int,%20int))
-method on the device's instance of [`AudioManager`](https://developer.android.com/reference/android/media/AudioManager).
+[`FLAG_ENABLE_ACCESSIBILITY_VOLUME`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#FLAG_ENABLE_ACCESSIBILITY_VOLUME) option. You can then change the
+device's accessibility audio volume by calling the [`adjustStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#adjustStreamVolume(int,%20int,%20int))
+method on the device's instance of [`AudioManager`](https://developer.android.com/reference/android/media/AudioManager.md.txt).
 
 The following code snippet demonstrates how an accessibility service can use the
 `STREAM_ACCESSIBILITY` volume category:
@@ -413,13 +415,13 @@ several enabled accessibility features and services, depending on the content
 currently shown on the screen.
 
 To let users invoke a given accessibility service using the accessibility
-button, the service needs to add the [`FLAG_REQUEST_ACCESSIBILITY_BUTTON`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#FLAG_REQUEST_ACCESSIBILITY_BUTTON)
+button, the service needs to add the [`FLAG_REQUEST_ACCESSIBILITY_BUTTON`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#FLAG_REQUEST_ACCESSIBILITY_BUTTON)
 flag in an `AccessibilityServiceInfo` object's `android:accessibilityFlags`
 attribute. The service can then register callbacks using
-[`registerAccessibilityButtonCallback()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityButtonController#registerAccessibilityButtonCallback(android.accessibilityservice.AccessibilityButtonController.AccessibilityButtonCallback)).
+[`registerAccessibilityButtonCallback()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityButtonController.md.txt#registerAccessibilityButtonCallback(android.accessibilityservice.AccessibilityButtonController.AccessibilityButtonCallback)).
 
 > [!NOTE]
-> **Note:** This feature is available only on devices that provide a software-rendered navigation area. Services must always use [`isAccessibilityButtonAvailable()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityButtonController#isAccessibilityButtonAvailable()) and respond to changes based on the availability of the accessibility button by implementing [`onAvailabilityChanged()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityButtonController.AccessibilityButtonCallback#onAvailabilityChanged(android.accessibilityservice.AccessibilityButtonController,%20boolean)). This way, users can always access the service's functionality, even if the accessibility button isn't supported or becomes unavailable.
+> **Note:** This feature is available only on devices that provide a software-rendered navigation area. Services must always use [`isAccessibilityButtonAvailable()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityButtonController.md.txt#isAccessibilityButtonAvailable()) and respond to changes based on the availability of the accessibility button by implementing [`onAvailabilityChanged()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityButtonController.AccessibilityButtonCallback.md.txt#onAvailabilityChanged(android.accessibilityservice.AccessibilityButtonController,%20boolean)). This way, users can always access the service's functionality, even if the accessibility button isn't supported or becomes unavailable.
 
 The following code snippet demonstrates how you can configure an accessibility
 service to respond to the user pressing the accessibility button:
@@ -527,9 +529,9 @@ can respond to directional swipes (up, down, left, and right) along a device's
 fingerprint sensor. To configure a service to receive callbacks about these
 interactions, complete the following sequence:
 
-1. Declare the [`USE_BIOMETRIC`](https://developer.android.com/reference/android/Manifest.permission#USE_BIOMETRIC) permission and the [`CAPABILITY_CAN_REQUEST_FINGERPRINT_GESTURES`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#CAPABILITY_CAN_REQUEST_FINGERPRINT_GESTURES) capability.
-2. Set the [`FLAG_REQUEST_FINGERPRINT_GESTURES`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#FLAG_REQUEST_FINGERPRINT_GESTURES) flag within the `android:accessibilityFlags` attribute.
-3. Register for callbacks using [`registerFingerprintGestureCallback()`](https://developer.android.com/reference/android/accessibilityservice/FingerprintGestureController#registerFingerprintGestureCallback(android.accessibilityservice.FingerprintGestureController.FingerprintGestureCallback,%20android.os.Handler) ).
+1. Declare the [`USE_BIOMETRIC`](https://developer.android.com/reference/android/Manifest.permission.md.txt#USE_BIOMETRIC) permission and the [`CAPABILITY_CAN_REQUEST_FINGERPRINT_GESTURES`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#CAPABILITY_CAN_REQUEST_FINGERPRINT_GESTURES) capability.
+2. Set the [`FLAG_REQUEST_FINGERPRINT_GESTURES`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#FLAG_REQUEST_FINGERPRINT_GESTURES) flag within the `android:accessibilityFlags` attribute.
+3. Register for callbacks using [`registerFingerprintGestureCallback()`](https://developer.android.com/reference/android/accessibilityservice/FingerprintGestureController.md.txt#registerFingerprintGestureCallback(android.accessibilityservice.FingerprintGestureController.FingerprintGestureCallback,%20android.os.Handler) ).
 
 > [!NOTE]
 > **Note:** Let users disable an accessibility service's support for fingerprint gestures. Although multiple accessibility services can listen for fingerprint gestures simultaneously, doing so causes services to conflict with each other.
@@ -538,8 +540,8 @@ Keep in mind that not all devices include fingerprint sensors. To identify
 whether a device supports the sensor, use the [`isHardwareDetected()`](https://developer.android.com/reference/android/hardware/fingerprint/FingerprintManager#isHardwareDetected())
 method. Even on a device that includes a fingerprint sensor, your service can't
 use the sensor when it's in use for authentication purposes. To identify when
-the sensor is available, call the [`isGestureDetectionAvailable()`](https://developer.android.com/reference/android/accessibilityservice/FingerprintGestureController#isGestureDetectionAvailable()) method
-and implement the [`onGestureDetectionAvailabilityChanged()`](https://developer.android.com/reference/android/accessibilityservice/FingerprintGestureController.FingerprintGestureCallback#onGestureDetectionAvailabilityChanged(boolean)) callback.
+the sensor is available, call the [`isGestureDetectionAvailable()`](https://developer.android.com/reference/android/accessibilityservice/FingerprintGestureController.md.txt#isGestureDetectionAvailable()) method
+and implement the [`onGestureDetectionAvailabilityChanged()`](https://developer.android.com/reference/android/accessibilityservice/FingerprintGestureController.FingerprintGestureCallback.md.txt#onGestureDetectionAvailabilityChanged(boolean)) callback.
 
 The following code snippet shows an example of using fingerprint gestures to
 navigate around a virtual game board:
@@ -685,7 +687,7 @@ For more information, see the [What's new in Android accessibility](https://www.
 Starting from Android 8.0 (API level 26), Android's text-to-speech (TTS) service
 can identify and speak phrases in multiple languages within a single block of
 text. To enable this automatic language-switching capability in an accessibility
-service, wrap all strings in [`LocaleSpan`](https://developer.android.com/reference/android/text/style/LocaleSpan) objects, as shown in the
+service, wrap all strings in [`LocaleSpan`](https://developer.android.com/reference/android/text/style/LocaleSpan.md.txt) objects, as shown in the
 following code snippet:
 
 ### Kotlin
@@ -741,9 +743,9 @@ improved control of their Android-powered devices.
 Accessibility services can listen for specific gestures and respond by acting on
 behalf of a user. This feature requires that your accessibility service request
 activation of the Explore by Touch feature. Your service can request this
-activation by setting the [`flags`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#flags) member of the service's
+activation by setting the [`flags`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#flags) member of the service's
 `AccessibilityServiceInfo` instance to
-[`FLAG_REQUEST_TOUCH_EXPLORATION_MODE`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#FLAG_REQUEST_TOUCH_EXPLORATION_MODE), as shown in the following example.
+[`FLAG_REQUEST_TOUCH_EXPLORATION_MODE`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#FLAG_REQUEST_TOUCH_EXPLORATION_MODE), as shown in the following example.
 
 ### Kotlin
 
@@ -772,18 +774,18 @@ public class MyAccessibilityService extends AccessibilityService {
 After your service requests activation of Explore by Touch, the user must let
 the feature be turned on, if it isn't already active. When this feature is
 active, your service receives notification of accessibility gestures through
-your service's [`onGesture()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#onGesture(android.accessibilityservice.AccessibilityGestureEvent)) callback method and can respond by acting on
+your service's [`onGesture()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#onGesture(android.accessibilityservice.AccessibilityGestureEvent)) callback method and can respond by acting on
 behalf of the user.
 
 ### Continued gestures
 
 Devices running Android 8.0 (API level 26) and higher support *continued
-gestures* , or programmatic gestures containing more than one [`Path`](https://developer.android.com/reference/android/graphics/Path)
+gestures* , or programmatic gestures containing more than one [`Path`](https://developer.android.com/reference/android/graphics/Path.md.txt)
 object.
 
 When specifying a sequence of strokes, you can specify that they belong to the
 same programmatic gesture by using the final argument `willContinue` in the
-[`GestureDescription.StrokeDescription`](https://developer.android.com/reference/android/accessibilityservice/GestureDescription.StrokeDescription#StrokeDescription(android.graphics.Path,%20long,%20long)) constructor, as shown in the
+[`GestureDescription.StrokeDescription`](https://developer.android.com/reference/android/accessibilityservice/GestureDescription.StrokeDescription.md.txt#StrokeDescription(android.graphics.Path,%20long,%20long)) constructor, as shown in the
 following code snippet:
 
 ### Kotlin
@@ -848,14 +850,14 @@ Accessibility services can act on behalf of users to simplify interactions with
 apps and be more productive. The ability of accessibility services to perform
 actions was added in 2011 and significantly expanded in 2012.
 
-To act on behalf of users, your accessibility service must [register](https://developer.android.com/guide/topics/ui/accessibility/views/service#register) to
+To act on behalf of users, your accessibility service must [register](https://developer.android.com/guide/topics/ui/accessibility/views/service.md.txt#register) to
 receive events from apps and request permission to view the content of apps by
 setting `android:canRetrieveWindowContent` to `true` in the [service
 configuration file](https://developer.android.com/guide/topics/ui/accessibility/views/service#service-config). When events are received by your service, it can then
-retrieve the [`AccessibilityNodeInfo`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo) object from the event using
-[`getSource()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord#getSource()). With the `AccessibilityNodeInfo` object, your service can
+retrieve the [`AccessibilityNodeInfo`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt) object from the event using
+[`getSource()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord.md.txt#getSource()). With the `AccessibilityNodeInfo` object, your service can
 then explore the view hierarchy to determine what action to take and then act
-for the user using [`performAction()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#performAction(int)).
+for the user using [`performAction()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#performAction(int)).
 
 ### Kotlin
 
@@ -905,7 +907,7 @@ public class MyAccessibilityService extends AccessibilityService {
 The `performAction()` method lets your service take action within an app. If
 your service needs to perform a global action, such as navigating to the home
 screen, tapping the Back button, or opening the notifications screen or recent
-apps list, then use the [`performGlobalAction()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#performGlobalAction(int)) method.
+apps list, then use the [`performGlobalAction()`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#performGlobalAction(int)) method.
 
 ### Use focus types
 
@@ -928,11 +930,11 @@ accessibility](https://developer.android.com/guide/topics/ui/accessibility/testi
 > **Note:** Accessibility services that use accessibility focus are responsible for synchronizing the input focus when an element is capable of this type of focus. Services that don't synchronize input focus with accessibility focus risk causing problems in apps that expect input focus to be in a specific location when certain actions are taken.
 
 An accessibility service can determine what user interface element has input
-focus or accessibility focus using the [`AccessibilityNodeInfo.findFocus()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#findFocus(int))
+focus or accessibility focus using the [`AccessibilityNodeInfo.findFocus()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#findFocus(int))
 method. You can also search for elements that can be selected with input focus
-using the [`focusSearch()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#focusSearch(int)) method. Finally, your accessibility service can
+using the [`focusSearch()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#focusSearch(int)) method. Finally, your accessibility service can
 set accessibility focus using the
-[`performAction(AccessibilityNodeInfo.ACTION_SET_ACCESSIBILITY_FOCUS)`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#performAction(int))
+[`performAction(AccessibilityNodeInfo.ACTION_SET_ACCESSIBILITY_FOCUS)`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#performAction(int))
 method.
 
 ## Gather information
@@ -944,15 +946,15 @@ units of user-provided information, such as event details, text, and numbers.
 
 Android 9 (API level 28) and higher lets apps keep track of window updates when
 an app redraws multiple windows simultaneously. When a
-[`TYPE_WINDOWS_CHANGED`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#TYPE_WINDOWS_CHANGED) event occurs, use the [`getWindowChanges()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#getWindowChanges())
+[`TYPE_WINDOWS_CHANGED`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#TYPE_WINDOWS_CHANGED) event occurs, use the [`getWindowChanges()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#getWindowChanges())
 API to determine how the windows change. During a multi-window update, each
 window produces its own set of events. The `getSource()` method returns the root
 view of the window associated with each event.
 
-If an app defines [accessibility pane titles](https://developer.android.com/guide/topics/ui/accessibility/principles#a11y-pane-titles) for its [`View`](https://developer.android.com/reference/android/view/View) objects,
+If an app defines [accessibility pane titles](https://developer.android.com/guide/topics/ui/accessibility/principles.md.txt#a11y-pane-titles) for its [`View`](https://developer.android.com/reference/android/view/View.md.txt) objects,
 your service can recognize when the app's UI is updated. When a
-[`TYPE_WINDOW_STATE_CHANGED`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#TYPE_WINDOW_STATE_CHANGED) event occurs, use the types returned by
-[`getContentChangeTypes()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#getContentChangeTypes()) to determine how the window changes. For
+[`TYPE_WINDOW_STATE_CHANGED`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#TYPE_WINDOW_STATE_CHANGED) event occurs, use the types returned by
+[`getContentChangeTypes()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#getContentChangeTypes()) to determine how the window changes. For
 example, the framework can detect when a pane has a new title or when a pane
 disappears.
 
@@ -987,15 +989,15 @@ event, including the type of object being acted on, its descriptive text, and
 other details.
 
 > [!IMPORTANT]
-> **Important:** The ability to investigate the view hierarchy from an `AccessibilityEvent` potentially exposes private user information to your accessibility service. For this reason, your service must request this level of access through the accessibility [service configuration XML](https://developer.android.com/guide/topics/ui/accessibility/views/service#service-config) file by including the `canRetrieveWindowContent` attribute and setting it to `true`. If you don't include this setting in your service configuration XML file, calls to `getSource()` fail.
+> **Important:** The ability to investigate the view hierarchy from an `AccessibilityEvent` potentially exposes private user information to your accessibility service. For this reason, your service must request this level of access through the accessibility [service configuration XML](https://developer.android.com/guide/topics/ui/accessibility/views/service.md.txt#service-config) file by including the `canRetrieveWindowContent` attribute and setting it to `true`. If you don't include this setting in your service configuration XML file, calls to `getSource()` fail.
 
-- [`AccessibilityEvent.getRecordCount()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#getRecordCount()) and [`getRecord(int)`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#getRecord(int)):
-  these methods let you retrieve the set of [`AccessibilityRecord`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord)
+- [`AccessibilityEvent.getRecordCount()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#getRecordCount()) and [`getRecord(int)`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#getRecord(int)):
+  these methods let you retrieve the set of [`AccessibilityRecord`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord.md.txt)
   objects that contribute to the `AccessibilityEvent` passed to you by the
   system. This level of detail provides more context for the event that
   triggers your accessibility service.
 
-- [`AccessibilityRecord.getSource()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord#getSource()): this method returns an
+- [`AccessibilityRecord.getSource()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord.md.txt#getSource()): this method returns an
   `AccessibilityNodeInfo` object. This object lets you request the view layout
   hierarchy (parents and children) of the component that originates the
   accessibility event. This feature lets an accessibility service investigate
@@ -1003,7 +1005,7 @@ other details.
   enclosing views or child views.
 
 > [!NOTE]
-> **Note:** `getSource()`, [`AccessibilityNodeInfo.getChild()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#getChild(int)), and [`getParent()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#getParent()) return only view objects that are considered important for accessibility---views that draw content or respond to user actions. If your service requires all views, it can request them by setting the `flags` member of the service's `AccessibilityServiceInfo` instance to [`FLAG_INCLUDE_NOT_IMPORTANT_VIEWS`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo#FLAG_INCLUDE_NOT_IMPORTANT_VIEWS).
+> **Note:** `getSource()`, [`AccessibilityNodeInfo.getChild()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#getChild(int)), and [`getParent()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#getParent()) return only view objects that are considered important for accessibility---views that draw content or respond to user actions. If your service requires all views, it can request them by setting the `flags` member of the service's `AccessibilityServiceInfo` instance to [`FLAG_INCLUDE_NOT_IMPORTANT_VIEWS`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityServiceInfo.md.txt#FLAG_INCLUDE_NOT_IMPORTANT_VIEWS).
 
 The Android platform provides the ability for an `AccessibilityService` to query
 the view hierarchy, collecting information about the UI component that generates
@@ -1124,7 +1126,7 @@ public void onAccessibilityEvent(AccessibilityEvent event) {
 
 Now you have a complete, functioning accessibility service. Try configuring how
 it interacts with the user by adding Android's [text-to-speech engine](http://android-developers.blogspot.com/2009/09/introduction-to-text-to-speech-in.html) or
-using a [`Vibrator`](https://developer.android.com/reference/android/os/Vibrator) to provide haptic feedback.
+using a [`Vibrator`](https://developer.android.com/reference/android/os/Vibrator.md.txt) to provide haptic feedback.
 
 ### Process text
 
@@ -1135,9 +1137,9 @@ identify and operate on specific units of text that appear on screen.
 #### Tooltips
 
 Android 9 (API level 28) introduces several capabilities that give you access to
-[tooltips](https://developer.android.com/guide/topics/ui/tooltips) in an app's UI. Use [`getTooltipText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#getTooltipText()) to read the text of
-a tooltip, and use the [`ACTION_SHOW_TOOLTIP`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.AccessibilityAction#ACTION_SHOW_TOOLTIP) and
-[`ACTION_HIDE_TOOLTIP`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.AccessibilityAction#ACTION_HIDE_TOOLTIP) to instruct instances of `View` to show or hide
+[tooltips](https://developer.android.com/guide/topics/ui/tooltips) in an app's UI. Use [`getTooltipText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#getTooltipText()) to read the text of
+a tooltip, and use the [`ACTION_SHOW_TOOLTIP`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.AccessibilityAction.md.txt#ACTION_SHOW_TOOLTIP) and
+[`ACTION_HIDE_TOOLTIP`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.AccessibilityAction.md.txt#ACTION_HIDE_TOOLTIP) to instruct instances of `View` to show or hide
 their tooltips.
 
 #### Hint text
@@ -1145,39 +1147,39 @@ their tooltips.
 Starting in 2017, Android includes several methods for interacting with a
 text-based object's hint text:
 
-- The [`isShowingHintText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#isShowingHintText()) and [`setShowingHintText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#setShowingHintText(boolean)) methods indicate and set, respectively, whether the node's current text content represents the node's hint text.
-- [`getHintText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#getHintText()) provides access to the hint text itself. Even if an object isn't displaying hint text, calling `getHintText()` succeeds.
+- The [`isShowingHintText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#isShowingHintText()) and [`setShowingHintText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#setShowingHintText(boolean)) methods indicate and set, respectively, whether the node's current text content represents the node's hint text.
+- [`getHintText()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#getHintText()) provides access to the hint text itself. Even if an object isn't displaying hint text, calling `getHintText()` succeeds.
 
 #### Locations of on-screen text characters
 
 On devices running Android 8.0 (API level 26) and higher, accessibility services
 can determine the screen coordinates for each visible character's bounding box
-within a [`TextView`](https://developer.android.com/reference/android/widget/TextView) widget. Services find these coordinates by calling
-[`refreshWithExtraData()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#refreshWithExtraData(java.lang.String,%20android.os.Bundle)), passing in
-[`EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY) as the first argument and a
-[`Bundle`](https://developer.android.com/reference/android/os/Bundle) object as the second argument. As the method executes, the system
-populates the `Bundle` argument with a parcelable array of [`Rect`](https://developer.android.com/reference/android/graphics/Rect) objects.
+within a [`TextView`](https://developer.android.com/reference/android/widget/TextView.md.txt) widget. Services find these coordinates by calling
+[`refreshWithExtraData()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#refreshWithExtraData(java.lang.String,%20android.os.Bundle)), passing in
+[`EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.md.txt#EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY) as the first argument and a
+[`Bundle`](https://developer.android.com/reference/android/os/Bundle.md.txt) object as the second argument. As the method executes, the system
+populates the `Bundle` argument with a parcelable array of [`Rect`](https://developer.android.com/reference/android/graphics/Rect.md.txt) objects.
 Each `Rect` object represents the bounding box of a particular character.
 
 ### Standardized one-sided range values
 
 Some `AccessibilityNodeInfo` objects use an instance of
-[`AccessibilityNodeInfo.RangeInfo`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo) to indicate that a UI element can take
-on a range of values. When creating a range using [`RangeInfo.obtain()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo#obtain(int,%20float,%20float,%20float)), or
-when retrieving the extreme values of the range using [`getMin()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo#getMin()) and
-[`getMax()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo#getMax()), keep in mind that devices running Android 8.0 (API level 26)
+[`AccessibilityNodeInfo.RangeInfo`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo.md.txt) to indicate that a UI element can take
+on a range of values. When creating a range using [`RangeInfo.obtain()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo.md.txt#obtain(int,%20float,%20float,%20float)), or
+when retrieving the extreme values of the range using [`getMin()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo.md.txt#getMin()) and
+[`getMax()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo.RangeInfo.md.txt#getMax()), keep in mind that devices running Android 8.0 (API level 26)
 and higher represent one-sided ranges in a standardized manner:
 
-- For ranges with no minimum, [`Float.NEGATIVE_INFINITY`](https://developer.android.com/reference/java/lang/Float#NEGATIVE_INFINITY) represents the minimum value.
-- For ranges with no maximum, [`Float.POSITIVE_INFINITY`](https://developer.android.com/reference/java/lang/Float#POSITIVE_INFINITY) represents the maximum value.
+- For ranges with no minimum, [`Float.NEGATIVE_INFINITY`](https://developer.android.com/reference/java/lang/Float.md.txt#NEGATIVE_INFINITY) represents the minimum value.
+- For ranges with no maximum, [`Float.POSITIVE_INFINITY`](https://developer.android.com/reference/java/lang/Float.md.txt#POSITIVE_INFINITY) represents the maximum value.
 
 ## Respond to accessibility events
 
 Now that your service is set up to run and listen for events, write code so it
 knows what to do when an `AccessibilityEvent` arrives. Start by overriding the
-[`onAccessibilityEvent(AccessibilityEvent)`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#onAccessibilityEvent(android.view.accessibility.AccessibilityEvent)) method. In that method, use
-[`getEventType()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#getEventType()) to determine the type of event and
-[`getContentDescription()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord#getContentDescription()) to extract any label text associated with the
+[`onAccessibilityEvent(AccessibilityEvent)`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#onAccessibilityEvent(android.view.accessibility.AccessibilityEvent)) method. In that method, use
+[`getEventType()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent.md.txt#getEventType()) to determine the type of event and
+[`getContentDescription()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord.md.txt#getContentDescription()) to extract any label text associated with the
 view that fires the event:
 
 ### Kotlin
@@ -1230,7 +1232,7 @@ To learn more, see the following resources:
 
 ### Guides
 
-- [Build accessible apps](https://developer.android.com/guide/topics/ui/accessibility)
+- [Build accessible apps](https://developer.android.com/guide/topics/ui/accessibility.md.txt)
 
 ### Codelabs
 

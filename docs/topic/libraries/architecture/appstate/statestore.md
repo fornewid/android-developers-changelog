@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/libraries/architecture/appstate/statest
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/appstate/llms.txt
+
 # StateStore
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/library/carappservice-sess
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 Your app must extend the [`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt) class and implement its
 [`onCreateSession`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt#onCreateSession()) method, which returns a [`Session`](https://developer.android.com/reference/androidx/car/app/Session.md.txt) instance that
 corresponds to the current connection to the host:

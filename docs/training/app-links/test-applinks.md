@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links/test-applinks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/app-links/llms.txt
+
 When implementing the app linking feature, you should test the linking
 functionality to make sure the system can associate your app with your websites,
 and handle URL requests, as you expect.
@@ -86,50 +88,52 @@ with each of the websites that you specify in a given intent filter that meets
 the criteria for app links. The following example shows a manifest configuration
 with several app links defined:
 
-    <activity android:name="MainActivity">
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:scheme="https" />
-                <data android:host="www.example.com" />
-                <data android:host="mobile.example.com" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:host="www.example2.com" />
-            </intent-filter>
-        </activity>
+```xml
+<activity android:name="MainActivity">
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+            <data android:scheme="https" />
+            <data android:host="www.example.com" />
+            <data android:host="mobile.example.com" />
+        </intent-filter>
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+            <data android:host="www.example2.com" />
+        </intent-filter>
+    </activity>
 
-        <activity android:name="SecondActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:host="account.example.com" />
-            </intent-filter>
-        </activity>
+    <activity android:name="SecondActivity">
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+            <data android:host="account.example.com" />
+        </intent-filter>
+    </activity>
 
-          <activity android:name="ThirdActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="https" />
-                <data android:host="map.example.com" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="market" />
-                <data android:host="example.com" />
-            </intent-filter>
-          </activity>
+      <activity android:name="ThirdActivity">
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:scheme="https" />
+            <data android:host="map.example.com" />
+        </intent-filter>
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="market" />
+            <data android:host="example.com" />
+        </intent-filter>
+      </activity>
 
-    </application>
+</application>
+```
 
 The list of hosts that the platform would attempt to verify from the preceding
 manifest is:
@@ -180,26 +184,28 @@ Consider an app (`com.example.xyzapp`) associated with the domain
 `https://xyz.com` that defines dynamic rules in its `assetlinks.json` file to
 exclude `/foo*` while allowing all other paths:
 
-    [
-      {
-        "relation": [
-          "delegate_permission/common.handle_all_urls"
-        ],
-        "target": {
-          "namespace": "android_app",
-          "package_name": "com.example.xyzapp",
-          "sha256_cert_fingerprints": ["..."]
-        },
-        "relation_extensions": {
-          "delegate_permission/common.handle_all_urls": {
-            "dynamic_app_link_components": [
-              {"/": "/foo*", "exclude": true},
-              {"/": "*"}
-            ]
-          }
-        }
+```json
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.xyzapp",
+      "sha256_cert_fingerprints": ["..."]
+    },
+    "relation_extensions": {
+      "delegate_permission/common.handle_all_urls": {
+        "dynamic_app_link_components": [
+          {"/": "/foo*", "exclude": true},
+          {"/": "*"}
+        ]
       }
-    ]
+    }
+  }
+]
+```
 
 When diagnosing the URL `https://xyz.com/foo` using `--debug-link`:
 

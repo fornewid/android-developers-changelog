@@ -4,6 +4,8 @@ url: https://developer.android.com/ai/gemini/agent-platform-api
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ai/gemini/llms.txt
+
 If you're new to the Gemini API, the [Gemini Developer API](https://developer.android.com/ai/gemini/developer-api.md.txt) is the
 recommended [API provider](https://developer.android.com/ai/gemini.md.txt#api-providers) for Android Developers. However, if you have
 specific [data location requirements](https://firebase.google.com/docs/ai-logic/locations?api=vertex) or you're already embedded
@@ -37,7 +39,7 @@ dependencies {
   // ... other androidx dependencies
 
   // Import the BoM for the Firebase platform
-  implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+  implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
 
   // Add the dependencies for the Firebase AI Logic and App Check libraries
   // When using the BoM, you don't specify versions in Firebase library dependencies
@@ -51,7 +53,7 @@ dependencies {
 ```groovy
 dependencies {
   // Import the BoM for the Firebase platform
-  implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+  implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
 
   // Add the dependencies for the Firebase AI Logic and App Check libraries
   // When using the BoM, you don't specify versions in Firebase library dependencies

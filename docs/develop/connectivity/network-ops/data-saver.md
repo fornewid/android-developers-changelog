@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/connectivity/network-ops/data-saver
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/connectivity/network-ops/llms.txt
+
 Over the life of a phone, the cost of a mobile data plan can
 exceed the cost of the device itself. On Android 7.0 (API level 24) and
 higher, users can enable Data Saver on a device-wide basis in order to

@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/activity
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Activity
 
-[User Guide](https://developer.android.com/guide/components/activities/intro-activities) Access composable APIs built on top of Activity.
+[User Guide](https://developer.android.com/guide/components/activities/intro-activities.md.txt) Access composable APIs built on top of Activity.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| September 23, 2026 | [1.13.0](https://developer.android.com/jetpack/androidx/releases/activity#1.13.0) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/activity#1.14.0-alpha03) |
+| September 23, 2026 | [1.13.0](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.13.0) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.14.0-alpha03) |
 
 ## Declaring dependencies
 
@@ -223,7 +225,7 @@ September 24, 2025
 
 **Dependency Changes**
 
-- Activity now depends on [Navigation Event 1.0.0-alpha08](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha09).
+- Activity now depends on [Navigation Event 1.0.0-alpha08](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha09).
 
 ### Version 1.12.0-alpha08
 
@@ -233,7 +235,7 @@ September 10, 2025
 
 **Dependency Update**
 
-- Activity now depends on [Navigation Event 1.0.0-alpha08](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha08).
+- Activity now depends on [Navigation Event 1.0.0-alpha08](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha08).
 
 ### Version 1.12.0-alpha07
 
@@ -247,7 +249,7 @@ August 27, 2025
 
 **Dependency Update**
 
-- Activity now depends on [Navigation Event `1.0.0-alpha07`](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha07).
+- Activity now depends on [Navigation Event `1.0.0-alpha07`](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha07).
 
 ### Version 1.12.0-alpha06
 
@@ -266,7 +268,7 @@ August 13, 2025
 
 **Dependency update**
 
-- Activity now depends on [Navigation Event `1.0.0-alpha06`](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha06).
+- Activity now depends on [Navigation Event `1.0.0-alpha06`](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha06).
 
 ### Version 1.12.0-alpha05
 
@@ -276,7 +278,7 @@ July 30, 2025
 
 **Dependency Update**
 
-- Activity now depends on [Navigation Event `1.0.0-alpha05`](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha05).
+- Activity now depends on [Navigation Event `1.0.0-alpha05`](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha05).
 
 ### Version 1.12.0-alpha04
 
@@ -286,7 +288,7 @@ July 2, 2025
 
 **Dependency Changes**
 
-- Activity now depends on [NavigationEvent Alpha04](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha04)
+- Activity now depends on [NavigationEvent Alpha04](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha04)
 
 ### Version 1.12.0-alpha03
 
@@ -312,7 +314,7 @@ June 4, 2025
 
 **Bug Fixes**
 
-- From [NavigationEvent `1.0.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha02): Fixed a `ConcurrentModificationException` that could occur when `NavigationEventCallback.remove()` was called due to simultaneously modifying the internal list of closeables. ([I63066](https://android-review.googlesource.com/#/q/I6306693f5fd98795f68917d7c6fac8b90a3c6a1c))
+- From [NavigationEvent `1.0.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha02): Fixed a `ConcurrentModificationException` that could occur when `NavigationEventCallback.remove()` was called due to simultaneously modifying the internal list of closeables. ([I63066](https://android-review.googlesource.com/#/q/I6306693f5fd98795f68917d7c6fac8b90a3c6a1c))
 
 ### Version 1.12.0-alpha01
 
@@ -322,7 +324,7 @@ May 20, 2025
 
 **New Features**
 
-- `ComponentActivity` and `ComponentDialog` have been integrated with [NavigationEvent `1.0.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0-alpha01) via the `NavigationEventDispatcherOwner` API. You can now retrieve a `NavigationEventDispatcher` from your `ComponentActivity` via the `navigationEventDispatcher` field. Since the `OnBackPressedDispatcher` has been re-written on top of the new library all previous usages should continue to work correctly. You should use `NavigationEventDispatcher` and `NavigationEventCallback` going forward. ([Ib8eed](https://android-review.googlesource.com/#/q/Ib8eedae8ea39de8d4dc7352f11b98ac2ad8001ad), [I6cc44](https://android-review.googlesource.com/#/q/I6cc446a896f45ea57b3f76a15d4ff3e8f6ff168c), [Ib7724](https://android-review.googlesource.com/#/q/Ib7724f1a236de3d3ce44d9a3efc79164cb177f63), [I9a0f7](https://android-review.googlesource.com/#/q/I9a0f78646525cb1de4d7626fa1e7479f16b01f20),[b/412597031](https://issuetracker.google.com/issues/412597031), [b/415028038](https://issuetracker.google.com/issues/415028038), [b/412596729](https://issuetracker.google.com/issues/412596729), [b/412597140](https://issuetracker.google.com/issues/412597140), [b/412596012](https://issuetracker.google.com/issues/412596012))
+- `ComponentActivity` and `ComponentDialog` have been integrated with [NavigationEvent `1.0.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/navigationevent.md.txt#1.0.0-alpha01) via the `NavigationEventDispatcherOwner` API. You can now retrieve a `NavigationEventDispatcher` from your `ComponentActivity` via the `navigationEventDispatcher` field. Since the `OnBackPressedDispatcher` has been re-written on top of the new library all previous usages should continue to work correctly. You should use `NavigationEventDispatcher` and `NavigationEventCallback` going forward. ([Ib8eed](https://android-review.googlesource.com/#/q/Ib8eedae8ea39de8d4dc7352f11b98ac2ad8001ad), [I6cc44](https://android-review.googlesource.com/#/q/I6cc446a896f45ea57b3f76a15d4ff3e8f6ff168c), [Ib7724](https://android-review.googlesource.com/#/q/Ib7724f1a236de3d3ce44d9a3efc79164cb177f63), [I9a0f7](https://android-review.googlesource.com/#/q/I9a0f78646525cb1de4d7626fa1e7479f16b01f20),[b/412597031](https://issuetracker.google.com/issues/412597031), [b/415028038](https://issuetracker.google.com/issues/415028038), [b/412596729](https://issuetracker.google.com/issues/412596729), [b/412597140](https://issuetracker.google.com/issues/412597140), [b/412596012](https://issuetracker.google.com/issues/412596012))
 
 ## Version 1.11
 
@@ -425,7 +427,7 @@ October 30, 2024
 
 **Bug Fixes**
 
-- From [Activity `1.9.3`](https://developer.android.com/jetpack/androidx/releases/activity#1.9.3): `PredictiveBackHandler` will no longer fire it's callback after the handler has been disabled. This will fix an issue where the `NavHost` from Navigation Compose would throw an `IndexOutOfBoundsException`. ([I3f75e](https://android-review.googlesource.com/#/q/I3f75eb2415f39b914f18cf4b87bf4ed57bb5a483), [b/365027664](https://issuetracker.google.com/issues/365027664), [b/340202286](https://issuetracker.google.com/issues/340202286))
+- From [Activity `1.9.3`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.9.3): `PredictiveBackHandler` will no longer fire it's callback after the handler has been disabled. This will fix an issue where the `NavHost` from Navigation Compose would throw an `IndexOutOfBoundsException`. ([I3f75e](https://android-review.googlesource.com/#/q/I3f75eb2415f39b914f18cf4b87bf4ed57bb5a483), [b/365027664](https://issuetracker.google.com/issues/365027664), [b/340202286](https://issuetracker.google.com/issues/340202286))
 
 **Dependency Update**
 
@@ -444,8 +446,8 @@ September 4, 2024
 **Bug Fixes**
 
 - Removed manual outlining of access to new platform APIs since this happens automatically via API modeling when using R8 with AGP 7.3 or later (e.g. R8 version 3.3) and for all builds when using AGP 8.1 or later (e.g. D8 version 8.1). Clients who are not using AGP are advised to update to D8 version 8.1 or later. See [this article](https://medium.com/androiddevelopers/mitigating-soft-verification-issues-in-r8-and-d8-7e9e06827dfd) for more details. ([I9496c](https://android-review.googlesource.com/#/q/I9496cfaeb50a5c484fbee6521b74a0605fb013dc), [b/345472586](https://issuetracker.google.com/issues/345472586))
-- From [Activity `1.9.2`](https://developer.android.com/jetpack/androidx/releases/activity#1.9.2): Fixed an issue where the Activity Compose `PredictiveBackHandler` API would continue to handle the system back gesture on the frame it was disabled, which could result in libraries like Navigation Compose to handle back even with an empty back stack, resulting in it throwing an `IndexOutOfBoundsException`. ([Ie3301](https://android-review.googlesource.com/#/q/Ie3301e4a06593101bc48c447f3a9505a1de5d6a3), [b/340202286](https://issuetracker.google.com/issues/340202286))
-- From [Activity `1.9.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.9.1): Fixed an issue with `PredictiveBackHandler` where after doing system back, attempting to do `onBackPressed` from the `OnBackPressedDispatcher` would fail. ([I5f1f8](https://android-review.googlesource.com/#/q/I5f1f8075fb3abac768761e0e8889254d4c31f81e))
+- From [Activity `1.9.2`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.9.2): Fixed an issue where the Activity Compose `PredictiveBackHandler` API would continue to handle the system back gesture on the frame it was disabled, which could result in libraries like Navigation Compose to handle back even with an empty back stack, resulting in it throwing an `IndexOutOfBoundsException`. ([Ie3301](https://android-review.googlesource.com/#/q/Ie3301e4a06593101bc48c447f3a9505a1de5d6a3), [b/340202286](https://issuetracker.google.com/issues/340202286))
+- From [Activity `1.9.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.9.1): Fixed an issue with `PredictiveBackHandler` where after doing system back, attempting to do `onBackPressed` from the `OnBackPressedDispatcher` would fail. ([I5f1f8](https://android-review.googlesource.com/#/q/I5f1f8075fb3abac768761e0e8889254d4c31f81e))
 
 ### Version 1.10.0-alpha01
 
@@ -498,7 +500,7 @@ April 17, 2024
 **Important changes since 1.8.0**
 
 - `ComponentActivity` now implements `OnUserLeaveHintProvider` to allow components to callbacks for `onUserLeaveHint` events.
-- The `OnBackPressedCallback`, `BackHandler`, and `PredictiveBackHandler` APIs now warn when calling `onBackPressedDispatcher.onBackPressed()` when handling back as that will always break the [Predictive Back Animation](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture). See the [best practices guide](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#ui-logic) for more details.
+- The `OnBackPressedCallback`, `BackHandler`, and `PredictiveBackHandler` APIs now warn when calling `onBackPressedDispatcher.onBackPressed()` when handling back as that will always break the [Predictive Back Animation](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture.md.txt). See the [best practices guide](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture.md.txt#ui-logic) for more details.
 - The remainder of the Activity APIs have been rewritten in Kotlin and all extensions previously available in `activity-ktx` have been moved to `activity`. `activity-ktx` is now completely empty.
   - As part of the conversion of `ActivityResultLauncher` to Kotlin, the `getContract` method is now an abstract Kotlin property. This is a binary compatible change, but source breaking if your implementation of `ActivityResultLauncher` is written in Kotlin.
 
@@ -510,7 +512,7 @@ April 3, 2024
 
 **Dependency update**
 
-- Activity now depends on [Profile Installer 1.3.1](https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.3.1).
+- Activity now depends on [Profile Installer 1.3.1](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt#1.3.1).
 
 ### Version 1.9.0-beta01
 
@@ -520,7 +522,7 @@ March 20, 2024
 
 **Bug Fixes**
 
-- Fixed an Activity startup performance regression introduced in [Activity `1.9.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/activity#1.9.0-alpha02) caused by calling the `OnBackPressedDispatcher` as part of the creation of the Activity. ([Ie75e3](https://android-review.googlesource.com/#/q/Ie75e392c506ea3f142df175ae62dde7fd8220821))
+- Fixed an Activity startup performance regression introduced in [Activity `1.9.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.9.0-alpha02) caused by calling the `OnBackPressedDispatcher` as part of the creation of the Activity. ([Ie75e3](https://android-review.googlesource.com/#/q/Ie75e392c506ea3f142df175ae62dde7fd8220821))
 
 ### Version 1.9.0-alpha03
 
@@ -530,7 +532,7 @@ February 7, 2024
 
 **Lint Warning**
 
-- The `OnBackPressedCallback`, `BackHandler`, and `PredictiveBackHandler` APIs now warn when calling `onBackPressedDispatcher.onBackPressed()` when handling back as that will always break the [Predictive Back Animation](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture). See the [best practices guide](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#ui-logic) for more details. ([1e4222](https://android.googlesource.com/platform/frameworks/support/+/1e4222b878bd2a990871d75fa744995d09acedb9), [2c950d](https://android.googlesource.com/platform/frameworks/support/+/2c950d0cfc22551a989265c4ffde9f69d5c69235), [b/287505200](https://issuetracker.google.com/287505200))
+- The `OnBackPressedCallback`, `BackHandler`, and `PredictiveBackHandler` APIs now warn when calling `onBackPressedDispatcher.onBackPressed()` when handling back as that will always break the [Predictive Back Animation](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture.md.txt). See the [best practices guide](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture.md.txt#ui-logic) for more details. ([1e4222](https://android.googlesource.com/platform/frameworks/support/+/1e4222b878bd2a990871d75fa744995d09acedb9), [2c950d](https://android.googlesource.com/platform/frameworks/support/+/2c950d0cfc22551a989265c4ffde9f69d5c69235), [b/287505200](https://issuetracker.google.com/287505200))
 
 **Bug Fixes**
 
@@ -552,7 +554,7 @@ January 24, 2024
 **Bug Fixes**
 
 - The `enableEdgeToEdge` API now draws around any display cutouts. ([a3644b](https://android.googlesource.com/platform/frameworks/support/+/a3644b966f658b5b726eb8dc7c60d370194d250d), [b/311173461](https://issuetracker.google.com/311173461))
-- From [Activity `1.8.2`](https://developer.android.com/jetpack/androidx/releases/activity#1.8.2): Fixed the extra passed to the Photo Picker Activity Contract's `ACTION_SYSTEM_FALLBACK_PICK_IMAGES` to correctly pass it the `EXTRA_SYSTEM_FALLBACK_PICK_IMAGES_MAX` key, rather than using the extra with the key `"com.google.android.gms.provider.extra.PICK_IMAGES_MAX"`. It is strongly recommended if you are an OEM who implements a system fallback Photo Picker to support both extras to ensure the widest compatibility. ([I96a00](https://android-review.googlesource.com/#/q/I96a00ed51416a3ea65705357157127091a24f189))
+- From [Activity `1.8.2`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.8.2): Fixed the extra passed to the Photo Picker Activity Contract's `ACTION_SYSTEM_FALLBACK_PICK_IMAGES` to correctly pass it the `EXTRA_SYSTEM_FALLBACK_PICK_IMAGES_MAX` key, rather than using the extra with the key `"com.google.android.gms.provider.extra.PICK_IMAGES_MAX"`. It is strongly recommended if you are an OEM who implements a system fallback Photo Picker to support both extras to ensure the widest compatibility. ([I96a00](https://android-review.googlesource.com/#/q/I96a00ed51416a3ea65705357157127091a24f189))
 
 ### Version 1.9.0-alpha01
 
@@ -573,7 +575,7 @@ November 29, 2023
 
 **Dependency Update**
 
-- Activity now depends on [Core `1.13.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/core#1.13.0-alpha01). ([I14f31](https://android-review.googlesource.com/#/q/I14f312d6879ce6c91496112fb6b171f81cdbddf2))
+- Activity now depends on [Core `1.13.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.13.0-alpha01). ([I14f31](https://android-review.googlesource.com/#/q/I14f312d6879ce6c91496112fb6b171f81cdbddf2))
 
 ## Version 1.8
 
@@ -700,7 +702,7 @@ June 7, 2023
 
 **Bug Fixes**
 
-- From [Activity `1.7.2`](https://developer.android.com/jetpack/androidx/releases/activity#1.7.2): Fix `ReportDrawn` crashing when navigating away from a screen before `report` is called. ([Ic46f1](https://android-review.googlesource.com/#/q/Ic46f17d4dfd9a0758398564dce72fbb5f637626e), [b/260506820](https://issuetracker.google.com/issues/260506820))
+- From [Activity `1.7.2`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.7.2): Fix `ReportDrawn` crashing when navigating away from a screen before `report` is called. ([Ic46f1](https://android-review.googlesource.com/#/q/Ic46f17d4dfd9a0758398564dce72fbb5f637626e), [b/260506820](https://issuetracker.google.com/issues/260506820))
 
 ### Version 1.8.0-alpha04
 
@@ -709,11 +711,11 @@ May 10, 2023
 `androidx.activity:activity:1.8.0-alpha04`, `androidx.activity:activity-compose:1.8.0-alpha04`, and `androidx.activity:activity-ktx:1.8.0-alpha04` are released. This was released from an internal branch.
 
 > [!NOTE]
-> **Note:** This version will only compile against the [Android 14 (Upside Down Cake) Beta 2 SDK](https://developer.android.com/about/versions/14#beta-2).
+> **Note:** This version will only compile against the [Android 14 (Upside Down Cake) Beta 2 SDK](https://developer.android.com/about/versions/14.md.txt#beta-2).
 
 **Bug Fixes**
 
-- From [Activity 1.7.1](https://developer.android.com/jetpack/androidx/releases/activity#1.7.1): - The `ReportFullyDrawExecuter` no longer leaks when using `ComponentActivity` with `ActivityScenario`. ([Id2ff2](https://android-review.googlesource.com/#/q/Id2ff2311e16d89fc7309a6e99f302cf3e8d9d595), [b/277434271](https://issuetracker.google.com/277434271))
+- From [Activity 1.7.1](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.7.1): - The `ReportFullyDrawExecuter` no longer leaks when using `ComponentActivity` with `ActivityScenario`. ([Id2ff2](https://android-review.googlesource.com/#/q/Id2ff2311e16d89fc7309a6e99f302cf3e8d9d595), [b/277434271](https://issuetracker.google.com/277434271))
 
 ### Version 1.8.0-alpha03
 
@@ -722,7 +724,7 @@ April 12, 2023
 `androidx.activity:activity:1.8.0-alpha03`, `androidx.activity:activity-compose:1.8.0-alpha03`, and `androidx.activity:activity-ktx:1.8.0-alpha03` are released. This was released from an internal branch.
 
 > [!NOTE]
-> **Note:** This version will only compile against the [Android 14 (Upside Down Cake) Beta 1 SDK](https://developer.android.com/about/versions/14#beta-1).
+> **Note:** This version will only compile against the [Android 14 (Upside Down Cake) Beta 1 SDK](https://developer.android.com/about/versions/14.md.txt#beta-1).
 
 **New Features**
 
@@ -748,11 +750,11 @@ March 8, 2023
 `androidx.activity:activity:1.8.0-alpha02`, `androidx.activity:activity-compose:1.8.0-alpha02`, and `androidx.activity:activity-ktx:1.8.0-alpha02` are released. Developed from an internal branch.
 
 > [!NOTE]
-> **Note:** This version will only compile against the [Android 14 (Upside Down Cake) Developer Preview 2 SDK](https://developer.android.com/about/versions/14#developer-preview-2).
+> **Note:** This version will only compile against the [Android 14 (Upside Down Cake) Developer Preview 2 SDK](https://developer.android.com/about/versions/14.md.txt#developer-preview-2).
 
 **Dependency update**
 
-- From [Activity `1.7.0-rc01`](https://developer.android.com/jetpack/androidx/releases/activity#1.7.0-rc01): Activity now depends on [`Lifecycle 2.6.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.6.0).
+- From [Activity `1.7.0-rc01`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.7.0-rc01): Activity now depends on [`Lifecycle 2.6.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.6.0).
 
 ### Version 1.8.0-alpha01
 
@@ -797,7 +799,7 @@ March 22, 2023
 
 **Important changes since 1.6.0**
 
-- The Photo Picker activity contracts in `PickVisualMedia` and `PickMultipleVisualMedia` have been updated to contain an additional fallback for when `MediaStore.ACTION_PICK_IMAGES` is unavailable that allows OEMs and system apps, such as Google Play services, to provide a consistent Photo Picker experience on a wider range of Android devices and API levels by implementing the [fallback action](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.PickVisualMedia#ACTION_SYSTEM_FALLBACK_PICK_IMAGES()). The Photo Picker will use this fallback if it is available before falling back to using `Intent.ACTION_OPEN_DOCUMENT`, which remains to support all API 19 and higher devices.
+- The Photo Picker activity contracts in `PickVisualMedia` and `PickMultipleVisualMedia` have been updated to contain an additional fallback for when `MediaStore.ACTION_PICK_IMAGES` is unavailable that allows OEMs and system apps, such as Google Play services, to provide a consistent Photo Picker experience on a wider range of Android devices and API levels by implementing the [fallback action](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.PickVisualMedia.md.txt#ACTION_SYSTEM_FALLBACK_PICK_IMAGES()). The Photo Picker will use this fallback if it is available before falling back to using `Intent.ACTION_OPEN_DOCUMENT`, which remains to support all API 19 and higher devices.
 - `ComponentDialog` now implements `SavedStateRegistryOwner` and has access to its own `SavedStateRegistry` and sets the `SavedStateRegistryOwner` for its `ViewTree`. It is now possible to use Jetpack Compose within a `ComponentDialog` as it meets both the `LifecycleOwner` and `SavedStateRegistryOwner` attached to the Window via the `ViewTree` APIs requirements.
 - `IntentSenderRequest.Builder.setFlags()` now allows you to set multiple flags from `Intent`, rather than only a single flag.
 
@@ -831,8 +833,8 @@ Three Activity Compose APIs have been added to make it more convenient to use th
 
 **Dependency Updates**
 
-- Activity now depends on [Lifecycle `2.6.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.6.1). ([8fc31d](https://android.googlesource.com/platform/frameworks/support/+/8fc31d13a3a01210139e014d127f9aa0aa3479ed))
-- Activity now depends on [ProfileInstaller `1.3.0`](https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.3.0). ([83d3b1](https://android.googlesource.com/platform/frameworks/support/+/83d3b196775ea26547854fb88000b4ef5c2649fd))
+- Activity now depends on [Lifecycle `2.6.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.6.1). ([8fc31d](https://android.googlesource.com/platform/frameworks/support/+/8fc31d13a3a01210139e014d127f9aa0aa3479ed))
+- Activity now depends on [ProfileInstaller `1.3.0`](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt#1.3.0). ([83d3b1](https://android.googlesource.com/platform/frameworks/support/+/83d3b196775ea26547854fb88000b4ef5c2649fd))
 
 ### Version 1.7.0-rc01
 
@@ -842,7 +844,7 @@ March 8, 2023
 
 **Dependency update**
 
-- Activity now depends on [`Lifecycle 2.6.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.6.0).
+- Activity now depends on [`Lifecycle 2.6.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.6.0).
 
 ### Version 1.7.0-beta02
 
@@ -910,7 +912,7 @@ October 24, 2022
 
 **Bug Fixes**
 
-- From [Activity `1.6.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.6.1): Fixed an issue with the `PickMultipleVisualMedia` Activity Result contract not launching on Android R devices when using the default value for `maxItems`. ([Ie2776](https://android-review.googlesource.com/#/q/Ie277697928c3af81460f8620ebf6b37bbe0649d1), [b/249182130](https://issuetracker.google.com/issues/249182130))
+- From [Activity `1.6.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.6.1): Fixed an issue with the `PickMultipleVisualMedia` Activity Result contract not launching on Android R devices when using the default value for `maxItems`. ([Ie2776](https://android-review.googlesource.com/#/q/Ie277697928c3af81460f8620ebf6b37bbe0649d1), [b/249182130](https://issuetracker.google.com/issues/249182130))
 
 ### Version 1.7.0-alpha01
 
@@ -972,7 +974,7 @@ September 7, 2022
 
 **Dependency Update**
 
-- The `Activity` library now depends on [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.1). ([If6697](https://android-review.googlesource.com/#/q/If6697c8a96ac9378c29d76a5a26fce8f6ff9d1b1))
+- The `Activity` library now depends on [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.1). ([If6697](https://android-review.googlesource.com/#/q/If6697c8a96ac9378c29d76a5a26fce8f6ff9d1b1))
 
 ### Version 1.6.0-rc01
 
@@ -997,12 +999,12 @@ August 10, 2022
 
 **Bug Fixes**
 
-- From [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.5.1): The `ActivityResultRegistry` will no longer return a result to the `ActivityResultCallback` when the `launch` call throws any `Exception` and the callback was registered without a `LifecycleOwner`. ([Ia7ff7](https://android-review.googlesource.com/#/q/Ia7ff773da287b2d97490bcc553f90020ea9d6067), [b/238350794](https://issuetracker.google.com/issues/238350794))
-- From [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.5.1): `ComponentActivity` will now properly dispatch menu calls to `onPrepareOptionMenu()`, `onCreateOptionsMenu()` and `onOptionsItemSelected()` overrides without the need to call the super function. ([Ie33c5](https://android-review.googlesource.com/#/q/Ie33c57e900be51ab49abfdbe5c57407f61553167), [b/238057118](https://issuetracker.google.com/issues/238057118))
+- From [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.5.1): The `ActivityResultRegistry` will no longer return a result to the `ActivityResultCallback` when the `launch` call throws any `Exception` and the callback was registered without a `LifecycleOwner`. ([Ia7ff7](https://android-review.googlesource.com/#/q/Ia7ff773da287b2d97490bcc553f90020ea9d6067), [b/238350794](https://issuetracker.google.com/issues/238350794))
+- From [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.5.1): `ComponentActivity` will now properly dispatch menu calls to `onPrepareOptionMenu()`, `onCreateOptionsMenu()` and `onOptionsItemSelected()` overrides without the need to call the super function. ([Ie33c5](https://android-review.googlesource.com/#/q/Ie33c57e900be51ab49abfdbe5c57407f61553167), [b/238057118](https://issuetracker.google.com/issues/238057118))
 
 **Dependency Update**
 
-- From [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.5.1): The `Activity` library now depends on the `Lifecycle` version `2.5.1`. ([If6697](https://android-review.googlesource.com/#/q/If6697c8a96ac9378c29d76a5a26fce8f6ff9d1b1))
+- From [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.5.1): The `Activity` library now depends on the `Lifecycle` version `2.5.1`. ([If6697](https://android-review.googlesource.com/#/q/If6697c8a96ac9378c29d76a5a26fce8f6ff9d1b1))
 
 ### Version 1.6.0-alpha05
 
@@ -1073,7 +1075,7 @@ July 27, 2022
 
 **Dependency update**
 
-- The `Activity` library now depends on the [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.1). ([If6697](https://android-review.googlesource.com/#/q/If6697c8a96ac9378c29d76a5a26fce8f6ff9d1b1))
+- The `Activity` library now depends on the [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.1). ([If6697](https://android-review.googlesource.com/#/q/If6697c8a96ac9378c29d76a5a26fce8f6ff9d1b1))
 
 ## Version 1.5.0
 
@@ -1087,7 +1089,7 @@ June 29, 2022
 
 - **ComponentDialog** - `ComponentDialog` is a subclass of `Dialog` that includes an `OnBackPressedDispatcher` that will be called when the system back button is pressed and the dialog is visible. Importantly, this subclass also sets the `ViewTreeOnBackPressedDispatcherOwner`, allowing views a generic way to retrieve the correct dispatcher whether it exists in a `ComponentActivity` or a `ComponentDialog`.
 - **Callback Interfaces** - `ComponentActivity` now implements a set of modular callback interfaces that can be used instead of the `Activity` callbacks. These interfaces include the following: `OnNewIntentProvider`, `OnConfigurationChangedProvider`, `OnTrimMemoryProvider`, `OnPictureInPictureModeChangedProvider`, `OnMultiWindowModeChangedProvider`
-- **CreationExtras Integration** - `ComponentActivity` now has the ability to provide a stateless `ViewModelProvider.Factory` via [Lifecycle `2.5.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.0)'s `CreationExtras`.
+- **CreationExtras Integration** - `ComponentActivity` now has the ability to provide a stateless `ViewModelProvider.Factory` via [Lifecycle `2.5.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.0)'s `CreationExtras`.
 
 **Other changes**
 
@@ -1107,7 +1109,7 @@ April 20, 2022
 
 **Dependency updates**
 
-- Activity now depends on [Lifecycle `2.4.0-beta01`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.0-beta01).
+- Activity now depends on [Lifecycle `2.4.0-beta01`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.0-beta01).
 
 ### Version 1.5.0-alpha05
 
@@ -1158,7 +1160,7 @@ January 26, 2022
 
 **New Features**
 
-- `ComponentActivity` now integrates with ViewModel CreationExtras, introduced as part of [Lifecycle `2.5.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.0-alpha01). ([Ie7e00](https://android-review.googlesource.com/#/q/Ie7e00cf560026d19de728920f8c233a128ec24f3), [b/207012584](https://issuetracker.google.com/issues/207012584))
+- `ComponentActivity` now integrates with ViewModel CreationExtras, introduced as part of [Lifecycle `2.5.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.0-alpha01). ([Ie7e00](https://android-review.googlesource.com/#/q/Ie7e00cf560026d19de728920f8c233a128ec24f3), [b/207012584](https://issuetracker.google.com/issues/207012584))
 - Added `ComponentDialog`, a subclass of `Dialog` that includes an `OnBackPressedDispatcher` that will be called when the system back button is pressed when the dialog is visible. Importantly, this subclass also sets the `ViewTreeOnBackPressedDispatcherOwner`, allowing views a generic way to retrieve the correct dispatcher whether it exists in a `ComponentActivity` or a `ComponentDialog`. ([I8a1bc](https://android-review.googlesource.com/#/q/I8a1bcd3c4e2b4544d4b4460e2e7fd7424af34452))
 - `ComponentActivity` now implements the new `OnNewIntentProvider` interface to allow any component to receive these events. ([If1f8b](https://android-review.googlesource.com/#/q/If1f8baabb64aa4aa776303bab33322969776b10d))
 - `ComponentActivity` now implements the new `OnConfigurationChangedProvider` interface to allow any component to receive these events. ([If623b](https://android-review.googlesource.com/#/q/If623b1764a9fda903ae308bae13de86d09d3cfd6))
@@ -1210,7 +1212,7 @@ September 29, 2021
 
 **Documentation Updates**
 
-- The deprecation message for APIs now handled by the [Activity Result APIs](https://developer.android.com/training/basics/intents/result), namely `startActivityForResult`, `startIntentSenderForResult`, `onActivityResult`, `requestPermissions`, and `onRequestPermissionsResult`, have all been expanded with more details. ([cce80f](https://android-review.googlesource.com/#/q/cce80f6e9e1ae0f5b3390b59c5cf1321443ab81f))
+- The deprecation message for APIs now handled by the [Activity Result APIs](https://developer.android.com/training/basics/intents/result.md.txt), namely `startActivityForResult`, `startIntentSenderForResult`, `onActivityResult`, `requestPermissions`, and `onRequestPermissionsResult`, have all been expanded with more details. ([cce80f](https://android-review.googlesource.com/#/q/cce80f6e9e1ae0f5b3390b59c5cf1321443ab81f))
 
 ### Version 1.4.0-alpha02
 
@@ -1237,54 +1239,56 @@ September 1, 2021
 
 - AndroidX `ComponentActivity` now implements the `MenuHost` interface.. This allows any component to add menu items to the `ActionBar` by adding a `MenuProvider` instance to the activity. Each `MenuProvider` can optionally be added with a `Lifecycle` that will automatically control the visibility of those menu items based on the `Lifecycle` state and handle the removal of the `MenuProvider` when the `Lifecycle` is destroyed. ([I3b608](https://android-review.googlesource.com/#/q/I3b6081516403543ea61a8dc0dbcfd226f81fae6d)):
 
-    /**
-      * Using the addMenuProvider() API directly in your Activity
-      **/
-    class ExampleActivity : ComponentActivity(R.layout.activity_example) {
+```kotlin
+/**
+  * Using the addMenuProvider() API directly in your Activity
+  **/
+class ExampleActivity : ComponentActivity(R.layout.activity_example) {
 
-      override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
 
-        // Add menu items without overriding methods in the Activity
-       addMenuProvider(object : MenuProvider {
-          override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-            // Add menu items here
-            menuInflater.inflate(R.menu.example_menu, menu)
-          }
-
-          override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-            // Handle the menu selection
-            return true
-          }
-        })
+    // Add menu items without overriding methods in the Activity
+   addMenuProvider(object : MenuProvider {
+      override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+        // Add menu items here
+        menuInflater.inflate(R.menu.example_menu, menu)
       }
-    }
 
-    /**
-      * Using the addMenuProvider() API in a Fragment
-      **/
-    class ExampleFragment : Fragment(R.layout.fragment_example) {
-
-      override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        // The usage of an interface lets you inject your own implementation
-        val menuHost: MenuHost = requireActivity()
-      
-        // Add menu items without using the Fragment Menu APIs
-        // Note how we can tie the MenuProvider to the viewLifecycleOwner
-        // and an optional Lifecycle.State (here, RESUMED) to indicate when
-        // the menu should be visible
-        menuHost.addMenuProvider(object : MenuProvider {
-          override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-            // Add menu items here
-            menuInflater.inflate(R.menu.example_menu, menu)
-          }
-
-          override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-            // Handle the menu selection
-            return true
-          }
-        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+      override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+        // Handle the menu selection
+        return true
       }
+    })
+  }
+}
+
+/**
+  * Using the addMenuProvider() API in a Fragment
+  **/
+class ExampleFragment : Fragment(R.layout.fragment_example) {
+
+  override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    // The usage of an interface lets you inject your own implementation
+    val menuHost: MenuHost = requireActivity()
+  
+    // Add menu items without using the Fragment Menu APIs
+    // Note how we can tie the MenuProvider to the viewLifecycleOwner
+    // and an optional Lifecycle.State (here, RESUMED) to indicate when
+    // the menu should be visible
+    menuHost.addMenuProvider(object : MenuProvider {
+      override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+        // Add menu items here
+        menuInflater.inflate(R.menu.example_menu, menu)
+      }
+
+      override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+        // Handle the menu selection
+        return true
+      }
+    }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+  }
+```
 
 **Behavior Changes**
 
@@ -1317,7 +1321,7 @@ July 28, 2021
 
 **Important changes since 1.2.0**
 
-- **Activity Compose artifact** - The `activity-compose` artifact provides the `setContent` extension method for hosting your Jetpack Compose UI in an activity and Compose specific wrappers for interacting with the `ComponentActivity` APIs for handling the system back button and the Activity Result APIs. See [the documentation](https://developer.android.com/reference/kotlin/androidx/activity/compose/package-summary) for more details.
+- **Activity Compose artifact** - The `activity-compose` artifact provides the `setContent` extension method for hosting your Jetpack Compose UI in an activity and Compose specific wrappers for interacting with the `ComponentActivity` APIs for handling the system back button and the Activity Result APIs. See [the documentation](https://developer.android.com/reference/kotlin/androidx/activity/compose/package-summary.md.txt) for more details.
 - **CaptureVideo contract** - The `CaptureVideo` `ActivityResultContract` replaces the now deprecated `TakeVideo` contract and returns a boolean denoting success that works across many camera apps.
 - **Picture-In-Picture Hint View Tracking** - Users of `activity-ktx` can now use the `trackPipAnimationHintView` extension method on `Activity` to automatically rebuild the `PictureInPictureParams` with the new position of the view as it changes position relative to the window.
 
@@ -1410,12 +1414,12 @@ March 24, 2021
 
 **Bug Fixes**
 
-- From [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity#1.2.2): Fixed an issue in the `InvalidFragmentVersionForActivityResult` lint check that led to a false positive when using Fragment 1.3.1 or higher. ([I54da1](https://android-review.googlesource.com/#/q/I54da158c0ca4bfa6246f51226fd4991dc485b0d2), [b/182388985](https://issuetracker.google.com/issues/182388985))
-- From [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity#1.2.2): `ComponentActivity` now avoids a `ClassNotFoundException` when launching an `Intent` from an `ActivityResultContract` that was previously held as an extra in another `Intent`. ([Ieff05](https://android-review.googlesource.com/#/q/Ieff0578bfd0875f22d42b19040ee24999bb23c89), [b/182906230](https://issuetracker.google.com/issues/182906230))
+- From [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.2): Fixed an issue in the `InvalidFragmentVersionForActivityResult` lint check that led to a false positive when using Fragment 1.3.1 or higher. ([I54da1](https://android-review.googlesource.com/#/q/I54da158c0ca4bfa6246f51226fd4991dc485b0d2), [b/182388985](https://issuetracker.google.com/issues/182388985))
+- From [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.2): `ComponentActivity` now avoids a `ClassNotFoundException` when launching an `Intent` from an `ActivityResultContract` that was previously held as an extra in another `Intent`. ([Ieff05](https://android-review.googlesource.com/#/q/Ieff0578bfd0875f22d42b19040ee24999bb23c89), [b/182906230](https://issuetracker.google.com/issues/182906230))
 
 **Dependency Updates**
 
-- From [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity#1.2.2): Activity now depends on [Lifecycle `2.3.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.1).
+- From [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.2): Activity now depends on [Lifecycle `2.3.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.1).
 
 ### Version 1.3.0-alpha04
 
@@ -1425,8 +1429,8 @@ March 10, 2021
 
 **Bug Fixes**
 
-- From [Activity `1.2.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.1): `RequestMultiplePermissions` now always returns results for all requested permissions instead of only permissions that weren't previously granted. ([I50bc3](https://android-review.googlesource.com/#/q/I50bc3db9c59c7a3e3ca8afc7c3fe1b1318c26067), [b/180884668](https://issuetracker.google.com/issues/180884668))
-- From [Activity `1.2.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.1): `ActivityResultRegistry` now ensures that in progress `launch()` requests will return their results even if you `unregister()`, then `register()` again with the same key. ([I9ef34](https://android-review.googlesource.com/#/q/I9ef34256a1e0f93fd1fd8983e867b9dd5e8e2441), [b/181267562](https://issuetracker.google.com/issues/181267562))
+- From [Activity `1.2.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.1): `RequestMultiplePermissions` now always returns results for all requested permissions instead of only permissions that weren't previously granted. ([I50bc3](https://android-review.googlesource.com/#/q/I50bc3db9c59c7a3e3ca8afc7c3fe1b1318c26067), [b/180884668](https://issuetracker.google.com/issues/180884668))
+- From [Activity `1.2.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.1): `ActivityResultRegistry` now ensures that in progress `launch()` requests will return their results even if you `unregister()`, then `register()` again with the same key. ([I9ef34](https://android-review.googlesource.com/#/q/I9ef34256a1e0f93fd1fd8983e867b9dd5e8e2441), [b/181267562](https://issuetracker.google.com/issues/181267562))
 - Activity Compose no longer adds test dependencies to the runtime classpath. ([Ifd8b3](https://android-review.googlesource.com/#/q/Ifd8b37d57361e94de7e848f0f6ed91a9f0ee37c0))
 - Fixed an issue with `BackHandler` where the previously set `onBack` lambda was still being used after recomposition. ([8eb5eb](https://android-review.googlesource.com/#/q/8eb5ebe7c4e0ab803af4c02b1922043c0037a9b4))
 
@@ -1495,7 +1499,7 @@ July 21, 2021
 
 **Bug Fixes**
 
-- From [Activity `1.3.0-rc02`](https://developer.android.com/jetpack/androidx/releases/activity#1.3.0-rc02): The ActivityResultRegistry callbacks are now properly saved and restored so callbacks are not duplicated in the savedState. ([I97816](https://android-review.googlesource.com/#/q/I9781617370ad24f768249df42d2ab148915097cb), [b/191893160](https://issuetracker.google.com/issues/191893160))
+- From [Activity `1.3.0-rc02`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.3.0-rc02): The ActivityResultRegistry callbacks are now properly saved and restored so callbacks are not duplicated in the savedState. ([I97816](https://android-review.googlesource.com/#/q/I9781617370ad24f768249df42d2ab148915097cb), [b/191893160](https://issuetracker.google.com/issues/191893160))
 
 ## Version 1.2.3
 
@@ -1525,7 +1529,7 @@ March 24, 2021
 
 **Dependency Updates**
 
-- Activity now depends on [Lifecycle `2.3.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.1).
+- Activity now depends on [Lifecycle `2.3.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.1).
 
 ## Version 1.2.1
 
@@ -1543,7 +1547,7 @@ March 10, 2021
 ## Version 1.2.0
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`activity-ktx`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`activity-ktx`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.2.0
 
@@ -1553,20 +1557,20 @@ February 10, 2021
 
 **Major changes since 1.1.0**
 
-- **Activity Result APIs** : `ComponentActivity` now provides an `ActivityResultRegistry` that lets you handle `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Activity or Fragment, brings increased type safety via `ActivityResultContract`, and provides hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result).
+- **Activity Result APIs** : `ComponentActivity` now provides an `ActivityResultRegistry` that lets you handle `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Activity or Fragment, brings increased type safety via `ActivityResultContract`, and provides hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result.md.txt).
 
 > [!NOTE]
-> **Note:** when upgrading to Activity `1.2.0`, you **must** upgrade to [Fragment `1.3.0`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0) to fix issues with invalid request codes and ensure that permission requests are delivered correctly. The `InvalidFragmentVersionForActivityResult` Lint check will warn you if you do not upgrade to an appropriate Fragment version.
+> **Note:** when upgrading to Activity `1.2.0`, you **must** upgrade to [Fragment `1.3.0`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0) to fix issues with invalid request codes and ensure that permission requests are delivered correctly. The `InvalidFragmentVersionForActivityResult` Lint check will warn you if you do not upgrade to an appropriate Fragment version.
 
 - **`ContextAware`** : `ComponentActivity` now implements `ContextAware`, allowing you to add one or more `OnContextAvailableListener` instances which will receive a callback *before* the base `Activity.onCreate()`.
 
   - A suspending Kotlin extension `withContextAvailable()` allows you to run a non-suspending block when the Context becomes available and return a result.
-  - This API is used by `FragmentActivity` in [Fragment 1.3.0](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0) to restore the state of the `FragmentManager`. Any listeners added to subclasses of `FragmentActivity` will run after that listener.
-  - This API is used by `AppCompatActivity` in [AppCompat 1.3.0-alpha02](https://developer.android.com/jetpack/androidx/releases/appcompat#1.3.0-alpha02) or higher. Any listeners added to subclasses of `AppCompatActivity` will run after that listener.
-- **`ViewTree` Support** : `ComponentActivity` now supports the `ViewTreeLifecycleOwner.get(View)`, `ViewTreeViewModelStoreOwner.get(View)`, and `ViewTreeSavedStateRegistryOwner` APIs added in [Lifecycle `2.3.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.0) and [SavedState `1.1.0`](https://developer.android.com/jetpack/androidx/releases/savedstate#1.1.0) such that it will return the Activity as the `LifecycleOwner`, `ViewModelStoreOwner`, and `SavedStateRegistryOwner` for any Views directly added to the `ComponentActivity`.
+  - This API is used by `FragmentActivity` in [Fragment 1.3.0](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0) to restore the state of the `FragmentManager`. Any listeners added to subclasses of `FragmentActivity` will run after that listener.
+  - This API is used by `AppCompatActivity` in [AppCompat 1.3.0-alpha02](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#1.3.0-alpha02) or higher. Any listeners added to subclasses of `AppCompatActivity` will run after that listener.
+- **`ViewTree` Support** : `ComponentActivity` now supports the `ViewTreeLifecycleOwner.get(View)`, `ViewTreeViewModelStoreOwner.get(View)`, and `ViewTreeSavedStateRegistryOwner` APIs added in [Lifecycle `2.3.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.0) and [SavedState `1.1.0`](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.1.0) such that it will return the Activity as the `LifecycleOwner`, `ViewModelStoreOwner`, and `SavedStateRegistryOwner` for any Views directly added to the `ComponentActivity`.
 
 > [!NOTE]
-> **Note:** When using `AppCompatActivity`, you must use [AppCompat `1.3.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/appcompat#1.3.0-alpha01) or higher to gain `ViewTree` support.
+> **Note:** When using `AppCompatActivity`, you must use [AppCompat `1.3.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#1.3.0-alpha01) or higher to gain `ViewTree` support.
 
 - **reportFullyDrawn() backport** - The `Activity` method of `reportFullyDrawn()` has been backported in `ComponentActivity` to work on all API levels, fixing a crash on API 19 and adding tracing for this method for all API levels.
 
@@ -1629,8 +1633,8 @@ August 19, 2020
 
 - `ComponentActivity` now implements `ContextAware`, allowing you to add one or more `OnContextAvailableListener` instances which will receive a callback before the base `Activity.onCreate()`. ([b/161390636](https://issuetracker.google.com/161390636))
   - A suspending Kotlin extension `withContextAvailable()` allows you to run a non-suspending block when the Context becomes available and return a result. ([I8290c](https://android-review.googlesource.com/#/q/I8290cd9de8231913036d23a233c177ed45d2d370))
-  - This API is used by `FragmentActivity` in [Fragment 1.3.0-alpha08](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha08) to restore the state of the `FragmentManager`. Any listeners added to subclasses of `FragmentActivity` will run after that listener. ([I513da](https://android-review.googlesource.com/#/q/I513da73bc0862b62af4166be35ba353fc7869a09))
-  - This API is used by `AppCompatActivity` in [AppCompat 1.3.0-alpha02](https://developer.android.com/jetpack/androidx/releases/appcompat#1.3.0-alpha02). Any listeners added to subclasses of `AppCompatActivity` will run after that listener. ([I513da](https://android-review.googlesource.com/#/q/I513da73bc0862b62af4166be35ba353fc7869a09))
+  - This API is used by `FragmentActivity` in [Fragment 1.3.0-alpha08](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha08) to restore the state of the `FragmentManager`. Any listeners added to subclasses of `FragmentActivity` will run after that listener. ([I513da](https://android-review.googlesource.com/#/q/I513da73bc0862b62af4166be35ba353fc7869a09))
+  - This API is used by `AppCompatActivity` in [AppCompat 1.3.0-alpha02](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#1.3.0-alpha02). Any listeners added to subclasses of `AppCompatActivity` will run after that listener. ([I513da](https://android-review.googlesource.com/#/q/I513da73bc0862b62af4166be35ba353fc7869a09))
 
 **Bug Fixes**
 
@@ -1644,7 +1648,7 @@ July 22, 2020
 
 **New Features**
 
-- Added a new `InvalidFragmentVersionForActivityResult` lint check that verifies that you are using [Fragment `1.3.0-alpha07`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha07) when using the [Activity Result API](https://developer.android.com/training/basics/intents/result), avoiding runtime crashes due to "invalid request code" issues and non-functioning permission requests caused by using older versions of Fragments. ([b/152554847](https://issuetracker.google.com/152554847))
+- Added a new `InvalidFragmentVersionForActivityResult` lint check that verifies that you are using [Fragment `1.3.0-alpha07`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha07) when using the [Activity Result API](https://developer.android.com/training/basics/intents/result.md.txt), avoiding runtime crashes due to "invalid request code" issues and non-functioning permission requests caused by using older versions of Fragments. ([b/152554847](https://issuetracker.google.com/152554847))
 
 **External Contribution**
 
@@ -1674,7 +1678,7 @@ May 20, 2020
 
 **New Features**
 
-- Added support for `ViewTreeViewModelStoreOwner` from [Lifecycle `2.3.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.0-alpha03), and `ViewTreeSavedStateRegistryOwner` from [SavedState `1.1.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/savedstate#1.1.0-alpha01) when using a `View` within a `ComponentActivity`. ([aosp/1297993](https://android-review.googlesource.com/1300264), [aosp/1300264](https://android-review.googlesource.com/1298680))
+- Added support for `ViewTreeViewModelStoreOwner` from [Lifecycle `2.3.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.0-alpha03), and `ViewTreeSavedStateRegistryOwner` from [SavedState `1.1.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.1.0-alpha01) when using a `View` within a `ComponentActivity`. ([aosp/1297993](https://android-review.googlesource.com/1300264), [aosp/1300264](https://android-review.googlesource.com/1298680))
 
 **API Changes**
 
@@ -1702,10 +1706,10 @@ April 29, 2020
 
 **API Changes**
 
-- The `prepareCall()` method has been renamed to `registerForActivityResult()`, both on `ComponentActivity` here and in [Fragment `1.3.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha04). ([aosp/1278717](https://android-review.googlesource.com/1278717))
+- The `prepareCall()` method has been renamed to `registerForActivityResult()`, both on `ComponentActivity` here and in [Fragment `1.3.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha04). ([aosp/1278717](https://android-review.googlesource.com/1278717))
 - The `GetContents`, `OpenDocuments`, and `RequestPermissions` contracts have been renamed to `GetMultipleContents`, `OpenMultipleDocuments`, and `RequestMultiplePermissions`, respectively. ([aosp/1280161](https://android-review.googlesource.com/1280161))
 - `ComponentActivity` now implements the `ActivityResultRegisteryOwner` interface. ([aosp/1290888](https://android-review.googlesource.com/1290888))
-- - The `startActivityForResult()`/`onActivityResult()` and `onRequestPermissionsResult()` APIs on `ComponentActivity` have been deprecated. Please use the [Activity Result APIs](https://developer.android.com/training/basics/intents/result). ([b/154751887](https://issuetracker.google.com/issues/154751887))
+- - The `startActivityForResult()`/`onActivityResult()` and `onRequestPermissionsResult()` APIs on `ComponentActivity` have been deprecated. Please use the [Activity Result APIs](https://developer.android.com/training/basics/intents/result.md.txt). ([b/154751887](https://issuetracker.google.com/issues/154751887))
 
 **Bug Fixes**
 
@@ -1719,7 +1723,7 @@ April 1, 2020
 
 **New Features**
 
-- Added the `TakeVideo`, `PickContact`, `GetContent`, `GetContents`, `OpenDocument`, `OpenDocuments`, `OpenDocumentTree`, and `CreateDocument` contracts to the set of pre-built contracts provided by [`ActivityResultContracts`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts). ([aosp/1262482](https://android-review.googlesource.com/1262482), [aosp/1266916](https://android-review.googlesource.com/1266916), [aosp/1268960](https://android-review.googlesource.com/1268960))
+- Added the `TakeVideo`, `PickContact`, `GetContent`, `GetContents`, `OpenDocument`, `OpenDocuments`, `OpenDocumentTree`, and `CreateDocument` contracts to the set of pre-built contracts provided by [`ActivityResultContracts`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.md.txt). ([aosp/1262482](https://android-review.googlesource.com/1262482), [aosp/1266916](https://android-review.googlesource.com/1266916), [aosp/1268960](https://android-review.googlesource.com/1268960))
 - The Activity Result APIs now support launching an activity for result with an optional `ActivityOptionsCompat`. ([b/151860054](https://issuetracker.google.com/issues/151860054))
 
 **API Changes**
@@ -1737,7 +1741,7 @@ April 1, 2020
 - Fixed a `NullPointerException` in `ActivityResultRegistry` when attempting to deliver results to a callback that has not yet been re-registered after a configuration change; `ActivityResultRegistry` now holds onto these pending results and delivers them when the callback is re-registered. ([b/152137004](https://issuetracker.google.com/issues/152137004))
 
 > [!NOTE]
-> **Note:** when upgrading to Activity `1.2.0-alpha03`, you **must** upgrade to [Fragment `1.3.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha03) if you were previously using Fragment `1.3.0-alpha02` or if you want to use the `RequestPermission` or `RequestPermissions` contracts.
+> **Note:** when upgrading to Activity `1.2.0-alpha03`, you **must** upgrade to [Fragment `1.3.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha03) if you were previously using Fragment `1.3.0-alpha02` or if you want to use the `RequestPermission` or `RequestPermissions` contracts.
 
 ### Version 1.2.0-alpha02
 
@@ -1747,10 +1751,10 @@ March 18, 2020
 
 **New Features**
 
-- **ActivityResultRegistry** : `ComponentActivity` now provides an `ActivityResultRegistry` that lets you handle the `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Activity or Fragment, brings increased type safety via `ActivityResultContract`, and provides hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result). ([b/125158199](https://developer.android.com/issuetracker.google.com/issues/125158199))
+- **ActivityResultRegistry** : `ComponentActivity` now provides an `ActivityResultRegistry` that lets you handle the `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Activity or Fragment, brings increased type safety via `ActivityResultContract`, and provides hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result.md.txt). ([b/125158199](https://developer.android.com/issuetracker.google.com/issues/125158199))
 
 > [!NOTE]
-> **Note:** when upgrading to Activity `1.2.0-alpha02`, you **must** upgrade to [Fragment `1.3.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha02) or higher to use the `RequestPermission` or `RequestPermissions` Activity Result contracts.
+> **Note:** when upgrading to Activity `1.2.0-alpha02`, you **must** upgrade to [Fragment `1.3.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha02) or higher to use the `RequestPermission` or `RequestPermissions` Activity Result contracts.
 
 ### Version 1.2.0-alpha01
 
@@ -1760,7 +1764,7 @@ March 4, 2020
 
 **New Features**
 
-- Added support for the `ViewTreeLifecycleOwner.get(View)` API added in [Lifecycle `2.3.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.0-alpha01) such that it will return the Activity as the `LifecycleOwner` for any Views directly added to the Activity. ([aosp/1182955](https://android-review.googlesource.com/1182955))
+- Added support for the `ViewTreeLifecycleOwner.get(View)` API added in [Lifecycle `2.3.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.0-alpha01) such that it will return the Activity as the `LifecycleOwner` for any Views directly added to the Activity. ([aosp/1182955](https://android-review.googlesource.com/1182955))
 
 **Bug Fixes**
 
@@ -1769,7 +1773,7 @@ March 4, 2020
 ## Version 1.1.0
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`activity-ktx`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`activity-ktx`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.1.0
 
@@ -1829,7 +1833,7 @@ September 5, 2019
 
 **Bug fixes**
 
-- Activity now depends on [Lifecycle `2.2.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.2.0-alpha04).
+- Activity now depends on [Lifecycle `2.2.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.2.0-alpha04).
 
 ### Version 1.1.0-alpha02
 
@@ -1862,10 +1866,10 @@ September 5, 2019
 
 **Major Features of 1.0.0**
 
-- **ComponentActivity** : `ComponentActivity` serves as the new base class for `FragmentActivity` in [Fragment `1.1.0`](https://developer.android.com/jetpack/androidx/releases/fragment#1.1.0) and, by extension, `AppCompatActivity` in [AppCompat `1.1.0`](https://developer.android.com/jetpack/androidx/releases/appcompat#1.1.0).
-- **activity-ktx** : The `activity-ktx` module includes a `by viewModels` Kotlin property extension for accessing ViewModels. This module is automatically included when you include `fragment-ktx` from [Fragment `1.1.0`](https://developer.android.com/jetpack/androidx/releases/fragment#1.1.0).
-- **OnBackPressedDispatcher** : As a composable alternative to overriding `onBackPressed()`, you can now register a `OnBackPressedCallback` from any `LifecycleOwner` (such as a fragment) to intercept system back button events. A lambda with receiver version `addCallback` has been added to `activity-ktx`. See [Provide custom back navigation documentation](https://developer.android.com/guide/navigation/navigation-custom-back) for more details.
-- **onRetainCustomNonConfigurationInstance deprecation** : the `onRetainCustomNonConfigurationInstance()` and the related `getLastCustomNonConfigurationInstance()` APIs have been deprecated. It is strongly recommended to use [ViewModels](https://developer.android.com/topic/libraries/architecture/viewmodel) to store non-configuration state as they offer a composable solution suitable for any `ViewModelStoreOwner` that makes the ownership of the retained objects clear and provides an `onCleared()` callback for cleaning up resources when the activity is finally destroyed.
+- **ComponentActivity** : `ComponentActivity` serves as the new base class for `FragmentActivity` in [Fragment `1.1.0`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.1.0) and, by extension, `AppCompatActivity` in [AppCompat `1.1.0`](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#1.1.0).
+- **activity-ktx** : The `activity-ktx` module includes a `by viewModels` Kotlin property extension for accessing ViewModels. This module is automatically included when you include `fragment-ktx` from [Fragment `1.1.0`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.1.0).
+- **OnBackPressedDispatcher** : As a composable alternative to overriding `onBackPressed()`, you can now register a `OnBackPressedCallback` from any `LifecycleOwner` (such as a fragment) to intercept system back button events. A lambda with receiver version `addCallback` has been added to `activity-ktx`. See [Provide custom back navigation documentation](https://developer.android.com/guide/navigation/navigation-custom-back.md.txt) for more details.
+- **onRetainCustomNonConfigurationInstance deprecation** : the `onRetainCustomNonConfigurationInstance()` and the related `getLastCustomNonConfigurationInstance()` APIs have been deprecated. It is strongly recommended to use [ViewModels](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt) to store non-configuration state as they offer a composable solution suitable for any `ViewModelStoreOwner` that makes the ownership of the retained objects clear and provides an `onCleared()` callback for cleaning up resources when the activity is finally destroyed.
 
 ### Version 1.0.0-rc01
 
@@ -1905,7 +1909,7 @@ April 25th, 2019
 
 **API changes**
 
-This release makes significant changes to the handling of the `onBackPressed()`. See the [updated custom back documentation](https://developer.android.com/guide/navigation/navigation-custom-back) for more details.
+This release makes significant changes to the handling of the `onBackPressed()`. See the [updated custom back documentation](https://developer.android.com/guide/navigation/navigation-custom-back.md.txt) for more details.
 
 - The methods for `OnBackPressedCallback` and `OnBackPressedDispatcher` have been marked as `@MainThread`. ([aosp/943813](https://android-review.googlesource.com/943813))
 - The `handleOnBackPressed()` method no longer returns a `boolean`. Instead, `OnBackPressedCallback` is now an abstract class that can be enabled or disabled - only when the new `isEnabled()` method returns true will `handleOnBackPressed()` be called, in which you **must** handle the back button. ([aosp/944518](https://android-review.googlesource.com/944518))

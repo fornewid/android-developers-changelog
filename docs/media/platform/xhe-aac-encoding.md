@@ -4,6 +4,8 @@ url: https://developer.android.com/media/platform/xhe-aac-encoding
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/platform/llms.txt
+
 Starting in Android 17 QPR1 (API level 37.1 or
 `Build.VERSION_CODES_FULL.CINNAMON_BUN_1`), Android introduces platform support
 for [Extended High Efficiency Advanced Audio Coding (xHE-AAC)](https://www.iis.fraunhofer.de/en/ff/amm/broadcast-streaming/xheaac.html)
@@ -58,7 +60,7 @@ SDK `3700001` or higher).
 ## Query for xHE-AAC encoder support
 
 You must not assume xHE-AAC encoding is available on every device
-by calling [`MediaCodec.createByCodecName(...)`](https://developer.android.com/reference/android/media/MediaCodec#createByCodecName(java.lang.String))
+by calling [`MediaCodec.createByCodecName(...)`](https://developer.android.com/reference/android/media/MediaCodec.md.txt#createByCodecName(java.lang.String))
 with `"c2.android.xheaac.encoder"`.
 
 - Some devices may provide a hardware-accelerated xHE-AAC encoder from the chipset vendor rather than the platform software encoder.
@@ -150,7 +152,7 @@ public boolean isXheAacEncodingSupported() {
 
 After you have verified xHE-AAC support, configure your `MediaFormat` with
 `KEY_AAC_PROFILE` set to
-[`MediaCodecInfo.CodecProfileLevel.AACObjectXHE`](https://developer.android.com/reference/android/media/MediaCodecInfo.CodecProfileLevel#AACObjectXHE)
+[`MediaCodecInfo.CodecProfileLevel.AACObjectXHE`](https://developer.android.com/reference/android/media/MediaCodecInfo.CodecProfileLevel.md.txt#AACObjectXHE)
 (value `42`).
 
 ### Kotlin

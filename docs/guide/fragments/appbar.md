@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/fragments/appbar
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/fragments/llms.txt
+
 The [top app bar](https://material.io/design/components/app-bars-top.html)
 provides a consistent place along the top of your app window for displaying
 information and actions from the current screen.
@@ -11,7 +13,7 @@ information and actions from the current screen.
 
 Ownership of the app bar varies depending on the needs of your app. When
 using fragments, the app bar can be implemented as an
-[`ActionBar`](https://developer.android.com/reference/androidx/appcompat/app/ActionBar) that is owned
+[`ActionBar`](https://developer.android.com/reference/androidx/appcompat/app/ActionBar.md.txt) that is owned
 by the host activity or a toolbar within your fragment's layout.
 
 If all your screens use the same app bar that's always at the top and
@@ -34,23 +36,25 @@ The examples in this topic reference an `ExampleFragment` that contains
 an editable profile. The fragment inflates the following
 [XML-defined menu](https://developer.android.com/guide/topics/ui/menus#xml) in its app bar:
 
-    <!-- sample_menu.xml -->
-    <menu
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+```xml
+<!-- sample_menu.xml -->
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-        <item
-            android:id="@+id/action_settings"
-            android:icon="@drawable/ic_settings"
-            android:title="@string/settings"
-            app:showAsAction="ifRoom"/>
-        <item
-            android:id="@+id/action_done"
-            android:icon="@drawable/ic_done"
-            android:title="@string/done"
-            app:showAsAction="ifRoom|withText"/>
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/settings"
+        app:showAsAction="ifRoom"/>
+    <item
+        android:id="@+id/action_done"
+        android:icon="@drawable/ic_done"
+        android:title="@string/done"
+        app:showAsAction="ifRoom|withText"/>
 
-    </menu>
+</menu>
+```
 
 The menu contains two options: one for navigating to a profile screen
 and one to save any profile changes made.
@@ -62,13 +66,13 @@ bar is owned by an activity, fragments can interact with the app bar
 by overriding framework methods that are called during fragment creation.
 
 > [!NOTE]
-> **Note:** This guidance applies only when the app bar is owned by the activity. If your app bar is a toolbar that's included in a fragment layout, see the [Fragment-owned app bar](https://developer.android.com/guide/fragments/appbar#fragment) section.
+> **Note:** This guidance applies only when the app bar is owned by the activity. If your app bar is a toolbar that's included in a fragment layout, see the [Fragment-owned app bar](https://developer.android.com/guide/fragments/appbar.md.txt#fragment) section.
 
 ### Register with activity
 
 You must inform the system that your app bar fragment is participating
 in the population of the options menu. To do this, call
-[`setHasOptionsMenu(true)`](https://developer.android.com/reference/android/app/Fragment#setHasOptionsMenu(boolean))
+[`setHasOptionsMenu(true)`](https://developer.android.com/reference/android/app/Fragment.md.txt#setHasOptionsMenu(boolean))
 in your fragment's `onCreate(Bundle)` method, as shown in the following
 example:
 
@@ -108,9 +112,9 @@ which the fragments are added.
 ### Inflate the menu
 
 To merge your menu into the app bar's options menu, override
-[`onCreateOptionsMenu()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#onCreateOptionsMenu(android.view.Menu,%20android.view.MenuInflater))
+[`onCreateOptionsMenu()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#onCreateOptionsMenu(android.view.Menu,%20android.view.MenuInflater))
 in your fragment. This method receives the current app bar menu and a
-[`MenuInflater`](https://developer.android.com/reference/android/view/MenuInflater) as parameters. Use
+[`MenuInflater`](https://developer.android.com/reference/android/view/MenuInflater.md.txt) as parameters. Use
 the menu inflater to create an instance of your fragment's menu, and then
 merge it into the current menu, as shown in the following example:
 
@@ -144,7 +148,7 @@ Figure 2 shows the updated menu.
 
 Every activity and fragment that participates in the options menu can
 respond to touches. The fragment's
-[`onOptionsItemSelected()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#onOptionsItemSelected(android.view.MenuItem))
+[`onOptionsItemSelected()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#onOptionsItemSelected(android.view.MenuItem))
 receives the selected menu item as a parameter and returns a boolean
 to indicate whether the touch is consumed. Once an
 activity or fragment returns `true` from `onOptionsItemSelected()`, no
@@ -209,7 +213,7 @@ public class ExampleFragment extends Fragment {
 ### Dynamically modify the menu
 
 Place the logic to hide or show a button or change the icon in
-[`onPrepareOptionsMenu()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#onPrepareOptionsMenu(android.view.Menu)).
+[`onPrepareOptionsMenu()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#onPrepareOptionsMenu(android.view.Menu)).
 This method is called right before the menu is shown.
 
 Continuing with the previous example, the **Save** button should be
@@ -246,7 +250,7 @@ public class ExampleFragment extends Fragment {
 
 When you need to update the menu, such as when a user presses the
 **Edit** button to edit the profile info, call
-[`invalidateOptionsMenu()`](https://developer.android.com/reference/android/app/Activity#invalidateOptionsMenu())
+[`invalidateOptionsMenu()`](https://developer.android.com/reference/android/app/Activity.md.txt#invalidateOptionsMenu())
 on the host activity to request that the system call `onCreateOptionsMenu()`.
 After invalidation, you can make the updates in `onCreateOptionsMenu()`. Once
 the menu inflates, the system calls `onPrepareOptionsMenu()` and updates
@@ -280,22 +284,24 @@ public class ExampleFragment extends Fragment {
 
 If most screens in your app don't need an app bar, or if one
 screen needs a different app bar than the others, you can add a
-[`Toolbar`](https://developer.android.com/reference/androidx/appcompat/widget/Toolbar) to your
+[`Toolbar`](https://developer.android.com/reference/androidx/appcompat/widget/Toolbar.md.txt) to your
 fragment layout. Though you can add a `Toolbar` anywhere within your
 fragment's view hierarchy, you generally keep it at the top of
 the screen. To use the `Toolbar` in your fragment, provide an ID and
 obtain a reference to it in your fragment, as with any other
 view. You can also consider animating the toolbar using
-[`CoordinatorLayout`](https://developer.android.com/reference/androidx/coordinatorlayout/widget/CoordinatorLayout)
+[`CoordinatorLayout`](https://developer.android.com/reference/androidx/coordinatorlayout/widget/CoordinatorLayout.md.txt)
 behaviors.
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/myToolbar"
-        ... />
+```xml
+<androidx.appcompat.widget.Toolbar
+    android:id="@+id/myToolbar"
+    ... />
+```
 
 When using a fragment-owned app bar, Google recommends using the
 `Toolbar` APIs directly. Do *not* use
-[`setSupportActionBar()`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatActivity#setsupportactionbar)
+[`setSupportActionBar()`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatActivity.md.txt#setsupportactionbar)
 and the `Fragment` menu APIs, which are appropriate only for activity-owned app bars.
 
 ### Inflate the menu
@@ -367,14 +373,14 @@ public class ExampleFragment extends Fragment {
 ### Handle click events
 
 You can pass an
-[`OnMenuItemClickListener`](https://developer.android.com/reference/androidx/appcompat/widget/Toolbar.OnMenuItemClickListener)
+[`OnMenuItemClickListener`](https://developer.android.com/reference/androidx/appcompat/widget/Toolbar.OnMenuItemClickListener.md.txt)
 directly to the toolbar using the
-[`setOnMenuItemClickListener()`](https://developer.android.com/reference/androidx/appcompat/widget/Toolbar#setOnMenuItemClickListener(androidx.appcompat.widget.Toolbar.OnMenuItemClickListener))
+[`setOnMenuItemClickListener()`](https://developer.android.com/reference/androidx/appcompat/widget/Toolbar.md.txt#setOnMenuItemClickListener(androidx.appcompat.widget.Toolbar.OnMenuItemClickListener))
 method. This listener is invoked when the user selects a menu item
 from the action buttons presented at the end of the toolbar or the
 associated overflow. The selected
-[`MenuItem`](https://developer.android.com/reference/android/view/MenuItem) is passed to the listener's
-[`onMenuItemClick()`](https://developer.android.com/reference/android/view/MenuItem.OnMenuItemClickListener#onMenuItemClick(android.view.MenuItem))
+[`MenuItem`](https://developer.android.com/reference/android/view/MenuItem.md.txt) is passed to the listener's
+[`onMenuItemClick()`](https://developer.android.com/reference/android/view/MenuItem.OnMenuItemClickListener.md.txt#onMenuItemClick(android.view.MenuItem))
 method and can be used to consume the action, as shown in the following
 example:
 
@@ -509,4 +515,4 @@ public class ExampleFragment extends Fragment {
 ```
 
 > [!NOTE]
-> **Note:** When handling the navigation icon using the `Toolbar` API, the default activity behavior is not triggered. You can use [`requireActivity().onSupportNavigateUp()`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatActivity#onsupportnavigateup) to trigger the default Up behavior of moving to the [parent activity defined in your manifest](https://developer.android.com/training/appbar/up-action#declare-parent).
+> **Note:** When handling the navigation icon using the `Toolbar` API, the default activity behavior is not triggered. You can use [`requireActivity().onSupportNavigateUp()`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatActivity.md.txt#onsupportnavigateup) to trigger the default Up behavior of moving to the [parent activity defined in your manifest](https://developer.android.com/training/appbar/up-action#declare-parent).

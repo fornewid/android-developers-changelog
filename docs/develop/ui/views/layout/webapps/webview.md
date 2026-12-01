@@ -4,16 +4,24 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/webview
 source: md.txt
 ---
 
-Use [`WebView`](https://developer.android.com/reference/android/webkit/WebView) to deliver a web application or a web page as a part of a
-client app. The `WebView` class is an extension of Android's [`View`](https://developer.android.com/reference/android/view/View)
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
+Use [`WebView`](https://developer.android.com/reference/android/webkit/WebView.md.txt) to deliver a web application or a web page as a part of a
+client app. The `WebView` class is an extension of Android's [`View`](https://developer.android.com/reference/android/view/View.md.txt)
 class that lets you display web pages as a part of your activity layout. It
 doesn't include the features of a fully developed web browser, such as
 navigation controls or an address bar. All `WebView` does, by default, is show a
 web page.
 
+This document describes how to get started with `WebView`, how to bind
+JavaScript from your web page to client-side code in your Android app, how to
+handle page navigation, and how to manage windows when using `WebView`.
+
+## When to use WebView
+
 `WebView` can help you provide information in your app that you might need to
 update, such as an end-user agreement or a user guide. Within your Android app,
-you can create an [`Activity`](https://developer.android.com/reference/android/app/Activity) that contains a
+you can create an [`Activity`](https://developer.android.com/reference/android/app/Activity.md.txt) that contains a
 `WebView`, then use it to display your document that's hosted online.
 
 `WebView` can also help when your app provides data to the user that requires an
@@ -24,14 +32,10 @@ parsing the data and rendering it in an Android layout. Instead, you can design
 a web page that's tailored for Android-powered devices and then implement a
 `WebView` in your Android app that loads the web page.
 
-This document describes how to get started with `WebView`, how to bind
-JavaScript from your web page to client-side code in your Android app, how to
-handle page navigation, and how to manage windows when using `WebView`.
-
 ## Work with WebView on earlier versions of Android
 
 To safely use more-recent `WebView` capabilities on the device your app is
-running on, add the [Jetpack Webkit](https://developer.android.com/reference/androidx/webkit/package-summary) library. This is a static library you
+running on, add the [Jetpack Webkit](https://developer.android.com/reference/androidx/webkit/package-summary.md.txt) library. This is a static library you
 can add to your application to use `android.webkit` APIs that aren't available
 for earlier platform versions.
 
@@ -41,7 +45,7 @@ Add it to your `build.gradle` file as follows:
 
 ```kotlin
 dependencies {
-    implementation("androidx.webkit:webkit:1.8.0")
+    implementation("androidx.webkit:webkit:1.18.0")
 }
 ```
 
@@ -49,7 +53,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation ("androidx.webkit:webkit:1.8.0")
+    implementation ("androidx.webkit:webkit:1.18.0")
 }
 ```
 
@@ -59,7 +63,7 @@ Explore [the `WebView` example](https://github.com/android/views-widgets-samples
 
 To add a `WebView` to your app, you can include the `<WebView>` element in your
 activity layout or set the entire `Activity` window as a `WebView` in
-[`onCreate`](https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)).
+[`onCreate`](https://developer.android.com/reference/android/app/Activity.md.txt#onCreate(android.os.Bundle)).
 
 ### Add a WebView in the activity layout
 
@@ -74,7 +78,7 @@ activity's layout XML file:
 />
 ```
 
-To load a web page in the `WebView`, use [`loadUrl`](https://developer.android.com/reference/android/webkit/WebView#loadUrl(java.lang.String)), as shown in the
+To load a web page in the `WebView`, use [`loadUrl`](https://developer.android.com/reference/android/webkit/WebView.md.txt#loadUrl(java.lang.String)), as shown in the
 following example:
 
 ### Kotlin
@@ -92,7 +96,7 @@ myWebView.loadUrl("http://www.example.com");
 ```
 
 > [!NOTE]
-> **Note:** We recommend using [`WebViewCompat.navigate`](https://developer.android.com/develop/ui/views/layout/webapps/navigate) in Jetpack Webkit instead of `loadUrl` for improved history entry replacement, lifecycle callback tracking, and saved state header support. For more information, see [Enhanced page navigation with `WebViewCompat.navigate`](https://developer.android.com/develop/ui/views/layout/webapps/navigate).
+> **Note:** We recommend using [`WebViewCompat.navigate`](https://developer.android.com/develop/ui/views/layout/webapps/navigate.md.txt) in Jetpack Webkit instead of `loadUrl` for improved history entry replacement, lifecycle callback tracking, and saved state header support. For more information, see [Enhanced page navigation with `WebViewCompat.navigate`](https://developer.android.com/develop/ui/views/layout/webapps/navigate.md.txt).
 
 ### Add a WebView in onCreate()
 
@@ -153,10 +157,10 @@ myWebView.loadData(encodedHtml, "text/html", "base64");
 ```
 
 > [!NOTE]
-> **Note:** There are restrictions on what this HTML can do. See [`loadData`](https://developer.android.com/reference/android/webkit/WebView#loadData(java.lang.String,%20java.lang.String,%20java.lang.String)) and [`loadDataWithBaseURL`](https://developer.android.com/reference/android/webkit/WebView#loadDataWithBaseURL(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String)) for more info about encoding options.
+> **Note:** There are restrictions on what this HTML can do. See [`loadData`](https://developer.android.com/reference/android/webkit/WebView.md.txt#loadData(java.lang.String,%20java.lang.String,%20java.lang.String)) and [`loadDataWithBaseURL`](https://developer.android.com/reference/android/webkit/WebView.md.txt#loadDataWithBaseURL(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String)) for more info about encoding options.
 
 Your app must have access to the internet. To get internet access, request the
-[`INTERNET`](https://developer.android.com/reference/android/Manifest.permission#INTERNET) permission in your manifest file, as shown in the following
+[`INTERNET`](https://developer.android.com/reference/android/Manifest.permission.md.txt#INTERNET) permission in your manifest file, as shown in the following
 example:
 
 ```xml
@@ -168,11 +172,30 @@ example:
 
 You can customize your `WebView` by doing any of the following:
 
-- Enabling fullscreen support using [`WebChromeClient`](https://developer.android.com/reference/android/webkit/WebChromeClient). This class is also called when a `WebView` needs permission to alter the host app's UI, such as creating or closing windows or sending JavaScript dialogs to the user. To learn more about debugging in this context, read [Debug web
+- Enabling fullscreen support using [`WebChromeClient`](https://developer.android.com/reference/android/webkit/WebChromeClient.md.txt). This class is also called when a `WebView` needs permission to alter the host app's UI, such as creating or closing windows or sending JavaScript dialogs to the user. To learn more about debugging in this context, read [Debug web
   apps](https://developer.android.com/develop/ui/views/layout/webapps/debugging).
-- Handling events that impact content rendering, such as errors on form submissions or navigation using [`WebViewClient`](https://developer.android.com/reference/android/webkit/WebViewClient). You can also use this subclass to intercept URL loading.
-- Enabling JavaScript by modifying [`WebSettings`](https://developer.android.com/reference/android/webkit/WebSettings).
+- Handling events that impact content rendering, such as errors on form submissions or navigation using [`WebViewClient`](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt). You can also use this subclass to intercept URL loading.
+- Enabling JavaScript by modifying [`WebSettings`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt).
 - Using JavaScript to access Android framework objects that you have injected into a `WebView`.
+
+## Call WebView methods on the UI thread
+
+Call all `WebView` constructors and most `WebView` instance methods---including
+[`loadUrl()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#loadUrl(java.lang.String)), [`evaluateJavascript()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#evaluateJavascript(java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E)),
+[`addJavascriptInterface()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,%20java.lang.String)), [`postWebMessage()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#postWebMessage(android.webkit.WebMessage,%20android.net.Uri)),
+[`getSettings()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#getSettings()), and [`destroy()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#destroy())---on the app's UI thread.
+
+Starting in Android 17 QPR1 (API level 37.1), these `WebView` constructors and
+instance methods are annotated with `@UiThread`. When you compile against API
+level 37.1 or higher, Android Lint reports a `WrongThread` error if your code
+invokes them from a background thread. Static utility methods such as
+[`getCurrentWebViewPackage()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#getCurrentWebViewPackage()) and [`setDataDirectorySuffix()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#setDataDirectorySuffix(java.lang.String)) aren't
+annotated with `@UiThread`.
+
+If you run work on a background thread---such as in a coroutine or a
+`@JavascriptInterface` callback---dispatch `WebView` calls back to the UI thread
+using [`View.post()`](https://developer.android.com/reference/android/view/View.md.txt#post(java.lang.Runnable)), [`Activity.runOnUiThread()`](https://developer.android.com/reference/android/app/Activity.md.txt#runOnUiThread(java.lang.Runnable)), or
+`Dispatchers.Main`.
 
 ## Use JavaScript in WebView
 
@@ -184,8 +207,8 @@ create interfaces between your app code and your JavaScript code.
 
 JavaScript is disabled in a `WebView` by default. You can enable it through the
 `WebSettings` attached to your `WebView`. Retrieve `WebSettings` with
-[`getSettings`](https://developer.android.com/reference/android/webkit/WebView#getSettings()), then enable JavaScript with
-[`setJavaScriptEnabled`](https://developer.android.com/reference/android/webkit/WebSettings#setJavaScriptEnabled(boolean)).
+[`getSettings`](https://developer.android.com/reference/android/webkit/WebView.md.txt#getSettings()), then enable JavaScript with
+[`setJavaScriptEnabled`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setJavaScriptEnabled(boolean)).
 
 See the following example:
 
@@ -207,7 +230,7 @@ webSettings.setJavaScriptEnabled(true);
 `WebSettings` provides access to a variety of other settings that you might find
 useful. For example, if you're developing a web application that's designed
 specifically for the `WebView` in your Android app, then you can define a custom
-user agent string with [`setUserAgentString`](https://developer.android.com/reference/android/webkit/WebSettings#setUserAgentString(java.lang.String)), then query the custom user
+user agent string with [`setUserAgentString`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setUserAgentString(java.lang.String)), then query the custom user
 agent in your web page to verify that the client requesting your web page is
 your Android app.
 
@@ -216,11 +239,11 @@ your Android app.
 When developing a web application that's designed specifically for the `WebView`
 in your Android app, you can create interfaces between your JavaScript code and
 client-side Android code. For example, your JavaScript code can call a method in
-your Android code to display a [`Dialog`](https://developer.android.com/reference/android/app/Dialog), instead of using JavaScript's
+your Android code to display a [`Dialog`](https://developer.android.com/reference/android/app/Dialog.md.txt), instead of using JavaScript's
 `alert()` function.
 
 To bind a new interface between your JavaScript and Android code, call
-[`addJavascriptInterface`](https://developer.android.com/reference/android/webkit/WebView#addJavascriptInterface(java.lang.Object,%20java.lang.String)), passing it a class instance to bind to your
+[`addJavascriptInterface`](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,%20java.lang.String)), passing it a class instance to bind to your
 JavaScript and an interface name that your JavaScript can call to access the
 class.
 
@@ -228,7 +251,7 @@ class.
 > **Warning:** Using `addJavascriptInterface` lets JavaScript control your Android app. Although this can be useful, it can also be a dangerous security issue. When the HTML in the `WebView` is untrustworthy---for example, part or all of the HTML is provided by an unknown person or process---then an attacker can include HTML that executes your client-side code and possibly any code of the attacker's choosing. Therefore, don't use `addJavascriptInterface()` unless you wrote all of the HTML and JavaScript that appears in your `WebView`. Don't let the user navigate within your `WebView` to web pages that aren't your own. Instead, let the user's default browser application open foreign links. By default, the user's web browser opens all URL links, so this warning primarily applies if you handle page navigation yourself, as described in the following section.
 
 To learn more about communicating between JavaScript and native code, including
-more modern and secure APIs, see [Access native APIs with JSBridge](https://developer.android.com/develop/ui/views/layout/webapps/native-api-access-jsbridge).
+more modern and secure APIs, see [Access native APIs with JSBridge](https://developer.android.com/develop/ui/views/layout/webapps/native-api-access-jsbridge.md.txt).
 
 For example, you can include the following class in your Android app:
 
@@ -266,10 +289,10 @@ public class WebAppInterface {
 ```
 
 > [!CAUTION]
-> **Caution:** If you set your [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target) to 17 or later, add the `@JavascriptInterface` annotation to any method that you want to be available to your JavaScript. The method must be public. If you don't provide this annotation, the method isn't accessible by your web page.
+> **Caution:** If you set your [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target) to 17 or later, add the `@JavascriptInterface` annotation to any method that you want to be available to your JavaScript. The method must be public. If you don't provide this annotation, the method isn't accessible by your web page.
 
 In this example, the `WebAppInterface` class lets the web page create a
-[`Toast`](https://developer.android.com/reference/android/widget/Toast) message, using the `showToast()` method.
+[`Toast`](https://developer.android.com/reference/android/widget/Toast.md.txt) message, using the `showToast()` method.
 
 You can bind this class to the JavaScript that runs in your `WebView` with
 `addJavascriptInterface()`, as shown in the following example:
@@ -309,7 +332,7 @@ taps the button, the `showAndroidToast()` function uses the `Android` interface
 to call the `WebAppInterface.showToast()` method.
 
 > [!NOTE]
-> **Note:** The object that is bound to your JavaScript runs in another thread and not in the thread in which it is constructed.
+> **Note:** The object that is bound to your JavaScript runs in another thread and not in the thread in which it is constructed. If your bound object calls `WebView` methods, dispatch those calls back to the UI thread to avoid runtime errors and Android Lint `WrongThread` errors. For more information, see [Call WebView methods on the UI thread](https://developer.android.com/develop/ui/views/layout/webapps/webview.md.txt#ui-thread-requirements).
 
 ## Handle page navigation
 
@@ -324,9 +347,9 @@ by your `WebView`.
 > **Note:** For security reasons, the system's browser app doesn't share its application data with your app.
 
 To open links tapped by the user, provide a `WebViewClient` for your `WebView`
-using [`setWebViewClient`](https://developer.android.com/reference/android/webkit/WebView#setWebViewClient(android.webkit.WebViewClient)). All links the user taps load in your
+using [`setWebViewClient`](https://developer.android.com/reference/android/webkit/WebView.md.txt#setWebViewClient(android.webkit.WebViewClient)). All links the user taps load in your
 `WebView`. If you want more control over where a clicked link loads, create your
-own `WebViewClient` that overrides the [`shouldOverrideUrlLoading`](https://developer.android.com/reference/android/webkit/WebViewClient#shouldOverrideUrlLoading(android.webkit.WebView,%20android.webkit.WebResourceRequest))
+own `WebViewClient` that overrides the [`shouldOverrideUrlLoading`](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt#shouldOverrideUrlLoading(android.webkit.WebView,%20android.webkit.WebResourceRequest))
 method. The following example assumes that `MyWebViewClient` is an inner class
 of `Activity`.
 
@@ -391,7 +414,7 @@ Now when the user taps a link, the system calls the `shouldOverrideUrlLoading`
 method, which checks whether the URL host matches a specific domain, as defined
 in the preceding example. If it does match, then the method returns false and
 doesn't override the URL loading. It lets the `WebView` load the URL as usual.
-If the URL host doesn't match, then an [`Intent`](https://developer.android.com/reference/android/content/Intent) is created to launch the
+If the URL host doesn't match, then an [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) is created to launch the
 default `Activity` for handling URLs, which resolves to the user's default web
 browser.
 
@@ -399,13 +422,15 @@ browser.
 
 `WebView` applies restrictions when requesting resources and resolving links
 that use a custom URL scheme. For example, if you implement callbacks such as
-[`shouldOverrideUrlLoading`](https://developer.android.com/reference/android/webkit/WebViewClient#shouldOverrideUrlLoading(android.webkit.WebView,%20android.webkit.WebResourceRequest)) or [`shouldInterceptRequest`](https://developer.android.com/reference/android/webkit/WebViewClient#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest)), then
+[`shouldOverrideUrlLoading`](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt#shouldOverrideUrlLoading(android.webkit.WebView,%20android.webkit.WebResourceRequest)) or [`shouldInterceptRequest`](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest)), then
 `WebView` invokes them only for valid URLs.
 
 For example, `WebView` might not call your `shouldOverrideUrlLoading` method
 for links like this:
 
-    <a href="showProfile">Show Profile</a>
+```html
+<a href="showProfile">Show Profile</a>
+```
 
 Invalid URLs, like the one shown in the preceding example, are handled
 inconsistently in `WebView`, so we recommend using a well-formed URL instead.
@@ -415,7 +440,9 @@ controls.
 Instead of using a simple string in a link, as in the previous example, you can
 use a custom scheme such as the following:
 
-    <a href="example-app:showProfile">Show Profile</a>
+```html
+<a href="example-app:showProfile">Show Profile</a>
+```
 
 You can then handle this URL in your `shouldOverrideUrlLoading` method like
 this:
@@ -467,7 +494,7 @@ samples.
 
 When your `WebView` overrides URL loading, it automatically accumulates a
 history of visited web pages. You can navigate backward and forward through the
-history with [`goBack`](https://developer.android.com/reference/android/webkit/WebView#goBack()) and [`goForward`](https://developer.android.com/reference/android/webkit/WebView#goForward()).
+history with [`goBack`](https://developer.android.com/reference/android/webkit/WebView.md.txt#goBack()) and [`goForward`](https://developer.android.com/reference/android/webkit/WebView.md.txt#goForward()).
 
 For example, the following shows how your `Activity` can use the device Back
 button to navigate backward:
@@ -528,16 +555,16 @@ onBackPressedDispatcher.addCallback {
 }
 ```
 
-The [`canGoBack`](https://developer.android.com/reference/android/webkit/WebView#canGoBack()) method returns true if there is web page history for the
-user to visit. Likewise, you can use [`canGoForward`](https://developer.android.com/reference/android/webkit/WebView#canGoForward()) to check whether
+The [`canGoBack`](https://developer.android.com/reference/android/webkit/WebView.md.txt#canGoBack()) method returns true if there is web page history for the
+user to visit. Likewise, you can use [`canGoForward`](https://developer.android.com/reference/android/webkit/WebView.md.txt#canGoForward()) to check whether
 there is a forward history. If you don't perform this check, then after the user
 reaches the end of the history, `goBack` and `goForward` do nothing.
 
 To preserve the navigation history across activity recreation or background
-process reclamation, use [`saveState`](https://developer.android.com/reference/android/webkit/WebView#saveState(android.os.Bundle)) to serialize the WebView's
-navigation history into a `Bundle`, and [`restoreState`](https://developer.android.com/reference/android/webkit/WebView#restoreState(android.os.Bundle)) to restore it.
+process reclamation, use [`saveState`](https://developer.android.com/reference/android/webkit/WebView.md.txt#saveState(android.os.Bundle)) to serialize the WebView's
+navigation history into a `Bundle`, and [`restoreState`](https://developer.android.com/reference/android/webkit/WebView.md.txt#restoreState(android.os.Bundle)) to restore it.
 For guidance on safely managing saved state size limits and avoiding
-`TransactionTooLargeException`, see [Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state).
+`TransactionTooLargeException`, see [Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state.md.txt).
 
 ### Handle device configuration changes
 
@@ -545,14 +572,14 @@ During runtime, activity state changes occur when a device's configuration
 changes, such as when users rotate the device or dismiss an input method editor
 (IME). These changes cause a `WebView` object's activity to be destroyed and a
 new activity to be created, which also creates a new `WebView` object that loads
-the destroyed object's URL. You can use [`saveState`](https://developer.android.com/reference/android/webkit/WebView#saveState(android.os.Bundle)) within
-`onSaveInstanceState()` and [`restoreState`](https://developer.android.com/reference/android/webkit/WebView#restoreState(android.os.Bundle)) upon recreation to restore
+the destroyed object's URL. You can use [`saveState`](https://developer.android.com/reference/android/webkit/WebView.md.txt#saveState(android.os.Bundle)) within
+`onSaveInstanceState()` and [`restoreState`](https://developer.android.com/reference/android/webkit/WebView.md.txt#restoreState(android.os.Bundle)) upon recreation to restore
 the user's navigation context. For strategies to manage state size safely,
-see [Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state).
+see [Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state.md.txt).
 
 To modify your activity's default behavior, you can change how it handles
 `orientation` changes in your manifest. To learn more about handling
-configuration changes during runtime, read [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes).
+configuration changes during runtime, read [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt).
 
 ## Manage windows
 
@@ -563,8 +590,8 @@ windows.
 
 To keep your app more secure, it's best to prevent popups and new windows from
 opening. The safest way to implement this behavior is to pass `"true"` into
-[`setSupportMultipleWindows`](https://developer.android.com/reference/android/webkit/WebSettings#setSupportMultipleWindows(boolean)) but not override the
-[`onCreateWindow`](https://developer.android.com/reference/android/webkit/WebChromeClient#onCreateWindow(android.webkit.WebView,%20boolean,%20boolean,%20android.os.Message)) method, which `setSupportMultipleWindows()` depends on.
+[`setSupportMultipleWindows`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setSupportMultipleWindows(boolean)) but not override the
+[`onCreateWindow`](https://developer.android.com/reference/android/webkit/WebChromeClient.md.txt#onCreateWindow(android.webkit.WebView,%20boolean,%20boolean,%20android.os.Message)) method, which `setSupportMultipleWindows()` depends on.
 This logic prevents any page that uses `target="_blank"` in its links from
 loading.
 
@@ -579,4 +606,4 @@ maintaining a stable app.
 > **Caution:** `WebView` instances retain memory even after the view is removed from the layout. To prevent `Activity` memory leaks and out-of-memory (OOM) crashes, you must explicitly remove the `WebView` from its parent `ViewGroup` and invoke `destroy()` when the view is no longer needed.
 
 For more information about how to diagnose and optimize your app's memory
-footprint when using web content, see [Manage and diagnose WebView memory](https://developer.android.com/develop/ui/views/layout/webapps/manage-webview-memory).
+footprint when using web content, see [Manage and diagnose WebView memory](https://developer.android.com/develop/ui/views/layout/webapps/manage-webview-memory.md.txt).

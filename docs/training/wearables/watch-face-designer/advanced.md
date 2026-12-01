@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/watch-face-designer/advanc
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/watch-face-designer/llms.txt
+
 This page explains more advanced use cases for Watch Face Designer, including
 how to add support for subdials, [complications](https://developer.android.com/training/wearables/complications.md.txt), and color themes. To learn
 more about getting started, view the [basics](https://developer.android.com/training/wearables/watch-face-designer/basics.md.txt) guide.

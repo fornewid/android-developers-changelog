@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/compose/browse
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/compose/llms.txt
+
 A media app that runs on a TV needs to allow users to browse its content
 offerings, make a selection, and start playing content. The content browsing
 experience for apps of this type should be intuitive, and visually

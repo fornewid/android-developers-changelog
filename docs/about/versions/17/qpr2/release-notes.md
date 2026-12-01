@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/17/qpr2/release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/llms.txt
+
 ### Beta 7.1
 
 |---|---|
@@ -87,7 +89,7 @@ source: md.txt
 
 ### Android 17 QPR 2 Beta 7.1 (October 2026)
 
-Building on the [initial release of Android 17](https://developer.android.com/about/versions/17), we continue to
+Building on the [initial release of Android 17](https://developer.android.com/about/versions/17.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -108,7 +110,7 @@ You can the current SDK changes in the
 Android 17 QPR2 introduces new security restrictions on programmatic call
 forwarding to protect users from fraud. The system now parses and selectively
 restricts call-forwarding USSD codes (such as `*21#`) executed using the
-[`TelephonyManager.sendUssdRequest()` API](https://developer.android.com/reference/android/telephony/TelephonyManager#sendUssdRequest(java.lang.String,%20android.telephony.TelephonyManager.UssdResponseCallback,%20android.os.Handler)).
+[`TelephonyManager.sendUssdRequest()` API](https://developer.android.com/reference/android/telephony/TelephonyManager.md.txt#sendUssdRequest(java.lang.String,%20android.telephony.TelephonyManager.UssdResponseCallback,%20android.os.Handler)).
 
 - **API Restriction:** The `sendUssdRequest()` API is no longer accessible for call-forwarding codes using only the `CALL_PHONE` permission. Standard apps attempting to execute these codes in the background will be blocked and receive a `USSD_ERROR_NOT_ALLOWED` callback.
 - **System Confirmation:** To combat social engineering scams, users manually dialing call-forwarding codes in the system dialer will now see a new OS-level confirmation dialog before the command is executed.
@@ -119,8 +121,8 @@ restricts call-forwarding USSD codes (such as `*21#`) executed using the
 
 On devices running Android 17 QPR2 or higher, Android delivers
 *self-broadcasts* more efficiently to improve system health. A self-broadcast
-is a [broadcast](https://developer.android.com/develop/background-work/background-tasks/broadcasts) (for example, one sent with
-[`sendBroadcast()`](https://developer.android.com/reference/android/content/Context#sendBroadcast(android.content.Intent))) for which *all* of the receivers,
+is a [broadcast](https://developer.android.com/develop/background-work/background-tasks/broadcasts.md.txt) (for example, one sent with
+[`sendBroadcast()`](https://developer.android.com/reference/android/content/Context.md.txt#sendBroadcast(android.content.Intent))) for which *all* of the receivers,
 whether context-registered or declared in the manifest, run in the same process
 that sent the broadcast. If any receiver runs in a different process, the
 broadcast isn't a self-broadcast. The system hands self-broadcasts back to the
@@ -149,8 +151,8 @@ aren't affected.
 
 Make sure your app doesn't rely on self-broadcasts to do work in the
 background. Don't use self-broadcasts as a timer or keep-alive mechanism. To
-schedule background work, use [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent), or use
-[AlarmManager](https://developer.android.com/develop/background-work/services/alarms) for work that must happen at a specific time.
+schedule background work, use [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt), or use
+[AlarmManager](https://developer.android.com/develop/background-work/services/alarms.md.txt) for work that must happen at a specific time.
 For communication within a process, use direct calls such as callbacks or
 Kotlin flows instead of broadcasts.
 

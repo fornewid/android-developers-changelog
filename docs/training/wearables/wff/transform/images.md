@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/transform/images
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/transform/llms.txt
+
 In addition to static images on the watch face, animated images can bring a
 further dimension to the user experience.
 

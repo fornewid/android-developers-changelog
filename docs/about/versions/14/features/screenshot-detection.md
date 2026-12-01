@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/14/features/screenshot-detecti
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/14/features/llms.txt
+
 ![Message reads 'Pay app detected this screenshot'](https://developer.android.com/static/about/versions/14/images/screenshot-detection.svg) **Figure 1.** An example of the system-provided toast message that appears when the user takes a screenshot of an app that supports the screenshot detection API.
 
 To create a more-standardized experience for detecting screenshots,
@@ -25,10 +27,12 @@ current screen contents](https://developer.android.com/reference/androidx/test/c
 
 ## Implementation steps
 
-To add screenshot detection, declare the new [`DETECT_SCREEN_CAPTURE`](https://developer.android.com/reference/android/Manifest.permission#DETECT_SCREEN_CAPTURE)
+To add screenshot detection, declare the new [`DETECT_SCREEN_CAPTURE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#DETECT_SCREEN_CAPTURE)
 install-time permission:
 
-    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
+```xml
+<uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
+```
 
 Then, complete these steps for each activity in your app where users might
 capture screenshots:
@@ -107,7 +111,7 @@ capture screenshots:
 ## Control ability to capture screenshots
 
 If you don't want the contents of an app's activity to appear in screenshots, or
-on non-secure displays, set the [`FLAG_SECURE`](https://developer.android.com/reference/android/view/Display#FLAG_SECURE) display flag.
+on non-secure displays, set the [`FLAG_SECURE`](https://developer.android.com/reference/android/view/Display.md.txt#FLAG_SECURE) display flag.
 
 > [!NOTE]
 > **Note:** To provide transparency and user control, consider adding a setting in your app that allows users to toggle this flag.

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/cookbook/grid-ui-overla
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![Four star rating icon](https://developer.android.com/static/develop/adaptive-apps/cookbook/images/shared/four-star-rating.png)
 
 The Jetpack Compose [`Grid`](https://developer.android.com/develop/adaptive-apps/guides/grid.md.txt) API is designed for structural, two-dimensional screen

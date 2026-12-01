@@ -900,7 +900,7 @@ Windows]( https://dl.google.com/android/agde/release/98/20260126-194813/AndroidG
 | fixed | Reduced the overhead of the logcat tool window, and improved the performance of searching / filtering logcat items. |
 | fixed | An issue where processes sometimes didn't appear in the process list when attaching to a remote device. |
 | fixed | Issue where breakpoints would sometimes linger after being removed in the UI. |
-| fixed | An issue where an ILLEGAL_ACCESS_EXCEPTION was thrown by the the embedded JDK. |
+| fixed | An issue where an ILLEGAL_ACCESS_EXCEPTION was thrown by the embedded JDK. |
 
 ## April 2021 - v0.11
 

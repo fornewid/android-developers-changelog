@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/interop
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Interop Recipe
 
 This recipe demonstrates how to use `AndroidFragment` and `AndroidView` within a Navigation3 application.

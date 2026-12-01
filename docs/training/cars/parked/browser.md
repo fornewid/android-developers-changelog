@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/parked/browser
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/parked/llms.txt
+
 The Browsers category is in beta At this time, anyone can publish browsers to internal testing tracks on the Play Store. Publishing to closed testing, open testing, and production tracks will be permitted at a later date. [Nominate yourself to be an early access partner →](https://forms.gle/VsXEdDEBidxw8q8u8) ![](https://developer.android.com/static/images/picto-icons/test-tube-2.svg)
 
 Beyond the requirements described in [Build parked apps for cars](https://developer.android.com/training/cars/parked.md.txt) and

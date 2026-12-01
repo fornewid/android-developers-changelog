@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/divider
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 [Dividers](https://m3.material.io/components/divider/overview) are thin lines that separate items in lists or other
 containers. You can implement dividers in your app using the `HorizontalDivider`
 and `VerticalDivider` composables.

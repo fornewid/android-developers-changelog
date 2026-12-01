@@ -4,14 +4,16 @@ url: https://developer.android.com/about/versions/17/changes/messagequeue
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/llms.txt
+
 Beginning with Android 17, apps targeting Android 17 (API level 37)
 or higher receive a new lock-free implementation of
-[`android.os.MessageQueue`](https://developer.android.com/reference/android/os/MessageQueue). The new implementation improves performance and
+[`android.os.MessageQueue`](https://developer.android.com/reference/android/os/MessageQueue.md.txt). The new implementation improves performance and
 reduces missed frames, but may break clients that reflect on `MessageQueue`
 private fields and methods.
 
-Android 17 introduces a significant overhaul to how [`Looper`](https://developer.android.com/reference/android/os/Looper) and
-[`Handler`](https://developer.android.com/reference/android/os/Handler) work, by rewriting the underlying [`MessageQueue`](https://developer.android.com/reference/android/os/MessageQueue) class.
+Android 17 introduces a significant overhaul to how [`Looper`](https://developer.android.com/reference/android/os/Looper.md.txt) and
+[`Handler`](https://developer.android.com/reference/android/os/Handler.md.txt) work, by rewriting the underlying [`MessageQueue`](https://developer.android.com/reference/android/os/MessageQueue.md.txt) class.
 Since the first release of the Android operating system, `MessageQueue` relied
 on a single lock to manage the main thread's task queue. This design often
 caused lock contention; the main thread could be blocked by a background thread,
@@ -20,7 +22,7 @@ leading to dropped frames and UI jank.
 ## Mitigate impact
 
 Your app may be impacted by this change if it or its dependencies rely on
-[runtime reflection](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces) to peek inside `MessageQueue`. Avoid using runtime
+[runtime reflection](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt) to peek inside `MessageQueue`. Avoid using runtime
 reflection to inspect `MessageQueue`.
 
 With the legacy implementation, developers sometimes accessed private fields
@@ -43,7 +45,7 @@ the lock-free MessageQueue.
 #### Action
 
 Update to **Espresso 3.7.0** or newer. This version uses the
-[`TestLooperManager`](https://developer.android.com/reference/android/os/TestLooperManager) API, particularly new APIs that Android 16 introduced,
+[`TestLooperManager`](https://developer.android.com/reference/android/os/TestLooperManager.md.txt) API, particularly new APIs that Android 16 introduced,
 to safely interact with the `Looper` without relying on internal implementation
 details.
 
@@ -75,7 +77,7 @@ API level, you can temporarily disable the new implementation to verify if
 
 You can toggle the change using either of two options:
 
-1. The [**App Compatibility Changes** menu in **Developer Options**](https://developer.android.com/guide/app-compatibility/test-debug#toggle-dev-options).
+1. The [**App Compatibility Changes** menu in **Developer Options**](https://developer.android.com/guide/app-compatibility/test-debug.md.txt#toggle-dev-options).
 
 2. By running the following ADB command:
 

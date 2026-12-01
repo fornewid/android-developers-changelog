@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/cookbook/stylus-palm-re
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![Five star rating icon](https://developer.android.com/static/develop/adaptive-apps/cookbook/images/shared/five-star-rating.png)
 
 A stylus can be an exceptionally productive and creative tool. But when users

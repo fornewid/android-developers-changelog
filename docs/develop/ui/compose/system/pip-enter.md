@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/pip-enter
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Your app shouldn't enter PiP mode in the following situations:
 
 - If the video is stopped or paused.

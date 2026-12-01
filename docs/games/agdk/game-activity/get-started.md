@@ -96,7 +96,7 @@ which exposes native libraries and source code to your
    If you use earlier AGP versions, follow
    [the prefab documentation](https://developer.android.com/build/native-dependencies.md.txt?agpversion=4.0#native-dependencies-aars)
    for the corresponding configuration instructions.
-3. Import either the C/C++ static library or the C/++ source code into your
+3. Import either the C/C++ static library or the C/C++ source code into your
    project as follows.
 
    ### Static library
@@ -264,7 +264,7 @@ and [`android_app_set_key_event_filter`](https://developer.android.com/reference
 By default, `native_app_glue` library only allows motion events from
 [`SOURCE_TOUCHSCREEN`](https://developer.android.com/reference/android/view/InputDevice.md.txt#SOURCE_TOUCHSCREEN)
 input. Make sure to check out [the reference doc](https://developer.android.com/reference/games/game-activity/group/android-native-app-glue.md.txt#android_motion_event_filter)
-and the `android_native_app_glue` implmenetation code for the details.
+and the `android_native_app_glue` implementation code for the details.
 
 To handle input events, get a reference to the `android_input_buffer` with
 [`android_app_swap_input_buffers()`](https://developer.android.com/reference/games/game-activity/group/android-native-app-glue.md.txt#android_app_swap_input_buffers) in your game loop. These contain

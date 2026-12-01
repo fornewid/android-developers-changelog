@@ -4,6 +4,8 @@ url: https://developer.android.com/ai/gemini/live
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ai/gemini/llms.txt
+
 For applications that require real-time and low latency voice support, such as
 chatbots or agentic interactions, the **Gemini Live API** provides an optimized
 way to stream both input and output for a Gemini model. By using Firebase AI
@@ -30,7 +32,7 @@ Add the Firebase AI Logic library and App Check dependencies to your app-level
 ```groovy
 dependencies {
   // Import the Firebase BoM
-  implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+  implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
 
   // Add the dependencies for the Firebase AI Logic and App Check libraries
   // When using the BoM, you don't specify versions in Firebase library dependencies

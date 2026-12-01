@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/stylus-input/i
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/stylus-input/llms.txt
+
 The [`Brush`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush.md.txt) APIs provide you with the tools to
 define the visual style of your strokes. You can create brushes with different
 colors, sizes, and families to achieve a variety of looks.

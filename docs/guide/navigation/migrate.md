@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/migrate
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/llms.txt
+
 The [Navigation component](https://developer.android.com/topic/libraries/architecture/navigation) is a
 library that can manage complex navigation, transition animation, deep linking,
 and compile-time checked argument passing between the screens in your app.
@@ -16,19 +18,19 @@ use the Navigation component.
 
 At a high level, migration involves these steps:
 
-1. [Move screen-specific UI logic out of activities](https://developer.android.com/guide/navigation/migrate#move) - Move your app's UI
+1. [Move screen-specific UI logic out of activities](https://developer.android.com/guide/navigation/migrate.md.txt#move) - Move your app's UI
    logic out of activities, ensuring that each activity owns only the logic of
    global navigation UI components, such as a `Toolbar`, while delegating the
    implementation of each screen to a fragment or custom destination.
 
-2. [Integrate the Navigation component](https://developer.android.com/guide/navigation/migrate#integrate) - For each activity, build a
+2. [Integrate the Navigation component](https://developer.android.com/guide/navigation/migrate.md.txt#integrate) - For each activity, build a
    navigation graph which contains the one or more fragments managed by that
    activity. Replace fragment transactions with Navigation component operations.
 
-3. [Add activity destinations](https://developer.android.com/guide/navigation/migrate#add) - Replace `startActivity()` calls with
+3. [Add activity destinations](https://developer.android.com/guide/navigation/migrate.md.txt#add) - Replace `startActivity()` calls with
    actions using activity destinations.
 
-4. [Combine activities](https://developer.android.com/guide/navigation/migrate#combine) - Combine navigation graphs in cases where
+4. [Combine activities](https://developer.android.com/guide/navigation/migrate.md.txt#combine) - Combine navigation graphs in cases where
    multiple activities share a common layout.
 
 > [!IMPORTANT]
@@ -37,14 +39,14 @@ At a high level, migration involves these steps:
 ## Prerequisites
 
 This guide assumes that you have already migrated your app to use
-[AndroidX](https://developer.android.com/jetpack/androidx) libraries. If you have not done so,
-[migrate your project](https://developer.android.com/jetpack/androidx/migrate) to use AndroidX before
+[AndroidX](https://developer.android.com/jetpack/androidx.md.txt) libraries. If you have not done so,
+[migrate your project](https://developer.android.com/jetpack/androidx/migrate.md.txt) to use AndroidX before
 continuing.
 
 ## Move screen-specific UI logic out of activities
 
 > [!NOTE]
-> **Note:** This section contains guidance on introducing fragments to an activity-based app. If your app is already using fragments, you can skip ahead to the [Integrate the Navigation component](https://developer.android.com/guide/navigation/migrate#integrate) section.
+> **Note:** This section contains guidance on introducing fragments to an activity-based app. If your app is already using fragments, you can skip ahead to the [Integrate the Navigation component](https://developer.android.com/guide/navigation/migrate.md.txt#integrate) section.
 
 Activities are system-level components that facilitate a graphical interaction
 between your app and Android. Activities are registered in your app's manifest
@@ -90,12 +92,17 @@ host the fragment. This replaces the activity's current content view layout.
 For a simple view, you can use a `FrameLayout`, as shown in the following
 example `product_list_host`:
 
-    <FrameLayout
-       xmlns:app="http://schemas.android.com/apk/res-auto"
-       xmlns:android="http://schemas.android.com/apk/res/android"
-       android:id="@+id/main_content"
-       android:layout_height="match_parent"
-       android:layout_width="match_parent" />
+
+```xml
+<FrameLayout
+   xmlns:app="http://schemas.android.com/apk/res-auto"
+   xmlns:android="http://schemas.android.com/apk/res/android"
+   android:id="@+id/main_content"
+   android:layout_height="match_parent"
+   android:layout_width="match_parent" />
+```
+
+<br />
 
 The `id` attribute refers to the content section where we later add the
 fragment.
@@ -103,33 +110,15 @@ fragment.
 Next, in your activity's `onCreate()` function, modify the layout file reference
 in your activity's onCreate function to point to this new layout file:
 
-<br />
-
-### Kotlin
 
 ```kotlin
 class ProductListActivity : AppCompatActivity() {
-    ...
+    // ...
     override fun onCreate(savedInstanceState: Bundle?) {
-        ...
+        // ...
         // Replace setContentView(R.layout.product_list) with the line below
         setContentView(R.layout.product_list_host)
-        ...
-    }
-}
-```
-
-### Java
-
-```java
-public class ProductListActivity extends AppCompatActivity {
-    ...
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        ...
-        // Replace setContentView(R.layout.product_list); with the line below
-        setContentView(R.layout.product_list_host);
-        ...
+        // ...
     }
 }
 ```
@@ -145,18 +134,8 @@ Create a new fragment to manage the UI for your screen. It's a good practice to
 be consistent with your activity host name. The snippet below uses
 `ProductListFragment`, for example:
 
-### Kotlin
-
 ```kotlin
 class ProductListFragment : Fragment() {
-    // Leave empty for now.
-}
-```
-
-### Java
-
-```java
-public class ProductListFragment extends Fragment {
     // Leave empty for now.
 }
 ```
@@ -169,8 +148,6 @@ activity-based architecture, you likely have a lot of view creation logic
 happening in your activity's `onCreate()` function.
 
 Here's an example activity-based screen with UI logic that we need to move:
-
-### Kotlin
 
 ```kotlin
 class ProductListActivity : AppCompatActivity() {
@@ -211,53 +188,8 @@ class ProductListActivity : AppCompatActivity() {
 }
 ```
 
-### Java
-
-```java
-public class ProductListActivity extends AppCompatActivity {
-
-    // Views and/or ViewDataBinding references, adapters...
-    private ProductAdapter productAdapter;
-    private ProductListActivityBinding binding;
-
-    ...
-
-    // ViewModels, system services, other dependencies...
-    private ProductListViewModel viewModel;
-
-    ...
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        // View initialization logic
-        DataBindingUtil.setContentView(this, R.layout.product_list_activity);
-
-        // Post view initialization logic
-        // Connect adapters
-        productAdapter = new ProductAdapter(productClickCallback);
-        binding.productsList.setAdapter(productAdapter);
-
-        // Initialize ViewModels and other dependencies
-        ProductListViewModel viewModel = new ViewModelProvider(this).get(ProductListViewModel.java);
-
-        // Initialize view properties, set click listeners, etc.
-        binding.productsSearchBtn.setOnClickListener(v -> { ... });
-
-        // Subscribe to state
-        viewModel.getProducts().observe(this, myProducts ->
-            ...
-       );
-
-       // ...and so on
-   }
-```
-
 Your activity might also be controlling when and how the user navigates to the
 next screen, as shown in the following example:
-
-### Kotlin
 
 ```kotlin
     // Provided to ProductAdapter in ProductListActivity snippet.
@@ -272,26 +204,11 @@ next screen, as shown in the following example:
     }
 ```
 
-### Java
-
-```java
-// Provided to ProductAdapter in ProductListActivity snippet.
-private ProductClickCallback productClickCallback = this::show;
-
-private void show(Product product) {
-    Intent intent = new Intent(this, ProductActivity.class);
-    intent.putExtra(ProductActivity.KEY_PRODUCT_ID, product.getId());
-    startActivity(intent);
-}
-```
-
 Inside your fragment, you distribute this work between
-[`onCreateView()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#onCreateView(android.view.LayoutInflater,%20android.view.ViewGroup,%20android.os.Bundle))
+[`onCreateView()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#onCreateView(android.view.LayoutInflater,%20android.view.ViewGroup,%20android.os.Bundle))
 and
-[`onViewCreated()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#onViewCreated(android.view.View,%20android.os.Bundle)),
+[`onViewCreated()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#onViewCreated(android.view.View,%20android.os.Bundle)),
 with only the navigation logic remaining in the activity:
-
-### Kotlin
 
 ```kotlin
 class ProductListFragment : Fragment() {
@@ -339,68 +256,11 @@ class ProductListFragment : Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class ProductListFragment extends Fragment {
-
-    private ProductAdapter productAdapter;
-    private ProductListFragmentBinding binding;
-
-    // View initialization logic
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-            @Nullable ViewGroup container,
-            @Nullable Bundle savedInstanceState) {
-        binding = DataBindingUtil.inflate(
-                inflater,
-                R.layout.product_list_fragment,
-                container,
-                false);
-        return binding.getRoot();
-    }
-
-    // Post view initialization logic
-    @Override
-    public void onViewCreated(@NonNull View view,
-            @Nullable Bundle savedInstanceState) {
-
-        // Connect adapters
-        binding.productsList.setAdapter(productAdapter);
-
-        // Initialize ViewModels and other dependencies
-        ProductListViewModel viewModel = new ViewModelProvider(this)
-                .get(ProductListViewModel.class);
-
-        // Initialize view properties, set click listeners, etc.
-        binding.productsSearchBtn.setOnClickListener(...)
-
-        // Subscribe to state
-        viewModel.getProducts().observe(this, myProducts -> {
-            ...
-       });
-
-       // ...and so on
-
-    // Provided to ProductAdapter
-    private ProductClickCallback productClickCallback = new ProductClickCallback() {
-        @Override
-        public void onClick(Product product) {
-            if (getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
-                ((ProductListActivity) requireActivity()).show(product);
-            }
-        }
-    };
-    ...
-}
-```
-
 In `ProductListFragment`, notice that there is no call to
-[`setContentView()`](https://developer.android.com/reference/android/app/Activity#setContentView(int))
+[`setContentView()`](https://developer.android.com/reference/android/app/Activity.md.txt#setContentView(int))
 to inflate and connect the layout. In a fragment, `onCreateView()` initializes the
 root view. `onCreateView()` takes an instance of a
-[`LayoutInflater`](https://developer.android.com/reference/android/view/LayoutInflater) which can be used to
+[`LayoutInflater`](https://developer.android.com/reference/android/view/LayoutInflater.md.txt) which can be used to
 inflate the root view based on a layout resource file. This example reuses the
 existing `product_list` layout which was used by the activity because nothing
 needs to change to the layout itself.
@@ -416,8 +276,6 @@ move those to corresponding functions of the same name on the fragment.
 
 Once you have moved all of the UI logic down to the fragment, only navigation
 logic should remain in the activity.
-
-### Kotlin
 
 ```kotlin
 class ProductListActivity : AppCompatActivity() {
@@ -435,29 +293,8 @@ class ProductListActivity : AppCompatActivity() {
 }
 ```
 
-### Java
-
-```java
-public class ProductListActivity extends AppCompatActivity {
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.product_list_host);
-    }
-
-    public void show(Product product) {
-        Intent intent = new Intent(this, ProductActivity.class);
-        intent.putExtra(ProductActivity.KEY_PRODUCT_ID, product.getId());
-        startActivity(intent);
-    }
-}
-```
-
 The last step is to create an instance of the fragment in `onCreate()`, just
 after setting the content view:
-
-### Kotlin
 
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
@@ -474,24 +311,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
 }
 ```
 
-### Java
-
-```java
-@Override
-protected void onCreate(@Nullable Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    setContentView(R.layout.product_list_host);
-
-    if (savedInstanceState == null) {
-        ProductListFragment fragment = new ProductListFragment();
-        getSupportFragmentManager()
-                .beginTransaction()
-                .add(R.id.main_content, fragment)
-                .commit();
-    }
-}
-```
-
 As shown in this example, `FragmentManager` automatically saves and restores
 fragments over configuration changes, so you only need to add the fragment if
 the `savedInstanceState` is null.
@@ -503,8 +322,6 @@ fragment directly as arguments.
 
 In this example, the `ProductDetailsFragment` receives its arguments directly
 from the activity's intent extras:
-
-### Kotlin
 
 ```kotlin
 ...
@@ -524,26 +341,6 @@ if (savedInstanceState == null) {
 ...
 ```
 
-### Java
-
-```java
-...
-
-if (savedInstanceState == null) {
-    ProductDetailsFragment fragment = new ProductDetailsFragment();
-
-    // Intent extras and fragment Args are both of type android.os.Bundle.
-    fragment.setArguments(getIntent().getExtras());
-
-    getSupportFragmentManager()
-            .beginTransaction()
-            .add(R.id.main_content, fragment)
-            .commit();
-}
-
-...
-```
-
 At this point, you should be able to test running your app with the first screen
 updated to use a fragment. Continue to migrate the rest of your activity-based
 screens, taking time to test after each iteration.
@@ -554,7 +351,7 @@ Once you're using a fragment-based architecture, you are ready to start integrat
 
 First, add the most recent Navigation dependencies to your project, following
 the instructions in the
-[Navigation library release notes](https://developer.android.com/jetpack/androidx/releases/navigation).
+[Navigation library release notes](https://developer.android.com/jetpack/androidx/releases/navigation.md.txt).
 
 ### Create a navigation graph
 
@@ -576,21 +373,23 @@ your app. Before you can start to layout out your app's navigation visually, you
 need to configure a `NavHost` inside of the activity that is going to host this
 graph. Since we're using fragments, we can use the Navigation component's
 default `NavHost` implementation,
-[`NavHostFragment`](https://developer.android.com/reference/kotlin/androidx/navigation/fragment/NavHostFragment).
+[`NavHostFragment`](https://developer.android.com/reference/kotlin/androidx/navigation/fragment/NavHostFragment.md.txt).
 
 > [!NOTE]
 > **Note:** If your app uses multiple activities, each activity uses a separate navigation graph. To take full advantage of the Navigation component, your app should use multiple fragments in a single activity. However, activities can still benefit from the Navigation component. Note, however, that your app's UI must be visually broken up across several navigation graphs.
 
-A `NavHostFragment` is configured via a [`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView)
+A `NavHostFragment` is configured via a [`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView.md.txt)
 placed inside of a host activity, as shown in the following example:
 
-    <androidx.fragment.app.FragmentContainerView
-       android:name="androidx.navigation.fragment.NavHostFragment"
-       app:navGraph="@navigation/product_list_graph"
-       app:defaultNavHost="true"
-       android:id="@+id/main_content"
-       android:layout_width="match_parent"
-       android:layout_height="match_parent" />
+```xml
+<androidx.fragment.app.FragmentContainerView
+   android:name="androidx.navigation.fragment.NavHostFragment"
+   app:navGraph="@navigation/product_list_graph"
+   app:defaultNavHost="true"
+   android:id="@+id/main_content"
+   android:layout_width="match_parent"
+   android:layout_height="match_parent" />
+```
 
 The `app:NavGraph` attribute points to the navigation graph associated with this
 navigation host. Setting this property inflates the nav graph and sets the graph
@@ -598,29 +397,31 @@ property on the `NavHostFragment`. The `app:defaultNavHost` attribute ensures
 that your `NavHostFragment` intercepts the system Back button.
 
 If you're using top-level navigation such as a `DrawerLayout` or
-`BottomNavigationView`, this [`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView)
+`BottomNavigationView`, this [`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView.md.txt)
 replaces your main content view element. See
 [Update UI components with NavigationUI](https://developer.android.com/topic/libraries/architecture/navigation/navigation-ui)
 for examples.
 
-For a simple layout, you can include this [`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView)
+For a simple layout, you can include this [`FragmentContainerView`](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView.md.txt)
 element as a child of the root `ViewGroup`:
 
-    <FrameLayout
-       xmlns:app="http://schemas.android.com/apk/res-auto"
-       xmlns:android="http://schemas.android.com/apk/res/android"
-       android:layout_height="match_parent"
-       android:layout_width="match_parent">
+```xml
+<FrameLayout
+   xmlns:app="http://schemas.android.com/apk/res-auto"
+   xmlns:android="http://schemas.android.com/apk/res/android"
+   android:layout_height="match_parent"
+   android:layout_width="match_parent">
 
-    <androidx.fragment.app.FragmentContainerView
-       android:id="@+id/main_content"
-       android:name="androidx.navigation.fragment.NavHostFragment"
-       app:navGraph="@navigation/product_list_graph"
-       app:defaultNavHost="true"
-       android:layout_width="match_parent"
-       android:layout_height="match_parent" />
+<androidx.fragment.app.FragmentContainerView
+   android:id="@+id/main_content"
+   android:name="androidx.navigation.fragment.NavHostFragment"
+   app:navGraph="@navigation/product_list_graph"
+   app:defaultNavHost="true"
+   android:layout_width="match_parent"
+   android:layout_height="match_parent" />
 
-    </FrameLayout>
+</FrameLayout>
+```
 
 If you click on the **Design** tab at the bottom, you should see a graph similar
 to the one shown below. In the upper left hand side of the graph, under
@@ -646,13 +447,13 @@ animations and pop behavior.
 ### Remove fragment transactions
 
 Now that you are using the Navigation component, if you are navigating between fragment-based screens under the same activity, you can remove
-[`FragmentManager`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager)
+[`FragmentManager`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt)
 interactions.
 
 If your app is using multiple fragments under the same activity or top-level
 navigation such as a drawer layout or bottom navigation, then you are probably
 using a `FragmentManager` and
-[`FragmentTransactions`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction)
+[`FragmentTransactions`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt)
 to add or replace fragments in the main content section of your UI. This can now
 be replaced and simplified using the Navigation component by providing actions
 to link destinations within your graph and then navigating using the
@@ -665,8 +466,6 @@ migration for each scenario.
 
 If you have a single activity that manages multiple fragments, your activity
 code might look like this:
-
-### Kotlin
 
 ```kotlin
 class MainActivity : AppCompatActivity() {
@@ -703,46 +502,8 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-### Java
-
-```java
-public class MainActivity extends AppCompatActivity {
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        // Logic to load the starting destination when the activity is first created.
-        if (savedInstanceState == null) {
-            val fragment = ProductListFragment()
-            supportFragmentManager.beginTransaction()
-                    .add(R.id.fragment_container, fragment, ProductListFragment.TAG)
-                    .commit();
-        }
-    }
-
-    // Logic to navigate the user to another destination.
-    // This may include logic to initialize and set arguments on the destination
-    // fragment or even transition animations between the fragments (not shown here).
-    public void navigateToProductDetail(String productId) {
-        Fragment fragment = new ProductDetailsFragment();
-        Bundle args = new Bundle();
-        args.putInt(KEY_PRODUCT_ID, productId);
-        fragment.setArguments(args);
-
-        getSupportFragmentManager().beginTransaction()
-                .addToBackStack(ProductDetailsFragment.TAG)
-                .replace(R.id.fragment_container, fragment, ProductDetailsFragment.TAG)
-                .commit();
-    }
-}
-```
-
 Inside of the source destination, you might be invoking a navigation function in
 response to some event, as shown below:
-
-### Kotlin
 
 ```kotlin
 class ProductListFragment : Fragment() {
@@ -762,60 +523,42 @@ class ProductListFragment : Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class ProductListFragment extends Fragment  {
-    ...
-    @Override
-    public void onViewCreated(@NonNull View view,
-            @Nullable Bundle savedInstanceState) {
-    // In this example a callback is passed to respond to an item clicked in a RecyclerView
-        productAdapter = new ProductAdapter(productClickCallback);
-        binding.productsList.setAdapter(productAdapter);
-    }
-    ...
-
-    // The callback makes the call to the activity to make the transition.
-    private ProductClickCallback productClickCallback = product -> (
-        ((MainActivity) requireActivity()).navigateToProductDetail(product.getId())
-    );
-}
-```
-
 This can be replaced by updating your navigation graph to set
 the start destination and actions to link your destinations and define
 arguments where required:
 
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/product_list_graph"
-        app:startDestination="@id/product_list">
 
-        <fragment
-            android:id="@+id/product_list"
-            android:name="com.example.android.persistence.ui.ProductListFragment"
-            android:label="Product List"
-            tools:layout="@layout/product_list">
-            <action
-                android:id="@+id/navigate_to_product_detail"
-                app:destination="@id/product_detail" />
-        </fragment>
-        <fragment
-            android:id="@+id/product_detail"
-            android:name="com.example.android.persistence.ui.ProductDetailFragment"
-            android:label="Product Detail"
-            tools:layout="@layout/product_detail">
-            <argument
-                android:name="product_id"
-                app:argType="integer" />
-        </fragment>
-    </navigation>
+```xml
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/product_list_graph"
+    app:startDestination="@id/product_list">
+
+    <fragment
+        android:id="@+id/product_list"
+        android:name="com.example.android.persistence.ui.ProductListFragment"
+        android:label="Product List"
+        tools:layout="@layout/product_list">
+        <action
+            android:id="@+id/navigate_to_product_detail"
+            app:destination="@id/product_detail" />
+    </fragment>
+    <fragment
+        android:id="@+id/product_detail"
+        android:name="com.example.android.persistence.ui.ProductDetailFragment"
+        android:label="Product Detail"
+        tools:layout="@layout/product_detail">
+        <argument
+            android:name="product_id"
+            app:argType="integer" />
+    </fragment>
+</navigation>
+```
+
+<br />
 
 Then, you can update your activity:
-
-### Kotlin
 
 ```kotlin
 class MainActivity : AppCompatActivity() {
@@ -824,20 +567,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-    }
-}
-```
-
-### Java
-
-```java
-public class MainActivity extends AppCompatActivity {
-
-    // No need to load the start destination, handled automatically by the Navigation component
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
     }
 }
 ```
@@ -866,8 +595,6 @@ Inside the fragment, use `NavController` and the generated `Directions` class to
 provide type-safe arguments to the target destination, as shown in the following
 example:
 
-### Kotlin
-
 ```kotlin
 class ProductListFragment : Fragment() {
 
@@ -886,29 +613,6 @@ class ProductListFragment : Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class ProductListFragment extends Fragment  {
-    ...
-    @Override
-    public void onViewCreated(@NonNull View view,
-            @Nullable Bundle savedInstanceState) {
-        // In this example a callback is passed to respond to an item clicked in a RecyclerView
-        productAdapter = new ProductAdapter(productClickCallback);
-        binding.productsList.setAdapter(productAdapter);
-    }
-    ...
-
-    // The callback makes the call to the activity to make the transition.
-    private ProductClickCallback productClickCallback = product -> {
-        ProductListDirections.ViewProductDetails directions =
-                ProductListDirections.navigateToProductDetail(product.getId());
-        NavHostFragment.findNavController(this).navigate(directions);
-    };
-}
-```
-
 #### Top-Level Navigation
 
 If your app uses a `DrawerLayout`, you might have a lot of configuration logic
@@ -916,8 +620,6 @@ in your activity that manages opening and closing the drawer and navigating to
 other destinations.
 
 Your resulting activity might look something like this:
-
-### Kotlin
 
 ```kotlin
 class MainActivity : AppCompatActivity(),
@@ -994,146 +696,79 @@ private fun show(fragment: Fragment) {
 }
 ```
 
-### Java
-
-```java
-public class MainActivity extends AppCompatActivity
-        implements NavigationView.OnNavigationItemSelectedListener {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        DrawerLayout drawer = findViewById(R.id.drawer_layout);
-        NavigationView navigationView = findViewById(R.id.nav_view);
-        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
-                this,
-                drawer,
-                toolbar,
-                R.string.navigation_drawer_open,
-                R.string.navigation_drawer_close);
-        drawer.addDrawerListener(toggle);
-        toggle.syncState();
-
-        navigationView.setNavigationItemSelectedListener(this);
-    }
-
-    @Override
-    public void onBackPressed() {
-        DrawerLayout drawer = findViewById(R.id.drawer_layout);
-        if (drawer.isDrawerOpen(GravityCompat.START)) {
-            drawer.closeDrawer(GravityCompat.START);
-        } else {
-            super.onBackPressed();
-        }
-    }
-
-    @Override
-    public boolean onNavigationItemSelected(MenuItem item) {
-        // Handle navigation view item clicks here.
-        int id = item.getItemId();
-
-        if (id == R.id.home) {
-            Fragment homeFragment = new HomeFragment();
-            show(homeFragment);
-        } else if (id == R.id.gallery) {
-            Fragment galleryFragment = new GalleryFragment();
-            show(galleryFragment);
-        } else if (id == R.id.slide_show) {
-            Fragment slideShowFragment = new SlideShowFragment();
-            show(slideShowFragment);
-        } else if (id == R.id.tools) {
-            Fragment toolsFragment = new ToolsFragment();
-            show(toolsFragment);
-        }
-
-        DrawerLayout drawer = findViewById(R.id.drawer_layout);
-        drawer.closeDrawer(GravityCompat.START);
-        return true;
-    }
-
-    private void show(Fragment fragment) {
-
-        DrawerLayout drawerLayout = findViewById(R.id.drawer_layout);
-        FragmentManager fragmentManager = getSupportFragmentManager();
-
-        fragmentManager
-                .beginTransaction()
-                .replace(R.id.main_content, fragment)
-                .commit();
-
-        drawerLayout.closeDrawer(GravityCompat.START);
-    }
-}
-```
-
 After you have added the Navigation component to your project and created a
 navigation graph, add each of the content destinations from your graph (such as
 *Home* , *Gallery* , *SlideShow* , and *Tools* from the example above). Be sure
 that your menu item `id` values match their associated destination `id` values,
 as shown below:
 
-    <!-- activity_main_drawer.xml -->
-    <menu xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
-        tools:showIn="navigation_view">
 
-        <group android:checkableBehavior="single">
-            <item
-                android:id="@+id/home"
-                android:icon="@drawable/ic_menu_camera"
-                android:title="@string/menu_home" />
-            <item
-                android:id="@+id/gallery"
-                android:icon="@drawable/ic_menu_gallery"
-                android:title="@string/menu_gallery" />
-            <item
-                android:id="@+id/slide_show"
-                android:icon="@drawable/ic_menu_slideshow"
-                android:title="@string/menu_slideshow" />
-            <item
-                android:id="@+id/tools"
-                android:icon="@drawable/ic_menu_manage"
-                android:title="@string/menu_tools" />
-        </group>
-    </menu>
+```xml
+<!-- activity_main_drawer.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
 
-    <!-- activity_main_graph.xml -->
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/main_graph"
-        app:startDestination="@id/home">
-
-        <fragment
+    <group android:checkableBehavior="single">
+        <item
             android:id="@+id/home"
-            android:name="com.example.HomeFragment"
-            android:label="Home"
-            tools:layout="@layout/home" />
-
-        <fragment
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_home" />
+        <item
             android:id="@+id/gallery"
-            android:name="com.example.GalleryFragment"
-            android:label="Gallery"
-            tools:layout="@layout/gallery" />
-
-        <fragment
+            android:icon="@drawable/ic_menu_gallery"
+            android:title="@string/menu_gallery" />
+        <item
             android:id="@+id/slide_show"
-            android:name="com.example.SlideShowFragment"
-            android:label="Slide Show"
-            tools:layout="@layout/slide_show" />
-
-        <fragment
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_slideshow" />
+        <item
             android:id="@+id/tools"
-            android:name="com.example.ToolsFragment"
-            android:label="Tools"
-            tools:layout="@layout/tools" />
+            android:icon="@drawable/ic_menu_manage"
+            android:title="@string/menu_tools" />
+    </group>
+</menu>
+```
 
-    </navigation>
+<br />
+
+
+```xml
+<!-- activity_main_graph.xml -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_graph"
+    app:startDestination="@id/home">
+
+    <fragment
+        android:id="@+id/home"
+        android:name="com.example.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/home" />
+
+    <fragment
+        android:id="@+id/gallery"
+        android:name="com.example.GalleryFragment"
+        android:label="Gallery"
+        tools:layout="@layout/gallery" />
+
+    <fragment
+        android:id="@+id/slide_show"
+        android:name="com.example.SlideShowFragment"
+        android:label="Slide Show"
+        tools:layout="@layout/slide_show" />
+
+    <fragment
+        android:id="@+id/tools"
+        android:name="com.example.ToolsFragment"
+        android:label="Tools"
+        tools:layout="@layout/tools" />
+
+</navigation>
+```
+
+<br />
 
 If you match the `id` values from your menu and graph, then you can wire up the
 `NavController` for this activity to handle navigation automatically based on
@@ -1144,8 +779,6 @@ Your `MainActivity` can then be updated to wire up the `NavController` to the
 `Toolbar` and `NavigationView`.
 
 See the following snippet for an example:
-
-### Kotlin
 
 ```kotlin
 class MainActivity : AppCompatActivity()  {
@@ -1180,49 +813,6 @@ class MainActivity : AppCompatActivity()  {
 }
 ```
 
-### Java
-
-```java
-public class MainActivity extends AppCompatActivity {
-
-    private DrawerLayout drawerLayout;
-    private NavController navController;
-    private NavigationView navigationView;
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        drawerLayout = findViewById(R.id.drawer_layout);
-        NavHostFragment navHostFragment = (NavHostFragment)
-            getSupportFragmentManager().findFragmentById(R.id.main_content);
-        navController = navHostFragment.getNavController();
-        navigationView = findViewById(R.id.nav_view);
-
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        // Show and Manage the Drawer and Back Icon
-        NavigationUI.setupActionBarWithNavController(this, navController, drawerLayout);
-
-        // Handle Navigation item clicks
-        // This works with no further action on your part if the menu and destination id's match.
-        NavigationUI.setupWithNavController(navigationView, navController);
-
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        // Allows NavigationUI to support proper up navigation or the drawer layout
-        // drawer menu, depending on the situation.
-        return NavigationUI.navigateUp(navController, drawerLayout);
-
-    }
-}
-```
-
 You can use this same technique with both BottomNavigationView-based navigation
 and Menu-based navigation. See
 [Update UI components with NavigationUI](https://developer.android.com/topic/libraries/architecture/navigation/navigation-ui)
@@ -1243,23 +833,12 @@ transition from A to B.
 
 ![](https://developer.android.com/static/images/topic/libraries/architecture/navigation-migrate-two-graphs.png)
 
-### Kotlin
-
 ```kotlin
 fun navigateToProductDetails(productId: String) {
     val intent = Intent(this, ProductDetailsActivity::class.java)
     intent.putExtra(KEY_PRODUCT_ID, productId)
     startActivity(intent)
 }
-```
-
-### Java
-
-```java
-private void navigateToProductDetails(String productId) {
-    Intent intent = new Intent(this, ProductDetailsActivity.class);
-    intent.putExtra(KEY_PRODUCT_ID, productId);
-    startActivity(intent);
 ```
 
 Next, replace these with an activity destination in Graph A that represents the
@@ -1274,74 +853,73 @@ In the following example, Graph A defines an activity destination which takes a
 
 The XML representation of Graphs A and B might look like this:
 
-    <!-- Graph A -->
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/product_list_graph"
-        app:startDestination="@id/product_list">
 
-        <fragment
-            android:id="@+id/product_list"
-            android:name="com.example.android.persistence.ui.ProductListFragment"
-            android:label="Product List"
-            tools:layout="@layout/product_list_fragment">
-            <action
-                android:id="@+id/navigate_to_product_detail"
-                app:destination="@id/product_details_activity" />
-        </fragment>
+```xml
+<!-- Graph A -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/product_list_graph"
+    app:startDestination="@id/product_list">
 
-        <activity
-            android:id="@+id/product_details_activity"
-            android:name="com.example.android.persistence.ui.ProductDetailsActivity"
-            android:label="Product Details"
-            tools:layout="@layout/product_details_host">
+    <fragment
+        android:id="@+id/product_list"
+        android:name="com.example.android.persistence.ui.ProductListFragment"
+        android:label="Product List"
+        tools:layout="@layout/product_list_fragment">
+        <action
+            android:id="@+id/navigate_to_product_detail"
+            app:destination="@id/product_details_activity" />
+    </fragment>
 
-            <argument
-                android:name="product_id"
-                app:argType="integer" />
+    <activity
+        android:id="@+id/product_details_activity"
+        android:name="com.example.android.persistence.ui.ProductDetailsActivity"
+        android:label="Product Details"
+        tools:layout="@layout/product_details_host">
 
-        </activity>
+        <argument
+            android:name="product_id"
+            app:argType="integer" />
 
-    </navigation>
+    </activity>
 
-    <!-- Graph B -->
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        app:startDestination="@id/product_details">
+</navigation>
+```
 
-        <fragment
-            android:id="@+id/product_details"
-            android:name="com.example.android.persistence.ui.ProductDetailsFragment"
-            android:label="Product Details"
-            tools:layout="@layout/product_details_fragment">
-            <argument
-                android:name="product_id"
-                app:argType="integer" />
-        </fragment>
+<br />
 
-    </navigation>
+
+```xml
+<!-- Graph B -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/product_details">
+
+    <fragment
+        android:id="@+id/product_details"
+        android:name="com.example.android.persistence.ui.ProductDetailsFragment"
+        android:label="Product Details"
+        tools:layout="@layout/product_details_fragment">
+        <argument
+            android:name="product_id"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
+```
+
+<br />
 
 You can navigate to the host activity of Graph B using the same mechanisms you
 use to navigate to fragment destinations:
-
-### Kotlin
 
 ```kotlin
 fun navigateToProductDetails(productId: String) {
     val directions = ProductListDirections.navigateToProductDetail(productId)
     findNavController().navigate(directions)
 }
-```
-
-### Java
-
-```java
-private void navigateToProductDetails(String productId) {
-    ProductListDirections.NavigateToProductDetail directions =
-            ProductListDirections.navigateToProductDetail(productId);
-    Navigation.findNavController(getView()).navigate(directions);
 ```
 
 ### Pass activity destination args to a start destination fragment
@@ -1351,8 +929,6 @@ can pass these to the start destination directly as arguments, but you need to
 manually set your host's navigation graph inside the host activity's
 `onCreate()` method so that you can pass the intent extras as arguments to the
 fragment, as shown below:
-
-### Kotlin
 
 ```kotlin
 class ProductDetailsActivity : AppCompatActivity() {
@@ -1369,33 +945,11 @@ class ProductDetailsActivity : AppCompatActivity() {
 }
 ```
 
-### Java
-
-```java
-public class ProductDetailsActivity extends AppCompatActivity {
-
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        setContentView(R.layout.product_details_host);
-        NavHostFragment navHostFragment = (NavHostFragment)
-            getSupportFragmentManager().findFragmentById(R.id.main_content);
-        NavController navController = navHostFragment.getNavController();
-        navController
-                .setGraph(R.navigation.product_detail_graph, getIntent().getExtras());
-    }
-
-}
-```
-
 > [!NOTE]
 > **Note:** In this case, you should avoid setting the `app:NavGraph` attribute in the `NavHostFragment` definition, because doing so results in inflating and setting the navigation graph twice.
 
 The data can be pulled out of the fragment arguments `Bundle` using the
 generated args class, as shown in the following example:
-
-### Kotlin
 
 ```kotlin
 class ProductDetailsFragment : Fragment() {
@@ -1405,28 +959,6 @@ class ProductDetailsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val productId = args.productId
         ...
-    }
-    ...
-```
-
-### Java
-
-```java
-public class ProductDetailsFragment extends Fragment {
-
-    ProductDetailsArgs args;
-
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        args = ProductDetailsArgs.fromBundle(requireArguments());
-    }
-
-    @Override
-    public void onViewCreated(@NonNull View view,
-            @Nullable Bundle savedInstanceState) {
-       int productId = args.getProductId();
-       ...
     }
     ...
 ```
@@ -1443,81 +975,96 @@ The following example combines Graphs A and B from the previous section:
 
 **Before combining:**
 
-    <!-- Graph A -->
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/product_list_graph"
-        app:startDestination="@id/product_list">
 
-        <fragment
-            android:id="@+id/product_list"
-            android:name="com.example.android.persistence.ui.ProductListFragment"
-            android:label="Product List Fragment"
-            tools:layout="@layout/product_list">
-            <action
-                android:id="@+id/navigate_to_product_detail"
-                app:destination="@id/product_details_activity" />
-        </fragment>
-        <activity
-            android:id="@+id/product_details_activity"
-            android:name="com.example.android.persistence.ui.ProductDetailsActivity"
-            android:label="Product Details Host"
-            tools:layout="@layout/product_details_host">
-            <argument android:name="product_id"
-                app:argType="integer" />
-        </activity>
+```xml
+<!-- Graph A -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/product_list_graph"
+    app:startDestination="@id/product_list">
 
-    </navigation>
+    <fragment
+        android:id="@+id/product_list"
+        android:name="com.example.android.persistence.ui.ProductListFragment"
+        android:label="Product List Fragment"
+        tools:layout="@layout/product_list">
+        <action
+            android:id="@+id/navigate_to_product_detail"
+            app:destination="@id/product_details_activity" />
+    </fragment>
+    <activity
+        android:id="@+id/product_details_activity"
+        android:name="com.example.android.persistence.ui.ProductDetailsActivity"
+        android:label="Product Details Host"
+        tools:layout="@layout/product_details_host">
+        <argument android:name="product_id"
+            app:argType="integer" />
+    </activity>
 
-    <!-- Graph B -->
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/product_detail_graph"
-        app:startDestination="@id/product_details">
+</navigation>
+```
 
-        <fragment
-            android:id="@+id/product_details"
-            android:name="com.example.android.persistence.ui.ProductDetailsFragment"
-            android:label="Product Details"
-            tools:layout="@layout/product_details">
-            <argument
-                android:name="product_id"
-                app:argType="integer" />
-        </fragment>
-    </navigation>
+<br />
+
+
+```xml
+<!-- Graph B -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/product_detail_graph"
+    app:startDestination="@id/product_details">
+
+    <fragment
+        android:id="@+id/product_details"
+        android:name="com.example.android.persistence.ui.ProductDetailsFragment"
+        android:label="Product Details"
+        tools:layout="@layout/product_details">
+        <argument
+            android:name="product_id"
+            app:argType="integer" />
+    </fragment>
+</navigation>
+```
+
+<br />
 
 **After combining:**
 
-    <!-- Combined Graph A and B -->
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/product_list_graph"
-        app:startDestination="@id/product_list">
 
-        <fragment
-            android:id="@+id/product_list"
-            android:name="com.example.android.persistence.ui.ProductListFragment"
-            android:label="Product List Fragment"
-            tools:layout="@layout/product_list">
-            <action
-                android:id="@+id/navigate_to_product_detail"
-                app:destination="@id/product_details" />
-        </fragment>
+```xml
+<!-- Combined Graph A and B -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/product_list_graph"
+    app:startDestination="@id/product_list">
 
-        <fragment
-            android:id="@+id/product_details"
-            android:name="com.example.android.persistence.ui.ProductDetailsFragment"
-            android:label="Product Details"
-            tools:layout="@layout/product_details">
-            <argument
-                android:name="product_id"
-                app:argType="integer" />
-        </fragment>
+    <fragment
+        android:id="@+id/product_list"
+        android:name="com.example.android.persistence.ui.ProductListFragment"
+        android:label="Product List Fragment"
+        tools:layout="@layout/product_list">
+        <action
+            android:id="@+id/navigate_to_product_detail"
+            app:destination="@id/product_details" />
+    </fragment>
 
-    </navigation>
+    <fragment
+        android:id="@+id/product_details"
+        android:name="com.example.android.persistence.ui.ProductDetailsFragment"
+        android:label="Product Details"
+        tools:layout="@layout/product_details">
+        <argument
+            android:name="product_id"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
+```
+
+<br />
 
 Keeping your action names the same while merging can make this a seamless
 process, requiring no changes to your existing code base. For example,
@@ -1525,22 +1072,11 @@ process, requiring no changes to your existing code base. For example,
 this action now represents navigation to a fragment destination within the same
 `NavHost` instead of an activity destination:
 
-### Kotlin
-
 ```kotlin
 fun navigateToProductDetails(productId: String) {
     val directions = ProductListDirections.navigateToProductDetail(productId)
     findNavController().navigate(directions)
 }
-```
-
-### Java
-
-```java
-private void navigateToProductDetails(String productId) {
-    ProductListDirections.NavigateToProductDetail directions =
-            ProductListDirections.navigateToProductDetail(productId);
-    Navigation.findNavController(getView()).navigate(directions);
 ```
 
 ## Additional Resources

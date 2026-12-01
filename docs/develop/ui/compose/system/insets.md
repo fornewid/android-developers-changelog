@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/insets
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 [Video](https://www.youtube.com/watch?v=mlL6H-s0nF0)
 
 The Android platform is responsible for drawing the system UI, such as the

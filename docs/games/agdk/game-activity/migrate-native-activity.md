@@ -179,7 +179,7 @@ inside NDK. You must replace it with GameActivity's version of
 `native_app_glue`. Other than that, all `cmake` steps documented inside the
 getting started guide apply:
 
-- Import either the C/C++ static library or the C/++ source code into your
+- Import either the C/C++ static library or the C/C++ source code into your
   project as follows.
 
   ### Static library

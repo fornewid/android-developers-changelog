@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/designsystems/migrate-xml-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/designsystems/llms.txt
+
 When you introduce Compose in an existing app, you need to migrate your Material
 XML themes to use `MaterialTheme` for Compose components. This means your app's
 theming will have two sources of truth: the View-based theme and the Compose

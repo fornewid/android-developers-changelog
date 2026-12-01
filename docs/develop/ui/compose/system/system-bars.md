@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/system-bars
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Once your app targets SDK 35 or later, [edge-to-edge is enforced](https://developer.android.com/about/versions/15/behavior-changes-15.md.txt#edge-to-edge). The
 system status bar and gesture navigation bars are transparent, but the
 three-button navigation bar is translucent. Call `enableEdgeToEdge` to make this

@@ -4,11 +4,13 @@ url: https://developer.android.com/kotlin/build-better-apps
 source: md.txt
 ---
 
-[![](http://developer.android.com/static/images/cluster-illustrations/kotlin-hero.svg)](http://developer.android.com/kotlin/adopt-for-large-teams)
+> Documentation index: https://developer.android.com/kotlin/llms.txt
 
-### [Build Better Apps with Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams)
+[![](http://developer.android.com/static/images/cluster-illustrations/kotlin-hero.svg)](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt)
 
-Kotlin helps development teams improve app quality, boost productivity, and increase developer satisfaction. Read more to see why over 60% of professional Android developers use Kotlin. [Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams) [Try Kotlin now](http://developer.android.com/training/kotlinplayground)
+### [Build Better Apps with Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt)
+
+Kotlin helps development teams improve app quality, boost productivity, and increase developer satisfaction. Read more to see why over 60% of professional Android developers use Kotlin. [Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt) [Try Kotlin now](http://developer.android.com/training/kotlinplayground)
 
 *** ** * ** ***
 
@@ -30,13 +32,13 @@ Android developers report being happier with Kotlin. Satisfaction using Kotlin i
 
 ### Join over 5.8 million developers
 
-Kotlin is already used by over 60% of professional Android developers, and 95% of the top 1,000 Android apps contain Kotlin code. We provide first-class support for Kotlin across our tools and resources. In fact, Android development is [Kotlin-first](https://developer.android.com/kotlin/first).
+Kotlin is already used by over 60% of professional Android developers, and 95% of the top 1,000 Android apps contain Kotlin code. We provide first-class support for Kotlin across our tools and resources. In fact, Android development is [Kotlin-first](https://developer.android.com/kotlin/first.md.txt).
 
 We've also embraced Kotlin at Google. Over 70 of our apps contain Kotlin code.
 
 ### Build for quality
 
-Kotlin helps developers avoid Null Pointer Exceptions, the [#1 cause of crashes](https://developer.android.com/topic/performance/issues/crash#prevent-crashes-null-pointer) on Google Play. When looking at the top 1,000 apps on Google Play, it was evident apps that use Kotlin have 20% fewer crashes per user. As one example, after adopting Kotlin, the Google Home team saw a [33% decrease in Null Pointer Exception crashes](https://developer.android.com/stories/apps/google-home) over one year.
+Kotlin helps developers avoid Null Pointer Exceptions, the [#1 cause of crashes](https://developer.android.com/topic/performance/issues/crash.md.txt#prevent-crashes-null-pointer) on Google Play. When looking at the top 1,000 apps on Google Play, it was evident apps that use Kotlin have 20% fewer crashes per user. As one example, after adopting Kotlin, the Google Home team saw a [33% decrease in Null Pointer Exception crashes](https://developer.android.com/stories/apps/google-home.md.txt) over one year.
 
 ### Boost productivity
 
@@ -48,13 +50,13 @@ When the [Cash App team](https://www.youtube.com/watch?v=roSp-SsBPp4) started us
 
 Kotlin was the #4 most loved programming language in 2020 according to [Stack Overflow](https://insights.stackoverflow.com/survey/2020). This aligns with what we uncovered from surveying the Android developer community: Android developers report being happier with Kotlin, and satisfaction using Kotlin is 25 points higher than it is for other languages.
 
-As an example, after adopting Kotlin, Duolingo's internal developer satisfaction skyrocketed by [129 NPS points](https://developer.android.com/stories/apps/duolingo-kotlin), and Kotlin was a major factor cited in responses.
+As an example, after adopting Kotlin, Duolingo's internal developer satisfaction skyrocketed by [129 NPS points](https://developer.android.com/stories/apps/duolingo-kotlin.md.txt), and Kotlin was a major factor cited in responses.
 
 ## Learn how Kotlin helps teams succeed
 
-### [Developer Stories](http://developer.android.com/kotlin/stories)
+### [Developer Stories](http://developer.android.com/kotlin/stories.md.txt)
 
-Over 95% of the top 1000 Android apps contain Kotlin code. Read more to learn about how they took their apps to the next level with Kotlin. [View Developer Stories](http://developer.android.com/kotlin/stories)
+Over 95% of the top 1000 Android apps contain Kotlin code. Read more to learn about how they took their apps to the next level with Kotlin. [View Developer Stories](http://developer.android.com/kotlin/stories.md.txt)
 - [![Slack](https://developer.android.com/static/images/kotlin/apps/slack.png)](https://play.google.com/store/apps/details?id=com.Slack)
 - [![Lyft](https://developer.android.com/static/images/kotlin/apps/lyft.png)](https://play.google.com/store/apps/details?id=me.lyft.android)
 - [![Robinhood](https://developer.android.com/static/images/kotlin/apps/robinhood.png)](https://play.google.com/store/apps/details?id=com.robinhood.android)
@@ -91,6 +93,6 @@ Over 95% of the top 1000 Android apps contain Kotlin code. Read more to learn ab
 - [![Headspace](https://developer.android.com/static/images/kotlin/apps/headspace.png)](https://play.google.com/store/apps/details?id=com.getsomeheadspace.android)
 - [![Adobe Acrobat Reader](https://developer.android.com/static/images/kotlin/apps/adobe-acrobat-reader.png)](https://play.google.com/store/apps/details?id=com.adobe.reader)
 
-### [Have your team get started with adding Kotlin into your app](http://developer.android.com/kotlin/adopt-for-large-teams)
+### [Have your team get started with adding Kotlin into your app](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt)
 
-[Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams) [Try Kotlin now](http://developer.android.com/training/kotlinplayground)
+[Adopt Kotlin](http://developer.android.com/kotlin/adopt-for-large-teams.md.txt) [Try Kotlin now](http://developer.android.com/training/kotlinplayground)

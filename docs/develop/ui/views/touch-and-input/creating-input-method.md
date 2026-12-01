@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/creating-inp
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 An input method editor (IME) is a user control that lets users enter text. Android provides an
 extensible input-method framework that lets applications provide users alternative input methods,
 such as on-screen keyboards or speech input. After installing the IMEs, the user can select one from

@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/quizzes/android-ai-overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # Android AI-ML overview quiz
 
 <br />

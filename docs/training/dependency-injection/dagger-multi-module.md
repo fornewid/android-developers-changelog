@@ -4,6 +4,8 @@ url: https://developer.android.com/training/dependency-injection/dagger-multi-mo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
+
 > [!NOTE]
 > **Note:** In this page, references to modules refer to Gradle modules and not to Dagger modules.
 
@@ -12,7 +14,7 @@ In a multi-module project that ships as a single APK with no feature
 modules, it's common to have an `app` module that can depend on most
 modules of your project and a `base` or `core` module that the rest of the
 modules usually depend on. The `app` module typically contains your
-[`Application`](https://developer.android.com/reference/android/app/Application) class, whereas the `base`
+[`Application`](https://developer.android.com/reference/android/app/Application.md.txt) class, whereas the `base`
 module contains all common classes shared across all modules in your project.
 
 The `app` module is a good place to declare your application component (for
@@ -63,7 +65,7 @@ objects from that module, create and expose a Dagger module with `@Provides` or
 
 ## Implementation with Dagger subcomponents
 
-The [Using Dagger in Android apps](https://developer.android.com/training/dependency-injection/dagger-android#dagger-subcomponents) doc page covers how to create and use
+The [Using Dagger in Android apps](https://developer.android.com/training/dependency-injection/dagger-android.md.txt#dagger-subcomponents) doc page covers how to create and use
 subcomponents. However, you cannot use the same code because
 feature modules don't know about the `app` module. As an example, if you think
 about a typical Login flow and the code we have in the previous page, it doesn't
@@ -215,7 +217,7 @@ project with feature modules
 
 In Dagger, components need to know about their subcomponents. This information
 is included in a Dagger module added to the parent component (like the
-`SubcomponentsModule` module in [Using Dagger in Android apps](https://developer.android.com/training/dependency-injection/dagger-android#dagger-subcomponents)).
+`SubcomponentsModule` module in [Using Dagger in Android apps](https://developer.android.com/training/dependency-injection/dagger-android.md.txt#dagger-subcomponents)).
 
 Unfortunately, with the reversed dependency between the app and the
 feature module, the subcomponent is not visible from the `app` module because
@@ -353,7 +355,7 @@ dependencies parameter of the component annotation. Because `LoginActivity` will
 be injected by Dagger, add the `inject()` method to the interface.
 
 > [!NOTE]
-> **Note:** `LoginComponent` is annotated with `@Component` and not with `@Subcomponent` as you did in the [Using Dagger in an Android app page](https://developer.android.com/training/dependency-injection/dagger-android#dagger-subcomponents).
+> **Note:** `LoginComponent` is annotated with `@Component` and not with `@Subcomponent` as you did in the [Using Dagger in an Android app page](https://developer.android.com/training/dependency-injection/dagger-android.md.txt#dagger-subcomponents).
 
 When creating a `LoginComponent`, an instance of `AppComponent` needs to be
 passed in. Use the component factory to do it:

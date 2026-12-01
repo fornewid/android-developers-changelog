@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/input-compat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 On large screen devices, users often interact with apps using a keyboard, mouse,
 trackpad, stylus, or gamepad. To enable your app to accept input from external
 devices, do the following:

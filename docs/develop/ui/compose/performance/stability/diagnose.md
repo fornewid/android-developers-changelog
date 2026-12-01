@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/performance/stability/diag
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/performance/stability/llms.txt
+
 If you are experiencing performance issues that result from unnecessary or
 excessive recomposition, you should debug the stability of your app. This guide
 outlines several methods for doing so.
@@ -13,7 +15,7 @@ outlines several methods for doing so.
 > for Compose performance](http://goo.gle/compose-performance).
 
 > [!NOTE]
-> **Note:** If you would like more information about how to measure performance properly, see the [Macrobenchmark guide](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview).
+> **Note:** If you would like more information about how to measure performance properly, see the [Macrobenchmark guide](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt).
 
 ## Layout Inspector
 
@@ -24,7 +26,7 @@ recomposed or skipped a component.
 ![Recomposition and skips counts in the Layout Inspector](https://developer.android.com/static/develop/ui/compose/images/performance/stability/layout-inspector.png)
 
 > [!NOTE]
-> **Note:** Don't rely on recomposition counts alone to judge performance. Skipping a composable isn't free---Compose stores each parameter in the slot table and compares parameters on every recomposition pass, and an expensive `.equals()` check on a skipped composable can take longer than recomposing a lightweight composable. Always verify real frame timing and CPU impact using [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview) or composition tracing.
+> **Note:** Don't rely on recomposition counts alone to judge performance. Skipping a composable isn't free---Compose stores each parameter in the slot table and compares parameters on every recomposition pass, and an expensive `.equals()` check on a skipped composable can take longer than recomposing a lightweight composable. Always verify real frame timing and CPU impact using [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt) or composition tracing.
 
 ## Compose compiler reports
 
@@ -44,12 +46,14 @@ a compiler flag. The [exact setup](https://github.com/JetBrains/kotlin/blob/mast
 project, but for projects using the [Compose compiler gradle plugin](https://developer.android.com/develop/ui/compose/compiler) you can
 add the following in each module's `build.gradle` file.
 
-      android { ... }
+```kotlin
+  android { ... }
 
-      composeCompiler {
-        reportsDestination = layout.buildDirectory.dir("compose_compiler")
-        metricsDestination = layout.buildDirectory.dir("compose_compiler")
-      }
+  composeCompiler {
+    reportsDestination = layout.buildDirectory.dir("compose_compiler")
+    metricsDestination = layout.buildDirectory.dir("compose_compiler")
+  }
+```
 
 Compose compiler reports will now be generated when building your project.
 
@@ -79,13 +83,15 @@ module, including the stability of their parameters, and whether they are
 restartable or skippable. The following is a hypothetical example from
 [JetSnack](https://github.com/android/compose-samples/tree/master/Jetsnack):
 
-    restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun SnackCollection(
-      stable snackCollection: SnackCollection
-      stable onSnackClick: Function1<Long, Unit>
-      stable modifier: Modifier? = @static Companion
-      stable index: Int = @static 0
-      stable highlight: Boolean = @static true
-    )
+```kotlin
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun SnackCollection(
+  stable snackCollection: SnackCollection
+  stable onSnackClick: Function1<Long, Unit>
+  stable modifier: Modifier? = @static Companion
+  stable index: Int = @static 0
+  stable highlight: Boolean = @static true
+)
+```
 
 In this example, every parameter of `SnackCollection` is marked `stable`, so
 Compose compares each parameter using structural equality (`Object.equals()`).
@@ -97,21 +103,23 @@ mode](https://developer.android.com/develop/ui/compose/performance/stability/str
 so Compose compares them using instance equality (`===`) instead.
 
 Alternatively, consider another example generated with
-[Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) disabled:
+[Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt) disabled:
 
-    restartable scheme("[androidx.compose.ui.UiComposable]") fun HighlightedSnacks(
-      stable index: Int
-      unstable snacks: List<Snack>
-      stable onSnackClick: Function1<Long, Unit>
-      stable modifier: Modifier? = @static Companion
-    )
+```kotlin
+restartable scheme("[androidx.compose.ui.UiComposable]") fun HighlightedSnacks(
+  stable index: Int
+  unstable snacks: List<Snack>
+  stable onSnackClick: Function1<Long, Unit>
+  stable modifier: Modifier? = @static Companion
+)
+```
 
 When strong skipping mode is disabled (prior to Kotlin 2.0.20), the
 `HighlightedSnacks` composable is not skippable---Compose never skips it during
 recomposition, even if none of its parameters have changed, because of the
 `unstable` parameter `snacks`.
 
-With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) enabled (the default in Kotlin 2.0.20 and
+With [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt) enabled (the default in Kotlin 2.0.20 and
 higher), `HighlightedSnacks` is marked `skippable`, and Compose compares the
 `unstable` parameter `snacks` using instance equality (`===`). As a result,
 Compose skips `HighlightedSnacks` if the same `List` reference is passed, and
@@ -122,26 +130,30 @@ only recomposes it if a newly allocated `List` instance is passed.
 The file `classes.txt` contains a similar report on the classes in the given
 module. The following snippet is the output for the class `Snack`:
 
-    unstable class Snack {
-      stable val id: Long
-      stable val name: String
-      stable val imageUrl: String
-      stable val price: Long
-      stable val tagline: String
-      unstable val tags: Set<String>
-      <runtime stability> = Unstable
-    }
+```kotlin
+unstable class Snack {
+  stable val id: Long
+  stable val name: String
+  stable val imageUrl: String
+  stable val price: Long
+  stable val tagline: String
+  unstable val tags: Set<String>
+  <runtime stability> = Unstable
+}
+```
 
 For reference, the following is the definition of `Snack`:
 
-    data class Snack(
-        val id: Long,
-        val name: String,
-        val imageUrl: String,
-        val price: Long,
-        val tagline: String = "",
-        val tags: Set<String> = emptySet()
-    )
+```kotlin
+data class Snack(
+    val id: Long,
+    val name: String,
+    val imageUrl: String,
+    val price: Long,
+    val tagline: String = "",
+    val tags: Set<String> = emptySet()
+)
+```
 
 The Compose compiler has marked `Snack` as unstable. This is because the type of
 the `tags` parameter is `Set<String>`. This is an immutable type, given that it
@@ -156,4 +168,4 @@ immutability of this class as it only sees the declared type. It therefore marks
 `tags` as unstable.
 
 > [!NOTE]
-> **Note:** Under [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping), an `unstable` class or collection property isn't automatically a problem that needs to be fixed. Unstable types skip recomposition using instance equality (`===`), which can be faster than running structural `.equals()` checks on large collections. Only modify stability if a data source frequently allocates new instances of the class with identical values and benchmarks confirm a performance bottleneck. For more information, see the [Fix stability issues](https://developer.android.com/develop/ui/compose/performance/stability/fix) guide.
+> **Note:** Under [Strong skipping mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping.md.txt), an `unstable` class or collection property isn't automatically a problem that needs to be fixed. Unstable types skip recomposition using instance equality (`===`), which can be faster than running structural `.equals()` checks on large collections. Only modify stability if a data source frequently allocates new instances of the class with identical values and benchmarks confirm a performance bottleneck. For more information, see the [Fix stability issues](https://developer.android.com/develop/ui/compose/performance/stability/fix.md.txt) guide.

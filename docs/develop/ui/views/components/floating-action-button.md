@@ -4,7 +4,9 @@ url: https://developer.android.com/develop/ui/views/components/floating-action-b
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add components in Compose. [Floating Action Button →](https://developer.android.com/develop/ui/compose/components/fab) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
+Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add components in Compose. [Floating Action Button →](https://developer.android.com/develop/ui/compose/components/fab.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
 
@@ -21,7 +23,7 @@ FAB](https://m3.material.io/components/floating-action-button/overview)
 ## Add the floating action button to your layout
 
 The following code shows how the
-[`FloatingActionButton`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton)
+[`FloatingActionButton`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton.md.txt)
 appears in your layout file:
 
 ```xml
@@ -42,16 +44,16 @@ palette](https://developer.android.com/guide/topics/ui/look-and-feel/themes#Colo
 You can configure other FAB properties using XML attributes or corresponding
 methods, such as the following:
 
-- The size of the FAB, using the `app:fabSize` attribute or the [`setSize()`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton#setSize(int)) method
-- The ripple color of the FAB, using the `app:rippleColor` attribute or the [`setRippleColor()`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton#setRippleColor(int)) method
-- The FAB icon, using the `android:src` attribute or the [`setImageDrawable()`](https://developer.android.com/reference/android/widget/ImageView#setImageDrawable(android.graphics.drawable.Drawable)) method
+- The size of the FAB, using the `app:fabSize` attribute or the [`setSize()`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton.md.txt#setSize(int)) method
+- The ripple color of the FAB, using the `app:rippleColor` attribute or the [`setRippleColor()`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton.md.txt#setRippleColor(int)) method
+- The FAB icon, using the `android:src` attribute or the [`setImageDrawable()`](https://developer.android.com/reference/android/widget/ImageView.md.txt#setImageDrawable(android.graphics.drawable.Drawable)) method
 
 ## Respond to button taps
 
 You can then apply an
-[`View.OnClickListener`](https://developer.android.com/reference/android/view/View.OnClickListener) to
+[`View.OnClickListener`](https://developer.android.com/reference/android/view/View.OnClickListener.md.txt) to
 handle FAB taps. For example, the following code displays a
-[`Snackbar`](https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar) when
+[`Snackbar`](https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar.md.txt) when
 the user taps the FAB:
 
 ### Kotlin
@@ -80,4 +82,4 @@ fab.setOnClickListener(new View.OnClickListener() {
 
 For more information about the capabilities of the FAB, see the API reference
 for the
-[`FloatingActionButton`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton).
+[`FloatingActionButton`](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/FloatingActionButton.md.txt).

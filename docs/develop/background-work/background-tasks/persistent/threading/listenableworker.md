@@ -30,12 +30,11 @@ one of two ways:
 If you wanted to execute some work based on an asynchronous callback, you would
 do something like this:
 
-### Kotlin
 
 ```kotlin
 class CallbackWorker(
-        context: Context,
-        params: WorkerParameters
+    context: Context,
+    params: WorkerParameters
 ) : ListenableWorker(context, params) {
     override fun startWork(): ListenableFuture<Result> {
         return CallbackToFutureAdapter.getFuture { completer ->
@@ -64,55 +63,17 @@ class CallbackWorker(
 }
 ```
 
-### Java
-
-```java
-public class CallbackWorker extends ListenableWorker {
-
-    public CallbackWorker(Context context, WorkerParameters params) {
-        super(context, params);
-    }
-
-    @NonNull
-    @Override
-    public ListenableFuture<Result> startWork() {
-        return CallbackToFutureAdapter.getFuture(completer -> {
-            Callback callback = new Callback() {
-                int successes = 0;
-
-                @Override
-                public void onFailure(Call call, IOException e) {
-                    completer.setException(e);
-                }
-
-                @Override
-                public void onResponse(Call call, Response response) {
-                    successes++;
-                    if (successes == 100) {
-                        completer.set(Result.success());
-                    }
-                }
-            };
-
-            for (int i = 0; i < 100; i++) {
-                downloadAsynchronously("https://www.example.com", callback);
-            }
-            return callback;
-        });
-    }
-}
-```
+<br />
 
 What happens if your work is [stopped](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/managing-work#cancelling)? A `ListenableWorker`'s
 `ListenableFuture` is always canceled when the work is expected to stop. Using
 a `CallbackToFutureAdapter`, add a cancellation listener, as follows:
 
-### Kotlin
 
 ```kotlin
 class CallbackWorker(
-        context: Context,
-        params: WorkerParameters
+    context: Context,
+    params: WorkerParameters
 ) : ListenableWorker(context, params) {
     override fun startWork(): ListenableFuture<Result> {
         return CallbackToFutureAdapter.getFuture { completer ->
@@ -143,46 +104,7 @@ class CallbackWorker(
 }
 ```
 
-### Java
-
-```java
-public class CallbackWorker extends ListenableWorker {
-
-    public CallbackWorker(Context context, WorkerParameters params) {
-        super(context, params);
-    }
-
-    @NonNull
-    @Override
-    public ListenableFuture<Result> startWork() {
-        return CallbackToFutureAdapter.getFuture(completer -> {
-            Callback callback = new Callback() {
-                int successes = 0;
-
-                @Override
-                public void onFailure(Call call, IOException e) {
-                    completer.setException(e);
-                }
-
-                @Override
-                public void onResponse(Call call, Response response) {
-                    ++successes;
-                    if (successes == 100) {
-                        completer.set(Result.success());
-                    }
-                }
-            };
-
-            completer.addCancellationListener(cancelDownloadsRunnable, executor);
-
-            for (int i = 0; i < 100; ++i) {
-                downloadAsynchronously("https://www.example.com", callback);
-            }
-            return callback;
-        });
-    }
-}
-```
+<br />
 
 ## Running a ListenableWorker in a different process
 
@@ -196,7 +118,6 @@ that you provide as part of the input data when building the work request:
 The following example demonstrates building a work request that is bound to a
 specific process:
 
-### Kotlin
 
 ```kotlin
 val PACKAGE_NAME = "com.example.background.multiprocess"
@@ -205,32 +126,16 @@ val serviceName = RemoteWorkerService::class.java.name
 val componentName = ComponentName(PACKAGE_NAME, serviceName)
 
 val data: Data = Data.Builder()
-   .putString(ARGUMENT_PACKAGE_NAME, componentName.packageName)
-   .putString(ARGUMENT_CLASS_NAME, componentName.className)
-   .build()
+    .putString(ARGUMENT_PACKAGE_NAME, componentName.packageName)
+    .putString(ARGUMENT_CLASS_NAME, componentName.className)
+    .build()
 
 return OneTimeWorkRequest.Builder(ExampleRemoteListenableWorker::class.java)
-   .setInputData(data)
-   .build()
+    .setInputData(data)
+    .build()
 ```
 
-### Java
-
-```java
-String PACKAGE_NAME = "com.example.background.multiprocess";
-
-String serviceName = RemoteWorkerService.class.getName();
-ComponentName componentName = new ComponentName(PACKAGE_NAME, serviceName);
-
-Data data = new Data.Builder()
-        .putString(ARGUMENT_PACKAGE_NAME, componentName.getPackageName())
-        .putString(ARGUMENT_CLASS_NAME, componentName.getClassName())
-        .build();
-
-return new OneTimeWorkRequest.Builder(ExampleRemoteListenableWorker.class)
-        .setInputData(data)
-        .build();
-```
+<br />
 
 For each `RemoteWorkerService`, you also need to add a service definition in
 your `AndroidManifest.xml` file:

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/user-interactions
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
+
 Jetpack Compose enables fine-grained interactivity in `Text`. Text selection is
 now more flexible and can be done across composable layouts. User interactions
 in text are different from other composable layouts, as you can't add a modifier

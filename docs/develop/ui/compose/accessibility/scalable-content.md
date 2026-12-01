@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/accessibility/scalable-con
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/accessibility/llms.txt
+
 Implement **pinch-to-zoom** gestures to support scalable content in your app.
 This is the standard, platform-consistent method for improving accessibility,
 allowing users to intuitively adjust the size of text and UI elements to fit

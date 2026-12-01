@@ -4,19 +4,21 @@ url: https://developer.android.com/about/versions/10/migration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/10/llms.txt
+
 Welcome! Android 10 has many new APIs for building new experiences, as well as
 updated system behaviors that can affect your app when it's running on Android
 10 devices.
 
-To get started, we recommend reviewing the [system behavior changes](https://developer.android.com/about/versions/10/behavior-changes-all),
-[privacy changes](https://developer.android.com/about/versions/10/privacy/changes), and [new features and APIs](https://developer.android.com/about/versions/10/highlights), then migrating your apps
+To get started, we recommend reviewing the [system behavior changes](https://developer.android.com/about/versions/10/behavior-changes-all.md.txt),
+[privacy changes](https://developer.android.com/about/versions/10/privacy/changes.md.txt), and [new features and APIs](https://developer.android.com/about/versions/10/highlights.md.txt), then migrating your apps
 in these two phases:
 
-1. [Ensure basic compatibility](https://developer.android.com/about/versions/10/migration#compat). As soon as possible, make sure your existing published app is ready for users who are updating or purchasing new devices running Android 10. Test your app to verify that it's fully functional, then publish the compatible version of the app to users.
-2. [Build with Android 10 features and APIs](https://developer.android.com/about/versions/10/migration#use_apis). Next, explore the new features and APIs in Android 10. Set up your development environment, change your app's `targetSdkVersion`, and build with the new APIs that are relevant for your app.
+1. [Ensure basic compatibility](https://developer.android.com/about/versions/10/migration.md.txt#compat). As soon as possible, make sure your existing published app is ready for users who are updating or purchasing new devices running Android 10. Test your app to verify that it's fully functional, then publish the compatible version of the app to users.
+2. [Build with Android 10 features and APIs](https://developer.android.com/about/versions/10/migration.md.txt#use_apis). Next, explore the new features and APIs in Android 10. Set up your development environment, change your app's `targetSdkVersion`, and build with the new APIs that are relevant for your app.
 
 The following sections highlight what you'll need to do in each of these phases.
-Before you get started, make sure you've [prepared a hardware device](https://developer.android.com/about/versions/10/get) or
+Before you get started, make sure you've [prepared a hardware device](https://developer.android.com/about/versions/10/get.md.txt) or
 emulator) to run and test your app.
 
 ## Phase 1: Basic compatibility
@@ -43,10 +45,10 @@ devices begin receiving Android 10 updates.
 
 Compatibility testing entails the same type of testing you perform when
 preparing to release your app. This is a good time to review the [core app
-quality guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and [best practices for testing](https://developer.android.com/training/testing).
+quality guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and [best practices for testing](https://developer.android.com/training/testing.md.txt).
 
 Make sure to familiarize yourself with the known behavior changes that can
-affect your app. [These behavior changes](https://developer.android.com/about/versions/10/behavior-changes-all) will apply to your app, even if you
+affect your app. [These behavior changes](https://developer.android.com/about/versions/10/behavior-changes-all.md.txt) will apply to your app, even if you
 haven't changed your `targetSdkVersion`. Reviewing the changes in advance will
 help you to identify possible impact areas and debug any issues more quickly.
 
@@ -69,25 +71,25 @@ the changes and test thoroughly before publishing an app update that changes
 your `targetSdkVersion`.
 
 > [!NOTE]
-> **Note:** The previously described steps to [ensure platform compatibility](https://developer.android.com/about/versions/10/migration#compat) are prerequisite to targeting your app to Android 10, so be sure to complete those steps first.
+> **Note:** The previously described steps to [ensure platform compatibility](https://developer.android.com/about/versions/10/migration.md.txt#compat) are prerequisite to targeting your app to Android 10, so be sure to complete those steps first.
 
 ![](https://developer.android.com/static/images/about/versions/10/q-building-flow.png)
 
 ### Get the SDK
 
 To get the SDK packages to build your app with Android 10, first make sure
-you're using the latest version of [Android Studio](https://developer.android.com/studio). To learn more, read
-[Set up the SDK](https://developer.android.com/about/versions/10/setup-sdk).
+you're using the latest version of [Android Studio](https://developer.android.com/studio.md.txt). To learn more, read
+[Set up the SDK](https://developer.android.com/about/versions/10/setup-sdk.md.txt).
 
 ### Perform testing
 
 With the previously described preparations complete, you can build your app and
 then test it further to make sure it works properly when targeting Android 10.
 This is another good time to review the [core app quality guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and
-[best practices for testing](https://developer.android.com/training/testing).
+[best practices for testing](https://developer.android.com/training/testing.md.txt).
 
 When you build your app with the `targetSdkVersion` set to `29`, there are
 specific platform changes you should be aware of. Some of these changes, which
-are described on the [Android 10 behavior changes](https://developer.android.com/about/versions/10/behavior-changes-10) page, can significantly
+are described on the [Android 10 behavior changes](https://developer.android.com/about/versions/10/behavior-changes-10.md.txt) page, can significantly
 affect your app's behavior or cause crashes --- even if you don't yet use new
 APIs.

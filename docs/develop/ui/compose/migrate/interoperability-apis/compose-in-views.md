@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/interoperability-a
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/llms.txt
+
 > [!NOTE]
 > **Note:** Interoperability is supported for hybrid apps that use Compose and Views. For apps that are only in Compose, use the recommended Compose-only architecture with a single Activity and latest navigation libraries, like Navigation 3.
 

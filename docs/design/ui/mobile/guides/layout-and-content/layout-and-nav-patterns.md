@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/la
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 If your app contains multiple destinations for users to traverse, we recommend
 employing layout and navigation pairings that are commonly used by other apps.
 Because many users already possess the mental models for these pairings, your

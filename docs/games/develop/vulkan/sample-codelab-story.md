@@ -4,6 +4,8 @@ url: https://developer.android.com/games/develop/vulkan/sample-codelab-story
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 ## Samples
 
 ### Hello Vulkan
@@ -12,9 +14,6 @@ The [Hello Vulkan](https://github.com/android/ndk-samples/tree/main/hello-vulkan
 sample demonstrates how to set up your Android application to use Vulkan. The
 end result is just a colored triangle on screen but it shows in detail all the
 setup process needed.
-
-For in depth understanding of each step, check out the codelab which is based on
-this sample and expanded to render a textured, rotating triangle instead.
 
 ### AGDK Tunnel
 
@@ -56,13 +55,6 @@ Vulkan on Android mobile devices!
 real-time physically based rendering engine for Android, Linux, iOS, macOS,
 Windows and WebGL. It is designed to be as small and efficient as possible.
 
-## Codelab
-
-The [Getting started with Vulkan on Android](https://developer.android.com/codelabs/beginning-vulkan-on-android)
-codelab guides you through setting up your Vulkan rendering pipeline and then
-rendering a textured, rotating triangle on the screen. You can then continue to
-use the project to render your game graphics.
-
 ## Developer Stories
 
 Increasingly, game developers around the world are releasing Vulkan only titles.
@@ -72,9 +64,9 @@ improvements made available to modern mobile chips.
 
 Check out how these developers use Vulkan for better graphics!
 
-- [Com2uS uses Vulkan for better graphics](https://developer.android.com/stories/games/com2us-vulkan)
-- [Godot Engine Vulkan optimization for Android](https://developer.android.com/stories/games/godot-vulkan)
-- [Pokémon TCG Pocket: Adopting Vulkan only development for casual games](https://developer.android.com/stories/games/pokemon-tcg-pocket-vulkan)
+- [Com2uS uses Vulkan for better graphics](https://developer.android.com/stories/games/com2us-vulkan.md.txt)
+- [Godot Engine Vulkan optimization for Android](https://developer.android.com/stories/games/godot-vulkan.md.txt)
+- [Pokémon TCG Pocket: Adopting Vulkan only development for casual games](https://developer.android.com/stories/games/pokemon-tcg-pocket-vulkan.md.txt)
 
 ## Videos
 

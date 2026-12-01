@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/tif/ui
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/tif/llms.txt
+
 In the live TV experience, the user changes channels and is presented with
 channel and program information briefly before the information disappears. Other types of information,
 such as messages ("DO NOT ATTEMPT AT HOME"), subtitles, or ads may need to persist. As with any TV
@@ -19,10 +21,10 @@ Try the [TV Input Service](https://github.com/googlesamples/androidtv-sample-inp
 
 ## Integrate player with surface
 
-Your TV input must render video onto a `https://developer.android.com/reference/android/view/Surface` object, which is passed by
-the `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onSetSurface(android.view.Surface)`
-method. Here's an example of how to use a `https://developer.android.com/reference/android/media/MediaPlayer` instance for playing
-content in the `https://developer.android.com/reference/android/view/Surface` object:
+Your TV input must render video onto a `Surface` object, which is passed by
+the `TvInputService.Session.onSetSurface()`
+method. Here's an example of how to use a `MediaPlayer` instance for playing
+content in the `Surface` object:
 
 ### Kotlin
 
@@ -116,7 +118,7 @@ public void onSetStreamVolume(float volume) {
 
 Use an overlay to display subtitles, messages, ads or MHEG-5 data broadcasts. By default, the
 overlay is disabled. You can enable it when you create the session by calling
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#setOverlayViewEnabled(boolean)`,
+`TvInputService.Session.setOverlayViewEnabled(true)`,
 as in the following example:
 
 ### Kotlin
@@ -141,7 +143,7 @@ public final Session onCreateSession(String inputId) {
 }
 ```
 
-Use a `https://developer.android.com/reference/android/view/View` object for the overlay, returned from `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onCreateOverlayView()`, as shown here:
+Use a `View` object for the overlay, returned from `TvInputService.Session.onCreateOverlayView()`, as shown here:
 
 ### Kotlin
 
@@ -204,18 +206,18 @@ The layout definition for the overlay might look something like this:
 
 ## Control content
 
-When the user selects a channel, your TV input handles the `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTune(android.net.Uri)` callback in the `https://developer.android.com/reference/android/media/tv/TvInputService.Session` object. The system TV
+When the user selects a channel, your TV input handles the `onTune()` callback in the `TvInputService.Session` object. The system TV
 app's parental controls determine what content displays, given the content rating.
 The following sections describe how to manage channel and program selection using the
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session` `notify` methods that
+`TvInputService.Session` `notify` methods that
 communicate with the system TV app.
 
 ### Make video unavailable
 
 When the user changes the channel, you want to make sure the screen doesn't display any stray
-video artifacts before your TV input renders the content. When you call `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTune(android.net.Uri)`,
-you can prevent the video from being presented by calling `https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyVideoUnavailable(int)`
-and passing the `https://developer.android.com/reference/android/media/tv/TvInputManager#VIDEO_UNAVAILABLE_REASON_TUNING` constant, as
+video artifacts before your TV input renders the content. When you call `TvInputService.Session.onTune()`,
+you can prevent the video from being presented by calling `TvInputService.Session.notifyVideoUnavailable()`
+and passing the `VIDEO_UNAVAILABLE_REASON_TUNING` constant, as
 shown in the following example.
 
 ### Kotlin
@@ -253,8 +255,8 @@ public boolean onTune(Uri channelUri) {
 }
 ```
 
-Then, when the content is rendered to the `https://developer.android.com/reference/android/view/Surface`, you call
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyVideoAvailable()`
+Then, when the content is rendered to the `Surface`, you call
+`TvInputService.Session.notifyVideoAvailable()`
 to allow the video to display, like so:
 
 ### Kotlin
@@ -279,15 +281,15 @@ public void onRenderedFirstFrame(Surface surface) {
 This transition lasts only for fractions of a second, but presenting a blank screen is
 visually better than allowing the picture to flash odd blips and jitters.
 
-See also, [Integrate player with surface](https://developer.android.com/training/tv/tif/ui#surface) for more information about working
-with `https://developer.android.com/reference/android/view/Surface` to render video.
+See also, [Integrate player with surface](https://developer.android.com/training/tv/tif/ui.md.txt#surface) for more information about working
+with `Surface` to render video.
 
 ### Provide parental control
 
 To determine if a given content is blocked by parental controls and content rating, you check the
-`https://developer.android.com/reference/android/media/tv/TvInputManager` class methods, `https://developer.android.com/reference/android/media/tv/TvInputManager#isParentalControlsEnabled()`
-and `https://developer.android.com/reference/android/media/tv/TvInputManager#isRatingBlocked(android.media.tv.TvContentRating)`. You
-might also want to make sure the content's `https://developer.android.com/reference/android/media/tv/TvContentRating` is included in a
+`TvInputManager` class methods, `isParentalControlsEnabled()`
+and `isRatingBlocked(android.media.tv.TvContentRating)`. You
+might also want to make sure the content's `TvContentRating` is included in a
 set of currently allowed content ratings. These considerations are shown in the following sample.
 
 ### Kotlin
@@ -341,14 +343,14 @@ private void checkContentBlockNeeded() {
 
 Once you have determined if the content should or shouldn't be blocked, notify the system TV
 app by calling the
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session` method `https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyContentAllowed()`
+`TvInputService.Session` method `notifyContentAllowed()`
 or
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyContentBlocked(android.media.tv.TvContentRating)`
+`notifyContentBlocked()`
 , as shown in the previous example.
 
-Use the `https://developer.android.com/reference/android/media/tv/TvContentRating` class to generate the system-defined string for
-the `https://developer.android.com/reference/android/media/tv/TvContract.Programs#COLUMN_CONTENT_RATING` with the
-`https://developer.android.com/reference/android/media/tv/TvContentRating#createRating(java.lang.String, java.lang.String, java.lang.String, java.lang.String...)`
+Use the `TvContentRating` class to generate the system-defined string for
+the `COLUMN_CONTENT_RATING` with the
+`TvContentRating.createRating()`
 method, as shown here:
 
 ### Kotlin
@@ -374,21 +376,21 @@ TvContentRating rating = TvContentRating.createRating(
 
 ## Handle track selection
 
-The `https://developer.android.com/reference/android/media/tv/TvTrackInfo` class holds information about media tracks such
+The `TvTrackInfo` class holds information about media tracks such
 as the track type (video, audio, or subtitle) and so forth.
 
 The first time your TV input session is able to get track information, it should call
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTracksChanged(java.util.List<android.media.tv.TvTrackInfo>)` with a list of all tracks to update the system TV app. When there
+`TvInputService.Session.notifyTracksChanged()` with a list of all tracks to update the system TV app. When there
 is a change in track information, call
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTracksChanged(java.util.List<android.media.tv.TvTrackInfo>)`
+`notifyTracksChanged()`
 again to update the system.
 
 The system TV app provides an interface for the user to select a specific track if more than one
 track is available for a given track type; for example, subtitles in different languages. Your TV
 input responds to the
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onSelectTrack(int, java.lang.String)`
+`onSelectTrack()`
 call from the system TV app by calling
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTrackSelected(int, java.lang.String)`
+`notifyTrackSelected()`
 , as shown in the following example. Note that when `null`
 is passed as the track ID, this *deselects* the track.
 

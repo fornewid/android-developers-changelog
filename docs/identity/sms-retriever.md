@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/sms-retriever
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/llms.txt
+
 To automatically verify phone numbers, you must implement both the client and
 server portions of the verification flow. This document describes how to
 implement the client portion in an Android app.

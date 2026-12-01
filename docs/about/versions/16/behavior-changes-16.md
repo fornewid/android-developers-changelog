@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/behavior-changes-16
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 <br />
 
 Like previous releases, Android 16 includes behavior changes that might affect
@@ -12,7 +14,7 @@ targeting Android 16 or higher. If your app is targeting Android 16 or higher,
 you should modify your app to support these behaviors, where applicable.
 
 Be sure to also review the list of [behavior changes that affect all apps
-running on Android 16](https://developer.android.com/about/versions/16/behavior-changes-all) regardless of your app's [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target).
+running on Android 16](https://developer.android.com/about/versions/16/behavior-changes-all) regardless of your app's [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target).
 
 ## User experience and system UI
 
@@ -21,9 +23,9 @@ to create a more consistent, intuitive user experience.
 
 ### Edge to edge opt-out going away
 
-[Android 15 enforced edge-to-edge](https://developer.android.com/about/versions/15/behavior-changes-15#edge-to-edge) for apps targeting Android 15 (API
+[Android 15 enforced edge-to-edge](https://developer.android.com/about/versions/15/behavior-changes-15.md.txt#edge-to-edge) for apps targeting Android 15 (API
 level 35), but your app could opt-out by setting
-[`R.attr#windowOptOutEdgeToEdgeEnforcement`](https://developer.android.com/reference/android/R.attr#windowOptOutEdgeToEdgeEnforcement) to `true`. For apps
+[`R.attr#windowOptOutEdgeToEdgeEnforcement`](https://developer.android.com/reference/android/R.attr.md.txt#windowOptOutEdgeToEdgeEnforcement) to `true`. For apps
 targeting Android 16 (API level 36),
 `R.attr#windowOptOutEdgeToEdgeEnforcement` is deprecated and disabled, and your
 app can't opt-out of going edge-to-edge.
@@ -34,7 +36,7 @@ app can't opt-out of going edge-to-edge.
 For testing in Android 16, ensure your app supports edge-to-edge and
 remove any use of `R.attr#windowOptOutEdgeToEdgeEnforcement` so that your app
 also supports edge-to-edge on an Android 15 device. To support edge-to-edge,
-see the [Compose](https://developer.android.com/develop/ui/compose/layouts/insets) and [Views](https://developer.android.com/develop/ui/views/layout/edge-to-edge) guidance.
+see the [Compose](https://developer.android.com/develop/ui/compose/layouts/insets) and [Views](https://developer.android.com/develop/ui/views/layout/edge-to-edge.md.txt) guidance.
 
 ### Migration or opt-out required for predictive back
 
@@ -42,25 +44,25 @@ For apps targeting Android 16 (API level 36) or higher and running on an
 Android 16 or higher device, the predictive back system animations
 (back-to-home, cross-task, and cross-activity) are enabled by default.
 Additionally, `onBackPressed` is not called and
-[`KeyEvent.KEYCODE_BACK`](https://developer.android.com/reference/android/view/KeyEvent#KEYCODE_BACK) is not dispatched anymore.
+[`KeyEvent.KEYCODE_BACK`](https://developer.android.com/reference/android/view/KeyEvent.md.txt#KEYCODE_BACK) is not dispatched anymore.
 
 If your app intercepts the back event and you haven't migrated to predictive
-back yet, [update your app to use supported back navigation APIs](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#update-custom), or
+back yet, [update your app to use supported back navigation APIs](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture.md.txt#update-custom), or
 temporarily opt out by setting the
-[`android:enableOnBackInvokedCallback`](https://developer.android.com/guide/topics/manifest/activity-element#enableOnBackInvokedCallback) attribute to `false` in the
+[`android:enableOnBackInvokedCallback`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#enableOnBackInvokedCallback) attribute to `false` in the
 `<application>` or `<activity>` tag of your app's `AndroidManifest.xml` file.
 The predictive back-to-home animation. The predictive cross-activity animation. The predictive cross-task animation.
 
 ### Elegant font APIs deprecated and disabled
 
 Apps targeting Android 15 (API level 35) have the
-[`elegantTextHeight`](https://developer.android.com/reference/android/R.attr#elegantTextHeight)
-[`TextView`](https://developer.android.com/reference/android/widget/TextView) attribute set to `true` by
+[`elegantTextHeight`](https://developer.android.com/reference/android/R.attr.md.txt#elegantTextHeight)
+[`TextView`](https://developer.android.com/reference/android/widget/TextView.md.txt) attribute set to `true` by
 default, replacing the compact font with one that is much more readable. You
 could override this by setting the `elegantTextHeight` attribute to `false`.
 
 Android 16 deprecates the
-[`elegantTextHeight`](https://developer.android.com/reference/android/R.attr#elegantTextHeight) attribute,
+[`elegantTextHeight`](https://developer.android.com/reference/android/R.attr.md.txt#elegantTextHeight) attribute,
 and the attribute will be ignored once your app targets Android 16. The "UI
 fonts" controlled by these APIs are being discontinued, so you should adapt any
 layouts to ensure consistent and future proof text rendering in Arabic, Lao,
@@ -74,16 +76,16 @@ expand various core capabilities of the Android system.
 
 ### Fixed rate work scheduling optimization
 
-Prior to targeting Android 16, when [`scheduleAtFixedRate`](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService#scheduleAtFixedRate(java.lang.Runnable,%20long,%20long,%20java.util.concurrent.TimeUnit))
+Prior to targeting Android 16, when [`scheduleAtFixedRate`](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.md.txt#scheduleAtFixedRate(java.lang.Runnable,%20long,%20long,%20java.util.concurrent.TimeUnit))
 missed a task execution due to being outside a valid
-[process lifecycle](https://developer.android.com/guide/components/activities/process-lifecycle), **all** missed executions immediately
+[process lifecycle](https://developer.android.com/guide/components/activities/process-lifecycle.md.txt), **all** missed executions immediately
 execute when the app returns to a valid lifecycle.
 
 When targeting Android 16, at most **one** missed execution of
-[`scheduleAtFixedRate`](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService#scheduleAtFixedRate(java.lang.Runnable,%20long,%20long,%20java.util.concurrent.TimeUnit)) is immediately executed when the app
+[`scheduleAtFixedRate`](https://developer.android.com/reference/java/util/concurrent/ScheduledExecutorService.md.txt#scheduleAtFixedRate(java.lang.Runnable,%20long,%20long,%20java.util.concurrent.TimeUnit)) is immediately executed when the app
 returns to a valid lifecycle. This behavior change is expected to improve app
 performance. Test this behavior in your app to check if your app is impacted.
-You can also test by using the [app compatibility framework](https://developer.android.com/guide/app-compatibility/test-debug)
+You can also test by using the [app compatibility framework](https://developer.android.com/guide/app-compatibility/test-debug.md.txt)
 and enabling the `STPE_SKIP_MULTIPLE_MISSED_PERIODIC_TASKS` compat flag.
 
 ## Device form factors
@@ -114,7 +116,7 @@ orientation or limited resizability hinder app adaptability. [Make your app
 adaptive](https://developer.android.com/adaptive-apps) to deliver the best possible user experience.
 
 You can also test this behavior by using the
-[app compatibility framework](https://developer.android.com/guide/app-compatibility/test-debug) and enabling the
+[app compatibility framework](https://developer.android.com/guide/app-compatibility/test-debug.md.txt) and enabling the
 `UNIVERSAL_RESIZABLE_BY_DEFAULT` compat flag.
 
 #### Common breaking changes
@@ -129,19 +131,19 @@ behaviour.
 
 Allowing device rotation results in more activity re-creation, which can result
 in losing user state if not properly preserved. Learn how to correctly save UI
-state in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states).
+state in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt).
 
 #### Implementation details
 
 The following manifest attributes and runtime APIs are ignored across large
 screen devices in full-screen and multi-window modes:
 
-- [`screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element#screen)
-- [`resizableActivity`](https://developer.android.com/guide/topics/manifest/activity-element#resizeableActivity)
-- [`minAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element#minaspectratio)
-- [`maxAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element#maxaspectratio)
-- [`setRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity#setRequestedOrientation(int))
-- [`getRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity#getRequestedOrientation())
+- [`screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#screen)
+- [`resizableActivity`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#resizeableActivity)
+- [`minAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#minaspectratio)
+- [`maxAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#maxaspectratio)
+- [`setRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity.md.txt#setRequestedOrientation(int))
+- [`getRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity.md.txt#getRequestedOrientation())
 
 The following values for `screenOrientation`, `setRequestedOrientation()`, and
 `getRequestedOrientation()` are ignored:
@@ -169,7 +171,7 @@ in compatibility mode.
 The Android 16 orientation, resizability, and aspect ratio restrictions don't
 apply in the following situations:
 
-- Games (based on the [`android:appCategory`](https://developer.android.com/guide/topics/manifest/application-element#appCategory) flag)
+- Games (based on the [`android:appCategory`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#appCategory) flag)
 - Users explicitly opting in to the app's default behavior in aspect ratio settings of the device
 - Screens that are smaller than `sw600dp`
 
@@ -178,17 +180,21 @@ apply in the following situations:
 To opt out a specific activity, declare the
 `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY` manifest property:
 
-    <activity ...>
-      <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true" />
-      ...
-    </activity>
+```xml
+<activity ...>
+  <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true" />
+  ...
+</activity>
+```
 
 If too many parts of your app aren't ready for Android 16, you can opt out
 completely by applying the same property at the application level:
 
-    <application ...>
-      <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true" />
-    </application>
+```xml
+<application ...>
+  <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true" />
+</application>
+```
 
 > [!IMPORTANT]
 > **Important:** The opt-out is temporary and won't apply when targeting API level 37 in a future Android release. That is, for apps targeting API level 37, orientation, resizability, and aspect ratio restrictions are ignored on displays that are at least `sw600dp`.
@@ -201,23 +207,23 @@ and fitness data.
 ### Health and fitness permissions
 
 For apps targeting Android 16 (API level 36) or higher,
-[`BODY_SENSORS`](https://developer.android.com/reference/android/Manifest.permission#BODY_SENSORS) permissions use more granular permissions
+[`BODY_SENSORS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BODY_SENSORS) permissions use more granular permissions
 under `android.permissions.health`, which [Health Connect](https://developer.android.com/health-and-fitness/guides/health-connect)
 also uses. As of Android 16, any API previously requiring `BODY_SENSORS`
 or `BODY_SENSORS_BACKGROUND` requires the corresponding
 `android.permissions.health` permission instead. This affects the following data
 types, APIs, and foreground service types:
 
-- [`HEART_RATE_BPM`](https://developer.android.com/reference/kotlin/androidx/health/services/client/data/DataType#HEART_RATE_BPM()) from Health Services on Wear OS
-- [`Sensor.TYPE_HEART_RATE`](https://developer.android.com/reference/android/hardware/Sensor#TYPE_HEART_RATE) from Android Sensor Manager
-- [`heartRateAccuracy`](https://developer.android.com/reference/androidx/wear/protolayout/expression/PlatformHealthSources#heartRateAccuracy()) and [`heartRateBpm`](https://developer.android.com/reference/androidx/wear/protolayout/expression/PlatformHealthSources#heartRateBpm()) from `ProtoLayout` on Wear OS
-- [`FOREGROUND_SERVICE_TYPE_HEALTH`](https://developer.android.com/develop/background-work/services/fgs/service-types#health) where the respective `android.permission.health` permission is needed in place of `BODY_SENSORS`
+- [`HEART_RATE_BPM`](https://developer.android.com/reference/kotlin/androidx/health/services/client/data/DataType.md.txt#HEART_RATE_BPM()) from Health Services on Wear OS
+- [`Sensor.TYPE_HEART_RATE`](https://developer.android.com/reference/android/hardware/Sensor.md.txt#TYPE_HEART_RATE) from Android Sensor Manager
+- [`heartRateAccuracy`](https://developer.android.com/reference/androidx/wear/protolayout/expression/PlatformHealthSources.md.txt#heartRateAccuracy()) and [`heartRateBpm`](https://developer.android.com/reference/androidx/wear/protolayout/expression/PlatformHealthSources.md.txt#heartRateBpm()) from `ProtoLayout` on Wear OS
+- [`FOREGROUND_SERVICE_TYPE_HEALTH`](https://developer.android.com/develop/background-work/services/fgs/service-types.md.txt#health) where the respective `android.permission.health` permission is needed in place of `BODY_SENSORS`
 
 If your app uses these APIs, it should request the respective granular
 permissions:
 
-- For while-in-use monitoring of Heart Rate, SpO2, or Skin Temperature: request the granular permission under `android.permissions.health`, such as [`READ_HEART_RATE`](https://developer.android.com/reference/android/health/connect/HealthPermissions#READ_HEART_RATE) instead of [`BODY_SENSORS`](https://developer.android.com/reference/android/Manifest.permission#BODY_SENSORS).
-- For background sensor access: request [`READ_HEALTH_DATA_IN_BACKGROUND`](https://developer.android.com/reference/android/health/connect/HealthPermissions#READ_HEALTH_DATA_IN_BACKGROUND) instead of [`BODY_SENSORS_BACKGROUND`](https://developer.android.com/reference/android/Manifest.permission#BODY_SENSORS_BACKGROUND).
+- For while-in-use monitoring of Heart Rate, SpO2, or Skin Temperature: request the granular permission under `android.permissions.health`, such as [`READ_HEART_RATE`](https://developer.android.com/reference/android/health/connect/HealthPermissions.md.txt#READ_HEART_RATE) instead of [`BODY_SENSORS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BODY_SENSORS).
+- For background sensor access: request [`READ_HEALTH_DATA_IN_BACKGROUND`](https://developer.android.com/reference/android/health/connect/HealthPermissions.md.txt#READ_HEALTH_DATA_IN_BACKGROUND) instead of [`BODY_SENSORS_BACKGROUND`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BODY_SENSORS_BACKGROUND).
 
 These permissions are the same as those that guard access to reading data from
 [Health Connect](https://developer.android.com/health-and-fitness/guides/health-connect), the Android datastore for health,
@@ -239,14 +245,14 @@ to improve connectivity with peripheral devices.
 
 ### New intents to handle bond loss and encryption changes
 
-As part of the [Improved bond loss handling](https://developer.android.com/about/versions/16/behavior-changes-all#improved-bond-loss-handling), Android 16 also
+As part of the [Improved bond loss handling](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#improved-bond-loss-handling), Android 16 also
 introduces 2 new intents to provide apps with greater awareness of bond loss and
 encryption changes.
 
 Apps targeting Android 16 can now:
 
-- Receive an [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#ACTION_KEY_MISSING) intent when remote bond loss is detected, allowing them to provide more informative user feedback and take appropriate actions.
-- Receive an [`ACTION_ENCRYPTION_CHANGE`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#ACTION_ENCRYPTION_CHANGE) intent whenever encryption status of the link changes. This includes encryption status change, encryption algorithm change, and encryption key size change. Apps must consider the bond restored if the link is successfully encrypted upon receiving [`ACTION_ENCRYPTION_CHANGE`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#ACTION_ENCRYPTION_CHANGE) intent later.
+- Receive an [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice.md.txt#ACTION_KEY_MISSING) intent when remote bond loss is detected, allowing them to provide more informative user feedback and take appropriate actions.
+- Receive an [`ACTION_ENCRYPTION_CHANGE`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice.md.txt#ACTION_ENCRYPTION_CHANGE) intent whenever encryption status of the link changes. This includes encryption status change, encryption algorithm change, and encryption key size change. Apps must consider the bond restored if the link is successfully encrypted upon receiving [`ACTION_ENCRYPTION_CHANGE`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice.md.txt#ACTION_ENCRYPTION_CHANGE) intent later.
 
 #### Adapting to varying OEM implementations
 
@@ -258,20 +264,20 @@ potential variations.
 
 We recommend the following app behaviors:
 
-- If the [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#ACTION_KEY_MISSING) intent is broadcast:
+- If the [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice.md.txt#ACTION_KEY_MISSING) intent is broadcast:
 
   The ACL (Asynchronous Connection-Less) link will be disconnected by the
   system, but the bond information for the device will be retained (as
-  described [here](https://developer.android.com/about/versions/16/behavior-changes-all#improved-bond-loss-handling)).
+  described [here](https://developer.android.com/about/versions/16/behavior-changes-all.md.txt#improved-bond-loss-handling)).
 
   Your app should use this intent as the primary signal for bond loss
   detection and guiding the user to confirm the remote device is in range
   before initiating device forgetting or re-pairing.
 
-  If a device disconnects after [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#ACTION_KEY_MISSING) is received,
+  If a device disconnects after [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice.md.txt#ACTION_KEY_MISSING) is received,
   your app should be cautious about reconnecting, as the device may no longer
   be bonded with the system.
-- If the [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#ACTION_KEY_MISSING) intent is NOT broadcast:
+- If the [`ACTION_KEY_MISSING`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice.md.txt#ACTION_KEY_MISSING) intent is NOT broadcast:
 
   The ACL link will remain connected, and the bond information for the device
   will be removed by the system, same to behavior in Android 15.
@@ -283,12 +289,12 @@ We recommend the following app behaviors:
 ### New way to remove bluetooth bond
 
 All apps targeting Android 16 are now able to unpair bluetooth devices using a
-public API in [`CompanionDeviceManager`](https://developer.android.com/reference/android/companion/CompanionDeviceManager). If a companion device is
+public API in [`CompanionDeviceManager`](https://developer.android.com/reference/android/companion/CompanionDeviceManager.md.txt). If a companion device is
 being managed as a CDM association, then the app can trigger
-bluetooth bond removal by using the new [`removeBond(int)`](https://developer.android.com/reference/android/companion/CompanionDeviceManager#removeBond(int)) API
+bluetooth bond removal by using the new [`removeBond(int)`](https://developer.android.com/reference/android/companion/CompanionDeviceManager.md.txt#removeBond(int)) API
 on the associated device. The app can monitor the bond state changes by
 listening to the bluetooth device broadcast event
-[`ACTION_BOND_STATE_CHANGED`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#ACTION_BOND_STATE_CHANGED).
+[`ACTION_BOND_STATE_CHANGED`](https://developer.android.com/reference/android/bluetooth/BluetoothDevice.md.txt#ACTION_BOND_STATE_CHANGED).
 
 ## Security
 
@@ -296,7 +302,7 @@ Android 16 (API level 36) includes the following security changes.
 
 ### MediaStore version lockdown
 
-For apps targeting Android 16 or higher, [`MediaStore#getVersion()`](https://developer.android.com/reference/android/provider/MediaStore#getVersion(android.content.Context)) will now
+For apps targeting Android 16 or higher, [`MediaStore#getVersion()`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#getVersion(android.content.Context)) will now
 be unique to each app. This eliminates identifying properties from the version
 string to prevent abuse and usage for fingerprinting techniques. Apps shouldn't
 make any assumptions around the format of this version. Apps should already
@@ -311,7 +317,7 @@ improve the security of Android's intent resolution mechanism.
 The goal is to protect apps from malicious actions by adding checks during
 intent processing and filtering intents that don't meet specific criteria.
 
-In [Android 15](https://developer.android.com/about/versions/15/behavior-changes-15#safer-intents) the feature focused on the sending app.
+In [Android 15](https://developer.android.com/about/versions/15/behavior-changes-15.md.txt#safer-intents) the feature focused on the sending app.
 Now with Android 16, control shifts to the receiving app, allowing
 developers to opt-in to strict intent resolution using their app manifest.
 
@@ -353,20 +359,22 @@ carefully managed to address potential compatibility issues with existing apps.
 #### Implementation
 
 Developers need to explicitly enable stricter intent matching using the
-[`intentMatchingFlags`](https://developer.android.com/guide/topics/manifest/application-element#intentMatchingFlags) attribute in their app manifest.
+[`intentMatchingFlags`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#intentMatchingFlags) attribute in their app manifest.
 Here is an example where the feature is opt-in for the entire app,
 but disabled/opt-out on a receiver:
 
-    <application android:intentMatchingFlags="enforceIntentFilter">
-        <receiver android:name=".MyBroadcastReceiver" android:exported="true" android:intentMatchingFlags="none">
-            <intent-filter>
-                <action android:name="com.example.MY_CUSTOM_ACTION" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="com.example.MY_ANOTHER_CUSTOM_ACTION" />
-            </intent-filter>
-        </receiver>
-    </application>
+```xml
+<application android:intentMatchingFlags="enforceIntentFilter">
+    <receiver android:name=".MyBroadcastReceiver" android:exported="true" android:intentMatchingFlags="none">
+        <intent-filter>
+            <action android:name="com.example.MY_CUSTOM_ACTION" />
+        </intent-filter>
+        <intent-filter>
+            <action android:name="com.example.MY_ANOTHER_CUSTOM_ACTION" />
+        </intent-filter>
+    </receiver>
+</application>
+```
 
 > [!NOTE]
 > **Note:** The attribute can be specified on the `<application>` tag as well as at the component tags such as `<activity>`, `<activity-alias>`, `<receiver>`, `<service>`, `<provider>` and the attribute on the component can be used to override what's on the `<application>` tag
@@ -416,10 +424,12 @@ GPU Inspector won't be affected.
 If you see a SELinux denial similar to the following, it is likely your
 application has been impacted by this change:
 
-    06-30 10:47:18.617 20360 20360 W roidJUnitRunner: type=1400 audit(0.0:85): avc:  denied  { ioctl }
-    for  path="/dev/mali0" dev="tmpfs" ino=1188 ioctlcmd=0x8023
-    scontext=u:r:untrusted_app_25:s0:c512,c768 tcontext=u:object_r:gpu_device:s0 tclass=chr_file
-    permissive=0 app=com.google.android.selinux.pts
+```bash
+06-30 10:47:18.617 20360 20360 W roidJUnitRunner: type=1400 audit(0.0:85): avc:  denied  { ioctl }
+for  path="/dev/mali0" dev="tmpfs" ino=1188 ioctlcmd=0x8023
+scontext=u:r:untrusted_app_25:s0:c512,c768 tcontext=u:object_r:gpu_device:s0 tclass=chr_file
+permissive=0 app=com.google.android.selinux.pts
+```
 
 If your application needs to use blocked IOCTLs, please file a bug and assign it
 to android-partner-security@google.com.
@@ -532,8 +542,9 @@ To opt into local network restrictions, do the following:
 2. Install the app to be tested.
 3. Toggle the Appcompat flag in adb:
 
-       adb shell am compat enable RESTRICT_LOCAL_NETWORK <package_name>
-
+   ```bash
+   adb shell am compat enable RESTRICT_LOCAL_NETWORK <package_name>
+   ```
 4. **Reboot The device**
 
 Now your app's access to the local network is restricted and any attempt to
@@ -563,7 +574,9 @@ network traffic will be impacted.
 
 Use the following command to toggle-off the App-Compat flag
 
-    adb shell am compat disable RESTRICT_LOCAL_NETWORK <package_name>
+```bash
+adb shell am compat disable RESTRICT_LOCAL_NETWORK <package_name>
+```
 
 #### Errors
 
@@ -572,9 +585,11 @@ whenever it invokes send or a send variant to a local network address.
 
 Example errors:
 
-    sendto failed: EPERM (Operation not permitted)
+```bash
+sendto failed: EPERM (Operation not permitted)
 
-    sendto failed: ECONNABORTED (Operation not permitted)
+sendto failed: ECONNABORTED (Operation not permitted)
+```
 
 #### Local Network Definition
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/llms.txt
+
 Bring your app to vehicles running either Android Auto or Android Automotive OS.
 Use one app architecture that works for both cases so every user can enjoy your
 app.

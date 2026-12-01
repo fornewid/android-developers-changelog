@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/complications/exposing-dat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/complications/llms.txt
+
 Complication data sources expose information to watch face
 [complications](https://developer.android.com/training/wearables/watch-faces/complications),
 supplying text, images, and numbers that the watch face can render.

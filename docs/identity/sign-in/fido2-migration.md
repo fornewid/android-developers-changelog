@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/sign-in/fido2-migration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/sign-in/llms.txt
+
 With support for [passkeys](https://developer.android.com/training/sign-in/passkeys), federated sign-in, and third-party
 authentication providers, Credential Manager is the recommended API for
 authentication on Android that provides a secure and convenient environment that
@@ -39,7 +41,7 @@ To begin migration from FIDO2 to Credential Manager, take the following steps.
          }
 
 2. In your project's `build.gradle`, update your dependencies to use the
-   [latest versions](https://developer.android.com/jetpack/androidx/releases/credentials) of the Credential Manager and Play Services
+   [latest versions](https://developer.android.com/jetpack/androidx/releases/credentials.md.txt) of the Credential Manager and Play Services
    Authentication libraries.
 
          dependencies {
@@ -57,7 +59,9 @@ To begin migration from FIDO2 to Credential Manager, take the following steps.
 3. Replace FIDO initialization with Credential Manager initialization. Add this
    declaration in the class you use for passkey creation and sign in methods:
 
-       val credMan = CredentialManager.create(context)
+   ```kotlin
+   val credMan = CredentialManager.create(context)
+   ```
 
 > [!TIP]
 > **Tip:** View models shouldn't handle activity or context. Keep server calls with your business logic.
@@ -74,50 +78,53 @@ it. Set up your app with this ability by updating the register function calls.
    as described in the [WebAuthn](https://www.w3.org/TR/webauthn-2/#enum-residentKeyRequirement) specification) to your
    `registerRequest()` server call.
 
-       suspend fun registerRequest() {
-           // ...
-           val call = client.newCall(
-               Builder()
-                   .method(
-                       "POST",
-                       jsonRequestBody {
-                           name("attestation").value("none")
-                           name("authenticatorSelection").objectValue {
-                               name("residentKey").value("required")
-                           }
+   ```kotlin
+   suspend fun registerRequest() {
+       // ...
+       val call = client.newCall(
+           Builder()
+               .method(
+                   "POST",
+                   jsonRequestBody {
+                       name("attestation").value("none")
+                       name("authenticatorSelection").objectValue {
+                           name("residentKey").value("required")
                        }
-                   ).build()
-           )
-           // ...
-       }
-
+                   }
+               ).build()
+       )
+       // ...
+   }
+   ```
 2. Set the `return` type for `registerRequest()` and all child functions to
    `JSONObject`.
 
-       suspend fun registerRequest(sessionId: String): ApiResult<JSONObject> {
-           val call = client.newCall(
-               Builder()
-                   .url("$BASE_URL/<your api url>")
-                   .addHeader("Cookie", formatCookie(sessionId))
-                   .method(
-                       "POST",
-                       jsonRequestBody {
-                           name("attestation").value("none")
-                           name("authenticatorSelection").objectValue {
-                               name("authenticatorAttachment").value("platform")
-                               name("userVerification").value("required")
-                               name("residentKey").value("required")
-                           }
+   ```kotlin
+   suspend fun registerRequest(sessionId: String): ApiResult<JSONObject> {
+       val call = client.newCall(
+           Builder()
+               .url("$BASE_URL/<your api url>")
+               .addHeader("Cookie", formatCookie(sessionId))
+               .method(
+                   "POST",
+                   jsonRequestBody {
+                       name("attestation").value("none")
+                       name("authenticatorSelection").objectValue {
+                           name("authenticatorAttachment").value("platform")
+                           name("userVerification").value("required")
+                           name("residentKey").value("required")
                        }
-                   ).build()
+                   }
+               ).build()
+       )
+       val response = call.await()
+       return response.result("Error calling the api") {
+           parsePublicKeyCredentialCreationOptions(
+               body ?: throw ApiException("Empty response from the api call")
            )
-           val response = call.await()
-           return response.result("Error calling the api") {
-               parsePublicKeyCredentialCreationOptions(
-                   body ?: throw ApiException("Empty response from the api call")
-               )
-           }
        }
+   }
+   ```
 
    > [!NOTE]
    > **Note:** Refer to the list of allowed [enums](https://www.w3.org/TR/webauthn-2/#enum-attachment) as indicated in the specification.
@@ -130,26 +137,27 @@ it. Set up your app with this ability by updating the register function calls.
    Update your intent launcher calls to call `createCredential()` from the
    Credential Manager API. Call `createCredential()` API method.
 
-       suspend fun createPasskey(
-           activity: Activity,
-           requestResult: JSONObject
-       ): CreatePublicKeyCredentialResponse? {
-           val request = CreatePublicKeyCredentialRequest(requestResult.toString())
-           var response: CreatePublicKeyCredentialResponse? = null
-           try {
-               response = credMan.createCredential(
-                   request = request as CreateCredentialRequest,
-                   context = activity
-               ) as CreatePublicKeyCredentialResponse
-           } catch (e: CreateCredentialException) {
+   ```kotlin
+   suspend fun createPasskey(
+       activity: Activity,
+       requestResult: JSONObject
+   ): CreatePublicKeyCredentialResponse? {
+       val request = CreatePublicKeyCredentialRequest(requestResult.toString())
+       var response: CreatePublicKeyCredentialResponse? = null
+       try {
+           response = credMan.createCredential(
+               request = request as CreateCredentialRequest,
+               context = activity
+           ) as CreatePublicKeyCredentialResponse
+       } catch (e: CreateCredentialException) {
 
-               showErrorAlert(activity, e)
+           showErrorAlert(activity, e)
 
-               return null
-           }
-           return response
+           return null
        }
-
+       return response
+   }
+   ```
 5. Once the call is successful, send the response back to the server. The
    request and response for this call are similar to the FIDO2 implementation,
    so no changes are required.
@@ -166,72 +174,73 @@ function to authenticate through passkeys.
 2. Similar to the register request call, the returned response is in JSONObject
    format.
 
-       /**
-        * @param sessionId The session ID to be used for the sign-in.
-        * @param credentialId The credential ID of this device.
-        * @return a JSON object.
-        */
-       suspend fun signinRequest(): ApiResult<JSONObject> {
-           val call = client.newCall(
-               Builder().url(
-                   buildString {
-                       append("$BASE_URL/signinRequest")
-                   }
-               ).method("POST", jsonRequestBody {})
-                   .build()
+   ```kotlin
+   /**
+    * @param sessionId The session ID to be used for the sign-in.
+    * @param credentialId The credential ID of this device.
+    * @return a JSON object.
+    */
+   suspend fun signinRequest(): ApiResult<JSONObject> {
+       val call = client.newCall(
+           Builder().url(
+               buildString {
+                   append("$BASE_URL/signinRequest")
+               }
+           ).method("POST", jsonRequestBody {})
+               .build()
+       )
+       val response = call.await()
+       return response.result("Error calling /signinRequest") {
+           parsePublicKeyCredentialRequestOptions(
+               body ?: throw ApiException("Empty response from /signinRequest")
            )
-           val response = call.await()
-           return response.result("Error calling /signinRequest") {
-               parsePublicKeyCredentialRequestOptions(
-                   body ?: throw ApiException("Empty response from /signinRequest")
-               )
-           }
        }
+   }
 
-       /**
-        * @param sessionId The session ID to be used for the sign-in.
-        * @param response The JSONObject for signInResponse.
-        * @param credentialId id/rawId.
-        * @return A list of all the credentials registered on the server,
-        * including the newly-registered one.
-        */
-       suspend fun signinResponse(
-           sessionId: String,
-           response: JSONObject,
-           credentialId: String
-       ): ApiResult<Unit> {
+   /**
+    * @param sessionId The session ID to be used for the sign-in.
+    * @param response The JSONObject for signInResponse.
+    * @param credentialId id/rawId.
+    * @return A list of all the credentials registered on the server,
+    * including the newly-registered one.
+    */
+   suspend fun signinResponse(
+       sessionId: String,
+       response: JSONObject,
+       credentialId: String
+   ): ApiResult<Unit> {
 
-           val call = client.newCall(
-               Builder().url("$BASE_URL/signinResponse")
-                   .addHeader("Cookie", formatCookie(sessionId))
-                   .method(
-                       "POST",
-                       jsonRequestBody {
-                           name("id").value(credentialId)
-                           name("type").value(PUBLIC_KEY.toString())
-                           name("rawId").value(credentialId)
-                           name("response").objectValue {
-                               name("clientDataJSON").value(
-                                   response.getString("clientDataJSON")
-                               )
-                               name("authenticatorData").value(
-                                   response.getString("authenticatorData")
-                               )
-                               name("signature").value(
-                                   response.getString("signature")
-                               )
-                               name("userHandle").value(
-                                   response.getString("userHandle")
-                               )
-                           }
+       val call = client.newCall(
+           Builder().url("$BASE_URL/signinResponse")
+               .addHeader("Cookie", formatCookie(sessionId))
+               .method(
+                   "POST",
+                   jsonRequestBody {
+                       name("id").value(credentialId)
+                       name("type").value(PUBLIC_KEY.toString())
+                       name("rawId").value(credentialId)
+                       name("response").objectValue {
+                           name("clientDataJSON").value(
+                               response.getString("clientDataJSON")
+                           )
+                           name("authenticatorData").value(
+                               response.getString("authenticatorData")
+                           )
+                           name("signature").value(
+                               response.getString("signature")
+                           )
+                           name("userHandle").value(
+                               response.getString("userHandle")
+                           )
                        }
-                   ).build()
-           )
-           val apiResponse = call.await()
-           return apiResponse.result("Error calling /signingResponse") {
-           }
+                   }
+               ).build()
+       )
+       val apiResponse = call.await()
+       return apiResponse.result("Error calling /signingResponse") {
        }
-
+   }
+   ```
 3. Safely remove any methods that handle the intent launcher and activity
    result calls from your view.
 
@@ -239,39 +248,40 @@ function to authenticate through passkeys.
    a `PendingIntent`. Replace the returned intent with a `JSONObject`, and call
    `getCredential()` from your API methods.
 
-       suspend fun getPasskey(
-           activity: Activity,
-           creationResult: JSONObject
-       ): GetCredentialResponse? {
-           Toast.makeText(
-               activity,
-               "Fetching previously stored credentials",
-               Toast.LENGTH_SHORT
-           )
-               .show()
-           var result: GetCredentialResponse? = null
-           try {
-               val request = GetCredentialRequest(
-                   listOf(
-                       GetPublicKeyCredentialOption(
-                           creationResult.toString(),
-                           null
-                       ),
-                       GetPasswordOption()
-                   )
+   ```kotlin
+   suspend fun getPasskey(
+       activity: Activity,
+       creationResult: JSONObject
+   ): GetCredentialResponse? {
+       Toast.makeText(
+           activity,
+           "Fetching previously stored credentials",
+           Toast.LENGTH_SHORT
+       )
+           .show()
+       var result: GetCredentialResponse? = null
+       try {
+           val request = GetCredentialRequest(
+               listOf(
+                   GetPublicKeyCredentialOption(
+                       creationResult.toString(),
+                       null
+                   ),
+                   GetPasswordOption()
                )
-               result = credMan.getCredential(activity, request)
-               if (result.credential is PublicKeyCredential) {
-                   val publicKeycredential = result.credential as PublicKeyCredential
-                   Log.i("TAG", "Passkey ${publicKeycredential.authenticationResponseJson}")
-                   return result
-               }
-           } catch (e: Exception) {
-               showErrorAlert(activity, e)
+           )
+           result = credMan.getCredential(activity, request)
+           if (result.credential is PublicKeyCredential) {
+               val publicKeycredential = result.credential as PublicKeyCredential
+               Log.i("TAG", "Passkey ${publicKeycredential.authenticationResponseJson}")
+               return result
            }
-           return result
+       } catch (e: Exception) {
+           showErrorAlert(activity, e)
        }
-
+       return result
+   }
+   ```
 5. Once the call is successful, send the response back to the server to
    validate and authenticate the user. The request and response parameters for
    this API call are similar to the FIDO2 implementation, so no changes are

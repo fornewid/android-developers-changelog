@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/animati
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Animations Recipe
 
 This recipe shows how to override the default animations at the `NavDisplay` level, and at the individual destination level.

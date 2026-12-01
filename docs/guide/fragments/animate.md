@@ -4,11 +4,13 @@ url: https://developer.android.com/guide/fragments/animate
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/fragments/llms.txt
+
 The Fragment API provides two ways to use motion effects and transformations
 to visually connect fragments during navigation. One of these is the
 Animation Framework, which uses both
-[`Animation`](https://developer.android.com/reference/android/view/animation/Animation) and
-[`Animator`](https://developer.android.com/reference/android/animation/Animator). The
+[`Animation`](https://developer.android.com/reference/android/view/animation/Animation.md.txt) and
+[`Animator`](https://developer.android.com/reference/android/animation/Animator.md.txt). The
 other is the [Transition Framework](https://developer.android.com/training/transitions), which includes
 shared element transitions.
 
@@ -26,7 +28,7 @@ transitions of shared elements between fragments.
 
 First, you need to create animations for your enter and exit effects, which are
 run when navigating to a new fragment. You can define animations as
-[tween animation resources](https://developer.android.com/guide/topics/resources/animation-resource#Tween).
+[tween animation resources](https://developer.android.com/guide/topics/resources/animation-resource.md.txt#Tween).
 These resources allow you to define how fragments should rotate, stretch, fade,
 and move during the animation. For example, you might want the current fragment
 to fade out and the new fragment to slide in from the right edge of the screen,
@@ -36,24 +38,28 @@ the next fragment slides in from the right.](https://developer.android.com/stati
 
 These animations can be defined in the `res/anim` directory:
 
-    <!-- res/anim/fade_out.xml -->
-    <?xml version="1.0" encoding="utf-8"?>
-    <alpha xmlns:android="http://schemas.android.com/apk/res/android"
-        android:duration="@android:integer/config_shortAnimTime"
-        android:interpolator="@android:anim/decelerate_interpolator"
-        android:fromAlpha="1"
-        android:toAlpha="0" />
+```xml
+<!-- res/anim/fade_out.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@android:integer/config_shortAnimTime"
+    android:interpolator="@android:anim/decelerate_interpolator"
+    android:fromAlpha="1"
+    android:toAlpha="0" />
+```
 
-    <!-- res/anim/slide_in.xml -->
-    <?xml version="1.0" encoding="utf-8"?>
-    <translate xmlns:android="http://schemas.android.com/apk/res/android"
-        android:duration="@android:integer/config_shortAnimTime"
-        android:interpolator="@android:anim/decelerate_interpolator"
-        android:fromXDelta="100%"
-        android:toXDelta="0%" />
+```xml
+<!-- res/anim/slide_in.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@android:integer/config_shortAnimTime"
+    android:interpolator="@android:anim/decelerate_interpolator"
+    android:fromXDelta="100%"
+    android:toXDelta="0%" />
+```
 
 > [!NOTE]
-> **Note:** It is strongly recommended to [use transitions](https://developer.android.com/guide/fragments/animate#set-transitions) for effects that involve more than one type of animation as there are known issues with using nested [`AnimationSet`](https://developer.android.com/reference/android/view/animation/AnimationSet) instances.
+> **Note:** It is strongly recommended to [use transitions](https://developer.android.com/guide/fragments/animate.md.txt#set-transitions) for effects that involve more than one type of animation as there are known issues with using nested [`AnimationSet`](https://developer.android.com/reference/android/view/animation/AnimationSet.md.txt) instances.
 
 You can also specify animations for the enter and exit effects that are run
 when popping the back stack, which can happen when the user taps the Up or
@@ -66,22 +72,26 @@ the screen to the right while the previous fragment fades in.](https://developer
 
 These animations can be defined as follows:
 
-    <!-- res/anim/slide_out.xml -->
-    <translate xmlns:android="http://schemas.android.com/apk/res/android"
-        android:duration="@android:integer/config_shortAnimTime"
-        android:interpolator="@android:anim/decelerate_interpolator"
-        android:fromXDelta="0%"
-        android:toXDelta="100%" />
+```xml
+<!-- res/anim/slide_out.xml -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@android:integer/config_shortAnimTime"
+    android:interpolator="@android:anim/decelerate_interpolator"
+    android:fromXDelta="0%"
+    android:toXDelta="100%" />
+```
 
-    <!-- res/anim/fade_in.xml -->
-    <alpha xmlns:android="http://schemas.android.com/apk/res/android"
-        android:duration="@android:integer/config_shortAnimTime"
-        android:interpolator="@android:anim/decelerate_interpolator"
-        android:fromAlpha="0"
-        android:toAlpha="1" />
+```xml
+<!-- res/anim/fade_in.xml -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@android:integer/config_shortAnimTime"
+    android:interpolator="@android:anim/decelerate_interpolator"
+    android:fromAlpha="0"
+    android:toAlpha="1" />
+```
 
 Once you've defined your animations, use them by calling
-[`FragmentTransaction.setCustomAnimations()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setCustomAnimations(int,%20int)),
+[`FragmentTransaction.setCustomAnimations()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#setCustomAnimations(int,%20int)),
 passing in your animation resources by their resource ID, as shown in the
 following example:
 
@@ -126,19 +136,23 @@ transitions can be defined in XML resource files. For example, you might
 want the current fragment to fade out and the new fragment to slide in from the
 right edge of the screen. These transitions can be defined as follows:
 
-    <!-- res/transition/fade.xml -->
-    <fade xmlns:android="http://schemas.android.com/apk/res/android"
-        android:duration="@android:integer/config_shortAnimTime"/>
+```xml
+<!-- res/transition/fade.xml -->
+<fade xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@android:integer/config_shortAnimTime"/>
+```
 
-    <!-- res/transition/slide_right.xml -->
-    <slide xmlns:android="http://schemas.android.com/apk/res/android"
-        android:duration="@android:integer/config_shortAnimTime"
-        android:slideEdge="right" />
+```xml
+<!-- res/transition/slide_right.xml -->
+<slide xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@android:integer/config_shortAnimTime"
+    android:slideEdge="right" />
+```
 
 Once you've defined your transitions, apply them by calling
-[`setEnterTransition()`](https://developer.android.com/reference/android/app/Fragment#setEnterTransition(android.transition.Transition))
+[`setEnterTransition()`](https://developer.android.com/reference/android/app/Fragment.md.txt#setEnterTransition(android.transition.Transition))
 on the entering fragment and
-[`setExitTransition()`](https://developer.android.com/reference/android/app/Fragment#setExitTransition(android.transition.Transition))
+[`setExitTransition()`](https://developer.android.com/reference/android/app/Fragment.md.txt#setExitTransition(android.transition.Transition))
 on the exiting fragment, passing in your inflated transition resources
 by their resource ID, as shown in the following example:
 
@@ -185,9 +199,9 @@ public class FragmentB extends Fragment {
 ```
 
 Fragments support
-[AndroidX transitions](https://developer.android.com/reference/androidx/transition/package-summary).
+[AndroidX transitions](https://developer.android.com/reference/androidx/transition/package-summary.md.txt).
 While fragments also support
-[framework transitions](https://developer.android.com/reference/android/transition/Transition), we strongly
+[framework transitions](https://developer.android.com/reference/android/transition/Transition.md.txt), we strongly
 recommend using AndroidX transitions, as they are supported in API levels 14
 and higher and contain bug fixes that are not present in older versions of
 framework transitions.
@@ -204,13 +218,13 @@ once B becomes visible, as shown in figure 3.
 At a high level, here's how to make a fragment transition with shared elements:
 
 1. Assign a unique transition name to each shared element view.
-2. Add shared element views and transition names to the [`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction).
+2. Add shared element views and transition names to the [`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt).
 3. Set a shared element transition animation.
 
 First, you must assign a unique transition name to each shared element view
 to allow the views to be mapped from one fragment to the next. Set a
 transition name on shared elements in each fragment layout using
-[`ViewCompat.setTransitionName()`](https://developer.android.com/reference/androidx/core/view/ViewCompat#setTransitionName(android.view.View,%20java.lang.String)),
+[`ViewCompat.setTransitionName()`](https://developer.android.com/reference/androidx/core/view/ViewCompat.md.txt#setTransitionName(android.view.View,%20java.lang.String)),
 which provides compatibility for API levels 14 and above.
 As an example, the transition name for an `ImageView` in fragments A and B
 can be assigned as follows:
@@ -258,13 +272,13 @@ public class FragmentB extends Fragment {
 ```
 
 > [!NOTE]
-> **Note:** For apps that support only API levels 21 and higher, you can alternatively use the [`android:transitionName`](https://developer.android.com/reference/android/view/View#attr_android:transitionName) attribute within your XML layout to assign transition names to specific views.
+> **Note:** For apps that support only API levels 21 and higher, you can alternatively use the [`android:transitionName`](https://developer.android.com/reference/android/view/View.md.txt#attr_android:transitionName) attribute within your XML layout to assign transition names to specific views.
 
 To include your shared elements in the fragment transition, your
 `FragmentTransaction` must know how each shared element's views map from one
 fragment to the next. Add each of your shared elements to your
 `FragmentTransaction` by calling
-[`FragmentTransaction.addSharedElement()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addSharedElement(android.view.View,%20java.lang.String)),
+[`FragmentTransaction.addSharedElement()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#addSharedElement(android.view.View,%20java.lang.String)),
 passing in the view and the transition name of the corresponding view in the
 next fragment, as shown in the following example:
 
@@ -295,7 +309,7 @@ getSupportFragmentManager().beginTransaction()
 To specify how your shared elements transition from one fragment to the next,
 you must set an *enter* transition on the fragment being
 navigated to. Call
-[`Fragment.setSharedElementEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#setSharedElementEnterTransition(java.lang.Object))
+[`Fragment.setSharedElementEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#setSharedElementEnterTransition(java.lang.Object))
 in the fragment's `onCreate()` method, as shown in the following example:
 
 ### Kotlin
@@ -326,10 +340,12 @@ public class FragmentB extends Fragment {
 
 The `shared_image` transition is defined as follows:
 
-    <!-- res/transition/shared_image.xml -->
-    <transitionSet>
-        <changeImageTransform />
-    </transitionSet>
+```xml
+<!-- res/transition/shared_image.xml -->
+<transitionSet>
+    <changeImageTransform />
+</transitionSet>
+```
 
 All subclasses of `Transition` are supported as shared element transitions. If
 you want to create a custom `Transition`, see
@@ -337,14 +353,14 @@ you want to create a custom `Transition`, see
 `changeImageTransform`, used in the previous example, is one of the available
 prebuilt translations that you can use. You can find additional `Transition`
 subclasses in the API reference for the
-[`Transition`](https://developer.android.com/reference/androidx/transition/Transition) class.
+[`Transition`](https://developer.android.com/reference/androidx/transition/Transition.md.txt) class.
 
 By default, the shared element enter transition is also used as the
 *return* transition for shared elements. The return transition determines how
 shared elements transition back to the previous fragment when the fragment
 transaction is popped off the back stack. If you'd like to specify a different
 return transition, you can do so using
-[`Fragment.setSharedElementReturnTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#setSharedElementReturnTransition(java.lang.Object))
+[`Fragment.setSharedElementReturnTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#setSharedElementReturnTransition(java.lang.Object))
 in the fragment's `onCreate()` method.
 
 ## Predictive back compatibility
@@ -352,14 +368,14 @@ in the fragment's `onCreate()` method.
 You can use predictive back with many, but not all, cross-fragment animations.
 When implementing predictive back, keep the following considerations in mind:
 
-- Import [`Transitions 1.5.0`](https://developer.android.com/jetpack/androidx/releases/transition) or later and [`Fragments 1.7.0`](https://developer.android.com/jetpack/androidx/releases/fragment) or later.
+- Import [`Transitions 1.5.0`](https://developer.android.com/jetpack/androidx/releases/transition.md.txt) or later and [`Fragments 1.7.0`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt) or later.
 - The `Animator` class and subclasses and AndroidX Transition library are supported.
 - The `Animation` class and framework `Transition` library are not supported.
 - Predictive fragment animations only work on devices that run Android 14 or higher.
 - `setCustomAnimations`, `setEnterTransition`, `setExitTransition`, `setReenterTransition`, `setReturnTransition`, `setSharedElementEnterTransition`, and `setSharedElementReturnTransition` are supported with predictive back.
 
 To learn more, see
-[Add support for predictive back animations](https://developer.android.com/guide/navigation/custom-back/support-animations#fragments).
+[Add support for predictive back animations](https://developer.android.com/guide/navigation/custom-back/support-animations.md.txt#fragments).
 
 ## Postponing transitions
 
@@ -376,7 +392,7 @@ be jarring if an image finishes loading during or after the transition.
 To postpone a transition, you must first ensure that the fragment
 transaction allows reordering of fragment state changes. To allow reordering
 fragment state changes, call
-[`FragmentTransaction.setReorderingAllowed()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setReorderingAllowed(boolean)),
+[`FragmentTransaction.setReorderingAllowed()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#setReorderingAllowed(boolean)),
 as shown in the following example:
 
 ### Kotlin
@@ -406,7 +422,7 @@ getSupportFragmentManager().beginTransaction()
 ```
 
 To postpone the enter transition, call
-[`Fragment.postponeEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#postponeEnterTransition())
+[`Fragment.postponeEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#postponeEnterTransition())
 in the entering fragment's `onViewCreated()` method:
 
 ### Kotlin
@@ -433,7 +449,7 @@ public class FragmentB extends Fragment {
 ```
 
 Once you've loaded the data and are ready to start the transition, call
-[`Fragment.startPostponedEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment#startPostponedEnterTransition()).
+[`Fragment.startPostponedEnterTransition()`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#startPostponedEnterTransition()).
 The following example uses the
 [Glide](https://bumptech.github.io/glide/) library to load an image
 into a shared `ImageView`, postponing the corresponding transition until image
@@ -494,7 +510,7 @@ When dealing with cases such as a user's slow internet connection, you might
 need the postponed transition to start after a certain amount of time rather
 than waiting for all of the data to load. For these situations, you can
 instead call
-[`Fragment.postponeEnterTransition(long, TimeUnit)`](https://developer.android.com/reference/androidx/fragment/app/Fragment#postponeEnterTransition(long,%20java.util.concurrent.TimeUnit))
+[`Fragment.postponeEnterTransition(long, TimeUnit)`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#postponeEnterTransition(long,%20java.util.concurrent.TimeUnit))
 in the entering fragment's `onViewCreated()` method, passing in the duration
 and the unit of time. The postponed then automatically starts once the
 specified time has elapsed.
@@ -563,7 +579,7 @@ public class FragmentA extends Fragment {
 ```
 
 Notice that a
-[`ViewTreeObserver.OnPreDrawListener`](https://developer.android.com/reference/android/view/ViewTreeObserver.OnPreDrawListener)
+[`ViewTreeObserver.OnPreDrawListener`](https://developer.android.com/reference/android/view/ViewTreeObserver.OnPreDrawListener.md.txt)
 is set on the parent of the fragment view. This is to ensure that all of the
 fragment's views have been measured and laid out and are therefore ready to
 be drawn before beginning the postponed enter transition.

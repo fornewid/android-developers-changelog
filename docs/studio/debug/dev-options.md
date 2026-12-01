@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/debug/dev-options
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/debug/llms.txt
+
 The Settings app on Android includes a screen called **Developer options** where you can
 configure system behaviors that help you profile and debug your app performance. For example, you
 can enable debugging over USB, capture a bug report, enable visual feedback for taps,
@@ -65,7 +67,7 @@ Enable **Wi-Fi** debugging in the device system settings under **Developer optio
 - Android 16 (API level 36) and higher: **Settings \> System \> Developer options \> Wireless debugging**
 - Wear OS 6 (API level 36) and higher: **Settings \> Developer options \> Wireless debugging**
 
-After you've enabled Wi-Fi debugging on the device, *pair* your device to your development computer. See [Connect to a device over Wi-Fi](https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi).
+After you've enabled Wi-Fi debugging on the device, *pair* your device to your development computer. See [Connect to a device over Wi-Fi](https://developer.android.com/tools/adb.md.txt#connect-to-a-device-over-wi-fi).
 
 ## General options
 
@@ -118,8 +120,8 @@ Other debugging options include the following:
 ![](https://developer.android.com/static/studio/images/run/dev-options-view-attributes_2x.png)
 
 **Figure 4.** View attributes.
-- **Enable view attribute inspection:** Saves view attribute information in the `mAttributes` member variable of a [`View`](https://developer.android.com/reference/android/view/View) instance so it can be used for debugging. You can access the attribute information through the [Layout Inspector](https://developer.android.com/studio/debug/layout-inspector) user interface, as shown in figure 4. Without this enabled, the **Attributes** item is not available.
-- **Enable GPU debug layers:** Available on devices running Android 9 (API level 28) and higher. Enable this option to allow Vulkan validation layers to be loaded from local device storage. To learn more, read [Vulkan validation layers on Android](https://developer.android.com/ndk/guides/graphics/validation-layer).
+- **Enable view attribute inspection:** Saves view attribute information in the `mAttributes` member variable of a [`View`](https://developer.android.com/reference/android/view/View.md.txt) instance so it can be used for debugging. You can access the attribute information through the [Layout Inspector](https://developer.android.com/studio/debug/layout-inspector.md.txt) user interface, as shown in figure 4. Without this enabled, the **Attributes** item is not available.
+- **Enable GPU debug layers:** Available on devices running Android 9 (API level 28) and higher. Enable this option to allow Vulkan validation layers to be loaded from local device storage. To learn more, read [Vulkan validation layers on Android](https://developer.android.com/ndk/guides/graphics/validation-layer.md.txt).
 
 ## Networking
 
@@ -168,7 +170,7 @@ The following list describes other ways to configure Wi-Fi and DHCP setup:
 
 Enable **Show taps** to display taps when you touch the screen. A circle appears under your
 finger or stylus and follows you as you move around the screen. A tap works like a pointer when
-you [record a video](https://developer.android.com/studio/debug/am-video) on your device.
+you [record a video](https://developer.android.com/studio/debug/am-video.md.txt) on your device.
 ![](https://developer.android.com/static/studio/images/run/dev-options-bar_2x.png)
 
 **Figure 6.** Pointer location bar.
@@ -198,7 +200,7 @@ Other drawing options include the following:
 - **Force RTL layout direction:** Forces the screen layout direction to be from right to left (RTL) or from left to right (default).
 - **Window animation scale:** Sets the window animation playback speed so you can check its performance at different speeds. A lower scale results in a faster speed.
 - **Transition animation scale:** Sets the transition animation playback speed so you can check its performance at different speeds. A lower scale results in a faster speed.
-- **Simulate secondary displays:** Creates a secondary display as an overlay on the device. This is useful when supporting additional displays with the [`Presentation`](https://developer.android.com/reference/android/app/Presentation) API. For more information, see [Secondary displays](https://developer.android.com/about/versions/android-4.2#SecondaryDisplays).
+- **Simulate secondary displays:** Creates a secondary display as an overlay on the device. This is useful when supporting additional displays with the [`Presentation`](https://developer.android.com/reference/android/app/Presentation.md.txt) API. For more information, see [Secondary displays](https://developer.android.com/about/versions/android-4.2.md.txt#SecondaryDisplays).
 
 ## Hardware-accelerated rendering
 
@@ -237,7 +239,7 @@ Some other ways to leverage hardware-based options are the following:
 - **Set GPU renderer:** Changes the default Open GL graphics engine to the Open GL Skia graphics engine.
 - **Force GPU rendering:** Forces apps to use the GPU for 2D drawing if they were written without GPU rendering by default.
 - **Show GPU view updates:** Displays any onscreen element drawn with the GPU.
-- **Debug GPU overdraw:** Displays color-coding on your device so you can visualize how how many times the same pixel has been drawn in the same frame. The visualization shows where your app might be doing more rendering than necessary. For more information, see [Visualize GPU overdraw](https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#debug_overdraw).
+- **Debug GPU overdraw:** Displays color-coding on your device so you can visualize how how many times the same pixel has been drawn in the same frame. The visualization shows where your app might be doing more rendering than necessary. For more information, see [Visualize GPU overdraw](https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering.md.txt#debug_overdraw).
 - **Debug non-rectangular clip operations:** Turns off the clipping area on the canvas to create unusual (non-rectangular) canvas areas. Normally, the clipping area prevents drawing anything outside the bounds of the circular clipping area.
 - **Force 4x MSAA:** Enables multisample anti-aliasing (MSAA) in Open GL ES 2.0 apps.
 - **Disable HW overlays:** Disables the hardware overlay. Note that using the hardware overlay lets apps that display something on the screen use less processing power. Without the overlay, apps share the video memory and have to constantly check for collision and clipping to render a proper image. The checking uses a lot of processing power.
@@ -252,9 +254,9 @@ connected to a computer through a USB port. Automatic routing can interfere with
 apps that are USB-aware.
 
 In Android 11 and higher, when an application without
-[`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#RECORD_AUDIO)
+[`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission.md.txt#RECORD_AUDIO)
 permission uses
-[`UsbManager`](https://developer.android.com/reference/android/hardware/usb/UsbManager)
+[`UsbManager`](https://developer.android.com/reference/android/hardware/usb/UsbManager.md.txt)
 to request direct access to a USB audio device with audio capture capability (such as a USB
 headset), a warning message appears asking the user to confirm permission to use the device. The
 system ignores any "always use" option, so the user must acknowledge the warning and grant
@@ -272,7 +274,7 @@ GPU operations.
 
 Tap **Profile GPU Rendering** and then **On screen as bars** to display the GPU rendering
 profile as bars, as shown in figure 9. For more
-information, see [Profile GPU rendering speed](https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#profile_rendering).
+information, see [Profile GPU rendering speed](https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering.md.txt#profile_rendering).
 
 ## Apps
 
@@ -291,7 +293,7 @@ in the background at one time. Possible settings are shown in figure 10.
 Tap **Reset ShortcutManager rate-limiting** during testing so background apps can continue
 to call shortcut APIs until the rate limit is reached again. For more information about shortcuts
 and rate limits, see
-[`ShortcutManager`](https://developer.android.com/reference/android/content/pm/ShortcutManager).
+[`ShortcutManager`](https://developer.android.com/reference/android/content/pm/ShortcutManager.md.txt).
 
 
 Enable **Don't keep activities** to increase battery life by destroying every activity as

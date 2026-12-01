@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/projects/install-ndk
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/projects/llms.txt
+
 To compile and debug native code for your app, you need the following components:
 
 - The Android Native Development Kit (NDK): a set of tools that allows you to use C and C++ code with Android.
@@ -27,7 +29,7 @@ the licenses in scripts with the following command:
 When you install the NDK, Android Studio selects the latest available NDK. For
 most projects, installing this default version of the NDK is sufficient.
 If your project needs one or more specific versions of the NDK, though, you can
-[download and configure specific versions](https://developer.android.com/studio/projects/install-ndk#specific-version). Doing so helps
+[download and configure specific versions](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version). Doing so helps
 you ensure reproducible builds across projects that each depend on a specific
 version of the NDK. Android Studio installs all versions of the NDK in the
 `android-sdk/ndk/` directory.
@@ -127,7 +129,7 @@ To install a specific version of the NDK, do the following:
    directory.
 
    > [!NOTE]
-   > **Note:** Preview releases (for example, canary and beta) of the NDK do not show up in this list unless you [change the update channel](https://developer.android.com/studio/preview/install-preview#change_your_update_channel) for Android Studio. You can [install an Android Studio preview](https://developer.android.com/studio/preview/install-preview) side-by-side with the stable version.
+   > **Note:** Preview releases (for example, canary and beta) of the NDK do not show up in this list unless you [change the update channel](https://developer.android.com/studio/preview/install-preview.md.txt#change_your_update_channel) for Android Studio. You can [install an Android Studio preview](https://developer.android.com/studio/preview/install-preview.md.txt) side-by-side with the stable version.
 
    ![Image of SDK Tools window](https://developer.android.com/static/studio/images/projects/install-NDK-sxs.png)
    **Figure 2.** The **SDK Tools** window showing the **NDK (Side by side)**
@@ -146,7 +148,7 @@ To install a specific version of the NDK, do the following:
 8. Your project automatically syncs the build file and performs a build.
    Resolve any errors that occur.
 
-9. [Configure each module](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) with the version of the NDK
+9. [Configure each module](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) with the version of the NDK
    you want it to use. When using Android Studio 3.6 or higher, if you do not
    specify the version, the Android Gradle plugin chooses a version that it is
    known to be compatible with.
@@ -156,7 +158,7 @@ To install a specific version of the NDK, do the following:
 You may need to configure the version of the NDK in your project if one of the
 following is true:
 
-- Your project is inherited and you need to use specific versions of the NDK and the Android Gradle plugin (AGP). For more information, see [Configure the NDK for the Android Gradle plugin](https://developer.android.com/studio/projects/configure-agp-ndk).
+- Your project is inherited and you need to use specific versions of the NDK and the Android Gradle plugin (AGP). For more information, see [Configure the NDK for the Android Gradle plugin](https://developer.android.com/studio/projects/configure-agp-ndk.md.txt).
 - You have multiple versions of the NDK installed and you want to use a specific
   one. In this case, specify the version using the `android.ndkVersion`
   property in the module's `build.gradle` file, as shown in the following code
@@ -185,4 +187,4 @@ release at that time. This NDK version is used to build your projects if you
 don't specify an NDK version in the `build.gradle` file. The default NDK version
 for different versions of AGP are documented in the
 [AGP release notes](https://developer.android.com/build/releases/gradle-plugin#compatibility) and
-[AGP past release notes](https://developer.android.com/build/releases/past-releases).
+[AGP past release notes](https://developer.android.com/build/releases/past-releases.md.txt).

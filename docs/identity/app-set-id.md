@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/app-set-id
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/llms.txt
+
 For use cases such as analytics or fraud prevention on a given device, you might
 need to correlate usage or actions across a set of apps owned by your
 organization. [Google Play services](https://developers.google.com/android)

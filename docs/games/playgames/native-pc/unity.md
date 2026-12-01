@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/unity
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
+
 The Google Play Games PC SDK for Unity provides a native C# interface for
 integrating Google Play Games Services on PC. This package is built specifically
 for the Unity engine, wrapping the underlying C++ SDK to provide a modern,
@@ -47,5 +49,5 @@ requirements:
 
 Consider the following next steps:
 
-- Learn how to [integrate Google Play Games PC SDK with Unity](https://developer.android.com/games/playgames/native-pc/unity/unity_start) using UPM and configure your build manifest.
-- View code samples and reference documentation for [features](https://developer.android.com/games/playgames/native-pc/unity/features) such as Billing, Integrity, Install Referrer, Recall, and Initialization.
+- Learn how to [integrate Google Play Games PC SDK with Unity](https://developer.android.com/games/playgames/native-pc/unity/unity_start.md.txt) using UPM and configure your build manifest.
+- View code samples and reference documentation for [features](https://developer.android.com/games/playgames/native-pc/unity/features.md.txt) such as Billing, Integrity, Install Referrer, Recall, and Initialization.

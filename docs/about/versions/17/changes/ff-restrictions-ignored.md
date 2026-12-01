@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/17/changes/ff-restrictions-ign
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/llms.txt
+
 With Android apps now running on a variety of devices (such as phones, tablets,
 foldables, desktops, cars, and TVs) and windowing modes on large screens (such
 as split screen and desktop windowing), developers should build Android apps
@@ -26,10 +28,10 @@ provided in Android 16.
 This change introduces a new standard platform behavior. Android is moving
 toward a model where apps are expected to adapt to various orientations, display
 sizes, and aspect ratios. Restrictions like fixed orientation or limited
-resizability hinder app adaptability. [Make your app adaptive](https://developer.android.com/adaptive-apps) to deliver the
+resizability hinder app adaptability. [Make your app adaptive](https://developer.android.com/adaptive-apps.md.txt) to deliver the
 best possible user experience.
 
-You can also test this behavior by using the [app compatibility framework](https://developer.android.com/guide/app-compatibility/test-debug)
+You can also test this behavior by using the [app compatibility framework](https://developer.android.com/guide/app-compatibility/test-debug.md.txt)
 and enabling the `UNIVERSAL_RESIZABLE_BY_DEFAULT` compat flag.
 
 ## Common breaking changes
@@ -52,19 +54,19 @@ more about managing camera preview](https://developer.android.com/guide/topics/l
 
 Allowing device rotation results in more activity re-creation, which can result
 in losing user state if not properly preserved. Learn how to correctly save the
-UI state in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states).
+UI state in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt).
 
 ## Implementation details
 
 The following manifest attributes and runtime APIs are ignored across large
 screen devices in full-screen and multi-window modes:
 
-- [`screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element#screen)
-- [`resizeableActivity`](https://developer.android.com/guide/topics/manifest/activity-element#resizeableActivity)
-- [`minAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element#minaspectratio)
-- [`maxAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element#maxaspectratio)
-- [`setRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity#setRequestedOrientation(int))
-- [`getRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity#getRequestedOrientation())
+- [`screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#screen)
+- [`resizeableActivity`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#resizeableActivity)
+- [`minAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#minaspectratio)
+- [`maxAspectRatio`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#maxaspectratio)
+- [`setRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity.md.txt#setRequestedOrientation(int))
+- [`getRequestedOrientation()`](https://developer.android.com/reference/android/app/Activity.md.txt#getRequestedOrientation())
 
 The following values for `screenOrientation, setRequestedOrientation()`, and
 `getRequestedOrientation()` are ignored:
@@ -86,6 +88,6 @@ android:minAspectRatio`, and `android:maxAspectRatio` have no effect.
 The Android 17 orientation, resizability, and aspect ratio restrictions
 don't apply in the following situations:
 
-- Games (based on the [`android:appCategory`](https://developer.android.com/guide/topics/manifest/application-element#appCategory) flag)
+- Games (based on the [`android:appCategory`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#appCategory) flag)
 - Users explicitly opting in to the app's default behavior in the device's aspect ratio settings
 - Screens whose smallest width is smaller than `sw600dp`

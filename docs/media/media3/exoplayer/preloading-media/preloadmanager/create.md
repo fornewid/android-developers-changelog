@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/preloading-media/prelo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/preloading-media/preloadmanager/llms.txt
+
 This page describes how to create a [`DefaultPreloadManager`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.md.txt), which preloads
 media content for your app based on the strategy you choose.
 

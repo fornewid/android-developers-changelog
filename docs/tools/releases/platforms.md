@@ -4,8 +4,10 @@ url: https://developer.android.com/tools/releases/platforms
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/llms.txt
+
 This page provides release information about the SDK packages available for
-download from the [SDK Manager](https://developer.android.com/studio/intro/update#sdk-manager), in the **SDK Platforms** tab.
+download from the [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager), in the **SDK Platforms** tab.
 
 ![](https://developer.android.com/static/studio/images/intro/sdk-manager-platforms_2x.png)
 
@@ -13,7 +15,7 @@ Each SDK Platform version includes the following packages:
 
 - The **Android SDK Platform** package. This is required to compile your app for that version.
 - Several **System Image** packages. At least one of these is required to run
-  that version on the [Android Emulator](https://developer.android.com/studio/run/emulator).
+  that version on the [Android Emulator](https://developer.android.com/studio/run/emulator.md.txt).
 
   Each platform version includes a system image for each supported form factor
   (handsets, Android TV, and Android Wear). Each form factor might offer
@@ -36,7 +38,7 @@ images, but you should always keep them up to date.
 
 ## Android 16 (API level 36)
 
-For details about the platform changes, see the [Android 16 documentation](https://developer.android.com/about/versions/16).
+For details about the platform changes, see the [Android 16 documentation](https://developer.android.com/about/versions/16.md.txt).
 
 #### Revision 1 (March 2025)
 
@@ -45,7 +47,7 @@ Released to the stable channel (no longer in preview) when
 
 ## Android 15 (API level 35)
 
-For details about the platform changes, see the [Android 15 documentation](https://developer.android.com/about/versions/15).
+For details about the platform changes, see the [Android 15 documentation](https://developer.android.com/about/versions/15.md.txt).
 
 #### Revision 1 (June 2024)
 
@@ -54,7 +56,7 @@ Released to the stable channel (no longer in preview) when
 
 ## Android 14 (API level 34)
 
-For details about the platform changes, see the [Android 14 documentation](https://developer.android.com/about/versions/14).
+For details about the platform changes, see the [Android 14 documentation](https://developer.android.com/about/versions/14.md.txt).
 
 #### Revision 1 (June 2023)
 
@@ -63,7 +65,7 @@ Released to the stable channel (no longer in preview) when
 
 ## Android 13 (API level 33)
 
-For details about the platform changes, see the [Android 13 documentation](https://developer.android.com/about/versions/13).
+For details about the platform changes, see the [Android 13 documentation](https://developer.android.com/about/versions/13.md.txt).
 
 #### Revision 1 (June 2022)
 
@@ -74,7 +76,7 @@ Released to the stable channel (no longer in preview) when
 
 12L feature drop (API level 32)
 :   For details about the platform changes, see
-    the [12L documentation](https://developer.android.com/about/versions/12/12L).
+    the [12L documentation](https://developer.android.com/about/versions/12/12L.md.txt).
 
     #### Revision 1 (March 2022)
 
@@ -82,7 +84,7 @@ Released to the stable channel (no longer in preview) when
 
 Android 12 (API level 31)
 :   For details about the platform changes, see the
-    [Android 12 documentation](https://developer.android.com/about/versions/12).
+    [Android 12 documentation](https://developer.android.com/about/versions/12.md.txt).
 
     #### Revision 1 (August 2021)
 
@@ -109,7 +111,7 @@ Android 12 ATD system images
 
 ## Android 11 (API level 30)
 
-For details about the platform changes, see the [Android 11 documentation](https://developer.android.com/about/versions/11).
+For details about the platform changes, see the [Android 11 documentation](https://developer.android.com/about/versions/11.md.txt).
 
 #### Revision 1 (July 2020)
 
@@ -118,7 +120,7 @@ Released to the stable channel (no longer in preview) when
 
 ## Android 10 (API level 29)
 
-For details about the platform changes, see [Android 10 for Developers](https://developer.android.com/about/versions/10/highlights).
+For details about the platform changes, see [Android 10 for Developers](https://developer.android.com/about/versions/10/highlights.md.txt).
 
 #### Revision 5 (July 2020)
 
@@ -126,7 +128,7 @@ This revision adds Android Automotive OS stubs.
 
 ## Android 9 (API level 28)
 
-For details about the platform changes, see [Android 9 for developers](https://developer.android.com/about/versions/pie/android-9.0).
+For details about the platform changes, see [Android 9 for developers](https://developer.android.com/about/versions/pie/android-9.0.md.txt).
 
 #### Revision 1 (August 2018)
 
@@ -134,7 +136,7 @@ Released to the stable channel (no longer in preview).
 
 ## Android 8.1 (API level 27)
 
-For details about the platform changes, see [Android 8.1 for developers](https://developer.android.com/about/versions/oreo/android-8.1).
+For details about the platform changes, see [Android 8.1 for developers](https://developer.android.com/about/versions/oreo/android-8.1.md.txt).
 
 #### Revision 1 (December 2017)
 
@@ -142,7 +144,7 @@ Released to the stable channel (no longer in preview).
 
 ## Android 8.0 (API level 26)
 
-For details about the platform changes, see [Android 8.0 for developers](https://developer.android.com/about/versions/oreo/android-8.0).
+For details about the platform changes, see [Android 8.0 for developers](https://developer.android.com/about/versions/oreo/android-8.0.md.txt).
 
 #### Revision 2 (August 2017)
 
@@ -150,7 +152,7 @@ Released to the stable channel (no longer in preview).
 
 ## Android 7.1 (API level 25)
 
-For details about the platform changes, see [Android 7.1 for developers](https://developer.android.com/about/versions/nougat/android-7.1).
+For details about the platform changes, see [Android 7.1 for developers](https://developer.android.com/about/versions/nougat/android-7.1.md.txt).
 
 #### Revision 3 (December 2016)
 
@@ -166,7 +168,7 @@ Dependencies:
 
 Incremental update. Released as Android 7.1.1 Developer Preview 2.
 For more information, see the
-[Android 7.1 API Overview](https://developer.android.com/about/versions/nougat/android-7.1).
+[Android 7.1 API Overview](https://developer.android.com/about/versions/nougat/android-7.1.md.txt).
 
 Dependencies:
 
@@ -178,7 +180,7 @@ Dependencies:
 Initial release for Android 7.1 (API level 25).
 Released as Android 7.1 Developer Preview 1.
 For more information, see the
-[Android 7.1 API Overview](https://developer.android.com/about/versions/nougat/android-7.1).
+[Android 7.1 API Overview](https://developer.android.com/about/versions/nougat/android-7.1.md.txt).
 
 Dependencies:
 
@@ -187,12 +189,12 @@ Dependencies:
 
 ## Android 7.0 (API level 24)
 
-For details about the platform changes, see [Android 7.0 for developers](https://developer.android.com/about/versions/nougat/android-7.0).
+For details about the platform changes, see [Android 7.0 for developers](https://developer.android.com/about/versions/nougat/android-7.0.md.txt).
 
 #### Revision 1 (August 2016)
 
 Initial release for Android 7.0 (API level 24). For more information, see
-the [Android 7.0 API Overview](https://developer.android.com/about/versions/nougat/android-7.0).
+the [Android 7.0 API Overview](https://developer.android.com/about/versions/nougat/android-7.0.md.txt).
 
 Dependencies:
 
@@ -201,8 +203,8 @@ Dependencies:
 
 ## Android 6.0 (API level 23)
 
-For details about the platform changes, see the [Android 6.0 changes](https://developer.android.com/about/versions/marshmallow/android-6.0-changes) and
-[Android 6.0 APIs](https://developer.android.com/about/versions/marshmallow/android-6.0).
+For details about the platform changes, see the [Android 6.0 changes](https://developer.android.com/about/versions/marshmallow/android-6.0-changes.md.txt) and
+[Android 6.0 APIs](https://developer.android.com/about/versions/marshmallow/android-6.0.md.txt).
 
 #### Revision 2 (November 2015)
 
@@ -216,7 +218,7 @@ Dependencies:
 #### Revision 1 (August 2015)
 
 Initial release for Android 6.0 (API level 23). For more information, see
-the [Android 6.0 API Overview](https://developer.android.com/about/versions/marshmallow/android-6.0).
+the [Android 6.0 API Overview](https://developer.android.com/about/versions/marshmallow/android-6.0.md.txt).
 
 Dependencies:
 
@@ -225,13 +227,13 @@ Dependencies:
 
 ## Android 5.1 (API level 22)
 
-For details about the platform changes, see the [Lollipop overview](https://developer.android.com/about/versions/lollipop) and
-[Android 5.1 API changes](https://developer.android.com/about/versions/lollipop/android-5.1).
+For details about the platform changes, see the [Lollipop overview](https://developer.android.com/about/versions/lollipop.md.txt) and
+[Android 5.1 API changes](https://developer.android.com/about/versions/lollipop/android-5.1.md.txt).
 
 #### Revision 1 (March 2015)
 
 Initial release for Android 5.1 (API level 22). For more information, see
-the [Android 5.1 API Overview](https://developer.android.com/about/versions/lollipop/android-5.1).
+the [Android 5.1 API Overview](https://developer.android.com/about/versions/lollipop/android-5.1.md.txt).
 
 Dependencies:
 
@@ -240,8 +242,8 @@ Dependencies:
 
 ## Android 5.0 (API level 21)
 
-For details about the platform changes, see the [Lollipop overview](https://developer.android.com/about/versions/lollipop) and
-[Android 5.0 API changes](https://developer.android.com/about/versions/lollipop/android-5.0).
+For details about the platform changes, see the [Lollipop overview](https://developer.android.com/about/versions/lollipop.md.txt) and
+[Android 5.0 API changes](https://developer.android.com/about/versions/lollipop/android-5.0.md.txt).
 
 #### Revision 2 (December 2014)
 
@@ -255,7 +257,7 @@ Dependencies:
 #### Revision 1 (October 2014)
 
 Initial release for Android 5.0 (API level 21). For more information, see
-the [Android 5.0 API Overview](https://developer.android.com/about/versions/lollipop/android-5.0).
+the [Android 5.0 API Overview](https://developer.android.com/about/versions/lollipop/android-5.0.md.txt).
 
 Dependencies:
 
@@ -286,13 +288,13 @@ Dependencies:
 
 ## Android 4.4 (API level 19)
 
-For details about the platform changes, see the [KitKat overview](https://developer.android.com/about/versions/kitkat) and
-[Android 4.4 API changes](https://developer.android.com/about/versions/kitkat/android-4.4).
+For details about the platform changes, see the [KitKat overview](https://developer.android.com/about/versions/kitkat.md.txt) and
+[Android 4.4 API changes](https://developer.android.com/about/versions/kitkat/android-4.4.md.txt).
 
 #### Revision 2 (December 2013)
 
 Maintenance release. The system version is 4.4.2. For more information,
-see the [Android 4.4 API Overview](https://developer.android.com/about/versions/kitkat/android-4.4).
+see the [Android 4.4 API Overview](https://developer.android.com/about/versions/kitkat/android-4.4.md.txt).
 
 Dependencies:
 :   Android SDK Platform-tools r19 or higher is required.
@@ -301,7 +303,7 @@ Dependencies:
 #### Revision 1 (October 2013)
 
 Initial release. The system version is 4.4. For more information, see the
-[Android 4.4 API Overview](https://developer.android.com/about/versions/kitkat/android-4.4).
+[Android 4.4 API Overview](https://developer.android.com/about/versions/kitkat/android-4.4.md.txt).
 
 Dependencies:
 :   Android SDK Platform-tools r19 or higher is required.
@@ -309,8 +311,8 @@ Dependencies:
 
 ## Android 4.3 (API level 18)
 
-For details about the platform changes, see the [Jelly Bean overview](https://developer.android.com/about/versions/jelly-bean) and
-[Android 4.3 API changes](https://developer.android.com/about/versions/android-4.3).
+For details about the platform changes, see the [Jelly Bean overview](https://developer.android.com/about/versions/jelly-bean.md.txt) and
+[Android 4.3 API changes](https://developer.android.com/about/versions/android-4.3.md.txt).
 
 #### Revision 2 (August 2013)
 
@@ -330,8 +332,8 @@ Dependencies:
 
 ## Android 4.2 (API level 17)
 
-For details about the platform changes, see the [Jelly Bean overview](https://developer.android.com/about/versions/jelly-bean) and
-[Android 4.2 API changes](https://developer.android.com/about/versions/android-4.2).
+For details about the platform changes, see the [Jelly Bean overview](https://developer.android.com/about/versions/jelly-bean.md.txt) and
+[Android 4.2 API changes](https://developer.android.com/about/versions/android-4.2.md.txt).
 
 #### Revision 2 (February 2013)
 
@@ -349,8 +351,8 @@ Dependencies:
 
 ## Android 4.1 (API level 16)
 
-For details about the platform changes, see the [Jelly Bean overview](https://developer.android.com/about/versions/jelly-bean) and
-[Android 4.1 API changes](https://developer.android.com/about/versions/android-4.1).
+For details about the platform changes, see the [Jelly Bean overview](https://developer.android.com/about/versions/jelly-bean.md.txt) and
+[Android 4.1 API changes](https://developer.android.com/about/versions/android-4.1.md.txt).
 
 #### Revision 3 (October 2012)
 

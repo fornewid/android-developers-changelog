@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/copy-and-paste
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 The Android clipboard-based framework for copying and pasting
 supports primitive and complex data types, including:
 

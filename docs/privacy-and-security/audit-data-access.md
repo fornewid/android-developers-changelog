@@ -8,7 +8,7 @@ You can gain insights into how your app and its dependencies access private data
 from users by performing *data access auditing* . This process, available on
 devices that run Android 11 (API level 30) and higher, lets you better
 identify potentially unexpected data access. Your app can register an instance
-of [`AppOpsManager.OnOpNotedCallback`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback), which can perform
+of [`AppOpsManager.OnOpNotedCallback`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback.md.txt), which can perform
 actions each time one of the following events occurs:
 
 - Your app's code accesses private data. To help you determine which logical part of your app invoked the event, you can [audit data access by attribution
@@ -27,12 +27,12 @@ looking at the app's current status, such as the current thread's stack trace.
 To perform data access auditing using an instance of
 `AppOpsManager.OnOpNotedCallback`, implement the callback logic in the component
 where you intend to audit data access, such as within an activity's
-[`onCreate()`](https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle,%20android.os.PersistableBundle))
+[`onCreate()`](https://developer.android.com/reference/android/app/Activity.md.txt#onCreate(android.os.Bundle,%20android.os.PersistableBundle))
 method or an application's
-[`onCreate()`](https://developer.android.com/reference/android/app/Application#onCreate()) method.
+[`onCreate()`](https://developer.android.com/reference/android/app/Application.md.txt#onCreate()) method.
 
 > [!NOTE]
-> **Note:** If your app accesses data in multiple components, such as in a foreground service and in a background task, create a custom subclass of [`Application`](https://developer.android.com/reference/kotlin/android/app/Application) and define `AppOpsManager.OnOpNotedCallback` in the `onCreate()` method of your subclass.
+> **Note:** If your app accesses data in multiple components, such as in a foreground service and in a background task, create a custom subclass of [`Application`](https://developer.android.com/reference/kotlin/android/app/Application.md.txt) and define `AppOpsManager.OnOpNotedCallback` in the `onCreate()` method of your subclass.
 
 The following code snippet defines an `AppOpsManager.OnOpNotedCallback` for
 auditing data access within a single activity:
@@ -110,7 +110,7 @@ public void onCreate(@Nullable Bundle savedInstanceState,
 The `onAsyncNoted()` and `onSelfNoted()` methods are called in specific
 situations:
 
-- [`onAsyncNoted()`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback#onAsyncNoted(android.app.AsyncNotedAppOp))
+- [`onAsyncNoted()`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback.md.txt#onAsyncNoted(android.app.AsyncNotedAppOp))
   is called if the data access doesn't happen during your app's
   API call. The most common example is when your app registers a listener and the
   data access happens each time the listener's callback is invoked.
@@ -119,9 +119,9 @@ situations:
   method called `getMessage()`. This method provides more information about
   the data access. In the case of the location callbacks, the message contains
   the system-identity-hash of the listener.
-- [`onSelfNoted()`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback#onSelfNoted(android.app.SyncNotedAppOp))
+- [`onSelfNoted()`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback.md.txt#onSelfNoted(android.app.SyncNotedAppOp))
   is called in the very rare case when an app passes its own UID into
-  [`noteOp()`](https://developer.android.com/reference/android/app/AppOpsManager#noteOp(java.lang.String,%20int,%20java.lang.String,%20java.lang.String,%20java.lang.String)).
+  [`noteOp()`](https://developer.android.com/reference/android/app/AppOpsManager.md.txt#noteOp(java.lang.String,%20int,%20java.lang.String,%20java.lang.String,%20java.lang.String)).
 
 ## Audit data access by attribution tag
 
@@ -129,7 +129,7 @@ Your app might have several primary use cases, such as letting users capture
 photos and share these photos with their contacts. If you develop a
 multi-purpose app, you can apply an *attribution tag* to each part of your app
 when you audit its data access. The `attributionTag` context is returned back
-in the objects passed to the calls to [`onNoted()`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback#onNoted(android.app.SyncNotedAppOp)).
+in the objects passed to the calls to [`onNoted()`](https://developer.android.com/reference/android/app/AppOpsManager.OnOpNotedCallback.md.txt#onNoted(android.app.SyncNotedAppOp)).
 This helps you more easily trace data access back to logical parts of your
 code.
 
@@ -158,10 +158,10 @@ logs a message in Logcat.
 ### Create attribution tags
 
 In the
-[`onCreate()`](https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle,%20android.os.PersistableBundle))
+[`onCreate()`](https://developer.android.com/reference/android/app/Activity.md.txt#onCreate(android.os.Bundle,%20android.os.PersistableBundle))
 method of the activity where you access data, such as the activity where you
 request location or access the user's list of contacts, call
-[`createAttributionContext()`](https://developer.android.com/reference/android/content/Context#createAttributionContext(java.lang.String)),
+[`createAttributionContext()`](https://developer.android.com/reference/android/content/Context.md.txt#createAttributionContext(java.lang.String)),
 passing in the attribution tag that you wish to associate with a part of your
 app.
 
@@ -214,7 +214,7 @@ Update your `AppOpsManager.OnOpNotedCallback` callback so that your app's logs
 include the names of the attribution tags that you defined.
 
 > [!NOTE]
-> **Note:** If the return value for the attribution tag is `null`, this means that the current [`Context`](https://developer.android.com/reference/android/content/Context) object is associated with the main part of your app.
+> **Note:** If the return value for the attribution tag is `null`, this means that the current [`Context`](https://developer.android.com/reference/android/content/Context.md.txt) object is associated with the main part of your app.
 
 The following code snippet shows updated logic that logs attribution tags:
 

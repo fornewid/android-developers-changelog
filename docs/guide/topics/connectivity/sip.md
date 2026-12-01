@@ -64,7 +64,7 @@ Here are examples of the types of applications that might use the SIP API:
 Here are the requirements for developing a SIP application:
 
 - You must have a mobile device that is running Android 2.3 or higher.
-- SIP runs over a wireless data connection, so your device must have a data connection (with a mobile data service or Wi-Fi). This means that you can't test on AVD---you can only test on a physical device. For details, see [Testing SIP applications](https://developer.android.com/guide/topics/connectivity/sip#testing).
+- SIP runs over a wireless data connection, so your device must have a data connection (with a mobile data service or Wi-Fi). This means that you can't test on AVD---you can only test on a physical device. For details, see [Testing SIP applications](https://developer.android.com/guide/topics/connectivity/sip.md.txt#testing).
 - Each participant in the application's communication session must have a SIP account. There are many different SIP providers that offer SIP accounts.
 
 
@@ -73,7 +73,7 @@ calls. If you want to implement VOIP calling using a SIP stack such as
 `android.net.sip`, look at one of the many modern open source
 alternatives as the basis for any VOIP calling implementation. Alternatively,
 you can implement the
-[`ConnectionService`](https://developer.android.com/reference/android/telecom/ConnectionService)
+[`ConnectionService`](https://developer.android.com/reference/android/telecom/ConnectionService.md.txt)
 API to provide a tight integration of these calls into the device's Dialer
 app.
 
@@ -85,16 +85,16 @@ API:
 
 | Class/Interface | Description |
 |---|---|
-| `https://developer.android.com/reference/android/net/sip/SipAudioCall` | Handles an Internet audio call over SIP. |
-| `https://developer.android.com/reference/android/net/sip/SipAudioCall.Listener` | Listener for events relating to a SIP call, such as when a call is being received ("on ringing") or a call is outgoing ("on calling"). |
-| `https://developer.android.com/reference/android/net/sip/SipErrorCode` | Defines error codes returned during SIP actions. |
-| `https://developer.android.com/reference/android/net/sip/SipManager` | Provides APIs for SIP tasks, such as initiating SIP connections, and provides access to related SIP services. |
-| `https://developer.android.com/reference/android/net/sip/SipProfile` | Defines a SIP profile, including a SIP account, domain and server information. |
-| `https://developer.android.com/reference/android/net/sip/SipProfile.Builder` | Helper class for creating a SipProfile. |
-| `https://developer.android.com/reference/android/net/sip/SipSession` | Represents a SIP session that is associated with a SIP dialog or a standalone transaction not within a dialog. |
-| `https://developer.android.com/reference/android/net/sip/SipSession.Listener` | Listener for events relating to a SIP session, such as when a session is being registered ("on registering") or a call is outgoing ("on calling"). |
-| `https://developer.android.com/reference/android/net/sip/SipSession.State` | Defines SIP session states, such as "registering", "outgoing call", and "in call". |
-| `https://developer.android.com/reference/android/net/sip/SipRegistrationListener` | An interface that is a listener for SIP registration events. |
+| `SipAudioCall` | Handles an Internet audio call over SIP. |
+| `SipAudioCall.Listener` | Listener for events relating to a SIP call, such as when a call is being received ("on ringing") or a call is outgoing ("on calling"). |
+| `SipErrorCode` | Defines error codes returned during SIP actions. |
+| `SipManager` | Provides APIs for SIP tasks, such as initiating SIP connections, and provides access to related SIP services. |
+| `SipProfile` | Defines a SIP profile, including a SIP account, domain and server information. |
+| `SipProfile.Builder` | Helper class for creating a SipProfile. |
+| `SipSession` | Represents a SIP session that is associated with a SIP dialog or a standalone transaction not within a dialog. |
+| `SipSession.Listener` | Listener for events relating to a SIP session, such as when a session is being registered ("on registering") or a call is outgoing ("on calling"). |
+| `SipSession.State` | Defines SIP session states, such as "registering", "outgoing call", and "in call". |
+| `SipRegistrationListener` | An interface that is a listener for SIP registration events. |
 
 ## Creating manifest
 
@@ -118,9 +118,9 @@ manifest:
 
 This indicates that your application requires Android 2.3 or higher. For
 more information, see
-[API Levels](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels)
+[API Levels](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#ApiLevels)
 and the documentation for the
-`https://developer.android.com/guide/topics/manifest/uses-sdk-element`
+`<uses-sdk>`
 element.
 
 To control how your application is filtered from devices that do not support
@@ -137,10 +137,10 @@ want the application to be filtered from devices that do not offer SIP support.
 Other `<uses-feature>` declarations may also be needed,
 depending on your implementation. For more information, see the documentation
 for the
-`https://developer.android.com/guide/topics/manifest/uses-feature-element`
+`<uses-feature>`
 element.
 
-If your application is designed to receive calls, you must also define a receiver (`https://developer.android.com/reference/android/content/BroadcastReceiver` subclass) in the application's manifest:
+If your application is designed to receive calls, you must also define a receiver (`BroadcastReceiver` subclass) in the application's manifest:
 
 ```xml
 <receiver android:name=".IncomingCallReceiver" android:label="Call Receiver" />
@@ -167,7 +167,7 @@ Here are excerpts from the **SipDemo** manifest:
 
 ## Creating SipManager
 
-To use the SIP API, your application must create a `https://developer.android.com/reference/android/net/sip/SipManager` object. The `https://developer.android.com/reference/android/net/sip/SipManager` takes
+To use the SIP API, your application must create a `SipManager` object. The `SipManager` takes
 care of the following in your application:
 
 - Initiating SIP sessions.
@@ -175,7 +175,7 @@ care of the following in your application:
 - Registering and unregistering with a SIP provider.
 - Verifying session connectivity.
 
-You instantiate a new `https://developer.android.com/reference/android/net/sip/SipManager` as follows:
+You instantiate a new `SipManager` as follows:
 
 ### Kotlin
 
@@ -199,20 +199,20 @@ if (sipManager == null) {
 
 A typical Android SIP application involves one or more users, each of whom
 has a SIP account. In an Android SIP application, each SIP account is
-represented by a `https://developer.android.com/reference/android/net/sip/SipProfile` object.
+represented by a `SipProfile` object.
 
-A `https://developer.android.com/reference/android/net/sip/SipProfile` defines a SIP profile, including a SIP
+A `SipProfile` defines a SIP profile, including a SIP
 account, and domain and server information. The profile associated with the SIP
 account on the device running the application is called the *local
 profile* . The profile that the session is connected to is called the
 *peer profile* . When your SIP application logs into the SIP server with
-the local `https://developer.android.com/reference/android/net/sip/SipProfile`, this effectively registers the
+the local `SipProfile`, this effectively registers the
 device as the location to send SIP calls to for your SIP address.
 
-This section shows how to create a `https://developer.android.com/reference/android/net/sip/SipProfile`,
+This section shows how to create a `SipProfile`,
 register it with a SIP server, and track registration events.
 
-You create a `https://developer.android.com/reference/android/net/sip/SipProfile` object as follows:
+You create a `SipProfile` object as follows:
 
 ### Kotlin
 
@@ -260,7 +260,7 @@ PendingIntent pendingIntent = PendingIntent.getBroadcast(this, 0, intent, Intent
 sipManager.open(sipProfile, pendingIntent, null);
 ```
 
-Finally, this code sets a `SipRegistrationListener` on the `https://developer.android.com/reference/android/net/sip/SipManager`. This tracks whether the `https://developer.android.com/reference/android/net/sip/SipProfile` was successfully registered with your SIP service
+Finally, this code sets a `SipRegistrationListener` on the `SipManager`. This tracks whether the `SipProfile` was successfully registered with your SIP service
 provider:  
 
 ### Kotlin
@@ -343,11 +343,11 @@ public void closeLocalProfile() {
 
 To make an audio call, you must have the following in place:
 
-- A `https://developer.android.com/reference/android/net/sip/SipProfile` that is making the call (the "local profile"), and a valid SIP address to receive the call (the "peer profile").
-- A `https://developer.android.com/reference/android/net/sip/SipManager` object.
+- A `SipProfile` that is making the call (the "local profile"), and a valid SIP address to receive the call (the "peer profile").
+- A `SipManager` object.
 
-To make an audio call, you should set up a `https://developer.android.com/reference/android/net/sip/SipAudioCall.Listener`. Much of the client's interaction with
-the SIP stack happens through listeners. In this snippet, you see how the `https://developer.android.com/reference/android/net/sip/SipAudioCall.Listener` sets things up after the call is
+To make an audio call, you should set up a `SipAudioCall.Listener`. Much of the client's interaction with
+the SIP stack happens through listeners. In this snippet, you see how the `SipAudioCall.Listener` sets things up after the call is
 established:
 
 ### Kotlin
@@ -390,13 +390,13 @@ SipAudioCall.Listener listener = new SipAudioCall.Listener() {
 };
 ```
 
-Once you've set up the `https://developer.android.com/reference/android/net/sip/SipAudioCall.Listener`, you can
-make the call. The `https://developer.android.com/reference/android/net/sip/SipManager` method
+Once you've set up the `SipAudioCall.Listener`, you can
+make the call. The `SipManager` method
 `makeAudioCall` takes the following parameters:
 
 - A local SIP profile (the caller).
 - A peer SIP profile (the user being called).
-- A `https://developer.android.com/reference/android/net/sip/SipAudioCall.Listener` to listen to the call events from `https://developer.android.com/reference/android/net/sip/SipAudioCall`. This can be `null`, but as shown above, the listener is used to set things up once the call is established.
+- A `SipAudioCall.Listener` to listen to the call events from `SipAudioCall`. This can be `null`, but as shown above, the listener is used to set things up once the call is established.
 - The timeout value, in seconds.
 
 For example:
@@ -420,19 +420,19 @@ call = sipManager.makeAudioCall(sipProfile.getUriString(), sipAddress, listener,
 
 ## Receiving calls
 
-To receive calls, a SIP application must include a subclass of `https://developer.android.com/reference/android/content/BroadcastReceiver` that has the ability to respond to an intent
+To receive calls, a SIP application must include a subclass of `BroadcastReceiver` that has the ability to respond to an intent
 indicating that there is an incoming call. Thus, you must do the following in
 your application:
 
 - In `AndroidManifest.xml`, declare a `<receiver>`. In **SipDemo** , this is `<receiver android:name=".IncomingCallReceiver"
   android:label="Call Receiver" />`.
-- Implement the receiver, which is a subclass of `https://developer.android.com/reference/android/content/BroadcastReceiver`. In **SipDemo** , this is `IncomingCallReceiver`.
-- Initialize the local profile (`https://developer.android.com/reference/android/net/sip/SipProfile`) with a pending intent that fires your receiver when someone calls the local profile.
+- Implement the receiver, which is a subclass of `BroadcastReceiver`. In **SipDemo** , this is `IncomingCallReceiver`.
+- Initialize the local profile (`SipProfile`) with a pending intent that fires your receiver when someone calls the local profile.
 - Set up an intent filter that filters by the action that represents an incoming call. In **SipDemo** , this action is `android.SipDemo.INCOMING_CALL`.
 
 #### Subclassing BroadcastReceiver
 
-To receive calls, your SIP application must subclass `https://developer.android.com/reference/android/content/BroadcastReceiver`. The Android system handles incoming SIP calls and broadcasts an "incoming call" intent (as defined by the application) when it receives a call. Here is the subclassed `https://developer.android.com/reference/android/content/BroadcastReceiver`
+To receive calls, your SIP application must subclass `BroadcastReceiver`. The Android system handles incoming SIP calls and broadcasts an "incoming call" intent (as defined by the application) when it receives a call. Here is the subclassed `BroadcastReceiver`
 code from the [SipDemo sample](https://developer.android.com/resources/samples/SipDemo).
 
 ### Kotlin
@@ -535,9 +535,9 @@ When the SIP service receives a new call, it sends out an intent with the
 action string provided by the application. In SipDemo, this action string is
 `android.SipDemo.INCOMING_CALL`.
 
-This code excerpt from **SipDemo** shows how the `https://developer.android.com/reference/android/net/sip/SipProfile` object gets created with a pending intent based on
+This code excerpt from **SipDemo** shows how the `SipProfile` object gets created with a pending intent based on
 the action string `android.SipDemo.INCOMING_CALL`. The
-`PendingIntent` object will perform a broadcast when the `https://developer.android.com/reference/android/net/sip/SipProfile` receives a call:
+`PendingIntent` object will perform a broadcast when the `SipProfile` receives a call:
 
 ### Kotlin
 

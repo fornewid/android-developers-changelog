@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/foundations/system-ba
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 ![](https://developer.android.com/static/images/design/ui/mobile/system-bars-hero.png)
 
 The status bar, caption bar, and navigation bar are the *system bars*. They

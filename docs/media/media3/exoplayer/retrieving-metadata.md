@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/retrieving-metadata
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 ## During playback
 
 The metadata of the media can be retrieved during playback in multiple ways. The

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/sw-keyboard
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with the keyboard in Compose. [Software keyboard in Compose →](https://developer.android.com/develop/ui/compose/system/keyboard-animations.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />

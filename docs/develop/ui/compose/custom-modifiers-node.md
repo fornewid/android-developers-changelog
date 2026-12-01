@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/custom-modifiers-node
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 [`Modifier.composed`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).composed(kotlin.Function1,kotlin.Function1)) was introduced in Compose 1.0 to let you access
 composition elements from modifiers. For example, one key use case is creating
 a stateful modifier that remembers local state and shares it with other

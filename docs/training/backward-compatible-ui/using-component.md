@@ -4,6 +4,8 @@ url: https://developer.android.com/training/backward-compatible-ui/using-compone
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/backward-compatible-ui/llms.txt
+
 Now that you have two implementations of `TabHelper` and `CompatTab`---one for Android 3.0 and later and one for earlier versions of the platform---it's time to do something with these implementations. This lesson discusses creating the logic for switching between these implementations, creating version-aware layouts, and finally using the backward-compatible UI component.
 
 ## Add the switching logic
@@ -67,7 +69,7 @@ public abstract class TabHelper {
 
 ## Create a version-aware activity layout
 
-The next step is to provide layouts for your activity that can support the two tab implementations. For the older implementation (`TabHelperEclair`), you need to ensure that your activity layout contains a `https://developer.android.com/reference/android/widget/TabWidget` and `https://developer.android.com/reference/android/widget/TabHost`, along with a container for tab contents:
+The next step is to provide layouts for your activity that can support the two tab implementations. For the older implementation (`TabHelperEclair`), you need to ensure that your activity layout contains a `TabWidget` and `TabHost`, along with a container for tab contents:
 
 **res/layout/main.xml:**
 
@@ -99,7 +101,7 @@ The next step is to provide layouts for your activity that can support the two t
 </TabHost>
 ```
 
-For the `TabHelperHoneycomb` implementation, all you need is a `https://developer.android.com/reference/android/widget/FrameLayout` to contain the tab contents, since the tab indicators are provided by the `https://developer.android.com/reference/android/app/ActionBar`:
+For the `TabHelperHoneycomb` implementation, all you need is a `FrameLayout` to contain the tab contents, since the tab indicators are provided by the `ActionBar`:
 
 **res/layout-v11/main.xml:**
 
@@ -114,7 +116,7 @@ At runtime, Android will decide which version of the `main.xml` layout to inflat
 
 ## Use TabHelper in your activity
 
-In your activity's `https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)` method, you can obtain a `TabHelper` object and add tabs with the following code:
+In your activity's `onCreate()` method, you can obtain a `TabHelper` object and add tabs with the following code:
 
 ### Kotlin
 

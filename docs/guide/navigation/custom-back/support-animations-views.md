@@ -4,28 +4,30 @@ url: https://developer.android.com/guide/navigation/custom-back/support-animatio
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/custom-back/llms.txt
+
 You can create custom in-app property animations and transitions, custom
 cross-activity animations, and custom cross-fragment animations with predictive
 back gestures using Views or Compose. To try the Compose way, see
-[Add support for predictive back animations](https://developer.android.com/guide/navigation/custom-back/support-animations).
+[Add support for predictive back animations](https://developer.android.com/guide/navigation/custom-back/support-animations.md.txt).
 
 ## Add custom transitions using the Progress API
 
 With AndroidX Activity 1.8.0-alpha01 or higher, you can use the Predictive Back
 Progress APIs to develop custom animations for the predictive back gesture in
 your app. Progress APIs are helpful in animating views but have limitations when
-animating transitions between fragments. Within [`OnBackPressedCallback`](https://developer.android.com/reference/kotlin/androidx/activity/OnBackPressedCallback)
-we've introduced the [`handleOnBackProgressed`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback#handleOnBackPressed()), [`handleOnBackCancelled`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback#handleOnBackCancelled())
-and [`handleOnBackStarted`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback#handleOnBackStarted(androidx.activity.BackEventCompat)) methods to animate objects while the user swipes
+animating transitions between fragments. Within [`OnBackPressedCallback`](https://developer.android.com/reference/kotlin/androidx/activity/OnBackPressedCallback.md.txt)
+we've introduced the [`handleOnBackProgressed`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackPressed()), [`handleOnBackCancelled`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackCancelled())
+and [`handleOnBackStarted`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackStarted(androidx.activity.BackEventCompat)) methods to animate objects while the user swipes
 back. Use these methods if you need to customize more than the default
 animations provided by the system, or the Material Component animations.
 
 We expect most apps to use the backward compatible AndroidX APIs, but there are
-also similar platform APIs within the [`OnBackAnimationCallback`](https://developer.android.com/reference/kotlin/android/window/OnBackAnimationCallback)
+also similar platform APIs within the [`OnBackAnimationCallback`](https://developer.android.com/reference/kotlin/android/window/OnBackAnimationCallback.md.txt)
 interface available to test in Android 14 and higher.
 
 > [!NOTE]
-> **Note:** Learn how to [design custom in-app transitions and animations](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back).
+> **Note:** Learn how to [design custom in-app transitions and animations](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back.md.txt).
 
 ### Use the Progress APIs with AndroidX Transitions
 
@@ -34,7 +36,7 @@ Alas, your browser doesn't support HTML5 video. That's OK! You can still [downlo
 The Progress APIs can be used with AndroidX Transitions 1.5.0-alpha01 or higher
 on Android 14 and higher to create Predictive Back transitions.
 
-1. Use [`TransitionManager#controlDelayedTransition`](https://developer.android.com/reference/androidx/transition/TransitionManager#controlDelayedTransition(android.view.ViewGroup,androidx.transition.Transition)) instead of `beginDelayedTransition` to play transitions as the user swipes back.
+1. Use [`TransitionManager#controlDelayedTransition`](https://developer.android.com/reference/androidx/transition/TransitionManager.md.txt#controlDelayedTransition(android.view.ViewGroup,androidx.transition.Transition)) instead of `beginDelayedTransition` to play transitions as the user swipes back.
 2. Create the transition within `handleOnBackStarted`.
 3. Play the transition with the back event within `handleOnBackProgressed` by relating `currentFraction` to `BackEvent.progress` which exposes how far the user has swiped back.
 4. Finish the transition after the user has committed the back gesture in `handleOnBackPressed`.
@@ -123,28 +125,30 @@ between two boxes implemented with `OnBackPressedCallback`:
   
 ```
 
-    <?xml version="1.0" encoding="utf-8"?>
-    ...
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/card"
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+...
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        ...>
+
+        <TextView
+            android:id="@+id/short_text"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            ...>
+            android:layout_height="match_parent"
+            ... />
 
-            <TextView
-                android:id="@+id/short_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                ... />
+        <TextView
+            android:id="@+id/long_text"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            .../>
 
-            <TextView
-                android:id="@+id/long_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="gone"
-                .../>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+```
 
 When working with Predictive Back transitions, keep the following in mind:
 
@@ -153,7 +157,7 @@ When working with Predictive Back transitions, keep the following in mind:
 - Create one controller per animation.
 - Predictive Back transitions are supported with AndroidX transitions, but not with framework transitions. Migrate away from framework transitions and use `Animator` and AndroidX transitions instead.
 - Predictive Back transitions are supported on devices running Android 14 and higher and are not backward compatible.
-- Transitions created with XML scenes are also supported. In `handleOnBackStarted`, set your `TransitionSeekController` to the result of [`TransitionManager.createSeekController`](https://developer.android.com/reference/androidx/transition/TransitionManager#createSeekController(androidx.transition.Scene,androidx.transition.Transition)) instead of the result of `controlDelayedTransition`.
+- Transitions created with XML scenes are also supported. In `handleOnBackStarted`, set your `TransitionSeekController` to the result of [`TransitionManager.createSeekController`](https://developer.android.com/reference/androidx/transition/TransitionManager.md.txt#createSeekController(androidx.transition.Scene,androidx.transition.Transition)) instead of the result of `controlDelayedTransition`.
 
 ## Additional Resources
 

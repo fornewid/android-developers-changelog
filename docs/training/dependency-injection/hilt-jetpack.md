@@ -4,6 +4,8 @@ url: https://developer.android.com/training/dependency-injection/hilt-jetpack
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
+
 Hilt includes extensions for providing classes from other Jetpack libraries.
 Hilt currently supports the following Jetpack components:
 
@@ -23,7 +25,7 @@ To see how Hilt integrates with Jetpack Compose, see the Hilt section of
 
 ## Inject ViewModel objects with Hilt
 
-Provide a [`ViewModel`](https://developer.android.com/topic/libraries/architecture/viewmodel) by annotating
+Provide a [`ViewModel`](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt) by annotating
 it with `@HiltViewModel` and using the `@Inject` annotation in the `ViewModel`
 object's constructor.
 
@@ -39,7 +41,7 @@ class ExampleViewModel @Inject constructor(
 
 Then, an activity that is annotated with `@AndroidEntryPoint` can
 get the `ViewModel` instance as normal using `ViewModelProvider` or the
-`by viewModels()` [KTX extensions](https://developer.android.com/kotlin/ktx):
+`by viewModels()` [KTX extensions](https://developer.android.com/kotlin/ktx.md.txt):
 
 ```kotlin
 @AndroidEntryPoint
@@ -119,7 +121,7 @@ both use the `hiltViewModel` function to automatically retrieve a ViewModel
 scoped to the current navigation destination.
 
 In Navigation 3, navigation destinations are represented by `NavEntry`s.
-[Scope ViewModels to `NavEntry`s](https://developer.android.com/guide/navigation/navigation-3/save-state#scoping-viewmodels) using
+[Scope ViewModels to `NavEntry`s](https://developer.android.com/guide/navigation/navigation-3/save-state.md.txt#scoping-viewmodels) using
 `rememberViewModelStoreNavEntryDecorator`. Use `hiltViewModel` inside the
 provider for that `NavEntry` to retrieve the associated ViewModel.
 
@@ -136,7 +138,7 @@ NavDisplay(...,
 ```
 
 In Navigation Compose, ViewModels are automatically scoped to navigation
-destinations. For more information, see [Hilt and Navigation](https://developer.android.com/develop/ui/compose/libraries#hilt-navigation).
+destinations. For more information, see [Hilt and Navigation](https://developer.android.com/develop/ui/compose/libraries.md.txt#hilt-navigation).
 
 ```kotlin
 val viewModel = hiltViewModel()
@@ -171,7 +173,7 @@ dependencies {
 }
 ```
 
-Inject a [`Worker`](https://developer.android.com/reference/kotlin/androidx/work/Worker) using the
+Inject a [`Worker`](https://developer.android.com/reference/kotlin/androidx/work/Worker.md.txt) using the
 `@HiltWorker` annotation in the class and `@AssistedInject` in the `Worker`
 object's constructor. You can use only `@Singleton` or unscoped bindings in
 `Worker` objects. You must also annotate the `Context` and `WorkerParameters`
@@ -186,7 +188,7 @@ class ExampleWorker @AssistedInject constructor(
 ) : Worker(appContext, workerParams) { ... }
 ```
 
-Then, have your [`Application`](https://developer.android.com/reference/kotlin/android/app/Application) class
+Then, have your [`Application`](https://developer.android.com/reference/kotlin/android/app/Application.md.txt) class
 implement the `Configuration.Provider` interface, inject an instance of
 `HiltWorkFactory`, and pass it into the `WorkManager` configuration as follows:
 

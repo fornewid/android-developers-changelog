@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/behavior-changes-all
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/llms.txt
+
 The Android 11 platform includes behavior changes that may
 affect your app. The following behavior changes apply to *all apps* when they
 run on Android 11, regardless of `targetSdkVersion`. You should
@@ -18,16 +20,16 @@ apps targeting Android 11](https://developer.android.com/about/versions/11/behav
 Android 11 introduces a changes and restrictions to enhance user
 privacy, including the following:
 
-- **[One-time permissions](https://developer.android.com/about/versions/11/privacy/permissions#one-time):** Gives users the option to grant more temporary access to location, microphone, and camera permissions.
+- **[One-time permissions](https://developer.android.com/about/versions/11/privacy/permissions.md.txt#one-time):** Gives users the option to grant more temporary access to location, microphone, and camera permissions.
 - **[Permission dialog
   visibility](https://developer.android.com/about/versions/11/privacy/permissions#dialog-visibility):** Repeated denials of a permission implies "don't ask again."
-- **[Data access auditing](https://developer.android.com/about/versions/11/privacy/data-access-auditing):** Gain insights into where your app accesses private data, both in your app's own code and in dependent libraries' code.
+- **[Data access auditing](https://developer.android.com/about/versions/11/privacy/data-access-auditing.md.txt):** Gain insights into where your app accesses private data, both in your app's own code and in dependent libraries' code.
 - **[System alert window
   permissions](https://developer.android.com/about/versions/11/privacy/permissions#system-alert):** Certain classes of apps are automatically granted the `SYSTEM_ALERT_WINDOW` permission upon request. Also, intents that include the `ACTION_MANAGE_OVERLAY_PERMISSION` intent action always bring users to a screen in system settings.
 - **[Permanent
-  SIM identifiers](https://developer.android.com/training/articles/user-data-ids#mobile-service-subscriptions):** On Android 11 and higher, access to the non-resettable ICCIDs through the [`getIccId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo#getIccId%28%29) method is restricted. The method returns a non-null, empty string. To uniquely identify an installed SIM on the device, use the [`getSubscriptionId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo#getSubscriptionId()) method instead. The Subscription ID provides an index value (starting at 1) for uniquely identifying installed SIMs, including physical and electronic. The value of this identifier is stable for a given SIM unless the device is factory reset.
+  SIM identifiers](https://developer.android.com/training/articles/user-data-ids#mobile-service-subscriptions):** On Android 11 and higher, access to the non-resettable ICCIDs through the [`getIccId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo.md.txt#getIccId%28%29) method is restricted. The method returns a non-null, empty string. To uniquely identify an installed SIM on the device, use the [`getSubscriptionId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo.md.txt#getSubscriptionId()) method instead. The Subscription ID provides an index value (starting at 1) for uniquely identifying installed SIMs, including physical and electronic. The value of this identifier is stable for a given SIM unless the device is factory reset.
 
-To learn more, see the [Privacy](https://developer.android.com/about/versions/11/privacy) page.
+To learn more, see the [Privacy](https://developer.android.com/about/versions/11/privacy.md.txt) page.
 
 ## Exposure Notifications
 
@@ -68,30 +70,30 @@ To better protect users, Android 11 stores each user's app usage
 stats in [credential encrypted
 storage](https://source.android.com/security/encryption/file-based). Therefore,
 neither the system nor any apps can access that data unless
-[`isUserUnlocked()`](https://developer.android.com/reference/android/os/UserManager#isUserUnlocked(android.os.UserHandle))
+[`isUserUnlocked()`](https://developer.android.com/reference/android/os/UserManager.md.txt#isUserUnlocked(android.os.UserHandle))
 returns `true`, which occurs after one of the following takes place:
 
 - The user unlocks their device for the first time after a system startup.
 - The user switches to their account on the device.
 
 If your app already binds to an instance of
-[`UsageStatsManager`](https://developer.android.com/reference/android/app/usage/UsageStatsManager), check
+[`UsageStatsManager`](https://developer.android.com/reference/android/app/usage/UsageStatsManager.md.txt), check
 that you call methods on this object after the user unlocks their device.
 Otherwise, the API now returns null or empty values.
 
 ### Emulator support for 5G
 
-Android 11 adds [5G APIs](https://developer.android.com/about/versions/11/features/5g) to enable
+Android 11 adds [5G APIs](https://developer.android.com/about/versions/11/features/5g.md.txt) to enable
 your apps to add cutting-edge features. To test the features as you add them,
 you can use the new capabilities of the [Android SDK
 emulator](https://developer.android.com/studio/run/emulator). The new
 functionality was added in Emulator version 30.0.22. Selecting the 5G network
 setting sets
-[`TelephonyDisplayInfo`](https://developer.android.com/reference/android/telephony/TelephonyDisplayInfo) to
-[`OVERRIDE_NETWORK_TYPE_NR_NSA`](https://developer.android.com/reference/android/telephony/TelephonyDisplayInfo#OVERRIDE_NETWORK_TYPE_NR_NSA),
+[`TelephonyDisplayInfo`](https://developer.android.com/reference/android/telephony/TelephonyDisplayInfo.md.txt) to
+[`OVERRIDE_NETWORK_TYPE_NR_NSA`](https://developer.android.com/reference/android/telephony/TelephonyDisplayInfo.md.txt#OVERRIDE_NETWORK_TYPE_NR_NSA),
 modifies the estimated bandwidth, and allows you to set meteredness to verify
 that your app responds appropriately to changes in
-[`NET_CAPABILITY_TEMPORARILY_NOT_METERED`](https://developer.android.com/reference/android/net/NetworkCapabilities#NET_CAPABILITY_TEMPORARILY_NOT_METERED)
+[`NET_CAPABILITY_TEMPORARILY_NOT_METERED`](https://developer.android.com/reference/android/net/NetworkCapabilities.md.txt#NET_CAPABILITY_TEMPORARILY_NOT_METERED)
 status.
 
 ![](https://developer.android.com/static/images/about/versions/11/emulator-5g.png)
@@ -104,7 +106,7 @@ Android 11 offers debugging support for apps to identify
 potential `JobScheduler` API invocations that have exceeded certain rate limits.
 Developers can use this facility to identify potential performance issues. For
 apps with the `debuggable` manifest attribute set to true, `JobScheduler` API
-invocations beyond the rate limits will return [`RESULT_FAILURE`](https://developer.android.com/reference/android/app/job/JobScheduler#RESULT_FAILURE).
+invocations beyond the rate limits will return [`RESULT_FAILURE`](https://developer.android.com/reference/android/app/job/JobScheduler.md.txt#RESULT_FAILURE).
 Limits are set such that legitimate use cases should not be affected.
 
 ### File descriptor sanitizer (fdsan)
@@ -126,7 +128,7 @@ available before we restrict non-SDK interfaces.
 
 If your app does not target Android 11, some of these changes
 might not immediately affect you. However, while you can currently use some
-non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names)),
+non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names)),
 using any non-SDK method or field always carries a high risk of breaking your
 app.
 
@@ -154,7 +156,7 @@ Android](https://developers.google.com/maps/documentation/android-sdk/intro)
 instead.
 
 > [!IMPORTANT]
-> **Important:** After migrating to the Maps SDK for Android, remember to remove the reference to v1 of the Maps shared library from the [`<uses-library>`](https://developer.android.com/guide/topics/manifest/uses-library-element) element in your app's manifest file. Apps can no longer use [Google Play
+> **Important:** After migrating to the Maps SDK for Android, remember to remove the reference to v1 of the Maps shared library from the [`<uses-library>`](https://developer.android.com/guide/topics/manifest/uses-library-element.md.txt) element in your app's manifest file. Apps can no longer use [Google Play
 > filtering](https://developer.android.com/google/play/filters) with the Maps v1 shared library and the `<uses-library>` element.
 
 ## Interaction with other apps
@@ -164,9 +166,9 @@ instead.
 If your app shares a content URI with another app, the intent must [grant URI
 access permissions](https://developer.android.com/about/versions/11/privacy/package-visibility-use-cases#grant-uri-access)
 by setting at least one of the following intent flags:
-[`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION)
+[`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_READ_URI_PERMISSION)
 and
-[`FLAG_GRANT_WRITE_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_WRITE_URI_PERMISSION).
+[`FLAG_GRANT_WRITE_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_WRITE_URI_PERMISSION).
 That way, if the other app targets Android 11, it can still access the content
 URI. Your app must include the intent flags even when the content URI is
 associated with a content provider that your app doesn't own.

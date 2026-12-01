@@ -4,6 +4,8 @@ url: https://developer.android.com/media/grow/ultra-hdr/display
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/grow/ultra-hdr/llms.txt
+
 [Video](https://www.youtube.com/watch?v=gGFHVi3NPWM)
 
 The [Ultra HDR image format](https://developer.android.com/guide/topics/media/platform/hdr-image-format) lets images store more information
@@ -20,14 +22,14 @@ whether graphics support Ultra HDR, and how to display them properly.
 Ultra HDR images contain a [*gain map*](https://developer.android.com/guide/topics/media/platform/hdr-image-format#gain_map-generation). The gain map is
 used to determine the increased brightness of each pixel in the image. To verify
 if an image is in the Ultra HDR format, convert the image or drawable into a
-[`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap) and call [`Bitmap.hasGainMap()`](https://developer.android.com/reference/android/graphics/Bitmap#hasGainmap())
+[`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt) and call [`Bitmap.hasGainMap()`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt#hasGainmap())
 (available since Android 14) to check if it has a gain map.
 
 ## Configure your window to display Ultra HDR
 
 To display Ultra HDR images with the full dynamic range, set the window's color
-mode to [`ActivityInfo.COLOR_MODE_HDR`](https://developer.android.com/reference/android/content/pm/ActivityInfo#COLOR_MODE_HDR). Do this by calling the
-window's [`setColorMode()`](https://developer.android.com/reference/android/view/Window#setColorMode(int)) method. (These APIs are
+mode to [`ActivityInfo.COLOR_MODE_HDR`](https://developer.android.com/reference/android/content/pm/ActivityInfo.md.txt#COLOR_MODE_HDR). Do this by calling the
+window's [`setColorMode()`](https://developer.android.com/reference/android/view/Window.md.txt#setColorMode(int)) method. (These APIs are
 available from Android 8; however, images are not displayed in Ultra HDR unless
 the device is running Android 14 or higher.)
 
@@ -41,7 +43,7 @@ the device is running Android 14 or higher.)
 
 The following code shows how the whole process looks. This code assumes an image
 is loaded into a Bitmap, and checks if the image has a gain map. If it does, the
-code switches the window's color mode to [`COLOR_MODE_HDR`](https://developer.android.com/reference/android/content/pm/ActivityInfo#COLOR_MODE_HDR). If
+code switches the window's color mode to [`COLOR_MODE_HDR`](https://developer.android.com/reference/android/content/pm/ActivityInfo.md.txt#COLOR_MODE_HDR). If
 the image does not have a gain map, the code switches the window to the default
 color mode.
 

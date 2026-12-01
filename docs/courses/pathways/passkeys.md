@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/pathways/passkeys
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # Passkeys on Android and other platforms
 
 

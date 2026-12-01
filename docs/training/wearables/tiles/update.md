@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/tiles/update
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/tiles/llms.txt
+
 Create tiles with content that changes as time passes.
 
 ## Work with timelines

@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/scenes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/scenes/llms.txt
+
 Navigation 3 introduces a powerful and flexible system for managing your app's
 UI flow through **Scenes**. Scenes allow you to create highly customized
 layouts, adapt to different screen sizes, and manage complex multi-pane

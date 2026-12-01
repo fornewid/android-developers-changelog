@@ -4,8 +4,10 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/managing-webv
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 Android provides several APIs to help you manage the
-`https://developer.android.com/reference/android/webkit/WebView`
+`WebView`
 objects that display web content in your app.
 
 This page describes how to use these APIs to work with `WebView`
@@ -15,9 +17,9 @@ objects more effectively, improving your app's stability and security.
 
 Starting in Android 7.0 (API level 24), users can choose among several
 different packages for displaying web content in a `WebView` object.
-The [Jetpack Webkit](https://developer.android.com/reference/androidx/webkit/package-summary)
+The [Jetpack Webkit](https://developer.android.com/reference/androidx/webkit/package-summary.md.txt)
 library includes the
-`https://developer.android.com/reference/androidx/webkit/WebViewCompat#getCurrentWebViewPackage(android.content.Context)`
+`getCurrentWebViewPackage()`
 method for fetching information related to the package that is displaying web
 content in your app. This method is useful when analyzing errors that occur only
 when your app tries to display web content using a particular package's
@@ -53,7 +55,7 @@ potentially unsafe website.
 Although the default value of `EnableSafeBrowsing` is true, there
 are cases when you might want to only enable Safe Browsing conditionally or
 disable it. Android 8.0 (API level 26) and later supports using
-[`setSafeBrowsingEnabled()`](https://developer.android.com/reference/androidx/webkit/WebSettingsCompat#setSafeBrowsingEnabled(android.webkit.WebSettings,%20boolean))
+[`setSafeBrowsingEnabled()`](https://developer.android.com/reference/androidx/webkit/WebSettingsCompat.md.txt#setSafeBrowsingEnabled(android.webkit.WebSettings,%20boolean))
 to toggle Safe Browsing for an individual `WebView` object.
 
 If you want all `WebView` objects to opt out of Safe Browsing
@@ -92,7 +94,7 @@ ways:
 - You can make your app automatically perform a particular action---such as going back to safety---each time it encounters a URL that's classified as a known threat.
 
 > [!NOTE]
-> **Note:** For optimal protection against known threats, wait until you initialize Safe Browsing before you invoke a `WebView` object's `https://developer.android.com/reference/android/webkit/WebView#loadUrl(java.lang.String)` method.
+> **Note:** For optimal protection against known threats, wait until you initialize Safe Browsing before you invoke a `WebView` object's `loadUrl()` method.
 
 The following code snippets show how to instruct your app's instances of
 `WebView` to always go back to safety after encountering a known
@@ -373,7 +375,7 @@ myWebView.setRendererPriorityPolicy(RENDERER_PRIORITY_BOUND, true);
 In this particular snippet, the renderer's priority is the same as---or
 is bound to---the default priority for the app. The `true`
 argument decreases the renderer's priority to
-`https://developer.android.com/reference/android/webkit/WebView#RENDERER_PRIORITY_WAIVED`
+`RENDERER_PRIORITY_WAIVED`
 when the associated `WebView` object is no longer visible. In other
 words, a `true` argument indicates that your app doesn't care whether
 the system keeps the renderer process alive. In fact, this lower priority level
@@ -381,10 +383,10 @@ makes it likely that the renderer process is killed in out-of-memory
 situations.
 
 > [!WARNING]
-> **Warning:** To maintain app stability, don't change the renderer priority policy for a `WebView` object unless you also use the [Termination Handling API](https://developer.android.com/develop/ui/views/layout/webapps/managing-webview#termination-handle) to specify how the `WebView` reacts when its associated renderer goes away.
+> **Warning:** To maintain app stability, don't change the renderer priority policy for a `WebView` object unless you also use the [Termination Handling API](https://developer.android.com/develop/ui/views/layout/webapps/managing-webview.md.txt#termination-handle) to specify how the `WebView` reacts when its associated renderer goes away.
 
 To learn more about diagnosing and optimizing your app's memory footprint when using web content, see
-[Manage and diagnose WebView memory](https://developer.android.com/develop/ui/views/layout/webapps/manage-webview-memory).
+[Manage and diagnose WebView memory](https://developer.android.com/develop/ui/views/layout/webapps/manage-webview-memory.md.txt).
 To learn more about how the system handles low-memory situations across processes, see
 [Processes and app
 lifecycle](https://developer.android.com/guide/topics/processes/process-lifecycle).
@@ -393,16 +395,16 @@ lifecycle](https://developer.android.com/guide/topics/processes/process-lifecycl
 
 When the system reclaims background resources or the device undergoes a configuration change, an
 app's activity and its `WebView` objects may be destroyed. To preserve the user's
-navigation context, use the `https://developer.android.com/reference/android/webkit/WebView#saveState(android.os.Bundle)`
+navigation context, use the `saveState(Bundle)`
 method within `onSaveInstanceState()` to serialize the navigation history into a
-`Bundle`, and then restore it using `https://developer.android.com/reference/android/webkit/WebView#restoreState(android.os.Bundle)`.
+`Bundle`, and then restore it using `restoreState(Bundle)`.
 
 Because Android enforces a strict 1MB limit across the entire process for
 `savedInstanceState`, serializing large browsing sessions with the
 standard framework API can result in a `TransactionTooLargeException`.
 To enforce size limits or drop forward history entries safely, use the Jetpack
 Webkit method
-`https://developer.android.com/reference/androidx/webkit/WebViewCompat#saveState(android.webkit.WebView,android.os.Bundle,int)`.
+`WebViewCompat.saveState()`.
 
 For detailed strategies and best practices on managing state efficiently, see
-[Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state).
+[Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state.md.txt).

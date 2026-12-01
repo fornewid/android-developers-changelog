@@ -4,10 +4,12 @@ url: https://developer.android.com/identity/sign-in/credential-transfer
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/sign-in/llms.txt
+
 Credential Manager's Credentials Transfer APIs enable secure, same-device
 transfer of user credentials between credential providers. This guide details
 how credential providers on Android can integrate with the APIs provided by the
-[`androidx.credentials:providerevents`](https://developer.android.com/jetpack/androidx/releases/credentials-providerevents) library. This feature supports
+[`androidx.credentials:providerevents`](https://developer.android.com/jetpack/androidx/releases/credentials-providerevents.md.txt) library. This feature supports
 passwords, passkeys, address information, and custom fields using the
 standardized [FIDO Credential Exchange Format (CXF)](https://fidoalliance.org/specs/cx/cxf-v1.0-ps-20250814.html).
 
@@ -19,11 +21,11 @@ unauthenticated apps.
 
 The framework defines two primary roles:
 
-- **Exporter (source provider):** A credential provider that currently holds user credentials. It pre-registers metadata about available exportable accounts ([`ExportEntry`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/ExportEntry)) with the system and responds to transfer requests when selected by the user.
-- **Importer (client provider or setup wizard):** A credential provider or setup wizard that initiates an import request ([`ImportCredentialsRequest`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/ImportCredentialsRequest)) specifying what types of credentials and extensions it can receive.
+- **Exporter (source provider):** A credential provider that currently holds user credentials. It pre-registers metadata about available exportable accounts ([`ExportEntry`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/ExportEntry.md.txt)) with the system and responds to transfer requests when selected by the user.
+- **Importer (client provider or setup wizard):** A credential provider or setup wizard that initiates an import request ([`ImportCredentialsRequest`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/ImportCredentialsRequest.md.txt)) specifying what types of credentials and extensions it can receive.
 
 > [!NOTE]
-> **Note:** The framework uses a secure Content URI ([`FileProvider`](https://developer.android.com/reference/kotlin/androidx/core/content/FileProvider)) backed by temporary cache files as the transfer medium between providers, because user credential vaults can exceed the [1MB Android Binder transaction limit](https://developer.android.com/guide/components/activities/parcelables-and-bundles).
+> **Note:** The framework uses a secure Content URI ([`FileProvider`](https://developer.android.com/reference/kotlin/androidx/core/content/FileProvider.md.txt)) backed by temporary cache files as the transfer medium between providers, because user credential vaults can exceed the [1MB Android Binder transaction limit](https://developer.android.com/guide/components/activities/parcelables-and-bundles.md.txt).
 
 ## Android version compatibility
 
@@ -35,13 +37,15 @@ and later.
 Add the `androidx.credentials:providerevents` dependency to your module's
 `build.gradle` or `build.gradle.kts`:
 
-    dependencies {
-        implementation("androidx.credentials:providerevents:1.0.0-alpha06")
-    }
+```kotlin
+dependencies {
+    implementation("androidx.credentials:providerevents:1.0.0-alpha06")
+}
+```
 
 ## Instantiate the required class
 
-Create an instance of the required [`ProviderEventsManager`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager).
+Create an instance of the required [`ProviderEventsManager`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager.md.txt).
 
 
 ```kotlin
@@ -68,7 +72,7 @@ Each `ExportEntry` requires:
   Account"`).
 - `userDisplayName`: The user's primary identifier (for example, `"alice@example.com"`).
 - `icon`: A `Bitmap` icon representing the provider or account (automatically scaled to 32x32 PNG by the library).
-- `supportedCredentialTypes`: A set of string constants from [`CredentialTypes`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/CredentialTypes) representing what types this entry holds.
+- `supportedCredentialTypes`: A set of string constants from [`CredentialTypes`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/CredentialTypes.md.txt) representing what types this entry holds.
 
 
 ```kotlin
@@ -106,7 +110,7 @@ suspend fun registerMyProviderForExport(
 <br />
 
 > [!NOTE]
-> **Note:** If the user signs out or disables exporting, clear all registered entries from the device by calling [`providerEventsManager.clearExport(ClearExportRequest())`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager#clearExport(androidx.credentials.providerevents.transfer.ClearExportRequest)). Calling [`registerExport()`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager#registerExport(androidx.credentials.providerevents.transfer.RegisterExportRequest)) with a new list directly overrides all previously registered entries without needing to call [`clearExport()`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager#clearExport(androidx.credentials.providerevents.transfer.ClearExportRequest)) first.
+> **Note:** If the user signs out or disables exporting, clear all registered entries from the device by calling [`providerEventsManager.clearExport(ClearExportRequest())`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager.md.txt#clearExport(androidx.credentials.providerevents.transfer.ClearExportRequest)). Calling [`registerExport()`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager.md.txt#registerExport(androidx.credentials.providerevents.transfer.RegisterExportRequest)) with a new list directly overrides all previously registered entries without needing to call [`clearExport()`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager.md.txt#clearExport(androidx.credentials.providerevents.transfer.ClearExportRequest)) first.
 
 ### Declare the exporter activity in manifest file
 
@@ -120,18 +124,20 @@ To protect against unauthorized invocations and confused-deputy attacks, declare
 caller initiating the launch holds write permissions to the destination content
 URI before allowing the activity to start, as shown in the following example:
 
-    <activity
-        android:name="com.example.CredentialExportActivity"
-        android:exported="true"
-        android:requireContentUriPermissionFromCaller="write"
-        android:label="@string/export_activity_label">
-        <intent-filter>
-            <!-- This intent action is required for Credential Manager to invoke this activity -->
-            <action android:name="androidx.identitycredentials.action.IMPORT_CREDENTIALS" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <data android:scheme="content" />
-        </intent-filter>
-    </activity>
+```xml
+<activity
+    android:name="com.example.CredentialExportActivity"
+    android:exported="true"
+    android:requireContentUriPermissionFromCaller="write"
+    android:label="@string/export_activity_label">
+    <intent-filter>
+        <!-- This intent action is required for Credential Manager to invoke this activity -->
+        <action android:name="androidx.identitycredentials.action.IMPORT_CREDENTIALS" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="content" />
+    </intent-filter>
+</activity>
+```
 
 ### Handle the transfer intent in your activity
 
@@ -231,21 +237,21 @@ class CredentialExportActivity : AppCompatActivity() {
 ### Export registration and clearing exceptions
 
 All exceptions in this module are subclasses of
-[`ImportCredentialsException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsException), [`RegisterExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportException), or
-[`ClearExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportException).
+[`ImportCredentialsException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsException.md.txt), [`RegisterExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportException.md.txt), or
+[`ClearExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportException.md.txt).
 
-- [`RegisterExportProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportProviderConfigurationException) or [`ClearExportProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportProviderConfigurationException): Thrown when registration or clearing fails due to provider setup issues (for example, empty `supportedCredentialTypes` in an `ExportEntry`, or calling on an unsupported OS tier).
-- [`RegisterExportUnknownErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportUnknownErrorException) or [`ClearExportUnknownErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportUnknownErrorException): Unclassified system or storage error occurred while updating the export registry.
+- [`RegisterExportProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportProviderConfigurationException.md.txt) or [`ClearExportProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportProviderConfigurationException.md.txt): Thrown when registration or clearing fails due to provider setup issues (for example, empty `supportedCredentialTypes` in an `ExportEntry`, or calling on an unsupported OS tier).
+- [`RegisterExportUnknownErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportUnknownErrorException.md.txt) or [`ClearExportUnknownErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportUnknownErrorException.md.txt): Unclassified system or storage error occurred while updating the export registry.
 
 ## Implement the importer
 
 To import credentials into your app (for example, during onboarding or provider
 import), implement the importer role and initiate the flow by calling
-[`ProviderEventsManager`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager)`.importCredentials()`.
+[`ProviderEventsManager`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/ProviderEventsManager.md.txt)`.importCredentials()`.
 
 ### Construct the import request and launch flow
 
-Specify which [`CredentialTypes`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/CredentialTypes) and [`KnownExtensions`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/KnownExtensions) your importer
+Specify which [`CredentialTypes`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/CredentialTypes.md.txt) and [`KnownExtensions`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/KnownExtensions.md.txt) your importer
 supports:
 
 
@@ -297,16 +303,16 @@ private fun handleImportFailure(e: ImportCredentialsException) {}
 ### Import flow exceptions
 
 All exceptions in this module are subclasses of
-[`ImportCredentialsException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsException), [`RegisterExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportException), or
-[`ClearExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportException).
+[`ImportCredentialsException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsException.md.txt), [`RegisterExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/RegisterExportException.md.txt), or
+[`ClearExportException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ClearExportException.md.txt).
 
-- [`ImportCredentialsCancellationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsCancellationException): The user dismissed the selector UI or canceled the export activity (`Activity.RESULT_CANCELED`).
-- [`ImportCredentialsNoExportOptionException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsNoExportOptionException): No registered export entries matched the requested credential types, or the selected exporter threw a rejection exception.
-- [`ImportCredentialsProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsProviderConfigurationException): Configuration error (for example, empty `credentialTypes` set in [`ImportCredentialsRequest`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/ImportCredentialsRequest) or missing permissions).
-- [`ImportCredentialsInvalidJsonException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsInvalidJsonException): The exporter returned a malformed or empty JSON payload that failed request validation.
-- [`ImportCredentialsSystemErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsSystemErrorException): Internal Android system or Binder transfer error occurred during import.
-- [`ImportCredentialsUnknownCallerException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsUnknownCallerException): The calling app couldn't be verified by the framework.
-- [`ImportCredentialsUnknownErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsUnknownErrorException): Unclassified or unexpected error during the import flow.
+- [`ImportCredentialsCancellationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsCancellationException.md.txt): The user dismissed the selector UI or canceled the export activity (`Activity.RESULT_CANCELED`).
+- [`ImportCredentialsNoExportOptionException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsNoExportOptionException.md.txt): No registered export entries matched the requested credential types, or the selected exporter threw a rejection exception.
+- [`ImportCredentialsProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsProviderConfigurationException.md.txt): Configuration error (for example, empty `credentialTypes` set in [`ImportCredentialsRequest`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/transfer/ImportCredentialsRequest.md.txt) or missing permissions).
+- [`ImportCredentialsInvalidJsonException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsInvalidJsonException.md.txt): The exporter returned a malformed or empty JSON payload that failed request validation.
+- [`ImportCredentialsSystemErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsSystemErrorException.md.txt): Internal Android system or Binder transfer error occurred during import.
+- [`ImportCredentialsUnknownCallerException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsUnknownCallerException.md.txt): The calling app couldn't be verified by the framework.
+- [`ImportCredentialsUnknownErrorException`](https://developer.android.com/reference/kotlin/androidx/credentials/providerevents/exception/ImportCredentialsUnknownErrorException.md.txt): Unclassified or unexpected error during the import flow.
 
 ## Supported credential types and extensions
 

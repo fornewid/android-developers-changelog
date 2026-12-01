@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/xr/jetpack-xr-sdk/add-3d-models
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/jetpack-xr-sdk/llms.txt
+
 <br />
 
 
@@ -42,7 +44,7 @@ your asset types.
 
 > [!TIP]
 > **Tip:** If your app is going over [Google Play's maximum size
-> limits](https://support.google.com/googleplay/android-developer/answer/9859372#size_limits) due to 3D assets and high resolution textures, you should consider using [Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery) to optimize the delivery of your assets. For more information, see how to [package and distribute apps for
+> limits](https://support.google.com/googleplay/android-developer/answer/9859372#size_limits) due to 3D assets and high resolution textures, you should consider using [Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery.md.txt) to optimize the delivery of your assets. For more information, see how to [package and distribute apps for
 > Android XR](https://developer.android.com/develop/xr/package-and-distribute).
 
 ## Add a 3D object using SpatialGltfModel
@@ -87,14 +89,14 @@ SpatialGltfModel(state = modelState, modifier = SubspaceModifier)
 ## Place a 3D model using a Compose SceneCoreEntity
 
 To place a 3D model using [`SceneCoreEntity`](https://developer.android.com/reference/kotlin/androidx/xr/compose/subspace/SpatialGltfModelSource.md.txt#fromUri(android.net.Uri)), you first need to load the
-glTF into memory using [`GltfModel.create()`](https://developer.android.com/guide/playcore/asset-delivery). You can then place a 3D model
+glTF into memory using [`GltfModel.create()`](https://developer.android.com/guide/playcore/asset-delivery.md.txt). You can then place a 3D model
 into a [`SceneCoreEntity`](https://developer.android.com/reference/kotlin/androidx/xr/compose/subspace/SpatialGltfModelSource.md.txt#fromUri(android.net.Uri)) to bridge SceneCore components with Compose for
 XR layouts. Refer to [Use a SceneCoreEntity to place a 3D object in your
 layout](https://developer.android.com/reference/kotlin/androidx/xr/compose/subspace/SpatialGltfModelSource#fromData(kotlin.ByteArray,kotlin.String)).
 
 ## Place a 3D model using Jetpack Scenecore
 
-To load the glTF model, call [`GltfModel.create()`](https://developer.android.com/guide/playcore/asset-delivery).
+To load the glTF model, call [`GltfModel.create()`](https://developer.android.com/guide/playcore/asset-delivery.md.txt).
 
 
 ```kotlin

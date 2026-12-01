@@ -27,6 +27,8 @@ view. The XML for the animations now appears in the corresponding
 `<action>` element. In the following example, `specifyAmountFragment` is the
 source destination for the `confirmationAction` action:
 
+<br />
+
 ```xml
 <fragment
     android:id="@+id/specifyAmountFragment"
@@ -42,6 +44,8 @@ source destination for the `confirmationAction` action:
         app:popExitAnim="@anim/slide_out_right" />
 </fragment>
 ```
+
+<br />
 
 ## Add shared element transitions between destinations
 
@@ -70,8 +74,6 @@ destination to the next by their transition name, similar to using
 [`FragmentTransaction.addSharedElement()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#addSharedElement(android.view.View,%20java.lang.String)). You can then pass the extras to
 `navigate()`, as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 val extras = FragmentNavigatorExtras(view1 to "hero_image")
 
@@ -82,27 +84,11 @@ view.findNavController().navigate(
     extras)
 ```
 
-### Java
-
-```java
-FragmentNavigator.Extras extras = new FragmentNavigator.Extras.Builder()
-    .addSharedElement(view1, "hero_image")
-    .build();
-
-Navigation.findNavController(view).navigate(
-    R.id.details,
-    null, // Bundle of args
-    null, // NavOptions
-    extras);
-```
-
 ### Shared element transitions to an activity destination
 
 Activities rely on [`ActivityOptionsCompat`](https://developer.android.com/reference/androidx/core/app/ActivityOptionsCompat.md.txt) to control shared element
 transitions as detailed in the [Start an activity with a shared element](https://developer.android.com/training/transitions/start-activity#start-transition)
 documentation and as shown in the following example:
-
-### Kotlin
 
 ```kotlin
 // Rename the Pair class from the Android framework to avoid a name clash
@@ -118,23 +104,6 @@ view.findNavController().navigate(
     extras)
 ```
 
-### Java
-
-```java
-ActivityOptions options = ActivityOptions.makeSceneTransitionAnimation(this,
-        Pair.create(view1, "hero_image"));
-
-ActivityNavigatorExtras extras = new ActivityNavigatorExtras.Builder()
-    .setActivityOptions(options)
-    .build();
-
-Navigation.findNavController(view).navigate(
-    R.id.details,
-    null, // Bundle of args
-    null, // NavOptions
-    extras);
-```
-
 ## Apply pop animations to activity transitions
 
 When you navigate to or from an `Activity`, pop animations are not applied
@@ -142,21 +111,9 @@ automatically. Instead, you must call
 [`ActivityNavigator.applyPopAnimationsToPendingTransition()`](https://developer.android.com/reference/androidx/navigation/ActivityNavigator.md.txt#applyPopAnimationsToPendingTransition(android.app.Activity)) from the
 target `Activity` destination where the animation should occur:
 
-### Kotlin
-
 ```kotlin
 override fun finish() {
     super.finish()
     ActivityNavigator.applyPopAnimationsToPendingTransition(this)
-}
-```
-
-### Java
-
-```java
-@Override
-public void finish() {
-    super.finish();
-    ActivityNavigator.applyPopAnimationsToPendingTransition(this);
 }
 ```

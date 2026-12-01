@@ -4,6 +4,8 @@ url: https://developer.android.com/media/platform/sharing-audio-input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/platform/llms.txt
+
 Audio input usually comes from the built-in mic, an external mic, or an audio
 interface attached to the device. Audio input can also come from a phone
 conversation.
@@ -28,7 +30,7 @@ that capture audio.
 Before Android 10 the input audio stream could only be captured by
 one app at a time. If some app was already recording or listening to audio, your
 app could create an `AudioRecord` object, but an error would be returned when
-you called [`AudioRecord.startRecording()`](https://developer.android.com/reference/android/media/AudioRecord#startRecording(android.media.MediaSyncEvent))
+you called [`AudioRecord.startRecording()`](https://developer.android.com/reference/android/media/AudioRecord.md.txt#startRecording(android.media.MediaSyncEvent))
 and the recording would not start.
 
 One exception to this rule was when a privileged app (like Google Assistant or
@@ -53,7 +55,7 @@ Android 10 imposes a priority scheme that can switch the input
 audio stream between apps while they are running. In most cases, if a new app
 acquires the audio input, the previously capturing app continues to run, but
 receives silence. In some cases the system can continue to deliver audio to both
-apps. The various [sharing scenarios](https://developer.android.com/media/platform/sharing-audio-input#sharing_scenarios) are explained below.
+apps. The various [sharing scenarios](https://developer.android.com/media/platform/sharing-audio-input.md.txt#sharing_scenarios) are explained below.
 
 This scheme is similar to the way audio focus handles multiple apps contending
 for the use of the audio output. However, audio focus is managed by programmatic
@@ -67,7 +69,7 @@ For the purpose of capturing audio, Android distinguishes two kinds of apps:
 - "Privileged" apps come pre-installed on the device. These include the Google Assistant, and all accessibility services.
 
 In addition, an app is treated differently if it uses a "privacy-sensitive"
-audio source: [`CAMCORDER`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#CAMCORDER) or [`VOICE_COMMUNICATION`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#VOICE_COMMUNICATION).
+audio source: [`CAMCORDER`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource.md.txt#CAMCORDER) or [`VOICE_COMMUNICATION`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource.md.txt#VOICE_COMMUNICATION).
 
 The prioritization rules for using and sharing audio input are as follows:
 
@@ -93,7 +95,7 @@ There are four main scenarios:
 #### Assistant + ordinary app
 
 The Assistant is a privileged app because it is pre-installed and it holds the
-role [`RoleManager.ROLE_ASSISTANT`](https://developer.android.com/reference/android/app/role/RoleManager#ROLE_ASSISTANT). Any other pre-installed app with this
+role [`RoleManager.ROLE_ASSISTANT`](https://developer.android.com/reference/android/app/role/RoleManager.md.txt#ROLE_ASSISTANT). Any other pre-installed app with this
 role is treated similarly.
 
 Android shares the input audio according to these rules:
@@ -110,7 +112,7 @@ and the other app is not capturing from a privacy-sensitive audio source.
 
 #### Accessibility service + ordinary app
 
-An [`AccessibilityService`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService) requires a strict [declaration](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#declaration).
+An [`AccessibilityService`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt) requires a strict [declaration](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.md.txt#declaration).
 
 Android shares the input audio according to these rules:
 
@@ -135,20 +137,20 @@ Android shares the input audio according to these rules:
 #### Voice call + ordinary app
 
 A voice call is active if the audio mode returned by
-[`AudioManager.getMode()`](https://developer.android.com/reference/android/media/AudioManager#getMode()) is [`MODE_IN_CALL`](https://developer.android.com/reference/android/media/AudioManager#MODE_IN_CALL) or
-[`MODE_IN_COMMUNICATION`](https://developer.android.com/reference/android/media/AudioManager#MODE_IN_COMMUNICATION).
+[`AudioManager.getMode()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#getMode()) is [`MODE_IN_CALL`](https://developer.android.com/reference/android/media/AudioManager.md.txt#MODE_IN_CALL) or
+[`MODE_IN_COMMUNICATION`](https://developer.android.com/reference/android/media/AudioManager.md.txt#MODE_IN_COMMUNICATION).
 
 Android shares the input audio according to these rules:
 
 - The call always receives audio.
-- The app can capture audio if it is an [accessibility service](https://developer.android.com/media/platform/sharing-audio-input#accessibility_service_ordinary_app).
+- The app can capture audio if it is an [accessibility service](https://developer.android.com/media/platform/sharing-audio-input.md.txt#accessibility_service_ordinary_app).
 - The app can capture the voice call if it is a privileged (pre-installed) app
-  with permission [`CAPTURE_AUDIO_OUTPUT`](https://developer.android.com/reference/android/Manifest.permission#CAPTURE_AUDIO_OUTPUT).
+  with permission [`CAPTURE_AUDIO_OUTPUT`](https://developer.android.com/reference/android/Manifest.permission.md.txt#CAPTURE_AUDIO_OUTPUT).
 
   To capture the voice call's uplink (TX), downlink (RX), or both, the app must
-  specify the audio sources [`MediaRecorder.AudioSource.VOICE_UPLINK`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#VOICE_UPLINK) or
-  [`MediaRecorder.AudioSource.VOICE_DOWNLINK`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#VOICE_DOWNLINK), and/or the device
-  [`AudioDeviceInfo.TYPE_TELEPHONY`](https://developer.android.com/reference/android/media/AudioDeviceInfo#TYPE_TELEPHONY).
+  specify the audio sources [`MediaRecorder.AudioSource.VOICE_UPLINK`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource.md.txt#VOICE_UPLINK) or
+  [`MediaRecorder.AudioSource.VOICE_DOWNLINK`](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource.md.txt#VOICE_DOWNLINK), and/or the device
+  [`AudioDeviceInfo.TYPE_TELEPHONY`](https://developer.android.com/reference/android/media/AudioDeviceInfo.md.txt#TYPE_TELEPHONY).
 
 ## Android 11 behavior
 
@@ -159,12 +161,12 @@ concurrently, regardless of the selected use case.
 
 The new methods are:
 
-- [`AudioRecord.Builder.setPrivacySensitive()`](https://developer.android.com/reference/android/media/AudioRecord.Builder#setPrivacySensitive(boolean))
-- [`AudioRecord.isPrivacySensitive()`](https://developer.android.com/reference/android/media/AudioRecord#isPrivacySensitive())
-- [`MediaRecorder.setPrivacySensitive()`](https://developer.android.com/reference/android/media/MediaRecorder#setPrivacySensitive(boolean))
-- [`MediaRecorder.isPrivacySensitive()`](https://developer.android.com/reference/android/media/MediaRecorder#isPrivacySensitive())
-- [`AAudioStreamBuilder_setPrivacySensitive()`](https://developer.android.com/ndk/reference/group/audio#aaudiostreambuilder_setprivacysensitive)
-- [`AAudioStream_isPrivacySensitive()`](https://developer.android.com/ndk/reference/group/audio#aaudiostream_isprivacysensitive)
+- [`AudioRecord.Builder.setPrivacySensitive()`](https://developer.android.com/reference/android/media/AudioRecord.Builder.md.txt#setPrivacySensitive(boolean))
+- [`AudioRecord.isPrivacySensitive()`](https://developer.android.com/reference/android/media/AudioRecord.md.txt#isPrivacySensitive())
+- [`MediaRecorder.setPrivacySensitive()`](https://developer.android.com/reference/android/media/MediaRecorder.md.txt#setPrivacySensitive(boolean))
+- [`MediaRecorder.isPrivacySensitive()`](https://developer.android.com/reference/android/media/MediaRecorder.md.txt#isPrivacySensitive())
+- [`AAudioStreamBuilder_setPrivacySensitive()`](https://developer.android.com/ndk/reference/group/audio.md.txt#aaudiostreambuilder_setprivacysensitive)
+- [`AAudioStream_isPrivacySensitive()`](https://developer.android.com/ndk/reference/group/audio.md.txt#aaudiostream_isprivacysensitive)
 
 When `setPrivacySensitive()` is `true`, the capture use case is private and even
 a privileged Assistant cannot capture concurrently. This setting overrides the
@@ -182,8 +184,8 @@ according to these rules:
 - The preprocessing associated with the highest-priority active app is enabled. All other preprocessing is ignored.
 
 Since an active app might be silenced when a higher-priority app becomes active,
-you can register an [`AudioManager.AudioRecordingCallback`](https://developer.android.com/reference/android/media/AudioManager.AudioRecordingCallback) on the
-[`AudioRecord`](https://developer.android.com/reference/android/media/AudioRecord) or [`MediaRecorder`](https://developer.android.com/reference/android/media/MediaRecorder) object to be notified when the
+you can register an [`AudioManager.AudioRecordingCallback`](https://developer.android.com/reference/android/media/AudioManager.AudioRecordingCallback.md.txt) on the
+[`AudioRecord`](https://developer.android.com/reference/android/media/AudioRecord.md.txt) or [`MediaRecorder`](https://developer.android.com/reference/android/media/MediaRecorder.md.txt) object to be notified when the
 configuration changes. The possible changes could be:
 
 - Capture silenced or unsilenced
@@ -191,35 +193,35 @@ configuration changes. The possible changes could be:
 - Preprocessing changed
 - Stream properties changed (sampling rate, channel mask, sample format)
 
-You must call [`AudioRecord.registerAudioRecordingCallback()`](https://developer.android.com/reference/android/media/AudioRecord#registerAudioRecordingCallback(java.util.concurrent.Executor,%20android.media.AudioManager.AudioRecordingCallback)) before the
+You must call [`AudioRecord.registerAudioRecordingCallback()`](https://developer.android.com/reference/android/media/AudioRecord.md.txt#registerAudioRecordingCallback(java.util.concurrent.Executor,%20android.media.AudioManager.AudioRecordingCallback)) before the
 capture is started. The callback is executed only when the app is receiving
 audio and a change occurs.
 
-The method [`onRecordingConfigChanged()`](https://developer.android.com/reference/android/media/AudioManager.AudioRecordingCallback#onRecordingConfigChanged(java.util.List%3Candroid.media.AudioRecordingConfiguration%3E)) returns an
-[`AudioRecordingConfiguration`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration) containing the current audio capture state.
+The method [`onRecordingConfigChanged()`](https://developer.android.com/reference/android/media/AudioManager.AudioRecordingCallback.md.txt#onRecordingConfigChanged(java.util.List%3Candroid.media.AudioRecordingConfiguration%3E)) returns an
+[`AudioRecordingConfiguration`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration.md.txt) containing the current audio capture state.
 Use the following methods to learn about the change:
 
-[`isClientSilenced()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration#isClientSilenced())
+[`isClientSilenced()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration.md.txt#isClientSilenced())
 :   Returns true if the audio returned to the client is currently being silenced
     due to the capture policy.
 
-[`getAudioDevice()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration#getAudioDevice())
+[`getAudioDevice()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration.md.txt#getAudioDevice())
 :   Returns the active audio device.
 
-[`getEffects()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration#getEffects())
+[`getEffects()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration.md.txt#getEffects())
 :   Returns the active preprocessing effect. Note that the active effect might not
-    be the same as those returned by [`getClientEffects()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration#getClientEffects()) if the client is not
+    be the same as those returned by [`getClientEffects()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration.md.txt#getClientEffects()) if the client is not
     the highest-priority active app.
 
-[`getFormat()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration#getFormat())
+[`getFormat()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration.md.txt#getFormat())
 :   Returns the stream properties. Note that the actual audio data received by the
     client always respects the required format returned by
-    [`getClientFormat()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration#getClientFormat()). The framework automatically performs the necessary
+    [`getClientFormat()`](https://developer.android.com/reference/android/media/AudioRecordingConfiguration.md.txt#getClientFormat()). The framework automatically performs the necessary
     resampling, channel, and format conversion from the format used at the hardware
     interface to the format specified by the client.
 
-[`AudioRecord.getActiveRecordingConfiguration()`](https://developer.android.com/reference/android/media/AudioRecord#getActiveRecordingConfiguration())
+[`AudioRecord.getActiveRecordingConfiguration()`](https://developer.android.com/reference/android/media/AudioRecord.md.txt#getActiveRecordingConfiguration())
 :   Returns the active recording configuration.
 
 You can get a general view of all active recordings on the device by calling
-[`AudioManager.getActiveRecordingConfigurations()`](https://developer.android.com/reference/android/media/AudioManager#getActiveRecordingConfigurations()).
+[`AudioManager.getActiveRecordingConfigurations()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#getActiveRecordingConfigurations()).

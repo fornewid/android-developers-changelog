@@ -4,7 +4,9 @@ url: https://developer.android.com/develop/ui/compose/tooling/lint
 source: md.txt
 ---
 
-[Android Lint](https://developer.android.com/studio/write/lint) is a powerful tool for verifying the correctness or
+> Documentation index: https://developer.android.com/develop/ui/compose/tooling/llms.txt
+
+[Android Lint](https://developer.android.com/studio/write/lint.md.txt) is a powerful tool for verifying the correctness or
 your code. It is highly recommended that you fix any identified lint errors
 before releasing your app to production.
 
@@ -19,7 +21,9 @@ To simplify compatibility and improve stability for lint check support, Compose
 If you're using an AGP version lower than 8.8.2 and are unable to upgrade, you
 can specify the lint version to use in your `gradle.properties` file:
 
-    android.experimental.lint.version = 8.8.2
+```groovy
+android.experimental.lint.version = 8.8.2
+```
 
 Previously, the complex dependencies of Compose lint checks led to frequent
 compatibility issues and made it difficult to determine the correct tool

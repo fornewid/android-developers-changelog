@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/fonts
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
+
 This page describes how to set fonts in your Compose app.
 
 ## Set font
@@ -94,7 +96,7 @@ To download a font programmatically from within your app, follow these steps:
    ```groovy
    dependencies {
        ...
-       implementation "androidx.compose.ui:ui-text-google-fonts:1.12.1"
+       implementation "androidx.compose.ui:ui-text-google-fonts:1.13.0"
    }
    ```
 
@@ -103,7 +105,7 @@ To download a font programmatically from within your app, follow these steps:
    ```kotlin
    dependencies {
        ...
-       implementation("androidx.compose.ui:ui-text-google-fonts:1.12.1")
+       implementation("androidx.compose.ui:ui-text-google-fonts:1.13.0")
    }
    ```
 2. Initialize the [`GoogleFont.Provider`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/googlefonts/GoogleFont.Provider.md.txt) with the credentials for Google Fonts:

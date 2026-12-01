@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/request-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 In some user flows, your application needs to explicitly move focus
 to a specific component. For example, when a user clicks a "Search" button,
 you might want to automatically place focus into the search input field.

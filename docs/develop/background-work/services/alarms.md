@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/services/alarms
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/services/alarms/llms.txt
+
 Alarms (based on the [`AlarmManager`](https://developer.android.com/reference/android/app/AlarmManager.md.txt)
 class) give you a way to perform
 time-based operations outside the lifetime of your application.

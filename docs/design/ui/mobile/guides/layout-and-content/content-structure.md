@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/co
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 Build up a flexible flow and rhythm with a structure and containment methods for
 your content. Start by designing layout containers, and then add content.
 

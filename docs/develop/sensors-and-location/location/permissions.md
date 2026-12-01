@@ -4,21 +4,23 @@ url: https://developer.android.com/develop/sensors-and-location/location/permiss
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/sensors-and-location/location/permissions/llms.txt
+
 There are multiple ways to request user location information on Android, and
 the best path varies by use case. This guide describes different location access
 scenarios and explains how to request location permissions
 in each case.
 
 To begin, review the best practices for
-all [runtime permissions](https://developer.android.com/training/permissions/requesting) as well as the broader guidance for [minimizing
+all [runtime permissions](https://developer.android.com/training/permissions/requesting.md.txt) as well as the broader guidance for [minimizing
 permissions requests.](https://developer.android.com/privacy-and-security/minimize-permission-requests)
 
 ## Types of location access
 
 Each permission has a combination of the following characteristics:
 
-- **Category** : Either [foreground location](https://developer.android.com/develop/sensors-and-location/location/permissions#foreground) or [background location](https://developer.android.com/develop/sensors-and-location/location/permissions/background).
-- **[Accuracy](https://developer.android.com/develop/sensors-and-location/location/permissions#accuracy)**: Either precise location or approximate location.
+- **Category** : Either [foreground location](https://developer.android.com/develop/sensors-and-location/location/permissions.md.txt#foreground) or [background location](https://developer.android.com/develop/sensors-and-location/location/permissions/background.md.txt).
+- **[Accuracy](https://developer.android.com/develop/sensors-and-location/location/permissions.md.txt#accuracy)**: Either precise location or approximate location.
 
 ### Foreground location
 
@@ -40,32 +42,36 @@ situations:
   such as when the user presses the **Home** button on their device or turns
   their device's display off.
 
-  Additionally, you should declare a [foreground service type](https://developer.android.com/guide/topics/manifest/service-element#foregroundservicetype) of
+  Additionally, you should declare a [foreground service type](https://developer.android.com/guide/topics/manifest/service-element.md.txt#foregroundservicetype) of
   `location`, as shown in the following code snippet. On Android
   10 (API level 29) and higher, you must declare this foreground service type.
 
-      <!-- Recommended for Android 9 (API level 28) and lower. -->
-      <!-- Required for Android 10 (API level 29) and higher. -->
-      <service
-          android:name="MyNavigationService"
-          android:foregroundServiceType="location" ... >
-          <!-- Any inner elements would go here. -->
-      </service>
+  ```xml
+  <!-- Recommended for Android 9 (API level 28) and lower. -->
+  <!-- Required for Android 10 (API level 29) and higher. -->
+  <service
+      android:name="MyNavigationService"
+      android:foregroundServiceType="location" ... >
+      <!-- Any inner elements would go here. -->
+  </service>
+  ```
 
 You declare a need for foreground location when your app requests either the
-[`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_COARSE_LOCATION) permission or the [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION)
+[`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_COARSE_LOCATION) permission or the [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION)
 permission, as shown in the following snippet:
 
-    <manifest ... >
-      <!-- Always include this permission -->
-      <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+```xml
+<manifest ... >
+  <!-- Always include this permission -->
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
-      <!-- Include only if your app benefits from precise location access. -->
-      <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    </manifest>
+  <!-- Include only if your app benefits from precise location access. -->
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+</manifest>
+```
 
 > [!NOTE]
-> **Note:** Beginning with Android 12, your app can call [`getLocationPowerSaverMode()`](https://developer.android.com/reference/android/os/PowerManager#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active. If this returns [`LOCATION_MODE_FOREGROUND_ONLY`](https://developer.android.com/reference/android/os/PowerManager#LOCATION_MODE_FOREGROUND_ONLY), your app will continue to receive location updates while in the foreground or running a foreground service when Battery Saver is on, even if the screen is off.
+> **Note:** Beginning with Android 12, your app can call [`getLocationPowerSaverMode()`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active. If this returns [`LOCATION_MODE_FOREGROUND_ONLY`](https://developer.android.com/reference/android/os/PowerManager.md.txt#LOCATION_MODE_FOREGROUND_ONLY), your app will continue to receive location updates while in the foreground or running a foreground service when Battery Saver is on, even if the screen is off.
 
 **One-time access** In addition to accessing location data in the foreground,
 some use cases have the additional distinction of only needing to access user
@@ -89,21 +95,23 @@ Several examples include the following:
 
 The system considers your app to be using background location if it accesses the
 device's current location in any situation other than the ones described in the
-[foreground location](https://developer.android.com/develop/sensors-and-location/location/permissions#foreground) section. The background location precision is the same
-as the [foreground location precision](https://developer.android.com/develop/sensors-and-location/location/permissions#accuracy), which depends on the location
+[foreground location](https://developer.android.com/develop/sensors-and-location/location/permissions.md.txt#foreground) section. The background location precision is the same
+as the [foreground location precision](https://developer.android.com/develop/sensors-and-location/location/permissions.md.txt#accuracy), which depends on the location
 permissions that your app declares.
 
 On Android 10 (API level 29) and higher, you must declare the
-[`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_BACKGROUND_LOCATION) permission in your app's manifest in order to
-[request background location access](https://developer.android.com/develop/sensors-and-location/location/permissions/background) at runtime. On earlier versions of
+[`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_BACKGROUND_LOCATION) permission in your app's manifest in order to
+[request background location access](https://developer.android.com/develop/sensors-and-location/location/permissions/background.md.txt) at runtime. On earlier versions of
 Android, when your app receives foreground location access, it automatically
 receives background location access as well.
 
-    <manifest ... >
-      <!-- Required only when requesting background location access on
-           Android 10 (API level 29) and higher. -->
-      <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-    </manifest>
+```xml
+<manifest ... >
+  <!-- Required only when requesting background location access on
+       Android 10 (API level 29) and higher. -->
+  <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+</manifest>
+```
 
 > [!NOTE]
 > **Note:** The Google Play Store has a [location policy](https://support.google.com/googleplay/android-developer/answer/9799150) concerning device location, restricting background location access to apps that need it for their core features and meet related policy requirements.
@@ -128,7 +136,7 @@ Precise
     better. Your app can receive locations at this level of accuracy when you
     declare the `ACCESS_FINE_LOCATION` permission.
 
-If the [user grants the approximate location permission](https://developer.android.com/develop/sensors-and-location/location/permissions/runtime#approximate-request), your app only has
+If the [user grants the approximate location permission](https://developer.android.com/develop/sensors-and-location/location/permissions/runtime.md.txt#approximate-request), your app only has
 access to approximate location, regardless of which location permissions your
 app declares.
 

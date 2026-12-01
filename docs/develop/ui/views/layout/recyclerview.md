@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/recyclerview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 # Create dynamic lists with RecyclerView
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
@@ -29,8 +31,8 @@ reduces power consumption.
 
 Several classes work together to build your dynamic list.
 
-- **[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)**
-  is the [`ViewGroup`](https://developer.android.com/reference/android/view/ViewGroup) that contains the views
+- **[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt)**
+  is the [`ViewGroup`](https://developer.android.com/reference/android/view/ViewGroup.md.txt) that contains the views
   corresponding to your data. It's a view itself, so you add `RecyclerView`
   to your layout the way you would add any other UI element.
 
@@ -38,16 +40,16 @@ Several classes work together to build your dynamic list.
   the view holder is created, it doesn't have any data associated with it. After
   the view holder is created, the `RecyclerView` *binds* it to its data. You
   define the view holder by extending
-  [`RecyclerView.ViewHolder`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ViewHolder).
+  [`RecyclerView.ViewHolder`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ViewHolder.md.txt).
 
 - The `RecyclerView` requests views, and binds the views to their data,
   by calling methods in the *adapter.* You define the adapter by extending
-  [`RecyclerView.Adapter`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter).
+  [`RecyclerView.Adapter`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter.md.txt).
 
 - The *layout manager* arranges the individual elements in your list. You can
   use one of the layout managers provided by the RecyclerView library, or you can
   define your own. Layout managers are all based on the library's
-  [`LayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager)
+  [`LayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager.md.txt)
   abstract class.
 
 You can see how all the pieces fit together in the [RecyclerView sample app
@@ -77,15 +79,15 @@ RecyclerView to your exact needs.
 ## Plan your layout
 
 The items in your RecyclerView are arranged by a
-[`LayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager)
+[`LayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.LayoutManager.md.txt)
 class. The RecyclerView library provides three layout managers, which handle the
 most common layout situations:
 
-- [`LinearLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager) arranges the items in a one-dimensional list.
-- [`GridLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager) arranges the items in a two-dimensional grid:
+- [`LinearLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager.md.txt) arranges the items in a one-dimensional list.
+- [`GridLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/GridLayoutManager.md.txt) arranges the items in a two-dimensional grid:
   - If the grid is arranged vertically, `GridLayoutManager` tries to make all the elements in each row have the same width and height, but different rows can have different heights.
   - If the grid is arranged horizontally, `GridLayoutManager` tries to make all the elements in each column have the same width and height, but different columns can have different widths.
-- [`StaggeredGridLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager) is similar to `GridLayoutManager`, but it does not require that items in a row have the same height (for vertical grids) or items in the same column have the same width (for horizontal grids). The result is that the items in a row or column can end up offset from each other.
+- [`StaggeredGridLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/StaggeredGridLayoutManager.md.txt) is similar to `GridLayoutManager`, but it does not require that items in a row have the same height (for vertical grids) or items in the same column have the same width (for horizontal grids). The result is that the items in a row or column can end up offset from each other.
 
 You also need to design the layout of the individual items. You need this
 layout when you design the view holder, as described in the next section.
@@ -101,20 +103,20 @@ associating views to their data is called *binding.*
 
 When you define your adapter, you override three key methods:
 
-- [`onCreateViewHolder()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onCreateViewHolder(android.view.ViewGroup,%20int)):
+- [`onCreateViewHolder()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter.md.txt#onCreateViewHolder(android.view.ViewGroup,%20int)):
   `RecyclerView` calls this method whenever it
   needs to create a new `ViewHolder`. The method creates and initializes the
   `ViewHolder` and its associated `View`, but does *not* fill in the view's
   contents---the `ViewHolder` has not yet been bound to specific data.
 
-- [`onBindViewHolder()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onBindViewHolder(VH,%20int)):
+- [`onBindViewHolder()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter.md.txt#onBindViewHolder(VH,%20int)):
   `RecyclerView` calls this method to associate a `ViewHolder` with data. The
   method fetches the appropriate data and uses the data to fill in the view
   holder's layout. For example, if the `RecyclerView` displays a list of names,
   the method might find the appropriate name in the list and fill in the view
-  holder's [`TextView`](https://developer.android.com/reference/android/widget/TextView) widget.
+  holder's [`TextView`](https://developer.android.com/reference/android/widget/TextView.md.txt) widget.
 
-- [`getItemCount()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#getItemCount()):
+- [`getItemCount()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter.md.txt#getItemCount()):
   `RecyclerView` calls this method to get the size of the dataset. For example,
   in an address book app, this might be the total number of addresses.
   RecyclerView uses this to determine when there are no more items that can be
@@ -233,19 +235,21 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
 The layout for the each view item is defined in an XML layout file, as usual.
 In this case, the app has a `text_row_item.xml` file like this:
 
-    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/list_item_height"
-        android:layout_marginLeft="@dimen/margin_medium"
-        android:layout_marginRight="@dimen/margin_medium"
-        android:gravity="center_vertical">
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/list_item_height"
+    android:layout_marginLeft="@dimen/margin_medium"
+    android:layout_marginRight="@dimen/margin_medium"
+    android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/textView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/element_text"/>
-    </FrameLayout>
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/element_text"/>
+</FrameLayout>
+```
 
 ## Next steps
 
@@ -288,9 +292,9 @@ customization](https://developer.android.com/guide/topics/ui/layout/recyclerview
 
 Follow these steps to enable an edge-to-edge display for a `RecyclerView`:
 
-- Set up a backward compatible edge-to-edge display by calling [`enableEdgeToEdge()`](https://developer.android.com/develop/ui/views/layout/edge-to-edge#enable-edge-to-edge-display).
-- If the list items initially overlap the system bars, apply insets on the `RecyclerView`. You can do this by setting [`android:fitsSystemWindows`](https://developer.android.com/reference/android/view/View#attr_android:fitsSystemWindows) to `true` or by using [`ViewCompat.setOnApplyWindowInsetsListener`](https://developer.android.com/reference/androidx/core/view/ViewCompat#setOnApplyWindowInsetsListener(android.view.View,androidx.core.view.OnApplyWindowInsetsListener)).
-- Allow the list items to draw under the system bars while scrolling by setting [`android:clipToPadding`](https://developer.android.com/reference/android/view/ViewGroup#attr_android:clipToPadding) to `false` on the `RecyclerView`.
+- Set up a backward compatible edge-to-edge display by calling [`enableEdgeToEdge()`](https://developer.android.com/develop/ui/views/layout/edge-to-edge.md.txt#enable-edge-to-edge-display).
+- If the list items initially overlap the system bars, apply insets on the `RecyclerView`. You can do this by setting [`android:fitsSystemWindows`](https://developer.android.com/reference/android/view/View.md.txt#attr_android:fitsSystemWindows) to `true` or by using [`ViewCompat.setOnApplyWindowInsetsListener`](https://developer.android.com/reference/androidx/core/view/ViewCompat.md.txt#setOnApplyWindowInsetsListener(android.view.View,androidx.core.view.OnApplyWindowInsetsListener)).
+- Allow the list items to draw under the system bars while scrolling by setting [`android:clipToPadding`](https://developer.android.com/reference/android/view/ViewGroup.md.txt#attr_android:clipToPadding) to `false` on the `RecyclerView`.
 
 The following video shows a `RecyclerView` with edge-to-edge display disabled
 (left) and enabled (right):
@@ -348,11 +352,13 @@ ViewCompat.setOnApplyWindowInsetsListener(
 
 The `RecyclerView` XML:
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/my_recycler_view"
-        android:clipToPadding="false"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+```xml
+<androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/my_recycler_view"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+```
 
 ## Additional resources
 

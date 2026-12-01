@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/migration-scenario
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/llms.txt
+
 The [Navigation Compose API](https://developer.android.com/develop/ui/compose/navigation) lets you navigate between composables in a
 Compose app, while taking advantage of the [Jetpack Navigation's](https://developer.android.com/guide/navigation.md.txt) component,
 infrastructure, and features.

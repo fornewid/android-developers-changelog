@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/architecture/ui-layer
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/architecture/ui-layer/llms.txt
+
 The role of the UI is to display the application data on the screen.
 The UI also serves as the primary point of user interaction.
 Whenever the data changes,
@@ -53,7 +55,7 @@ layer.
 
 The term *UI* refers to UI elements such as containers and composable functions
 that display data. For building Android UIs,
-[Jetpack Compose](https://developer.android.com/compose) is the recommended toolkit.
+[Jetpack Compose](https://developer.android.com/compose.md.txt) is the recommended toolkit.
 Because the role of the [data
 layer](https://developer.android.com/jetpack/guide/data-layer) is to hold, manage, and provide access to the
 app data, the UI layer must perform the following steps:
@@ -599,7 +601,7 @@ see [Navigation 3](https://developer.android.com/guide/navigation/navigation-3/a
 
 ### Views content
 
-- [UI layer (Views)](https://developer.android.com/topic/architecture/views/ui-layer)
+- [UI layer (Views)](https://developer.android.com/topic/architecture/views/ui-layer.md.txt)
 
 ## Samples
 

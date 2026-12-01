@@ -4,20 +4,22 @@ url: https://developer.android.com/develop/ui/views/animations/screen-slide-2
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use Pager in Compose. [Pager →](https://developer.android.com/develop/ui/compose/layouts/pager) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/develop/ui/views/animations/llms.txt
+
+Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use Pager in Compose. [Pager →](https://developer.android.com/develop/ui/compose/layouts/pager.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 Screen slides are transitions from one entire screen to another and are common with UIs like
 setup wizards and slideshows. This topic shows you how to do screen slides with a
-`https://developer.android.com/reference/kotlin/androidx/viewpager2/widget/ViewPager2`
+`ViewPager2`
 object. `ViewPager2` objects can animate screen slides automatically. Here's an example
 of a screen slide that transitions from one screen of content to the next:
 **Figure 1.** Screen slide animation.
 
 > [!NOTE]
-> **Note:** If your app already uses `https://developer.android.com/reference/kotlin/androidx/viewpager/widget/ViewPager`, see [Migrate from ViewPager to ViewPager2](https://developer.android.com/training/animation/vp2-migration).
+> **Note:** If your app already uses `ViewPager`, see [Migrate from ViewPager to ViewPager2](https://developer.android.com/training/animation/vp2-migration).
 
 To use `ViewPager2`, you need to add some
-[AndroidX dependencies](https://developer.android.com/jetpack/androidx/releases/viewpager2#androidx-deps) to your
+[AndroidX dependencies](https://developer.android.com/jetpack/androidx/releases/viewpager2.md.txt#androidx-deps) to your
 project. Then follow the steps outlined in the following sections.
 
 ## Create the views
@@ -45,9 +47,9 @@ text:
 ## Create the fragment
 
 Create a
-`https://developer.android.com/reference/kotlin/androidx/fragment/app/Fragment` class that
+`Fragment` class that
 returns the layout that you created in the
-`https://developer.android.com/reference/kotlin/androidx/fragment/app/Fragment#onCreateView(android.view.LayoutInflater, android.view.ViewGroup, android.os.Bundle)`
+`onCreateView()`
 method. You can then create instances of this fragment in the parent activity whenever you need a
 new page to display to the user:
 
@@ -87,7 +89,7 @@ public class ScreenSlidePageFragment extends Fragment {
 `ViewPager2` objects have built-in swipe gestures to transition through pages, and
 they display screen slide animations by default, so you don't need to create your own animation.
 `ViewPager2` uses
-`https://developer.android.com/reference/kotlin/androidx/viewpager2/adapter/FragmentStateAdapter`
+`FragmentStateAdapter`
 objects as a supply for new pages to display, so the `FragmentStateAdapter` uses the
 fragment class that you created.
 
@@ -105,7 +107,7 @@ To begin, create a layout that contains a `ViewPager2` object:
 Create an activity that does the following:
 
 - Sets the content view to be the layout with the `ViewPager2`.
-- Creates a class that extends the `FragmentStateAdapter` abstract class and implements the `https://developer.android.com/reference/kotlin/androidx/viewpager2/adapter/FragmentStateAdapter#createFragment(int)` method to supply instances of `ScreenSlidePageFragment` as new pages. You must implement the `https://developer.android.com/reference/kotlin/androidx/recyclerview/widget/RecyclerView.Adapter#getItemCount()` method for the pager adapter, which returns the number of pages the adapter creates. There are five in the example.
+- Creates a class that extends the `FragmentStateAdapter` abstract class and implements the `createFragment()` method to supply instances of `ScreenSlidePageFragment` as new pages. You must implement the `getItemCount()` method for the pager adapter, which returns the number of pages the adapter creates. There are five in the example.
 - Hooks up the `FragmentStateAdapter` to the `ViewPager2` objects.
 
 ### Kotlin
@@ -233,10 +235,10 @@ public class ScreenSlidePagerActivity extends FragmentActivity {
 ## Customize the animation using PageTransformer
 
 To display a different animation from the default screen slide animation, implement the
-`https://developer.android.com/reference/kotlin/androidx/viewpager2/widget/ViewPager2.PageTransformer`
+`ViewPager2.PageTransformer`
 interface and supply it to the `ViewPager2` object. The interface exposes a single
 method,
-`https://developer.android.com/reference/kotlin/androidx/viewpager2/widget/ViewPager2.PageTransformer#transformPage(android.view.View, float)`.
+`transformPage()`.
 At each point in the screen's transition, this method is called once for each visible page---there's
 usually only one visible page---and for adjacent pages off the screen. For example, if page three is
 visible and the user drags towards page four, `transformPage()` is called for pages two,
@@ -254,15 +256,15 @@ is drawn off the right side of the screen, its position value is `1`. If the use
 halfway between pages one and two, page one has a position of `-0.5`, and page two has a
 position of `0.5`. Based on the position of the pages on the screen, you can create
 custom slide animations by setting page properties with methods such as
-`https://developer.android.com/reference/kotlin/android/view/View#setalpha`,
-`https://developer.android.com/reference/kotlin/android/view/View#settranslationx`,
+`setAlpha()`,
+`setTranslationX()`,
 or
-`https://developer.android.com/reference/kotlin/android/view/View#setscaley`.
+`setScaleY()`.
 
 When you have an implementation of a
-`https://developer.android.com/reference/kotlin/androidx/viewpager2/widget/ViewPager2.PageTransformer`,
+`PageTransformer`,
 call
-`https://developer.android.com/reference/kotlin/androidx/viewpager2/widget/ViewPager2#setPageTransformer(androidx.viewpager2.widget.ViewPager2.PageTransformer)`
+`setPageTransformer()`
 with your implementation to apply your custom animations. For example, if you have a
 `PageTransformer` named `ZoomOutPageTransformer`, you can set your custom
 animations like this:
@@ -283,8 +285,8 @@ ViewPager2 viewPager = findViewById(R.id.pager);
 viewPager.setPageTransformer(new ZoomOutPageTransformer());
 ```
 
-See the [Zoom-out page transformer](https://developer.android.com/develop/ui/views/animations/screen-slide-2#zoom-out) and
-[Depth page transformer](https://developer.android.com/develop/ui/views/animations/screen-slide-2#depth-page) sections for examples of a
+See the [Zoom-out page transformer](https://developer.android.com/develop/ui/views/animations/screen-slide-2.md.txt#zoom-out) and
+[Depth page transformer](https://developer.android.com/develop/ui/views/animations/screen-slide-2.md.txt#depth-page) sections for examples of a
 `PageTransformer`.
 
 ### Zoom-out page transformer

@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/12/features/widgets
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/12/features/llms.txt
+
 Android 12 (API level 31) revamps the existing [Widgets
 API](https://developer.android.com/guide/topics/appwidgets/overview) to improve the user and developer
 experience in the platform and launchers. Use this guide to learn how to ensure
@@ -47,8 +49,8 @@ To see all these APIs in action, check out our [sample list widget](https://gith
 > **Note:** This guidance may be outdated. Refer to [Implement
 > rounded corners](https://developer.android.com/guide/topics/appwidgets#rounded-corner) for the latest guidance.
 
-Android 12 introduces the [`system_app_widget_background_radius`](https://developer.android.com/reference/android/R.dimen#system_app_widget_background_radius)
-and [`system_app_widget_inner_radius`](https://developer.android.com/reference/android/R.dimen#system_app_widget_inner_radius)
+Android 12 introduces the [`system_app_widget_background_radius`](https://developer.android.com/reference/android/R.dimen.md.txt#system_app_widget_background_radius)
+and [`system_app_widget_inner_radius`](https://developer.android.com/reference/android/R.dimen.md.txt#system_app_widget_inner_radius)
 system parameters to set the radii of your widget's rounded corners.
 ![Tokyo weather widget](https://developer.android.com/static/images/appwidgets/widget-weather.png) **Figure 1:**Rounded corners on a widget and a view inside the widget
 
@@ -56,7 +58,7 @@ system parameters to set the radii of your widget's rounded corners.
 
 2 Corner of a view inside the widget.
 
-For details, see [Implement rounded corners](https://developer.android.com/develop/ui/views/appwidgets#rounded-corner).
+For details, see [Implement rounded corners](https://developer.android.com/develop/ui/views/appwidgets.md.txt#rounded-corner).
 
 ## Add device theming
 
@@ -64,15 +66,15 @@ Starting in Android 12, a widget can use the device theme colors
 for buttons, backgrounds, and other components, including light and dark themes.
 This enables smoother transitions and consistency across different widgets.
 
-See [Add device theming](https://developer.android.com/develop/ui/views/appwidgets/enhance#dynamic-colors) for more information.
+See [Add device theming](https://developer.android.com/develop/ui/views/appwidgets/enhance.md.txt#dynamic-colors) for more information.
 ![Widget in light mode theme](https://developer.android.com/static/images/appwidgets/example-lightmode.png) **Figure 2:**Widget in light theme ![Widgets in dark mode theme](https://developer.android.com/static/images/appwidgets/example-darkmode.png) **Figure 3:**Widget in dark theme
 
 <br />
 
 ## Make it easier to personalize widgets
 
-If you specify a configuration activity with the [`configure`](https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo#configure) attribute of
-[`appwidget-provider`](https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo),
+If you specify a configuration activity with the [`configure`](https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo.md.txt#configure) attribute of
+[`appwidget-provider`](https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo.md.txt),
 the App Widget host launches that activity immediately after a user adds the
 widget to their home screen.
 
@@ -85,17 +87,17 @@ widgets](https://developer.android.com/develop/ui/views/appwidgets/configuration
 Android 12 adds new support for stateful behavior using the
 following existing components:
 
-- [`CheckBox`](https://developer.android.com/reference/kotlin/android/widget/CheckBox)
+- [`CheckBox`](https://developer.android.com/reference/kotlin/android/widget/CheckBox.md.txt)
 
-- [`Switch`](https://developer.android.com/reference/android/widget/Switch)
+- [`Switch`](https://developer.android.com/reference/android/widget/Switch.md.txt)
 
-- [`RadioButton`](https://developer.android.com/reference/android/widget/RadioButton)
+- [`RadioButton`](https://developer.android.com/reference/android/widget/RadioButton.md.txt)
 
 The widget is still stateless. Your app must store the state and register for
 state change events.
 ![](https://developer.android.com/static/images/appwidgets/home.png) **Figure 4:**Example widget with checkboxes
 
-For details, see [Support for stateful behavior](https://developer.android.com/develop/ui/views/appwidgets#stateful-behavior).
+For details, see [Support for stateful behavior](https://developer.android.com/develop/ui/views/appwidgets.md.txt#stateful-behavior).
 
 ## Use improved APIs for widget sizes and layouts
 
@@ -103,7 +105,7 @@ Starting in Android 12, you can can take advantage of more refined size
 attributes and more flexible layouts, by specifying additional widget sizing
 constraints and by providing responsive layouts and exact layouts.
 
-See [Provide flexible widget layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts) for details.
+See [Provide flexible widget layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts.md.txt) for details.
 
 ## Improve your app's widget picker experience
 
@@ -122,14 +124,14 @@ transitions](https://developer.android.com/develop/ui/views/appwidgets/enhance#e
 ## Use simplified `RemoteViews` collections
 
 Android 12 adds the
-[`setRemoteAdapter(int viewId, RemoteViews.RemoteCollectionItems items)`](https://developer.android.com/reference/android/widget/RemoteViews#setRemoteAdapter(int,%20android.widget.RemoteViews.RemoteCollectionItems))
+[`setRemoteAdapter(int viewId, RemoteViews.RemoteCollectionItems items)`](https://developer.android.com/reference/android/widget/RemoteViews.md.txt#setRemoteAdapter(int,%20android.widget.RemoteViews.RemoteCollectionItems))
 method, which lets your app pass along a collection directly when populating a
-[`ListView`](https://developer.android.com/reference/android/widget/ListView). Previously, when using a
+[`ListView`](https://developer.android.com/reference/android/widget/ListView.md.txt). Previously, when using a
 `ListView`, it was necessary to implement and declare a
 `RemoteViewsService` to return
-[`RemoteViewsFactory`](https://developer.android.com/reference/android/widget/RemoteViewsService.RemoteViewsFactory).
+[`RemoteViewsFactory`](https://developer.android.com/reference/android/widget/RemoteViewsService.RemoteViewsFactory.md.txt).
 
-For details, see [Use `RemoteViews` collections](https://developer.android.com/develop/ui/views/appwidgets/collections#use-remote-collections).
+For details, see [Use `RemoteViews` collections](https://developer.android.com/develop/ui/views/appwidgets/collections.md.txt#use-remote-collections).
 
 ## Use runtime modification of `RemoteViews`
 

@@ -238,7 +238,7 @@ appUpdateInfoTask.addOnSuccessListener(appUpdateInfo -> {
 ## Start an update
 
 After you confirm that an update is available, you can request an update using
-[`AppUpdateManager.startUpdateFlowForResult()`](https://developer.android.com/reference/com/google/android/play/core/appupdate/AppUpdateManager.md.txt#startupdateflowforresult):
+[`AppUpdateManager.startUpdateFlowForResult()`](https://developer.android.com/reference/com/google/android/play/core/appupdate/AppUpdateManager.md.txt#startUpdateFlowForResult(com.google.android.play.core.appupdate.AppUpdateInfo,%20androidx.activity.result.ActivityResultLauncher%3Candroidx.activity.result.IntentSenderRequest%3E,%20com.google.android.play.core.appupdate.AppUpdateOptions)):
 
 ### Kotlin
 
@@ -285,7 +285,7 @@ an [immediate update](https://developer.android.com/guide/playcore/in-app-update
 [`AppUpdateOptions`](https://developer.android.com/reference/com/google/android/play/core/appupdate/AppUpdateOptions.md.txt) contains an `AllowAssetPackDeletion` field that defines
 whether the update is allowed to clear [asset packs](https://developer.android.com/guide/app-bundle/asset-delivery) in case of limited
 device storage. This field is set to `false` by default, but you can use the
-[`setAllowAssetPackDeletion()`](https://developer.android.com/reference/com/google/android/play/core/appupdate/AppUpdateOptions.Builder.md.txt#setallowassetpackdeletion) method to set it to `true` instead:
+[`setAllowAssetPackDeletion()`](https://developer.android.com/reference/com/google/android/play/core/appupdate/AppUpdateOptions.Builder.md.txt#setAllowAssetPackDeletion(boolean)) method to set it to `true` instead:
 
 ### Kotlin
 
@@ -500,7 +500,7 @@ platform displays a full-screen UI that restarts the app in the background.
 After the platform installs the update, your app restarts into its main
 activity.
 
-If you instead call `completeUpdate()` when your app is [in the background](https://developer.android.com/guide/background#definition),
+If you instead call `completeUpdate()` when your app is [in the background](https://developer.android.com/develop/background-work/background-tasks.md.txt#terminology),
 the update is installed silently without obscuring the device UI.
 
 Whenever the user brings your app to the foreground, check whether your app has

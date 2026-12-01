@@ -170,7 +170,7 @@ The following exemptions apply to this guideline:
 |---|---|
 | `LU-GS-EAA` | **[Games that primarily target players aged under 13](https://support.google.com/googleplay/android-developer/answer/9867159)** Game Stats is not enabled for players under 13 years of age. |
 | `LU-GS-EAB` | **Games are exempt from providing player states only** if they lack clear progression mechanisms. If your game includes features such as lifetime high scores, levels, XP, completion percentages, or primary item collection, it does not qualify for this exemption as these can be used as a progression mechanism. |
-| `LU-GS-EAC` | Titles on [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc), given our SDK does not support this feature yet. (Note: This only applies to the Native PC version of your title). |
+| `LU-GS-EAC` | Titles on [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc.md.txt), given our SDK does not support this feature yet. (Note: This only applies to the Native PC version of your title). |
 
 #### Additional resources
 
@@ -300,7 +300,7 @@ exemptions apply to this guideline:
 #### Additional resources
 
 For more information on distributing to PC with Google Play, see
-[Google Play Games on PC](https://developer.android.com/games/playgames/overview).
+[Google Play Games on PC](https://developer.android.com/games/playgames/overview.md.txt).
 
 ### Precision input controls
 
@@ -678,10 +678,10 @@ here for more details.
     - Games displayed in portrait must render full screen without letterboxing or pillarboxing on reference devices and anchor ratios of 3:4, 10:16, and 9:21. Portrait-only games are not required to support a landscape layout, but must cleanly letterbox or pillarbox themselves on landscape displays. Out-of-anchor ratios may also be letterboxed or pillarboxed.
   - New text:
 
-    - During active gameplay, games displayed in landscape must render full screen without letterboxing or pillarboxing on Reference Devices and anchor ratios of 4:3, 16:10, and 21:9 (\\\*). Landscape-only games are not required to support a portrait layout, but must cleanly letterbox or pillarbox themselves on portrait displays. Out-of-anchor ratios may also be letterboxed or pillarboxed.
-    - During active gameplay, games displayed in portrait must render full screen without letterboxing or pillarboxing on reference devices and anchor ratios of 3:4, 10:16, and 9:21 (\\\*). Portrait-only games are not required to support a landscape layout, but must cleanly letterbox or pillarbox themselves on landscape displays. Out-of-anchor ratios may also be letterboxed or pillarboxed.
+    - During active gameplay, games displayed in landscape must render full screen without letterboxing or pillarboxing on Reference Devices and anchor ratios of 4:3, 16:10, and 21:9 (\*). Landscape-only games are not required to support a portrait layout, but must cleanly letterbox or pillarbox themselves on portrait displays. Out-of-anchor ratios may also be letterboxed or pillarboxed.
+    - During active gameplay, games displayed in portrait must render full screen without letterboxing or pillarboxing on reference devices and anchor ratios of 3:4, 10:16, and 9:21 (\*). Portrait-only games are not required to support a landscape layout, but must cleanly letterbox or pillarbox themselves on landscape displays. Out-of-anchor ratios may also be letterboxed or pillarboxed.
 
-    (\\\*) Full-screen rendering without letterboxing or pillarboxing is not required in non-interactive, cinematic portions of the game. Letterboxing or pillarboxing is permitted during key non-interactive portions of gameplay (such as pre-rendered cutscenes, cinematic video content, or specific character skill or ultimate animations) to preserve your directorial intent and artwork quality.
+    (\*) Full-screen rendering without letterboxing or pillarboxing is not required in non-interactive, cinematic portions of the game. Letterboxing or pillarboxing is permitted during key non-interactive portions of gameplay (such as pre-rendered cutscenes, cinematic video content, or specific character skill or ultimate animations) to preserve your directorial intent and artwork quality.
 - **Precision input controls**
 
   - Guidelines updated: [`LU-IC-GAA`](https://developer.android.com/games/guidelines.md.txt#LU-IC-GAA)
@@ -744,7 +744,7 @@ here for more details.
 
     Your game **must be distributed on [Google Play Games on PC](https://play.google.com/googleplaygames)** . There are two ways to meet this distribution requirement: Your mobile game meets the **[playability requirements](https://developer.android.com/games/playgames/start.md.txt#playability-requirements)** when played on the Android emulator [Google Play Games for PC](https://play.google.com/googleplaygames).
     - Ensure all [unsupported Android features and permissions](https://developer.android.com/games/playgames/pc-compatibility.md.txt#unsupported-android-features) are not marked as required to ensure proper distribution.
-    - **OR,** Your game is part of the [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc).
+    - **OR,** Your game is part of the [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc.md.txt).
   - New text:
 
     Your game **must be distributed on [Google Play Games on PC](https://play.google.com/googleplaygames)** . There are two ways to meet this distribution requirement: Your mobile game meets the **[playability requirements](https://developer.android.com/games/playgames/start.md.txt#playability-requirements)** when played on the Android emulator [Google Play Games for PC](https://play.google.com/googleplaygames).

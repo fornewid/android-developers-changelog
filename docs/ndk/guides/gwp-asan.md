@@ -4,11 +4,13 @@ url: https://developer.android.com/ndk/guides/gwp-asan
 source: md.txt
 ---
 
-> [!IMPORTANT]
-> **Important:** GWP-Asan is one of many tools available for memory debugging and mitigation. See [Memory error debugging and mitigation](https://developer.android.com/ndk/guides/memory-debug) for an overview of all the tools.
+> Documentation index: https://developer.android.com/ndk/guides/llms.txt
 
 > [!IMPORTANT]
-> **Important:** On devices that run Android 14 (API level 34) or higher, all apps use [Recoverable GWP-ASan](https://developer.android.com/ndk/guides/gwp-asan#recoverable) by default.
+> **Important:** GWP-Asan is one of many tools available for memory debugging and mitigation. See [Memory error debugging and mitigation](https://developer.android.com/ndk/guides/memory-debug.md.txt) for an overview of all the tools.
+
+> [!IMPORTANT]
+> **Important:** On devices that run Android 14 (API level 34) or higher, all apps use [Recoverable GWP-ASan](https://developer.android.com/ndk/guides/gwp-asan.md.txt#recoverable) by default.
 
 GWP-ASan is a native memory allocator feature that helps find
 [use-after-free](https://cwe.mitre.org/data/definitions/416.html)
@@ -20,7 +22,7 @@ bugs. Its informal name is a recursive acronym,"**G** WP-ASan **W** ill
 [Malloc Debug](https://android.googlesource.com/platform/bionic/+/master/libc/malloc_debug/README.md),
 GWP-ASan does not require source or recompilation (that is, works with
 prebuilts), and works on both 32- and 64-bit processes (although 32-bit crashes
-have [less debugging information](https://developer.android.com/ndk/guides/gwp-asan#allocation-deallocation-traces-are-missing)).
+have [less debugging information](https://developer.android.com/ndk/guides/gwp-asan.md.txt#allocation-deallocation-traces-are-missing)).
 This topic outlines the actions you need to take to enable this feature in your
 app. GWP-ASan is available on apps that target Android 11 (API level 30) or higher.
 
@@ -44,7 +46,7 @@ in the Chrome browser (many of which are still under restricted view).
 GWP-ASan collects additional information about all of the allocations that it
 intercepts. This information is available when GWP-ASan detects a memory safety
 violation and is automatically placed into the native crash report, which can
-aid significantly in debugging (see [Example](https://developer.android.com/ndk/guides/gwp-asan#example)).
+aid significantly in debugging (see [Example](https://developer.android.com/ndk/guides/gwp-asan.md.txt#example)).
 
 GWP-ASan is designed to not incur any significant CPU overhead. GWP-ASan
 introduces a small, fixed RAM overhead when enabled. This overhead is decided by
@@ -62,7 +64,7 @@ supported:
 
 - Default (`android:gwpAsanMode="default"` or unspecified): Android 13 (API
   level 33) and lower - GWP-ASan is disabled. Android 14 (API level 34) and
-  higher - [Recoverable GWP-ASan](https://developer.android.com/ndk/guides/gwp-asan#recoverable) is enabled.
+  higher - [Recoverable GWP-ASan](https://developer.android.com/ndk/guides/gwp-asan.md.txt#recoverable) is enabled.
 
 - Always enabled (`android:gwpAsanMode="always"`): This setting enables
   GWP-ASan in your app, which includes the following:
@@ -132,7 +134,7 @@ GWP-ASan.
 Recoverable GWP-ASan differs from the base GWP-ASan in the following ways:
 
 1. Recoverable GWP-ASan is enabled only on approximately 1% of app launches, rather than every application launch.
-2. When a heap-use-after-free or heap-buffer-overflow bug is detected, this bug appears in the crash report (tombstone). This crash report is available through the [`ActivityManager#getHistoricalProcessExitReasons`](https://developer.android.com/reference/kotlin/android/app/ActivityManager#gethistoricalprocessexitreasons) API, the same as the original GWP-ASan.
+2. When a heap-use-after-free or heap-buffer-overflow bug is detected, this bug appears in the crash report (tombstone). This crash report is available through the [`ActivityManager#getHistoricalProcessExitReasons`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.md.txt#gethistoricalprocessexitreasons) API, the same as the original GWP-ASan.
 3. Instead of exiting after dumping the crash report, Recoverable GWP-ASan allows memory corruption to occur, and the app continues running. While the process may continue as usual, the app's behavior is no longer specified. Due to the memory corruption, the app may crash at some arbitrary point in the future, or it may continue without any user-visible impact.
 4. Recoverable GWP-ASan is disabled after the crash report is dumped. Therefore, an app can get only a single Recoverable GWP-ASan report per app launch.
 5. If a custom signal handler is installed in the app, it's never called for a SIGSEGV signal that's indicative of a Recoverable GWP-ASan fault.
@@ -172,7 +174,7 @@ detection is probabilistic, GWP-ASan reports are often tricky to reproduce on a
 local device.
 
 In these instances, if the bug affects 64-bit devices, you should use
-[HWAddressSanitizer](https://developer.android.com/ndk/guides/hwasan) (HWASan). HWASan detects memory safety
+[HWAddressSanitizer](https://developer.android.com/ndk/guides/hwasan.md.txt) (HWASan). HWASan detects memory safety
 violations reliably on stack, heap, and globals. Running your application with
 HWASan might reliably reproduce the same result that's being reported by
 GWP-ASan.
@@ -188,35 +190,37 @@ problems.
 
 This example native code has a heap use-after-free bug:
 
-    #include <jni.h>
-    #include <string>
-    #include <string_view>
+```c++
+#include <jni.h>
+#include <string>
+#include <string_view>
 
-    jstring native_get_string(JNIEnv* env) {
-       std::string s = "Hellooooooooooooooo ";
-       std::string_view sv = s + "World\n";
+jstring native_get_string(JNIEnv* env) {
+   std::string s = "Hellooooooooooooooo ";
+   std::string_view sv = s + "World\n";
 
-       // BUG: Use-after-free. `sv` holds a dangling reference to the ephemeral
-       // string created by `s + "World\n"`. Accessing the data here is a
-       // use-after-free.
-       return env->NewStringUTF(sv.data());
-    }
+   // BUG: Use-after-free. `sv` holds a dangling reference to the ephemeral
+   // string created by `s + "World\n"`. Accessing the data here is a
+   // use-after-free.
+   return env->NewStringUTF(sv.data());
+}
 
-    extern "C" JNIEXPORT jstring JNICALL
-    Java_android11_test_gwpasan_MainActivity_nativeGetString(
-        JNIEnv* env, jobject /* this */) {
-      // Repeat the buggy code a few thousand times. GWP-ASan has a small chance
-      // of detecting the use-after-free every time it happens. A single user who
-      // triggers the use-after-free thousands of times will catch the bug once.
-      // Alternatively, if a few thousand users each trigger the bug a single time,
-      // you'll also get one report (this is the assumed model).
-      jstring return_string;
-      for (unsigned i = 0; i < 0x10000; ++i) {
-        return_string = native_get_string(env);
-      }
+extern "C" JNIEXPORT jstring JNICALL
+Java_android11_test_gwpasan_MainActivity_nativeGetString(
+    JNIEnv* env, jobject /* this */) {
+  // Repeat the buggy code a few thousand times. GWP-ASan has a small chance
+  // of detecting the use-after-free every time it happens. A single user who
+  // triggers the use-after-free thousands of times will catch the bug once.
+  // Alternatively, if a few thousand users each trigger the bug a single time,
+  // you'll also get one report (this is the assumed model).
+  jstring return_string;
+  for (unsigned i = 0; i < 0x10000; ++i) {
+    return_string = native_get_string(env);
+  }
 
-      return reinterpret_cast<jstring>(env->NewGlobalRef(return_string));
-    }
+  return reinterpret_cast<jstring>(env->NewGlobalRef(return_string));
+}
+```
 
 For a test run using the example code above, GWP-ASan successfully caught the
 illegal usage and triggered the crash report below. GWP-ASan has automatically

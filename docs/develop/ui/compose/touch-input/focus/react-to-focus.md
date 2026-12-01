@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/react-to
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 Every time focus changes across the composition tree, Compose fires a focus
 event that parent and child modifiers can observe. You can use the
 [`onFocusChanged`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/package-summary.md.txt#(androidx.compose.ui.Modifier).onFocusChanged(kotlin.Function1)) modifier to listen for focus state transitions, query current

@@ -4,14 +4,16 @@ url: https://developer.android.com/about/versions/11/get
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/llms.txt
+
 You can get Android 11 in any of these ways:
 
-1. Get an OTA update or system image for a [Google Pixel device](https://developer.android.com/about/versions/11/get#on_pixel)
-2. Set up an [Android Emulator](https://developer.android.com/about/versions/11/get#on_emulator) to run Android 11
-3. Get a GSI system image for a [qualified Treble-compliant device](https://developer.android.com/about/versions/11/get#on_gsi)
+1. Get an OTA update or system image for a [Google Pixel device](https://developer.android.com/about/versions/11/get.md.txt#on_pixel)
+2. Set up an [Android Emulator](https://developer.android.com/about/versions/11/get.md.txt#on_emulator) to run Android 11
+3. Get a GSI system image for a [qualified Treble-compliant device](https://developer.android.com/about/versions/11/get.md.txt#on_gsi)
 
 For instructions on how to set up Android Studio for testing and development,
-see [Set up the SDK](https://developer.android.com/about/versions/11/setup-sdk).
+see [Set up the SDK](https://developer.android.com/about/versions/11/setup-sdk.md.txt).
 
 ## Get Android 11 on your Pixel device
 
@@ -49,11 +51,11 @@ screen sizes and device characteristics.
 You can set up an emulator with Android 11 from inside Android
 Studio:
 
-1. [Install the latest Preview build](https://developer.android.com/about/versions/11/setup-sdk#get-studio) of Android Studio.
+1. [Install the latest Preview build](https://developer.android.com/about/versions/11/setup-sdk.md.txt#get-studio) of Android Studio.
 2. In Android Studio, click **Tools \> SDK Manager**.
 3. In the **SDK Tools** tab, select the latest version of **Android Emulator** , and click **OK**. This installs the latest version if it's not already installed.
 4. In Android Studio, click **Tools \> AVD Manager** and follow the instructions
-   to [create a new AVD](https://developer.android.com/studio/run/managing-avds#createavd).
+   to [create a new AVD](https://developer.android.com/studio/run/managing-avds.md.txt#createavd).
 
    Be sure to select a Pixel 2, 3, 3a, 4, or 4a device definition and an Android
    11 (API level 30) system image. If you don't already have an Android 11 system
@@ -64,14 +66,14 @@ Studio:
 
 ## Testing on Android GSI
 
-Android [Generic System Image (GSI)](https://developer.android.com/topic/generic-system-image) binaries
+Android [Generic System Image (GSI)](https://developer.android.com/topic/generic-system-image.md.txt) binaries
 are available to developers for app testing and validation purposes on supported
 Treble-compliant devices. You can use these images to address any compatibility
 issues with Android 11 as well as discover and report OS and
 framework issues before Android 11 is officially released.
 
-See the [GSI documentation](https://developer.android.com/topic/generic-system-image) for device
+See the [GSI documentation](https://developer.android.com/topic/generic-system-image.md.txt) for device
 requirements, flashing instructions, and information on choosing the right image
 type for your device. Once you're ready to download a GSI binary, see the
-[Android 11 GSI section](https://developer.android.com/topic/generic-system-image/releases#android-gsi-11) on
+[Android 11 GSI section](https://developer.android.com/topic/generic-system-image/releases.md.txt#android-gsi-11) on
 the GSI releases page.

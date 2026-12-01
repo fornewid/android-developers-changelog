@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/theme
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 Glance provides an API to manage the color theme. For other style attributes,
 such as [`TextStyle`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle.md.txt), declare top-level variables.
 

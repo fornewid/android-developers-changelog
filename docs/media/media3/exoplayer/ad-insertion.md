@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/ad-insertion
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 ExoPlayer can be used for both client-side and server-side ad insertion.
 
 ## Client-side ad insertion

@@ -12,6 +12,7 @@ extending [`Worker`](https://developer.android.com/reference/androidx/work/Worke
 version of `doWork`. For example, to build a simple `CoroutineWorker` that
 performs network operations, do the following:
 
+
 ```kotlin
 class CoroutineDownloadWorker(
     context: Context,
@@ -25,6 +26,8 @@ class CoroutineDownloadWorker(
     }
 }
 ```
+
+<br />
 
 Note that [`CoroutineWorker.doWork()`](https://developer.android.com/reference/kotlin/androidx/work/CoroutineWorker.md.txt#doWork()) is a *suspending* function. Unlike
 `Worker`, this code does *not* run on the `Executor` specified in your
@@ -65,7 +68,6 @@ that you provide as part of the input data when building the work request:
 The following example demonstrates building a work request that is bound to a
 specific process:
 
-### Kotlin
 
 ```kotlin
 val PACKAGE_NAME = "com.example.background.multiprocess"
@@ -74,32 +76,16 @@ val serviceName = RemoteWorkerService::class.java.name
 val componentName = ComponentName(PACKAGE_NAME, serviceName)
 
 val data: Data = Data.Builder()
-   .putString(ARGUMENT_PACKAGE_NAME, componentName.packageName)
-   .putString(ARGUMENT_CLASS_NAME, componentName.className)
-   .build()
+    .putString(ARGUMENT_PACKAGE_NAME, componentName.packageName)
+    .putString(ARGUMENT_CLASS_NAME, componentName.className)
+    .build()
 
 return OneTimeWorkRequest.Builder(ExampleRemoteCoroutineWorker::class.java)
-   .setInputData(data)
-   .build()
+    .setInputData(data)
+    .build()
 ```
 
-### Java
-
-```java
-String PACKAGE_NAME = "com.example.background.multiprocess";
-
-String serviceName = RemoteWorkerService.class.getName();
-ComponentName componentName = new ComponentName(PACKAGE_NAME, serviceName);
-
-Data data = new Data.Builder()
-        .putString(ARGUMENT_PACKAGE_NAME, componentName.getPackageName())
-        .putString(ARGUMENT_CLASS_NAME, componentName.getClassName())
-        .build();
-
-return new OneTimeWorkRequest.Builder(ExampleRemoteCoroutineWorker.class)
-        .setInputData(data)
-        .build();
-```
+<br />
 
 For each `RemoteWorkerService`, you also need to add a service definition in
 your `AndroidManifest.xml` file:

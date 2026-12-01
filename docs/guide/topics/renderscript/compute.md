@@ -5,9 +5,9 @@ source: md.txt
 ---
 
 > [!CAUTION]
-> **Caution:** Starting with Android 12, the RenderScript APIs are deprecated. They will continue to function, but we expect that device and component manufacturers will stop providing hardware acceleration support over time. To take full advantage of GPU acceleration, we recommend [migrating away from RenderScript](https://developer.android.com/guide/topics/renderscript/migrate).   
+> **Caution:** Starting with Android 12, the RenderScript APIs are deprecated. They will continue to function, but we expect that device and component manufacturers will stop providing hardware acceleration support over time. To take full advantage of GPU acceleration, we recommend [migrating away from RenderScript](https://developer.android.com/guide/topics/renderscript/migrate.md.txt).   
 >
-> Following the deprecation of RenderScript in the Android platform, we are also removing support for RenderScript in the Android Gradle plugin. Starting with Android Gradle plugin 7.2, the RenderScript APIs are deprecated. They will continue to function, but will invoke warnings, and will be completely removed in future versions of AGP. For more information, see [Migrate from Renderscript](https://developer.android.com/guide/topics/renderscript/migrate).
+> Following the deprecation of RenderScript in the Android platform, we are also removing support for RenderScript in the Android Gradle plugin. Starting with Android Gradle plugin 7.2, the RenderScript APIs are deprecated. They will continue to function, but will invoke warnings, and will be completely removed in future versions of AGP. For more information, see [Migrate from Renderscript](https://developer.android.com/guide/topics/renderscript/migrate.md.txt).
 
 RenderScript is a framework for running computationally intensive tasks at high performance on
 Android. RenderScript is primarily oriented for use with data-parallel computation, although serial
@@ -19,8 +19,8 @@ computer vision.
 
 To begin with RenderScript, there are two main concepts you should understand:
 
-- The *language* itself is a C99-derived language for writing high-performance compute code. [Writing a RenderScript Kernel](https://developer.android.com/guide/topics/renderscript/compute#writing-an-rs-kernel) describes how to use it to write compute kernels.
-- The *control API* is used for managing the lifetime of RenderScript resources and controlling kernel execution. It is available in three different languages: Java, C++ in Android NDK, and the C99-derived kernel language itself. [Using RenderScript from Java Code](https://developer.android.com/guide/topics/renderscript/compute#using-rs-from-java) and [Single-Source RenderScript](https://developer.android.com/guide/topics/renderscript/compute#single-source-rs) describe the first and the third options, respectively.
+- The *language* itself is a C99-derived language for writing high-performance compute code. [Writing a RenderScript Kernel](https://developer.android.com/guide/topics/renderscript/compute.md.txt#writing-an-rs-kernel) describes how to use it to write compute kernels.
+- The *control API* is used for managing the lifetime of RenderScript resources and controlling kernel execution. It is available in three different languages: Java, C++ in Android NDK, and the C99-derived kernel language itself. [Using RenderScript from Java Code](https://developer.android.com/guide/topics/renderscript/compute.md.txt#using-rs-from-java) and [Single-Source RenderScript](https://developer.android.com/guide/topics/renderscript/compute.md.txt#single-source-rs) describe the first and the third options, respectively.
 
 ## Writing a RenderScript Kernel
 
@@ -34,7 +34,7 @@ contain:
 - Zero or more ***invokable functions***. An invokable function is a single-threaded RenderScript function that you can call from your Java code with arbitrary arguments. These are often useful for initial setup or serial computations within a larger processing pipeline.
 - Zero or more ***script globals*** . A script global is similar to a global variable in C. You can
   access script globals from Java code, and these are often used for parameter passing to RenderScript
-  kernels. Script globals are explained in more detail [here](https://developer.android.com/guide/topics/renderscript/compute#script-globals).
+  kernels. Script globals are explained in more detail [here](https://developer.android.com/guide/topics/renderscript/compute.md.txt#script-globals).
 
 - Zero or more ***compute kernels*** . A compute kernel is a function
   or collection of functions that you can direct the RenderScript runtime to execute in parallel
@@ -42,10 +42,10 @@ contain:
   kernels: *mapping* kernels (also called *foreach* kernels)
   and *reduction* kernels.
 
-  A *mapping kernel* is a parallel function that operates on a collection of `https://developer.android.com/reference/android/renderscript/Allocation` of the same dimensions. By default, it executes
+  A *mapping kernel* is a parallel function that operates on a collection of `Allocations` of the same dimensions. By default, it executes
   once for every coordinate in those dimensions. It is typically (but not exclusively) used to
-  transform a collection of input `https://developer.android.com/reference/android/renderscript/Allocation` to an
-  output `https://developer.android.com/reference/android/renderscript/Allocation` one `https://developer.android.com/reference/android/renderscript/Element` at a
+  transform a collection of input `Allocations` to an
+  output `Allocation` one `Element` at a
   time.
   - Here is an example of a simple **mapping kernel**:
 
@@ -60,25 +60,25 @@ contain:
     ```
 
     In most respects, this is identical to a standard C
-    function. The [`RS_KERNEL`](https://developer.android.com/guide/topics/renderscript/compute#RS_KERNEL) property applied to the
+    function. The [`RS_KERNEL`](https://developer.android.com/guide/topics/renderscript/compute.md.txt#RS_KERNEL) property applied to the
     function prototype specifies that the function is a RenderScript mapping kernel instead of an
     invokable function. The `in` argument is automatically filled in based on the
-    input `https://developer.android.com/reference/android/renderscript/Allocation` passed to the kernel launch. The
+    input `Allocation` passed to the kernel launch. The
     arguments `x` and `y` are
-    discussed [below](https://developer.android.com/guide/topics/renderscript/compute#special-arguments). The value returned from the kernel is
-    automatically written to the appropriate location in the output `https://developer.android.com/reference/android/renderscript/Allocation`. By default, this kernel is run across its entire input
-    `https://developer.android.com/reference/android/renderscript/Allocation`, with one execution of the kernel function per `https://developer.android.com/reference/android/renderscript/Element` in the `https://developer.android.com/reference/android/renderscript/Allocation`.
+    discussed [below](https://developer.android.com/guide/topics/renderscript/compute.md.txt#special-arguments). The value returned from the kernel is
+    automatically written to the appropriate location in the output `Allocation`. By default, this kernel is run across its entire input
+    `Allocation`, with one execution of the kernel function per `Element` in the `Allocation`.
 
-    A mapping kernel may have one or more input `https://developer.android.com/reference/android/renderscript/Allocation`, a single output `https://developer.android.com/reference/android/renderscript/Allocation`, or both. The
+    A mapping kernel may have one or more input `Allocations`, a single output `Allocation`, or both. The
     RenderScript runtime checks to ensure that all input and output Allocations have the same
-    dimensions, and that the `https://developer.android.com/reference/android/renderscript/Element` types of the input and output
+    dimensions, and that the `Element` types of the input and output
     Allocations match the kernel's prototype; if either of these checks fails, RenderScript
     throws an exception.
 
     **NOTE:** Before Android 6.0 (API level 23), a mapping kernel may
-    not have more than one input `https://developer.android.com/reference/android/renderscript/Allocation`.
+    not have more than one input `Allocation`.
 
-    If you need more input or output `https://developer.android.com/reference/android/renderscript/Allocation` than
+    If you need more input or output `Allocations` than
     the kernel has, those objects should be bound to `rs_allocation` script globals
     and accessed from a kernel or invokable function
     via `rsGetElementAt_*type*()` or `rsSetElementAt_*type*()`.
@@ -91,13 +91,13 @@ contain:
     ```
 
   A *reduction kernel* is a family of functions that operates on a collection of input
-  `https://developer.android.com/reference/android/renderscript/Allocation` of the same dimensions. By default,
-  its [accumulator function](https://developer.android.com/guide/topics/renderscript/compute#accumulator-function) executes once for every
+  `Allocations` of the same dimensions. By default,
+  its [accumulator function](https://developer.android.com/guide/topics/renderscript/compute.md.txt#accumulator-function) executes once for every
   coordinate in those dimensions. It is typically (but not exclusively) used to "reduce" a
-  collection of input `https://developer.android.com/reference/android/renderscript/Allocation` to a single
+  collection of input `Allocations` to a single
   value.
   - Here is an example of a simple **reduction
-    kernel** that adds up the `https://developer.android.com/reference/android/renderscript/Element` of its
+    kernel** that adds up the `Elements` of its
     input:
 
     ```c++
@@ -119,18 +119,18 @@ contain:
     A reduction kernel accumulator function must return `void` and must have at least
     two arguments. The first argument (`accum`, in this example) is a pointer to
     an *accumulator data item* and the second (`val`, in this example) is
-    automatically filled in based on the input `https://developer.android.com/reference/android/renderscript/Allocation` passed to
+    automatically filled in based on the input `Allocation` passed to
     the kernel launch. The accumulator data item is created by the RenderScript runtime; by
     default, it is initialized to zero. By default, this kernel is run across its entire input
-    `https://developer.android.com/reference/android/renderscript/Allocation`, with one execution of the accumulator function per
-    `https://developer.android.com/reference/android/renderscript/Element` in the `https://developer.android.com/reference/android/renderscript/Allocation`. By
+    `Allocation`, with one execution of the accumulator function per
+    `Element` in the `Allocation`. By
     default, the final value of the accumulator data item is treated as the result of the
-    reduction, and is returned to Java. The RenderScript runtime checks to ensure that the `https://developer.android.com/reference/android/renderscript/Element` type of the input Allocation matches the accumulator function's
+    reduction, and is returned to Java. The RenderScript runtime checks to ensure that the `Element` type of the input Allocation matches the accumulator function's
     prototype; if it does not match, RenderScript throws an exception.
 
-    A reduction kernel has one or more input `https://developer.android.com/reference/android/renderscript/Allocation` but no output `https://developer.android.com/reference/android/renderscript/Allocation`.
+    A reduction kernel has one or more input `Allocations` but no output `Allocations`.
 
-    Reduction kernels are explained in more detail [here](https://developer.android.com/guide/topics/renderscript/compute#reduction-in-depth).
+    Reduction kernels are explained in more detail [here](https://developer.android.com/guide/topics/renderscript/compute.md.txt#reduction-in-depth).
 
     Reduction kernels are supported in Android 7.0 (API level 24) and later.
 
@@ -141,9 +141,9 @@ contain:
 
   A mapping kernel function or a reduction kernel accumulator
   function may also take the optional special argument
-  `context` of type [rs_kernel_context](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each#android_rs:rs_kernel_context).
+  `context` of type [rs_kernel_context](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each.md.txt#android_rs:rs_kernel_context).
   It is needed by a family of runtime APIs that are used to query
-  certain properties of the current execution -- for example, [rsGetDimX](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each#android_rs:rsGetDimX).
+  certain properties of the current execution -- for example, [rsGetDimX](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each.md.txt#android_rs:rsGetDimX).
   (The `context` argument is available in Android 6.0 (API level 23) and later.)
 - An optional `init()` function. The `init()` function is a special type of invokable function that RenderScript runs when the script is first instantiated. This allows for some computation to occur automatically at script creation.
 - Zero or more ***static script globals and functions*** . A static script global is equivalent to a script global except that it cannot be accessed from Java code. A static function is a standard C function that can be called from any kernel or invokable function in the script but is not exposed to the Java API. If a script global or function does not need to be accessed from Java code, it is highly recommended that it be declared `static`.
@@ -169,15 +169,15 @@ precision (such as SIMD CPU instructions).
 When developing an Android application that uses RenderScript, you can access its API from Java in
 one of two ways:
 
-- **`https://developer.android.com/reference/android/renderscript/package-summary`** - The APIs in this class package are available on devices running Android 3.0 (API level 11) and higher.
-- **`https://developer.android.com/reference/android/support/v8/renderscript/package-summary`** - The APIs in this package are available through a [Support
+- **`android.renderscript`** - The APIs in this class package are available on devices running Android 3.0 (API level 11) and higher.
+- **`android.support.v8.renderscript`** - The APIs in this package are available through a [Support
   Library](https://developer.android.com/tools/support-library/features#v8), which allows you to use them on devices running Android 2.3 (API level 9) and higher.
 
 Here are the tradeoffs:
 
-- If you use the Support Library APIs, the RenderScript portion of your application will be compatible with devices running Android 2.3 (API level 9) and higher, regardless of which RenderScript features you use. This allows your application to work on more devices than if you use the native (**`https://developer.android.com/reference/android/renderscript/package-summary`**) APIs.
+- If you use the Support Library APIs, the RenderScript portion of your application will be compatible with devices running Android 2.3 (API level 9) and higher, regardless of which RenderScript features you use. This allows your application to work on more devices than if you use the native (**`android.renderscript`**) APIs.
 - Certain RenderScript features are not available through the Support Library APIs.
-- If you use the Support Library APIs, you will get (possibly significantly) larger APKs than if you use the native (**`https://developer.android.com/reference/android/renderscript/package-summary`**) APIs.
+- If you use the Support Library APIs, you will get (possibly significantly) larger APKs than if you use the native (**`android.renderscript`**) APIs.
 
 ### Using the RenderScript Support Library APIs
 
@@ -255,14 +255,14 @@ To use the Support Library RenderScript APIs:
 ## Using RenderScript from Java or Kotlin Code
 
 Using RenderScript from Java or Kotlin code relies on the API classes located in the
-`https://developer.android.com/reference/android/renderscript/package-summary` or the `https://developer.android.com/reference/android/support/v8/renderscript/package-summary` package. Most
+`android.renderscript` or the `android.support.v8.renderscript` package. Most
 applications follow the same basic usage pattern:
 
-1. **Initialize a RenderScript context.** The `https://developer.android.com/reference/android/renderscript/RenderScript` context, created with `https://developer.android.com/reference/android/renderscript/RenderScript#create(android.content.Context)`, ensures that RenderScript can be used and provides an object to control the lifetime of all subsequent RenderScript objects. You should consider context creation to be a potentially long-running operation, since it may create resources on different pieces of hardware; it should not be in an application's critical path if at all possible. Typically, an application will have only a single RenderScript context at a time.
-2. **Create at least one `https://developer.android.com/reference/android/renderscript/Allocation` to be passed to a
-   script.** An `https://developer.android.com/reference/android/renderscript/Allocation` is a RenderScript object that provides storage for a fixed amount of data. Kernels in scripts take `https://developer.android.com/reference/android/renderscript/Allocation` objects as their input and output, and `https://developer.android.com/reference/android/renderscript/Allocation` objects can be accessed in kernels using `rsGetElementAt_*type*()` and `rsSetElementAt_*type*()` when bound as script globals. `https://developer.android.com/reference/android/renderscript/Allocation` objects allow arrays to be passed from Java code to RenderScript code and vice-versa. `https://developer.android.com/reference/android/renderscript/Allocation` objects are typically created using `https://developer.android.com/reference/android/renderscript/Allocation#createTyped(android.renderscript.RenderScript, android.renderscript.Type)` or `https://developer.android.com/reference/android/renderscript/Allocation#createFromBitmap(android.renderscript.RenderScript, android.graphics.Bitmap)`.
+1. **Initialize a RenderScript context.** The `RenderScript` context, created with `create(Context)`, ensures that RenderScript can be used and provides an object to control the lifetime of all subsequent RenderScript objects. You should consider context creation to be a potentially long-running operation, since it may create resources on different pieces of hardware; it should not be in an application's critical path if at all possible. Typically, an application will have only a single RenderScript context at a time.
+2. **Create at least one `Allocation` to be passed to a
+   script.** An `Allocation` is a RenderScript object that provides storage for a fixed amount of data. Kernels in scripts take `Allocation` objects as their input and output, and `Allocation` objects can be accessed in kernels using `rsGetElementAt_*type*()` and `rsSetElementAt_*type*()` when bound as script globals. `Allocation` objects allow arrays to be passed from Java code to RenderScript code and vice-versa. `Allocation` objects are typically created using `createTyped()` or `createFromBitmap()`.
 3. **Create whatever scripts are necessary.** There are two types of scripts available to you when using RenderScript:
-   - **ScriptC** : These are the user-defined scripts as described in [*Writing a RenderScript Kernel*](https://developer.android.com/guide/topics/renderscript/compute#writing-an-rs-kernel) above. Every script has a Java class reflected by the RenderScript compiler in order to make it easy to access the script from Java code; this class has the name `ScriptC_*filename*`. For example, if the mapping kernel above were located in `invert.rs` and a RenderScript context were already located in `mRenderScript`, the Java or Kotlin code to instantiate the script would be:
+   - **ScriptC** : These are the user-defined scripts as described in [*Writing a RenderScript Kernel*](https://developer.android.com/guide/topics/renderscript/compute.md.txt#writing-an-rs-kernel) above. Every script has a Java class reflected by the RenderScript compiler in order to make it easy to access the script from Java code; this class has the name `ScriptC_*filename*`. For example, if the mapping kernel above were located in `invert.rs` and a RenderScript context were already located in `mRenderScript`, the Java or Kotlin code to instantiate the script would be:
 
      ### Kotlin
 
@@ -275,27 +275,27 @@ applications follow the same basic usage pattern:
      ```java
      ScriptC_invert invert = new ScriptC_invert(renderScript);
      ```
-   - **ScriptIntrinsic** : These are built-in RenderScript kernels for common operations, such as Gaussian blur, convolution, and image blending. For more information, see the subclasses of `https://developer.android.com/reference/android/renderscript/ScriptIntrinsic`.
-4. **Populate Allocations with data.** Except for Allocations created with `https://developer.android.com/reference/android/renderscript/Allocation#createFromBitmap(android.renderscript.RenderScript, android.graphics.Bitmap)`, an Allocation is populated with empty data when it is first created. To populate an Allocation, use one of the "copy" methods in `https://developer.android.com/reference/android/renderscript/Allocation`. The "copy" methods are [synchronous](https://developer.android.com/guide/topics/renderscript/compute#asynchronous-model).
-5. **Set any necessary [script globals](https://developer.android.com/guide/topics/renderscript/compute#script-globals).** You may set globals using methods in the same `ScriptC_*filename*` class named `set_*globalname*`. For example, in order to set an `int` variable named `threshold`, use the Java method `set_threshold(int)`; and in order to set an `rs_allocation` variable named `lookup`, use the Java method `set_lookup(Allocation)`. The `set` methods are [asynchronous](https://developer.android.com/guide/topics/renderscript/compute#asynchronous-model).
+   - **ScriptIntrinsic** : These are built-in RenderScript kernels for common operations, such as Gaussian blur, convolution, and image blending. For more information, see the subclasses of `ScriptIntrinsic`.
+4. **Populate Allocations with data.** Except for Allocations created with `createFromBitmap()`, an Allocation is populated with empty data when it is first created. To populate an Allocation, use one of the "copy" methods in `Allocation`. The "copy" methods are [synchronous](https://developer.android.com/guide/topics/renderscript/compute.md.txt#asynchronous-model).
+5. **Set any necessary [script globals](https://developer.android.com/guide/topics/renderscript/compute.md.txt#script-globals).** You may set globals using methods in the same `ScriptC_*filename*` class named `set_*globalname*`. For example, in order to set an `int` variable named `threshold`, use the Java method `set_threshold(int)`; and in order to set an `rs_allocation` variable named `lookup`, use the Java method `set_lookup(Allocation)`. The `set` methods are [asynchronous](https://developer.android.com/guide/topics/renderscript/compute.md.txt#asynchronous-model).
 6. **Launch the appropriate kernels and invokable functions.**
 
    Methods to launch a given kernel are
    reflected in the same `ScriptC_*filename*` class with methods named
    `forEach_*mappingKernelName*()`
    or `reduce_*reductionKernelName*()`.
-   These launches are [asynchronous](https://developer.android.com/guide/topics/renderscript/compute#asynchronous-model).
+   These launches are [asynchronous](https://developer.android.com/guide/topics/renderscript/compute.md.txt#asynchronous-model).
    Depending on the arguments to the kernel, the
    method takes one or more Allocations, all of which must have the same dimensions. By default, a
    kernel executes over every coordinate in those dimensions; to execute a kernel over a subset of those coordinates,
-   pass an appropriate `https://developer.android.com/reference/android/renderscript/Script.LaunchOptions` as the last argument to the `forEach` or `reduce` method.
+   pass an appropriate `Script.LaunchOptions` as the last argument to the `forEach` or `reduce` method.
 
    Launch invokable functions using the `invoke_*functionName*` methods
    reflected in the same `ScriptC_*filename*` class.
-   These launches are [asynchronous](https://developer.android.com/guide/topics/renderscript/compute#asynchronous-model).
-7. **Retrieve data from `https://developer.android.com/reference/android/renderscript/Allocation` objects
-   and *[javaFutureType](https://developer.android.com/guide/topics/renderscript/compute#javaFutureType)* objects.** In order to access data from an `https://developer.android.com/reference/android/renderscript/Allocation` from Java code, you must copy that data back to Java using one of the "copy" methods in `https://developer.android.com/reference/android/renderscript/Allocation`. In order to obtain the result of a reduction kernel, you must use the `*javaFutureType*.get()` method. The "copy" and `get()` methods are [synchronous](https://developer.android.com/guide/topics/renderscript/compute#asynchronous-model).
-8. **Tear down the RenderScript context.** You can destroy the RenderScript context with `https://developer.android.com/reference/android/renderscript/RenderScript#destroy()` or by allowing the RenderScript context object to be garbage collected. This causes any further use of any object belonging to that context to throw an exception.
+   These launches are [asynchronous](https://developer.android.com/guide/topics/renderscript/compute.md.txt#asynchronous-model).
+7. **Retrieve data from `Allocation` objects
+   and *[javaFutureType](https://developer.android.com/guide/topics/renderscript/compute.md.txt#javaFutureType)* objects.** In order to access data from an `Allocation` from Java code, you must copy that data back to Java using one of the "copy" methods in `Allocation`. In order to obtain the result of a reduction kernel, you must use the `*javaFutureType*.get()` method. The "copy" and `get()` methods are [synchronous](https://developer.android.com/guide/topics/renderscript/compute.md.txt#asynchronous-model).
+8. **Tear down the RenderScript context.** You can destroy the RenderScript context with `destroy()` or by allowing the RenderScript context object to be garbage collected. This causes any further use of any object belonging to that context to throw an exception.
 
 ### Asynchronous execution model
 
@@ -303,11 +303,11 @@ The reflected `forEach`, `invoke`, `reduce`,
 and `set` methods are asynchronous -- each may return to Java before completing the
 requested action. However, the individual actions are serialized in the order in which they are launched.
 
-The `https://developer.android.com/reference/android/renderscript/Allocation` class provides "copy" methods to copy data to
+The `Allocation` class provides "copy" methods to copy data to
 and from Allocations. A "copy" method is synchronous, and is serialized with respect to any
 of the asynchronous actions above that touch the same Allocation.
 
-The reflected *[javaFutureType](https://developer.android.com/guide/topics/renderscript/compute#javaFutureType)* classes provide
+The reflected *[javaFutureType](https://developer.android.com/guide/topics/renderscript/compute.md.txt#javaFutureType)* classes provide
 a `get()` method to obtain the result of a reduction. `get()` is
 synchronous, and is serialized with respect to the reduction (which is asynchronous).
 
@@ -317,28 +317,28 @@ Android 7.0 (API level 24) introduces a new programming feature called *Single-S
 RenderScript* , in which kernels are launched from the script where they are defined, rather than
 from Java. This approach is currently limited to mapping kernels, which are simply referred to as "kernels"
 in this section for conciseness. This new feature also supports creating allocations of type
-[`rs_allocation`](https://developer.android.com/guide/topics/renderscript/reference/rs_object_types#android_rs:rs_allocation) from inside the script. It is now possible to
+[`rs_allocation`](https://developer.android.com/guide/topics/renderscript/reference/rs_object_types.md.txt#android_rs:rs_allocation) from inside the script. It is now possible to
 implement a whole algorithm solely within a script, even if multiple kernel launches are required.
 The benefit is twofold: more readable code, because it keeps the implementation of an algorithm in
 one language; and potentially faster code, because of fewer transitions between Java and
 RenderScript across multiple kernel launches.
 
-In Single-Source RenderScript, you write kernels as described in [Writing a RenderScript Kernel](https://developer.android.com/guide/topics/renderscript/compute#writing-an-rs-kernel). You then write an invokable function that calls
-[`rsForEach()`](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each#android_rs:rsForEach) to launch them. That API takes a kernel function as the first
+In Single-Source RenderScript, you write kernels as described in [Writing a RenderScript Kernel](https://developer.android.com/guide/topics/renderscript/compute.md.txt#writing-an-rs-kernel). You then write an invokable function that calls
+[`rsForEach()`](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each.md.txt#android_rs:rsForEach) to launch them. That API takes a kernel function as the first
 parameter, followed by input and output allocations. A similar API
-[`rsForEachWithOptions()`](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each#android_rs:rsForEachWithOptions) takes an extra argument of type
-[`rs_script_call_t`](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each#android_rs:rs_script_call_t), which specifies a subset of the elements from the input and
+[`rsForEachWithOptions()`](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each.md.txt#android_rs:rsForEachWithOptions) takes an extra argument of type
+[`rs_script_call_t`](https://developer.android.com/guide/topics/renderscript/reference/rs_for_each.md.txt#android_rs:rs_script_call_t), which specifies a subset of the elements from the input and
 output allocations for the kernel function to process.
 
 To start RenderScript computation, you call the invokable function from Java.
-Follow the steps in [Using RenderScript from Java Code](https://developer.android.com/guide/topics/renderscript/compute#using-rs-from-java).
-In the step [launch the appropriate kernels](https://developer.android.com/guide/topics/renderscript/compute#launching_kernels), call
+Follow the steps in [Using RenderScript from Java Code](https://developer.android.com/guide/topics/renderscript/compute.md.txt#using-rs-from-java).
+In the step [launch the appropriate kernels](https://developer.android.com/guide/topics/renderscript/compute.md.txt#launching_kernels), call
 the invokable function using `invoke_*function_name*()`, which will start the
 whole computation, including launching kernels.
 
 Allocations are often needed to save and pass
 intermediate results from one kernel launch to another. You can create them using
-[rsCreateAllocation()](https://developer.android.com/guide/topics/renderscript/reference/rs_allocation_create#android_rs:rsCreateAllocation). One easy-to-use form of that API is `
+[rsCreateAllocation()](https://developer.android.com/guide/topics/renderscript/reference/rs_allocation_create.md.txt#android_rs:rsCreateAllocation). One easy-to-use form of that API is `
 rsCreateAllocation_<T><W>(...)`, where *T* is the data type for an
 element, and *W* is the vector width for the element. The API takes the sizes in
 dimensions X, Y, and Z as arguments. For 1D or 2D allocations, the size for dimension Y or Z can
@@ -347,17 +347,17 @@ be omitted. For example, `rsCreateAllocation_uchar4(16384)` creates a 1D allocat
 
 Allocations are managed by the system automatically. You
 do not have to explicitly release or free them. However, you can call
-[`rsClearObject(rs_allocation* alloc)`](https://developer.android.com/guide/topics/renderscript/reference/rs_object_info#android_rs:rsClearObject) to indicate you no longer need the handle
+[`rsClearObject(rs_allocation* alloc)`](https://developer.android.com/guide/topics/renderscript/reference/rs_object_info.md.txt#android_rs:rsClearObject) to indicate you no longer need the handle
 `alloc` to the underlying allocation,
 so that the system can free up resources as early as possible.
 
-The [Writing a RenderScript Kernel](https://developer.android.com/guide/topics/renderscript/compute#writing-an-rs-kernel) section contains an example
+The [Writing a RenderScript Kernel](https://developer.android.com/guide/topics/renderscript/compute.md.txt#writing-an-rs-kernel) section contains an example
 kernel that inverts an image. The example below expands that to apply more than one effect to an image,
 using Single-Source RenderScript. It includes another kernel, `greyscale`, which turns a
 color image into black-and-white. An invokable function `process()` then applies those two kernels
 consecutively to an input image, and produces an output image. Allocations for both the input and
 the output are passed in as arguments of type
-[`rs_allocation`](https://developer.android.com/guide/topics/renderscript/reference/rs_object_types#android_rs:rs_allocation).
+[`rs_allocation`](https://developer.android.com/guide/topics/renderscript/reference/rs_object_types.md.txt#android_rs:rs_allocation).
 
 ```c++
 // File: singlesource.rs
@@ -450,7 +450,7 @@ value and a *script* value. These values behave as follows:
 - If *var* has a static initializer in the script, it specifies the initial value of *var* in both Java and the script. Otherwise, that initial value is zero.
 - Accesses to *var* within the script read and write its script value.
 - The `get_*var*` method reads the Java value.
-- The `set_*var*` method (if it exists) writes the Java value immediately, and writes the script value [asynchronously](https://developer.android.com/guide/topics/renderscript/compute#asynchronous-model).
+- The `set_*var*` method (if it exists) writes the Java value immediately, and writes the script value [asynchronously](https://developer.android.com/guide/topics/renderscript/compute.md.txt#asynchronous-model).
 
 **NOTE:** This means that except for any
 static initializer in the script, values written to a global from
@@ -472,10 +472,10 @@ efficient user-written reduction algorithms. You may launch reduction kernels on
 1, 2, or 3 dimensions.
 
 
-An example above shows a simple [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint) reduction kernel.
+An example above shows a simple [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint) reduction kernel.
 Here is a more complicated findMinAndMax reduction kernel
 that finds the locations of the minimum and maximum `long` values in a
-1-dimensional `https://developer.android.com/reference/android/renderscript/Allocation`:
+1-dimensional `Allocation`:
 
 ```c++
 #define LONG_MAX (long)((1UL << 63) - 1)
@@ -485,10 +485,10 @@ that finds the locations of the minimum and maximum `long` values in a
   initializer(fMMInit) accumulator(fMMAccumulator) \
   combiner(fMMCombiner) outconverter(fMMOutConverter)
 
-// Either a value and the location where it was found, or https://developer.android.com/guide/topics/renderscript/compute#INITVAL.
+// Either a value and the location where it was found, or INITVAL.
 typedef struct {
   long val;
-  int idx;     // -1 indicates https://developer.android.com/guide/topics/renderscript/compute#INITVAL
+  int idx;     // -1 indicates INITVAL
 } IndexedVal;
 
 typedef struct {
@@ -599,7 +599,7 @@ static void fMMOutConverter(int2 *result,
 ```
 
 **NOTE:** There are more example reduction
-kernels [here](https://developer.android.com/guide/topics/renderscript/compute#more-example).
+kernels [here](https://developer.android.com/guide/topics/renderscript/compute.md.txt#more-example).
 
 In order to run a reduction kernel, the RenderScript runtime creates *one or more*
 variables called ***accumulator data items*** to hold the state of the reduction process. The RenderScript runtime
@@ -609,13 +609,13 @@ item. By default, every accumulator data item is initialized to zero (as if
 by `memset`); however, you may write an *initializer function* to do something
 different.
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint)
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint)
 kernel, the accumulator data items (of type `int`) are used to add up input
 values. There is no initializer function, so each accumulator data item is initialized to
 zero.
 
 **Example:** In
-the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel, the accumulator data items
+the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel, the accumulator data items
 (of type `MinAndMax`) are used to keep track of the minimum and maximum values
 found so far. There is an initializer function to set these to `LONG_MAX` and
 `LONG_MIN`, respectively; and to set the locations of these values to -1, indicating that
@@ -626,12 +626,12 @@ RenderScript calls your accumulator function once for every coordinate in the
 input(s). Typically, your function should update the accumulator data item in some way
 according to the input.
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint)
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint)
 kernel, the accumulator function adds the value of an input Element to the accumulator
 data item.
 
 **Example:** In
-the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel, the accumulator function
+the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel, the accumulator function
 checks to see whether the value of an input Element is less than or equal to the minimum
 value recorded in the accumulator data item and/or greater than or equal to the maximum
 value recorded in the accumulator data item, and updates the accumulator data item
@@ -640,19 +640,19 @@ accordingly.
 After the accumulator function has been called once for every coordinate in the input(s),
 RenderScript must **combine** the [accumulator
 data items](https://developer.android.com/guide/topics/renderscript/compute#accumulator-data-items) together into a single accumulator data item. You may write a *combiner function* to do this. If the accumulator function has a single input and
-no [special arguments](https://developer.android.com/guide/topics/renderscript/compute#special-arguments), then you do not need to write a combiner
+no [special arguments](https://developer.android.com/guide/topics/renderscript/compute.md.txt#special-arguments), then you do not need to write a combiner
 function; RenderScript will use the accumulator function to combine the accumulator data
 items. (You may still write a combiner function if this default behavior is not what you
 want.)
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint)
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint)
 kernel, there is no combiner function, so the accumulator function will be used. This is
 the correct behavior, because if we split a collection of values into two pieces, and we
 add up the values in those two pieces separately, adding up those two sums is the same as
 adding up the entire collection.
 
 **Example:** In
-the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel, the combiner function
+the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel, the combiner function
 checks to see whether the minimum value recorded in the "source" accumulator data
 item `*val` is less than the minimum value recorded in the "destination"
 accumulator data item `*accum`, and updates `*accum`
@@ -665,12 +665,12 @@ After all of the accumulator data items have been combined, RenderScript determi
 the result of the reduction to return to Java. You may write an *outconverter function* to do this. You do not need to write an outconverter function if you want
 the final value of the combined accumulator data items to be the result of the reduction.
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint) kernel,
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint) kernel,
 there is no outconverter function. The final value of the combined data items is the sum of
 all Elements of the input, which is the value we want to return.
 
 **Example:** In
-the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel, the outconverter function
+the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel, the outconverter function
 initializes an `int2` result value to hold the locations of the minimum and
 maximum values resulting from the combination of all of the accumulator data items.
 
@@ -696,7 +696,7 @@ The meaning of the items in the `#pragma` is as follows:
 - `reduce(*kernelName*)` (mandatory): Specifies that a reduction kernel is being defined. A reflected Java method `reduce_*kernelName*` will launch the kernel.
 - `initializer(*initializerName*)` (optional): Specifies the name of the
   initializer function for this reduction kernel. When you launch the kernel, RenderScript calls
-  this function once for each [accumulator data item](https://developer.android.com/guide/topics/renderscript/compute#accumulator-data-items). The
+  this function once for each [accumulator data item](https://developer.android.com/guide/topics/renderscript/compute.md.txt#accumulator-data-items). The
   function must be defined like this:
 
   ```c++
@@ -731,9 +731,9 @@ The meaning of the items in the `#pragma` is as follows:
   `accum` is a pointer to an accumulator data item for this function to
   modify. `in1` through `in*N*` are one *or more* arguments that
   are automatically filled in based on the inputs passed to the kernel launch, one argument
-  per input. The accumulator function may optionally take any of the [special arguments](https://developer.android.com/guide/topics/renderscript/compute#special-arguments).
+  per input. The accumulator function may optionally take any of the [special arguments](https://developer.android.com/guide/topics/renderscript/compute.md.txt#special-arguments).
 
-  An example kernel with multiple inputs is [`dotProduct`](https://developer.android.com/guide/topics/renderscript/compute#dot-product).
+  An example kernel with multiple inputs is [`dotProduct`](https://developer.android.com/guide/topics/renderscript/compute.md.txt#dot-product).
 - `combiner(*combinerName*)`
 
   (optional): Specifies the name of the combiner function for this
@@ -754,9 +754,9 @@ The meaning of the items in the `#pragma` is as follows:
   that `*accum`, `*other`, or both have been initialized but have never
   been passed to the accumulator function; that is, one or both have never been updated
   according to any input data. For example, in
-  the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel, the combiner
+  the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel, the combiner
   function `fMMCombiner` explicitly checks for `idx < 0` because that
-  indicates such an accumulator data item, whose value is [INITVAL](https://developer.android.com/guide/topics/renderscript/compute#INITVAL).
+  indicates such an accumulator data item, whose value is [INITVAL](https://developer.android.com/guide/topics/renderscript/compute.md.txt#INITVAL).
 
   If you do not provide a combiner function, RenderScript uses the accumulator function in its
   place, behaving as if there were a combiner function that looks like this:
@@ -769,7 +769,7 @@ The meaning of the items in the `#pragma` is as follows:
 
   A combiner function is mandatory if the kernel has more than one input, if the input data
   type is not the same as the accumulator data type, or if the accumulator function takes one
-  or more [special arguments](https://developer.android.com/guide/topics/renderscript/compute#special-arguments).
+  or more [special arguments](https://developer.android.com/guide/topics/renderscript/compute.md.txt#special-arguments).
 - `outconverter(*outconverterName*)`
   (optional): Specifies the name of the outconverter function for this
   reduction kernel. After RenderScript combines all of the accumulator
@@ -785,7 +785,7 @@ The meaning of the items in the `#pragma` is as follows:
   by the RenderScript runtime) for this function to initialize with the result of the
   reduction. *resultType* is the type of that data item, which need not be the same
   as *accumType*. `accum` is a pointer to the final accumulator data item
-  computed by the [combiner function](https://developer.android.com/guide/topics/renderscript/compute#combiner-function).
+  computed by the [combiner function](https://developer.android.com/guide/topics/renderscript/compute.md.txt#combiner-function).
 
   If you do not provide an outconverter function, RenderScript copies the final accumulator
   data item to the result data item, behaving as if there were an outconverter function that
@@ -801,7 +801,7 @@ The meaning of the items in the `#pragma` is as follows:
 
 Note that a kernel has input types, an accumulator data item type, and a result type,
 none of which need to be the same. For example, in
-the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel, the input
+the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel, the input
 type `long`, accumulator data item type `MinAndMax`, and result
 type `int2` are all different.
 
@@ -821,7 +821,7 @@ data item. For example:
 - There is no guarantee on the order in which input Elements are passed to the accumulator function.
 - There is no guarantee that the accumulator function has been called for all input Elements before the combiner function is called.
 
-One consequence of this is that the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax)
+One consequence of this is that the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax)
 kernel is not deterministic: If the input contains more than one occurrence of the same
 minimum or maximum value, you have no way of knowing which occurrence the kernel will
 find.
@@ -835,27 +835,27 @@ nondeterministic behavior, or runtime errors.
 
 The rules below often say that two accumulator data items must have "the
 same value". What does this mean? That depends on what you want the kernel to do. For
-a mathematical reduction such as [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint), it usually makes sense
+a mathematical reduction such as [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint), it usually makes sense
 for "the same" to mean mathematical equality. For a "pick any" search such
-as [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) ("find the location of minimum and
+as [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) ("find the location of minimum and
 maximum input values") where there might be more than one occurrence of identical input
 values, all locations of a given input value must be considered "the same". You could write
 a similar kernel to "find the location of *leftmost* minimum and maximum input values"
 where (say) a minimum value at location 100 is preferred over an identical minimum value at location
 200; for this kernel, "the same" would mean identical *location* , not merely
 identical *value* , and the accumulator and combiner functions would have to be
-different than those for [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax).
+different than those for [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax).
 **The initializer function must create an *identity value*.** That is, if `*I*` and `*A*` are accumulator data items initialized by the initializer function, and `*I*` has never been passed to the accumulator function (but `*A*` may have been), then
 
-- `*combinerName*(&*A*, &*I*)` must leave `*A*` [the same](https://developer.android.com/guide/topics/renderscript/compute#the-same)
-- `*combinerName*(&*I*, &*A*)` must leave `*I*` [the same](https://developer.android.com/guide/topics/renderscript/compute#the-same) as `*A*`
+- `*combinerName*(&*A*, &*I*)` must leave `*A*` [the same](https://developer.android.com/guide/topics/renderscript/compute.md.txt#the-same)
+- `*combinerName*(&*I*, &*A*)` must leave `*I*` [the same](https://developer.android.com/guide/topics/renderscript/compute.md.txt#the-same) as `*A*`
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint)
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint)
 kernel, an accumulator data item is initialized to zero. The combiner function for this
 kernel performs addition; zero is the identity value for addition.
-**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax)
+**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax)
 kernel, an accumulator data item is initialized
-to [`INITVAL`](https://developer.android.com/guide/topics/renderscript/compute#INITVAL).
+to [`INITVAL`](https://developer.android.com/guide/topics/renderscript/compute.md.txt#INITVAL).
 
 - `fMMCombiner(&*A*, &*I*)` leaves `*A*` the same, because `*I*` is `INITVAL`.
 - `fMMCombiner(&*I*, &*A*)` sets `*I*` to `*A*`, because `*I*` is `INITVAL`.
@@ -867,15 +867,15 @@ Therefore, `INITVAL` is indeed an identity value.
 if `*A*` and `*B*` are accumulator data items initialized
 by the initializer function, and that may have been passed to the accumulator function zero
 or more times, then `*combinerName*(&*A*, &*B*)` must
-set `*A*` to [the same value](https://developer.android.com/guide/topics/renderscript/compute#the-same)
+set `*A*` to [the same value](https://developer.android.com/guide/topics/renderscript/compute.md.txt#the-same)
 that `*combinerName*(&*B*, &*A*)`
 sets `*B*`.
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint)
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint)
 kernel, the combiner function adds the two accumulator data item values; addition is
 commutative.
 
-**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel,
+**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel,
 `fMMCombiner(&*A*, &*B*)` is the same as
 `*A* = minmax(*A*, *B*)`, and `minmax` is commutative, so
 `fMMCombiner` is also.
@@ -884,7 +884,7 @@ commutative.
 if `*A*`, `*B*`, and `*C*` are
 accumulator data items initialized by the initializer function, and that may have been passed
 to the accumulator function zero or more times, then the following two code sequences must
-set `*A*` to [the same value](https://developer.android.com/guide/topics/renderscript/compute#the-same):
+set `*A*` to [the same value](https://developer.android.com/guide/topics/renderscript/compute.md.txt#the-same):
 
 -
 
@@ -899,7 +899,7 @@ set `*A*` to [the same value](https://developer.android.com/guide/topics/renders
   combinerName(&A, &B);
   ```
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint) kernel, the
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint) kernel, the
 combiner function adds the two accumulator data item values:
 
 -
@@ -921,7 +921,7 @@ combiner function adds the two accumulator data item values:
   ```
 
 Addition is associative, and so the combiner function is also.
-**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel,
+**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel,
 
 ```c++
 fMMCombiner(&A, &B)
@@ -960,7 +960,7 @@ initialized by the initializer function and may have been passed to the accumula
 zero or more times, `*B*` has not been initialized, and *args* is
 the list of input arguments and special arguments for a particular call to the accumulator
 function, then the following two code sequences must set `*A*`
-to [the same value](https://developer.android.com/guide/topics/renderscript/compute#the-same):
+to [the same value](https://developer.android.com/guide/topics/renderscript/compute.md.txt#the-same):
 
 -
 
@@ -975,7 +975,7 @@ to [the same value](https://developer.android.com/guide/topics/renderscript/comp
   combinerName(&A, &B);       // statement 4
   ```
 
-**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint) kernel, for an input value *V*:
+**Example:** In the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint) kernel, for an input value *V*:
 
 - Statement 1 is the same as `A += *V*`
 - Statement 2 is the same as `B = 0`
@@ -985,11 +985,11 @@ to [the same value](https://developer.android.com/guide/topics/renderscript/comp
 
 Statements 1 and 4 set `*A*` to the same value, and so this kernel obeys the
 basic folding rule.
-**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute#example-findMinAndMax) kernel, for an input
+**Example:** In the [findMinAndMax](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-findMinAndMax) kernel, for an input
 value *V* at coordinate *X*:
 
 - Statement 1 is the same as `A = minmax(A, IndexedVal(*V*, *X*))`
-- Statement 2 is the same as `B = https://developer.android.com/guide/topics/renderscript/compute#INITVAL`
+- Statement 2 is the same as `B = INITVAL`
 - Statement 3 is the same as
 
   ```c++
@@ -1034,8 +1034,8 @@ fun reduce_*kernelName*(ain1: Allocation, ...,
                                sc: Script.LaunchOptions): javaFutureType
 
 // Function 3
-fun reduce_*kernelName*(in1: https://developer.android.com/guide/topics/renderscript/compute#devec, ...,
-                               in*N*: https://developer.android.com/guide/topics/renderscript/compute#devec): javaFutureType
+fun reduce_*kernelName*(in1: Array<devecSiIn1Type>, ...,
+                               in*N*: Array<devecSiInNType>): javaFutureType
 ```
 
 ### Java
@@ -1051,11 +1051,11 @@ public javaFutureType reduce_*kernelName*(Allocation ain1, ...,
                                         Script.LaunchOptions sc);
 
 // Method 3
-public javaFutureType reduce_*kernelName*(https://developer.android.com/guide/topics/renderscript/compute#devec[] in1, …,
-                                        https://developer.android.com/guide/topics/renderscript/compute#devec[] in*N*);
+public javaFutureType reduce_*kernelName*(devecSiIn1Type[] in1, …,
+                                        devecSiInNType[] in*N*);
 ```
 
-Here are some examples of calling the [addint](https://developer.android.com/guide/topics/renderscript/compute#example-addint) kernel:
+Here are some examples of calling the [addint](https://developer.android.com/guide/topics/renderscript/compute.md.txt#example-addint) kernel:
 
 ### Kotlin
 
@@ -1104,10 +1104,10 @@ doSomeAdditionalWork(); // might run at same time as reduction
 int sum2 = result2.get();
 ```
 
-**Method 1** has one input `https://developer.android.com/reference/android/renderscript/Allocation` argument for
+**Method 1** has one input `Allocation` argument for
 every input argument in the kernel's [accumulator
 function](https://developer.android.com/guide/topics/renderscript/compute#accumulator-function). The RenderScript runtime checks to ensure that all of the input Allocations
-have the same dimensions and that the `https://developer.android.com/reference/android/renderscript/Element` type of each of
+have the same dimensions and that the `Element` type of each of
 the input Allocations matches that of the corresponding input argument of the accumulator
 function's prototype. If any of these checks fail, RenderScript throws an exception. The
 kernel executes over every coordinate in those dimensions.
@@ -1121,9 +1121,9 @@ instead of taking Allocation inputs it takes Java array inputs. This is a conven
 saves you from having to write code to explicitly create an Allocation and copy data to it
 from a Java array. *However, using Method 3 instead of Method 1 does not increase the
 performance of the code* . For each input array, Method 3 creates a temporary
-1-dimensional Allocation with the appropriate `https://developer.android.com/reference/android/renderscript/Element` type and
-`https://developer.android.com/reference/android/renderscript/Allocation#setAutoPadding(boolean)` enabled, and copies the array to the
-Allocation as if by the appropriate `copyFrom()` method of `https://developer.android.com/reference/android/renderscript/Allocation`. It then calls Method 1, passing those temporary
+1-dimensional Allocation with the appropriate `Element` type and
+`setAutoPadding(boolean)` enabled, and copies the array to the
+Allocation as if by the appropriate `copyFrom()` method of `Allocation`. It then calls Method 1, passing those temporary
 Allocations.
 
 **NOTE:** If your application will make multiple kernel calls with
@@ -1137,7 +1137,7 @@ static nested class within the `ScriptC_*filename*`
 class. It represents the future result of a reduction
 kernel run. To obtain the actual result of the run, call
 the `get()` method of that class, which returns a value
-of type *javaResultType*. `get()` is [synchronous](https://developer.android.com/guide/topics/renderscript/compute#asynchronous-model).
+of type *javaResultType*. `get()` is [synchronous](https://developer.android.com/guide/topics/renderscript/compute.md.txt#asynchronous-model).
 
 ### Kotlin
 
@@ -1160,7 +1160,7 @@ public class ScriptC_*filename* extends ScriptC {
 ```
 
 ***javaResultType*** is determined from the *resultType* of the
-[outconverter function](https://developer.android.com/guide/topics/renderscript/compute#outconverter-function). Unless *resultType* is an
+[outconverter function](https://developer.android.com/guide/topics/renderscript/compute.md.txt#outconverter-function). Unless *resultType* is an
 unsigned type (scalar, vector, or array), *javaResultType* is the directly corresponding
 Java type. If *resultType* is an unsigned type and there is a larger Java signed type,
 then *javaResultType* is that larger Java signed type; otherwise, it is the directly
@@ -1296,7 +1296,7 @@ then `*javaFutureType*.get()` throws an exception.
 
 ***devecSiInXType*** is the Java type corresponding to
 the *inXType* of the corresponding argument of
-the [accumulator function](https://developer.android.com/guide/topics/renderscript/compute#accumulator-function). Unless *inXType* is an
+the [accumulator function](https://developer.android.com/guide/topics/renderscript/compute.md.txt#accumulator-function). Unless *inXType* is an
 unsigned type or a vector type, *devecSiInXType* is the directly corresponding Java
 type. If *inXType* is an unsigned scalar type, then *devecSiInXType* is the
 Java type directly corresponding to the signed scalar type of the same
@@ -1306,11 +1306,11 @@ vector type, then *devecSiInXType* is the Java type directly corresponding to th
 signed scalar type of the same size as the vector component type. For example:
 
 - If *inXType* is `int`, then *devecSiInXType* is `int`.
-- If *inXType* is `int2`, then *devecSiInXType* is `int`. The array is a *flattened* representation: It has twice as many *scalar* Elements as the Allocation has 2-component *vector* Elements. This is the same way that the `copyFrom()` methods of `https://developer.android.com/reference/android/renderscript/Allocation` work.
-- If *inXType* is `uint`, then *deviceSiInXType* is `int`. A signed value in the Java array is interpreted as an unsigned value of the same bitpattern in the Allocation. This is the same way that the `copyFrom()` methods of `https://developer.android.com/reference/android/renderscript/Allocation` work.
+- If *inXType* is `int2`, then *devecSiInXType* is `int`. The array is a *flattened* representation: It has twice as many *scalar* Elements as the Allocation has 2-component *vector* Elements. This is the same way that the `copyFrom()` methods of `Allocation` work.
+- If *inXType* is `uint`, then *deviceSiInXType* is `int`. A signed value in the Java array is interpreted as an unsigned value of the same bitpattern in the Allocation. This is the same way that the `copyFrom()` methods of `Allocation` work.
 - If *inXType* is `uint2`, then *deviceSiInXType* is `int`. This is a combination of the way `int2` and `uint` are handled: The array is a flattened representation, and Java array signed values are interpreted as RenderScript unsigned Element values.
 
-Note that for [Method 3](https://developer.android.com/guide/topics/renderscript/compute#reduce-method-3), input types are handled differently
+Note that for [Method 3](https://developer.android.com/guide/topics/renderscript/compute.md.txt#reduce-method-3), input types are handled differently
 than result types:
 
 - A script's vector input is flattened on the Java side, whereas a script's vector result is not.

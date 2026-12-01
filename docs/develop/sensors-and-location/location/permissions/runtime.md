@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/sensors-and-location/location/permiss
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/sensors-and-location/location/permissions/llms.txt
+
 Before you request location access at runtime, review the [options and best
 practices for location access](https://developer.android.com/develop/sensors-and-location/location/permissions) and the [guide on minimizing your permission
 requests](https://developer.android.com/privacy-and-security/minimize-permission-requests). These resources help you decide which permission to request, and

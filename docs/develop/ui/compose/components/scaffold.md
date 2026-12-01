@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/scaffold
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 # Scaffold
 
 In Material Design, a scaffold is a fundamental structure that provides a

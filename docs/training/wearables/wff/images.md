@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/images
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/llms.txt
+
 Using images in your watch face can really help bring it to life, from a
 full-screen background image to individual detail images to add interest.
 

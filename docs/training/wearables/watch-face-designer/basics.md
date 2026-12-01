@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/watch-face-designer/basics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/watch-face-designer/llms.txt
+
 This guide explains how to create a watch face, add time-based elements, and
 include support for user-selected photos, including a multi-photo gallery. For
 additional features, see the [advanced](https://developer.android.com/training/wearables/watch-face-designer/advanced.md.txt) guide.

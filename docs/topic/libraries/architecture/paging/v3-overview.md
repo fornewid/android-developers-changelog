@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/libraries/architecture/paging/v3-overvi
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/paging/llms.txt
+
 # Paging library overview
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
@@ -105,14 +107,14 @@ paginated data. It queries a [`PagingSource`](https://developer.android.com/refe
 
 ### UI layer
 
-The primary Paging UI API is [`collectAsLazyPagingItems()`](https://developer.android.com/reference/kotlin/androidx/paging/compose/collectAsLazyPagingItems.composable). It exposes paged
+The primary Paging UI API is [`collectAsLazyPagingItems()`](https://developer.android.com/reference/kotlin/androidx/paging/compose/collectAsLazyPagingItems.composable.md.txt). It exposes paged
 items as a list of data that can be easily consumed by Compose's lazy layout
 components, like `LazyColumn` and `LazyRow`.
 
 Add the `androidx.paging:paging-compose` library to use Compose-compatible APIs
 that let the UI automatically react to data loads, updates, and errors without
 the need for adapters or diffing logic. Use the
-[`collectAsLazyPagingItems()`](https://developer.android.com/reference/kotlin/androidx/paging/compose/collectAsLazyPagingItems.composable) extension function on a `Flow<PagingData>`
+[`collectAsLazyPagingItems()`](https://developer.android.com/reference/kotlin/androidx/paging/compose/collectAsLazyPagingItems.composable.md.txt) extension function on a `Flow<PagingData>`
 to pass in the returned [`LazyPagingItems`](https://developer.android.com/reference/kotlin/androidx/paging/compose/LazyPagingItems.md.txt) to `items()` in a `LazyColumn`.
 
 

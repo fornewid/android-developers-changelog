@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/designsystems/material3
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/designsystems/llms.txt
+
 Jetpack Compose offers an implementation of Material You and
 [Material 3 Expressive](https://m3.material.io/), the next evolution of Material Design. M3 Expressive
 is an expansion of Material Design 3, including research-backed updates to
@@ -472,7 +474,7 @@ bodyMedium = TextStyle(
 Material 3 represents elevation mainly using tonal color overlays. This is a new
 way to differentiate containers and surfaces from each other --- increasing tonal
 elevation uses a more prominent tone --- in addition to shadows.
-![Tonal elevation with shadow elevation](https://developer.android.com/static/develop/ui/compose/images/m3-elevation.png) **Figure 12**. Tonal elevation with shadow elevationE
+![Tonal elevation with shadow elevation](https://developer.android.com/static/develop/ui/compose/images/m3-elevation.png) **Figure 12**. Tonal elevation with shadow elevation
 
 Elevation overlays in dark themes have also changed to tonal color overlays in
 Material 3. The overlay color comes from the primary color slot.
@@ -709,7 +711,7 @@ by default.
 
 Material's color system provides standard tone values and measurements that can
 be used to meet accessible contrast ratios.
-![Reply sample app: Primary, secondary and tertiary tonal pallets (top to bottom)](https://developer.android.com/static/develop/ui/compose/images/m3-colorpallets.png) **Figure 19**. Reply sample app: Primary, secondary and tertiary tonal palettes (top to bottom)
+![Reply sample app: Primary, secondary and tertiary tonal palettes (top to bottom)](https://developer.android.com/static/develop/ui/compose/images/m3-colorpallets.png) **Figure 19**. Reply sample app: Primary, secondary and tertiary tonal palettes (top to bottom)
 
 All Material components and dynamic theming already use the above color roles
 from a set of [tonal palettes](https://m3.material.io/styles/color/the-color-system/key-colors-tones#a828e350-1551-45e5-8430-eb643e6a7713), selected to meet accessibility

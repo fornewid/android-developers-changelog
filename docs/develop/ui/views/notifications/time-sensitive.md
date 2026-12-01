@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/notifications/time-sensitive
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/notifications/llms.txt
+
 Your app might need to get the user's attention urgently in certain situations,
 such as an ongoing alarm or an incoming call. On devices that run
 Android 9 (API level 28) or lower, you might handle this by launching an

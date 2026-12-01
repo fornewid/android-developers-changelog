@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/tabs
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 Tabs allow you to organize groups of related content. There are two types of
 tabs:
 

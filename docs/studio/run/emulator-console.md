@@ -1165,7 +1165,7 @@ injection, host GUI modifications, and direct shell access.
 | `streamLogcat` | `{"maxLines": 100}` | Streams guest system logcat outputs |
 | `streamAudio` | `{}` | Streams speaker audio over the wire |
 | `injectAudio` | `{"audio": "..."}` | Injects microphone audio streams |
-| `UiController` | `{"theme": "DARK"}` | Modifies host window window themes |
+| `UiController` | `{"theme": "DARK"}` | Modifies host window themes |
 | `Waterfall/Exec` | `{"cmd": "ls"}` | Runs native guest OS shell commands |
 
 ## Fingerprint simulation and validation

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/pin-in-app
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 With Android 8.0 (API level 26) and higher, you can let users pin your
 widgets to their home screen within your app. Promoting widgets directly within
 your app is a great way to increase user engagement, especially after a

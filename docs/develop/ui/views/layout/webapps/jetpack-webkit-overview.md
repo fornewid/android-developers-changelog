@@ -293,8 +293,8 @@ import androidx.webkit.WebViewFeature
 val webView: WebView = findViewById(R.id.my_webview)
 
 // To enable a modern feature, you pass that instance to a Jetpack Webkit helper.
-if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
-    WebSettingsCompat.setForceDark(webView.settings, WebSettingsCompat.FORCE_DARK_ON)
+if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+    WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.settings, true)
 }
 ```
 
@@ -309,8 +309,8 @@ import androidx.webkit.WebViewFeature;
 WebView webView = findViewById(R.id.my_webview);
 
 // To enable a modern feature, you pass that instance to a Jetpack Webkit helper.
-if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
-    WebSettingsCompat.setForceDark(webView.settings, WebSettingsCompat.FORCE_DARK_ON);
+if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+    WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.getSettings(), true);
 }
 ```
 
@@ -360,9 +360,9 @@ import androidx.webkit.WebViewFeature
 val webView: WebView = findViewById(R.id.my_webview)
 
 // Before you use a modern API, first check if it is supported.
-if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
+if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
     // If the check passes, it is safe to call the API.
-    WebSettingsCompat.setForceDark(webView.settings, WebSettingsCompat.FORCE_DARK_ON)
+    WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.settings, true)
 } else {
     // Optionally, provide a fallback for older WebView versions.
 }
@@ -378,9 +378,9 @@ import androidx.webkit.WebViewFeature;
 WebView webView = findViewById(R.id.my_webview);
 
 // Before you use a modern API, first check if it is supported.
-if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)) {
+if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
     // If the check passes, it is safe to call the API.
-    WebSettingsCompat.setForceDark(webView.getSettings(), WebSettingsCompat.FORCE_DARK_ON);
+    WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.getSettings(), true);
 } else {
     // Optionally, provide a fallback for older WebView versions.
 }

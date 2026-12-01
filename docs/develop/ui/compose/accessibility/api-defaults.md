@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/accessibility/api-defaults
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/accessibility/llms.txt
+
 Material, Compose UI, and Foundation APIs implement and offer many accessible
 practices by default. They contain built-in semantics that follow their
 specific role and function. This means most accessibility support is provided

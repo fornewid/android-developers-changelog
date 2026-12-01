@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/po
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 Android design covers a wide range of unique aspects and devices, including
 foldable devices; only looking at breakpoints isn't enough. Users can adjust
 and reorient app windows on their devices. With foldable devices, a single

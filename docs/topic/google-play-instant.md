@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/google-play-instant
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/google-play-instant/llms.txt
+
 ![](https://developer.android.com/static/topic/google-play-instant/images/gpi-logo.webp) [Video](https://www.youtube.com/watch?v=J7EZgXJQGz0) **Warning:** Google Play Instant will no longer be available. Starting December
 2025, Instant Apps cannot be published through Google Play, and all
 [Google Play services Instant APIs](https://developers.google.com/android/reference/com/google/android/gms/instantapps/package-summary)
@@ -35,7 +37,7 @@ Google Play Instant is open to all app and game
 developers.
 
 
-[Get started](https://developer.android.com/topic/google-play-instant/overview)
+[Get started](https://developer.android.com/topic/google-play-instant/overview.md.txt)
 Docs
 
 ## Get started with Google Play Instant
@@ -50,7 +52,7 @@ Docs
 
 -
 
-  #### [Convert an existing game to an instant app \>](http://developer.android.com/topic/google-play-instant/getting-started/game-instant-app)
+  #### [Convert an existing game to an instant app \>](http://developer.android.com/topic/google-play-instant/getting-started/game-instant-app.md.txt)
 
 -
 
@@ -62,11 +64,11 @@ Docs
 
 -
 
-  #### [Reduce the size of your existing app \>](http://developer.android.com/topic/google-play-instant/guides/reduce-module-size)
+  #### [Reduce the size of your existing app \>](http://developer.android.com/topic/google-play-instant/guides/reduce-module-size.md.txt)
 
 -
 
-  #### [UX best practices for games \>](http://developer.android.com/topic/google-play-instant/best-practices/games)
+  #### [UX best practices for games \>](http://developer.android.com/topic/google-play-instant/best-practices/games.md.txt)
 
 -
 

@@ -992,7 +992,7 @@ display the keys set by the user.
 ![UI reacting to remapping events using the InputRemappingListener callback.](https://developer.android.com/static/images/games/playgames/input-sdk-10.png)
 
 This functionality is achieved by registering an `InputRemappingListener`
-callback. To implement this feautre, start by registering an
+callback. To implement this feature, start by registering an
 `InputRemappingListener` instance:
 
 ### Kotlin

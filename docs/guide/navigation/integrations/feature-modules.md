@@ -126,8 +126,6 @@ To initiate this non-blocking navigation flow, pass a [`DynamicExtras`](https://
 object that contains a [`DynamicInstallMonitor`](https://developer.android.com/reference/kotlin/androidx/navigation/dynamicfeatures/DynamicInstallMonitor.md.txt) to
 [`NavController.navigate()`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(int,%20android.os.Bundle,%20androidx.navigation.NavOptions,%20androidx.navigation.Navigator.Extras)), as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 val navController = ...
 val installMonitor = DynamicInstallMonitor()
@@ -140,33 +138,13 @@ navController.navigate(
 )
 ```
 
-### Java
-
-```java
-NavController navController = ...
-DynamicInstallMonitor installMonitor = new DynamicInstallMonitor();
-
-navController.navigate(
-    destinationId,
-    null,
-    null,
-    new DynamicExtras(installMonitor);
-)
-```
-
 Immediately after calling `navigate()`, you should check the value of
 `installMonitor.isInstallRequired` to see if the attempted navigation resulted
 in a feature module installation.
 
 - If the value is `false`, you're navigating to a normal destination and don't need to do anything else.
-- If the value is `true`, you should start observing the `LiveData` object that
-  is now in `installMonitor.status`. This `LiveData` object emits
-  [`SplitInstallSessionState`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallSessionState.md.txt) updates from the Play Core library. These
-  updates contain installation progress events that you can use to update the
-  UI. Remember to handle all relevant statuses as outlined in the [Play Core
+- If the value is `true`, you should start observing the `LiveData` object that is now in `installMonitor.status`. This `LiveData` object emits [`SplitInstallSessionState`](https://developer.android.com/reference/com/google/android/play/core/splitinstall/SplitInstallSessionState.md.txt) updates from the Play Core library. These updates contain installation progress events that you can use to update the UI. Remember to handle all relevant statuses as outlined in the [Play Core
   guide](https://developer.android.com/guide/app-bundle/playcore), including [asking for user confirmation](https://developer.android.com/guide/playcore/dynamic-delivery#obtain_confirmation) if necessary.
-
-### Kotlin
 
 ```kotlin
 val navController = ...
@@ -198,47 +176,6 @@ if (installMonitor.isInstallRequired) {
 
             if (sessionState.hasTerminalStatus()) {
                 installMonitor.status.removeObserver(this);
-            }
-        }
-    });
-}
-```
-
-### Java
-
-```java
-NavController navController = ...
-DynamicInstallMonitor installMonitor = new DynamicInstallMonitor();
-
-navController.navigate(
-    destinationId,
-    null,
-    null,
-    new DynamicExtras(installMonitor);
-)
-
-if (installMonitor.isInstallRequired()) {
-    installMonitor.getStatus().observe(this, new Observer<SplitInstallSessionState>() {
-        @Override
-        public void onChanged(SplitInstallSessionState sessionState) {
-            switch (sessionState.status()) {
-                case SplitInstallSessionStatus.INSTALLED:
-                    // Call navigate again here or after user taps again in the UI:
-                    // navController.navigate(mDestinationId, mDestinationArgs, null, null);
-                    break;
-                case SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION:
-                    SplitInstallManager.startConfirmationDialogForResult(...)
-                    break;
-
-                // Handle all remaining states:
-                case SplitInstallSessionStatus.FAILED:
-                    break;
-                case SplitInstallSessionStatus.CANCELED:
-                    break;
-            }
-
-            if (sessionState.hasTerminalStatus()) {
-                installMonitor.getStatus().removeObserver(this);
             }
         }
     });

@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/quizzes/android-basics-compose-unit-2
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # Kotlin fundamentals
 
 <br />
@@ -14,7 +16,7 @@ Return to pathway
 
    ## The following code will print `"Divisible by 5"` if `number` is equal to `25`.
 
-   ```text
+   ```
    if (number % 10 == 0) {
      println("Divisible by 10")
    } else if (number == 5) {

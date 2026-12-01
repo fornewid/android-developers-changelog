@@ -13,25 +13,25 @@ a substantial impact on both device performance and user experience.
 To alleviate this issue, Android 7.0 (API level 24) applies the following
 restrictions:
 
-- Apps targeting Android 7.0 (API level 24) and higher do not receive `https://developer.android.com/reference/android/net/ConnectivityManager#CONNECTIVITY_ACTION` broadcasts if they declare their broadcast receiver in the manifest. Apps will still receive `https://developer.android.com/reference/android/net/ConnectivityManager#CONNECTIVITY_ACTION` broadcasts if they register their `https://developer.android.com/reference/android/content/BroadcastReceiver` with `https://developer.android.com/reference/android/content/Context#registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter)` and that context is still valid.
-- Apps cannot send or receive `https://developer.android.com/reference/android/hardware/Camera#ACTION_NEW_PICTURE` or `https://developer.android.com/reference/android/hardware/Camera#ACTION_NEW_VIDEO` broadcasts. This optimization affects all apps, not only those targeting Android 7.0 (API level 24).
+- Apps targeting Android 7.0 (API level 24) and higher do not receive `CONNECTIVITY_ACTION` broadcasts if they declare their broadcast receiver in the manifest. Apps will still receive `CONNECTIVITY_ACTION` broadcasts if they register their `BroadcastReceiver` with `Context.registerReceiver()` and that context is still valid.
+- Apps cannot send or receive `ACTION_NEW_PICTURE` or `ACTION_NEW_VIDEO` broadcasts. This optimization affects all apps, not only those targeting Android 7.0 (API level 24).
 
 
 If your app uses any of these intents, you should remove dependencies on them
 as soon as possible so that you can properly target devices running Android 7.0
 or higher. The Android framework provides several solutions to mitigate the
-need for these implicit broadcasts. For example, `https://developer.android.com/reference/android/app/job/JobScheduler` and
+need for these implicit broadcasts. For example, `JobScheduler` and
 the new [WorkManager](https://developer.android.com/arch/work) provide robust mechanisms to schedule network
 operations when specified conditions, such as a connection to an unmetered
-network, are met. You can now also use `https://developer.android.com/reference/android/app/job/JobScheduler`
-to react to changes to content providers. `https://developer.android.com/reference/android/app/job/JobInfo`
-objects encapsulate the parameters that `https://developer.android.com/reference/android/app/job/JobScheduler`
+network, are met. You can now also use `JobScheduler`
+to react to changes to content providers. `JobInfo`
+objects encapsulate the parameters that `JobScheduler`
 uses to schedule your job. When the conditions of the job are met, the system
-executes this job on your app's `https://developer.android.com/reference/android/app/job/JobService`.
+executes this job on your app's `JobService`.
 
 
 On this page, we will learn how to use alternative methods, such as
-`https://developer.android.com/reference/android/app/job/JobScheduler`, to adapt your app to these new
+`JobScheduler`, to adapt your app to these new
 restrictions.
 
 ## User-initiated restrictions
@@ -77,12 +77,12 @@ the `LOCKED_BOOT_COMPLETED` broadcast until the app is started for other
 reasons.
 
 The specific restrictions are listed in
-[Power management restrictions](https://developer.android.com/topic/performance/power/power-details).
+[Power management restrictions](https://developer.android.com/topic/performance/power/power-details.md.txt).
 
 ## Restrictions on receiving network activity broadcasts
 
 
-Apps targeting Android 7.0 (API level 24) do not receive `https://developer.android.com/reference/android/net/ConnectivityManager#CONNECTIVITY_ACTION` broadcasts if they
+Apps targeting Android 7.0 (API level 24) do not receive `CONNECTIVITY_ACTION` broadcasts if they
 register to receive them in their manifest, and processes that depend on this
 broadcast will not start. This could pose a problem for apps that want
 to listen for network changes or perform bulk network activities when the
@@ -91,15 +91,15 @@ restriction already exist in the Android framework, but choosing the right
 one depends on what you want your app to accomplish.
 
 
-**Note:** A `https://developer.android.com/reference/android/content/BroadcastReceiver` registered with
-`https://developer.android.com/reference/android/content/Context#registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter)`
+**Note:** A `BroadcastReceiver` registered with
+`Context.registerReceiver()`
 continues to receive these broadcasts while the app is running.
 
 ### Schedule network jobs on unmetered connections
 
 
-When using the `https://developer.android.com/reference/android/app/job/JobInfo.Builder` class
-to build your `https://developer.android.com/reference/android/app/job/JobInfo` object, apply the `https://developer.android.com/reference/android/app/job/JobInfo.Builder#setRequiredNetworkType(int)` method and pass `https://developer.android.com/reference/android/app/job/JobInfo` as a job parameter. The following code sample
+When using the `JobInfo.Builder` class
+to build your `JobInfo` object, apply the `setRequiredNetworkType()` method and pass `JobInfo.NETWORK_TYPE_UNMETERED` as a job parameter. The following code sample
 schedules a service to run when the device connects to an unmetered
 network and is charging:
 
@@ -141,8 +141,8 @@ public static void scheduleJob(Context context) {
 
 
 When the conditions for your job are met, your app receives a callback to run
-the `https://developer.android.com/reference/android/app/job/JobService#onStartJob(android.app.job.JobParameters)` method in the
-specified `JobService.class`. To see more examples of `https://developer.android.com/reference/android/app/job/JobScheduler` implementation, see the [JobScheduler sample app](https://github.com/googlearchive/android-JobScheduler/tree/master/kotlinApp#readme).
+the `onStartJob()` method in the
+specified `JobService.class`. To see more examples of `JobScheduler` implementation, see the [JobScheduler sample app](https://github.com/googlearchive/android-JobScheduler/tree/master/kotlinApp#readme).
 
 
 A new alternative to JobScheduler is WorkManager, an API that allows you to schedule
@@ -158,34 +158,34 @@ more, see [WorkManager](https://developer.android.com/arch/work).
 
 
 Apps that are running can still listen for `CONNECTIVITY_CHANGE` with a
-registered `https://developer.android.com/reference/android/content/BroadcastReceiver`. However, the `https://developer.android.com/reference/android/net/ConnectivityManager` API provides a more robust method to request
+registered `BroadcastReceiver`. However, the `ConnectivityManager` API provides a more robust method to request
 a callback only when specified network conditions are met.
 
 
-`https://developer.android.com/reference/android/net/NetworkRequest` objects define the parameters of the
-network callback in terms of `https://developer.android.com/reference/android/net/NetworkCapabilities`. You
-create `https://developer.android.com/reference/android/net/NetworkRequest` objects with the `https://developer.android.com/reference/android/net/NetworkRequest.Builder` class. `https://developer.android.com/reference/android/net/ConnectivityManager#registerNetworkCallback(android.net.NetworkRequest, android.net.ConnectivityManager.NetworkCallback)`
-then passes the `https://developer.android.com/reference/android/net/NetworkRequest` object to the system. When
+`NetworkRequest` objects define the parameters of the
+network callback in terms of `NetworkCapabilities`. You
+create `NetworkRequest` objects with the `NetworkRequest.Builder` class. `registerNetworkCallback()`
+then passes the `NetworkRequest` object to the system. When
 the network conditions are met, the app receives a callback to execute the
-`https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback#onAvailable(android.net.Network)` method defined in its `https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback` class.
+`onAvailable()` method defined in its `ConnectivityManager.NetworkCallback` class.
 
 
 The app continues to receive callbacks until either the app exits or it calls
-`https://developer.android.com/reference/android/net/ConnectivityManager#unregisterNetworkCallback(android.app.PendingIntent)`.
+`unregisterNetworkCallback()`.
 
 ## Restrictions on receiving image and video broadcasts
 
 
-In Android 7.0 (API level 24), apps are not able to send or receive `https://developer.android.com/reference/android/hardware/Camera#ACTION_NEW_PICTURE` or `https://developer.android.com/reference/android/hardware/Camera#ACTION_NEW_VIDEO` broadcasts. This restriction helps
+In Android 7.0 (API level 24), apps are not able to send or receive `ACTION_NEW_PICTURE` or `ACTION_NEW_VIDEO` broadcasts. This restriction helps
 alleviate the performance and user experience impacts when several apps must
 wake up in order to process a new image or video. Android 7.0 (API level 24)
-extends `https://developer.android.com/reference/android/app/job/JobInfo` and `https://developer.android.com/reference/android/app/job/JobParameters` to provide an alternative solution.
+extends `JobInfo` and `JobParameters` to provide an alternative solution.
 
 ### Trigger jobs on content URI changes
 
 
 To trigger jobs on content URI changes, Android 7.0 (API level 24) extends
-the `https://developer.android.com/reference/android/app/job/JobInfo` API with the following methods:
+the `JobInfo` API with the following methods:
 
 
 `JobInfo.TriggerContentUri()`
@@ -195,18 +195,18 @@ the `https://developer.android.com/reference/android/app/job/JobInfo` API with t
 
 `JobInfo.Builder.addTriggerContentUri()`
 :
-    Passes a `TriggerContentUri` object to `https://developer.android.com/reference/android/app/job/JobInfo`. A `https://developer.android.com/reference/android/database/ContentObserver`
+    Passes a `TriggerContentUri` object to `JobInfo`. A `ContentObserver`
     monitors the encapsulated content URI. If there are multiple `TriggerContentUri` objects associated with a job, the system provides a
     callback even if it reports a change in only one of the content URIs.
 :
     Add the `TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS` flag to
     trigger the job if any descendants of the given URI change. This flag
-    corresponds to the `notifyForDescendants` parameter passed to `https://developer.android.com/reference/android/content/ContentResolver#registerContentObserver(android.net.Uri, boolean, android.database.ContentObserver)`.
+    corresponds to the `notifyForDescendants` parameter passed to `registerContentObserver()`.
 
 
 **Note:** `TriggerContentUri()` cannot be used in
-combination with `https://developer.android.com/reference/android/app/job/JobInfo.Builder#setPeriodic(long)` or `https://developer.android.com/reference/android/app/job/JobInfo.Builder#setPersisted(boolean)`. To continually monitor for content changes, schedule a new
-`https://developer.android.com/reference/android/app/job/JobInfo` before the app's `https://developer.android.com/reference/android/app/job/JobService` finishes handling the most recent callback.
+combination with `setPeriodic()` or `setPersisted()`. To continually monitor for content changes, schedule a new
+`JobInfo` before the app's `JobService` finishes handling the most recent callback.
 
 
 The following sample code schedules a job to trigger when the system reports
@@ -254,14 +254,14 @@ public static void scheduleJob(Context context) {
 
 
 When the system reports a change in the specified content URI(s), your app
-receives a callback and a `https://developer.android.com/reference/android/app/job/JobParameters` object is
-passed to the `https://developer.android.com/reference/android/app/job/JobService#onStartJob(android.app.job.JobParameters)`
+receives a callback and a `JobParameters` object is
+passed to the `onStartJob()`
 method in `MediaContentJob.class`.
 
 ### Determine which content authorities triggered a job
 
 
-Android 7.0 (API level 24) also extends `https://developer.android.com/reference/android/app/job/JobParameters` to
+Android 7.0 (API level 24) also extends `JobParameters` to
 allow your app to receive useful information about what content authorities
 and URIs triggered the job:
 
@@ -280,7 +280,7 @@ and URIs triggered the job:
     to retrieve the details of which URIs have changed.
 
 
-The following sample code overrides the `https://developer.android.com/reference/android/app/job/JobService#onStartJob(android.app.job.JobParameters)` method and
+The following sample code overrides the `JobService.onStartJob()` method and
 records the content authorities and URIs that have triggered the job:
 
 ### Kotlin

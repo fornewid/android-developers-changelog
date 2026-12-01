@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/display-text
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
+
 The most basic way to display text is to use the `Text` composable with a
 `String` as an argument:
 

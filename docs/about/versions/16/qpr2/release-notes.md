@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/qpr2/release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/qpr2/llms.txt
+
 ### Beta 3
 
 |---|---|
@@ -188,7 +190,7 @@ You can install this release on any of the following Google Pixel devices:
 - Pixel 9, 9 Pro, 9 Pro XL, and 9 Pro Fold
 - Pixel 9a
 
-See [Get Android 16 QPR2](https://developer.android.com/about/versions/16/qpr2/get) for details on how to get
+See [Get Android 16 QPR2](https://developer.android.com/about/versions/16/qpr2/get.md.txt) for details on how to get
 started.
 
 Remember to update your SDK and the Android Emulator as well before you try out
@@ -198,8 +200,8 @@ Manager in the [latest preview version of Android Studio](https://developer.andr
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:
 
-- Get Android 16 QPR2 [on the Android Emulator](https://developer.android.com/about/versions/16/qpr2/get#on_emulator)
-- Get a [Generic System Image](https://developer.android.com/about/versions/16/qpr2/gsi-release-notes) (GSI)
+- Get Android 16 QPR2 [on the Android Emulator](https://developer.android.com/about/versions/16/qpr2/get.md.txt#on_emulator)
+- Get a [Generic System Image](https://developer.android.com/about/versions/16/qpr2/gsi-release-notes.md.txt) (GSI)
 
 ### General advisories
 
@@ -209,7 +211,7 @@ While a key goal of this release is maintaining app compatibility:
 - For users with accessibility needs, this release might not be appropriate for daily use.
 - Some apps might not function as expected when running on this release. This limitation includes Google's apps as well as other apps.
 - Android 16 Beta builds aren't [Compatibility Test Suite
-  (CTS)-approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity) might not work normally on Android 16 Beta builds.
+  (CTS)-approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity.md.txt) might not work normally on Android 16 Beta builds.
 
 ### Get support
 
@@ -219,7 +221,7 @@ you are encountering your issue.
 
 - **Support for device-specific issues, system issues, and issues with Google
   apps** : Use the Issue Tracker to create new issues and to view and track issues that you and other developers have submitted. Before creating your own issue, check the known issues listed on this page and search the lists of [top
-  open issues](https://developer.android.com/about/versions/16/qpr2/top-issues) and [recently created issues](https://developer.android.com/about/versions/16/qpr2/recent-issues) to see if someone else has already reported it. You can subscribe and vote for an issue by clicking **star this issue** . See [Where to report issues](https://developer.android.com/about/versions/16/qpr2/feedback#templates) to find an issue template that best matches the type of issue that you are encountering.
+  open issues](https://developer.android.com/about/versions/16/qpr2/top-issues) and [recently created issues](https://developer.android.com/about/versions/16/qpr2/recent-issues) to see if someone else has already reported it. You can subscribe and vote for an issue by clicking **star this issue** . See [Where to report issues](https://developer.android.com/about/versions/16/qpr2/feedback.md.txt#templates) to find an issue template that best matches the type of issue that you are encountering.
 - **Support for issues with other apps**: Contact the app developer directly.
 
 To discuss issues or ideas with other developers and users working with the

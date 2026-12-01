@@ -14,13 +14,13 @@ Find highlights, blogs, videos, and other community resources on building apps f
 
 *** ** * ** ***
 
-## Featured codelabs
+## Featured codelabs and guides
 
-Tutorials to help you level up your social and messaging apps. [View all codelabs](http://developer.android.com/get-started/codelabs) [![](http://developer.android.com/static/images/spot-icons/playback.svg)](https://www.youtube.com/watch?v=Hw0Jeq42FNU)
+Guides and tutorials to help you level up your social and messaging apps. [View all codelabs](http://developer.android.com/get-started/codelabs.md.txt) [![](http://developer.android.com/static/images/spot-icons/playback.svg)](https://www.youtube.com/watch?v=Hw0Jeq42FNU)
 
 ### [Get started with ExoPlayer](https://www.youtube.com/watch?v=Hw0Jeq42FNU)
 
-Create an ExoPlayer instance, integrate it with an app's activity lifecycle, create a playlist, play adaptive video streams, monitor playback state, and customize ExoPlayer UI components. [Watch the workshop](https://www.youtube.com/watch?v=Hw0Jeq42FNU) [Take the codelab](http://developer.android.com/codelabs/exoplayer-intro) [![](http://developer.android.com/static/images/picto-icons/target-audience.svg)](http://developer.android.com/codelabs/camerax-getting-started)
+Add Media3 ExoPlayer dependencies, create an ExoPlayer instance, attach the player to a view, populate a playlist, control playback, and release the player when done. [Watch the workshop](https://www.youtube.com/watch?v=Hw0Jeq42FNU) [Read the guide](http://developer.android.com/media/media3/exoplayer/hello-world.md.txt) [![](http://developer.android.com/static/images/picto-icons/target-audience.svg)](http://developer.android.com/codelabs/camerax-getting-started)
 
 ### [Get started with CameraX](http://developer.android.com/codelabs/camerax-getting-started)
 

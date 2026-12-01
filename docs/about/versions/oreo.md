@@ -4,15 +4,15 @@ url: https://developer.android.com/about/versions/oreo
 source: md.txt
 ---
 
-# Android Oreo
+> Documentation index: https://developer.android.com/about/versions/oreo/llms.txt
 
 ### Android Oreo
 
 #### Introducing Android 8.0 Oreo
 
-Smarter, faster, and more powerful than ever. The world's favorite cookie is your new favorite Android release.  
-[Get started](https://developer.android.com/about/versions/oreo/android-8.0)  
-![Android Oreo logo](https://developer.android.com/static/images/about/versions/oreo/o-hero.png)
+Smarter, faster, and more powerful than ever. The world's favorite
+cookie is your new favorite Android release.
+[Get started](https://developer.android.com/about/versions/oreo/android-8.0.md.txt) ![Android Oreo logo](https://developer.android.com/static/images/about/versions/oreo/o-hero.png)
 
 ## Make your apps compatible
 
@@ -20,26 +20,27 @@ Test your apps for compatibility with Android Oreo. Just download a device syste
 
 ### [![Download a system image](https://developer.android.com/static/images/about/versions/oreo/preview-compatibility-tips.svg)Download a system image](http://developer.android.com/about/versions/oreo/download)
 
-Run Android Oreo on your test device.  
-[Learn more](http://developer.android.com/about/versions/oreo/download)  
+Run Android Oreo on your test device.
+[Learn more](http://developer.android.com/about/versions/oreo/download)
 
-### [![Compatibility testing](https://developer.android.com/static/images/about/versions/oreo/preview-program-overview.svg)Compatibility testing](http://developer.android.com/about/versions/oreo/android-8.0-migration)
+### [![Compatibility testing](https://developer.android.com/static/images/about/versions/oreo/preview-program-overview.svg)Compatibility testing](http://developer.android.com/about/versions/oreo/android-8.0-migration.md.txt)
 
-Easy steps to reach compatibility.  
-[Learn more](http://developer.android.com/about/versions/oreo/android-8.0-migration)
+Easy steps to reach compatibility.
+[Learn more](http://developer.android.com/about/versions/oreo/android-8.0-migration.md.txt)
 
-### [![Behavior changes affecting your app on Android Oreo](https://developer.android.com/static/images/about/versions/oreo/preview-behavior-changes.svg)Behavior changes](http://developer.android.com/about/versions/oreo/android-8.0-changes#all-apps)
+### [![Behavior changes affecting your app on Android Oreo](https://developer.android.com/static/images/about/versions/oreo/preview-behavior-changes.svg)Behavior changes](http://developer.android.com/about/versions/oreo/android-8.0-changes.md.txt#all-apps)
 
-System changes that may affect your app on Android Oreo.  
-[Learn more](http://developer.android.com/about/versions/oreo/android-8.0-changes#all-apps)
+System changes that may affect your app on Android Oreo.
+[Learn more](http://developer.android.com/about/versions/oreo/android-8.0-changes.md.txt#all-apps)
 
 ## What's in Android Oreo?
+
 
 Android Oreo gives you many new ways to extend your app and develop more efficiently.
 
 -
 
-  #### [Picture-in-picture](http://developer.android.com/about/versions/oreo/android-8.0#opip)
+  #### [Picture-in-picture](http://developer.android.com/about/versions/oreo/android-8.0.md.txt#opip)
 
 -
 
@@ -71,7 +72,7 @@ Android Oreo gives you many new ways to extend your app and develop more efficie
 
 -
 
-  #### [Wide-gamut color](http://developer.android.com/reference/android/graphics/ColorSpace)
+  #### [Wide-gamut color](http://developer.android.com/reference/android/graphics/ColorSpace.md.txt)
 
 -
 
@@ -79,44 +80,43 @@ Android Oreo gives you many new ways to extend your app and develop more efficie
 
 -
 
-  #### [Java 8 language APIs](http://developer.android.com/about/versions/oreo/android-8.0#rt)
+  #### [Java 8 language APIs](http://developer.android.com/about/versions/oreo/android-8.0.md.txt#rt)
 
 -
 
-  #### [Media features](http://developer.android.com/about/versions/oreo/android-8.0#me)
+  #### [Media features](http://developer.android.com/about/versions/oreo/android-8.0.md.txt#me)
 
 -
 
-  #### [Multidisplay support](http://developer.android.com/about/versions/oreo/android-8.0#mds)
+  #### [Multidisplay support](http://developer.android.com/about/versions/oreo/android-8.0.md.txt#mds)
 
 -
 
-  #### [Neural Networks API](http://developer.android.com/ndk/guides/neuralnetworks)
+  #### [Neural Networks API](http://developer.android.com/ndk/guides/neuralnetworks.md.txt)
 
 -
 
-  #### [Android Oreo (Go edition)](http://developer.android.com/about/versions/oreo/android-8.1#go)
+  #### [Android Oreo (Go edition)](http://developer.android.com/about/versions/oreo/android-8.1.md.txt#go)
 
 ## Build for Android Oreo
 
-Target Android Oreo (API 26 or 27) and extend your apps with the latest platform capabilities and APIs.  
-[Set up in Android Studio](http://developer.android.com/about/versions/oreo/android-8.0-migration#ptb)
+Target Android Oreo (API 26 or 27) and extend your apps with the latest platform capabilities and APIs. [Set up in Android Studio](http://developer.android.com/about/versions/oreo/android-8.0-migration.md.txt#ptb)
 
-### [![Highlights of Android 8.0 features](https://developer.android.com/static/images/about/versions/oreo/preview-features-and-apis.svg)Android 8.0 features](http://developer.android.com/about/versions/oreo/android-8.0)
+### [![Highlights of Android 8.0 features](https://developer.android.com/static/images/about/versions/oreo/preview-features-and-apis.svg)Android 8.0 features](http://developer.android.com/about/versions/oreo/android-8.0.md.txt)
 
-Highlights of features and APIs for your apps (API 26).  
-[Learn more](http://developer.android.com/about/versions/oreo/android-8.0)  
+Highlights of features and APIs for your apps (API 26).
+[Learn more](http://developer.android.com/about/versions/oreo/android-8.0.md.txt)
 
-### [![Highlights of Android 8.1 features](https://developer.android.com/static/images/about/versions/oreo/preview-features-and-apis.svg)Android 8.1 features](http://developer.android.com/about/versions/oreo/android-8.1)
+### [![Highlights of Android 8.1 features](https://developer.android.com/static/images/about/versions/oreo/preview-features-and-apis.svg)Android 8.1 features](http://developer.android.com/about/versions/oreo/android-8.1.md.txt)
 
-Highlights of features and APIs for your apps (API 27).  
-[Learn more](http://developer.android.com/about/versions/oreo/android-8.1)
+Highlights of features and APIs for your apps (API 27).
+[Learn more](http://developer.android.com/about/versions/oreo/android-8.1.md.txt)
 
-### [![Behavior changes for apps targeting Android Oreo](https://developer.android.com/static/images/about/versions/oreo/preview-developer-guides.svg)Behavior changes](http://developer.android.com/about/versions/oreo/android-8.0-changes#all-apps)
+### [![Behavior changes for apps targeting Android Oreo](https://developer.android.com/static/images/about/versions/oreo/preview-developer-guides.svg)Behavior changes](http://developer.android.com/about/versions/oreo/android-8.0-changes.md.txt#all-apps)
 
-System changes for apps targeting Android Oreo.  
-[Learn more](http://developer.android.com/about/versions/oreo/android-8.0-changes#all-apps)
+System changes for apps targeting Android Oreo.
+[Learn more](http://developer.android.com/about/versions/oreo/android-8.0-changes.md.txt#all-apps)
 
 ## Latest news and videos
 
-[Visit the blog](https://android-developers.blogspot.com/)[Visit the YouTube channel](https://www.youtube.com/user/androiddevelopers)
+[Visit the blog](https://android-developers.blogspot.com/) [Visit the YouTube channel](https://www.youtube.com/user/androiddevelopers)

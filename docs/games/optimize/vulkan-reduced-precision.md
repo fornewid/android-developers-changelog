@@ -4,6 +4,8 @@ url: https://developer.android.com/games/optimize/vulkan-reduced-precision
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/optimize/llms.txt
+
 The numerical format of graphics data and shader calculations can have a
 significant impact on the performance of your game.
 
@@ -132,82 +134,84 @@ them.
 
 An example function that tests for Vulkan arithmetic and storage format support:
 
-    struct ReducedPrecisionSupportInfo {
-      // Arithmetic support
-      bool has_8_bit_int_ = false;
-      bool has_16_bit_int_ = false;
-      bool has_16_bit_float_ = false;
-      // Storage support
-      bool has_16_bit_SSBO_ = false;
-      bool has_16_bit_UBO_ = false;
-      bool has_16_bit_push_ = false;
-      bool has_16_bit_input_output_ = false;
-      // Use 16-bit floats if we have arithmetic
-      // support and at least SSBO storage support.
-      bool use_16bit_floats_ = false;
-    };
+```c++
+struct ReducedPrecisionSupportInfo {
+  // Arithmetic support
+  bool has_8_bit_int_ = false;
+  bool has_16_bit_int_ = false;
+  bool has_16_bit_float_ = false;
+  // Storage support
+  bool has_16_bit_SSBO_ = false;
+  bool has_16_bit_UBO_ = false;
+  bool has_16_bit_push_ = false;
+  bool has_16_bit_input_output_ = false;
+  // Use 16-bit floats if we have arithmetic
+  // support and at least SSBO storage support.
+  bool use_16bit_floats_ = false;
+};
 
-    void CheckFormatSupport(VkPhysicalDevice physical_device,
-        ReducedPrecisionSupportInfo &info) {
+void CheckFormatSupport(VkPhysicalDevice physical_device,
+    ReducedPrecisionSupportInfo &info) {
 
-      // Retrieve the device extension list so we
-      // can check for our desired extensions.
-      uint32_t device_extension_count;
-      vkEnumerateDeviceExtensionProperties(physical_device, nullptr,
-          &device_extension_count, nullptr);
-      std::vector<VkExtensionProperties> device_extensions(device_extension_count);
-      vkEnumerateDeviceExtensionProperties(physical_device, nullptr,
-          &device_extension_count, device_extensions.data());
+  // Retrieve the device extension list so we
+  // can check for our desired extensions.
+  uint32_t device_extension_count;
+  vkEnumerateDeviceExtensionProperties(physical_device, nullptr,
+      &device_extension_count, nullptr);
+  std::vector<VkExtensionProperties> device_extensions(device_extension_count);
+  vkEnumerateDeviceExtensionProperties(physical_device, nullptr,
+      &device_extension_count, device_extensions.data());
 
-      bool has_16_8_extension = HasDeviceExtension("VK_KHR_shader_float16_int8",
-          device_extensions);
+  bool has_16_8_extension = HasDeviceExtension("VK_KHR_shader_float16_int8",
+      device_extensions);
 
-      // Initialize the device features structure and
-      // chain the storage features structure and 8/16-bit
-      // support structure if applicable.
-      VkPhysicalDeviceFeatures2 device_features;
-      memset(&device_features, 0, sizeof(device_features));
-      device_features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
+  // Initialize the device features structure and
+  // chain the storage features structure and 8/16-bit
+  // support structure if applicable.
+  VkPhysicalDeviceFeatures2 device_features;
+  memset(&device_features, 0, sizeof(device_features));
+  device_features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 
-      VkPhysicalDeviceShaderFloat16Int8Features f16_int8_features;
-      memset(&f16_int8_features, 0, sizeof(f16_int8_features));
-      f16_int8_features.sType =
-          VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT16_INT8_FEATURES_KHR;
+  VkPhysicalDeviceShaderFloat16Int8Features f16_int8_features;
+  memset(&f16_int8_features, 0, sizeof(f16_int8_features));
+  f16_int8_features.sType =
+      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT16_INT8_FEATURES_KHR;
 
-      VkPhysicalDevice16BitStorageFeatures storage_features;
-      memset(&storage_features, 0, sizeof(storage_features));
-      storage_features.sType =
-          VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES;
-      device_features.pNext = &storage_features;
+  VkPhysicalDevice16BitStorageFeatures storage_features;
+  memset(&storage_features, 0, sizeof(storage_features));
+  storage_features.sType =
+      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES;
+  device_features.pNext = &storage_features;
 
-      if (has_16_8_extension) {
-        storage_features.pNext = &f16_int8_features;
-      }
+  if (has_16_8_extension) {
+    storage_features.pNext = &f16_int8_features;
+  }
 
-      vkGetPhysicalDeviceFeatures2(physical_device, &device_features);
+  vkGetPhysicalDeviceFeatures2(physical_device, &device_features);
 
-      // Parse the storage features and determine
-      // what kinds of 16-bit storage access are available.
-      if (storage_features.storageBuffer16BitAccess ||
-          storage_features.uniformAndStorageBuffer16BitAccess) {
-        info.has_16_bit_SSBO_ = true;
-      }
-      info.has_16_bit_UBO_ = storage_features.uniformAndStorageBuffer16BitAccess;
-      info.has_16_bit_push_ = storage_features.storagePushConstant16;
-      info.has_16_bit_input_output_ = storage_features.storageInputOutput16;
+  // Parse the storage features and determine
+  // what kinds of 16-bit storage access are available.
+  if (storage_features.storageBuffer16BitAccess ||
+      storage_features.uniformAndStorageBuffer16BitAccess) {
+    info.has_16_bit_SSBO_ = true;
+  }
+  info.has_16_bit_UBO_ = storage_features.uniformAndStorageBuffer16BitAccess;
+  info.has_16_bit_push_ = storage_features.storagePushConstant16;
+  info.has_16_bit_input_output_ = storage_features.storageInputOutput16;
 
-      info.has_16_bit_int_ = device_features.features.shaderInt16;
-      if (has_16_8_extension) {
-        info.has_16_bit_float_ = f16_int8_features.shaderFloat16;
-        info.has_8_bit_int_ = f16_int8_features.shaderInt8;
-      }
+  info.has_16_bit_int_ = device_features.features.shaderInt16;
+  if (has_16_8_extension) {
+    info.has_16_bit_float_ = f16_int8_features.shaderFloat16;
+    info.has_8_bit_int_ = f16_int8_features.shaderInt8;
+  }
 
-      // Get arithmetic and at least some form of storage
-      // support before enabling 16-bit float usage.
-      if (info.has_16_bit_float_ && info.has_16_bit_SSBO_) {
-        info.use_16bit_floats_ = true;
-      }
-    }
+  // Get arithmetic and at least some form of storage
+  // support before enabling 16-bit float usage.
+  if (info.has_16_bit_float_ && info.has_16_bit_SSBO_) {
+    info.use_16bit_floats_ = true;
+  }
+}
+```
 
 ## Precision level for data
 
@@ -251,10 +255,12 @@ The appropriate GLSL extensions must be defined to enable support for 16-bit or
 8-bit numeric formats in storage and uniform buffer structures. The relevant
 extension declarations are:
 
-    // Enable 16-bit formats in storage and uniform buffers.
-    #extension GL_EXT_shader_16bit_storage : require
-    // Enable 8-bit formats in storage and uniform buffers.
-    #extension GL_EXT_shader_8bit_storage : require
+```glsl
+// Enable 16-bit formats in storage and uniform buffers.
+#extension GL_EXT_shader_16bit_storage : require
+// Enable 8-bit formats in storage and uniform buffers.
+#extension GL_EXT_shader_8bit_storage : require
+```
 
 These extensions are specific to GLSL and don't have an equivalent in HLSL.
 
@@ -265,30 +271,38 @@ single-precision float and the `mediump` qualifier for a half-precision float.
 GLSL compilers for Vulkan interpret the legacy `lowp` qualifier as `mediump`.
 Some examples of relaxed precision:
 
-    mediump vec4 my_vector; // Suggest 16-bit half precision
-    highp mat4 my_matrix;   // Suggest 32-bit single precision
+```glsl
+mediump vec4 my_vector; // Suggest 16-bit half precision
+highp mat4 my_matrix;   // Suggest 32-bit single precision
+```
 
 ### Explicit precision in GLSL
 
 Include the `GL_EXT_shader_explicit_arithmetic_types_float16` extension in your
 GLSL code to enable use of 16-bit floating point types:
 
-    #extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+```glsl
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+```
 
 Declare 16-bit floating point scalar, vector, and matrix types in GLSL using the
 following keywords:
 
-    float16_t   f16vec2     f16vec3    f16vec4
-    f16mat2     f16mat3     f16mat4
-    f16mat2x2   f16mat2x3   f16mat2x4
-    f16mat3x2   f16mat3x3   f16mat3x4
-    f16mat4x2   f16mat4x3   f16mat4x4
+```glsl
+float16_t   f16vec2     f16vec3    f16vec4
+f16mat2     f16mat3     f16mat4
+f16mat2x2   f16mat2x3   f16mat2x4
+f16mat3x2   f16mat3x3   f16mat3x4
+f16mat4x2   f16mat4x3   f16mat4x4
+```
 
 Declare 16-bit integer scalar and vector types in GLSL using the following
 keywords:
 
-    int16_t     i16vec2     i16vec3    i16vec4
-    uint16_t    u16vec2     u16vec3    u16vec4
+```glsl
+int16_t     i16vec2     i16vec3    i16vec4
+uint16_t    u16vec2     u16vec3    u16vec4
+```
 
 ### Relaxed precision in HLSL
 
@@ -300,9 +314,11 @@ target hardware. A minimal precision 16-bit float is specified by the
 specified by the `min16int` and `min16uint` keywords respectively. Additional
 examples of minimal precision declarations include the following:
 
-    // Four element vector and four-by-four matrix types
-    min16float4 my_vector4;
-    min16float4x4 my_matrix4x4;
+```hlsl
+// Four element vector and four-by-four matrix types
+min16float4 my_vector4;
+min16float4x4 my_matrix4x4;
+```
 
 ### Explicit precision in HLSL
 
@@ -311,9 +327,11 @@ keywords. Signed and unsigned 16-bit integers are specified by the `int16_t`
 and `uint16_t` keywords respectively. Additional examples of explicit precision
 declarations include the following:
 
-    // Four element vector and four-by-four matrix types
-    half4 my_vector4;
-    half4x4 my_matrix4x4;
+```hlsl
+// Four element vector and four-by-four matrix types
+half4 my_vector4;
+half4x4 my_matrix4x4;
+```
 
 > [!NOTE]
 > **Note:** When using the open source [DirectXShaderCompiler](https://github.com/microsoft/DirectXShaderCompiler) to compile HLSL code for Vulkan using 16-bit types, the  

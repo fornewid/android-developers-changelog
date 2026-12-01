@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/pathways/android-basics-compose-unit-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # Introduction to SQL
 
 
@@ -39,4 +41,4 @@ Congratulations on finishing the first pathway! In this pathway you learned abou
 ## Quiz
 
 Test your knowledge and earn your Introduction to SQL badge.
-[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-1/android-basics-compose-unit-6-pathway-1)
+[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-1/android-basics-compose-unit-6-pathway-1.md.txt)

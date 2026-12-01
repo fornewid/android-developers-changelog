@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/edge-to-edge-manually
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Calling [`enableEdgeToEdge`](https://developer.android.com/reference/androidx/core/view/WindowCompat.md.txt#enableEdgeToEdge(android.view.Window)) encapsulates the logic needed to be truly
 [backward compatible](https://medium.com/androiddevelopers/is-your-app-providing-a-backward-compatible-edge-to-edge-experience-2479267073a0) and is therefore the recommended way to set up an
 edge-to-edge display. Refer to the [Compose](https://developer.android.com/develop/ui/compose/system/insets-ui.md.txt) and [Views](https://developer.android.com/develop/ui/views/layout/edge-to-edge.md.txt) documentation

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/move-foc
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 [`FocusManager`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusManager.md.txt) lets you move focus directionally or clear it entirely.
 Use [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt) for direct component targeting (see [Programmatically request focus](https://developer.android.com/develop/ui/compose/touch-input/focus/request-focus.md.txt)).
 

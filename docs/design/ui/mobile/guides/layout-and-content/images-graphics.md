@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/im
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 ![](https://developer.android.com/static/images/design/ui/mobile/graphics_11.png)
 
 While your app could contain only text and color, you might want to add more

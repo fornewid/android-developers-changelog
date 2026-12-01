@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/navscen
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Nav UI with Scene Decorators Recipe
 
 This recipe demonstrates how to add UI elements such as top app bars and navigation bars or rails that you'd like to add at the scene, rather than nav entry level. To do this, it uses the scene decorator API.

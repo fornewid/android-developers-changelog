@@ -4,11 +4,13 @@ url: https://developer.android.com/develop/ui/views/components/settings/use-save
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/components/settings/llms.txt
+
 # Use saved Preference values
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 This document describes how to store and use
-[`Preference`](https://developer.android.com/jetpack/androidx/releases/preference) values that are saved by
+[`Preference`](https://developer.android.com/jetpack/androidx/releases/preference.md.txt) values that are saved by
 the Preference library.
 
 ## Preference data storage
@@ -18,14 +20,14 @@ This section describes how a `Preference` can persist data.
 ### SharedPreferences
 
 By default, a `Preference` uses
-[`SharedPreferences`](https://developer.android.com/reference/android/content/SharedPreferences) to save
+[`SharedPreferences`](https://developer.android.com/reference/android/content/SharedPreferences.md.txt) to save
 values. The `SharedPreferences` API supports reading and writing simple
 key-value pairs from a file that is saved across application sessions. The
 Preference library uses a private `SharedPreferences` instance so that only your
 application can access it.
 
 As an example, assume the following
-[`SwitchPreferenceCompat`](https://developer.android.com/reference/androidx/preference/SwitchPreferenceCompat):
+[`SwitchPreferenceCompat`](https://developer.android.com/reference/androidx/preference/SwitchPreferenceCompat.md.txt):
 
 ```xml
 <SwitchPreferenceCompat
@@ -53,14 +55,14 @@ other devices and platforms. Similarly, if your application has configuration
 options that are device-specific, each user on the device has separate settings,
 making `SharedPreferences` a less-than-ideal solution.
 
-A [`PreferenceDataStore`](https://developer.android.com/reference/androidx/preference/PreferenceDataStore)
+A [`PreferenceDataStore`](https://developer.android.com/reference/androidx/preference/PreferenceDataStore.md.txt)
 lets you use a custom storage backend to persist `Preference` values. For more
-information, see [Use a custom datastore](https://developer.android.com/develop/ui/views/components/settings/use-saved-values#custom-data-store).
+information, see [Use a custom datastore](https://developer.android.com/develop/ui/views/components/settings/use-saved-values.md.txt#custom-data-store).
 
 ## Read Preference values
 
 To retrieve the `SharedPreferences` object that is being used, call
-[`PreferenceManager.getDefaultSharedPreferences()`](https://developer.android.com/reference/androidx/preference/PreferenceManager#getDefaultSharedPreferences(android.content.Context)).
+[`PreferenceManager.getDefaultSharedPreferences()`](https://developer.android.com/reference/androidx/preference/PreferenceManager.md.txt#getDefaultSharedPreferences(android.content.Context)).
 Although this method works from anywhere in your application, we recommend that
 you split your app into layers. For more information, see [Data
 layer](https://developer.android.com/topic/architecture/data-layer).
@@ -96,8 +98,8 @@ String name = sharedPreferences.getString("signature", "");
 To listen for changes to `Preference` values, you can choose between two
 interfaces:
 
-- [`Preference.OnPreferenceChangeListener`](https://developer.android.com/reference/androidx/preference/Preference.OnPreferenceChangeListener)
-- [`SharedPreferences.OnSharedPreferenceChangeListener`](https://developer.android.com/reference/android/content/SharedPreferences.OnSharedPreferenceChangeListener)
+- [`Preference.OnPreferenceChangeListener`](https://developer.android.com/reference/androidx/preference/Preference.OnPreferenceChangeListener.md.txt)
+- [`SharedPreferences.OnSharedPreferenceChangeListener`](https://developer.android.com/reference/android/content/SharedPreferences.OnSharedPreferenceChangeListener.md.txt)
 
 The following table shows how the two interfaces differ:
 
@@ -136,7 +138,7 @@ public boolean onPreferenceChange(Preference preference, Object newValue) {
 ```
 
 Next, you need to set this listener directly with
-[`setOnPreferenceChangeListener()`](https://developer.android.com/reference/androidx/preference/Preference#setOnPreferenceChangeListener(androidx.preference.Preference.OnPreferenceChangeListener)),
+[`setOnPreferenceChangeListener()`](https://developer.android.com/reference/androidx/preference/Preference.md.txt#setOnPreferenceChangeListener(androidx.preference.Preference.OnPreferenceChangeListener)),
 as follows:
 
 ### Kotlin
@@ -182,7 +184,7 @@ public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, Strin
 ```
 
 Register the listener using
-[`registerOnSharedPreferenceChangedListener()`](https://developer.android.com/reference/android/content/SharedPreferences#registerOnSharedPreferenceChangeListener(android.content.SharedPreferences.OnSharedPreferenceChangeListener)),
+[`registerOnSharedPreferenceChangedListener()`](https://developer.android.com/reference/android/content/SharedPreferences.md.txt#registerOnSharedPreferenceChangeListener(android.content.SharedPreferences.OnSharedPreferenceChangeListener)),
 as follows:
 
 ### Kotlin
@@ -313,7 +315,7 @@ datastore instead of using the default `SharedPreferences`. You can enable a
 datastore for each `Preference` or for the entire hierarchy.
 
 To enable a custom datastore for a specific `Preference`, call
-[`setPreferenceDataStore()`](https://developer.android.com/reference/androidx/preference/Preference#setPreferenceDataStore(androidx.preference.PreferenceDataStore))
+[`setPreferenceDataStore()`](https://developer.android.com/reference/androidx/preference/Preference.md.txt#setPreferenceDataStore(androidx.preference.PreferenceDataStore))
 on the `Preference`, as shown in the following example:
 
 ### Kotlin

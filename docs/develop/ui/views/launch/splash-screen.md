@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/launch/splash-screen
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/launch/splash-screen/llms.txt
+
 > [!IMPORTANT]
 > **Important:** If you implemented a custom splash screen in Android 11 or lower, migrate your app to the [`SplashScreen`](https://developer.android.com/reference/kotlin/androidx/core/splashscreen/SplashScreen.md.txt) compat library to ensure it displays correctly in Android 12 and higher. For instructions, see [Migrate
 > your existing splash screen implementation to Android 12](https://developer.android.com/develop/ui/views/launch/splash-screen/migrate).

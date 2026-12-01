@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/interoperability-a
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/llms.txt
+
 To use a `WebView` in Jetpack Compose, you must wrap it in an `AndroidView`.
 This guide explains common use cases and how to support them in Compose.
 

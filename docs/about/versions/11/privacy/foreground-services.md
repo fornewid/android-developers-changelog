@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/privacy/foreground-services
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/privacy/llms.txt
+
 Android 11 changes when foreground services can
 access the device's location, camera, and microphone. This helps protect
 sensitive user data.

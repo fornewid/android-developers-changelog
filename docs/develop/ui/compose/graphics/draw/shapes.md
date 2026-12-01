@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/draw/shapes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 With Compose, you can create shapes that are made from polygons. For example,
 you can make the following kinds of shapes:
 ![Blue hexagon in the center of the drawing area](https://developer.android.com/static/develop/ui/compose/images/graphics/shapes/shape_examples_compose.png) **Figure 1**. Examples of different shapes you can make with graphics-shapes library

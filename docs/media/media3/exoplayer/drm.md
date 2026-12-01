@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/drm
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 ExoPlayer uses Android's [`MediaDrm`](https://developer.android.com/reference/android/media/MediaDrm.md.txt) API to support DRM-protected playback.
 The minimum Android versions required for different supported DRM schemes, along
 with the streaming formats for which they're supported, are described in the

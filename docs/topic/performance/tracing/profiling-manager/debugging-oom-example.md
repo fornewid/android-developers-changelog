@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/tracing/profiling-manager/d
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/tracing/llms.txt
+
 Out of Memory (`OutOfMemoryError`) crashes occur when your app exhausts its
 allocated Java heap and can't fulfill a new memory allocation. Stack traces from
 [`OutOfMemoryError`](https://developer.android.com/reference/java/lang/OutOfMemoryError.md.txt) crash reports rarely reveal the root cause because they

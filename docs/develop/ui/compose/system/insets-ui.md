@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/insets-ui
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Once your Activity has taken control of handling all insets, you can use Compose
 APIs to verify that content isn't obscured and interactable elements don't
 overlap with the system UI. These APIs also synchronize your app's layout with
@@ -56,24 +58,24 @@ For example, `Modifier.windowInsetsPadding(WindowInsets.safeDrawing)` applies
 the safe drawing insets as padding on all 4 sides.
 
 There are also several built-in utility methods for the most common inset types.
-[`Modifier.safeDrawingPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/safeDrawingPadding.modifier#(androidx.compose.ui.Modifier).safeDrawingPadding()) is one such method, equivalent to
+[`Modifier.safeDrawingPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/safeDrawingPadding.modifier.md.txt#(androidx.compose.ui.Modifier).safeDrawingPadding()) is one such method, equivalent to
 `Modifier.windowInsetsPadding(WindowInsets.safeDrawing)`. The following table
 lists the built-in padding modifiers and the [`WindowInsets`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/WindowInsets.md.txt) type that each
 one applies:
 
 |---|---|
-| [`Modifier.safeDrawingPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/safeDrawingPadding.modifier#(androidx.compose.ui.Modifier).safeDrawingPadding()) | [`WindowInsets.safeDrawing`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).safeDrawing()) |
+| [`Modifier.safeDrawingPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/safeDrawingPadding.modifier.md.txt#(androidx.compose.ui.Modifier).safeDrawingPadding()) | [`WindowInsets.safeDrawing`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).safeDrawing()) |
 | [`Modifier.safeGesturesPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/safeGesturesPadding.modifier.md.txt#(androidx.compose.ui.Modifier).safeGesturesPadding()) | [`WindowInsets.safeGestures`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).safeGestures()) |
-| [`Modifier.safeContentPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/safeContentPadding.modifier#(androidx.compose.ui.Modifier).safeContentPadding()) | [`WindowInsets.safeContent`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).safeContent()) |
-| [`Modifier.statusBarsPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/statusBarsPadding.modifier#(androidx.compose.ui.Modifier).statusBarsPadding()) | [`WindowInsets.statusBars`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).statusBars()) |
-| [`Modifier.navigationBarsPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/navigationBarsPadding.modifier#(androidx.compose.ui.Modifier).navigationBarsPadding()) | [`WindowInsets.navigationBars`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).navigationBars()) |
+| [`Modifier.safeContentPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/safeContentPadding.modifier.md.txt#(androidx.compose.ui.Modifier).safeContentPadding()) | [`WindowInsets.safeContent`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).safeContent()) |
+| [`Modifier.statusBarsPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/statusBarsPadding.modifier.md.txt#(androidx.compose.ui.Modifier).statusBarsPadding()) | [`WindowInsets.statusBars`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).statusBars()) |
+| [`Modifier.navigationBarsPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/navigationBarsPadding.modifier.md.txt#(androidx.compose.ui.Modifier).navigationBarsPadding()) | [`WindowInsets.navigationBars`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).navigationBars()) |
 | [`Modifier.captionBarPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/captionBarPadding.modifier.md.txt#(androidx.compose.ui.Modifier).captionBarPadding()) | [`WindowInsets.captionBar`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).captionBar()) |
 | [`Modifier.systemBarsPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/systemBarsPadding.modifier.md.txt#(androidx.compose.ui.Modifier).systemBarsPadding()) | [`WindowInsets.systemBars`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).systemBars()) |
 | [`Modifier.imePadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/imePadding.modifier.md.txt#(androidx.compose.ui.Modifier).imePadding()) | [`WindowInsets.ime`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).ime()) |
-| [`Modifier.systemGesturesPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/systemGesturesPadding.modifier#(androidx.compose.ui.Modifier).systemGesturesPadding()) | [`WindowInsets.systemGestures`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).systemGestures()) |
+| [`Modifier.systemGesturesPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/systemGesturesPadding.modifier.md.txt#(androidx.compose.ui.Modifier).systemGesturesPadding()) | [`WindowInsets.systemGestures`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).systemGestures()) |
 | [`Modifier.mandatorySystemGesturesPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/mandatorySystemGesturesPadding.modifier.md.txt#(androidx.compose.ui.Modifier).mandatorySystemGesturesPadding()) | [`WindowInsets.mandatorySystemGestures`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).mandatorySystemGestures()) |
-| [`Modifier.displayCutoutPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/displayCutoutPadding.modifier#(androidx.compose.ui.Modifier).displayCutoutPadding()) | [`WindowInsets.displayCutout`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).displayCutout()) |
-| [`Modifier.waterfallPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/waterfallPadding.modifier#(androidx.compose.ui.Modifier).waterfallPadding()) | [`WindowInsets.waterfall`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).waterfall()) |
+| [`Modifier.displayCutoutPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/displayCutoutPadding.modifier.md.txt#(androidx.compose.ui.Modifier).displayCutoutPadding()) | [`WindowInsets.displayCutout`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).displayCutout()) |
+| [`Modifier.waterfallPadding()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/waterfallPadding.modifier.md.txt#(androidx.compose.ui.Modifier).waterfallPadding()) | [`WindowInsets.waterfall`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).waterfall()) |
 
 For what each inset type covers, see [About window insets](https://developer.android.com/develop/ui/compose/system/insets.md.txt#inset-fundamentals).
 
@@ -84,7 +86,7 @@ the component to be the size of the insets:
 
 |---|---|
 | [`Modifier.windowInsetsStartWidth(windowInsets: WindowInsets)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/windowInsetsStartWidth.modifier.md.txt#(androidx.compose.ui.Modifier).windowInsetsStartWidth(androidx.compose.foundation.layout.WindowInsets)) | Applies the start side of windowInsets as the width (like `Modifier.width`) |
-| [`Modifier.windowInsetsEndWidth(windowInsets: WindowInsets)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/windowInsetsEndWidth.modifier#(androidx.compose.ui.Modifier).windowInsetsEndWidth(androidx.compose.foundation.layout.WindowInsets)) | Applies the end side of windowInsets as the width (like `Modifier.width`) |
+| [`Modifier.windowInsetsEndWidth(windowInsets: WindowInsets)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/windowInsetsEndWidth.modifier.md.txt#(androidx.compose.ui.Modifier).windowInsetsEndWidth(androidx.compose.foundation.layout.WindowInsets)) | Applies the end side of windowInsets as the width (like `Modifier.width`) |
 | [`Modifier.windowInsetsTopHeight(windowInsets: WindowInsets)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/windowInsetsTopHeight.modifier.md.txt#(androidx.compose.ui.Modifier).windowInsetsTopHeight(androidx.compose.foundation.layout.WindowInsets)) | Applies the top side of windowInsets as the height (like `Modifier.height`) |
 | [`Modifier.windowInsetsBottomHeight(windowInsets: WindowInsets)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/windowInsetsBottomHeight.modifier.md.txt#(androidx.compose.ui.Modifier).windowInsetsBottomHeight(androidx.compose.foundation.layout.WindowInsets)) | Applies the bottom side of windowInsets as the height (like `Modifier.height`) |
 
@@ -173,7 +175,7 @@ This behavior is accomplished through communication between all
 `windowInsetsPadding` modifiers, and can be influenced in a couple of other
 ways.
 
-[`Modifier.consumeWindowInsets(insets: WindowInsets)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/consumeWindowInsets.modifier#(androidx.compose.ui.Modifier).consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets)) also consumes insets
+[`Modifier.consumeWindowInsets(insets: WindowInsets)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/consumeWindowInsets.modifier.md.txt#(androidx.compose.ui.Modifier).consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets)) also consumes insets
 in the same way as [`Modifier.windowInsetsPadding`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/windowInsetsPadding.modifier.md.txt#(androidx.compose.ui.Modifier).windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets)), but it doesn't apply
 the consumed insets as padding. This is useful in combination with the inset
 size modifiers, to indicate to siblings that a certain amount of insets have
@@ -199,7 +201,7 @@ Column(Modifier.verticalScroll(rememberScrollState())) {
 
 <br />
 
-[`Modifier.consumeWindowInsets(paddingValues: PaddingValues)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/consumeWindowInsets.modifier#(androidx.compose.ui.Modifier).consumeWindowInsets(androidx.compose.foundation.layout.PaddingValues)) behaves very
+[`Modifier.consumeWindowInsets(paddingValues: PaddingValues)`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/consumeWindowInsets.modifier.md.txt#(androidx.compose.ui.Modifier).consumeWindowInsets(androidx.compose.foundation.layout.PaddingValues)) behaves very
 similarly to the version with a [`WindowInsets`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/WindowInsets.md.txt) argument, but takes an
 arbitrary [`PaddingValues`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/PaddingValues.md.txt) to consume. This is useful for informing
 children when padding or spacing is provided by some other mechanism than the

@@ -4,31 +4,33 @@ url: https://developer.android.com/design/ui/ai-glasses
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/llms.txt
+
 ![](http://developer.android.com/static/images/design/ui/glasses/hero-full-v2.png)
 
 ### Design for intelligent eyewear
 
-Intelligent eyewear is designed for all-day wear, providing convenient, hands-free access to information. Design intelligent, augmented experiences that enhance a user's focus and presence in the real world. Extend your app to audio and display glasses with design guidance and UI kits. [Foundations guide](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles)
+Intelligent eyewear is designed for all-day wear, providing convenient, hands-free access to information. Design intelligent, augmented experiences that enhance a user's focus and presence in the real world. Extend your app to audio and display glasses with design guidance and UI kits. [Foundations guide](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles.md.txt)
 
 ## Get started
 
-[![](http://developer.android.com/static/images/design/ui/wear/surfaces.svg)](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles) Guides
+[![](http://developer.android.com/static/images/design/ui/wear/surfaces.svg)](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles.md.txt) Guides
 
-### [Principles](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles)
+### [Principles](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles.md.txt)
 
-Fundamental concepts and principles to get started designing for audio and display glasses. [Go to foundations](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles) [![](http://developer.android.com/static/images/design/ui/mobile/get-started-layout-content.svg)](http://developer.android.com/design/ui/ai-glasses/guides/surfaces/overview) Guides
+Fundamental concepts and principles to get started designing for audio and display glasses. [Go to foundations](http://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles.md.txt) [![](http://developer.android.com/static/images/design/ui/mobile/get-started-layout-content.svg)](http://developer.android.com/design/ui/ai-glasses/guides/surfaces/overview.md.txt) Guides
 
-### [Surfaces](http://developer.android.com/design/ui/ai-glasses/guides/surfaces/overview)
+### [Surfaces](http://developer.android.com/design/ui/ai-glasses/guides/surfaces/overview.md.txt)
 
-What are the different design context touchpoints, these can include home, system ui, and your app view. [Go to guidance](http://developer.android.com/design/ui/ai-glasses/guides/surfaces/overview) [![](http://developer.android.com/static/images/design/ui/mobile/get-started-patterns.svg)](http://developer.android.com/design/ui/ai-glasses/guides/interaction/inputs) Guides
+What are the different design context touchpoints, these can include home, system ui, and your app view. [Go to guidance](http://developer.android.com/design/ui/ai-glasses/guides/surfaces/overview.md.txt) [![](http://developer.android.com/static/images/design/ui/mobile/get-started-patterns.svg)](http://developer.android.com/design/ui/ai-glasses/guides/interaction/inputs.md.txt) Guides
 
-### [Interactions \& Patterns](http://developer.android.com/design/ui/ai-glasses/guides/interaction/inputs)
+### [Interactions \& Patterns](http://developer.android.com/design/ui/ai-glasses/guides/interaction/inputs.md.txt)
 
-Interaction patterns that help your users understand, interact with, and control their experience in your app. Common patterns include audio patterns, gestures, and feedback. [Go to guidance](http://developer.android.com/design/ui/ai-glasses/guides/interaction/inputs) [![](http://developer.android.com/static/images/design/ui/mobile/get-started-styles.svg)](http://developer.android.com/design/ui/ai-glasses/guides/styles/overview) Guides
+Interaction patterns that help your users understand, interact with, and control their experience in your app. Common patterns include audio patterns, gestures, and feedback. [Go to guidance](http://developer.android.com/design/ui/ai-glasses/guides/interaction/inputs.md.txt) [![](http://developer.android.com/static/images/design/ui/mobile/get-started-styles.svg)](http://developer.android.com/design/ui/ai-glasses/guides/styles/overview.md.txt) Guides
 
-### [Styles](http://developer.android.com/design/ui/ai-glasses/guides/styles/overview)
+### [Styles](http://developer.android.com/design/ui/ai-glasses/guides/styles/overview.md.txt)
 
-Learn about Jetpack Compose Glimmer's design language, a simplified theme for optimal visibility on glasses. [Go to style](http://developer.android.com/design/ui/ai-glasses/guides/styles/overview)
+Learn about Jetpack Compose Glimmer's design language, a simplified theme for optimal visibility on glasses. [Go to style](http://developer.android.com/design/ui/ai-glasses/guides/styles/overview.md.txt)
 
 ## Bring augmented experiences to your users
 
@@ -76,8 +78,8 @@ Introduce users to audio and display glasses with ready-to-use animations with t
 
 ## Develop for audio and display glasses
 
-[![](http://developer.android.com/static/design/ui/tv/images/landing/develop.svg)](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build) Guides
+[![](http://developer.android.com/static/design/ui/tv/images/landing/develop.svg)](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build.md.txt) Guides
 
-### [Developer guides](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build)
+### [Developer guides](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build.md.txt)
 
-Use our developer guides and references to build your app's design. [See developer guides](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build)
+Use our developer guides and references to build your app's design. [See developer guides](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build.md.txt)

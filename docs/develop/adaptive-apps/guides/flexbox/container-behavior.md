@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/flexbox/containe
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/adaptive-apps/guides/flexbox/llms.txt
+
 To configure the behavior of the `FlexBox` container, create a `FlexBoxConfig`
 block and supply it using the `config` parameter.
 

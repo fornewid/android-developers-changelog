@@ -6,7 +6,7 @@ source: md.txt
 
 By default, R8 makes a lot of optimizations to improve performance and size, but
 the optimizations might not work for your app immediately. If you're turning on
-R8 (or enabling [full mode](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally#use-compat)) in a big app for the first time, try
+R8 (or enabling [full mode](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally.md.txt#use-compat)) in a big app for the first time, try
 to adopt optimizations incrementally: temporarily turn off obfuscation and
 enable R8 for portions of code at a time, rather than for all the code in your
 app. We recommend taking this incremental approach during local development, but
@@ -65,7 +65,7 @@ Note that obfuscation can make debugging more difficult, which is why we
 recommend addressing tree shaking issues first.
 
 For more information about deobfuscating stack traces, see
-[Recover the original stack trace](https://developer.android.com/topic/performance/app-optimization/test-and-troubleshoot-the-optimization#recover-original-stack-trace).
+[Recover the original stack trace](https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization.md.txt#unclear-or).
 
 ## Limit the optimization scope
 
@@ -83,7 +83,7 @@ later; this is generally a stop-gap solution to work around problem areas.
 
 For example, if part of your app uses Gson heavily and is causing problems with
 optimization, the ideal fix is to add more
-[targeted keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules) or move to a codegen solution. But
+[targeted keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt) or move to a codegen solution. But
 to unblock optimizing the rest of the app, you can place the code defining your
 Gson types in a dedicated subpackage, and add a rule like this to your
 `proguard-rules.pro` file:
@@ -104,7 +104,7 @@ optimization of the rest of the app:
 ### Remove package-wide keep rules
 
 Once your app functions correctly with package-wide keep rules, you should go
-back and either add [targeted keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules), or remove the
+back and either add [targeted keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt), or remove the
 reflection usage or library which necessitates the keep rule in the first place.
 
 For example, keeping all rules which extend a certain class is extremely common
@@ -115,7 +115,7 @@ annotation. Each of these are supported ways to define keep rules so that you
 don't need package-wide keep rules in your final, fully optimized app.
 
 If reflection is present in your own codebase, you can replace package-wide
-keep rules with [Jetpack Keep](https://developer.android.com/topic/performance/app-optimization/jetpack-keep-annotations). The generated rules are conditional: R8
+keep rules with [Jetpack Keep](https://developer.android.com/topic/performance/app-optimization/jetpack-keep-annotations.md.txt). The generated rules are conditional: R8
 keeps the target of a reflective call only if it also keeps the code that makes
-the call. To migrate a package, use the [Jetpack Keep lint checks](https://developer.android.com/topic/performance/app-optimization/jetpack-keep-annotations#lint) to
+the call. To migrate a package, use the [Jetpack Keep lint checks](https://developer.android.com/topic/performance/app-optimization/jetpack-keep-annotations.md.txt#lint) to
 find and annotate its reflective calls, and then remove the package-wide rule.

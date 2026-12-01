@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/llms.txt
+
 Many composables have built-in support for taps or clicks and include an
 `onClick` lambda. For example, you can create a clickable `Surface` that
 includes all Material Design behavior appropriate for interaction with surfaces:

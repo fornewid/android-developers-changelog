@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camera-intents
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/llms.txt
+
 To perform basic camera actions like capturing a photo or video using the
 device's default camera application, you don't need to integrate with a [Camera
 library](https://developer.android.com/media/camera/choose-camera-library). Instead, use an [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt).

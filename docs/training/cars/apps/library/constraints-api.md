@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/library/constraints-api
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 Different cars can allow for differing numbers of
 [`Item`](https://developer.android.com/reference/androidx/car/app/model/Item.md.txt) instances to be displayed to the user at a time. Use the
 [`ConstraintManager`](https://developer.android.com/reference/androidx/car/app/constraints/ConstraintManager.md.txt) to check the content limit at runtime and to set the

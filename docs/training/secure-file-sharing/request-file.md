@@ -4,9 +4,11 @@ url: https://developer.android.com/training/secure-file-sharing/request-file
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/secure-file-sharing/llms.txt
+
 When an app wants to access a file shared by another app, the requesting app (the client)
 usually sends a request to the app sharing the files (the server). In most cases, the request
-starts an `https://developer.android.com/reference/android/app/Activity` in the server app that displays the files it can share.
+starts an `Activity` in the server app that displays the files it can share.
 The user picks a file, after which the server app returns the file's content URI to the
 client app.
 
@@ -18,15 +20,15 @@ content URI from the server app, and opens the file using the content URI.
 
 
 To request a file from the server app, the client app calls
-`https://developer.android.com/reference/android/app/Activity#startActivityForResult(android.content.Intent, int)` with an
-`https://developer.android.com/reference/android/content/Intent` containing the action such as
-`https://developer.android.com/reference/android/content/Intent#ACTION_PICK` and a MIME type that the client app
+`startActivityForResult` with an
+`Intent` containing the action such as
+`ACTION_PICK` and a MIME type that the client app
 can handle.
 
 
 For example, the following code snippet demonstrates how to send an
-`https://developer.android.com/reference/android/content/Intent` to a server app in order to start the
-`https://developer.android.com/reference/android/app/Activity` described in [Sharing a file](https://developer.android.com/training/secure-file-sharing/share-file#SendURI):
+`Intent` to a server app in order to start the
+`Activity` described in [Sharing a file](https://developer.android.com/training/secure-file-sharing/share-file.md.txt#SendURI):
 
 ### Kotlin
 
@@ -90,24 +92,24 @@ public class MainActivity extends Activity {
 
 
 The server app sends the file's content URI back to the client app in an
-`https://developer.android.com/reference/android/content/Intent`. This `https://developer.android.com/reference/android/content/Intent` is passed to the client
-app in its override of `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)`. Once
+`Intent`. This `Intent` is passed to the client
+app in its override of `onActivityResult()`. Once
 the client app has the file's content URI, it can access the file by getting its
-`https://developer.android.com/reference/java/io/FileDescriptor`.
+`FileDescriptor`.
 
 
 File security is preserved in this process only as long as you properly parse the content URI
 that the client app receives. When parsing content, you must ensure that this URI does not point
 to anything outside of the intended directory, ensuring that no
-[path traversal](https://developer.android.com/privacy-and-security/risks/path-traversal) is being attempted.
+[path traversal](https://developer.android.com/privacy-and-security/risks/path-traversal.md.txt) is being attempted.
 Only the client app should gain access to the file, and only for the permissions granted by the
 server app. Permissions are temporary, so once the client app's task stack is finished, the
 file is no longer accessible outside the server app.
 
 
 The next snippet demonstrates how the client app handles the
-`https://developer.android.com/reference/android/content/Intent` sent from the server app, and how the client app gets the
-`https://developer.android.com/reference/java/io/FileDescriptor` using the content URI:
+`Intent` sent from the server app, and how the client app gets the
+`FileDescriptor` using the content URI:
 
 ### Kotlin
 
@@ -193,11 +195,11 @@ public override fun onActivityResult(requestCode: Int, resultCode: Int, returnIn
 ```
 
 
-The method `https://developer.android.com/reference/android/content/ContentResolver#openFileDescriptor(android.net.Uri, java.lang.String)`
-returns a `https://developer.android.com/reference/android/os/ParcelFileDescriptor` for the file. From this object, the client
-app gets a `https://developer.android.com/reference/java/io/FileDescriptor` object, which it can then use to read the file.
+The method `openFileDescriptor()`
+returns a `ParcelFileDescriptor` for the file. From this object, the client
+app gets a `FileDescriptor` object, which it can then use to read the file.
 
 For additional related information, refer to:
 
-- [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters)
-- [Retrieving Data from the Provider](https://developer.android.com/guide/topics/providers/content-provider-basics#SimpleQuery)
+- [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters.md.txt)
+- [Retrieving Data from the Provider](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#SimpleQuery)

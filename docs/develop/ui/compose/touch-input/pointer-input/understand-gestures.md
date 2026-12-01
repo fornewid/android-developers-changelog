@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/llms.txt
+
 [Video](https://www.youtube.com/watch?v=1tkVjBxdGrk)
 
 There are several terms and concepts that are important to understand

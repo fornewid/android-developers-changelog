@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/14/changes/non-sdk-14
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/14/llms.txt
+
 Android 14 includes updated lists of restricted non-SDK
 interfaces based on collaboration with Android developers and the latest
 internal testing. Whenever possible, we make sure that public alternatives are

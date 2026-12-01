@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/support-differen
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 > [!NOTE]
 > **Note:** For apps that target Android 16 (API level 36), the system ignores screen orientation, aspect ratio, and app resizablility restrictions to improve the layout of apps on form factors with smallest width \>= 600dp. See [App
 > orientation, aspect ratio, and resizability](https://developer.android.com/develop/ui/compose/layouts/adaptive/app-orientation-aspect-ratio-resizability).

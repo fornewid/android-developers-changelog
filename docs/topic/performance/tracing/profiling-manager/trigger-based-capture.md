@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/tracing/profiling-manager/t
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/tracing/llms.txt
+
 On Android 16 (API level 36) and higher, `ProfilingManager` lets you capture
 profiles automatically in response to system triggers, such as [Application Not
 Responding (ANR)](https://developer.android.com/topic/performance/anrs/keep-your-app-responsive) errors, Out of Memory (`OutOfMemoryError`) crashes, or app

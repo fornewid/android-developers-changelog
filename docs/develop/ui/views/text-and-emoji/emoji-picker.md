@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/text-and-emoji/emoji-picker
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 The Emoji Picker is a UI solution that offers a modern look and feel, up-to-date
 emoji, and ease of use. Users can browse and select emoji and their variants
 or choose from their recently-used emoji.
@@ -105,10 +107,11 @@ Your app must target Android 5.0 (API level 21) or higher.
 1. Import `androidx.emoji2:emojipicker:$version` in your app's `build.gradle`
    file.
 
-       dependencies {
-           implementation "androidx.emoji2:emojipicker:$version"
-       }
-
+   ```groovy
+   dependencies {
+       implementation "androidx.emoji2:emojipicker:$version"
+   }
+   ```
 2. Inflate the Emoji Picker view, and optionally set `emojiGridRows` and
    `emojiGridColumns`.
 
@@ -116,29 +119,33 @@ Your app must target Android 5.0 (API level 21) or higher.
    - Row count is calculated based on the parent view height and the value of `emojiGridColumns`.
    - Use a float value for `emojiGridRows` to indicate that the user can scroll for more emoji.
 
-       <androidx.emoji2.emojipicker.EmojiPickerView
-           android:id="@+id/emoji_picker"
-           android:layout_width="match_parent"
-           android:layout_height="match_parent"
-           app:emojiGridColumns="9" />
+   ```xml
+   <androidx.emoji2.emojipicker.EmojiPickerView
+       android:id="@+id/emoji_picker"
+       android:layout_width="match_parent"
+       android:layout_height="match_parent"
+       app:emojiGridColumns="9" />
+   ```
 
-       val emojiPickerView = EmojiPickerView(context).apply {
-           emojiGridColumns = 15
-           layoutParams = ViewGroup.LayoutParams(
-               ViewGroup.LayoutParams.MATCH_PARENT,
-               ViewGroup.LayoutParams.MATCH_PARENT
-           )
-       }
+   ```kotlin
+   val emojiPickerView = EmojiPickerView(context).apply {
+       emojiGridColumns = 15
+       layoutParams = ViewGroup.LayoutParams(
+           ViewGroup.LayoutParams.MATCH_PARENT,
+           ViewGroup.LayoutParams.MATCH_PARENT
+       )
+   }
 
-       findViewById<ViewGroup>(R.id.emoji_picker_layout).addView(emojiPickerView)
-
+   findViewById<ViewGroup>(R.id.emoji_picker_layout).addView(emojiPickerView)
+   ```
 3. Use `setOnEmojiPickedListener()` to append the selected emoji to a view.
    For example, to append to an `EditText`, do the following:
 
-       emojiPickerView.setOnEmojiPickedListener {
-           findViewById<EditText>(R.id.edit_text).append(it.emoji)
-       }
-
+   ```kotlin
+   emojiPickerView.setOnEmojiPickedListener {
+       findViewById<EditText>(R.id.edit_text).append(it.emoji)
+   }
+   ```
 4. Optionally set `RecentEmojiProvider`, see sample app for an example
    implementation.
 
@@ -146,15 +153,17 @@ Your app must target Android 5.0 (API level 21) or higher.
    attributes and apply the style to the `EmojiPickerView`. For example,
    overriding `colorControlNormal` changes the category icon color.
 
-       <style name="CustomStyle" >
-           <item name="colorControlNormal">#FFC0CB</item>
-       </style>
-       <androidx.emoji2.emojipicker.EmojiPickerView
-           android:id="@+id/emoji_picker"
-           android:layout_width="match_parent"
-           android:layout_height="match_parent"
-           android:theme="@style/CustomStyle"
-           app:emojiGridColumns="9" />
+   ```xml
+   <style name="CustomStyle" >
+       <item name="colorControlNormal">#FFC0CB</item>
+   </style>
+   <androidx.emoji2.emojipicker.EmojiPickerView
+       android:id="@+id/emoji_picker"
+       android:layout_width="match_parent"
+       android:layout_height="match_parent"
+       android:theme="@style/CustomStyle"
+       app:emojiGridColumns="9" />
+   ```
 
 ## Sample App
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/sensors-and-location/llms.txt
+
 The Android platform provides two sensors that let you determine the position
 of a device: the geomagnetic field sensor and the accelerometer. The Android
 platform also provides a sensor that lets you determine how close the face of
@@ -31,7 +33,7 @@ such as shake, tilt, or thrust (for more information, see [Motion sensors](https
 
 
 The geomagnetic field sensor and accelerometer return multi-dimensional arrays
-of sensor values for each `https://developer.android.com/reference/android/hardware/SensorEvent`. For example,
+of sensor values for each `SensorEvent`. For example,
 the geomagnetic field sensor provides geomagnetic field strength values for
 each of the three coordinate axes during a single sensor event. Likewise, the
 accelerometer sensor measures the acceleration applied to the device during a
@@ -45,25 +47,25 @@ supported on the Android platform.
 
 | Sensor | Sensor event data | Description | Units of measure |
 |---|---|---|---|
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GAME_ROTATION_VECTOR` | `SensorEvent.values[0]` | Rotation vector component along the x axis (x \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GAME_ROTATION_VECTOR` | `SensorEvent.values[1]` | Rotation vector component along the y axis (y \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GAME_ROTATION_VECTOR` | `SensorEvent.values[2]` | Rotation vector component along the z axis (z \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GEOMAGNETIC_ROTATION_VECTOR` | `SensorEvent.values[0]` | Rotation vector component along the x axis (x \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GEOMAGNETIC_ROTATION_VECTOR` | `SensorEvent.values[1]` | Rotation vector component along the y axis (y \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_GEOMAGNETIC_ROTATION_VECTOR` | `SensorEvent.values[2]` | Rotation vector component along the z axis (z \* sin(θ/2)). | Unitless |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD` | `SensorEvent.values[0]` | Geomagnetic field strength along the x axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD` | `SensorEvent.values[1]` | Geomagnetic field strength along the y axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD` | `SensorEvent.values[2]` | Geomagnetic field strength along the z axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[0]` | Geomagnetic field strength (without hard iron calibration) along the x axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[1]` | Geomagnetic field strength (without hard iron calibration) along the y axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[2]` | Geomagnetic field strength (without hard iron calibration) along the z axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[3]` | Iron bias estimation along the x axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[4]` | Iron bias estimation along the y axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[5]` | Iron bias estimation along the z axis. | μT |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ORIENTATION`^1^ | `SensorEvent.values[0]` | Azimuth (angle around the z-axis). | Degrees |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ORIENTATION`^1^ | `SensorEvent.values[1]` | Pitch (angle around the x-axis). | Degrees |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_ORIENTATION`^1^ | `SensorEvent.values[2]` | Roll (angle around the y-axis). | Degrees |
-| `https://developer.android.com/reference/android/hardware/Sensor#TYPE_PROXIMITY` | `SensorEvent.values[0]` | Distance from object.^2^ | cm |
+| `TYPE_GAME_ROTATION_VECTOR` | `SensorEvent.values[0]` | Rotation vector component along the x axis (x \* sin(θ/2)). | Unitless |
+| `TYPE_GAME_ROTATION_VECTOR` | `SensorEvent.values[1]` | Rotation vector component along the y axis (y \* sin(θ/2)). | Unitless |
+| `TYPE_GAME_ROTATION_VECTOR` | `SensorEvent.values[2]` | Rotation vector component along the z axis (z \* sin(θ/2)). | Unitless |
+| `TYPE_GEOMAGNETIC_ROTATION_VECTOR` | `SensorEvent.values[0]` | Rotation vector component along the x axis (x \* sin(θ/2)). | Unitless |
+| `TYPE_GEOMAGNETIC_ROTATION_VECTOR` | `SensorEvent.values[1]` | Rotation vector component along the y axis (y \* sin(θ/2)). | Unitless |
+| `TYPE_GEOMAGNETIC_ROTATION_VECTOR` | `SensorEvent.values[2]` | Rotation vector component along the z axis (z \* sin(θ/2)). | Unitless |
+| `TYPE_MAGNETIC_FIELD` | `SensorEvent.values[0]` | Geomagnetic field strength along the x axis. | μT |
+| `TYPE_MAGNETIC_FIELD` | `SensorEvent.values[1]` | Geomagnetic field strength along the y axis. | μT |
+| `TYPE_MAGNETIC_FIELD` | `SensorEvent.values[2]` | Geomagnetic field strength along the z axis. | μT |
+| `TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[0]` | Geomagnetic field strength (without hard iron calibration) along the x axis. | μT |
+| `TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[1]` | Geomagnetic field strength (without hard iron calibration) along the y axis. | μT |
+| `TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[2]` | Geomagnetic field strength (without hard iron calibration) along the z axis. | μT |
+| `TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[3]` | Iron bias estimation along the x axis. | μT |
+| `TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[4]` | Iron bias estimation along the y axis. | μT |
+| `TYPE_MAGNETIC_FIELD_UNCALIBRATED` | `SensorEvent.values[5]` | Iron bias estimation along the z axis. | μT |
+| `TYPE_ORIENTATION`^1^ | `SensorEvent.values[0]` | Azimuth (angle around the z-axis). | Degrees |
+| `TYPE_ORIENTATION`^1^ | `SensorEvent.values[1]` | Pitch (angle around the x-axis). | Degrees |
+| `TYPE_ORIENTATION`^1^ | `SensorEvent.values[2]` | Roll (angle around the y-axis). | Degrees |
+| `TYPE_PROXIMITY` | `SensorEvent.values[0]` | Distance from object.^2^ | cm |
 
 
 ^**1**^This sensor was deprecated in Android 2.2 (API
@@ -207,12 +209,12 @@ angle is 0. As a result, the orientation sensor was deprecated in Android
 4.4W (API level 20).
 
 Instead of using raw data from the orientation sensor, we recommend that you
-use the `https://developer.android.com/reference/android/hardware/SensorManager#getRotationMatrix(float[], float[], float[], float[])`
+use the `getRotationMatrix()`
 method in conjunction with the
-`https://developer.android.com/reference/android/hardware/SensorManager#getOrientation(float[], float[])` method
+`getOrientation()` method
 to compute orientation values, as shown in the following code sample. As part
 of this process, you can use the
-`https://developer.android.com/reference/android/hardware/SensorManager#remapCoordinateSystem(float[], int, int, float[])`
+`remapCoordinateSystem()`
 method to translate the orientation values to your application's frame of
 reference.
 
@@ -426,9 +428,9 @@ higher, this sensor is
 This sensor provides raw field strength data (in μT) for each of the three coordinate axes.
 Usually, you do not need to use this sensor directly. Instead, you can use the rotation vector
 sensor to determine raw rotational movement or you can use the accelerometer and geomagnetic field
-sensor in conjunction with the `https://developer.android.com/reference/android/hardware/SensorManager#getRotationMatrix(float[], float[], float[], float[])` method to obtain the rotation matrix and the inclination matrix. You can then
-use these matrices with the `https://developer.android.com/reference/android/hardware/SensorManager#getOrientation(float[], float[])`
-and `https://developer.android.com/reference/android/hardware/SensorManager#getInclination(float[])` methods to obtain azimuth
+sensor in conjunction with the `getRotationMatrix()` method to obtain the rotation matrix and the inclination matrix. You can then
+use these matrices with the `getOrientation()`
+and `getInclination()` methods to obtain azimuth
 and geomagnetic inclination data.
 
 **Note:**When testing your app, you can improve
@@ -603,7 +605,7 @@ public class SensorActivity extends Activity implements SensorEventListener {
 **Note:** Some proximity sensors return binary values that represent
 "near" or "far." In this case, the sensor usually reports its maximum range value in the far state
 and a lesser value in the near state. Typically, the far value is a value \> 5 cm, but this can vary
-from sensor to sensor. You can determine a sensor's maximum range by using the `https://developer.android.com/reference/android/hardware/Sensor#getMaximumRange()` method.
+from sensor to sensor. You can determine a sensor's maximum range by using the `getMaximumRange()` method.
 
 ### You should also read
 

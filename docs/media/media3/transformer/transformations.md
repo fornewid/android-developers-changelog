@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/transformations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 [Jetpack Media3 Transformer](https://developer.android.com/media/media3/transformer.md.txt) enables editing, converting, and exporting media
 assets on Android. This page explains how to configure core transformations:
 

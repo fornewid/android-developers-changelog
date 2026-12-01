@@ -4,6 +4,8 @@ url: https://developer.android.com/ai/hybrid
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ai/llms.txt
+
 Google provides an extensive selection of industry-leading AI models and APIs
 for both cloud-based and on-device inference. Hybrid inference lets you
 seamlessly balance AI workloads between the local device and the cloud,

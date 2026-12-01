@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/troubleshooting
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 - [Why can't I access local files in the demo app?](https://developer.android.com/media/media3/transformer/troubleshooting.md.txt#local-files)
 - [Why does exporting fail on a specific device?](https://developer.android.com/media/media3/transformer/troubleshooting.md.txt#device-specific)
 - [Does Transformer support transforming (or recording) remote media](https://developer.android.com/media/media3/transformer/troubleshooting.md.txt#remote-media)

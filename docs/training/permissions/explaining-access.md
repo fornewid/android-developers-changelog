@@ -15,11 +15,11 @@ the permissions related to location, microphone, and camera, as long as you
 
 In particular, make sure you do the following in your app:
 
-- Wait to access the device's camera until the user has granted the [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA) permission to your app.
-- Wait to access the device's microphone until the user has granted the [`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#RECORD_AUDIO) permission to your app.
-- Wait until the user interacts with a feature in your app that requires location before you request the [`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_COARSE_LOCATION) permission or the [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION) permission, as described in the guide on how to [request location
+- Wait to access the device's camera until the user has granted the [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission.md.txt#CAMERA) permission to your app.
+- Wait to access the device's microphone until the user has granted the [`RECORD_AUDIO`](https://developer.android.com/reference/android/Manifest.permission.md.txt#RECORD_AUDIO) permission to your app.
+- Wait until the user interacts with a feature in your app that requires location before you request the [`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_COARSE_LOCATION) permission or the [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION) permission, as described in the guide on how to [request location
   permissions](https://developer.android.com/training/location/permissions#request-location-access-runtime).
-- Wait until the user grants your app either the `ACCESS_COARSE_LOCATION` permission or the `ACCESS_FINE_LOCATION` permission before you request the [`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_BACKGROUND_LOCATION) permission.
+- Wait until the user grants your app either the `ACCESS_COARSE_LOCATION` permission or the `ACCESS_FINE_LOCATION` permission before you request the [`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_BACKGROUND_LOCATION) permission.
 
 ## Privacy Dashboard
 
@@ -44,8 +44,8 @@ complete the following steps:
 
 1. Add an activity that, when started, provides some rationale for why your app
    performs a particular type of data access action. Within this activity, set the
-   [`android:permission`](https://developer.android.com/guide/topics/manifest/activity-element#prmsn) attribute
-   to [`START_VIEW_PERMISSION_USAGE`](https://developer.android.com/reference/android/Manifest.permission#START_VIEW_PERMISSION_USAGE).
+   [`android:permission`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#prmsn) attribute
+   to [`START_VIEW_PERMISSION_USAGE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#START_VIEW_PERMISSION_USAGE).
 
    If your app targets Android 12 or higher, you must explicitly
    [define a value for the `android:exported`
@@ -75,8 +75,8 @@ complete the following steps:
    when the access occurred, handle the extras that the system includes when it
    invokes the permission usage intent:
 
-   - If the system invokes `ACTION_VIEW_PERMISSION_USAGE`, your app can retrieve a value for [`EXTRA_PERMISSION_GROUP_NAME`](https://developer.android.com/reference/android/content/Intent#EXTRA_PERMISSION_GROUP_NAME).
-   - If the system invokes `ACTION_VIEW_PERMISSION_USAGE_FOR_PERIOD`, your app can retrieve values for `EXTRA_PERMISSION_GROUP_NAME`, [`EXTRA_ATTRIBUTION_TAGS`](https://developer.android.com/reference/android/content/Intent#EXTRA_ATTRIBUTION_TAGS), [`EXTRA_START_TIME`](https://developer.android.com/reference/android/content/Intent#EXTRA_START_TIME), and [`EXTRA_END_TIME`](https://developer.android.com/reference/android/content/Intent#EXTRA_END_TIME).
+   - If the system invokes `ACTION_VIEW_PERMISSION_USAGE`, your app can retrieve a value for [`EXTRA_PERMISSION_GROUP_NAME`](https://developer.android.com/reference/android/content/Intent.md.txt#EXTRA_PERMISSION_GROUP_NAME).
+   - If the system invokes `ACTION_VIEW_PERMISSION_USAGE_FOR_PERIOD`, your app can retrieve values for `EXTRA_PERMISSION_GROUP_NAME`, [`EXTRA_ATTRIBUTION_TAGS`](https://developer.android.com/reference/android/content/Intent.md.txt#EXTRA_ATTRIBUTION_TAGS), [`EXTRA_START_TIME`](https://developer.android.com/reference/android/content/Intent.md.txt#EXTRA_START_TIME), and [`EXTRA_END_TIME`](https://developer.android.com/reference/android/content/Intent.md.txt#EXTRA_END_TIME).
 
 Depending on which intent filters you add, users see an information icon
 next to your app's name on certain screens:
@@ -106,7 +106,7 @@ Figure 2 shows an example screenshot that contains the icons.
 If your app supports immersive mode or a full-screen UI, the indicators might
 momentarily overlap your app's UI. To help adapt your UI to these indicators,
 the system introduces the
-[`getPrivacyIndicatorBounds()`](https://developer.android.com/reference/android/view/WindowInsets.Builder#setPrivacyIndicatorBounds(android.graphics.Rect))
+[`getPrivacyIndicatorBounds()`](https://developer.android.com/reference/android/view/WindowInsets.Builder.md.txt#setPrivacyIndicatorBounds(android.graphics.Rect))
 method, which the following code snippet demonstrates. Using this API, you can
 identify the bounds where the indicators might appear. You might then decide to
 organize your screen's UI differently.
@@ -130,7 +130,7 @@ view.setOnApplyWindowInsetsListener { view, windowInsets ->
 ![Quick settings tiles are labeled 'Camera access' and
 'Mic access'](https://developer.android.com/static/images/training/permissions/mic-camera-toggles.svg) **Figure 3.** Microphone and camera toggles in Quick Settings.
 
-On [supported devices](https://developer.android.com/training/permissions/explaining-access#toggles-check-device-support) that run
+On [supported devices](https://developer.android.com/training/permissions/explaining-access.md.txt#toggles-check-device-support) that run
 Android 12 or higher, users can enable and disable camera and
 microphone access for all apps on the device by pressing a single toggle
 option. Users can access the toggleable options from [Quick
@@ -144,7 +144,7 @@ The camera and microphone toggles affect all apps on the device:
   Additionally, [motion sensors are
   rate-limited](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-rate-limiting),
   regardless of whether you declare the
-  [`HIGH_SAMPLING_RATE_SENSORS`](https://developer.android.com/reference/android/Manifest.permission#HIGH_SAMPLING_RATE_SENSORS)
+  [`HIGH_SAMPLING_RATE_SENSORS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#HIGH_SAMPLING_RATE_SENSORS)
   permission.
 
   > [!NOTE]

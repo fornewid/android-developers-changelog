@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/segmented-butto
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 Use a segmented button to let users choose from a set of options, side-by-side.
 There are two types of segmented buttons:
 

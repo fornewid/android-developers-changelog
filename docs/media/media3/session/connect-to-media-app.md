@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/session/connect-to-media-app
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/llms.txt
+
 There are two ways to connect to a Media app:
 
 1. `MediaController`

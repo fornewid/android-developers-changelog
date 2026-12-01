@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/tracing/profiling-manager/u
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/tracing/llms.txt
+
 Whether you capture an [app-driven profile](https://developer.android.com/topic/performance/tracing/profiling-manager/how-to-capture.md.txt) or a [trigger-based profile](https://developer.android.com/topic/performance/tracing/profiling-manager/trigger-based-capture.md.txt),
 `ProfilingManager` saves the completed file on the device and delivers a
 `ProfilingResult` to your registered callback. Call

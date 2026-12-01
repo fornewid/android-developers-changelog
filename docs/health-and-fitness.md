@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/llms.txt
+
 ![](http://developer.android.com/static/images/health-and-fitness/hero-2.png) ![](http://developer.android.com/static/images/dev-center/icons/health-and-fitness.svg)Developer center
 
 ### Android Health \& Fitness
@@ -41,7 +43,7 @@ Learn how to supplement your Wear OS app with high-quality sensor data in a powe
 
 ## Health Connect Jetpack Library 1.1.0 is now stable
 
-We are excited to announce that the Health Connect Jetpack library has reached its 1.1.0 stable release. This milestone provides developers with the confidence and reliability needed to build production-ready health and fitness experiences at scale. [View release notes](http://developer.android.com/jetpack/androidx/releases/health-connect)
+We are excited to announce that the Health Connect Jetpack library has reached its 1.1.0 stable release. This milestone provides developers with the confidence and reliability needed to build production-ready health and fitness experiences at scale. [View release notes](http://developer.android.com/jetpack/androidx/releases/health-connect.md.txt)
 
 ## Featured guides and resources
 

@@ -124,8 +124,6 @@ class is derived from `NavDirections` and stores the associated action ID and
 `float` parameter. The returned `NavDirections` object can then be passed
 directly to `navigate()`, as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 override fun onClick(v: View) {
     val amount: Float = ...
@@ -133,19 +131,6 @@ override fun onClick(v: View) {
         SpecifyAmountFragmentDirections
             .actionSpecifyAmountFragmentToConfirmationFragment(amount)
     v.findNavController().navigate(action)
-}
-```
-
-### Java
-
-```java
-@Override
-public void onClick(View view) {
-    float amount = ...;
-    action =
-        SpecifyAmountFragmentDirections
-            .actionSpecifyAmountFragmentToConfirmationFragment(amount);
-    Navigation.findNavController(view).navigate(action);
 }
 ```
 
@@ -255,26 +240,12 @@ method, `actionSpecifyAmountFragmentToConfirmationFragment()`, which returns a
 `NavDirections` object. This returned `NavDirections` object can then be passed
 directly to `navigate()`, as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 override fun onClick(view: View) {
     val action =
         SpecifyAmountFragmentDirections
             .actionSpecifyAmountFragmentToConfirmationFragment()
     view.findNavController().navigate(action)
-}
-```
-
-### Java
-
-```java
-@Override
-public void onClick(View view) {
-    NavDirections action =
-        SpecifyAmountFragmentDirections
-            .actionSpecifyAmountFragmentToConfirmationFragment();
-    Navigation.findNavController(view).navigate(action);
 }
 ```
 

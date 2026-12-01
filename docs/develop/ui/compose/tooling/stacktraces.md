@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/tooling/stacktraces
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/tooling/llms.txt
+
 Jetpack Compose executes your code in multiple different phases, which causes
 some parts of the `@Composable` function to be executed separately from each
 other. Crashes in these phases can result in stack traces that are hard to

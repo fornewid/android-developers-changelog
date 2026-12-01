@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-1-1-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 # Android plugin for Gradle, revision 1.1.0 (February 2015)
 
 Dependencies:
@@ -30,4 +32,4 @@ General Notes:
       - Modified dependency resolution to compare the dependencies of an app under test and the test app. If an artifact with the same version is found for both apps, it's not included with the test app and is packaged only with the app under test. If an artifact with a different version is found for both apps, the build fails.
     - Added support for `anyDpi` [resource
       qualifier](https://developer.android.com/guide/topics/resources/providing-resources) in resource merger.
-    - Improved evaluation and IDE sync speeds for projects with a large number of Android [modules](https://developer.android.com/studio/projects).
+    - Improved evaluation and IDE sync speeds for projects with a large number of Android [modules](https://developer.android.com/studio/projects.md.txt).

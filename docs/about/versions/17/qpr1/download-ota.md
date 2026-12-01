@@ -4,12 +4,14 @@ url: https://developer.android.com/about/versions/17/qpr1/download-ota
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/llms.txt
+
 Applying an OTA image can help you recover a device that received an OTA update
 for an Android 17 Beta build but wouldn't start up
 after the update was installed. If you are trying to get Android 17 on your
 device but you aren't trying to recover from a failed OTA update, see [Get
 Android 17](https://developer.android.com/about/versions/17/get) instead.
-Building on the [initial release of Android 17](https://developer.android.com/about/versions/17), we continue to update the platform with fixes and improvements that are then rolled out to supported devices. These releases happen on a quarterly cadence through *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to Google Pixel devices as part of *Feature Drops* .
+Building on the [initial release of Android 17](https://developer.android.com/about/versions/17.md.txt), we continue to update the platform with fixes and improvements that are then rolled out to supported devices. These releases happen on a quarterly cadence through *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to Google Pixel devices as part of *Feature Drops* .
 
 <br />
 
@@ -58,7 +60,7 @@ We also deliver flashable images at each milestone, so you can choose the
 approach that works best for your test environment.
 
 Use the following links and instructions to update your supported device to the
-latest build. See [Get Android 17](https://developer.android.com/about/versions/17/get) for
+latest build. See [Get Android 17](https://developer.android.com/about/versions/17/get.md.txt) for
 other ways to get Android 17 for testing and development.
 
 ## Apply an OTA image
@@ -69,7 +71,7 @@ Download an OTA device image from the following table and apply it by following
 the [updating instructions](https://developers.google.com/android/ota#instructions) listed on [Full OTA Images for Nexus and Pixel
 Devices](https://developers.google.com/android/ota).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/17/qpr1/download-ota#public) at any time.
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/17/qpr1/download-ota.md.txt#public) at any time.
 
 <br />
 

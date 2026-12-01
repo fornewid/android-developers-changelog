@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/xr/gemini
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 <br />
 
 

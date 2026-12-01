@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/deeplin
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Custom DeepLinkSerializer Recipe
 
 This recipe demonstrates how to use a custom `DeepLinkSerializer` in Navigation 3 using `UriDeepLinkMatcher` and Kotlinx Serialization.

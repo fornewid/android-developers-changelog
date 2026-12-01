@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/shared-elements/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/animation/shared-elements/llms.txt
+
 | Sample | Demo | Link |
 |---|---|---|
 | Basic shared element with caller managed visibility: Two boxes moving around |   | [SharedElementWithCallerManagedVisibility](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/animation/animation/integration-tests/animation-demos/src/main/java/androidx/compose/animation/demos/sharedelement/CallerManagedVisibilityDemo.kt;l=47;drc=c5f36c050e6ec86e8a504031b3cd7602a11f4d9e) |

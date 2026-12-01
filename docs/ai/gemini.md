@@ -4,6 +4,8 @@ url: https://developer.android.com/ai/gemini
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ai/gemini/llms.txt
+
 The Gemini Pro and Gemini Flash model families offer Android developers
 multimodal AI capabilities, running inference in the cloud and processing image,
 audio, video, and text inputs in Android apps.

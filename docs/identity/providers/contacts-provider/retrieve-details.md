@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/providers/contacts-provider/retrieve
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/providers/contacts-provider/llms.txt
+
 This lesson shows how to retrieve detail data for a contact, such as email addresses, phone
 numbers, and so forth. It's the details that users are looking for when they retrieve a contact.
 You can give them all the details for a contact, or only display details of a particular type,
@@ -11,35 +13,36 @@ such as email addresses.
 
 
 The steps in this lesson assume that you already have a
-`https://developer.android.com/reference/android/provider/ContactsContract.Contacts` row for a contact the user has picked.
-The [Retrieving contact names](https://developer.android.com/identity/providers/contacts-provider/retrieve-names) lesson shows how to
+`ContactsContract.Contacts` row for a contact the user has picked.
+The [Retrieving contact names](https://developer.android.com/identity/providers/contacts-provider/retrieve-names.md.txt) lesson shows how to
 retrieve a list of contacts.
 
 ## Retrieve all details for a contact
 
 
 To retrieve all the details for a contact, search the
-`https://developer.android.com/reference/android/provider/ContactsContract.Data` table for any rows that contain the contact's
-`https://developer.android.com/reference/android/provider/ContactsContract.ContactsColumns#LOOKUP_KEY`. This column is available in
-the `https://developer.android.com/reference/android/provider/ContactsContract.Data` table, because the Contacts
-Provider makes an implicit join between the `https://developer.android.com/reference/android/provider/ContactsContract.Contacts`
-table and the `https://developer.android.com/reference/android/provider/ContactsContract.Data` table. The
-`https://developer.android.com/reference/android/provider/ContactsContract.ContactsColumns#LOOKUP_KEY` column is described
-in more detail in the [Retrieving contact names](https://developer.android.com/identity/providers/contacts-provider/retrieve-names) lesson.
+`ContactsContract.Data` table for any rows that contain the contact's
+`LOOKUP_KEY`. This column is available in
+the `ContactsContract.Data` table, because the Contacts
+Provider makes an implicit join between the `ContactsContract.Contacts`
+table and the `ContactsContract.Data` table. The
+`LOOKUP_KEY` column is described
+in more detail in the [Retrieving contact names](https://developer.android.com/identity/providers/contacts-provider/retrieve-names.md.txt) lesson.
 
 
 **Note:** Retrieving all the details for a contact reduces the performance of a
 device, because it needs to retrieve all of the columns in the
-`https://developer.android.com/reference/android/provider/ContactsContract.Data` table. Consider the performance impact before
+`ContactsContract.Data` table. Consider the performance impact before
 you use this technique.
 
 ### Request permissions
 
 
 To read from the Contacts Provider, your app must have
-`https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS` permission.
+`READ_CONTACTS` permission.
 To request this permission, add the following child element of
-`https://developer.android.com/guide/topics/manifest/manifest-element` to your manifest file:
+`
+<manifest>` to your manifest file:
 
 ```xml
     <uses-permission android:name="android.permission.READ_CONTACTS" />
@@ -52,9 +55,9 @@ Depending on the data type a row contains, it may use only a few columns or many
 the data is in different columns depending on the data type.
 To ensure you get all the possible columns for all possible data types, you need to add all the
 column names to your projection. Always retrieve
-`https://developer.android.com/reference/android/provider/BaseColumns#_ID` if you're binding the result
-`https://developer.android.com/reference/android/database/Cursor` to a `https://developer.android.com/reference/android/widget/ListView`; otherwise, the binding
-won't work. Also retrieve `https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#MIMETYPE`
+`Data._ID` if you're binding the result
+`Cursor` to a `ListView`; otherwise, the binding
+won't work. Also retrieve `Data.MIMETYPE`
 so you can identify the data type of each row you retrieve. For example:
 
 ### Kotlin
@@ -108,14 +111,14 @@ private val PROJECTION: Array<out String> = arrayOf(
 
 
 This projection retrieves all the columns for a row in the
-`https://developer.android.com/reference/android/provider/ContactsContract.Data` table, using the column names defined in
-the `https://developer.android.com/reference/android/provider/ContactsContract.Data` class.
+`ContactsContract.Data` table, using the column names defined in
+the `ContactsContract.Data` class.
 
 
 Optionally, you can also use any other column constants defined in or inherited by the
-`https://developer.android.com/reference/android/provider/ContactsContract.Data` class. Notice, however, that the columns
-`https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#SYNC1` through
-`https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#SYNC4` are meant to be used by sync
+`ContactsContract.Data` class. Notice, however, that the columns
+`SYNC1` through
+`SYNC4` are meant to be used by sync
 adapters, so their data is not useful.
 
 ### Define the selection criteria
@@ -123,7 +126,7 @@ adapters, so their data is not useful.
 
 Define a constant for your selection clause, an array to hold selection arguments, and a
 variable to hold the selection value. Use
-the `https://developer.android.com/reference/android/provider/ContactsContract.ContactsColumns#LOOKUP_KEY` column to
+the `Contacts.LOOKUP_KEY` column to
 find the contact. For example:
 
 ### Kotlin
@@ -167,9 +170,9 @@ possibility of malicious SQL injection.
 ### Define the sort order
 
 
-Define the sort order you want in the resulting `https://developer.android.com/reference/android/database/Cursor`. To
+Define the sort order you want in the resulting `Cursor`. To
 keep all rows for a particular data type together, sort by
-`https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#MIMETYPE`. This query argument
+`Data.MIMETYPE`. This query argument
 groups all email rows together, all phone rows together, and so forth. For example:
 
 ### Kotlin
@@ -192,7 +195,7 @@ private const val SORT_ORDER = ContactsContract.Data.MIMETYPE
 
 
 **Note:** Some data types don't use a subtype, so you can't sort on subtype.
-Instead, you have to iterate through the returned `https://developer.android.com/reference/android/database/Cursor`,
+Instead, you have to iterate through the returned `Cursor`,
 determine the data type of the current row, and store data for rows that use a subtype. When
 you finish reading the cursor, you can then sort each data type by subtype and display the
 results.
@@ -202,15 +205,15 @@ results.
 
 Always do retrievals from the Contacts Provider (and all other content providers) in a
 background thread. Use the Loader framework defined by the
-`https://developer.android.com/reference/androidx/loader/app/LoaderManager` class and the
-`https://developer.android.com/reference/androidx/loader/app/LoaderManager.LoaderCallbacks` interface to do background
+`LoaderManager` class and the
+`LoaderManager.LoaderCallbacks` interface to do background
 retrievals.
 
 
 When you're ready to retrieve the rows, initialize the loader framework by
-calling `https://developer.android.com/reference/androidx/loader/app/LoaderManager#initLoader(int, android.os.Bundle, android.support.v4.app.LoaderManager.LoaderCallbacks<D>)`. Pass an
+calling `initLoader()`. Pass an
 integer identifier to the method; this identifier is passed to
-`https://developer.android.com/reference/androidx/loader/app/LoaderManager.LoaderCallbacks` methods. The identifier helps you
+`LoaderManager.LoaderCallbacks` methods. The identifier helps you
 use multiple loaders in an app by allowing you to differentiate between them.
 
 
@@ -249,11 +252,11 @@ public class DetailsFragment extends Fragment implements
 ### Implement onCreateLoader()
 
 
-Implement the `https://developer.android.com/reference/androidx/loader/app/LoaderManager.LoaderCallbacks#onCreateLoader(int, android.os.Bundle)` method, which is called by the loader framework immediately after you call
-`https://developer.android.com/reference/androidx/loader/app/LoaderManager#initLoader(int, android.os.Bundle, android.support.v4.app.LoaderManager.LoaderCallbacks<D>)`. Return a
-`https://developer.android.com/reference/androidx/loader/content/CursorLoader` from this method. Since you're searching
-the `https://developer.android.com/reference/android/provider/ContactsContract.Data` table, use the constant
-`https://developer.android.com/reference/android/provider/ContactsContract.Data#CONTENT_URI` as the content URI.
+Implement the `onCreateLoader()` method, which is called by the loader framework immediately after you call
+`initLoader()`. Return a
+`CursorLoader` from this method. Since you're searching
+the `ContactsContract.Data` table, use the constant
+`Data.CONTENT_URI` as the content URI.
 For example:
 
 ### Kotlin
@@ -310,9 +313,9 @@ override fun onCreateLoader(loaderId: Int, args: Bundle?): Loader<Cursor> {
 
 
 Implement the
-`https://developer.android.com/reference/androidx/loader/app/LoaderManager.LoaderCallbacks#onLoadFinished(android.support.v4.content.Loader<D>, D)`
+`onLoadFinished()`
 method. The loader framework calls
-`https://developer.android.com/reference/androidx/loader/app/LoaderManager.LoaderCallbacks#onLoadFinished(android.support.v4.content.Loader<D>, D)`
+`onLoadFinished()`
 when the Contacts Provider returns the results of the query. For example:
 
 ### Kotlin
@@ -348,10 +351,10 @@ when the Contacts Provider returns the results of the query. For example:
 ```
 
 
-The method `https://developer.android.com/reference/androidx/loader/app/LoaderManager.LoaderCallbacks#onLoaderReset(android.support.v4.content.Loader<D>)` is invoked when the loader framework detects that the data backing the result
-`https://developer.android.com/reference/android/database/Cursor` has changed. At this point, remove any existing references
-to the `https://developer.android.com/reference/android/database/Cursor` by setting them to null. If you don't, the loader
-framework won't destroy the old `https://developer.android.com/reference/android/database/Cursor`, and you'll get a memory
+The method `onLoaderReset()` is invoked when the loader framework detects that the data backing the result
+`Cursor` has changed. At this point, remove any existing references
+to the `Cursor` by setting them to null. If you don't, the loader
+framework won't destroy the old `Cursor`, and you'll get a memory
 leak. For example:
 
 ### Kotlin
@@ -391,28 +394,28 @@ leak. For example:
 
 Retrieving a specific data type for a contact, such as all the emails, follows the same pattern
 as retrieving all details. These are the only changes you need to make to the code
-listed in [Retrieve all details for a contact](https://developer.android.com/identity/providers/contacts-provider/retrieve-details#RetrieveAll):
+listed in [Retrieve all details for a contact](https://developer.android.com/identity/providers/contacts-provider/retrieve-details.md.txt#RetrieveAll):
 
 
 Projection
 :
     Modify your projection to retrieve the columns that are specific to the
     data type. Also modify the projection to use the column name constants defined in the
-    `https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds` subclass corresponding to the
+    `ContactsContract.CommonDataKinds` subclass corresponding to the
     data type.
 
 
 Selection
 :
     Modify the selection text to search for the
-    `https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#MIMETYPE` value that's specific to
+    `MIMETYPE` value that's specific to
     your data type.
 
 
 Sort order
 :
     Since you're only selecting a single detail type, don't group the returned
-    `https://developer.android.com/reference/android/database/Cursor` by `https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#MIMETYPE`.
+    `Cursor` by `Data.MIMETYPE`.
 
 
 These modifications are described in the following sections.
@@ -421,8 +424,8 @@ These modifications are described in the following sections.
 
 
 Define the columns you want to retrieve, using the column name constants in the subclass
-of `https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds` for the data type.
-If you plan to bind your `https://developer.android.com/reference/android/database/Cursor` to a `https://developer.android.com/reference/android/widget/ListView`,
+of `ContactsContract.CommonDataKinds` for the data type.
+If you plan to bind your `Cursor` to a `ListView`,
 be sure to retrieve the `_ID` column. For example, to retrieve email data, define the
 following projection:
 
@@ -451,21 +454,21 @@ private val PROJECTION: Array<String> = arrayOf(
 
 
 Notice that this projection uses the column names defined in the class
-`https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds.Email`, instead of the column names
-defined in the class `https://developer.android.com/reference/android/provider/ContactsContract.Data`. Using the email-specific
+`ContactsContract.CommonDataKinds.Email`, instead of the column names
+defined in the class `ContactsContract.Data`. Using the email-specific
 column names makes the code more readable.
 
 
 In the projection, you can also use any of the other columns defined in the
-`https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds` subclass.
+`ContactsContract.CommonDataKinds` subclass.
 
 ### Define selection criteria
 
 
 Define a search text expression that retrieves rows for a specific contact's
-`https://developer.android.com/reference/android/provider/ContactsContract.ContactsColumns#LOOKUP_KEY` and the
-`https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#MIMETYPE` of the details you
-want. Enclose the `https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#MIMETYPE` value in
+`LOOKUP_KEY` and the
+`Data.MIMETYPE` of the details you
+want. Enclose the `MIMETYPE` value in
 single quotes by concatenating a "`'`" (single-quote) character to the start and end
 of the constant; otherwise, the provider interprets the constant as a variable name rather
 than as a string value. You don't need to use a placeholder for this value, because you're
@@ -505,11 +508,11 @@ private val selectionArgs: Array<String> = arrayOf("")
 ### Define a sort order
 
 
-Define a sort order for the returned `https://developer.android.com/reference/android/database/Cursor`. Since you're retrieving a
-specific data type, omit the sort on `https://developer.android.com/reference/android/provider/ContactsContract.DataColumns#MIMETYPE`.
+Define a sort order for the returned `Cursor`. Since you're retrieving a
+specific data type, omit the sort on `MIMETYPE`.
 Instead, if the type of detail data you're searching includes a subtype, sort on it.
 For example, for email data you can sort on
-`https://developer.android.com/reference/android/provider/ContactsContract.CommonDataKinds.CommonColumns#TYPE`:
+`Email.TYPE`:
 
 ### Kotlin
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/save-state
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 The following sections describe strategies for saving your back stack and
 storing state associated with entries on your back stack.
 

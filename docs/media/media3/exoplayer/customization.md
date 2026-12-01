@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/customization
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 At the core of the ExoPlayer library is the `Player` interface. A `Player`
 exposes traditional high-level media player functionality such as the ability to
 buffer media, play, pause and seek. The default implementation `ExoPlayer` is

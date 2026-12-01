@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/android/anti-piracy
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This guide describes how to use the anti-piracy feature to secure your
 Android games.
 
@@ -25,12 +27,11 @@ it.
 To turn on the anti-piracy feature for your Android game:
 
 1. Follow the steps described in
-   [Set Up Your Game](https://developer.android.com/games/pgs/console/enable-features) to add your Android game
+   [Set Up Your Game](https://developer.android.com/games/pgs/console/setup.md.txt#add-game-to-play-console) to add your Android game
    to the Google Play Console, if you have not done so already.
 
-2. In the [Google Play Console](https://play.google.com/console/), open the **Settings** tab, click
-   **Game projects** and select your Game Project from the list.
-   Select your game to manage Play Games Services settings.
+2. In the [Google Play Console](https://play.google.com/console/), select your game, and then go to
+   **Grow users \> Play Games Services \> Setup and management \> Configuration**.
 
 3. In the **Play Games Services configuration** page, go to the
    **Credentials** section. Then, select an existing Android credential or add

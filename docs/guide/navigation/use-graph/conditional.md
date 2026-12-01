@@ -35,6 +35,7 @@ the `main_fragment` screen.
 
 Here's the navigation graph for this app:
 
+
 ```xml
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -63,6 +64,8 @@ Here's the navigation graph for this app:
 </navigation>
 ```
 
+<br />
+
 `MainFragment` contains a button that the user can click to view their profile.
 If the user wants to see the profile screen, they must first authenticate. This
 interaction is modeled using two separate fragments, but it depends on shared
@@ -73,26 +76,9 @@ which implements `ViewModelStoreOwner`. In the following example,
 `requireActivity()` resolves to `MainActivity`, because `MainActivity` hosts
 `ProfileFragment`:
 
-### Kotlin
-
 ```kotlin
 class ProfileFragment : Fragment() {
     private val userViewModel: UserViewModel by activityViewModels()
-    ...
-}
-```
-
-### Java
-
-```java
-public class ProfileFragment extends Fragment {
-    private UserViewModel userViewModel;
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
-        ...
-    }
     ...
 }
 ```
@@ -103,8 +89,6 @@ to navigate, you should observe this data. Upon navigating to
 present. If the user data is `null`, you then navigate to `LoginFragment`,
 since the user needs to authenticate before seeing their profile. Define the
 deciding logic in your `ProfileFragment`, as shown in the following example:
-
-### Kotlin
 
 ```kotlin
 class ProfileFragment : Fragment() {
@@ -128,32 +112,6 @@ class ProfileFragment : Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class ProfileFragment extends Fragment {
-    private UserViewModel userViewModel;
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
-        final NavController navController = Navigation.findNavController(view);
-        userViewModel.user.observe(getViewLifecycleOwner(), (Observer<User>) user -> {
-            if (user != null) {
-                showWelcomeMessage();
-            } else {
-                navController.navigate(R.id.login_fragment);
-            }
-        });
-    }
-
-    private void showWelcomeMessage() {
-        ...
-    }
-}
-```
-
 If the user data is `null` when they reach the `ProfileFragment`, they are
 redirected to the `LoginFragment`.
 
@@ -165,8 +123,6 @@ value indicating whether the user has successfully logged in. This is the state
 you want to return if the user immediately presses the system back button.
 Setting this state using `SavedStateHandle` ensures that the state persists
 through process death.
-
-### Kotlin
 
 ```kotlin
 class LoginFragment : Fragment() {
@@ -184,34 +140,11 @@ class LoginFragment : Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class LoginFragment extends Fragment {
-    public static String LOGIN_SUCCESSFUL = "LOGIN_SUCCESSFUL"
-
-    private UserViewModel userViewModel;
-    private SavedStateHandle savedStateHandle;
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
-
-        savedStateHandle = Navigation.findNavController(view)
-                .getPreviousBackStackEntry()
-                .getSavedStateHandle();
-        savedStateHandle.set(LOGIN_SUCCESSFUL, false);
-    }
-}
-```
-
 Once the user enters a username and password, they are passed to the
 `UserViewModel` for authentication. If authentication is successful, the
 `UserViewModel` stores the user data. The `LoginFragment` then updates the
 `LOGIN_SUCCESSFUL` value on the `SavedStateHandle` and pops itself off of
 the back stack.
-
-### Kotlin
 
 ```kotlin
 class LoginFragment : Fragment() {
@@ -254,52 +187,6 @@ class LoginFragment : Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class LoginFragment extends Fragment {
-    public static String LOGIN_SUCCESSFUL = "LOGIN_SUCCESSFUL"
-
-    private UserViewModel userViewModel;
-    private SavedStateHandle savedStateHandle;
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
-
-        savedStateHandle = Navigation.findNavController(view)
-                .getPreviousBackStackEntry()
-                .getSavedStateHandle();
-        savedStateHandle.set(LOGIN_SUCCESSFUL, false);
-
-        EditText usernameEditText = view.findViewById(R.id.username_edit_text);
-        EditText passwordEditText = view.findViewById(R.id.password_edit_text);
-        Button loginButton = view.findViewById(R.id.login_button);
-
-        loginButton.setOnClickListener(v -> {
-            String username = usernameEditText.getText().toString();
-            String password = passwordEditText.getText().toString();
-            login(username, password);
-        });
-    }
-
-    private void login(String username, String password) {
-        userViewModel.login(username, password).observe(viewLifecycleOwner, (Observer<LoginResult>) result -> {
-            if (result.success) {
-                savedStateHandle.set(LOGIN_SUCCESSFUL, true);
-                NavHostFragment.findNavController(this).popBackStack();
-            } else {
-                showErrorMessage();
-            }
-        });
-    }
-
-    private void showErrorMessage() {
-        // Display a snackbar error message
-    }
-}
-```
-
 Note that all logic pertaining to authentication is held within
 `UserViewModel`. This is important, as it is not the responsibility of
 either `LoginFragment` or `ProfileFragment` to determine how users are
@@ -314,8 +201,6 @@ Back in the `ProfileFragment`, the `LOGIN_SUCCESSFUL` value stored in the
 user returns to the `ProfileFragment`, the `LOGIN_SUCCESSFUL` value will be
 checked. If the value is `false`, the user can be redirected back to the
 `MainFragment`.
-
-### Kotlin
 
 ```kotlin
 class ProfileFragment : Fragment() {
@@ -338,36 +223,6 @@ class ProfileFragment : Fragment() {
                         navController.navigate(startDestination, null, navOptions)
                     }
                 })
-    }
-
-    ...
-}
-```
-
-### Java
-
-```java
-public class ProfileFragment extends Fragment {
-    ...
-
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        NavController navController = NavHostFragment.findNavController(this);
-
-        NavBackStackEntry navBackStackEntry = navController.getCurrentBackStackEntry();
-        SavedStateHandle savedStateHandle = navBackStackEntry.getSavedStateHandle();
-        savedStateHandle.getLiveData(LoginFragment.LOGIN_SUCCESSFUL)
-                .observe(navBackStackEntry, (Observer<Boolean>) success -> {
-                    if (!success) {
-                        int startDestination = navController.getGraph().getStartDestination();
-                        NavOptions navOptions = new NavOptions.Builder()
-                                .setPopUpTo(startDestination, true)
-                                .build();
-                        navController.navigate(startDestination, null, navOptions);
-                    }
-                });
     }
 
     ...

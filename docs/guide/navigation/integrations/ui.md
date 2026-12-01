@@ -70,17 +70,8 @@ To configure the Navigation button using only the start destination as the
 top-level destination, create an `AppBarConfiguration` object, and pass in the
 corresponding navigation graph, as shown below:
 
-### Kotlin
-
 ```kotlin
 val appBarConfiguration = AppBarConfiguration(navController.graph)
-```
-
-### Java
-
-```java
-AppBarConfiguration appBarConfiguration =
-        new AppBarConfiguration.Builder(navController.getGraph()).build();
 ```
 
 In some cases, you might need to define multiple top-level destinations instead
@@ -90,17 +81,8 @@ hierarchically related to each other and may each have their own set of related
 destinations. For cases like these, you can instead pass a set of destination
 IDs to the constructor, as shown below:
 
-### Kotlin
-
 ```kotlin
 val appBarConfiguration = AppBarConfiguration(setOf(R.id.main, R.id.profile))
-```
-
-### Java
-
-```java
-AppBarConfiguration appBarConfiguration =
-        new AppBarConfiguration.Builder(R.id.main, R.id.profile).build();
 ```
 
 ### Create a Toolbar
@@ -122,8 +104,6 @@ activity, as shown:
 Next, call [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt#setupWithNavController(androidx.appcompat.widget.Toolbar,androidx.navigation.NavController,androidx.navigation.ui.AppBarConfiguration)) from your main activity's
 `onCreate()` method, as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
     setContentView(R.layout.activity_main)
@@ -134,24 +114,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
     val appBarConfiguration = AppBarConfiguration(navController.graph)
     findViewById<Toolbar>(R.id.toolbar)
         .setupWithNavController(navController, appBarConfiguration)
-}
-```
-
-### Java
-
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    setContentView(R.layout.activity_main);
-
-    ...
-
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    AppBarConfiguration appBarConfiguration =
-            new AppBarConfiguration.Builder(navController.getGraph()).build();
-    Toolbar toolbar = findViewById(R.id.toolbar);
-    NavigationUI.setupWithNavController(
-            toolbar, navController, appBarConfiguration);
 }
 ```
 
@@ -168,8 +130,6 @@ stack. You can use [`setFallbackOnNavigateUpListener()`](https://developer.andro
 fallback behavior for when `navigateUp()` would otherwise do nothing, as shown
 in the following example:
 
-### Kotlin
-
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
     ...
@@ -183,24 +143,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
     )
     findViewById<Toolbar>(R.id.toolbar)
         .setupWithNavController(navController, appBarConfiguration)
-}
-```
-
-### Java
-
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    ...
-
-    NavHostFragment navHostFragment = (NavHostFragment) supportFragmentManager.findFragmentById(R.id.nav_host_fragment);
-    NavController navController = navHostFragment.getNavController();
-    AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder()
-        .setFallbackOnNavigateUpListener(::onSupportNavigateUp)
-        .build();
-    Toolbar toolbar = findViewById(R.id.toolbar);
-    NavigationUI.setupWithNavController(
-            toolbar, navController, appBarConfiguration);
 }
 ```
 
@@ -241,8 +183,6 @@ Toolbar and surrounding layout in your activity, as shown below:
 Next, call [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt#setupWithNavController(androidx.appcompat.widget.Toolbar,%20androidx.navigation.NavController,%20androidx.navigation.ui.AppBarConfiguration)) from your main activity's `onCreate`
 method, as shown below:
 
-### Kotlin
-
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
     setContentView(R.layout.activity_main)
@@ -259,25 +199,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
 }
 ```
 
-### Java
-
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    setContentView(R.layout.activity_main);
-
-    ...
-
-    CollapsingToolbarLayout layout = findViewById(R.id.collapsing_toolbar_layout);
-    Toolbar toolbar = findViewById(R.id.toolbar);
-    NavHostFragment navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment);
-    NavController navController = navHostFragment.getNavController();
-    AppBarConfiguration appBarConfiguration =
-            new AppBarConfiguration.Builder(navController.getGraph()).build();
-    NavigationUI.setupWithNavController(layout, toolbar, navController, appBarConfiguration);
-}
-```
-
 ### Action bar
 
 To add navigation support to the default app bar, call
@@ -285,8 +206,6 @@ To add navigation support to the default app bar, call
 method, as shown below. Note that you need to declare your `AppBarConfiguration`
 outside of `onCreate()`, since you also use it when overriding
 `onSupportNavigateUp()`:
-
-### Kotlin
 
 ```kotlin
 private lateinit var appBarConfiguration: AppBarConfiguration
@@ -304,44 +223,13 @@ override fun onCreate(savedInstanceState: Bundle?) {
 }
 ```
 
-### Java
-
-```java
-AppBarConfiguration appBarConfiguration;
-
-...
-
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    ...
-
-    NavHostFragment navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment);
-    NavController navController = navHostFragment.getNavController();
-    appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
-    NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-}
-```
-
 Next, override `onSupportNavigateUp()` to handle Up navigation:
-
-### Kotlin
 
 ```kotlin
 override fun onSupportNavigateUp(): Boolean {
     val navController = findNavController(R.id.nav_host_fragment)
     return navController.navigateUp(appBarConfiguration)
             || super.onSupportNavigateUp()
-}
-```
-
-### Java
-
-```java
-@Override
-public boolean onSupportNavigateUp() {
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    return NavigationUI.navigateUp(navController, appBarConfiguration)
-            || super.onSupportNavigateUp();
 }
 ```
 
@@ -395,8 +283,6 @@ except that you should call [`setupWithNavController()`](https://developer.andro
 fragment's `onViewCreated()` method, instead of initializing them from the
 activity:
 
-### Kotlin
-
 ```kotlin
 override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     val navController = findNavController()
@@ -404,22 +290,6 @@ override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
     view.findViewById<Toolbar>(R.id.toolbar)
             .setupWithNavController(navController, appBarConfiguration)
-}
-```
-
-### Java
-
-```java
-@Override
-public void onViewCreated(@NonNull View view,
-                          @Nullable Bundle savedInstanceState) {
-    NavController navController = Navigation.findNavController(view);
-    AppBarConfiguration appBarConfiguration =
-            new AppBarConfiguration.Builder(navController.getGraph()).build();
-    Toolbar toolbar = view.findViewById(R.id.toolbar);
-
-    NavigationUI.setupWithNavController(
-            toolbar, navController, appBarConfiguration);
 }
 ```
 
@@ -453,10 +323,12 @@ a common `id`, `details_page_fragment`:
 </navigation>
 ```
 
+<br />
+
 ```xml
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
-    ...
+    <!-- ... -->
 
     <item
         android:id="@+id/details_page_fragment"
@@ -465,28 +337,17 @@ a common `id`, `details_page_fragment`:
 </menu>
 ```
 
+<br />
+
 If your menu was added using the Activity's `onCreateOptionsMenu()`, for
 example, you can associate the menu items with destinations by overriding the
 Activity's `onOptionsItemSelected()` to call `onNavDestinationSelected()`, as
 shown in the following example:
 
-### Kotlin
-
 ```kotlin
 override fun onOptionsItemSelected(item: MenuItem): Boolean {
     val navController = findNavController(R.id.nav_host_fragment)
     return item.onNavDestinationSelected(navController) || super.onOptionsItemSelected(item)
-}
-```
-
-### Java
-
-```java
-@Override
-public boolean onOptionsItemSelected(MenuItem item) {
-    NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-    return NavigationUI.onNavDestinationSelected(item, navController)
-            || super.onOptionsItemSelected(item);
 }
 ```
 
@@ -546,19 +407,8 @@ for the contents of the navigation drawer.
 Next, connect the [`DrawerLayout`](https://developer.android.com/reference/androidx/drawerlayout/widget/DrawerLayout.md.txt) to your navigation graph by passing it to
 `AppBarConfiguration`, as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 val appBarConfiguration = AppBarConfiguration(navController.graph, drawerLayout)
-```
-
-### Java
-
-```java
-AppBarConfiguration appBarConfiguration =
-        new AppBarConfiguration.Builder(navController.getGraph())
-            .setDrawerLayout(drawerLayout)
-            .build();
 ```
 
 > [!NOTE]
@@ -566,8 +416,6 @@ AppBarConfiguration appBarConfiguration =
 
 Next, in your main activity class, call [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt#setupWithNavController(com.google.android.material.navigation.NavigationView,%20androidx.navigation.NavController)) from
 your main activity's `onCreate()` method, as shown below:
-
-### Kotlin
 
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
@@ -580,22 +428,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
     val navController = navHostFragment.navController
     findViewById<NavigationView>(R.id.nav_view)
         .setupWithNavController(navController)
-}
-```
-
-### Java
-
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    setContentView(R.layout.activity_main);
-
-    ...
-
-    NavHostFragment navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment);
-    NavController navController = navHostFragment.getNavController();
-    NavigationView navView = findViewById(R.id.nav_view);
-    NavigationUI.setupWithNavController(navView, navController);
 }
 ```
 
@@ -631,8 +463,6 @@ activity, as shown below:
 Next, in your main activity class, call [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt#setupWithNavController(com.google.android.material.navigation.NavigationView,%20androidx.navigation.NavController)) from
 your main activity's `onCreate()` method, as shown below:
 
-### Kotlin
-
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
     setContentView(R.layout.activity_main)
@@ -644,22 +474,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
     val navController = navHostFragment.navController
     findViewById<BottomNavigationView>(R.id.bottom_nav)
         .setupWithNavController(navController)
-}
-```
-
-### Java
-
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    setContentView(R.layout.activity_main);
-
-    ...
-
-    NavHostFragment navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment);
-    NavController navController = navHostFragment.getNavController();
-    BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
-    NavigationUI.setupWithNavController(bottomNav, navController);
 }
 ```
 
@@ -696,8 +510,6 @@ some areas of your app while hiding them in others. Using your own
 `OnDestinationChangedListener`, you can selectively show or hide these UI
 elements based on the target destination, as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 navController.addOnDestinationChangedListener { _, destination, _ ->
    if(destination.id == R.id.full_screen_destination) {
@@ -710,24 +522,6 @@ navController.addOnDestinationChangedListener { _, destination, _ ->
 }
 ```
 
-### Java
-
-```java
-navController.addOnDestinationChangedListener(new NavController.OnDestinationChangedListener() {
-   @Override
-   public void onDestinationChanged(@NonNull NavController controller,
-           @NonNull NavDestination destination, @Nullable Bundle arguments) {
-       if(destination.getId() == R.id.full_screen_destination) {
-           toolbar.setVisibility(View.GONE);
-           bottomNavigationView.setVisibility(View.GONE);
-       } else {
-           toolbar.setVisibility(View.VISIBLE);
-           bottomNavigationView.setVisibility(View.VISIBLE);
-       }
-   }
-});
-```
-
 ### Argument-based listeners
 
 As an alternative, you can also use arguments with default values within
@@ -736,18 +530,19 @@ to update its state. For example, rather than base the logic in the
 `OnDestinationChangedListener` on the destination ID as per the previous
 example, we can create an argument in the `NavGraph`:
 
+<br />
+
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/navigation\_graph"
+    android:id="@+id/navigation_graph"
     app:startDestination="@id/fragmentOne">
     <fragment
         android:id="@+id/fragmentOne"
         android:name="com.example.android.navigation.FragmentOne"
         android:label="FragmentOne">
         <action
-            android:id="@+id/action\_fragmentOne\_to\_fragmentTwo"
+            android:id="@+id/action_fragmentOne_to_fragmentTwo"
             app:destination="@id/fragmentTwo" />
     </fragment>
     <fragment
@@ -761,6 +556,8 @@ example, we can create an argument in the `NavGraph`:
 </navigation>
 ```
 
+<br />
+
 This argument isn't used when [navigating to the destination](https://developer.android.com/guide/navigation/navigation-navigate), but rather as
 a way to attach additional information to the destination by using the
 `defaultValue`. In this case, the value indicates whether the app bar should be
@@ -768,37 +565,10 @@ shown when on this destination.
 
 We can now add an `OnDestinationChangedListener` in the `Activity`:
 
-### Kotlin
-
 ```kotlin
 navController.addOnDestinationChangedListener { _, _, arguments ->
     appBar.isVisible = arguments?.getBoolean("ShowAppBar", false) == true
 }
-```
-
-### Java
-
-```java
-navController.addOnDestinationChangedListener(
-        new NavController.OnDestinationChangedListener() {
-            @Override
-            public void onDestinationChanged(
-                    @NonNull NavController controller,
-                    @NonNull NavDestination destination,
-                    @Nullable Bundle arguments
-            ) {
-                boolean showAppBar = false;
-                if (arguments != null) {
-                    showAppBar = arguments.getBoolean("ShowAppBar", false);
-                }
-                if(showAppBar) {
-                    appBar.setVisibility(View.VISIBLE);
-                } else {
-                    appBar.setVisibility(View.GONE);
-                }
-            }
-        }
-);
 ```
 
 The [`NavController`](https://developer.android.com/reference/kotlin/androidx/navigation/NavController.md.txt) invokes this callback whenever the navigation

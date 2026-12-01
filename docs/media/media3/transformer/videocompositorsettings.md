@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/videocompositorsetti
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 > [!WARNING]
 > **Beta:** `VideoCompositorSettings` is actively in development, and the API can change in future Media3 releases.
 

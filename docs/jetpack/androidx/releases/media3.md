@@ -140,12 +140,12 @@ dependencies {
     // For loading data using librtmp
     implementation("androidx.media3:media3-datasource-rtmp:$media3_version")
 
-    // For building media playback UIs using Compose
-    implementation("androidx.media3:media3-ui-compose:$media3_version")
-    // For building media playback UIs using Views
-    implementation("androidx.media3:media3-ui:$media3_version")
     // For building media playback UIs using Jetpack Compose
     implementation("androidx.media3:media3-ui-compose:$media3_version")
+    // For building media playback UIs using Jetpack Compose with Material Design 3
+    implementation("androidx.media3:media3-ui-compose-material3:$media3_version")
+    // For building media playback UIs using Views
+    implementation("androidx.media3:media3-ui:$media3_version")
     // For building media playback UIs for Android TV using the Jetpack Leanback library
     implementation("androidx.media3:media3-ui-leanback:$media3_version")
 

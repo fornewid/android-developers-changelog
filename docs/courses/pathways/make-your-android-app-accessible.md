@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/pathways/make-your-android-app-access
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # Make your Android app more accessible
 
 

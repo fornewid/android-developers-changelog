@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/adjust-display-settings
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/llms.txt
+
 Android includes APIs that allow apps to adjust display settings on supported
 hardware. On Android TV OS, apps can take advantage of this to ensure that
 content displays in the best possible format, by matching the framerate and

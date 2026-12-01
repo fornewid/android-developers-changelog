@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/scrubbing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 When a user drags a seek bar thumb across a timeline to preview frames and find
 a playback position, the UI dispatches frequent `Player.seekTo` calls in short
 succession. Standard seeking with `Player.seekTo` and

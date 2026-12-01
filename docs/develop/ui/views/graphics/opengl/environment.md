@@ -4,22 +4,24 @@ url: https://developer.android.com/develop/ui/views/graphics/opengl/environment
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/graphics/opengl/llms.txt
+
 In order to draw graphics with OpenGL ES in your Android application, you must create a
 view container for them. One of the more straight-forward ways to do this is to implement both a
-`https://developer.android.com/reference/android/opengl/GLSurfaceView` and a `https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer`. A
-`https://developer.android.com/reference/android/opengl/GLSurfaceView` is a view container for graphics drawn with OpenGL and
-`https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer` controls what is drawn within that view. For more information
-about these classes, see the [OpenGL ES](https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl)
+`GLSurfaceView` and a `GLSurfaceView.Renderer`. A
+`GLSurfaceView` is a view container for graphics drawn with OpenGL and
+`GLSurfaceView.Renderer` controls what is drawn within that view. For more information
+about these classes, see the [OpenGL ES](https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl.md.txt)
 developer guide.
 
-`https://developer.android.com/reference/android/opengl/GLSurfaceView` is just one way to incorporate OpenGL ES graphics into your
+`GLSurfaceView` is just one way to incorporate OpenGL ES graphics into your
 application. For a full-screen or near-full screen graphics view, it is a reasonable choice.
 Developers who want to incorporate OpenGL ES graphics in a small portion of their layouts should
-take a look at `https://developer.android.com/reference/android/view/TextureView`. For real, do-it-yourself developers, it is also
-possible to build up an OpenGL ES view using `https://developer.android.com/reference/android/view/SurfaceView`, but this requires
+take a look at `TextureView`. For real, do-it-yourself developers, it is also
+possible to build up an OpenGL ES view using `SurfaceView`, but this requires
 writing quite a bit of additional code.
 
-This lesson explains how to complete a minimal implementation of `https://developer.android.com/reference/android/opengl/GLSurfaceView` and `https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer` in a simple
+This lesson explains how to complete a minimal implementation of `GLSurfaceView` and `GLSurfaceView.Renderer` in a simple
 application activity.
 
 ## Declare OpenGL ES use in the manifest
@@ -40,17 +42,17 @@ your app supports, so that it is only installed on compatible devices.
 ```
 
 For more information about texture compression formats, see the
-[OpenGL](https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl#textures) developer guide.
+[OpenGL](https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl.md.txt#textures) developer guide.
 
 ## Create an activity for OpenGL ES graphics
 
 Android applications that use OpenGL ES have activities just like any other application that has
 a user interface. The main difference from other applications is what you put in the layout for your
-activity. While in many applications you might use `https://developer.android.com/reference/android/widget/TextView`, `https://developer.android.com/reference/android/widget/Button` and `https://developer.android.com/reference/android/widget/ListView`, in an app that uses OpenGL ES, you can
-also add a `https://developer.android.com/reference/android/opengl/GLSurfaceView`.
+activity. While in many applications you might use `TextView`, `Button` and `ListView`, in an app that uses OpenGL ES, you can
+also add a `GLSurfaceView`.
 
 The following code example shows a minimal implementation of an activity that uses a
-`https://developer.android.com/reference/android/opengl/GLSurfaceView` as its primary view:
+`GLSurfaceView` as its primary view:
 
 ### Kotlin
 
@@ -94,16 +96,16 @@ so make sure your Android project targets that API or higher.
 
 ## Build a GLSurfaceView object
 
-A `https://developer.android.com/reference/android/opengl/GLSurfaceView` is a specialized view where you can draw OpenGL ES
+A `GLSurfaceView` is a specialized view where you can draw OpenGL ES
 graphics.
 It does not do much by itself. The actual drawing of objects is controlled in the
-`https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer` that you set on this view. In fact, the code for this
+`GLSurfaceView.Renderer` that you set on this view. In fact, the code for this
 object is so thin, you may be tempted to skip extending it and just create an unmodified
-`https://developer.android.com/reference/android/opengl/GLSurfaceView` instance, but don't do that. You need to extend this class in
+`GLSurfaceView` instance, but don't do that. You need to extend this class in
 order to capture touch events, which is covered in the [Respond to touch
 events](https://developer.android.com/develop/ui/views/graphics/opengl/environment#touch.html) lesson.
 
-The essential code for a `https://developer.android.com/reference/android/opengl/GLSurfaceView` is minimal, so for a quick
+The essential code for a `GLSurfaceView` is minimal, so for a quick
 implementation, it is common to
 just create an inner class in the activity that uses it:
 
@@ -154,9 +156,9 @@ class MyGLSurfaceView extends GLSurfaceView {
 }
 ```
 
-One other optional addition to your `https://developer.android.com/reference/android/opengl/GLSurfaceView` implementation is to set
+One other optional addition to your `GLSurfaceView` implementation is to set
 the render mode to only draw the view when there is a change to your drawing data using the
-`https://developer.android.com/reference/android/opengl/GLSurfaceView#RENDERMODE_WHEN_DIRTY`
+`GLSurfaceView.RENDERMODE_WHEN_DIRTY`
 setting:
 
 ### Kotlin
@@ -173,25 +175,25 @@ renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
 setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
 ```
 
-This setting prevents the `https://developer.android.com/reference/android/opengl/GLSurfaceView` frame from being redrawn until you
-call `https://developer.android.com/reference/android/opengl/GLSurfaceView#requestRender()`, which is more
+This setting prevents the `GLSurfaceView` frame from being redrawn until you
+call `requestRender()`, which is more
 efficient for this sample app.
 
 ## Build a renderer class
 
-The implementation of the `https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer` class, or renderer,
+The implementation of the `GLSurfaceView.Renderer` class, or renderer,
 within an application that uses OpenGL ES is where things start to get interesting. This class
 controls
-what gets drawn on the `https://developer.android.com/reference/android/opengl/GLSurfaceView` with which it is associated. There are
+what gets drawn on the `GLSurfaceView` with which it is associated. There are
 three methods in a renderer that are called by the Android system in order to figure out what and
-how to draw on a `https://developer.android.com/reference/android/opengl/GLSurfaceView`:
+how to draw on a `GLSurfaceView`:
 
-- `https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer#onSurfaceCreated(javax.microedition.khronos.opengles.GL10, javax.microedition.khronos.egl.EGLConfig)` - Called once to set up the view's OpenGL ES environment.
-- `https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer#onDrawFrame(javax.microedition.khronos.opengles.GL10)` - Called for each redraw of the view.
-- `https://developer.android.com/reference/android/opengl/GLSurfaceView.Renderer#onSurfaceChanged(javax.microedition.khronos.opengles.GL10, int, int)` - Called if the geometry of the view changes, for example when the device's screen orientation changes.
+- `onSurfaceCreated()` - Called once to set up the view's OpenGL ES environment.
+- `onDrawFrame()` - Called for each redraw of the view.
+- `onSurfaceChanged()` - Called if the geometry of the view changes, for example when the device's screen orientation changes.
 
 Here is a very basic implementation of an OpenGL ES renderer, that does nothing more than draw a
-black background in the `https://developer.android.com/reference/android/opengl/GLSurfaceView`:
+black background in the `GLSurfaceView`:
 
 ### Kotlin
 
@@ -252,7 +254,7 @@ displays a black screen using OpenGL. While this code does not do anything very 
 creating these classes, you have laid the foundation you need to start drawing graphic elements with
 OpenGL.
 
-**Note:** You may wonder why these methods have a `https://developer.android.com/reference/javax/microedition/khronos/opengles/GL10` parameter, when you are using the OpengGL ES 2.0 APIs.
+**Note:** You may wonder why these methods have a `GL10` parameter, when you are using the OpengGL ES 2.0 APIs.
 These method signatures are simply reused for the 2.0 APIs to keep the Android framework code
 simpler.
 

@@ -4,15 +4,17 @@ url: https://developer.android.com/training/wearables/views/lists
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose on Wear OS is the recommended UI toolkit for Wear OS. [Create lists using Compose on Wear OS →](https://developer.android.com/training/wearables/compose/lists) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/training/wearables/views/llms.txt
+
+Try the Compose way Jetpack Compose on Wear OS is the recommended UI toolkit for Wear OS. [Create lists using Compose on Wear OS →](https://developer.android.com/training/wearables/compose/lists.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 
 Lists let users select an item from a set of choices easily on Wear OS devices.
 
 
 The Wearable UI Library includes the
-[`WearableRecyclerView`](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView) class, which is a
-[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)
+[`WearableRecyclerView`](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView.md.txt) class, which is a
+[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt)
 implementation for creating lists optimized for wearable devices. You can use this
 interface in your wearable app by creating a new `WearableRecyclerView` container.
 
@@ -30,7 +32,7 @@ understand what it is, especially with wearables' limited screen size.
 By extending the existing `RecyclerView` class, `WearableRecyclerView`
 APIs display a vertically scrollable list of items in a straight list by default. You can also use
 the `WearableRecyclerView` APIs to opt-in for a curved layout and
-a [circular scrolling gesture](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView#setCircularScrollingGestureEnabled(boolean))
+a [circular scrolling gesture](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView.md.txt#setCircularScrollingGestureEnabled(boolean))
 in your wearable apps.
 ![](https://developer.android.com/static/wear/images/06_uilib.png)
 
@@ -95,8 +97,8 @@ public class MainActivity extends Activity {
 
 To create a curved layout for scrollable items in your wearable app, do the following:
 
-- Use [`WearableRecyclerView`](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView) as your main container in the relevant XML layout.
-- Set the [`setEdgeItemsCenteringEnabled(boolean)`](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView#setEdgeItemsCenteringEnabled(boolean)) method to `true`. This vertically centers the first and last items on the list on the screen.
+- Use [`WearableRecyclerView`](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView.md.txt) as your main container in the relevant XML layout.
+- Set the [`setEdgeItemsCenteringEnabled(boolean)`](https://developer.android.com/reference/androidx/wear/widget/WearableRecyclerView.md.txt#setEdgeItemsCenteringEnabled(boolean)) method to `true`. This vertically centers the first and last items on the list on the screen.
 - Use the `WearableRecyclerView.setLayoutManager()` method to set the layout of the items on the screen.
 
 ### Kotlin
@@ -123,7 +125,7 @@ wearableRecyclerView.setLayoutManager(
 
 If your app has specific requirements to customize the appearance of the children while scrolling---for example,
 scaling the icons and text while the items scroll away from the center---extend
-the [`WearableLinearLayoutManager.LayoutCallback`](https://developer.android.com/reference/androidx/wear/widget/WearableLinearLayoutManager.LayoutCallback) class and override the
+the [`WearableLinearLayoutManager.LayoutCallback`](https://developer.android.com/reference/androidx/wear/widget/WearableLinearLayoutManager.LayoutCallback.md.txt) class and override the
 [`onLayoutFinished`](https://developer.android.com/reference/androidx/wear/widget/WearableLinearLayoutManager.LayoutCallback#onLayoutFinished(android.view.View, androidx.recyclerview.widget.RecyclerView)) method.
 
 

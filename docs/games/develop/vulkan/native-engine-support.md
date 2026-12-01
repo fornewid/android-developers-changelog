@@ -4,6 +4,8 @@ url: https://developer.android.com/games/develop/vulkan/native-engine-support
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 ## Get started with Vulkan on Android
 
 Vulkan is the primary low-level graphics API on Android. Vulkan provides optimal
@@ -22,8 +24,8 @@ To successfully implement Vulkan in your game engine you must:
 <!-- -->
 
 **Note:** For information on using Vulkan on Android with the Unity or Unreal game engines, see:
-- [Vulkan on Unity](https://developer.android.com/games/develop/vulkan/game-engine-support#unity)
-- [Vulkan on Unreal](https://developer.android.com/games/develop/vulkan/game-engine-support#unreal)
+- [Vulkan on Unity](https://developer.android.com/games/develop/vulkan/game-engine-support.md.txt#unity)
+- [Vulkan on Unreal](https://developer.android.com/games/develop/vulkan/game-engine-support.md.txt#unreal)
 
 ## Choose minimum device specifications for Vulkan
 
@@ -40,13 +42,13 @@ Use the following specifications as minimum requirements for Vulkan support:
 - Device has hardware capabilities and features compatible with the 2022 [Android Baseline profile](https://developer.android.com/ndk/guides/graphics/android-baseline-profile)
 
 > [!NOTE]
-> **Note:** Vulkan 1.1 support is a requirement for *new* 64-bit Android devices beginning with Android 10.0. The 2022 Android Baseline profile also sets a minimum Vulkan API version of 1.1. Most, but not all, Vulkan 1.1--capable devices are compatible with the 2022 Android Baseline profile. For compatibility statistics, visit the [Distribution dashboard](https://developer.android.com/about/dashboards#Vulkan).
+> **Note:** Vulkan 1.1 support is a requirement for *new* 64-bit Android devices beginning with Android 10.0. The 2022 Android Baseline profile also sets a minimum Vulkan API version of 1.1. Most, but not all, Vulkan 1.1--capable devices are compatible with the 2022 Android Baseline profile. For compatibility statistics, visit the [Distribution dashboard](https://developer.android.com/about/dashboards.md.txt#Vulkan).
 
 ### Older device support
 
 If your game is designed to run on a wide range of devices with varying levels
 of graphics capabilities, you may need to support devices older than those
-recommended in [Choose minimum devices specifications for Vulkan](https://developer.android.com/games/develop/vulkan/native-engine-support#choose-minimum).
+recommended in [Choose minimum devices specifications for Vulkan](https://developer.android.com/games/develop/vulkan/native-engine-support.md.txt#choose-minimum).
 Before building support for older devices, evaluate whether Vulkan provides
 benefits to your game. Games that have lots of draw calls and that use OpenGL ES
 can see significant driver overhead due to the high cost of making draw calls
@@ -88,7 +90,7 @@ To add Vulkan to your project you need to:
 ### Include Vulkan API headers
 
 Your game needs to include the Vulkan API header files to compile code that uses
-Vulkan. You can find a copy of the Vulkan headers in the [Android NDK](https://developer.android.com/ndk) or
+Vulkan. You can find a copy of the Vulkan headers in the [Android NDK](https://developer.android.com/ndk.md.txt) or
 packaged in [Vulkan SDK releases](https://www.vulkan.org/tools#download-these-essential-development-tools). Any particular NDK version
 only includes Vulkan headers available at the time of the NDK release. If you
 use Vulkan headers from the NDK, use NDK version 25 or higher, which includes
@@ -175,33 +177,35 @@ When initializing Vulkan, don't request an API version greater than:
 
 An example of determining the highest supported Vulkan API version follows:
 
-    // Minimum Android API levels for Vulkan 1.3/1.1 version support
-    static constexpr int kMinimum_vk13_api_level = 33;
-    static constexpr int kMinimum_vk11_api_level = 29;
+```c++
+// Minimum Android API levels for Vulkan 1.3/1.1 version support
+static constexpr int kMinimum_vk13_api_level = 33;
+static constexpr int kMinimum_vk11_api_level = 29;
 
-    uint32_t GetHighestSupportedVulkanVersion(VkPhysicalDevice physical_device) {
-      uint32_t instance_api_version = 0;
-      vkEnumerateInstanceVersion(&instance_api_version);
+uint32_t GetHighestSupportedVulkanVersion(VkPhysicalDevice physical_device) {
+  uint32_t instance_api_version = 0;
+  vkEnumerateInstanceVersion(&instance_api_version);
 
-      VkPhysicalDeviceProperties device_properties;
-      vkGetPhysicalDeviceProperties(physical_device, &device_properties);
+  VkPhysicalDeviceProperties device_properties;
+  vkGetPhysicalDeviceProperties(physical_device, &device_properties);
 
-      // Instance and device versions don't have to match, use the lowest version
-      // number for API support if they don't.
-      const uint32_t driver_api_version =
-          (instance_api_version < device_properties.apiVersion) ?
-          instance_api_version : device_properties.apiVersion;
+  // Instance and device versions don't have to match, use the lowest version
+  // number for API support if they don't.
+  const uint32_t driver_api_version =
+      (instance_api_version < device_properties.apiVersion) ?
+      instance_api_version : device_properties.apiVersion;
 
-      const int device_api_level = android_get_device_api_level();
-      if (device_api_level >= kMinimum_vk13_api_level &&
-          driver_api_version >= VK_API_VERSION_1_3) {
-        return VK_API_VERSION_1_3;
-      } else if (device_api_level >= kMinimum_vk11_api_level &&
-                 driver_api_version >= VK_API_VERSION_1_1) {
-        return VK_API_VERSION_1_1;
-      }
-      return VK_API_VERSION_1_0;
-    }
+  const int device_api_level = android_get_device_api_level();
+  if (device_api_level >= kMinimum_vk13_api_level &&
+      driver_api_version >= VK_API_VERSION_1_3) {
+    return VK_API_VERSION_1_3;
+  } else if (device_api_level >= kMinimum_vk11_api_level &&
+             driver_api_version >= VK_API_VERSION_1_1) {
+    return VK_API_VERSION_1_1;
+  }
+  return VK_API_VERSION_1_0;
+}
+```
 
 ## Determine Vulkan profile compatibility
 
@@ -237,7 +241,7 @@ Proper frame pacing is an essential part of delivering a high-quality gameplay
 experience. The Android Game Development Kit includes the [Frame Pacing
 library](https://developer.android.com/games/sdk/frame-pacing) to help your game achieve optimal frame pacing. For more
 implementation details, see
-[Integrate Android Frame Pacing into your Vulkan renderer](https://developer.android.com/games/sdk/frame-pacing/vulkan).
+[Integrate Android Frame Pacing into your Vulkan renderer](https://developer.android.com/games/sdk/frame-pacing/vulkan.md.txt).
 
 ## Don't rely on implicit synchronization and frame pacing
 
@@ -283,7 +287,7 @@ Multiple tools are available to help you diagnose rendering issues and
 performance problems with Vulkan rendering code.
 
 For more information on Vulkan's debugging and profiling tools, checkout the
-[Tools \& advanced features](https://developer.android.com/games/develop/vulkan/tools-and-advanced-features)
+[Tools \& advanced features](https://developer.android.com/games/develop/vulkan/tools-and-advanced-features.md.txt)
 section.
 
 ### Vulkan validation layers
@@ -293,7 +297,7 @@ your calls to the Vulkan API and provide warnings or errors about incorrect or
 nonoptimal use. These validation layers are not active by default, as the
 validation process adds runtime overhead and impacts the performance of your
 game. For information on how to use validation layers with your game, see
-[Debugging with validation layer](https://developer.android.com/games/develop/vulkan/tools-and-advanced-features#debugging-with-validation-layer).
+[Debugging with validation layer](https://developer.android.com/games/develop/vulkan/tools-and-advanced-features.md.txt#debugging-with-validation-layer).
 
 > [!NOTE]
 > **Note:** Some GPU vendors offer validation layer libraries specific to their GPUs in addition to the standard Vulkan validation layers. Use the GPU-specific validation layers to receive targeted feedback about particular GPUs. These layers can be downloaded from the developer website of the GPU vendor.
@@ -308,11 +312,11 @@ game frame. These tools let you:
 - Explore the state of the graphics pipeline at the time of a draw call
 - Visualize the results of rendering up to a specific draw call in the frame
 
-Use the open source [RenderDoc](https://developer.android.com/games/develop/vulkan/tools-and-advanced-features#renderdoc) tool to capture frames from
+Use the open source [RenderDoc](https://developer.android.com/games/develop/vulkan/tools-and-advanced-features.md.txt#renderdoc) tool to capture frames from
 games running on Android. RenderDoc supports frame capture of both Vulkan and
 OpenGL ES.
 
-The [Android GPU Inspector (AGI)](https://developer.android.com/agi) can also be used to capture Vulkan frames.
+The [Android GPU Inspector (AGI)](https://developer.android.com/agi.md.txt) can also be used to capture Vulkan frames.
 
 ### Performance analysis tools
 

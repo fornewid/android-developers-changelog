@@ -4,6 +4,8 @@ url: https://developer.android.com/stories/apps/monzo-compose
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/stories/llms.txt
+
 [Monzo](https://monzo.com/) is a bank and app offering
 digital financial services. Their mission is to make money work
 for everyone. Monzo's design system started to deviate from Material Design so

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/focus-in
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 When users navigate a Compose UI with a hardware keyboard, D-pad, or rotary
 controller, text fields participate in focus navigation alongside other focus
 targets.

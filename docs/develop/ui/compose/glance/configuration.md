@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/configuration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 Design your widget so that users can configure specific traits. For example, a
 clock widget can let users configure which time zone to display.
 

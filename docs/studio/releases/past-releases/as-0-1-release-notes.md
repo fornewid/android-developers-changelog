@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-0-1-release-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 <br />
 
 # Android Studio v0.1.x (May 2013)

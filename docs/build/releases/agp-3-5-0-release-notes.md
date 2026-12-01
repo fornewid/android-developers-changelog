@@ -4,12 +4,14 @@ url: https://developer.android.com/build/releases/agp-3-5-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android Gradle Plugin 3.5.0 (August 2019)
 
 Android Gradle plugin 3.5.0, along with
-[Android Studio 3.5](https://developer.android.com/studio/releases#3-5-0), is a major release
+[Android Studio 3.5](https://developer.android.com/studio/releases.md.txt#3-5-0), is a major release
 and a result of Project Marble, which is a focus on improving three main
 areas of the Android developer tools: system health, feature polish, and
 fixing bugs. Notably,
@@ -25,7 +27,7 @@ This version of the Android plugin requires the following:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 5.4.1 | 5.4.1 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
+| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
 
 **3.5.4 (July 2020)**
 
@@ -36,7 +38,7 @@ features for
 in Android 11](https://developer.android.com/about/versions/11/privacy/package-visibility).
 
 
-See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-3-5-0-release-notes#4.0.1) for details.
+See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-3-5-0-release-notes.md.txt#4.0.1) for details.
 
 **3.5.3 (December 2019)**
 
@@ -66,7 +68,7 @@ To see a list of noteable bug fixes, read the related post on the
 
 ## Incremental annotation processing
 
-The [Data Binding](https://developer.android.com/reference/android/databinding/package-summary)
+The [Data Binding](https://developer.android.com/reference/android/databinding/package-summary.md.txt)
 annotation processor supports
 [incremental annotation processing](https://docs.gradle.org/current/userguide/java_plugin.html#sec:incremental_annotation_processing)
 if you set `android.databinding.incremental=true` in your
@@ -94,8 +96,11 @@ the plugin to instead generate the test config using relative paths, which
 allows the `AndroidUnitTest` task to be fully cacheable, by
 including the following in your `gradle.properties` file:
 
-          android.testConfig.useRelativePath = true
-        
+```none
+      android.testConfig.useRelativePath = true
+    
+```
+
 <br />
 
 <br />
@@ -105,10 +110,13 @@ including the following in your `gradle.properties` file:
 - When using Kotlin Gradle plugin 1.3.31 or earlier, you might see the
   following warning when building or syncing your project:
 
-                WARNING: API 'variant.getPackageLibrary()' is obsolete and has been replaced
-                        with 'variant.getPackageLibraryProvider()'.
-                
-              
+  ```none
+            WARNING: API 'variant.getPackageLibrary()' is obsolete and has been replaced
+                    with 'variant.getPackageLibraryProvider()'.
+            
+          
+  ```
+
   To resolve
   [this issue](https://youtrack.jetbrains.com/issue/KT-30784),
   upgrade the plugin to version 1.3.40 or higher.

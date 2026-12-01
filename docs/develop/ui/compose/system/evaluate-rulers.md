@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/evaluate-rulers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 [`WindowInsets`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/WindowInsets.md.txt) is the standard API in Jetpack Compose for handling
 areas of the screen that are partially or fully obscured by the system UI. These
 areas include the status bar, navigation bar, and on-screen keyboard. You can

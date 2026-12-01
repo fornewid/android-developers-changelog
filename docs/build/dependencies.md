@@ -4,8 +4,10 @@ url: https://developer.android.com/build/dependencies
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 > [!NOTE]
-> **Note:** When adding dependencies, consider enabling [Dependency verification](https://developer.android.com/build/dependency-verification) to help ensure the dependencies you download and include in your project are what you expect.
+> **Note:** When adding dependencies, consider enabling [Dependency verification](https://developer.android.com/build/dependency-verification.md.txt) to help ensure the dependencies you download and include in your project are what you expect.
 
 The Gradle build system in Android Studio lets you include external binaries or
 other library modules to your build as dependencies. The dependencies can be
@@ -15,7 +17,7 @@ describes how to use dependencies with your Android project, including details
 about behaviors and configurations that are specific to the Android Gradle
 plugin (AGP). For a deeper conceptual guide to Gradle dependencies, see the
 [Gradle guide for dependency management](https://docs.gradle.org/current/userguide/getting_started_dep_man.html), but remember that your
-Android project must use only the [dependency configurations](https://developer.android.com/build/dependencies#dependency_configurations) defined on this
+Android project must use only the [dependency configurations](https://developer.android.com/build/dependencies.md.txt#dependency_configurations) defined on this
 page.
 
 > [!CAUTION]
@@ -29,13 +31,13 @@ types of configurations used for Android projects; refer to the [Gradle
 documentation](https://docs.gradle.org/current/userguide/platforms.html) for more options. For an example of an app that uses version
 catalogs, see [Now in Android](https://github.com/android/nowinandroid/blob/main/gradle/libs.versions.toml). If you already have build dependencies set up
 without version catalogs and have a multi-module project, we recommend
-[migrating](https://developer.android.com/build/migrate-to-catalogs).
+[migrating](https://developer.android.com/build/migrate-to-catalogs.md.txt).
 
 For guidance on adding and managing native dependencies (not common), see
-[Native dependencies](https://developer.android.com/build/native-dependencies).
+[Native dependencies](https://developer.android.com/build/native-dependencies.md.txt).
 
-In the following example, a [remote binary dependency](https://developer.android.com/build/remote-repositories) (the [Jetpack
-Macrobenchmark library](https://developer.android.com/jetpack/androidx/releases/benchmark)), [local library module dependency](https://developer.android.com/studio/projects/android-library)
+In the following example, a [remote binary dependency](https://developer.android.com/build/remote-repositories.md.txt) (the [Jetpack
+Macrobenchmark library](https://developer.android.com/jetpack/androidx/releases/benchmark)), [local library module dependency](https://developer.android.com/studio/projects/android-library.md.txt)
 (`myLibrary`), and a plugin dependency (the Android Gradle plugin) are added to
 the project. Here are the general steps to add these dependencies to your
 project:
@@ -133,7 +135,7 @@ of the configurations you can use for a dependency in your Android project.
 | `api` | Gradle adds the dependency to the compile classpath and build output. When a module includes an `api` dependency, it's letting Gradle know that the module wants to transitively export that dependency to other modules, so that it's available to them at both runtime and compile time. Use this configuration with caution and only with dependencies that you need to transitively export to other upstream consumers. If an `api` dependency changes its external API, Gradle recompiles all modules that have access to that dependency at compile time. Having a large number of `api` dependencies can significantly increase build time. Unless you want to expose a dependency's API to a separate module, library modules should instead use `implementation` dependencies. |
 | `compileOnly` | Gradle adds the dependency to the compile classpath only (that is, it's not added to the build output). This is useful when you're creating an Android module and you need the dependency during compilation, but it's optional to have it present at runtime. For example, if you depend on a library that only includes compile-time annotations---typically used to generate code but often not included in the build output---you could mark that library `compileOnly`. <br /> If you use this configuration, then your library module must include a runtime condition to check whether the dependency is available, and then gracefully change its behavior so it can still function if it's not provided. This helps reduce the size of the final app by not adding transient dependencies that aren't critical. **Note:** You can't use the `compileOnly` configuration with Android Archive (AAR) dependencies. |
 | `runtimeOnly` | Gradle adds the dependency to the build output only, for use during runtime. That is, it isn't added to the compile classpath. This is rarely used on Android, but commonly used in server applications to provide logging implementations. For example, a library could use a logging API that doesn't include an implementation. Consumers of that library could add it as an `implementation` dependency and include a `runtimeOnly` dependency for the actual logging implementation to use. |
-| `ksp kapt annotationProcessor` | These configurations supply libraries that process annotations and other symbols in your code before it is compiled. They typically validate your code or generate additional code, reducing the code you need to write. To add such a dependency, you must add it to the annotation processor classpath using the `ksp`, `kapt`, or `annotationProcessor` configurations. Using these configurations improves build performance by separating the compile classpath from the annotation processor classpath. If Gradle finds annotation processors on the compile classpath, it deactivates [compile avoidance](https://docs.gradle.org/current/userguide/java_plugin.html#sec:java_compile_avoidance), which negatively impacts build time (Gradle 5.0 and higher ignore annotation processors found on the compile classpath). The Android Gradle plugin assumes a dependency is an annotation processor if its JAR file contains the following file: `META-INF/services/javax.annotation.processing.Processor` If the plugin detects an annotation processor that's on the compile classpath, it produces a build error. `ksp` is a Kotlin Symbol Processor, and is run by the Kotlin compiler. `kapt` and `apt` are separate tools that process annotations before Kotlin or Java compilers execute. When deciding which configuration to use, consider the following: - If a processor is available as a Kotlin Symbol Processor, use it as a `ksp` dependency. See [Migrate from kapt to ksp](https://developer.android.com/build/migrate-to-ksp) for details on using Kotlin Symbol Processors. - If the processor isn't available as a Kotlin Symbol Processor: - If your project includes Kotlin source (but can also include Java source), [use `kapt`](https://kotlinlang.org/docs/reference/kapt.html) to include it. - If your project only uses Java source, use `annotationProcessor` to include it. For more information about using annotation processors, see [Add annotation processors](https://developer.android.com/build/annotation-processors). |
+| `ksp kapt annotationProcessor` | These configurations supply libraries that process annotations and other symbols in your code before it is compiled. They typically validate your code or generate additional code, reducing the code you need to write. To add such a dependency, you must add it to the annotation processor classpath using the `ksp`, `kapt`, or `annotationProcessor` configurations. Using these configurations improves build performance by separating the compile classpath from the annotation processor classpath. If Gradle finds annotation processors on the compile classpath, it deactivates [compile avoidance](https://docs.gradle.org/current/userguide/java_plugin.html#sec:java_compile_avoidance), which negatively impacts build time (Gradle 5.0 and higher ignore annotation processors found on the compile classpath). The Android Gradle plugin assumes a dependency is an annotation processor if its JAR file contains the following file: `META-INF/services/javax.annotation.processing.Processor` If the plugin detects an annotation processor that's on the compile classpath, it produces a build error. `ksp` is a Kotlin Symbol Processor, and is run by the Kotlin compiler. `kapt` and `apt` are separate tools that process annotations before Kotlin or Java compilers execute. When deciding which configuration to use, consider the following: - If a processor is available as a Kotlin Symbol Processor, use it as a `ksp` dependency. See [Migrate from kapt to ksp](https://developer.android.com/build/migrate-to-ksp.md.txt) for details on using Kotlin Symbol Processors. - If the processor isn't available as a Kotlin Symbol Processor: - If your project includes Kotlin source (but can also include Java source), [use `kapt`](https://kotlinlang.org/docs/reference/kapt.html) to include it. - If your project only uses Java source, use `annotationProcessor` to include it. For more information about using annotation processors, see [Add annotation processors](https://developer.android.com/build/annotation-processors.md.txt). |
 | `lintChecks` | Use this configuration to include a library containing lint checks you want Gradle to execute when building your Android app project. Note that AARs that contain a `lint.jar` file will automatically run checks defined in that `lint.jar` file; you don't need to add an explicit `lintChecks` dependency. This lets you define libraries and associated lint checks in a single dependency, ensuring that your checks are run when consumers use your library. |
 | `lintPublish` | Use this configuration in Android library projects to include lint checks you want Gradle to compile into a `lint.jar` file and package in your AAR. This causes projects that consume your AAR to also apply those lint checks. If you were previously using the `lintChecks` dependency configuration to include lint checks in the published AAR, you need to migrate those dependencies to instead use the `lintPublish` configuration. ### Kotlin ```kotlin dependencies { // Executes lint checks from the ":checks" project at build time. lintChecks(project(":checks")) // Compiles lint checks from the ":checks-to-publish" into a // lint.jar file and publishes it to your Android library. lintPublish(project(":checks-to-publish")) } ``` ### Groovy ```groovy dependencies { // Executes lint checks from the ':checks' project at build time. lintChecks project(':checks') // Compiles lint checks from the ':checks-to-publish' into a // lint.jar file and publishes it to your Android library. lintPublish project(':checks-to-publish') } ``` |
 
@@ -143,7 +145,7 @@ of the configurations you can use for a dependency in your Android project.
 
 All of the preceding configurations apply dependencies to all build variants. If
 you instead want to declare a dependency for only a specific [build variant](https://developer.android.com/studio/build/build-variants)
-source set or for a [testing source set](https://developer.android.com/studio/test#sourcesets), you must capitalize the
+source set or for a [testing source set](https://developer.android.com/studio/test.md.txt#sourcesets), you must capitalize the
 configuration name and prefix it with the name of the build variant or testing
 source set.
 
@@ -234,7 +236,7 @@ WARNING: Configuration 'androidTestApi' is obsolete and has been replaced with
 The order in which you list your dependencies indicates the priority for each.
 For example, the first library is higher priority than the second, and the
 second is higher priority than the third. This order is important in the event
-that [resources are merged](https://developer.android.com/studio/write/add-resources#resource_merging) or [manifest elements are merged](https://developer.android.com/studio/build/manage-manifests#merge-manifests) into your
+that [resources are merged](https://developer.android.com/studio/write/add-resources.md.txt#resource_merging) or [manifest elements are merged](https://developer.android.com/studio/build/manage-manifests#merge-manifests) into your
 app from the libraries.
 
 For example, if your project declares the following:
@@ -271,17 +273,19 @@ The data is compressed, encrypted by a Google Play signing key, and stored in
 the signing block of your release app. We recommend keeping this dependencies
 file for a safe and positive user experience. You can opt out by including the
 following
-[`dependenciesInfo`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/DependenciesInfo)
+[`dependenciesInfo`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/DependenciesInfo.md.txt)
 block in your module's `build.gradle.kts` file.
 
-    android {
-        dependenciesInfo {
-            // Disables dependency metadata when building APKs.
-            includeInApk = false
-            // Disables dependency metadata when building Android App Bundles.
-            includeInBundle = false
-        }
+```kotlin
+android {
+    dependenciesInfo {
+        // Disables dependency metadata when building APKs.
+        includeInApk = false
+        // Disables dependency metadata when building Android App Bundles.
+        includeInBundle = false
     }
+}
+```
 
 For more information on our policies and potential issues with dependencies, see
 our support page on
@@ -291,7 +295,7 @@ our support page on
 
 Android Studio shows lint warnings in the version catalog file and the **Project
 Structure Dialog** for public SDKs in the
-[Google Play SDK Index](https://developer.android.com/distribute/sdk-index) when the following issues apply:
+[Google Play SDK Index](https://developer.android.com/distribute/sdk-index.md.txt) when the following issues apply:
 
 - The SDKs are marked as outdated by their authors.
 - The SDKs violate Play policies.
@@ -358,7 +362,7 @@ implementation(group = "com.example.android", name = "app-magic", version = "12.
 implementation group: 'com.example.android', name: 'app-magic', version: '12.3'
 ```
 
-The build file also declares a dependency on an [Android library module](https://developer.android.com/studio/projects/android-library)
+The build file also declares a dependency on an [Android library module](https://developer.android.com/studio/projects/android-library.md.txt)
 named "mylibrary"; this name must match the library name defined with an
 `include:` in your `settings.gradle.kts` file. When you build your app, the
 build system compiles the library module and packages the resulting compiled

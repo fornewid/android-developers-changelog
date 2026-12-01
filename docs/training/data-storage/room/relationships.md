@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/relationships
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/relationships/llms.txt
+
 Because SQLite is a relational database, you can define relationships between
 entities. But while most object-relational mapping libraries let entity objects
 reference each other, Room explicitly forbids this. To learn about the technical

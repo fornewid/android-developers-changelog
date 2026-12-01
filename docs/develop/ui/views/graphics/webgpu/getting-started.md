@@ -4,16 +4,20 @@ url: https://developer.android.com/develop/ui/views/graphics/webgpu/getting-star
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/graphics/webgpu/llms.txt
+
 To use Jetpack WebGPU, your project must meet the following minimum
 requirements:
 
 - **Minimum API Level**: Android API 24 (Nougat) or higher is required.
 - **Hardware**: Devices supporting Vulkan 1.1+ are preferred for the backend.
-- **Compatibility Mode and OpenGL ES Support** : Using WebGPU with [compatibility mode](https://github.com/gpuweb/gpuweb/blob/main/proposals/compatibility-mode.md#webgpu-spec-changes) is possible by setting the standardized [`featureLevel`](https://gpuweb.github.io/gpuweb/#dom-gpurequestadapteroptions-featurelevel) option to `compatibility` while requesting the [`GPUAdapter`](https://developer.android.com/reference/kotlin/androidx/webgpu/GPUAdapter).
+- **Compatibility Mode and OpenGL ES Support** : Using WebGPU with [compatibility mode](https://github.com/gpuweb/gpuweb/blob/main/proposals/compatibility-mode.md#webgpu-spec-changes) is possible by setting the standardized [`featureLevel`](https://gpuweb.github.io/gpuweb/#dom-gpurequestadapteroptions-featurelevel) option to `compatibility` while requesting the [`GPUAdapter`](https://developer.android.com/reference/kotlin/androidx/webgpu/GPUAdapter.md.txt).
 
-    // Example of requesting an adapter with "compatibility" mode enabled:
-    val adapter = instance.requestAdapter(
-      GPURequestAdapterOptions(featureLevel = FeatureLevel.Compatibility))
+```kotlin
+// Example of requesting an adapter with "compatibility" mode enabled:
+val adapter = instance.requestAdapter(
+  GPURequestAdapterOptions(featureLevel = FeatureLevel.Compatibility))
+```
 
 ## Installation \& setup
 
@@ -48,25 +52,25 @@ WebGPU project:
 
 ### Add WebGPU Jetpack library
 
-- Add the `google` repository to `settings.gradle` as described in [Use a Jetpack library in your app](https://developer.android.com/jetpack/getting-started#use_a_jetpack_library_in_your_app)
+- Add the `google` repository to `settings.gradle` as described in [Use a Jetpack library in your app](https://developer.android.com/jetpack/getting-started.md.txt#use_a_jetpack_library_in_your_app)
 - Add the dependencies for the artifacts you need in the build.gradle file for your app or module:
-  - **Note** : Check [webgpu \| Jetpack \| Android Developers](https://developer.android.com/jetpack/androidx/releases/webgpu) for the latest library version
+  - **Note** : Check [webgpu \| Jetpack \| Android Developers](https://developer.android.com/jetpack/androidx/releases/webgpu.md.txt) for the latest library version
 
 The
-[`androidx.webgpu`](https://developer.android.com/reference/kotlin/androidx/webgpu/package-summary) library
+[`androidx.webgpu`](https://developer.android.com/reference/kotlin/androidx/webgpu/package-summary.md.txt) library
 contains the WebGPU NDK .so library files as well as the managed code
 interfaces.
 
 You can update the library version by updating your build.gradle and
 synchronizing your project with gradle files using the
-["Sync Project"](https://developer.android.com/build#sync-files) button in Android Studio.
+["Sync Project"](https://developer.android.com/build.md.txt#sync-files) button in Android Studio.
 
 ## High-level architecture
 
 WebGPU rendering within an Android application is run on a dedicated rendering
 thread to maintain the responsiveness of the UI.
 
-- **UI Layer** : The UI is built with Jetpack Compose. A WebGPU drawing surface is integrated into the Compose hierarchy using [`AndroidExternalSurface`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/AndroidExternalSurface.composable#AndroidExternalSurface(androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.unit.IntSize,androidx.compose.foundation.AndroidExternalSurfaceZOrder,kotlin.Boolean,kotlin.Function1)).
+- **UI Layer** : The UI is built with Jetpack Compose. A WebGPU drawing surface is integrated into the Compose hierarchy using [`AndroidExternalSurface`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/AndroidExternalSurface.composable.md.txt#AndroidExternalSurface(androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.unit.IntSize,androidx.compose.foundation.AndroidExternalSurfaceZOrder,kotlin.Boolean,kotlin.Function1)).
 - **Rendering Logic**: A specialized class (e.g., WebGpuRenderer) is responsible for managing all WebGPU objects and coordinating the rendering loop.
 - **The Shader Layer**: WGSL shader code stored in res or string constants.
 
@@ -83,44 +87,48 @@ triangle on the screen, demonstrating the core WebGPU workflow.
 
 ### The main Activity
 
-    class MainActivity : ComponentActivity() {
-        override fun onCreate(savedInstanceState: Bundle?) {
-            super.onCreate(savedInstanceState)
-            setContent {
-                WebGpuSurface()
-            }
+```kotlin
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            WebGpuSurface()
         }
     }
+}
+```
 
 ### The external surface Composable
 
 Create a new file named WebgpuSurface.kt. This Composable wraps the
-[`AndroidExternalSurface`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/AndroidExternalSurface.composable#AndroidExternalSurface(androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.unit.IntSize,androidx.compose.foundation.AndroidExternalSurfaceZOrder,kotlin.Boolean,kotlin.Function1)) to provide a bridge between Compose and your renderer.
+[`AndroidExternalSurface`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/AndroidExternalSurface.composable.md.txt#AndroidExternalSurface(androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.unit.IntSize,androidx.compose.foundation.AndroidExternalSurfaceZOrder,kotlin.Boolean,kotlin.Function1)) to provide a bridge between Compose and your renderer.
 
-    @Composable
-    fun WebGpuSurface(modifier: Modifier = Modifier) {
-        // Create and remember a WebGpuRenderer instance.
-        val renderer = remember { WebGpuRenderer() }
-        AndroidExternalSurface(
-            modifier = modifier.fillMaxSize(),
-        ) {
-            // This block is called when the surface is created or resized.
-            onSurface { surface, width, height ->
-                // Run the rendering logic on a background thread.
-                withContext(Dispatchers.Default) {
-                    try {
-                        // Initialize the renderer with the surface
-                        renderer.init(surface, width, height)
-                        // Render a frame.
-                        renderer.render() 
-                    } finally {
-                        // Clean up resources when the surface is destroyed.
-                        renderer.cleanup()
-                    }
+```kotlin
+@Composable
+fun WebGpuSurface(modifier: Modifier = Modifier) {
+    // Create and remember a WebGpuRenderer instance.
+    val renderer = remember { WebGpuRenderer() }
+    AndroidExternalSurface(
+        modifier = modifier.fillMaxSize(),
+    ) {
+        // This block is called when the surface is created or resized.
+        onSurface { surface, width, height ->
+            // Run the rendering logic on a background thread.
+            withContext(Dispatchers.Default) {
+                try {
+                    // Initialize the renderer with the surface
+                    renderer.init(surface, width, height)
+                    // Render a frame.
+                    renderer.render() 
+                } finally {
+                    // Clean up resources when the surface is destroyed.
+                    renderer.cleanup()
                 }
             }
         }
     }
+}
+```
 
 ### Set up the renderer
 
@@ -129,10 +137,12 @@ heavy lifting of communicating with the GPU.
 
 First, define the class structure and the variables:
 
-    class WebGpuRenderer() {
-        private lateinit var webGpu: WebGpu
-        private lateinit var renderPipeline: GPURenderPipeline
-    }
+```kotlin
+class WebGpuRenderer() {
+    private lateinit var webGpu: WebGpu
+    private lateinit var renderPipeline: GPURenderPipeline
+}
+```
 
 **Initialization:** Next, implement the init function to create the WebGPU
 instance and configure the surface. This function is called by the
@@ -140,30 +150,32 @@ instance and configure the surface. This function is called by the
 earlier.
 
 **Note:** The init function uses
-[`createWebGpu`](https://developer.android.com/reference/kotlin/androidx/webgpu/helper/package-summary#createWebGpu(android.view.Surface,androidx.webgpu.GPUInstanceDescriptor,androidx.webgpu.GPURequestAdapterOptions,androidx.webgpu.GPUDeviceDescriptor)),
+[`createWebGpu`](https://developer.android.com/reference/kotlin/androidx/webgpu/helper/package-summary.md.txt#createWebGpu(android.view.Surface,androidx.webgpu.GPUInstanceDescriptor,androidx.webgpu.GPURequestAdapterOptions,androidx.webgpu.GPUDeviceDescriptor)),
 a helper method (part of
-[`androidx.webgpu.helper`](https://developer.android.com/reference/kotlin/androidx/webgpu/helper/package-summary)) to streamline setup. This utility creates the WebGPU
+[`androidx.webgpu.helper`](https://developer.android.com/reference/kotlin/androidx/webgpu/helper/package-summary.md.txt)) to streamline setup. This utility creates the WebGPU
 instance, selects an adapter, and requests a device.
 
-    // Inside WebGpuRenderer class
-    suspend fun init(surface: Surface, width: Int, height: Int) {
-        // 1. Create Instance & Device
-        webGpu = createWebGpu(surface)
-        val device = webGpu.device
+```kotlin
+// Inside WebGpuRenderer class
+suspend fun init(surface: Surface, width: Int, height: Int) {
+    // 1. Create Instance & Device
+    webGpu = createWebGpu(surface)
+    val device = webGpu.device
 
-        // 2. Setup Pipeline (compile shaders)
-        initPipeline(device)
+    // 2. Setup Pipeline (compile shaders)
+    initPipeline(device)
 
-        // 3. Configure the Surface
-        webGpu.webgpuSurface.configure(
-          GPUSurfaceConfiguration(
-            device,
-            width,
-            height,
-            TextureFormat.RGBA8Unorm,
-          )
-        )
-      }
+    // 3. Configure the Surface
+    webGpu.webgpuSurface.configure(
+      GPUSurfaceConfiguration(
+        device,
+        width,
+        height,
+        TextureFormat.RGBA8Unorm,
+      )
+    )
+  }
+```
 
 The **`androidx.webgpu` library** includes **JNI and .so files** , that are
 automatically linked and managed by the build system. The helper method
@@ -178,35 +190,37 @@ WGSL).
 Add this private helper function to your `WebGpuRenderer` class to compile the
 shaders and create the render pipeline.
 
-    // Inside WebGpuRenderer class
-    private fun initPipeline(device: GPUDevice) {
-        val shaderCode = """
-            @vertex fn vs_main(@builtin(vertex_index) vertexIndex : u32) ->
-            @builtin(position) vec4f {
-                const pos = array(vec2f(0.0, 0.5), vec2f(-0.5, -0.5), vec2f(0.5, -0.5));
-                return vec4f(pos[vertexIndex], 0, 1);
-            }
-            @fragment fn fs_main() -> @location(0) vec4f {
-                return vec4f(1, 0, 0, 1);
-            }
-        """
+```kotlin
+// Inside WebGpuRenderer class
+private fun initPipeline(device: GPUDevice) {
+    val shaderCode = """
+        @vertex fn vs_main(@builtin(vertex_index) vertexIndex : u32) ->
+        @builtin(position) vec4f {
+            const pos = array(vec2f(0.0, 0.5), vec2f(-0.5, -0.5), vec2f(0.5, -0.5));
+            return vec4f(pos[vertexIndex], 0, 1);
+        }
+        @fragment fn fs_main() -> @location(0) vec4f {
+            return vec4f(1, 0, 0, 1);
+        }
+    """
 
-        // Create Shader Module
-        val shaderModule = device.createShaderModule(
-          GPUShaderModuleDescriptor(shaderSourceWGSL = GPUShaderSourceWGSL(shaderCode))
-        )
+    // Create Shader Module
+    val shaderModule = device.createShaderModule(
+      GPUShaderModuleDescriptor(shaderSourceWGSL = GPUShaderSourceWGSL(shaderCode))
+    )
 
-        // Create Render Pipeline
-        renderPipeline = device.createRenderPipeline(
-          GPURenderPipelineDescriptor(
-            vertex = GPUVertexState(
-              shaderModule,
-            ), fragment = GPUFragmentState(
-              shaderModule, targets = arrayOf(GPUColorTargetState(TextureFormat.RGBA8Unorm))
-            ), primitive = GPUPrimitiveState(PrimitiveTopology.TriangleList)
-          )
-        )
-      }
+    // Create Render Pipeline
+    renderPipeline = device.createRenderPipeline(
+      GPURenderPipelineDescriptor(
+        vertex = GPUVertexState(
+          shaderModule,
+        ), fragment = GPUFragmentState(
+          shaderModule, targets = arrayOf(GPUColorTargetState(TextureFormat.RGBA8Unorm))
+        ), primitive = GPUPrimitiveState(PrimitiveTopology.TriangleList)
+      )
+    )
+  }
+```
 
 ### Draw a frame
 
@@ -216,55 +230,59 @@ and submits them to the GPU.
 
 Add this method to your `WebGpuRenderer` class:
 
-    // Inside WebGpuRenderer class
-    fun render() {
-        if (!::webGpu.isInitialized) {
-          return
-        }
+```kotlin
+// Inside WebGpuRenderer class
+fun render() {
+    if (!::webGpu.isInitialized) {
+      return
+    }
 
-        val gpu = webGpu
+    val gpu = webGpu
 
-        // 1. Get the next available texture from the screen
-        val surfaceTexture = gpu.webgpuSurface.getCurrentTexture()
+    // 1. Get the next available texture from the screen
+    val surfaceTexture = gpu.webgpuSurface.getCurrentTexture()
 
-        // 2. Create a command encoder
-        val commandEncoder = gpu.device.createCommandEncoder()
+    // 2. Create a command encoder
+    val commandEncoder = gpu.device.createCommandEncoder()
 
-        // 3. Begin a render pass (clearing the screen to blue)
-        val renderPass = commandEncoder.beginRenderPass(
-          GPURenderPassDescriptor(
-            colorAttachments = arrayOf(
-              GPURenderPassColorAttachment(
-                GPUColor(0.0, 0.0, 0.5, 1.0),
-                surfaceTexture.texture.createView(),
-                loadOp = LoadOp.Clear,
-                storeOp = StoreOp.Store,
-              )
-            )
+    // 3. Begin a render pass (clearing the screen to blue)
+    val renderPass = commandEncoder.beginRenderPass(
+      GPURenderPassDescriptor(
+        colorAttachments = arrayOf(
+          GPURenderPassColorAttachment(
+            GPUColor(0.0, 0.0, 0.5, 1.0),
+            surfaceTexture.texture.createView(),
+            loadOp = LoadOp.Clear,
+            storeOp = StoreOp.Store,
           )
         )
+      )
+    )
 
-        // 4. Draw
-        renderPass.setPipeline(renderPipeline)
-        renderPass.draw(3) // Draw 3 vertices
-        renderPass.end()
+    // 4. Draw
+    renderPass.setPipeline(renderPipeline)
+    renderPass.draw(3) // Draw 3 vertices
+    renderPass.end()
 
-        // 5. Submit and Present
-        gpu.device.queue.submit(arrayOf(commandEncoder.finish()))
-        gpu.webgpuSurface.present()
-      }
+    // 5. Submit and Present
+    gpu.device.queue.submit(arrayOf(commandEncoder.finish()))
+    gpu.webgpuSurface.present()
+  }
+```
 
 ### Resource cleanup
 
 Implement the cleanup function, which is called by the `WebGpuSurface` when the
 surface is destroyed.
 
-    // Inside WebGpuRenderer class
-    fun cleanup() {
-        if (::webGpu.isInitialized) {
-          webGpu.close()
-        }
-      }
+```kotlin
+// Inside WebGpuRenderer class
+fun cleanup() {
+    if (::webGpu.isInitialized) {
+      webGpu.close()
+    }
+  }
+```
 
 > [!NOTE]
 > **Note:** This is where your code needs to release any internal resources it is using.
@@ -311,15 +329,17 @@ WebGPU has mechanisms designed to validate input structures and capture runtime
 errors.
 
 - **Logcat:** Validation errors are printed to the Android Logcat.
-- **Error Scopes:** You can capture specific errors by encapsulating GPU commands within `[device.pushErrorScope()](/reference/kotlin/androidx/webgpu/GPUDevice#pushErrorScope(kotlin.Int))` and \`[device.popErrorScope()](https://developer.android.com/reference/kotlin/androidx/webgpu/GPUDevice#popErrorScope(java.util.concurrent.Executor,androidx.webgpu.GPURequestCallback)) blocks.
+- **Error Scopes:** You can capture specific errors by encapsulating GPU commands within `[device.pushErrorScope()](/reference/kotlin/androidx/webgpu/GPUDevice#pushErrorScope(kotlin.Int))` and \`[device.popErrorScope()](https://developer.android.com/reference/kotlin/androidx/webgpu/GPUDevice.md.txt#popErrorScope(java.util.concurrent.Executor,androidx.webgpu.GPURequestCallback)) blocks.
 
-    device.pushErrorScope(ErrorFilter.Validation)
-    // ... potentially incorrect code ...
-    device.popErrorScope { status, type, message ->
-        if (status == PopErrorScopeStatus.Success && type != ErrorType.NoError) {
-            Log.e("WebGPU", "Validation Error: $message")
-        } 
-    }
+```kotlin
+device.pushErrorScope(ErrorFilter.Validation)
+// ... potentially incorrect code ...
+device.popErrorScope { status, type, message ->
+    if (status == PopErrorScopeStatus.Success && type != ErrorType.NoError) {
+        Log.e("WebGPU", "Validation Error: $message")
+    } 
+}
+```
 
 > [!NOTE]
 > **Note:** It is recommended to assign .label = "Descriptive Name" to all resources; this label is integrated into error messages, simplifying the debugging process.
@@ -331,6 +351,6 @@ errors.
 When programming in WebGPU, consider the following to avoid performance
 bottlenecks:
 
-- **Avoid Per-Frame Object Creation** : Instantiate pipelines ([`GPURenderPipeline`](https://developer.android.com/reference/kotlin/androidx/webgpu/GPURenderPipeline)), bind group layouts, and shader modules once during application setup to maximize reuse.
+- **Avoid Per-Frame Object Creation** : Instantiate pipelines ([`GPURenderPipeline`](https://developer.android.com/reference/kotlin/androidx/webgpu/GPURenderPipeline.md.txt)), bind group layouts, and shader modules once during application setup to maximize reuse.
 - **Optimize Buffer Usage** : Update the contents of existing `GPUBuffers` via `GPUQueue.writeBuffer` instead of creating new buffers each frame.
 - **Minimize State Changes**: Group draw calls that share the same pipeline and bind groups to minimize driver overhead and improve rendering efficiency.

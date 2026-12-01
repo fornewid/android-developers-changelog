@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/data/sync
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 This document describes how to synchronize data between a Wear OS device and a
 phone. See the [overview guidance](https://developer.android.com/training/wearables/data/overview.md.txt) for when to use the Data Layer
 API and when to use your infrastructure.

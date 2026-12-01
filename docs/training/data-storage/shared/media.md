@@ -576,9 +576,8 @@ complete the following steps:
 
 1. Request the [`ACCESS_MEDIA_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_MEDIA_LOCATION) permission in your app's manifest.
 2. From your `MediaStore` object, get the exact bytes of the photograph by
-   calling
-   [`setRequireOriginal()`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#setRequireOriginal(android.net.Uri))
-   and passing in the URI of the photograph, as shown in the following code snippet:
+   calling [`setRequireOriginal()`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#setRequireOriginal(android.net.Uri)) and passing in the URI of the
+   photograph, as shown in the following code snippet:
 
    ### Kotlin
 

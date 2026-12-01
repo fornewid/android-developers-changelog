@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/layouts/flow
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/layouts/llms.txt
+
 [Video](https://www.youtube.com/watch?v=QaMjBZCXHiI)
 
 [`FlowRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/FlowRow.composable.md.txt) and [`FlowColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/FlowColumn.composable.md.txt)

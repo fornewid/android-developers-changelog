@@ -4,7 +4,9 @@ url: https://developer.android.com/build/multidex
 source: md.txt
 ---
 
-If your app has a [`minSdk` of API 20 or lower](https://developer.android.com/build/multidex#mdex-pre-l) and your app and the
+> Documentation index: https://developer.android.com/build/llms.txt
+
+If your app has a [`minSdk` of API 20 or lower](https://developer.android.com/build/multidex.md.txt#mdex-pre-l) and your app and the
 libraries it references exceed 65,536 methods, you encounter the following build error that
 indicates your app has reached the limit of the Android build architecture:
 
@@ -71,8 +73,8 @@ dependencies {
 This library becomes part of the primary DEX file of your app and then
 manages access to the additional DEX files and the code they contain.
 To view the current versions for this library, see
-[multidex versions](https://developer.android.com/jetpack/androidx/releases/multidex#2.0.1).
-For more details, see the section about how to [configure your app for multidex](https://developer.android.com/build/multidex#mdex-gradle).
+[multidex versions](https://developer.android.com/jetpack/androidx/releases/multidex.md.txt#2.0.1).
+For more details, see the section about how to [configure your app for multidex](https://developer.android.com/build/multidex.md.txt#mdex-gradle).
 
 ### Multidex support for Android 5.0 and higher
 
@@ -93,7 +95,7 @@ runtime, read [Android Runtime (ART) and Dalvik](https://source.android.com/devi
 the build is optimized for the target devices you deploy to.
 This includes enabling multidex when the target devices are running
 Android 5.0 and higher. Since this optimization is applied only when deploying your app using
-Android Studio, you might still need to [configure your release build](https://developer.android.com/build/multidex#mdex-gradle)
+Android Studio, you might still need to [configure your release build](https://developer.android.com/build/multidex.md.txt#mdex-gradle)
 for multidex to avoid the 64K limit.
 
 ## Avoid the 64K limit
@@ -127,7 +129,7 @@ Note: If your `minSdkVersion` is set to 21 or higher, multidex is enabled by def
 
 If your `minSdkVersion` is set to 20 or lower, then you
 must use the
-[multidex library](https://developer.android.com/jetpack/androidx/releases/multidex) and make
+[multidex library](https://developer.android.com/jetpack/androidx/releases/multidex.md.txt) and make
 the following modifications to your app project:
 
 1.
@@ -169,7 +171,7 @@ the following modifications to your app project:
        implementation("androidx.multidex:multidex:2.0.1")
    }
    ```
-2. Depending on whether you override the [`Application`](https://developer.android.com/reference/android/app/Application) class, perform one of the following:
+2. Depending on whether you override the [`Application`](https://developer.android.com/reference/android/app/Application.md.txt) class, perform one of the following:
    - If you don't override the `Application`
      class, edit your manifest file to set `android:name` in the
      `<application>` tag as follows:
@@ -200,7 +202,7 @@ the following modifications to your app project:
      ```
    - If you override the `Application`
      class but it's not possible to change the base class, then
-     instead override the [`attachBaseContext()`](https://developer.android.com/reference/android/content/ContextWrapper#attachBaseContext(android.content.Context)) method and call `MultiDex.install(this)` to enable
+     instead override the [`attachBaseContext()`](https://developer.android.com/reference/android/content/ContextWrapper.md.txt#attachBaseContext(android.content.Context)) method and call `MultiDex.install(this)` to enable
      multidex:
 
      ### Kotlin
@@ -278,7 +280,7 @@ required in the primary DEX file.
 
 If you receive `java.lang.NoClassDefFoundError`, you
 must manually specify the additional classes required in the primary DEX
-file by declaring them with the [`multiDexKeepProguard`](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/VariantDimension#multiDexKeepProguard()) property in your build type. If a class is matched in
+file by declaring them with the [`multiDexKeepProguard`](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/VariantDimension.md.txt#multiDexKeepProguard()) property in your build type. If a class is matched in
 the `multiDexKeepProguard` file, then that class
 is added to the primary DEX file.
 
@@ -455,10 +457,10 @@ calls `MultiDex.install(this)`.
 
 When you write instrumentation tests for multidex apps, no additional configuration is required
 if you use a
-[`MonitoringInstrumentation`](https://developer.android.com/reference/androidx/test/runner/MonitoringInstrumentation) or an
-[`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner)
+[`MonitoringInstrumentation`](https://developer.android.com/reference/androidx/test/runner/MonitoringInstrumentation.md.txt) or an
+[`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt)
 instrumentation. If you use another
-[`Instrumentation`](https://developer.android.com/reference/android/app/Instrumentation),
+[`Instrumentation`](https://developer.android.com/reference/android/app/Instrumentation.md.txt),
 then you must override its `onCreate()` method with the following code:
 
 ### Kotlin
@@ -482,4 +484,4 @@ public void onCreate(Bundle arguments) {
 ```
 
 > [!NOTE]
-> **Notes:** Don't use `MultiDexTestRunner`, which is deprecated; use [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner) instead.
+> **Notes:** Don't use `MultiDexTestRunner`, which is deprecated; use [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt) instead.

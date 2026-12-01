@@ -4,9 +4,11 @@ url: https://developer.android.com/topic/libraries/support-library/setup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/support-library/llms.txt
+
 **Note:** With the release of Android 9.0 (API level 28) there is
 a new version of the support library called
-[AndroidX](https://developer.android.com/jetpack/androidx) which is part of [Jetpack](https://developer.android.com/jetpack).
+[AndroidX](https://developer.android.com/jetpack/androidx.md.txt) which is part of [Jetpack](https://developer.android.com/jetpack).
 The AndroidX library
 contains the existing support library and also includes the latest Jetpack components.
 
@@ -16,13 +18,13 @@ contains the existing support library and also includes the latest Jetpack compo
 You can continue to use the support library.
 Historical artifacts (those versioned 27 and earlier, and packaged as `android.support.*`) will
 remain available on Google Maven. However, all new library development
-will occur in the [AndroidX](https://developer.android.com/jetpack/androidx) library.
+will occur in the [AndroidX](https://developer.android.com/jetpack/androidx.md.txt) library.
 
 <br />
 
 
 We recommend using the AndroidX libraries in all new projects. You should also consider
-[migrating](https://developer.android.com/jetpack/androidx/migrate) existing projects to AndroidX as well.
+[migrating](https://developer.android.com/jetpack/androidx/migrate.md.txt) existing projects to AndroidX as well.
 
 How you setup the Android Support Libraries in your development project depends on what features
 you want to use and what range of Android platform versions you want to support with your
@@ -105,14 +107,14 @@ Further guidance for using some Support Library features is provided in the Andr
 [training classes](https://developer.android.com/training),
 [guides](https://developer.android.com/guide/components)
 and samples. For more information about the individual Support Library classes and methods, see
-the `https://developer.android.com/reference/android/support/v4/app/package-summary` packages in the API reference.
+the `android.support` packages in the API reference.
 
 ### Manifest Declaration Changes
 
 If you are increasing the backward compatibility of your existing application to an earlier
 version of the Android API with the Support Library, make sure to update your application's
 manifest. Specifically, you should update the `android:minSdkVersion`
-element of the [`<uses-sdk>`](https://developer.android.com/guide/topics/manifest/uses-sdk-element) tag in the manifest to the new, lower version number, as
+element of the [`<uses-sdk>`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt) tag in the manifest to the new, lower version number, as
 shown below:
 
 ```xml
@@ -151,6 +153,6 @@ information about build variants, see
 
 **Note:** If you are including several support libraries, the
 minimum SDK version must be the *highest* version required by any of
-the specified libraries. For example, if your app includes both the [v14 Preference Support library](https://developer.android.com/topic/libraries/support-library/features#v14-preference) and the
-[v17 Leanback library](https://developer.android.com/topic/libraries/support-library/features#v17-leanback), your minimum
+the specified libraries. For example, if your app includes both the [v14 Preference Support library](https://developer.android.com/topic/libraries/support-library/features.md.txt#v14-preference) and the
+[v17 Leanback library](https://developer.android.com/topic/libraries/support-library/features.md.txt#v17-leanback), your minimum
 SDK version must be 17 or higher.

@@ -35,7 +35,7 @@ permission. The following table lists some common cases:
 | Making an outgoing TCP connection | yes |
 | Accepting an incoming TCP connection | yes |
 | Sending a UDP unicast, multicast, broadcast | yes |
-| Receiving a incoming UDP unicast, multicast, broadcast | yes |
+| Receiving an incoming UDP unicast, multicast, broadcast | yes |
 
 These restrictions are implemented deep in the networking stack, and thus they
 apply to **all networking APIs** . This includes sockets created in the platform

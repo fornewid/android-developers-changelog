@@ -17,7 +17,7 @@ following:
 
 - Set the `android::useEmbeddedDex` attribute to
   `true` in the
-  `https://developer.android.com/guide/topics/manifest/application-element`
+  `<application>`
   element of your app's manifest file.
 
 - Set `useLegacyPackaging` to `false` in the

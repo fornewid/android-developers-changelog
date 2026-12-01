@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/intro/studio-config
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/intro/llms.txt
+
 Android Studio provides wizards and templates that verify your system
 requirements, such as the Java Development Kit (JDK) and available RAM, and
 configure default settings, such as an optimized default Android Virtual
@@ -15,8 +17,8 @@ Studio.
 Android Studio provides access to two configuration files through the **Help**
 menu:
 
-- [`studio.vmoptions`](https://developer.android.com/studio/intro/studio-config#customize_vm): Customize options for Android Studio's Java Virtual Machine (JVM), such as heap size and cache size. Note that on Linux machines this file may be named `studio64.vmoptions`, depending on your version of Android Studio.
-- [`idea.properties`](https://developer.android.com/studio/intro/studio-config#customize_ide): Customize Android Studio properties, such as the plugins folder path or maximum supported file size.
+- [`studio.vmoptions`](https://developer.android.com/studio/intro/studio-config.md.txt#customize_vm): Customize options for Android Studio's Java Virtual Machine (JVM), such as heap size and cache size. Note that on Linux machines this file may be named `studio64.vmoptions`, depending on your version of Android Studio.
+- [`idea.properties`](https://developer.android.com/studio/intro/studio-config.md.txt#customize_ide): Customize Android Studio properties, such as the plugins folder path or maximum supported file size.
 
 For specific documentation about emulator and device setup and use, see the
 following topics:
@@ -29,7 +31,7 @@ following topics:
 
 Both configuration files are stored in the configuration directory for Android
 Studio. To find the configuration directory, see
-[Directories](https://developer.android.com/studio/troubleshoot#directories).
+[Directories](https://developer.android.com/studio/troubleshoot.md.txt#directories).
 
 > [!NOTE]
 > **Note:** To quickly locate your configuration directory, navigate to **Help \> Edit Custom VM Options** or **Help \> Edit Custom Properties** in Android Studio. This opens a configuration file. Inspect the path of the configuration file to find your configuration directory.
@@ -41,7 +43,7 @@ override files elsewhere:
 - `STUDIO_PROPERTIES`: set the name and location of the `.properties` file.
 
 You can configure which JDKs are used by visiting
-[Java versions in Android builds](https://developer.android.com/build/jdks).
+[Java versions in Android builds](https://developer.android.com/build/jdks.md.txt).
 
 ## Customize your VM options
 
@@ -226,10 +228,10 @@ properties. For a complete list of properties, read about the
 ## Configure the IDE for low-memory machines
 
 If you are running Android Studio on a machine with less than the recommended
-specifications (see the [system requirements](https://developer.android.com/studio/install)),
+specifications (see the [system requirements](https://developer.android.com/studio/install.md.txt)),
 you can customize the IDE to improve performance on your machine as follows:
 
-- **Reduce the maximum heap size available to Android Studio:** Reduce the maximum heap size for Android Studio to 512Mb. For more information on changing maximum heap size, see [Maximum heap size](https://developer.android.com/studio/intro/studio-config#adjusting_heap_size).
+- **Reduce the maximum heap size available to Android Studio:** Reduce the maximum heap size for Android Studio to 512Mb. For more information on changing maximum heap size, see [Maximum heap size](https://developer.android.com/studio/intro/studio-config.md.txt#adjusting_heap_size).
 - **Update Gradle and the Android Gradle plugin:** Update to the latest versions of Gradle and the Android Gradle plugin to take advantage of the latest performance improvements. For more information about updating Gradle and the Android Gradle plugin, see the [Android Gradle plugin release notes](https://developer.android.com/studio/releases/gradle-plugin).
 - **Enable Power Save Mode:** Enable Power Save Mode to turn off a number of memory- and battery-intensive background operations, including error highlighting and on-the-fly inspections, auto-popup code completion, and automatic incremental background compilation. To turn on Power Save Mode, click **File \> Power Save Mode**.
 - **Disable unnecessary lint checks:** To change which lint checks Android
@@ -240,7 +242,7 @@ you can customize the IDE to improve performance on your machine as follows:
   3. Click the checkboxes to select or deselect lint checks as appropriate for your project.
   4. Click **Apply** or **OK** to save your changes.
 - **Debug on a physical device:** Improve overall performance for
-  Android Studio by [debugging on a physical device](https://developer.android.com/studio/run/device).
+  Android Studio by [debugging on a physical device](https://developer.android.com/studio/run/device.md.txt).
   Debugging on an emulator uses more memory than debugging on a physical device.
 
 - **Include only necessary Google Play services as dependencies:** Only include
@@ -253,11 +255,12 @@ you can customize the IDE to improve performance on your machine as follows:
   Gradle's maximum heap size from its default of 1,536 MB by overriding the
   `org.gradle.jvmargs` property in the `gradle.properties` file, as shown:
 
-      # Make sure to gradually decrease this value and note
-      # changes in performance. Allocating too little memory can
-      # also decrease performance.
-      org.gradle.jvmargs = -Xmx1536m
-
+  ```groovy
+  # Make sure to gradually decrease this value and note
+  # changes in performance. Allocating too little memory can
+  # also decrease performance.
+  org.gradle.jvmargs = -Xmx1536m
+  ```
 - **Make sure parallel compilation is not enabled:** Android Studio can compile
   independent modules in parallel, but leave this feature disabled if you have a
   low-memory system. To check this setting, do the following:
@@ -302,43 +305,47 @@ settings in the Gradle build file.
 For application-specific HTTP proxy settings, set the proxy settings in the
 `build.gradle` file as required for each application module:
 
-    plugins {
-      id 'com.android.application'
-    }
+```groovy
+plugins {
+  id 'com.android.application'
+}
 
-    android {
-        ...
+android {
+    ...
 
-        defaultConfig {
-            ...
-            systemProp.http.proxyHost=proxy.company.com
-            systemProp.http.proxyPort=443
-            systemProp.http.proxyUser=userid
-            systemProp.http.proxyPassword=password
-            systemProp.http.auth.ntlm.domain=domain
-        }
+    defaultConfig {
         ...
+        systemProp.http.proxyHost=proxy.company.com
+        systemProp.http.proxyPort=443
+        systemProp.http.proxyUser=userid
+        systemProp.http.proxyPassword=password
+        systemProp.http.auth.ntlm.domain=domain
     }
+    ...
+}
+```
 
 For project-wide HTTP proxy settings, set the proxy settings in the
 `gradle/gradle.properties` file:
 
-    # Project-wide Gradle settings.
-    ...
+```groovy
+# Project-wide Gradle settings.
+...
 
-    systemProp.http.proxyHost=proxy.company.com
-    systemProp.http.proxyPort=443
-    systemProp.http.proxyUser=username
-    systemProp.http.proxyPassword=password
-    systemProp.http.auth.ntlm.domain=domain
+systemProp.http.proxyHost=proxy.company.com
+systemProp.http.proxyPort=443
+systemProp.http.proxyUser=username
+systemProp.http.proxyPassword=password
+systemProp.http.auth.ntlm.domain=domain
 
-    systemProp.https.proxyHost=proxy.company.com
-    systemProp.https.proxyPort=443
-    systemProp.https.proxyUser=username
-    systemProp.https.proxyPassword=password
-    systemProp.https.auth.ntlm.domain=domain
+systemProp.https.proxyHost=proxy.company.com
+systemProp.https.proxyPort=443
+systemProp.https.proxyUser=username
+systemProp.https.proxyPassword=password
+systemProp.https.auth.ntlm.domain=domain
 
-    ...
+...
+```
 
 For information about using Gradle properties for proxy settings, see the
 [Gradle User Guide](http://www.gradle.org/docs/current/userguide/build_environment.html).
@@ -364,7 +371,7 @@ each time a file is created while it scans that file.
 
 To avoid this issue, you can exclude certain directories from real-time
 scanning in your antivirus software. For Windows,
-[Build Analyzer](https://developer.android.com/build/build-analyzer#antivirus-impact) can help you identify
+[Build Analyzer](https://developer.android.com/build/build-analyzer.md.txt#antivirus-impact) can help you identify
 the directories that should be excluded from active scanning and exclude them.
 
 > [!CAUTION]

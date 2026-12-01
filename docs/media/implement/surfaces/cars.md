@@ -4,6 +4,8 @@ url: https://developer.android.com/media/implement/surfaces/cars
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/implement/llms.txt
+
 Bring your app to vehicles running either Android Auto or Android Automotive OS.
 Use one app architecture that works for both cases so every user can enjoy your
 app.
@@ -44,15 +46,15 @@ directly onto the car instead of their phones.
 ### Supported app categories
 
 > [!IMPORTANT]
-> **Important:** Media and video apps are considered separate categories for cars, as explained in the [Apps category table](https://developer.android.com/training/cars#supported-app-categories). For details on apps that play video, see [Video category](https://developer.android.com/training/cars#video).
+> **Important:** Media and video apps are considered separate categories for cars, as explained in the [Apps category table](https://developer.android.com/training/cars.md.txt#supported-app-categories). For details on apps that play video, see [Video category](https://developer.android.com/training/cars.md.txt#video).
 
 Media apps let users browse and play music, radio, audiobooks, and other audio
 content in the car. For more information, see
-[Build audio playback apps for cars](https://developer.android.com/media/implement/surfaces/cars#build_audio_playback_apps_for_cars) and
-[Build media apps for cars](https://developer.android.com/training/cars/media).
+[Build audio playback apps for cars](https://developer.android.com/media/implement/surfaces/cars.md.txt#build_audio_playback_apps_for_cars) and
+[Build media apps for cars](https://developer.android.com/training/cars/media.md.txt).
 
-Media apps are built using [`MediaLibraryService`](https://developer.android.com/reference/androidx/media3/session/MediaLibraryService)
-and [`MediaSession`](https://developer.android.com/reference/androidx/media3/session/MediaSession).
+Media apps are built using [`MediaLibraryService`](https://developer.android.com/reference/androidx/media3/session/MediaLibraryService.md.txt)
+and [`MediaSession`](https://developer.android.com/reference/androidx/media3/session/MediaSession.md.txt).
 On Android
 Automotive OS, you can also build sign-in and settings screens (for use while
 parked) using Views or Compose.
@@ -60,14 +62,14 @@ parked) using Views or Compose.
 Video apps let users view streaming videos while the car is parked. The core
 purpose of these apps is to display streaming videos. These apps are built
 using Views or Compose. For more information, see
-[Build video playback apps for Android Automotive OS](https://developer.android.com/media/implement/surfaces/cars#build_video_playback_apps_for_Android_Automotive_OS) and
-[Build video apps for Android Automotive OS](https://developer.android.com/training/cars/parked/video).
+[Build video playback apps for Android Automotive OS](https://developer.android.com/media/implement/surfaces/cars.md.txt#build_video_playback_apps_for_Android_Automotive_OS) and
+[Build video apps for Android Automotive OS](https://developer.android.com/training/cars/parked/video.md.txt).
 
 ## Build audio playback apps for cars
 
 This guide assumes you have a basic media playback app already. If you don't,
 to get started, go to
-[Create a basic media player app](https://developer.android.com/media/implement/playback-app#getting_started).
+[Create a basic media player app](https://developer.android.com/media/implement/playback-app.md.txt#getting_started).
 
 This guide gives you information on what you need to do, including links to
 further resources with specific guidance.
@@ -91,7 +93,7 @@ For more information, see [Playback components](https://developer.android.com/gu
 
 ### Implement a `MediaLibraryService` and `MediaLibrarySession`
 
-A [`MediaLibraryService`](https://developer.android.com/reference/androidx/media3/session/MediaLibraryService)
+A [`MediaLibraryService`](https://developer.android.com/reference/androidx/media3/session/MediaLibraryService.md.txt)
 provides a standardized API to serve and allow access to your media library.
 This is required when adding support for Android Auto or Android Automotive
 OS to your media app, since these platforms provide their own driver-safe UI
@@ -114,15 +116,15 @@ and [Use a MediaLibrarySession](https://developer.android.com/guide/topics/media
 At minimum, your media session should declare support for the following player
 commands:
 
-- [`COMMAND_PLAY_PAUSE`](https://developer.android.com/reference/androidx/media3/common/Player#COMMAND_PLAY_PAUSE())
+- [`COMMAND_PLAY_PAUSE`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_PLAY_PAUSE())
 
-- [`COMMAND_STOP`](https://developer.android.com/reference/androidx/media3/common/Player#COMMAND_STOP())
+- [`COMMAND_STOP`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_STOP())
 
-- [`COMMAND_SET_MEDIA_ITEM`](https://developer.android.com/reference/androidx/media3/common/Player#COMMAND_SET_MEDIA_ITEM())
+- [`COMMAND_SET_MEDIA_ITEM`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_SET_MEDIA_ITEM())
 
-- [`COMMAND_PREPARE`](https://developer.android.com/reference/androidx/media3/common/Player#COMMAND_PREPARE())
+- [`COMMAND_PREPARE`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_PREPARE())
 
-The [Enable playback controls](https://developer.android.com/training/cars/media/enable-playback) guide
+The [Enable playback controls](https://developer.android.com/training/cars/media/enable-playback.md.txt) guide
 describes the ways you can customize your playback controls in cars.
 
 When Android Auto or Android Automotive OS connect to your app, they request a
@@ -133,10 +135,10 @@ Android Automotive OS are trying to browse deeper levels of your content
 library.
 
 These platforms enforce additional
-[limits](https://developer.android.com/training/cars/media#root-menu-structure) on how your content library
+[limits](https://developer.android.com/training/cars/media.md.txt#root-menu-structure) on how your content library
 is structured. For details on customizing how your content library is displayed,
 see the
-[Create your media browser service](https://developer.android.com/training/cars/media#implement_browser)
+[Create your media browser service](https://developer.android.com/training/cars/media.md.txt#implement_browser)
 guide.
 
 ### Declare support for Android Auto
@@ -144,21 +146,25 @@ guide.
 Use the following manifest entry to declare that your phone app supports
 Android Auto:
 
-    <application>
-        ...
-        <meta-data android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc"/>
-        ...
-    </application>
+```xml
+<application>
+    ...
+    <meta-data android:name="com.google.android.gms.car.application"
+        android:resource="@xml/automotive_app_desc"/>
+    ...
+</application>
+```
 
 This manifest entry refers to an XML file that declares what automotive
 capabilities your app supports. To indicate that you have a media app, add an
 XML file named `automotive_app_desc.xml` to the `res/xml/` directory in your
 project. This file should include the following content:
 
-    <automotiveApp>
-        <uses name="media"/>
-    </automotiveApp>
+```xml
+<automotiveApp>
+    <uses name="media"/>
+</automotiveApp>
+```
 
 ### Declare support for Android Automotive OS
 
@@ -186,28 +192,30 @@ Follow these steps to add an automotive module to your project:
 After creating your module in Android Studio, open the `AndroidManifest.xml` in
 your new automotive module:
 
-    <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-        package="com.example.media">
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.media">
 
-        <application
-            android:allowBackup="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_round"
-            android:supportsRtl="true"
-            android:theme="@style/AppTheme" />
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme" />
 
-        <uses-feature
-            android:name="android.hardware.type.automotive"
-            android:required="true" />
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="true" />
 
-    </manifest>
+</manifest>
+```
 
-The [`application`](https://developer.android.com/guide/topics/manifest/application-element) element has some standard app information as well as a
-[`uses-feature`](https://developer.android.com/guide/topics/manifest/uses-feature-element) element that declares support for Android Automotive OS.
+The [`application`](https://developer.android.com/guide/topics/manifest/application-element.md.txt) element has some standard app information as well as a
+[`uses-feature`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt) element that declares support for Android Automotive OS.
 Note that there are no activities declared in the manifest.
 
-If you implement [settings or sign-in activities](https://developer.android.com/training/cars/media/automotive-os#settings-sign-in),
+If you implement [settings or sign-in activities](https://developer.android.com/training/cars/media/automotive-os.md.txt#settings-sign-in),
 add them here. These activities are triggered by the system using explicit
 intents and are the only activities you declare within the manifest for your
 Android Automotive OS app.
@@ -216,33 +224,35 @@ After adding any settings or sign-in activities, complete your manifest file by
 setting the `android:appCategory="audio"` attribute in the `application` element
 and adding the following `uses-feature` elements:
 
-    <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-        package="com.example.media">
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.media">
 
-        <application
-            android:allowBackup="true"
-            android:appCategory="audio"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_round"
-            android:supportsRtl="true"
-            android:theme="@style/AppTheme" />
+    <application
+        android:allowBackup="true"
+        android:appCategory="audio"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme" />
 
-        <uses-feature
-            android:name="android.hardware.type.automotive"
-            android:required="true" />
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="true" />
 
-        \<uses-feature
-    android:name="android.hardware.wifi"
-    android:required="false" /\>
     \<uses-feature
-    android:name="android.hardware.screen.portrait"
-    android:required="false" /\>
-    \<uses-feature
-    android:name="android.hardware.screen.landscape"
-    android:required="false" /\>
+android:name="android.hardware.wifi"
+android:required="false" /\>
+\<uses-feature
+android:name="android.hardware.screen.portrait"
+android:required="false" /\>
+\<uses-feature
+android:name="android.hardware.screen.landscape"
+android:required="false" /\>
 
-    </manifest>
+</manifest>
+```
 
 Explicitly setting these features to `required="false"` ensures that
 your app doesn't conflict with available hardware features in Automotive OS
@@ -251,12 +261,14 @@ devices.
 Use the following manifest entry to declare that your app supports Android
 Automotive OS:
 
-    <application>
-        ...
-        <meta-data android:name="com.android.automotive"
-            android:resource="@xml/automotive_app_desc"/>
-        ...
-    </application>
+```xml
+<application>
+    ...
+    <meta-data android:name="com.android.automotive"
+        android:resource="@xml/automotive_app_desc"/>
+    ...
+</application>
+```
 
 This manifest entry refers to an XML file that declares the automotive
 capabilities that your app supports.
@@ -265,9 +277,11 @@ To indicate that you have a media app, add an XML file named
 `automotive_app_desc.xml` to the `res/xml/` directory in your project. Include
 the following content in this file:
 
-    <automotiveApp>
-        <uses name="media"/>
-    </automotiveApp>
+```xml
+<automotiveApp>
+    <uses name="media"/>
+</automotiveApp>
+```
 
 > [!NOTE]
 > **Note:** Don't include any references to the `com.google.android.gms.car.application` attribute that is required for Android Auto in your Android Automotive OS app.
@@ -276,26 +290,28 @@ the following content in this file:
 
 Android Automotive OS uses explicit intents to trigger activities in your media
 app. Don't include any activities that have
-[`CATEGORY_LAUNCHER`](https://developer.android.com/reference/android/content/Intent#CATEGORY_LAUNCHER)
-or [`ACTION_MAIN`](https://developer.android.com/reference/android/content/Intent#ACTION_MAIN) intent
+[`CATEGORY_LAUNCHER`](https://developer.android.com/reference/android/content/Intent.md.txt#CATEGORY_LAUNCHER)
+or [`ACTION_MAIN`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_MAIN) intent
 filters in the manifest file.
 
 Activities like the one in the following example usually target a phone or some
 other mobile device. Declare these activities in the module that builds the
 phone app, not in the module that builds your Android Automotive OS app.
 
-    <activity android:name=".MyActivity">
-    <intent-filter>
-    <!-- You can't use either of these intents for Android Automotive OS -->
-    <action android:name="android.intent.action.MAIN" />
-    <category android:name="android.intent.category.LAUNCHER" />
-    <!--
-    In their place, you can include other intent filters for any activities
-    that your app needs for Android Automotive OS, such as settings or
-    sign-in activities.
-    -->
-    </intent-filter>
-    </activity>
+```xml
+<activity android:name=".MyActivity">
+<intent-filter>
+<!-- You can't use either of these intents for Android Automotive OS -->
+<action android:name="android.intent.action.MAIN" />
+<category android:name="android.intent.category.LAUNCHER" />
+<!--
+In their place, you can include other intent filters for any activities
+that your app needs for Android Automotive OS, such as settings or
+sign-in activities.
+-->
+</intent-filter>
+</activity>
+```
 
 ### Further steps
 
@@ -303,23 +319,23 @@ Now that you have an app for Android Auto and Android Automotive OS, you might
 want to take additional steps to optimize your app to be more safely used while
 driving. For more recommendations to help ensure a safe and convenient user
 experience, see the technical guides for
-[Voice actions](https://developer.android.com/training/cars/media#support_voice),
-[Distraction safeguards](https://developer.android.com/training/cars/media#implement_distraction_safeguards),
-and [Error handling](https://developer.android.com/training/cars/media#errors).
+[Voice actions](https://developer.android.com/training/cars/media.md.txt#support_voice),
+[Distraction safeguards](https://developer.android.com/training/cars/media.md.txt#implement_distraction_safeguards),
+and [Error handling](https://developer.android.com/training/cars/media.md.txt#errors).
 
 ## Build video playback apps for Android Automotive OS
 
 Because video apps are categorized separately from media apps in cars, you need
 to be aware of some specific requirements for video apps, as described in
-[Build parked apps for cars](https://developer.android.com/training/cars/parked) and
-[Build video apps for Android Automotive OS](https://developer.android.com/training/cars/parked/video).
+[Build parked apps for cars](https://developer.android.com/training/cars/parked.md.txt) and
+[Build video apps for Android Automotive OS](https://developer.android.com/training/cars/parked/video.md.txt).
 Follow these instructions:
 
 > [!NOTE]
 > **Design guidelines:** Refer to [Adapt video apps](https://developers.google.com/cars/design/create-apps/parked-passenger-apps/overview) for UX guidance specific to video apps.
 
 > [!IMPORTANT]
-> **Important:** Google takes driver distraction very seriously. Your app must meet specific criteria before it can be listed on Google Play for Android Automotive OS. By adhering to these requirements, you can make it more efficient to build and test your app. For more information, see [Android app quality for cars](https://developer.android.com/docs/quality-guidelines/car-app-quality?category=video).
+> **Important:** Google takes driver distraction very seriously. Your app must meet specific criteria before it can be listed on Google Play for Android Automotive OS. By adhering to these requirements, you can make it more efficient to build and test your app. For more information, see [Android app quality for cars](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt?category=video).
 
 ### Mark your app as a video app
 
@@ -327,26 +343,30 @@ To indicate that your app supports video, add the
 `android:appCategory="video"` attribute to the `<application>`
 element of your manifest.
 
-    <manifest ...>
+```xml
+<manifest ...>
+    ...
+    <application
+      ...
+      android:appCategory="video">
         ...
-        <application
-          ...
-          android:appCategory="video">
-            ...
-        </application>
-    </manifest>
+    </application>
+</manifest>
+```
 
 ### Declare the Android Automotive OS hardware feature
 
 To declare that your app supports Android Automotive OS devices, add the
 `android.hardware.type.automotive` `<uses-feature>` element to your manifest.
 See
-[Declare the AAOS hardware feature](https://developer.android.com/training/cars/distribute#automotive-manifest)
+[Declare the AAOS hardware feature](https://developer.android.com/training/cars/distribute.md.txt#automotive-manifest)
 for guidance on whether to set the `android:required` attribute to `"false"` or
 `"true"`.
 
-    <manifest ...>
-      ...
-      <uses-feature android:name="android.hardware.type.automotive" ...>
-      ...
-    </manifest>
+```xml
+<manifest ...>
+  ...
+  <uses-feature android:name="android.hardware.type.automotive" ...>
+  ...
+</manifest>
+```

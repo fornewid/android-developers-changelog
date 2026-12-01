@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/draw/modifiers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/llms.txt
+
 In addition to the `Canvas` composable, Compose has several useful graphics
 `Modifiers` which aid in drawing custom content. These modifiers are useful
 because they can be applied to any composable.

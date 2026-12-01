@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/images/compare
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/images/llms.txt
+
 The two most common kinds of image formats are raster and vector images.
 
 A raster graphic format contains pixels: tiny individual squares that contain a

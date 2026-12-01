@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/appwidgets/previews
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/appwidgets/llms.txt
+
 To improve your app's widget picker experience, provide a generated widget
 preview on Android 15 and later devices, a scaled widget preview
 (by specifying a `previewLayout`) for Android 12 to

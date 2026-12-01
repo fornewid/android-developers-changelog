@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/custom
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 [Video](https://www.youtube.com/watch?v=xcfEQO0k_gU)
 
 In Compose, UI elements are represented by the composable functions that emit a

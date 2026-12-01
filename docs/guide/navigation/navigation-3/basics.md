@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/basics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 Navigation describes the way users move around your app. Users interact with UI
 elements, usually by tapping or clicking on them, and the app responds by
 displaying new content. If the user wants to go back to the previous content,

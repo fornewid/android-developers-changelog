@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-3-5-0-releas
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 <br />
 
 # Android Studio 3.5 (August 2019)
@@ -16,8 +18,8 @@ Android Studio 3.5 is a major release and a result of Project Marble.
 Beginning with the release of
 [Android Studio 3.3](https://android-developers.googleblog.com/2019/01/android-studio-33.html), the Project Marble initiative has spanned multiple releases that focus on
 improving three main areas of the IDE:
-[system health](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes#3-5-system-health),
-[feature polish](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes#3-5-feature-polish), and fixing bugs.
+[system health](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes.md.txt#3-5-system-health),
+[feature polish](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes.md.txt#3-5-feature-polish), and fixing bugs.
 
 <br />
 
@@ -31,7 +33,7 @@ For information about these and other Project Marble updates, read the
 <br />
 
 We also want to thank all of our
-[community contributors](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes#3-5-community-contributors) who have
+[community contributors](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes.md.txt#3-5-community-contributors) who have
 helped with this release.
 
 <br />
@@ -95,7 +97,7 @@ notification, or you can adjust these settings manually by selecting
 **Android Studio \> Preferences** on macOS), and then finding the
 **Memory Settings** section under
 **Appearance \& Behavior \> System Settings** . To learn more,
-see [Maximum heap size](https://developer.android.com/studio/intro/studio-config#adjusting_heap_size).
+see [Maximum heap size](https://developer.android.com/studio/intro/studio-config.md.txt#adjusting_heap_size).
 
 <br />
 
@@ -141,7 +143,7 @@ Android Studio now automatically checks whether certain project directories are
 excluded from real-time antivirus scanning. When adjustments can be made to
 improve build performance, Android Studio notifies you and provides instructions
 on how to optimize your antivirus configuration. To learn more, see
-[Minimize the impact of antivirus software on build speed](https://developer.android.com/studio/intro/studio-config#antivirus-impact).
+[Minimize the impact of antivirus software on build speed](https://developer.android.com/studio/intro/studio-config.md.txt#antivirus-impact).
 
 <br />
 
@@ -173,7 +175,7 @@ app's state. Unlike Instant Run, which rewrote the bytecode of your APK, Apply
 Changes redefines classes on the fly by leveraging the runtime instrumentation
 supported in Android 8.0 (API level 26) or higher.
 
-To learn more, see [Apply Changes](https://developer.android.com/studio/run#apply-changes).
+To learn more, see [Apply Changes](https://developer.android.com/studio/run.md.txt#apply-changes).
 
 <br />
 
@@ -373,7 +375,7 @@ For more information about these changes, see
 
 ### Data Binding
 
-In addition to adding [incremental annotation processing support](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes#incremental_ap)
+In addition to adding [incremental annotation processing support](https://developer.android.com/studio/releases/past-releases/as-3-5-0-release-notes.md.txt#incremental_ap)
 for Data Binding, the IDE improves smart editor features and performance
 when creating data binding expressions in XML.
 
@@ -420,7 +422,7 @@ and can also improve Gradle sync performance.
 
 <br />
 
-To learn more, see [Change the build variant](https://developer.android.com/studio/run#changing-variant).
+To learn more, see [Change the build variant](https://developer.android.com/studio/run.md.txt#changing-variant).
 
 <br />
 
@@ -456,7 +458,7 @@ between NDK versions and the Android Gradle plugin.
 
 <br />
 
-To learn more, see[Install and configure the NDK, CMake, and LLDB](https://developer.android.com/studio/projects/install-ndk).
+To learn more, see[Install and configure the NDK, CMake, and LLDB](https://developer.android.com/studio/projects/install-ndk.md.txt).
 
 <br />
 
@@ -470,10 +472,10 @@ To learn more, see[Install and configure the NDK, CMake, and LLDB](https://devel
 
 Android Studio now officially supports ChromeOS devices, such as the HP
 Chromebook x360 14, Acer Chromebook 13/Spin 13, and others that you can read
-about in the [system requirements](https://developer.android.com/studio#Requirements). To get
-started, [download Android Studio](https://developer.android.com/studio) on your compatible
+about in the [system requirements](https://developer.android.com/studio.md.txt#Requirements). To get
+started, [download Android Studio](https://developer.android.com/studio.md.txt) on your compatible
 ChromeOS device and follow the
-[installation instructions](https://developer.android.com/studio/install#chrome-os).
+[installation instructions](https://developer.android.com/studio/install.md.txt#chrome-os).
 
 Note: Android Studio on ChromeOS currently supports deploying your app only to
 a connected hardware device. To learn more, read

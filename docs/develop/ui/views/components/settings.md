@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/components/settings
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/components/settings/llms.txt
+
 # Settings
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
@@ -24,7 +26,7 @@ consistent user experience across devices and OS versions.
 
 ## Get started
 
-A [`Preference`](https://developer.android.com/jetpack/androidx/releases/preference) is the basic building
+A [`Preference`](https://developer.android.com/jetpack/androidx/releases/preference.md.txt) is the basic building
 block of the Preference library. A settings screen contains a `Preference`
 *hierarchy* . You can define this hierarchy as an XML resource, or you can [build
 a hierarchy in code](https://developer.android.com/guide/topics/ui/settings/programmatic-hierarchy).
@@ -75,7 +77,7 @@ and add the following code to it:
 ```
 
 This hierarchy contains two `Preference` objects: a
-[`SwitchPreferenceCompat`](https://developer.android.com/reference/androidx/preference/SwitchPreferenceCompat)
+[`SwitchPreferenceCompat`](https://developer.android.com/reference/androidx/preference/SwitchPreferenceCompat.md.txt)
 that lets users toggle a setting on and off, and a basic `Preference` with no
 widget.
 
@@ -88,9 +90,9 @@ When building a hierarchy, each `Preference` must have a unique key.
 ### Inflate the hierarchy
 
 To inflate a hierarchy from an XML attribute, create a
-[`PreferenceFragmentCompat`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat),
+[`PreferenceFragmentCompat`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat.md.txt),
 override
-[`onCreatePreferences()`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat#oncreatepreferences),
+[`onCreatePreferences()`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat.md.txt#oncreatepreferences),
 and provide the XML resource to inflate, as shown in the following example:
 
 ### Kotlin

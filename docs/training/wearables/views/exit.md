@@ -4,7 +4,9 @@ url: https://developer.android.com/training/wearables/views/exit
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose on Wear OS is the recommended UI toolkit for Wear OS. [Try Compose on Wear OS →](https://developer.android.com/training/wearables/compose) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/training/wearables/views/llms.txt
+
+Try the Compose way Jetpack Compose on Wear OS is the recommended UI toolkit for Wear OS. [Try Compose on Wear OS →](https://developer.android.com/training/wearables/compose.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 
 A user can exit a Wear OS activity by swiping from left to right.
@@ -37,7 +39,7 @@ navigates down the [back stack](https://developer.android.com/guide/components/t
 
 To support swipe-to-dismiss in fragments, you must wrap the
 fragment-containing view in the
-[`SwipeDismissFrameLayout`](https://developer.android.com/reference/androidx/wear/widget/SwipeDismissFrameLayout) class. Take this into consideration
+[`SwipeDismissFrameLayout`](https://developer.android.com/reference/androidx/wear/widget/SwipeDismissFrameLayout.md.txt) class. Take this into consideration
 when deciding whether to use fragments. Use the
 `SwipeDismissFrameLayout` class as shown in the following example:
 
@@ -127,9 +129,9 @@ public class SwipeDismissFragment extends Fragment {
 
 
 **Note:** When you use fragments within your activity, use
-[`FragmentManager.add`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#add(int,%20java.lang.Class<?%20extends%20androidx.fragment.app.Fragment>,%20android.os.Bundle))
+[`FragmentManager.add`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#add(int,%20java.lang.Class<?%20extends%20androidx.fragment.app.Fragment>,%20android.os.Bundle))
 rather than
-[`FragmentManager.replace`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#replace(int,%20java.lang.Class<?%20extends%20androidx.fragment.app.Fragment>,%20android.os.Bundle))
+[`FragmentManager.replace`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#replace(int,%20java.lang.Class<?%20extends%20androidx.fragment.app.Fragment>,%20android.os.Bundle))
 to support the swipe-to-dismiss gesture.
 This helps ensure that your previous fragment renders under the top fragment while it is
 swiped away.
@@ -142,7 +144,7 @@ the user interface can't prevent horizontal swiping. In this
 scenario, there are two choices:
 
 - If the back stack is short, the user can dismiss the app and return to the watch face home screen by pressing the power button.
-- If you want the user to go down the back stack, you can wrap the view in a `SwipeDismissFrameLayout` object, which supports edge swipe. Edge swipe is enabled when the view or its children returns `true` from a [`canScrollHorizontally()`](https://developer.android.com/reference/android/view/View#canScrollHorizontally(int)) call. Edge swipe lets the user dismiss the view by swiping from the leftmost 10% of the screen, rather than anywhere in the view.
+- If you want the user to go down the back stack, you can wrap the view in a `SwipeDismissFrameLayout` object, which supports edge swipe. Edge swipe is enabled when the view or its children returns `true` from a [`canScrollHorizontally()`](https://developer.android.com/reference/android/view/View.md.txt#canScrollHorizontally(int)) call. Edge swipe lets the user dismiss the view by swiping from the leftmost 10% of the screen, rather than anywhere in the view.
 
 
 The following examples show how to wrap a view in a
@@ -198,7 +200,7 @@ testLayout.addCallback(new SwipeDismissFrameLayout.Callback() {
 We don't generally recommend disabling swipe-to-dismiss, because the user
 expects to dismiss any screen with a swipe. In an exceptional case,
 you can extend the default theme
-in a [style resource](https://developer.android.com/guide/topics/resources/style-resource)
+in a [style resource](https://developer.android.com/guide/topics/resources/style-resource.md.txt)
 and set the `android:windowSwipeToDismiss` attribute
 to `false`, as shown in the following code sample:
 
@@ -229,7 +231,8 @@ When pressed, the power button returns the user to the watch face home screen. T
 
 
 **Note** that when the power button is pressed, the
-`https://developer.android.com/reference/android/app/Activity#isFinishing()` method of the `Activity` class does
+`
+isFinishing()` method of the `Activity` class does
 not return `true`, and you can't intercept the key event.
 
 For more information, see

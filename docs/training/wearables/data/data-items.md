@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/data/data-items
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 A [`DataItem`](https://developers.google.com/android/reference/com/google/android/gms/wearable/DataItem.html)
 defines the interface that the system uses to synchronize data between handhelds and
 wearables. A `DataItem` generally consists of the following components:

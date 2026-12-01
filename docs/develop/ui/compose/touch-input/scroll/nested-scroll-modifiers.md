@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/scroll/nested-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 [Video](https://www.youtube.com/watch?v=JfYBCKRjFA0)
 
 Nested scrolling is a system where multiple scrolling components contained

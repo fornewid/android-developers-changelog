@@ -148,7 +148,7 @@ Applications can now pass an M3U playlist URL to the media framework to begin an
 
 **Pluggable DRM framework**
 
-Android 3.0 includes an extensible DRM framework that lets applications manage protected content according to a variety of DRM mechanisms that may be available on the device. For application developers, the framework API offers an consistent, unified API that simplifies the management of protected content, regardless of the underlying DRM engines.
+Android 3.0 includes an extensible DRM framework that lets applications manage protected content according to a variety of DRM mechanisms that may be available on the device. For application developers, the framework API offers a consistent, unified API that simplifies the management of protected content, regardless of the underlying DRM engines.
 
 **Digital media file transfer**
 

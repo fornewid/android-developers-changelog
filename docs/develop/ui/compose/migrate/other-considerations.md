@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/other-consideratio
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/llms.txt
+
 While migrating from Views to Compose is purely UI-related, there are a lot of
 things to take into account to perform a safe and incremental migration. This
 page contains some considerations while migrating your

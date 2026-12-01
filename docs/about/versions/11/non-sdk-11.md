@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/non-sdk-11
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/llms.txt
+
 Android 11 includes updated lists of restricted non-SDK
 interfaces based on collaboration with Android developers and the latest
 internal testing. Whenever possible, we make sure that public alternatives are
@@ -11,7 +13,7 @@ available before we restrict non-SDK interfaces.
 
 If your app does not target Android 11, some of these changes
 might not immediately affect you. However, while you can currently use some
-non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names)),
+non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names)),
 using any non-SDK method or field always carries a high risk of breaking your
 app.
 
@@ -36,8 +38,8 @@ but any new test APIs will be included in the blocklist.
 
 The list changes in Android 11 fall into the following categories:
 
-- Non-SDK interfaces that were unsupported (greylisted) in Android 10 (API level 29) that are now [blocked in Android 11 (API level 30)](https://developer.android.com/about/versions/11/non-sdk-11#new-blocked).
-- Non-SDK interfaces that were [added to the Android SDK in Android 11](https://developer.android.com/about/versions/11/non-sdk-11#new-sdk).
+- Non-SDK interfaces that were unsupported (greylisted) in Android 10 (API level 29) that are now [blocked in Android 11 (API level 30)](https://developer.android.com/about/versions/11/non-sdk-11.md.txt#new-blocked).
+- Non-SDK interfaces that were [added to the Android SDK in Android 11](https://developer.android.com/about/versions/11/non-sdk-11.md.txt#new-sdk).
 
 For a complete list of all non-SDK interfaces for Android 11 (API level 30),
 download the following file: [`hiddenapi-flags.csv`](https://dl.google.com/developers/android/rvc/non-sdk/hiddenapi-flags.csv).
@@ -164,7 +166,7 @@ Landroid/telephony/TelephonyManager;->getNetworkCountryIsoForPhone(I)Ljava/lang/
 Landroid/telephony/ims/ImsReasonInfo;->mCode:I   # getCode().
 Landroid/telephony/ims/ImsReasonInfo;->mExtraCode:I   # getExtraCode().
 Landroid/telephony/ims/ImsReasonInfo;->mExtraMessage:Ljava/lang/String;   # getExtraMessage().
-Landroid/view/inputmethod/InputMethodManager;->windowDismissed(Landroid/os/IBinder;)V   # See https://developer.android.com/reference/androidx/activity/ComponentActivity.
+Landroid/view/inputmethod/InputMethodManager;->windowDismissed(Landroid/os/IBinder;)V   # See androidx.activity.ComponentActivity.
 Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(III)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;   # See android.view.textclassifier.TextClassifier.
 Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(IIILandroid/view/textclassifier/TextClassification;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;   # See android.view.textclassifier.TextClassifier.
 Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(II)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;   # See android.view.textclassifier.TextClassifier.
@@ -176,16 +178,16 @@ Landroid/view/textclassifier/logging/SmartSelectionEventTracker;->logEvent(Landr
 Landroid/view/View$AttachInfo;->mContentInsets:Landroid/graphics/Rect;   # Use WindowInsets#getInsets(int) instead.
 Landroid/view/View$AttachInfo;->mStableInsets:Landroid/graphics/Rect;   # Use WindowInsets#getInsets(int) instead.
 Landroid/view/View$AttachInfo;->mVisibleInsets:Landroid/graphics/Rect;   # Use WindowInsets#getInsets(int) instead.
-Landroid/widget/TabHost$IntentContentStrategy;->getContentView()Landroid/view/View;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabHost$IntentContentStrategy;->tabClosed()V   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabHost$TabSpec;->mContentStrategy:Landroid/widget/TabHost$ContentStrategy;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabHost$TabSpec;->mIndicatorStrategy:Landroid/widget/TabHost$IndicatorStrategy;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabHost;->mCurrentTab:I   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabHost;->mOnTabChangeListener:Landroid/widget/TabHost$OnTabChangeListener;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabHost;->mTabSpecs:Ljava/util/List;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabWidget;->mDrawBottomStrips:Z   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabWidget;->mSelectedTab:I   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
-Landroid/widget/TabWidget;->setTabSelectionListener(Landroid/widget/TabWidget$OnTabSelectionChanged;)V   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See https://developer.android.com/guide/navigation/advanced/swipe-view.
+Landroid/widget/TabHost$IntentContentStrategy;->getContentView()Landroid/view/View;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabHost$IntentContentStrategy;->tabClosed()V   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabHost$TabSpec;->mContentStrategy:Landroid/widget/TabHost$ContentStrategy;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabHost$TabSpec;->mIndicatorStrategy:Landroid/widget/TabHost$IndicatorStrategy;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabHost;->mCurrentTab:I   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabHost;->mOnTabChangeListener:Landroid/widget/TabHost$OnTabChangeListener;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabHost;->mTabSpecs:Ljava/util/List;   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabWidget;->mDrawBottomStrips:Z   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabWidget;->mSelectedTab:I   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
+Landroid/widget/TabWidget;->setTabSelectionListener(Landroid/widget/TabWidget$OnTabSelectionChanged;)V   # Use androidx.viewpager.widget.ViewPager and com.google.android.material.tabs.TabLayout instead. See TabLayout and ViewPager.
 Lcom/android/internal/telephony/MccTable$MccEntry;->mIso:Ljava/lang/String;   # There is no alternative for MccTable.MccEntry.mIso, but it was included in hidden APIs due to a static analysis false positive and has been added to this max-target-q (greylist-max-q) list. Please file a bug if you still require this API.
 Lcom/android/internal/telephony/MccTable;->entryForMcc(I)Lcom/android/internal/telephony/MccTable$MccEntry;   # There is no alternative for MccTable.entryForMcc, but it was included in hidden APIs due to a static analysis false positive and has been added to this max-target-q (greylist-max-q) list. Please file a bug if you still require this API.
 Lcom/android/internal/telephony/MccTable;->smallestDigitsMccForMnc(I)I   # There is no alternative for MccTable.smallestDigitsMccForMnc, but it was included in hidden APIs due to a static analysis false positive and has been added to this max-target-q (greylist-max-q) list. Please file a bug if you still require this API.
@@ -209,7 +211,7 @@ Llibcore/util/EmptyArray;->LONG:[J   # Use new long[0] instead.
 Llibcore/util/EmptyArray;->OBJECT:[Ljava/lang/Object;   # Use new Object[0] instead.
 
 # All of the following non-SDK interfaces are resource IDs. Apps should not directly access resource IDs.
-# Instead, access resource IDs using resource.xml files or the https://developer.android.com/reference/android/content/res/Resources#getIdentifier(java.lang.String,%2520java.lang.String,%2520java.lang.String) method.
+# Instead, access resource IDs using resource.xml files or the getIdentifier() method.
 
 Landroid/R$styleable;->ActionBar:[I
 Landroid/R$styleable;->ActionBar_background:I

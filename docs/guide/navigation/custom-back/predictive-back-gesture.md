@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/custom-back/predictive-back-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/custom-back/llms.txt
+
 ![](https://developer.android.com/static/images/about/versions/13/predictive-back-nav-home.gif) **Figure 1.**Mockup of the predictive back gesture look and feel on a phone
 
 Predictive Back, a gesture navigation feature, lets users preview where the

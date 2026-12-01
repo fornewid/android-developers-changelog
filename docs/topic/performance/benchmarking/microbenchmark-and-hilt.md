@@ -180,7 +180,7 @@ when `getPeople()` is called during benchmarking.
 Some apps already use fakes on debug builds to remove any backend dependencies.
 However, you need to benchmark on a build as close to the release build as
 possible. The rest of this document uses a multi-module, multi-variant structure
-as described in [Full project setup](https://developer.android.com/topic/performance/benchmarking/microbenchmark-write#full-setup).
+as described in [Full project setup](https://developer.android.com/topic/performance/benchmarking/microbenchmark-write.md.txt#full-setup).
 
 There are three modules:
 
@@ -518,7 +518,7 @@ dependency injection on the benchmark test class. You must invoke the
 [`inject()`](https://dagger.dev/api/latest/dagger/hilt/android/testing/HiltAndroidRule.html#inject()) method of the Hilt rule in a `@Before` function to perform the
 injection before running any individual tests.
 
-The benchmark itself pauses timing while the [`LiveData`](https://developer.android.com/topic/libraries/architecture/livedata) observer is
+The benchmark itself pauses timing while the [`LiveData`](https://developer.android.com/topic/libraries/architecture/livedata.md.txt) observer is
 registered. Then it uses a latch to wait until the `LiveData` is updated before
 finishing. As the sorting is run in the time between when
 `peopleRepository.update()` is called and when `LiveData` receives an update,
@@ -528,7 +528,7 @@ the duration of the sorting is included in the benchmark timing.
 
 Run the benchmark with `./gradlew :benchmark:connectedBenchmarkAndroidTest`
 to perform the benchmark over many iterations and to print the timing data to
-[Logcat](https://developer.android.com/studio/debug/logcat):
+[Logcat](https://developer.android.com/studio/debug/logcat.md.txt):
 
     PeopleRepositoryBenchmark.log[Metric (timeNs) results: median 613408.3952380952, min 451949.30476190476, max 1412143.5142857144, standardDeviation: 273221.2328680522...
 

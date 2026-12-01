@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camera-deprecated/photobasics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/camera-deprecated/llms.txt
+
 This page refers to the [Camera](https://developer.android.com/reference/android/hardware/Camera.md.txt) class, which
 is deprecated. We recommend using [CameraX](https://developer.android.com/media/camera/camerax.md.txt) or, for specific use
 cases, [Camera2](https://developer.android.com/media/camera/camera2.md.txt). Both CameraX and Camera2 support Android 5.0

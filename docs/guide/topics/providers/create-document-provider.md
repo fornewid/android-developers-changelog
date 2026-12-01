@@ -11,7 +11,7 @@ This page describes how to create a custom document provider.
 
 
 For more information about how the Storage Access Framework works, see the
-[Storage Access Framework overview](https://developer.android.com/guide/topics/providers/document-provider#overview).
+[Storage Access Framework overview](https://developer.android.com/guide/topics/providers/document-provider.md.txt#overview).
 
 ## Manifest
 
@@ -20,7 +20,7 @@ manifest:
 
 - A target of API level 19 or higher.
 - A `<provider>` element that declares your custom storage provider.
-- The attribute `android:name` set to the name of your `https://developer.android.com/reference/android/provider/DocumentsProvider` subclass, which is its class name, including package name:
+- The attribute `android:name` set to the name of your `DocumentsProvider` subclass, which is its class name, including package name:
 
   `com.example.android.storageprovider.MyCloudProvider`.
 - The attribute `android:authority` attribute, which is your package name (in this example, `com.example.android.storageprovider`) plus the type of content provider (`documents`).
@@ -57,19 +57,19 @@ Here are excerpts from a sample manifest that includes a provider:
 ### Supporting devices running Android 4.3 and lower
 
 The
-`https://developer.android.com/reference/android/content/Intent#ACTION_OPEN_DOCUMENT` intent is only available
+`ACTION_OPEN_DOCUMENT` intent is only available
 on devices running Android 4.4 and higher.
-If you want your application to support `https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT`
+If you want your application to support `ACTION_GET_CONTENT`
 to accommodate devices that are running Android 4.3 and lower, you should
-disable the `https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT` intent filter in
+disable the `ACTION_GET_CONTENT` intent filter in
 your manifest for devices running Android 4.4 or higher. A
-document provider and `https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT` should be considered
+document provider and `ACTION_GET_CONTENT` should be considered
 mutually exclusive. If you support both of them simultaneously, your app
 appears twice in the system picker UI, offering two different ways of accessing
 your stored data. This is confusing for users.
 
 Here is the recommended way of disabling the
-`https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT` intent filter for devices
+`ACTION_GET_CONTENT` intent filter for devices
 running Android version 4.4 or higher:
 
 1. In your `bool.xml` resources file under `res/values/`, add this line:
@@ -83,7 +83,7 @@ running Android version 4.4 or higher:
    <bool name="atMostJellyBeanMR2">false</bool>
    ```
 3. Add an [activity
-   alias](https://developer.android.com/guide/topics/manifest/activity-alias-element) to disable the `https://developer.android.com/reference/android/content/Intent#ACTION_GET_CONTENT` intent filter for versions 4.4 (API level 19) and higher. For example:
+   alias](https://developer.android.com/guide/topics/manifest/activity-alias-element) to disable the `ACTION_GET_CONTENT` intent filter for versions 4.4 (API level 19) and higher. For example:
 
    ```xml
    <!-- This activity alias is added so that GET_CONTENT intent-filter
@@ -106,14 +106,14 @@ running Android version 4.4 or higher:
 
 Usually when you write a custom content provider, one of the tasks is
 implementing contract classes, as described in the
-[Content providers](https://developer.android.com/guide/topics/providers/content-provider-creating#ContractClass) developers guide. A contract class is a `public final` class
+[Content providers](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt#ContractClass) developers guide. A contract class is a `public final` class
 that contains constant definitions for the URIs, column names, MIME types, and
 other metadata that pertain to the provider. The SAF
 provides these contract classes for you, so you don't need to write your
 own:
 
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Document`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Root`
+- `DocumentsContract.Document`
+- `DocumentsContract.Root`
 
 For example, here are the columns you might return in a cursor when
 your document provider is queried for documents or the root:
@@ -159,46 +159,42 @@ private static final String[] DEFAULT_DOCUMENT_PROJECTION = new
 Your cursor for the root needs to include certain required columns.
 These columns are:
 
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Root#COLUMN_ROOT_ID`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Root#COLUMN_ICON`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Root#COLUMN_TITLE`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Root#COLUMN_FLAGS`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Root#COLUMN_DOCUMENT_ID`
-
-<br />
+- `COLUMN_ROOT_ID`
+- `COLUMN_ICON`
+- `COLUMN_TITLE`
+- `COLUMN_FLAGS`
+- `COLUMN_DOCUMENT_ID`
 
 
 The cursor for documents needs to include the following required columns:
 
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_DOCUMENT_ID`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_DISPLAY_NAME`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_MIME_TYPE`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_FLAGS`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_SIZE`
-- `https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_LAST_MODIFIED`
-
-<br />
+- `COLUMN_DOCUMENT_ID`
+- `COLUMN_DISPLAY_NAME`
+- `COLUMN_MIME_TYPE`
+- `COLUMN_FLAGS`
+- `COLUMN_SIZE`
+- `COLUMN_LAST_MODIFIED`
 
 ## Create a subclass of DocumentsProvider
 
 The next step in writing a custom document provider is to subclass the
-abstract class `https://developer.android.com/reference/android/provider/DocumentsProvider`. At minimum, you must
+abstract class `DocumentsProvider`. At minimum, you must
 implement the following methods:
 
-- `https://developer.android.com/reference/android/provider/DocumentsProvider#queryRoots(java.lang.String[])`
-- `https://developer.android.com/reference/android/provider/DocumentsProvider#queryChildDocuments(java.lang.String, java.lang.String[], android.os.Bundle)`
-- `https://developer.android.com/reference/android/provider/DocumentsProvider#queryDocument(java.lang.String, java.lang.String[])`
-- `https://developer.android.com/reference/android/provider/DocumentsProvider#openDocument(java.lang.String, java.lang.String, android.os.CancellationSignal)`
+- `queryRoots()`
+- `queryChildDocuments()`
+- `queryDocument()`
+- `openDocument()`
 
 These are the only methods you are strictly required to implement, but there
-are many more you might want to. See `https://developer.android.com/reference/android/provider/DocumentsProvider`
+are many more you might want to. See `DocumentsProvider`
 for details.
 
 ### Define a root
 
-Your implementation of `https://developer.android.com/reference/android/provider/DocumentsProvider#queryRoots(java.lang.String[])` needs to return a `https://developer.android.com/reference/android/database/Cursor` pointing to all
+Your implementation of `queryRoots()` needs to return a `Cursor` pointing to all
 the root directories of your document provider, using columns defined in
-`https://developer.android.com/reference/android/provider/DocumentsContract.Root`.
+`DocumentsContract.Root`.
 
 In the following snippet, the `projection` parameter represents the
 specific fields the caller wants to get back. The snippet creates a new cursor
@@ -318,7 +314,7 @@ public Cursor queryRoots(String[] projection) throws FileNotFoundException {
 If your document provider connects to a dynamic set of roots---for example, to a USB
 device that might be disconnected or an account that the user can sign out from---you
 can update the document UI to stay in sync with those changes using the
-`https://developer.android.com/reference/android/content/ContentResolver#notifyChange(android.net.Uri, android.database.ContentObserver)` method, as shown in the following code snippet.
+`ContentResolver.notifyChange()` method, as shown in the following code snippet.
 
 ### Kotlin
 
@@ -337,15 +333,15 @@ context.getContentResolver().notifyChange(rootsUri, null);
 ### List documents in the provider
 
 Your implementation of
-`https://developer.android.com/reference/android/provider/DocumentsProvider#queryChildDocuments(java.lang.String, java.lang.String[], android.os.Bundle)`
-must return a `https://developer.android.com/reference/android/database/Cursor` that points to all the files in
+`queryChildDocuments()`
+must return a `Cursor` that points to all the files in
 the specified directory, using columns defined in
-`https://developer.android.com/reference/android/provider/DocumentsContract.Document`.
+`DocumentsContract.Document`.
 
 
 This method gets called when the user chooses your root in the picker UI.
 The method retrieves the children of the document ID specified by
-`https://developer.android.com/reference/android/provider/DocumentsContract.Root#COLUMN_DOCUMENT_ID`.
+`COLUMN_DOCUMENT_ID`.
 The system then calls this method any time the user selects a
 subdirectory within your documents provider.
 
@@ -393,13 +389,13 @@ public Cursor queryChildDocuments(String parentDocumentId, String[] projection,
 ### Get document information
 
 Your implementation of
-`https://developer.android.com/reference/android/provider/DocumentsProvider#queryDocument(java.lang.String, java.lang.String[])`
-must return a `https://developer.android.com/reference/android/database/Cursor` that points to the specified file,
-using columns defined in `https://developer.android.com/reference/android/provider/DocumentsContract.Document`.
+`queryDocument()`
+must return a `Cursor` that points to the specified file,
+using columns defined in `DocumentsContract.Document`.
 
-The `https://developer.android.com/reference/android/provider/DocumentsProvider#queryDocument(java.lang.String, java.lang.String[])`
+The `queryDocument()`
 method returns the same information that was passed in
-`https://developer.android.com/reference/android/provider/DocumentsProvider#queryChildDocuments(java.lang.String, java.lang.String[], android.os.Bundle)`,
+`queryChildDocuments()`,
 but for a specific file:
 
 ### Kotlin
@@ -431,11 +427,11 @@ public Cursor queryDocument(String documentId, String[] projection) throws
 
 Your document provider can also provide thumbnails for a document by
 overriding the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#openDocumentThumbnail(java.lang.String, android.graphics.Point, android.os.CancellationSignal)` method and adding the
-`https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_SUPPORTS_THUMBNAIL`
+`DocumentsProvider.openDocumentThumbnail()` method and adding the
+`FLAG_SUPPORTS_THUMBNAIL`
 flag to the supported files.
 The following code snippet provides an example of how to implement the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#openDocumentThumbnail(java.lang.String, android.graphics.Point, android.os.CancellationSignal)`.
+`DocumentsProvider.openDocumentThumbnail()`.
 
 ### Kotlin
 
@@ -472,11 +468,11 @@ the size specified by the `sizeHint` parameter.
 
 ### Open a document
 
-You must implement `https://developer.android.com/reference/android/provider/DocumentsProvider#openDocument(java.lang.String, java.lang.String, android.os.CancellationSignal)` to return a `https://developer.android.com/reference/android/os/ParcelFileDescriptor` representing
-the specified file. Other apps can use the returned `https://developer.android.com/reference/android/os/ParcelFileDescriptor`
+You must implement `openDocument()` to return a `ParcelFileDescriptor` representing
+the specified file. Other apps can use the returned `ParcelFileDescriptor`
 to stream data. The system calls this method after the user selects a file,
 and the client app requests access to it by calling
-`https://developer.android.com/reference/android/content/ContentResolver#openFileDescriptor(android.net.Uri, java.lang.String)`.
+`openFileDescriptor()`.
 For example:
 
 ### Kotlin
@@ -564,25 +560,25 @@ public ParcelFileDescriptor openDocument(final String documentId,
 
 If your document provider streams files or handles complicated
 data structures, consider implementing the
-`https://developer.android.com/reference/android/os/ParcelFileDescriptor#createReliablePipe()`
+`createReliablePipe()`
 or
-`https://developer.android.com/reference/android/os/ParcelFileDescriptor#createReliableSocketPair()` methods.
+`createReliableSocketPair()` methods.
 Those methods allow you to create a pair of
-`https://developer.android.com/reference/android/os/ParcelFileDescriptor` objects, where you can return one
+`ParcelFileDescriptor` objects, where you can return one
 and send the other via an
-`https://developer.android.com/reference/android/os/ParcelFileDescriptor.AutoCloseOutputStream`
+`ParcelFileDescriptor.AutoCloseOutputStream`
 or
-`https://developer.android.com/reference/android/os/ParcelFileDescriptor.AutoCloseInputStream`.
+`ParcelFileDescriptor.AutoCloseInputStream`.
 
 ### Support recent documents and search
 
 
 You can provide a list of recently modified documents under the root of your
 document provider by overriding the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#queryRecentDocuments(java.lang.String, java.lang.String[])` method and returning
-`https://developer.android.com/reference/android/provider/DocumentsContract.Root#FLAG_SUPPORTS_RECENTS`,
+`queryRecentDocuments()` method and returning
+`FLAG_SUPPORTS_RECENTS`,
 The following code snippet shows an example of how to implement the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#queryRecentDocuments(java.lang.String, java.lang.String[])` methods.
+`queryRecentDocuments()` methods.
 
 ### Kotlin
 
@@ -712,27 +708,27 @@ code sample.
 
 
 You can allow client apps to create files within your document provider.
-If a client app sends an `https://developer.android.com/reference/android/content/Intent#ACTION_CREATE_DOCUMENT`
+If a client app sends an `ACTION_CREATE_DOCUMENT`
 intent, your document provider can allow that client app to create
 new documents within the document provider.
 
 
 To support document creation, your root needs to have the
-`https://developer.android.com/reference/android/provider/DocumentsContract.Root#FLAG_SUPPORTS_CREATE` flag.
+`FLAG_SUPPORTS_CREATE` flag.
 Directories that allow new files to be created within them need to have the
-`https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_DIR_SUPPORTS_CREATE`
+`FLAG_DIR_SUPPORTS_CREATE`
 flag.
 
 
 Your document provider also needs to implement the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#createDocument(java.lang.String, java.lang.String, java.lang.String)` method. When a user selects a directory within your
+`createDocument()` method. When a user selects a directory within your
 document provider to save a new file, the document provider receives a call to
-`https://developer.android.com/reference/android/provider/DocumentsProvider#createDocument(java.lang.String, java.lang.String, java.lang.String)`. Inside the implementation of the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#createDocument(java.lang.String, java.lang.String, java.lang.String)` method, you return a new
-`https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_DOCUMENT_ID` for the
+`createDocument()`. Inside the implementation of the
+`createDocument()` method, you return a new
+`COLUMN_DOCUMENT_ID` for the
 file. The client app can then use that ID to get a handle for the file
 and, ultimately, call
-`https://developer.android.com/reference/android/provider/DocumentsProvider#openDocument(java.lang.String, java.lang.String, android.os.CancellationSignal)` to write to the new file.
+`openDocument()` to write to the new file.
 
 
 The following code snippet demonstrates how to create a new file within
@@ -792,29 +788,29 @@ In addition to opening, creating, and viewing files, your document provider
 can also allow client apps the ability to rename, copy, move, and delete
 files. To add document management functionality to
 your document provider, add a flag to the document's
-`https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_FLAGS` column
+`COLUMN_FLAGS` column
 to indicate the supported functionality. You also need to implement
-the corresponding method of the `https://developer.android.com/reference/android/provider/DocumentsProvider`
+the corresponding method of the `DocumentsProvider`
 class.
 
 
 The following table provides the
-`https://developer.android.com/reference/android/provider/DocumentsContract.Document#COLUMN_FLAGS` flag
-and `https://developer.android.com/reference/android/provider/DocumentsProvider` method that a documents
+`COLUMN_FLAGS` flag
+and `DocumentsProvider` method that a documents
 provider needs to implement to expose specific features.
 
 | Feature | Flag | Method |
 |---|---|---|
-| Delete a file | `https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_SUPPORTS_DELETE` | `https://developer.android.com/reference/android/provider/DocumentsProvider#deleteDocument(java.lang.String)` |
-| Rename a file | `https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_SUPPORTS_RENAME` | `https://developer.android.com/reference/android/provider/DocumentsProvider#renameDocument(java.lang.String, java.lang.String)` |
-| Copy a file to a new parent directory within the document provider | `https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_SUPPORTS_COPY` | `https://developer.android.com/reference/android/provider/DocumentsProvider#copyDocument(java.lang.String, java.lang.String)` |
-| Move a file from one directory to another within the document provider | `https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_SUPPORTS_MOVE` | `https://developer.android.com/reference/android/provider/DocumentsProvider#moveDocument(java.lang.String, java.lang.String, java.lang.String)` |
-| Remove a file from its parent directory | `https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_SUPPORTS_REMOVE` | `https://developer.android.com/reference/android/provider/DocumentsProvider#removeDocument(java.lang.String, java.lang.String)` |
+| Delete a file | `FLAG_SUPPORTS_DELETE` | `deleteDocument()` |
+| Rename a file | `FLAG_SUPPORTS_RENAME` | `renameDocument()` |
+| Copy a file to a new parent directory within the document provider | `FLAG_SUPPORTS_COPY` | `copyDocument()` |
+| Move a file from one directory to another within the document provider | `FLAG_SUPPORTS_MOVE` | `moveDocument()` |
+| Remove a file from its parent directory | `FLAG_SUPPORTS_REMOVE` | `removeDocument()` |
 
 ### Support virtual files and alternate file formats
 
 
-[Virtual files](https://developer.android.com/guide/topics/providers/document-provider#virtual),
+[Virtual files](https://developer.android.com/guide/topics/providers/document-provider.md.txt#virtual),
 a feature introduced in Android 7.0 (API level 24), allows document providers
 to provide viewing access to files that do not have a
 direct bytecode representation. To enable other apps to view virtual files,
@@ -824,8 +820,8 @@ representation for the virtual files.
 
 For example, imagine a document provider contains a file
 format that other apps cannot directly open, essentially a virtual file.
-When a client app sends an `https://developer.android.com/reference/android/content/Intent#ACTION_VIEW` intent
-without the `https://developer.android.com/reference/android/content/Intent#CATEGORY_OPENABLE` category,
+When a client app sends an `ACTION_VIEW` intent
+without the `CATEGORY_OPENABLE` category,
 then users can select these virtual files within the document provider
 for viewing. The document provider then returns the virtual file
 in a different, but openable, file format like an image.
@@ -833,9 +829,9 @@ The client app can then open the virtual file for the user to view.
 
 
 To declare that a document in the provider is virtual, you need to add the
-`https://developer.android.com/reference/android/provider/DocumentsContract.Document#FLAG_VIRTUAL_DOCUMENT`
+`FLAG_VIRTUAL_DOCUMENT`
 flag to the file returned by the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#queryDocument(java.lang.String, java.lang.String[])`
+`queryDocument()`
 method. This flag alerts client apps that the file does not have a direct
 bytecode representation and cannot be directly opened.
 
@@ -845,13 +841,13 @@ it is strongly recommended that you make it available in another
 MIME type like an image or a PDF. The document provider
 declares the alternate MIME types that it
 supports for viewing a virtual file by overriding the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#getDocumentStreamTypes(java.lang.String, java.lang.String)`
+`getDocumentStreamTypes()`
 method. When client apps call the
-`https://developer.android.com/reference/android/content/ContentResolver#getStreamTypes(android.net.Uri, java.lang.String)`
+`getStreamTypes(android.net.Uri, java.lang.String)`
 method, the system calls the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#getDocumentStreamTypes(java.lang.String, java.lang.String)`
+`getDocumentStreamTypes()`
 method of the document provider. The
-`https://developer.android.com/reference/android/provider/DocumentsProvider#getDocumentStreamTypes(java.lang.String, java.lang.String)`
+`getDocumentStreamTypes()`
 method then returns an array of alternate MIME types that the
 document provider supports for the file.
 
@@ -859,17 +855,17 @@ document provider supports for the file.
 After the client determines
 that the document provider can produce the document in a viewable file
 format, the client app calls the
-`https://developer.android.com/reference/android/content/ContentResolver#openTypedAssetFileDescriptor(android.net.Uri, java.lang.String, android.os.Bundle, android.os.CancellationSignal)`
+`openTypedAssetFileDescriptor()`
 method, which internally calls the document provider's
-`https://developer.android.com/reference/android/provider/DocumentsProvider#openTypedDocument(java.lang.String, java.lang.String, android.os.Bundle, android.os.CancellationSignal)`
+`openTypedDocument()`
 method. The document provider returns the file to the client app in
 the requested file format.
 
 
 The following code snippet demonstrates a simple implementation of the
-`https://developer.android.com/reference/android/provider/DocumentsProvider#getDocumentStreamTypes(java.lang.String, java.lang.String)`
+`getDocumentStreamTypes()`
 and
-`https://developer.android.com/reference/android/provider/DocumentsProvider#openTypedDocument(java.lang.String, java.lang.String, android.os.Bundle, android.os.CancellationSignal)`
+`openTypedDocument()`
 methods.
 
 ### Kotlin
@@ -971,7 +967,7 @@ public String[] getDocumentStreamTypes(String documentId, String mimeTypeFilter)
 Suppose your document provider is a password-protected cloud storage service
 and you want to make sure that users are logged in before you start sharing their files.
 What should your app do if the user is not logged in? The solution is to return
-zero roots in your implementation of `https://developer.android.com/reference/android/provider/DocumentsProvider#queryRoots(java.lang.String[])`. That is, an empty root cursor:
+zero roots in your implementation of `queryRoots()`. That is, an empty root cursor:
 
 ### Kotlin
 
@@ -998,10 +994,10 @@ public Cursor queryRoots(String[] projection) throws FileNotFoundException {
 ```
 
 The other step is to call `getContentResolver().notifyChange()`.
-Remember the `https://developer.android.com/reference/android/provider/DocumentsContract`? We're using it to make
+Remember the `DocumentsContract`? We're using it to make
 this URI. The following snippet tells the system to query the roots of your
 document provider whenever the user's login status changes. If the user is not
-logged in, a call to `https://developer.android.com/reference/android/provider/DocumentsProvider#queryRoots(java.lang.String[])` returns an
+logged in, a call to `queryRoots()` returns an
 empty cursor, as shown above. This ensures that a provider's documents are only
 available if the user is logged into the provider.
 
@@ -1041,5 +1037,5 @@ For videos related to this page, refer to:
 For additional related information, refer to:
 
 - [Building a DocumentsProvider](https://medium.com/google-developers/building-a-documentsprovider-f7f2fb38e86a#.cq3fc969k)
-- [Open Files using Storage Access Framework](https://developer.android.com/guide/topics/providers/document-provider)
-- [Content Provider Basics](https://developer.android.com/guide/topics/providers/content-provider-basics)
+- [Open Files using Storage Access Framework](https://developer.android.com/guide/topics/providers/document-provider.md.txt)
+- [Content Provider Basics](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt)

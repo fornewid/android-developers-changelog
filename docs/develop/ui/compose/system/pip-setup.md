@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/pip-setup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 In the activity tag of your `AndroidManifest.xml` file, do the following:
 
 1. Add `supportsPictureInPicture` and set it to `true` to declare you'll be using picture-in-picture (PiP) in your app.

@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/privacy/package-visibility
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/privacy/llms.txt
+
 Android 11 introduces changes related to package visibility.
 These changes affect apps only if they target Android 11. For
 more information on these changes, view the guides about [package visibility on

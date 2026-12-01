@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/13/behavior-changes-13
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/13/llms.txt
+
 Like earlier releases, Android 13 includes behavior changes that may affect your
 app. The following behavior changes apply exclusively to apps that are targeting
 Android 13 or higher. If your app is targeting Android 13 or higher, you should
@@ -27,15 +29,15 @@ regardless of whether the notification permission is granted.
 ### New runtime permission for nearby Wi-Fi devices
 
 On previous versions of Android, the user needs to grant your app the
-[`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION)
+[`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION)
 permission to complete several common Wi-Fi use cases.
 
 Because it's difficult for users to associate location permissions with Wi-Fi
 functionality, Android 13 (API level 33) introduces a runtime permission in the
-[`NEARBY_DEVICES`](https://developer.android.com/reference/android/Manifest.permission_group#NEARBY_DEVICES)
+[`NEARBY_DEVICES`](https://developer.android.com/reference/android/Manifest.permission_group.md.txt#NEARBY_DEVICES)
 permission group for apps that manage a device's connections to nearby access
 points over Wi-Fi. This permission,
-[`NEARBY_WIFI_DEVICES`](https://developer.android.com/reference/android/Manifest.permission#NEARBY_WIFI_DEVICES),
+[`NEARBY_WIFI_DEVICES`](https://developer.android.com/reference/android/Manifest.permission.md.txt#NEARBY_WIFI_DEVICES),
 fulfills Wi-Fi use cases such as the following:
 
 - Find or connect to nearby devices, such as printers or media casting devices. This workflow allows your app to accomplish these sorts of tasks:
@@ -71,14 +73,14 @@ If your app targets Android 13 or higher and needs to
 [access media files that other apps have
 created](https://developer.android.com/training/data-storage/shared/media#storage-permission), you must
 request one or more of the following granular media permissions instead of the
-[`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE)
+[`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_EXTERNAL_STORAGE)
 permission:
 
 | Type of media | Permission to request |
 |---|---|
-| Images and photos | [`READ_MEDIA_IMAGES`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_IMAGES) |
-| Videos | [`READ_MEDIA_VIDEO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_VIDEO) |
-| Audio files | [`READ_MEDIA_AUDIO`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_AUDIO) |
+| Images and photos | [`READ_MEDIA_IMAGES`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_MEDIA_IMAGES) |
+| Videos | [`READ_MEDIA_VIDEO`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_MEDIA_VIDEO) |
+| Audio files | [`READ_MEDIA_AUDIO`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_MEDIA_AUDIO) |
 
 Before you access another app's media files, verify that the user has granted
 the appropriate granular media permissions to your app.
@@ -90,7 +92,7 @@ If you request both the `READ_MEDIA_IMAGES` permission and the
 dialog appears.
 
 If your app was previously granted the
-[`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE)
+[`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_EXTERNAL_STORAGE)
 permission, then any requested `READ_MEDIA_*` permissions are granted
 automatically when upgrading. You can use the following ADB command to review
 upgraded permissions:
@@ -113,9 +115,9 @@ in Android 10 (API level 29)](https://developer.android.com/about/versions/10/pr
 
 If your app targets Android 13 and requires access to body sensor
 information while running in the background, you must declare the new
-[`BODY_SENSORS_BACKGROUND`](https://developer.android.com/reference/android/Manifest.permission#BODY_SENSORS_BACKGROUND)
+[`BODY_SENSORS_BACKGROUND`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BODY_SENSORS_BACKGROUND)
 permission in addition to the existing
-[`BODY_SENSORS`](https://developer.android.com/reference/android/Manifest.permission#BODY_SENSORS)
+[`BODY_SENSORS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BODY_SENSORS)
 permission.
 
 > [!NOTE]
@@ -126,7 +128,7 @@ permission.
 ### Battery Resource Utilization
 
 If the user places your app in the
-["restricted" state](https://developer.android.com/topic/performance/background-optimization#bg-restrict) for
+["restricted" state](https://developer.android.com/topic/performance/background-optimization.md.txt#bg-restrict) for
 background battery usage
 while your app targets Android 13, the system doesn't deliver the
 `BOOT_COMPLETED` broadcast or the `LOCKED_BOOT_COMPLETED` broadcast until the
@@ -138,7 +140,7 @@ app is started for other reasons.
 
 For apps targeting Android 13 (API level 33) and higher, the system derives
 media controls from
-[`PlaybackState`](https://developer.android.com/reference/android/media/session/PlaybackState) actions. This
+[`PlaybackState`](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt) actions. This
 allows the system to show a richer set of controls that are technically
 consistent between phones and tablet devices, and also align with how media
 controls are rendered on other Android platforms such as Android Auto and
@@ -150,7 +152,7 @@ respectively.
 using an example of a sample track showing how the buttons may appear](https://developer.android.com/static/images/about/versions/13/media-controls-phone-tablet.png) **Figure 2:**Media controls on phone and tablet devices
 
 Prior to Android 13, the system displayed up to five actions from the `MediaStyle`
-notification in the order in which they were [added](https://developer.android.com/reference/android/app/Notification.Builder#addAction(android.app.Notification.Action)).
+notification in the order in which they were [added](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#addAction(android.app.Notification.Action)).
 In compact mode---for example, in the collapsed quick settings---up to
 three actions specified with `setShowActionsInCompactView()`
 were shown.
@@ -184,17 +186,17 @@ previous paragraph.
 
 | Slot | Action | Criteria |
 |---|---|---|
-| 1 | Play | Current [state](https://developer.android.com/reference/android/media/session/PlaybackState#getState()) of the `PlaybackState` is one of the following: - `STATE_NONE` - `STATE_STOPPED` - `STATE_PAUSED` - `STATE_ERROR` |
-| 1 | Loading spinner | Current [state](https://developer.android.com/reference/android/media/session/PlaybackState#getState()) of the `PlaybackState` is one of the following: - `STATE_CONNECTING` - `STATE_BUFFERING` |
-| 1 | Pause | Current [state](https://developer.android.com/reference/android/media/session/PlaybackState#getState()) of the `PlaybackState` is none of the above. |
-| 2 | Previous | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState#getActions()) include `ACTION_SKIP_TO_PREVIOUS`. |
-| 2 | Custom | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState#getActions()) do not include `ACTION_SKIP_TO_PREVIOUS` and `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState#getCustomActions()) include a custom action that hasn't been placed yet. |
-| 2 | Empty | `PlaybackState` [extras](https://developer.android.com/reference/android/media/session/PlaybackState#getExtras()) include a `true` boolean value for key `SESSION_EXTRAS_KEY_SLOT_RESERVATION_SKIP_TO_PREV`. |
-| 3 | Next | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState#getActions()) include `ACTION_SKIP_TO_NEXT`. |
-| 3 | Custom | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState#getActions()) do not include `ACTION_SKIP_TO_NEXT` and `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState#getCustomActions()) include a custom action that hasn't been placed yet. |
-| 3 | Empty | `PlaybackState` [extras](https://developer.android.com/reference/android/media/session/PlaybackState#getExtras()) include a `true` boolean value for key `SESSION_EXTRAS_KEY_SLOT_RESERVATION_SKIP_TO_NEXT`. |
-| 4 | Custom | `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState#getCustomActions()) include a custom action that hasn't been placed yet. |
-| 5 | Custom | `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState#getCustomActions()) include a custom action that hasn't been placed yet. |
+| 1 | Play | Current [state](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getState()) of the `PlaybackState` is one of the following: - `STATE_NONE` - `STATE_STOPPED` - `STATE_PAUSED` - `STATE_ERROR` |
+| 1 | Loading spinner | Current [state](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getState()) of the `PlaybackState` is one of the following: - `STATE_CONNECTING` - `STATE_BUFFERING` |
+| 1 | Pause | Current [state](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getState()) of the `PlaybackState` is none of the above. |
+| 2 | Previous | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getActions()) include `ACTION_SKIP_TO_PREVIOUS`. |
+| 2 | Custom | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getActions()) do not include `ACTION_SKIP_TO_PREVIOUS` and `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getCustomActions()) include a custom action that hasn't been placed yet. |
+| 2 | Empty | `PlaybackState` [extras](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getExtras()) include a `true` boolean value for key `SESSION_EXTRAS_KEY_SLOT_RESERVATION_SKIP_TO_PREV`. |
+| 3 | Next | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getActions()) include `ACTION_SKIP_TO_NEXT`. |
+| 3 | Custom | `PlaybackState` [actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getActions()) do not include `ACTION_SKIP_TO_NEXT` and `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getCustomActions()) include a custom action that hasn't been placed yet. |
+| 3 | Empty | `PlaybackState` [extras](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getExtras()) include a `true` boolean value for key `SESSION_EXTRAS_KEY_SLOT_RESERVATION_SKIP_TO_NEXT`. |
+| 4 | Custom | `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getCustomActions()) include a custom action that hasn't been placed yet. |
+| 5 | Custom | `PlaybackState` [custom actions](https://developer.android.com/reference/android/media/session/PlaybackState.md.txt#getCustomActions()) include a custom action that hasn't been placed yet. |
 
 <br />
 
@@ -204,12 +206,12 @@ Custom actions are placed in the order in which they were added to the
 ### App color theme applied automatically to WebView content
 
 For apps targeting Android 13 (API level 33) or higher, the
-[`setForceDark()`](https://developer.android.com/reference/android/webkit/WebSettings#setForceDark(int))
+[`setForceDark()`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setForceDark(int))
 method is deprecated, resulting in a no-op if the method is called.
 
 Instead, WebView now always sets
 the media query `prefers-color-scheme` according to the app's theme attribute,
-[`isLightTheme`](https://developer.android.com/reference/android/R.styleable#Theme_isLightTheme). In other
+[`isLightTheme`](https://developer.android.com/reference/android/R.styleable.md.txt#Theme_isLightTheme). In other
 words, if `isLightTheme` is `true` or not specified, `prefers-color-scheme` is
 `light`; otherwise, it is `dark`. This behavior means that the web content's
 light or dark style is applied automatically to match the app's theme if the
@@ -220,15 +222,15 @@ automatically, however you should test your app to check for any cases where you
 might've been manually controlling dark mode settings.
 
 If you still need to customize your app's color theme behavior, use the
-[`setAlgorithmicDarkeningAllowed()`](https://developer.android.com/reference/android/webkit/WebSettings#setAlgorithmicDarkeningAllowed(boolean))
+[`setAlgorithmicDarkeningAllowed()`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setAlgorithmicDarkeningAllowed(boolean))
 method instead. For backward compatibility with previous Android versions, we
 recommend using the equivalent
-[`setAlgorithmicDarkeningAllowed()`](https://developer.android.com/reference/androidx/webkit/WebSettingsCompat#setAlgorithmicDarkeningAllowed(android.webkit.WebSettings,%20boolean))
+[`setAlgorithmicDarkeningAllowed()`](https://developer.android.com/reference/androidx/webkit/WebSettingsCompat.md.txt#setAlgorithmicDarkeningAllowed(android.webkit.WebSettings,%20boolean))
 method in AndroidX.
 
 See the documentation for that method to learn more about what behavior you can
 expect in your app depending on your app's
-[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target) and theme
+[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target) and theme
 settings.
 
 ## Connectivity
@@ -236,8 +238,8 @@ settings.
 ### BluetoothAdapter#enable() and BluetoothAdapter#disable() deprecated
 
 For apps targeting Android 13 (API level 33) or higher, the
-[`BluetoothAdapter#enable()`](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter#enable()) and
-[`BluetoothAdapter#disable()`](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter#disable()) methods are deprecated and always
+[`BluetoothAdapter#enable()`](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter.md.txt#enable()) and
+[`BluetoothAdapter#disable()`](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter.md.txt#disable()) methods are deprecated and always
 return `false`.
 
 The following types of apps are exempt from these changes:
@@ -256,14 +258,16 @@ target Android 13 (API level 33) and higher must
 declare the [`AD_ID`](https://developers.google.com/android/reference/com/google/android/gms/ads/identifier/AdvertisingIdClient.Info#public-string-getid) normal permission in their app's
 manifest file, as follows:
 
-    <manifest ...>
-        <!-- Required only if your app targets Android 13 or higher. -->
-        <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+```xml
+<manifest ...>
+    <!-- Required only if your app targets Android 13 or higher. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
 
-        <application ...>
-            ...
-        </application>
-    </manifest>
+    <application ...>
+        ...
+    </application>
+</manifest>
+```
 
 If your app does not declare this permission when targeting Android 13 or
 higher, the advertising ID is automatically removed and replaced with a string

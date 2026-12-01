@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/platform/projects
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/platform/projects/llms.txt
+
 A project in Android Studio for Platform (ASfP) contains everything that defines
 your workspace for your AOSP codebase, from source code and assets to test code
 and Soong build configurations.
@@ -40,7 +42,7 @@ or Automotive) can share a standard `.asfp-project` configuration as a template:
 
   ![Exporting an ASfP project configuration to a shareable template](https://developer.android.com/static/studio/platform/images/export_to_template.png)
 - **Import from template** : When creating a new project in the
-  [project setup wizard](https://developer.android.com/studio/platform/projects/create-project), select **Import from template** and
+  [project setup wizard](https://developer.android.com/studio/platform/projects/create-project.md.txt), select **Import from template** and
   choose the shared `.asfp-project` YAML file to prepopulate directories,
   modules, and build settings.
 
@@ -52,27 +54,33 @@ The `.asfp-project` file supports the following parameters:
 
 *Required*: Absolute path to your Android platform repository checkout root.
 
-    repo: /path/to/aosp
+```yaml
+repo: /path/to/aosp
+```
 
 #### `lunch`
 
 *Required*: The lunch target coupled with your project. Used for all Soong
 build, sync, and deploy actions.
 
-    lunch: aosp_cf_x86_64_phone-aosp_current-userdebug
+```yaml
+lunch: aosp_cf_x86_64_phone-aosp_current-userdebug
+```
 
 #### `directories`
 
 *Optional* : Directories to include in or exclude from your project (relative to
 `repo` root). Symlinked directories and source roots are supported.
 
-    directories:
-      include:
-        -   frameworks/base
-        -   packages/apps/Settings
-      exclude:
-        -   vendor
-        -   out/soong
+```yaml
+directories:
+  include:
+    -   frameworks/base
+    -   packages/apps/Settings
+  exclude:
+    -   vendor
+    -   out/soong
+```
 
 #### `modules`
 
@@ -80,30 +88,36 @@ build, sync, and deploy actions.
 Works in conjunction with `directories`. Both full and abridged module names are
 supported.
 
-    modules:
-      include:
-        -   SystemUI
-        -   frameworks/base/services/core/java:services
-      exclude:
-        -   UnusedModule
+```yaml
+modules:
+  include:
+    -   SystemUI
+    -   frameworks/base/services/core/java:services
+  exclude:
+    -   UnusedModule
+```
 
 #### `test_sources`
 
 *Optional*: Relative paths to mark as test source roots when ASfP's automatic
 test source heuristics need manual override.
 
-    test_sources:
-      -   cts/tests/tests/example
-      -   tests/mytests
+```yaml
+test_sources:
+  -   cts/tests/tests/example
+  -   tests/mytests
+```
 
 #### `other_languages`
 
 *Optional* : Java, Kotlin, and `Android.bp` support is enabled by default. Add
 `cpp` for C and C++ or `rust` for Rust language support:
 
-    other_languages:
-      -   cpp
-      -   rust
+```yaml
+other_languages:
+  -   cpp
+  -   rust
+```
 
 #### `build_config`
 
@@ -111,12 +125,14 @@ test source heuristics need manual override.
 invocations triggered by the IDE (including syncs, gutter builds, and run
 configurations):
 
-    build_config:
-      flags:
-        -   -j64
-      env:
-        SOONG_PARTIAL_COMPILE: true
-        SOONG_ALLOW_MISSING_DEPENDENCIES: true
+```yaml
+build_config:
+  flags:
+    -   -j64
+  env:
+    SOONG_PARTIAL_COMPILE: true
+    SOONG_ALLOW_MISSING_DEPENDENCIES: true
+```
 
 *** ** * ** ***
 

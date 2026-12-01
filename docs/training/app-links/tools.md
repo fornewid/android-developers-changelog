@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links/tools
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/app-links/llms.txt
+
 You can use these tools to simplify and manage your App Links.
 
 ## Android Studio App Links Assistant

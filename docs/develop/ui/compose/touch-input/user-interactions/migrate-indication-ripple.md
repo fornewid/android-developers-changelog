@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/user-interacti
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 To improve composition performance of interactive components that use
 `Modifier.clickable`, we've introduced new APIs. These APIs allow for more
 efficient `Indication` implementations, such as ripples.

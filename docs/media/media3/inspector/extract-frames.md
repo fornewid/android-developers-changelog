@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/inspector/extract-frames
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/inspector/llms.txt
+
 The [`FrameExtractor`](https://developer.android.com/reference/androidx/media3/inspector/frame/FrameExtractor.md.txt) class provides an efficient way to extract decoded frames
 from a [`MediaItem`](https://developer.android.com/reference/androidx/media3/common/MediaItem.md.txt).
 

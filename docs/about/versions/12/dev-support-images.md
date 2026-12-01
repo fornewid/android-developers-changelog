@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/12/dev-support-images
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/12/llms.txt
+
 For Pixel 6, and Pixel 6 Pro devices, Android 13 included a bootloader
 update to address potential security vulnerabilities, and the *anti-rollback
 counter* for those devices was incremented, preventing them from being rolled
@@ -19,7 +21,7 @@ incremented anti-rollback counter.
 A Pixel 6 or 6 Pro device that is running Android 13 can be rolled back to
 an Android 12 Developer Support image but can't be rolled back to any other
 Android 12 images. A device that is running a Developer Support image can be
-flashed to the [latest public build](https://developer.android.com/about/versions/12/dev-support-images#public) but can't be flashed back to any
+flashed to the [latest public build](https://developer.android.com/about/versions/12/dev-support-images.md.txt#public) but can't be flashed back to any
 previous Android 12 images.
 
 > [!WARNING]
@@ -57,8 +59,8 @@ For general help with Google Issue Tracker, see the
 You can flash an Android 12 Developer Support build to your device in any of
 these ways:
 
-- [Flash your device using the Android Flash tool](https://developer.android.com/about/versions/12/dev-support-images#flashtool)
-- [Flash your device manually](https://developer.android.com/about/versions/12/dev-support-images#flash)
+- [Flash your device using the Android Flash tool](https://developer.android.com/about/versions/12/dev-support-images.md.txt#flashtool)
+- [Flash your device manually](https://developer.android.com/about/versions/12/dev-support-images.md.txt#flash)
 
 ### Flash your device using Android Flash Tool
 
@@ -69,7 +71,7 @@ WebUSB, such as Chrome or Edge 79+.
 Android Flash Tool guides you step-by-step through the process of flashing your
 device---there's no need to have tools installed---but you will need to unlock your
 device and
-[enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options#enable).
+[enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable).
 
 Connect your device over USB, then navigate to Android Flash Tool using one of
 the following links and follow the onscreen guidance:
@@ -91,7 +93,7 @@ performing automated testing.
 After you back up your device data and download the matching system image below,
 you can [flash the image onto your device](https://developers.google.com/android/images#instructions).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/12/dev-support-images#public) at any time.
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/12/dev-support-images.md.txt#public) at any time.
 
 #### Device factory images
 

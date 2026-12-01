@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/customization
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 To control Transformer's behavior, you can configure options in the API surface
 or replace pieces of functionality completely by writing custom implementations
 of interfaces and passing those in. This page describes some examples.

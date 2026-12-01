@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camerax/take-photo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/camerax/take-photo/llms.txt
+
 This page describes how to capture high-quality images with CameraX. You do so
 with the [`ImageCapture`](https://developer.android.com/reference/androidx/camera/core/ImageCapture.md.txt) class and its associated methods.
 

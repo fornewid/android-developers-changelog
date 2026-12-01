@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/build-adaptive-n
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 Most apps have a few top-level destinations that are accessible through the
 app's primary navigation UI. In compact windows, such as a standard phone
 display, the destinations are typically displayed in a navigation bar at the

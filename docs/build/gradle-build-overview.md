@@ -4,6 +4,8 @@ url: https://developer.android.com/build/gradle-build-overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 Android applications are typically built using the [Gradle](https://gradle.org/) build
 system. Before we dive into the details of how to configure your build, we'll
 explore the concepts behind the build so you can see the system as a whole.
@@ -30,7 +32,7 @@ default values out of the box, but you can further configure the build through a
 declarative [Domain-Specific Language](https://docs.gradle.org/current/dsl) (DSL). The DSL is designed
 so you can specify *what* to build, rather than *how* to build it. The logic in
 the plugins manages the "how". That configuration is specified across several
-[build files](https://developer.android.com/build/android-build-structure) in your [project](https://docs.gradle.org/current/userguide/multi_project_builds.html) (and subprojects).
+[build files](https://developer.android.com/build/android-build-structure.md.txt) in your [project](https://docs.gradle.org/current/userguide/multi_project_builds.html) (and subprojects).
 
 Task inputs can be files and directories as well as other information encoded as
 Java types (integer, strings, or custom classes). Outputs can only be directory
@@ -121,23 +123,25 @@ android {
 
 Behind the scenes, the DSL code is similar to:
 
-    fun Project.android(configure: ApplicationExtension.() -> Unit) {
+```kotlin
+fun Project.android(configure: ApplicationExtension.() -> Unit) {
+    ...
+}
+
+interface ApplicationExtension {
+    var namespace: String?
+
+    fun compileSdk(configure: CompileSdkSpec.() -> Unit) {
         ...
     }
 
-    interface ApplicationExtension {
-        var namespace: String?
+    val defaultConfig: DefaultConfig
 
-        fun compileSdk(configure: CompileSdkSpec.() -> Unit) {
-            ...
-        }
-
-        val defaultConfig: DefaultConfig
-
-        fun defaultConfig(configure: DefaultConfig.() -> Unit) {
-            ...
-        }
+    fun defaultConfig(configure: DefaultConfig.() -> Unit) {
+        ...
     }
+}
+```
 
 Each block in the DSL is represented by a function that takes a lambda to
 configure it, and a property with the same name to access it. This makes the
@@ -166,7 +170,7 @@ reused in several build systems, including Gradle (and Gradle can publish to
 these repositories). Public repositories allow sharing for all to use, and
 company repositories keep internal dependencies in-house.
 
-You can also [modularize](https://developer.android.com/topic/modularization) your project into [subprojects](https://docs.gradle.org/current/userguide/multi_project_builds.html#sec:creating_multi_project_builds)
+You can also [modularize](https://developer.android.com/topic/modularization.md.txt) your project into [subprojects](https://docs.gradle.org/current/userguide/multi_project_builds.html#sec:creating_multi_project_builds)
 (also known as "modules" in Android Studio), which can also be used as
 dependencies. Each subproject produces outputs (such as jars) that can be
 consumed by subprojects or your top-level project. This can improve build time
@@ -179,10 +183,10 @@ dependencies](https://developer.android.com/build/dependencies).
 ## Build variants
 
 When you create an Android application, you'll typically want to build multiple
-[variants](https://developer.android.com/build/build-variants). Variants contain different code or are built with different
+[variants](https://developer.android.com/build/build-variants.md.txt). Variants contain different code or are built with different
 options, and are composed of build types and product flavors.
 
-[Build types](https://developer.android.com/build/build-variants#build-types) vary declared build options. By default, AGP sets up "release"
+[Build types](https://developer.android.com/build/build-variants.md.txt#build-types) vary declared build options. By default, AGP sets up "release"
 and "debug" build types, but you can adjust them and add more (perhaps for
 staging or internal testing).
 
@@ -195,10 +199,10 @@ saved data in files and databases while running the application.
 A release build optimizes the application, signs it with your release key, and
 protects the installed application files.
 
-Using [product flavors](https://developer.android.com/build/build-variants#product-flavors), you can change the included source and [dependency
+Using [product flavors](https://developer.android.com/build/build-variants.md.txt#product-flavors), you can change the included source and [dependency
 variants](https://developer.android.com/build/build-variants#variant_aware) for the application. For example, you may want to create "demo"
 and "full" flavors for your application, or perhaps "free" and "paid" flavors.
-You write your common source in a "main" [source set](https://developer.android.com/build/build-variants#sourcesets) directory, and
+You write your common source in a "main" [source set](https://developer.android.com/build/build-variants.md.txt#sourcesets) directory, and
 override or add source in a source set named after the flavor.
 
 AGP creates variants for each combination of build type and product flavor. If

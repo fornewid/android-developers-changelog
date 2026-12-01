@@ -4,7 +4,9 @@ url: https://developer.android.com/topic/architecture/views/dependency-injection
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/training/dependency-injection/hilt-android)
+> Documentation index: https://developer.android.com/topic/architecture/llms.txt
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/training/dependency-injection/hilt-android.md.txt)
 
 Hilt is a dependency injection library for Android that reduces the boilerplate
 of doing manual dependency injection in your project. Doing [manual dependency
@@ -15,7 +17,7 @@ manage dependencies.
 Hilt provides a standard way to use DI in your application by providing
 containers for every Android class in your project and managing their lifecycles
 automatically. Hilt is built on top of the popular DI library
-[Dagger](https://developer.android.com/training/dependency-injection/dagger-basics) to benefit from the
+[Dagger](https://developer.android.com/training/dependency-injection/dagger-basics.md.txt) to benefit from the
 compile-time correctness, runtime performance, scalability, and [Android Studio
 support](https://medium.com/androiddevelopers/dagger-navigation-support-in-android-studio-49aa5d149ec9)
 that Dagger provides. For more information, see [Hilt and
@@ -27,7 +29,7 @@ also includes a demonstration of how to bootstrap an existing app to use Hilt.
 ## Hilt application class
 
 All apps that use Hilt must contain an
-[`Application`](https://developer.android.com/reference/android/app/Application) class that is annotated with
+[`Application`](https://developer.android.com/reference/android/app/Application.md.txt) class that is annotated with
 `@HiltAndroidApp`.
 
 `@HiltAndroidApp` triggers Hilt's code generation, including a base class for
@@ -90,7 +92,7 @@ fragment.
 > [!NOTE]
 > **Note:** The following exceptions apply to Hilt support for Android classes:
 >
-> - Hilt only supports activities that extend [`ComponentActivity`](https://developer.android.com/reference/kotlin/androidx/activity/ComponentActivity), such as [`AppCompatActivity`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatActivity).
+> - Hilt only supports activities that extend [`ComponentActivity`](https://developer.android.com/reference/kotlin/androidx/activity/ComponentActivity.md.txt), such as [`AppCompatActivity`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatActivity.md.txt).
 > - Hilt only supports fragments that extend `androidx.Fragment`.
 > - Hilt does not support retained fragments.
 
@@ -133,7 +135,7 @@ Those classes don't need the `@AndroidEntryPoint` annotation if they're
 abstract.
 
 To learn more about which lifecycle callback an Android class gets injected in,
-see [Component lifetimes](https://developer.android.com/topic/architecture/views/dependency-injection/hilt-android-views#component-lifetimes).
+see [Component lifetimes](https://developer.android.com/topic/architecture/views/dependency-injection/hilt-android-views.md.txt#component-lifetimes).
 
 ## Define Hilt bindings
 
@@ -174,7 +176,7 @@ dependency. Therefore, Hilt must also know how to provide instances of
 `AnalyticsService`.
 
 > [!NOTE]
-> **Note:** At build time, Hilt generates [Dagger](https://developer.android.com/training/dependency-injection/dagger-basics) components for Android classes. Then, Dagger walks through your code and performs the following steps:
+> **Note:** At build time, Hilt generates [Dagger](https://developer.android.com/training/dependency-injection/dagger-basics.md.txt) components for Android classes. Then, Dagger walks through your code and performs the following steps:
 >
 > - Builds and validates dependency graphs, ensuring that there are no unsatisfied dependencies and no dependency cycles.
 > - Generates the classes that it uses at runtime to create the actual objects and their dependencies.

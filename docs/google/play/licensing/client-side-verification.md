@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/licensing/client-side-verificatio
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/licensing/llms.txt
+
 **Warning:**When your app performs the license verification process on
 the client side, it's easier for potential attackers to modify or remove
 the logic associated with this verification process.
@@ -12,16 +14,16 @@ For this reason, we **strongly** encourage you to
 [perform server-side
 license verification instead](https://developer.android.com/google/play/licensing/server-side-verification).
 
-After you've set up a publisher account and development environment (see [Setting Up for Licensing](https://developer.android.com/google/play/licensing/setting-up)), you are ready to add license verification to
+After you've set up a publisher account and development environment (see [Setting Up for Licensing](https://developer.android.com/google/play/licensing/setting-up.md.txt)), you are ready to add license verification to
 your app with the License Verification Library (LVL).
 
 Adding license verification with the LVL involves these tasks:
 
-1. [Adding the licensing permission](https://developer.android.com/google/play/licensing/client-side-verification#manifest-permission) your application's manifest.
-2. [Implementing a Policy](https://developer.android.com/google/play/licensing/client-side-verification#impl-Policy) --- you can choose one of the full implementations provided in the LVL or create your own.
-3. [Implementing an Obfuscator](https://developer.android.com/google/play/licensing/client-side-verification#impl-Obfuscator), if your `Policy` will cache any license response data.
-4. [Adding code to check the license](https://developer.android.com/google/play/licensing/client-side-verification#impl-lc) in your application's main Activity.
-5. [Implementing a DeviceLimiter](https://developer.android.com/google/play/licensing/client-side-verification#impl-DeviceLimiter) (optional and not recommended for most applications).
+1. [Adding the licensing permission](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#manifest-permission) your application's manifest.
+2. [Implementing a Policy](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#impl-Policy) --- you can choose one of the full implementations provided in the LVL or create your own.
+3. [Implementing an Obfuscator](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#impl-Obfuscator), if your `Policy` will cache any license response data.
+4. [Adding code to check the license](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#impl-lc) in your application's main Activity.
+5. [Implementing a DeviceLimiter](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#impl-DeviceLimiter) (optional and not recommended for most applications).
 
 The sections below describe these tasks. When you are done with the
 integration, you should be able to compile your application successfully and you
@@ -39,7 +41,7 @@ server, your application must request the proper permission,
 not declare the licensing permission but attempts to initiate a license check,
 the LVL throws a security exception.
 
-To request the licensing permission in your application, declare a [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element)
+To request the licensing permission in your application, declare a [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element.md.txt)
 element as a child of `<manifest>`, as follows:
 
 `<uses-permission
@@ -87,7 +89,7 @@ value passed in calls to `processServerResponse()`.
 
   A typical implementation would extract some or all fields from the license
   response and store the data locally to a persistent store, such as through
-  `https://developer.android.com/reference/android/content/SharedPreferences` storage, to ensure that the data is
+  `SharedPreferences` storage, to ensure that the data is
   accessible across application invocations and device power cycles. For example,
   a `Policy` would maintain the timestamp of the last successful license check, the
   retry count, the license validity period, and similar information in a
@@ -95,7 +97,7 @@ value passed in calls to `processServerResponse()`.
   launched.
 
   When storing response data locally, the `Policy` must ensure that the data is
-  obfuscated (see [Implementing an Obfuscator](https://developer.android.com/google/play/licensing/client-side-verification#impl-Obfuscator),
+  obfuscated (see [Implementing an Obfuscator](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#impl-Obfuscator),
   below).
 - `allowAccess()` determines whether to grant the user access to your application, based on any available license response data (from the licensing server or from cache) or other application-specific information. For example, your implementation of `allowAccess()` could take into account additional criteria, such as usage or other data retrieved from a backend server. In all cases, an implementation of `allowAccess()` should only return `true` if the user is licensed to use the application, as determined by the licensing server, or if there is a transient network or system problem that prevents the license check from completing. In such cases, your implementation can maintain a count of retry responses and provisionally allow access until the next license check is complete.
 
@@ -104,8 +106,8 @@ provide an illustration of how a `Policy` should be designed, the LVL includes
 two full `Policy` implementations that you can use without modification or
 adapt to your needs:
 
-- [ServerManagedPolicy](https://developer.android.com/google/play/licensing/client-side-verification#ServerManagedPolicy), a flexible `Policy` that uses server-provided settings and cached responses to manage access across varied network conditions, and
-- [StrictPolicy](https://developer.android.com/google/play/licensing/client-side-verification#StrictPolicy), which doesn't cache any response data and allows access *only* if the server returns a licensed response.
+- [ServerManagedPolicy](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#ServerManagedPolicy), a flexible `Policy` that uses server-provided settings and cached responses to manage access across varied network conditions, and
+- [StrictPolicy](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#StrictPolicy), which doesn't cache any response data and allows access *only* if the server returns a licensed response.
 
 For most applications, the use of ServerManagedPolicy is highly
 recommended. ServerManagedPolicy is the LVL default and is integrated with
@@ -128,7 +130,7 @@ can affect the user for an indefinite period.
 If you are designing a custom policy, we recommend that the `Policy`:
 
 1. Caches (and properly obfuscates) the most recent successful license response in local persistent storage.
-2. Returns the cached response for all license checks, for as long as the cached response is valid, rather than making a request to the licensing server. Setting the response validity according to the server-provided `VT` extra is highly recommended. See [Server Response Extras](https://developer.android.com/google/play/licensing/licensing-reference#extras) for more information.
+2. Returns the cached response for all license checks, for as long as the cached response is valid, rather than making a request to the licensing server. Setting the response validity according to the server-provided `VT` extra is highly recommended. See [Server Response Extras](https://developer.android.com/google/play/licensing/licensing-reference.md.txt#extras) for more information.
 3. Uses an exponential backoff period, if retrying any requests the result in errors. Note that the Google Play client automatically retries failed requests, so in most cases there is no need for your `Policy` to retry them.
 4. Provides for a "grace period" that allows the user to access your application for a limited time or number of uses, while a license check is being retried. The grace period benefits the user by allowing access until the next license check can be completed successfully and it benefits you by placing a hard limit on access to your application when there is no valid license response available.
 
@@ -152,7 +154,7 @@ LVL classes and serves as the default `Policy` in the library.
 
 ServerManagedPolicy provides all of the handling for license and retry
 responses. It caches all of the response data locally in a
-`https://developer.android.com/reference/android/content/SharedPreferences` file, obfuscating it with the
+`SharedPreferences` file, obfuscating it with the
 application's `Obfuscator` implementation. This ensures that the license response
 data is secure and persists across device power cycles. ServerManagedPolicy
 provides concrete implementations of the interface methods
@@ -178,9 +180,9 @@ from the Google Play server, **using ServerManagedPolicy as your
 licensing `Policy` is strongly recommended**.
 
 If you are concerned about the security of license response data that is
-stored locally in `https://developer.android.com/reference/android/content/SharedPreferences`, you can use a stronger obfuscation
+stored locally in `SharedPreferences`, you can use a stronger obfuscation
 algorithm or design a stricter `Policy` that doesn't store license data. The LVL
-includes an example of such a `Policy` --- see [StrictPolicy](https://developer.android.com/google/play/licensing/client-side-verification#StrictPolicy) for more information.
+includes an example of such a `Policy` --- see [StrictPolicy](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#StrictPolicy) for more information.
 
 To use ServerManagedPolicy, simply import it to your Activity, create an
 instance, and pass a reference to the instance when constructing your
@@ -222,7 +224,7 @@ before using this `Policy`.
 
 To use StrictPolicy, simply import it to your Activity, create an instance,
 and pass a reference to it when constructing your `LicenseChecker`. See
-[Instantiate LicenseChecker and LicenseCheckerCallback](https://developer.android.com/google/play/licensing/client-side-verification#lc-lcc)
+[Instantiate LicenseChecker and LicenseCheckerCallback](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#lc-lcc)
 for more information.
 
 A typical `Policy` implementation needs to save the license response data for
@@ -232,7 +234,7 @@ maintain the timestamp of the last successful license check, the retry count,
 the license validity period, and similar information in a persistent store,
 rather than resetting the values each time the application is launched. The
 default `Policy` included in the LVL, ServerManagedPolicy, stores license response
-data in a `https://developer.android.com/reference/android/content/SharedPreferences` instance, to ensure that the
+data in a `SharedPreferences` instance, to ensure that the
 data is persistent.
 
 Because the `Policy` will use stored license response data to determine whether
@@ -250,7 +252,7 @@ interface that lets your application supply the obfuscation algorithm of its
 choice for stored data. Building on that, the LVL provides the helper class
 PreferenceObfuscator, which handles most of the work of calling the
 application's `Obfuscator` class and reading and writing the obfuscated data in a
-`https://developer.android.com/reference/android/content/SharedPreferences` instance.
+`SharedPreferences` instance.
 
 The LVL provides a full `Obfuscator` implementation called
 AESObfuscator that uses AES encryption to obfuscate data. You can
@@ -308,7 +310,7 @@ queries the system settings for the
 
 Note that, depending on the APIs you use, your application might need to
 request additional permissions in order to acquire device-specific information.
-For example, to query the `https://developer.android.com/reference/android/telephony/TelephonyManager` to obtain
+For example, to query the `TelephonyManager` to obtain
 the device IMEI or related data, the application will also need to request the
 `android.permission.READ_PHONE_STATE` permission in its manifest.
 
@@ -356,28 +358,28 @@ Once you've implemented a `Policy` for managing access to your application, the
 next step is to add a license check to your application, which initiates a query
 to the licensing server if needed and manages access to the application based on
 the license response. All of the work of adding the license check and handling
-the response takes place in your main `https://developer.android.com/reference/android/app/Activity` source file.
+the response takes place in your main `Activity` source file.
 
 To add the license check and handle the response, you must:
 
-1. [Add imports](https://developer.android.com/google/play/licensing/client-side-verification#imports)
-2. [Implement LicenseCheckerCallback](https://developer.android.com/google/play/licensing/client-side-verification#lc-impl) as a private inner class
-3. [Create a Handler](https://developer.android.com/google/play/licensing/client-side-verification#thread-handler) for posting from LicenseCheckerCallback to the UI thread
-4. [Instantiate LicenseChecker](https://developer.android.com/google/play/licensing/client-side-verification#lc-lcc) and LicenseCheckerCallback
-5. [Call checkAccess()](https://developer.android.com/google/play/licensing/client-side-verification#check-access) to initiate the license check
-6. [Embed your public key](https://developer.android.com/google/play/licensing/client-side-verification#account-key) for licensing
-7. [Call your LicenseChecker's onDestroy() method](https://developer.android.com/google/play/licensing/client-side-verification#handler-cleanup) to close IPC connections.
+1. [Add imports](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#imports)
+2. [Implement LicenseCheckerCallback](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#lc-impl) as a private inner class
+3. [Create a Handler](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#thread-handler) for posting from LicenseCheckerCallback to the UI thread
+4. [Instantiate LicenseChecker](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#lc-lcc) and LicenseCheckerCallback
+5. [Call checkAccess()](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#check-access) to initiate the license check
+6. [Embed your public key](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#account-key) for licensing
+7. [Call your LicenseChecker's onDestroy() method](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#handler-cleanup) to close IPC connections.
 
 The sections below describe these tasks.
 
 ### Overview of license check and response
 
 In most cases, you should add the license check to your application's main
-`https://developer.android.com/reference/android/app/Activity`, in the `https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)` method. This
+`Activity`, in the `onCreate()` method. This
 ensures that when the user launches your application directly, the license check
 will be invoked immediately. In some cases, you can add license checks in other
 locations as well. For example, if your application includes multiple Activity
-components that other applications can start by `https://developer.android.com/reference/android/content/Intent`,
+components that other applications can start by `Intent`,
 you could add license checks in those Activities.
 
 A license check consists of two main actions:
@@ -396,15 +398,15 @@ A license check consists of two main actions:
 
 The diagram above illustrates how a typical license check takes place:
 
-1. Code in the application's main Activity instantiates `LicenseCheckerCallback` and `LicenseChecker` objects. When constructing `LicenseChecker`, the code passes in `https://developer.android.com/reference/android/content/Context`, a `Policy` implementation to use, and the publisher account's public key for licensing as parameters.
-2. The code then calls the `checkAccess()` method on the `LicenseChecker` object. The method implementation calls the `Policy` to determine whether there is a valid license response cached locally, in `https://developer.android.com/reference/android/content/SharedPreferences`.
+1. Code in the application's main Activity instantiates `LicenseCheckerCallback` and `LicenseChecker` objects. When constructing `LicenseChecker`, the code passes in `Context`, a `Policy` implementation to use, and the publisher account's public key for licensing as parameters.
+2. The code then calls the `checkAccess()` method on the `LicenseChecker` object. The method implementation calls the `Policy` to determine whether there is a valid license response cached locally, in `SharedPreferences`.
    - If so, the `checkAccess()` implementation calls `allow()`.
    - Otherwise, the `LicenseChecker` initiates a license check request that is sent to the licensing server.
 
    **Note:** The licensing server always returns
    `LICENSED` when you perform a license check of a draft application.
 3. When a response is received, `LicenseChecker` creates a LicenseValidator that verifies the signed license data and extracts the fields of the response, then passes them to your `Policy` for further evaluation.
-   - If the license is valid, the `Policy` caches the response in `https://developer.android.com/reference/android/content/SharedPreferences` and notifies the validator, which then calls the `allow()` method on the `LicenseCheckerCallback` object.
+   - If the license is valid, the `Policy` caches the response in `SharedPreferences` and notifies the validator, which then calls the `allow()` method on the `LicenseCheckerCallback` object.
    - If the license not valid, the `Policy` notifies the validator, which calls the `dontAllow()` method on `LicenseCheckerCallback`.
 4. In case of a recoverable local or server error, such as when the network is not available to send the request, `LicenseChecker` passes a `RETRY` response to your `Policy` object's `processServerResponse()` method.
 
@@ -416,8 +418,8 @@ The diagram above illustrates how a typical license check takes place:
 
 Note that, in addition to initiating the license check and handling the
 result, which are described in the sections below, your application also needs
-to provide a [Policy implementation](https://developer.android.com/google/play/licensing/client-side-verification#impl-Policy) and, if the `Policy`
-stores response data (such as ServerManagedPolicy), an [Obfuscator](https://developer.android.com/google/play/licensing/client-side-verification#impl-Obfuscator) implementation.
+to provide a [Policy implementation](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#impl-Policy) and, if the `Policy`
+stores response data (such as ServerManagedPolicy), an [Obfuscator](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#impl-Obfuscator) implementation.
 
 ### Add imports
 
@@ -572,7 +574,7 @@ private class MyLicenseCheckerCallback implements LicenseCheckerCallback {
 Additionally, you should implement the `applicationError()`
 method, which the LVL calls to let your application handle errors that are not
 retryable. For a list of such errors, see [Server
-Response Codes](https://developer.android.com/google/play/licensing/licensing-reference#server-response-codes) in the [Licensing Reference](https://developer.android.com/google/play/licensing/licensing-reference). You can implement
+Response Codes](https://developer.android.com/google/play/licensing/licensing-reference#server-response-codes) in the [Licensing Reference](https://developer.android.com/google/play/licensing/licensing-reference.md.txt). You can implement
 the method in any way needed. In most cases, the
 method should log the error code and call `dontAllow()`.
 
@@ -581,7 +583,7 @@ to the UI thread
 
 During a license check, the LVL passes the request to the Google Play
 application, which handles communication with the licensing server. The LVL
-passes the request over asynchronous IPC (using `https://developer.android.com/reference/android/os/Binder`) so
+passes the request over asynchronous IPC (using `Binder`) so
 the actual processing and network communication don't take place on a thread
 managed by your application. Similarly, when the Google Play application
 receives the result, it invokes a callback method over IPC, which in turn
@@ -605,12 +607,12 @@ To your application, this means that:
 2. Those methods won't be able to update state or invoke any processing in the UI thread, unless you create a Handler in the UI thread and have your callback methods post to the Handler.
 
 If you want your `LicenseCheckerCallback` methods to update the UI thread,
-instantiate a `https://developer.android.com/reference/android/os/Handler` in the main Activity's
-`https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)` method,
+instantiate a `Handler` in the main Activity's
+`onCreate()` method,
 as shown below. In this example, the LVL sample application's
 `LicenseCheckerCallback` methods (see above) call `displayResult()` to
 update the UI thread through the Handler's
-`https://developer.android.com/reference/android/os/Handler#post(java.lang.Runnable)` method.
+`post()` method.
 
 ### Kotlin
 
@@ -669,14 +671,14 @@ private void displayResult(final String result) {
 ### Instantiate LicenseChecker and LicenseCheckerCallback
 
 In the main Activity's
-`https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)` method,
+`onCreate()` method,
 create private instances of LicenseCheckerCallback and `LicenseChecker`. You must
 instantiate `LicenseCheckerCallback` first, because you need to pass a reference
 to that instance when you call the constructor for `LicenseChecker`.
 
 When you instantiate `LicenseChecker`, you need to pass in these parameters:
 
-- The application `https://developer.android.com/reference/android/content/Context`
+- The application `Context`
 - A reference to the `Policy` implementation to use for the license check. In most cases, you would use the default `Policy` implementation provided by the LVL, ServerManagedPolicy.
 - The String variable holding your publisher account's public key for licensing.
 
@@ -847,9 +849,9 @@ public class MainActivity extends Activity {
 to close IPC connections
 
 Finally, to let the LVL clean up before your application
-`https://developer.android.com/reference/android/content/Context` changes, add a call to the `LicenseChecker`'s
+`Context` changes, add a call to the `LicenseChecker`'s
 `onDestroy()` method from your Activity's
-`https://developer.android.com/reference/android/app/Activity#onDestroy()` implementation. The call causes the
+`onDestroy()` implementation. The call causes the
 `LicenseChecker` to properly close any open IPC connection to the Google Play
 application's ILicensingService and removes any local references to the service
 and handler.
@@ -857,7 +859,7 @@ and handler.
 Failing to call the `LicenseChecker`'s `onDestroy()` method
 can lead to problems over the lifecycle of your application. For example, if the
 user changes screen orientation while a license check is active, the application
-`https://developer.android.com/reference/android/content/Context` is destroyed. If your application does not
+`Context` is destroyed. If your application does not
 properly close the `LicenseChecker`'s IPC connection, your application will crash
 when the response is received. Similarly, if the user exits your application
 while a license check is in progress, your application will crash when the

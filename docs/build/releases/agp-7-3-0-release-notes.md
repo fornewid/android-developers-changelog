@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-7-3-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 Android Gradle Plugin 7.3.0 is a major release that includes a variety of new
 features and improvements.
 
@@ -13,9 +15,9 @@ features and improvements.
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 7.4 | 7.4 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 30.0.3 | 30.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 23.1.7779620 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 11 | 11 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
+| SDK Build Tools | 30.0.3 | 30.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 23.1.7779620 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 11 | 11 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
 
 <br />
 
@@ -34,7 +36,9 @@ Starting with Android Gradle plugin 7.3.0-alpha08, AGP requires Kotlin plugin
 version 1.5.20 or higher. To stay compatible, make sure to specify Kotlin plugin
 version 1.5.20 or higher in your `build.gradle` file:
 
-    org.jetbrains.kotlin:kotlin-gradle-plugin:1.5.20
+```groovy
+org.jetbrains.kotlin:kotlin-gradle-plugin:1.5.20
+```
 
 ## Archived APK generation enabled
 
@@ -47,13 +51,15 @@ the store.
 To opt out of the generation of archived APKs, modify the app-level
 `build.gradle` file as follows:
 
-    android {
-      bundle {
-        storeArchive {
-          enable = false
-        }
-      }
+```groovy
+android {
+  bundle {
+    storeArchive {
+      enable = false
     }
+  }
+}
+```
 
 ## Package attribute in manifest file is deprecated
 

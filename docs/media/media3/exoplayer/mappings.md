@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/mappings
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 The following tables outline how the various class, package,
 module, and Gradle dependency names differ between `exoplayer2`
 and the new `media3` implementation.

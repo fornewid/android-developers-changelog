@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/testing-db
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/llms.txt
+
 When you create databases using the [Room persistence library](https://developer.android.com/training/data-storage/room.md.txt), you
 should verify the stability of your app's database and your users' data.
 This page describes how to test your database and perform debugging steps to

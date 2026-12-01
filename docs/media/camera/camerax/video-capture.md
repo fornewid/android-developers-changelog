@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camerax/video-capture
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/camerax/llms.txt
+
 A capturing system generally records video and audio streams, compresses them,
 muxes the two streams, then writes the resultant stream to disk.
 ![conceptual diagram for a video and audio capturing system](https://developer.android.com/static/images/training/camera/camerax/conceptual-capturing-system.png) **Figure 1.** Conceptual diagram for a video and audio capturing system.

@@ -28,10 +28,10 @@ the following steps:
 
 1. [Generate an asymmetric signing key](https://developer.android.com/training/articles/keystore#GeneratingANewPrivateKey)
    using the
-   [`KeyGenParameterSpec.Builder`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder)
+   [`KeyGenParameterSpec.Builder`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder.md.txt)
    class. When creating the key, pass `true` into
-   [`setUserConfirmationRequired()`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserConfirmationRequired(boolean)).
-   Also, call [`setAttestationChallenge()`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setAttestationChallenge(byte%5B%5D)),
+   [`setUserConfirmationRequired()`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder.md.txt#setUserConfirmationRequired(boolean)).
+   Also, call [`setAttestationChallenge()`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder.md.txt#setAttestationChallenge(byte%5B%5D)),
    passing a suitable challenge value provided by the relying party.
 
 2. Enroll the newly generated key and your key's attestation certificate with
@@ -50,7 +50,7 @@ the following steps:
    > **Caution:** If the extra data field includes to-be-confirmed data, the relying party must verify the equivalent data that's sent with the prompt string. Android Protected Confirmation doesn't render the extra data, so your app can't assume that the user confirmed this data.
 
 4. Set up the
-   [`ConfirmationCallback`](https://developer.android.com/reference/android/security/ConfirmationCallback)
+   [`ConfirmationCallback`](https://developer.android.com/reference/android/security/ConfirmationCallback.md.txt)
    object that informs your app when the user has accepted the prompt shown in a
    confirmation dialog:
 
@@ -123,19 +123,19 @@ the following steps:
    [CBOR data structure](http://cbor.io/) that contains,
    among other details, the prompt text that the user saw as well as the extra
    data that you passed into the
-   [`ConfirmationPrompt`](https://developer.android.com/reference/android/security/ConfirmationPrompt)
+   [`ConfirmationPrompt`](https://developer.android.com/reference/android/security/ConfirmationPrompt.md.txt)
    builder. Use the previously created key to sign the
    `dataThatWasConfirmed` BLOB, then pass this BLOB, along with the
    signature and transaction details, back to the relying party.
 
    > [!NOTE]
-   > **Note:** Because the key was created using [`setUserConfirmationRequired()`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setUserConfirmationRequired(boolean)), it can only be used to sign data that's returned in the `dataThatWasConfirmed` parameter. Attempting to sign any other kind of data fails.
+   > **Note:** Because the key was created using [`setUserConfirmationRequired()`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder.md.txt#setUserConfirmationRequired(boolean)), it can only be used to sign data that's returned in the `dataThatWasConfirmed` parameter. Attempting to sign any other kind of data fails.
 
    To make full use of the security assurance that Android Protected
    Confirmation offers, the relying party must perform the following steps upon
    receiving a signed message:
    1. Check the signature over the message as well as the attestation certificate chain of the signing key.
-   2. Check that the attestation certificate has the `TRUSTED_CONFIRMATION_REQUIRED` flag set, which indicates that the signing key requires trusted user confirmation. If the signing key is an RSA key, check that it doesn't have the [`PURPOSE_ENCRYPT`](https://developer.android.com/reference/android/security/keystore/KeyProperties#PURPOSE_ENCRYPT) or [`PURPOSE_DECRYPT`](https://developer.android.com/reference/android/security/keystore/KeyProperties#PURPOSE_DECRYPT) property.
+   2. Check that the attestation certificate has the `TRUSTED_CONFIRMATION_REQUIRED` flag set, which indicates that the signing key requires trusted user confirmation. If the signing key is an RSA key, check that it doesn't have the [`PURPOSE_ENCRYPT`](https://developer.android.com/reference/android/security/keystore/KeyProperties.md.txt#PURPOSE_ENCRYPT) or [`PURPOSE_DECRYPT`](https://developer.android.com/reference/android/security/keystore/KeyProperties.md.txt#PURPOSE_DECRYPT) property.
    3. Check `extraData` to make sure that this confirmation message belongs to a new request and hasn't been processed yet. This step protects against replay attacks.
    4. Parse the `promptText` for information about the confirmed action or request. Remember that the `promptText` is the only part of the message that the user actually confirmed. The relying party must never assume that to-be confirmed data included in `extraData` corresponds to the `promptText`.
 5. Add logic similar to that shown in the following code snippet to display the

@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/deeplin
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Deep Link URI Arguments Recipe
 
 This recipe demonstrates how to parse a deep link URL from an Android Intent into a Navigation key.

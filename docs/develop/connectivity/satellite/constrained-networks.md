@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/connectivity/satellite/constrained-ne
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/connectivity/llms.txt
+
 Satellite networks will someday be robust enough to function as normal networks
 and work seamlessly with all app use cases; but for now, data on these networks
 is a scarce resource. A satellite-based network with constraints on data use is

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/notifications/group
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/notifications/llms.txt
+
 Starting in Android 7.0 (API level 24), you can display related notifications in
 a group. For example, if your app shows notifications for received emails, put
 all notifications for new email messages in the same group so they collapse

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/stylus-input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/stylus-input/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with a stylus in Compose. [Advanced stylus features →](https://developer.android.com/develop/ui/compose/touch-input/stylus-input/advanced-stylus-features.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />

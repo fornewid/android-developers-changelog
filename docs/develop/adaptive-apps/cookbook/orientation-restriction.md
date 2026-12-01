@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/cookbook/orientation-re
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![Two star rating icon](https://developer.android.com/static/develop/adaptive-apps/cookbook/images/shared/two-star-rating.png)
 
 Your app works great on phones in portrait orientation, so you've restricted the

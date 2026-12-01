@@ -183,7 +183,7 @@ val uri = Uri.Builder()
 ### Java
 
 ```java
-String uri = Uri.Builder()
+String uri = new Uri.Builder()
                 .scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
                 .authority(context.getPackageName()) // Look up the resources in the application with its splits loaded
                 .appendPath(resources.getResourceTypeName(resId))
@@ -228,7 +228,7 @@ feature modules:
 - Only devices running Android 5.0 (API level 21) and higher support downloading and installing features on demand. To make your feature available to earlier versions of Android, enable **Fusing** when you create a feature module.
 - Enable [`SplitCompat`](https://developer.android.com/reference/com/google/android/play/core/splitcompat/SplitCompat.md.txt), so that your app has access to downloaded feature modules that are delivered on demand.
 - Feature modules shouldn't specify activities in their manifest with [`android:exported`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#exported) set to `true`. That's because there's no guarantee that the device has downloaded the feature module when another app tries to launch the activity. Additionally, your app should confirm that a feature is downloaded before trying to access its code and resources. To learn more, read [Manage installed modules](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#manage_installed_modules).
-- Because Play Feature Delivery requires you to publish your app using an app bundle, make sure that you're aware of app bundle [known issues](https://developer.android.com/guide/app-bundle.md.txt#known_issues).
+- Because Play Feature Delivery requires you to publish your app using an app bundle, make sure that you're aware of app bundle [known issues](https://developer.android.com/guide/app-bundle.md.txt#other_considerations).
 
 ## Feature module manifest reference
 

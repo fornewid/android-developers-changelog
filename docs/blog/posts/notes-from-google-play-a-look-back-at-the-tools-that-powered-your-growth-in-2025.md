@@ -10,7 +10,7 @@ source: md.txt
 
 # Notes from Google Play: A look back at the tools that powered your growth in 2025
 
-7 min read ![](https://developer.android.com/static/blog/assets/image_8_8d65429579_Z2frV4h.webp) 15 Dec 2025 [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_yveuL.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt) VP \& General Manager, Google Play + Developer Ecosystem Hi everyone,
+7 min read ![](https://developer.android.com/static/blog/assets/image_8_8d65429579_Z2frV4h.webp) 15 Dec 2025 [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt) VP \& General Manager, Google Play + Developer Ecosystem Hi everyone,
 
 Thank you for making 2025 another amazing year for Google Play.
 
@@ -140,7 +140,7 @@ Written by:
   ###### VP \& General Manager
 
   [read_more
-  View profile](https://developer.android.com/blog/authors/sam-bright) ![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_yveuL.webp) ![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_yveuL.webp)
+  View profile](https://developer.android.com/blog/authors/sam-bright) ![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp) ![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)
 Continue reading
 - [![View Matthew Forsythe's profile](https://developer.android.com/static/blog/assets/matthew_9c798f0c1d_1FlQLe.webp)](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) 19 Nov 2026 19 Nov 2026 ![](https://developer.android.com/static/blog/assets/ABL_139_Android_developer_verification_Going_global_together_Strapi_01_png_12aa1e5aae_ZkNaef.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 

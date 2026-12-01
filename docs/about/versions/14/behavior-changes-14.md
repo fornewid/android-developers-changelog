@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/14/behavior-changes-14
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/14/llms.txt
+
 Like previous releases, Android 14 includes behavior changes that might affect
 your app. The following behavior changes apply exclusively to apps that are
 targeting Android 14 (API level 34) or higher. If your app is targeting Android
@@ -12,7 +14,7 @@ where applicable.
 
 Be sure to also review the list of [behavior changes that affect all apps
 running on Android 14](https://developer.android.com/about/versions/14/behavior-changes-all) regardless of
-the app's [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target).
+the app's [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target).
 
 ## Core functionality
 
@@ -25,18 +27,18 @@ use case. The system expects foreground services that have a particular type to
 satisfy a particular use case.
 
 > [!NOTE]
-> **Note:** Android 14 introduces foreground service types for [health](https://developer.android.com/about/versions/14/changes/fgs-types-required#health) and [remote
+> **Note:** Android 14 introduces foreground service types for [health](https://developer.android.com/about/versions/14/changes/fgs-types-required.md.txt#health) and [remote
 > messaging](https://developer.android.com/about/versions/14/changes/fgs-types-required#remote-messaging) use cases. The system also reserves new types for [short
-> services](https://developer.android.com/about/versions/14/changes/fgs-types-required#short-service), [special use cases](https://developer.android.com/about/versions/14/changes/fgs-types-required#special-use), and [system exemptions](https://developer.android.com/about/versions/14/changes/fgs-types-required#system-exempted).
+> services](https://developer.android.com/about/versions/14/changes/fgs-types-required#short-service), [special use cases](https://developer.android.com/about/versions/14/changes/fgs-types-required.md.txt#special-use), and [system exemptions](https://developer.android.com/about/versions/14/changes/fgs-types-required.md.txt#system-exempted).
 
 If a use case in your app isn't associated with any of these types, it's
 strongly recommended that you migrate your logic to use [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager) or
-[user-initiated data transfer jobs](https://developer.android.com/develop/background-work/background-tasks/uidt).
+[user-initiated data transfer jobs](https://developer.android.com/develop/background-work/background-tasks/uidt.md.txt).
 
 ### Enforcement of BLUETOOTH_CONNECT permission in BluetoothAdapter
 
-Android 14 enforces the [`BLUETOOTH_CONNECT`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_CONNECT) permission when calling the
-`BluetoothAdapter` [`getProfileConnectionState()`](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter#getProfileConnectionState(int)) method for apps targeting
+Android 14 enforces the [`BLUETOOTH_CONNECT`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_CONNECT) permission when calling the
+`BluetoothAdapter` [`getProfileConnectionState()`](https://developer.android.com/reference/android/bluetooth/BluetoothAdapter.md.txt#getProfileConnectionState(int)) method for apps targeting
 Android 14 (API level 34) or higher.
 
 This method already required the `BLUETOOTH_CONNECT` permission, but it was not
@@ -45,7 +47,9 @@ enforced. Make sure your app declares `BLUETOOTH_CONNECT` in your app's
 a user has granted the permission](https://developer.android.com/training/permissions/requesting#already-granted) before calling
 `getProfileConnectionState`.
 
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+```xml
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+```
 
 ### OpenJDK 17 updates
 
@@ -55,14 +59,14 @@ updates and Java 17 language support for app and platform developers.
 
 A few of these changes can affect app compatibility:
 
-- **Changes to regular expressions** : Invalid group references are now disallowed to more closely follow the semantics of OpenJDK. You might see new cases where an `IllegalArgumentException` is thrown by the [`java.util.regex.Matcher`](https://developer.android.com/reference/java/util/regex/Matcher) class, so make sure to test your app for areas that use regular expressions. To enable or disable this change while testing, toggle the `DISALLOW_INVALID_GROUP_REFERENCE` flag using the [compatibility framework tools](https://developer.android.com/guide/app-compatibility/test-debug#toggle-dev-options).
-- **UUID handling** : The [`java.util.UUID.fromString()`](https://developer.android.com/reference/java/util/UUID#fromString(java.lang.String)) method now does more strict checks when validating the input argument, so you might see an `IllegalArgumentException` during deserialization. To enable or disable this change while testing, toggle the `ENABLE_STRICT_VALIDATION` flag using the [compatibility framework tools](https://developer.android.com/guide/app-compatibility/test-debug#toggle-dev-options).
-- **ProGuard issues** : In some cases, the addition of the [`java.lang.ClassValue`](https://developer.android.com/reference/java/lang/ClassValue) class causes an issue if you try to shrink, obfuscate, and optimize your app using ProGuard. The problem originates with a Kotlin library that changes runtime behaviour based on whether `Class.forName("java.lang.ClassValue")` returns a class or not. If your app was developed against an older version of the runtime without the `java.lang.ClassValue` class available, then these optimizations might remove the `computeValue` method from classes derived from `java.lang.ClassValue`.
+- **Changes to regular expressions** : Invalid group references are now disallowed to more closely follow the semantics of OpenJDK. You might see new cases where an `IllegalArgumentException` is thrown by the [`java.util.regex.Matcher`](https://developer.android.com/reference/java/util/regex/Matcher.md.txt) class, so make sure to test your app for areas that use regular expressions. To enable or disable this change while testing, toggle the `DISALLOW_INVALID_GROUP_REFERENCE` flag using the [compatibility framework tools](https://developer.android.com/guide/app-compatibility/test-debug.md.txt#toggle-dev-options).
+- **UUID handling** : The [`java.util.UUID.fromString()`](https://developer.android.com/reference/java/util/UUID.md.txt#fromString(java.lang.String)) method now does more strict checks when validating the input argument, so you might see an `IllegalArgumentException` during deserialization. To enable or disable this change while testing, toggle the `ENABLE_STRICT_VALIDATION` flag using the [compatibility framework tools](https://developer.android.com/guide/app-compatibility/test-debug.md.txt#toggle-dev-options).
+- **ProGuard issues** : In some cases, the addition of the [`java.lang.ClassValue`](https://developer.android.com/reference/java/lang/ClassValue.md.txt) class causes an issue if you try to shrink, obfuscate, and optimize your app using ProGuard. The problem originates with a Kotlin library that changes runtime behaviour based on whether `Class.forName("java.lang.ClassValue")` returns a class or not. If your app was developed against an older version of the runtime without the `java.lang.ClassValue` class available, then these optimizations might remove the `computeValue` method from classes derived from `java.lang.ClassValue`.
 
 ### JobScheduler reinforces callback and network behavior
 
 Since its introduction, JobScheduler expects your app to return from
-[`onStartJob`](https://developer.android.com/reference/android/app/job/JobService#onStartJob(android.app.job.JobParameters)) or [`onStopJob`](https://developer.android.com/reference/android/app/job/JobService#onStopJob(android.app.job.JobParameters)) within a few seconds. Prior to Android 14,
+[`onStartJob`](https://developer.android.com/reference/android/app/job/JobService.md.txt#onStartJob(android.app.job.JobParameters)) or [`onStopJob`](https://developer.android.com/reference/android/app/job/JobService.md.txt#onStopJob(android.app.job.JobParameters)) within a few seconds. Prior to Android 14,
 if a job runs too long, the job is stopped and fails silently.
 If your app targets Android 14 (API level 34) or higher and
 exceeds the granted time on the main thread, the app triggers an ANR
@@ -78,10 +82,10 @@ completing within the expected time limit.
 
 To address #1, you will need to further debug what is blocking the main thread
 when the ANR occurs, you can do this using
-[`ApplicationExitInfo#getTraceInputStream()`](https://developer.android.com/reference/kotlin/android/app/ApplicationExitInfo#getTraceInputStream()) to get the tombstone
+[`ApplicationExitInfo#getTraceInputStream()`](https://developer.android.com/reference/kotlin/android/app/ApplicationExitInfo.md.txt#getTraceInputStream()) to get the tombstone
 trace when the ANR occurs. If you're able to manually reproduce the ANR,
-you can record a [system trace](https://developer.android.com/studio/profile/cpu-profiler) and inspect the trace using either
-[Android Studio](https://developer.android.com/studio/profile/inspect-traces) or [Perfetto](https://developer.android.com/tools/perfetto) to better understand what is running on
+you can record a [system trace](https://developer.android.com/studio/profile/cpu-profiler.md.txt) and inspect the trace using either
+[Android Studio](https://developer.android.com/studio/profile/inspect-traces.md.txt) or [Perfetto](https://developer.android.com/tools/perfetto.md.txt) to better understand what is running on
 the main thread when the ANR occurs.
 Note that this can happen when using JobScheduler API directly
 or using the androidx library WorkManager.
@@ -91,17 +95,17 @@ support for wrapping any processing in `onStartJob` or `onStopJob`
 in an asynchronous thread.
 
 `JobScheduler` also introduces a requirement to declare the
-[`ACCESS_NETWORK_STATE`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_NETWORK_STATE) permission if using [`setRequiredNetworkType`](https://developer.android.com/android/app/job/JobInfo.Builder#setRequiredNetworkType(int)) or
-[`setRequiredNetwork`](https://developer.android.com/reference/android/app/job/JobInfo.Builder#setRequiredNetwork(android.net.NetworkRequest)) constraint. If your app does not declare the
+[`ACCESS_NETWORK_STATE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_NETWORK_STATE) permission if using [`setRequiredNetworkType`](https://developer.android.com/android/app/job/JobInfo.Builder#setRequiredNetworkType(int)) or
+[`setRequiredNetwork`](https://developer.android.com/reference/android/app/job/JobInfo.Builder.md.txt#setRequiredNetwork(android.net.NetworkRequest)) constraint. If your app does not declare the
 `ACCESS_NETWORK_STATE` permission when scheduling the job and is targeting
-Android 14 or higher, it will result in a [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException).
+Android 14 or higher, it will result in a [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException.md.txt).
 
 ### Tiles launch API
 
 For apps targeting 14 and higher,
-[`TileService#startActivityAndCollapse(Intent)`](https://developer.android.com/reference/android/service/quicksettings/TileService#startActivityAndCollapse(android.content.Intent)) is deprecated and now throws
+[`TileService#startActivityAndCollapse(Intent)`](https://developer.android.com/reference/android/service/quicksettings/TileService.md.txt#startActivityAndCollapse(android.content.Intent)) is deprecated and now throws
 an exception when called. If your app launches activities from tiles, use
-[`TileService#startActivityAndCollapse(PendingIntent)`](https://developer.android.com/reference/android/service/quicksettings/TileService#startActivityAndCollapse(android.app.PendingIntent)) instead.
+[`TileService#startActivityAndCollapse(PendingIntent)`](https://developer.android.com/reference/android/service/quicksettings/TileService.md.txt#startActivityAndCollapse(android.app.PendingIntent)) instead.
 
 ## Privacy
 
@@ -118,8 +122,8 @@ that also enhances user privacy without having to request any storage
 permissions.
 
 If you maintain your own gallery picker using storage permissions and need to
-maintain full control over your implementation, [adapt your implementation](https://developer.android.com/about/versions/14/changes/partial-photo-video-access#app-gallery-picker)
-to use the new [`READ_MEDIA_VISUAL_USER_SELECTED`](https://developer.android.com/reference/android/Manifest.permission#READ_MEDIA_VISUAL_USER_SELECTED) permission. If your app
+maintain full control over your implementation, [adapt your implementation](https://developer.android.com/about/versions/14/changes/partial-photo-video-access.md.txt#app-gallery-picker)
+to use the new [`READ_MEDIA_VISUAL_USER_SELECTED`](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_MEDIA_VISUAL_USER_SELECTED) permission. If your app
 doesn't use the new permission, the system runs your app in a [compatibility
 mode](https://developer.android.com/about/versions/14/changes/partial-photo-video-access#compatibility-mode).
 
@@ -128,9 +132,9 @@ mode](https://developer.android.com/about/versions/14/changes/partial-photo-vide
 ### Secure full-screen Intent notifications
 
 With Android 11 (API level 30), it was possible for any app to use
-[`Notification.Builder.setFullScreenIntent`](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)) to send full-screen
+[`Notification.Builder.setFullScreenIntent`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setFullScreenIntent(android.app.PendingIntent,%20boolean)) to send full-screen
 intents while the phone is locked. You could auto-grant this on app install by
-declaring [`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission#USE_FULL_SCREEN_INTENT) permission in the
+declaring [`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission.md.txt#USE_FULL_SCREEN_INTENT) permission in the
 AndroidManifest.
 
 Full-screen intent notifications are designed for extremely high-priority
@@ -146,9 +150,9 @@ This permission remains enabled for apps installed on the phone before the user
 updates to Android 14. Users can turn this permission on and off.
 
 You can use the new API
-[`NotificationManager.canUseFullScreenIntent`](https://developer.android.com/reference/android/app/NotificationManager#canUseFullScreenIntent()) to check if your app
+[`NotificationManager.canUseFullScreenIntent`](https://developer.android.com/reference/android/app/NotificationManager.md.txt#canUseFullScreenIntent()) to check if your app
 has the permission; if not, your app can use the new intent
-[`ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/provider/Settings#ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT) to launch the settings
+[`ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/provider/Settings.md.txt#ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT) to launch the settings
 page where users can grant the permission.
 
 ## Security
@@ -164,32 +168,34 @@ from sending implicit intents to internal app components in the following ways:
 These changes prevent malicious apps from intercepting implicit intents that are
 intended for use by an app's internal components.
 
-For example, here is an [intent filter](https://developer.android.com/guide/components/intents-filters#Receiving) that could be
+For example, here is an [intent filter](https://developer.android.com/guide/components/intents-filters.md.txt#Receiving) that could be
 declared in your app's manifest file:
 
-    <activity
-        android:name=".AppActivity"
-        android:exported="false">
-        <intent-filter>
-            <action android:name="com.example.action.APP_ACTION" />
-            <category android:name="android.intent.category.DEFAULT" />
-        </intent-filter>
-    </activity>
+```xml
+<activity
+    android:name=".AppActivity"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="com.example.action.APP_ACTION" />
+        <category android:name="android.intent.category.DEFAULT" />
+    </intent-filter>
+</activity>
+```
 
 If your app tried to launch this activity using an implicit intent, an
-[`ActivityNotFoundException`](https://developer.android.com/reference/android/content/ActivityNotFoundException) exception would be thrown:
+[`ActivityNotFoundException`](https://developer.android.com/reference/android/content/ActivityNotFoundException.md.txt) exception would be thrown:
 
 ### Kotlin
 
 ```kotlin
-// Throws an https://developer.android.com/reference/android/content/ActivityNotFoundException exception when targeting Android 14.
+// Throws an ActivityNotFoundException exception when targeting Android 14.
 context.startActivity(Intent("com.example.action.APP_ACTION"))
 ```
 
 ### Java
 
 ```java
-// Throws an https://developer.android.com/reference/android/content/ActivityNotFoundException exception when targeting Android 14.
+// Throws an ActivityNotFoundException exception when targeting Android 14.
 context.startActivity(new Intent("com.example.action.APP_ACTION"));
 ```
 
@@ -225,13 +231,13 @@ Apps and services that target Android 14 (API level 34) or higher and use
 to indicate whether or not the receiver should be exported to all other apps on
 the device: either `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED`, respectively.
 This requirement helps protect apps from security vulnerabilities by leveraging
-the [features for these receivers introduced in Android 13](https://developer.android.com/about/versions/13/features#runtime-receivers).
+the [features for these receivers introduced in Android 13](https://developer.android.com/about/versions/13/features.md.txt#runtime-receivers).
 
 #### Exception for receivers that receive only system broadcasts
 
 If your app is registering a receiver only for
 [system broadcasts](https://developer.android.com/guide/components/broadcasts#system-broadcasts) through `Context#registerReceiver`
-methods, such as [`Context#registerReceiver()`](https://developer.android.com/reference/android/content/Context#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)), then it
+methods, such as [`Context#registerReceiver()`](https://developer.android.com/reference/android/content/Context.md.txt#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)), then it
 shouldn't specify a flag when registering the receiver.
 
 ### Safer dynamic code loading
@@ -288,8 +294,8 @@ from malicious actions.
 For apps targeting Android 14 (API level 34) or higher, the system further
 restricts when apps are allowed to start activities from the background:
 
-- When an app sends a `PendingIntent` using [`PendingIntent#send()`](https://developer.android.com/reference/android/app/PendingIntent#send(android.content.Context,%20int,%20android.content.Intent,%20android.app.PendingIntent.OnFinished,%20android.os.Handler,%20java.lang.String,%20android.os.Bundle)) or similar methods, the app must opt in if it wants to grant its own background activity launch privileges to start the pending intent. To opt in, the app should pass an `ActivityOptions` bundle with [`setPendingIntentBackgroundActivityStartMode(MODE_BACKGROUND_ACTIVITY_START_ALLOWED)`](https://developer.android.com/reference/android/app/ActivityOptions#setPendingIntentBackgroundActivityStartMode(int)).
-- When a visible app binds a service of another app that's in the background using the [`bindService()`](https://developer.android.com/reference/android/content/Context#bindService(android.content.Intent,%20android.content.Context.BindServiceFlags,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)) method, the visible app must now opt in if it wants to grant its own background activity launch privileges to the bound service. To opt in, the app should include the [`BIND_ALLOW_ACTIVITY_STARTS`](https://developer.android.com/reference/android/content/Context#BIND_ALLOW_ACTIVITY_STARTS) flag when calling the `bindService()` method.
+- When an app sends a `PendingIntent` using [`PendingIntent#send()`](https://developer.android.com/reference/android/app/PendingIntent.md.txt#send(android.content.Context,%20int,%20android.content.Intent,%20android.app.PendingIntent.OnFinished,%20android.os.Handler,%20java.lang.String,%20android.os.Bundle)) or similar methods, the app must opt in if it wants to grant its own background activity launch privileges to start the pending intent. To opt in, the app should pass an `ActivityOptions` bundle with [`setPendingIntentBackgroundActivityStartMode(MODE_BACKGROUND_ACTIVITY_START_ALLOWED)`](https://developer.android.com/reference/android/app/ActivityOptions.md.txt#setPendingIntentBackgroundActivityStartMode(int)).
+- When a visible app binds a service of another app that's in the background using the [`bindService()`](https://developer.android.com/reference/android/content/Context.md.txt#bindService(android.content.Intent,%20android.content.Context.BindServiceFlags,%20java.util.concurrent.Executor,%20android.content.ServiceConnection)) method, the visible app must now opt in if it wants to grant its own background activity launch privileges to the bound service. To opt in, the app should include the [`BIND_ALLOW_ACTIVITY_STARTS`](https://developer.android.com/reference/android/content/Context.md.txt#BIND_ALLOW_ACTIVITY_STARTS) flag when calling the `bindService()` method.
 
 These changes expand the [existing set of restrictions](https://developer.android.com/guide/components/activities/background-starts) to protect
 users by preventing malicious apps from abusing APIs to start disruptive
@@ -299,21 +305,21 @@ activities from the background.
 
 For apps targeting Android 14 (API level 34) or higher, Android prevents the Zip
 Path Traversal Vulnerability in the following way:
-[`ZipFile(String)`](https://developer.android.com/reference/java/util/zip/ZipFile#public-constructors) and
-[`ZipInputStream.getNextEntry()`](https://developer.android.com/reference/java/util/zip/ZipInputStream#getNextEntry()) throws a
-[`ZipException`](https://developer.android.com/reference/java/util/zip/ZipException) if zip file entry names contain ".." or start
+[`ZipFile(String)`](https://developer.android.com/reference/java/util/zip/ZipFile.md.txt#public-constructors) and
+[`ZipInputStream.getNextEntry()`](https://developer.android.com/reference/java/util/zip/ZipInputStream.md.txt#getNextEntry()) throws a
+[`ZipException`](https://developer.android.com/reference/java/util/zip/ZipException.md.txt) if zip file entry names contain ".." or start
 with "/".
 
 Apps can opt-out from this validation by calling
-[`dalvik.system.ZipPathValidator.clearCallback()`](https://developer.android.com/reference/dalvik/system/ZipPathValidator#clearCallback()).
+[`dalvik.system.ZipPathValidator.clearCallback()`](https://developer.android.com/reference/dalvik/system/ZipPathValidator.md.txt#clearCallback()).
 
 ### User consent required for each MediaProjection capture session
 
 For apps targeting Android 14 (API level 34) or higher, a `SecurityException` is
-thrown by [`MediaProjection#createVirtualDisplay`](https://developer.android.com/reference/android/media/projection/MediaProjection#createVirtualDisplay(java.lang.String,%20int,%20int,%20int,%20int,%20android.view.Surface,%20android.hardware.display.VirtualDisplay.Callback,%20android.os.Handler)) in either of the following
+thrown by [`MediaProjection#createVirtualDisplay`](https://developer.android.com/reference/android/media/projection/MediaProjection.md.txt#createVirtualDisplay(java.lang.String,%20int,%20int,%20int,%20int,%20android.view.Surface,%20android.hardware.display.VirtualDisplay.Callback,%20android.os.Handler)) in either of the following
 scenarios:
 
-- Your app caches the [`Intent`](https://developer.android.com/reference/android/content/Intent) that is returned from [`MediaProjectionManager#createScreenCaptureIntent`](https://developer.android.com/reference/android/media/projection/MediaProjectionManager#createScreenCaptureIntent()), and passes it multiple times to [`MediaProjectionManager#getMediaProjection`](https://developer.android.com/reference/android/media/projection/MediaProjectionManager#getMediaProjection(int,%20android.content.Intent)).
+- Your app caches the [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) that is returned from [`MediaProjectionManager#createScreenCaptureIntent`](https://developer.android.com/reference/android/media/projection/MediaProjectionManager.md.txt#createScreenCaptureIntent()), and passes it multiple times to [`MediaProjectionManager#getMediaProjection`](https://developer.android.com/reference/android/media/projection/MediaProjectionManager.md.txt#getMediaProjection(int,%20android.content.Intent)).
 - Your app invokes `MediaProjection#createVirtualDisplay` multiple times on the same `MediaProjection` instance.
 
 Your app must ask the user to give consent before each capture session. A single
@@ -328,18 +334,18 @@ configuration changes (such as the screen orientation or screen size changing),
 you can follow these steps to update the `VirtualDisplay` for the existing
 `MediaProjection` instance:
 
-1. Invoke [`VirtualDisplay#resize`](https://developer.android.com/reference/kotlin/android/hardware/display/VirtualDisplay#resize) with the new width and height.
-2. Provide a new [`Surface`](https://developer.android.com/reference/kotlin/android/view/Surface) with the new width and height to [`VirtualDisplay#setSurface`](https://developer.android.com/reference/kotlin/android/hardware/display/VirtualDisplay#setsurface).
+1. Invoke [`VirtualDisplay#resize`](https://developer.android.com/reference/kotlin/android/hardware/display/VirtualDisplay.md.txt#resize) with the new width and height.
+2. Provide a new [`Surface`](https://developer.android.com/reference/kotlin/android/view/Surface.md.txt) with the new width and height to [`VirtualDisplay#setSurface`](https://developer.android.com/reference/kotlin/android/hardware/display/VirtualDisplay.md.txt#setsurface).
 
 #### Register a callback
 
 Your app should register a callback to handle cases where the user doesn't grant
 consent to continue a capture session. To do this, implement
-[`Callback#onStop`](https://developer.android.com/reference/android/media/projection/MediaProjection.Callback#onStop()) and have your app release any related resources (such as
+[`Callback#onStop`](https://developer.android.com/reference/android/media/projection/MediaProjection.Callback.md.txt#onStop()) and have your app release any related resources (such as
 the `VirtualDisplay` and `Surface`).
 
 If your app doesn't register this callback,
-`MediaProjection#createVirtualDisplay` throws an [`IllegalStateException`](https://developer.android.com/reference/java/lang/IllegalStateException)
+`MediaProjection#createVirtualDisplay` throws an [`IllegalStateException`](https://developer.android.com/reference/java/lang/IllegalStateException.md.txt)
 when your app invokes it.
 
 ## Updated non-SDK restrictions
@@ -365,6 +371,6 @@ to using a non-SDK interface for a feature in your app, you should [request a
 new public API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#feature-request).
 
 To learn more about the changes in this release of Android, see
-[Updates to non-SDK interface restrictions in Android 14](https://developer.android.com/about/versions/14/changes/non-sdk-14).
+[Updates to non-SDK interface restrictions in Android 14](https://developer.android.com/about/versions/14/changes/non-sdk-14.md.txt).
 To learn more about non-SDK interfaces generally, see
-[Restrictions on non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces).
+[Restrictions on non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt).

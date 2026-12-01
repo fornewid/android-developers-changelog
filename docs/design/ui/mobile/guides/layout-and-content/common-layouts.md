@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/co
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 Use common layouts to help lay out your app for common use cases and screen
 sizes.
 These ready-to-use compositions are good starting points.

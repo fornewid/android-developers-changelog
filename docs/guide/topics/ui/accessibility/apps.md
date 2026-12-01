@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/topics/ui/accessibility/apps
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/topics/ui/accessibility/llms.txt
+
 > [!NOTE]
 > **Note:** Documentation across [developer.android.com](https://developer.android.com/) is being refactored to show how to accomplish tasks with Compose. We recommend using Compose for your app, but you can still access the Views-specific information for the concepts on this page at [Make apps more accessible (Views)](https://developer.android.com/guide/topics/ui/accessibility/views/apps-views.md.txt).
 

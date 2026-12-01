@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/watch-face-designer/publis
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/watch-face-designer/llms.txt
+
 This guide explains how to publish your watch face, created using
 Watch Face Designer, to Google Play.
 

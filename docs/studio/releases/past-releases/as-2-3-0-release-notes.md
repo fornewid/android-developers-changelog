@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-2-3-0-releas
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 <br />
 
 # Android Studio 2.3 (March 2017)
@@ -25,13 +27,13 @@ This is a minor update to Android Studio 2.3 for the following changes:
 - Bug fixes for NDK builds when using R14+ of the NDK.
 
 
-Also see corresponding updates for [Android Emulator 26.0.3](https://developer.android.com/studio/releases/emulator).
+Also see corresponding updates for [Android Emulator 26.0.3](https://developer.android.com/studio/releases/emulator.md.txt).
 
 **2.3.1 (April 2017)**
 
 
 This is a minor update to Android Studio 2.3 that fixes an issue where some
-physical Android devices did not work properly with [Instant Run](https://developer.android.com/studio/run#instant-run) (see [Issue
+physical Android devices did not work properly with [Instant Run](https://developer.android.com/studio/run.md.txt#instant-run) (see [Issue
 #235879](https://code.google.com/p/android/issues/detail?id=235879)).
 
 <br />

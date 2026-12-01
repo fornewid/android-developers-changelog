@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/devices/assistant/widgets
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![](https://developer.android.com/static/guide/app-actions/images/Fitness4-widget.png) **Figure 1.** Launching a widget for `GET_EXERCISE_OBSERVATION`.
 
 For many intents, the best response is to deliver a simple answer, brief
@@ -12,7 +14,7 @@ confirmation, or quick interactive experience to the user. You can display an
 
 This guide covers how to fulfill Assistant user queries using widgets and how to
 enhance your widget experience for Assistant with the App Actions
-[Widgets Extension library](https://developer.android.com/develop/devices/assistant/widgets#library).
+[Widgets Extension library](https://developer.android.com/develop/devices/assistant/widgets.md.txt#library).
 
 ## Benefits
 
@@ -21,15 +23,15 @@ surfaces, such as the launcher or lock screen. With App Actions, you increase
 the impact of your widgets by making them eligible for display in Assistant:
 
 1. **Discovery:** Proactively display widgets in response to users' natural language queries.
-2. **Engagement:** Display widgets in hands-free contexts, such as when Assistant provides [personal results](https://support.google.com/assistant/answer/7684543) on the lock screen, and on [Android Auto](https://developer.android.com/cars).
-3. **Retention:** Let users pin the widgets displayed in Assistant to their launcher. Pinning functionality requires the [Widgets Extension library](https://developer.android.com/develop/devices/assistant/widgets#library).
+2. **Engagement:** Display widgets in hands-free contexts, such as when Assistant provides [personal results](https://support.google.com/assistant/answer/7684543) on the lock screen, and on [Android Auto](https://developer.android.com/cars.md.txt).
+3. **Retention:** Let users pin the widgets displayed in Assistant to their launcher. Pinning functionality requires the [Widgets Extension library](https://developer.android.com/develop/devices/assistant/widgets.md.txt#library).
 
 ## How Assistant displays widgets
 
 There are two ways users can invoke widgets on Assistant:
 
 - Explicitly requesting a widget by name.
-- Speaking a query to Assistant that triggers a [built-in intent](https://developer.android.com/reference/app-actions/built-in-intents) (BII) or [custom intent](https://developer.android.com/guide/app-actions/custom-intents) configured for widget fulfillment.
+- Speaking a query to Assistant that triggers a [built-in intent](https://developer.android.com/reference/app-actions/built-in-intents.md.txt) (BII) or [custom intent](https://developer.android.com/guide/app-actions/custom-intents) configured for widget fulfillment.
 
 #### Explicit invocation
 
@@ -50,39 +52,39 @@ following section.
 
 Make your widgets easier to find by using them to fulfill the natural
 language queries users perform on Assistant. For example, you can return a
-widget whenever a user triggers the [`GET_EXERCISE_OBSERVATION`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/get-exercise-observation) BII in your
+widget whenever a user triggers the [`GET_EXERCISE_OBSERVATION`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/get-exercise-observation.md.txt) BII in your
 fitness app by asking, *"Hey Google, how many miles have I run this week on
 ExampleApp?"* In addition to simplifying discovery, integrating widgets with
 App Actions offers these advantages:
 
-- **Parameter access:** Assistant provides the [intent parameters](https://developer.android.com/guide/app-actions/intents#implement_biis_and_handle_intent_parameters) extracted from the user query to your widget, enabling [tailored responses](https://developer.android.com/develop/devices/assistant/widgets#extract_parameters).
+- **Parameter access:** Assistant provides the [intent parameters](https://developer.android.com/guide/app-actions/intents#implement_biis_and_handle_intent_parameters) extracted from the user query to your widget, enabling [tailored responses](https://developer.android.com/develop/devices/assistant/widgets.md.txt#extract_parameters).
 - **Custom TTS introductions:** You can provide a text-to-speech (TTS) string for Assistant to announce when displaying your widget.
 - **Widget pinning:** Assistant displays an **Add this widget** button near your widget, letting users easily pin your widgets to their launcher.
 
 > [!NOTE]
-> **Note:** Not all BIIs support widget fulfillment. Refer to the [BII reference](https://developer.android.com/reference/app-actions/built-in-intents) for the BII you plan to use.
+> **Note:** Not all BIIs support widget fulfillment. Refer to the [BII reference](https://developer.android.com/reference/app-actions/built-in-intents.md.txt) for the BII you plan to use.
 
 ## Implement widget fulfillment
 
 To implement widget fulfillment for your intents, follow these steps:
 
 1. Implement an Android widget by following the steps described in [Create a simple widget](https://developer.android.com/guide/topics/appwidgets).
-2. In your app's `shortcuts.xml` resource file, add an [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets#app-widget) element to your capability containing fulfillment details and BII [`<parameter>`](https://developer.android.com/develop/devices/assistant/widgets#parameter) tags. Update your widget to handle the parameters.
-3. Add the required [Widgets Extension library](https://developer.android.com/develop/devices/assistant/widgets#library), which lets Assistant pass BII names and parameters to your widgets. It also enables [custom TTS introductions](https://developer.android.com/develop/devices/assistant/widgets#tts) and widget [pinning](https://developer.android.com/develop/devices/assistant/widgets#pinning) functionality.
+2. In your app's `shortcuts.xml` resource file, add an [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#app-widget) element to your capability containing fulfillment details and BII [`<parameter>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#parameter) tags. Update your widget to handle the parameters.
+3. Add the required [Widgets Extension library](https://developer.android.com/develop/devices/assistant/widgets.md.txt#library), which lets Assistant pass BII names and parameters to your widgets. It also enables [custom TTS introductions](https://developer.android.com/develop/devices/assistant/widgets.md.txt#tts) and widget [pinning](https://developer.android.com/develop/devices/assistant/widgets.md.txt#pinning) functionality.
 
 The following section describes the `<app-widget>` schema for `shortcuts.xml`.
 
 ### Widget schema
 
-[`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets#app-widget) elements are defined as fulfillments within
+[`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#app-widget) elements are defined as fulfillments within
 [`<capability>`](https://developer.android.com/guide/app-actions/action-schema#capability) elements in `shortcuts.xml`. They require the following
 attributes, unless noted as optional:
 
 | \`shortcuts.xml\` tag | Contained in | Attributes |
 |---|---|---|
-| [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets#app-widget) | [`<capability>`](https://developer.android.com/guide/app-actions/action-schema#capability) | - `android:identifier` - `android:targetClass` |
-| [`<parameter>`](https://developer.android.com/develop/devices/assistant/widgets#parameter) | [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets#app-widget) | - See [App Actions schema](https://developer.android.com/guide/app-actions/action-schema#parameter) for attributes. |
-| [`<extra>`](https://developer.android.com/develop/devices/assistant/widgets#extra) | [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets#app-widget) | - `android:name` (only applicable for TTS) - `android:value` (optional) |
+| [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#app-widget) | [`<capability>`](https://developer.android.com/guide/app-actions/action-schema#capability) | - `android:identifier` - `android:targetClass` |
+| [`<parameter>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#parameter) | [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#app-widget) | - See [App Actions schema](https://developer.android.com/guide/app-actions/action-schema#parameter) for attributes. |
+| [`<extra>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#extra) | [`<app-widget>`](https://developer.android.com/develop/devices/assistant/widgets.md.txt#app-widget) | - `android:name` (only applicable for TTS) - `android:value` (optional) |
 
 ### Widget schema description
 
@@ -93,7 +95,7 @@ Top-level widget fulfillment element.
 Attributes:
 
 - `android:identifier`: the identifier for this fulfillment. This value must be unique across the `<app-widget>` and `<intent>` fulfillment elements defined within a `<capability>`.
-- `android:targetClass`: the full class name of the [`AppWidgetProvider`](https://developer.android.com/reference/android/appwidget/AppWidgetProvider) to handle the intent.
+- `android:targetClass`: the full class name of the [`AppWidgetProvider`](https://developer.android.com/reference/android/appwidget/AppWidgetProvider.md.txt) to handle the intent.
 
 #### \<parameter\>
 
@@ -105,17 +107,17 @@ with the following format:
 - Key: the `android:key` defined for the parameter.
 - Value: the value the BII extracts from a user's voice input.
 
-You access these extras by calling [`getAppWidgetOptions()`](https://developer.android.com/reference/android/appwidget/AppWidgetManager#getAppWidgetOptions(int)) on the associated
-`AppWidgetManager` object, which returns a [`Bundle`](https://developer.android.com/reference/android/os/Bundle) containing the name of
+You access these extras by calling [`getAppWidgetOptions()`](https://developer.android.com/reference/android/appwidget/AppWidgetManager.md.txt#getAppWidgetOptions(int)) on the associated
+`AppWidgetManager` object, which returns a [`Bundle`](https://developer.android.com/reference/android/os/Bundle.md.txt) containing the name of
 the triggering BII and its parameters. See
-[Extract parameter values](https://developer.android.com/develop/devices/assistant/widgets#extract_parameters) for details.
+[Extract parameter values](https://developer.android.com/develop/devices/assistant/widgets.md.txt#extract_parameters) for details.
 
 For more information on BII parameter matching, see
 [Parameter data and matching](https://developer.android.com/guide/app-actions/action-schema#url-templates-in-fulfillment).
 
 #### \<extra\>
 
-Optional tag declaring that a [custom TTS introduction](https://developer.android.com/develop/devices/assistant/widgets#tts) is used for
+Optional tag declaring that a [custom TTS introduction](https://developer.android.com/develop/devices/assistant/widgets.md.txt#tts) is used for
 this widget. This tag requires the following attribute values:
 
 - `android:name`: `"hasTts"`
@@ -125,20 +127,22 @@ this widget. This tag requires the following attribute values:
 
 The following example from a `shortcuts.xml` file demonstrates a widget
 fulfillment configuration for a
-[`GET_EXERCISE_OBSERVATION`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/get-exercise-observation) BII capability:
+[`GET_EXERCISE_OBSERVATION`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/get-exercise-observation.md.txt) BII capability:
 
-    <capability android:name="actions.intent.GET_EXERCISE_OBSERVATION">
-      <app-widget
-        android:identifier="GET_EXERCISE_OBSERVATION_1"
-        android:targetClass="com.exampleapp.providers.exampleAppWidgetProvider"
-        android:targetPackage="com.exampleapp">
-        <parameter
-          android:name="exerciseObservation.aboutExercise.name"
-          android:key="exercisename">
-        </parameter>
-        <extra android:name="hasTts" android:value="true"/>
-      </app-widget>
-    </capability>
+```xml
+<capability android:name="actions.intent.GET_EXERCISE_OBSERVATION">
+  <app-widget
+    android:identifier="GET_EXERCISE_OBSERVATION_1"
+    android:targetClass="com.exampleapp.providers.exampleAppWidgetProvider"
+    android:targetPackage="com.exampleapp">
+    <parameter
+      android:name="exerciseObservation.aboutExercise.name"
+      android:key="exercisename">
+    </parameter>
+    <extra android:name="hasTts" android:value="true"/>
+  </app-widget>
+</capability>
+```
 
 You can specify multiple `<app-widget>` elements or use a combination of
 `<app-widget>` and `<intent>` elements per capability. This approach lets you
@@ -146,7 +150,7 @@ provide a customized experience based on different combinations of parameters
 provided by users. For example, if the user does not specify a drop-off location
 in their query, you can direct them to the activity in your app that shows
 options for setting the pick-up and drop-off locations. See the
-[Fallback intents](https://developer.android.com/develop/devices/assistant/widgets#guideline_fallback) section for more information
+[Fallback intents](https://developer.android.com/develop/devices/assistant/widgets.md.txt#guideline_fallback) section for more information
 about defining fallback intents.
 
 > [!NOTE]
@@ -262,17 +266,19 @@ name and any intent parameters extracted from the user query.
 
 This Maven library lets you provide a custom text-to-speech (TTS) introduction
 for each widget, enabling Assistant to announce a summary of the content being
-visually rendered to users. It also enables [launcher pinning](https://developer.android.com/develop/devices/assistant/widgets#pinning), making
+visually rendered to users. It also enables [launcher pinning](https://developer.android.com/develop/devices/assistant/widgets.md.txt#pinning), making
 it easy for users to save the widgets displayed in Assistant to their launcher
 screens.
 
 Get started by adding the library to the dependencies section of the
 `build.gradle` file for your app module:
 
-    dependencies {
-        //...
-        implementation "com.google.assistant.appactions:widgets:0.0.1"
-    }
+```groovy
+dependencies {
+    //...
+    implementation "com.google.assistant.appactions:widgets:0.0.1"
+}
+```
 
 ### Custom introductions
 
@@ -379,24 +385,26 @@ The Widgets Extension library lets the **Add this widget** button be displayed
 with your widget in Assistant. To enable pinning, add the following receiver
 definition to `AndroidManifest.xml`:
 
-    <application>
-      <receiver android:name="com.google.assistant.appactions.widgets.pinappwidget.PinAppWidgetBroadcastReceiver"
-        android:exported="false">
-        <intent-filter>
-          <action android:name="com.google.assistant.appactions.widgets.COMPLETE_PIN_APP_WIDGET" />
-        </intent-filter>
-      </receiver>
-      <service
-        android:name=
-        "com.google.assistant.appactions.widgets.pinappwidget.PinAppWidgetService"
-        android:enabled="true"
-        android:exported="true">
-        <intent-filter>
-          <action
-            android:name="com.google.assistant.appactions.widgets.PIN_APP_WIDGET" />
-        </intent-filter>
-      </service>
-    </application>
+```xml
+<application>
+  <receiver android:name="com.google.assistant.appactions.widgets.pinappwidget.PinAppWidgetBroadcastReceiver"
+    android:exported="false">
+    <intent-filter>
+      <action android:name="com.google.assistant.appactions.widgets.COMPLETE_PIN_APP_WIDGET" />
+    </intent-filter>
+  </receiver>
+  <service
+    android:name=
+    "com.google.assistant.appactions.widgets.pinappwidget.PinAppWidgetService"
+    android:enabled="true"
+    android:exported="true">
+    <intent-filter>
+      <action
+        android:name="com.google.assistant.appactions.widgets.PIN_APP_WIDGET" />
+    </intent-filter>
+  </service>
+</application>
+```
 
 ## Inventory availability
 
@@ -406,31 +414,33 @@ inventories to your widget fulfillments.
 #### Inline inventory
 
 The following code from a sample `shortcuts.xml` file demonstrates a
-[`START_EXERCISE`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/start-exercise) BII capability
+[`START_EXERCISE`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/start-exercise.md.txt) BII capability
 configured for inline inventory and widget fulfillment:
 
-    <capability
-      android:name="actions.intent.START_EXERCISE">
-      <app-widget
-        android:identifier="START_EXERCISE_1"
-        android:targetClass="com.example.exampleapp.StartExerciseAppWidgetProvider">
-        <parameter
-          android:name="exercise.name"
-          android:key="exerciseName"
-          app:shortcutMatchRequired="true">
-        </parameter>
-      </app-widget>
-    </capability>
+```xml
+<capability
+  android:name="actions.intent.START_EXERCISE">
+  <app-widget
+    android:identifier="START_EXERCISE_1"
+    android:targetClass="com.example.exampleapp.StartExerciseAppWidgetProvider">
+    <parameter
+      android:name="exercise.name"
+      android:key="exerciseName"
+      app:shortcutMatchRequired="true">
+    </parameter>
+  </app-widget>
+</capability>
 
-    <shortcut android:shortcutId="RunningShortcut">
-      <intent
-        android:action="android.intent.action.VIEW"
-        android:targetClass="com.example.exampleapp.StartExcerciseActivity" />
-      <capability-binding
-        android:capability="actions.intent.START_EXERCISE"
-        android:parameter="exercise.name"
-        android:value="running;runs" />
-    </shortcut>
+<shortcut android:shortcutId="RunningShortcut">
+  <intent
+    android:action="android.intent.action.VIEW"
+    android:targetClass="com.example.exampleapp.StartExcerciseActivity" />
+  <capability-binding
+    android:capability="actions.intent.START_EXERCISE"
+    android:parameter="exercise.name"
+    android:value="running;runs" />
+</shortcut>
+```
 
 In the preceding sample, when a user triggers this capability by asking
 Assistant, *"Start running with ExampleApp,"* the option bundle for the
@@ -444,21 +454,23 @@ Assistant, *"Start running with ExampleApp,"* the option bundle for the
 The following code from a sample `shortcuts.xml` file shows a capability
 enabled for web inventory and widget fulfillment:
 
-    <shortcuts>
-      <capability
-        android:name="actions.intent.START_EXERCISE">
-        <app-widget
-          android:identifier="START_EXERCISE_1"
-          android:targetClass="com.example.exampleapp.CreateTaxiAppWidgetProvider">
-          <parameter
-            android:name="exercise.name"
-            android:key="exerciseName"
-            android:mimeType="text/*">
-            <data android:pathPattern="https://exampleapp.com/exercise/.*" />
-          </parameter>
-        </app-widget>
-      </capability>
-    </shortcuts>
+```xml
+<shortcuts>
+  <capability
+    android:name="actions.intent.START_EXERCISE">
+    <app-widget
+      android:identifier="START_EXERCISE_1"
+      android:targetClass="com.example.exampleapp.CreateTaxiAppWidgetProvider">
+      <parameter
+        android:name="exercise.name"
+        android:key="exerciseName"
+        android:mimeType="text/*">
+        <data android:pathPattern="https://exampleapp.com/exercise/.*" />
+      </parameter>
+    </app-widget>
+  </capability>
+</shortcuts>
+```
 
 ## Test App Actions
 
@@ -473,7 +485,7 @@ the test tool, follow these steps:
 4. Using Android Studio, run your app on your test device.
 5. Use the Assistant app on your test device to test your App Action. For example, you can say something like *"Hey Google, how many miles have I run
    this week on ExampleApp?"*
-6. Observe the behavior of your app, or use the [Android Studio debugger](https://developer.android.com/studio/debug), to verify the desired action result.
+6. Observe the behavior of your app, or use the [Android Studio debugger](https://developer.android.com/studio/debug.md.txt), to verify the desired action result.
 
 ## Quality guidelines
 
@@ -509,27 +521,29 @@ The following code from a sample `shortcuts.xml` file demonstrates a
 `<capability>` with a fallback `<intent>` supporting a primary
 `<app-widget>` fulfillment:
 
-    <shortcuts>
-      <capability
-        android:name="actions.intent.CREATE_TAXI_RESERVATION">
-        <!-- Widget with required parameter, specified using the "android:required" attribute. -->
-        <app-widget
-          android:identifier="CREATE_TAXI_RESERVATION_1"
-          android:targetClass="com.example.myapplication.CreateTaxiAppWidgetProvider">
-          <parameter
-            android:name="taxiReservation.dropoffLocation.name"
-            android:key="dropoff"
-            android:required="true">
-          </parameter>
-        </app-widget>
-        <!-- Fallback intent with no parameters required to successfully execute. -->
-        <intent
-          android:identifier="CREATE_TAXI_RESERVATION_3"
-          android:action="myapplication.intent.CREATE_TAXI_RESERVATION_1"
-          android:targetClass="com.example.myapplication.TaxiReservationActivity">
-        </intent>
-      </capability>
-    </shortcuts>
+```xml
+<shortcuts>
+  <capability
+    android:name="actions.intent.CREATE_TAXI_RESERVATION">
+    <!-- Widget with required parameter, specified using the "android:required" attribute. -->
+    <app-widget
+      android:identifier="CREATE_TAXI_RESERVATION_1"
+      android:targetClass="com.example.myapplication.CreateTaxiAppWidgetProvider">
+      <parameter
+        android:name="taxiReservation.dropoffLocation.name"
+        android:key="dropoff"
+        android:required="true">
+      </parameter>
+    </app-widget>
+    <!-- Fallback intent with no parameters required to successfully execute. -->
+    <intent
+      android:identifier="CREATE_TAXI_RESERVATION_3"
+      android:action="myapplication.intent.CREATE_TAXI_RESERVATION_1"
+      android:targetClass="com.example.myapplication.TaxiReservationActivity">
+    </intent>
+  </capability>
+</shortcuts>
+```
 
 ## Google Play data disclosure
 

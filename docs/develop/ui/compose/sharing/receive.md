@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/sharing/receive
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/sharing/llms.txt
+
 Just as an app can send data to other apps, it can also receive data from other
 apps. Think about how users interact with your application and what data types
 you want to receive from other applications. For example, a social networking

@@ -6,7 +6,7 @@ source: md.txt
 
 The Recents screen, also called the Overview screen, recent task
 list, or recent apps screen, is a system-level UI that lists recently accessed
-[activities](https://developer.android.com/guide/components/activities) and [tasks](https://developer.android.com/guide/components/activities/tasks-and-back-stack).
+[activities](https://developer.android.com/guide/components/activities) and [tasks](https://developer.android.com/guide/components/activities/tasks-and-back-stack.md.txt).
 The user can navigate through the list, select a task to
 resume, or remove a task from the list by swiping it away.
 
@@ -31,41 +31,41 @@ behavior. However, your app can determine how and when activities appear in the
 Recents screen.
 
 The
-[`ActivityManager.AppTask`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask)
+[`ActivityManager.AppTask`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask.md.txt)
 class lets you manage tasks, and the activity flags of the
-[`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent) class let you specify when an
+[`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt) class let you specify when an
 activity is added or removed from the Recents screen. Also, the
-[`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element) attributes let you set
+[`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt) attributes let you set
 the behavior in the manifest.
 
 > [!NOTE]
-> **Note:** This guide covers OS-level task management and how your app appears in the system's Recents screen. To manage UI navigation within your Compose app, see [Navigation 3](https://developer.android.com/guide/navigation/navigation-3).
+> **Note:** This guide covers OS-level task management and how your app appears in the system's Recents screen. To manage UI navigation within your Compose app, see [Navigation 3](https://developer.android.com/guide/navigation/navigation-3.md.txt).
 
 ## Add tasks to the Recents screen
 
-Using the flags of the [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent) class to
+Using the flags of the [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt) class to
 add a task gives you greater control over when and how a document gets opened or
 reopened in the Recents screen. When you use the
-[`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element) attributes, you can
+[`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt) attributes, you can
 choose between always opening the document in a new task or reusing an existing
 task for the document.
 
 ### Use the Intent flag to add a task
 
 When you create a new document for your activity, you call the
-[`startActivity()`](https://developer.android.com/reference/kotlin/android/content/Context#startactivity)
+[`startActivity()`](https://developer.android.com/reference/kotlin/android/content/Context.md.txt#startactivity)
 method, passing to it the intent that launches the activity. To insert a logical
 break so that the system treats your activity as a new task in the Recents
 screen, pass the
-[`FLAG_ACTIVITY_NEW_DOCUMENT`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_new_document)
-flag in the [`addFlags()`](https://developer.android.com/reference/kotlin/android/content/Intent#addflags)
-method of the [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent) that launches the
+[`FLAG_ACTIVITY_NEW_DOCUMENT`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_new_document)
+flag in the [`addFlags()`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#addflags)
+method of the [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt) that launches the
 activity.
 
 > [!NOTE]
-> **Note:** The [`FLAG_ACTIVITY_NEW_DOCUMENT`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_new_document) flag replaces the [`FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_clear_when_task_reset) flag, which was deprecated in Android 5.0 (API level 21).
+> **Note:** The [`FLAG_ACTIVITY_NEW_DOCUMENT`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_new_document) flag replaces the [`FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_clear_when_task_reset) flag, which was deprecated in Android 5.0 (API level 21).
 
-If you set the [`FLAG_ACTIVITY_MULTIPLE_TASK`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_multiple_task)
+If you set the [`FLAG_ACTIVITY_MULTIPLE_TASK`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_multiple_task)
 flag when you create the new document, the system always creates a new task with
 the target activity as the root. This setting lets the same document be
 opened in more than one task. The following code demonstrates how the main
@@ -104,7 +104,7 @@ flag, a new task is created with the activity as its root.
 
 If the system finds a task whose intent matches the intent component name and
 the intent data, it brings that task to the front and passes the new intent to
-[`onNewIntent()`](https://developer.android.com/reference/kotlin/android/app/Activity#onnewintent_1).
+[`onNewIntent()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onnewintent_1).
 The new activity gets the intent and creates a new document in the Recents
 screen, as shown in the following example:
 
@@ -172,18 +172,18 @@ rendering the UI based on the provided state.
 ### Use the activity attribute to add a task
 
 An activity can also specify in its manifest that it always launches into a new
-task by using the [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element)
-attribute [`android:documentLaunchMode`](https://developer.android.com/guide/topics/manifest/activity-element#dlmode).
+task by using the [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt)
+attribute [`android:documentLaunchMode`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#dlmode).
 This attribute has four values, which produce the following effects when the user
 opens a document with the application:
 
 `intoExisting`
 :   The activity reuses an existing task for the document. This is the same as setting the
-    [`FLAG_ACTIVITY_NEW_DOCUMENT`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_new_document)
+    [`FLAG_ACTIVITY_NEW_DOCUMENT`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_new_document)
     flag *without* setting the
-    [`FLAG_ACTIVITY_MULTIPLE_TASK`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_multiple_task)
+    [`FLAG_ACTIVITY_MULTIPLE_TASK`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_multiple_task)
     flag, as described in the
-    [Using the Intent flag to add a task](https://developer.android.com/guide/components/activities/recents#flag-new-doc) section.
+    [Using the Intent flag to add a task](https://developer.android.com/guide/components/activities/recents.md.txt#flag-new-doc) section.
 
 `always`
 :   The activity creates a new task for the document, even if the document is
@@ -210,19 +210,19 @@ opens a document with the application:
 
 By default, a document task automatically exits from the Recents screen
 when its activity finishes. You can override this behavior with the
-[`ActivityManager.AppTask`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask)
-class, with an [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent) flag, or with
-an [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element) attribute.
+[`ActivityManager.AppTask`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask.md.txt)
+class, with an [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt) flag, or with
+an [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt) attribute.
 
 You can always exclude a task from the Recents screen entirely by setting
 the `<activity>` attribute
-[`android:excludeFromRecents`](https://developer.android.com/guide/topics/manifest/activity-element#exclude)
+[`android:excludeFromRecents`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#exclude)
 to `true`.
 
 You can set the maximum number of tasks that your app can include in the
 Recents screen by setting the
 `<activity>` attribute
-[`android:maxRecents`](https://developer.android.com/guide/topics/manifest/activity-element#maxrecents) to an
+[`android:maxRecents`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#maxrecents) to an
 integer value. When the maximum number of tasks is reached,
 the least recently used task disappears from the Recents screen. The default is 16,
 and the maximum value is 50 (25 on low memory devices). Values less
@@ -233,7 +233,7 @@ than 1 are not valid.
 In the activity that creates a new task in the Recents screen, you can
 specify when to remove the task and finish all activities associated with it by
 calling the
-[`finishAndRemoveTask()`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask#finishandremovetask)
+[`finishAndRemoveTask()`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask.md.txt#finishandremovetask)
 method:
 
 ```kotlin
@@ -252,15 +252,15 @@ fun RemoveTaskButton() {
 ```
 
 > [!NOTE]
-> **Note:** Using the [`finishAndRemoveTask()`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask#finishandremovetask) method overrides the use of the [`FLAG_ACTIVITY_RETAIN_IN_RECENTS`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_retain_in_recents) flag discussed in the next section.
+> **Note:** Using the [`finishAndRemoveTask()`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask.md.txt#finishandremovetask) method overrides the use of the [`FLAG_ACTIVITY_RETAIN_IN_RECENTS`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_retain_in_recents) flag discussed in the next section.
 
 ### Retain finished tasks
 
 If you want to retain a task in the Recents screen, even if its activity has
 finished, pass the
-[`FLAG_ACTIVITY_RETAIN_IN_RECENTS`](https://developer.android.com/reference/kotlin/android/content/Intent#flag_activity_retain_in_recents)
+[`FLAG_ACTIVITY_RETAIN_IN_RECENTS`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_retain_in_recents)
 flag in the
-[`addFlags()`](https://developer.android.com/reference/kotlin/android/content/Intent#addflags) method of the
+[`addFlags()`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#addflags) method of the
 intent that launches the activity.
 
 ```kotlin
@@ -273,8 +273,8 @@ private fun newDocumentIntent() =
 ```
 
 To achieve the same effect, set the
-[`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element) attribute
-[`android:autoRemoveFromRecents`](https://developer.android.com/guide/topics/manifest/activity-element#autoremrecents)
+[`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt) attribute
+[`android:autoRemoveFromRecents`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#autoremrecents)
 to `false`. The default value is `true` for document activities and `false` for
 regular activities. Using this attribute overrides the
 `FLAG_ACTIVITY_RETAIN_IN_RECENTS` flag.
@@ -290,7 +290,7 @@ The Recents screen with a link to share recently viewed web content.
 
 Any app can enable Recents linking for users by providing a web UI and
 overriding
-[`onProvideAssistContent()`](https://developer.android.com/reference/kotlin/android/app/Activity#onprovideassistcontent),
+[`onProvideAssistContent()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onprovideassistcontent),
 as shown in the following example:
 
 ```kotlin

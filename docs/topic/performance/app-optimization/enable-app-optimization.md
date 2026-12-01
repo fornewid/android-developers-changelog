@@ -10,7 +10,7 @@ source: md.txt
 
 ### R8 Analyzer
 
-Use the R8 Analyzer [Android skill](https://developer.android.com/tools/agents/android-skills) to analyze build files and identify redundant, broad, or subsumed [keep rules](https://developer.android.com/topic/performance/app-optimization/keep-rules-overview). To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use the R8 Analyzer [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to analyze build files and identify redundant, broad, or subsumed [keep rules](https://developer.android.com/topic/performance/app-optimization/keep-rules-overview.md.txt). To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add r8-analyzer
 
@@ -24,11 +24,11 @@ performance, and more. To your users, this means:
 - Faster startup time
 - Reduced memory usage
 - Improved rendering and runtime performance
-- Fewer [ANRs](https://developer.android.com/topic/performance/anrs/keep-your-app-responsive)
+- Fewer [ANRs](https://developer.android.com/topic/performance/anrs/keep-your-app-responsive.md.txt)
 
 > [!IMPORTANT]
-> **Important:** You should always enable optimization for your app's release build; however, you probably don't want to enable it for tests or libraries. For more information about using R8 with tests, see [Test and troubleshoot the
-> optimization](https://developer.android.com/topic/performance/app-optimization/test-and-troubleshoot-the-optimization). For more information about enabling R8 from libraries, see [Optimization for library authors](https://developer.android.com/topic/performance/app-optimization/library-optimization).
+> **Important:** You should always enable optimization for your app's release build; however, you probably don't want to enable it for tests or libraries. For more information about using R8 with tests, see [Test the optimization](https://developer.android.com/topic/performance/app-optimization/test-the-optimization.md.txt) and [Fix
+> optimization problems](https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization). For more information about enabling R8 from libraries, see [Optimization for library authors](https://developer.android.com/topic/performance/app-optimization/library-optimization.md.txt).
 
 ## R8 optimization overview
 
@@ -73,7 +73,7 @@ make debugging harder due to the way it modifies code.
 To enable app optimization for AGP 9.3 and higher:
 
 - Set `enable = true` in the `optimization` block in your release build's app-level build script.
-- Add your [keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules) to a file with the suffix `.keep` in the `src/<variant>/keepRules` source set. For example, `src/main/keepRules/custom-rules.keep`.
+- Add your [keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt) to a file with the suffix `.keep` in the `src/<variant>/keepRules` source set. For example, `src/main/keepRules/custom-rules.keep`.
 
 > [!NOTE]
 > **Note:** The updated DSL enables both code and resource optimization. It also includes a set of default keep rules for the Android platform, equivalent to "proguard-android-optimize.txt". To omit the default rules, see [Omit default
@@ -81,27 +81,31 @@ To enable app optimization for AGP 9.3 and higher:
 
 ### Kotlin
 
-    android {
-        buildTypes {
-            release {
-                optimization {
-                    enable = true // Enables code and resource optimizations.
-                }
+```kotlin
+android {
+    buildTypes {
+        release {
+            optimization {
+                enable = true // Enables code and resource optimizations.
             }
         }
     }
+}
+```
 
 ### Groovy
 
-    android {
-        buildTypes {
-            release {
-                optimization {
-                    enable = true // Enables code and resource optimizations.
-                }
+```groovy
+android {
+    buildTypes {
+        release {
+            optimization {
+                enable = true // Enables code and resource optimizations.
             }
         }
     }
+}
+```
 
 ### Legacy DSL for AGP versions lower than 9.3
 
@@ -112,47 +116,51 @@ settings.
 
 ### Legacy DSL (Kotlin)
 
-    android {
-        buildTypes {
-            release {
+```kotlin
+android {
+    buildTypes {
+        release {
 
-                // Enables code optimizations.
-                isMinifyEnabled = true
+            // Enables code optimizations.
+            isMinifyEnabled = true
 
-                // Enables resource shrinking.
-                isShrinkResources = true
+            // Enables resource shrinking.
+            isShrinkResources = true
 
-                proguardFiles(
-                    // Default file with automatically generated optimization rules.
-                    getDefaultProguardFile("proguard-android-optimize.txt"),
+            proguardFiles(
+                // Default file with automatically generated optimization rules.
+                getDefaultProguardFile("proguard-android-optimize.txt"),
 
-                    ...
-                )
                 ...
-            }
+            )
+            ...
         }
-        ...
     }
+    ...
+}
+```
 
 ### Legacy DSL (Groovy)
 
-    android {
-        buildTypes {
-            release {
+```groovy
+android {
+    buildTypes {
+        release {
 
-                // Enables code optimizations.
-                minifyEnabled = true
+            // Enables code optimizations.
+            minifyEnabled = true
 
-                // Enables resource shrinking.
-                shrinkResources = true
+            // Enables resource shrinking.
+            shrinkResources = true
 
-                // Default file with automatically generated optimization rules.
-                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // Default file with automatically generated optimization rules.
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
 
-                ...
-            }
+            ...
         }
     }
+}
+```
 
 ## Improve R8 optimization
 
@@ -160,12 +168,12 @@ The performance benefits of R8 are directly correlated to how much of your
 codebase R8 is able to optimize. To get the maximum benefits out of R8, follow
 best practices:
 
-- Enable R8 in [full mode](https://developer.android.com/topic/performance/app-optimization/full-mode)
-- Enable [obfuscation, optimization, and shrinking](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally)
-- Enable resource shrinking and [optimized resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization#optimize-resource-shrinking)
-- [Refine keep rules](https://developer.android.com/topic/performance/app-optimization/keep-rules-best-practices) to allow maximum optimization of classes, fields and methods.
+- Enable R8 in [full mode](https://developer.android.com/topic/performance/app-optimization/full-mode.md.txt)
+- Enable [obfuscation, optimization, and shrinking](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally.md.txt)
+- Enable resource shrinking and [optimized resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#optimize-resource-shrinking)
+- [Refine keep rules](https://developer.android.com/topic/performance/app-optimization/keep-rules-best-practices.md.txt) to allow maximum optimization of classes, fields and methods.
 
-To help you refine keep rules, use the [R8 Configuration Analyzer](https://developer.android.com/topic/performance/app-optimization/r8-configuration-analyzer).
+To help you refine keep rules, use the [R8 Configuration Analyzer](https://developer.android.com/topic/performance/app-optimization/r8-configuration-analyzer.md.txt).
 
 The R8 Configuration Analyzer lets you do the following:
 
@@ -174,7 +182,7 @@ The R8 Configuration Analyzer lets you do the following:
 - and understand what optimization they prevent to refine them.
 
 The R8 Configuration Analyzer is available in AGP version 9.3.0-alpha05 or from
-R8 version 9.3.7-dev. For more information, see [Analyze R8 configuration](https://developer.android.com/topic/performance/app-optimization/r8-configuration-analyzer).
+R8 version 9.3.7-dev. For more information, see [Analyze R8 configuration](https://developer.android.com/topic/performance/app-optimization/r8-configuration-analyzer.md.txt).
 
 ## Optimize resource shrinking for even smaller apps
 
@@ -195,7 +203,9 @@ removed.
 To enable the new optimized resource shrinking pipeline for AGP 8.12 or 8.13,
 add the following to your project's `gradle.properties` file:
 
-    android.r8.optimizedResourceShrinking=true
+```bash
+android.r8.optimizedResourceShrinking=true
+```
 
 If you are using AGP 9.0.0 or a newer version, you don't need to set
 `android.r8.optimizedResourceShrinking=true`. Optimized resource shrinking is
@@ -204,15 +214,17 @@ configuration.
 
 ## Verify and configure R8 optimization settings
 
-To enable R8 to use its [full optimization capabilities](https://developer.android.com/topic/performance/app-optimization/full-mode), remove the
+To enable R8 to use its [full optimization capabilities](https://developer.android.com/topic/performance/app-optimization/full-mode.md.txt), remove the
 following line from your project's `gradle.properties` file, if it exists:
 
-    android.enableR8.fullMode=false
+```bash
+android.enableR8.fullMode=false
+```
 
 Note that enabling app optimization makes stack traces difficult to understand,
 especially if R8 renames class or method names. To get stack traces that
 correctly correspond to your source code, see [Recover the original stack
-trace](https://developer.android.com/topic/performance/app-optimization/test-and-troubleshoot-the-optimization#recover-original-stack-trace).
+trace](https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization#unclear-or).
 
 If R8 is enabled, you should also [create Startup Profiles](https://developer.android.com/topic/performance/baselineprofiles/dex-layout-optimizations) for even better
 startup performance.
@@ -220,8 +232,8 @@ startup performance.
 If you enable app optimization and it causes errors, here are some strategies to
 fix them:
 
-- [Add keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules) to keep some code untouched.
-- [Adopt optimizations incrementally](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally).
+- [Add keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt) to keep some code untouched.
+- [Adopt optimizations incrementally](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally.md.txt).
 - Update your code to [use libraries that are better suited for
   optimization](https://developer.android.com/topic/performance/app-optimization/choose-libraries-wisely).
 
@@ -239,11 +251,11 @@ the Android Gradle Plugin (AGP) and the R8 compiler.
 | AGP version | Features introduced |
 |---|---|
 | 9.3 | **Simplified DSL:** New \`optimization {}\` block enables requires less configuration- optimized resource shrinking is always enabled, default Android keep rules are opt-out. <br /> **\`keepRules\` source set:** If you use the new DSL, you must place your keep rules in the `src/<variant>/keepRules` source set, in files with the suffix `.keep`. The source sets are also compatible with the legacy DSL. <br /> **KMP (Kotlin MultiPlatform) consumer rules:** KMP no longer requires setting `publish = true`, and supports the `src/<variant>/keepRules` source set with the `.keep` extension. <br /> Note that the legacy DSL is still supported. |
-| 9.1 | **Classes repackaged by default:** R8 repackages classes (moving them to the unnamed package, at the top level) to compact DEX further, eliminating the need to specify `-repackageclasses` option. For information about how this works and how to opt out, see [global options](https://developer.android.com/topic/performance/app-optimization/global-options#global-options). |
-| 9.0 | **Optimized resource shrinking:** Enabled by default (controlled using `android.r8.optimizedResourceShrinking`). [Optimized resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization#optimize-resource-shrinking) helps integrate resource shrinking with the code optimization pipeline, leading to smaller, faster apps. By optimizing both code and resource references simultaneously, it identifies and removes resources referenced exclusively from unused code. This is a significant improvement over the previous separate optimization processes. This is especially useful for apps that share substantial resources and code across different form factor verticals, with measured improvements of over 50% in app size. The resulting size reduction leads to smaller downloads, faster installations, and a better user experience with faster startup, improved rendering, and fewer ANRs. **Library rule filtering:** Support for global options (for example, `-dontobfuscate`) in library consumer rules has been dropped, and apps will filter them out. For more information, see [Add global options](https://developer.android.com/topic/performance/app-optimization/global-options). **Kotlin null checks:** Optimized by default (controlled using `-processkotlinnullchecks`). This version also introduced significant improvements in build speed. For more information, see [Global options for additional optimization](https://developer.android.com/topic/performance/app-optimization/global-options#global-options). **Optimize specific packages:** You can use `packageScope` to optimize specific packages. This is in experimental support. For more information, see [Optimize specified packages with `packageScope`](https://developer.android.com/topic/performance/app-optimization/optimize-specified-packages). **Optimized by default:** Support for `getDefaultProguardFile("proguard-android.txt")` has been dropped, because it includes `-dontoptimize`, which should be avoided. Instead, use `"proguard-android-optimize.txt"`. If you need to globally disable optimization in your app, [add the flag manually to a proguard file](https://developer.android.com/topic/performance/app-optimization/global-options#global-options-2). |
-| 8.12 | **Optimized resource shrinking:** Initial support added (controlled using `android.r8.optimizedResourceShrinking`). [Optimized resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization#optimize-resource-shrinking) helps integrate resource shrinking with the code optimization pipeline. You must manually enable it in this version of AGP. **Logcat retracing:** Support for automatic retracing in the Android Studio [Logcat window](https://developer.android.com/studio/debug/logcat). |
+| 9.1 | **Classes repackaged by default:** R8 repackages classes (moving them to the unnamed package, at the top level) to compact DEX further, eliminating the need to specify `-repackageclasses` option. For information about how this works and how to opt out, see [global options](https://developer.android.com/topic/performance/app-optimization/global-options.md.txt#global-options). |
+| 9.0 | **Optimized resource shrinking:** Enabled by default (controlled using `android.r8.optimizedResourceShrinking`). [Optimized resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#optimize-resource-shrinking) helps integrate resource shrinking with the code optimization pipeline, leading to smaller, faster apps. By optimizing both code and resource references simultaneously, it identifies and removes resources referenced exclusively from unused code. This is a significant improvement over the previous separate optimization processes. This is especially useful for apps that share substantial resources and code across different form factor verticals, with measured improvements of over 50% in app size. The resulting size reduction leads to smaller downloads, faster installations, and a better user experience with faster startup, improved rendering, and fewer ANRs. **Library rule filtering:** Support for global options (for example, `-dontobfuscate`) in library consumer rules has been dropped, and apps will filter them out. For more information, see [Add global options](https://developer.android.com/topic/performance/app-optimization/global-options.md.txt). **Kotlin null checks:** Optimized by default (controlled using `-processkotlinnullchecks`). This version also introduced significant improvements in build speed. For more information, see [Global options for additional optimization](https://developer.android.com/topic/performance/app-optimization/global-options.md.txt#global-options). **Optimize specific packages:** You can use `packageScope` to optimize specific packages. This is in experimental support. For more information, see [Optimize specified packages with `packageScope`](https://developer.android.com/topic/performance/app-optimization/optimize-specified-packages.md.txt). **Optimized by default:** Support for `getDefaultProguardFile("proguard-android.txt")` has been dropped, because it includes `-dontoptimize`, which should be avoided. Instead, use `"proguard-android-optimize.txt"`. If you need to globally disable optimization in your app, [add the flag manually to a proguard file](https://developer.android.com/topic/performance/app-optimization/global-options.md.txt#global-options-2). |
+| 8.12 | **Optimized resource shrinking:** Initial support added (controlled using `android.r8.optimizedResourceShrinking`). [Optimized resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#optimize-resource-shrinking) helps integrate resource shrinking with the code optimization pipeline. You must manually enable it in this version of AGP. **Logcat retracing:** Support for automatic retracing in the Android Studio [Logcat window](https://developer.android.com/studio/debug/logcat.md.txt). |
 | 8.6 | **Improved retracing:** Includes filename and line number retracing by default for all `minSdk` levels (previously required `minSdk` 26+ in version 8.2). Updating R8 helps ensure that stack traces from obfuscated builds are readily and clearly readable. This version improves how line numbers and source files are mapped, making it easier for tools like the Android Studio Logcat to automatically retrace crashes to the original source code. |
-| 8.0 | **Full mode by default:** [R8 full mode](https://developer.android.com/topic/performance/app-optimization/full-mode) provides significantly more powerful optimization. It is enabled by default. You can opt out using `android.enableR8.fullMode=false`. |
+| 8.0 | **Full mode by default:** [R8 full mode](https://developer.android.com/topic/performance/app-optimization/full-mode.md.txt) provides significantly more powerful optimization. It is enabled by default. You can opt out using `android.enableR8.fullMode=false`. |
 | 7.0 | **Full mode available:** Introduced as an opt-in feature using `android.enableR8.fullMode=true`. Full mode applies more powerful optimizations by making stricter assumptions about how your code uses reflection and other dynamic features. While it reduces app size and improves performance, it might require additional keep rules to prevent necessary code from being stripped. |
 
 ## Use R8 with other build systems
@@ -255,4 +267,4 @@ obfuscate, and optimize your app.
 
 For information about optimizing an Android app using Bazel, see Bazel's
 [`rules_android` documentation](https://github.com/bazelbuild/rules_android/tree/main/docs/r8-optimization.md). Note that Bazel isn't
-[officially supported](https://developer.android.com/build#other-build-systems) for Android app development.
+[officially supported](https://developer.android.com/build.md.txt#other-build-systems) for Android app development.

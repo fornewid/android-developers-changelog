@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/projects
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/projects/llms.txt
+
 A *project* in Android Studio contains everything that defines your
 workspace for an app, from source code and assets to test code and build
 configurations.
@@ -52,14 +54,14 @@ Android Studio offers a few distinct types of modules:
     appropriate for the corresponding app or device type.
 
     For more information on adding a module, read
-    [Add a module for a new device](https://developer.android.com/studio/projects/add-app-module).
+    [Add a module for a new device](https://developer.android.com/studio/projects/add-app-module.md.txt).
 
 **Feature module**
 :
     Represents a modularized feature of your app that can take advantage of *Play
     Feature Delivery* . For example, with feature modules, you can provide your users
     with certain features of your app on demand or as instant experiences through
-    [Google Play Instant](https://developer.android.com/topic/google-play-instant/overview).
+    [Google Play Instant](https://developer.android.com/topic/google-play-instant/overview.md.txt).
 
     Android Studio offers the following types of feature modules:
 
@@ -84,7 +86,7 @@ Android Studio offers a few distinct types of modules:
     - **Android Library:** Contains all file types supported in an Android project except native C++ code, including Java and Kotlin source code, resources, and manifest files. The build result is an Android Archive (AAR) file that you can add as a dependency for your Android app modules.
     - **Android Native Library:** Contains all file types supported in an Android project, similar to an Android Library. However, Android Native Libraries also can contain native C++ source code. The build result is an Android Archive (AAR) file that you can add as a dependency for your Android app modules.
     - **Java or Kotlin Library:** Contains only Kotlin or Java source files. The build result is a Java Archive (JAR) file that you can add as a dependency for your Android app modules or otherKotlin or Java projects.
-    - **Benchmark \> Microbenchmark:** Contains files needed to regularly measure code performance and output benchmarking results. Microbenchmark modules are especially helpful for measuring the performance of smaller pieces of code that get used repeatedly. For more information, see [About Microbenchmark](https://developer.android.com/topic/performance/benchmarking/microbenchmark-overview).
+    - **Benchmark \> Microbenchmark:** Contains files needed to regularly measure code performance and output benchmarking results. Microbenchmark modules are especially helpful for measuring the performance of smaller pieces of code that get used repeatedly. For more information, see [About Microbenchmark](https://developer.android.com/topic/performance/benchmarking/microbenchmark-overview.md.txt).
 
     When you create a library module and want to add it as a dependency to your
     Android app module, you must declare it as follows:
@@ -115,7 +117,7 @@ Android Studio offers a few distinct types of modules:
     Android Studio offers the following types of test modules:
 
     - **Baseline Profile Generator:** [Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles) make user interactions, such as navigation and scrolling, smoother the first time they run. Create Baseline Profiles for your critical user journeys to improve app performance and user experience.
-    - **Benchmark \> Macrobenchmark:** Contains files needed to regularly measure code performance and output benchmarking results. Macrobenchmark modules are especially helpful for measuring the performance of larger use cases of your app, such as scrolling through a list or other UI manipulations. For more information, see [Write a Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview).
+    - **Benchmark \> Macrobenchmark:** Contains files needed to regularly measure code performance and output benchmarking results. Macrobenchmark modules are especially helpful for measuring the performance of larger use cases of your app, such as scrolling through a list or other UI manipulations. For more information, see [Write a Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt).
 
 ## Project files
 
@@ -137,7 +139,7 @@ structure on disk are that the **Android** view:
 Within each Android app module, files are shown in the following groups:
 
 **manifests**
-:   Contains the `https://developer.android.com/guide/topics/manifest/manifest-intro` file.
+:   Contains the `AndroidManifest.xml` file.
 
 **java**
 :   Contains the Kotlin and Java source code files, separated by package names,
@@ -146,7 +148,7 @@ Within each Android app module, files are shown in the following groups:
 **res**
 :   Contains all non-code resources, such as UI strings and
     bitmap images, divided into corresponding subdirectories. For more information
-    about possible resource types, see [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources).
+    about possible resource types, see [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources.md.txt).
 
 > [!NOTE]
 > **Note:** Different module types have different group structures. For example, a native module also contains a `cpp/` folder inside the `main` group, and a Kotlin or Java library doesn't contain `manifests` or `res` groups.
@@ -179,11 +181,11 @@ and directories, including the following:
         `androidTest/`
         :   Contains code for instrumentation tests that run on an Android device.
             For more information, see
-            [Test in Android Studio](https://developer.android.com/studio/test/test-in-android-studio).
+            [Test in Android Studio](https://developer.android.com/studio/test/test-in-android-studio.md.txt).
 
         `cpp/`
         :   Contains native C or C++ code using the Java Native Interface (JNI). For more information, see
-            the [Android NDK documentation](https://developer.android.com/ndk).
+            the [Android NDK documentation](https://developer.android.com/ndk.md.txt).
 
         `main/`
         :   Contains the "main" source set files: the Android code and resources
@@ -194,7 +196,7 @@ and directories, including the following:
             `AndroidManifest.xml`
             :   Describes the nature of the application and each of its components.
                 For more information, see the
-                [app manifest](https://developer.android.com/guide/topics/manifest/manifest-intro)
+                [app manifest](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt)
                 overview.
 
             `java/`
@@ -214,7 +216,7 @@ and directories, including the following:
                 this is a good location for textures and game data. You can
                 navigate this directory in the same way as a typical file system, using
                 URIs and read files as a stream of bytes using the
-                `https://developer.android.com/reference/android/content/res/AssetManager`.
+                `AssetManager`.
 
         `test/`
         :   Contains code for local tests that run on your host JVM.
@@ -258,7 +260,7 @@ following sections:
   [Configure build variants](https://developer.android.com/tools/building/configuring-gradle#declareDeps).
 
   > [!WARNING]
-  > **Preview:** If you're using a version catalog, be aware of the issue that dependencies added through the **Project Structure** dialog are added to the module's `build.gradle` file, not the catalog. To learn more about Gradle Version Catalogs support in Android Studio, see the [preview release note](https://developer.android.com/studio/preview/features#gradle-version-catalogs).
+  > **Preview:** If you're using a version catalog, be aware of the issue that dependencies added through the **Project Structure** dialog are added to the module's `build.gradle` file, not the catalog. To learn more about Gradle Version Catalogs support in Android Studio, see the [preview release note](https://developer.android.com/studio/preview/features.md.txt#gradle-version-catalogs).
 
 - **Build Variants:** Lets you configure different flavors and build types
   for your project.

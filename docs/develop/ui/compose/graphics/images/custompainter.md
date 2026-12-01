@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/images/custompain
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/images/llms.txt
+
 In Compose, a [`Painter`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/painter/Painter.md.txt) object is used to represent something that can be
 drawn (a replacement to the `Drawable` APIs defined in Android) and influence
 measurement and layout of the corresponding composable that is using it . A

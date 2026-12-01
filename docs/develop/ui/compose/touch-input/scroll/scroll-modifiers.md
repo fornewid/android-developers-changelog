@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/scroll/scroll-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 > [!NOTE]
 > **Note:** If you want to show a list of items, consider using `LazyColumn` and `LazyRow` instead of these APIs. `LazyColumn` and `LazyRow` feature scrolling, and they are much more efficient than the scrolling modifier because they only compose the items as they're needed. See the [Lists and grids
 > documentation](https://developer.android.com/develop/ui/compose/lists) for more information.

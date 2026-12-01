@@ -19,7 +19,7 @@ a new content provider in your application to share data with other applications
 This page
 covers the basics of working with existing content providers. To learn about implementing
 content providers in your own applications, see
-[Create a content provider](https://developer.android.com/guide/topics/providers/content-provider-creating).
+[Create a content provider](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt).
 
 
 This topic describes the following:
@@ -43,9 +43,9 @@ number of different APIs and components. As illustrated in figure 1, these inclu
 
 - Sharing access to your application data with other applications
 - Sending data to a widget
-- Returning custom search suggestions for your application through the search framework using `https://developer.android.com/reference/android/content/SearchRecentSuggestionsProvider`
-- Synchronizing application data with your server using an implementation of `https://developer.android.com/reference/android/content/AbstractThreadedSyncAdapter`
-- Loading data in your UI using a `https://developer.android.com/reference/android/content/CursorLoader`
+- Returning custom search suggestions for your application through the search framework using `SearchRecentSuggestionsProvider`
+- Synchronizing application data with your server using an implementation of `AbstractThreadedSyncAdapter`
+- Loading data in your UI using a `CursorLoader`
 
 ![Relationship between content provider and other components.](https://developer.android.com/static/guide/topics/providers/images/content-provider-tech-stack.png)
 
@@ -56,10 +56,10 @@ number of different APIs and components. As illustrated in figure 1, these inclu
 
 
 When you want to access data in a content provider, you use the
-`https://developer.android.com/reference/android/content/ContentResolver` object in your application's
-`https://developer.android.com/reference/android/content/Context` to communicate with the provider as a client. The
+`ContentResolver` object in your application's
+`Context` to communicate with the provider as a client. The
 `ContentResolver` object communicates with the provider object, an
-instance of a class that implements `https://developer.android.com/reference/android/content/ContentProvider`.
+instance of a class that implements `ContentProvider`.
 
 The provider
 object receives data requests from clients, performs the requested action, and returns the
@@ -70,8 +70,8 @@ an instance of one of the concrete subclasses of `ContentProvider`. The
 
 
 A common pattern for accessing a `ContentProvider` from your UI uses a
-`https://developer.android.com/reference/android/content/CursorLoader` to run an asynchronous query in the background. The
-`https://developer.android.com/reference/android/app/Activity` or `https://developer.android.com/reference/android/app/Fragment` in your UI calls a
+`CursorLoader` to run an asynchronous query in the background. The
+`Activity` or `Fragment` in your UI calls a
 `CursorLoader` to the query, which in turn gets the
 `ContentProvider` using the `ContentResolver`.
 
@@ -86,7 +86,7 @@ storage mechanism, as illustrated in figure 2.
 
 **Note:** To access a provider, your application usually has to request specific
 permissions in its manifest file. This development pattern is described in more detail in the
-[Content provider permissions](https://developer.android.com/guide/topics/providers/content-provider-basics#Permissions) section.
+[Content provider permissions](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#Permissions) section.
 
 
 One of the built-in providers in the Android platform is the User Dictionary Provider, which
@@ -116,12 +116,11 @@ the provider automatically maintains.
 
 
 To get a list of the words and their locales from the User Dictionary Provider,
-you call `https://developer.android.com/reference/android/content/ContentResolver#query(android.net.Uri, java.lang.String[], android.os.Bundle, android.os.CancellationSignal)`.
+you call `ContentResolver.query()`.
 The `query()` method calls the
-`https://developer.android.com/reference/android/content/ContentProvider#query(android.net.Uri, java.lang.String[], android.os.Bundle, android.os.CancellationSignal)` method defined by the
+`ContentProvider.query()` method defined by the
 User Dictionary Provider. The following lines of code show a
 `ContentResolver.query()` call:
-
 
 ### Kotlin
 
@@ -161,7 +160,7 @@ Table 2 shows how the arguments to
 | `projection` | `col,col,col,...` | `projection` is an array of columns that is included for each row retrieved. |
 | `selection` | `WHERE col = value` | `selection` specifies the criteria for selecting rows. |
 | `selectionArgs` | No exact equivalent. Selection arguments replace `?` placeholders in the selection clause. |
-| `sortOrder` | `ORDER BY col,col,...` | `sortOrder` specifies the order in which rows appear in the returned `https://developer.android.com/reference/android/database/Cursor`. |
+| `sortOrder` | `ORDER BY col,col,...` | `sortOrder` specifies the order in which rows appear in the returned `Cursor`. |
 
 ### Content URIs
 
@@ -174,15 +173,15 @@ the arguments.
 
 
 In the preceding lines of code, the constant
-`https://developer.android.com/reference/android/provider/UserDictionary.Words#CONTENT_URI` contains the content URI of
-the User Dictionary Provider's `Words` table. The `https://developer.android.com/reference/android/content/ContentResolver`
+`CONTENT_URI` contains the content URI of
+the User Dictionary Provider's `Words` table. The `ContentResolver`
 object parses out the URI's authority and uses it to *resolve* the provider by
 comparing the authority to a system table of known providers. The
 `ContentResolver` can then dispatch the query arguments to the correct
 provider.
 
 
-The `https://developer.android.com/reference/android/content/ContentProvider` uses the path part of the content URI to choose the
+The `ContentProvider` uses the path part of the content URI to choose the
 table to access. A provider usually has a path for each table it exposes.
 
 
@@ -218,10 +217,10 @@ You often use ID values when you retrieve a set of rows and then want to update 
 one of them.
 
 
-**Note:** The `https://developer.android.com/reference/android/net/Uri` and `https://developer.android.com/reference/android/net/Uri.Builder` classes
+**Note:** The `Uri` and `Uri.Builder` classes
 contain convenience methods for constructing well-formed URI objects from strings. The
-`https://developer.android.com/reference/android/content/ContentUris` class contains convenience methods for appending ID values to
-a URI. The previous snippet uses `https://developer.android.com/reference/android/content/ContentUris#withAppendedId(android.net.Uri, long)` to append an ID to the User Dictionary Provider content URI.
+`ContentUris` class contains convenience methods for appending ID values to
+a URI. The previous snippet uses `withAppendedId()` to append an ID to the User Dictionary Provider content URI.
 
 ## Retrieve data from the provider
 
@@ -231,10 +230,10 @@ as an example.
 
 
 For the sake of clarity, the code snippets in this section call
-`https://developer.android.com/reference/android/content/ContentResolver#query(android.net.Uri, java.lang.String[], android.os.Bundle, android.os.CancellationSignal)` on the UI thread. In
+`ContentResolver.query()` on the UI thread. In
 actual code, however, do queries asynchronously on a separate thread. You can
-use the `https://developer.android.com/reference/android/content/CursorLoader` class, which is described
-in more detail in the [Loaders](https://developer.android.com/guide/components/loaders) guide. Also, the lines of code are snippets only. They don't show a complete
+use the `CursorLoader` class, which is described
+in more detail in the [Loaders](https://developer.android.com/guide/components/loaders.md.txt) guide. Also, the lines of code are snippets only. They don't show a complete
 application.
 
 
@@ -249,7 +248,7 @@ To retrieve data from a provider, follow these basic steps:
 To retrieve data from a provider, your application needs read access permission for the
 provider. You can't request this permission at runtime. Instead, you have to specify that
 you need this permission in your manifest, using the
-`https://developer.android.com/guide/topics/manifest/uses-permission-element`
+`<uses-permission>`
 element and the exact permission name defined by the
 provider.
 
@@ -264,7 +263,7 @@ documentation.
 
 
 The role of permissions in accessing providers is described in more detail in the
-[Content provider permissions](https://developer.android.com/guide/topics/providers/content-provider-basics#Permissions) section.
+[Content provider permissions](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#Permissions) section.
 
 
 The User Dictionary Provider defines the permission
@@ -314,7 +313,7 @@ String[] selectionArgs = {""};
 
 
 The next snippet shows how to use
-`https://developer.android.com/reference/android/content/ContentResolver#query(android.net.Uri, java.lang.String[], android.os.Bundle, android.os.CancellationSignal)`, using the User Dictionary
+`ContentResolver.query()`, using the User Dictionary
 Provider as an example. A provider client query is similar to a SQL query, and it contains a
 set of columns to return, a set of selection criteria, and a sort order.
 
@@ -551,8 +550,8 @@ based on a SQL database.
 ### Display query results
 
 
-The `https://developer.android.com/reference/android/content/ContentResolver#query(android.net.Uri, java.lang.String[], android.os.Bundle, android.os.CancellationSignal)` client method always
-returns a `https://developer.android.com/reference/android/database/Cursor` containing the columns specified by the query's
+The `ContentResolver.query()` client method always
+returns a `Cursor` containing the columns specified by the query's
 projection for the rows that match the query's selection criteria. A
 `Cursor` object provides random read access to the rows and columns it
 contains.
@@ -573,17 +572,17 @@ sync adapters, so it doesn't return them to an activity or service.
 
 If no rows match the selection criteria, the provider
 returns a `Cursor` object for which
-`https://developer.android.com/reference/android/database/Cursor#getCount()` is
+`Cursor.getCount()` is
 0---that is, an empty cursor.
 
 
 If an internal error occurs, the results of the query depend on the particular provider. It might
-return `null`, or it can throw an `https://developer.android.com/reference/java/lang/Exception`.
+return `null`, or it can throw an `Exception`.
 
 
 Since a `Cursor` is a list of rows, a good way to display the
-contents of a `Cursor` is to link it to a `https://developer.android.com/reference/android/widget/ListView`
-using a `https://developer.android.com/reference/android/widget/SimpleCursorAdapter`.
+contents of a `Cursor` is to link it to a `ListView`
+using a `SimpleCursorAdapter`.
 
 
 The following snippet continues the code from the previous snippet. It creates a
@@ -656,7 +655,7 @@ their tables.
 
 In addition to displaying query results, you can use them for other tasks. For
 example, you can retrieve spellings from the User Dictionary Provider and then look them up in
-other providers. To do this, you iterate over the rows in the `https://developer.android.com/reference/android/database/Cursor`, as shown in the following example:
+other providers. To do this, you iterate over the rows in the `Cursor`, as shown in the following example:
 
 ### Kotlin
 
@@ -720,17 +719,17 @@ if (mCursor != null) {
 
 `Cursor` implementations contain several "get" methods for
 retrieving different types of data from the object. For example, the previous snippet
-uses `https://developer.android.com/reference/android/database/Cursor#getString(int)`. They also have a
-`https://developer.android.com/reference/android/database/Cursor#getType(int)` method that returns a value indicating
+uses `getString()`. They also have a
+`getType()` method that returns a value indicating
 the data type of the column.
 
 ### Release query result resources
 
 
-`https://developer.android.com/reference/android/database/Cursor` objects must be
+`Cursor` objects must be
 closed if they are not needed anymore, so that resources associated with them are released
 sooner. This can be done either by calling
-`https://developer.android.com/reference/android/database/Cursor#close()`, or by using
+`close()`, or by using
 a `try-with-resources` statement in the Java programming language or the
 `use()` function in the Kotlin programming language.
 
@@ -757,7 +756,7 @@ permission for inserting, updating, or deleting data.
 
 
 To get the permissions needed to access a provider, an application requests them with a
-`https://developer.android.com/guide/topics/manifest/uses-permission-element`
+`<uses-permission>`
 element in its manifest file. When the Android Package Manager installs the application, the user
 must approve all of the permissions the application requests. If the user approves them,
 Package Manager continues the installation. If the user doesn't approve them, Package Manager
@@ -780,8 +779,8 @@ The impact of permissions on provider access is explained in more detail in
 
 
 In the same way that you retrieve data from a provider, you also use the interaction between
-a provider client and the provider's `https://developer.android.com/reference/android/content/ContentProvider` to modify data.
-You call a method of `https://developer.android.com/reference/android/content/ContentResolver` with arguments that are passed to
+a provider client and the provider's `ContentProvider` to modify data.
+You call a method of `ContentResolver` with arguments that are passed to
 the corresponding method of `ContentProvider`. The provider and provider
 client automatically handle security and interprocess communication.
 
@@ -789,7 +788,7 @@ client automatically handle security and interprocess communication.
 
 
 To insert data into a provider, you call the
-`https://developer.android.com/reference/android/content/ContentResolver#insert(android.net.Uri, android.content.ContentValues)`
+`ContentResolver.insert()`
 method. This method inserts a new row into the provider and returns a content URI for that row.
 The following snippet shows how to insert a new word into the User Dictionary Provider:
 
@@ -843,10 +842,10 @@ newUri = getContentResolver().insert(
 ```
 
 
-The data for the new row goes into a single `https://developer.android.com/reference/android/content/ContentValues` object, which
+The data for the new row goes into a single `ContentValues` object, which
 is similar in form to a one-row cursor. The columns in this object don't need to have the
 same data type, and if you don't want to specify a value at all, you can set a column
-to `null` using `https://developer.android.com/reference/android/content/ContentValues#putNull(java.lang.String)`.
+to `null` using `ContentValues.putNull()`.
 
 
 The previous snippet doesn't add the `_ID` column, because this column is maintained
@@ -867,16 +866,16 @@ Most providers can detect this form of content URI automatically and then perfor
 operation on that particular row.
 
 
-To get the value of `_ID` from the returned `https://developer.android.com/reference/android/net/Uri`, call
-`https://developer.android.com/reference/android/content/ContentUris#parseId(android.net.Uri)`.
+To get the value of `_ID` from the returned `Uri`, call
+`ContentUris.parseId()`.
 
 ### Update data
 
 
-To update a row, you use a `https://developer.android.com/reference/android/content/ContentValues` object with the updated
+To update a row, you use a `ContentValues` object with the updated
 values, just as you do with an insertion, and selection criteria, as you do with a query.
 The client method you use is
-`https://developer.android.com/reference/android/content/ContentResolver#update(android.net.Uri, android.content.ContentValues, java.lang.String, java.lang.String[])`. You only need to add
+`ContentResolver.update()`. You only need to add
 values to the `ContentValues` object for columns you're updating. If you
 want to clear the contents of a column, set the value to `null`.
 
@@ -938,8 +937,8 @@ rowsUpdated = getContentResolver().update(
 
 
 Sanitize user input when you call
-`https://developer.android.com/reference/android/content/ContentResolver#update(android.net.Uri, android.content.ContentValues, java.lang.String, java.lang.String[])`. To learn more about
-this, read the [Protect against malicious input](https://developer.android.com/guide/topics/providers/content-provider-basics#Injection) section.
+`ContentResolver.update()`. To learn more about
+this, read the [Protect against malicious input](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#Injection) section.
 
 ### Delete data
 
@@ -987,8 +986,8 @@ rowsDeleted = getContentResolver().delete(
 
 
 Sanitize user input when you call
-`https://developer.android.com/reference/android/content/ContentResolver#delete(android.net.Uri, java.lang.String, java.lang.String[])`. To learn more about
-this, read the [Protecte against malicious input](https://developer.android.com/guide/topics/providers/content-provider-basics#Injection) section.
+`ContentResolver.delete()`. To learn more about
+this, read the [Protecte against malicious input](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#Injection) section.
 
 ## Provider data types
 
@@ -1004,14 +1003,14 @@ text, but providers can also offer the following formats:
 
 Another data type that providers often use is a binary large object (BLOB) implemented as a
 64 KB byte array. You can see the available data types by looking at the
-`https://developer.android.com/reference/android/database/Cursor` class "get" methods.
+`Cursor` class "get" methods.
 
 
 The data type for each column in a provider is usually listed in its documentation.
 The data types for the User Dictionary Provider are listed in the reference documentation
-for its contract class, `https://developer.android.com/reference/android/provider/UserDictionary.Words`. Contract classes are
-described in the [Contract classes](https://developer.android.com/guide/topics/providers/content-provider-basics#ContractClasses) section.
-You can also determine the data type by calling `https://developer.android.com/reference/android/database/Cursor#getType(int)`.
+for its contract class, `UserDictionary.Words`. Contract classes are
+described in the [Contract classes](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#ContractClasses) section.
+You can also determine the data type by calling `Cursor.getType()`.
 
 
 Providers also maintain MIME data type information for each content URI they define. You can
@@ -1020,13 +1019,13 @@ provider offers or to choose a type of handling based on the MIME type. You usua
 MIME type when you work with a provider that contains complex
 data structures or files.
 
-For example, the `https://developer.android.com/reference/android/provider/ContactsContract.Data`
+For example, the `ContactsContract.Data`
 table in the Contacts Provider uses MIME types to label the type of contact data stored in each
 row. To get the MIME type corresponding to a content URI, call
-`https://developer.android.com/reference/android/content/ContentResolver#getType(android.net.Uri)`.
+`ContentResolver.getType()`.
 
 
-The [MIME type reference](https://developer.android.com/guide/topics/providers/content-provider-basics#MIMETypeReference) section describes the
+The [MIME type reference](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#MIMETypeReference) section describes the
 syntax of both standard and custom MIME types.
 
 ## Alternative forms of provider access
@@ -1034,9 +1033,9 @@ syntax of both standard and custom MIME types.
 
 Three alternative forms of provider access are important in application development:
 
-- [Batch access](https://developer.android.com/guide/topics/providers/content-provider-basics#Batch): you can create a batch of access calls with methods in the `https://developer.android.com/reference/android/content/ContentProviderOperation` class and then apply them with `https://developer.android.com/reference/android/content/ContentResolver#applyBatch(java.lang.String, java.util.ArrayList<android.content.ContentProviderOperation>)`.
-- Asynchronous queries: do queries in a separate thread. You can use a `https://developer.android.com/reference/android/content/CursorLoader` object. The examples in the [Loaders](https://developer.android.com/guide/components/loaders) guide demonstrate how to do this.
-- [Data access using intents](https://developer.android.com/guide/topics/providers/content-provider-basics#Intents): although you can't send an intent directly to a provider, you can send an intent to the provider's application, which is usually best-equipped to modify the provider's data.
+- [Batch access](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#Batch): you can create a batch of access calls with methods in the `ContentProviderOperation` class and then apply them with `ContentResolver.applyBatch()`.
+- Asynchronous queries: do queries in a separate thread. You can use a `CursorLoader` object. The examples in the [Loaders](https://developer.android.com/guide/components/loaders.md.txt) guide demonstrate how to do this.
+- [Data access using intents](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#Intents): although you can't send an intent directly to a provider, you can send an intent to the provider's application, which is usually best-equipped to modify the provider's data.
 
 
 Batch access and modification using intents are described in the following sections.
@@ -1050,16 +1049,16 @@ operations across process boundaries as a transaction, called an *atomic operati
 
 
 To access a provider in batch mode,
-create an array of `https://developer.android.com/reference/android/content/ContentProviderOperation` objects and then
+create an array of `ContentProviderOperation` objects and then
 dispatch them to a content provider with
-`https://developer.android.com/reference/android/content/ContentResolver#applyBatch(java.lang.String, java.util.ArrayList<android.content.ContentProviderOperation>)`. You pass the
-content provider's [authority](https://developer.android.com/guide/topics/manifest/provider-element#auth) to this method, rather than a particular content URI.
+`ContentResolver.applyBatch()`. You pass the
+content provider's [authority](https://developer.android.com/guide/topics/manifest/provider-element.md.txt#auth) to this method, rather than a particular content URI.
 
 This lets each `ContentProviderOperation` object in the array work
 against a different table. A call to `ContentResolver.applyBatch()` returns an array of results.
 
 
-The description of the `https://developer.android.com/reference/android/provider/ContactsContract.RawContacts` contract class
+The description of the `ContactsContract.RawContacts` contract class
 includes a code snippet that demonstrates batch insertion.
 
 ### Data access using intents
@@ -1080,8 +1079,8 @@ These are permissions for a specific content URI that last until the activity th
 them is finished. The application that has permanent permissions grants temporary
 permissions by setting a flag in the result intent:
 
-- **Read permission:** `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION`
-- **Write permission:** `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_WRITE_URI_PERMISSION`
+- **Read permission:** `FLAG_GRANT_READ_URI_PERMISSION`
+- **Write permission:** `FLAG_GRANT_WRITE_URI_PERMISSION`
 
 
 **Note:** These flags don't give general read or write access to the provider
@@ -1098,28 +1097,28 @@ an intent and targets Android 11 (API level 30) or higher:
 
 
 A provider defines URI permissions for content URIs in its manifest, using the
-`https://developer.android.com/guide/topics/manifest/provider-element#gprmsn`
+`android:grantUriPermissions`
 attribute of the
-`https://developer.android.com/guide/topics/manifest/provider-element`
+`<provider>`
 element as well as the
-`https://developer.android.com/guide/topics/manifest/grant-uri-permission-element`
+`<grant-uri-permission>`
 child element of the
-`https://developer.android.com/guide/topics/manifest/provider-element`
+`<provider>`
 element. The URI permissions mechanism is explained in more detail in the
-[Permissions on Android](https://developer.android.com/guide/topics/permissions/overview#uri) guide.
+[Permissions on Android](https://developer.android.com/guide/topics/permissions/overview.md.txt#uri) guide.
 
 
 For example, you can retrieve data for a contact in the Contacts Provider, even if you don't
-have the `https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS` permission. You might want to do
+have the `READ_CONTACTS` permission. You might want to do
 this in an application that sends e-greetings to a contact on their birthday. Instead of
-requesting `https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS`, which gives you access to all
+requesting `READ_CONTACTS`, which gives you access to all
 the user's contacts and all of their information, let the user control which
 contacts your application uses. To do this, use the following process:
 
-1. In your application, send an intent containing the action `https://developer.android.com/reference/android/content/Intent#ACTION_PICK` and the "contacts" MIME type `https://developer.android.com/reference/android/provider/ContactsContract.RawContacts#CONTENT_ITEM_TYPE`, using the method `https://developer.android.com/reference/android/app/Activity#startActivityForResult(android.content.Intent, int)`.
+1. In your application, send an intent containing the action `ACTION_PICK` and the "contacts" MIME type `CONTENT_ITEM_TYPE`, using the method `startActivityForResult()`.
 2. Because this intent matches the intent filter for the People app's "selection" activity, the activity comes to the foreground.
-3. In the selection activity, the user selects a contact to update. When this happens, the selection activity calls `https://developer.android.com/reference/android/app/Activity#setResult(int)` to set up an intent to give back to your application. The intent contains the content URI of the contact the user selected and the "extras" flags `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION`. These flags grant URI permission to your app to read data for the contact pointed to by the content URI. The selection activity then calls `https://developer.android.com/reference/android/app/Activity#finish()` to return control to your application.
-4. Your activity returns to the foreground, and the system calls your activity's `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)` method. This method receives the result intent created by the selection activity in the People app.
+3. In the selection activity, the user selects a contact to update. When this happens, the selection activity calls `setResult(resultcode, intent)` to set up an intent to give back to your application. The intent contains the content URI of the contact the user selected and the "extras" flags `FLAG_GRANT_READ_URI_PERMISSION`. These flags grant URI permission to your app to read data for the contact pointed to by the content URI. The selection activity then calls `finish()` to return control to your application.
+4. Your activity returns to the foreground, and the system calls your activity's `onActivityResult()` method. This method receives the result intent created by the selection activity in the People app.
 5. With the content URI from the result intent, you can read the contact's data from the Contacts Provider, even though you didn't request permanent read access permission to the provider in your manifest. You can then get the contact's birthday information or email address and then send the e-greeting.
 
 #### Use another application
@@ -1130,7 +1129,7 @@ activate an application that does have permissions and let the user do the work 
 
 
 For example, the Calendar application accepts an
-`https://developer.android.com/reference/android/content/Intent#ACTION_INSERT` intent that lets you activate the
+`ACTION_INSERT` intent that lets you activate the
 application's insert UI. You can pass "extras" data in this intent, which the application
 uses to pre-populate the UI. Because recurring events have a complex syntax, the preferred
 way of inserting events into the Calendar Provider is to activate the Calendar app with an
@@ -1141,7 +1140,7 @@ way of inserting events into the Calendar Provider is to activate the Calendar a
 
 If your application *does* have access permissions, you might still use an
 intent to display data in another application. For example, the Calendar application accepts an
-`https://developer.android.com/reference/android/content/Intent#ACTION_VIEW` intent that displays a particular date or event.
+`ACTION_VIEW` intent that displays a particular date or event.
 This lets you display calendar information without having to create your own UI.
 To learn more about this feature, see the
 [Calendar provider overview](https://developer.android.com/guide/topics/providers/calendar-provider).
@@ -1159,14 +1158,14 @@ A contract class defines constants that help applications work with the content 
 names, intent actions, and other features of a content provider. Contract classes aren't
 included automatically with a provider. The provider's developer has to define them and then
 make them available to other developers. Many of the providers included with the Android
-platform have corresponding contract classes in the package `https://developer.android.com/reference/android/provider/package-summary`.
+platform have corresponding contract classes in the package `android.provider`.
 
 
 For example, the User Dictionary Provider has a contract class
-`https://developer.android.com/reference/android/provider/UserDictionary` containing content URI and column name constants. The
+`UserDictionary` containing content URI and column name constants. The
 content URI for the `Words` table is defined in the constant
-`https://developer.android.com/reference/android/provider/UserDictionary.Words#CONTENT_URI`.
-The `https://developer.android.com/reference/android/provider/UserDictionary.Words` class also contains column name constants,
+`UserDictionary.Words.CONTENT_URI`.
+The `UserDictionary.Words` class also contains column name constants,
 which are used in the example snippets in this guide. For example, a query projection can be
 defined like the following:
 
@@ -1192,9 +1191,9 @@ String[] projection =
 ```
 
 
-Another contract class is `https://developer.android.com/reference/android/provider/ContactsContract` for the Contacts Provider.
+Another contract class is `ContactsContract` for the Contacts Provider.
 The reference documentation for this class includes example code snippets. One of its
-subclasses, `https://developer.android.com/reference/android/provider/ContactsContract.Intents.Insert`, is a contract
+subclasses, `ContactsContract.Intents.Insert`, is a contract
 class that contains constants for intents and intent data.
 
 ## MIME type reference
@@ -1247,7 +1246,6 @@ authority and table names. For example, consider a provider that contains train 
 The provider's authority is `com.example.trains`, and it contains the tables
 Line1, Line2, and Line3. In response to the following content URI for table Line1:
 
-
 ```
 content://com.example.trains/Line1
 ```
@@ -1275,11 +1273,11 @@ vnd.android.cursor.item/vnd.example.line2
 
 
 Most content providers define contract class constants for the MIME types they use. The
-Contacts Provider contract class `https://developer.android.com/reference/android/provider/ContactsContract.RawContacts`,
+Contacts Provider contract class `ContactsContract.RawContacts`,
 for example, defines the constant
-`https://developer.android.com/reference/android/provider/ContactsContract.RawContacts#CONTENT_ITEM_TYPE` for the MIME type of
+`CONTENT_ITEM_TYPE` for the MIME type of
 a single raw contact row.
 
 
 Content URIs for single rows are described in the
-[Content URIs](https://developer.android.com/guide/topics/providers/content-provider-basics#ContentURIs) section.
+[Content URIs](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#ContentURIs) section.

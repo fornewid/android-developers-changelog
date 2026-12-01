@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/topics/large-screens
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/topics/large-screens/llms.txt
+
 ![An assortment of large screen devices in various configurations.](http://developer.android.com/static/images/guide/topics/large-screens/get-started/get_started_header.png)
 
 ### Get started with large screens
@@ -32,23 +34,23 @@ Large screen devices are a fast growing market segment. Enable your app to run o
 
 ## ...with the help of app quality guidelines
 
-[![Depiction of the three tiers of the adaptive app quality guidelines.](http://developer.android.com/static/images/guide/topics/large-screens/quality-guidelines/quality_guidelines_header_small.png)](http://developer.android.com/docs/quality-guidelines/adaptive-app-quality) To get started with large screen development, follow the *Adaptive app quality guidelines*. The guidelines are a comprehensive set of requirements designed to help make your app the best it can be on all display sizes, including large screens. [Quality guidelines](http://developer.android.com/docs/quality-guidelines/adaptive-app-quality)
+[![Depiction of the three tiers of the adaptive app quality guidelines.](http://developer.android.com/static/images/guide/topics/large-screens/quality-guidelines/quality_guidelines_header_small.png)](http://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt) To get started with large screen development, follow the *Adaptive app quality guidelines*. The guidelines are a comprehensive set of requirements designed to help make your app the best it can be on all display sizes, including large screens. [Quality guidelines](http://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt)
 
 ### App quality tiers
 
-The quality guidelines are organized into three tiers: *Adaptive ready*, *Adaptive optimized*, and *Adaptive differentiated*. Add large screen capabilities to your app by progressively working through the tiers, starting with *Adaptive ready*. If you have an existing app, use the [quality guideline tests](https://developer.android.com/docs/quality-guidelines/includes/adaptive-app-quality/___adaptive-app-quality#adaptive_app_compatibility_tests) to determine the tier your app supports, then implement features tier by tier until your app is uniquely differentiated for large screens. [![Depiction of Tier 3 of the Adaptive app quality guidelines.](http://developer.android.com/static/images/docs/quality-guidelines/tier-3/tier_3_icon.svg)](http://developer.android.com/guide/topics/large-screens/tier-3-overview) Tier 3
+The quality guidelines are organized into three tiers: *Adaptive ready*, *Adaptive optimized*, and *Adaptive differentiated*. Add large screen capabilities to your app by progressively working through the tiers, starting with *Adaptive ready*. If you have an existing app, use the [quality guideline tests](https://developer.android.com/docs/quality-guidelines/includes/adaptive-app-quality/___adaptive-app-quality#adaptive_app_compatibility_tests) to determine the tier your app supports, then implement features tier by tier until your app is uniquely differentiated for large screens. [![Depiction of Tier 3 of the Adaptive app quality guidelines.](http://developer.android.com/static/images/docs/quality-guidelines/tier-3/tier_3_icon.svg)](http://developer.android.com/guide/topics/large-screens/tier-3-overview.md.txt) Tier 3
 
-### [Adaptive ready](http://developer.android.com/guide/topics/large-screens/tier-3-overview)
+### [Adaptive ready](http://developer.android.com/guide/topics/large-screens/tier-3-overview.md.txt)
 
-Expand your app's possibilities on large screens. Support portrait and landscape device orientations and multi-window mode. Create layouts that fill the available app space. [Get started](http://developer.android.com/guide/topics/large-screens/tier-3-overview) [![Depiction of Tier 2 of the Adaptive app quality guidelines.](http://developer.android.com/static/images/docs/quality-guidelines/tier-2/tier_2_icon.svg)](http://developer.android.com/guide/topics/large-screens/tier-2-overview) Tier 2
+Expand your app's possibilities on large screens. Support portrait and landscape device orientations and multi-window mode. Create layouts that fill the available app space. [Get started](http://developer.android.com/guide/topics/large-screens/tier-3-overview.md.txt) [![Depiction of Tier 2 of the Adaptive app quality guidelines.](http://developer.android.com/static/images/docs/quality-guidelines/tier-2/tier_2_icon.svg)](http://developer.android.com/guide/topics/large-screens/tier-2-overview.md.txt) Tier 2
 
-### [Adaptive optimized](http://developer.android.com/guide/topics/large-screens/tier-2-overview)
+### [Adaptive optimized](http://developer.android.com/guide/topics/large-screens/tier-2-overview.md.txt)
 
-Increase user engagement. Accommodate displays of all sizes with responsive/adaptive layouts. Support keyboard, mouse, trackpad, and stylus. [Get started](http://developer.android.com/guide/topics/large-screens/tier-2-overview) [![Depiction of Tier 1 of the Adaptive app quality guidelines.](http://developer.android.com/static/images/docs/quality-guidelines/tier-1/tier_1_icon.svg)](http://developer.android.com/guide/topics/large-screens/tier-1-overview) Tier 1
+Increase user engagement. Accommodate displays of all sizes with responsive/adaptive layouts. Support keyboard, mouse, trackpad, and stylus. [Get started](http://developer.android.com/guide/topics/large-screens/tier-2-overview.md.txt) [![Depiction of Tier 1 of the Adaptive app quality guidelines.](http://developer.android.com/static/images/docs/quality-guidelines/tier-1/tier_1_icon.svg)](http://developer.android.com/guide/topics/large-screens/tier-1-overview.md.txt) Tier 1
 
-### [Adaptive differentiated](http://developer.android.com/guide/topics/large-screens/tier-1-overview)
+### [Adaptive differentiated](http://developer.android.com/guide/topics/large-screens/tier-1-overview.md.txt)
 
-Make your app stand out from the app store crowd. Add differentiated features like tabletop posture on foldables for a user experience standard phones can't match. [Get started](http://developer.android.com/guide/topics/large-screens/tier-1-overview)
+Make your app stand out from the app store crowd. Add differentiated features like tabletop posture on foldables for a user experience standard phones can't match. [Get started](http://developer.android.com/guide/topics/large-screens/tier-1-overview.md.txt)
 
 ## ...and proven canonical layouts
 

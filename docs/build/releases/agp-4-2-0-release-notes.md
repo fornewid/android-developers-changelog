@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-4-2-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 # Android Gradle Plugin 4.2.0 (March 2021)
 
 <br />
@@ -13,8 +15,8 @@ source: md.txt
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 6.7.1 | N/A | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 30.0.2 | 30.0.2 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 21.4.7075529 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
+| SDK Build Tools | 30.0.2 | 30.0.2 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 21.4.7075529 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
 
 ## New features
 
@@ -25,36 +27,40 @@ This version of the Android Gradle plugin includes the following new features.
 Starting in version 4.2, AGP will use the Java 8 language level by default.
 Java 8 provides access to a number of newer language features including lambda
 expressions, method references, and static interface methods. For the full list
-of supported features see the [Java 8 documentation](https://developer.android.com/studio/write/java8-support#supported_features).
+of supported features see the [Java 8 documentation](https://developer.android.com/studio/write/java8-support.md.txt#supported_features).
 
 To keep the old behavior, specify Java 7 explicitly in your module-level
 `build.gradle.kts` or `build.gradle` file:
 
-    // build.gradle
-    android {
-      ...
-      compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_7
-        targetCompatibility JavaVersion.VERSION_1_7
-      }
-      // For Kotlin projects, compile to Java 6 instead of 7
-      kotlinOptions {
-        jvmTarget = "1.6"
-      }
-    }
+```groovy
+// build.gradle
+android {
+  ...
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_7
+    targetCompatibility JavaVersion.VERSION_1_7
+  }
+  // For Kotlin projects, compile to Java 6 instead of 7
+  kotlinOptions {
+    jvmTarget = "1.6"
+  }
+}
+```
 
-    // build.gradle.kts
-    android {
-      ...
-      compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_7
-        targetCompatibility = JavaVersion.VERSION_1_7
-      }
-      // For Kotlin projects, compile to Java 6 instead of 7
-      kotlinOptions {
-        jvmTarget = "1.6"
-      }
-    }
+```kotlin
+// build.gradle.kts
+android {
+  ...
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+  }
+  // For Kotlin projects, compile to Java 6 instead of 7
+  kotlinOptions {
+    jvmTarget = "1.6"
+  }
+}
+```
 
 ### New JVM resource compiler
 
@@ -71,29 +77,33 @@ To enable one or both of these formats in your
 build, add the following properties to your module-level `build.gradle`
 or `build.gradle.kts` file:
 
-    // build.gradle
-    android {
-      ...
-      signingConfigs {
-        config {
-            ...
-            enableV3Signing true
-            enableV4Signing true
-        }
-      }
+```groovy
+// build.gradle
+android {
+  ...
+  signingConfigs {
+    config {
+        ...
+        enableV3Signing true
+        enableV4Signing true
     }
+  }
+}
+```
 
-    // build.gradle.kts
-    android {
-      ...
-      signingConfigs {
-          config {
-              ...
-              enableV3Signing = true
-              enableV4Signing = true
-          }
+```kotlin
+// build.gradle.kts
+android {
+  ...
+  signingConfigs {
+      config {
+          ...
+          enableV3Signing = true
+          enableV4Signing = true
       }
-    }
+  }
+}
+```
 
 APK v4 signing lets you quickly deploy large APKs using the [ADB
 Incremental APK installation](https://developer.android.com/about/versions/11/features#incremental) in
@@ -102,23 +112,25 @@ process.
 
 ### Configure app signing per variant
 
-It is now possible to [enable or disable app signing](https://developer.android.com/reference/tools/gradle-api/4.2/com/android/build/api/variant/SigningConfig#summary) in Android Gradle
+It is now possible to [enable or disable app signing](https://developer.android.com/reference/tools/gradle-api/4.2/com/android/build/api/variant/SigningConfig.md.txt#summary) in Android Gradle
 plugin per variant.
 
 This example demonstrates how to set app signing per variant using the
-[`onVariants()`](https://developer.android.com/reference/tools/gradle-api/4.2/com/android/build/api/extension/AndroidComponentsExtension#onvariants)
+[`onVariants()`](https://developer.android.com/reference/tools/gradle-api/4.2/com/android/build/api/extension/AndroidComponentsExtension.md.txt#onvariants)
 method in either Kotlin or Groovy:
 
 <br />
 
-    androidComponents {
-        onVariants(selector().withName("fooDebug")) {
-            signingConfig {
-                enableV1Signing false
-                enableV2Signing true
-            }
+```groovy
+androidComponents {
+    onVariants(selector().withName("fooDebug")) {
+        signingConfig {
+            enableV1Signing false
+            enableV2Signing true
         }
     }
+}
+```
 
 <br />
 
@@ -126,7 +138,7 @@ method in either Kotlin or Groovy:
 `android.native.buildOutput`
 
 To reduce clutter in build output, AGP 4.2 filters messages
-from C/C++ builds that use [CMake](https://developer.android.com/ndk/guides/cmake) and [`ndk-build`](https://developer.android.com/ndk/guides/ndk-build),
+from C/C++ builds that use [CMake](https://developer.android.com/ndk/guides/cmake.md.txt) and [`ndk-build`](https://developer.android.com/ndk/guides/ndk-build.md.txt),
 displaying only C/C++ compiler output by default. Previously, a line of output
 was generated for every file that was built, resulting in a large quantity of
 informational messages.
@@ -195,7 +207,7 @@ Gradle, this may result in some incompatibility or impact JVM performance
 due to changes to the garbage collector. These issues are described below.
 **Note:** Although we recommend running Gradle with JDK 11, it is
 possible to change the JDK used to run Gradle in the
-[**Project Structure**](https://developer.android.com/studio/projects#ProjectStructure)
+[**Project Structure**](https://developer.android.com/studio/projects.md.txt#ProjectStructure)
 dialog. Changing this setting will only change the JDK used to run Gradle, and
 will not change the JDK used to run Studio itself.
 
@@ -205,7 +217,7 @@ Gradle plugin (AGP)
 Android Studio 4.2 can open projects that use AGP 3.1 and
 higher provided that AGP is running Gradle 4.8.1 and higher. For more
 information about Gradle compatibility, see
-[Update Gradle](https://developer.android.com/build/releases/agp-4-2-0-release-notes#updating-gradle).
+[Update Gradle](https://developer.android.com/build/releases/agp-4-2-0-release-notes.md.txt#updating-gradle).
 
 ### Optimizing Gradle builds for JDK 11
 
@@ -218,11 +230,15 @@ To potentially improve build performance, we recommend
 [testing your Gradle builds](https://developer.android.com/studio/build/profile-your-build) with the
 parallel garbage collector. In `gradle.properties` set the following:
 
-    org.gradle.jvmargs=-XX:+UseParallelGC
+```none
+org.gradle.jvmargs=-XX:+UseParallelGC
+```
 
 If there are other options already set in this field, add a new option:
 
-    org.gradle.jvmargs=-Xmx1536m -XX:+UseParallelGC
+```none
+org.gradle.jvmargs=-Xmx1536m -XX:+UseParallelGC
+```
 
 To measure build speed with different configurations, see
 [Profile your build](https://developer.android.com/studio/build/profile-your-build).
@@ -242,13 +258,15 @@ following to your `build.gradle` file:
 
 <br />
 
-    android {
-        packagingOptions {
-            dex {
-                useLegacyPackaging true
-            }
+```groovy
+android {
+    packagingOptions {
+        dex {
+            useLegacyPackaging true
         }
     }
+}
+```
 
 <br />
 
@@ -258,18 +276,20 @@ We recommend packaging C/C++ libraries in uncompressed form, because this
 results in a smaller app install size, smaller app download size, and faster app
 loading time for your users. However, if you want the Android Gradle plugin to
 package compressed C/C++ libraries when building your app, set
-[`useLegacyPackaging`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging)
+[`useLegacyPackaging`](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions.md.txt#uselegacypackaging)
 to `true` in your app's `build.gradle` file:
 
 <br />
 
-    android {
-        packagingOptions {
-            jniLibs {
-                useLegacyPackaging true
-            }
+```groovy
+android {
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
         }
     }
+}
+```
 
 <br />
 

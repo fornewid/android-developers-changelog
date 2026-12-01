@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/pip-remote-actions
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 If you want to add controls (play, pause, etc.) to your PiP window, create a
 [`RemoteAction`](https://developer.android.com/reference/android/app/RemoteAction.md.txt) for each control you want to add.
 

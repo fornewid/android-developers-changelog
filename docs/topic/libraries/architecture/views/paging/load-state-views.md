@@ -4,22 +4,22 @@ url: https://developer.android.com/topic/libraries/architecture/views/paging/loa
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/libraries/architecture/paging/load-state)
+[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/libraries/architecture/paging/load-state.md.txt)
 
 The Paging library tracks the state of load requests for paged data and exposes
-it through the [`LoadState`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState) class.
+it through the [`LoadState`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.md.txt) class.
 Your app can register a listener with the
-[`PagingDataAdapter`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter) to
+[`PagingDataAdapter`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter.md.txt) to
 receive information about the current state and update the UI accordingly. These
 states are provided from the adapter because they are synchronous with the UI.
 This means that your listener receives updates when the page load has been
 applied to the UI.
 
 A separate `LoadState` signal is provided for each
-[`LoadType`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType) and data source type
-(either [`PagingSource`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource) or
-[`RemoteMediator`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator)). The
-[`CombinedLoadStates`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates)
+[`LoadType`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType.md.txt) and data source type
+(either [`PagingSource`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource.md.txt) or
+[`RemoteMediator`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.md.txt)). The
+[`CombinedLoadStates`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates.md.txt)
 object provided by the listener provides information about the loading state
 from all of these signals. You can use this detailed information to display the
 appropriate loading indicators to your users.
@@ -30,21 +30,21 @@ The Paging library exposes the loading state for use in the UI through the
 `LoadState` object. `LoadState` objects take one of three forms depending on the
 current loading state:
 
-- If there is no active load operation and no error, then `LoadState` is a [`LoadState.NotLoading`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.NotLoading) object. This subclass also includes the [`endOfPaginationReached`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState#endOfPaginationReached()) property, which indicates whether the end of pagination has been reached.
-- If there is an active load operation, then `LoadState` is a [`LoadState.Loading`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.Loading) object.
-- If there is an error, then `LoadState` is a [`LoadState.Error`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.Error) object.
+- If there is no active load operation and no error, then `LoadState` is a [`LoadState.NotLoading`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.NotLoading.md.txt) object. This subclass also includes the [`endOfPaginationReached`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.md.txt#endOfPaginationReached()) property, which indicates whether the end of pagination has been reached.
+- If there is an active load operation, then `LoadState` is a [`LoadState.Loading`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.Loading.md.txt) object.
+- If there is an error, then `LoadState` is a [`LoadState.Error`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.Error.md.txt) object.
 
 There are two ways to use `LoadState` in your UI: using a listener, or using a
 special list adapter to present the loading state directly in the
-[`RecyclerView`](https://developer.android.com/reference/kotlin/androidx/recyclerview/widget/RecyclerView)
+[`RecyclerView`](https://developer.android.com/reference/kotlin/androidx/recyclerview/widget/RecyclerView.md.txt)
 list.
 
 ## Access the loading state with a listener
 
 To get the loading state for general use in your UI, use the
-[`loadStateFlow`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter#loadstateflow)
+[`loadStateFlow`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter.md.txt#loadstateflow)
 stream or the
-[`addLoadStateListener()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter#addloadstatelistener)
+[`addLoadStateListener()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter.md.txt#addloadstatelistener)
 method provided by your `PagingDataAdapter`. These mechanisms provide access to
 a `CombinedLoadStates` object that includes information about the `LoadState`
 behavior for each load type.
@@ -101,7 +101,7 @@ state information](https://developer.android.com/topic/libraries/architecture/vi
 ## Present the loading state with an adapter
 
 The Paging library provides another list adapter called
-[`LoadStateAdapter`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStateAdapter) for the
+[`LoadStateAdapter`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStateAdapter.md.txt) for the
 purpose of presenting the loading state directly in the displayed list of paged
 data. This adapter provides access to the current load state of the list, which
 you can pass to a custom view holder that displays the information.
@@ -212,9 +212,9 @@ class LoadStateViewHolder extends RecyclerView.ViewHolder {
 ```
 
 Next, create a class that implements `LoadStateAdapter`, and define the
-[`onCreateViewHolder()`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStateAdapter#onCreateViewHolder(android.view.ViewGroup,androidx.paging.LoadState))
+[`onCreateViewHolder()`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStateAdapter.md.txt#onCreateViewHolder(android.view.ViewGroup,androidx.paging.LoadState))
 and
-[`onBindViewHolder()`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStateAdapter#onBindViewHolder(androidx.recyclerview.widget.RecyclerView.ViewHolder,androidx.paging.LoadState))
+[`onBindViewHolder()`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStateAdapter.md.txt#onBindViewHolder(androidx.recyclerview.widget.RecyclerView.ViewHolder,androidx.paging.LoadState))
 methods. These methods create an instance of your custom view holder and bind
 the associated load state.
 
@@ -299,7 +299,7 @@ class ExampleLoadStateAdapter extends LoadStateAdapter<LoadStateViewHolder> {
 ### Display the loading state as a header or footer
 
 To display the loading progress in a header and a footer, call the
-[`withLoadStateHeaderAndFooter()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter#withloadstateheaderandfooter)
+[`withLoadStateHeaderAndFooter()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter.md.txt#withloadstateheaderandfooter)
 method from your `PagingDataAdapter` object:
 
 ### Kotlin
@@ -331,9 +331,9 @@ pagingAdapter
 ```
 
 You can instead call
-[`withLoadStateHeader()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter#withloadstateheader)
+[`withLoadStateHeader()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter.md.txt#withloadstateheader)
 or
-[`withLoadStateFooter()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter#withloadstatefooter)
+[`withLoadStateFooter()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingDataAdapter.md.txt#withloadstatefooter)
 if you want the `RecyclerView` list to display the loading state only in the
 header or only in the footer.
 
@@ -344,15 +344,15 @@ the load states for your `PagingSource` implementation and also for your
 `RemoteMediator` implementation, if one exists.
 
 For convenience, you can use the
-[`refresh`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates#refresh()),
-[`append`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates#append()), and
-[`prepend`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates#prepend())
+[`refresh`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates.md.txt#refresh()),
+[`append`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates.md.txt#append()), and
+[`prepend`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates.md.txt#prepend())
 properties from `CombinedLoadStates` to access a `LoadState` object for the
 appropriate load type. These properties generally defer to the load state from
 the `RemoteMediator` implementation if one exists; otherwise, they contain the
 appropriate load state from the `PagingSource` implementation. For more detailed
 information on the underlying logic, see the reference documentation for
-[`CombinedLoadStates`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates).
+[`CombinedLoadStates`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates.md.txt).
 
 ### Kotlin
 
@@ -415,10 +415,10 @@ For this reason, the convenience accessors work well for displaying the load
 state in a header or footer, but for other use cases you might need to
 specifically access the load state from either `PagingSource` or
 `RemoteMediator`. `CombinedLoadStates` provides the
-[`source`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates#source()) and
-[`mediator`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates#mediator())
+[`source`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates.md.txt#source()) and
+[`mediator`](https://developer.android.com/reference/kotlin/androidx/paging/CombinedLoadStates.md.txt#mediator())
 properties for this purpose. These properties each expose a
-[`LoadStates`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStates) object that
+[`LoadStates`](https://developer.android.com/reference/kotlin/androidx/paging/LoadStates.md.txt) object that
 contains the `LoadState` objects for `PagingSource` or `RemoteMediator`
 respectively:
 
@@ -550,6 +550,6 @@ events it needs and handle the new data when the appropriate criteria are met.
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Load and display paged data](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data)
-- [Page from network and database](https://developer.android.com/topic/libraries/architecture/paging/v3-network-db)
-- [Paging library overview](https://developer.android.com/topic/libraries/architecture/paging/v3-overview)
+- [Load and display paged data](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data.md.txt)
+- [Page from network and database](https://developer.android.com/topic/libraries/architecture/paging/v3-network-db.md.txt)
+- [Paging library overview](https://developer.android.com/topic/libraries/architecture/paging/v3-overview.md.txt)

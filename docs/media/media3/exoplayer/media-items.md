@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/media-items
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 The [playlist API](https://developer.android.com/guide/topics/media/exoplayer/playlists) is based on `MediaItem` instances, which can be
 conveniently built using `MediaItem.Builder`. Inside the player, a
 `MediaItem` is converted into a playable `MediaSource` by a

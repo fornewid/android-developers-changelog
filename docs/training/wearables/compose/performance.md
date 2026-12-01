@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/compose/performance
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/compose/llms.txt
+
 Performance on Wear OS is an essential consideration for apps, as many Wear OS
 devices have limited CPU and GPU resources compared to larger mobile devices.
 With the introduction of richer animations and dynamic effects in Material 3
@@ -22,9 +24,9 @@ techniques work as expected for your app.
 Start with the most effective performance tool types: baseline profiles
 (including startup profiles) and the R8 code optimizer.
 
-Update your [Compose](https://developer.android.com/jetpack/androidx/releases/compose) dependency to version 1.8 or higher, which introduced
+Update your [Compose](https://developer.android.com/jetpack/androidx/releases/compose.md.txt) dependency to version 1.8 or higher, which introduced
 several significant new features and improved the overall stability of the
-library. See the instructions in [Declaring dependencies](https://developer.android.com/jetpack/androidx/releases/compose#declaring_dependencies) to learn how to
+library. See the instructions in [Declaring dependencies](https://developer.android.com/jetpack/androidx/releases/compose.md.txt#declaring_dependencies) to learn how to
 update. To learn more, read our [blog about the 1.8 release](https://android-developers.googleblog.com/2025/04/whats-new-in-jetpack-compose-april-25.html) and the
 [What's New in Compose](https://youtu.be/IaNpcrCSDiI?si=1BFiIF3OH91AEBE8&t=36) I/O talk.
 
@@ -42,7 +44,7 @@ distributed with your app's APK for precompilation.
 Verify your baseline profiles using the following techniques:
 
 - Use macrobenchmark tests.
-- Use specific ADB commands to validate your app's profile configuration state. Steps for both of these techniques are explained in the [performance measurement and validation](https://developer.android.com/training/wearables/compose/performance#performance-measurement) guide.
+- Use specific ADB commands to validate your app's profile configuration state. Steps for both of these techniques are explained in the [performance measurement and validation](https://developer.android.com/training/wearables/compose/performance.md.txt#performance-measurement) guide.
 
 #### Startup Profiles
 
@@ -60,13 +62,13 @@ To get started, read [Create a Startup Profile](https://developer.android.com/to
 Use the [R8 compiler](https://developer.android.com/studio/build/shrink-code) to shrink and optimize apps. R8 removes unused code and
 resources, rewrites code to optimize runtime performance, and more.
 
-In the [improve performance Overview](https://developer.android.com/topic/performance/improving-overview) guides, read the considerations for
+In the [improve performance Overview](https://developer.android.com/topic/performance/improving-overview.md.txt) guides, read the considerations for
 R8, including key steps for [removing unused resources](https://developer.android.com/studio/build/shrink-code#shrink-resources).
 
 ## Performance Measurement and Validation
 
 To learn about general performance measurement strategies on Android,
-see [Overview of measuring app performance](https://developer.android.com/topic/performance/measuring-performance). This section describes some of
+see [Overview of measuring app performance](https://developer.android.com/topic/performance/measuring-performance.md.txt). This section describes some of
 the techniques discussed in that documentation.
 
 ### Choose a build variant for measurements
@@ -76,20 +78,22 @@ significant performance cost, doesn't use baseline profiles, and can make it
 hard to spot code issues that might be affecting performance.
 
 To accurately understand your app's performance, run your app in
-[release mode](https://developer.android.com/studio/run#changing-variant).
+[release mode](https://developer.android.com/studio/run.md.txt#changing-variant).
 
 Draw final conclusions on performance only from tests performed with apps
 running with release build options and on real devices.
 
 However, when benchmark testing, use the benchmark build variant, which has some
-key differences from release debugging. See the [Macrobenchmark setup guide](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview#set-up-app)
+key differences from release debugging. See the [Macrobenchmark setup guide](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt#set-up-app)
 for details.
 
 ### Validate your app's baseline profiles
 
 Start by inspecting the status of your profile:
 
-    adb shell dumpsys package dexopt | grep -A 1 $PACKAGE_NAME
+```bash
+adb shell dumpsys package dexopt | grep -A 1 $PACKAGE_NAME
+```
 
 If the status is not `status=speed-profile`, profile rules have not yet been
 applied to optimize the app.
@@ -99,7 +103,9 @@ and idle. To manually trigger this, run the following command after the app
 launches and enough time passes for the profile installer to bootstrap the
 profile in the background. This process typically takes about 40 seconds.
 
-    adb shell cmd package bg-dexopt-job
+```bash
+adb shell cmd package bg-dexopt-job
+```
 
 Then, re-run the previous command to verify that the status is `speed-profile`.
 
@@ -108,21 +114,21 @@ profile](https://developer.android.com/topic/performance/baselineprofiles#measur
 
 ### UI Automator API
 
-The [UI Automator API](https://developer.android.com/training/testing/other-components/ui-automator) automates interactions programmatically. Use this API
+The [UI Automator API](https://developer.android.com/training/testing/other-components/ui-automator.md.txt) automates interactions programmatically. Use this API
 to benchmark discrete pieces of UI when inspecting user journeys for potential
 optimizations.
 
 ### Macrobenchmark tests
 
 Macrobenchmarks test larger use cases of your app, especially app startup and
-complex UI manipulations. To get started, see the [implementation guide](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview).
+complex UI manipulations. To get started, see the [implementation guide](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt).
 
 For an example of using macrobenchmarks to validate the performance of
 baseline profiles, see the [performance samples](https://github.com/android/performance-samples/blob/main/MacrobenchmarkSample/baseBenchmarks/src/main/java/com/example/benchmark/macro/base/startup/StartupBenchmark.kt) on GitHub.
 
 ### JankStats Library
 
-Use the [JankStats library](https://developer.android.com/topic/performance/jankstats) to track and analyze performance problems in
+Use the [JankStats library](https://developer.android.com/topic/performance/jankstats.md.txt) to track and analyze performance problems in
 applications.
 
 For an example, see the [JankStats sample](https://github.com/android/performance-samples/tree/main/JankStatsSample) on GitHub.
@@ -130,7 +136,7 @@ For an example, see the [JankStats sample](https://github.com/android/performanc
 ### System Trace
 
 With the new animation types introduced by Material 3 Expressive, use the
-[System Trace](https://developer.android.com/studio/profile/cpu-profiler) feature in Android Studio to inspect and diagnose latency in
+[System Trace](https://developer.android.com/studio/profile/cpu-profiler.md.txt) feature in Android Studio to inspect and diagnose latency in
 potentially problematic user journeys. With this information, verify the content
 of your baseline profiles, and identify potential inefficiencies in your code
 logic.
@@ -145,7 +151,7 @@ your productivity and workflow.
 Android Studio provides several tools that can reduce the amount of time you
 spend identifying performance improvements.
 
-For example, using tools like [Live Edit](https://developer.android.com/develop/ui/compose/tooling/iterative-development) and [Composable Previews](https://developer.android.com/develop/ui/compose/tooling/previews),
+For example, using tools like [Live Edit](https://developer.android.com/develop/ui/compose/tooling/iterative-development.md.txt) and [Composable Previews](https://developer.android.com/develop/ui/compose/tooling/previews.md.txt),
 you can identify janky UI elements, along with the associated areas in your
 app's code, for performance improvements.
 
@@ -155,8 +161,8 @@ that accurately represents your target user base.
 This is especially important when migrating to Material 3 Expressive, which
 introduces features like flex fonts and shape morphing to your app.
 
-If you are migrating from views, check out out [migration guide](https://developer.android.com/develop/ui/compose/migrate/strategy) and our
-[best practices for Jetpack Compose performance](https://developer.android.com/develop/ui/compose/performance/bestpractices) to verify that your app's
+If you are migrating from views, check out our [migration guide](https://developer.android.com/develop/ui/compose/migrate/strategy.md.txt) and our
+[best practices for Jetpack Compose performance](https://developer.android.com/develop/ui/compose/performance/bestpractices.md.txt) to verify that your app's
 UIs are performant when using Jetpack Compose.
 
 ## Other resources

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/tooling
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Android Studio supports inspection of [`animate*AsState`](https://developer.android.com/develop/ui/compose/animation/value-based.md.txt#animate-as-state), [`Crossfade`](https://developer.android.com/develop/ui/compose/animation/composables-modifiers.md.txt#crossfade),
 [`rememberInfiniteTransition`](https://developer.android.com/develop/ui/compose/animation/value-based.md.txt#rememberinfinitetransition), [`AnimatedContent`](https://developer.android.com/develop/ui/compose/animation/composables-modifiers.md.txt#animatedcontent),
 [`updateTransition`](https://developer.android.com/develop/ui/compose/animation/value-based.md.txt#updateTransition), and [`AnimatedVisibility`](https://developer.android.com/develop/ui/compose/animation/composables-modifiers.md.txt#animatedvisibility) in

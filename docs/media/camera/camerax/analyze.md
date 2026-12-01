@@ -6,201 +6,377 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/media/camera/camerax/llms.txt
 
-The [image analysis](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt#analyze(androidx.camera.core.ImageProxy))
-use case provides your app with a CPU-accessible image on which you can
-perform image processing, computer vision, or machine learning inference. The
-application implements an
-[`analyze()`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt#analyze(androidx.camera.core.ImageProxy))
-method that is run on each frame.
+The [`ImageAnalysis`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt) use case provides your app with
+CPU-accessible image buffers or GPU-accessible hardware buffers for image
+processing, computer vision, or machine learning inference. Your app implements
+an [`ImageAnalysis.Analyzer`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt) that runs its
+[`analyze`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt#analyze(androidx.camera.core.ImageProxy)) method on each camera frame.
 
-To learn how to integrate Google's ML Kit with your CameraX app,
-see [ML Kit Analyzer](https://developer.android.com/media/camera/camerax/mlkitanalyzer.md.txt).
+Compared with building your own frame pipeline on Camera2 and
+[`ImageReader`](https://developer.android.com/reference/android/media/ImageReader.md.txt), `ImageAnalysis` lets you focus on the analysis
+itself. CameraX runs analysis alongside [`Preview`](https://developer.android.com/reference/androidx/camera/core/Preview.md.txt),
+[`VideoCapture`](https://developer.android.com/reference/androidx/camera/video/VideoCapture.md.txt), and `ImageCapture` in the same camera session,
+starts and stops it with your lifecycle, and drops frames when your analyzer
+falls behind so the preview stays smooth. It also delivers frames in the
+format your consumer expects (YUV, RGBA, NV21, or a GPU-accessible
+`HardwareBuffer`) with per-frame rotation metadata, so you don't write
+conversion or buffer-management code that behaves differently across devices.
 
-## Operating Modes
+For more information about integrating Google's ML Kit with CameraX, see
+[ML Kit Analyzer](https://developer.android.com/media/camera/camerax/mlkitanalyzer.md.txt).
 
-When the application's analysis pipeline can't keep up with CameraX's frame
-rate requirements, CameraX can be configured to drop frames in one of the following ways:
+## Operating modes
 
-- ***non-blocking*** (default): In this mode, the executor always caches the
-  latest image into an image buffer (similar to a queue with a depth of one)
-  while the application analyzes the previous image. If CameraX
-  receives a new image before the application finishes processing, the
-  new image is saved to the same buffer, overwriting the previous image.
-  Note that `ImageAnalysis.Builder.setImageQueueDepth()` has no effect in
-  this scenario, and the buffer contents are always overwritten.
-  You can enable this non-blocking mode by calling
-  `setBackpressureStrategy()` with
-  [`STRATEGY_KEEP_ONLY_LATEST`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#STRATEGY_KEEP_ONLY_LATEST).
-  For more information on executor implications, see the reference
-  documentation for
-  [`STRATEGY_KEEP_ONLY_LATEST`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#STRATEGY_KEEP_ONLY_LATEST).
+When your analysis pipeline can't keep up with CameraX's frame rate, CameraX
+drops frames using one of two backpressure strategies configured with
+[`setBackpressureStrategy`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setBackpressureStrategy(int)):
 
-- ***blocking*** : In this mode, the internal executor can add multiple images
-  to the internal image queue and begins dropping frames only when the queue is
-  full. The blocking occurs across the entire camera device scope: if the
-  camera device has multiple bound use cases, those uses cases will all be
-  blocked while CameraX is processing these images. For
-  example, when both preview and image analysis are bound to a Camera device,
-  then preview would also be blocked while CameraX is processing the images.
-  You can enable blocking mode is enabled by passing
-  [`STRATEGY_BLOCK_PRODUCER`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#STRATEGY_BLOCK_PRODUCER)
-  to
-  [`setBackpressureStrategy()`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setBackpressureStrategy(int)).
-  You can also configure the image queue depth by using
-  [ImageAnalysis.Builder.setImageQueueDepth()](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setImageQueueDepth(int)).
+| Mode | Strategy constant | Behavior | Best for |
+|---|---|---|---|
+| Non-blocking (default) | `STRATEGY_KEEP_ONLY_LATEST` | Caches only the latest image in a single-frame buffer. New frames overwrite unprocessed ones. [`setImageQueueDepth`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setImageQueueDepth(int)) has no effect. | High-latency or variable-time analyzers where `Preview` and other use cases must stay smooth, such as live text translation, product recognition, or accessibility apps that describe a scene aloud. |
+| Blocking | `STRATEGY_BLOCK_PRODUCER` | Buffers multiple images up to `setImageQueueDepth` before dropping frames. Stalls all bound use cases on the camera device, including `Preview`, when the queue is full. | Pipelines that must process every frame and run faster than the frame interval, with brief jitter tolerance, such as motion detection, item counting, or heart-rate estimation from a fingertip over the lens. |
 
-With a low latency and high performance analyzer where the total time to
-analyze an image is less than the duration of a CameraX frame
-(16ms for 60fps, for example), either operating mode provides a smooth overall
-experience. Blocking mode can still be helpful in some scenarios, such as
-when dealing with very brief system jitters.
+With a fast analyzer whose total processing time stays under one camera frame
+interval (such as less than 16 ms at 60 fps), either mode delivers smooth
+results. Blocking mode with a deeper queue helps absorb brief scheduling jitter
+without dropping frames. If your analyzer takes longer than the frame interval,
+use the default non-blocking mode so `ImageAnalysis` drops stale frames without
+stalling [`Preview`](https://developer.android.com/reference/androidx/camera/core/Preview.md.txt) or [`VideoCapture`](https://developer.android.com/reference/androidx/camera/video/VideoCapture.md.txt). For details
+on executor interactions, see
+[`STRATEGY_KEEP_ONLY_LATEST`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#STRATEGY_KEEP_ONLY_LATEST()) and
+[`STRATEGY_BLOCK_PRODUCER`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#STRATEGY_BLOCK_PRODUCER()).
 
-With a high latency and high performance analyzer, blocking mode with a
-longer queue is necessary to compensate for latency. Note, however, that the
-application can still process all frames.
+## Configure image analysis
 
-With a high latency and time-consuming analyzer (analyzer is unable to process all
-frames), a non-blocking mode might
-be a more appropriate choice, as frames have to be dropped for analysis path, but
-other concurrent bound use cases can still see all frames.
+Use [`ImageAnalysis.Builder`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt) to configure the frame
+format, resolution, rotation, and flow control.
 
-## Implementation
+### Output image format
 
-To use image analysis in your application, follow those steps:
+Choose the pixel format with
+[`setOutputImageFormat`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setOutputImageFormat(int)) based on what consumes the
+frames in your pipeline. The default format is
+[`OUTPUT_IMAGE_FORMAT_YUV_420_888`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#OUTPUT_IMAGE_FORMAT_YUV_420_888()). The following table lists the
+supported output image formats and their typical use cases:
 
-- Build an [`ImageAnalysis`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt) use case.
-- Create an [`ImageAnalysis.Analyzer`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt).
-- [Set your analyzer](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#setAnalyzer(java.util.concurrent.Executor,%20androidx.camera.core.ImageAnalysis.Analyzer)) to your `ImageAnalysis`.
-- [Bind](https://developer.android.com/reference/androidx/camera/lifecycle/ProcessCameraProvider.md.txt#bindToLifecycle(androidx.lifecycle.LifecycleOwner,%20androidx.camera.core.CameraSelector,%20androidx.camera.core.UseCase...)) your lifecycle owner, camera selector, and `ImageAnalysis` use case to the lifecycle.
+| Format constant | `ImageProxy.getFormat` | Data access and notes | Typical use cases |
+|---|---|---|---|
+| `OUTPUT_IMAGE_FORMAT_YUV_420_888` | `ImageFormat.YUV_420_888` | Three Y, U, and V planes in `getPlanes`. Offers the lowest conversion overhead. | Barcode and QR code scanning in retail, ticketing, and payment apps, which use only the Y (luma) plane. Document scanners that detect page edges and exposure meters that measure luminance. |
+| `OUTPUT_IMAGE_FORMAT_RGBA_8888` | `PixelFormat.RGBA_8888` | Single plane in `planes[0].buffer` packed in red, green, blue, alpha order. Other planes aren't used. | Image classification and object detection models, such as LiteRT models, that expect RGB input tensors. Color-based tasks such as color pickers and paint-matching apps. |
+| `OUTPUT_IMAGE_FORMAT_NV21` | `ImageFormat.YUV_420_888` | Three planes (Y, U, and V) where the U and V planes have pixel stride 2, storing interleaved VU bytes readable from `planes[2]`. Requires CameraX 1.5.0 and later. If you call `getImage`, the underlying `android.media.Image` can differ in plane layout or dimensions from `ImageProxy`. | Native C or C++ pipelines, such as OpenCV or FFmpeg, face-detection SDKs, and video-calling or security encoders that expect NV21 frames from the legacy `Camera` API. |
+| `OUTPUT_IMAGE_FORMAT_PRIVATE` | `ImageFormat.PRIVATE` | Zero-copy GPU-accessible `HardwareBuffer` using `getHardwareBuffer` in CameraX 1.7.0 and later. Requires a capability check. `getPlanes` returns an empty array. | GPU-delegated ML inference, such as pose estimation, hand tracking, and background segmentation, where avoiding CPU readback keeps latency low enough for real-time results. |
 
-Immediately after binding, CameraX sends images to your registered analyzer.
-After completing analysis, call
-[`ImageAnalysis.clearAnalyzer()`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#clearAnalyzer())
-or unbind the `ImageAnalysis` use case to stop analysis.
+When you select [`OUTPUT_IMAGE_FORMAT_RGBA_8888`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#OUTPUT_IMAGE_FORMAT_RGBA_8888()), CameraX converts
+images from YUV to RGBA and packs bytes into the first plane's
+[`ByteBuffer`](https://developer.android.com/reference/java/nio/ByteBuffer.md.txt) in this repeating order:
 
-### Build ImageAnalysis use case
+    ImageProxy.getPlanes()[0].buffer[0]: red
+    ImageProxy.getPlanes()[0].buffer[1]: green
+    ImageProxy.getPlanes()[0].buffer[2]: blue
+    ImageProxy.getPlanes()[0].buffer[3]: alpha
 
-[`ImageAnalysis`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt) connects
-your analyzer (an image consumer) to CameraX, which is an image producer.
-Applications can use
-[`ImageAnalysis.Builder`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt)
-to build an `ImageAnalysis` object. With the `ImageAnalysis.Builder`,
-application can configure the following:
+### Resolution and aspect ratio
 
-- Image output parameters:
-  - Format: CameraX supports [`YUV_420_888`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#OUTPUT_IMAGE_FORMAT_YUV_420_888) and [`RGBA_8888`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#OUTPUT_IMAGE_FORMAT_RGBA_8888) through [`setOutputImageFormat(int)`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis.Builder.md.txt#setOutputImageFormat(kotlin.Int)). The default format is `YUV_420_888`.
-  - [Resolution](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetResolution(android.util.Size)) and [AspectRatio](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetAspectRatio(int)): You can set either of these parameters, but note that you can't set both values at the same time.
-  - [Rotation](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetRotation(int)).
-  - [Target Name](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetName(java.lang.String)): Use this parameter for debugging purposes.
-- Image flow controls:
-  - [Background executor](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setBackgroundExecutor(java.util.concurrent.Executor))
-  - [Image queue (between analyzer and CamaraX) depth](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setImageQueueDepth(int))
-  - [Back pressure strategy](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setBackpressureStrategy(int))
+Specify preferred dimensions and aspect ratios using
+[`setResolutionSelector`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setResolutionSelector(androidx.camera.core.resolutionselector.ResolutionSelector)). By default, `ImageAnalysis`
+targets 640x480. Request a specific resolution, such as 1280x720 with a 16:9
+aspect ratio strategy, when your ML model expects a fixed input size or when you
+want to bound per-frame processing cost on low-end hardware, such as kiosk
+scanners. The exact output resolution depends on device hardware capabilities.
+For more information about configuring resolutions, see
+[Camera resolution](https://developer.android.com/media/camera/camerax/configuration.md.txt#resolution).
 
-Applications can set either the resolution or the aspect ratio, but not
-both. The exact output resolution depends on the application's requested size
-(or aspect ratio) and hardware capabilities and might differ from the requested
-size or ratio. For information about the resolution matching algorithm, see
-the documentation for
-[`setTargetResolution()`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetResolution(android.util.Size))
+### Image rotation
 
-An application can configure the output image pixels to be in YUV (default)
-or RGBA color spaces. When setting an RGBA output format, CameraX internally
-converts images from YUV to RGBA color space and packs image bits into the
-[`ByteBuffer`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.PlaneProxy.md.txt#getBuffer())
-of the ImageProxy's first plane (the other two planes are not used) with the
-following sequence:
+By default, CameraX passes buffers to your analyzer in sensor orientation and
+reports the clockwise rotation needed to make the image upright in
+[`imageProxy.imageInfo.rotationDegrees`](https://developer.android.com/reference/androidx/camera/core/ImageInfo.md.txt#getRotationDegrees()). If your
+analyzer requires already-rotated pixel buffers on Android 6.0 (API level 23)
+and higher, call
+[`setOutputImageRotationEnabled(true)`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Builder.md.txt#setOutputImageRotationEnabled(boolean)).
+That option adds per-frame rotation overhead and isn't supported with
+[`OUTPUT_IMAGE_FORMAT_PRIVATE`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#OUTPUT_IMAGE_FORMAT_PRIVATE()).
 
-    ImageProxy.getPlanes()[0].buffer[0]: alpha
-    ImageProxy.getPlanes()[0].buffer[1]: red
-    ImageProxy.getPlanes()[0].buffer[2]: green
-    ImageProxy.getPlanes()[0].buffer[3]: blue
-    ...
+## Create and set an analyzer
 
-When performing complicated image analysis where the device can't keep
-up with the frame rate, you can configure CameraX to drop frames with
-the strategies described in [Operating Modes](https://developer.android.com/media/camera/camerax/analyze.md.txt#operating-modes) section of this topic.
+Implement [`ImageAnalysis.Analyzer`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt) and override
+`analyze(ImageProxy)`. Register your analyzer with
+[`setAnalyzer`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#setAnalyzer(java.util.concurrent.Executor,%20androidx.camera.core.ImageAnalysis.Analyzer)) and unregister it with
+[`clearAnalyzer`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#clearAnalyzer()) when analysis is finished. Calling
+`setAnalyzer` replaces any previously registered analyzer, and you can call it
+before or after binding the use case.
 
-### Create your analyzer
+Inside `analyze(ImageProxy)`, do the following:
 
-Applications can create analyzers by implementing the
-[`ImageAnalysis.Analyzer`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt)
-interface and overriding
-[`analyze(ImageProxy image)`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.Analyzer.md.txt#analyze(androidx.camera.core.ImageProxy)).
-In each analyzer, applications receive an
-[`ImageProxy`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt), which is a wrapper
-for [Media.Image](https://developer.android.com/reference/android/media/Image.md.txt).
-The image format can be queried with
-[`ImageProxy.getFormat()`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#getFormat()).
-The format is one of the following values that the application
-provides with the `ImageAnalysis.Builder`:
+1. Process the frame within your frame budget (such as under 32 ms at 30 fps) or use `STRATEGY_KEEP_ONLY_LATEST`.
+2. For CPU-accessible formats (`OUTPUT_IMAGE_FORMAT_YUV_420_888`, `OUTPUT_IMAGE_FORMAT_RGBA_8888`, and [`OUTPUT_IMAGE_FORMAT_NV21`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#OUTPUT_IMAGE_FORMAT_NV21())), verify the format with [`imageProxy.getFormat`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#getFormat()), then read pixel planes through [`imageProxy.getPlanes`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#getPlanes()) or convert to a [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt) with [`imageProxy.toBitmap`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#toBitmap()).
+3. Close the [`ImageProxy`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt) with [`imageProxy.close`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#close()) in a `finally` block so CameraX can deliver subsequent frames. If you access the wrapped [`android.media.Image`](https://developer.android.com/reference/android/media/Image.md.txt) with [`imageProxy.getImage`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#getImage()), never close it directly because closing `ImageProxy` releases the underlying image safely.
 
-- `ImageFormat.RGBA_8888` if the app requested `OUTPUT_IMAGE_FORMAT_RGBA_8888`.
-- `ImageFormat.YUV_420_888` if the app requested `OUTPUT_IMAGE_FORMAT_YUV_420_888`.
+## Bind image analysis to a lifecycle
 
-See the [Build ImageAnalysis use case](https://developer.android.com/media/camera/camerax/analyze.md.txt#build-use-case)
-for color space configurations and where the pixel bytes can be retrieved.
+Bind `ImageAnalysis` and `Preview` together using a
+[`SessionConfig`](https://developer.android.com/reference/androidx/camera/core/SessionConfig.md.txt) and
+[`ProcessCameraProvider.bindToLifecycle`](https://developer.android.com/reference/androidx/camera/lifecycle/ProcessCameraProvider.md.txt#bindToLifecycle(androidx.lifecycle.LifecycleOwner,%20androidx.camera.core.CameraSelector,%20androidx.camera.core.SessionConfig)). You can add
+other use cases to the same `SessionConfig`, such as
+[`VideoCapture`](https://developer.android.com/reference/androidx/camera/video/VideoCapture.md.txt) for an app that shows a preview, runs
+segmentation, and records video at the same time. Supported combinations and
+resolutions vary by device; see [Concurrent use cases](https://developer.android.com/media/camera/camerax/architecture.md.txt#combine-use-cases). For
+more information about lifecycle binding and camera controls, see the
+[CameraX API model](https://developer.android.com/media/camera/camerax/architecture.md.txt#api-model) and
+[Control camera output](https://developer.android.com/media/camera/camerax/configuration.md.txt#camera-output).
 
-Inside an analyzer, the application should do the following:
-
-1. Analyze a given frame as quickly as possible, preferably within the given frame rate time limit (for example, less than 32ms for 30 fps case). If the application can't analyze a frame quickly enough, consider one of the [supported frame dropping mechanisms](https://developer.android.com/media/camera/camerax/analyze.md.txt#operating-modes).
-2. Release the `ImageProxy` to CameraX by calling [`ImageProxy.close()`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#close()). Note that you shouldn't call the wrapped Media.Image's close function (`Media.Image.close()`).
-
-Applications can use the wrapped `Media.Image` inside ImageProxy directly.
-Just do not call `Media.Image.close()` on the wrapped image as this would break
-the image sharing mechanism inside CameraX; instead, use
-[`ImageProxy.close()`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#close())
-to release the underlying `Media.Image` to CameraX.
-
-### Configure your analyzer for ImageAnalysis
-
-Once you've created an analyzer, use
-[`ImageAnalysis.setAnalyzer()`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#setAnalyzer(java.util.concurrent.Executor,%20androidx.camera.core.ImageAnalysis.Analyzer))
-to register it to begin analysis. Once you're finished with analysis, use
-[`ImageAnalysis.clearAnalyzer()`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#clearAnalyzer())
-to remove the registered analyzer.
-
-Only one active analyzer can be configured for image analysis. Calling
-`ImageAnalysis.setAnalyzer()` replaces the registered analyzer if it already
-exists. Applications can set a new analyzer at any time, before or after binding
-the use case.
-
-### Bind the ImageAnalysis to a Lifecycle
-
-> [!NOTE]
-> **Note:** This step is common to all CameraX use cases. See the [CameraX API model](https://developer.android.com/media/camera/camerax/architecture.md.txt#api-model) for more information about binding and lifecycle customization.
-
-It is highly recommended to bind the your `ImageAnalysis` to an existing
-AndroidX lifecycle with the
-[`ProcessCameraProvider.bindToLifecycle()`](https://developer.android.com/reference/androidx/camera/lifecycle/ProcessCameraProvider.md.txt#bindToLifecycle(androidx.lifecycle.LifecycleOwner,%20androidx.camera.core.CameraSelector,%20androidx.camera.core.UseCase...))
-function. Note that the `bindToLifecycle()` function returns the selected
-[`Camera`](https://developer.android.com/reference/androidx/camera/core/Camera.md.txt) device, which can be used
-to fine tune advanced settings such as exposure and others. See [this guide](https://developer.android.com/media/camera/camerax/configuration.md.txt#camera-output) for more information about controlling camera output.
-
-The following example combines everything from the previous steps, binding
-CameraX `ImageAnalysis` and `Preview` use cases to a `lifeCycle` owner:
+### Kotlin
 
 ```kotlin
-val imageAnalysis = ImageAnalysis.Builder()
-    // enable the following line if RGBA output is needed.
-    // .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
-    .setTargetResolution(Size(1280, 720))
-    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-    .build()
-imageAnalysis.setAnalyzer(executor, ImageAnalysis.Analyzer { imageProxy ->
-    val rotationDegrees = imageProxy.imageInfo.rotationDegrees
-    // insert your code here.
-    ...
-    // after done, release the ImageProxy object
-    imageProxy.close()
-})
+suspend fun bindAnalysis(
+    context: Context,
+    lifecycleOwner: LifecycleOwner,
+    analysisExecutor: Executor,
+    surfaceProvider: Preview.SurfaceProvider,
+) {
+    val cameraProvider = ProcessCameraProvider.awaitInstance(context)
 
-cameraProvider.bindToLifecycle(this as LifecycleOwner, cameraSelector, imageAnalysis, preview)
+    // Pair 1280x720 with a 16:9 AspectRatioStrategy so CameraX selects
+    // 16:9 candidates before applying ResolutionStrategy.
+    val resolutionSelector = ResolutionSelector.Builder()
+        .setAspectRatioStrategy(
+            AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY
+        )
+        .setResolutionStrategy(
+            ResolutionStrategy(
+                Size(1280, 720),
+                ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
+            )
+        )
+        .build()
+
+    val imageAnalysis = ImageAnalysis.Builder()
+        .setResolutionSelector(resolutionSelector)
+        // Non-blocking mode drops stale frames so Preview stays smooth
+        // when frame processing takes longer than the frame interval.
+        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+        .build()
+
+    imageAnalysis.setAnalyzer(analysisExecutor) { imageProxy ->
+        try {
+            // Apply rotationDegrees so coordinates stay upright without
+            // spending CPU cycles rotating the pixel buffer.
+            val rotationDegrees = imageProxy.imageInfo.rotationDegrees
+            processFrame(imageProxy, rotationDegrees)
+        } finally {
+            // Closing ImageProxy returns the buffer to CameraX so new
+            // frames keep arriving. Never close imageProxy.image directly.
+            imageProxy.close()
+        }
+    }
+
+    val preview = Preview.Builder().build()
+    preview.setSurfaceProvider(surfaceProvider)
+
+    // Bundling both use cases in one SessionConfig keeps preview and
+    // analysis synchronized within the same camera capture session.
+    val sessionConfig = SessionConfig(preview, imageAnalysis)
+    cameraProvider.bindToLifecycle(
+        lifecycleOwner,
+        CameraSelector.DEFAULT_BACK_CAMERA,
+        sessionConfig,
+    )
+}
+```
+
+### Java
+
+```java
+void bindAnalysis(Context context, LifecycleOwner lifecycleOwner,
+        Executor analysisExecutor,
+        Preview.SurfaceProvider surfaceProvider) {
+    Executor mainExecutor = ContextCompat.getMainExecutor(context);
+    ListenableFuture<ProcessCameraProvider> providerFuture =
+            ProcessCameraProvider.getInstance(context);
+
+    // Initialize asynchronously to avoid blocking the UI thread, and
+    // run bindToLifecycle on mainExecutor as required by CameraX.
+    providerFuture.addListener(() -> {
+        try {
+            ProcessCameraProvider cameraProvider = providerFuture.get();
+            bindAnalysisUseCases(cameraProvider, lifecycleOwner,
+                    analysisExecutor, surfaceProvider);
+        } catch (ExecutionException | InterruptedException e) {
+            Log.e(TAG, "Failed to get the camera provider", e);
+        }
+    }, mainExecutor);
+}
+
+void bindAnalysisUseCases(ProcessCameraProvider cameraProvider,
+        LifecycleOwner lifecycleOwner, Executor analysisExecutor,
+        Preview.SurfaceProvider surfaceProvider) {
+    // Pair 1280x720 with a 16:9 AspectRatioStrategy so CameraX selects
+    // 16:9 candidates before applying ResolutionStrategy.
+    int fallbackRule =
+            ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER;
+    ResolutionSelector resolutionSelector =
+            new ResolutionSelector.Builder()
+                    .setAspectRatioStrategy(
+                            AspectRatioStrategy
+                                    .RATIO_16_9_FALLBACK_AUTO_STRATEGY)
+                    .setResolutionStrategy(new ResolutionStrategy(
+                            new Size(1280, 720), fallbackRule))
+                    .build();
+
+    ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
+            .setResolutionSelector(resolutionSelector)
+            // Non-blocking mode drops stale frames so Preview stays smooth
+            // when frame processing runs slower than the frame interval.
+            .setBackpressureStrategy(
+                    ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+            .build();
+
+    imageAnalysis.setAnalyzer(analysisExecutor, imageProxy -> {
+        try {
+            // Apply rotationDegrees so coordinates stay upright without
+            // spending CPU cycles rotating the pixel buffer.
+            int rotationDegrees =
+                    imageProxy.getImageInfo().getRotationDegrees();
+            processFrame(imageProxy, rotationDegrees);
+        } finally {
+            // Closing ImageProxy returns the buffer to CameraX so new
+            // frames keep arriving. Never close imageProxy.getImage().
+            imageProxy.close();
+        }
+    });
+
+    Preview preview = new Preview.Builder().build();
+    preview.setSurfaceProvider(surfaceProvider);
+
+    // Bundling both use cases in one SessionConfig keeps preview and
+    // analysis synchronized within the same camera capture session.
+    SessionConfig sessionConfig = new SessionConfig(preview, imageAnalysis);
+    cameraProvider.bindToLifecycle(
+            lifecycleOwner,
+            CameraSelector.DEFAULT_BACK_CAMERA,
+            sessionConfig);
+}
+```
+
+## Analyze frames on the GPU
+
+In CameraX 1.7.0 and later on Android 10 (API level 29) and higher, you can
+configure `ImageAnalysis` to output
+[`OUTPUT_IMAGE_FORMAT_PRIVATE`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#OUTPUT_IMAGE_FORMAT_PRIVATE()) frames backed by a GPU-sampled
+[`HardwareBuffer`](https://developer.android.com/reference/android/hardware/HardwareBuffer.md.txt) for zero-copy OpenGL or Vulkan inference
+pipelines, such as GPU-delegated pose estimation, hand tracking, or background
+segmentation.
+
+First, check whether the camera supports `OUTPUT_IMAGE_FORMAT_PRIVATE` using
+[`getImageAnalysisCapabilities`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis.md.txt#getImageAnalysisCapabilities(androidx.camera.core.CameraInfo))
+on `ImageAnalysis` and
+[`isOutputFormatSupported`](https://developer.android.com/reference/androidx/camera/core/ImageAnalysisCapabilities.md.txt#isOutputFormatSupported(int)). When
+`OUTPUT_IMAGE_FORMAT_PRIVATE` is active, keep these requirements in mind:
+
+- `ImageProxy.getPlanes` returns an empty array. Read frames through [`ImageProxy.getHardwareBuffer`](https://developer.android.com/reference/androidx/camera/core/ImageProxy.md.txt#getHardwareBuffer()), which requires Android 9 (API level 28) and higher (`OUTPUT_IMAGE_FORMAT_PRIVATE` itself requires Android 10 (API level 29) and higher).
+- You must close each `HardwareBuffer` returned by `getHardwareBuffer` before calling `imageProxy.close`.
+- `setOutputImageRotationEnabled(true)` is unsupported and throws `IllegalArgumentException` when you call `build`.
+- `ImageProxy.toBitmap` is unsupported and throws `IllegalArgumentException`.
+
+### Kotlin
+
+```kotlin
+val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
+val cameraInfo = cameraProvider.getCameraInfo(cameraSelector)
+val capabilities = ImageAnalysis.getImageAnalysisCapabilities(cameraInfo)
+
+// PRIVATE format isn't available on every device, so check capability
+// before configuring it and fall back to YUV_420_888 for CPU access.
+val useGpuBuffer = capabilities.isOutputFormatSupported(
+    ImageAnalysis.OUTPUT_IMAGE_FORMAT_PRIVATE
+)
+val outputFormat = if (useGpuBuffer) {
+    ImageAnalysis.OUTPUT_IMAGE_FORMAT_PRIVATE
+} else {
+    ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888
+}
+
+val imageAnalysis = ImageAnalysis.Builder()
+    .setOutputImageFormat(outputFormat)
+    .build()
+
+imageAnalysis.setAnalyzer(analysisExecutor) { imageProxy ->
+    try {
+        // Guard on useGpuBuffer because YUV_420_888 images on API 28+
+        // also return a HardwareBuffer. Close HardwareBuffer before
+        // ImageProxy so native memory isn't leaked.
+        if (
+            useGpuBuffer &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+        ) {
+            val hardwareBuffer = imageProxy.hardwareBuffer
+            if (hardwareBuffer != null) {
+                try {
+                    // Process on the GPU to avoid a CPU readback copy.
+                    processHardwareBuffer(hardwareBuffer)
+                } finally {
+                    hardwareBuffer.close()
+                }
+            }
+        } else {
+            processYuvPlanes(imageProxy)
+        }
+    } finally {
+        // Close ImageProxy after HardwareBuffer so CameraX can deliver
+        // new frames even if processing throws.
+        imageProxy.close()
+    }
+}
+```
+
+### Java
+
+```java
+CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
+CameraInfo cameraInfo = cameraProvider.getCameraInfo(cameraSelector);
+ImageAnalysisCapabilities capabilities =
+        ImageAnalysis.getImageAnalysisCapabilities(cameraInfo);
+
+// PRIVATE format isn't available on every device, so check capability
+// before configuring it and fall back to YUV_420_888 for CPU access.
+boolean useGpuBuffer = capabilities.isOutputFormatSupported(
+        ImageAnalysis.OUTPUT_IMAGE_FORMAT_PRIVATE);
+int outputFormat = useGpuBuffer
+        ? ImageAnalysis.OUTPUT_IMAGE_FORMAT_PRIVATE
+        : ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888;
+
+ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
+        .setOutputImageFormat(outputFormat)
+        .build();
+
+imageAnalysis.setAnalyzer(analysisExecutor, imageProxy -> {
+    try {
+        // Guard on useGpuBuffer because YUV_420_888 images on API 28+
+        // also return a HardwareBuffer. Close HardwareBuffer before
+        // ImageProxy so native memory isn't leaked.
+        if (useGpuBuffer
+                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try (HardwareBuffer hardwareBuffer =
+                    imageProxy.getHardwareBuffer()) {
+                if (hardwareBuffer != null) {
+                    // Process on the GPU to avoid a CPU readback copy.
+                    processHardwareBuffer(hardwareBuffer);
+                }
+            }
+        } else {
+            processYuvPlanes(imageProxy);
+        }
+    } finally {
+        // Close ImageProxy after HardwareBuffer so CameraX can deliver
+        // new frames even if processing throws.
+        imageProxy.close();
+    }
+});
 ```
 
 ## Additional resources
 
-To learn more about CameraX, see the following additional resources.
+For more information about CameraX, see the following resources.
 
 ### Codelab
 
@@ -209,5 +385,9 @@ To learn more about CameraX, see the following additional resources.
 
 ### Code sample
 
-- 
-- [CameraX sample apps](https://github.com/android/camera-samples/)
+- [Camera Samples catalog](https://github.com/android/camera-samples) (see the Luminosity, Image Labeling, and QR Scanner samples)
+
+### Related guides
+
+  - [ML Kit Analyzer](https://developer.android.com/media/camera/camerax/mlkitanalyzer.md.txt)
+  - [Transform output](https://developer.android.com/media/camera/camerax/transform-output.md.txt)

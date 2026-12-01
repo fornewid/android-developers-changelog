@@ -4,11 +4,13 @@ url: https://developer.android.com/games/playgames/native-pc/migrate_api_sdk
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/llms.txt
+
 If your Google Play Games on PC Native games directly call the [Play Billing
 APIs](https://developers.google.com/android-publisher#subscriptions), you must migrate your game to use the PC SDK.
 
-Depending on the game engine you are using, you can integrate the [`C++ SDK`](https://developer.android.com/games/playgames/native-pc/setup#c++)
-or the [`C# SDK`](https://developer.android.com/games/playgames/native-pc/setup#c).
+Depending on the game engine you are using, you can integrate the [`C++ SDK`](https://developer.android.com/games/playgames/native-pc/setup.md.txt#c++)
+or the [`C# SDK`](https://developer.android.com/games/playgames/native-pc/setup.md.txt#c).
 Refer to the [sample](https://github.com/playgameservices/native-pc-sdk-sample/)
 projects that demonstrate examples that can be used to migrate
 your Native game to SDK.
@@ -54,7 +56,7 @@ SDK](https://developer.android.com/games/playgames/native-pc/setup#step-4) as ea
 secure environment for your game's runtime.
 
 > [!NOTE]
-> **Note:** You can use [Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg) for your in-game authentication.
+> **Note:** You can use [Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg.md.txt) for your in-game authentication.
 
 ### Get product list
 
@@ -62,14 +64,14 @@ In the API solution, your backend server retrieves the product list using the
 Play Developer API [`inappproduct.gets`](https://developers.google.com/android-publisher/api-ref/rest/v3/inappproducts/get) endpoint.
 
 In the SDK, retrieve the in-app product list directly on the client using the
-[`QueryProductDetails`](https://developer.android.com/games/playgames/native-pc/billing#step-2) function.
+[`QueryProductDetails`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-2) function.
 
 ### Get purchases
 
 In the API solution, your backend server retrieves user purchases using the Play
 Developer API [`purchases.products.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.products/get) endpoint.
 
-In the SDK, use the [`QueryPurchases`](https://developer.android.com/games/playgames/native-pc/billing#step-1) function directly from your game
+In the SDK, use the [`QueryPurchases`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-1) function directly from your game
 client.
 
 ### Launch purchase flow
@@ -78,11 +80,11 @@ In the API solution, launching the purchase flow requires calling multiple
 endpoints for setup and acquiring the necessary tokens.
 
 In the SDK, launch the process by calling the `BillingClient`'s
-[`LaunchPurchaseFlow`](https://developer.android.com/games/playgames/native-pc/billing#step-3) function. The SDK handles all necessary work.
+[`LaunchPurchaseFlow`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-3) function. The SDK handles all necessary work.
 
 ### Process the purchase
 
-[Processing the user's purchase](https://developer.android.com/games/playgames/native-pc/billing#step-4)
+[Processing the user's purchase](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-4)
 involves acknowledging and consuming the purchase after successfully validating
 that it is legitimate. Both API-solution and SDK-solution recommends the steps
 to be completed from your backend for security purposes.
@@ -91,14 +93,14 @@ The process is similar for both API-solution and SDK-solution:
 
 After retrieving the [purchaseToken](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.products/get) from the purchase, such as
 [ProductPurchase.purchaseToken](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.products) in the API solution or
-[ProductPurchaseDetails](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/query-purchases-result-value#product_purchase_details)'s [purchase_token](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/product-purchase-details#purchase_token) in the SDK solution,
-send it to your backend for [verification](https://developer.android.com/google/play/billing/security#verify).
+[ProductPurchaseDetails](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/query-purchases-result-value.md.txt#product_purchase_details)'s [purchase_token](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/product-purchase-details.md.txt#purchase_token) in the SDK solution,
+send it to your backend for [verification](https://developer.android.com/google/play/billing/security.md.txt#verify).
 
 Once it is verified, your backend can securely [acknowledge](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.products/acknowledge) or [consume](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.products/consume)
 the purchase after granting the entitlement.
 
 > [!WARNING]
-> **Warning:** SDK-solution exposes [AcknowledgePurchase](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client#classgoogle_1_1play_1_1billing_1_1_billing_client_1ae2885b0119c6c9bf7e4eb51147ba6e74) and [ConsumePurchase](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client#classgoogle_1_1play_1_1billing_1_1_billing_client_1a952bb4e38e8000318b54fb02beb971b6) functions to be called from the client-side but this is not recommended and requires allow-listing.
+> **Warning:** SDK-solution exposes [AcknowledgePurchase](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client.md.txt#classgoogle_1_1play_1_1billing_1_1_billing_client_1ae2885b0119c6c9bf7e4eb51147ba6e74) and [ConsumePurchase](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client.md.txt#classgoogle_1_1play_1_1billing_1_1_billing_client_1a952bb4e38e8000318b54fb02beb971b6) functions to be called from the client-side but this is not recommended and requires allow-listing.
 
 ## Submit for testing
 
@@ -110,5 +112,5 @@ Games using the SDK must be packaged in Windows App Bundle format and uploaded
 through **Play Console**. Refer to the documentation to package your game in
 Windows App Bundle for:
 
-- Self managed publishing: [Installer publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed#convert-wab)
-- Play managed publishing: [Play managed publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation#package-wab)
+- Self managed publishing: [Installer publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt#convert-wab)
+- Play managed publishing: [Play managed publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation.md.txt#package-wab)

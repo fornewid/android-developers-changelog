@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/theming/darktheme
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with theming in Compose. [Color Scheme - Material Design 3 →](https://developer.android.com/jetpack/compose/designsystems/material3#color-scheme) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
@@ -71,23 +73,23 @@ are recommended options:
 These options map directly to `AppCompat.DayNight` modes:
 
 - Light:
-  [`MODE_NIGHT_NO`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#MODE_NIGHT_NO()).
+  [`MODE_NIGHT_NO`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate.md.txt#MODE_NIGHT_NO()).
 
 - Dark:
-  [`MODE_NIGHT_YES`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#MODE_NIGHT_YES()).
+  [`MODE_NIGHT_YES`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate.md.txt#MODE_NIGHT_YES()).
 
 - System default:
-  [`MODE_NIGHT_FOLLOW_SYSTEM`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#MODE_NIGHT_FOLLOW_SYSTEM()).
+  [`MODE_NIGHT_FOLLOW_SYSTEM`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate.md.txt#MODE_NIGHT_FOLLOW_SYSTEM()).
 
 To switch the theme, do the following:
 
 - On API level 31 and above, use
-  [`UiModeManager#setApplicationNightMode`](https://developer.android.com/reference/android/app/UiModeManager#setApplicationNightMode(int))
+  [`UiModeManager#setApplicationNightMode`](https://developer.android.com/reference/android/app/UiModeManager.md.txt#setApplicationNightMode(int))
   to let the system know what theme your app runs. This lets the system match
   the theme during the splash screen.
 
 - On API level 30 and below, use
-  [`AppCompatDelegate.setDefaultNightMode()`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate#setDefaultNightMode(int))
+  [`AppCompatDelegate.setDefaultNightMode()`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate.md.txt#setDefaultNightMode(int))
   to switch the theme.
 
 > [!NOTE]
@@ -116,7 +118,7 @@ Dark isn't applied due to the automatic theme switching.
 
 Force Dark can be controlled on specific views with the
 `android:forceDarkAllowed` layout attribute or with
-[`setForceDarkAllowed()`](https://developer.android.com/reference/android/view/View#setForceDarkAllowed(boolean)).
+[`setForceDarkAllowed()`](https://developer.android.com/reference/android/view/View.md.txt#setForceDarkAllowed(boolean)).
 
 ## Web content
 
@@ -170,7 +172,7 @@ white. Use the `?android:attr/colorBackground` theme attribute instead.
 ### Configuration changes
 
 When the app's theme changes, either through the system setting or AppCompat, it
-triggers a [`uiMode`](https://developer.android.com/reference/android/content/res/Configuration#uiMode)
+triggers a [`uiMode`](https://developer.android.com/reference/android/content/res/Configuration.md.txt#uiMode)
 configuration change. This means activities are automatically recreated.
 
 In some cases, you might want an app to handle the configuration change. For
@@ -185,7 +187,7 @@ An app can handle the implementation of dark theme by declaring that each
         android:configChanges="uiMode" />
 
 When an `Activity` declares that it handles configuration changes, its
-[`onConfigurationChanged()`](https://developer.android.com/reference/android/app/Activity#onConfigurationChanged(android.content.res.Configuration))
+[`onConfigurationChanged()`](https://developer.android.com/reference/android/app/Activity.md.txt#onConfigurationChanged(android.content.res.Configuration))
 method is called when there is a theme change.
 
 To check what the current theme is, apps can run code like this:
@@ -215,4 +217,4 @@ switch (currentNightMode) {
 ```
 
 > [!NOTE]
-> **Note:** To learn more about configuration changes, how to restrict Activity recreation if needed, and how to react to those configuration changes from the View system and Jetpack Compose, check out the [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes) page.
+> **Note:** To learn more about configuration changes, how to restrict Activity recreation if needed, and how to react to those configuration changes from the View system and Jetpack Compose, check out the [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt) page.

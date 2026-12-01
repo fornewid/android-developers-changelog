@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/support-connecte
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 Connected displays extend the [desktop windowing](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-desktop-windowing.md.txt) experience to standard
 phones, giving users access to large screens from their mobile devices. This
 capability opens up new possibilities for app interaction and user productivity.

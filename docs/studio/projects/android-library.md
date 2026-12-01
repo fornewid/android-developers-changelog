@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/projects/android-library
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/projects/llms.txt
+
 An Android library is structurally the same as an Android app module.
 It includes everything needed to build an app, including source code,
 resource files, and an Android manifest.
@@ -27,7 +29,7 @@ then add the library as a dependency for each app module.
 
 This page explains how to create and use an Android library
 module. For guidance on how to publish a library, see
-[Publish your library](https://developer.android.com/build/publish-library)
+[Publish your library](https://developer.android.com/build/publish-library.md.txt)
 
 ## Create a library module
 
@@ -49,7 +51,7 @@ To create a new library module in your project, proceed as follows:
 
 Once the Gradle project sync completes, the library module appears in
 the **Project** pane. If you don't see the new module
-folder, make sure the pane is displaying the [**Android** view](https://developer.android.com/studio/projects#ProjectFiles).
+folder, make sure the pane is displaying the [**Android** view](https://developer.android.com/studio/projects.md.txt#ProjectFiles).
 
 ### Convert an app module to a library module
 
@@ -161,7 +163,7 @@ consuming build. This lets the library be automatically deduplicated if
 it is used in multiple places.
 
 > [!NOTE]
-> **Note:** If you can't publish your library to a Maven repository, you can consume the JAR or AAR file directly using the process described in the [Add your AAR or JAR as a dependency](https://developer.android.com/studio/projects/android-library#psd-add-aar-jar-dependency) section. In this case, you must manually manage any transitive dependencies of that AAR.
+> **Note:** If you can't publish your library to a Maven repository, you can consume the JAR or AAR file directly using the process described in the [Add your AAR or JAR as a dependency](https://developer.android.com/studio/projects/android-library.md.txt#psd-add-aar-jar-dependency) section. In this case, you must manually manage any transitive dependencies of that AAR.
 
 To use your Android library's code in another app module in a different project,
 proceed as follows:
@@ -294,7 +296,7 @@ Implicitly making attributes private prevents users of your library
 from receiving code completion suggestions from internal library resources
 and lets users rename or remove private resources without breaking
 clients of your library. Private resources are filtered out of code completion,
-and the [lint tool](https://developer.android.com/studio/write/lint) warns you when you try
+and the [lint tool](https://developer.android.com/studio/write/lint.md.txt) warns you when you try
 to reference a private resource.
 
 
@@ -352,7 +354,7 @@ following behaviors and limitations.
   against a target that includes the external library.
 
   Note that both the library module and the dependent app must
-  declare the external library in their manifest files in a [`<uses-library>`](https://developer.android.com/guide/topics/manifest/uses-library-element) element.
+  declare the external library in their manifest files in a [`<uses-library>`](https://developer.android.com/guide/topics/manifest/uses-library-element.md.txt) element.
 - **The app module's `minSdkVersion` must be equal to or
   greater than the version defined by the library.**
 
@@ -424,7 +426,7 @@ following behaviors and limitations.
   app](https://developer.android.com/studio/build/shrink-code).
 -
   **Testing a library module is nearly the same as
-  [testing an app.](https://developer.android.com/studio/test)**
+  [testing an app.](https://developer.android.com/studio/test.md.txt)**
 
 
   The main difference is that the library and its dependencies are
@@ -454,7 +456,7 @@ entries:
 - `/public.txt`
 - `/assets/`
 - `/libs/name.jar`
-- `/jni/abi_name/name.so` (where <var translate="no">abi_name</var> is one of the [Android-supported ABIs](https://developer.android.com/ndk/guides/abis#sa))
+- `/jni/abi_name/name.so` (where <var translate="no">abi_name</var> is one of the [Android-supported ABIs](https://developer.android.com/ndk/guides/abis.md.txt#sa))
 - `/proguard.txt`
 - `/lint.jar`
 - `/api.jar`

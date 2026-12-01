@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 [Video](https://www.youtube.com/watch?v=qfqh9soEKNg)
 
 ### [Google Play Games on PC](https://google.play/business/programs/new-to-play/)
@@ -18,10 +20,10 @@ Google Play Games on PC is expanding to more regions and including more games lo
 
 | Update | Details |
 |---|---|
-| Gameplay experience | Users can turn on the microphone features for supported games and select the screen resolution up to 4K based on their preference. Check out the guide for best practices on [dynamic display](https://developer.android.com/games/playgames/graphics#dynamic-display). |
+| Gameplay experience | Users can turn on the microphone features for supported games and select the screen resolution up to 4K based on their preference. Check out the guide for best practices on [dynamic display](https://developer.android.com/games/playgames/graphics.md.txt#dynamic-display). |
 | Country availability | Google Play Games on PC is now available to players in [120+ countries](https://support.google.com/googleplay/answer/11358071) as of July 13, 2023, subject to device and account eligibility. |
-| In game ads | You can now monetize ads in your Google Play Games on PC games; simply add them back and publish a new build. Check out [this guide](https://developer.android.com/games/playgames/ad-guidance) for more details. |
-| Keyboard remapping | [Keyboard remapping](https://developer.android.com/games/playgames/input-sdk-start#key-remapping) is now integrated into the new version of the Input SDK. You can now choose to allow Google Play Games on PC to handle keyboard remapping with minimal work. |
+| In game ads | You can now monetize ads in your Google Play Games on PC games; simply add them back and publish a new build. Check out [this guide](https://developer.android.com/games/playgames/ad-guidance.md.txt) for more details. |
+| Keyboard remapping | [Keyboard remapping](https://developer.android.com/games/playgames/input-sdk-start.md.txt#key-remapping) is now integrated into the new version of the Input SDK. You can now choose to allow Google Play Games on PC to handle keyboard remapping with minimal work. |
 | PC Spec | Google Play Games on PC allows for a limited experience when installed on a PC that doesn't meet the [minimum requirements](https://support.google.com/googleplay/answer/11358071). |
 
 ![](http://developer.android.com/static/images/games/CheckIconNew.png)
@@ -30,22 +32,22 @@ Google Play Games on PC is expanding to more regions and including more games lo
 
 Resource type
 
-### [Get started](http://developer.android.com/games/playgames/start)
+### [Get started](http://developer.android.com/games/playgames/start.md.txt)
 
 Review the steps required to submit your game for distribution on Google Play Games. Resource type
 
-### [Check requirements](http://developer.android.com/games/playgames/pc-compatibility)
+### [Check requirements](http://developer.android.com/games/playgames/pc-compatibility.md.txt)
 
 Check requirements for PC compatibility, graphics configuration, device input, and cross-device play. Resource type
 
-### [Test your game](http://developer.android.com/games/playgames/development-test)
+### [Test your game](http://developer.android.com/games/playgames/development-test.md.txt)
 
 Make design or tooling changes from testing your games and troubleshoot with the developer emulator. Resource type
 
-### [Publish and deploy](http://developer.android.com/games/playgames/development-package)
+### [Publish and deploy](http://developer.android.com/games/playgames/development-package.md.txt)
 
 Verify the requirements for your game and submit it to the production track. ![](http://developer.android.com/static/images/logos/google-play-games.svg)
 
 ## Now available on PC
 
-Experience bigger, bolder versions of select mobile games on Google Play Games on PC [Explore](https://play.google.com/googleplaygames)
+Experience bigger, bolder versions of select mobile games on Google Play Games on PC [Explore](https://google.play/games)

@@ -4,21 +4,23 @@ url: https://developer.android.com/develop/ui/views/components/settings/customiz
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/components/settings/llms.txt
+
 # Customize your settings
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 This document describes how to customize
-[`Preference`](https://developer.android.com/jetpack/androidx/releases/preference) objects in your hierarchy.
+[`Preference`](https://developer.android.com/jetpack/androidx/releases/preference.md.txt) objects in your hierarchy.
 
 ## Find preferences
 
 To access an individual `Preference`, such as when getting or setting a
 `Preference` value, use
-[`PreferenceFragmentCompat.findPreference()`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat#findPreference(java.lang.CharSequence)).
+[`PreferenceFragmentCompat.findPreference()`](https://developer.android.com/reference/androidx/preference/PreferenceFragmentCompat.md.txt#findPreference(java.lang.CharSequence)).
 This method searches the entire hierarchy for a `Preference` with the given key.
 
 For example, to access an
-[`EditTextPreference`](https://developer.android.com/reference/androidx/preference/EditTextPreference) with a
+[`EditTextPreference`](https://developer.android.com/reference/androidx/preference/EditTextPreference.md.txt) with a
 key of `"signature"`, do the following:
 
 ```xml
@@ -106,13 +108,13 @@ value, and a `ListPreference` must show the selected list entry. You might also
 have `Preference` objects that need to update their summary based on internal or
 external app state---for example, a `Preference` that displays a version
 number. You can do this by using a
-[`SummaryProvider`](https://developer.android.com/reference/androidx/preference/Preference.SummaryProvider).
+[`SummaryProvider`](https://developer.android.com/reference/androidx/preference/Preference.SummaryProvider.md.txt).
 
 ### Use a SimpleSummaryProvider
 
-[`ListPreference`](https://developer.android.com/reference/androidx/preference/ListPreference.SimpleSummaryProvider)
+[`ListPreference`](https://developer.android.com/reference/androidx/preference/ListPreference.SimpleSummaryProvider.md.txt)
 and
-[`EditTextPreference`](https://developer.android.com/reference/androidx/preference/EditTextPreference.SimpleSummaryProvider)
+[`EditTextPreference`](https://developer.android.com/reference/androidx/preference/EditTextPreference.SimpleSummaryProvider.md.txt)
 include simple `SummaryProvider` implementations that automatically display the
 saved `Preference` value as the summary. If no value is saved, they display "Not
 set."
@@ -121,9 +123,9 @@ To enable these implementations from XML, set
 `app:useSimpleSummaryProvider="true"`.
 
 Alternatively, in code you can use
-[`ListPreference.SimpleSummaryProvider.getInstance()`](https://developer.android.com/reference/androidx/preference/ListPreference.SimpleSummaryProvider#getInstance())
+[`ListPreference.SimpleSummaryProvider.getInstance()`](https://developer.android.com/reference/androidx/preference/ListPreference.SimpleSummaryProvider.md.txt#getInstance())
 and
-[`EditTextPreference.SimpleSummaryProvider.getInstance()`](https://developer.android.com/reference/androidx/preference/EditTextPreference.SimpleSummaryProvider#getInstance())
+[`EditTextPreference.SimpleSummaryProvider.getInstance()`](https://developer.android.com/reference/androidx/preference/EditTextPreference.SimpleSummaryProvider.md.txt#getInstance())
 to get the simple `SummaryProvider` instance and then set it on the
 `Preference`, as shown in the following example:
 
@@ -144,7 +146,7 @@ editTextPreference.setSummaryProvider(EditTextPreference.SimpleSummaryProvider.g
 ### Use a custom SummaryProvider
 
 You can create your own `SummaryProvider` and override
-[`provideSummary()`](https://developer.android.com/reference/androidx/preference/Preference.SummaryProvider#provideSummary(T))
+[`provideSummary()`](https://developer.android.com/reference/androidx/preference/Preference.SummaryProvider.md.txt#provideSummary(T))
 to customize the summary whenever it is requested by the `Preference`. For
 example, the following `EditTextPreference` displays the length of its saved
 value as the summary:
@@ -202,7 +204,7 @@ when no saved value exists.
 
 Within an `EditTextPreference` dialog, you can customize text field behavior by
 attaching an
-[`OnBindEditTextListener`](https://developer.android.com/reference/androidx/preference/EditTextPreference.OnBindEditTextListener).
+[`OnBindEditTextListener`](https://developer.android.com/reference/androidx/preference/EditTextPreference.OnBindEditTextListener.md.txt).
 This listener is invoked when the dialog is shown to the user.
 
 As an example, you can customize a dialog to accept only numbers. First, create
@@ -253,7 +255,7 @@ A `Preference` can have a specific action when tapped. For example, a
 `Preference` can act as a link to a separate part of your app. To add an action
 to a `Preference`, you can set an `Intent` on the `Preference` directly or you
 can set an
-[`OnPreferenceClickListener`](https://developer.android.com/reference/androidx/preference/Preference.OnPreferenceClickListener)
+[`OnPreferenceClickListener`](https://developer.android.com/reference/androidx/preference/Preference.OnPreferenceClickListener.md.txt)
 for more specific logic.
 
 ### Set an Intent
@@ -261,7 +263,7 @@ for more specific logic.
 You can set an `Intent` on a `Preference` to launch a new `Fragment`,
 `Activity`, or separate app whenever the `Preference` is tapped. This is the
 same as using
-[`Context.startActivity()`](https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent))
+[`Context.startActivity()`](https://developer.android.com/reference/android/content/Context.md.txt#startActivity(android.content.Intent))
 with a given `Intent`.
 
 You can set an `Intent` in XML using a nested `<intent>` tag. The following

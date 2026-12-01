@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/accessibility/merging-clea
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/accessibility/llms.txt
+
 As accessibility services navigate through elements on the screen, it is
 important that these elements are grouped, separated, or even hidden at the
 right granularity. When every single low-level composable in your screen is

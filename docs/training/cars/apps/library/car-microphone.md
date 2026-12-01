@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/library/car-microphone
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 You can use your car's [`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt) and [`CarAudioRecord`](https://developer.android.com/reference/androidx/car/app/media/CarAudioRecord.md.txt) API
 to grant your app access to the user's car microphone. Users must grant
 permission to your app to access the car microphone. Your app can record and

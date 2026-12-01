@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/time-pickers-di
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 [Time pickers](https://developer.android.com/develop/ui/compose/components/time-pickers.md.txt) often appear in dialogs. You can use a relatively generic and
 minimal implementation of a dialog, or you can implement a custom dialog with
 more flexibility.
@@ -24,11 +26,11 @@ fun DialWithDialogExample(
     onConfirm: (TimePickerState) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val currentTime = Calendar.getInstance()
+    val currentTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
 
     val timePickerState = rememberTimePickerState(
-        initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
-        initialMinute = currentTime.get(Calendar.MINUTE),
+        initialHour = currentTime.hour,
+        initialMinute = currentTime.minute,
         is24Hour = true,
     )
 
@@ -95,11 +97,11 @@ fun AdvancedTimePickerExample(
     onDismiss: () -> Unit,
 ) {
 
-    val currentTime = Calendar.getInstance()
+    val currentTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
 
     val timePickerState = rememberTimePickerState(
-        initialHour = currentTime.get(Calendar.HOUR_OF_DAY),
-        initialMinute = currentTime.get(Calendar.MINUTE),
+        initialHour = currentTime.hour,
+        initialMinute = currentTime.minute,
         is24Hour = true,
     )
 
@@ -108,9 +110,9 @@ fun AdvancedTimePickerExample(
 
     /** The icon used for the icon button that switches from dial to input */
     val toggleIcon = if (showDial) {
-        Icons.Filled.EditCalendar
+        AppIcons.EditCalendar
     } else {
-        Icons.Filled.AccessTime
+        AppIcons.AccessTime
     }
 
     AdvancedTimePickerDialog(
@@ -119,7 +121,7 @@ fun AdvancedTimePickerExample(
         toggle = {
             IconButton(onClick = { showDial = !showDial }) {
                 Icon(
-                    imageVector = toggleIcon,
+                    painter = rememberVectorPainter(toggleIcon),
                     contentDescription = "Time picker type toggle",
                 )
             }

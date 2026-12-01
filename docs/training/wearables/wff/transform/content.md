@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/transform/content
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/transform/llms.txt
+
 While `Transform` lets you change the appearance of elements or groups of
 elements, there might be occasions where you want to switch between a list of
 behaviors based on some condition. This is analogous to a `switch` statement

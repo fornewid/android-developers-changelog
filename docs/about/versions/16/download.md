@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/download
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 If you are a developer with a supported Google Pixel device, you can manually
 update that device to the latest build for testing and development. Flashing a
 factory image requires a full device reset, so make sure to [back up your
@@ -41,7 +43,7 @@ that supports WebUSB, such as Chrome or Edge 79+.
 
 Android Flash Tool guides you step-by-step through the process of flashing your
 device---there's no need to have tools installed---but you do need to unlock your
-device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options#enable). For
+device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable). For
 complete instructions, see the [Android Flash Tool
 documentation](https://source.android.com/setup/contribute/flash).
 
@@ -62,7 +64,7 @@ performing automated testing.
 After you back up your device data and download the matching system image, you
 can [flash the image onto your device](https://developers.google.com/android/images#instructions).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/download#public) at any
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/download.md.txt#public) at any
 time.
 
 ### Device factory images

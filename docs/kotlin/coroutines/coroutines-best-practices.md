@@ -4,6 +4,8 @@ url: https://developer.android.com/kotlin/coroutines/coroutines-best-practices
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/kotlin/coroutines/llms.txt
+
 This page presents several best practices that have a positive impact by making
 your app more scalable and testable when using coroutines.
 
@@ -270,31 +272,11 @@ the current screen, it could be managed by the `Application` class or a
 
 ## Inject TestDispatchers in tests
 
-An instance of
-[`TestDispatcher`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-dispatcher/index.html)
-should be injected into your classes in tests. There are two available
-implementations in the
-[`kotlinx-coroutines-test` library](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-test/):
-
-- [`StandardTestDispatcher`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-standard-test-dispatcher.html):
-  Queues up coroutines started on it with a scheduler, and executes
-  them when the test thread is not busy. You can suspend the test thread to let
-  other queued coroutines run using methods such as
-  [`advanceUntilIdle`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/advance-until-idle.html).
-
-- [`UnconfinedTestDispatcher`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-unconfined-test-dispatcher.html):
-  Runs new coroutines eagerly, in a blocking way. This generally makes writing
-  tests easier, but gives you less control over how coroutines are
-  executed during the test.
-
-See the documentation of each dispatcher implementation for additional details.
-
-To test coroutines, use the
-[`runTest`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html)
-coroutine builder. `runTest` uses a
-[`TestCoroutineScheduler`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-coroutine-scheduler/index.html)
-to skip delays in tests and to allow you to control virtual time. You can also
-use this scheduler to create additional test dispatchers as needed.
+Inject a `TestDispatcher` into your classes in tests, and share one
+`TestCoroutineScheduler` across all test dispatchers for deterministic
+execution. See the [`kotlinx-coroutines-test` documentation](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/) for
+`runTest`, `StandardTestDispatcher`, and `UnconfinedTestDispatcher`, and
+[Testing Kotlin coroutines on Android](https://developer.android.com/kotlin/coroutines/test.md.txt) for replacing `Dispatchers.Main`.
 
 
 ```kotlin
@@ -319,17 +301,6 @@ class ArticlesRepositoryTest {
 ```
 
 <br />
-
-All `TestDispatchers` should share the same scheduler. This allows you to
-run all your coroutine code on the single test thread to make your tests
-deterministic. `runTest` will wait for all coroutines that are on the same
-scheduler or are children of the test coroutine to complete before returning.
-
-> [!NOTE]
-> **Note:** The above works best if no other `Dispatchers` are used in the code under test. This is why it's not recommended to hardcode `Dispatchers` in your classes.
-
-> [!NOTE]
-> **Note:** The coroutine testing APIs changed significantly in kotlinx.coroutines 1.6.0. See the [migration guide](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-test/MIGRATION.md) if you need to migrate from the previous testing APIs.
 
 ## Avoid GlobalScope
 
@@ -399,16 +370,11 @@ Learn more about `GlobalScope` and its alternatives in the
 
 ## Make your coroutine cancellable
 
-Cancellation in coroutines is cooperative, which means that when a coroutine's
-`Job` is cancelled, the coroutine isn't cancelled until it suspends or checks
-for cancellation. If you do blocking operations in a coroutine, make sure
-that the coroutine is *cancellable*.
-
-For example, if you're reading multiple files from disk, before you start
-reading each file, check whether the coroutine was cancelled. One way to
-check for cancellation is by calling the
-[`ensureActive`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html)
-function.
+Cancellation in coroutines is cooperative: a coroutine isn't canceled until it
+suspends or checks for cancellation. See [Cancellation](https://kotlinlang.org/docs/coroutines-cancellation.html) in the
+Kotlin documentation. On Android, this matters when a coroutine does blocking
+work, such as reading files from disk: check for cancellation before each file
+with [`ensureActive`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html).
 
 
 ```kotlin
@@ -425,9 +391,6 @@ someScope.launch {
 All suspend functions from `kotlinx.coroutines` such as `withContext` and
 `delay` are cancellable. If your coroutine calls them, you shouldn't need to do
 any additional work.
-
-For more information about cancellation in coroutines, check out the
-[Cancellation in coroutines blog post](https://medium.com/androiddevelopers/cancellation-in-coroutines-aa6b90163629).
 
 ## Watch out for exceptions
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/ndk/guides/graphics/validation-layer
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ndk/guides/graphics/llms.txt
+
 Most explicit graphics APIs don't perform error-checking because doing so can
 result in a performance penalty. Vulkan has *validation layers* that provide
 error-checking during development, avoiding the performance penalty in the
@@ -347,7 +349,7 @@ must be true:
 
 - Apps targeting Android 11 (API level 30) or higher only: Your target Android
   manifest file includes the following
-  [`meta-data`](https://developer.android.com/guide/topics/manifest/meta-data-element) element:
+  [`meta-data`](https://developer.android.com/guide/topics/manifest/meta-data-element.md.txt) element:
 
   ```xml
   <meta-data android:name="com.android.graphics.injectLayers.enable"
@@ -383,12 +385,12 @@ Bridge (adb)](https://developer.android.com/studio/command-line/adb), as follows
      /data/local/tmp/libVkLayer_khronos_validation.so .
    $ adb shell run-as com.example.myapp ls libVkLayer_khronos_validation.so
    ```
-3. [Enable the layer](https://developer.android.com/ndk/guides/graphics/validation-layer#enable-layers-outside-app).
+3. [Enable the layer](https://developer.android.com/ndk/guides/graphics/validation-layer.md.txt#enable-layers-outside-app).
 
 #### Load a validation layer binary from another APK
 
 You can use `adb` to [install an APK](https://developer.android.com/studio/command-line/adb#move) that
-contains the layer and then [enable the layer](https://developer.android.com/ndk/guides/graphics/validation-layer#enable-layers-outside-app).
+contains the layer and then [enable the layer](https://developer.android.com/ndk/guides/graphics/validation-layer.md.txt#enable-layers-outside-app).
 
 ```
 adb install --abi abi path_to_apk

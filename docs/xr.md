@@ -22,31 +22,31 @@ Build lightweight, additive experiences that help users in everyday life on the 
 
 ## Choose your preferred platform
 
-Create apps for the next generation of computing using [familiar Android development tools](https://developer.android.com/develop/xr/jetpack-xr-sdk), popular game engines ([Unity](https://unity.com/), [Godot](https://godotengine.org/), and [Unreal Engine](https://www.unrealengine.com)), the open standards of [OpenXR](https://openxr.org/), or the widely-accessible [WebXR](https://immersiveweb.dev/).
+Create apps for the next generation of computing using [familiar Android development tools](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt), popular game engines ([Unity](https://unity.com/), [Godot](https://godotengine.org/), and [Unreal Engine](https://www.unrealengine.com)), the open standards of [OpenXR](https://openxr.org/), or the widely-accessible [WebXR](https://immersiveweb.dev/).
 
-### [Jetpack XR SDK](http://developer.android.com/develop/xr/jetpack-xr-sdk)
+### [Jetpack XR SDK](http://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt)
 
-Bring your existing, 2D Android compatibile app to XR with minimal development. Create differentiated app experiences for any type of XR device with Jetpack libraries, Android Studio, the emulator, and your preferred 3D tools. [Develop with Jetpack XR SDK](http://developer.android.com/develop/xr/jetpack-xr-sdk)
+Bring your existing, 2D Android compatibile app to XR with minimal development. Create differentiated app experiences for any type of XR device with Jetpack libraries, Android Studio, the emulator, and your preferred 3D tools. [Develop with Jetpack XR SDK](http://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt)
 
-### [Unity](http://developer.android.com/develop/xr/unity)
+### [Unity](http://developer.android.com/develop/xr/unity.md.txt)
 
-Get full access to Unity's content production features, and easily bring apps from other platforms to Android XR. Ensure smooth development with performance optimization tools, a large asset store, and a strong community. [Develop with Unity](http://developer.android.com/develop/xr/unity)
+Get full access to Unity's content production features, and easily bring apps from other platforms to Android XR. Ensure smooth development with performance optimization tools, a large asset store, and a strong community. [Develop with Unity](http://developer.android.com/develop/xr/unity.md.txt)
 
-### [OpenXR](http://developer.android.com/develop/xr/openxr)
+### [OpenXR](http://developer.android.com/develop/xr/openxr.md.txt)
 
-Streamline development with OpenXR's royalty-free open standard. Build anywhere using a common set of APIs to develop XR apps that work across a range of devices. [Develop with OpenXR](http://developer.android.com/develop/xr/openxr)
+Streamline development with OpenXR's royalty-free open standard. Build anywhere using a common set of APIs to develop XR apps that work across a range of devices. [Develop with OpenXR](http://developer.android.com/develop/xr/openxr.md.txt)
 
-### [Godot](http://developer.android.com/develop/xr/godot)
+### [Godot](http://developer.android.com/develop/xr/godot.md.txt)
 
-Create lightweight, open-source XR apps. Godot supports Android XR out of the box with the OpenXR Vendors plugin. [Develop with Godot](http://developer.android.com/develop/xr/godot)
+Create lightweight, open-source XR apps. Godot supports Android XR out of the box with the OpenXR Vendors plugin. [Develop with Godot](http://developer.android.com/develop/xr/godot.md.txt)
 
-### [Unreal Engine](http://developer.android.com/develop/xr/unreal)
+### [Unreal Engine](http://developer.android.com/develop/xr/unreal.md.txt)
 
-Build immersive experiences using the high-fidelity Unreal Engine. Leverage existing OpenXR support and the native VR Template to get started immediately. [Develop with Unreal Engine](http://developer.android.com/develop/xr/unreal)
+Build immersive experiences using the high-fidelity Unreal Engine. Leverage existing OpenXR support and the native VR Template to get started immediately. [Develop with Unreal Engine](http://developer.android.com/develop/xr/unreal.md.txt)
 
-### [WebXR](http://developer.android.com/develop/xr/web)
+### [WebXR](http://developer.android.com/develop/xr/web.md.txt)
 
-Use the power of web technologies to build XR experiences directly in a browser. WebXR makes extended reality available to anyone with a device and a supported web browser. [Develop with WebXR](http://developer.android.com/develop/xr/web)
+Use the power of web technologies to build XR experiences directly in a browser. WebXR makes extended reality available to anyone with a device and a supported web browser. [Develop with WebXR](http://developer.android.com/develop/xr/web.md.txt)
 
 ## Start designing for Android XR
 
@@ -84,23 +84,23 @@ Users can add, remove, and update tasks by speaking to the app, showcasing a han
 ### [Android Dev Summit](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda)
 
 We're back in person with Android Dev Summit, along with a dedicated track for Android XR! Check out [the agenda](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda), and tune in to the talks to learn the latest about both Android XR and other products and features for developers across Android.
-[Read more](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda) [![](http://developer.android.com/static/images/spot-icons/android-games.svg)](http://developer.android.com/develop/xr/openxr/spatial-containers)
+[Read more](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda) [![](http://developer.android.com/static/images/spot-icons/android-games.svg)](http://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)
 
-### [Updates for game engines](http://developer.android.com/develop/xr/openxr/spatial-containers)
+### [Updates for game engines](http://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)
 
 Spatial Containers bring volumetric windowing to Android XR through OpenXR and Spatial API Version 4!
 
 Render 3D OpenXR content inside a bounded 3D box that coexists alongside 2D spatial panels.
-[Read more](http://developer.android.com/develop/xr/openxr/spatial-containers)
+[Read more](http://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)
 
 ## Share your feedback
 
-[![](http://developer.android.com/static/images/picto-icons/bug.svg)](http://developer.android.com/develop/xr/support#report-issues)
+[![](http://developer.android.com/static/images/picto-icons/bug.svg)](http://developer.android.com/develop/xr/support.md.txt#report-issues)
 
-### [Android XR issue tracker](http://developer.android.com/develop/xr/support#report-issues)
+### [Android XR issue tracker](http://developer.android.com/develop/xr/support.md.txt#report-issues)
 
-Report issues, track bugs, and give feedback about Android XR. [![](http://developer.android.com/static/images/picto-icons/game-controller.svg)](http://developer.android.com/develop/xr/support#game-engines)
+Report issues, track bugs, and give feedback about Android XR. [![](http://developer.android.com/static/images/picto-icons/game-controller.svg)](http://developer.android.com/develop/xr/support.md.txt#game-engines)
 
-### [Support for game engines](http://developer.android.com/develop/xr/support#game-engines)
+### [Support for game engines](http://developer.android.com/develop/xr/support.md.txt#game-engines)
 
 Report issues, track bugs, and give feedback about Android XR development with game engines.

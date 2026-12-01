@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/libraries/architecture/appstate/state-b
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/appstate/llms.txt
+
 > [!WARNING]
 > **Experimental:** AppState is in alpha. Its APIs are subject to change. File bugs and feedback using the [Transform issue tracker](https://issuetracker.google.com/issues/new?component=2302904&template=2430547) or [StateStore issue tracker](https://issuetracker.google.com/issues/new?component=2302751&template=2430521).
 

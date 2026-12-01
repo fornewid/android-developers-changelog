@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/authorization
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/llms.txt
+
 Authentication establishes who someone is, and is commonly referred to as user
 sign-up or sign-in. Authorization is the process of granting or rejecting access
 to data or resources. For example, your app requests a user's consent to access

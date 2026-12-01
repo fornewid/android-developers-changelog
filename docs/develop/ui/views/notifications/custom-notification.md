@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/notifications/custom-notific
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/notifications/llms.txt
+
 To make your notifications look their best across different versions of Android,
 use the [standard notification template](https://developer.android.com/training/notify-user/build-notification) to build your notifications. If you
 want to provide more content in your notification, consider using one of the

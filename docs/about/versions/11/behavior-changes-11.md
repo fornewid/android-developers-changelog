@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/behavior-changes-11
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/llms.txt
+
 Like earlier releases, Android 11 includes behavior changes that may
 affect your app. The following behavior changes apply exclusively to apps
 that are targeting Android 11 or higher. If your app sets
@@ -24,7 +26,7 @@ privacy, including the following:
   access](https://developer.android.com/about/versions/11/privacy/location#background-location):** Users must be directed to system settings in order to grant the background location permission to apps.
 - **[Package visibility](https://developer.android.com/about/versions/11/privacy/package-visibility.md.txt):** When an app queries for the list of installed apps on the device, the returned list is filtered.
 
-To learn more, see the [Privacy](https://developer.android.com/about/versions/11/privacy) page.
+To learn more, see the [Privacy](https://developer.android.com/about/versions/11/privacy.md.txt) page.
 
 ## Security
 

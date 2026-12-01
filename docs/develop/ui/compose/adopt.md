@@ -4,9 +4,11 @@ url: https://developer.android.com/develop/ui/compose/adopt
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/adopt/llms.txt
+
 ## Adopt Compose for Teams
 
-Give your developers the modern toolkit that speeds and simplifies Android adaptive UI development. Read more to learn why adopting Compose can help your team develop apps optimized for all display sizes and device form factors. [Video](https://www.youtube.com/watch?v=djsqFDCUQrk) [Get started](http://developer.android.com/develop/ui/compose/adopt/for-large-teams)
+Give your developers the modern toolkit that speeds and simplifies Android adaptive UI development. Read more to learn why adopting Compose can help your team develop apps optimized for all display sizes and device form factors. [Video](https://www.youtube.com/watch?v=djsqFDCUQrk) [Get started](http://developer.android.com/develop/ui/compose/adopt/for-large-teams.md.txt)
 
 ### [Less code](http://developer.android.com/jetpack/compose/why-adopt#less-code)
 
@@ -28,15 +30,15 @@ Concise Kotlin DSL APIs, and out-of-the-box Material Design give your teams easi
 
 Your team can easily leverage skills for building with Compose to designing for different screens, and gain productivity benefits across your app's supported form factors.
 
-### [Mobile, desktop, cars, XR](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes)
+### [Mobile, desktop, cars, XR](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt)
 
 Develop UIs that provide your users an optimal experience across any display size.
 
-### [Wear OS](http://developer.android.com/training/wearables/compose)
+### [Wear OS](http://developer.android.com/training/wearables/compose.md.txt)
 
 Write apps for wearables that help your users live more present, healthy, and productive lives.
 
-### [Android TV](http://developer.android.com/training/tv/playback/compose)
+### [Android TV](http://developer.android.com/training/tv/playback/compose.md.txt)
 
 Build apps for TV to connect with your users in their homes.
 
@@ -102,20 +104,20 @@ See what developers like about using Jetpack Compose. [![](http://developer.andr
 
 ### [Play Store](https://android-developers.googleblog.com/2022/03/play-time-with-jetpack-compose.html)
 
-"Compose has been a boon for our team's developer happiness, and **a big step-up for code quality and health.**" [Read more](https://android-developers.googleblog.com/2022/03/play-time-with-jetpack-compose.html) [![](http://developer.android.com/static/develop/ui/compose/images/adopt/block.png)](http://developer.android.com/stories/apps/square-compose)
+"Compose has been a boon for our team's developer happiness, and **a big step-up for code quality and health.**" [Read more](https://android-developers.googleblog.com/2022/03/play-time-with-jetpack-compose.html) [![](http://developer.android.com/static/develop/ui/compose/images/adopt/block.png)](http://developer.android.com/stories/apps/square-compose.md.txt)
 
-### [Block](http://developer.android.com/stories/apps/square-compose)
+### [Block](http://developer.android.com/stories/apps/square-compose.md.txt)
 
-"By using Compose, **we can focus on things that are unique** to Block and our UI infrastructure, rather than solving the broader issue of building a declarative UI framework." [Read more](http://developer.android.com/stories/apps/square-compose) [![](http://developer.android.com/static/develop/ui/compose/images/adopt/cuvva.png)](http://developer.android.com/stories/apps/cuvva-compose)
+"By using Compose, **we can focus on things that are unique** to Block and our UI infrastructure, rather than solving the broader issue of building a declarative UI framework." [Read more](http://developer.android.com/stories/apps/square-compose.md.txt) [![](http://developer.android.com/static/develop/ui/compose/images/adopt/cuvva.png)](http://developer.android.com/stories/apps/cuvva-compose.md.txt)
 
-### [Cuvva](http://developer.android.com/stories/apps/cuvva-compose)
+### [Cuvva](http://developer.android.com/stories/apps/cuvva-compose.md.txt)
 
-"The speed at which Compose allows us to put together a new feature means **we can iterate more rapidly, providing a higher-quality experience** for our customers faster than before." [Read more](http://developer.android.com/stories/apps/cuvva-compose) [![](http://developer.android.com/static/images/develop/monzo.png)](http://developer.android.com/stories/apps/monzo-compose)
+"The speed at which Compose allows us to put together a new feature means **we can iterate more rapidly, providing a higher-quality experience** for our customers faster than before." [Read more](http://developer.android.com/stories/apps/cuvva-compose.md.txt) [![](http://developer.android.com/static/images/develop/monzo.png)](http://developer.android.com/stories/apps/monzo-compose.md.txt)
 
-### [Monzo](http://developer.android.com/stories/apps/monzo-compose)
+### [Monzo](http://developer.android.com/stories/apps/monzo-compose.md.txt)
 
-"Compose allows you to build higher quality screens more quickly." [Read more](http://developer.android.com/stories/apps/monzo-compose) ![](http://developer.android.com/static/images/spot-icons/jetpack-compose.svg)
+"Compose allows you to build higher quality screens more quickly." [Read more](http://developer.android.com/stories/apps/monzo-compose.md.txt) ![](http://developer.android.com/static/images/spot-icons/jetpack-compose.svg)
 
 ## Get your team started with Compose today
 
-[Get started](https://developer.android.com/develop/ui/compose/adopt/for-large-teams)
+[Get started](https://developer.android.com/develop/ui/compose/adopt/for-large-teams.md.txt)

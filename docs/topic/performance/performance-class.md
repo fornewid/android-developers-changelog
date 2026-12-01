@@ -22,7 +22,7 @@ To find a device's performance class level, use the Jetpack [Core
 Performance](https://developer.android.com/jetpack/androidx/releases/core#core_performance_version_10_2)
 library. This library reports the device's media performance class (MPC) level
 as declared in the
-[build version information](https://developer.android.com/reference/android/os/Build.VERSION#MEDIA_PERFORMANCE_CLASS)
+[build version information](https://developer.android.com/reference/android/os/Build.VERSION.md.txt#MEDIA_PERFORMANCE_CLASS)
 or based on data from Google Play services.
 
 Start by adding a dependency for the relevant modules in your gradle file:
@@ -50,9 +50,9 @@ implementation 'androidx.core:core-performance-play-services:1.0.0'
 ```
 
 Then, create an instance of a
-[`DevicePerformance`](https://developer.android.com/reference/androidx/core/performance/DevicePerformance)
+[`DevicePerformance`](https://developer.android.com/reference/androidx/core/performance/DevicePerformance.md.txt)
 implementation, such as
-[`PlayServicesDevicePerformance`](https://developer.android.com/reference/androidx/core/performance/play/services/PlayServicesDevicePerformance),
+[`PlayServicesDevicePerformance`](https://developer.android.com/reference/androidx/core/performance/play/services/PlayServicesDevicePerformance.md.txt),
 in the `onCreate()` lifecycle event of your `Application`. This should only be
 done once in your app.
 
@@ -169,7 +169,7 @@ relying on a particular Android version.
 ## Media Performance Class 35
 
 MPC 35 was introduced in Android 15 and builds on the requirements
-introduced in [MPC 34](https://developer.android.com/topic/performance/performance-class#class-34). The specific MPC 35 requirements are
+introduced in [MPC 34](https://developer.android.com/topic/performance/performance-class.md.txt#class-34). The specific MPC 35 requirements are
 published in the
 [Android 15 CDD](https://source.android.com/docs/compatibility/15/android-15-cdd#227_handheld_media_performance_class).
 In addition to increased requirements for items from MPC 34, the CDD specifies
@@ -195,7 +195,7 @@ requirements in the following areas:
 ## Media Performance Class 34
 
 MPC 34 was introduced in Android 14 and builds on the requirements
-introduced in [MPC 33](https://developer.android.com/topic/performance/performance-class#class-33). The specific MPC 34 requirements are
+introduced in [MPC 33](https://developer.android.com/topic/performance/performance-class.md.txt#class-33). The specific MPC 34 requirements are
 published in the
 [Android 14 CDD](https://source.android.com/docs/compatibility/14/android-14-cdd#227_handheld_media_performance_class).
 In addition to increased requirements for items from MPC 33, the CDD specifies
@@ -226,7 +226,7 @@ requirements in the following areas:
 ## Media Performance Class 33
 
 MPC 33 was introduced in Android 13 and builds on the requirements
-introduced in [MPC 31](https://developer.android.com/topic/performance/performance-class#class-31). The specific MPC 33 requirements are
+introduced in [MPC 31](https://developer.android.com/topic/performance/performance-class.md.txt#class-31). The specific MPC 33 requirements are
 published in the
 [Android 13 CDD](https://source.android.com/docs/compatibility/13/android-13-cdd#227_handheld_media_performance_class).
 In addition to increased requirements for items from MPC 31, the CDD specifies
@@ -272,7 +272,7 @@ The CDD specifies requirements in the following areas:
 
 - Resolution and frame rate
 - Startup and capture latencies
-- [`FULL`](https://developer.android.com/reference/android/hardware/camera2/CameraMetadata#INFO_SUPPORTED_HARDWARE_LEVEL_FULL) or better hardware level
+- [`FULL`](https://developer.android.com/reference/android/hardware/camera2/CameraMetadata.md.txt#INFO_SUPPORTED_HARDWARE_LEVEL_FULL) or better hardware level
 - Timestamp source is realtime
 - RAW capability
 
@@ -296,4 +296,4 @@ specific performance class requirements are published in the
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [App startup time](https://developer.android.com/topic/performance/issues/launch-time)
+- [App startup time](https://developer.android.com/topic/performance/issues/launch-time.md.txt)

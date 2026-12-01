@@ -4,15 +4,17 @@ url: https://developer.android.com/develop/ui/views/components/appbar/action-vie
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add components in Compose. [App bar →](https://developer.android.com/develop/ui/compose/components/app-bars) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/develop/ui/views/components/appbar/llms.txt
+
+Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add components in Compose. [App bar →](https://developer.android.com/develop/ui/compose/components/app-bars.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 > [!NOTE]
 > **Note:** For a better approach and user experience, consider gradually migrating your projects to [Jetpack Compose](https://developer.android.com/jetpack/compose/migrate/strategy).
 
-The [AndroidX](https://developer.android.com/jetpack/androidx) library's
-`https://developer.android.com/reference/androidx/appcompat/widget/Toolbar` provides
+The [AndroidX](https://developer.android.com/jetpack/androidx.md.txt) library's
+`Toolbar` provides
 different ways for users to interact with your app.
-[Add and handle actions](https://developer.android.com/develop/ui/views/components/appbar/actions) describes how to
+[Add and handle actions](https://developer.android.com/develop/ui/views/components/appbar/actions.md.txt) describes how to
 define an *action*, which can be a button or a menu item. This document describes how to add
 two versatile components:
 
@@ -20,18 +22,18 @@ two versatile components:
 - An *action provider* is an action with its own customized layout. The action initially appears as a button or menu item; when the user taps the action, the action provider controls the action's behavior any way you define. For example, the action provider might respond to a tap by displaying a menu.
 
 AndroidX provides several specialized action view and action provider widgets. For example, the
-`https://developer.android.com/reference/androidx/appcompat/widget/SearchView` widget
+`SearchView` widget
 implements an action view for entering search queries. The
-`https://developer.android.com/reference/androidx/appcompat/widget/ShareActionProvider`
+`ShareActionProvider`
 widget implements an action provider for sharing information with other apps. You can also define
 your own action views and action providers.
 
 ## Add an action view
 
 To add an action view, create an
-[`<item>`](https://developer.android.com/guide/topics/resources/menu-resource#item-element)
+[`<item>`](https://developer.android.com/guide/topics/resources/menu-resource.md.txt#item-element)
 element in the toolbar's menu resource, as described in
-[Add and handle actions](https://developer.android.com/develop/ui/views/components/appbar/actions). Add one of the following attributes to the
+[Add and handle actions](https://developer.android.com/develop/ui/views/components/appbar/actions.md.txt). Add one of the following attributes to the
 `<item>` element:
 
 - `actionViewClass`: the class of a widget that implements the action
@@ -63,9 +65,9 @@ user interact with it.
 ![An image showing a search view open once the search bar is focused.](https://lh3.googleusercontent.com/YnYHSwRbp4CE19IxdkgtvlB7oc4R1Tl5T-QY_-9VddsyLIUa6Xd9KY5AMwBclWYY354_v5XEDOjDOsHYe7uAsoF43MAb9Bp-dzlof7ZNecux=s0) **Figure 2.** Search view opens once the search bar is focused.
 
 If you need to configure the action, do so in your activity's
-`https://developer.android.com/reference/android/app/Activity#onCreateOptionsMenu(android.view.Menu)`
+`onCreateOptionsMenu()`
 callback. You can get the action view's object reference by calling the
-`https://developer.android.com/reference/android/view/MenuItem#getActionView()`
+`getActionView()`
 method. For example, the following code gets the object reference for the `SearchView`
 widget defined in the previous code example:
 
@@ -109,16 +111,16 @@ public boolean onCreateOptionsMenu(Menu menu) {
 If the action's `<item>` element has a `collapseActionView` flag, the
 app displays the action view as an icon until the user interacts with the action view. When the user
 taps the icon, the built-in handler for
-`https://developer.android.com/reference/android/app/Activity#onOptionsItemSelected(android.view.MenuItem)`
+`onOptionsItemSelected()`
 expands the action view. If your activity subclass overrides the
 `onOptionsItemSelected()` method, your override method must call
 `super.onOptionsItemSelected()` so the superclass can expand the action view.
 
 If you want to do something when the action is expanded or collapsed, you can define a class that
 implements
-`https://developer.android.com/reference/android/view/MenuItem.OnActionExpandListener`,
+`MenuItem.OnActionExpandListener`,
 and pass a member of that class to
-`https://developer.android.com/reference/android/view/MenuItem#setOnActionExpandListener(android.view.MenuItem.OnActionExpandListener)`.
+`setOnActionExpandListener()`.
 For example, you might want to update the activity based on whether an action view is expanded or
 collapsed. The following code snippet shows how to define and pass a listener:
 
@@ -192,7 +194,7 @@ public boolean onCreateOptionsMenu(Menu menu) {
 ## Add an action provider
 
 To declare an action provider, create an `<item>` element in the toolbar's menu
-resource, as described in [Add and handle actions](https://developer.android.com/develop/ui/views/components/appbar/actions). Add an
+resource, as described in [Add and handle actions](https://developer.android.com/develop/ui/views/components/appbar/actions.md.txt). Add an
 `actionProviderClass` attribute, and set it to the fully qualified class name for the
 action provider class.
 
@@ -212,5 +214,5 @@ declare an icon.
 
 ## Additional resources
 
-- See `https://developer.android.com/reference/androidx/appcompat/widget/ShareActionProvider` for an example of adding a share action to your top app bar.
-- See `https://developer.android.com/reference/androidx/core/view/ActionProvider` for more information about creating a custom action provider.
+- See `ShareActionProvider` for an example of adding a share action to your top app bar.
+- See `ActionProvider` for more information about creating a custom action provider.

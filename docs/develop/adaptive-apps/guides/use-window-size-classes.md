@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/use-window-size-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 Window size classes are a set of opinionated viewport breakpoints that help you
 design, develop, and test responsive/adaptive layouts. The breakpoints balance
 layout simplicity with the flexibility of optimizing your app for unique cases.

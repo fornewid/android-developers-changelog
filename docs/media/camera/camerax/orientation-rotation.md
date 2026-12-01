@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camerax/orientation-rotation
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/camerax/llms.txt
+
 This topic showcases how to set up CameraX use cases inside your app to get
 images with the correct rotation information, whether it's from the
 `ImageAnalysis` or the `ImageCapture` use case. So:

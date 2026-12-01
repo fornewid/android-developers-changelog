@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/carousel
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 A carousel displays a scrollable list of items that adapt dynamically based on
 window size. Use carousels to showcase a collection of related content.
 Carousel items emphasize visuals, but can also contain brief text that adapts to

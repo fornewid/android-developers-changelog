@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/unity/features
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
+
 This section provides detailed implementation guides for the core modules
 supported by Google Play Games PC SDK for Unity:
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/resources
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Jetpack Compose can access the resources defined in your Android project. This
 document explains some of the APIs Compose offers to do so.
 
@@ -207,7 +209,7 @@ add the `material-icons-extended` dependency to the `build.gradle` file.
 
 ```groovy
 dependencies {
-  def composeBom = platform('androidx.compose:compose-bom:2026.09.00')
+  def composeBom = platform('androidx.compose:compose-bom:2026.11.01')
   implementation composeBom
 
   implementation 'androidx.compose.material:material-icons-extended'

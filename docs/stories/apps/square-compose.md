@@ -4,6 +4,8 @@ url: https://developer.android.com/stories/apps/square-compose
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/stories/llms.txt
+
 [Square](https://squareup.com/) helps millions of sellers run their
 business -- from secure credit card processing to point of sale solutions to
 setting up a free online store. Square has been moving to declarative UI for

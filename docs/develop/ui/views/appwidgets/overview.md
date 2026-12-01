@@ -4,7 +4,9 @@ url: https://developer.android.com/develop/ui/views/appwidgets/overview
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to build widgets using Compose-style APIs. [Jetpack Glance →](https://developer.android.com/develop/ui/compose/glance) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/develop/ui/views/appwidgets/llms.txt
+
+Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to build widgets using Compose-style APIs. [Jetpack Glance →](https://developer.android.com/develop/ui/compose/glance.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
 
@@ -16,8 +18,8 @@ amount of information in the widget to their preference.
 
 This documentation introduces the different types of widgets you can create and
 the design principles to follow. To build an app widget using the Remote View
-APIs and XML layouts, see [Create a basic widget](https://developer.android.com/develop/ui/views/appwidgets). To
-build a widget using Kotlin and Compose style APIs, see [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance).
+APIs and XML layouts, see [Create a basic widget](https://developer.android.com/develop/ui/views/appwidgets.md.txt). To
+build a widget using Kotlin and Compose style APIs, see [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance.md.txt).
 
 ## Widget types
 
@@ -83,7 +85,7 @@ of other types as needed.
 ## Integrate widgets with Google Assistant
 
 Any type of widget can be displayed by Google Assistant in response to user
-voice commands. You can configure your widgets to fulfill [App Actions](https://developer.android.com/develop/devices/assistant/overview),
+voice commands. You can configure your widgets to fulfill [App Actions](https://developer.android.com/develop/devices/assistant/overview.md.txt),
 enabling users to receive quick answers and interactive app experiences on
 Assistant surfaces like Android and [Android Auto](https://developers.google.com/cars/design/android-auto/product-experience/system-ui/widgets).
 For more details on widget fulfillment for Assistant, see [Integrate App Actions
@@ -112,7 +114,7 @@ The only gestures available for widgets are **touch** and **vertical swipe**.
 Given the limitations on gestures available for widgets, some UI building blocks
 that rely on restricted gestures are not available for widgets. For a complete
 list of supported building blocks and more information on layout restrictions,
-see [Create the widget layout](https://developer.android.com/develop/ui/views/appwidgets#layout) and [Provide flexible widget layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts).
+see [Create the widget layout](https://developer.android.com/develop/ui/views/appwidgets.md.txt#layout) and [Provide flexible widget layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts.md.txt).
 
 ## Design guidelines
 
@@ -215,8 +217,8 @@ approximation, but keep the following points in mind:
 - Starting in Android 12, you can provide more refined size attributes and more flexible layouts. This includes:
   - [Specifying widget size
     constraints](https://developer.android.com/develop/ui/views/appwidgets/layouts#specify-widget-size-constraints). For example, you can specify the target size for your widget---in grid cells---as well as the maximum possible size.
-  - Providing [responsive layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts#provide-responsive-layouts), which change depending on the size of the widget.
-  - Providing [exact-size layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts#provide-exact-layouts), which let the launcher respond with size options for portrait and landscape mode, for phones, or with four sizes for foldables.
+  - Providing [responsive layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts.md.txt#provide-responsive-layouts), which change depending on the size of the widget.
+  - Providing [exact-size layouts](https://developer.android.com/develop/ui/views/appwidgets/layouts.md.txt#provide-exact-layouts), which let the launcher respond with size options for portrait and landscape mode, for phones, or with four sizes for foldables.
   - Using [updated guidance and new
     APIs](https://developer.android.com/develop/ui/views/appwidgets/layouts#anatomy_determining_size) to determine proper sizes for your widget.
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/get-started/navigation
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/get-started/llms.txt
+
 TV devices provide a limited set of navigation controls for apps. Creating an
 effective navigation scheme for your TV app depends on understanding these
 limited controls as well as users' limitations while operating your app.
@@ -306,7 +308,7 @@ logic applies.
 Repeated presses of the back button must lead the user to the app root
 and then back to Google TV or Android TV, without any infinite loops. For more
 information, see the [Predictable back button
-behavior](https://developer.android.com/training/tv/get-started/navigation#predictable_back_button_behavior)
+behavior](https://developer.android.com/training/tv/get-started/navigation#back-button-behavior)
 section.
 
 ## Navigation architecture

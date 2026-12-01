@@ -4,8 +4,8 @@ url: https://developer.android.com/podcasts/apps-games-insights/archive
 source: md.txt
 ---
 
-# Apps, Games, & Insights Archive
+> Documentation index: https://developer.android.com/podcasts/apps-games-insights/llms.txt
 
 ### Apps, Games, \& Insights Archive
 
-[\< Learn more about the podcast](http://developer.android.com/podcasts/apps-games-insights)
+[\< Learn more about the podcast](http://developer.android.com/podcasts/apps-games-insights.md.txt)

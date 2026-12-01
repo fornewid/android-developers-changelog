@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/images
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/images/llms.txt
+
 Learn how to work with images using these details:
 
 - [Loading images](https://developer.android.com/develop/ui/compose/graphics/images/loading.md.txt): Learn how to load an image from disk or the internet

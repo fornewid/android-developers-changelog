@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/custom-back/support-animatio
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/custom-back/llms.txt
+
 When using the system back APIs, you can opt in to receive in-app animations and
 support custom transitions.
 Alas, your browser doesn't support HTML5 video. That's OK! You can still [download the video](https://developer.android.com/static/guide/navigation/custom-back/pb-cross-activity-and-back-to-home (1).mp4) and watch it with a video player. **Video 1:**Predictive back animations

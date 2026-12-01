@@ -4,9 +4,11 @@ url: https://developer.android.com/develop/ui/views/graphics/palette-colors
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/graphics/llms.txt
+
 Good visual design is essential for a successful app, and color schemes are a
 primary component of design. The
-[Palette library](https://developer.android.com/jetpack/androidx/releases/palette) is a Jetpack
+[Palette library](https://developer.android.com/jetpack/androidx/releases/palette.md.txt) is a Jetpack
 library that extracts prominent colors from images to create visually engaging
 apps.
 
@@ -15,9 +17,9 @@ You can use the Palette library to design layout
 visual elements in your app. For example, you can use a palette to create a
 color-coordinated title card for a song based on its album cover or to adjust an
 app's toolbar color when its background image changes. The
-`https://developer.android.com/reference/androidx/palette/graphics/Palette`
+`Palette`
 object gives you access to the colors in a
-`https://developer.android.com/reference/android/graphics/Bitmap` image
+`Bitmap` image
 while also providing six main color profiles from the bitmap to inform your
 [design choices](http://material.google.com).
 
@@ -62,7 +64,7 @@ design your app's style and to dynamically change your app's color scheme based
 on a given source image.
 
 To create a palette, first instantiate a
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Builder`
+`Palette.Builder`
 from a `Bitmap`. You can then use the `Palette.Builder` to
 customize the palette before generating it. This section describes palette
 generation and customization from a bitmap image.
@@ -70,7 +72,7 @@ generation and customization from a bitmap image.
 ### Generate a Palette instance
 
 Generate a `Palette` instance using its
-`https://developer.android.com/reference/androidx/palette/graphics/Palette#from(android.graphics.Bitmap)`
+`from(Bitmap bitmap)`
 method to first create a `Palette.Builder` from a
 `Bitmap`.
 
@@ -78,7 +80,7 @@ The builder can generate the palette synchronously or asynchronously. Use
 synchronous palette generation if you want to create the palette on the same
 thread as the method being called. If you generate the palette asynchronously,
 on a different thread, use the
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.PaletteAsyncListener#onGenerated(androidx.palette.graphics.Palette)`
+`onGenerated()`
 method to access the palette immediately after it is created.
 
 The following code snippet provides example methods for both types of palette
@@ -119,7 +121,7 @@ public void createPaletteAsync(Bitmap bitmap) {
 
 If you need to continuously generate palettes for a sorted list of images or
 objects, consider
-[caching](https://developer.android.com/reference/android/util/LruCache) the
+[caching](https://developer.android.com/reference/android/util/LruCache.md.txt) the
 `Palette` instances to prevent slow UI performance. Don't create the
 palettes on your
 [main thread](https://developer.android.com/training/articles/perf-anr#Avoiding).
@@ -135,32 +137,32 @@ only uses the top half of an image to generate your palette.
 Fine-tune your palette's size and colors with the following methods from the
 `Palette.Builder` class:
 
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Builder#addFilter(androidx.palette.graphics.Palette.Filter)`
+`addFilter()`
 :   This method adds a filter that indicates what colors are allowed in the
     resulting palette. Pass in your own
-    `https://developer.android.com/reference/androidx/palette/graphics/Palette.Filter`
+    `Palette.Filter`
     and modify its `isAllowed()` method to determine which colors are
     filtered from the palette.
 
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Builder#maximumColorCount(int)`
+`maximumColorCount()`
 :   This method sets the maximum number of colors in your palette. The default
     value is 16, and the optimal value depends on the source image. For
     landscapes, optimal values range from 8-16, while pictures with faces usually
     have values from 24-32. The `Palette.Builder` takes longer to
     generate palettes with more colors.
 
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Builder#setRegion(int,%20int,%20int,%20int)`
+`setRegion()`
 :   This method indicates what area of the bitmap the builder uses when
     creating the palette. You can only use this method when generating the palette
     from a bitmap, and it doesn't affect the original image.
 
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Builder#addTarget(androidx.palette.graphics.Target)`
+`addTarget()`
 :   This method lets you perform your own color matching by adding a
-    `https://developer.android.com/reference/androidx/palette/graphics/Target`
+    `Target`
     color profile to the builder. If the default `Target` is
     insufficient, advanced developers can create their own `Target`
     using a
-    `https://developer.android.com/reference/androidx/palette/graphics/Target.Builder`.
+    `Target.Builder`.
 
 ## Extract color profiles
 
@@ -175,7 +177,7 @@ profile for the given image.
 
 By default, a `Palette` object contains 16 primary colors from a
 given image. When generating your palette, you can
-[customize](https://developer.android.com/develop/ui/views/graphics/palette-colors#customize-your-palette) its number of colors using the
+[customize](https://developer.android.com/develop/ui/views/graphics/palette-colors.md.txt#customize-your-palette) its number of colors using the
 `Palette.Builder`. Extracting more colors provides more potential
 matches for each color profile, but it also causes `Palette.Builder`
 to take longer when generating the palette.
@@ -194,7 +196,7 @@ Each of the `get<Profile>Color()` methods in
 particular profile, where `<Profile>` is replaced by
 the name of one of the six color profiles. For example, the method to get the
 Dark Vibrant color profile is
-`https://developer.android.com/reference/androidx/palette/graphics/Palette#getDarkVibrantColor(int)`.
+`getDarkVibrantColor()`.
 Since not all images contain all color profiles, provide a default color to
 return.
 
@@ -205,7 +207,7 @@ Figure 1 displays a photo and its corresponding color profiles from the
 ### Use swatches to create color schemes
 
 The `Palette` class also generates
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Swatch`
+`Palette.Swatch`
 objects for each color profile. `Palette.Swatch` objects contain the
 associated color for that profile as well as the color's population in
 pixels.
@@ -213,9 +215,9 @@ pixels.
 Swatches have additional methods for accessing more information about the
 color profile, such as HSL values and pixel population. You can use swatches to
 help create more comprehensive color schemes and app themes using the
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Swatch#getBodyTextColor()`
+`getBodyTextColor()`
 and
-`https://developer.android.com/reference/androidx/palette/graphics/Palette.Swatch#getTitleTextColor()`
+`getTitleTextColor()`
 methods. These methods return colors appropriate for use over the swatch's
 color.
 
@@ -248,7 +250,7 @@ if(vibrant != null){
 ```
 
 To access all colors in a palette, the
-`https://developer.android.com/reference/androidx/palette/graphics/Palette#getSwatches()`
+`getSwatches()`
 method returns a list of all swatches generated from an image, including the
 standard six color profiles.
 

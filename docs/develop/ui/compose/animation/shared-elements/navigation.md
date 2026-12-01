@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/shared-elements/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/animation/shared-elements/llms.txt
+
 **Figure 1.** Navigation with shared elements.
 
 Shared elements make transitions between screens smoother and more engaging by

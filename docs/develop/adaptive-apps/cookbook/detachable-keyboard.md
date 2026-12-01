@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/cookbook/detachable-key
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 ![Three star rating icon](https://developer.android.com/static/develop/adaptive-apps/cookbook/images/shared/three-star-rating.png)
 
 Support for detachable keyboards helps maximize user productivity on large

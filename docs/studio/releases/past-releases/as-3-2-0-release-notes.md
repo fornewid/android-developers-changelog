@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-3-2-0-releas
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 <br />
 
 # Android Studio 3.2 (September 2018)
@@ -155,7 +157,7 @@ from a variety of sample data templates and specify the number of sample items
 with which to populate the view.
 
 To try using sample data, add a
-[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)
+[`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt)
 to a new layout, click the design-time attributes button
 ![](https://developer.android.com/static/studio/images/buttons/layout-editor-wrench.png)
 below the view, and choose a selection from the carousel of sample data
@@ -216,14 +218,14 @@ You can now save Profiler data as
 [sessions](https://developer.android.com/studio/profile/android-profiler#sessions) to revisit and
 inspect later. The profiler keeps your session data until you restart the IDE.
 
-When you [record a method trace](https://developer.android.com/studio/profile/cpu-profiler#method_traces) or
+When you [record a method trace](https://developer.android.com/studio/profile/cpu-profiler.md.txt#method_traces) or
 [capture a heap dump](https://developer.android.com/studio/profile/memory-profiler#capture-heap-dump), the IDE adds that data (along with your app's network
 activity) as a separate entry to the current session, and you can easily switch
 back and forth between recordings to compare data.
 
 ### System Trace
 
-In the [CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler), select the
+In the [CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt), select the
 new **System Trace** configuration to inspect your device's system CPU and
 thread activity. This trace configuration is built on
 [`systrace`](https://developer.android.com/studio/command-line/systrace)
@@ -232,7 +234,7 @@ and is useful for investigating system-level issues, such as UI jank.
 While using this trace configuration, you can visually mark important code
 routines in the profiler timeline by instrumenting your C/C++ code with the
 [native tracing API](https://developer.android.com/ndk/guides/tracing) or your Java code with the
-[`Trace`](https://developer.android.com/reference/android/os/Trace) class.
+[`Trace`](https://developer.android.com/reference/android/os/Trace.md.txt) class.
 
 ### Inspect JNI references in the Memory Profiler
 
@@ -285,8 +287,8 @@ To export a trace after you've recorded CPU activity, do the following:
 ### Import and inspect CPU trace files
 
 You can now import and inspect `.trace` files created with the
-[Debug API](https://developer.android.com/reference/android/os/Debug) or
-[CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler#method_traces). (Currently, you
+[Debug API](https://developer.android.com/reference/android/os/Debug.md.txt) or
+[CPU Profiler](https://developer.android.com/studio/profile/cpu-profiler.md.txt#method_traces). (Currently, you
 can't import System Trace recordings.)
 
 Import your trace file by clicking **Start new profiler session**
@@ -302,12 +304,12 @@ following exceptions:
 ### Record CPU activity using the Debug API
 
 You can now start and stop recording CPU activity in the CPU Profiler by
-instrumenting your app with the [Debug API](https://developer.android.com/reference/android/os/Debug). After
+instrumenting your app with the [Debug API](https://developer.android.com/reference/android/os/Debug.md.txt). After
 you deploy your app to a device, the profiler automatically starts recording CPU
 activity when your app calls
-[`startMethodTracing(String tracePath)`](https://developer.android.com/reference/android/os/Debug#startMethodTracing(java.lang.String)),
+[`startMethodTracing(String tracePath)`](https://developer.android.com/reference/android/os/Debug.md.txt#startMethodTracing(java.lang.String)),
 and the profiler stops recording when your app calls
-[`stopMethodTracing()`](https://developer.android.com/reference/android/os/Debug#stopMethodTracing()). While
+[`stopMethodTracing()`](https://developer.android.com/reference/android/os/Debug.md.txt#stopMethodTracing()). While
 recording CPU activity that's triggered using this API, the CPU Profiler shows
 **Debug API** as the selected CPU recording configuration.
 
@@ -341,7 +343,7 @@ double-click the entry in the call stack.
 ## Lint checking
 
 Android Studio 3.2 includes many new and improved features for
-[lint checking](https://developer.android.com/studio/write/lint).
+[lint checking](https://developer.android.com/studio/write/lint.md.txt).
 
 The new lint checks help you to find and identify common code problems, ranging
 from warnings about potential usability issues to high-priority errors regarding
@@ -364,13 +366,16 @@ section, and select the rules that you want to enable.
 To enable these checks for command-line builds, add the following to your
 `build.gradle` file:
 
-            android {
-                lintOptions {
-                    check 'Interoperability'
-                }
+```none
+        android {
+            lintOptions {
+                check 'Interoperability'
             }
-            
-          
+        }
+        
+      
+```
+
 ### Lint checks for Slices
 
 New lint checks for Slices help to ensure that you are constructing Slices
@@ -409,7 +414,7 @@ need to enable or disable specific checks through `lintOptions` in
 `build.gradle`.
 
 For more information, see
-[Configure lint options with Gradle](https://developer.android.com/studio/write/lint#gradle).
+[Configure lint options with Gradle](https://developer.android.com/studio/write/lint.md.txt#gradle).
 
 <br />
 
@@ -455,7 +460,7 @@ each target a different ABI, the plugin no longer generates APKs for the
 following ABIs by default: `mips`, `mips64`, and `armeabi`.
 
 If you want to build APKs that target these ABIs, you must use
-[NDK r16b or lower](https://developer.android.com/ndk/downloads/revision_history) and specify the ABIs
+[NDK r16b or lower](https://developer.android.com/ndk/downloads/revision_history.md.txt) and specify the ABIs
 in your `build.gradle` file, as shown below:
 
 ```groovy
@@ -488,7 +493,7 @@ higher.
 ## Improved editor features for CMake build files
 
 If you use CMake to
-[add C and C++ code to your project](https://developer.android.com/studio/projects/add-native-code),
+[add C and C++ code to your project](https://developer.android.com/studio/projects/add-native-code.md.txt),
 Android Studio now includes improved editor features to help you to edit your
 CMake build scripts, such as the following:
 
@@ -509,7 +514,7 @@ header files included with external C/C++ library dependencies that you import
 into your app project.
 
 If you already
-[include C/C++ code and libraries in your project](https://developer.android.com/studio/projects/add-native-code),
+[include C/C++ code and libraries in your project](https://developer.android.com/studio/projects/add-native-code.md.txt),
 open the **Project** window on the left side of the IDE by selecting
 **View \> Tool Windows \> Project** from the main menu and select **Android** from
 the drop-down menu. In the **cpp** directory, all headers that are within the
@@ -600,7 +605,7 @@ argument to Gradle.
 
 ## ADB Connection Assistant
 
-The new [ADB Connection Assistant](https://developer.android.com/studio/run/device#assistant)
+The new [ADB Connection Assistant](https://developer.android.com/studio/run/device.md.txt#assistant)
 provides step-by-step instructions to help you set up and use a device over the
 *Android Debug Bridge (ADB)* connection.
 
@@ -621,9 +626,9 @@ Manager, you can specify which AVD snapshot to load when the AVD starts.
 Controls for saving, loading, and managing AVD snapshots are now in the
 **Snapshots** tab in the emulator's **Extended controls** window.
 
-For details, see [Snapshots](https://developer.android.com/studio/run/advanced-emulator-usage#snapshots).
+For details, see [Snapshots](https://developer.android.com/studio/run/advanced-emulator-usage.md.txt#snapshots).
 
 For additional information on what's new and changed in the Emulator, see the
-[Emulator release notes](https://developer.android.com/studio/releases/emulator).
+[Emulator release notes](https://developer.android.com/studio/releases/emulator.md.txt).
 
 <br />

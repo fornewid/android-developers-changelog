@@ -4,6 +4,8 @@ url: https://developer.android.com/ai/samples/socialite
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ai/samples/llms.txt
+
 ![Animated screenshot showing the SociaLite chatbot in
 action](https://developer.android.com/static/images/ai/socialite-ai-chat.gif)
 

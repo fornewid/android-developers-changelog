@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/get-started/debugging
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 Debugging on Wear OS uses the same standard tools and processes as [debugging on
 other Android-powered form factors](https://developer.android.com/studio/debug).
 
@@ -11,15 +13,15 @@ This page contains instructions and links to help you debug your Wear OS apps.
 
 ## Debug targets
 
-You can debug your Wear OS app using either the [Android Emulator](https://developer.android.com/studio/run/emulator) or a
+You can debug your Wear OS app using either the [Android Emulator](https://developer.android.com/studio/run/emulator.md.txt) or a
 physical device.
 
 ### Android emulator
 
-The [Android Emulator](https://developer.android.com/studio/run/emulator) lets you test your app on various virtual watch
+The [Android Emulator](https://developer.android.com/studio/run/emulator.md.txt) lets you test your app on various virtual watch
 configurations directly from Android Studio.
 
-1. **Set up an emulator:** If you haven't already, follow the steps to [configure an emulator](https://developer.android.com/training/wearables/get-started/creating#configure-emulator).
+1. **Set up an emulator:** If you haven't already, follow the steps to [configure an emulator](https://developer.android.com/training/wearables/get-started/creating.md.txt#configure-emulator).
 2. **Select the emulator:** In the Android Studio toolbar, choose the Wear OS virtual device you want to run your app on from the target device drop-down menu.
 3. **Run your app:** Click **Run** ![Run
    icon](https://developer.android.com/static/studio/images/buttons/toolbar-run.png). Android Studio installs the app on the emulator and starts it.
@@ -42,7 +44,7 @@ Wi-Fi network. To use wireless debugging, enable developer options and wireless
 debugging on the watch, pair your development computer using a pairing code, and
 then connect to the watch.
 
-For detailed, step-by-step instructions, see [Debug Wear OS over Wi-Fi](https://developer.android.com/training/wearables/get-started/debug-wifi).
+For detailed, step-by-step instructions, see [Debug Wear OS over Wi-Fi](https://developer.android.com/training/wearables/get-started/debug-wifi.md.txt).
 
 #### Connect over USB
 
@@ -68,12 +70,13 @@ Watch.
 
 If your app's functionality spans both a watch and a phone, and you are testing
 on an emulated watch, you can use
-[Android Studio's Wear OS pairing assistant](https://developer.android.com/training/wearables/get-started/connect-phone) to pair your test device with a
+[Android Studio's Wear OS pairing assistant](https://developer.android.com/training/wearables/get-started/connect-phone.md.txt) to pair your test device with a
 physical or virtual phone.
 
 ### Capture screenshots and videos
 
-Capturing screenshots and videos using the Android Studio interface works the
-same for Wear OS as it does for [other devices](https://developer.android.com/training/wearables/get-started/screenshots). However, if you use `adb`
-from the command line, the process can differ, as you may need to specify
-particular codecs. For more information, see [Capture Wear OS screenshots](https://developer.android.com/training/wearables/get-started/screenshots).
+Capturing screenshots and videos in Android Studio works the same on Wear OS as
+it does on other form factors. From the command line, `adb exec-out screencap`,
+`adb shell screenrecord`, and `scrcpy` capture the raw square frame buffer
+without a circular mask. For more information, see
+[Capture Wear UI screens](https://developer.android.com/training/wearables/get-started/screenshots.md.txt).

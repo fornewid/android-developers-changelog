@@ -4,86 +4,89 @@ url: https://developer.android.com/courses/pathways/jetpack-compose-for-android-
 source: md.txt
 ---
 
-# Accessibility, testing, and performance
+> Documentation index: https://developer.android.com/courses/llms.txt
 
 # Accessibility, testing, and performance
+
 
 Improve your app's performance, make it accessible for all users, and write automated tests to keep this behavior.  
-Go back  
-*check_circle*  
+
+
+Go back
 
 ## Write your first UI test
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-Write your very first Compose UI test  
-Skip  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+Write your very first Compose UI test
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## Testing
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*emoji_objects*Codelab  
-Learn about testing Jetpack Compose UIs. Write your first tests, and learn about testing in isolation, debugging tests, the semantics tree, and test synchronization.  
-[Take codelab](https://developer.android.com/codelabs/jetpack-compose-testing)  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Codelab
+
+Learn about testing Jetpack Compose UIs. Write your first tests, and learn about testing in isolation, debugging tests, the semantics tree, and test synchronization.
+
+[Take codelab](https://developer.android.com/codelabs/jetpack-compose-testing)
 
 ## How Compose improves UI testing
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-Learn how Compose improves UI testing.  
-Skip  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+Learn how Compose improves UI testing.
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## Add accessibility features to your app
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-Add accessibility features to your Jetpack Compose app.  
-Skip  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+Add accessibility features to your Jetpack Compose app.
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## Accessibility
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*emoji_objects*Codelab  
-Learn how you can improve your app's usability, particularly for users with disabilities. Increase touch target sizes, add content descriptions, create custom actions, and more.  
-[Take codelab](https://developer.android.com/codelabs/jetpack-compose-accessibility)  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Codelab
+
+Learn how you can improve your app's usability, particularly for users with disabilities. Increase touch target sizes, add content descriptions, create custom actions, and more.
+
+[Take codelab](https://developer.android.com/codelabs/jetpack-compose-accessibility)
 
 ## Debugging recomposition
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-A showcase of how we debugged and fixed a performance issue in one of the Compose sample apps.  
-Skip  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+A showcase of how we debugged and fixed a performance issue in one of the Compose sample apps.
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## Performance Gotchas
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-Jetpack Compose can feel like magic, but what do you do when the magic isn't as performant as you want? Discover best practices in Jetpack Compose with regards to performance, common mistakes, and how to avoid them.  
-Skip  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+Jetpack Compose can feel like magic, but what do you do when the magic isn't as performant as you want? Discover best practices in Jetpack Compose with regards to performance, common mistakes, and how to avoid them.
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## More performance tips
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-Learn the details of why deferring reads of Compose state works, learn about stability and how Compose infers it, have a look at a new API for reportFullyDrawn, and more.  
-Skip  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+Learn the details of why deferring reads of Compose state works, learn about stability and how Compose infers it, have a look at a new API for reportFullyDrawn, and more.
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## Practical performance problem solving
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*emoji_objects*Codelab  
-Learn how to improve the runtime performance of a Compose app. Follow a scientific approach to measure, debug, and optimize performance.  
-[Take codelab](https://developer.android.com/codelabs/jetpack-compose-performance)  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Codelab
+
+Learn how to improve the runtime performance of a Compose app. Follow a scientific approach to measure, debug, and optimize performance.
+
+[Take codelab](https://developer.android.com/codelabs/jetpack-compose-performance)
 
 ## Quiz
 
-Test what you've learned and earn your Compose design badge.  
-[Take the quiz](https://developer.android.com/courses/quizzes/jetpack-compose-for-android-developers-4/jetpack-compose-for-android-developers-4)
+Test what you've learned and earn your Compose design badge.
+[Take the quiz](https://developer.android.com/courses/quizzes/jetpack-compose-for-android-developers-4/jetpack-compose-for-android-developers-4.md.txt)

@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/qpr2/download-ota
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/qpr2/llms.txt
+
 Applying an OTA image can help you recover a device that received an OTA update
 for an Android 16 Beta build but wouldn't start
 up after the update was installed. If you are trying to get Android 16 on your
@@ -30,7 +32,7 @@ We also deliver flashable images at each milestone, so you can choose the
 approach that works best for your test environment.
 
 Use the following links and instructions to update your supported device to the
-latest build. See [Get Android 16 QPR2](https://developer.android.com/about/versions/16/qpr2/get) for
+latest build. See [Get Android 16 QPR2](https://developer.android.com/about/versions/16/qpr2/get.md.txt) for
 other ways to get Android 16 QPR2 for testing and development.
 
 ## Apply an OTA image
@@ -41,7 +43,7 @@ Download an OTA device image from the following table and apply it by following
 the [updating instructions](https://developers.google.com/android/ota#instructions) listed on [Full OTA Images for Nexus and Pixel
 Devices](https://developers.google.com/android/ota).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/qpr2/download-ota#public) at any time.
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/qpr2/download-ota.md.txt#public) at any time.
 
 <br />
 

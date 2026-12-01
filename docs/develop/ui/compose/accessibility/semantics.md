@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/accessibility/semantics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/accessibility/llms.txt
+
 Aside from the primary information that a composable carries, like a text string
 of a [`Text`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Text.composable.md.txt) composable, it can be helpful to have more supplemental
 information about UI elements.

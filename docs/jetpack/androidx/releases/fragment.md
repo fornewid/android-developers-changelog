@@ -4,16 +4,18 @@ url: https://developer.android.com/jetpack/androidx/releases/fragment
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Fragment
 
 [User Guide](https://developer.android.com/guide/components/fragments) [Code Sample](https://github.com/android/user-interface-samples) Segment your app into multiple, independent screens that are hosted within an Activity.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| September 23, 2026 | [1.9.1](https://developer.android.com/jetpack/androidx/releases/fragment#1.9.1) | - | - | - |
+| September 23, 2026 | [1.9.1](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.9.1) | - | - | - |
 
 > [!CAUTION]
-> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first) for more information.
+> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first.md.txt) for more information.
 
 ## Declaring dependencies
 
@@ -129,20 +131,20 @@ June 17, 2026
 
 - Fixed a crash in Fragment that was caused when the Activity is sent to the background during a predictive back gesture. ([I55734](https://android-review.googlesource.com/#/q/I55734af5e6f1e4ef8c25f64a762a048871cae364), [b/389589678](https://issuetracker.google.com/issues/389589678))
 - UnsafeFragmentLifecycleObserverDetector no longer runs within composition. ([Ic4176](https://android-review.googlesource.com/#/q/Ic4176cf196952a82776dd1b27f3b2002b79a3b29), [b/501504696](https://issuetracker.google.com/issues/501504696))
-- \[From [Fragment 1.8.9](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.9)\] Fixed an issue where cancelling a predictive back gesture that pops a hide operation will cause the subsequent gesture not to animate correctly when using animators. ([I0a400](https://android-review.googlesource.com/#/q/I0a4003096caf30f8185e1a9bd2b493f7d1d0c875), [b/384765586](https://issuetracker.google.com/issues/384765586))
-- \[From [Fragment 1.8.9](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.9)\] Fixed an error where a combination of setMaxLifecycle and popBackStack could fail to move the top fragment to RESUMED. ([I3448b](https://android-review.googlesource.com/#/q/I3448b3c372f318b399ce93f74326fbfda87475d9), [b/406127576](https://issuetracker.google.com/issues/406127576))
-- \[From [Fragment 1.8.8](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.8)\] Fixed an issue where FragmentManager would crash while trying to save the state of Fragments that were added with `setMaxLifecycle(Lifecycle.State.INITIALIZED)`. These fragments, since they never when through `onCreate()`, no longer have any state saved or `onSaveInstanceState()` called. ([I6e37a](https://android-review.googlesource.com/#/q/I6e37a01551008636d6b5ccafa65f03fcbd19321f), [b/408163315](https://issuetracker.google.com/issues/408163315))
-- \[From [Fragment 1.8.7](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.7)\] Fixed an issue with FragmentManager no being in the proper state after pop and replace operations in the same frame that could cause a crash in conjunction with predictive back. ([I50ad1](https://android-review.googlesource.com/#/q/I50ad1d46b1bb080b2006883874ee68ae27e98cc7), [b/380288461](https://issuetracker.google.com/issues/380288461))
-- \[From [Fragment 1.8.6](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.6)\] FragmentContainerView's `setOnApplyWindowInsetsListener` override now takes a null listener. ([I575f0](https://android-review.googlesource.com/#/q/I575f0b5da72d096b14393afd9819ab66e061b002), [b/282790626](https://issuetracker.google.com/issues/282790626))
-- \[From [Fragment 1.8.5](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.5)\] Fixed an `IllegalStateException` triggered by `saveBackStack` only after a Predictive Back gesture was cancelled or interrupted. ([I3387d](https://android-review.googlesource.com/#/q/I3387d9d02495112f211448d7f3c9f862299da697), [b/342419080](https://issuetracker.google.com/issues/342419080))
-- \[From [Fragment 1.8.4](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.4)\] Fixed an `UninitializedPropertyAccessException` in `AndroidFragment` when dynamically swapping out the Class your `AndroidFragment` instance is using. ([I12dea](https://android-review.googlesource.com/#/q/I12dea04016d1f68583acb1265ca0a937a7ebd75d), [b/365578408](https://issuetracker.google.com/issues/365578408))
-- \[From [Fragment 1.8.4](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.4)\] Fixed an issue where quickly pressing system back or doing fast gesture back will cause Fragments to crash. ([Ibc038](https://android-review.googlesource.com/#/q/Ibc038d8db7c3e7903a4dc8bfa556883705d27ee8), [b/364804225](https://issuetracker.google.com/issues/364804225), [b/364914301](https://issuetracker.google.com/issues/364914301))
-- \[From [Fragment 1.8.4](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.4)\] Fixed an issue in fragments where interrupting a predictive back gesture would send the fragment manager into an undefined state and even up showing the wrong fragment. ([If82e2](https://android-review.googlesource.com/#/q/If82e2cd540a5319faa2e40d4a28ce31026e2e19d), [b/338624457](https://issuetracker.google.com/issues/338624457))
-- \[From [Fragment 1.8.3](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.3)\] `AndroidFragment` no longer crashes if it is added to composition while the containing activity/fragment's state is already saved. ([I985e9](https://android-review.googlesource.com/#/q/I985e91e6d654815c99e97927154d0fd8f2228c0b), [b/356643968](https://issuetracker.google.com/issues/356643968))
-- \[From [Fragment 1.8.2](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.2)\] Triggering a system back while the FragmentManager has pending operations will no longer cause an out of bound exception. ([I9ba32](https://android-review.googlesource.com/#/q/I9ba32fe0583d13618c1eac3f13fdbd8992a3b7ad), [b/342316801](https://issuetracker.google.com/issues/342316801))
-- \[From [Fragment 1.8.2](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.2)\] `AndroidFragment` now properly handles cases where the parent fragment is put on the Fragment back stack, avoiding 'No view found for id' issues when popping back to that fragment. ([I94608](https://android-review.googlesource.com/#/q/I94608fed9ada006e5e601ede8adb8be81fae29a0), [b/347706985](https://issuetracker.google.com/issues/347706985))
-- \[From [Fragment 1.8.2](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.2)\] Fragments added via the `FragmentTransaction.add` method that takes a `ViewGroup` now wait for `onContainerAvailable` before progressing to `onStart()`. This affects users of that API, such as `AndroidFragment`, which now waits for the `AndroidFragment` to re-enter composition before moving it through `onStart()`. ([I94608](https://android-review.googlesource.com/#/q/I94608fed9ada006e5e601ede8adb8be81fae29a0), [b/347706985](https://issuetracker.google.com/issues/347706985))
-- \[From [Fragment 1.8.1](https://developer.android.com/jetpack/androidx/releases/fragment#1.8.1)\] Fixed an issue where fragment without a container were immediately DESTROYED when starting a predictive back gesture. ([If6b83](https://android-review.googlesource.com/#/q/If6b83f7dbb655e0bebc99c3c769625626a7c4e8d), [b/345244539](https://issuetracker.google.com/issues/345244539))
+- \[From [Fragment 1.8.9](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.9)\] Fixed an issue where cancelling a predictive back gesture that pops a hide operation will cause the subsequent gesture not to animate correctly when using animators. ([I0a400](https://android-review.googlesource.com/#/q/I0a4003096caf30f8185e1a9bd2b493f7d1d0c875), [b/384765586](https://issuetracker.google.com/issues/384765586))
+- \[From [Fragment 1.8.9](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.9)\] Fixed an error where a combination of setMaxLifecycle and popBackStack could fail to move the top fragment to RESUMED. ([I3448b](https://android-review.googlesource.com/#/q/I3448b3c372f318b399ce93f74326fbfda87475d9), [b/406127576](https://issuetracker.google.com/issues/406127576))
+- \[From [Fragment 1.8.8](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.8)\] Fixed an issue where FragmentManager would crash while trying to save the state of Fragments that were added with `setMaxLifecycle(Lifecycle.State.INITIALIZED)`. These fragments, since they never when through `onCreate()`, no longer have any state saved or `onSaveInstanceState()` called. ([I6e37a](https://android-review.googlesource.com/#/q/I6e37a01551008636d6b5ccafa65f03fcbd19321f), [b/408163315](https://issuetracker.google.com/issues/408163315))
+- \[From [Fragment 1.8.7](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.7)\] Fixed an issue with FragmentManager no being in the proper state after pop and replace operations in the same frame that could cause a crash in conjunction with predictive back. ([I50ad1](https://android-review.googlesource.com/#/q/I50ad1d46b1bb080b2006883874ee68ae27e98cc7), [b/380288461](https://issuetracker.google.com/issues/380288461))
+- \[From [Fragment 1.8.6](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.6)\] FragmentContainerView's `setOnApplyWindowInsetsListener` override now takes a null listener. ([I575f0](https://android-review.googlesource.com/#/q/I575f0b5da72d096b14393afd9819ab66e061b002), [b/282790626](https://issuetracker.google.com/issues/282790626))
+- \[From [Fragment 1.8.5](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.5)\] Fixed an `IllegalStateException` triggered by `saveBackStack` only after a Predictive Back gesture was cancelled or interrupted. ([I3387d](https://android-review.googlesource.com/#/q/I3387d9d02495112f211448d7f3c9f862299da697), [b/342419080](https://issuetracker.google.com/issues/342419080))
+- \[From [Fragment 1.8.4](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.4)\] Fixed an `UninitializedPropertyAccessException` in `AndroidFragment` when dynamically swapping out the Class your `AndroidFragment` instance is using. ([I12dea](https://android-review.googlesource.com/#/q/I12dea04016d1f68583acb1265ca0a937a7ebd75d), [b/365578408](https://issuetracker.google.com/issues/365578408))
+- \[From [Fragment 1.8.4](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.4)\] Fixed an issue where quickly pressing system back or doing fast gesture back will cause Fragments to crash. ([Ibc038](https://android-review.googlesource.com/#/q/Ibc038d8db7c3e7903a4dc8bfa556883705d27ee8), [b/364804225](https://issuetracker.google.com/issues/364804225), [b/364914301](https://issuetracker.google.com/issues/364914301))
+- \[From [Fragment 1.8.4](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.4)\] Fixed an issue in fragments where interrupting a predictive back gesture would send the fragment manager into an undefined state and even up showing the wrong fragment. ([If82e2](https://android-review.googlesource.com/#/q/If82e2cd540a5319faa2e40d4a28ce31026e2e19d), [b/338624457](https://issuetracker.google.com/issues/338624457))
+- \[From [Fragment 1.8.3](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.3)\] `AndroidFragment` no longer crashes if it is added to composition while the containing activity/fragment's state is already saved. ([I985e9](https://android-review.googlesource.com/#/q/I985e91e6d654815c99e97927154d0fd8f2228c0b), [b/356643968](https://issuetracker.google.com/issues/356643968))
+- \[From [Fragment 1.8.2](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.2)\] Triggering a system back while the FragmentManager has pending operations will no longer cause an out of bound exception. ([I9ba32](https://android-review.googlesource.com/#/q/I9ba32fe0583d13618c1eac3f13fdbd8992a3b7ad), [b/342316801](https://issuetracker.google.com/issues/342316801))
+- \[From [Fragment 1.8.2](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.2)\] `AndroidFragment` now properly handles cases where the parent fragment is put on the Fragment back stack, avoiding 'No view found for id' issues when popping back to that fragment. ([I94608](https://android-review.googlesource.com/#/q/I94608fed9ada006e5e601ede8adb8be81fae29a0), [b/347706985](https://issuetracker.google.com/issues/347706985))
+- \[From [Fragment 1.8.2](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.2)\] Fragments added via the `FragmentTransaction.add` method that takes a `ViewGroup` now wait for `onContainerAvailable` before progressing to `onStart()`. This affects users of that API, such as `AndroidFragment`, which now waits for the `AndroidFragment` to re-enter composition before moving it through `onStart()`. ([I94608](https://android-review.googlesource.com/#/q/I94608fed9ada006e5e601ede8adb8be81fae29a0), [b/347706985](https://issuetracker.google.com/issues/347706985))
+- \[From [Fragment 1.8.1](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.8.1)\] Fixed an issue where fragment without a container were immediately DESTROYED when starting a predictive back gesture. ([If6b83](https://android-review.googlesource.com/#/q/If6b83f7dbb655e0bebc99c3c769625626a7c4e8d), [b/345244539](https://issuetracker.google.com/issues/345244539))
 
 **External Contribution**
 
@@ -275,7 +277,7 @@ May 14, 2024
 
 **Bug Fixes**
 
-- From [Fragment `1.7.1`](https://developer.android.com/jetpack/androidx/releases/fragment#1.7.1): Predictive back will now only run for transactions in which all of the fragments have either a Animator or a Seekable Androidx Transition. This fixes an issue where canceling a partially seekable transaction would cause a black screen. ([I43037](https://android-review.googlesource.com/#/q/I4303795b1cb4f7e58cd4f8efe0baa53d64a51dd8), [b/339169168](https://issuetracker.google.com/issues/339169168))
+- From [Fragment `1.7.1`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.7.1): Predictive back will now only run for transactions in which all of the fragments have either a Animator or a Seekable Androidx Transition. This fixes an issue where canceling a partially seekable transaction would cause a black screen. ([I43037](https://android-review.googlesource.com/#/q/I4303795b1cb4f7e58cd4f8efe0baa53d64a51dd8), [b/339169168](https://issuetracker.google.com/issues/339169168))
 
 ### Version 1.8.0-alpha02
 
@@ -285,8 +287,8 @@ April 17, 2024
 
 **Bug Fixes**
 
-- From [Fragment `1.7.0-rc02`](https://developer.android.com/jetpack/androidx/releases/fragment#1.7.0-rc02): Added logs to indicate why setting a `sharedElement` without any other transitions will fail to run. ([Iec48e](https://android-review.googlesource.com/#/q/Iec48ef375eb1c498bc13da82d5d8355be58ba0ff))
-- From [Fragment `1.7.0-rc02`](https://developer.android.com/jetpack/androidx/releases/fragment#1.7.0-rc02): Fixed a bug where if a non-seekable shared element was added to a transactions where all other transitions were seekable, there would be a crash. Now the transaction will correctly be considered non-seekable. ([I18ccd](https://android-review.googlesource.com/#/q/I18ccdbc4f7226f265106435945f8ee4039dc475b))
+- From [Fragment `1.7.0-rc02`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.7.0-rc02): Added logs to indicate why setting a `sharedElement` without any other transitions will fail to run. ([Iec48e](https://android-review.googlesource.com/#/q/Iec48ef375eb1c498bc13da82d5d8355be58ba0ff))
+- From [Fragment `1.7.0-rc02`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.7.0-rc02): Fixed a bug where if a non-seekable shared element was added to a transactions where all other transitions were seekable, there would be a crash. Now the transaction will correctly be considered non-seekable. ([I18ccd](https://android-review.googlesource.com/#/q/I18ccdbc4f7226f265106435945f8ee4039dc475b))
 
 ### Version 1.8.0-alpha01
 
@@ -296,7 +298,7 @@ April 3, 2024
 
 **New Features**
 
-- The new `AndroidFragment` `Composable` allows adding fragments into the Compose hierarchy via the fragment class name. It automatically handles the saving and restoring of the Fragment's state. This can be used as a direct replacement for the [AndroidViewBinding](https://developer.android.com/reference/kotlin/androidx/compose/ui/viewinterop/AndroidViewBinding.composable#AndroidViewBinding(kotlin.Function3,androidx.compose.ui.Modifier,kotlin.Function1)) `Composable`.([b/312895363](https://issuetracker.google.com/issues/312895363), [Icf841](https://android-review.googlesource.com/#/q/Icf84199bbe487b2a2b6a95d2b6e09415f810e77a))
+- The new `AndroidFragment` `Composable` allows adding fragments into the Compose hierarchy via the fragment class name. It automatically handles the saving and restoring of the Fragment's state. This can be used as a direct replacement for the [AndroidViewBinding](https://developer.android.com/reference/kotlin/androidx/compose/ui/viewinterop/AndroidViewBinding.composable.md.txt#AndroidViewBinding(kotlin.Function3,androidx.compose.ui.Modifier,kotlin.Function1)) `Composable`.([b/312895363](https://issuetracker.google.com/issues/312895363), [Icf841](https://android-review.googlesource.com/#/q/Icf84199bbe487b2a2b6a95d2b6e09415f810e77a))
 
 **Documentation Changes**
 
@@ -304,7 +306,7 @@ April 3, 2024
 
 **Dependency update**
 
-- Fragment now depends on [Profile Installer 1.3.1](https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.3.1).
+- Fragment now depends on [Profile Installer 1.3.1](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt#1.3.1).
 
 ## Version 1.7
 
@@ -326,17 +328,17 @@ May 1, 2024
 
 **Predictive Back Gesture Support**
 
-- Fragments now provide support for Predictive in-app back when using `Animator` or when using [AndroidX Transition 1.5.0](https://developer.android.com/jetpack/androidx/releases/transition#1.5.0). This allows users to use the back gesture to see the previous fragment by seeking your Animator/Transition before deciding to either commit the transaction via completing the gesture or canceling.
+- Fragments now provide support for Predictive in-app back when using `Animator` or when using [AndroidX Transition 1.5.0](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.5.0). This allows users to use the back gesture to see the previous fragment by seeking your Animator/Transition before deciding to either commit the transaction via completing the gesture or canceling.
 
 | Transition System | XML Resource | Supports Predictive Back |
 |---|---|---|
-| [`Animation`](https://developer.android.com/reference/android/view/animation/Animation) | `R.anim` | No |
-| [`Animator`](https://developer.android.com/reference/android/animation/Animator) | `R.animator` | Yes |
-| Framework [`Transition`](https://developer.android.com/reference/android/transition/Transition) | `R.transition` | No |
-| AndroidX [`Transition`](https://developer.android.com/reference/androidx/transition/Transition) with [Transition 1.4.1](https://developer.android.com/jetpack/androidx/releases/transition#1.4.1) or less | `R.transition` | No |
-| AndroidX [`Transition`](https://developer.android.com/reference/androidx/transition/Transition) with [Transition 1.5.0](https://developer.android.com/jetpack/androidx/releases/transition#1.5.0) | `R.transition` | Yes |
+| [`Animation`](https://developer.android.com/reference/android/view/animation/Animation.md.txt) | `R.anim` | No |
+| [`Animator`](https://developer.android.com/reference/android/animation/Animator.md.txt) | `R.animator` | Yes |
+| Framework [`Transition`](https://developer.android.com/reference/android/transition/Transition.md.txt) | `R.transition` | No |
+| AndroidX [`Transition`](https://developer.android.com/reference/androidx/transition/Transition.md.txt) with [Transition 1.4.1](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.4.1) or less | `R.transition` | No |
+| AndroidX [`Transition`](https://developer.android.com/reference/androidx/transition/Transition.md.txt) with [Transition 1.5.0](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.5.0) | `R.transition` | Yes |
 
-If you see any issues with Predictive Back support in Fragments after you've [opted into the predictive back gesture](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#opt-predictive), please [file an issue against Fragment](https://issuetracker.google.com/issues/new?component=460964) with a sample project that reproduces your issue. You can disable predictive back by using `FragmentManager.enabledPredictiveBack(false)` in the `onCreate()` of your Activity.
+If you see any issues with Predictive Back support in Fragments after you've [opted into the predictive back gesture](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture.md.txt#opt-predictive), please [file an issue against Fragment](https://issuetracker.google.com/issues/new?component=460964) with a sample project that reproduces your issue. You can disable predictive back by using `FragmentManager.enabledPredictiveBack(false)` in the `onCreate()` of your Activity.
 
 `FragmentManager.OnBackStackChangedListener()` now provides the `onBackStackChangeProgressed()` and `onBackStackChangeCancelled()` for receiving predictive back progress and canceled events respectively.
 
@@ -346,20 +348,22 @@ A new `fragment-compose` artifact has been created that focuses on supporting ap
 
 The first feature available in this new artifact is a `content` extension method on `Fragment` that seeks to make it easier to use Compose for the UI of an individual Fragment by creating a `ComposeView` for you and setting the correct `ViewCompositionStrategy`.
 
-      class ExampleFragment : Fragment() {
+```kotlin
+  class ExampleFragment : Fragment() {
 
-          override fun onCreateView(
-              inflater: LayoutInflater,
-              container: ViewGroup?,
-              savedInstanceState: Bundle?
-          ) = content {
-              // Write your @Composable content here
-              val viewModel: ExampleViewModel = viewModel()
+      override fun onCreateView(
+          inflater: LayoutInflater,
+          container: ViewGroup?,
+          savedInstanceState: Bundle?
+      ) = content {
+          // Write your @Composable content here
+          val viewModel: ExampleViewModel = viewModel()
 
-              // or extract it into a separate, testable method
-              ExampleComposable(viewModel)
-          }
+          // or extract it into a separate, testable method
+          ExampleComposable(viewModel)
       }
+  }
+```
 
 ### Version 1.7.0-rc02
 
@@ -380,7 +384,7 @@ April 3, 2024
 
 **Dependency update**
 
-- Fragment now depends on [Profile Installer 1.3.1](https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.3.1).
+- Fragment now depends on [Profile Installer 1.3.1](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt#1.3.1).
 
 ### Version 1.7.0-beta01
 
@@ -405,7 +409,7 @@ February 7, 2024
 
 **Bug Fixes**
 
-- Fixed the known issue in the previous Fragment release where using Fragment's Predictive Back support for `Animator` or AndroidX Transition, Fragments would throw a `NullPointerException` from `handleOnBackProgressed` if no `FragmentManager.OnBackStackChangedListener` has ever been added via [`addOnBackStackChangedListener`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#addOnBackStackChangedListener(androidx.fragment.app.FragmentManager.OnBackStackChangedListener)). ([I7c835](https://android-review.googlesource.com/#/q/I7c835eb5ca4632bc3a3f68a2c1fe70d0e194b8d1))
+- Fixed the known issue in the previous Fragment release where using Fragment's Predictive Back support for `Animator` or AndroidX Transition, Fragments would throw a `NullPointerException` from `handleOnBackProgressed` if no `FragmentManager.OnBackStackChangedListener` has ever been added via [`addOnBackStackChangedListener`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#addOnBackStackChangedListener(androidx.fragment.app.FragmentManager.OnBackStackChangedListener)). ([I7c835](https://android-review.googlesource.com/#/q/I7c835eb5ca4632bc3a3f68a2c1fe70d0e194b8d1))
 
 ### Version 1.7.0-alpha09
 
@@ -419,20 +423,22 @@ A new `fragment-compose` artifact has been created that focuses on supporting ap
 
 The first feature available in this new artifact is a `content` extension method on `Fragment` that seeks to make it easier to use Compose for the UI of an individual Fragment by creating a `ComposeView` for you and setting the correct `ViewCompositionStrategy`. ([561cb7](https://android.googlesource.com/platform/frameworks/support/+/561cb75bdf7e971f0ba2dec3cdc3286e1b415ecf), [b/258046948](https://issuetracker.google.com/258046948))
 
-    class ExampleFragment : Fragment() {
+```kotlin
+class ExampleFragment : Fragment() {
 
-        override fun onCreateView(
-            inflater: LayoutInflater,
-            container: ViewGroup?,
-            savedInstanceState: Bundle?
-        ) = content {
-            // Write your @Composable content here
-            val viewModel: ExampleViewModel = viewModel()
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ) = content {
+        // Write your @Composable content here
+        val viewModel: ExampleViewModel = viewModel()
 
-            // or extract it into a separate, testable method
-            ExampleComposable(viewModel)
-        }
+        // or extract it into a separate, testable method
+        ExampleComposable(viewModel)
     }
+}
+```
 
 **New Features**
 
@@ -440,7 +446,7 @@ The first feature available in this new artifact is a `content` extension method
 
 **Known Issue**
 
-- When using Fragment's Predictive Back support for `Animator` or AndroidX Transition, Fragments will throw a `NullPointerException` from `handleOnBackProgressed` if no `FragmentManager.OnBackStackChangedListener` has ever been added via [`addOnBackStackChangedListener`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#addOnBackStackChangedListener(androidx.fragment.app.FragmentManager.OnBackStackChangedListener)). Manually adding a listener will work around the crash. A fix will be available for this in the next release of Fragments.
+- When using Fragment's Predictive Back support for `Animator` or AndroidX Transition, Fragments will throw a `NullPointerException` from `handleOnBackProgressed` if no `FragmentManager.OnBackStackChangedListener` has ever been added via [`addOnBackStackChangedListener`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#addOnBackStackChangedListener(androidx.fragment.app.FragmentManager.OnBackStackChangedListener)). Manually adding a listener will work around the crash. A fix will be available for this in the next release of Fragments.
 
 ### Version 1.7.0-alpha08
 
@@ -461,8 +467,8 @@ November 29, 2023
 **Bug Fixes**
 
 - Fixed a `NullPointerException` caused by setting a shared element transition and failing to set an enter/exitTransition as well. ([I8472b](https://android-review.googlesource.com/#/q/I8472b865cf93d1d3463f73942c460263f746fef5))
-- From [Fragment `1.6.2`](https://developer.android.com/jetpack/androidx/releases/fragment#1.6.2): When the Fragment of a `FragmentContainerView` is inflated, its states such as `FragmentManager`, Host, and id are now accessible in the `onInflate` callback. ([I1e44c](https://android-review.googlesource.com/#/q/I1e44c5dbf5f0e0c55be39489f4c973937f6910cd), [b/307427423](https://issuetracker.google.com/issues/307427423))
-- From [Fragment `1.6.2`](https://developer.android.com/jetpack/androidx/releases/fragment#1.6.2): When using `clearBackStack` to remove a set of fragments, any nested Fragment's `ViewModel` will now be cleared when the parent fragment's `ViewModels` are cleared. ([I6d83c](https://android-review.googlesource.com/#/q/I6d83cd93421837b213d25d2fdbe5405348cd2637), [b/296173018](https://issuetracker.google.com/issues/296173018))
+- From [Fragment `1.6.2`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.6.2): When the Fragment of a `FragmentContainerView` is inflated, its states such as `FragmentManager`, Host, and id are now accessible in the `onInflate` callback. ([I1e44c](https://android-review.googlesource.com/#/q/I1e44c5dbf5f0e0c55be39489f4c973937f6910cd), [b/307427423](https://issuetracker.google.com/issues/307427423))
+- From [Fragment `1.6.2`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.6.2): When using `clearBackStack` to remove a set of fragments, any nested Fragment's `ViewModel` will now be cleared when the parent fragment's `ViewModels` are cleared. ([I6d83c](https://android-review.googlesource.com/#/q/I6d83cd93421837b213d25d2fdbe5405348cd2637), [b/296173018](https://issuetracker.google.com/issues/296173018))
 
 ### Version 1.7.0-alpha06
 
@@ -472,7 +478,7 @@ October 4, 2023
 
 **Dependency Update**
 
-- Fragments has been updated to depend on the new `animateToStart` API added in [Transition `1.5.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/transition#1.5.0-alpha04).
+- Fragments has been updated to depend on the new `animateToStart` API added in [Transition `1.5.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.5.0-alpha04).
 
 ### Version 1.7.0-alpha05
 
@@ -482,7 +488,7 @@ September 20, 2023
 
 **New Features**
 
-- Fragments now provide support for Predictive back when using Androidx Transitions. This allows you to use the back gesture to seek to the previous fragment with your custom Androidx Transition before deciding to either commit or cancel the transaction via the completed gesture. You must depend on the [Transition `1.5.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/transition#1.5.0-alpha03) release to enable this feature. ([Ib49b4](https://android-review.googlesource.com/#/q/Ib49b455d0a00d38203de7616fb2be05a3677a548), [b/285175724](https://issuetracker.google.com/issues/285175724))
+- Fragments now provide support for Predictive back when using Androidx Transitions. This allows you to use the back gesture to seek to the previous fragment with your custom Androidx Transition before deciding to either commit or cancel the transaction via the completed gesture. You must depend on the [Transition `1.5.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.5.0-alpha03) release to enable this feature. ([Ib49b4](https://android-review.googlesource.com/#/q/Ib49b455d0a00d38203de7616fb2be05a3677a548), [b/285175724](https://issuetracker.google.com/issues/285175724))
 
 **Known Issues**
 
@@ -534,7 +540,7 @@ June 7, 2023
 - Fragments now provide support for Predictive in-app back when using `Animator`. This allows you to use the back gesture to see the previous fragment with your custom Animator before deciding to either commit the transaction via the completed gesture or cancel. You can also disable this new behavior by using the experimental `enablePredictiveBack()`and passing in `false`.
 
 > [!NOTE]
-> **Note:** If using the [Navigation Component](https://developer.android.com/guide/navigation), you must upgrade to [Navigation `2.6.0`](https://developer.android.com/jetpack/androidx/releases/navigation#2.6.0) to allow `FragmentManager` to intercept the system back gesture and run the Predictive Back animation.
+> **Note:** If using the [Navigation Component](https://developer.android.com/guide/navigation.md.txt), you must upgrade to [Navigation `2.6.0`](https://developer.android.com/jetpack/androidx/releases/navigation.md.txt#2.6.0) to allow `FragmentManager` to intercept the system back gesture and run the Predictive Back animation.
 
 ## Version 1.6
 
@@ -561,7 +567,7 @@ July 26, 2023
 
 **Dependency Update**
 
-- Fragment now depends on [Activity 1.7.2](https://developer.android.com/jetpack/androidx/releases/activity#1.7.2). This fixes an issue where Kotlin users could not extend `ComponentDialog` without an explicit dependency on Activity. ([b/287509323](https://issuetracker.google.com/287509323))
+- Fragment now depends on [Activity 1.7.2](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.7.2). This fixes an issue where Kotlin users could not extend `ComponentDialog` without an explicit dependency on Activity. ([b/287509323](https://issuetracker.google.com/287509323))
 
 ### Version 1.6.0
 
@@ -576,9 +582,9 @@ June 7, 2023
 - `FragmentStrictMode` added a new `WrongNestedHierarchyViolation` that detects when a child fragment is nested within it's parent's View hierarchy, but not added to the parent's `childFragmentManager`.
 - The `Fragment` and `FragmentManager` APIs that take an `Intent` or `IntentSender` are now properly annotated with `@NonNull` to prevent passing in a null value as a null value would always immediately crash the respective android framework APIs these methods call into.
 - `DialogFragment` now provides access to underlying `ComponentDialog` via the `requireComponentDialog()` API.
-- Fragment now depends on [Lifecycle `2.6.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.6.1).
-- Fragment now depends on [SavedState `1.2.1`](https://developer.android.com/jetpack/androidx/releases/savedstate#1.2.1).
-- Fragment now depends on [ProfileInstaller `1.3.0`](https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.3.0).
+- Fragment now depends on [Lifecycle `2.6.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.6.1).
+- Fragment now depends on [SavedState `1.2.1`](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.2.1).
+- Fragment now depends on [ProfileInstaller `1.3.0`](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt#1.3.0).
 - The `fragment-testing-manifest` artifact separates out the manifest entries from the rest of the fragment-testing components. This means you can do the following:
 
       debugImplementation("androidx.fragment:fragment-testing-manifest:X.Y.Z")
@@ -636,13 +642,13 @@ March 22, 2023
 
 **Bug Fixes**
 
-- From [Fragment `1.5.6`](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.6): Fixed an issue where calling `clearFragmentResultListener` inside a `setFragmentResultListener` wouldn't work if the `Lifecycle` was already `STARTED` and a result was already available. ([If7458](https://android-review.googlesource.com/#/q/If7458be3c43ece5a7ee3b1fe5b89bef2cf8b6131))
+- From [Fragment `1.5.6`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.6): Fixed an issue where calling `clearFragmentResultListener` inside a `setFragmentResultListener` wouldn't work if the `Lifecycle` was already `STARTED` and a result was already available. ([If7458](https://android-review.googlesource.com/#/q/If7458be3c43ece5a7ee3b1fe5b89bef2cf8b6131))
 
 **Dependency Updates**
 
-- Fragment now depends on [Lifecycle `2.6.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.6.1). ([586fe7](https://android.googlesource.com/platform/frameworks/support/+/586fe7d84e657d9bbc6d3cb3cbb8954f715df557))
-- Fragment now depends on [SavedState `1.2.1`](https://developer.android.com/jetpack/androidx/releases/savedstate#1.2.1). ([078e4e](https://android.googlesource.com/platform/frameworks/support/+/078e4ef4d6b3475ed3a453ea7ba0d03e6bdc02c3))
-- Fragment now depends on [ProfileInstaller `1.3.0`](https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.3.0). ([3fc05b](https://android.googlesource.com/platform/frameworks/support/+/3fc05b928c858af7bb318cc5f36a97715c6663a8))
+- Fragment now depends on [Lifecycle `2.6.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.6.1). ([586fe7](https://android.googlesource.com/platform/frameworks/support/+/586fe7d84e657d9bbc6d3cb3cbb8954f715df557))
+- Fragment now depends on [SavedState `1.2.1`](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.2.1). ([078e4e](https://android.googlesource.com/platform/frameworks/support/+/078e4ef4d6b3475ed3a453ea7ba0d03e6bdc02c3))
+- Fragment now depends on [ProfileInstaller `1.3.0`](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt#1.3.0). ([3fc05b](https://android.googlesource.com/platform/frameworks/support/+/3fc05b928c858af7bb318cc5f36a97715c6663a8))
 
 ### Version 1.6.0-alpha07
 
@@ -652,7 +658,7 @@ March 8, 2023
 
 **Bug Fixes**
 
-- From [Fragment `1.5.6`](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.6): Fixed an issue where the removal of any Fragment, whether it had added Menu items or not, would invalidate the activity's menu. ([50f098](https://android.googlesource.com/platform/frameworks/support/+/50f098644adc703ae218b0b7e999629f516a0241), [b/244336571](https://issuetracker.google.com/244336571))
+- From [Fragment `1.5.6`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.6): Fixed an issue where the removal of any Fragment, whether it had added Menu items or not, would invalidate the activity's menu. ([50f098](https://android.googlesource.com/platform/frameworks/support/+/50f098644adc703ae218b0b7e999629f516a0241), [b/244336571](https://issuetracker.google.com/244336571))
 
 ### Version 1.6.0-alpha06
 
@@ -703,7 +709,7 @@ This avoids conflicts due to version skew between `fragment-testing` and `androi
 
 **Bug Fixes**
 
-- From [Fragment `1.5.5`](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.5): Fragments will no longer incorrectly save the `ViewModel` state as part of the view registry saved state. ([I10d2b](https://android-review.googlesource.com/#/q/I10d2b5363d0abe967e92ad90a578d3bf88a2ca3b), [b/253546214](https://issuetracker.google.com/issues/253546214))
+- From [Fragment `1.5.5`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.5): Fragments will no longer incorrectly save the `ViewModel` state as part of the view registry saved state. ([I10d2b](https://android-review.googlesource.com/#/q/I10d2b5363d0abe967e92ad90a578d3bf88a2ca3b), [b/253546214](https://issuetracker.google.com/issues/253546214))
 
 ### Version 1.6.0-alpha03
 
@@ -727,7 +733,7 @@ August 24, 2022
 
 **Bug Fixes**
 
-- From [Fragment `1.5.2`](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.2): Fixed an issue where executing a `popBackStack()` and a `replace()` transaction at the same time could cause exiting fragments to run the wrong `Animation`/`Animator`. ([Ib1c07](https://android-review.googlesource.com/#/q/Ib1c07bd0e05c0c1a3d785e29456bad9afb183e2d), [b/214835303](https://issuetracker.google.com/issues/214835303))
+- From [Fragment `1.5.2`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.2): Fixed an issue where executing a `popBackStack()` and a `replace()` transaction at the same time could cause exiting fragments to run the wrong `Animation`/`Animator`. ([Ib1c07](https://android-review.googlesource.com/#/q/Ib1c07bd0e05c0c1a3d785e29456bad9afb183e2d), [b/214835303](https://issuetracker.google.com/issues/214835303))
 
 ### Version 1.6.0-alpha01
 
@@ -741,12 +747,12 @@ July 27, 2022
 
 **Bug Fixes**
 
-- From [Fragment `1.5.1`](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.1): Fix a regression in the `DialogFragmentCallbacksDetector` where using the lint version bundled with AGP 7.4 would cause lint to crash. ([b/237567009](https://issuetracker.google.com/237567009))
+- From [Fragment `1.5.1`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.1): Fix a regression in the `DialogFragmentCallbacksDetector` where using the lint version bundled with AGP 7.4 would cause lint to crash. ([b/237567009](https://issuetracker.google.com/237567009))
 
 **Dependency update**
 
-- From [Fragment `1.5.1`](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.1): The Fragment library now depends on the [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.1). ([Id204c](https://android-review.googlesource.com/#/q/Id204c8273a64607e7ee83a452a45a566f5fe0fac))
-- From [Fragment `1.5.1`](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.1): The Fragment library now depends on [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.5.1). ([I10f07](https://android-review.googlesource.com/#/q/I10f076fcf8083ff61904604f17a65377b0c7e6b3))
+- From [Fragment `1.5.1`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.1): The Fragment library now depends on the [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.1). ([Id204c](https://android-review.googlesource.com/#/q/Id204c8273a64607e7ee83a452a45a566f5fe0fac))
+- From [Fragment `1.5.1`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.1): The Fragment library now depends on [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.5.1). ([I10f07](https://android-review.googlesource.com/#/q/I10f076fcf8083ff61904604f17a65377b0c7e6b3))
 
 ## Version 1.5
 
@@ -824,8 +830,8 @@ July 27, 2022
 
 **Dependency update**
 
-- The Fragment library now depends on the [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.1). ([Id204c](https://android-review.googlesource.com/#/q/Id204c8273a64607e7ee83a452a45a566f5fe0fac))
-- The Fragment library now depends on [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.5.1). ([I10f07](https://android-review.googlesource.com/#/q/I10f076fcf8083ff61904604f17a65377b0c7e6b3))
+- The Fragment library now depends on the [Lifecycle `2.5.1`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.1). ([Id204c](https://android-review.googlesource.com/#/q/Id204c8273a64607e7ee83a452a45a566f5fe0fac))
+- The Fragment library now depends on [Activity `1.5.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.5.1). ([I10f07](https://android-review.googlesource.com/#/q/I10f076fcf8083ff61904604f17a65377b0c7e6b3))
 
 ### Version 1.5.0
 
@@ -835,17 +841,17 @@ June 29, 2022
 
 **Important changes since 1.4.0**
 
-- **CreationExtras Integration** - `Fragment` now has the ability to provide a stateless `ViewModelProvider.Factory` via [Lifecycle `2.5.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.0)'s `CreationExtras`.
-- **Component Dialog Integration** - `DialogFragment` now uses `ComponentDialog` via [Activity `1.5.0`](https://developer.android.com/jetpack/androidx/releases/activity#1.5.0) as the default dialog returned by `onCreateDialog()`.
+- **CreationExtras Integration** - `Fragment` now has the ability to provide a stateless `ViewModelProvider.Factory` via [Lifecycle `2.5.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.0)'s `CreationExtras`.
+- **Component Dialog Integration** - `DialogFragment` now uses `ComponentDialog` via [Activity `1.5.0`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.5.0) as the default dialog returned by `onCreateDialog()`.
 - **Saved Instance State Refactoring** - Fragments have begun to change the way they save their instance state. This is an effort to help clearly identify what state has been saved in the fragment and the source of the state. The current changes include the following:
   - `FragmentManager` now saves its saved instance state into a `Bundle` instead of directly in a custom `Parcelable`.
-  - Results set via the [`Fragment Result APIs`](https://developer.android.com/guide/fragments/communicate#fragment-result) that have not yet been delivered are now saved separately from the internal state of the `FragmentManager`.
+  - Results set via the [`Fragment Result APIs`](https://developer.android.com/guide/fragments/communicate.md.txt#fragment-result) that have not yet been delivered are now saved separately from the internal state of the `FragmentManager`.
   - The state associated with each individual fragment is now saved separately from the internal state of the `FragmentManager`, thus allowing you to correlate the amount of saved state associated with an individual fragment with the unique IDs present in the `Fragment` debug logging.
 
 **Other Changes**
 
 - `FragmentStrictMode` now offers the ability for private third-party fragments to bypass specific violation penalties by using `allowViolation()` with the class name.
-- The Fragment APIs for providing a menu to your activity's `ActionBar` have been deprecated. The `MenuHost` and `MenuProvider` APIs added in [Activity `1.4.0`](https://developer.android.com/jetpack/androidx/releases/activity#1.4.0) provide a testable, lifecycle aware equivalent API surface that fragments should use.
+- The Fragment APIs for providing a menu to your activity's `ActionBar` have been deprecated. The `MenuHost` and `MenuProvider` APIs added in [Activity `1.4.0`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.4.0) provide a testable, lifecycle aware equivalent API surface that fragments should use.
 
 ### Version 1.5.0-rc01
 
@@ -855,7 +861,7 @@ May 11, 2022
 
 **Saved Instance State Refactoring**
 
-- The state associated with each individual fragment is now saved separately from the internal state of the `FragmentManager`, thus allowing you to correlate the amount of saved state associated with an individual fragment with the unique IDs present in the [Fragment debug logging](https://developer.android.com/guide/fragments/debugging#debug-logging). ([a153e0](https://android-review.googlesource.com/#/q/a153e0dc72acb0eb453499bb14d50fd774c4dd93), [b/207158202](https://issuetracker.google.com/issues/207158202))
+- The state associated with each individual fragment is now saved separately from the internal state of the `FragmentManager`, thus allowing you to correlate the amount of saved state associated with an individual fragment with the unique IDs present in the [Fragment debug logging](https://developer.android.com/guide/fragments/debugging.md.txt#debug-logging). ([a153e0](https://android-review.googlesource.com/#/q/a153e0dc72acb0eb453499bb14d50fd774c4dd93), [b/207158202](https://issuetracker.google.com/issues/207158202))
 
 ### Version 1.5.0-beta01
 
@@ -870,7 +876,7 @@ April 20, 2022
 **Saved Instance State Refactoring**
 
 - `FragmentManager` now saves its saved instance state into a `Bundle` instead of directly in a custom `Parcelable`. This is the first step in providing additional transparency into what is actually being saved by Fragments. ([I93807](https://android-review.googlesource.com/#/q/I93807d8bebb127fd24d20dee23fc7813cfa0f6ab), [b/207158202](https://issuetracker.google.com/issues/207158202))
-- Results set via the [Fragment Result APIs](https://developer.android.com/guide/fragments/communicate#fragment-result) that have not yet been delivered are now saved separately from the internal state of the `FragmentManager`. This will allow for additional transparency into what results are being saved as part of your saved instance state. ([I6ea12](https://android-review.googlesource.com/#/q/I6ea121b1c4a42408de9af44e6cd12a825ec378d1), [b/207158202](https://issuetracker.google.com/issues/207158202))
+- Results set via the [Fragment Result APIs](https://developer.android.com/guide/fragments/communicate.md.txt#fragment-result) that have not yet been delivered are now saved separately from the internal state of the `FragmentManager`. This will allow for additional transparency into what results are being saved as part of your saved instance state. ([I6ea12](https://android-review.googlesource.com/#/q/I6ea121b1c4a42408de9af44e6cd12a825ec378d1), [b/207158202](https://issuetracker.google.com/issues/207158202))
 
 ### Version 1.5.0-alpha05
 
@@ -880,7 +886,7 @@ April 6, 2022
 
 **API Changes**
 
-- `Fragment`'s `setHasOptionsMenu()` has been deprecated. To manage menus and their menu items, the new menu APIs should be used instead as per the [Fragment `1.5.0-alpha04` release notes](https://developer.android.com/jetpack/androidx/releases/fragment#1.5.0-alpha04). ([I7b4b4](https://android-review.googlesource.com/#/q/I7b4b4dd5cfa1922a7ee0d1d4317a52439e780786), [b/226438239](https://issuetracker.google.com/issues/226438239))
+- `Fragment`'s `setHasOptionsMenu()` has been deprecated. To manage menus and their menu items, the new menu APIs should be used instead as per the [Fragment `1.5.0-alpha04` release notes](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.5.0-alpha04). ([I7b4b4](https://android-review.googlesource.com/#/q/I7b4b4dd5cfa1922a7ee0d1d4317a52439e780786), [b/226438239](https://issuetracker.google.com/issues/226438239))
 
 ### Version 1.5.0-alpha04
 
@@ -890,7 +896,7 @@ March 23, 2022
 
 **API Changes**
 
-- The Fragment APIs for providing a menu to your activity's `ActionBar` have been deprecated as they tightly couple your fragment to your activity and are not testable in isolation. The `MenuHost` and `MenuProvider` APIs added in [Activity `1.4.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/activity#1.4.0-alpha01) provide a testable, lifecycle aware equivalent API surface that fragments should use. ([I50a59](https://android-review.googlesource.com/#/q/I50a599c9ee85c085e377f74353db72376dcce19a), [I20758](https://android-review.googlesource.com/#/q/I2075845d3598bf3b2635512918fca04abe2e281a))
+- The Fragment APIs for providing a menu to your activity's `ActionBar` have been deprecated as they tightly couple your fragment to your activity and are not testable in isolation. The `MenuHost` and `MenuProvider` APIs added in [Activity `1.4.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.4.0-alpha01) provide a testable, lifecycle aware equivalent API surface that fragments should use. ([I50a59](https://android-review.googlesource.com/#/q/I50a599c9ee85c085e377f74353db72376dcce19a), [I20758](https://android-review.googlesource.com/#/q/I2075845d3598bf3b2635512918fca04abe2e281a))
 
 **Bug Fixes**
 
@@ -908,7 +914,7 @@ February 23, 2022
 
 **Behavior Changes**
 
-- `DialogFragment` now uses [`ComponentDialog`](https://developer.android.com/reference/kotlin/androidx/activity/ComponentDialog) as the default dialog returned by `onCreateDialog()`. ([If3784](https://android-review.googlesource.com/#/q/If3784bbe3d65184c75dd8f3f8e292aa9257297b1), [b/217618170](https://issuetracker.google.com/issues/217618170))
+- `DialogFragment` now uses [`ComponentDialog`](https://developer.android.com/reference/kotlin/androidx/activity/ComponentDialog.md.txt) as the default dialog returned by `onCreateDialog()`. ([If3784](https://android-review.googlesource.com/#/q/If3784bbe3d65184c75dd8f3f8e292aa9257297b1), [b/217618170](https://issuetracker.google.com/issues/217618170))
 
 ### Version 1.5.0-alpha02
 
@@ -928,12 +934,12 @@ January 26, 2022
 
 **New Features**
 
-- `Fragment` now integrates with ViewModel CreationExtras, introduced as part of [Lifecycle `2.5.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.5.0-alpha01). ([I3060b](https://android-review.googlesource.com/#/q/I3060ba63bae3019489fc54eb116c3b4c1e50d8a1), [b/207012585](https://issuetracker.google.com/issues/207012585))
+- `Fragment` now integrates with ViewModel CreationExtras, introduced as part of [Lifecycle `2.5.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.5.0-alpha01). ([I3060b](https://android-review.googlesource.com/#/q/I3060ba63bae3019489fc54eb116c3b4c1e50d8a1), [b/207012585](https://issuetracker.google.com/issues/207012585))
 
 **Bug Fixes**
 
-- From [Fragment `1.4.1`](https://developer.android.com/jetpack/androidx/releases/fragment#1.4.1): `FragmentContainerView` no longer throws an illegal state exception when view IDs generated from xml have negative values. ([Ic185b](https://android-review.googlesource.com/#/q/Ic185b1efe5b48b616881e51b7b892c0f3bfc8e92), [b/213086140](https://issuetracker.google.com/issues/213086140))
-- From [Fragment `1.4.1`](https://developer.android.com/jetpack/androidx/releases/fragment#1.4.1): When using a custom `ownerProducer` lambda with the `by viewModels()` lazy function, it will now use the `defaultViewModelProviderFactory` from that owner if a custom `ViewModelProvider.Factory` is not provided instead of always using the fragment's factory. ([I56170](https://android-review.googlesource.com/#/q/I561707e21a66afb0540c941bd5b94f834dc3953c), [b/214106513](https://issuetracker.google.com/issues/214106513))
+- From [Fragment `1.4.1`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.4.1): `FragmentContainerView` no longer throws an illegal state exception when view IDs generated from xml have negative values. ([Ic185b](https://android-review.googlesource.com/#/q/Ic185b1efe5b48b616881e51b7b892c0f3bfc8e92), [b/213086140](https://issuetracker.google.com/issues/213086140))
+- From [Fragment `1.4.1`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.4.1): When using a custom `ownerProducer` lambda with the `by viewModels()` lazy function, it will now use the `defaultViewModelProviderFactory` from that owner if a custom `ViewModelProvider.Factory` is not provided instead of always using the fragment's factory. ([I56170](https://android-review.googlesource.com/#/q/I561707e21a66afb0540c941bd5b94f834dc3953c), [b/214106513](https://issuetracker.google.com/issues/214106513))
 - Fixed a crash when accessing a `ViewModel`for the very first time from a `registerForActivityResult()` callback of a `Fragment`. ([Iea2b3](https://android-review.googlesource.com/#/q/Iea2b30ca03908798474cac9327c4e06e3d4fd09b))
 
 ## Version 1.4
@@ -957,11 +963,12 @@ November 17, 2021
 
 **Important changes since 1.3.0**
 
-- The `FragmentStrictMode` APIs provide *runtime* checks that allow you to verify that your app or libraries you depend on are not calling deprecated fragment APIs. When a violation is detected, you can choose to print a log message, trigger your own custom listener, or crash your app. The `FragmentStrictMode.Policy` that controls what checks are enabled and what "penalties" are triggered can be set on a `FragmentManager` via the new `setStrictModePolicy()` method. That policy applies to that `FragmentManager` and transitively to any child fragment managers that do not set their own unique policy. See [StrictMode for fragments](https://developer.android.com/guide/fragments/debugging#strictmode).
+- The `FragmentStrictMode` APIs provide *runtime* checks that allow you to verify that your app or libraries you depend on are not calling deprecated fragment APIs. When a violation is detected, you can choose to print a log message, trigger your own custom listener, or crash your app. The `FragmentStrictMode.Policy` that controls what checks are enabled and what "penalties" are triggered can be set on a `FragmentManager` via the new `setStrictModePolicy()` method. That policy applies to that `FragmentManager` and transitively to any child fragment managers that do not set their own unique policy. See [StrictMode for fragments](https://developer.android.com/guide/fragments/debugging.md.txt#strictmode).
 - `FragmentContainerView` now provides a `getFragment()` method which returns the fragment that was most recently added to the container. This uses the same logic as `findFragmentById()` with the ID of the `FragmentContainerView`, but allows chaining the call.
 
-      val navController = binding.container.getFragment<NavHostFragment>().navController
-
+  ```kotlin
+  val navController = binding.container.getFragment<NavHostFragment>().navController
+  ```
 - `FragmentScenario` now implements `Closeable`, allowing you to use it with Kotlin's [`use`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/use.html) method or [try-with-resources](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).
 
 - Added
@@ -972,11 +979,11 @@ November 17, 2021
 
 **Multiple back stacks**
 
-The `FragmentManager` maintains a back stack made up of fragment transactions that used [`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addToBackStack(java.lang.String)). This allows you to pop those transactions and return to the previous state, using the mechanisms for [Saving state with fragments](https://developer.android.com/guide/fragments/saving-state) to allow your fragments to restore their state appropriately.
+The `FragmentManager` maintains a back stack made up of fragment transactions that used [`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#addToBackStack(java.lang.String)). This allows you to pop those transactions and return to the previous state, using the mechanisms for [Saving state with fragments](https://developer.android.com/guide/fragments/saving-state.md.txt) to allow your fragments to restore their state appropriately.
 
 This release expands on these mechanisms by providing three new `FragmentManager` APIs: `saveBackStack(String name)`, `restoreBackStack(String name)`, and `clearBackStack(String name)`. These APIs use the same `name` as `addToBackStack()` to save the state of the `FragmentTransaction` and the state of every fragment that was added in those transactions and allow you to later restore those transactions and their fragments with their state in tact. This allows you to effectively 'swap' between multiple back stacks by saving the current back stack and restoring a saved back stack.
 
-`saveBackStack()` operates similarly to [`popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#popBackStack(java.lang.String,%20int)) in that it is asynchronous and results in all the fragment transactions back to that specific name to be reversed ('popped') and any added fragments to be destroyed and removed, but it differs in a few important ways:
+`saveBackStack()` operates similarly to [`popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#popBackStack(java.lang.String,%20int)) in that it is asynchronous and results in all the fragment transactions back to that specific name to be reversed ('popped') and any added fragments to be destroyed and removed, but it differs in a few important ways:
 
 - `saveBackStack()` is always inclusive.
 - Unlike `popBackStack()` which will pop **all** transactions on the back stack if the specified name is not found on the back stack or if a null name is provided, `saveBackStack()` does nothing if you haven't previously committed a fragment transaction using `addToBackStack()` with that exact, non-null name.
@@ -984,7 +991,7 @@ This release expands on these mechanisms by providing three new `FragmentManager
 
 The fragment transactions that can be used with `saveBackStack()` must meet certain criteria:
 
-- Every fragment transaction must use [`setReorderingAllowed(true)`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setReorderingAllowed(boolean)) to ensure the transactions can be restored as a single, atomic operation.
+- Every fragment transaction must use [`setReorderingAllowed(true)`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#setReorderingAllowed(boolean)) to ensure the transactions can be restored as a single, atomic operation.
 - The set of transactions saved must be self-contained (i.e., they must **not** explicitly reference any fragments outside of that set of transactions) to ensure that they can be restored at any later time, no matter what changes have been made to the back stack in the intervening time.
 - No fragment that is saved can be a retained fragment or have a retained fragment in their transitive set of child fragments to ensure that the `FragmentManager` does not return any references to saved fragments after the back stack is saved.
 
@@ -1024,7 +1031,7 @@ September 29, 2021
 
 **Documentation Updates**
 
-- The deprecation message for APIs now handled by the [Activity Result APIs](https://developer.android.com/training/basics/intents/result), namely `startActivityForResult`, `startIntentSenderForResult`, `onActivityResult`, `requestPermissions`, and `onRequestPermissionsResult`, have all been expanded with more details. ([cce80f](https://android-review.googlesource.com/#/q/cce80f6e9e1ae0f5b3390b59c5cf1321443ab81f))
+- The deprecation message for APIs now handled by the [Activity Result APIs](https://developer.android.com/training/basics/intents/result.md.txt), namely `startActivityForResult`, `startIntentSenderForResult`, `onActivityResult`, `requestPermissions`, and `onRequestPermissionsResult`, have all been expanded with more details. ([cce80f](https://android-review.googlesource.com/#/q/cce80f6e9e1ae0f5b3390b59c5cf1321443ab81f))
 - The deprecation message for `onActivityCreated()` for both `Fragment` and `DialogFragment` has all been expanded with more details. ([224db4](https://android-review.googlesource.com/#/q/244db49af2b0fa925892da5860462631d32c114d))
 
 ### Version 1.4.0-alpha09
@@ -1083,12 +1090,12 @@ July 21, 2021
 
 **Bug Fixes**
 
-- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.6): The Fragment's view is now properly set to `GONE` when using `hide()` when the root view has `transitionGroup="true"` set. ([aosp/1766655](https://android-review.googlesource.com/1766655), [b/193603427](https://issuetracker.google.com/issues/193603427))
-- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.6): `FragmentActivity` now always unlocks the saved state as its first operation in lifecycle callbacks it overrides. ([I6db7a](https://android-review.googlesource.com/#/q/I6db7adb364dfbdd922a376242d54519028d4a9c9))
+- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.6): The Fragment's view is now properly set to `GONE` when using `hide()` when the root view has `transitionGroup="true"` set. ([aosp/1766655](https://android-review.googlesource.com/1766655), [b/193603427](https://issuetracker.google.com/issues/193603427))
+- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.6): `FragmentActivity` now always unlocks the saved state as its first operation in lifecycle callbacks it overrides. ([I6db7a](https://android-review.googlesource.com/#/q/I6db7adb364dfbdd922a376242d54519028d4a9c9))
 
 **Dependency update**
 
-- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.6): Fragments now depends on [Activity `1.2.4`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.4) ([I3a66c](https://android-review.googlesource.com/#/q/I3a66c06ec44c43106e6f7fb48ba9b9f964429b45))
+- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.6): Fragments now depends on [Activity `1.2.4`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.4) ([I3a66c](https://android-review.googlesource.com/#/q/I3a66c06ec44c43106e6f7fb48ba9b9f964429b45))
 
 ### Version 1.4.0-alpha04
 
@@ -1114,7 +1121,7 @@ June 16, 2021
 
 **New Features**
 
-- All Fragment StrictMode [`Violation`](https://developer.android.com/reference/androidx/fragment/app/strictmode/Violation) classes have been updated with more detailed error messages that explain the details of the violation. ([b/187871638](https://issuetracker.google.com/issues/187871638))
+- All Fragment StrictMode [`Violation`](https://developer.android.com/reference/androidx/fragment/app/strictmode/Violation.md.txt) classes have been updated with more detailed error messages that explain the details of the violation. ([b/187871638](https://issuetracker.google.com/issues/187871638))
   - `FragmentTagUsageViolation` now contains more detailed error message that container the parent container that the fragment would have been added to. ([Ic33a7](https://android-review.googlesource.com/#/q/Ic33a7bfc836a8640b04af915268f5bc9e027bde3))
   - `WrongFragmentContainerViolation` now has more detailed error message that includes the container that the fragment was being added to. ([Ib55f8](https://android-review.googlesource.com/#/q/Ib55f8e4c05e8e2ff6c25916df0749d820ade30d3))
   - The use case classes for `TargetFragmentUsageViolation` now have more detailed error messages to include the fragment causing the violation and any other contained information. ([Icc6ac](https://android-review.googlesource.com/#/q/Icc6aceb7a1fd79894fea1837be43a3090c2af4a6))
@@ -1128,7 +1135,7 @@ June 16, 2021
 
 **Bug Fixes**
 
-- From [Fragment `1.3.5`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.5): Fixed a regression in shared element transitions introduced in [Fragment `1.3.4`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.4) by [aosp/1679887](https://android-review.googlesource.com/1679887/). Fragments now correctly handle transition groups (either set directly via `transitionGroup="true"` or indirectly via a `transitionName` or `background`) and shared elements will no longer throw `IndexOutOfBoundsException`s. ([I16484](https://android-review.googlesource.com/#/q/I164845639cae1f64cf54e4e89b2a24d7eb649beb), [b/188679569](https://issuetracker.google.com/issues/188679569), [b/188969304](https://issuetracker.google.com/issues/188969304))
+- From [Fragment `1.3.5`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.5): Fixed a regression in shared element transitions introduced in [Fragment `1.3.4`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.4) by [aosp/1679887](https://android-review.googlesource.com/1679887/). Fragments now correctly handle transition groups (either set directly via `transitionGroup="true"` or indirectly via a `transitionName` or `background`) and shared elements will no longer throw `IndexOutOfBoundsException`s. ([I16484](https://android-review.googlesource.com/#/q/I164845639cae1f64cf54e4e89b2a24d7eb649beb), [b/188679569](https://issuetracker.google.com/issues/188679569), [b/188969304](https://issuetracker.google.com/issues/188969304))
 - The `FragmentManager` will no longer crash when you attempt to hide a removing fragment. ([I573dd](https://android-review.googlesource.com/#/q/I573ddcfcd1b9c782b5546dd4643e0e4ed042b277), [b/183634730](https://issuetracker.google.com/issues/183634730))
 - The `OnCreateDialogIncorrectCallback` lint check will no longer crash when evaluating a top level variable. ([0a9efa](https://android-review.googlesource.com/#/q/0a9efa914d322810f8dc8d9ba06e79d164c8892d), [b/189967522](https://issuetracker.google.com/issues/189967522))
 
@@ -1166,19 +1173,20 @@ May 18, 2021
 
 - `FragmentContainerView` now provides a `getFragment()` method which returns the fragment that was most recently added to the container. This uses the same logic as `findFragmentById()` with the ID of the `FragmentContainerView`, but allows chaining the call. ([Ife17a](https://android-review.googlesource.com/#/q/Ife17ac3a7afe345a8a2e8e1bdf9281fabd63a2d1), [b/162527857](https://issuetracker.google.com/issues/162527857))
 
-      val navController = binding.container.getFragment<NavHostFragment>().navController
-
+  ```kotlin
+  val navController = binding.container.getFragment<NavHostFragment>().navController
+  ```
 - Added
   `FragmentTransaction#TRANSIT_FRAGMENT_MATCH_ACTIVITY_{OPEN, CLOSE}`
   to specify whether to enable the standard Activity-transition animation taken from your theme in Fragments transition. ([I46652](https://android-review.googlesource.com/#/q/I46652ec813b0413a55d6c90efb656f6d9691c211))
 
 **Multiple back stacks**
 
-The `FragmentManager` maintains a back stack made up of fragment transactions that used [`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addToBackStack(java.lang.String)). This allows you to pop those transactions and return to the previous state, using the mechanisms for [Saving state with fragments](https://developer.android.com/guide/fragments/saving-state) to allow your fragments to restore their state appropriately.
+The `FragmentManager` maintains a back stack made up of fragment transactions that used [`addToBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#addToBackStack(java.lang.String)). This allows you to pop those transactions and return to the previous state, using the mechanisms for [Saving state with fragments](https://developer.android.com/guide/fragments/saving-state.md.txt) to allow your fragments to restore their state appropriately.
 
 This release expands on these mechanisms by providing two new `FragmentManager` APIs: `saveBackStack(String name)` and `restoreBackStack(String name)`. These APIs use the same `name` as `addToBackStack()` to save the state of the `FragmentTransaction` and the state of every fragment that was added in those transactions and allow you to later restore those transactions and their fragments with their state in tact. This allows you to effectively 'swap' between multiple back stacks by saving the current back stack and restoring a saved back stack.
 
-`saveBackStack()` operates similarly to [`popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager#popBackStack(java.lang.String,%20int)) in that it is asynchronous and results in all the fragment transactions back to that specific name to be reversed ('popped') and any added fragments to be destroyed and removed, but it differs in a few important ways:
+`saveBackStack()` operates similarly to [`popBackStack()`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt#popBackStack(java.lang.String,%20int)) in that it is asynchronous and results in all the fragment transactions back to that specific name to be reversed ('popped') and any added fragments to be destroyed and removed, but it differs in a few important ways:
 
 - `saveBackStack()` is always inclusive.
 - Unlike `popBackStack()` which will pop **all** transactions on the back stack if the specified name is not found on the back stack or if a null name is provided, `saveBackStack()` does nothing if you haven't previously committed a fragment transaction using `addToBackStack()` with that exact, non-null name.
@@ -1186,7 +1194,7 @@ This release expands on these mechanisms by providing two new `FragmentManager` 
 
 The fragment transactions that can be used with `saveBackStack()` must meet certain criteria:
 
-- Every fragment transaction must use [`setReorderingAllowed(true)`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setReorderingAllowed(boolean)) to ensure the transactions can be restored as a single, atomic operation.
+- Every fragment transaction must use [`setReorderingAllowed(true)`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#setReorderingAllowed(boolean)) to ensure the transactions can be restored as a single, atomic operation.
 - The set of transactions saved must be self-contained (i.e., they must **not** explicitly reference any fragments outside of that set of transactions) to ensure that they can be restored at any later time, no matter what changes have been made to the back stack in the intervening time.
 - No fragment that is saved can be a retained fragment or have a retained fragment in their transitive set of child fragments to ensure that the `FragmentManager` does not return any references to saved fragments after the back stack is saved.
 
@@ -1215,10 +1223,10 @@ The `FragmentStrictMode` APIs provide *runtime* checks that allow you to verify 
 
 **Bug Fixes**
 
-- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.4): Fixed a regression introduced in [Fragment `1.3.3`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.3) when using the `ViewTreeViewModelStoreOwner.get()` API with `ViewModelProvider` or the Jetpack Compose method of `viewModel()` inside a Fragment. These use cases now correctly use the `ViewModelProvider.Factory` provided by your Fragment if it overrides `getDefaultViewModelProviderFactory()` (as `@AndroidEntryPoint` annotated Fragments do when using Hilt). If you do not override that method, a `SavedStateViewModelFactory` that saves and restores its state alongside the Fragment's view is created as the default factory. ([I5cbfa](https://android-review.googlesource.com/#/q/I5cbfacde2479fb270c0c344c478260f20b3207d5), [b/186097368](https://issuetracker.google.com/issues/186097368))
-- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.4): When using `FragmentContainerView` on API 29, insets will no longer dispatch indefinitely, fixing issues with `BottomNavigationBar` and `FloatingActionButton` instances. ([I1bb78](https://android-review.googlesource.com/#/q/I1bb780dffcbbcb6a78fbfb74d288a3c0620a3a40), [b/186012452](https://issuetracker.google.com/issues/186012452))
-- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.4): You can now retrieve your Parcelable from the fragment result bundle after process death. ([I65932](https://android-review.googlesource.com/#/q/I6593233191347d9595f81268951d6f8dbb627273), [b/187443158](https://issuetracker.google.com/issues/187443158))
-- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.4): When doing a shared element transition on a ViewGroup, if the ViewGroup has `transitionGroup` set to false, it will now properly transition. ([I99675](https://android-review.googlesource.com/#/q/I99675eac030325415789be0762aa666355f27dd8))
+- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.4): Fixed a regression introduced in [Fragment `1.3.3`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.3) when using the `ViewTreeViewModelStoreOwner.get()` API with `ViewModelProvider` or the Jetpack Compose method of `viewModel()` inside a Fragment. These use cases now correctly use the `ViewModelProvider.Factory` provided by your Fragment if it overrides `getDefaultViewModelProviderFactory()` (as `@AndroidEntryPoint` annotated Fragments do when using Hilt). If you do not override that method, a `SavedStateViewModelFactory` that saves and restores its state alongside the Fragment's view is created as the default factory. ([I5cbfa](https://android-review.googlesource.com/#/q/I5cbfacde2479fb270c0c344c478260f20b3207d5), [b/186097368](https://issuetracker.google.com/issues/186097368))
+- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.4): When using `FragmentContainerView` on API 29, insets will no longer dispatch indefinitely, fixing issues with `BottomNavigationBar` and `FloatingActionButton` instances. ([I1bb78](https://android-review.googlesource.com/#/q/I1bb780dffcbbcb6a78fbfb74d288a3c0620a3a40), [b/186012452](https://issuetracker.google.com/issues/186012452))
+- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.4): You can now retrieve your Parcelable from the fragment result bundle after process death. ([I65932](https://android-review.googlesource.com/#/q/I6593233191347d9595f81268951d6f8dbb627273), [b/187443158](https://issuetracker.google.com/issues/187443158))
+- From [Fragment 1.3.4](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.4): When doing a shared element transition on a ViewGroup, if the ViewGroup has `transitionGroup` set to false, it will now properly transition. ([I99675](https://android-review.googlesource.com/#/q/I99675eac030325415789be0762aa666355f27dd8))
 
 **External Contribution**
 
@@ -1230,7 +1238,7 @@ The `FragmentStrictMode` APIs provide *runtime* checks that allow you to verify 
 ## Version 1.3
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.3.6
 
@@ -1240,13 +1248,13 @@ July 21, 2021
 
 **Bug Fixes**
 
-- From [Fragment `1.4.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/fragment#1.4.0-alpha03): The `FragmentManager` will no longer crash when you attempt to hide a removing fragment. ([I573dd](https://android-review.googlesource.com/#/q/I573ddcfcd1b9c782b5546dd4643e0e4ed042b277), [b/183634730](https://issuetracker.google.com/issues/183634730))
+- From [Fragment `1.4.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.4.0-alpha03): The `FragmentManager` will no longer crash when you attempt to hide a removing fragment. ([I573dd](https://android-review.googlesource.com/#/q/I573ddcfcd1b9c782b5546dd4643e0e4ed042b277), [b/183634730](https://issuetracker.google.com/issues/183634730))
 - The Fragment's view is now properly set to `GONE` when using `hide()` when the root view has `transitionGroup="true"` set. ([aosp/1766655](https://android-review.googlesource.com/1766655), [b/193603427](https://issuetracker.google.com/issues/193603427))
 - `FragmentActivity` now always unlocks the saved state as its first operation in lifecycle callbacks it overrides. ([I6db7a](https://android-review.googlesource.com/#/q/I6db7adb364dfbdd922a376242d54519028d4a9c9))
 
 **Dependency update**
 
-- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.6): Fragments now depends on [Activity `1.2.4`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.4) ([I3a66c](https://android-review.googlesource.com/#/q/I3a66c06ec44c43106e6f7fb48ba9b9f964429b45))
+- From [Fragment `1.3.6`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.6): Fragments now depends on [Activity `1.2.4`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.4) ([I3a66c](https://android-review.googlesource.com/#/q/I3a66c06ec44c43106e6f7fb48ba9b9f964429b45))
 
 ### Version 1.3.5
 
@@ -1256,7 +1264,7 @@ June 16, 2021
 
 **Bug Fixes**
 
-- Fixed a regression in shared element transitions introduced in [Fragment `1.3.4`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.4) by [aosp/1679887](https://android-review.googlesource.com/1679887/). Fragments now correctly handle transition groups (either set directly via `transitionGroup="true"` or indirectly via a `transitionName` or `background`) and shared elements will no longer throw `IndexOutOfBoundsException`s. ([I16484](https://android-review.googlesource.com/#/q/I164845639cae1f64cf54e4e89b2a24d7eb649beb), [b/188679569](https://issuetracker.google.com/issues/188679569), [b/188969304](https://issuetracker.google.com/issues/188969304))
+- Fixed a regression in shared element transitions introduced in [Fragment `1.3.4`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.4) by [aosp/1679887](https://android-review.googlesource.com/1679887/). Fragments now correctly handle transition groups (either set directly via `transitionGroup="true"` or indirectly via a `transitionName` or `background`) and shared elements will no longer throw `IndexOutOfBoundsException`s. ([I16484](https://android-review.googlesource.com/#/q/I164845639cae1f64cf54e4e89b2a24d7eb649beb), [b/188679569](https://issuetracker.google.com/issues/188679569), [b/188969304](https://issuetracker.google.com/issues/188969304))
 
 ### Version 1.3.4
 
@@ -1266,7 +1274,7 @@ May 18, 2021
 
 **Bug Fixes**
 
-- Fixed a regression introduced in [Fragment `1.3.3`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.3) when using the `ViewTreeViewModelStoreOwner.get()` API with `ViewModelProvider` or the Jetpack Compose method of `viewModel()` inside a Fragment when using Hilt. These use cases now correctly use the `ViewModelProvider.Factory` provided by your Fragment if it overrides `getDefaultViewModelProviderFactory()` (as `@AndroidEntryPoint` annotated Fragments do). If you do not override that method, a `SavedStateViewModelFactory` that saves and restores its state alongside the Fragment's view is created as the default factory. ([I5cbfa](https://android-review.googlesource.com/#/q/I5cbfacde2479fb270c0c344c478260f20b3207d5), [b/186097368](https://issuetracker.google.com/issues/186097368))
+- Fixed a regression introduced in [Fragment `1.3.3`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.3) when using the `ViewTreeViewModelStoreOwner.get()` API with `ViewModelProvider` or the Jetpack Compose method of `viewModel()` inside a Fragment when using Hilt. These use cases now correctly use the `ViewModelProvider.Factory` provided by your Fragment if it overrides `getDefaultViewModelProviderFactory()` (as `@AndroidEntryPoint` annotated Fragments do). If you do not override that method, a `SavedStateViewModelFactory` that saves and restores its state alongside the Fragment's view is created as the default factory. ([I5cbfa](https://android-review.googlesource.com/#/q/I5cbfacde2479fb270c0c344c478260f20b3207d5), [b/186097368](https://issuetracker.google.com/issues/186097368))
 - When using `FragmentContainerView` on API 29, insets will no longer dispatch indefinitely, fixing issues with `BottomNavigationBar` and `FloatingActionButton` instances. ([I1bb78](https://android-review.googlesource.com/#/q/I1bb780dffcbbcb6a78fbfb74d288a3c0620a3a40), [b/186012452](https://issuetracker.google.com/issues/186012452))
 - You can now retrieve your Parcelable from the fragment result bundle after process death. ([I65932](https://android-review.googlesource.com/#/q/I6593233191347d9595f81268951d6f8dbb627273), [b/187443158](https://issuetracker.google.com/issues/187443158))
 - When doing a shared element transition on a ViewGroup, if the ViewGroup has `transitionGroup` set to false, it will now properly transition. ([I99675](https://android-review.googlesource.com/#/q/I99675eac030325415789be0762aa666355f27dd8))
@@ -1283,7 +1291,7 @@ April 21, 2021
 
 **Bug Fixes**
 
-- Fixed a regression introduced in [Fragment `1.3.2`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.2) which would cause `popEnter` animations to not run when popping a `FragmentTransaction` that included a `setPrimaryNavFragment` operation, such as those used by `NavHostFragment`. ([I38c87](https://android-review.googlesource.com/#/q/I38c877ae34c825b3a451ab325b6f683de00a2457), [b/183877426](https://issuetracker.google.com/issues/183877426))
+- Fixed a regression introduced in [Fragment `1.3.2`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.2) which would cause `popEnter` animations to not run when popping a `FragmentTransaction` that included a `setPrimaryNavFragment` operation, such as those used by `NavHostFragment`. ([I38c87](https://android-review.googlesource.com/#/q/I38c877ae34c825b3a451ab325b6f683de00a2457), [b/183877426](https://issuetracker.google.com/issues/183877426))
 - `FragmentContainerView` now ensures that every `Fragment` is dispatched a new set of `WindowInsets`, ensuring that each fragment can now independently consume the insets. ([I63f68](https://android-review.googlesource.com/#/q/I63f685e6715334a77e477180ae94771eeef827c3), [b/172153900](https://issuetracker.google.com/issues/172153900))
 - `DialogFragment` now properly handles cases where a child fragment is added to a container that has the same ID as a container in your custom `Dialog` class, fixing view hierarchy issues when reusing IDs that are used internally by dialogs such as `BottomSheetDialog`. ([Ie6279](https://android-review.googlesource.com/#/q/Ie62791677cb8771f22b19bdce5985426c669fba0), [b/180021387](https://issuetracker.google.com/issues/180021387))
 - `FragmentManager.dump()` now properly indents the first fragment in the list of active fragments. ([If5c33](https://android-review.googlesource.com/#/q/If5c339c3052a95bf5f1db4f97d460b4969ea31cb), [b/183705451](https://issuetracker.google.com/issues/183705451))
@@ -1305,8 +1313,8 @@ March 24, 2021
 
 **Dependency Updates**
 
-- Fragment now depends on [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity#1.2.2), fixing an issue with Activity's `InvalidFragmentVersionForActivityResult` lint check when using Fragment 1.3.1 or higher.
-- Fragment now depends on [Lifecycle 2.3.1](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.1).
+- Fragment now depends on [Activity 1.2.2](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.2), fixing an issue with Activity's `InvalidFragmentVersionForActivityResult` lint check when using Fragment 1.3.1 or higher.
+- Fragment now depends on [Lifecycle 2.3.1](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.1).
 
 ### Version 1.3.1
 
@@ -1334,7 +1342,7 @@ March 10, 2021
 
 **Dependency Updates**
 
-- Fragment 1.3.1 depends on [Activity `1.2.1`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.1). ([I557b9](https://android-review.googlesource.com/#/q/I557b913b9c31c7856cd508151e3190c6779c191e))
+- Fragment 1.3.1 depends on [Activity `1.2.1`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.1). ([I557b9](https://android-review.googlesource.com/#/q/I557b913b9c31c7856cd508151e3190c6779c191e))
 
 ### Version 1.3.0
 
@@ -1345,25 +1353,25 @@ February 10, 2021
 **Major changes since 1.2.0**
 
 - **New State Manager** : A significant [rewrite of the internals](https://medium.com/androiddevelopers/fragments-rebuilding-the-internals-61913f8bf48e) of `FragmentManager` has fixed numerous issues around the dispatch of lifecycle events, animations and transitions, and how postponed fragments are handled.
-- **Activity Result API Integration** : Added support for the `ActivityResultRegistry` API introduced in [Activity `1.2.0`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.0) to handle `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Fragment in addition to providing hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result).
+- **Activity Result API Integration** : Added support for the `ActivityResultRegistry` API introduced in [Activity `1.2.0`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.0) to handle `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Fragment in addition to providing hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result.md.txt).
 
   - This release fixes a number of issues around invalid request codes and the dispatch of permission requests that prevent the Activity Result API from working on previous versions of `FragmentActivity`. You must upgrade to Fragment 1.3.0 to use the Activity Result APIs in a `FragmentActivity` or `AppCompatActivity`.
-- **Fragment Result API** : Added support for passing results between two Fragments via new APIs on `FragmentManager`. This works for hierarchy fragments (parent/child), DialogFragments, and fragments in Navigation and ensures that results are only sent to your Fragment while it is at least `STARTED`. The target fragment APIs have been deprecated in favor of these new APIs. See [Get Results using the Fragment Result API](https://developer.android.com/guide/fragments/communicate#fragment-result).
+- **Fragment Result API** : Added support for passing results between two Fragments via new APIs on `FragmentManager`. This works for hierarchy fragments (parent/child), DialogFragments, and fragments in Navigation and ensures that results are only sent to your Fragment while it is at least `STARTED`. The target fragment APIs have been deprecated in favor of these new APIs. See [Get Results using the Fragment Result API](https://developer.android.com/guide/fragments/communicate.md.txt#fragment-result).
 
 - **`FragmentOnAttachListener`** : The `onAttachFragment()` callback on `FragmentActivity` and `Fragment` have been deprecated. A new `FragmentOnAttachListener` has been added to provide a more flexible alternative, allowing delegation of `onAttachFragment()` to separate, testable listeners and support for adding a listener to FragmentManagers other than your direct child FragmentManager.
 
 - **`FragmentScenario` Improvements** : The `FragmentScenario` class from the `fragment-testing` artifact has been rewritten in Kotlin and has received a number of improvements:
 
-  - `FragmentScenario` now uses [`setMaxLifecycle()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setMaxLifecycle(androidx.fragment.app.Fragment,%20androidx.lifecycle.Lifecycle.State)) to implement `moveToState()`, ensuring consistent behavior on all API levels and decoupling the Fragment's state from the underlying Activity.
+  - `FragmentScenario` now uses [`setMaxLifecycle()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#setMaxLifecycle(androidx.fragment.app.Fragment,%20androidx.lifecycle.Lifecycle.State)) to implement `moveToState()`, ensuring consistent behavior on all API levels and decoupling the Fragment's state from the underlying Activity.
   - `FragmentScenario` now supports setting an initial `Lifecycle.State` to support asserting the fragment's state before moving to each `Lifecycle.State` for the first time.
   - There is now an alternative to the `FragmentScenario` API of `onFragment` in the form of the Kotlin reified extension method `withFragment` that allows you to return a value. Notably, it rethrows exceptions raised in the given block.
-- **`ViewTree` Support** : `Fragment` now supports the `ViewTreeLifecycleOwner.get(View)`, `ViewTreeViewModelStoreOwner.get(View)`, and `ViewTreeSavedStateRegistryOwner` APIs added in [Lifecycle `2.3.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.0) and [SavedState `1.1.0`](https://developer.android.com/jetpack/androidx/releases/savedstate#1.1.0) such that it will return the Fragment as the `ViewModelStoreOwner`, and a `SavedStateRegistryOwner` and `LifecycleOwner` tied to the fragment's [view Lifecycle](https://developer.android.com/reference/androidx/fragment/app/Fragment#getViewLifecycleOwner()) when using a `View` within a `Fragment`.
+- **`ViewTree` Support** : `Fragment` now supports the `ViewTreeLifecycleOwner.get(View)`, `ViewTreeViewModelStoreOwner.get(View)`, and `ViewTreeSavedStateRegistryOwner` APIs added in [Lifecycle `2.3.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.0) and [SavedState `1.1.0`](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.1.0) such that it will return the Fragment as the `ViewModelStoreOwner`, and a `SavedStateRegistryOwner` and `LifecycleOwner` tied to the fragment's [view Lifecycle](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#getViewLifecycleOwner()) when using a `View` within a `Fragment`.
 
-- **`TRANSIT_` animation changes** : The fragment default effects, `TRANSIT_FRAGMENT_OPEN`, `TRANSIT_FRAGMENT_CLOSE`, and `TRANSIT_FRAGMENT_FADE`, now use [`Animator`](https://developer.android.com/reference/android/animation/Animator) instead of [`Animation`](https://developer.android.com/reference/kotlin/android/view/animation/Animation). The resources used to build these animators are now private.
+- **`TRANSIT_` animation changes** : The fragment default effects, `TRANSIT_FRAGMENT_OPEN`, `TRANSIT_FRAGMENT_CLOSE`, and `TRANSIT_FRAGMENT_FADE`, now use [`Animator`](https://developer.android.com/reference/android/animation/Animator.md.txt) instead of [`Animation`](https://developer.android.com/reference/kotlin/android/view/animation/Animation.md.txt). The resources used to build these animators are now private.
 
-- **`setRetainInstance()` deprecation** : The `setRetainInstance()` method on Fragments has been deprecated. With the introduction of [ViewModels](https://developer.android.com/topic/libraries/architecture/viewmodel), developers have a specific API for retaining state that can be associated with Activities, Fragments, and Navigation graphs. This allows developers to use a normal, not retained Fragment and keep the specific state they want retained separate, avoiding a common source of leaks while maintaining the useful properties of a single creation and destruction of the retained state (namely, the constructor of the `ViewModel` and the `onCleared()` callback it receives).
+- **`setRetainInstance()` deprecation** : The `setRetainInstance()` method on Fragments has been deprecated. With the introduction of [ViewModels](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt), developers have a specific API for retaining state that can be associated with Activities, Fragments, and Navigation graphs. This allows developers to use a normal, not retained Fragment and keep the specific state they want retained separate, avoiding a common source of leaks while maintaining the useful properties of a single creation and destruction of the retained state (namely, the constructor of the `ViewModel` and the `onCleared()` callback it receives).
 
-- **ViewPager 1 adapter deprecation** : With the release of [ViewPager2 `1.0.0`](https://developer.android.com/jetpack/androidx/releases/viewpager2#1.0.0), the `FragmentPagerAdapter` and `FragmentStatePagerAdapter` classes for interacting with `ViewPager` have been deprecated. See [Migrate from ViewPager to ViewPager2](https://developer.android.com/training/animation/vp2-migration).
+- **ViewPager 1 adapter deprecation** : With the release of [ViewPager2 `1.0.0`](https://developer.android.com/jetpack/androidx/releases/viewpager2.md.txt#1.0.0), the `FragmentPagerAdapter` and `FragmentStatePagerAdapter` classes for interacting with `ViewPager` have been deprecated. See [Migrate from ViewPager to ViewPager2](https://developer.android.com/training/animation/vp2-migration).
 
 ### Version 1.3.0-rc02
 
@@ -1452,7 +1460,7 @@ October 1, 2020
 - Fragments that are visible and then `setMaxLifecycle()` to `CREATED` now properly run their exit effects. ([b/165822335](https://issuetracker.google.com/issues/165822335))
 - Removing a detached fragment that is not added to the back stack no longer causes a memory leak. Courtesy of Nicklas Ansman Giertz! ([b/166489383](https://issuetracker.google.com/issues/166489383))
 - Active fragments will now always have a non-null `FragmentManager` and fragments with a non-null `FragmentManager` will always be considered active. ([aosp/1422346](https://android-review.googlesource.com/c/platform/frameworks/support/+/1422346))
-- The fragment default effects, `TRANSIT_FRAGMENT_OPEN`, `TRANSIT_FRAGMENT_CLOSE`, and `TRANSIT_FRAGMENT_FADE`, now use [`Animator`](https://developer.android.com/reference/android/animation/Animator) instead of [`Animation`](https://developer.android.com/reference/kotlin/android/view/animation/Animation). ([b/166155034](https://issuetracker.google.com/issues/1661550343))
+- The fragment default effects, `TRANSIT_FRAGMENT_OPEN`, `TRANSIT_FRAGMENT_CLOSE`, and `TRANSIT_FRAGMENT_FADE`, now use [`Animator`](https://developer.android.com/reference/android/animation/Animator.md.txt) instead of [`Animation`](https://developer.android.com/reference/kotlin/android/view/animation/Animation.md.txt). ([b/166155034](https://issuetracker.google.com/issues/1661550343))
 
 **New State Manager Bug Fixes**
 
@@ -1496,7 +1504,7 @@ The following issues are fixed only when using the new state manager:
 
 - You can now call `launch()` on an `ActivityResultLauncher` in the `onCreate()` lifecycle method of a fragment. ([b/161464278](https://issuetracker.google.com/issues/161464278))
 - Calling `registerForActivityResult()` after `onCreate()` now throws an exception indicating that this is not allowed rather than silently failing to deliver results after a configuration change. ([b/162255449](https://issuetracker.google.com/162255449))
-- `FragmentActivity` now uses the `OnContextAvailableListener` API introduced in [Activity `1.2.0-alpha08`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.0-alpha08) to restore the state of the `FragmentManager`. Any listeners added to subclasses of `FragmentActivity` will run after this listener. ([I513da](https://android-review.googlesource.com/#/q/I513da73bc0862b62af4166be35ba353fc7869a09))
+- `FragmentActivity` now uses the `OnContextAvailableListener` API introduced in [Activity `1.2.0-alpha08`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.0-alpha08) to restore the state of the `FragmentManager`. Any listeners added to subclasses of `FragmentActivity` will run after this listener. ([I513da](https://android-review.googlesource.com/#/q/I513da73bc0862b62af4166be35ba353fc7869a09))
 
 **Bug Fixes**
 
@@ -1519,7 +1527,7 @@ July 22, 2020
 
 **Behavior Changes**
 
-- `FragmentScenario` now uses [`setMaxLifecycle()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#setMaxLifecycle(androidx.fragment.app.Fragment,%20androidx.lifecycle.Lifecycle.State)) to implement `moveToState()`, ensuring consistent behavior on all API levels and decoupling the Fragment's state from the underlying Activity. ([b/156527405](https://issuetracker.google.com/156527405))
+- `FragmentScenario` now uses [`setMaxLifecycle()`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt#setMaxLifecycle(androidx.fragment.app.Fragment,%20androidx.lifecycle.Lifecycle.State)) to implement `moveToState()`, ensuring consistent behavior on all API levels and decoupling the Fragment's state from the underlying Activity. ([b/156527405](https://issuetracker.google.com/156527405))
 - The `SavedStateRegistryOwner` returned by `ViewTreeSavedStateRegistryOwner` is now tied to the fragment view's Lifecycle. This ensures that it has its state saved and restore at the same time as the fragment's view. ([b/158503763](https://issuetracker.google.com/158503763))
 
 **Bug Fixes**
@@ -1550,7 +1558,7 @@ May 20, 2020
 
 **New Features**
 
-- Added support for `ViewTreeViewModelStoreOwner` from [Lifecycle `2.3.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.0-alpha03), and `ViewTreeSavedStateRegistryOwner` from [SavedState `1.1.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/savedstate#1.1.0-alpha01) when using a `View` within a `Fragment`. ([aosp/1297993](https://android-review.googlesource.com/1300264), [aosp/1300264](https://android-review.googlesource.com/1298680))
+- Added support for `ViewTreeViewModelStoreOwner` from [Lifecycle `2.3.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.0-alpha03), and `ViewTreeSavedStateRegistryOwner` from [SavedState `1.1.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.1.0-alpha01) when using a `View` within a `Fragment`. ([aosp/1297993](https://android-review.googlesource.com/1300264), [aosp/1300264](https://android-review.googlesource.com/1298680))
 
 **API Changes**
 
@@ -1578,8 +1586,8 @@ April 29, 2020
 **API Changes**
 
 - The target fragment APIs have been deprecated. To pass data between fragments the new Fragment Result APIs should be used instead. ([b/149787344](https://issuetracker.google.com/issues/149787344))
-- The `startActivityForResult()`/`onActivityResult()` and `requestPermissions()`/`onRequestPermissionsResult()` APIs on Fragment have been deprecated. Please use the [Activity Result APIs](https://developer.android.com/training/basics/intents/result). ([aosp/1290887](https://android-review.googlesource.com/1290887))
-- **Breaking change** from [Activity `1.2.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.0-alpha04): the `prepareCall()` method has been renamed to `registerForActivityResult()`. ([aosp/1278717](https://android-review.googlesource.com/1278717))
+- The `startActivityForResult()`/`onActivityResult()` and `requestPermissions()`/`onRequestPermissionsResult()` APIs on Fragment have been deprecated. Please use the [Activity Result APIs](https://developer.android.com/training/basics/intents/result.md.txt). ([aosp/1290887](https://android-review.googlesource.com/1290887))
+- **Breaking change** from [Activity `1.2.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.0-alpha04): the `prepareCall()` method has been renamed to `registerForActivityResult()`. ([aosp/1278717](https://android-review.googlesource.com/1278717))
 
 **Bug Fixes**
 
@@ -1600,15 +1608,15 @@ April 1, 2020
 
 **Bug Fixes**
 
-- Fixed a regression introduced in [Fragment `1.3.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha02) when using `BottomSheetDialogFragment`. ([b/151652127](https://issuetracker.google.com/issues/151652127), [aosp/1263328](https://android-review.googlesource.com/1263328), [aosp/1265163](https://android-review.googlesource.com/1265163))
+- Fixed a regression introduced in [Fragment `1.3.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha02) when using `BottomSheetDialogFragment`. ([b/151652127](https://issuetracker.google.com/issues/151652127), [aosp/1263328](https://android-review.googlesource.com/1263328), [aosp/1265163](https://android-review.googlesource.com/1265163))
 - Fixed a crash when using `prepareCall` from a fragment after a configuration change. ([b/152137004](https://issuetracker.google.com/issues/152137004))
 - Fixed an issue where shared element and exit transitions are ignored when using `setTargetFragment()`. ([b/152023196](https://issuetracker.google.com/issues/152023196))
-- From [Fragment `1.2.4`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.4): Updated the Fragment ProGuard rules to allow obfuscation of kept fragments. ([b/151605338](https://issuetracker.google.com/issues/151605338))
-- From [Fragment `1.2.4`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.4): Disabled the `FragmentLiveDataObserve` Lint rule on `DialogFragment` classes as their lifecycle and view lifecycle are always in sync, making it safe to use either `this` or `viewLifecycleOwner` when calling `observe`. ([b/151765086](https://issuetracker.google.com/issues/151765086))
+- From [Fragment `1.2.4`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.4): Updated the Fragment ProGuard rules to allow obfuscation of kept fragments. ([b/151605338](https://issuetracker.google.com/issues/151605338))
+- From [Fragment `1.2.4`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.4): Disabled the `FragmentLiveDataObserve` Lint rule on `DialogFragment` classes as their lifecycle and view lifecycle are always in sync, making it safe to use either `this` or `viewLifecycleOwner` when calling `observe`. ([b/151765086](https://issuetracker.google.com/issues/151765086))
 
 **Dependency Changes**
 
-- Fragments depend on [Activity `1.2.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.0-alpha03), which had significant improvements to the Activity Result API introduced in Activity `1.2.0-alpha02`.
+- Fragments depend on [Activity `1.2.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.0-alpha03), which had significant improvements to the Activity Result API introduced in Activity `1.2.0-alpha02`.
 
 ### Version 1.3.0-alpha02
 
@@ -1618,7 +1626,7 @@ March 18, 2020
 
 **New Features**
 
-- Added support for the `ActivityResultRegistry` API introduced in [Activity `1.2.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/activity#1.2.0-alpha02) to handle the `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Fragment in addition to providing hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result). ([b/125158199](https://developer.android.com/issuetracker.google.com/issues/125158199))
+- Added support for the `ActivityResultRegistry` API introduced in [Activity `1.2.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.2.0-alpha02) to handle the `startActivityForResult()`+`onActivityResult()` as well as `requestPermissions()`+`onRequestPermissionsResult()` flows without overriding methods in your Fragment in addition to providing hooks for testing these flows. See the updated [Getting a Result from an Activity](https://developer.android.com/training/basics/intents/result.md.txt). ([b/125158199](https://developer.android.com/issuetracker.google.com/issues/125158199))
 
 **API Changes**
 
@@ -1627,10 +1635,10 @@ March 18, 2020
 
 **Bug Fixes**
 
-- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.3): Fixed a bug in `DialogFragment` that caused a `StackOverflowError` when calling `getLayoutInflater()` from within `onCreateDialog()`. ([b/117894767](https://issuetracker.google.com/issues/117894767), [aosp/1258664](https://android-review.googlesource.com/1258664))
-- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.3): Reduced the scope of Fragment's included ProGuard rules to ensure that unused Fragment classes can be stripped. ([b/149665169](https://issuetracker.google.com/issues/149665169))
-- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.3): Fixed false positives in the `UseRequireInsteadOfGet` Lint check when using a local variable name that shadowed the Kotlin property name. ([b/149891163](https://issuetracker.google.com/issues/149891163))
-- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.3): `FragmentContainerView` no longer throws an `UnsupportedOperationException` for using the incorrect constructor in layout preview. ([b/149707833](https://issuetracker.google.com/issues/149707833))
+- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.3): Fixed a bug in `DialogFragment` that caused a `StackOverflowError` when calling `getLayoutInflater()` from within `onCreateDialog()`. ([b/117894767](https://issuetracker.google.com/issues/117894767), [aosp/1258664](https://android-review.googlesource.com/1258664))
+- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.3): Reduced the scope of Fragment's included ProGuard rules to ensure that unused Fragment classes can be stripped. ([b/149665169](https://issuetracker.google.com/issues/149665169))
+- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.3): Fixed false positives in the `UseRequireInsteadOfGet` Lint check when using a local variable name that shadowed the Kotlin property name. ([b/149891163](https://issuetracker.google.com/issues/149891163))
+- From [Fragment `1.2.3`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.3): `FragmentContainerView` no longer throws an `UnsupportedOperationException` for using the incorrect constructor in layout preview. ([b/149707833](https://issuetracker.google.com/issues/149707833))
 
 **Known Issues**
 
@@ -1644,24 +1652,24 @@ March 4, 2020
 
 **New Features**
 
-- Added support for the `ViewTreeLifecycleOwner.get(View)` API added in [Lifecycle `2.3.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle#2.3.0-alpha01) such that it will return the Fragment's [`viewLifecycleOwner`](https://developer.android.com/reference/androidx/fragment/app/Fragment#getViewLifecycleOwner()) as the `LifecycleOwner` for any Views returned by `onCreateView()`. ([aosp/1182955](https://android-review.googlesource.com/1182955))
+- Added support for the `ViewTreeLifecycleOwner.get(View)` API added in [Lifecycle `2.3.0-alpha01`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.3.0-alpha01) such that it will return the Fragment's [`viewLifecycleOwner`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt#getViewLifecycleOwner()) as the `LifecycleOwner` for any Views returned by `onCreateView()`. ([aosp/1182955](https://android-review.googlesource.com/1182955))
 
 **API Changes**
 
-- The `setRetainInstance()` method on Fragments has been deprecated. With the introduction of [ViewModels](https://developer.android.com/topic/libraries/architecture/viewmodel), developers have a specific API for retaining state that can be associated with Activities, Fragments, and Navigation graphs. This allows developers to use a normal, not retained Fragment and keep the specific state they want retained separate, avoiding a common source of leaks while maintaining the useful properties of a single creation and destruction of the retained state (namely, the constructor of the `ViewModel` and the `onCleared()` callback it receives). ([b/143911815](https://issuetracker.google.com/issues/143911815))
-- With the release of [ViewPager2 `1.0.0`](https://developer.android.com/jetpack/androidx/releases/viewpager2#1.0.0), the `FragmentPagerAdapter` and `FragmentStatePagerAdapter` classes for interacting with `ViewPager` have been deprecated. See [Migrate from ViewPager to ViewPager2](https://developer.android.com/training/animation/vp2-migration). ([b/145132715](https://issuetracker.google.com/issues/145132715))
+- The `setRetainInstance()` method on Fragments has been deprecated. With the introduction of [ViewModels](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt), developers have a specific API for retaining state that can be associated with Activities, Fragments, and Navigation graphs. This allows developers to use a normal, not retained Fragment and keep the specific state they want retained separate, avoiding a common source of leaks while maintaining the useful properties of a single creation and destruction of the retained state (namely, the constructor of the `ViewModel` and the `onCleared()` callback it receives). ([b/143911815](https://issuetracker.google.com/issues/143911815))
+- With the release of [ViewPager2 `1.0.0`](https://developer.android.com/jetpack/androidx/releases/viewpager2.md.txt#1.0.0), the `FragmentPagerAdapter` and `FragmentStatePagerAdapter` classes for interacting with `ViewPager` have been deprecated. See [Migrate from ViewPager to ViewPager2](https://developer.android.com/training/animation/vp2-migration). ([b/145132715](https://issuetracker.google.com/issues/145132715))
 
 **Bug Fixes**
 
-- Fragment ProGuard rules now correctly only keep the default constructors `Fragment` classes that are used rather than for all `Fragment` instances, fixing a regression introduced in [Fragment `1.2.1`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.1). ([b/149665169](https://issuetracker.google.com/issues/149665169)
-- The `require___()` Lint rules added in [Fragment `1.2.2`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.2) no longer false positive on local variables that share the same name as the shadowed Kotlin property names (i.e., `view`). ([b/149891163](https://issuetracker.google.com/issues/149891163))
+- Fragment ProGuard rules now correctly only keep the default constructors `Fragment` classes that are used rather than for all `Fragment` instances, fixing a regression introduced in [Fragment `1.2.1`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.1). ([b/149665169](https://issuetracker.google.com/issues/149665169)
+- The `require___()` Lint rules added in [Fragment `1.2.2`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.2) no longer false positive on local variables that share the same name as the shadowed Kotlin property names (i.e., `view`). ([b/149891163](https://issuetracker.google.com/issues/149891163))
 - `FragmentContainerView` no longer throws an `UnsupportedOperationException` when using the layout preview in Android Studio. ([b/149707833](https://issuetracker.google.com/issues/149707833))
 - Fixed an issue where retained fragments that were added after the state is saved would not be continually recreated and then destroyed after each configuration change. ([b/145832397](https://issuetracker.google.com/issues/145832397))
 
 ## Version 1.2.5
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.2.5
 
@@ -1671,13 +1679,13 @@ June 10, 2020
 
 **Bug Fixes**
 
-- The fragment's `getViewLifecycleOwner()` is now stopped before `onSaveInstanceState()` is called, mirroring the behavior of the fragment's lifecycle. This was previously released in [Fragment `1.3.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha04). ([b/154645875](https://issuetracker.google.com/issues/154645875))
-- Calling `setMenuVisibility(false)` on a fragment now correctly changes the visibility of menus provided by its child fragments. This was previously released in [Fragment `1.3.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/fragment#1.3.0-alpha04). ([b/153593580](https://issuetracker.google.com/issues/153593580))
+- The fragment's `getViewLifecycleOwner()` is now stopped before `onSaveInstanceState()` is called, mirroring the behavior of the fragment's lifecycle. This was previously released in [Fragment `1.3.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha04). ([b/154645875](https://issuetracker.google.com/issues/154645875))
+- Calling `setMenuVisibility(false)` on a fragment now correctly changes the visibility of menus provided by its child fragments. This was previously released in [Fragment `1.3.0-alpha04`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.3.0-alpha04). ([b/153593580](https://issuetracker.google.com/issues/153593580))
 
 ## Version 1.2.4
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.2.4
 
@@ -1693,7 +1701,7 @@ April 1, 2020
 ## Version 1.2.3
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.2.3
 
@@ -1711,7 +1719,7 @@ March 18, 2020
 ## Version 1.2.2
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.2.2
 
@@ -1738,7 +1746,7 @@ February 19, 2020
 ## Version 1.2.1
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.2.1
 
@@ -1756,12 +1764,12 @@ February 5, 2020
 
 **Dependency changes**
 
-- Fragments `1.2.1` now depends on [Lifecycle ViewModel SavedState `2.2.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle#viewmodel-savedstate-2.2.0).
+- Fragments `1.2.1` now depends on [Lifecycle ViewModel SavedState `2.2.0`](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#viewmodel-savedstate-2.2.0).
 
 ## Version 1.2.0
 
 > [!NOTE]
-> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** The Kotlin dependant libraries of this version (`fragment-ktx`,`fragment-testing`) target Java 8 programming language bytecode. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 ### Version 1.2.0
 
@@ -1772,12 +1780,12 @@ January 22, 2020
 **Important changes since 1.1.0**
 
 - **FragmentContainerView** : The `FragmentContainerView` is the strongly recommended container for dynamically added Fragments, replacing usage of `FrameLayout` or other layouts. It also supports the same `class`, `android:name`, and optional `android:tag` as the `<fragment>` tag, but uses a normal `FragmentTransaction` to add this initial fragment, instead of the custom code path used by `<fragment>`.
-- **`onDestroyView()` timing** : Fragments now wait for exit animations, exit framework transitions, and exit AndroidX transitions (when using [Transition `1.3.0`](https://developer.android.com/jetpack/androidx/releases/transition#version_130_2)) to complete before calling `onDestroyView()`.
+- **`onDestroyView()` timing** : Fragments now wait for exit animations, exit framework transitions, and exit AndroidX transitions (when using [Transition `1.3.0`](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#version_130_2)) to complete before calling `onDestroyView()`.
 - **Class based `add()` and `replace()`** : Added new overloads of `add()` and `replace()` on `FragmentTransaction` that take a `Class<? extends Fragment>` and optional `Bundle` of arguments. These methods use your `FragmentFactory` to construct an instance of the Fragment to add. Kotlin extensions that use reified types (i.e, `fragmentTransaction.replace<YourFragment>(R.id.container)`) have also been added to `fragment-ktx`.
 - **Lifecycle ViewModel SavedState Integration** : `SavedStateViewModelFactory` is now the default factory used when using `by viewModels()`, `by activityViewModels()`, the `ViewModelProvider` constructor, or `ViewModelProviders.of()` with a Fragment.
 - **New Lint checks** : Added a new Lint check that ensures you are using `getViewLifecycleOwner()` when observing `LiveData` from `onCreateView()`, `onViewCreated()`, or `onActivityCreated()`.
 - **`getFragmentManager()` deprecation** : The `getFragmentManager()` and `requireFragmentManager()` methods on Fragment have been deprecated and replaced with a single `getParentFragmentManager()` method, which returns the non-null `FragmentManager` the Fragment is added to (you can use `isAdded()` to determine if it is safe to call).
-- **`FragmentManager.enableDebugLogging()` deprecation** : The static `FragmentManager.enableDebugLogging` method has been deprecated. FragmentManager now respects [`Log.isLoggable()`](https://developer.android.com/reference/android/util/Log#isLoggable(java.lang.String,%20int)) for the tag `FragmentManager`, allowing you to enable either `DEBUG` or `VERBOSE` logging without re-compiling your app.
+- **`FragmentManager.enableDebugLogging()` deprecation** : The static `FragmentManager.enableDebugLogging` method has been deprecated. FragmentManager now respects [`Log.isLoggable()`](https://developer.android.com/reference/android/util/Log.md.txt#isLoggable(java.lang.String,%20int)) for the tag `FragmentManager`, allowing you to enable either `DEBUG` or `VERBOSE` logging without re-compiling your app.
 
 **Known Issues**
 
@@ -1835,7 +1843,7 @@ November 7, 2019
 
 **Bug fixes**
 
-- When in Kotlin, the LintFix for using `getViewLifecycleOwner()` when observing `LiveData` from `onCreateView()`, `onViewCreated()`, or `onActivityCreated()` (introduced in [Fragment `1.2.0-rc01`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.0-rc01)) now uses the Kotlin property access syntax `viewLifecycleOwner` instead of `getViewLifecycleOwner()`. ([aosp/1143821](https://android-review.googlesource.com/1143821))
+- When in Kotlin, the LintFix for using `getViewLifecycleOwner()` when observing `LiveData` from `onCreateView()`, `onViewCreated()`, or `onActivityCreated()` (introduced in [Fragment `1.2.0-rc01`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.0-rc01)) now uses the Kotlin property access syntax `viewLifecycleOwner` instead of `getViewLifecycleOwner()`. ([aosp/1143821](https://android-review.googlesource.com/1143821))
 
 ### Version 1.2.0-rc01
 
@@ -1883,8 +1891,8 @@ October 9, 2019
 **Bug fixes**
 
 - Fixed a `ClassCastException` when using `androidx.transition`. ([b/140680619](https://issuetracker.google.com/issues/140680619))
-- When using [Transition `1.3.0-beta01`](https://developer.android.com/jetpack/androidx/releases/transition#1.3.0-beta01), Fragments now wait for `androidx.transition` transitions (in addition to framework transitions and animations, which were fixed in [Fragment `1.2.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.0-alpha03) and [Fragment `1.2.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.0-alpha02), respectively) to finish before dispatching `onDestroyView()`. ([aosp/1119841](https://android-review.googlesource.com/1119841))
-- When using [Transition `1.3.0-beta01`](https://developer.android.com/jetpack/androidx/releases/transition#1.3.0-beta01), Fragments now properly cancel `androidx.transition` transitions before starting new transitions / animations on the same container. ([aosp/1119841](https://android-review.googlesource.com/1119841))
+- When using [Transition `1.3.0-beta01`](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.3.0-beta01), Fragments now wait for `androidx.transition` transitions (in addition to framework transitions and animations, which were fixed in [Fragment `1.2.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.0-alpha03) and [Fragment `1.2.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.0-alpha02), respectively) to finish before dispatching `onDestroyView()`. ([aosp/1119841](https://android-review.googlesource.com/1119841))
+- When using [Transition `1.3.0-beta01`](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.3.0-beta01), Fragments now properly cancel `androidx.transition` transitions before starting new transitions / animations on the same container. ([aosp/1119841](https://android-review.googlesource.com/1119841))
 - Fixed an issue on API 17 and lower when using `androidx.transition` transitions on the root view of your Fragment when using `FragmentContainerView`. ([b/140361893](https://issuetracker.google.com/issues/140361893))
 - The `fragment-testing` artifact now depends on AndroidX Test `1.2.0`, fixing an incompatibility with the latest Espresso 3.2.0. ([b/139100149](https://issuetracker.google.com/issues/139100149))
 - Removed usage of `Log.w` in FragmentManager. ([aosp/1126468](https://android-review.googlesource.com/1126468))
@@ -1902,7 +1910,7 @@ September 18, 2019
 **API changes**
 
 - The `getFragmentManager()` and `requireFragmentManager()` methods on `Fragment` have been deprecated and replaced with a single `getParentFragmentManager()` method, which returns the non-null `FragmentManager` the Fragment is added to (you can use `isAdded()` to determine if it is safe to call). ([b/140574496](https://issuetracker.google.com/issues/140574496))
-- The static `FragmentManager.enableDebugLogging` method has been deprecated. FragmentManager now respects [`Log.isLoggable()`](https://developer.android.com/reference/android/util/Log#isLoggable(java.lang.String,%20int)) for the tag `FragmentManager`, allowing you to enable either `DEBUG` or `VERBOSE` logging without re-compiling your app. ([aosp/1116591](https://android-review.googlesource.com/1116591))
+- The static `FragmentManager.enableDebugLogging` method has been deprecated. FragmentManager now respects [`Log.isLoggable()`](https://developer.android.com/reference/android/util/Log.md.txt#isLoggable(java.lang.String,%20int)) for the tag `FragmentManager`, allowing you to enable either `DEBUG` or `VERBOSE` logging without re-compiling your app. ([aosp/1116591](https://android-review.googlesource.com/1116591))
 
 **Bug fixes**
 
@@ -1923,7 +1931,7 @@ September 5, 2019
 
 - `FragmentContainerView` now properly reverses the draw order when popping fragments off the back stack. ([b/139104187](https://issuetracker.google.com/issues/139104187))
 - Fixed an issue where the wrong animation would run when both popping a fragment and adding a new fragment at the same time. ([b/111659726](https://issuetracker.google.com/issues/111659726))
-- Fragments now wait for transitions (in addition to animations, which was fixed in [Fragment `1.2.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.0-alpha02)) to finish before dispatching `onDestroyView()`. ([b/138741697](https://issuetracker.google.com/issues/138741697))
+- Fragments now wait for transitions (in addition to animations, which was fixed in [Fragment `1.2.0-alpha02`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.0-alpha02)) to finish before dispatching `onDestroyView()`. ([b/138741697](https://issuetracker.google.com/issues/138741697))
 
 ### Version 1.2.0-alpha02
 
@@ -1948,9 +1956,9 @@ August 7, 2019
 
 **Bug fixes**
 
-- From [Fragment `1.1.0-rc04`](https://developer.android.com/jetpack/androidx/releases/fragment#1.1.0-rc04): Fragments now correctly cancel postponed transitions on Fragments have been popped. ([b/138251858](https://issuetracker.google.com/issues/138251858))
-- From [Fragment `1.1.0-rc03`](https://developer.android.com/jetpack/androidx/releases/fragment#1.1.0-rc03): Fixed an issue where calling `postponeEnterTransition()` with a timeout more than once would not cancel previous timeouts. ([b/137797118](https://issuetracker.google.com/issues/137797118))
-- From [Fragment `1.1.0-rc02`](https://developer.android.com/jetpack/androidx/releases/fragment#1.1.0-rc02): Fixed a crash in `FragmentPagerAdapter` and `FragmentStatePagerAdapter` when removing the current item. ([b/137209870](https://issuetracker.google.com/issues/137209870))
+- From [Fragment `1.1.0-rc04`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.1.0-rc04): Fragments now correctly cancel postponed transitions on Fragments have been popped. ([b/138251858](https://issuetracker.google.com/issues/138251858))
+- From [Fragment `1.1.0-rc03`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.1.0-rc03): Fixed an issue where calling `postponeEnterTransition()` with a timeout more than once would not cancel previous timeouts. ([b/137797118](https://issuetracker.google.com/issues/137797118))
+- From [Fragment `1.1.0-rc02`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.1.0-rc02): Fixed a crash in `FragmentPagerAdapter` and `FragmentStatePagerAdapter` when removing the current item. ([b/137209870](https://issuetracker.google.com/issues/137209870))
 - Fragments now wait for animations to finish before dispatching `onDestroyView()`. ([b/136110528](https://developer.android.com/issuetracker.google.com/issues/136110528))
 - Fragment animations from child fragments and their descendants are now properly handled when animating the parent Fragment. ([b/116675313](https://developer.android.com/issuetracker.google.com/issues/116675313))
 - Fixed a `NullPointerException` when using shared element transitions and combining a pop and add operation. ([b/120507394](https://issuetracker.google.com/issues/120507394))
@@ -2101,7 +2109,7 @@ April 25, 2019
 - Fixed an issue when using a `<fragment>` tag in XML and the `contentLayoutId` constructor of `FragmentActivity` or `AppCompatActivity`. ([b/129907905](https://issuetracker.google.com/issues/129907905))
 - Corrected an issue where fragments on the back stack would not be moved to at least `CREATED` after a configuration change, causing ViewModels and child retained fragments to not be properly disposed. ([b/129593351](https://issuetracker.google.com/issues/129593351))
 - Fixed a crash in `restoreSaveState` caused by a desync of the retained fragments after the instance state is saved. ([b/130433793](https://issuetracker.google.com/issues/130433793)) ([aosp/947824](https://android-review.googlesource.com/947824))
-- Fixed issues where an `OnBackPressedCallback` added with a fragment lifecycle would not be called if the `FragmentManager` had a back stack. See [androidx.activity 1.0.0-alpha07](https://developer.android.com/jetpack/androidx/releases/activity#1.0.0-alpha07) for more details. ([aosp/948209](https://android-review.googlesource.com/948209))
+- Fixed issues where an `OnBackPressedCallback` added with a fragment lifecycle would not be called if the `FragmentManager` had a back stack. See [androidx.activity 1.0.0-alpha07](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.0.0-alpha07) for more details. ([aosp/948209](https://android-review.googlesource.com/948209))
 - Fragments no longer enforce `LAYER_TYPE_HARDWARE` for animations. If you specifically need a hardware layer animation, please set it as part of your animation. ([b/129486478](https://issuetracker.google.com/issues/129486478))
 
 ### Version 1.1.0-alpha06

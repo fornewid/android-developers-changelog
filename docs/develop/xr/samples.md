@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/xr/samples
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 ### Android XR samples
 
 Explore our collection of sample apps for Android XR. [![](http://developer.android.com/static/images/xr/hello-xr-sample.jpg)](https://github.com/android/xr-samples)
@@ -18,4 +20,4 @@ This sample demonstrates how to use the Gemini Live API for real-time, voice-bas
 
 ### [Android XR Extensions for Unity Samples](https://github.com/android/android-xr-unity-package)
 
-Learn how to build immersive apps with the Android XR Extensions for Unity. This set of samples contains a standalone Unity project sample for each of the features in this Unity package, including face tracking, HandMesh, object tracking, and more. [Go to GitHub](https://github.com/android/android-xr-unity-package) [Go to our Unity quickstart](http://developer.android.com/develop/xr/unity/xr-extensions-quickstart)
+Learn how to build immersive apps with the Android XR Extensions for Unity. This set of samples contains a standalone Unity project sample for each of the features in this Unity package, including face tracking, HandMesh, object tracking, and more. [Go to GitHub](https://github.com/android/android-xr-unity-package) [Go to our Unity quickstart](http://developer.android.com/develop/xr/unity/xr-extensions-quickstart.md.txt)

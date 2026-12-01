@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/app-compatibility/llms.txt
+
 Starting in Android 9 (API level 28), the platform restricts which non-SDK
 interfaces your app can use. These restrictions apply whenever an app references
 a non-SDK interface or attempts to obtain its handle using reflection or JNI.
@@ -15,7 +17,7 @@ by Reducing Usage of non-SDK Interfaces](https://android-developers.googleblog.c
 ## Differentiate between SDK and non-SDK interfaces
 
 Generally speaking, public SDK interfaces are those ones found documented in the
-Android framework [Package Index](https://developer.android.com/reference/packages). Handling of non-SDK interfaces is an
+Android framework [Package Index](https://developer.android.com/reference/packages.md.txt). Handling of non-SDK interfaces is an
 implementation detail that the API abstracts away, so these interfaces are
 subject to change without notice.
 
@@ -29,7 +31,7 @@ class using mechanisms such as reflection.
 With each release of Android, additional non-SDK interfaces are restricted. We
 know these restrictions can impact your release workflow, and we want to make
 sure you have the tools to detect usage of non-SDK interfaces, an opportunity to
-[give us feedback](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#feature-request), and time to plan and adjust to the new policies.
+[give us feedback](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#feature-request), and time to plan and adjust to the new policies.
 
 To minimize the impact of non-SDK restrictions on your development workflow, the
 non-SDK interfaces are divided into lists that define how tightly their use is
@@ -38,18 +40,18 @@ describes each of these lists:
 
 | List | Code tags | Description |
 |---|---|---|
-| Blocklist | - `blocked` - Deprecated: `blacklist` | Non-SDK interfaces that you cannot use regardless of your app's [target API level](https://developer.android.com/google/play/requirements/target-sdk). If your app attempts to access one of these interfaces, the system [throws an error](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#results-of-keeping-non-sdk). |
-| Conditionally blocked | - `max-target-x` - Deprecated: `greylist-max-x` | Starting with Android 9 (API level 28), each API level has non-SDK interfaces that are restricted when an app targets that API level. These lists are labelled by the maximum API level (`max-target-x`) that an app can target before the app can no longer access the non-SDK interfaces in that list. For example, a non-SDK interface that was not blocked in Android Pie but is now blocked in Android 10 is part of the `max-target-p` (`greylist-max-p`) list, where "p" stands for Pie or Android 9 (API level 28). If your app attempts to access an interface that is restricted for your target API level, the system [behaves as if the API is part of the blocklist](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#results-of-keeping-non-sdk). |
+| Blocklist | - `blocked` - Deprecated: `blacklist` | Non-SDK interfaces that you cannot use regardless of your app's [target API level](https://developer.android.com/google/play/requirements/target-sdk.md.txt). If your app attempts to access one of these interfaces, the system [throws an error](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#results-of-keeping-non-sdk). |
+| Conditionally blocked | - `max-target-x` - Deprecated: `greylist-max-x` | Starting with Android 9 (API level 28), each API level has non-SDK interfaces that are restricted when an app targets that API level. These lists are labelled by the maximum API level (`max-target-x`) that an app can target before the app can no longer access the non-SDK interfaces in that list. For example, a non-SDK interface that was not blocked in Android Pie but is now blocked in Android 10 is part of the `max-target-p` (`greylist-max-p`) list, where "p" stands for Pie or Android 9 (API level 28). If your app attempts to access an interface that is restricted for your target API level, the system [behaves as if the API is part of the blocklist](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#results-of-keeping-non-sdk). |
 | Unsupported | - `unsupported` - Deprecated: `greylist` | Non-SDK interfaces that are unrestricted and your app can use. Note however, that these interfaces are **unsupported** and subject to change without notice. Expect these interfaces to be conditionally blocked in future Android versions in a `max-target-x` list. |
-| SDK | - Both `public-api` and `sdk` - Deprecated: Both `public-api` and `whitelist` | Interfaces that can be freely used and are now supported as part of the officially documented Android framework [Package Index](https://developer.android.com/reference/packages). |
-| Test APIs | - `test-api` | Interfaces that are used for internal system testing, such as APIs that facilitate testing through the Compatibility Test Suite (CTS). Test APIs are **not** part of the SDK. [Starting in Android 11 (API level 30)](https://developer.android.com/about/versions/11/non-sdk-11#test-api-restrictions), test APIs are included in the blocklist, so apps aren't allowed to use them regardless of their target API level. All test APIs are unsupported and subject to change without notice, regardless of the platform API level. |
+| SDK | - Both `public-api` and `sdk` - Deprecated: Both `public-api` and `whitelist` | Interfaces that can be freely used and are now supported as part of the officially documented Android framework [Package Index](https://developer.android.com/reference/packages.md.txt). |
+| Test APIs | - `test-api` | Interfaces that are used for internal system testing, such as APIs that facilitate testing through the Compatibility Test Suite (CTS). Test APIs are **not** part of the SDK. [Starting in Android 11 (API level 30)](https://developer.android.com/about/versions/11/non-sdk-11.md.txt#test-api-restrictions), test APIs are included in the blocklist, so apps aren't allowed to use them regardless of their target API level. All test APIs are unsupported and subject to change without notice, regardless of the platform API level. |
 
 While you can use some non-SDK interfaces (depending on your app's target API
 level), using any non-SDK method or field always carries a high risk of breaking
 your app. If your app relies on non-SDK interfaces, you should begin planning a
 migration to SDK interfaces or other alternatives. If you cannot find an
 alternative to using a non-SDK interface for a feature in your app, you should
-[request a new public API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#feature-request).
+[request a new public API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#feature-request).
 
 ### Determine which list an interface belongs to
 
@@ -81,7 +83,7 @@ SHA-256 checksum:
 `40134e205e58922a708c453726b279a296e6a1f34a988abd90cec0f3432ea5a9`
 
 To learn more about the non-SDK API list changes in Android 15,
-see [Updates to non-SDK interface restrictions in Android 15](https://developer.android.com/about/versions/15/changes/non-sdk-15).
+see [Updates to non-SDK interface restrictions in Android 15](https://developer.android.com/about/versions/15/changes/non-sdk-15.md.txt).
 
 #### Android 14
 
@@ -94,7 +96,7 @@ SHA-256 checksum:
 `7e00db074cbe51c51ff4b411f7b48e98692951395c5c17d069c822cc1d0eae0f`
 
 To learn more about the non-SDK API list changes in Android 14,
-see [Updates to non-SDK interface restrictions in Android 14](https://developer.android.com/about/versions/14/changes/non-sdk-14).
+see [Updates to non-SDK interface restrictions in Android 14](https://developer.android.com/about/versions/14/changes/non-sdk-14.md.txt).
 
 #### Android 13
 
@@ -138,7 +140,7 @@ SHA-256 checksum:
 
 To learn more about the non-SDK API list changes in Android 11, including
 suggested public API alternatives for APIs that are conditionally blocked in
-Android 11, see [List changes for Android 11](https://developer.android.com/about/versions/11/non-sdk-11#r-list-changes).
+Android 11, see [List changes for Android 11](https://developer.android.com/about/versions/11/non-sdk-11.md.txt#r-list-changes).
 
 #### Android 10
 
@@ -152,7 +154,7 @@ SHA-256 checksum:
 
 To learn more about the non-SDK API list changes in Android 10, including
 suggested public API alternatives for APIs that are conditionally blocked in
-Android 10, see [List changes for Android 10](https://developer.android.com/about/versions/10/non-sdk-q#q-list-changes).
+Android 10, see [List changes for Android 10](https://developer.android.com/about/versions/10/non-sdk-q.md.txt#q-list-changes).
 
 #### Android 9
 
@@ -201,9 +203,9 @@ your app.
 ### Test using a debuggable app
 
 You can test for non-SDK interfaces by building and running a
-[debuggable app](https://developer.android.com/studio/debug#enable-debug) on a device or emulator running Android 9 (API level 28) or
+[debuggable app](https://developer.android.com/studio/debug.md.txt#enable-debug) on a device or emulator running Android 9 (API level 28) or
 higher. Make sure that the device or emulator that you are using matches the
-[target API level](https://developer.android.com/google/play/requirements/target-sdk) of your app.
+[target API level](https://developer.android.com/google/play/requirements/target-sdk.md.txt) of your app.
 
 While running through tests on your app, the system prints a log message if your
 app accesses certain non-SDK interfaces. You can inspect your app's log messages
@@ -221,20 +223,20 @@ PID of the running app. For example, an entry in the log might read as follows:
 ### Test using the StrictMode API
 
 You can also test for non-SDK interfaces by using the `StrictMode` API. Use the
-[`detectNonSdkApiUsage`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#detectNonSdkApiUsage()) method to enable this. After enabling the
+[`detectNonSdkApiUsage`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder.md.txt#detectNonSdkApiUsage()) method to enable this. After enabling the
 `StrictMode` API, you can receive a callback for each usage of a non-SDK
-interface by using a [`penaltyListener`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#penaltyListener(java.util.concurrent.Executor,%20android.os.StrictMode.OnVmViolationListener)), where you can implement custom
+interface by using a [`penaltyListener`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder.md.txt#penaltyListener(java.util.concurrent.Executor,%20android.os.StrictMode.OnVmViolationListener)), where you can implement custom
 handling. The `Violation` object provided in the callback derives from
 `Throwable`, and the enclosed stack trace provides the context of the usage.
 
 ### Test using the Android Studio lint tool
 
-Whenever you build your app in Android Studio, the [lint tool](https://developer.android.com/studio/write/lint) inspects your
+Whenever you build your app in Android Studio, the [lint tool](https://developer.android.com/studio/write/lint.md.txt) inspects your
 code for potential issues. If your app uses non-SDK interfaces, you might see
-build errors or warnings, depending on [which list](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names) those interfaces belong
+build errors or warnings, depending on [which list](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names) those interfaces belong
 to.
 
-You can also [run the lint tool from the command line](https://developer.android.com/studio/write/lint#commandline) or [run inspections
+You can also [run the lint tool from the command line](https://developer.android.com/studio/write/lint.md.txt#commandline) or [run inspections
 manually](https://developer.android.com/studio/write/lint#manuallyRunInspections) on a specific project, folder, or file.
 
 ### Test using the Play Console
@@ -242,7 +244,7 @@ manually](https://developer.android.com/studio/write/lint#manuallyRunInspections
 When you upload your app to a [testing track](https://support.google.com/googleplay/android-developer/answer/9845334) in the Play Console, your app
 is automatically tested for potential issues and a pre-launch report is
 generated. If your app uses non-SDK interfaces, an error or warning displays in
-the pre-launch report, depending on [which list](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names) those interfaces belong to.
+the pre-launch report, depending on [which list](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names) those interfaces belong to.
 
 For more information, see the Android Compatibility section in [Use pre-launch
 reports to identify issues](https://support.google.com/googleplay/android-developer/answer/9842757).
@@ -323,9 +325,9 @@ Android 9 (API level 28)
 You can set the integer in the API enforcement policy to one of the following
 values:
 
-- 0: Disable all detection of non-SDK interfaces. Using this setting disables all log messages for non-SDK interface usage and prevents you from testing your app [using the `StrictMode` API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#test-strictmode-api). This setting is not recommended.
-- 1: Enable access to all non-SDK interfaces, but print log messages with warnings for any non-SDK interface usage. Using this setting also lets you test your app [using the `StrictMode` API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#test-strictmode-api).
-- 2: Disallow usage of non-SDK interfaces that belong to the blocklist or are conditionally blocked for your [target API level](https://developer.android.com/google/play/requirements/target-sdk).
+- 0: Disable all detection of non-SDK interfaces. Using this setting disables all log messages for non-SDK interface usage and prevents you from testing your app [using the `StrictMode` API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#test-strictmode-api). This setting is not recommended.
+- 1: Enable access to all non-SDK interfaces, but print log messages with warnings for any non-SDK interface usage. Using this setting also lets you test your app [using the `StrictMode` API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#test-strictmode-api).
+- 2: Disallow usage of non-SDK interfaces that belong to the blocklist or are conditionally blocked for your [target API level](https://developer.android.com/google/play/requirements/target-sdk.md.txt).
 
 ### Questions about non-SDK interface lists
 
@@ -363,7 +365,7 @@ such as ODEX (also known as OAT), VDEX, and CDEX are all unspecified formats.
 We don't have plans to waive compatibility requirements on a per-SDK basis. If
 an SDK developer can only maintain compatibility by depending on interfaces in
 the unsupported (formerly grey) lists, they should begin planning a migration to
-SDK interfaces or other alternatives, and [request a new public API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#feature-request) whenever
+SDK interfaces or other alternatives, and [request a new public API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#feature-request) whenever
 they cannot find an alternative to using a non-SDK interface.
 
 #### Do non-SDK interface restrictions apply to all apps including system and first-party apps, not just third-party apps?

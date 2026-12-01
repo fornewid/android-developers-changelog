@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/interoperability-a
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/llms.txt
+
 Incrementally migrating your app to Compose means that Compose and Views will
 co-exist in your app.
 

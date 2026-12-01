@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/app-compatibility/test-debug
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/app-compatibility/llms.txt
+
 Android 11 introduced new developer tools for testing and
 debugging your app against the behavior changes in newer versions of the Android
 platform. These tools are part of a *compatibility framework* that lets app
@@ -14,7 +16,7 @@ next Android version](https://developer.android.com/about/versions/13).
 
 When you use the compatibility framework tools, the Android platform
 automatically adapts its internal logic, so you don't need to change your
-[`targetSDKVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target) or recompile your app to perform basic testing. Because
+[`targetSDKVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target) or recompile your app to perform basic testing. Because
 changes are individually toggleable, you can isolate, test, and debug one
 behavior change at a time or disable a single change that's causing issues if
 you need to test something else first.
@@ -32,15 +34,15 @@ changes are enabled using the developer options, logcat, or ADB commands.
 **Figure 1.** App Compatibility Changes
 screen in developer options.
 
-You can see which changes are enabled and [toggle those changes on or off](https://developer.android.com/guide/app-compatibility/test-debug#toggle) in
+You can see which changes are enabled and [toggle those changes on or off](https://developer.android.com/guide/app-compatibility/test-debug.md.txt#toggle) in
 a device's developer options. To access these options, follow these steps:
 
-1. If developer options are not already enabled, [enable them](https://developer.android.com/studio/debug/dev-options#enable).
+1. If developer options are not already enabled, [enable them](https://developer.android.com/studio/debug/dev-options.md.txt#enable).
 2. Open your device's Settings app and navigate to **System \> Advanced \> Developer options \> App Compatibility Changes**.
 3. Select your app from the list.
 
    > [!NOTE]
-   > **Note:** You must use a [debuggable build variant](https://developer.android.com/studio/debug#enable-debug) of your app to toggle changes on and off.
+   > **Note:** You must use a [debuggable build variant](https://developer.android.com/studio/debug.md.txt#enable-debug) of your app to toggle changes on and off.
 
 Each behavior change usually belongs to one of the following two categories:
 
@@ -101,7 +103,7 @@ State
     |---|---|
     | `ENABLED` | The change is enabled and will affect the app's behavior if the app uses the APIs that were changed. |
     | `DISABLED` | The change is disabled and won't affect the app. **Note:** If this change is disabled because the app's `targetSDKVersion` is below the required threshold, the change will be enabled by default when the app increases its `targetSDKVersion` to target a higher version. |
-    | `LOGGED` | The change is being logged through the compatibility framework but can't be toggled on or off. Although this change can't be toggled, it might still affect your app's behavior. See the description of the change in the [compatibility framework list for that Android version](https://developer.android.com/guide/app-compatibility/test-debug#learn-more) for more information. In many cases, these types of changes are experimental and can be ignored. |
+    | `LOGGED` | The change is being logged through the compatibility framework but can't be toggled on or off. Although this change can't be toggled, it might still affect your app's behavior. See the description of the change in the [compatibility framework list for that Android version](https://developer.android.com/guide/app-compatibility/test-debug.md.txt#learn-more) for more information. In many cases, these types of changes are experimental and can be ignored. |
 
 ### Identify enabled changes using ADB
 
@@ -153,12 +155,12 @@ part of the documentation for each Android version. See the following links for
 more information, depending on the version of Android you are testing your app
 for:
 
-- [Android 16 (API level 36)](https://developer.android.com/about/versions/16/reference/compat-framework-changes)
-- [Android 15 (API level 35)](https://developer.android.com/about/versions/15/reference/compat-framework-changes)
-- [Android 14 (API level 34)](https://developer.android.com/about/versions/14/reference/compat-framework-changes)
-- [Android 13 (API level 33)](https://developer.android.com/about/versions/13/reference/compat-framework-changes)
-- [Android 12 (API levels 31 and 32)](https://developer.android.com/about/versions/12/reference/compat-framework-changes)
-- [Android 11 (API level 30)](https://developer.android.com/about/versions/11/reference/compat-framework-changes)
+- [Android 16 (API level 36)](https://developer.android.com/about/versions/16/reference/compat-framework-changes.md.txt)
+- [Android 15 (API level 35)](https://developer.android.com/about/versions/15/reference/compat-framework-changes.md.txt)
+- [Android 14 (API level 34)](https://developer.android.com/about/versions/14/reference/compat-framework-changes.md.txt)
+- [Android 13 (API level 33)](https://developer.android.com/about/versions/13/reference/compat-framework-changes.md.txt)
+- [Android 12 (API levels 31 and 32)](https://developer.android.com/about/versions/12/reference/compat-framework-changes.md.txt)
+- [Android 11 (API level 30)](https://developer.android.com/about/versions/11/reference/compat-framework-changes.md.txt)
 
 ## When to toggle changes
 
@@ -192,7 +194,7 @@ Changes enabled for all apps
     platform version.
 
     You should also prioritize testing these changes because you can't toggle
-    these changes off [when using a public release build of Android](https://developer.android.com/guide/app-compatibility/test-debug#restrictions).
+    these changes off [when using a public release build of Android](https://developer.android.com/guide/app-compatibility/test-debug.md.txt#restrictions).
     Ideally, you should perform testing on these changes for each version of
     Android **while that version is in preview**.
 
@@ -234,7 +236,7 @@ area of your app.
 The compatibility framework lets you toggle each change on or off using the
 developer options or ADB commands. Because toggling changes on or off can cause
 your app to crash or disable important security changes, there are some
-[restrictions on when you can toggle changes](https://developer.android.com/guide/app-compatibility/test-debug#restrictions).
+[restrictions on when you can toggle changes](https://developer.android.com/guide/app-compatibility/test-debug.md.txt#restrictions).
 
 > [!NOTE]
 > **Note:** Whenever you toggle a change for an app using either the developer options or ADB commands, the app will be killed to ensure that your override takes effect immediately.
@@ -244,7 +246,7 @@ your app to crash or disable important security changes, there are some
 Use the developer options to toggle changes on or off. To find the developer
 options, follow these steps:
 
-1. If developer options are not already enabled, [enable them](https://developer.android.com/studio/debug/dev-options#enable).
+1. If developer options are not already enabled, [enable them](https://developer.android.com/studio/debug/dev-options.md.txt#enable).
 2. Open your device's Settings app and navigate to **System \> Advanced \>
    Developer options \> App Compatibility Changes**.
 3. Select your app from the list.
@@ -282,7 +284,7 @@ on or off, you override its default state.
 
 To prevent the compatibility framework from being used maliciously, there are
 some restrictions on when you can toggle changes. Whether or not you can toggle
-a change depends on the type of change, whether your app is [debuggable](https://developer.android.com/guide/topics/manifest/application-element#debug),
+a change depends on the type of change, whether your app is [debuggable](https://developer.android.com/guide/topics/manifest/application-element.md.txt#debug),
 and the type of build running on your device. The following table describes when
 you are allowed to toggle different types of changes:
 

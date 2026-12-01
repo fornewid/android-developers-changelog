@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/library/start-screen
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 To create the screens displayed by your app, you define the classes that extend
 the `Screen` class and implement its [`onGetTemplate`](https://developer.android.com/reference/androidx/car/app/Screen.md.txt#onGetTemplate()) method to return the
 [`Template`](https://developer.android.com/reference/androidx/car/app/model/Template.md.txt) instance that represents the state of the UI to display in the

@@ -4,7 +4,9 @@ url: https://developer.android.com/about/versions/15/download
 source: md.txt
 ---
 
-Building on the [initial release of Android 15](https://developer.android.com/about/versions/15), we continue to
+> Documentation index: https://developer.android.com/about/versions/15/llms.txt
+
+Building on the [initial release of Android 15](https://developer.android.com/about/versions/15.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -37,7 +39,7 @@ After you've flashed a beta build to your Pixel device, your device is automatic
 <br />
 
 Use the following links and instructions to update your supported device to the
-latest build. See [Get Android 15 QPR beta builds](https://developer.android.com/about/versions/15/get-qpr) for other ways to get QPR1
+latest build. See [Get Android 15 QPR beta builds](https://developer.android.com/about/versions/15/get-qpr.md.txt) for other ways to get QPR1
 for testing and development.
 
 > [!WARNING]
@@ -51,7 +53,7 @@ that supports WebUSB, such as Chrome or Edge 79+.
 
 Android Flash Tool guides you step-by-step through the process of flashing your
 device---there's no need to have tools installed---but you do need to unlock your
-device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options#enable). For
+device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable). For
 complete instructions, see the [Android Flash Tool
 documentation](https://source.android.com/setup/contribute/flash).
 
@@ -72,7 +74,7 @@ performing automated testing.
 After you back up your device data and download the matching system image, you
 can [flash the image onto your device](https://developers.google.com/android/images#instructions).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/15/download#public) at any
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/15/download.md.txt#public) at any
 time.
 
 ### Device factory images

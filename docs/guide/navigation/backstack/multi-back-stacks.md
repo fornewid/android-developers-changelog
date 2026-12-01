@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/backstack/multi-back-stacks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/backstack/llms.txt
+
 The Navigation component works with the Android operating system to maintain the
 [back stack](https://developer.android.com/guide/navigation/navigation-navigate#back-stack) as the user
 navigates in your app. In some cases, it might be helpful to maintain *multiple
@@ -17,7 +19,7 @@ without losing their place in any of them.
 The Navigation component provides APIs that support multiple back stacks by
 saving and restoring the state of destinations in your [navigation
 graph](https://developer.android.com/guide/navigation/navigation-design-graph). The
-[`NavigationUI`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI) class includes
+[`NavigationUI`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt) class includes
 methods that handle this automatically, but you can also use the underlying APIs
 manually for a more customized implementation.
 
@@ -26,15 +28,15 @@ manually for a more customized implementation.
 
 ## Implement support automatically with NavigationUI
 
-The [`NavigationUI`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI) class
+The [`NavigationUI`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt) class
 includes APIs that automatically save and restore the state of menu items as the
 user moves between them. These APIs implement multiple back stack support by
 default in the following cases:
 
-- When you use the appropriate overload of [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI#setupWithNavController(com.google.android.material.navigation.NavigationView,androidx.navigation.NavController)) to associate an instance of `NavigationView` or `BottomNavigationView` with a [`NavController`](https://developer.android.com/reference/androidx/navigation/NavController) instance, as described in [Add a navigation
+- When you use the appropriate overload of [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt#setupWithNavController(com.google.android.material.navigation.NavigationView,androidx.navigation.NavController)) to associate an instance of `NavigationView` or `BottomNavigationView` with a [`NavController`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt) instance, as described in [Add a navigation
   drawer](https://developer.android.com/guide/navigation/navigation-ui#add_a_navigation_drawer) or [Bottom
   navigation](https://developer.android.com/guide/navigation/navigation-ui#bottom_navigation).
-- When you use [`onNavDestinationSelected()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI#onNavDestinationSelected(android.view.MenuItem,androidx.navigation.NavController)) to create a [custom navigation menu
+- When you use [`onNavDestinationSelected()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt#onNavDestinationSelected(android.view.MenuItem,androidx.navigation.NavController)) to create a [custom navigation menu
   UI](https://developer.android.com/guide/navigation/navigation-ui#Tie-navdrawer) tied to destinations hosted by a `NavController` instance.
 
 These APIs require no further code changes to implement multiple back stack
@@ -64,47 +66,41 @@ stack, if it exists.
 
 The following example shows an action that uses both of these attributes:
 
-    <action
-      android:id="@+id/swap_stack"
-      app:destination="@id/second_stack"
-      app:restoreState="true"
-      app:popUpTo="@id/first_stack_start_destination"
-      app:popUpToSaveState="true" />
+
+```xml
+<action
+  android:id="@+id/swap_stack"
+  app:destination="@id/second_stack"
+  app:restoreState="true"
+  app:popUpTo="@id/first_stack_start_destination"
+  app:popUpToSaveState="true" />
+```
+
+<br />
 
 ### NavOptions
 
-The [`NavOptions`](https://developer.android.com/reference/kotlin/androidx/navigation/NavOptions) class
+The [`NavOptions`](https://developer.android.com/reference/kotlin/androidx/navigation/NavOptions.md.txt) class
 allows you to pass special navigation options to save and restore back stacks
 when you navigate using a `NavController`. This is true whether you create your
 instance of `NavOptions` using the [Kotlin
 DSL](https://developer.android.com/guide/navigation/navigation-kotlin-dsl) or using the
-[`NavOptions.Builder`](https://developer.android.com/reference/kotlin/androidx/navigation/NavOptions.Builder):
+[`NavOptions.Builder`](https://developer.android.com/reference/kotlin/androidx/navigation/NavOptions.Builder.md.txt). The following example uses the
+Kotlin DSL:
 
-### Kotlin
 
 ```kotlin
 // Use the navigate() method that takes a navOptions DSL Builder
 navController.navigate(selectedBottomNavRoute) {
-  launchSingleTop = true
-  restoreState = true
-  popUpTo(navController.graph.findStartDestination().id) {
-    saveState = true
-  }
+    launchSingleTop = true
+    restoreState = true
+    popUpTo(navController.graph.findStartDestination().id) {
+        saveState = true
+    }
 }
 ```
 
-### Java
-
-```java
-NavOptions navOptions = new NavOptions.Builder()
-  .setLaunchSingleTop(true)
-  .setRestoreState(true)
-  .setPopUpTo(NavGraph.findStartDestination(navController.getGraph()).getId(),
-    false, // inclusive
-    true) // saveState
-  .build();
-navController.navigate(selectedBottomNavId, null, navOptions);
-```
+<br />
 
 To learn more about passing navigation options, see [Apply NavOptions
 programmatically](https://developer.android.com/guide/navigation/navigation-navigate#programmatic).

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/relationships/one-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/relationships/llms.txt
+
 A *one-to-one relationship* between two entities is a relationship where each
 instance of the parent entity corresponds to exactly one instance of the child
 entity, and the reverse is also true.
@@ -16,8 +18,8 @@ between the `User` entity and the `Library` entity.
 Follow these steps to define and query one-to-one relationships in your
 database:
 
-1. **[Define the relationship](https://developer.android.com/training/data-storage/room/relationships/one-to-one#define)**: Create classes for both entities, and ensure that one references the other's primary key.
-2. **[Query the entities](https://developer.android.com/training/data-storage/room/relationships/one-to-one#query)**: Model the relationship in a new data class, and create a function to retrieve the related data.
+1. **[Define the relationship](https://developer.android.com/training/data-storage/room/relationships/one-to-one.md.txt#define)**: Create classes for both entities, and ensure that one references the other's primary key.
+2. **[Query the entities](https://developer.android.com/training/data-storage/room/relationships/one-to-one.md.txt#query)**: Model the relationship in a new data class, and create a function to retrieve the related data.
 
 ## Define the relationship
 
@@ -50,9 +52,9 @@ one-to-one relationship between the two entities.
 
 To model the relationship, create a new data class where each instance holds
 an instance of the parent entity and the corresponding child entity. Add the
-[`@Relation`](https://developer.android.com/reference/kotlin/androidx/room3/Relation) annotation to the child entity. Set [`parentColumns`](https://developer.android.com/reference/kotlin/androidx/room3/Relation#parentColumns()) to
+[`@Relation`](https://developer.android.com/reference/kotlin/androidx/room3/Relation.md.txt) annotation to the child entity. Set [`parentColumns`](https://developer.android.com/reference/kotlin/androidx/room3/Relation.md.txt#parentColumns()) to
 the name of the parent entity's primary key column, and set
-[`entityColumns`](https://developer.android.com/reference/kotlin/androidx/room3/Relation#entityColumns()) to the name of the child entity's column that references
+[`entityColumns`](https://developer.android.com/reference/kotlin/androidx/room3/Relation.md.txt#entityColumns()) to the name of the child entity's column that references
 the parent's primary key.
 
 
@@ -71,7 +73,7 @@ data class UserAndLibrary(
 
 Finally, add a function to the data access object (DAO) class that returns all
 instances of the data class that pairs the parent entity with the child
-entity. Add the [`@Transaction`](https://developer.android.com/reference/kotlin/androidx/room3/Transaction) annotation to ensure that Room performs the
+entity. Add the [`@Transaction`](https://developer.android.com/reference/kotlin/androidx/room3/Transaction.md.txt) annotation to ensure that Room performs the
 entire operation atomically, because this function requires Room to run two
 queries.
 

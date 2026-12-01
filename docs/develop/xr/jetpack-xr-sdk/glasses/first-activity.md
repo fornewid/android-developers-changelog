@@ -44,7 +44,7 @@ dependencies {
     implementation "androidx.xr.glimmer:glimmer:1.0.0-alpha22"
     implementation "androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha22"
     implementation "androidx.xr.projected:projected:1.0.0-alpha14"
-    implementation "androidx.xr.arcore:arcore:1.1.0-alpha01"
+    implementation "androidx.xr.arcore:arcore:1.0.0"
 }
 ```
 
@@ -56,7 +56,7 @@ dependencies {
     implementation("androidx.xr.glimmer:glimmer:1.0.0-alpha22")
     implementation("androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha22")
     implementation("androidx.xr.projected:projected:1.0.0-alpha14")
-    implementation("androidx.xr.arcore:arcore:1.1.0-alpha01")
+    implementation("androidx.xr.arcore:arcore:1.0.0")
 }
 ```
 

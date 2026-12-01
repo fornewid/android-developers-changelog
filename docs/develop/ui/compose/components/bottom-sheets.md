@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/bottom-sheets
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 ![An example of a Material Design 3 modal bottom sheet.](https://developer.android.com/static/develop/ui/compose/images/layouts/material/m3-bottom-sheet.png)
 
 If you want to implement a [bottom sheet](https://m3.material.io/components/bottom-sheets/overview), you can use the

@@ -4,7 +4,9 @@ url: https://developer.android.com/games/optimize
 source: md.txt
 ---
 
-You can configure [system tracing](https://developer.android.com/topic/performance/tracing) to capture a
+> Documentation index: https://developer.android.com/games/optimize/llms.txt
+
+You can configure [system tracing](https://developer.android.com/topic/performance/tracing.md.txt) to capture a
 CPU and thread profile of your app over a short period of time. Then
 you can use the output report from a system trace to improve your game's
 performance.
@@ -281,7 +283,7 @@ maintain lower power usage and cooler device temperature. When the device report
 thermal stress, back off ongoing activities to reduce
 power usage. For example, reduce the frame rate or polygon tessellation.
 
-First, declare the [`PowerManager`](https://developer.android.com/reference/android/os/PowerManager) object and
+First, declare the [`PowerManager`](https://developer.android.com/reference/android/os/PowerManager.md.txt) object and
 initialize it in the `onCreate()` method. Add a thermal status listener to the object.
 
 ### Kotlin
@@ -314,8 +316,8 @@ public class MainActivity extends AppCompatActivity {
 
 Define the actions to take when the listener detects a status
 change. If your game uses C/C++, add code to the thermal status levels in
-`onThermalStatusChanged()` to [call into your native game code using JNI](https://developer.android.com/ndk/guides/concepts)
-or use the native [Thermal API](https://developer.android.com/ndk/reference/group/thermal).
+`onThermalStatusChanged()` to [call into your native game code using JNI](https://developer.android.com/ndk/guides/concepts.md.txt)
+or use the native [Thermal API](https://developer.android.com/ndk/reference/group/thermal.md.txt).
 
 ### Kotlin
 
@@ -475,7 +477,7 @@ the system is making calls to the `kswapd` daemon. If there are many calls
 during your game's execution, it's best to take a closer look at how your game
 is managing and cleaning up memory.
 
-For more information, see [About memory management](https://developer.android.com/games/optimize/memory-overview).
+For more information, see [About memory management](https://developer.android.com/games/optimize/memory-overview.md.txt).
 
 ### Thread state
 

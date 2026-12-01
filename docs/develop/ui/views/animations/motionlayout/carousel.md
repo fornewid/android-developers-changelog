@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/animations/motionlayout/caro
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/animations/motionlayout/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add a carousel in Compose. [Carousel →](https://developer.android.com/develop/ui/compose/components/carousel.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />

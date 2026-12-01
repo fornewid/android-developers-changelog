@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/enhance
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 This guide includes details for optional widget enhancements that are
 straightforward to implement and improve your users' widget experience.
 

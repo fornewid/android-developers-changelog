@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/mqf
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/llms.txt
+
 The Media Quality framework is being introduced in Android 16 for
 Android TV with the objective of establishing a standardized API for Picture
 Quality (PQ) and Audio Quality (AQ) adjustments. The primary goal is to provide
@@ -128,14 +130,16 @@ Key methods include:
 The `PictureProfile` object encapsulates all the information for a given picture
 mode.
 
-    public final class PictureProfile {
-      private String id;
-      private int type; // System or Application
-      private String name; // e.g., "Movie", "Game"
-      private String inputId; // e.g., "HDMI1"
-      private String packageName; // e.g., "com.google.android.youtube"
-      private PersistableBundle parameters; // Bundle containing all PQ parameters
-    }
+```java
+public final class PictureProfile {
+  private String id;
+  private int type; // System or Application
+  private String name; // e.g., "Movie", "Game"
+  private String inputId; // e.g., "HDMI1"
+  private String packageName; // e.g., "com.google.android.youtube"
+  private PersistableBundle parameters; // Bundle containing all PQ parameters
+}
+```
 
 ## Media Quality HAL
 

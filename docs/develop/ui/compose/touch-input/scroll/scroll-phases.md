@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/scroll/scroll-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 Scrolling is divided into multiple phases. Input delta is dispatched through a
 sequence of phases to ensure each phase has an opportunity to consume or react
 to the movement.

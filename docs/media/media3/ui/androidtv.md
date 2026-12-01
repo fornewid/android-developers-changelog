@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/ui/androidtv
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/llms.txt
+
 ## D-pad navigation on Android TV
 
 The remote control of Android TV has a D-pad control that sends commands that

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks/awak
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/awake/llms.txt
+
 Certain apps need to keep the screen turned on, such as games or movie apps.
 Some Android APIs automatically keep the screen on for you. In other cases,
 you can use a Compose modifier or set a flag to manually keep the screen on.

@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/write/create-java-class
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/write/llms.txt
+
 With the **Create New Class** dialog and file templates, Android
 Studio helps you to quickly create the following new classes and types:
 
@@ -59,7 +61,7 @@ these steps:
 2. Customize the file templates as needed.
 
    If you want to use the **Create New Class** dialog fields, make sure your
-   changes comply with the [Android Studio file template code](https://developer.android.com/studio/write/create-java-class#templates).
+   changes comply with the [Android Studio file template code](https://developer.android.com/studio/write/create-java-class.md.txt#templates).
 
 
 For more information about file templates, including VTL, see [File
@@ -70,7 +72,7 @@ and Code Templates Dialog](https://www.jetbrains.com/help/idea/2026.2/settings-f
 
 
 Android Studio helps you to create new Java classes; enumeration and singleton
-classes; and interface and annotation types based on [file templates](https://developer.android.com/studio/write/create-java-class#templates).
+classes; and interface and annotation types based on [file templates](https://developer.android.com/studio/write/create-java-class.md.txt#templates).
 
 
 To create a new Java class or type, follow these steps:

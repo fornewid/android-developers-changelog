@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/creating-app-china
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 When creating Wear OS apps for China, you need to account for handsets without Google Play
 services pre-installed. This page contains common changes that developers might need to adopt for
 the Chinese market.
@@ -111,11 +113,11 @@ needed. For example, for an app delivering the weather forecast, there likely is
 sign-in and thus for authentication.
 
 If you do require authentication, we recommend using the
-[AndroidX OAuth 2.0 library](https://developer.android.com/reference/kotlin/androidx/wear/phone/interactions/authentication/package-summary).
+[AndroidX OAuth 2.0 library](https://developer.android.com/reference/kotlin/androidx/wear/phone/interactions/authentication/package-summary.md.txt).
 This requires using the
-[Authorization Code Grant with PKCE](https://developer.android.com/training/wearables/apps/auth-wear#oath) flow.
+[Authorization Code Grant with PKCE](https://developer.android.com/training/wearables/apps/auth-wear.md.txt#oath) flow.
 You can also use one of the other methods described in
-[Authentication on wearables](https://developer.android.com/training/wearables/apps/auth-wear#auth-methods).
+[Authentication on wearables](https://developer.android.com/training/wearables/apps/auth-wear.md.txt#auth-methods).
 Use of the Wearable Support Library is not recommended.
 
 
@@ -155,13 +157,14 @@ figure out the best activity to start.
 
 When users speak a voice action, your app can filter for the intent that is fired to start an
 activity. To start a service in the background, show an activity as a visual cue and start the
-service in the activity. Make sure to call `https://developer.android.com/reference/android/app/Activity#finish()` to get rid of the visual cue.
+service in the activity. Make sure to call `
+finish()` to get rid of the visual cue.
 
 Here is a list of the voice intents supported by the Wear OS platform:
 
 |---|---|---|
 | **Category** | **Example** | **Intent spec** |
-| Car hailing | 打车去三里屯 | **Action** `https://developers.google.com/android/reference/com/google/android/gms/actions/ReserveIntents#ACTION_RESERVE_TAXI_RESERVATION` **Extra** `to`: the recognized destination The extra is optional. |
+| Car hailing | 打车去三里屯 | **Action** ` com.google.android.gms.actions.RESERVE_TAXI_RESERVATION` **Extra** `to`: the recognized destination The extra is optional. |
 | Set alarm | 设置一个明早七点的闹钟 | **Action** `android.intent.action.SET_ALARM` **Extras** `android.provider.AlarmClock.EXTRA_HOUR`: an integer with the hour of the alarm `android.provider.AlarmClock.EXTRA_MINUTES`: an integer with the minute of the alarm These extras are optional. Provide either, both, or neither of these extras. |
 | Set timer | 设置一个三分钟的倒计时 | **Action** `android.intent.action.SET_TIMER` **Extras** `android.provider.AlarmClock.EXTRA_LENGTH`: an integer in the range of 1 to 86400 (the number of seconds in 24 hours), representing the length of the timer |
 | Start stopwatch | 开始计时 | **Action** `com.google.android.wearable.action.STOPWATCH` |
@@ -221,7 +224,7 @@ called.
 **Note:** For an app targeting
 Android 10 (API level 29) or higher to call
 `WifiManager.setEnabled()`, it must be a system app or a
-[device policy controller (DPC)](https://developer.android.com/work/dpc/build-dpc).
+[device policy controller (DPC)](https://developer.android.com/work/dpc/build-dpc.md.txt).
 
 ## Permission review mode
 
@@ -242,7 +245,10 @@ If your app uses [Google Play services APIs](https://developers.android.google.c
 these APIs are available to use during runtime and respond appropriately.
 There are two ways to check the availability of Google Play service APIs:
 
-1. Use a separate `https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient` instance for connecting to other APIs. This interface contains callbacks to alert your app to the [success](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient.ConnectionCallbacks) or [failure](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient.OnConnectionFailedListener) of the connection. In the case of failed connection, the `https://developers.google.cn/android/reference/com/google/android/gms/common/ConnectionResult` shows `https://developers.google.cn/android/reference/com/google/android/gms/common/ConnectionResult#API_UNAVAILABLE`. To learn how to handle connection failures, see [Access Google APIs](https://developers.google.cn/android/guides/api-client).
+1. Use a separate `
+   GoogleApiClient` instance for connecting to other APIs. This interface contains callbacks to alert your app to the [success](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient.ConnectionCallbacks) or [failure](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient.OnConnectionFailedListener) of the connection. In the case of failed connection, the `
+   ConnectionResult` shows `
+   API_UNAVAILABLE`. To learn how to handle connection failures, see [Access Google APIs](https://developers.google.cn/android/guides/api-client).
 2. Use the [`addApiIfAvailable()`](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient.Builder#public-googleapiclient.builder-addapiifavailable-apio-api,-o-options,-scope...-scopes) method of [`
    GoogleApiClient.Builder`](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient.Builder) to connect to the required APIs. After the [`onConnected()`](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient.ConnectionCallbacks#onConnected(android.os.Bundle)) callback fires, use the [`hasConnectedApi()`](https://developers.google.cn/android/reference/com/google/android/gms/common/api/GoogleApiClient#hasConnectedApi(com.google.android.gms.common.api.Api%3C?%3E)) method to ensure that each of the requested APIs is connected correctly.
 

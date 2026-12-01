@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/medical-rec
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/medical-records/llms.txt
+
 The Health Connect platform provides a [range of data types](https://developer.android.com/health-and-fitness/guides/health-connect/plan/data-types),
 mostly covering wellness and fitness use cases, enabling apps in the Android
 ecosystem to share data without the need for high-cost one-to-one

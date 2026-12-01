@@ -4,13 +4,15 @@ url: https://developer.android.com/games/optimize/adpf/thermal
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/optimize/adpf/llms.txt
+
 **Released**:
 
-Android 11 (API Level 30) - [Thermal API](https://developer.android.com/reference/android/os/PowerManager#getThermalHeadroom(int))
+Android 11 (API Level 30) - [Thermal API](https://developer.android.com/reference/android/os/PowerManager.md.txt#getThermalHeadroom(int))
 
-Android 12 (API Level 31) - [NDK API](https://developer.android.com/ndk/reference/group/thermal#athermal_getthermalheadroom)
+Android 12 (API Level 31) - [NDK API](https://developer.android.com/ndk/reference/group/thermal.md.txt#athermal_getthermalheadroom)
 
-(Preview) Android 15 (DP1) - [`getThermalHeadroomThresholds()`](https://developer.android.com/reference/android/os/PowerManager#getThermalHeadroomThresholds())
+(Preview) Android 15 (DP1) - [`getThermalHeadroomThresholds()`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getThermalHeadroomThresholds())
 
 The potential performance of your app is limited by the thermal state of the
 device, which can vary based on characteristics such as weather, recent usage,
@@ -43,7 +45,7 @@ quality settings again but make sure to find a sustainable quality level for
 optimal play time.
 
 You can monitor the thermal state of the device by polling the
-[`getThermalHeadroom`](https://developer.android.com/reference/android/os/PowerManager#getThermalHeadroom(int)) method. This method predicts how long the device can
+[`getThermalHeadroom`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getThermalHeadroom(int)) method. This method predicts how long the device can
 maintain the current performance level without overheating. If the time is less
 than the amount needed to run the workload, then your game should decrease the
 workload to a sustainable level. For example, the game can shift to smaller
@@ -60,11 +62,15 @@ In order to use Thermal API, first you'll need to acquire the Thermal Manager
 
 ### C++
 
-    AThermalManager* thermal_manager = AThermal_acquireManager();
+```c++
+AThermalManager* thermal_manager = AThermal_acquireManager();
+```
 
 ### Java
 
-    PowerManager powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
+```java
+PowerManager powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
+```
 
 ## Query the thermal headroom
 
@@ -75,25 +81,29 @@ current workload. This can give your application more time to respond, but will
 be less accurate than using the current thermal status.
 
 The result ranges from 0.0f (no throttling,
-[`THERMAL_STATUS_NONE`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_NONE))
+[`THERMAL_STATUS_NONE`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_NONE))
 
 to 1.0f (heavy throttling,
-[`THERMAL_STATUS_SEVERE`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_SEVERE)).
+[`THERMAL_STATUS_SEVERE`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_SEVERE)).
 If you have different graphics quality levels in your games, you can follow our
-[Thermal Headroom Guidelines](https://developer.android.com/games/optimize/adpf/thermal#thermal-headroom).
+[Thermal Headroom Guidelines](https://developer.android.com/games/optimize/adpf/thermal.md.txt#thermal-headroom).
 
 ### C++
 
-    float thermal_headroom = AThermal_getThermalHeadroom(0);
-    ALOGI("ThermalHeadroom: %f", thermal_headroom);
+```c++
+float thermal_headroom = AThermal_getThermalHeadroom(thermal_manager, 0);
+ALOGI("ThermalHeadroom: %f", thermal_headroom);
+```
 
 ### Java
 
-    float thermalHeadroom = powerManager.getThermalHeadroom(0);
-    Log.d("ADPF", "ThermalHeadroom: " + thermalHeadroom);
+```java
+float thermalHeadroom = powerManager.getThermalHeadroom(0);
+Log.d("ADPF", "ThermalHeadroom: " + thermalHeadroom);
+```
 
 > [!NOTE]
-> **Note:** If [`getThermalHeadroom`](https://developer.android.com/ndk/reference/group/thermal#athermal_getthermalheadroom) returns NaN, make sure that you are not calling it more than once every 10 seconds. If it is still returning NaN, the device model may not have the thermal hardware and Thermal API is not supported.
+> **Note:** If [`getThermalHeadroom`](https://developer.android.com/ndk/reference/group/thermal.md.txt#athermal_getthermalheadroom) returns NaN, make sure that you are not calling it more than once every 10 seconds. If it is still returning NaN, the device model may not have the thermal hardware and Thermal API is not supported.
 
 ## Alternatively, rely on thermal status for clarification
 
@@ -105,66 +115,78 @@ thermal headroom value on the current device.
 
 ### C++
 
-    AThermalStatus thermal_status = AThermal_getCurrentThermalStatus(thermal_manager);
-    ALOGI("ThermalStatus is: %d", thermal_status);
+```c++
+AThermalStatus thermal_status = AThermal_getCurrentThermalStatus(thermal_manager);
+ALOGI("ThermalStatus is: %d", thermal_status);
+```
 
 ### Java
 
-    int thermalStatus = powerManager.getCurrentThermalStatus();
-    Log.d("ADPF", "ThermalStatus is: " + thermalStatus);
+```java
+int thermalStatus = powerManager.getCurrentThermalStatus();
+Log.d("ADPF", "ThermalStatus is: " + thermalStatus);
+```
 
 > [!NOTE]
 > **Note:** The same `thermalHeadroom` value may be mapped to a certain `thermalStatus` on one device model but a different `thermalStatus` on another device. This is expected due to differences in device design, thermal characteristics, and performance profile.
 
 > [!NOTE]
-> **Note:** Some devices might not fully support this technology yet and return `THERMAL_STATUS_NONE` regardless of the actual value of the thermal headroom and throttling state. For this reason we recommend using `getThermalHeadroom` instead. Check out [Device limitations of the Thermal API](https://developer.android.com/games/optimize/adpf/thermal#device-limitations) for a solution to this situation.
+> **Note:** Some devices might not fully support this technology yet and return `THERMAL_STATUS_NONE` regardless of the actual value of the thermal headroom and throttling state. For this reason we recommend using `getThermalHeadroom` instead. Check out [Device limitations of the Thermal API](https://developer.android.com/games/optimize/adpf/thermal.md.txt#device-limitations) for a solution to this situation.
 
 ## Get notified when thermal status changes
 
 You can also avoid polling the `thermalHeadroom` until the `thermalStatus` hits
 a certain level (for example:
-[`THERMAL_STATUS_LIGHT`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_LIGHT)).
+[`THERMAL_STATUS_LIGHT`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_LIGHT)).
 To do so, you can register a callback to let the system notify you whenever the
 status has changed.
 
 > [!NOTE]
-> **Note:** Check out the [Device limitations of the Thermal API](https://developer.android.com/games/optimize/adpf/thermal#device-limitations) and don't rely only on `GetCurrentThermalStatus()` without validating with `GetThermalHeadroom()`
+> **Note:** Check out the [Device limitations of the Thermal API](https://developer.android.com/games/optimize/adpf/thermal.md.txt#device-limitations) and don't rely only on `GetCurrentThermalStatus()` without validating with `GetThermalHeadroom()`
 
 ### C++
 
-    int result = AThermal_registerThermalStatusListener(thermal_manager, callback);
-    if ( result != 0 ) {
-      // failed, check whether you have previously registered callback that
-      // hasn't been unregistered
-    }
+```c++
+int result = AThermal_registerThermalStatusListener(thermal_manager, callback);
+if ( result != 0 ) {
+  // failed, check whether you have previously registered callback that
+  // hasn't been unregistered
+}
+```
 
 ### Java
 
-    // PowerManager.OnThermalStatusChangedListener is an interface, thus you can
-    // also define a class that implements the methods
-    PowerManager.OnThermalStatusChangedListener listener = new
-      PowerManager.OnThermalStatusChangedListener() {
-        @Override
-        public void onThermalStatusChanged(int status) {
-            Log.d("ADPF", "ThermalStatus changed: " + status);
-            // check the status and flip the flag to start/stop pooling when
-            // applicable
-        }
-    };
-    powerManager.addThermalStatusListener(listener);
+```java
+// PowerManager.OnThermalStatusChangedListener is an interface, thus you can
+// also define a class that implements the methods
+PowerManager.OnThermalStatusChangedListener listener = new
+  PowerManager.OnThermalStatusChangedListener() {
+    @Override
+    public void onThermalStatusChanged(int status) {
+        Log.d("ADPF", "ThermalStatus changed: " + status);
+        // check the status and flip the flag to start/stop pooling when
+        // applicable
+    }
+};
+powerManager.addThermalStatusListener(listener);
+```
 
 Remember to remove the listener when done
 
 ### C++
 
-    int result = AThermal_unregisterThermalStatusListener(thermal_manager, callback);
-    if ( result != 0 ) {
-      // failed, check whether the callback has been registered previously
-    }
+```c++
+int result = AThermal_unregisterThermalStatusListener(thermal_manager, callback);
+if ( result != 0 ) {
+  // failed, check whether the callback has been registered previously
+}
+```
 
 ### Java
 
-    powerManager.removeThermalStatusListener(listener);
+```java
+powerManager.removeThermalStatusListener(listener);
+```
 
 ## Cleanup
 
@@ -175,20 +197,17 @@ retained a reference, remember to clean up the reference!
 
 ### C++
 
-    AThermal_releaseManager(thermal_manager);
-
-For a complete guide on how to implement Thermal API on a native C++ game using
-both the C++ API (NDK API) and Java API (through JNI), check out the **Integrate
-Thermal API** section in the [Adaptability
-codelab](https://developer.android.com/codelabs/adaptability-codelab) section.
+```c++
+AThermal_releaseManager(thermal_manager);
+```
 
 ## Thermal headroom guidelines
 
 You can monitor the thermal state of the device by polling the
-[`getThermalHeadroom`](https://developer.android.com/reference/android/os/PowerManager#getThermalHeadroom(int))
+[`getThermalHeadroom`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getThermalHeadroom(int))
 method. This method predicts how long the device can maintain the current
 performance level before reaching
-[`THERMAL_STATUS_SEVERE`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_SEVERE).
+[`THERMAL_STATUS_SEVERE`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_SEVERE).
 For example, if `getThermalHeadroom(30)` returns 0.8, it indicates that in 30
 seconds, the headroom is expected to reach 0.8, where there is 0.2 distance away
 from severe throttling, or 1.0. If the time is less than the amount needed to
@@ -199,15 +218,15 @@ reduce network connectivity work.
 ## Thermal statuses and meaning
 
 - If the device is not being thermally throttled:
-  - [`THERMAL_STATUS_NONE`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_NONE)
+  - [`THERMAL_STATUS_NONE`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_NONE)
 - Some throttling, but no significant impact on performance:
-  - [`THERMAL_STATUS_LIGHT`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_LIGHT)
-  - [`THERMAL_STATUS_MODERATE`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_MODERATE)
+  - [`THERMAL_STATUS_LIGHT`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_LIGHT)
+  - [`THERMAL_STATUS_MODERATE`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_MODERATE)
 - Significant throttling that impacts performance:
-  - [`THERMAL_STATUS_SEVERE`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_SEVERE)
-  - [`THERMAL_STATUS_CRITICAL`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_CRITICAL)
-  - [`THERMAL_STATUS_EMERGENCY`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_EMERGENCY)
-  - [`THERMAL_STATUS_SHUTDOWN`](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_SHUTDOWN)
+  - [`THERMAL_STATUS_SEVERE`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_SEVERE)
+  - [`THERMAL_STATUS_CRITICAL`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_CRITICAL)
+  - [`THERMAL_STATUS_EMERGENCY`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_EMERGENCY)
+  - [`THERMAL_STATUS_SHUTDOWN`](https://developer.android.com/reference/android/os/PowerManager.md.txt#THERMAL_STATUS_SHUTDOWN)
 
 ## Device limitations of the Thermal API
 
@@ -231,40 +250,42 @@ Heuristics example:
 
 Pseudocode:
 
-      bool isAPISupported() {
-        float first_value_of_thermal_headroom = getThermalHeadroom();
-        if ( first_value_of_thermal_headroom == 0 ||
-          first_value_of_thermal_headroom == NaN ) {
-            // Checked the thermal Headroom API's initial return value
-            // it is NaN or 0，so, return false (not supported)
-            return false;
-        }
-        return true;
-      }
+```text
+  bool isAPISupported() {
+    float first_value_of_thermal_headroom = getThermalHeadroom();
+    if ( first_value_of_thermal_headroom == 0 ||
+      first_value_of_thermal_headroom == NaN ) {
+        // Checked the thermal Headroom API's initial return value
+        // it is NaN or 0，so, return false (not supported)
+        return false;
+    }
+    return true;
+  }
 
-      if (!isAPISupported()) {
-        // Checked the thermal Headroom API's initial return value, it is NaN or 0
-        // Don't use the API
+  if (!isAPISupported()) {
+    // Checked the thermal Headroom API's initial return value, it is NaN or 0
+    // Don't use the API
+  } else {
+      // Use thermalStatus API to check if it returns valid values.
+      if (getCurrentThermalStatus() > THERMAL_STATUS_NONE) {
+          // The device IS being thermally throttled
       } else {
-          // Use thermalStatus API to check if it returns valid values.
-          if (getCurrentThermalStatus() > THERMAL_STATUS_NONE) {
-              // The device IS being thermally throttled
-          } else {
-          // The device is not being thermally throttled currently. However, it
-          // could also be an indicator that the ThermalStatus API may not be
-          // supported in the device.
-          // Currently this API uses predefined threshold values for thermal status
-          // mapping. In the future  you may be able to query this directly.
-          float thermal_headroom = getThermalHeadroom();
-          if ( thermal_headroom > 1.0) {
-                // The device COULD be severely throttled.
-          } else  if ( thermal_headroom > 0.95) {
-                // The device COULD be moderately throttled.
-          } else if ( thermal_headroom > 0.85) {
-                // The device COULD be experiencing light throttling.
-          }
-        }
+      // The device is not being thermally throttled currently. However, it
+      // could also be an indicator that the ThermalStatus API may not be
+      // supported in the device.
+      // Currently this API uses predefined threshold values for thermal status
+      // mapping. In the future  you may be able to query this directly.
+      float thermal_headroom = getThermalHeadroom();
+      if ( thermal_headroom > 1.0) {
+            // The device COULD be severely throttled.
+      } else  if ( thermal_headroom > 0.95) {
+            // The device COULD be moderately throttled.
+      } else if ( thermal_headroom > 0.85) {
+            // The device COULD be experiencing light throttling.
       }
+    }
+  }
+```
 
 Diagram:
 ![ADPF Heuristic

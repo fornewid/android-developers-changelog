@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-services
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-services/llms.txt
+
 Wear OS 3 and higher includes a service called
 [Health Services](https://developer.android.com/jetpack/androidx/releases/health.md.txt).
 Health Services acts as an intermediary to the various sensors and related

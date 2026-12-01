@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links/configure-assetlinks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/app-links/llms.txt
+
 To support App Links, you must create a [Digital Asset Links](https://developers.google.com/digital-asset-links)
 JSON file called `assetlinks.json` and publish it in a well-known location on
 your website. This file publicly declares which apps are authorized to handle
@@ -11,7 +13,7 @@ links for your domain, and Android devices will retrieve this file from your
 server to verify your deep links.
 
 For dynamic App Links in Android 15+, the `assetlinks.json` file is also
-where you [define your dynamic rules configuration](https://developer.android.com/training/app-links/configure-assetlinks#configure-dynamic), such as pattern matchers
+where you [define your dynamic rules configuration](https://developer.android.com/training/app-links/configure-assetlinks.md.txt#configure-dynamic), such as pattern matchers
 for path, fragment, and query parameters. Android devices running Android 15
 (API level 35) or later that have Google services installed will periodically
 retrieve the file and merge your dynamic configuration with the static
@@ -20,7 +22,7 @@ configuration in the app's manifest.
 This guide describe how to prepare an `assetlinks.json` file and publish
 it on your website. If you prefer, you can generate an `assetlinks.json`
 file from the Play Deep Links tool or the Android Studio App Links Assistant.
-For more information, see [App Links developer tools](https://developer.android.com/training/app-links/tools).
+For more information, see [App Links developer tools](https://developer.android.com/training/app-links/tools.md.txt).
 
 ## Declare website associations
 
@@ -39,15 +41,17 @@ identify associated apps:
 The following example `assetlinks.json` file grants link-opening rights to a
 `com.example` Android app:
 
-    [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.example",
-        "sha256_cert_fingerprints":
-        ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
-      }
-    }]
+```json
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example",
+    "sha256_cert_fingerprints":
+    ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
+  }
+}]
+```
 
 ### Associate a website with multiple apps
 
@@ -56,24 +60,26 @@ A website can declare associations with multiple apps within the same
 statement file that declares association with two apps, separately, and resides
 at `https://www.example.com/.well-known/assetlinks.json`:
 
-    [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.example.puppies.app",
-        "sha256_cert_fingerprints":
-        ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
-      }
-      },
-      {
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.example.monkeys.app",
-        "sha256_cert_fingerprints":
-        ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
-      }
-    }]
+```json
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example.puppies.app",
+    "sha256_cert_fingerprints":
+    ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
+  }
+  },
+  {
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example.monkeys.app",
+    "sha256_cert_fingerprints":
+    ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
+  }
+}]
+```
 
 Different apps may handle links for different resources under the same web host.
 For example, app1 may declare an intent filter for
@@ -92,30 +98,34 @@ listing shows the association of example.com with app1:
 
 https://www.example.com/.well-known/assetlinks.json
 
-    [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.mycompany.app1",
-        "sha256_cert_fingerprints":
-        ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
-      }
-    }]
+```json
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mycompany.app1",
+    "sha256_cert_fingerprints":
+    ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
+  }
+}]
+```
 
 The next listing shows the association of example.net with app1. Only the
 location where these files are hosted is different (.`com` and .`net`):
 
 https://www.example.net/.well-known/assetlinks.json
 
-    [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.mycompany.app1",
-        "sha256_cert_fingerprints":
-        ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
-      }
-    }]
+```json
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mycompany.app1",
+    "sha256_cert_fingerprints":
+    ["14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5"]
+  }
+}]
+```
 
 ## Configure dynamic rules
 
@@ -130,29 +140,31 @@ merge your dynamic rules configuration with the static configuration in the
 app's manifest. The following is an example of an `assetlinks.json` file with
 dynamic rules:
 
-    [
-      {
-        "relation": [
-          "delegate_permission/common.handle_all_urls"
-        ],
-        "target": {
-          "namespace": "android_app",
-          "package_name": "com.example.app",
-          "sha256_cert_fingerprints": [...]
-        },
-        "relation_extensions": {
-          "delegate_permission/common.handle_all_urls": {
-            "dynamic_app_link_components": [
-              {"?": {"dl": "*"}},
-              {"#": "app"},
-              {"/": "/products/*"},
-              {"/": "/shoes", "?": {"in_app": "true"}},
-              {"/": "*", "exclude": true}
-            ]
-          }
-        }
+```json
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.app",
+      "sha256_cert_fingerprints": [...]
+    },
+    "relation_extensions": {
+      "delegate_permission/common.handle_all_urls": {
+        "dynamic_app_link_components": [
+          {"?": {"dl": "*"}},
+          {"#": "app"},
+          {"/": "/products/*"},
+          {"/": "/shoes", "?": {"in_app": "true"}},
+          {"/": "*", "exclude": true}
+        ]
       }
-    ]
+    }
+  }
+]
+```
 
 ### Key points about the code
 
@@ -164,7 +176,7 @@ dynamic rules:
 
 Dynamic rules can only specify rules that apply within the scope of the domains
 that you declare in your app's manifest file. See the
-[Declare dynamic rules](https://developer.android.com/training/app-links/configure-assetlinks#declaring-dynamic) section.
+[Declare dynamic rules](https://developer.android.com/training/app-links/configure-assetlinks.md.txt#declaring-dynamic) section.
 
 ### Declare dynamic rules
 
@@ -304,4 +316,4 @@ See the following related guides:
 
 - [Creating a Statement List](https://developers.google.com/digital-asset-links/v1/create-statement)
 - [App Links Assistant in Android Studio](https://developer.android.com/tools/help/app-link-indexing)
-- [App Links developer tools](https://developer.android.com/training/app-links/tools)
+- [App Links developer tools](https://developer.android.com/training/app-links/tools.md.txt)

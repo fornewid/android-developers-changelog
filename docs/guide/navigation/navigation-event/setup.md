@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-event/setup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-event/llms.txt
+
 To set up your development environment for `NavigationEvent`, follow these
 steps.
 

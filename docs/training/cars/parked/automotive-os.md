@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/parked/automotive-os
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/parked/llms.txt
+
 When distributing your app to Android Automotive OS devices, there are some
 considerations unique to the form factor that you should be aware of. This
 guide explains those considerations.

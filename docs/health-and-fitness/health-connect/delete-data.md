@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/delete-data
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 Deleting data is a key part of the CRUD operations in Health Connect. This guide
 shows you how you can delete records in two ways.
 

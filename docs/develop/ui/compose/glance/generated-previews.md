@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/generated-previews
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 Generated widget previews allow you to create dynamic, personalized previews for
 your widgets that accurately reflect how they will appear on a user's home
 screen. They are provided through a push API, meaning your app

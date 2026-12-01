@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/compositionlocal
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 [`CompositionLocal`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/CompositionLocal.md.txt) is a tool for
 passing data down through the Composition implicitly. In this page, you'll
 learn what a `CompositionLocal` is in more detail, how to create your own

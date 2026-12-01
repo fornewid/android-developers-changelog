@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/search/appsearch
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/search/llms.txt
+
 AppSearch is a high-performance on-device search solution for managing locally
 stored, structured data. It contains APIs for indexing data and retrieving data
 using full-text search. Applications can use AppSearch to offer custom in-app
@@ -135,7 +137,7 @@ or matches another search specification. Results are ordered based on their
 score and ranking strategy. Search results are represented by pages that you can
 retrieve sequentially.
 
-AppSearch offers [customizations](https://developer.android.com/reference/androidx/appsearch/app/SearchSpec)
+AppSearch offers [customizations](https://developer.android.com/reference/androidx/appsearch/app/SearchSpec.md.txt)
 for search, such as filters, page size configuration, and snippeting.
 
 ## Platform Storage, Local Storage or Play Services Storage
@@ -152,7 +154,7 @@ by another application. All these storage options share the same API and can be
 interchanged based on a device's version.
 
 Keep in mind that feature support varies by storage option and device. For more
-information, see [Check feature availability](https://developer.android.com/develop/ui/views/search/appsearch#check-features).
+information, see [Check feature availability](https://developer.android.com/develop/ui/views/search/appsearch.md.txt#check-features).
 
 The following code creates a `PlatformStorage` session on Android 12
 (API level 31) and higher, and a `PlayServicesStorage` or `LocalStorage` session
@@ -212,12 +214,12 @@ securely share data with other applications to allow them to search over
 your app's data as well. Read-only application data sharing is granted
 using a certificate handshake to ensure that the other application has
 permission to read the data. Read more about this API in the documentation
-for [`setSchemaTypeVisibilityForPackage()`](https://developer.android.com/reference/androidx/appsearch/app/SetSchemaRequest.Builder#setSchemaTypeVisibilityForPackage(java.lang.String,%20boolean,%20androidx.appsearch.app.PackageIdentifier)).
+for [`setSchemaTypeVisibilityForPackage()`](https://developer.android.com/reference/androidx/appsearch/app/SetSchemaRequest.Builder.md.txt#setSchemaTypeVisibilityForPackage(java.lang.String,%20boolean,%20androidx.appsearch.app.PackageIdentifier)).
 
 Additionally with `PlatformStorage`, data that is indexed can be displayed
 on System UI surfaces. Applications can opt out of some or all of their data
 being displayed on System UI surfaces. Read more about this API in the
-documentation for [`setSchemaTypeDisplayedBySystem()`](https://developer.android.com/reference/androidx/appsearch/app/SetSchemaRequest.Builder#setSchemaTypeDisplayedBySystem(java.lang.String,%20boolean)).
+documentation for [`setSchemaTypeDisplayedBySystem()`](https://developer.android.com/reference/androidx/appsearch/app/SetSchemaRequest.Builder.md.txt#setSchemaTypeDisplayedBySystem(java.lang.String,%20boolean)).
 
 | Features | `LocalStorage` (compatible with Android 5.0+) | `PlatformStorage` (compatible with Android 12+) | `PlayServicesStorage` (compatible with Android 5.0+) |
 |---|---|---|---|
@@ -244,9 +246,9 @@ Google Play services.
 Although all storage options share the same API, some features aren't available
 with every storage option or on every device. In the API reference, the
 `@RequiresFeature` annotation identifies APIs that require one of these
-features, and the [`Features`](https://developer.android.com/reference/androidx/appsearch/app/Features) class
+features, and the [`Features`](https://developer.android.com/reference/androidx/appsearch/app/Features.md.txt) class
 defines a constant for each feature. For example,
-[`INDEXING_TYPE_RANGE`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSchema.LongPropertyConfig#INDEXING_TYPE_RANGE())
+[`INDEXING_TYPE_RANGE`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSchema.LongPropertyConfig.md.txt#INDEXING_TYPE_RANGE())
 requires `Features.NUMERIC_SEARCH`.
 
 For `PlatformStorage`, feature support depends on the device's Android version.
@@ -264,14 +266,14 @@ These features aren't supported on devices that run Android 12 or Android 12L
 
 The maximum number of indexed properties in a document also varies by device
 and storage option. To get the limit at runtime, call
-[`getMaxIndexedProperties()`](https://developer.android.com/reference/androidx/appsearch/app/Features#getMaxIndexedProperties()).
+[`getMaxIndexedProperties()`](https://developer.android.com/reference/androidx/appsearch/app/Features.md.txt#getMaxIndexedProperties()).
 
 Don't rely on the Android version alone to determine feature support. Before
 you call an API that requires a feature, verify that the feature is supported
 by calling
-[`isFeatureSupported()`](https://developer.android.com/reference/androidx/appsearch/app/Features#isFeatureSupported(java.lang.String))
+[`isFeatureSupported()`](https://developer.android.com/reference/androidx/appsearch/app/Features.md.txt#isFeatureSupported(java.lang.String))
 on the `Features` object that
-[`AppSearchSession.getFeatures()`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession#getFeatures())
+[`AppSearchSession.getFeatures()`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession.md.txt#getFeatures())
 returns. If a required feature isn't supported, the operation fails with an
 exception. An example failure case is setting a schema that includes an
 `INDEXING_TYPE_RANGE` property fails on devices that don't support
@@ -317,12 +319,12 @@ with a hypothetical note-keeping application.
 
 The first step to integrate with AppSearch is to write a document class to
 describe the data to insert into the database. Mark a class as a document class
-by using the [`@Document`](https://developer.android.com/reference/androidx/appsearch/annotation/Document)
+by using the [`@Document`](https://developer.android.com/reference/androidx/appsearch/annotation/Document.md.txt)
 annotation.You can use instances of the document class to put documents in and
 retrieve documents from the database.
 
 The following code defines a Note document class with a
-[`@Document.StringProperty`](https://developer.android.com/reference/androidx/appsearch/annotation/Document.StringProperty) annotated
+[`@Document.StringProperty`](https://developer.android.com/reference/androidx/appsearch/annotation/Document.StringProperty.md.txt) annotated
 field for indexing a Note object's text.
 
 ### Kotlin
@@ -409,7 +411,7 @@ public class Note {
 
 You must create a database before working with documents. The following code
 creates a new database with the name `notes_app` and gets a `ListenableFuture`
-for an [`AppSearchSession`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession),
+for an [`AppSearchSession`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession.md.txt),
 which represents the connection to the database and provides the APIs for
 database operations.
 
@@ -463,7 +465,7 @@ ListenableFuture<SetSchemaResponse> setSchemaFuture =
 ```
 
 > [!NOTE]
-> **Note:** If your schema depends on a feature that isn't available on all devices, verify that the feature is supported before you set the schema. Otherwise, setting the schema fails with an exception. An example failure case is a schema, which includes an [`INDEXING_TYPE_RANGE`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSchema.LongPropertyConfig#INDEXING_TYPE_RANGE()) property, that requires `Features.NUMERIC_SEARCH`. For more information, see [Check feature availability](https://developer.android.com/develop/ui/views/search/appsearch#check-features).
+> **Note:** If your schema depends on a feature that isn't available on all devices, verify that the feature is supported before you set the schema. Otherwise, setting the schema fails with an exception. An example failure case is a schema, which includes an [`INDEXING_TYPE_RANGE`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSchema.LongPropertyConfig.md.txt#INDEXING_TYPE_RANGE()) property, that requires `Features.NUMERIC_SEARCH`. For more information, see [Check feature availability](https://developer.android.com/develop/ui/views/search/appsearch.md.txt#check-features).
 
 ### Put a document in the database
 
@@ -602,9 +604,9 @@ Futures.addCallback(searchFuture,
 
 ### Iterate through SearchResults
 
-Searches return a [`SearchResults`](https://developer.android.com/reference/androidx/appsearch/app/SearchResults)
-instance, which gives access to the pages of [`SearchResult`](https://developer.android.com/reference/androidx/appsearch/app/SearchResult) objects. Each `SearchResult`
-holds its matched [`GenericDocument`](https://developer.android.com/reference/androidx/appsearch/app/GenericDocument), the general form of a
+Searches return a [`SearchResults`](https://developer.android.com/reference/androidx/appsearch/app/SearchResults.md.txt)
+instance, which gives access to the pages of [`SearchResult`](https://developer.android.com/reference/androidx/appsearch/app/SearchResult.md.txt) objects. Each `SearchResult`
+holds its matched [`GenericDocument`](https://developer.android.com/reference/androidx/appsearch/app/GenericDocument.md.txt), the general form of a
 document that all documents are converted to. The following code gets the first
 page of search results and converts the result back into a `Note` document.
 
@@ -695,7 +697,7 @@ ListenableFuture<AppSearchBatchResult<String, Void>> removeFuture =
 ### Persist to disk
 
 Updates to a database should be periodically persisted to disk by calling
-[`requestFlush()`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession#requestFlush()). The
+[`requestFlush()`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession.md.txt#requestFlush()). The
 following code calls `requestFlush()` with a listener to determine if the call
 was successful.
 
@@ -739,7 +741,7 @@ Futures.addCallback(requestFlushFuture, new FutureCallback<Void>() {
 
 ### Close a session
 
-An [`AppSearchSession`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession)
+An [`AppSearchSession`](https://developer.android.com/reference/androidx/appsearch/app/AppSearchSession.md.txt)
 should be closed when an application will no longer be calling any database
 operations. The following code closes the AppSearch session that was opened
 previously and persists all updates to disk.

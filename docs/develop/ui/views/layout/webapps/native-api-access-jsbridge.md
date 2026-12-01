@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/native-api-ac
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 This page discusses the various methods and best practices for establishing a
 native bridge, also known as JavaScript bridge, to facilitate communication
 between web content in a [`WebView`](https://developer.android.com/reference/android/webkit/WebView.md.txt) and a host Android application.

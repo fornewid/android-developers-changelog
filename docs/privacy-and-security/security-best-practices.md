@@ -29,52 +29,56 @@ transfer sensitive information to an app that they trust.
 
 ### Kotlin
 
-    val intent = Intent(Intent.ACTION_SEND)
-    val possibleActivitiesList: List&lt;ResolveInfo&gt; =
-            packageManager.queryIntentActivities(intent, PackageManager.MATCH_ALL)
+```kotlin
+val intent = Intent(Intent.ACTION_SEND)
+val possibleActivitiesList: List&lt;ResolveInfo&gt; =
+        packageManager.queryIntentActivities(intent, PackageManager.MATCH_ALL)
 
-    // Verify that an activity in at least two apps on the user's device
-    // can handle the intent. Otherwise, start the intent only if an app
-    // on the user's device can handle the intent.
-    if (possibleActivitiesList.size > 1) {
+// Verify that an activity in at least two apps on the user's device
+// can handle the intent. Otherwise, start the intent only if an app
+// on the user's device can handle the intent.
+if (possibleActivitiesList.size > 1) {
 
-        // Create intent to show chooser.
-        // Title is something similar to "Share this photo with."
+    // Create intent to show chooser.
+    // Title is something similar to "Share this photo with."
 
-        <b>val chooser = resources.getString(R.string.chooser_title).let { title ->
-            Intent.createChooser(intent, title)
-        }
-        startActivity(chooser)</b>
-    } else if (intent.resolveActivity(packageManager) != null) {
-        startActivity(intent)
+    <b>val chooser = resources.getString(R.string.chooser_title).let { title ->
+        Intent.createChooser(intent, title)
     }
+    startActivity(chooser)</b>
+} else if (intent.resolveActivity(packageManager) != null) {
+    startActivity(intent)
+}
+```
 
 ### Java
 
-    Intent intent = new Intent(Intent.ACTION_SEND);
-    List&lt;ResolveInfo&gt; possibleActivitiesList = getPackageManager()
-            .queryIntentActivities(intent, PackageManager.MATCH_ALL);
+```java
+Intent intent = new Intent(Intent.ACTION_SEND);
+List&lt;ResolveInfo&gt; possibleActivitiesList = getPackageManager()
+        .queryIntentActivities(intent, PackageManager.MATCH_ALL);
 
-    // Verify that an activity in at least two apps on the user's device
-    // can handle the intent. Otherwise, start the intent only if an app
-    // on the user's device can handle the intent.
-    if (possibleActivitiesList.size() > 1) {
+// Verify that an activity in at least two apps on the user's device
+// can handle the intent. Otherwise, start the intent only if an app
+// on the user's device can handle the intent.
+if (possibleActivitiesList.size() > 1) {
 
-        // Create intent to show chooser.
-        // Title is something similar to "Share this photo with."
+    // Create intent to show chooser.
+    // Title is something similar to "Share this photo with."
 
-        <b>String title = getResources().getString(R.string.chooser_title);
-        Intent chooser = Intent.createChooser(intent, title);
-        startActivity(chooser);</b>
-    } else if (intent.resolveActivity(getPackageManager()) != null) {
-        startActivity(intent);
-    }
+    <b>String title = getResources().getString(R.string.chooser_title);
+    Intent chooser = Intent.createChooser(intent, title);
+    startActivity(chooser);</b>
+} else if (intent.resolveActivity(getPackageManager()) != null) {
+    startActivity(intent);
+}
+```
 
 **Related info:**
 
 - [Show an app
   chooser](https://developer.android.com/training/basics/intents/sending#AppChooser)
-- `https://developer.android.com/reference/android/content/Intent`
+- `Intent`
 
 #### Apply signature-based permissions
 
@@ -93,20 +97,20 @@ secure user experience.
 
 **Related info:**
 
-- [Sign your app](https://developer.android.com/studio/publish/app-signing)
-- [`android:protectionLevel`](https://developer.android.com/guide/topics/manifest/permission-element#plevel)
+- [Sign your app](https://developer.android.com/studio/publish/app-signing.md.txt)
+- [`android:protectionLevel`](https://developer.android.com/guide/topics/manifest/permission-element.md.txt#plevel)
 
 #### Disallow access to your app's content providers
 
 Unless you intend to send data from your app to a different app that you
 don't own, explicitly disallow other developers' apps from accessing
-your app's `https://developer.android.com/reference/android/content/ContentProvider`
+your app's `ContentProvider`
 objects. This
 setting is particularly important if your app can be installed on devices
 running Android 4.1.1 (API level 16) or lower, as the
-[`android:exported`](https://developer.android.com/guide/topics/manifest/provider-element#exported)
+[`android:exported`](https://developer.android.com/guide/topics/manifest/provider-element.md.txt#exported)
 attribute of the
-[`<provider>`](https://developer.android.com/guide/topics/manifest/provider-element)
+[`<provider>`](https://developer.android.com/guide/topics/manifest/provider-element.md.txt)
 element is `true` by default on those versions of Android.
 
 ```xml
@@ -149,19 +153,23 @@ following:
 
 ### Kotlin
 
-    val url = URL("https://www.google.com")
-    val urlConnection = url.openConnection() as HttpsURLConnection
-    urlConnection.connect()
-    urlConnection.inputStream.use {
-        ...
-    }
+```kotlin
+val url = URL("https://www.google.com")
+val urlConnection = url.openConnection() as HttpsURLConnection
+urlConnection.connect()
+urlConnection.inputStream.use {
+    ...
+}
+```
 
 ### Java
 
-    URL url = new URL("https://www.google.com");
-    HttpsURLConnection urlConnection = (HttpsURLConnection) url.openConnection();
-    urlConnection.connect();
-    InputStream in = urlConnection.getInputStream();
+```java
+URL url = new URL("https://www.google.com");
+HttpsURLConnection urlConnection = (HttpsURLConnection) url.openConnection();
+urlConnection.connect();
+InputStream in = urlConnection.getInputStream();
+```
 
 #### Add a network security configuration
 
@@ -237,13 +245,13 @@ certificate authority](https://developer.android.com/training/articles/security-
 
 - [Security
   with network protocols](https://developer.android.com/training/articles/security-ssl)
-- `https://developer.android.com/reference/java/security/cert/CertificateFactory`
-- `https://developer.android.com/reference/javax/net/ssl/HttpsURLConnection`
-- `https://developer.android.com/reference/javax/net/ssl/TrustManager`
+- `CertificateFactory`
+- `HttpsURLConnection`
+- `TrustManager`
 
 ### Use WebView objects carefully
 
-`https://developer.android.com/reference/android/webkit/WebView`
+`WebView`
 objects in your app shouldn't let users navigate to sites that are outside of
 your control. Whenever possible, use an allowlist to restrict the content loaded
 by your app's `WebView` objects.
@@ -262,46 +270,50 @@ snippet:
 
 ### Kotlin
 
-    val myWebView: WebView = findViewById(R.id.webview)
+```kotlin
+val myWebView: WebView = findViewById(R.id.webview)
 
-    // channel[0] and channel[1] represent the two ports.
-    // They are already entangled with each other and have been started.
-    val channel: Array&lt;out WebMessagePort&gt; = myWebView.createWebMessageChannel()
+// channel[0] and channel[1] represent the two ports.
+// They are already entangled with each other and have been started.
+val channel: Array&lt;out WebMessagePort&gt; = myWebView.createWebMessageChannel()
 
-    // Create handler for channel[0] to receive messages.
-    channel[0].setWebMessageCallback(object : WebMessagePort.WebMessageCallback() {
+// Create handler for channel[0] to receive messages.
+channel[0].setWebMessageCallback(object : WebMessagePort.WebMessageCallback() {
 
-        override fun onMessage(port: WebMessagePort, message: WebMessage) {
-            Log.d(TAG, "On port $port, received this message: $message")
-        }
-    })
+    override fun onMessage(port: WebMessagePort, message: WebMessage) {
+        Log.d(TAG, "On port $port, received this message: $message")
+    }
+})
 
-    // Send a message from channel[1] to channel[0].
-    channel[1].postMessage(WebMessage("My secure message"))
+// Send a message from channel[1] to channel[0].
+channel[1].postMessage(WebMessage("My secure message"))
+```
 
 ### Java
 
-    WebView myWebView = (WebView) findViewById(R.id.webview);
+```java
+WebView myWebView = (WebView) findViewById(R.id.webview);
 
-    // channel[0] and channel[1] represent the two ports.
-    // They are already entangled with each other and have been started.
-    WebMessagePort[] channel = myWebView.createWebMessageChannel();
+// channel[0] and channel[1] represent the two ports.
+// They are already entangled with each other and have been started.
+WebMessagePort[] channel = myWebView.createWebMessageChannel();
 
-    // Create handler for channel[0] to receive messages.
-    channel[0].setWebMessageCallback(new WebMessagePort.WebMessageCallback() {
-        @Override
-        public void onMessage(WebMessagePort port, WebMessage message) {
-             Log.d(TAG, "On port " + port + ", received this message: " + message);
-        }
-    });
+// Create handler for channel[0] to receive messages.
+channel[0].setWebMessageCallback(new WebMessagePort.WebMessageCallback() {
+    @Override
+    public void onMessage(WebMessagePort port, WebMessage message) {
+         Log.d(TAG, "On port " + port + ", received this message: " + message);
+    }
+});
 
-    // Send a message from channel[1] to channel[0].
-    channel[1].postMessage(new WebMessage("My secure message"));
+// Send a message from channel[1] to channel[0].
+channel[1].postMessage(new WebMessage("My secure message"));
+```
 
 **Related info:**
 
-- `https://developer.android.com/reference/android/webkit/WebMessage`
-- `https://developer.android.com/reference/android/webkit/WebMessagePort`
+- `WebMessage`
+- `WebMessagePort`
 
 ## Provide the right permissions
 
@@ -317,33 +329,37 @@ request to a different app that already has the necessary permission.
 
 The following example shows how to use an intent to direct users to a
 contacts app instead of requesting the
-`https://developer.android.com/reference/android/Manifest.permission#READ_CONTACTS` and
-`https://developer.android.com/reference/android/Manifest.permission#WRITE_CONTACTS` permissions:
+`READ_CONTACTS` and
+`WRITE_CONTACTS` permissions:
 
 ### Kotlin
 
-    // Delegates the responsibility of creating the contact to a contacts app,
-    // which has already been granted the appropriate WRITE_CONTACTS permission.
-    Intent(Intent.ACTION_INSERT).apply {
-        type = ContactsContract.Contacts.CONTENT_TYPE
-    }.also { intent ->
-        // Make sure that the user has a contacts app installed on their device.
-        intent.resolveActivity(packageManager)?.run {
-            startActivity(intent)
-        }
+```kotlin
+// Delegates the responsibility of creating the contact to a contacts app,
+// which has already been granted the appropriate WRITE_CONTACTS permission.
+Intent(Intent.ACTION_INSERT).apply {
+    type = ContactsContract.Contacts.CONTENT_TYPE
+}.also { intent ->
+    // Make sure that the user has a contacts app installed on their device.
+    intent.resolveActivity(packageManager)?.run {
+        startActivity(intent)
     }
+}
+```
 
 ### Java
 
-    // Delegates the responsibility of creating the contact to a contacts app,
-    // which has already been granted the appropriate WRITE_CONTACTS permission.
-    Intent insertContactIntent = new Intent(Intent.ACTION_INSERT);
-    insertContactIntent.setType(ContactsContract.Contacts.CONTENT_TYPE);
+```java
+// Delegates the responsibility of creating the contact to a contacts app,
+// which has already been granted the appropriate WRITE_CONTACTS permission.
+Intent insertContactIntent = new Intent(Intent.ACTION_INSERT);
+insertContactIntent.setType(ContactsContract.Contacts.CONTENT_TYPE);
 
-    // Make sure that the user has a contacts app installed on their device.
-    if (insertContactIntent.resolveActivity(getPackageManager()) != null) {
-        startActivity(insertContactIntent);
-    }
+// Make sure that the user has a contacts app installed on their device.
+if (insertContactIntent.resolveActivity(getPackageManager()) != null) {
+    startActivity(insertContactIntent);
+}
+```
 
 In addition, if your app needs to perform file-based I/O---such as
 accessing storage or choosing a file---it doesn't need special permissions
@@ -353,8 +369,8 @@ granted permission to the selected resource.
 
 **Related info:**
 
-- [Common Intents](https://developer.android.com/guide/components/intents-common)
-- `https://developer.android.com/reference/android/content/Intent`
+- [Common Intents](https://developer.android.com/guide/components/intents-common.md.txt)
+- `Intent`
 
 ### Share data securely across apps
 
@@ -362,8 +378,8 @@ Follow these best practices to share your app's content with other
 apps in a more secure manner:
 
 - Enforce read-only or write-only permissions as needed.
-- Provide clients one-time access to data by using the `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION` and `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_WRITE_URI_PERMISSION` flags.
-- When sharing data, use `content://` URIs, not `file://` URIs. Instances of `https://developer.android.com/reference/androidx/core/content/FileProvider` do this for you.
+- Provide clients one-time access to data by using the `FLAG_GRANT_READ_URI_PERMISSION` and `FLAG_GRANT_WRITE_URI_PERMISSION` flags.
+- When sharing data, use `content://` URIs, not `file://` URIs. Instances of `FileProvider` do this for you.
 
 The following code snippet shows how to use URI permission grant flags and
 content provider permissions to display an app's PDF file in a separate PDF
@@ -371,32 +387,36 @@ viewer app:
 
 ### Kotlin
 
-    // Create an Intent to launch a PDF viewer for a file owned by this app.
-    Intent(Intent.ACTION_VIEW).apply {
-        data = Uri.parse("<b>content:</b>//com.example/personal-info.pdf")
+```kotlin
+// Create an Intent to launch a PDF viewer for a file owned by this app.
+Intent(Intent.ACTION_VIEW).apply {
+    data = Uri.parse("<b>content:</b>//com.example/personal-info.pdf")
 
-        // This flag gives the started app read access to the file.
-        <b>addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)</b>
-    }.also { intent ->
-        // Make sure that the user has a PDF viewer app installed on their device.
-        intent.resolveActivity(packageManager)?.run {
-            startActivity(intent)
-        }
+    // This flag gives the started app read access to the file.
+    <b>addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)</b>
+}.also { intent ->
+    // Make sure that the user has a PDF viewer app installed on their device.
+    intent.resolveActivity(packageManager)?.run {
+        startActivity(intent)
     }
+}
+```
 
 ### Java
 
-    // Create an Intent to launch a PDF viewer for a file owned by this app.
-    Intent viewPdfIntent = new Intent(Intent.ACTION_VIEW);
-    viewPdfIntent.setData(Uri.parse("<b>content://</b>com.example/personal-info.pdf"));
+```java
+// Create an Intent to launch a PDF viewer for a file owned by this app.
+Intent viewPdfIntent = new Intent(Intent.ACTION_VIEW);
+viewPdfIntent.setData(Uri.parse("<b>content://</b>com.example/personal-info.pdf"));
 
-    // This flag gives the started app read access to the file.
-    <b>viewPdfIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);</b>
+// This flag gives the started app read access to the file.
+<b>viewPdfIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);</b>
 
-    // Make sure that the user has a PDF viewer app installed on their device.
-    if (viewPdfIntent.resolveActivity(getPackageManager()) != null) {
-        startActivity(viewPdfIntent);
-    }
+// Make sure that the user has a PDF viewer app installed on their device.
+if (viewPdfIntent.resolveActivity(getPackageManager()) != null) {
+    startActivity(viewPdfIntent);
+}
+```
 
 **Note:** Executing files from the writable app home
 directory is a
@@ -411,7 +431,7 @@ memory, modify executable code from files that have been opened with
 with text relocations.
 
 **Related info:**
-[`android:grantUriPermissions`](https://developer.android.com/guide/topics/manifest/provider-element#gprmsn)
+[`android:grantUriPermissions`](https://developer.android.com/guide/topics/manifest/provider-element.md.txt#gprmsn)
 
 ## Store data safely
 
@@ -432,63 +452,71 @@ storage:
 
 ### Kotlin
 
-    // Creates a file with this name, or replaces an existing file
-    // that has the same name. Note that the file name cannot contain
-    // path separators.
-    val FILE_NAME = "sensitive_info.txt"
-    val fileContents = "This is some top-secret information!"
-    File(filesDir, FILE_NAME).bufferedWriter().use { writer ->
-        writer.write(fileContents)
-    }
+```kotlin
+// Creates a file with this name, or replaces an existing file
+// that has the same name. Note that the file name cannot contain
+// path separators.
+val FILE_NAME = "sensitive_info.txt"
+val fileContents = "This is some top-secret information!"
+File(filesDir, FILE_NAME).bufferedWriter().use { writer ->
+    writer.write(fileContents)
+}
+```
 
 ### Java
 
-    // Creates a file with this name, or replaces an existing file
-    // that has the same name. Note that the file name cannot contain
-    // path separators.
-    final String FILE_NAME = "sensitive_info.txt";
-    String fileContents = "This is some top-secret information!";
-    try (BufferedWriter writer =
-                 new BufferedWriter(new FileWriter(new File(getFilesDir(), FILE_NAME)))) {
-        writer.write(fileContents);
-    } catch (IOException e) {
-        // Handle exception.
-    }
+```java
+// Creates a file with this name, or replaces an existing file
+// that has the same name. Note that the file name cannot contain
+// path separators.
+final String FILE_NAME = "sensitive_info.txt";
+String fileContents = "This is some top-secret information!";
+try (BufferedWriter writer =
+             new BufferedWriter(new FileWriter(new File(getFilesDir(), FILE_NAME)))) {
+    writer.write(fileContents);
+} catch (IOException e) {
+    // Handle exception.
+}
+```
 
 The following code snippet shows the inverse operation, reading data from
 internal storage:
 
 ### Kotlin
 
-    val FILE_NAME = "sensitive_info.txt"
-    val contents = File(filesDir, FILE_NAME).bufferedReader().useLines { lines ->
-        lines.fold("") { working, line ->
-            "$working\n$line"
-        }
+```kotlin
+val FILE_NAME = "sensitive_info.txt"
+val contents = File(filesDir, FILE_NAME).bufferedReader().useLines { lines ->
+    lines.fold("") { working, line ->
+        "$working\n$line"
     }
+}
+```
 
 ### Java
 
-    final String FILE_NAME = "sensitive_info.txt";
-    StringBuffer stringBuffer = new StringBuffer();
-    try (BufferedReader reader =
-                 new BufferedReader(new FileReader(new File(getFilesDir(), FILE_NAME)))) {
+```java
+final String FILE_NAME = "sensitive_info.txt";
+StringBuffer stringBuffer = new StringBuffer();
+try (BufferedReader reader =
+             new BufferedReader(new FileReader(new File(getFilesDir(), FILE_NAME)))) {
 
-        String line = reader.readLine();
-        while (line != null) {
-            stringBuffer.append(line).append('\n');
-            line = reader.readLine();
-        }
-    } catch (IOException e) {
-        // Handle exception.
+    String line = reader.readLine();
+    while (line != null) {
+        stringBuffer.append(line).append('\n');
+        line = reader.readLine();
     }
+} catch (IOException e) {
+    // Handle exception.
+}
+```
 
 **Related info:**
 
 - [Data and file storage overview](https://developer.android.com/guide/topics/data/data-storage)
-- `https://developer.android.com/reference/java/io/FileInputStream`
-- `https://developer.android.com/reference/java/io/FileOutputStream`
-- `https://developer.android.com/reference/android/content/Context#MODE_PRIVATE`
+- `FileInputStream`
+- `FileOutputStream`
+- `Context.MODE_PRIVATE`
 
 ### Store data in external storage based on use case
 
@@ -526,85 +554,89 @@ The following code snippet includes an example of a hash verifier:
 
 ### Kotlin
 
-    val hash = calculateHash(stream)
-    // Store "expectedHash" in a secure location.
-    if (hash == <var>expectedHash</var>) {
+```kotlin
+val hash = calculateHash(stream)
+// Store "expectedHash" in a secure location.
+if (hash == <var>expectedHash</var>) {
+    // Work with the content.
+}
+
+// Calculating the hash code can take quite a bit of time, so it shouldn't
+// be done on the main thread.
+suspend fun calculateHash(stream: InputStream): String {
+    return withContext(Dispatchers.IO) {
+        val digest = MessageDigest.getInstance("SHA-512")
+        val digestStream = DigestInputStream(stream, digest)
+        while (digestStream.read() != -1) {
+            // The DigestInputStream does the work; nothing for us to do.
+        }
+        digest.digest().joinToString(":") { "%02x".format(it) }
+    }
+}
+```
+
+### Java
+
+```java
+Executor threadPoolExecutor = Executors.newFixedThreadPool(4);
+private interface HashCallback {
+    void onHashCalculated(@Nullable String hash);
+}
+
+boolean hashRunning = calculateHash(inputStream, threadPoolExecutor, hash -&gt; {
+    if (Objects.equals(hash, <var>expectedHash</var>)) {
         // Work with the content.
+    }
+});
+
+if (!hashRunning) {
+    // There was an error setting up the hash function.
+}
+
+private boolean calculateHash(@NonNull InputStream stream,
+                              @NonNull Executor executor,
+                              @NonNull HashCallback hashCallback) {
+    final MessageDigest digest;
+    try {
+        digest = MessageDigest.getInstance("SHA-512");
+    } catch (NoSuchAlgorithmException nsa) {
+        return false;
     }
 
     // Calculating the hash code can take quite a bit of time, so it shouldn't
     // be done on the main thread.
-    suspend fun calculateHash(stream: InputStream): String {
-        return withContext(Dispatchers.IO) {
-            val digest = MessageDigest.getInstance("SHA-512")
-            val digestStream = DigestInputStream(stream, digest)
+    executor.execute(() -&gt; {
+        String hash;
+        try (DigestInputStream digestStream =
+                new DigestInputStream(stream, digest)) {
             while (digestStream.read() != -1) {
                 // The DigestInputStream does the work; nothing for us to do.
             }
-            digest.digest().joinToString(":") { "%02x".format(it) }
-        }
-    }
-
-### Java
-
-    Executor threadPoolExecutor = Executors.newFixedThreadPool(4);
-    private interface HashCallback {
-        void onHashCalculated(@Nullable String hash);
-    }
-
-    boolean hashRunning = calculateHash(inputStream, threadPoolExecutor, hash -&gt; {
-        if (Objects.equals(hash, <var>expectedHash</var>)) {
-            // Work with the content.
-        }
-    });
-
-    if (!hashRunning) {
-        // There was an error setting up the hash function.
-    }
-
-    private boolean calculateHash(@NonNull InputStream stream,
-                                  @NonNull Executor executor,
-                                  @NonNull HashCallback hashCallback) {
-        final MessageDigest digest;
-        try {
-            digest = MessageDigest.getInstance("SHA-512");
-        } catch (NoSuchAlgorithmException nsa) {
-            return false;
-        }
-
-        // Calculating the hash code can take quite a bit of time, so it shouldn't
-        // be done on the main thread.
-        executor.execute(() -&gt; {
-            String hash;
-            try (DigestInputStream digestStream =
-                    new DigestInputStream(stream, digest)) {
-                while (digestStream.read() != -1) {
-                    // The DigestInputStream does the work; nothing for us to do.
-                }
-                StringBuilder builder = new StringBuilder();
-                for (byte aByte : digest.digest()) {
-                    builder.append(String.format("%02x", aByte)).append(':');
-                }
-                hash = builder.substring(0, builder.length() - 1);
-            } catch (IOException e) {
-                hash = null;
+            StringBuilder builder = new StringBuilder();
+            for (byte aByte : digest.digest()) {
+                builder.append(String.format("%02x", aByte)).append(':');
             }
+            hash = builder.substring(0, builder.length() - 1);
+        } catch (IOException e) {
+            hash = null;
+        }
 
-            final String calculatedHash = hash;
-            runOnUiThread(() -> hashCallback.onHashCalculated(calculatedHash));
-        });
-        return true;
-    }
+        final String calculatedHash = hash;
+        runOnUiThread(() -> hashCallback.onHashCalculated(calculatedHash));
+    });
+    return true;
+}
+```
 
 ### Use internal storage for sensitive cache data
 
 To provide faster access to app data, store it in the device's
 cache. For caches 1 MB or smaller, use
-`https://developer.android.com/reference/android/content/Context#getCacheDir()`.
+`getCacheDir()`.
 For caches larger than 1 MB, use
-`https://developer.android.com/reference/android/content/Context#getExternalCacheDir()`.
+`getExternalCacheDir()`.
 Both methods provide you with the
-`https://developer.android.com/reference/java/io/File` object that
+`File` object that
 contains your app's cached data.
 
 While the internal cache directory (provided by `getCacheDir()`)
@@ -615,19 +647,23 @@ downloaded:
 
 ### Kotlin
 
-    val cacheFile = File(myDownloadedFileUri).let { fileToCache ->
-        File(cacheDir.path, fileToCache.name)
-    }
+```kotlin
+val cacheFile = File(myDownloadedFileUri).let { fileToCache ->
+    File(cacheDir.path, fileToCache.name)
+}
+```
 
 ### Java
 
-    File cacheDir = getCacheDir();
-    File fileToCache = new File(myDownloadedFileUri);
-    String fileToCacheName = fileToCache.getName();
-    File cacheFile = new File(cacheDir.getPath(), fileToCacheName);
+```java
+File cacheDir = getCacheDir();
+File fileToCache = new File(myDownloadedFileUri);
+String fileToCacheName = fileToCache.getName();
+File cacheFile = new File(cacheDir.getPath(), fileToCacheName);
+```
 
 **Note:** If you use
-`https://developer.android.com/reference/android/content/Context#getExternalCacheDir()` to
+`getExternalCacheDir()` to
 place your app's cache within shared storage, the user might eject the media
 containing this storage while your app is running. Include logic to
 gracefully handle the cache miss that this user behavior causes.
@@ -635,7 +671,7 @@ gracefully handle the cache miss that this user behavior causes.
 **Caution:** There is no security enforced on files
 in the **external cache directory** .
 Therefore, any app that targets Android 10 (API level 29) or lower and has the
-`https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE` permission can access
+`WRITE_EXTERNAL_STORAGE` permission can access
 the contents of this cache.
 
 **Related info:**
@@ -644,9 +680,9 @@ the contents of this cache.
 ### Use SharedPreferences in private mode
 
 When using
-`https://developer.android.com/reference/android/content/Context#getSharedPreferences(java.lang.String, int)` to
-create or access your app's `https://developer.android.com/reference/android/content/SharedPreferences` objects,
-use `https://developer.android.com/reference/android/content/Context#MODE_PRIVATE`. That way, only your app can
+`getSharedPreferences()` to
+create or access your app's `SharedPreferences` objects,
+use `MODE_PRIVATE`. That way, only your app can
 access the information within the shared preferences file.
 
 If you want to share data across apps, don't use
@@ -690,7 +726,7 @@ provider to protect against SSL exploits](https://developer.android.com/training
 Before deploying your app, make sure that all libraries, SDKs, and other
 dependencies are up to date:
 
-- For first-party dependencies, such as the Android SDK, use the updating tools found in Android Studio, such as the [SDK Manager](https://developer.android.com/studio/intro/update#sdk-manager).
+- For first-party dependencies, such as the Android SDK, use the updating tools found in Android Studio, such as the [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager).
 - For third-party dependencies, check the websites of the libraries that your app uses, and install any available updates and security patches.
 
 **Related info:**

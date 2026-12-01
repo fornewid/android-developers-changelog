@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/components/pull-to-refresh
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/components/llms.txt
+
 The pull to refresh component allows users to drag downwards at the beginning of
 an app's content to refresh the data.
 

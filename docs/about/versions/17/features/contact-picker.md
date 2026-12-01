@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/17/features/contact-picker
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/17/features/llms.txt
+
 The Android Contact Picker is a standardized, browsable interface for users to
 share contacts with your app. Available on devices running
 Android 17 (API level 37) or higher, the picker offers a privacy-preserving

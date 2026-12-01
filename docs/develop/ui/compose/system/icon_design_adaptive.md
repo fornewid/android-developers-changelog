@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/icon_design_adaptiv
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 ![Adaptive icons header](https://developer.android.com/static/develop/ui/compose/images/article_icons_header.png)
 
 An adaptive icon, or [`AdaptiveIconDrawable`](https://developer.android.com/reference/android/graphics/drawable/AdaptiveIconDrawable.md.txt), can display differently

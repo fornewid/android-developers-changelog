@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/keyboard-input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
+
 When the user gives focus to an editable text component, such as a `TextField`,
 and the device has a hardware keyboard attached,
 all input is handled by the system.

@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/testing-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 Automating focus navigation tests ensures your app delivers a consistent and
 predictable user experience across hardware keyboards, D-pads, and
 accessibility tools. Compose provides built-in testing APIs to simulate key

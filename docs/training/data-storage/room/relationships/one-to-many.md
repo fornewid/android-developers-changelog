@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/relationships/one-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/relationships/llms.txt
+
 A *one-to-many relationship* between two entities is a relationship where each
 instance of the parent entity corresponds to zero or more instances of the child
 entity, but each instance of the child entity can only correspond to exactly one

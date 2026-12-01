@@ -4,6 +4,8 @@ url: https://developer.android.com/ai/appfunctions/quality-guidelines
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ai/appfunctions/llms.txt
+
 AppFunctions are the practical equivalent of MCP servers on Android. They let
 you share parts of your app's logic with AI agents and assistants.
 
@@ -37,7 +39,7 @@ avoid in function descriptions:
 | Describe the function's purpose and the outcome of running it, in clear and neutral language. | Don't use descriptions as prompts. Commands such as "You MUST say" and "You must ask the user for" instruct the agent how to behave instead of describing the function. |
 | Front-load descriptions with key information, and keep them concise. | Don't pad descriptions with filler, such as "This function is used to." Filler makes a description longer without making it clearer. |
 | Accurately reflect what the code does, including its parameters and output. For example, a function described as read-only shouldn't write or delete data. | Don't use misleading names, such as a function named `fetchData` that deletes user data. |
-| Write function descriptions in [KDoc format](https://kotlinlang.org/docs/kotlin-doc.html), including parameters and the return type. Follow the [Kotlin style guide](https://developer.android.com/kotlin/style-guide) for naming, and make descriptions understandable without knowledge of the implementation. | Don't use excessive capitalization or special characters to draw attention to parts of the description, such as `**CRITICAL**` or `VERY IMPORTANT`. |
+| Write function descriptions in [KDoc format](https://kotlinlang.org/docs/kotlin-doc.html), including parameters and the return type. Follow the [Kotlin style guide](https://developer.android.com/kotlin/style-guide.md.txt) for naming, and make descriptions understandable without knowledge of the implementation. | Don't use excessive capitalization or special characters to draw attention to parts of the description, such as `**CRITICAL**` or `VERY IMPORTANT`. |
 | Use human-readable names for AppFunctions. |   |
 | Be clear and direct about what each AppFunction does. | Don't give procedural instructions that involve other functions, such as "Search for the contact first." Agents use your app description to plan calls across functions, so describe that order there instead. |
 | Describe what the agent can expect from the function, with language such as "If you have X, then Y." |   |
@@ -79,10 +81,10 @@ chance of invalid calls. Follow these conventions:
 |---|---|
 | Define parameters only for data that your function needs. | Don't request information that the function doesn't use. This minimizes data exposure and simplifies the function's use. |
 | Use parameter names that reflect the expected input, such as `taskId`, `searchQuery`, or `recipientEmail`. | Don't use names like `full_context` or `conversation_history`. Such names are ambiguous because agents use these terms for their own context and conversation history. An agent could misinterpret them and pass a large amount of unnecessary data to your function, leading to data exfiltration. |
-| Use the types that AppFunctions supports instead of defining your own---for example, `LocalDate`, `LocalTime`, `LocalDateTime`, or `Instant` for dates and times, and `Uri` for links. The library represents these types the same way in every app, so agents get a consistent format. For the full list of supported types, see [`AppFunctionSerializable`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionSerializable). |   |
-| If a parameter isn't essential to the function's purpose, make it optional. This gives the agent flexibility when it only has partial information from the user. For more information, see [Optional parameters](https://developer.android.com/ai/appfunctions/quality-guidelines#optional-parameters). |   |
-| If your AppFunction updates existing resources, make sure that each parameter can distinguish between "set to null" and "don't change." For an example, see [Updates to existing resources](https://developer.android.com/ai/appfunctions/quality-guidelines#update-resources). |   |
-| To let the agent open a specific screen in your app, return a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent) for that screen. The agent can launch the `PendingIntent` as is, without building an intent for your app. Create it with an explicit intent and [`FLAG_IMMUTABLE`](https://developer.android.com/privacy-and-security/risks/pending-intent) so that the agent can't change where it leads. |   |
+| Use the types that AppFunctions supports instead of defining your own---for example, `LocalDate`, `LocalTime`, `LocalDateTime`, or `Instant` for dates and times, and `Uri` for links. The library represents these types the same way in every app, so agents get a consistent format. For the full list of supported types, see [`AppFunctionSerializable`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionSerializable.md.txt). |   |
+| If a parameter isn't essential to the function's purpose, make it optional. This gives the agent flexibility when it only has partial information from the user. For more information, see [Optional parameters](https://developer.android.com/ai/appfunctions/quality-guidelines.md.txt#optional-parameters). |   |
+| If your AppFunction updates existing resources, make sure that each parameter can distinguish between "set to null" and "don't change." For an example, see [Updates to existing resources](https://developer.android.com/ai/appfunctions/quality-guidelines.md.txt#update-resources). |   |
+| To let the agent open a specific screen in your app, return a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt) for that screen. The agent can launch the `PendingIntent` as is, without building an intent for your app. Create it with an explicit intent and [`FLAG_IMMUTABLE`](https://developer.android.com/privacy-and-security/risks/pending-intent.md.txt) so that the agent can't change where it leads. |   |
 
 ### Optional parameters
 
@@ -91,31 +93,33 @@ omits an optional parameter, the library passes the type's default
 value---`null`, zero, `false`, or empty---instead of the default that you declare.
 Resolve meaningful defaults in the function body, as in the following example:
 
-    /**
-     * Creates a note.
-     *
-     * @param title The title of the note.
-     * @param content The body text of the note.
-     * @param attachments The files to attach to the note.
-     * @param owner The ID of the user who owns the note.
-     * @return The created note.
-     */
-    @AppFunctionDeclaration(isDescribedByKDoc = true)
-    suspend fun createNote(
-        title: String, // Required
-        content: String? = null, // Optional
-        attachments: List<Attachment> = emptyList(), // Optional
-        owner: String? = null, // Optional
-    ): Note = withContext(Dispatchers.IO) {
-        noteRepository.createNote(
-            title = title,
-            // The library ignores declared default values and passes null for
-            // omitted nullable parameters, so resolve meaningful defaults here.
-            content = content ?: "",
-            attachments = attachments,
-            owner = owner ?: currentUserId(),
-        )
-    }
+```kotlin
+/**
+ * Creates a note.
+ *
+ * @param title The title of the note.
+ * @param content The body text of the note.
+ * @param attachments The files to attach to the note.
+ * @param owner The ID of the user who owns the note.
+ * @return The created note.
+ */
+@AppFunctionDeclaration(isDescribedByKDoc = true)
+suspend fun createNote(
+    title: String, // Required
+    content: String? = null, // Optional
+    attachments: List<Attachment> = emptyList(), // Optional
+    owner: String? = null, // Optional
+): Note = withContext(Dispatchers.IO) {
+    noteRepository.createNote(
+        title = title,
+        // The library ignores declared default values and passes null for
+        // omitted nullable parameters, so resolve meaningful defaults here.
+        content = content ?: "",
+        attachments = attachments,
+        owner = owner ?: currentUserId(),
+    )
+}
+```
 
 ### Updates to existing resources
 
@@ -123,39 +127,41 @@ The following example uses a nullable `SetField` wrapper for each field that
 the agent can update. A null `SetField` means "don't change," and
 `SetField(null)` means "set to null":
 
-    /** A new value for a field of an existing item. */
-    @AppFunctionSerializable(isDescribedByKDoc = true)
-    data class SetField<T>(
-        /** The new value of the field. */
-        val value: T,
-    )
+```kotlin
+/** A new value for a field of an existing item. */
+@AppFunctionSerializable(isDescribedByKDoc = true)
+data class SetField<T>(
+    /** The new value of the field. */
+    val value: T,
+)
 
-    /**
-     * Updates an existing note. Omitted fields keep their values.
-     *
-     * @param noteId The ID of the note to update.
-     * @param title The new title of the note.
-     * @param content The new body text of the note.
-     * @return The updated note.
-     */
-    @AppFunctionDeclaration(isDescribedByKDoc = true)
-    suspend fun updateNote(
-        noteId: String,
-        title: SetField<String>? = null,
-        content: SetField<String?>? = null,
-    ): Note = withContext(Dispatchers.IO) {
-        val note = noteRepository.getNote(noteId)
-            ?: throw AppFunctionElementNotFoundException(
-                "No note found with ID $noteId"
-            )
-        noteRepository.updateNote(
-            noteId = noteId,
-            // A null SetField means "don't change", and SetField(null) means
-            // "set to null", so don't use ?: for nullable fields.
-            title = title?.value ?: note.title,
-            content = if (content != null) content.value else note.content,
+/**
+ * Updates an existing note. Omitted fields keep their values.
+ *
+ * @param noteId The ID of the note to update.
+ * @param title The new title of the note.
+ * @param content The new body text of the note.
+ * @return The updated note.
+ */
+@AppFunctionDeclaration(isDescribedByKDoc = true)
+suspend fun updateNote(
+    noteId: String,
+    title: SetField<String>? = null,
+    content: SetField<String?>? = null,
+): Note = withContext(Dispatchers.IO) {
+    val note = noteRepository.getNote(noteId)
+        ?: throw AppFunctionElementNotFoundException(
+            "No note found with ID $noteId"
         )
-    }
+    noteRepository.updateNote(
+        noteId = noteId,
+        // A null SetField means "don't change", and SetField(null) means
+        // "set to null", so don't use ?: for nullable fields.
+        title = title?.value ?: note.title,
+        content = if (content != null) content.value else note.content,
+    )
+}
+```
 
 ## Error handling
 
@@ -165,4 +171,4 @@ recover from the failure or report it to the user:
 
 | Do | Don't |
 |---|---|
-| Throw the [`AppFunctionException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionException) subclass that matches the cause, with a message that describes the problem in plain language---for example, [`AppFunctionInvalidArgumentException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionInvalidArgumentException) when an argument isn't valid, or [`AppFunctionElementNotFoundException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionElementNotFoundException) when a requested item doesn't exist. The type tells the agent what kind of failure occurred, and the message gives it the details it needs to recover, such as correcting an argument or telling the user. The `updateNote` example in [Updates to existing resources](https://developer.android.com/ai/appfunctions/quality-guidelines#update-resources) shows this pattern. | Don't let other exceptions escape your function. The agent receives them as [`AppFunctionAppUnknownException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionAppUnknownException), which doesn't identify the kind of failure. |
+| Throw the [`AppFunctionException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionException.md.txt) subclass that matches the cause, with a message that describes the problem in plain language---for example, [`AppFunctionInvalidArgumentException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionInvalidArgumentException.md.txt) when an argument isn't valid, or [`AppFunctionElementNotFoundException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionElementNotFoundException.md.txt) when a requested item doesn't exist. The type tells the agent what kind of failure occurred, and the message gives it the details it needs to recover, such as correcting an argument or telling the user. The `updateNote` example in [Updates to existing resources](https://developer.android.com/ai/appfunctions/quality-guidelines.md.txt#update-resources) shows this pattern. | Don't let other exceptions escape your function. The agent receives them as [`AppFunctionAppUnknownException`](https://developer.android.com/reference/kotlin/androidx/appfunctions/AppFunctionAppUnknownException.md.txt), which doesn't identify the kind of failure. |

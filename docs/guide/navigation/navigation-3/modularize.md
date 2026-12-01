@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/modularize
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 This page is a guide for modularizing your navigation code. It is intended to
 complement the general [guidance for app modularization](https://developer.android.com/topic/modularization.md.txt).
 

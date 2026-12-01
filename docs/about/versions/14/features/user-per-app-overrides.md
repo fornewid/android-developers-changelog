@@ -4,13 +4,15 @@ url: https://developer.android.com/about/versions/14/features/user-per-app-overr
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/14/features/llms.txt
+
 Android provides overrides that change the configured behavior of apps.
 
 Device manufacturers can apply overrides to apps on select large screen devices. Android 14 QPR1 introduces user overrides, which enable users to apply overrides to apps through device settings.
 
 Per-app overrides are intended to improve the user experience on large screen devices. Apps can disable some overrides.
 
-For more information about per-app overrides, see [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode#user_per-app_overrides).
+For more information about per-app overrides, see [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#user_per-app_overrides).
 
 > [!NOTE]
 > **Note:** To enable your app to provide the best user experience without relying on device manufacturer or user overrides, follow the [Large screen app quality](https://developer.android.com/docs/quality-guidelines/large-screen-app-quality) guidelines.
@@ -23,10 +25,10 @@ On devices that have implemented the configuration menu, users choose from a lis
 
 ### Disable the overrides
 
-Android 14 QPR1 supports the following [`PackageManager.Property`](https://developer.android.com/reference/android/content/pm/PackageManager.Property) tags, which enable you to disable or modify the aspect ratio configuration menu on devices that have implemented the override:
+Android 14 QPR1 supports the following [`PackageManager.Property`](https://developer.android.com/reference/android/content/pm/PackageManager.Property.md.txt) tags, which enable you to disable or modify the aspect ratio configuration menu on devices that have implemented the override:
 
 > [!NOTE]
-> **Note:** The property tags are Jetpack WindowManager [WindowProperties](https://developer.android.com/reference/kotlin/androidx/window/WindowProperties) constants, which may not be available or tested on all devices.
+> **Note:** The property tags are Jetpack WindowManager [WindowProperties](https://developer.android.com/reference/kotlin/androidx/window/WindowProperties.md.txt) constants, which may not be available or tested on all devices.
 
 <br />
 
@@ -34,11 +36,13 @@ Android 14 QPR1 supports the following [`PackageManager.Property`](https://devel
 
   To disable the user aspect ratio compatibility override, add the property to your app manifest and set the value to `false`:
 
-      <application>
-          <property
-              android:name="android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE"
-              android:value="false"/>
-      </application>
+  ```xml
+  <application>
+      <property
+          android:name="android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE"
+          android:value="false"/>
+  </application>
+  ```
 
   On devices that have implemented the configuration menu, your app is excluded from the list of apps in device settings; and so, users are not able to override the app's aspect ratio.
 
@@ -50,20 +54,22 @@ Android 14 QPR1 supports the following [`PackageManager.Property`](https://devel
 
   To disable the full-screen option of the user aspect ratio compatibility override, add the property to your app manifest and set the value to `false`:
 
-      <application>
-          <property
-              android:name="android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE"
-              android:value="false"/>
-      </application>
+  ```xml
+  <application>
+      <property
+          android:name="android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE"
+          android:value="false"/>
+  </application>
+  ```
 
   On devices that have implemented the configuration menu, the full‑screen option is removed from the list of aspect ratio options in device settings. Users are not able to apply the full‑screen override to your app.
 
   Setting this property to `true` has no effect.
 
   > [!CAUTION]
-  > **Caution:** If [`PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE`](https://developer.android.com/about/versions/14/features/user-per-app-overrides#aspect_ratio_override) is set to `false`, this property has no effect.
+  > **Caution:** If [`PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE`](https://developer.android.com/about/versions/14/features/user-per-app-overrides.md.txt#aspect_ratio_override) is set to `false`, this property has no effect.
 
 > [!NOTE]
-> **Note:** To implement the property tags, your app must include the Jetpack [WindowManager](https://developer.android.com/jetpack/androidx/releases/window) library dependency.
+> **Note:** To implement the property tags, your app must include the Jetpack [WindowManager](https://developer.android.com/jetpack/androidx/releases/window.md.txt) library dependency.
 
 **Optimize your app for large screens:** Don't set aspect ratio restrictions in your app. Use [window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/window-size-classes) to support different layouts based on the amount of available display space.

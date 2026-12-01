@@ -26,22 +26,22 @@ apply only while the device is on battery power. While the device is charging,
 the system doesn't impose these restrictions.
 
 > [!NOTE]
-> **Note:** Every manufacturer can set their own criteria for how non-active apps are assigned to buckets. Don't try to influence which bucket your app is assigned to. Instead, focus on making sure your app behaves well in whichever bucket it might be in. To find out which bucket your app is in, call [`UsageStatsManager.getAppStandbyBucket()`](https://developer.android.com/reference/android/app/usage/UsageStatsManager#getAppStandbyBucket()).
+> **Note:** Every manufacturer can set their own criteria for how non-active apps are assigned to buckets. Don't try to influence which bucket your app is assigned to. Instead, focus on making sure your app behaves well in whichever bucket it might be in. To find out which bucket your app is in, call [`UsageStatsManager.getAppStandbyBucket()`](https://developer.android.com/reference/android/app/usage/UsageStatsManager.md.txt#getAppStandbyBucket()).
 
 The priority buckets are the following:
 
-- [Active](https://developer.android.com/topic/performance/appstandby#active-bucket): app is being used or was used very recently.
-- [Working set](https://developer.android.com/topic/performance/appstandby#working-set-bucket): app is in regular use.
-- [Frequent](https://developer.android.com/topic/performance/appstandby#frequent-bucket): app is often used but not daily.
-- [Rare](https://developer.android.com/topic/performance/appstandby#rare-bucket): app isn't frequently used.
-- [Restricted](https://developer.android.com/topic/performance/appstandby#restricted-bucket): app consumes a lot of system resources or might exhibit undesirable behavior.
+- [Active](https://developer.android.com/topic/performance/appstandby.md.txt#active-bucket): app is being used or was used very recently.
+- [Working set](https://developer.android.com/topic/performance/appstandby.md.txt#working-set-bucket): app is in regular use.
+- [Frequent](https://developer.android.com/topic/performance/appstandby.md.txt#frequent-bucket): app is often used but not daily.
+- [Rare](https://developer.android.com/topic/performance/appstandby.md.txt#rare-bucket): app isn't frequently used.
+- [Restricted](https://developer.android.com/topic/performance/appstandby.md.txt#restricted-bucket): app consumes a lot of system resources or might exhibit undesirable behavior.
 
 In addition to these priority buckets, there's a special **never** bucket for
 apps that are installed but never ran. The system imposes severe restrictions on
 these apps.
 
 > [!NOTE]
-> **Note:** Apps that are on the [Doze exemption list](https://developer.android.com/training/monitoring-device-state/doze-standby#exemption-cases) are exempted from the App Standby Bucket-based restrictions.
+> **Note:** Apps that are on the [Doze exemption list](https://developer.android.com/training/monitoring-device-state/doze-standby.md.txt#exemption-cases) are exempted from the App Standby Bucket-based restrictions.
 
 The following descriptions are for the non-predictive case. By contrast, when
 the prediction uses machine learning to predict behavior, buckets are chosen in
@@ -61,7 +61,7 @@ when it does any of the following:
 If an app is in the active bucket, the system places minimal restrictions
 on the app's jobs or alarms:
 
-- Beginning with Android 16 (API level 36), background jobs have a generous runtime quota if they're started by an app in the active bucket. This includes jobs scheduled directly with [`JobScheduler`](https://developer.android.com/reference/android/app/job/JobScheduler), as well as jobs created by other libraries like [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent) or [`DownloadManager`](https://developer.android.com/reference/android/app/DownloadManager).
+- Beginning with Android 16 (API level 36), background jobs have a generous runtime quota if they're started by an app in the active bucket. This includes jobs scheduled directly with [`JobScheduler`](https://developer.android.com/reference/android/app/job/JobScheduler.md.txt), as well as jobs created by other libraries like [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt) or [`DownloadManager`](https://developer.android.com/reference/android/app/DownloadManager.md.txt).
 
 #### User interaction assigns apps as active
 
@@ -82,7 +82,7 @@ The following are examples of interactions that trigger this system behavior:
 
 - The user connects to your app while interacting with [Android Automotive
   OS](https://developer.android.com/training/cars#automotive-os), where your app uses either a foreground service or
-  [`CONNECTION_TYPE_PROJECTION`](https://developer.android.com/reference/androidx/car/app/connection/CarConnection#CONNECTION_TYPE_PROJECTION).
+  [`CONNECTION_TYPE_PROJECTION`](https://developer.android.com/reference/androidx/car/app/connection/CarConnection.md.txt#CONNECTION_TYPE_PROJECTION).
 
 ### Working set
 
@@ -124,7 +124,7 @@ behavior, such as how often the user interacts with it, to decide whether to
 place your app in the restricted bucket.
 
 On Android 13 (API level 33) and higher, unless your app qualifies for an
-[exemption](https://developer.android.com/topic/performance/appstandby#restricted-bucket-exemptions), the system places your app in the restricted bucket in the
+[exemption](https://developer.android.com/topic/performance/appstandby.md.txt#restricted-bucket-exemptions), the system places your app in the restricted bucket in the
 following situations:
 
 - The user doesn't interact with your app for a specific number of days. On
@@ -158,20 +158,20 @@ bypass the inactivity trigger, even on Android 12 and higher:
 - Apps running on a device in [Demo Mode](https://android.googlesource.com/platform/frameworks/base/+/master/packages/SystemUI/docs/demo_mode.md)
 - [Device owner](https://source.android.com/devices/tech/admin/provision) apps
 - [Profile owner](https://source.android.com/devices/tech/admin/managed-profiles) apps
-- [Persistent](https://developer.android.com/guide/topics/manifest/application-element#persistent) apps
+- [Persistent](https://developer.android.com/guide/topics/manifest/application-element.md.txt#persistent) apps
 - VPN apps
-- Apps that have the [`ROLE_DIALER`](https://developer.android.com/reference/android/app/role/RoleManager#ROLE_DIALER) role
+- Apps that have the [`ROLE_DIALER`](https://developer.android.com/reference/android/app/role/RoleManager.md.txt#ROLE_DIALER) role
 - Apps that the user has explicitly designated to provide "unrestricted" functionality in system settings
 - Apps with active [widgets](https://developer.android.com/guide/topics/appwidgets/overview)
 - Apps that are granted at least one of the following permissions:
-  - [`USE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission#USE_EXACT_ALARM)
-  - [`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_BACKGROUND_LOCATION)
+  - [`USE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission.md.txt#USE_EXACT_ALARM)
+  - [`ACCESS_BACKGROUND_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_BACKGROUND_LOCATION)
 
 ## Evaluate the priority bucket
 
 To check which bucket your app is assigned to, do one of the following:
 
-- Call [`getAppStandbyBucket()`](https://developer.android.com/reference/android/app/usage/UsageStatsManager#getAppStandbyBucket()).
+- Call [`getAppStandbyBucket()`](https://developer.android.com/reference/android/app/usage/UsageStatsManager.md.txt#getAppStandbyBucket()).
 
 - Run the following command in a terminal window:
 
@@ -182,7 +182,7 @@ To check which bucket your app is assigned to, do one of the following:
   <br />
 
 The system throttles your app whenever it's placed in an App Standby Bucket
-whose value is greater than [`STANDBY_BUCKET_ACTIVE`](https://developer.android.com/reference/android/app/usage/UsageStatsManager#STANDBY_BUCKET_ACTIVE) (10).
+whose value is greater than [`STANDBY_BUCKET_ACTIVE`](https://developer.android.com/reference/android/app/usage/UsageStatsManager.md.txt#STANDBY_BUCKET_ACTIVE) (10).
 
 ## Best practices
 

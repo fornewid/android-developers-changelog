@@ -4,7 +4,9 @@ url: https://developer.android.com/topic/architecture/views/dependency-injection
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/training/dependency-injection/manual)
+> Documentation index: https://developer.android.com/topic/architecture/llms.txt
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/training/dependency-injection/manual.md.txt)
 
 [Android's recommended app architecture](https://developer.android.com/jetpack/docs/guide#recommended-app-arch) encourages dividing your code into
 classes to benefit from separation of concerns, a principle where each class of
@@ -26,7 +28,7 @@ depends on a repository, you can pass different implementations ofRepository
 with either fakes or mocks to test the different cases.
 
 > [!NOTE]
-> **Note:** When possible, it's recommended to use [Hilt](https://developer.android.com/training/dependency-injection/hilt-android) rather than manual dependency injection.
+> **Note:** When possible, it's recommended to use [Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt) rather than manual dependency injection.
 
 ## Basics of manual dependency injection
 
@@ -34,7 +36,7 @@ This section covers how to apply manual dependency injection in a real Android
 app scenario. It walks through an iterated approach of how you might start using
 dependency injection in your app. The approach improves until it reaches a point
 that is very similar to what Dagger would automatically generate for you. For
-more information about Dagger, read [Dagger basics](https://developer.android.com/training/dependency-injection/dagger-basics).
+more information about Dagger, read [Dagger basics](https://developer.android.com/training/dependency-injection/dagger-basics.md.txt).
 
 Consider a **flow** to be a group of screens in your app that correspond to a
 feature. Login, registration, and checkout are all examples of flows.
@@ -53,108 +55,116 @@ The `Repository` and `DataSource` classes of the flow look like this:
 
 ### Kotlin
 
-    class UserRepository(
-       private val localDataSource: UserLocalDataSource,
-       private val remoteDataSource: UserRemoteDataSource
-    ) { ... }
+```kotlin
+class UserRepository(
+   private val localDataSource: UserLocalDataSource,
+   private val remoteDataSource: UserRemoteDataSource
+) { ... }
 
-    class UserLocalDataSource { ... }
-    class UserRemoteDataSource(
-       private val loginService: LoginRetrofitService
-    ) { ... }
+class UserLocalDataSource { ... }
+class UserRemoteDataSource(
+   private val loginService: LoginRetrofitService
+) { ... }
+```
 
 ### Java
 
-    class UserLocalDataSource {
-       public UserLocalDataSource() { }
-       ...
-    }
+```java
+class UserLocalDataSource {
+   public UserLocalDataSource() { }
+   ...
+}
 
-    class UserRemoteDataSource {
+class UserRemoteDataSource {
 
-       private final Retrofit retrofit;
+   private final Retrofit retrofit;
 
-       public UserRemoteDataSource(Retrofit retrofit) {
-           this.retrofit = retrofit;
-       }
+   public UserRemoteDataSource(Retrofit retrofit) {
+       this.retrofit = retrofit;
+   }
 
-       ...
-    }
+   ...
+}
 
-    class UserRepository {
+class UserRepository {
 
-       private final UserLocalDataSource userLocalDataSource;
-       private final UserRemoteDataSource userRemoteDataSource;
+   private final UserLocalDataSource userLocalDataSource;
+   private final UserRemoteDataSource userRemoteDataSource;
 
-       public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
-           this.userLocalDataSource = userLocalDataSource;
-           this.userRemoteDataSource = userRemoteDataSource;
-       }
+   public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
+       this.userLocalDataSource = userLocalDataSource;
+       this.userRemoteDataSource = userRemoteDataSource;
+   }
 
-       ...
-    }
+   ...
+}
+```
 
 Here's what `LoginActivity` looks like:
 
 ### Kotlin
 
-    class LoginActivity: Activity() {
+```kotlin
+class LoginActivity: Activity() {
 
-       private lateinit var loginViewModel: LoginViewModel
+   private lateinit var loginViewModel: LoginViewModel
 
-       override fun onCreate(savedInstanceState: Bundle?) {
-           super.onCreate(savedInstanceState)
+   override fun onCreate(savedInstanceState: Bundle?) {
+       super.onCreate(savedInstanceState)
 
-           // In order to satisfy the dependencies of LoginViewModel, you have to also
-           // satisfy the dependencies of all of its dependencies recursively.
-           // First, create retrofit which is the dependency of UserRemoteDataSource
-           val retrofit = Retrofit.Builder()
-               .baseUrl("https://example.com")
-               .build()
-               .create(LoginService::class.java)
+       // In order to satisfy the dependencies of LoginViewModel, you have to also
+       // satisfy the dependencies of all of its dependencies recursively.
+       // First, create retrofit which is the dependency of UserRemoteDataSource
+       val retrofit = Retrofit.Builder()
+           .baseUrl("https://example.com")
+           .build()
+           .create(LoginService::class.java)
 
-           // Then, satisfy the dependencies of UserRepository
-           val remoteDataSource = UserRemoteDataSource(retrofit)
-           val localDataSource = UserLocalDataSource()
+       // Then, satisfy the dependencies of UserRepository
+       val remoteDataSource = UserRemoteDataSource(retrofit)
+       val localDataSource = UserLocalDataSource()
 
-           // Now you can create an instance of UserRepository that LoginViewModel needs
-           val userRepository = UserRepository(localDataSource, remoteDataSource)
+       // Now you can create an instance of UserRepository that LoginViewModel needs
+       val userRepository = UserRepository(localDataSource, remoteDataSource)
 
-           // Lastly, create an instance of LoginViewModel with userRepository
-           loginViewModel = LoginViewModel(userRepository)
-       }
-    }
+       // Lastly, create an instance of LoginViewModel with userRepository
+       loginViewModel = LoginViewModel(userRepository)
+   }
+}
+```
 
 ### Java
 
-    public class MainActivity extends Activity {
+```java
+public class MainActivity extends Activity {
 
-       private LoginViewModel loginViewModel;
+   private LoginViewModel loginViewModel;
 
-       @Override
-       protected void onCreate(Bundle savedInstanceState) {
-           super.onCreate(savedInstanceState);
-           setContentView(R.layout.activity_main);
+   @Override
+   protected void onCreate(Bundle savedInstanceState) {
+       super.onCreate(savedInstanceState);
+       setContentView(R.layout.activity_main);
 
-           // In order to satisfy the dependencies of LoginViewModel, you have to also
-           // satisfy the dependencies of all of its dependencies recursively.
-           // First, create retrofit which is the dependency of UserRemoteDataSource
-           Retrofit retrofit = new Retrofit.Builder()
-                   .baseUrl("https://example.com")
-                   .build()
-                   .create(LoginService.class);
+       // In order to satisfy the dependencies of LoginViewModel, you have to also
+       // satisfy the dependencies of all of its dependencies recursively.
+       // First, create retrofit which is the dependency of UserRemoteDataSource
+       Retrofit retrofit = new Retrofit.Builder()
+               .baseUrl("https://example.com")
+               .build()
+               .create(LoginService.class);
 
-           // Then, satisfy the dependencies of UserRepository
-           UserRemoteDataSource remoteDataSource = new UserRemoteDataSource(retrofit);
-           UserLocalDataSource localDataSource = new UserLocalDataSource();
+       // Then, satisfy the dependencies of UserRepository
+       UserRemoteDataSource remoteDataSource = new UserRemoteDataSource(retrofit);
+       UserLocalDataSource localDataSource = new UserLocalDataSource();
 
-           // Now you can create an instance of UserRepository that LoginViewModel needs
-           UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
+       // Now you can create an instance of UserRepository that LoginViewModel needs
+       UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
 
-           // Lastly, create an instance of LoginViewModel with userRepository
-           loginViewModel = new LoginViewModel(userRepository);
-       }
-    }
+       // Lastly, create an instance of LoginViewModel with userRepository
+       loginViewModel = new LoginViewModel(userRepository);
+   }
+}
+```
 
 There are issues with this approach:
 
@@ -180,41 +190,45 @@ making them public in the future if they need to be provided:
 
 ### Kotlin
 
-    // Container of objects shared across the whole app
-    class AppContainer {
+```kotlin
+// Container of objects shared across the whole app
+class AppContainer {
 
-       // Since you want to expose userRepository out of the container, you need to satisfy
-       // its dependencies as you did before
-       private val retrofit = Retrofit.Builder()
-                               .baseUrl("https://example.com")
-                               .build()
-                               .create(LoginService::class.java)
+   // Since you want to expose userRepository out of the container, you need to satisfy
+   // its dependencies as you did before
+   private val retrofit = Retrofit.Builder()
+                           .baseUrl("https://example.com")
+                           .build()
+                           .create(LoginService::class.java)
 
-       private val remoteDataSource = UserRemoteDataSource(retrofit)
-       private val localDataSource = UserLocalDataSource()
+   private val remoteDataSource = UserRemoteDataSource(retrofit)
+   private val localDataSource = UserLocalDataSource()
 
-       // userRepository is not private; it'll be exposed
-       val userRepository = UserRepository(localDataSource, remoteDataSource)
-    }
+   // userRepository is not private; it'll be exposed
+   val userRepository = UserRepository(localDataSource, remoteDataSource)
+}
+```
 
 ### Java
 
-    // Container of objects shared across the whole app
-    public class AppContainer {
+```java
+// Container of objects shared across the whole app
+public class AppContainer {
 
-       // Since you want to expose userRepository out of the container, you need to satisfy
-       // its dependencies as you did before
-       private Retrofit retrofit = new Retrofit.Builder()
-               .baseUrl("https://example.com")
-               .build()
-               .create(LoginService.class);
+   // Since you want to expose userRepository out of the container, you need to satisfy
+   // its dependencies as you did before
+   private Retrofit retrofit = new Retrofit.Builder()
+           .baseUrl("https://example.com")
+           .build()
+           .create(LoginService.class);
 
-       private UserRemoteDataSource remoteDataSource = new UserRemoteDataSource(retrofit);
-       private UserLocalDataSource localDataSource = new UserLocalDataSource();
+   private UserRemoteDataSource remoteDataSource = new UserRemoteDataSource(retrofit);
+   private UserLocalDataSource localDataSource = new UserLocalDataSource();
 
-       // userRepository is not private; it'll be exposed
-       public UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
-    }
+   // userRepository is not private; it'll be exposed
+   public UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
+}
+```
 
 Because these dependencies are used across the whole application, they need to
 be placed in a common place all activities can use: the `Application` class.
@@ -222,23 +236,27 @@ Create a custom `Application` class that contains an `AppContainer` instance.
 
 ### Kotlin
 
-    // Custom Application class that needs to be specified
-    // in the AndroidManifest.xml file
-    class MyApplication : Application() {
+```kotlin
+// Custom Application class that needs to be specified
+// in the AndroidManifest.xml file
+class MyApplication : Application() {
 
-       // Instance of AppContainer that will be used by all the Activities of the app
-       val appContainer = AppContainer()
-    }
+   // Instance of AppContainer that will be used by all the Activities of the app
+   val appContainer = AppContainer()
+}
+```
 
 ### Java
 
-    // Custom Application class that needs to be specified
-    // in the AndroidManifest.xml file
-    public class MyApplication extends Application {
+```java
+// Custom Application class that needs to be specified
+// in the AndroidManifest.xml file
+public class MyApplication extends Application {
 
-       // Instance of AppContainer that will be used by all the Activities of the app
-       public AppContainer appContainer = new AppContainer();
-    }
+   // Instance of AppContainer that will be used by all the Activities of the app
+   public AppContainer appContainer = new AppContainer();
+}
+```
 
 > [!NOTE]
 > **Note:** `AppContainer` is just a regular class with a unique instance shared across the app placed in your `Application` class. However, `AppContainer` is not following the [singleton](https://en.wikipedia.org/wiki/Singleton_pattern) pattern; in Kotlin, it's not an `object`, and in Java, it's not accessed with the typical `Singleton.getInstance` method.
@@ -248,35 +266,39 @@ the shared UserRepository instance:
 
 ### Kotlin
 
-    class LoginActivity: Activity() {
+```kotlin
+class LoginActivity: Activity() {
 
-       private lateinit var loginViewModel: LoginViewModel
+   private lateinit var loginViewModel: LoginViewModel
 
-       override fun onCreate(savedInstanceState: Bundle?) {
-           super.onCreate(savedInstanceState)
+   override fun onCreate(savedInstanceState: Bundle?) {
+       super.onCreate(savedInstanceState)
 
-           // Gets userRepository from the instance of AppContainer in Application
-           val appContainer = (application as MyApplication).appContainer
-           loginViewModel = LoginViewModel(appContainer.userRepository)
-       }
-    }
+       // Gets userRepository from the instance of AppContainer in Application
+       val appContainer = (application as MyApplication).appContainer
+       loginViewModel = LoginViewModel(appContainer.userRepository)
+   }
+}
+```
 
 ### Java
 
-    public class MainActivity extends Activity {
+```java
+public class MainActivity extends Activity {
 
-       private LoginViewModel loginViewModel;
+   private LoginViewModel loginViewModel;
 
-       @Override
-       protected void onCreate(Bundle savedInstanceState) {
-           super.onCreate(savedInstanceState);
-           setContentView(R.layout.activity_main);
+   @Override
+   protected void onCreate(Bundle savedInstanceState) {
+       super.onCreate(savedInstanceState);
+       setContentView(R.layout.activity_main);
 
-           // Gets userRepository from the instance of AppContainer in Application
-           AppContainer appContainer = ((MyApplication) getApplication()).appContainer;
-           loginViewModel = new LoginViewModel(appContainer.userRepository);
-       }
-    }
+       // Gets userRepository from the instance of AppContainer in Application
+       AppContainer appContainer = ((MyApplication) getApplication()).appContainer;
+       loginViewModel = new LoginViewModel(appContainer.userRepository);
+   }
+}
+```
 
 In this way, you don't have a singleton `UserRepository`. Instead, you have an
 `AppContainer` shared across all activities that contains objects from the graph
@@ -290,97 +312,105 @@ looks like this:
 
 ### Kotlin
 
-    // Definition of a Factory interface with a function to create objects of a type
-    interface Factory<T> {
-       fun create(): T
-    }
+```kotlin
+// Definition of a Factory interface with a function to create objects of a type
+interface Factory<T> {
+   fun create(): T
+}
 
-    // Factory for LoginViewModel.
-    // Since LoginViewModel depends on UserRepository, in order to create instances of
-    // LoginViewModel, you need an instance of UserRepository that you pass as a parameter.
-    class LoginViewModelFactory(private val userRepository: UserRepository) : Factory<LoginViewModel> {
-       override fun create(): LoginViewModel {
-           return LoginViewModel(userRepository)
-       }
-    }
+// Factory for LoginViewModel.
+// Since LoginViewModel depends on UserRepository, in order to create instances of
+// LoginViewModel, you need an instance of UserRepository that you pass as a parameter.
+class LoginViewModelFactory(private val userRepository: UserRepository) : Factory<LoginViewModel> {
+   override fun create(): LoginViewModel {
+       return LoginViewModel(userRepository)
+   }
+}
+```
 
 ### Java
 
-    // Definition of a Factory interface with a function to create objects of a type
-    public interface Factory<T> {
-       T create();
-    }
+```java
+// Definition of a Factory interface with a function to create objects of a type
+public interface Factory<T> {
+   T create();
+}
 
-    // Factory for LoginViewModel.
-    // Since LoginViewModel depends on UserRepository, in order to create instances of
-    // LoginViewModel, you need an instance of UserRepository that you pass as a parameter.
-    class LoginViewModelFactory implements Factory<LoginViewModel> {
+// Factory for LoginViewModel.
+// Since LoginViewModel depends on UserRepository, in order to create instances of
+// LoginViewModel, you need an instance of UserRepository that you pass as a parameter.
+class LoginViewModelFactory implements Factory<LoginViewModel> {
 
-       private final UserRepository userRepository;
+   private final UserRepository userRepository;
 
-       public LoginViewModelFactory(UserRepository userRepository) {
-           this.userRepository = userRepository;
-       }
+   public LoginViewModelFactory(UserRepository userRepository) {
+       this.userRepository = userRepository;
+   }
 
-       @Override
-       public LoginViewModel create() {
-           return new LoginViewModel(userRepository);
-       }
-    }
+   @Override
+   public LoginViewModel create() {
+       return new LoginViewModel(userRepository);
+   }
+}
+```
 
 You can include the `LoginViewModelFactory` in the `AppContainer` and make the
 `LoginActivity` consume it:
 
 ### Kotlin
 
-    // AppContainer can now provide instances of LoginViewModel with LoginViewModelFactory
-    class AppContainer {
-       ...
-       val userRepository = UserRepository(localDataSource, remoteDataSource)
+```kotlin
+// AppContainer can now provide instances of LoginViewModel with LoginViewModelFactory
+class AppContainer {
+   ...
+   val userRepository = UserRepository(localDataSource, remoteDataSource)
 
-       val loginViewModelFactory = LoginViewModelFactory(userRepository)
-    }
+   val loginViewModelFactory = LoginViewModelFactory(userRepository)
+}
 
-    class LoginActivity: Activity() {
+class LoginActivity: Activity() {
 
-       private lateinit var loginViewModel: LoginViewModel
+   private lateinit var loginViewModel: LoginViewModel
 
-       override fun onCreate(savedInstanceState: Bundle?) {
-           super.onCreate(savedInstanceState)
+   override fun onCreate(savedInstanceState: Bundle?) {
+       super.onCreate(savedInstanceState)
 
-           // Gets LoginViewModelFactory from the application instance of AppContainer
-           // to create a new LoginViewModel instance
-           val appContainer = (application as MyApplication).appContainer
-           loginViewModel = appContainer.loginViewModelFactory.create()
-       }
-    }
+       // Gets LoginViewModelFactory from the application instance of AppContainer
+       // to create a new LoginViewModel instance
+       val appContainer = (application as MyApplication).appContainer
+       loginViewModel = appContainer.loginViewModelFactory.create()
+   }
+}
+```
 
 ### Java
 
-    // AppContainer can now provide instances of LoginViewModel with LoginViewModelFactory
-    public class AppContainer {
-       ...
+```java
+// AppContainer can now provide instances of LoginViewModel with LoginViewModelFactory
+public class AppContainer {
+   ...
 
-       public UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
+   public UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
 
-       public LoginViewModelFactory loginViewModelFactory = new LoginViewModelFactory(userRepository);
-    }
+   public LoginViewModelFactory loginViewModelFactory = new LoginViewModelFactory(userRepository);
+}
 
-    public class MainActivity extends Activity {
+public class MainActivity extends Activity {
 
-       private LoginViewModel loginViewModel;
+   private LoginViewModel loginViewModel;
 
-       @Override
-       protected void onCreate(Bundle savedInstanceState) {
-           super.onCreate(savedInstanceState);
-           setContentView(R.layout.activity_main);
+   @Override
+   protected void onCreate(Bundle savedInstanceState) {
+       super.onCreate(savedInstanceState);
+       setContentView(R.layout.activity_main);
 
-           // Gets LoginViewModelFactory from the application instance of AppContainer
-           // to create a new LoginViewModel instance
-           AppContainer appContainer = ((MyApplication) getApplication()).appContainer;
-           loginViewModel = appContainer.loginViewModelFactory.create();
-       }
-    }
+       // Gets LoginViewModelFactory from the application instance of AppContainer
+       // to create a new LoginViewModel instance
+       AppContainer appContainer = ((MyApplication) getApplication()).appContainer;
+       loginViewModel = appContainer.loginViewModelFactory.create();
+   }
+}
+```
 
 This approach is better than the previous one, but there are still some
 challenges to consider:
@@ -414,47 +444,51 @@ singleton, make it a class with the dependencies the login flow needs from the
 
 ### Kotlin
 
-    class LoginContainer(val userRepository: UserRepository) {
+```kotlin
+class LoginContainer(val userRepository: UserRepository) {
 
-       val loginData = LoginUserData()
+   val loginData = LoginUserData()
 
-       val loginViewModelFactory = LoginViewModelFactory(userRepository)
-    }
+   val loginViewModelFactory = LoginViewModelFactory(userRepository)
+}
 
-    // AppContainer contains LoginContainer now
-    class AppContainer {
-       ...
-       val userRepository = UserRepository(localDataSource, remoteDataSource)
+// AppContainer contains LoginContainer now
+class AppContainer {
+   ...
+   val userRepository = UserRepository(localDataSource, remoteDataSource)
 
-       // LoginContainer will be null when the user is NOT in the login flow
-       var loginContainer: LoginContainer? = null
-    }
+   // LoginContainer will be null when the user is NOT in the login flow
+   var loginContainer: LoginContainer? = null
+}
+```
 
 ### Java
 
-    // Container with Login-specific dependencies
-    class LoginContainer {
+```java
+// Container with Login-specific dependencies
+class LoginContainer {
 
-       private final UserRepository userRepository;
+   private final UserRepository userRepository;
 
-       public LoginContainer(UserRepository userRepository) {
-           this.userRepository = userRepository;
-           loginViewModelFactory = new LoginViewModelFactory(userRepository);
-       }
+   public LoginContainer(UserRepository userRepository) {
+       this.userRepository = userRepository;
+       loginViewModelFactory = new LoginViewModelFactory(userRepository);
+   }
 
-       public LoginUserData loginData = new LoginUserData();
+   public LoginUserData loginData = new LoginUserData();
 
-       public LoginViewModelFactory loginViewModelFactory;
-    }
+   public LoginViewModelFactory loginViewModelFactory;
+}
 
-    // AppContainer contains LoginContainer now
-    public class AppContainer {
-       ...
-       public UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
+// AppContainer contains LoginContainer now
+public class AppContainer {
+   ...
+   public UserRepository userRepository = new UserRepository(localDataSource, remoteDataSource);
 
-       // LoginContainer will be null when the user is NOT in the login flow
-       public LoginContainer loginContainer;
-    }
+   // LoginContainer will be null when the user is NOT in the login flow
+   public LoginContainer loginContainer;
+}
+```
 
 Once you have a container specific to a flow, you have to decide when to create
 and delete the container instance. Because your login flow is self-contained in
@@ -464,62 +498,66 @@ it in `onDestroy`.
 
 ### Kotlin
 
-    class LoginActivity: Activity() {
+```kotlin
+class LoginActivity: Activity() {
 
-       private lateinit var loginViewModel: LoginViewModel
-       private lateinit var loginData: LoginUserData
-       private lateinit var appContainer: AppContainer
+   private lateinit var loginViewModel: LoginViewModel
+   private lateinit var loginData: LoginUserData
+   private lateinit var appContainer: AppContainer
 
-       override fun onCreate(savedInstanceState: Bundle?) {
-           super.onCreate(savedInstanceState)
-           appContainer = (application as MyApplication).appContainer
+   override fun onCreate(savedInstanceState: Bundle?) {
+       super.onCreate(savedInstanceState)
+       appContainer = (application as MyApplication).appContainer
 
-           // Login flow has started. Populate loginContainer in AppContainer
-           appContainer.loginContainer = LoginContainer(appContainer.userRepository)
+       // Login flow has started. Populate loginContainer in AppContainer
+       appContainer.loginContainer = LoginContainer(appContainer.userRepository)
 
-           loginViewModel = appContainer.loginContainer.loginViewModelFactory.create()
-           loginData = appContainer.loginContainer.loginData
-       }
+       loginViewModel = appContainer.loginContainer.loginViewModelFactory.create()
+       loginData = appContainer.loginContainer.loginData
+   }
 
-       override fun onDestroy() {
-           // Login flow is finishing
-           // Removing the instance of loginContainer in the AppContainer
-           appContainer.loginContainer = null
-           super.onDestroy()
-       }
-    }
+   override fun onDestroy() {
+       // Login flow is finishing
+       // Removing the instance of loginContainer in the AppContainer
+       appContainer.loginContainer = null
+       super.onDestroy()
+   }
+}
+```
 
 ### Java
 
-    public class LoginActivity extends Activity {
+```java
+public class LoginActivity extends Activity {
 
-       private LoginViewModel loginViewModel;
-       private LoginData loginData;
-       private AppContainer appContainer;
+   private LoginViewModel loginViewModel;
+   private LoginData loginData;
+   private AppContainer appContainer;
 
-       @Override
-       protected void onCreate(Bundle savedInstanceState) {
-           super.onCreate(savedInstanceState);
-           setContentView(R.layout.activity_main);
+   @Override
+   protected void onCreate(Bundle savedInstanceState) {
+       super.onCreate(savedInstanceState);
+       setContentView(R.layout.activity_main);
 
-           appContainer = ((MyApplication) getApplication()).appContainer;
+       appContainer = ((MyApplication) getApplication()).appContainer;
 
-           // Login flow has started. Populate loginContainer in AppContainer
-           appContainer.loginContainer = new LoginContainer(appContainer.userRepository);
+       // Login flow has started. Populate loginContainer in AppContainer
+       appContainer.loginContainer = new LoginContainer(appContainer.userRepository);
 
-           loginViewModel = appContainer.loginContainer.loginViewModelFactory.create();
-           loginData = appContainer.loginContainer.loginData;
-       }
+       loginViewModel = appContainer.loginContainer.loginViewModelFactory.create();
+       loginData = appContainer.loginContainer.loginData;
+   }
 
-       @Override
-       protected void onDestroy() {
-           // Login flow is finishing
-           // Removing the instance of loginContainer in the AppContainer
-           appContainer.loginContainer = null;
+   @Override
+   protected void onDestroy() {
+       // Login flow is finishing
+       // Removing the instance of loginContainer in the AppContainer
+       appContainer.loginContainer = null;
 
-           super.onDestroy();
-       }
-    }
+       super.onDestroy();
+   }
+}
+```
 
 Like `LoginActivity`, login fragments can access the `LoginContainer` from
 `AppContainer` and use the shared `LoginUserData` instance.
@@ -528,4 +566,4 @@ Because in this case you're dealing with view lifecycle logic, using *lifecycle
 observation* makes sense.
 
 > [!NOTE]
-> **Note:** If you need the container to survive configuration changes, follow the [Saving UI States guide](https://developer.android.com/topic/libraries/architecture/saving-states). You need to handle it the same way you handle process death; otherwise, your app might lose state on devices with less memory.
+> **Note:** If you need the container to survive configuration changes, follow the [Saving UI States guide](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt). You need to handle it the same way you handle process death; otherwise, your app might lose state on devices with less memory.

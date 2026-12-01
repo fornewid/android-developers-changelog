@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camera2/screen-flash-implementat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/camera2/llms.txt
+
 Screen flash, also called front flash or selfie flash, utilizes a phone's screen
 brightness to illuminate the subject when capturing images with the front camera
 in low light conditions. It is available in many native camera apps and social

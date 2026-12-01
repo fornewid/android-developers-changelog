@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-8-0-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 Android Gradle plugin 8.0.0 is a major release that includes a variety of new
 features and improvements.
 
@@ -13,9 +15,9 @@ features and improvements.
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 8.0 | 8.0 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 30.0.3 | 30.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 25.1.8937393 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
+| SDK Build Tools | 30.0.3 | 30.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 25.1.8937393 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
 
 <br />
 
@@ -35,7 +37,7 @@ The following is a list of the patch releases for Android Gradle Plugin
 <br />
 
 For a list of bugs fixed in AGP 8.0.2, see the
-[Android Studio 2022.2.1 closed issues](https://developer.android.com/studio/releases/fixed-bugs/studio/2022.2.1#android-studio-flamingo-patch-2-2022.2.1.20).
+[Android Studio 2022.2.1 closed issues](https://developer.android.com/studio/releases/fixed-bugs/studio/2022.2.1.md.txt#android-studio-flamingo-patch-2-2022.2.1.20).
 
 <br />
 
@@ -102,8 +104,8 @@ prints warnings.
 | `android.r8.failOnMissingClasses` | `true` | AGP 8.0 fails builds that use R8 if there are missing classes to ensure better DEX optimization. To address this, you need to add the missing libraries or `-dontwarn` keep rules. For more details, see [Missing class warnings in R8 shrinker](https://developer.android.com/build/releases/past-releases/agp-7-0-0-release-notes#r8-missing-class-warning). |
 | `android.testConfig.useRelativePath` | `true` | When support for using Android resources, assets, and manifests in unit tests is enabled, AGP 8.0 generates a `test_config.properties` file that contains only relative paths. This ensures that Android unit tests can always use the Gradle build cache. |
 | `android.useNewJarCreator` | `true` | AGP uses the Zipflinger library when creating JAR files to improve build performance. |
-| `android.bundletool.includeRepositoriesInDependencyReport` | `true` | When adding SDK dependency information in AABs and APKs is enabled, AGP 8.0 also adds a list of project repositories to this information. To learn more, see [Dependency information for Play Console](https://developer.android.com/build/dependencies#dependency-info-play). |
-| `android.enableArtProfiles` | `true` | Baseline profiles are now always generated. See [Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview) for details. |
+| `android.bundletool.includeRepositoriesInDependencyReport` | `true` | When adding SDK dependency information in AABs and APKs is enabled, AGP 8.0 also adds a list of project repositories to this information. To learn more, see [Dependency information for Play Console](https://developer.android.com/build/dependencies.md.txt#dependency-info-play). |
+| `android.enableArtProfiles` | `true` | Baseline profiles are now always generated. See [Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt) for details. |
 | `android.enableNewResourceShrinker` | `true` | Use the new resource shinker implementation by default. The new resource shrinker includes support for dynamic features. |
 | `android.enableSourceSetPathsMap` | `true` | Used for computing relative resource path mappings, so Gradle builds are up-to-date more often. |
 | `android.cacheCompileLibResources` | `true` | Compiled library resources can now be cached by default because Gradle tracks resources files relative to the project location. Requires `android.enableSourceSetPathsMap` to be enabled. |
@@ -112,10 +114,10 @@ prints warnings.
 ## New stable flag for execution profile
 
 AGP includes the new flag `android.settings.executionProfile`. Use this flag to
-override the default execution profile from the [`SettingsExtension`](https://developer.android.com/reference/tools/gradle-api/8.0/com/android/build/api/dsl/SettingsExtension). To
-learn more, see the [settings plugin documentation](https://developer.android.com/build/releases/agp-8-0-0-release-notes#settings-plugin).
+override the default execution profile from the [`SettingsExtension`](https://developer.android.com/reference/tools/gradle-api/8.0/com/android/build/api/dsl/SettingsExtension.md.txt). To
+learn more, see the [settings plugin documentation](https://developer.android.com/build/releases/agp-8-0-0-release-notes.md.txt#settings-plugin).
 
-To preview experimental flags, see the [preview release notes](https://developer.android.com/studio/preview/features#experimental-build-flags).
+To preview experimental flags, see the [preview release notes](https://developer.android.com/studio/preview/features.md.txt#experimental-build-flags).
 
 ## Kotlin lazy property assignment not supported
 
@@ -151,18 +153,22 @@ switch among them.
 
 To use the settings plugin, apply the plugin in the `settings.gradle` file:
 
-    apply plugin 'com.android.settings'
+```groovy
+apply plugin 'com.android.settings'
+```
 
 ### Centralize global configurations
 
 To configure global configurations, use the new `android` block in the
 `settings.gradle` file. Here's an example:
 
-    android {
-      compileSdk 31
-      minSdk 28
-      ...
-    }
+```groovy
+android {
+  compileSdk 31
+  minSdk 28
+  ...
+}
+```
 
 ### Tool execution profiles
 
@@ -175,34 +181,38 @@ Only the [R8 tool](https://developer.android.com/studio/build/shrink-code) is su
 Create execution profiles and set the default execution profile in the
 `settings.gradle` file, as shown in the following example:
 
-    android {
-      execution {
-        profiles {
-          high {
-            r8 {
-              jvmOptions += ["-Xms2048m", "-Xmx8192m", "-XX:+HeapDumpOnOutOfMemoryError"]
-              runInSeparateProcess true
-            }
-          }
-          low {
-            r8 {
-              jvmOptions += ["-Xms256m", "-Xmx2048m", "-XX:+HeapDumpOnOutOfMemoryError"]
-              runInSeparateProcess true
-            }
-          }
-          ci {
-            r8.runInSeparateProcess false
-          }
+```groovy
+android {
+  execution {
+    profiles {
+      high {
+        r8 {
+          jvmOptions += ["-Xms2048m", "-Xmx8192m", "-XX:+HeapDumpOnOutOfMemoryError"]
+          runInSeparateProcess true
         }
-        defaultProfile "low"
+      }
+      low {
+        r8 {
+          jvmOptions += ["-Xms256m", "-Xmx2048m", "-XX:+HeapDumpOnOutOfMemoryError"]
+          runInSeparateProcess true
+        }
+      }
+      ci {
+        r8.runInSeparateProcess false
       }
     }
+    defaultProfile "low"
+  }
+}
+```
 
 To override the default profile, select a different profile using the
 `android.experimental.settings.executionProfile` property in the
 `gradle.properties` file:
 
-    android.experimental.settings.executionProfile=high
+```kotlin
+android.experimental.settings.executionProfile=high
+```
 
 You can also set this property using the command line, which lets you set up
 different workflows. For example if you have a continuous integration workflow
@@ -219,7 +229,7 @@ to run Gradle. Android Studio Flamingo bundles JDK 17 and configures Gradle to
 use it by default, which means that most Android Studio users don't need to make
 any configuration changes to their projects.
 
-If you need to manually [set the JDK version](https://developer.android.com/studio/intro/studio-config#jdk) used by AGP inside of Android
+If you need to manually [set the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk) used by AGP inside of Android
 Studio, you need to use JDK 17 or higher.
 
 When using AGP independent of Android Studio, upgrade the JDK version by setting

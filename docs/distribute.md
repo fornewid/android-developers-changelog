@@ -4,19 +4,21 @@ url: https://developer.android.com/distribute
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/distribute/llms.txt
+
 [![](http://developer.android.com/static/distribute/images/heroes/google-play-hero.svg)](https://play.google.com/console)
 
 ### [Distribute on Google Play](https://play.google.com/console)
 
-With the ability to publish rapidly to over 2.5 billion active Android devices, Google Play helps you grow a global audience for your apps and games and earn revenue. [Go to Play Console](https://play.google.com/console) [![](http://developer.android.com/static/images/picto-icons/monetize.svg)](https://developer.android.com/distribute/play-billing)
+With the ability to publish rapidly to over 2.5 billion active Android devices, Google Play helps you grow a global audience for your apps and games and earn revenue. [Go to Play Console](https://play.google.com/console) [![](http://developer.android.com/static/images/picto-icons/monetize.svg)](https://developer.android.com/distribute/play-billing.md.txt)
 
-### [Monetization](https://developer.android.com/distribute/play-billing)
+### [Monetization](https://developer.android.com/distribute/play-billing.md.txt)
 
-[Sell digital subscriptions and in-app content in 135 countries with hundreds of payment methods on our safe and trusted commerce platform.](https://developer.android.com/distribute/play-billing) [Explore monetization](https://developer.android.com/distribute/play-billing) [![](http://developer.android.com/static/images/picto-icons/security.svg)](https://developer.android.com/google/play/integrity)
+[Sell digital subscriptions and in-app content in 135 countries with hundreds of payment methods on our safe and trusted commerce platform.](https://developer.android.com/distribute/play-billing.md.txt) [Explore monetization](https://developer.android.com/distribute/play-billing.md.txt) [![](http://developer.android.com/static/images/picto-icons/security.svg)](https://developer.android.com/google/play/integrity.md.txt)
 
-### [Security](https://developer.android.com/google/play/integrity)
+### [Security](https://developer.android.com/google/play/integrity.md.txt)
 
-[Detect potential threats to your apps and games and protect your users with the Play Integrity API. Prevent unauthorized access with Google Play's automatic protection.](https://developer.android.com/google/play/integrity) [Enhance app security](https://developer.android.com/google/play/integrity) [![](http://developer.android.com/static/images/picto-icons/quality.svg)](https://developer.android.com/quality)
+[Detect potential threats to your apps and games and protect your users with the Play Integrity API. Prevent unauthorized access with Google Play's automatic protection.](https://developer.android.com/google/play/integrity.md.txt) [Enhance app security](https://developer.android.com/google/play/integrity.md.txt) [![](http://developer.android.com/static/images/picto-icons/quality.svg)](https://developer.android.com/quality)
 
 ### [Quality](https://developer.android.com/quality)
 
@@ -34,31 +36,31 @@ With the ability to publish rapidly to over 2.5 billion active Android devices, 
 
 Guides
 
-### [Play requirements](http://developer.android.com/google/play/requirements/target-sdk)
+### [Play requirements](http://developer.android.com/google/play/requirements/target-sdk.md.txt)
 
 Meet target API level requirements Guides
 
-### [Play Feature Delivery](http://developer.android.com/guide/playcore/feature-delivery)
+### [Play Feature Delivery](http://developer.android.com/guide/playcore/feature-delivery.md.txt)
 
 Customize delivery of on-demand features Guides
 
-### [Play Asset Delivery](http://developer.android.com/guide/playcore/asset-delivery)
+### [Play Asset Delivery](http://developer.android.com/guide/playcore/asset-delivery.md.txt)
 
 Customize delivery of assets for games Guides
 
-### [Play in-app updates](http://developer.android.com/guide/playcore/in-app-updates)
+### [Play in-app updates](http://developer.android.com/guide/playcore/in-app-updates.md.txt)
 
 Prompt users to update your app Guides
 
-### [Play in-app install prompts](http://developer.android.com/guide/playcore/install-prompt)
+### [Play in-app install prompts](http://developer.android.com/guide/playcore/install-prompt.md.txt)
 
 Prompt users to install your app on other devices Guides
 
-### [Play app distribution](http://developer.android.com/google/play/app-updates)
+### [Play app distribution](http://developer.android.com/google/play/app-updates.md.txt)
 
 Learn more about Play distribution Guides
 
-### [Play Points](http://developer.android.com/guide/playpoints)
+### [Play Points](http://developer.android.com/guide/playpoints.md.txt)
 
 Reward users and boost retention ![](http://developer.android.com/static/images/picto-icons/core-library.svg)
 
@@ -66,15 +68,15 @@ Reward users and boost retention ![](http://developer.android.com/static/images/
 
 API Reference
 
-### [Play Feature Delivery library](http://developer.android.com/reference/com/google/android/play/core/classes-feature_delivery)
+### [Play Feature Delivery library](http://developer.android.com/reference/com/google/android/play/core/classes-feature_delivery.md.txt)
 
 Customize delivery of on-demand features API Reference
 
-### [Play Asset Delivery library](http://developer.android.com/reference/com/google/android/play/core/classes-asset_delivery)
+### [Play Asset Delivery library](http://developer.android.com/reference/com/google/android/play/core/classes-asset_delivery.md.txt)
 
 Customize delivery of assets for games API Reference
 
-### [Play in-app updates library](http://developer.android.com/reference/com/google/android/play/core/classes-in_app_updates)
+### [Play in-app updates library](http://developer.android.com/reference/com/google/android/play/core/classes-in_app_updates.md.txt)
 
 Prompt users to update your app ![](http://developer.android.com/static/images/picto-icons/engagement.svg)
 
@@ -86,27 +88,27 @@ Prompt users to update your app ![](http://developer.android.com/static/images/p
 
 Guides
 
-### [Play Engage SDK](http://developer.android.com/guide/playcore/engage)
+### [Play Engage SDK](http://developer.android.com/guide/playcore/engage.md.txt)
 
 Re-engage users across on-device surfaces Guides
 
-### [Play in-app reviews](http://developer.android.com/guide/playcore/in-app-review)
+### [Play in-app reviews](http://developer.android.com/guide/playcore/in-app-review.md.txt)
 
 Prompt users to rate your app Guides
 
-### [Play Install Referrer](http://developer.android.com/google/play/installreferrer)
+### [Play Install Referrer](http://developer.android.com/google/play/installreferrer.md.txt)
 
 Retrieve referral content from Play Guides
 
-### [Play Asset Delivery](http://developer.android.com/guide/playcore/asset-delivery)
+### [Play Asset Delivery](http://developer.android.com/guide/playcore/asset-delivery.md.txt)
 
 Customize delivery of assets for games Guides
 
-### [Play Games Services](http://developer.android.com/games/pgs/overview)
+### [Play Games Services](http://developer.android.com/games/pgs/overview.md.txt)
 
 Integrate popular gaming features Guides
 
-### [Play Games on PC](http://developer.android.com/games/playgames/overview)
+### [Play Games on PC](http://developer.android.com/games/playgames/overview.md.txt)
 
 Seamless cross-platform gameplay on PC ![](http://developer.android.com/static/images/picto-icons/core-library.svg)
 
@@ -114,7 +116,7 @@ Seamless cross-platform gameplay on PC ![](http://developer.android.com/static/i
 
 API Reference
 
-### [Play Games Services](http://developer.android.com/games/reference)
+### [Play Games Services](http://developer.android.com/games/reference.md.txt)
 
 Integrate popular gaming features API Reference
 
@@ -122,15 +124,15 @@ Integrate popular gaming features API Reference
 
 Re-engage users across on-device surfaces API Reference
 
-### [Play in-app reviews library](http://developer.android.com/reference/com/google/android/play/core/classes-in_app_reviews)
+### [Play in-app reviews library](http://developer.android.com/reference/com/google/android/play/core/classes-in_app_reviews.md.txt)
 
 Prompt users to rate your app API Reference
 
-### [Play Install Referrer library](http://developer.android.com/reference/com/android/installreferrer/packages)
+### [Play Install Referrer library](http://developer.android.com/reference/com/android/installreferrer/packages.md.txt)
 
 Retrieve referral content from Play API Reference
 
-### [Play Asset Delivery library](http://developer.android.com/reference/com/google/android/play/core/packages-asset_delivery)
+### [Play Asset Delivery library](http://developer.android.com/reference/com/google/android/play/core/packages-asset_delivery.md.txt)
 
 Customize delivery of assets for games ![](http://developer.android.com/static/images/picto-icons/monetize.svg)
 
@@ -142,7 +144,7 @@ Customize delivery of assets for games ![](http://developer.android.com/static/i
 
 Guides
 
-### [Play Billing](http://developer.android.com/distribute/play-billing)
+### [Play Billing](http://developer.android.com/distribute/play-billing.md.txt)
 
 Sell digital in-app products and subscriptions Guides
 
@@ -154,7 +156,7 @@ Test your Play Billing Library integration ![](http://developer.android.com/stat
 
 API Reference
 
-### [Play Billing Library](http://developer.android.com/reference/com/android/billingclient/classes)
+### [Play Billing Library](http://developer.android.com/reference/com/android/billingclient/classes.md.txt)
 
 Sell digital in-app products and subscriptions ![](http://developer.android.com/static/images/picto-icons/code-2.svg)
 
@@ -186,15 +188,15 @@ Codelab for adding pre-order offers for one-time products ![](http://developer.a
 
 Guides
 
-### [Play Policies](http://developer.android.com/distribute/play-policies)
+### [Play Policies](http://developer.android.com/distribute/play-policies.md.txt)
 
 Offer a safe and trusted experience Guides
 
-### [Play integrity and signing](http://developer.android.com/google/play/integrity)
+### [Play integrity and signing](http://developer.android.com/google/play/integrity.md.txt)
 
 Learn about Play integrity and signing services Guides
 
-### [Play Integrity API](http://developer.android.com/google/play/integrity/overview)
+### [Play Integrity API](http://developer.android.com/google/play/integrity/overview.md.txt)
 
 Detect threats and protect your app Guides
 
@@ -206,7 +208,7 @@ Prevent unauthorized access Guides
 
 Securely manage your app signing keys Guides
 
-### [Play Age Signals API](http://developer.android.com/google/play/age-signals/overview)
+### [Play Age Signals API](http://developer.android.com/google/play/age-signals/overview.md.txt)
 
 Retrieve age-related signals for users ![](http://developer.android.com/static/images/picto-icons/core-library.svg)
 
@@ -214,11 +216,11 @@ Retrieve age-related signals for users ![](http://developer.android.com/static/i
 
 API Reference
 
-### [Play Integrity API reference](http://developer.android.com/google/play/integrity/reference/com/google/android/play/core/packages)
+### [Play Integrity API reference](http://developer.android.com/google/play/integrity/reference/com/google/android/play/core/packages.md.txt)
 
 Detect threats and protect your app API Reference
 
-### [Play Age Signals API reference](http://developer.android.com/google/play/age-signals/release-notes)
+### [Play Age Signals API reference](http://developer.android.com/google/play/age-signals/release-notes.md.txt)
 
 Retrieve age-related signals for users ![](http://developer.android.com/static/images/picto-icons/tools.svg)
 
@@ -230,11 +232,11 @@ Retrieve age-related signals for users ![](http://developer.android.com/static/i
 
 Guides
 
-### [Android App Bundles](http://developer.android.com/guide/app-bundle)
+### [Android App Bundles](http://developer.android.com/guide/app-bundle.md.txt)
 
 Build and publish you app bundles Guides
 
-### [Brand \& marketing](http://developer.android.com/distribute/marketing-tools)
+### [Brand \& marketing](http://developer.android.com/distribute/marketing-tools.md.txt)
 
 Prepare promotional assets Guides
 
@@ -242,7 +244,7 @@ Prepare promotional assets Guides
 
 Publish and manage apps on your Play Console Guides
 
-### [Play Services](http://developer.android.com/distribute/play-services)
+### [Play Services](http://developer.android.com/distribute/play-services.md.txt)
 
 Build your Android app with Google SDKs ![](http://developer.android.com/static/images/picto-icons/core-library.svg)
 

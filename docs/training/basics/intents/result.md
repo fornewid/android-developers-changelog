@@ -4,6 +4,8 @@ url: https://developer.android.com/training/basics/intents/result
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/basics/intents/llms.txt
+
 Starting another activity, whether it is one within your app or from another
 app,
 doesn't need to be a one-way operation. You can also start an activity
@@ -13,13 +15,13 @@ for the user to select a contact, and then receive the contact
 details as a result.
 
 While the underlying
-[`startActivityForResult()`](https://developer.android.com/reference/android/app/Activity#startActivityForResult(android.content.Intent,%20int))
+[`startActivityForResult()`](https://developer.android.com/reference/android/app/Activity.md.txt#startActivityForResult(android.content.Intent,%20int))
 and
-[`onActivityResult()`](https://developer.android.com/reference/android/app/Activity#onActivityResult(int,%20int,%20android.content.Intent))
+[`onActivityResult()`](https://developer.android.com/reference/android/app/Activity.md.txt#onActivityResult(int,%20int,%20android.content.Intent))
 APIs are available on the `Activity` class on all API levels, Google strongly
 recommends using the Activity Result APIs introduced in AndroidX
-[`Activity`](https://developer.android.com/jetpack/androidx/releases/activity)
-and [`Fragment`](https://developer.android.com/jetpack/androidx/releases/fragment) classes.
+[`Activity`](https://developer.android.com/jetpack/androidx/releases/activity.md.txt)
+and [`Fragment`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt) classes.
 
 The Activity Result APIs provide components for registering for a result,
 launching the activity that produces the result, and handling the result once it
@@ -40,27 +42,27 @@ activity is created, even if the logic of launching the other activity only
 happens based on user input or other business logic.
 
 When in a
-[`ComponentActivity`](https://developer.android.com/reference/androidx/activity/ComponentActivity) or a
-[`Fragment`](https://developer.android.com/reference/androidx/fragment/app/Fragment), the Activity Result
+[`ComponentActivity`](https://developer.android.com/reference/androidx/activity/ComponentActivity.md.txt) or a
+[`Fragment`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt), the Activity Result
 APIs provide a
-[`registerForActivityResult()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCaller#public-methods_1)
+[`registerForActivityResult()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCaller.md.txt#public-methods_1)
 API for registering the result callback. `registerForActivityResult()` takes an
-[`ActivityResultContract`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract)
+[`ActivityResultContract`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract.md.txt)
 and an
-[`ActivityResultCallback`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCallback)
+[`ActivityResultCallback`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCallback.md.txt)
 and returns an
-[`ActivityResultLauncher`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher),
+[`ActivityResultLauncher`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher.md.txt),
 which you use to launch the other activity.
 
 An `ActivityResultContract` defines the input type needed to produce a result
 along with the output type of the result. The APIs provide
-[default contracts](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts)
+[default contracts](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.md.txt)
 for basic intent actions like taking a picture, requesting permissions, and so
 on. You can also
-[create a custom contract](https://developer.android.com/training/basics/intents/result#custom).
+[create a custom contract](https://developer.android.com/training/basics/intents/result.md.txt#custom).
 
 `ActivityResultCallback` is a single method interface with an
-[`onActivityResult()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCallback#onActivityResult(kotlin.Any))
+[`onActivityResult()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCallback.md.txt#onActivityResult(kotlin.Any))
 method that takes an object of the output type defined in the
 `ActivityResultContract`:
 
@@ -99,7 +101,7 @@ is created, letting it be used directly when declaring member variables
 for the returned `ActivityResultLauncher` instances.
 
 > [!NOTE]
-> **Note:** You must call `registerForActivityResult()` before the fragment or activity is created, but you can't launch the `ActivityResultLauncher` until the fragment or activity's [`Lifecycle`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle) has reached [`CREATED`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State#CREATED).
+> **Note:** You must call `registerForActivityResult()` before the fragment or activity is created, but you can't launch the `ActivityResultLauncher` until the fragment or activity's [`Lifecycle`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.md.txt) has reached [`CREATED`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State.md.txt#CREATED).
 
 ## Launch an activity for result
 
@@ -109,7 +111,7 @@ is the responsibility of the returned `ActivityResultLauncher` instance.
 
 If input exists, the launcher takes the input that matches the type of the
 `ActivityResultContract`. Calling
-[`launch()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher#launch(I))
+[`launch()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher.md.txt#launch(I))
 starts the process of producing the result. When the user is done with the
 subsequent activity and returns, the `onActivityResult()` from the
 `ActivityResultCallback` is then executed, as shown in the following example:
@@ -163,9 +165,9 @@ public void onCreate(@Nullable Bundle savedInstanceState) {
 ```
 
 An overloaded version of
-[`launch()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher#launch(I,%20androidx.core.app.ActivityOptionsCompat))
+[`launch()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher.md.txt#launch(I,%20androidx.core.app.ActivityOptionsCompat))
 lets you pass an
-[`ActivityOptionsCompat`](https://developer.android.com/reference/androidx/core/app/ActivityOptionsCompat)
+[`ActivityOptionsCompat`](https://developer.android.com/reference/androidx/core/app/ActivityOptionsCompat.md.txt)
 in addition to the input.
 
 > [!NOTE]
@@ -174,15 +176,15 @@ in addition to the input.
 ## Receive an activity result in a separate class
 
 While the `ComponentActivity` and `Fragment` classes implement the
-[`ActivityResultCaller`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCaller)
+[`ActivityResultCaller`](https://developer.android.com/reference/androidx/activity/result/ActivityResultCaller.md.txt)
 interface to let you use the `registerForActivityResult()` APIs, you can also
 receive the activity result in a separate class that doesn't implement
 `ActivityResultCaller` by using
-[`ActivityResultRegistry`](https://developer.android.com/reference/androidx/activity/result/ActivityResultRegistry)
+[`ActivityResultRegistry`](https://developer.android.com/reference/androidx/activity/result/ActivityResultRegistry.md.txt)
 directly.
 
 For example, you might want to implement a
-[`LifecycleObserver`](https://developer.android.com/reference/kotlin/androidx/lifecycle/LifecycleObserver)
+[`LifecycleObserver`](https://developer.android.com/reference/kotlin/androidx/lifecycle/LifecycleObserver.md.txt)
 that handles registering a contract along with launching the launcher:
 
 ### Kotlin
@@ -282,7 +284,7 @@ the APIs that take a `LifecycleOwner`, as the `LifecycleOwner` automatically
 removes your registered launcher when the `Lifecycle` is destroyed. However,
 in cases where a `LifecycleOwner` isn't available, each
 `ActivityResultLauncher` class lets you manually call
-[`unregister()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher#unregister())
+[`unregister()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher.md.txt#unregister())
 as an alternative.
 
 ## Test
@@ -295,7 +297,7 @@ activity result calls without actually launching another activity.
 
 When [testing your app's fragments](https://developer.android.com/training/basics/fragments/testing), you
 provide a test `ActivityResultRegistry` using a
-[`FragmentFactory`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory) to pass
+[`FragmentFactory`](https://developer.android.com/reference/androidx/fragment/app/FragmentFactory.md.txt) to pass
 in the `ActivityResultRegistry` to the fragment's constructor.
 
 > [!NOTE]
@@ -358,61 +360,65 @@ public class MyFragment extends Fragment {
 
 When creating a test-specific `ActivityResultRegistry`, you must implement
 the
-[`onLaunch()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultRegistry#onLaunch(int,androidx.activity.result.contract.ActivityResultContract%3CI,O%3E,I,androidx.core.app.ActivityOptionsCompat))
+[`onLaunch()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultRegistry.md.txt#onLaunch(int,androidx.activity.result.contract.ActivityResultContract%3CI,O%3E,I,androidx.core.app.ActivityOptionsCompat))
 method. Instead of calling `startActivityForResult()`, your test
 implementation can call
-[`dispatchResult()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultRegistry#dispatchResult(int,%20O))
+[`dispatchResult()`](https://developer.android.com/reference/androidx/activity/result/ActivityResultRegistry.md.txt#dispatchResult(int,%20O))
 directly, providing the exact results you want to use in your test:
 
-    val testRegistry = object : ActivityResultRegistry() {
-        override fun <I, O> onLaunch(
-                requestCode: Int,
-                contract: ActivityResultContract<I, O>,
-                input: I,
-                options: ActivityOptionsCompat?
-        ) {
-            dispatchResult(requestCode, expectedResult)
-        }
+```kotlin
+val testRegistry = object : ActivityResultRegistry() {
+    override fun <I, O> onLaunch(
+            requestCode: Int,
+            contract: ActivityResultContract<I, O>,
+            input: I,
+            options: ActivityOptionsCompat?
+    ) {
+        dispatchResult(requestCode, expectedResult)
     }
+}
+```
 
 The complete test creates the expected result, constructs a test
 `ActivityResultRegistry`, passes it to the fragment, triggers the launcher
 either directly or using other test APIs such as Espresso, and then verifies
 the results:
 
-    @Test
-    fun activityResultTest {
-        // Create an expected result Bitmap
-        val expectedResult = Bitmap.createBitmap(1, 1, Bitmap.Config.RGBA_F16)
+```kotlin
+@Test
+fun activityResultTest {
+    // Create an expected result Bitmap
+    val expectedResult = Bitmap.createBitmap(1, 1, Bitmap.Config.RGBA_F16)
 
-        // Create the test ActivityResultRegistry
-        val testRegistry = object : ActivityResultRegistry() {
-                override fun <I, O> onLaunch(
-                requestCode: Int,
-                contract: ActivityResultContract<I, O>,
-                input: I,
-                options: ActivityOptionsCompat?
-            ) {
-                dispatchResult(requestCode, expectedResult)
-            }
-        }
-
-        // Use the launchFragmentInContainer method that takes a
-        // lambda to construct the Fragment with the testRegistry
-        with(launchFragmentInContainer { MyFragment(testRegistry) }) {
-                onFragment { fragment ->
-                    // Trigger the ActivityResultLauncher
-                    fragment.takePicture()
-                    // Verify the result is set
-                    assertThat(fragment.thumbnailLiveData.value)
-                            .isSameInstanceAs(expectedResult)
-                }
+    // Create the test ActivityResultRegistry
+    val testRegistry = object : ActivityResultRegistry() {
+            override fun <I, O> onLaunch(
+            requestCode: Int,
+            contract: ActivityResultContract<I, O>,
+            input: I,
+            options: ActivityOptionsCompat?
+        ) {
+            dispatchResult(requestCode, expectedResult)
         }
     }
 
+    // Use the launchFragmentInContainer method that takes a
+    // lambda to construct the Fragment with the testRegistry
+    with(launchFragmentInContainer { MyFragment(testRegistry) }) {
+            onFragment { fragment ->
+                // Trigger the ActivityResultLauncher
+                fragment.takePicture()
+                // Verify the result is set
+                assertThat(fragment.thumbnailLiveData.value)
+                        .isSameInstanceAs(expectedResult)
+            }
+    }
+}
+```
+
 ## Create a custom contract
 
-While [`ActivityResultContracts`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts)
+While [`ActivityResultContracts`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.md.txt)
 contains a number of prebuilt `ActivityResultContract` classes for use, you can
 provide your own contracts that provide the precise type-safe API you need.
 
@@ -421,18 +427,18 @@ using `Void` as the input type if you
 don't require any input (in Kotlin, use either `Void?` or `Unit`).
 
 Each contract must implement the
-[`createIntent()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract#createIntent(android.content.Context,kotlin.Any))
+[`createIntent()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract.md.txt#createIntent(android.content.Context,kotlin.Any))
 method, which takes a `Context` and the input and constructs the `Intent` that
 is used
 with `startActivityForResult()`.
 
 Each contract must also implement
-[`parseResult()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract#parseResult(kotlin.Int,android.content.Intent)),
+[`parseResult()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract.md.txt#parseResult(kotlin.Int,android.content.Intent)),
 which produces the output from the given `resultCode`, such as
 `Activity.RESULT_OK` or `Activity.RESULT_CANCELED`, and the `Intent`.
 
 Contracts can optionally implement
-[`getSynchronousResult()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract#getSynchronousResult(android.content.Context,kotlin.Any))
+[`getSynchronousResult()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract.md.txt#getSynchronousResult(android.content.Context,kotlin.Any))
 if it is possible to determine the result for a given input without
 needing to call `createIntent()`, start the other activity, and use
 `parseResult()` to build the result.
@@ -480,10 +486,10 @@ public class PickRingtone extends ActivityResultContract<Integer, Uri> {
 ```
 
 If you don't need a custom contract, you can use the
-[`StartActivityForResult`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.StartActivityForResult)
+[`StartActivityForResult`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.StartActivityForResult.md.txt)
 contract. This is a generic contract that takes any `Intent` as an input and
 returns an
-[`ActivityResult`](https://developer.android.com/reference/androidx/activity/result/ActivityResult),
+[`ActivityResult`](https://developer.android.com/reference/androidx/activity/result/ActivityResult.md.txt),
 letting you extract the `resultCode` and `Intent` as part of your callback,
 as shown in the following example:
 

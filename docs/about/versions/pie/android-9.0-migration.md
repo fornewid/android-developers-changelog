@@ -4,12 +4,14 @@ url: https://developer.android.com/about/versions/pie/android-9.0-migration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/pie/llms.txt
+
 Android 9 (API level 28) introduces new features and APIs that
 you can take advantage of in your apps, as well as new behavior changes.
 This document gives you an overview of the steps to migrate
 your apps to Android 9 across two key phases:
 
-1. [Ensure basic compatibility with Android 9](https://developer.android.com/about/versions/pie/android-9.0-migration#ct)
+1. [Ensure basic compatibility with Android 9](https://developer.android.com/about/versions/pie/android-9.0-migration.md.txt#ct)
 
    Verify that your existing app is fully functional on the new version of the platform.
    At this stage, you do not use new APIs or change your app's `targetSdkVersion`,
@@ -30,13 +32,13 @@ Pixel devices](https://developers.google.com/android/images). General instructio
 flashing a system image are [here](https://developers.google.com/android/images#instructions).
 
 You can also download the Android 9 system image for the Android Emulator. It's listed in the
-[SDK Manager](https://developer.android.com/studio/intro/update#sdk-manager) under
+[SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) under
 **Android API 28** as **Google APIs Intel x86 Atom System Image**.
 
 **Note:** The Android 9 emulator system image is available for download in
 [Android Studio 3.1](https://developer.android.com/studio/preview) and higher;
 [Android Studio 3.2](https://developer.android.com/studio/preview) provides maximum compatibility.
-For more information, see [Get the Android 9 SDK](https://developer.android.com/about/versions/pie/android-9.0-migration#ptb).
+For more information, see [Get the Android 9 SDK](https://developer.android.com/about/versions/pie/android-9.0-migration.md.txt#ptb).
 
 ## Ensure compatibility with Android 9
 
@@ -49,7 +51,7 @@ change your `targetSdkVersion`.
 ### Perform compatibility testing
 
 For the most part, testing compatibility with Android 9
-entails the same type of testing you perform when preparing to release your app. This is a good time to review the [Core App Quality Guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and [Best Practices for Testing](https://developer.android.com/training/testing).
+entails the same type of testing you perform when preparing to release your app. This is a good time to review the [Core App Quality Guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and [Best Practices for Testing](https://developer.android.com/training/testing.md.txt).
 
 However, there's another aspect to testing: Android 9 introduces changes to the Android
 platform that can affect your app's behavior or break the app altogether, even if you do not change
@@ -61,14 +63,14 @@ running on Android 9 devices.
 
 | Change | Summary |
 |---|---|
-| Restrictions on non-SDK interfaces | Access to specific non-SDK interfaces is now blocked, whether the access is direct, via JNI, or via reflection. Attempts to access restricted interfaces generates errors such as `NoSuchFieldException` and `NoSuchMethodException`. See [Restrictions on non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces) for details. |
+| Restrictions on non-SDK interfaces | Access to specific non-SDK interfaces is now blocked, whether the access is direct, via JNI, or via reflection. Attempts to access restricted interfaces generates errors such as `NoSuchFieldException` and `NoSuchMethodException`. See [Restrictions on non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt) for details. |
 | Removal of Crypto provider | Starting in Android 9, Crypto JCA provider has been removed. Calls to `SecureRandom.getInstance("SHA1PRNG", "Crypto")` will throw `NoSuchProviderException`. |
 | Stricter UTF-8 decoder | In Android 9, the UTF-8 decoder for Java language is stricter and follows the Unicode standard. |
 | Access to camera, microphone, and sensors blocked for idle apps | While apps are idle, they can no longer access camera, microphone, or SensorManager sensors. |
 
 
 For a more extensive list of behavior changes for all apps running on Android 9,
-see [the Behavior Changes](https://developer.android.com/about/versions/pie/android-9.0-changes-all) document.
+see [the Behavior Changes](https://developer.android.com/about/versions/pie/android-9.0-changes-all.md.txt) document.
 
 ## Update your target version and use Android P features
 
@@ -79,10 +81,10 @@ and adding new features available in Android 9.
 In addition to offering you new APIs, Android 9 introduces some behavior
 changes when you update your `targetSdkVersion` to 28. Because some behavior changes
 might require code changes to avoid breakage, you should first understand how your app might be
-affected when you change the `targetSdkVersion` by reviewing all [behavior changes for apps targeting Android 9](https://developer.android.com/about/versions/pie/android-9.0-changes-28).
+affected when you change the `targetSdkVersion` by reviewing all [behavior changes for apps targeting Android 9](https://developer.android.com/about/versions/pie/android-9.0-changes-28.md.txt).
 
 **Note:** The steps described above to
-[ensure platform compatibility](https://developer.android.com/about/versions/pie/android-9.0-migration#tfc) are prerequisite
+[ensure platform compatibility](https://developer.android.com/about/versions/pie/android-9.0-migration.md.txt#tfc) are prerequisite
 to targeting your app to Android 9, so be sure to complete those steps first.
 ![Update target version and use Android 9 features step-by-step](https://developer.android.com/static/images/about/versions/pie/o-building-flow.svg)
 
@@ -127,7 +129,7 @@ when `targetSdkVersion` is set to 28.
 
 
 For a more extensive list of behavior changes for apps targeting Android 9,
-see [Behavior Changes](https://developer.android.com/about/versions/pie/android-9.0-changes-28) document.
+see [Behavior Changes](https://developer.android.com/about/versions/pie/android-9.0-changes-28.md.txt) document.
 
 To explore the new features and APIs available Android 9, see
-[Android 9 Features and APIs](https://developer.android.com/about/versions/pie/android-9.0).
+[Android 9 Features and APIs](https://developer.android.com/about/versions/pie/android-9.0.md.txt).

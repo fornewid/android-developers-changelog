@@ -36,7 +36,7 @@ change your `targetSdkVersion`.
 - Or download the Android 8.0 system image for the Android Emulator. It's listed in the [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) under **Android 8.0** as **Google APIs Intel x86 Atom System Image** .
 
   **Note:** The Android 8.0 system image is available for download from
-  [Android Studio 3.0](https://developer.android.com/studio/preview.md.txt) and higher.
+  [Android Studio 3.0](https://developer.android.com/studio/preview) and higher.
   For more information, see the section below to [get the Android 8.0 SDK](https://developer.android.com/about/versions/oreo/android-8.0-migration.md.txt#ptb).
 
 ### Perform compatibility testing

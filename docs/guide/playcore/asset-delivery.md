@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/playcore/asset-delivery
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/playcore/asset-delivery/llms.txt
+
 [Video](https://www.youtube.com/watch?v=AJmMD-UIcd0)
 
 ### Play Asset Delivery
@@ -12,7 +14,7 @@ source: md.txt
 
 Play Asset Delivery uses asset packs, which are composed of assets (such as textures, shaders, and sounds), but no executable code. Through Dynamic Delivery, you can customize how and when each asset pack is downloaded onto a device according to three delivery modes: install-time, fast-follow, and on-demand.
 
-If you want to jump directly to implementing PAD in your game, see [Next step](https://developer.android.com/guide/playcore/asset-delivery#next-step-instructions).
+If you want to jump directly to implementing PAD in your game, see [Next step](https://developer.android.com/guide/playcore/asset-delivery.md.txt#next-step-instructions).
 ![](http://developer.android.com/static/images/picto-icons/distribution.svg)
 
 #### Single publishing artifact
@@ -43,7 +45,7 @@ Let Play auto-update your game assets with advanced compression and delta patchi
 
 **`on-demand`** asset packs are downloaded while the app is running.
 
-Asset packs configured as `fast-follow` and `on-demand` are served as archive files by the Google Play Store (and not as split APKs). These packs are then expanded in the app's internal storage. You can query the location of asset packs served this way using the [Play Asset Delivery Library](https://developer.android.com/guide/playcore#java-kotlin-asset-delivery). The app can't assume the existence of these files or their locations because these files may be deleted by the user or moved by the Play Asset Delivery Library across play sessions. Even though these files are writable by the app, you should treat them as read-only since asset pack patches depend on the integrity of these files. These packs do not contribute to the app size listed on the Google Play Store.
+Asset packs configured as `fast-follow` and `on-demand` are served as archive files by the Google Play Store (and not as split APKs). These packs are then expanded in the app's internal storage. You can query the location of asset packs served this way using the [Play Asset Delivery Library](https://developer.android.com/guide/playcore.md.txt#java-kotlin-asset-delivery). The app can't assume the existence of these files or their locations because these files may be deleted by the user or moved by the Play Asset Delivery Library across play sessions. Even though these files are writable by the app, you should treat them as read-only since asset pack patches depend on the integrity of these files. These packs do not contribute to the app size listed on the Google Play Store.
 
 When using Play Asset Delivery in an [instant app](https://developer.android.com/gtopic/google-play-instant/overview), on-demand is the only supported mode.
 
@@ -93,7 +95,7 @@ Build Play Asset Delivery into your game or app using one of the following:
 
 ## Terms of service and data safety
 
-By accessing or using the Play Asset Delivery Library, you agree to the [Play Core Software Development Kit Terms of Service](https://developer.android.com/guide/playcore#license). Please read and understand all applicable terms and policies before accessing the library.
+By accessing or using the Play Asset Delivery Library, you agree to the [Play Core Software Development Kit Terms of Service](https://developer.android.com/guide/playcore.md.txt#license). Please read and understand all applicable terms and policies before accessing the library.
 
 The Play Core libraries are your app's runtime interface with the Google Play Store. As such, when you use Play Core in your app, the Play Store runs its own processes, which include handling data as governed by the [Google Play Terms of Service](https://play.google.com/about/play-terms/index.html). The information below describes how the Play Core libraries handle data to process specific requests from your app.
 
@@ -110,27 +112,27 @@ While we aim to be as transparent as possible, you are solely responsible for de
 
 ## More resources
 
-[![](http://developer.android.com/static/images/distribute/stories/Devsisters_PAD_thumbnail.png)](http://developer.android.com/stories/games/devsisters) Case Study
+[![](http://developer.android.com/static/images/distribute/stories/Devsisters_PAD_thumbnail.png)](http://developer.android.com/stories/games/devsisters.md.txt) Case Study
 
 #### Cookie Run: OvenBreak saves over $200K CDN cost with Play Asset Delivery
 
-Devsisters is a mobile game developer and publisher, producing casual games based on the Cookie Run IP. Learn how they decreased their game's unnecessary resources with Play Asset Delivery. [Learn more](http://developer.android.com/stories/games/devsisters) [![](http://developer.android.com/static/images/cards/distribute/stories/cat-daddy-games-logo.png)](http://developer.android.com/stories/games/cat-daddy) Case Study
+Devsisters is a mobile game developer and publisher, producing casual games based on the Cookie Run IP. Learn how they decreased their game's unnecessary resources with Play Asset Delivery. [Learn more](http://developer.android.com/stories/games/devsisters.md.txt) [![](http://developer.android.com/static/images/cards/distribute/stories/cat-daddy-games-logo.png)](http://developer.android.com/stories/games/cat-daddy.md.txt) Case Study
 
 #### 2K delivers higher quality graphics with Play Asset Delivery
 
-Cat Daddy Games is a wholly-owned 2K studio based in Kirkland, Washington. The teams behind the NBA 2K Mobile, NBA SuperCard, and WWE SuperCard series were looking for a solution to improve the overall quality of their games for users, [Learn more](http://developer.android.com/stories/games/cat-daddy) [![](http://developer.android.com/static/images/cards/distribute/stories/cdpr-thumbnail.png)](http://developer.android.com/stories/games/cdpr) Case Study
+Cat Daddy Games is a wholly-owned 2K studio based in Kirkland, Washington. The teams behind the NBA 2K Mobile, NBA SuperCard, and WWE SuperCard series were looking for a solution to improve the overall quality of their games for users, [Learn more](http://developer.android.com/stories/games/cat-daddy.md.txt) [![](http://developer.android.com/static/images/cards/distribute/stories/cdpr-thumbnail.png)](http://developer.android.com/stories/games/cdpr.md.txt) Case Study
 
 #### CD Projekt RED reduces update size by 90% and increases update rates by 10% with Play Asset Delivery
 
-Based in Warsaw, Poland, game developer CD Projekt RED (CDPR) reimagined their mini-game in The Witcher 3, GWENT: The Witcher Card Game, to launch as a standalone free-to-play title on Google Play in March of 2020. [Learn more](http://developer.android.com/stories/games/cdpr) [![](http://developer.android.com/static/images/cards/distribute/stories/puzzle-kids-framed.png)](http://developer.android.com/stories/games/rv-appstudios-pad) Case study
+Based in Warsaw, Poland, game developer CD Projekt RED (CDPR) reimagined their mini-game in The Witcher 3, GWENT: The Witcher Card Game, to launch as a standalone free-to-play title on Google Play in March of 2020. [Learn more](http://developer.android.com/stories/games/cdpr.md.txt) [![](http://developer.android.com/static/images/cards/distribute/stories/puzzle-kids-framed.png)](http://developer.android.com/stories/games/rv-appstudios-pad.md.txt) Case study
 
 #### RV AppStudios improves user retention with Google Play Asset Delivery
 
-US-based developer RV AppStudios has over 200 million downloads to date across their portfolio of casual games, educational kids apps, and utility apps. [Learn more](http://developer.android.com/stories/games/rv-appstudios-pad) [![](http://developer.android.com/static/images/cards/distribute/stories/gameloft-asphalt8.jpg)](http://developer.android.com/stories/games/gameloft-pad) Case study
+US-based developer RV AppStudios has over 200 million downloads to date across their portfolio of casual games, educational kids apps, and utility apps. [Learn more](http://developer.android.com/stories/games/rv-appstudios-pad.md.txt) [![](http://developer.android.com/static/images/cards/distribute/stories/gameloft-asphalt8.jpg)](http://developer.android.com/stories/games/gameloft-pad.md.txt) Case study
 
 #### Gameloft acquires 10% more new users with Google Play Asset Delivery
 
-In 2000, Gameloft was created with a passion for games and a desire to bring them to players around the world. [Learn more](http://developer.android.com/stories/games/gameloft-pad) [Video](https://www.youtube.com/watch?v=WW9GevpEo1s) Video
+In 2000, Gameloft was created with a passion for games and a desire to bring them to players around the world. [Learn more](http://developer.android.com/stories/games/gameloft-pad.md.txt) [Video](https://www.youtube.com/watch?v=WW9GevpEo1s) Video
 
 #### Google Play Asset Delivery for games
 

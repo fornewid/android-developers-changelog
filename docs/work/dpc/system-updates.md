@@ -4,6 +4,8 @@ url: https://developer.android.com/work/dpc/system-updates
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/work/llms.txt
+
 This developer's guide explains how your device policy controller (DPC) can
 manage Android system updates on behalf of the device user.
 
@@ -22,10 +24,10 @@ updates, while profile owners can only report information about system updates.
 
 | Task | Device owner | Profile owner |
 |---|---|---|
-| [Check for pending system updates](https://developer.android.com/work/dpc/system-updates#check-updates) | Yes | Yes |
-| [Receive callbacks when new system updates become available](https://developer.android.com/work/dpc/system-updates#callbacks) | Yes | Yes |
-| [Set a local update policy to control when Android installs system updates](https://developer.android.com/work/dpc/system-updates#set-policy) | Yes | No |
-| [Freeze the OS version over critical periods](https://developer.android.com/work/dpc/system-updates#freeze-periods) | Yes | No |
+| [Check for pending system updates](https://developer.android.com/work/dpc/system-updates.md.txt#check-updates) | Yes | Yes |
+| [Receive callbacks when new system updates become available](https://developer.android.com/work/dpc/system-updates.md.txt#callbacks) | Yes | Yes |
+| [Set a local update policy to control when Android installs system updates](https://developer.android.com/work/dpc/system-updates.md.txt#set-policy) | Yes | No |
+| [Freeze the OS version over critical periods](https://developer.android.com/work/dpc/system-updates.md.txt#freeze-periods) | Yes | No |
 
 ## Check for pending updates
 
@@ -35,7 +37,7 @@ perhaps ask the device users to install critical updates promptly.
 
 Device owners and profile owners running in Android 8.0 (API level 26) or higher
 can check if a device has a pending system update. Call
-[`DevicePolicyManager.getPendingSystemUpdate()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#getPendingSystemUpdate(android.content.ComponentName))
+[`DevicePolicyManager.getPendingSystemUpdate()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#getPendingSystemUpdate(android.content.ComponentName))
 which returns `null` if the device is up to date. If a system update is pending,
 the method returns information about the update.
 
@@ -72,7 +74,7 @@ When an update becomes available, the Android system notifies device owners abou
 the new update. In Android 8.0 or higher, the system notifies profile owners too.
 
 In your `DeviceAdminReceiver` subclass, override the
-[`onSystemUpdatePending()`](https://developer.android.com/reference/android/app/admin/DeviceAdminReceiver#onSystemUpdatePending(android.content.Context,%20android.content.Intent,%20long)) callback. You don't need
+[`onSystemUpdatePending()`](https://developer.android.com/reference/android/app/admin/DeviceAdminReceiver.md.txt#onSystemUpdatePending(android.content.Context,%20android.content.Intent,%20long)) callback. You don't need
 to register or advertise for your DPC to receive the callback. The system might
 call this method more than once for a single update so check the update's status
 before responding. Call `getPendingSystemUpdate()` to find out more about the
@@ -173,11 +175,11 @@ available, the 30-day period begins again.
 
 You can set update policies in Android 8.0 (API level 26) or higher. To specify
 when the device should install system updates, create an instance of
-[`SystemUpdatePolicy`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy#example) using one of the three types outlined
+[`SystemUpdatePolicy`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy.md.txt#example) using one of the three types outlined
 above. To set a policy, your device owner calls the `DevicePolicyManager` method
-[`setSystemUpdatePolicy()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setsystemupdatepolicy). The following code
+[`setSystemUpdatePolicy()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#setsystemupdatepolicy). The following code
 sample shows how you might do this. To see a windowed-policy example, look at
-the [`SystemUpdatePolicy`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy#example) documentation.
+the [`SystemUpdatePolicy`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy.md.txt#example) documentation.
 
 ### Kotlin
 
@@ -215,7 +217,7 @@ device, call `setSystemUpdatePolicy()` passing `null` as the `policy` argument.
 After your DPC removes a policy, the device user sees notifications for any
 available system updates.
 
-Apps can call [`getSystemUpdatePolicy()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#getsystemupdatepolicy) to get the
+Apps can call [`getSystemUpdatePolicy()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#getsystemupdatepolicy) to get the
 current policy for the device. If this method returns `null`, this means a
 policy isn't currently set.
 
@@ -245,8 +247,8 @@ owner sets a freeze period on a system update policy before setting the policy
 for the device. The steps are:
 
 1. Create a new (or get the current) system update policy.
-2. Set the freeze periods on the policy by calling [`setFreezePeriods()`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy#setfreezeperiods).
-3. Set the policy and freeze periods for the device by calling [`setSystemUpdatePolicy()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setsystemupdatepolicy).
+2. Set the freeze periods on the policy by calling [`setFreezePeriods()`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy.md.txt#setfreezeperiods).
+3. Set the policy and freeze periods for the device by calling [`setSystemUpdatePolicy()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#setsystemupdatepolicy).
 
 Because the freeze period repeats annually, the start and end dates of the
 period are represented by month and day values. The start day must begin at
@@ -322,12 +324,12 @@ periods on a system update policy, Android tests for these requirements:
 When setting the system update policy for a device, Android repeats these tests
 and includes any current or past freeze periods for the device.
 
-Android throws a [`SystemUpdatePolicy.ValidationFailedException`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy.ValidationFailedException) when
+Android throws a [`SystemUpdatePolicy.ValidationFailedException`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy.ValidationFailedException.md.txt) when
 any of these tests fails.
 
 To get a list of freeze periods previously set on a system update policy object,
 all installed apps can call
-[`SystemUpdatePolicy.getFreezePeriods()`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy#getFreezePeriods()). The following
+[`SystemUpdatePolicy.getFreezePeriods()`](https://developer.android.com/reference/android/app/admin/SystemUpdatePolicy.md.txt#getFreezePeriods()). The following
 example calls this method to log a device's freeze periods:
 
 ### Kotlin
@@ -368,7 +370,9 @@ without first clearing the record of past periods. To clear the device's freeze
 period record, run the following command in the [Android Debug Bridge](https://developer.android.com/tools/help/adb)
 (adb) shell:
 
-    adb shell dpm clear-freeze-period-record
+```console
+adb shell dpm clear-freeze-period-record
+```
 
 You can confirm that a device is in a freeze period by checking that the user
 interface for system updates is disabled.

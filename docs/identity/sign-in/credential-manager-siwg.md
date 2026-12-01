@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/sign-in/credential-manager-siwg
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/sign-in/llms.txt
+
 Credential Manager's Sign in with Google implementation lets you configure
 sign-up and sign-in experiences. Credential Manager abstracts authentication
 complexity, while ensuring secure profile sharing and a consistent sign-up flow
@@ -23,7 +25,7 @@ This guide explains the following areas:
 
 This guide assumes you're familiar with the following concepts:
 
-- [Credential Manager](https://developer.android.com/identity/credential-manager)
+- [Credential Manager](https://developer.android.com/identity/credential-manager.md.txt)
 - [Google Cloud projects](https://developers.google.com/workspace/guides/create-project)
 
 > [!NOTE]
@@ -36,7 +38,7 @@ Using Sign in with Google as the authentication mechanism for your app has the
 following benefits:
 
 - Sign in with Google ensures that a user has signed in to their Google Account recently. Additionally, a user's Google ID Token can include information about the last time they authenticated with their Google Account on the device. Account management systems can use this information as an indicator to make decisions about account security.
-- The [bottom sheet](https://developer.android.com/identity/sign-in/credential-manager-siwg#use-credential) implementation supports [Automatic
+- The [bottom sheet](https://developer.android.com/identity/sign-in/credential-manager-siwg.md.txt#use-credential) implementation supports [Automatic
   Sign-In](https://support.google.com/accounts/answer/12849458#zippy=%2Cautomatic-sign-in), which removes manual steps for returning users who have already authorized the app.
 - Sign in with Google supports cross-platform authentication.
 

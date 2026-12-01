@@ -4,11 +4,13 @@ url: https://developer.android.com/develop/ui/compose/setup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 For the best experience developing with Compose, download and install [Android
-Studio](https://developer.android.com/studio). It includes many [smart editor features](https://developer.android.com/develop/ui/compose/tooling), such as new project
+Studio](https://developer.android.com/studio). It includes many [smart editor features](https://developer.android.com/develop/ui/compose/tooling.md.txt), such as new project
 templates and the ability to immediately preview your Compose UI and animations.
 
-[Get Android Studio](https://developer.android.com/studio)
+[Get Android Studio](https://developer.android.com/studio.md.txt)
 
 Follow these instructions to create a new Compose app project, set up
 Compose for an existing app project, or import a sample app written in Compose.
@@ -16,13 +18,13 @@ Compose for an existing app project, or import a sample app written in Compose.
 
 ## Android CLI
 
-[Download the Android CLI](https://developer.android.com/tools/agents)
+[Download the Android CLI](https://developer.android.com/tools/agents.md.txt)
 
 ### Android CLI for new Compose app projects
 
-Try [Android CLI](https://developer.android.com/tools/agents) if you're not using Android Studio or prefer to do things from the command line.  
+Try [Android CLI](https://developer.android.com/tools/agents.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
 
-For example, use the [`android create`](https://developer.android.com/tools/agents/android-cli/commands/create) command when you need to create a new Compose app project.
+For example, use the [`android create`](https://developer.android.com/tools/agents/android-cli/commands/create.md.txt) command when you need to create a new Compose app project.
 
     android create empty-activity --name=MyApp
 
@@ -49,7 +51,7 @@ Compose tutorial](https://developer.android.com/develop/ui/compose/tutorial).
 
 ## Setup Compose dependencies and Compiler
 
-See [Setup Compose dependencies and Compiler](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler).
+See [Setup Compose dependencies and Compiler](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler.md.txt).
 
 ## Try Jetpack Compose sample apps
 
@@ -74,6 +76,6 @@ To use Jetpack Compose for Wear OS, see [Set up Jetpack Compose on Wear OS](http
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Navigation overview](https://developer.android.com/guide/navigation#framework-options)
-- [Testing your Compose layout](https://developer.android.com/develop/ui/compose/testing)
-- [React to focus](https://developer.android.com/develop/ui/compose/touch-input/focus/react-to-focus)
+- [Navigation overview](https://developer.android.com/guide/navigation.md.txt#framework-options)
+- [Testing your Compose layout](https://developer.android.com/develop/ui/compose/testing.md.txt)
+- [React to focus](https://developer.android.com/develop/ui/compose/touch-input/focus/react-to-focus.md.txt)

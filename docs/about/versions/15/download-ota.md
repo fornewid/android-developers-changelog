@@ -4,7 +4,9 @@ url: https://developer.android.com/about/versions/15/download-ota
 source: md.txt
 ---
 
-Building on the [initial release of Android 15](https://developer.android.com/about/versions/15), we continue to
+> Documentation index: https://developer.android.com/about/versions/15/llms.txt
+
+Building on the [initial release of Android 15](https://developer.android.com/about/versions/15.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -43,7 +45,7 @@ flashable images at each milestone, so you can choose the approach that works
 best for your test environment.
 
 Use the following links and instructions to update your supported device to the
-latest build. See [Get Android 15 QPR beta builds](https://developer.android.com/about/versions/15/get-qpr) for other ways to get QPR1
+latest build. See [Get Android 15 QPR beta builds](https://developer.android.com/about/versions/15/get-qpr.md.txt) for other ways to get QPR1
 for testing and development.
 
 ## Apply an OTA image
@@ -54,7 +56,7 @@ Download an OTA device image from the following table and apply it by following
 the [updating instructions](https://developers.google.com/android/ota#instructions) listed on [Full OTA Images for Nexus and Pixel
 Devices](https://developers.google.com/android/ota).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/15/download-ota#public) at any time.
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/15/download-ota.md.txt#public) at any time.
 
 <br />
 

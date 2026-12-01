@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/digital-credentials/credential-verif
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/digital-credentials/llms.txt
+
 This guide describes how to request digital credentials using Credential Manager
 in an Android app that uses WebView. Use a JavaScript Bridge to facilitate
 communication between the web page and the app.
@@ -37,14 +39,16 @@ ensure that your project meets the following requirements:
 Add the Credential Manager and AndroidX WebKit dependencies to your app module's
 `build.gradle.kts` file:
 
-    dependencies {
-        // Credential Manager dependencies
-        implementation("androidx.credentials:credentials:1.7.0-alpha03")
-        implementation("androidx.credentials:credentials-play-services-auth:1.7.0-alpha03")
+```kotlin
+dependencies {
+    // Credential Manager dependencies
+    implementation("androidx.credentials:credentials:1.7.0-alpha03")
+    implementation("androidx.credentials:credentials-play-services-auth:1.7.0-alpha03")
 
-        // AndroidX WebKit (required for WebMessageListener bridge)
-        implementation("androidx.webkit:webkit:1.14.0")
-    }
+    // AndroidX WebKit (required for WebMessageListener bridge)
+    implementation("androidx.webkit:webkit:1.14.0")
+}
+```
 
 ## Implement digital credentials in the WebView
 
@@ -56,52 +60,54 @@ and intercept it with `bridge.js`.
 To communicate between JavaScript running in a WebView and Android code, inject
 JavaScript code into your WebView:
 
-    // Example digital credential request to request verified email
-    const request = {
-      "providers": [
-          {
-            "protocol": "openid4vp",
-            "request": JSON.stringify({
-              "requests": [
-                {
-                  "protocol": "openid4vp-v1-unsigned",
-                  "data": {
-                    "response_type": "vp_token",
-                    "response_mode": "dc_api",
-                    "nonce": "n-0S6_W_2F", // Generate dynamically
-                    "dcql_query": {
-                      "credentials": [
-                        {
-                          "id": "user_info_query",
-                          "format": "dc+sd-jwt",
-                          "meta": {
-                            "vct_values": ["UserInfoCredential"]
-                          },
-                          "claims": [
-                            {"path": ["email"]},
-                            {"path": ["email_verified"]},
-                            {"path": ["name"]}
-                          ]
-                        }
+```javascript
+// Example digital credential request to request verified email
+const request = {
+  "providers": [
+      {
+        "protocol": "openid4vp",
+        "request": JSON.stringify({
+          "requests": [
+            {
+              "protocol": "openid4vp-v1-unsigned",
+              "data": {
+                "response_type": "vp_token",
+                "response_mode": "dc_api",
+                "nonce": "n-0S6_W_2F", // Generate dynamically
+                "dcql_query": {
+                  "credentials": [
+                    {
+                      "id": "user_info_query",
+                      "format": "dc+sd-jwt",
+                      "meta": {
+                        "vct_values": ["UserInfoCredential"]
+                      },
+                      "claims": [
+                        {"path": ["email"]},
+                        {"path": ["email_verified"]},
+                        {"path": ["name"]}
                       ]
                     }
-                  }
+                  ]
                 }
-              ]
-          })
-        }
-      ]
-    };
-
-    try {
-      const credential = await navigator.credentials.get({
-        digital: request
-      });
-
-      // Process response
-    } catch (err) {
-      // Handle error
+              }
+            }
+          ]
+      })
     }
+  ]
+};
+
+try {
+  const credential = await navigator.credentials.get({
+    digital: request
+  });
+
+  // Process response
+} catch (err) {
+  // Handle error
+}
+```
 
 ### Create the JavaScript bridge
 
@@ -109,70 +115,72 @@ Create a file named `bridge.js` or inject this code using `evaluateJavascript`.
 This script overrides `navigator.credentials.get` to intercept the request and
 send the inner OpenID4VP JSON string to the Android app.
 
-    (function() {
-      if (!navigator.credentials) {
-        navigator.credentials = {};
-      }
+```javascript
+(function() {
+  if (!navigator.credentials) {
+    navigator.credentials = {};
+  }
 
-      const originalGet = navigator.credentials.get;
+  const originalGet = navigator.credentials.get;
 
-      // Overrides navigator.credentials.get() to intercept W3C Digital Credential requests.
-      navigator.credentials.get = async function(options) {
+  // Overrides navigator.credentials.get() to intercept W3C Digital Credential requests.
+  navigator.credentials.get = async function(options) {
 
-        if (options && options.digital) {
-          if (window.DigitalCredentialBridge) {
-            return new Promise((resolve, reject) => {
-              const digital = options.digital;
+    if (options && options.digital) {
+      if (window.DigitalCredentialBridge) {
+        return new Promise((resolve, reject) => {
+          const digital = options.digital;
 
-              if (digital.providers && digital.providers.length > 0) {
-                const provider = digital.providers[0];
+          if (digital.providers && digital.providers.length > 0) {
+            const provider = digital.providers[0];
 
-                if (provider.protocol === "openid4vp") {
-                  const requestJson = provider.request;
+            if (provider.protocol === "openid4vp") {
+              const requestJson = provider.request;
 
-                  const message = {
-                    type: "get",
-                    request: requestJson
-                  };
+              const message = {
+                type: "get",
+                request: requestJson
+              };
 
-                  console.log("Sending message to native bridge:", JSON.stringify(message));
-                  // Send the request string to native Android code
-                  window.DigitalCredentialBridge.postMessage(JSON.stringify(message));
+              console.log("Sending message to native bridge:", JSON.stringify(message));
+              // Send the request string to native Android code
+              window.DigitalCredentialBridge.postMessage(JSON.stringify(message));
 
-                  // Receive the response sent from native code using replyProxy.postMessage()
-                  window.DigitalCredentialBridge.onmessage = function(event) {
-                    console.log("Received response from native bridge:", event.data);
-                    try {
-                      const response = JSON.parse(event.data);
-                      if (response.error) {
-                        reject(new Error(response.error));
-                      } else {
-                        resolve(response);
-                      }
-                    } catch (e) {
-                      // If it's not JSON, just resolve with the raw data
-                      resolve(event.data);
-                    }
-                  };
-                } else {
-                  reject(new Error("Unsupported protocol: " + provider.protocol));
+              // Receive the response sent from native code using replyProxy.postMessage()
+              window.DigitalCredentialBridge.onmessage = function(event) {
+                console.log("Received response from native bridge:", event.data);
+                try {
+                  const response = JSON.parse(event.data);
+                  if (response.error) {
+                    reject(new Error(response.error));
+                  } else {
+                    resolve(response);
+                  }
+                } catch (e) {
+                  // If it's not JSON, just resolve with the raw data
+                  resolve(event.data);
                 }
-              } else {
-                reject(new Error("No providers specified in digital credential request"));
-              }
-            });
+              };
+            } else {
+              reject(new Error("Unsupported protocol: " + provider.protocol));
+            }
           } else {
-            console.warn("DigitalCredentialBridge not found, falling back to original");
+            reject(new Error("No providers specified in digital credential request"));
           }
-        }
+        });
+      } else {
+        console.warn("DigitalCredentialBridge not found, falling back to original");
+      }
+    }
 
-        if (originalGet) {
-          return originalGet.call(navigator.credentials, options);
-        } else {
-          throw new Error("navigator.credentials.get is not supported and no bridge available");
-        }
-      };
-    })();
+    if (originalGet) {
+      return originalGet.call(navigator.credentials, options);
+    } else {
+      throw new Error("navigator.credentials.get is not supported and no bridge available");
+    }
+  };
+})();
+```
 
 ## Implement digital credentials in Android
 
@@ -189,61 +197,65 @@ between JavaScript and native Android code, enforcing security checks on
 
 Call `getCredential` to request digital credentials from the device.
 
-    @OptIn(ExperimentalDigitalCredentialApi::class)
-    class CredentialManagerHandler(private val context: Context) {
-      private val credentialManager = CredentialManager.create(context)
+```kotlin
+@OptIn(ExperimentalDigitalCredentialApi::class)
+class CredentialManagerHandler(private val context: Context) {
+  private val credentialManager = CredentialManager.create(context)
 
-      suspend fun getDigitalCredential(requestJson: String): String {
-        val digitalCredentialOption = GetDigitalCredentialOption(requestJson)
-        val getCredRequest = GetCredentialRequest(listOf(digitalCredentialOption))
+  suspend fun getDigitalCredential(requestJson: String): String {
+    val digitalCredentialOption = GetDigitalCredentialOption(requestJson)
+    val getCredRequest = GetCredentialRequest(listOf(digitalCredentialOption))
 
-        return try {
-          val result = credentialManager.getCredential(context, getCredRequest)
-          val credential = result.credential
-          if (credential is DigitalCredential) {
-            credential.credentialJson
-          } else {
-            "{\"error\": \"Unexpected credential type\"}"
-          }
-        } catch (e: GetCredentialException) {
-          "{\"error\": \"${e.message}\"}"
-        } catch (e: Exception) {
-          "{\"error\": \"Unknown exception\"}"
-        }
+    return try {
+      val result = credentialManager.getCredential(context, getCredRequest)
+      val credential = result.credential
+      if (credential is DigitalCredential) {
+        credential.credentialJson
+      } else {
+        "{\"error\": \"Unexpected credential type\"}"
       }
-
-      companion object {
-        private const val TAG = "CredManHandler"
-      }
+    } catch (e: GetCredentialException) {
+      "{\"error\": \"${e.message}\"}"
+    } catch (e: Exception) {
+      "{\"error\": \"Unknown exception\"}"
     }
+  }
+
+  companion object {
+    private const val TAG = "CredManHandler"
+  }
+}
+```
 
 ### Apply the framework to your Activity
 
 In your `Activity` or `View`, register the `WebMessageListener` and associated
 functions.
 
-    // Inside your Activity or View setup
-    AndroidView(
-      factory = { context ->
-        val handler = CredentialManagerHandler(context)
-        WebView(context).apply {
-          settings.javaScriptEnabled = true
+```kotlin
+// Inside your Activity or View setup
+AndroidView(
+  factory = { context ->
+    val handler = CredentialManagerHandler(context)
+    WebView(context).apply {
+      settings.javaScriptEnabled = true
 
-          // Register the bridge before loading URL
-          if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-                    val listener = DigitalCredentialWebListener(coroutineScope, credentialManagerHandler)
-                    WebViewCompat.addWebMessageListener(
-                        webView,
-                        INTERFACE_NAME,
-                        setOf("*"),
-                        listener
-                    )
+      // Register the bridge before loading URL
+      if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+                val listener = DigitalCredentialWebListener(coroutineScope, credentialManagerHandler)
+                WebViewCompat.addWebMessageListener(
+                    webView,
+                    INTERFACE_NAME,
+                    setOf("*"),
+                    listener
+                )
 
 
-          loadUrl("https://your-secure-domain.com/login")
-        }
-      },
-    )
+      loadUrl("https://your-secure-domain.com/login")
+    }
+  },
+)
+```
 
 ## Testing the flow
 

@@ -235,7 +235,7 @@ method.
 ### Clean up your project directories
 
 Clean up your project and make sure it conforms to the directory structure
-described in [Projects overview](https://developer.android.com/tools/projects#ApplicationProjects).
+described in [Projects overview](https://developer.android.com/studio/projects.md.txt).
 Leaving stray or orphaned files in your project can prevent your app from
 compiling and cause your app to behave unpredictably. At a minimum, perform the
 following cleanup tasks:
@@ -278,7 +278,7 @@ of users, consider doing the following:
 
 Add support for multiple screen configurations.
 :   Make sure you meet the best practices for
-    [supporting multiple screens](https://developer.android.com/guide/practices/screens_support.md.txt#screen-independence). By supporting multiple screen configurations,
+    [supporting multiple screens](https://developer.android.com/guide/practices/screens_support.md.txt). By supporting multiple screen configurations,
     you can create an app that functions properly and looks good on any of the screen sizes
     supported by Android.
 

@@ -11,7 +11,7 @@ Jetpack Compose makes it easy to design an efficient layout for your app.
 The following pages provide details on how to design and implement your layout:
 
 - [Layout basics](https://developer.android.com/develop/ui/compose/layouts/basics.md.txt): Learn about the building blocks for a straightforward app UI.
-- [Material components and layouts](https://developer.android.com/develop/ui/compose/components): Learn about Material components and layouts in Compose.
+- [Material components and layouts](https://developer.android.com/develop/ui/compose/components.md.txt): Learn about Material components and layouts in Compose.
 - [Custom layouts](https://developer.android.com/develop/ui/compose/layouts/custom.md.txt): Learn how to take control of your app's layout, and how to design a custom layout of your own.
 - [Support different display sizes](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt): Learn how to use Compose to build layouts that adapt to different screen sizes, orientations, and form factors.
 - [Alignment lines](https://developer.android.com/develop/ui/compose/layouts/alignment-lines.md.txt): Learn how to create custom alignment lines to precisely align and position your UI elements.

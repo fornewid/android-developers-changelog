@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/unity/unity_start
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
+
 This guide provides step-by-step instructions for integrating the
 Google Play Games PC SDK into your Unity project.
 
@@ -57,11 +59,11 @@ directory as your game's executable.
 
    ```xml
    <?xml version="1.0" encoding="utf-8"?>
-   <?Manifest version="1">
-      <?Application>
-        <?PackageName>com.example.package<?/PackageName>
-      <?/Application>
-   <?/Manifest>
+   <Manifest version="1">
+      <Application>
+        <PackageName>com.example.package</PackageName>
+      </Application>
+   </Manifest>
    ```
 
    <br />
@@ -76,7 +78,7 @@ directory as your game's executable.
 **Note:** If you want to use the PC SDK while developing in the Unity Editor
 without needing to digitally sign your game executable or launch it from Google
 Play Games. For additional manifest configuration steps, see
-[developer mode setup guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode).
+[developer mode setup guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt).
 
 ## Step 5: Initialize the SDK
 

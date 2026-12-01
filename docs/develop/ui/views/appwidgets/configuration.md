@@ -4,11 +4,13 @@ url: https://developer.android.com/develop/ui/views/appwidgets/configuration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/appwidgets/llms.txt
+
 App widgets can be configurable. For example, a clock widget can let users
 configure which time zone to display.
 
 If you want to let users configure your widget's settings, create a widget
-configuration [`Activity`](https://developer.android.com/reference/android/app/Activity).
+configuration [`Activity`](https://developer.android.com/reference/android/app/Activity.md.txt).
 
 ## Declare the configuration activity
 
@@ -17,7 +19,7 @@ provider XML metadata is identical across both Views-based and Glance-based app
 widgets.
 
 To learn how to declare the configuration activity, see the Compose-first
-[Declare the configuration activity section](https://developer.android.com/develop/ui/compose/glance/configuration#declare) in the Glance configuration
+[Declare the configuration activity section](https://developer.android.com/develop/ui/compose/glance/configuration.md.txt#declare) in the Glance configuration
 documentation.
 
 ## Implement the configuration activity
@@ -27,7 +29,7 @@ launcher, their basic lifecycle callbacks must follow the system's return value
 rules.
 
 To learn how to implement a configuration activity, check the Compose-first
-[Implement the configuration activity section](https://developer.android.com/develop/ui/compose/glance/configuration#implement) in the Glance documentation.
+[Implement the configuration activity section](https://developer.android.com/develop/ui/compose/glance/configuration.md.txt#implement) in the Glance documentation.
 
 ### Update the widget from the configuration activity
 
@@ -51,7 +53,7 @@ configuration options section](https://developer.android.com/develop/ui/compose/
 ### Enable users to reconfigure placed widgets
 
 To understand how to add custom reconfigurable setup triggers, see the
-Compose-first [Enable users to reconfigure placed widgets section](https://developer.android.com/develop/ui/compose/glance/configuration#reconfigure-widgets) in the
+Compose-first [Enable users to reconfigure placed widgets section](https://developer.android.com/develop/ui/compose/glance/configuration.md.txt#reconfigure-widgets) in the
 Glance documentation.
 
 ### Use the widget's default configuration

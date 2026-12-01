@@ -11,13 +11,13 @@ The manifest file describes essential information about your app to the Android 
 
 Among many other things, the manifest file is required to declare the following:
 
-- The components of the app, including all activities, services, broadcast receivers, and content providers. Each component must define basic properties, such as the name of its Kotlin or Java class. It can also declare capabilities, such as which device configurations it can handle, and intent filters that describe how the component can be started. [Read more about app components](https://developer.android.com/guide/topics/manifest/manifest-intro#components) in a following section.
-- The permissions that the app needs in order to access protected parts of the system or other apps. It also declares any permissions that other apps must have if they want to access content from this app. [Read more about permissions](https://developer.android.com/guide/topics/manifest/manifest-intro#perms) in a following section.
-- The hardware and software features the app requires, which affects which devices can install the app from Google Play. [Read more about device compatibility](https://developer.android.com/guide/topics/manifest/manifest-intro#compatibility) in a following section.
+- The components of the app, including all activities, services, broadcast receivers, and content providers. Each component must define basic properties, such as the name of its Kotlin or Java class. It can also declare capabilities, such as which device configurations it can handle, and intent filters that describe how the component can be started. [Read more about app components](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#components) in a following section.
+- The permissions that the app needs in order to access protected parts of the system or other apps. It also declares any permissions that other apps must have if they want to access content from this app. [Read more about permissions](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#perms) in a following section.
+- The hardware and software features the app requires, which affects which devices can install the app from Google Play. [Read more about device compatibility](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#compatibility) in a following section.
 
-If you're using [Android Studio](https://developer.android.com/studio) to build your app, the manifest file
+If you're using [Android Studio](https://developer.android.com/studio.md.txt) to build your app, the manifest file
 is created for you and most of the essential manifest elements are added as
-you build your app, especially when using [code templates](https://developer.android.com/studio/projects/templates).
+you build your app, especially when using [code templates](https://developer.android.com/studio/projects/templates.md.txt).
 
 ## File features
 
@@ -30,10 +30,10 @@ For each [app
 component](https://developer.android.com/guide/components/fundamentals#Components) that you create in your app,
 declare a corresponding XML element in the manifest file:
 
-- `https://developer.android.com/guide/topics/manifest/activity-element` for each subclass of `https://developer.android.com/reference/android/app/Activity`
-- `https://developer.android.com/guide/topics/manifest/service-element` for each subclass of `https://developer.android.com/reference/android/app/Service`
-- `https://developer.android.com/guide/topics/manifest/receiver-element` for each subclass of `https://developer.android.com/reference/android/content/BroadcastReceiver`
-- `https://developer.android.com/guide/topics/manifest/provider-element` for each subclass of `https://developer.android.com/reference/android/content/ContentProvider`
+- `<activity>` for each subclass of `Activity`
+- `<service>` for each subclass of `Service`
+- `<receiver>` for each subclass of `BroadcastReceiver`
+- `<provider>` for each subclass of `ContentProvider`
 
 If you subclass any of these components without declaring it in the manifest
 file, the system can't start it.
@@ -53,7 +53,7 @@ attribute, using the full package designation. For example, an
 
 However, if the first character in the `name` value is a period,
 the app's namespace, from the module-level `build.gradle` file's
-`https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/variant/Variant#namespace`
+`namespace`
 property, is prefixed to the name. For example, if the namespace is
 `"com.example.myapp"`, the following activity name resolves to
 `com.example.myapp.MainActivity`:
@@ -80,7 +80,7 @@ fully qualified package name.
 
 App activities, services, and broadcast
 receivers are activated by *intents*. An intent is a message defined by
-an `https://developer.android.com/reference/android/content/Intent` object that describes an
+an `Intent` object that describes an
 action to perform, including the data to be acted on, the category of
 component that is expected to perform the action, and other instructions.
 
@@ -91,11 +91,11 @@ an instance of the matching component and passes the `Intent` object to that com
 handle the intent, then the user can select which app to use.
 
 An app component can have any number of intent filters (defined with the
-`https://developer.android.com/guide/topics/manifest/intent-filter-element`
+`<intent-filter>`
 element), each one describing a different capability of that component.
 
 
-For more information, see the [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters) document.
+For more information, see the [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters.md.txt) document.
 
 #### Icons and labels
 
@@ -107,20 +107,20 @@ to users for the corresponding app component.
 In every case, the icon and label that are set in a parent element become the default
 `icon` and `label` value for all child elements.
 For example, the icon and label that are set in the
-`https://developer.android.com/guide/topics/manifest/application-element`
+`<application>`
 element are the default icon and label for each of the app's components, such as all activities.
 
 The icon and label that are set in a component's
-`https://developer.android.com/guide/topics/manifest/intent-filter-element`
+`<intent-filter>`
 are shown to the user whenever that component is presented as an option to
 fulfill an intent. By default, this icon is inherited from whichever
 icon is declared for the parent component, either the
-`https://developer.android.com/guide/topics/manifest/activity-element` or
+`<activity>` or
 `<application>` element.
 
 You might want to change the icon
 for an intent filter if it provides a unique action that you'd like to better indicate in the
-chooser dialog. For more information, see [Allow other apps to start your activity](https://developer.android.com/training/basics/intents/filters).
+chooser dialog. For more information, see [Allow other apps to start your activity](https://developer.android.com/training/basics/intents/filters.md.txt).
 
 ### Permissions
 
@@ -140,16 +140,16 @@ line in the manifest:
 Beginning with
 Android 6.0 (API level 23), the user can approve or reject some app permissions at runtime. But
 no matter which Android version your app supports, you must declare all permission requests with a
-`https://developer.android.com/guide/topics/manifest/uses-permission-element`
+`<uses-permission>`
 element in the manifest. If the permission is granted, the app is able to use the protected
 features. If not, its attempts to access those features fail.
 
 Your app can also protect its own components with permissions. It can use
 any of the permissions that are defined by Android, as listed in
-`https://developer.android.com/reference/android/Manifest.permission`, or a permission
+`android.Manifest.permission`, or a permission
 that's declared in another app. Your app can also define its own permissions.
 A new permission is declared with the
-`https://developer.android.com/guide/topics/manifest/permission-element`
+`<permission>`
 element.
 
 For more information, see [Permissions
@@ -168,7 +168,7 @@ compatible with. The following are some of the most common.
 
 #### \<uses-feature\>
 
-The [`<uses-feature>`](https://developer.android.com/guide/topics/manifest/uses-feature-element) element lets you declare hardware and
+The [`<uses-feature>`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt) element lets you declare hardware and
 software features your app needs. For example, if your app can't achieve basic
 functionality on a device without a compass sensor, you can declare the compass
 sensor as required with the following manifest tag:
@@ -192,8 +192,8 @@ Chromebooks](https://developer.android.com/topic/arc/manifest).
 
 Each successive platform version often adds new APIs not
 available in the previous version. To indicate the minimum version with which your app is
-compatible, your manifest must include the [`<uses-sdk>`](https://developer.android.com/guide/topics/manifest/uses-sdk-element) tag
-and its [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#min)
+compatible, your manifest must include the [`<uses-sdk>`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt) tag
+and its [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#min)
 attribute.
 
 However, be aware that attributes in the `<uses-sdk>` element
@@ -249,8 +249,8 @@ elements and attributes in the manifest file.
 
 **Elements**
 :   Only the
-    `https://developer.android.com/guide/topics/manifest/manifest-element` and
-    `https://developer.android.com/guide/topics/manifest/application-element`
+    `<manifest>` and
+    `<application>`
     elements are required. They each must occur only once.
     Most of the other elements can occur zero or more times. However, some
     of them must be present to make the manifest file useful.
@@ -260,23 +260,23 @@ elements and attributes in the manifest file.
 
 
     Elements at the same level are generally not ordered. For example, the
-    `https://developer.android.com/guide/topics/manifest/activity-element`,
-    `https://developer.android.com/guide/topics/manifest/provider-element`, and
-    `https://developer.android.com/guide/topics/manifest/service-element`
+    `<activity>`,
+    `<provider>`, and
+    `<service>`
     elements can be placed in any order. There are two key exceptions to this
     rule:
 
-    - An `https://developer.android.com/guide/topics/manifest/activity-alias-element` element must follow the `<activity>` for which it is an alias.
+    - An `<activity-alias>` element must follow the `<activity>` for which it is an alias.
     - The `<application>` element must be the last element inside the `<manifest>` element.
 
 **Attributes**
 :   Technically, all attributes are optional. However, many attributes
     must be specified so that an element can accomplish its purpose.
-    For truly optional attributes, the [reference documentation](https://developer.android.com/guide/topics/manifest/manifest-intro#reference)
+    For truly optional attributes, the [reference documentation](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#reference)
     indicates the default values.
 
     Except for some attributes of the root
-    `https://developer.android.com/guide/topics/manifest/manifest-element`
+    `<manifest>`
     element, all attribute names begin with an `android:` prefix,
     such as `android:alwaysRetainTaskState`. Because the prefix is
     universal, the documentation generally omits it when referring to attributes
@@ -318,8 +318,8 @@ elements and attributes in the manifest file.
     framework.
 
 
-    The <var translate="no">type</var> is a type of resource, such as [`string`](https://developer.android.com/guide/topics/resources/string-resource) or
-    [`drawable`](https://developer.android.com/guide/topics/resources/drawable-resource),
+    The <var translate="no">type</var> is a type of resource, such as [`string`](https://developer.android.com/guide/topics/resources/string-resource.md.txt) or
+    [`drawable`](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt),
     and the <var translate="no">name</var> is the name that identifies the specific resource.
     Here is an example:
 
@@ -330,7 +330,7 @@ elements and attributes in the manifest file.
 
 
     For more information about how to add resources to your project, read
-    [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources).
+    [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources.md.txt).
 
     To instead apply a value that's defined in a [theme](https://developer.android.com/guide/topics/ui/look-and-feel/themes), the first character
     must be `?` instead of `@`:
@@ -349,35 +349,35 @@ The following table provides links to the reference documents for all valid
 elements in the `AndroidManifest.xml` file.
 
 |---|---|
-| `https://developer.android.com/guide/topics/manifest/action-element` | Adds an action to an intent filter. |
-| `https://developer.android.com/guide/topics/manifest/activity-element` | Declares an activity component. |
-| `https://developer.android.com/guide/topics/manifest/activity-alias-element` | Declares an alias for an activity. |
-| `https://developer.android.com/guide/topics/manifest/application-element` | Declares the application. |
-| `https://developer.android.com/guide/topics/manifest/category-element` | Adds a category name to an intent filter. |
-| `https://developer.android.com/guide/topics/manifest/compatible-screens-element` | Specifies each screen configuration the application is compatible with. |
-| `https://developer.android.com/guide/topics/manifest/data-element` | Adds a data specification to an intent filter. |
-| `https://developer.android.com/guide/topics/manifest/grant-uri-permission-element` | Specifies the subsets of app data that the parent content provider has permission to access. |
-| `https://developer.android.com/guide/topics/manifest/instrumentation-element` | Declares an `Instrumentation` class that lets you monitor an application's interaction with the system. |
-| `https://developer.android.com/guide/topics/manifest/intent-filter-element` | Specifies the types of intents that an activity, service, or broadcast receiver can respond to. |
-| `https://developer.android.com/guide/topics/manifest/manifest-element` | The root element of the `AndroidManifest.xml` file. |
-| `https://developer.android.com/guide/topics/manifest/meta-data-element` | A name-value pair for an item of additional, arbitrary data that can be supplied to the parent component. |
-| `https://developer.android.com/guide/topics/manifest/path-permission-element` | Defines the path and required permissions for a specific subset of data within a content provider. |
-| `https://developer.android.com/guide/topics/manifest/permission-element` | Declares a security permission that can be used to limit access to specific components or features of this or other applications. |
-| `https://developer.android.com/guide/topics/manifest/permission-group-element` | Declares a name for a logical grouping of related permissions. |
-| `https://developer.android.com/guide/topics/manifest/permission-tree-element` | Declares the base name for a tree of permissions. |
-| `https://developer.android.com/guide/topics/manifest/provider-element` | Declares a content provider component. |
-| `https://developer.android.com/guide/topics/manifest/queries-element` | Declares the set of other apps that your app intends to access. Learn more in the guide about [package visibility filtering](https://developer.android.com/training/package-visibility). |
-| `https://developer.android.com/guide/topics/manifest/receiver-element` | Declares a broadcast receiver component. |
-| `https://developer.android.com/guide/topics/manifest/service-element` | Declares a service component. |
-| `https://developer.android.com/guide/topics/manifest/supports-gl-texture-element` | Declares a single GL texture compression format that the app supports. |
-| `https://developer.android.com/guide/topics/manifest/supports-screens-element` | Declares the screen sizes your app supports and enables screen compatibility mode for screens larger than what your app supports. |
-| `https://developer.android.com/guide/topics/manifest/uses-configuration-element` | Indicates specific input features the application requires. |
-| `https://developer.android.com/guide/topics/manifest/uses-feature-element` | Declares a single hardware or software feature that is used by the application. |
-| `https://developer.android.com/guide/topics/manifest/uses-library-element` | Specifies a shared library that the application must be linked against. |
-| `https://developer.android.com/guide/topics/manifest/uses-native-library-element` | Specifies a vendor-provided native shared library that the app must be linked against. |
-| `https://developer.android.com/guide/topics/manifest/uses-permission-element` | Specifies a system permission that the user must grant in order for the app to operate correctly. |
-| `https://developer.android.com/guide/topics/manifest/uses-permission-sdk-23-element` | Specifies that an app wants a particular permission, but only if the app is installed on a device running Android 6.0 (API level 23) or higher. |
-| `https://developer.android.com/guide/topics/manifest/uses-sdk-element` | Lets you express an application's compatibility with one or more versions of the Android platform, by means of an API level integer. |
+| `<action>` | Adds an action to an intent filter. |
+| `<activity>` | Declares an activity component. |
+| `<activity-alias>` | Declares an alias for an activity. |
+| `<application>` | Declares the application. |
+| `<category>` | Adds a category name to an intent filter. |
+| `<compatible-screens>` | Specifies each screen configuration the application is compatible with. |
+| `<data>` | Adds a data specification to an intent filter. |
+| `<grant-uri-permission>` | Specifies the subsets of app data that the parent content provider has permission to access. |
+| `<instrumentation>` | Declares an `Instrumentation` class that lets you monitor an application's interaction with the system. |
+| `<intent-filter>` | Specifies the types of intents that an activity, service, or broadcast receiver can respond to. |
+| `<manifest>` | The root element of the `AndroidManifest.xml` file. |
+| `<meta-data>` | A name-value pair for an item of additional, arbitrary data that can be supplied to the parent component. |
+| `<path-permission>` | Defines the path and required permissions for a specific subset of data within a content provider. |
+| `<permission>` | Declares a security permission that can be used to limit access to specific components or features of this or other applications. |
+| `<permission-group>` | Declares a name for a logical grouping of related permissions. |
+| `<permission-tree>` | Declares the base name for a tree of permissions. |
+| `<provider>` | Declares a content provider component. |
+| `<queries>` | Declares the set of other apps that your app intends to access. Learn more in the guide about [package visibility filtering](https://developer.android.com/training/package-visibility.md.txt). |
+| `<receiver>` | Declares a broadcast receiver component. |
+| `<service>` | Declares a service component. |
+| `<supports-gl-texture>` | Declares a single GL texture compression format that the app supports. |
+| `<supports-screens>` | Declares the screen sizes your app supports and enables screen compatibility mode for screens larger than what your app supports. |
+| `<uses-configuration>` | Indicates specific input features the application requires. |
+| `<uses-feature>` | Declares a single hardware or software feature that is used by the application. |
+| `<uses-library>` | Specifies a shared library that the application must be linked against. |
+| `<uses-native-library>` | Specifies a vendor-provided native shared library that the app must be linked against. |
+| `<uses-permission>` | Specifies a system permission that the user must grant in order for the app to operate correctly. |
+| `<uses-permission-sdk-23>` | Specifies that an app wants a particular permission, but only if the app is installed on a device running Android 6.0 (API level 23) or higher. |
+| `<uses-sdk>` | Lets you express an application's compatibility with one or more versions of the Android platform, by means of an API level integer. |
 
 ## Limits
 
@@ -403,34 +403,36 @@ The following attributes have a limit on their maximum length:
 The XML below is a simple example `AndroidManifest.xml` that declares
 two activities for the app.
 
-    <?xml version="1.0" encoding="utf-8"?>
-    <manifest
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        android:versionCode="1"
-        android:versionName="1.0">
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="1.0">
 
-        <!-- Beware that these values are overridden by the build.gradle file -->
-        <uses-sdk android:minSdkVersion="15" android:targetSdkVersion="26" />
+    <!-- Beware that these values are overridden by the build.gradle file -->
+    <uses-sdk android:minSdkVersion="15" android:targetSdkVersion="26" />
 
-        <application
-            android:allowBackup="true"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
-            android:label="@string/app_name"
-            android:supportsRtl="true"
-            android:theme="@style/AppTheme">
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
 
-            <!-- This name is resolved to com.example.myapp.MainActivity
-                 based on the namespace property in the build.gradle file -->
-            <activity android:name=".MainActivity">
-                <intent-filter>
-                    <action android:name="android.intent.action.MAIN" />
-                    <category android:name="android.intent.category.LAUNCHER" />
-                </intent-filter>
-            </activity>
+        <!-- This name is resolved to com.example.myapp.MainActivity
+             based on the namespace property in the build.gradle file -->
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
-            <activity
-                android:name=".DisplayMessageActivity"
-                android:parentActivityName=".MainActivity" />
-        </application>
-    </manifest>
+        <activity
+            android:name=".DisplayMessageActivity"
+            android:parentActivityName=".MainActivity" />
+    </application>
+</manifest>
+```

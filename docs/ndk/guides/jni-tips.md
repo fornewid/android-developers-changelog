@@ -4,6 +4,8 @@ url: https://developer.android.com/ndk/guides/jni-tips
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ndk/guides/llms.txt
+
 JNI is the Java Native Interface. It defines a way for the bytecode that Android compiles from
 managed code (written in the Java or Kotlin programming languages) to interact with native code
 (written in C/C++). JNI is vendor-neutral, has support for loading code from dynamic shared
@@ -52,7 +54,7 @@ but Android only allows one.
 
 The JNIEnv provides most of the JNI functions. Your native functions all receive a JNIEnv as
 the first argument, except for `@CriticalNative` methods,
-see [faster native calls](https://developer.android.com/ndk/guides/jni-tips#fast_critical_native).
+see [faster native calls](https://developer.android.com/ndk/guides/jni-tips.md.txt#fast_critical_native).
 
 The JNIEnv is used for thread-local storage. For this reason, **you cannot share a JNIEnv between threads** .
 If a piece of code has no other way to get its JNIEnv, you should share
@@ -524,7 +526,7 @@ certain build types.
 <br />
 
 You can load native code from shared libraries with the standard
-[`System.loadLibrary`](https://developer.android.com/reference/java/lang/System#loadLibrary(java.lang.String)).
+[`System.loadLibrary`](https://developer.android.com/reference/java/lang/System.md.txt#loadLibrary(java.lang.String)).
 
 In practice, older versions of Android had bugs in PackageManager that caused installation and
 update of native libraries to be unreliable. The [ReLinker](https://github.com/KeepSafe/ReLinker)
@@ -558,7 +560,7 @@ To use `RegisterNatives`:
 
 - Provide a `JNIEXPORT jint JNI_OnLoad(JavaVM* vm, void* reserved)` function.
 - In your `JNI_OnLoad`, register all of your native methods using `RegisterNatives`.
-- Build with a [version script](https://developer.android.com/ndk/guides/symbol-visibility) (preferred) or use `-fvisibility=hidden` so that only your `JNI_OnLoad` is exported from your library. This produces faster and smaller code, and avoids potential collisions with other libraries loaded into your app (but it creates less useful stack traces if your app crashes in native code).
+- Build with a [version script](https://developer.android.com/ndk/guides/symbol-visibility.md.txt) (preferred) or use `-fvisibility=hidden` so that only your `JNI_OnLoad` is exported from your library. This produces faster and smaller code, and avoids potential collisions with other libraries loaded into your app (but it creates less useful stack traces if your app crashes in native code).
 
 The static initializer should look like this:
 
@@ -618,7 +620,7 @@ Java stack, or if there isn't one (because the call is from a native thread that
 it uses the "system" class loader. The system class loader does not know about your application's
 classes, so you won't be able to look up your own classes with `FindClass` in that
 context. This makes `JNI_OnLoad` a convenient place to look up and cache classes: once
-you have a valid `jclass` [global reference](https://developer.android.com/ndk/guides/jni-tips#local_and_global_references)
+you have a valid `jclass` [global reference](https://developer.android.com/ndk/guides/jni-tips.md.txt#local_and_global_references)
 you can use it from any attached thread.
 
 
@@ -627,8 +629,8 @@ you can use it from any attached thread.
 <br />
 
 Native methods can be annotated with
-[`@FastNative`](https://developer.android.com/reference/dalvik/annotation/optimization/FastNative) or
-[`@CriticalNative`](https://developer.android.com/reference/dalvik/annotation/optimization/CriticalNative)
+[`@FastNative`](https://developer.android.com/reference/dalvik/annotation/optimization/FastNative.md.txt) or
+[`@CriticalNative`](https://developer.android.com/reference/dalvik/annotation/optimization/CriticalNative.md.txt)
 (but not both) to speed up transitions between managed and native code. However, these annotations
 come with certain changes in behavior that need to be carefully considered before use. While we
 briefly mention these changes below, please refer to the documentation for the details.
@@ -659,7 +661,7 @@ For performance critical methods that need these annotations, it is strongly rec
 explicitly register the method(s) with JNI `RegisterNatives` instead of relying on the
 name-based "discovery" of native methods. To get optimal app startup performance, it is recommended
 to include callers of `@FastNative` or `@CriticalNative` methods in the
-[baseline profile](https://developer.android.com/topic/performance/baselineprofiles/overview). Since Android 12,
+[baseline profile](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt). Since Android 12,
 a call to a `@CriticalNative` native method from a compiled managed method is almost as
 cheap as a non-inline call in C/C++ as long as all arguments fit into registers (for example up to
 8 integral and up to 8 floating point arguments on arm64).
@@ -757,7 +759,7 @@ be aware of:
   of JNI bugs are undetectable on older releases. See
   [JNI Local Reference Changes in ICS](http://android-developers.blogspot.com/2011/11/jni-local-reference-changes-in-ics.html) for more details.
 
-  In Android versions prior to [Android 8.0](https://developer.android.com/about/versions/oreo), the
+  In Android versions prior to [Android 8.0](https://developer.android.com/about/versions/oreo.md.txt), the
   number of local references is capped at a version-specific limit. Beginning in Android 8.0,
   Android supports unlimited local references.
 - **Determining reference type with `GetObjectRefType`**

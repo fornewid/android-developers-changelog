@@ -4,21 +4,23 @@ url: https://developer.android.com/games/distribute
 source: md.txt
 ---
 
-[![](http://developer.android.com/static/images/distribute/googleplay/games-play-hero.svg)](http://developer.android.com/games/pgs/overview)
+> Documentation index: https://developer.android.com/games/distribute/llms.txt
 
-### [Games on Google Play](http://developer.android.com/games/pgs/overview)
+[![](http://developer.android.com/static/images/distribute/googleplay/games-play-hero.svg)](http://developer.android.com/games/pgs/overview.md.txt)
 
-Make the most of Google Play to test, distribute, optimize, and monetize your game. [Learn more](http://developer.android.com/games/pgs/overview) [Go to Play Console](http://play.google.com/console) ![](http://developer.android.com/static/images/games/distribute/google-play-libraries.svg)
+### [Games on Google Play](http://developer.android.com/games/pgs/overview.md.txt)
+
+Make the most of Google Play to test, distribute, optimize, and monetize your game. [Learn more](http://developer.android.com/games/pgs/overview.md.txt) [Go to Play Console](http://play.google.com/console) ![](http://developer.android.com/static/images/games/distribute/google-play-libraries.svg)
 
 ## Integrate Play features
 
-The Play libraries are your app's runtime interface with the Google Play Store. [Learn More](http://developer.android.com/guide/playcore)
+The Play libraries are your app's runtime interface with the Google Play Store. [Learn More](http://developer.android.com/guide/playcore.md.txt)
 
-### [Sell digital products and content](http://developer.android.com/google/play/billing)
+### [Sell digital products and content](http://developer.android.com/google/play/billing.md.txt)
 
 Use Google Play's billing system to sell consumable or non-consumable one-time products as well as subscriptions.
 
-### [Distribute game assets](http://developer.android.com/guide/playcore/asset-delivery)
+### [Distribute game assets](http://developer.android.com/guide/playcore/asset-delivery.md.txt)
 
 Play Asset Delivery offers flexible delivery modes, auto-updates, compression, and delta patching served by Google Play at no cost to you.
 
@@ -26,11 +28,11 @@ Play Asset Delivery offers flexible delivery modes, auto-updates, compression, a
 
 Google Play Games Services enables low-friction cross device and instant play by saving game data on Google's infrastructure. It includes achievements, leaderboards, friends, and more.
 
-### [In-app updates](http://developer.android.com/guide/playcore/in-app-updates)
+### [In-app updates](http://developer.android.com/guide/playcore/in-app-updates.md.txt)
 
 Prompt active users to update your game with both flexible and immediate updates.
 
-### [In-app reviews](http://developer.android.com/guide/playcore/in-app-review)
+### [In-app reviews](http://developer.android.com/guide/playcore/in-app-review.md.txt)
 
 Prompt users to submit Play Store ratings and reviews without the inconvenience of leaving your game. ![](http://developer.android.com/static/images/games/distribute/games-play-launch.svg)
 
@@ -90,9 +92,9 @@ Ask a question on Stack Overflow [![](http://developer.android.com/static/images
 
 ### [Games articles on Android Developers Blog](https://android-developers.googleblog.com/search/label/Games)
 
-Read about Android game development [![](http://developer.android.com/static/images/games/mobile-games-newsletter.svg)](https://developer.android.com/newsletter#games-quarterly)
+Read about Android game development [![](http://developer.android.com/static/images/games/mobile-games-newsletter.svg)](https://developer.android.com/newsletter.md.txt#games-quarterly)
 
-### [Mobile games quarterly newsletter](https://developer.android.com/newsletter#games-quarterly)
+### [Mobile games quarterly newsletter](https://developer.android.com/newsletter.md.txt#games-quarterly)
 
 Get the latest game development news [![](http://developer.android.com/static/images/logos/medium.svg)](https://medium.com/googleplaydev/tagged/game-development)
 

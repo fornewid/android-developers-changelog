@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/library/car-hardware-api
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+
 Starting with Car App API level 3, you can use Car App Library APIs to access
 vehicle properties and sensors.
 

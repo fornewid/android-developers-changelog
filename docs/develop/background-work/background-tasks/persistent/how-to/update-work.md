@@ -61,7 +61,7 @@ The `updateWork()` method provides a simple means of updating an existing
 To use update enqueued work follow these steps:
 
 1. **Get the existing ID for enqueued work** : Get the ID of the WorkRequest you would like to update. You can retrieve this ID with any of the [`getWorkInfo`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#getWorkInfosByTag(java.lang.String)) APIs, or by manually persisting the ID from the initial WorkRequest for later retrieval with the public property [`WorkRequest.id`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#id()), before enqueuing it.
-2. **Create new WorkRequest** : Create a new `WorkRequest` and use `WorkRequest.Builder.setID()` to set its ID to match that of the existing `WorkRequest`.
+2. **Create new WorkRequest** : Create a new `WorkRequest` and use `WorkRequest.Builder.setId()` to set its ID to match that of the existing `WorkRequest`.
 3. **Set constraints** : Use `WorkRequest.Builder.setConstraints()` to pass the WorkManager new constraints.
 4. **Call updateWork** : Pass the new WorkRequest to `updateWork()`.
 
@@ -71,8 +71,9 @@ Here is an example code snippet in Kotlin that demonstrates how to use the
 `updateWork()` method to change the battery constraints of a `WorkRequest` used
 to upload photos:
 
+
 ```kotlin
-suspend fun updatePhotoUploadWork() {
+suspend fun updatePhotoUploadWork(context: Context) {
     // Get instance of WorkManager.
     val workManager = WorkManager.getInstance(context)
 
@@ -101,6 +102,8 @@ suspend fun updatePhotoUploadWork() {
     workManager.updateWork(updatedWorkRequest)
 }
 ```
+
+<br />
 
 ### Handle the result
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/camera-deprecated/cameradirect
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/camera-deprecated/llms.txt
+
 In this lesson, we discuss how to control the camera hardware directly using
 the framework APIs.
 

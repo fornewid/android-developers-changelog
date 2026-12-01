@@ -4,6 +4,8 @@ url: https://developer.android.com/kotlin/coroutines/coroutines-adv
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/kotlin/coroutines/llms.txt
+
 [Kotlin coroutines](https://kotlinlang.org/docs/reference/coroutines/coroutines-guide.html)
 enable you to write clean, simplified asynchronous code that keeps
 your app responsive while managing long-running tasks such as network calls

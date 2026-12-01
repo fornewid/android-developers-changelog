@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/pathways/jetpack-compose-for-android-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # Architecture and state
 
 
@@ -71,4 +73,4 @@ Compose displays application data on the screen. But how is it done exactly? Thi
 ## Quiz
 
 Test what you've learned and earn your Architecture and state badge.
-[Take the quiz](https://developer.android.com/courses/quizzes/jetpack-compose-for-android-developers-3/jetpack-compose-for-android-developers-3)
+[Take the quiz](https://developer.android.com/courses/quizzes/jetpack-compose-for-android-developers-3/jetpack-compose-for-android-developers-3.md.txt)

@@ -4,7 +4,9 @@ url: https://developer.android.com/topic/architecture/views/dependency-injection
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/training/dependency-injection/hilt-testing)
+> Documentation index: https://developer.android.com/topic/architecture/llms.txt
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/training/dependency-injection/hilt-testing.md.txt)
 
 One of the benefits of using dependency injection frameworks like Hilt is that
 it makes testing your code easier.
@@ -174,7 +176,7 @@ tests](https://developer.android.com/training/testing/ui-testing), you need to c
 This makes Hilt work for all of the instrumented tests in your project. Perform
 the following steps:
 
-1. Create a custom class that extends [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner) in the `androidTest` folder.
+1. Create a custom class that extends [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt) in the `androidTest` folder.
 2. Override the `newApplication` function and pass in the name of the generated Hilt test application.
 
 ### Kotlin

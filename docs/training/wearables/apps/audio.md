@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/apps/audio
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/apps/llms.txt
+
 This guide describes how you can use familiar Android APIs to play audio on Wear
 OS apps.
 
@@ -205,4 +207,4 @@ unintended media playback on built-in watch speakers.
   - [`AudioDeviceInfo.TYPE_BLE_HEADSET`](https://developer.android.com/reference/android/media/AudioDeviceInfo.md.txt#TYPE_BLE_HEADSET)
   - [`AudioDeviceInfo.TYPE_BLE_SPEAKER`](https://developer.android.com/reference/android/media/AudioDeviceInfo.md.txt#TYPE_BLE_SPEAKER)
 - If the [`AudioManager`](https://developer.android.com/reference/android/media/AudioManager.md.txt) notifies your app that an external audio output device [disconnects from the watch](https://developer.android.com/reference/android/media/AudioDeviceCallback.md.txt#onAudioDevicesRemoved(android.media.AudioDeviceInfo%5B%5D)), pause playback.
-- When the user attempts to initiate media playback but hasn't connected an external audio device, [prompt them to connect](https://developer.android.com/training/wearables/apps/audio.md.txt#prompt-the-user-to-connect-a-headset) a device to their watch.
+- When the user attempts to initiate media playback but hasn't connected an external audio device, [prompt them to connect](https://developer.android.com/training/wearables/apps/audio.md.txt#bluetooth-headset) a device to their watch.

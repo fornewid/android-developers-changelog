@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/time
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/llms.txt
+
 The primary job of a watch face is to show the time, and the Watch Face Format
 lets you create both analog and digital clocks using the
 [`AnalogClock`](https://developer.android.com/training/wearables/wff/clock/analog-clock) and [`DigitalClock`](https://developer.android.com/training/wearables/wff/clock/digital-clock) elements.

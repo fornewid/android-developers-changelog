@@ -4,13 +4,15 @@ url: https://developer.android.com/develop/ui/views/theming/themes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with theming in Compose. [Design Systems in Compose →](https://developer.android.com/jetpack/compose/designsystems) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 Styles and themes on Android let you separate the details of your app design from the UI
 structure and behavior, similar to stylesheets in web design.
 
 A *style* is a collection of attributes that specifies the appearance for a single
-`https://developer.android.com/reference/android/view/View`. A style can specify attributes
+`View`. A style can specify attributes
 such as font color, font size, background color, and much more.
 
 A *theme* is a collection of attributes that's applied to an entire app, activity, or view
@@ -19,7 +21,7 @@ activity applies each of the theme's attributes that it supports. Themes can als
 non-view elements, such as the status bar and window background.
 
 Styles and themes are declared in a
-[style resource file](https://developer.android.com/guide/topics/resources/style-resource) in
+[style resource file](https://developer.android.com/guide/topics/resources/style-resource.md.txt) in
 `res/values/`, usually named `styles.xml`.
 ![](https://developer.android.com/static/training/material/images/material-themes_2x.png)
 
@@ -85,7 +87,7 @@ ignores any attributes that it doesn't accept.
 > **Note:** Only the element to which you add the `style` attribute receives those style attributes. Child views don't apply the styles. If you want child views to inherit styles, instead apply the style with the `android:theme` attribute.
 
 However, instead of applying a style to individual views, you typically
-[apply styles as a theme](https://developer.android.com/develop/ui/views/theming/themes#Theme) for your entire app, activity, or collection of
+[apply styles as a theme](https://developer.android.com/develop/ui/views/theming/themes.md.txt#Theme) for your entire app, activity, or collection of
 views, as described in another section of this guide.
 
 ## Extend and customize a style
@@ -142,11 +144,11 @@ To find which attributes you can declare with an `<item>` tag, refer to the "XML
 attributes" table in the various class references. All views support
 [XML attributes from the base
 `View` class](https://developer.android.com/reference/android/view/View#lattrs), and many views add their own special attributes. For example, the
-[`TextView` XML attributes](https://developer.android.com/reference/android/widget/TextView#lattrs)
+[`TextView` XML attributes](https://developer.android.com/reference/android/widget/TextView.md.txt#lattrs)
 include the
-[`android:inputType`](https://developer.android.com/reference/android/widget/TextView#attr_android:inputType)
+[`android:inputType`](https://developer.android.com/reference/android/widget/TextView.md.txt#attr_android:inputType)
 attribute that you can apply to a text view that receives input, such as an
-`https://developer.android.com/reference/android/widget/EditText` widget.
+`EditText` widget.
 
 ## Apply a style as a theme
 
@@ -207,7 +209,7 @@ ordered from highest precedence to lowest.
 4. Applying a style to a view.
 5. Default styling.
 6. Applying a theme to a collection of views, an activity, or your entire app.
-7. Applying certain view-specific styling, such as setting a `https://developer.android.com/reference/android/R.styleable#TextAppearance` on a `TextView`.
+7. Applying certain view-specific styling, such as setting a `TextAppearance` on a `TextView`.
 
 ![](https://developer.android.com/static/guide/topics/ui/images/text-multiple-styles.png)
 
@@ -221,7 +223,7 @@ ordered from highest precedence to lowest.
 
 One limitation with styles is that you can apply only one style to a `View`. In a
 `TextView`, however, you can also specify a
-`https://developer.android.com/reference/android/R.styleable#TextAppearance` attribute
+`TextAppearance` attribute
 that functions similarly to a style, as shown in the following example:
 
 ```xml
@@ -238,13 +240,13 @@ directly on the `View` or in a style, those values override the
 
 `TextAppearance` supports a subset of styling attributes that `TextView`
 offers. For the full attribute list, see
-`https://developer.android.com/reference/android/R.styleable#TextAppearance`.
+`TextAppearance`.
 
 Some common `TextView` attributes not included are
-[`lineHeight[Multiplier|Extra]`](https://developer.android.com/reference/android/widget/TextView#attr_android:lineHeight),
-[`lines`](https://developer.android.com/reference/android/widget/TextView#attr_android:lines),
-[`breakStrategy`](https://developer.android.com/reference/android/widget/TextView#attr_android:breakStrategy), and
-[`hyphenationFrequency`](https://developer.android.com/reference/android/widget/TextView#attr_android:hyphenationFrequency).
+[`lineHeight[Multiplier|Extra]`](https://developer.android.com/reference/android/widget/TextView.md.txt#attr_android:lineHeight),
+[`lines`](https://developer.android.com/reference/android/widget/TextView.md.txt#attr_android:lines),
+[`breakStrategy`](https://developer.android.com/reference/android/widget/TextView.md.txt#attr_android:breakStrategy), and
+[`hyphenationFrequency`](https://developer.android.com/reference/android/widget/TextView.md.txt#attr_android:hyphenationFrequency).
 `TextAppearance` works at the character level and not the paragraph level, so
 attributes that affect the entire layout aren't supported.
 
@@ -269,7 +271,7 @@ For example, your `styles.xml` file looks similar to this:
 ```
 
 The style values are actually references to other
-[color resources](https://developer.android.com/guide/topics/resources/more-resources#Color), defined in the
+[color resources](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Color), defined in the
 project's `res/values/colors.xml` file. That's the file you edit to change the colors.
 See the
 [Material Design Color Overview](https://m3.material.io/styles/color/overview)
@@ -303,7 +305,7 @@ background color as follows:
 ```
 
 For a list of attributes you can use in your theme, see the table of attributes at
-`https://developer.android.com/reference/android/R.styleable#Theme`. When adding
+`R.styleable.Theme`. When adding
 styles for the views in your layout, you can also find attributes by looking at the "XML attributes"
 table in the view class references. For example, all views support
 [XML attributes from the base `View`
@@ -311,7 +313,7 @@ class](https://developer.android.com/reference/android/view/View#lattrs).
 
 Most attributes are applied to specific types of views, and some apply to all views. However,
 some theme attributes listed at
-`https://developer.android.com/reference/android/R.styleable#Theme` apply to the
+`R.styleable.Theme` apply to the
 activity window, not the views in the layout. For example, `windowBackground` changes the
 window background and `windowEnterTransition` defines a transition animation to use when
 the activity starts. For more details, see [Start
@@ -383,13 +385,13 @@ Now you can apply `AppTheme` in your manifest file, and the system selects the s
 available for each system version.
 
 For more information about using alternative resources for different devices, see
-[Providing alternative resources](https://developer.android.com/guide/topics/resources/providing-resources#AlternativeResources).
+[Providing alternative resources](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#AlternativeResources).
 
 ## Customize widget styles
 
 Every widget in the framework and Support Library has a default style. For example, when you
 style your app using a theme from the Support Library, an instance of
-`https://developer.android.com/reference/android/widget/Button` is styled using the
+`Button` is styled using the
 `Widget.AppCompat.Button` style. If you want to apply a different widget style to a
 button, you can do so with the `style` attribute in your layout file. For example, the
 following applies the library's borderless button style:
@@ -401,7 +403,7 @@ following applies the library's borderless button style:
 ```
 
 If you want to apply this style to all buttons, you can declare it in your theme's
-`https://developer.android.com/reference/android/R.attr#buttonStyle` as follows:
+`buttonStyle` as follows:
 
 ```xml
 <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
@@ -410,7 +412,7 @@ If you want to apply this style to all buttons, you can declare it in your theme
 </style>
 ```
 
-You can also extend widget styles, just like [extending any other style](https://developer.android.com/develop/ui/views/theming/themes#Customize),
+You can also extend widget styles, just like [extending any other style](https://developer.android.com/develop/ui/views/theming/themes.md.txt#Customize),
 and then apply your custom widget style in your layout or theme.
 
 ## Additional resources

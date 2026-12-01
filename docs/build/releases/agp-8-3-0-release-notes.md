@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-8-3-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 Android Gradle plugin 8.3.0 is a major release that includes a variety of new
 features and improvements.
 
@@ -16,9 +18,9 @@ Here is other compatibility info:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 8.4 | 8.4 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 34.0.0 | 34.0.0 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 25.1.8937393 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
+| SDK Build Tools | 34.0.0 | 34.0.0 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 25.1.8937393 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
 
 <br />
 
@@ -42,7 +44,7 @@ and Android Gradle plugin 8.3.
 <br />
 
 This minor update includes
-[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1#android-studio-iguana-|-2023.2.1-patch-2).
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1.md.txt#android-studio-iguana-|-2023.2.1-patch-2).
 
 <br />
 
@@ -55,7 +57,7 @@ This minor update includes
 <br />
 
 This minor update includes
-[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1#android-studio-iguana-|-2023.2.1-patch-1).
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.2.1.md.txt#android-studio-iguana-|-2023.2.1-patch-1).
 
 <br />
 
@@ -66,7 +68,7 @@ lets you manage dependencies in one central location and share dependencies
 across modules or projects. Android Studio now makes it easier to configure
 version catalogs through editor suggestions and integration with the
 **Project Structure** dialog. Learn how to
-[set up and configure Gradle Version Catalogs](https://developer.android.com/build/dependencies) or how to
+[set up and configure Gradle Version Catalogs](https://developer.android.com/build/dependencies.md.txt) or how to
 [migrate your build to version catalogs](https://developer.android.com/studio/build/migrate-to-catalogs).
 
 > [!NOTE]
@@ -150,10 +152,10 @@ support in Android Studio.
 
 Android Studio displays lint warnings in `build.gradle.kts` and `build.gradle`
 files and in the **Project Structure Dialog** for public SDKs that have Play
-policy violations in the [Google Play SDK Index](https://developer.android.com/distribute/sdk-index). You should update any
+policy violations in the [Google Play SDK Index](https://developer.android.com/distribute/sdk-index.md.txt). You should update any
 dependencies that violate Play policies because these violations could prevent
 you from publishing to the Google Play Console in the future. The policy
-violation warnings supplement the [outdated version warnings](https://developer.android.com/build/dependencies#sdk-insights) displayed by
+violation warnings supplement the [outdated version warnings](https://developer.android.com/build/dependencies.md.txt#sdk-insights) displayed by
 Android Studio.
 
 ## Android Studio compileSdk version support
@@ -162,7 +164,7 @@ Android Studio displays a warning if your project uses a `compileSdk` that isn't
 supported by the current version of Android Studio. If available, it also
 suggests moving to a version of Android Studio that supports the `compileSdk`
 used by your project. Keep in mind that
-[upgrading Android Studio might also require you upgrade AGP](https://developer.android.com/studio/releases#android_gradle_plugin_and_android_studio_compatibility).
+[upgrading Android Studio might also require you upgrade AGP](https://developer.android.com/studio/releases.md.txt#android_gradle_plugin_and_android_studio_compatibility).
 AGP also displays a warning in the **Build** tool window if the `compileSdk`
 used by your project isn't supported by the current version of AGP.
 

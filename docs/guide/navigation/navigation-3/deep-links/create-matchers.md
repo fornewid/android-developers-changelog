@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/deep-links/crea
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/deep-links/llms.txt
+
 To map incoming [`DeepLinkRequest`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/deeplink/DeepLinkRequest.md.txt) instances to keys that can be added to
 your app's back stack, you define [`DeepLinkMatcher`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/deeplink/DeepLinkMatcher.md.txt) instances.
 

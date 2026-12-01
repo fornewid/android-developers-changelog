@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-1-2-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android plugin for Gradle, revision 1.2.0 (April 2015)

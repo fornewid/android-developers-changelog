@@ -6,11 +6,11 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/training/basics/intents/llms.txt
 
-An Android app typically has several [activities](https://developer.android.com/guide/components/activities). Each activity displays a
+An Android app typically has several [activities](https://developer.android.com/guide/components/activities/intro-activities.md.txt). Each activity displays a
 user interface that lets the user perform a specific task, such as viewing a map or taking a photo.
 To take the user from one activity to another, your app must use an `Intent` to define your app's "intent" to do something. When you pass an
 `Intent` to the system with a method
-such as `startActivity()`,
+such as `startActivity`,
 the system uses the `Intent` to identify and start the appropriate app component. Using intents
 even lets your app start an activity that is contained in a separate app.
 

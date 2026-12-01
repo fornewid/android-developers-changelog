@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/scenes-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # List-Detail Scene Recipe
 
 This example shows how to create a list-detail layout using the Scenes API.

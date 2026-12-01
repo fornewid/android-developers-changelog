@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks/pers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/persistent/llms.txt
+
 Once you've [defined your
 `Worker`](https://developer.android.com/topic/libraries/architecture/workmanager/basics#define_the_work) and
 [your `WorkRequest`](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work),
@@ -11,22 +13,20 @@ the last step is to enqueue your work. The simplest way to enqueue work
 is to call the WorkManager `enqueue()` method, passing the `WorkRequest` you
 want to run.
 
-### Kotlin
 
-    val myWork: WorkRequest = // ... OneTime or PeriodicWork
-    WorkManager.getInstance(requireContext()).enqueue(myWork)
+```kotlin
+val myWork: WorkRequest = // ... OneTime or PeriodicWork.
+WorkManager.getInstance(requireContext()).enqueue(myWork)
+```
 
-### Java
-
-    WorkRequest myWork = // ... OneTime or PeriodicWork
-    WorkManager.getInstance(requireContext()).enqueue(myWork);
+<br />
 
 Use caution when enqueuing work to avoid duplication.
 For example, an app might try to upload
 its logs to a backend service every 24 hours. If you aren't careful, you might
 end up enqueuing the same task many times, even though the job only needs to
 run once.
-To achieve this goal, you can schedule the work as [unique work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work#unique-work).
+To achieve this goal, you can schedule the work as [unique work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#unique-work).
 
 ## Unique Work
 
@@ -40,45 +40,35 @@ Unique work can be applied to both one-time and periodic work. You can create a
 unique work sequence by calling one of these methods, depending on whether
 you're scheduling repeating work or one time work.
 
-- [`WorkManager.enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager#enqueueUniqueWork(kotlin.String,androidx.work.ExistingWorkPolicy,androidx.work.OneTimeWorkRequest)) for one time work
-- [`WorkManager.enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager#enqueueUniquePeriodicWork(kotlin.String,%20androidx.work.ExistingPeriodicWorkPolicy,%20androidx.work.PeriodicWorkRequest)) for periodic work
+- [`WorkManager.enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniqueWork(kotlin.String,androidx.work.ExistingWorkPolicy,androidx.work.OneTimeWorkRequest)) for one time work
+- [`WorkManager.enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(kotlin.String,%20androidx.work.ExistingPeriodicWorkPolicy,%20androidx.work.PeriodicWorkRequest)) for periodic work
 
 Both of these methods accept 3 arguments:
 
 - <var translate="no">uniqueWorkName</var> - A `String` used to uniquely identify the work request.
-- <var translate="no">existingWorkPolicy</var> - An `enum` which tells WorkManager what to do if there's already an unfinished chain of work with that unique name. See [conflict resolution policy](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work#conflict-resolution) for more information.
+- <var translate="no">existingWorkPolicy</var> - An `enum` which tells WorkManager what to do if there's already an unfinished chain of work with that unique name. See [conflict resolution policy](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#conflict-resolution) for more information.
 - <var translate="no">work</var> - the `WorkRequest` to schedule.
 
 Using unique work, we can fix our duplicate scheduling issue noted earlier.
 
-### Kotlin
 
-    val sendLogsWorkRequest =
-           PeriodicWorkRequestBuilder<SendLogsWorker>(24, TimeUnit.HOURS)
-               .setConstraints(Constraints.Builder()
-                   .setRequiresCharging(true)
-                   .build()
-                )
-               .build()
-    WorkManager.getInstance(this).enqueueUniquePeriodicWork(
-               "sendLogs",
-               ExistingPeriodicWorkPolicy.KEEP,
-               sendLogsWorkRequest
-    )
+```kotlin
+val sendLogsWorkRequest =
+    PeriodicWorkRequestBuilder<SendLogsWorker>(24, TimeUnit.HOURS)
+        .setConstraints(
+            Constraints.Builder()
+                .setRequiresCharging(true)
+                .build()
+        )
+        .build()
+WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+    "sendLogs",
+    ExistingPeriodicWorkPolicy.KEEP,
+    sendLogsWorkRequest
+)
+```
 
-### Java
-
-    PeriodicWorkRequest sendLogsWorkRequest = new
-          PeriodicWorkRequest.Builder(SendLogsWorker.class, 24, TimeUnit.HOURS)
-                  .setConstraints(new Constraints.Builder()
-                  .setRequiresCharging(true)
-              .build()
-          )
-         .build();
-    WorkManager.getInstance(this).enqueueUniquePeriodicWork(
-         "sendLogs",
-         ExistingPeriodicWorkPolicy.KEEP,
-         sendLogsWorkRequest);
+<br />
 
 Now, if the code runs while a sendLogs job is already in the queue, the existing
 job is kept and no new job is added.
@@ -97,22 +87,22 @@ When scheduling unique work, you must tell WorkManager what action to take when
 there is a conflict. You do this by passing an enum when enqueuing the work.
 
 For one-time work, you provide an
-[`ExistingWorkPolicy`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy), which
+[`ExistingWorkPolicy`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt), which
 supports 4 options for handling the conflict.
 
-- [`REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy#REPLACE) existing work with the new work. This option cancels the existing work.
-- [`KEEP`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy#KEEP) existing work and ignore the new work.
-- [`APPEND`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy#APPEND) the new work to the end of the existing work. This policy will cause your new work to be [chained](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/chain-work) to the existing work, running after the existing work finishes.
+- [`REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#REPLACE) existing work with the new work. This option cancels the existing work.
+- [`KEEP`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#KEEP) existing work and ignore the new work.
+- [`APPEND`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#APPEND) the new work to the end of the existing work. This policy will cause your new work to be [chained](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/chain-work) to the existing work, running after the existing work finishes.
 
 The existing work becomes a *prerequisite* to the new work. If the existing work
 becomes `CANCELLED` or `FAILED`, the new work is also `CANCELLED` or `FAILED`.
 If you want the new work to run regardless of the status of the existing work,
 use `APPEND_OR_REPLACE` instead.
 
-- [`APPEND_OR_REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy#APPEND) functions similarly to `APPEND`, except that it is not dependent on ***prerequisite*** work status. If the existing work is `CANCELLED` or `FAILED`, the new work still runs.
+- [`APPEND_OR_REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#APPEND) functions similarly to `APPEND`, except that it is not dependent on ***prerequisite*** work status. If the existing work is `CANCELLED` or `FAILED`, the new work still runs.
 
 For period work, you provide an
-[`ExistingPeriodicWorkPolicy`](https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy),
+[`ExistingPeriodicWorkPolicy`](https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy.md.txt),
 which supports 2 options, `REPLACE` and `KEEP`. These options function the same
 as their ExistingWorkPolicy counterparts.
 
@@ -121,103 +111,75 @@ as their ExistingWorkPolicy counterparts.
 At any point after enqueuing work, you can check its status by querying
 WorkManager by its `name`, `id` or by a `tag` associated with it.
 
-### Kotlin
 
-    // by id
-    workManager.getWorkInfoById(syncWorker.id) // ListenableFuture<WorkInfo>
+```kotlin
+// by id.
+workManager.getWorkInfoById(syncWorker.id) // ListenableFuture<WorkInfo>
 
-    // by name
-    workManager.getWorkInfosForUniqueWork("sync") // ListenableFuture<List<WorkInfo>>
+// by name.
+workManager.getWorkInfosForUniqueWork("sync") // ListenableFuture<List<WorkInfo>>
 
-    // by tag
-    workManager.getWorkInfosByTag("syncTag") // ListenableFuture<List<WorkInfo>>
+// by tag.
+workManager.getWorkInfosByTag("syncTag") // ListenableFuture<List<WorkInfo>>
+```
 
-### Java
-
-    // by id
-    workManager.getWorkInfoById(syncWorker.id); // ListenableFuture<WorkInfo>
-
-    // by name
-    workManager.getWorkInfosForUniqueWork("sync"); // ListenableFuture<List<WorkInfo>>
-
-    // by tag
-    workManager.getWorkInfosByTag("syncTag"); // ListenableFuture<List<WorkInfo>>
+<br />
 
 The query returns a
 [`ListenableFuture`](https://guava.dev/releases/23.1-android/api/docs/com/google/common/util/concurrent/ListenableFuture.html)
-of a [`WorkInfo`](https://developer.android.com/reference/androidx/work/WorkInfo) object, which includes the
-[`id`](https://developer.android.com/reference/androidx/work/WorkInfo#getId()) of the work, its tags, its
-current [`State`](https://developer.android.com/reference/androidx/work/WorkInfo.State), and any output dataset using
-[`Result.success(outputData)`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result#success(androidx.work.Data)).
+of a [`WorkInfo`](https://developer.android.com/reference/androidx/work/WorkInfo.md.txt) object, which includes the
+[`id`](https://developer.android.com/reference/androidx/work/WorkInfo.md.txt#getId()) of the work, its tags, its
+current [`State`](https://developer.android.com/reference/androidx/work/WorkInfo.State.md.txt), and any output dataset using
+[`Result.success(outputData)`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result.md.txt#success(androidx.work.Data)).
 
-The [`LiveData`](https://developer.android.com/topic/libraries/architecture/livedata) and [`Flow`](https://developer.android.com/kotlin/flow)
-variants of each of the methods lets you *observe changes to the
-`WorkInfo`* by registering a listener. For example, if you wanted to display
-a message to the user when some work finishes successfully, you could set it up
-as follows:
+The [`Flow`](https://developer.android.com/kotlin/flow.md.txt) variants of each of the methods let you *observe changes to
+the `WorkInfo`*. For example, if you wanted to display a message to the user
+when some work finishes successfully, you could set it up as follows:
 
-### Kotlin
 
-    workManager.getWorkInfoByIdFlow(syncWorker.id)
-              .collect{ workInfo ->
-                  if(workInfo?.state == WorkInfo.State.SUCCEEDED) {
-                      Snackbar.make(requireView(),
-                          R.string.work_completed, Snackbar.LENGTH_SHORT)
-                          .show()
-                  }
-              }
+```kotlin
+workManager.getWorkInfoByIdFlow(syncWorker.id)
+    .collect { workInfo ->
+        if (workInfo?.state == WorkInfo.State.SUCCEEDED) {
+            Snackbar.make(
+                requireView(),
+                R.string.work_completed, Snackbar.LENGTH_SHORT
+            )
+                .show()
+        }
+    }
+```
 
-### Java
-
-    workManager.getWorkInfoByIdLiveData(syncWorker.id)
-            .observe(getViewLifecycleOwner(), workInfo -> {
-        if (workInfo.getState() != null &&
-                workInfo.getState() == WorkInfo.State.SUCCEEDED) {
-            Snackbar.make(requireView(),
-                        R.string.work_completed, Snackbar.LENGTH_SHORT)
-                    .show();
-       }
-    });
+<br />
 
 ### Complex work queries
 
 WorkManager 2.4.0 and higher supports complex querying for enqueued jobs using
-[`WorkQuery`](https://developer.android.com/reference/androidx/work/WorkQuery) objects. WorkQuery supports
+[`WorkQuery`](https://developer.android.com/reference/androidx/work/WorkQuery.md.txt) objects. WorkQuery supports
 querying for work by a combination of its tag(s), state and unique work name.
 
 The following example shows how you can find all work with the tag, *"syncTag"* ,
 that is in the `FAILED` or `CANCELLED` state and has a unique work name of
 either "*preProcess* " or "*sync*".
 
-### Kotlin
 
-    val workQuery = WorkQuery.Builder
-           .fromTags(listOf("syncTag"))
-           .addStates(listOf(WorkInfo.State.FAILED, WorkInfo.State.CANCELLED))
-           .addUniqueWorkNames(listOf("preProcess", "sync")
-        )
-       .build()
+```kotlin
+val workQuery = WorkQuery.Builder
+    .fromTags(listOf("syncTag"))
+    .addStates(listOf(WorkInfo.State.FAILED, WorkInfo.State.CANCELLED))
+    .addUniqueWorkNames(listOf("preProcess", "sync"))
+    .build()
 
-    val workInfos: ListenableFuture<List<WorkInfo>> = workManager.getWorkInfos(workQuery)
+val workInfos: ListenableFuture<List<WorkInfo>> = workManager.getWorkInfos(workQuery)
+```
 
-### Java
-
-    WorkQuery workQuery = WorkQuery.Builder
-           .fromTags(Arrays.asList("syncTag"))
-           .addStates(Arrays.asList(WorkInfo.State.FAILED, WorkInfo.State.CANCELLED))
-           .addUniqueWorkNames(Arrays.asList("preProcess", "sync")
-         )
-        .build();
-
-    ListenableFuture<List<WorkInfo>> workInfos = workManager.getWorkInfos(workQuery);
+<br />
 
 Each component (tag, state, or name) in a `WorkQuery` is `AND`-ed with the
 others. Each value in a component is `OR`-ed. For example: `(name1 OR name2
 OR ...) AND (tag1 OR tag2 OR ...) AND (state1 OR state2 OR ...)`.
 
-`WorkQuery` also works with the LiveData equivalent,
-[`getWorkInfosLiveData()`](https://developer.android.com/reference/androidx/work/WorkManager#getWorkInfosLiveData(androidx.work.WorkQuery)),
-and the Flow equivalent, [`getWorkInfosFlow()`](https://developer.android.com/reference/androidx/work/WorkManager#getWorkInfosFlow(androidx.work.WorkQuery)).
+`WorkQuery` also works with the `Flow` equivalent, [`getWorkInfosFlow()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#getWorkInfosFlow(androidx.work.WorkQuery)).
 
 ## Cancelling and stopping work
 
@@ -225,46 +187,38 @@ If you no longer need your previously enqueued work to run, you can ask for it
 to be cancelled. Work can be cancelled by its `name`, `id` or by a `tag`
 associated with it.
 
-### Kotlin
 
-    // by id
-    workManager.cancelWorkById(syncWorker.id)
+```kotlin
+// by id.
+workManager.cancelWorkById(syncWorker.id)
 
-    // by name
-    workManager.cancelUniqueWork("sync")
+// by name.
+workManager.cancelUniqueWork("sync")
 
-    // by tag
-    workManager.cancelAllWorkByTag("syncTag")
+// by tag.
+workManager.cancelAllWorkByTag("syncTag")
+```
 
-### Java
-
-    // by id
-    workManager.cancelWorkById(syncWorker.id);
-
-    // by name
-    workManager.cancelUniqueWork("sync");
-
-    // by tag
-    workManager.cancelAllWorkByTag("syncTag");
+<br />
 
 Under the hood, WorkManager checks the
-[`State`](https://developer.android.com/reference/androidx/work/WorkInfo.State) of the work. If the work is
-already [finished](https://developer.android.com/reference/androidx/work/WorkInfo.State#isFinished()),
+[`State`](https://developer.android.com/reference/androidx/work/WorkInfo.State.md.txt) of the work. If the work is
+already [finished](https://developer.android.com/reference/androidx/work/WorkInfo.State.md.txt#isFinished()),
 nothing happens. Otherwise, the work's state is changed to
-[`CANCELLED`](https://developer.android.com/reference/androidx/work/WorkInfo.State#CANCELLED) and the work
+[`CANCELLED`](https://developer.android.com/reference/androidx/work/WorkInfo.State.md.txt#CANCELLED) and the work
 will not run in the future. Any
-[`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest) jobs that are [dependent
+[`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt) jobs that are [dependent
 on this work](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/chain-work) will
 also be `CANCELLED`.
 
-[`RUNNING`](https://developer.android.com/reference/androidx/work/WorkInfo.State#RUNNING) work
+[`RUNNING`](https://developer.android.com/reference/androidx/work/WorkInfo.State.md.txt#RUNNING) work
 receives a call to
-[`ListenableWorker.onStopped()`](https://developer.android.com/reference/androidx/work/ListenableWorker#onStopped()).
+[`ListenableWorker.onStopped()`](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt#onStopped()).
 Override this method to handle any potential cleanup. See [stop a
 running worker](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work#stop-worker) for more information.
 
 > [!NOTE]
-> **Note:** [`cancelAllWorkByTag(String)`](https://developer.android.com/reference/androidx/work/WorkManager#cancelAllWorkByTag(java.lang.String)) cancels *all* work with the given tag.
+> **Note:** [`cancelAllWorkByTag(String)`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#cancelAllWorkByTag(java.lang.String)) cancels *all* work with the given tag.
 
 ## Stop a running Worker
 
@@ -272,7 +226,7 @@ There are a few different reasons your running `Worker` might be stopped by
 WorkManager:
 
 - You explicitly asked for it to be cancelled (by calling `WorkManager.cancelWorkById(UUID)`, for example).
-- In the case of [unique work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work#unique-work), you explicitly enqueued a new `WorkRequest` with an [`ExistingWorkPolicy`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy) of [`REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy#REPLACE). The old `WorkRequest` is immediately considered cancelled.
+- In the case of [unique work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#unique-work), you explicitly enqueued a new `WorkRequest` with an [`ExistingWorkPolicy`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt) of [`REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#REPLACE). The old `WorkRequest` is immediately considered cancelled.
 - Your work's constraints are no longer met.
 - The system instructed your app to stop your work for some reason. This can happen if you exceed the execution deadline of 10 minutes. The work is scheduled for retry at a later time.
 
@@ -286,19 +240,19 @@ disposal to understand when your Worker is stopping.
 ### onStopped() callback
 
 WorkManager invokes
-[`ListenableWorker.onStopped()`](https://developer.android.com/reference/androidx/work/ListenableWorker#onStopped())
+[`ListenableWorker.onStopped()`](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt#onStopped())
 as soon as your Worker has been stopped. Override this method to close
 any resources you may be holding onto.
 
-#### isStopped() property
+#### isStopped property
 
-You can call the
-[`ListenableWorker.isStopped()`](https://developer.android.com/reference/androidx/work/ListenableWorker#isStopped()) method to check if your worker has already
+You can check the
+[`ListenableWorker.isStopped`](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt#isStopped()) property to see if your worker has already
 been stopped. If you're performing long-running or repetitive operations in your
 Worker, you should check this property frequently and use it as a signal for
 stopping work as soon as possible.
 
 **Note:** WorkManager ignores the
-[`Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result) set by a Worker
+[`Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result.md.txt) set by a Worker
 that has received the *onStop* signal, because the Worker is already considered
 stopped.

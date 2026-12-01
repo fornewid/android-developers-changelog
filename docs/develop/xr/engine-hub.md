@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/xr/engine-hub
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 ## Android XR Engine Hub
 
 A desktop tool for streamlining your XR development workflow. Android XR Engine Hub serves as your centralized mission control, managing device connections, runtime configurations, and streaming tools across multiple game engines.
@@ -14,13 +16,13 @@ A desktop tool for streamlining your XR development workflow. Android XR Engine 
 
 ### Key features
 
-[![](http://developer.android.com/static/images/develop/xr/engine-hub/direct-preview-192px.svg)](http://developer.android.com/develop/xr/engine-hub/direct-preview)
+[![](http://developer.android.com/static/images/develop/xr/engine-hub/direct-preview-192px.svg)](http://developer.android.com/develop/xr/engine-hub/direct-preview.md.txt)
 
-### [Direct Preview](http://developer.android.com/develop/xr/engine-hub/direct-preview)
+### [Direct Preview](http://developer.android.com/develop/xr/engine-hub/direct-preview.md.txt)
 
-Direct Preview lets you test and iterate on complex interactions directly inside your game engine's editor using live data from the Android XR Device. This completely bypasses the usual, time-consuming build-and-deploy cycle within XR development. [Set up Direct Preview](http://developer.android.com/develop/xr/engine-hub/direct-preview) [![](http://developer.android.com/static/images/picto-icons/improve-performance.svg)](http://developer.android.com/develop/xr/engine-hub/performance-tracing)
+Direct Preview lets you test and iterate on complex interactions directly inside your game engine's editor using live data from the Android XR Device. This completely bypasses the usual, time-consuming build-and-deploy cycle within XR development. [Set up Direct Preview](http://developer.android.com/develop/xr/engine-hub/direct-preview.md.txt) [![](http://developer.android.com/static/images/picto-icons/improve-performance.svg)](http://developer.android.com/develop/xr/engine-hub/performance-tracing.md.txt)
 
-### [Performance tracing \& Gemini analysis](http://developer.android.com/develop/xr/engine-hub/performance-tracing)
+### [Performance tracing \& Gemini analysis](http://developer.android.com/develop/xr/engine-hub/performance-tracing.md.txt)
 
 Capture high-frequency performance traces directly from the Engine Hub, visualize them instantly in the Perfetto Web UI, and diagnose bottlenecks with Gemini.
 
@@ -28,31 +30,31 @@ Capture high-frequency performance traces directly from the Engine Hub, visualiz
 - **Local trace data reduction** : Automatically process raw `.perfetto` captures locally on your workstation into concise summaries of CPU and GPU utilization, frame timing stats, and dropped frames.
 - **AI-powered diagnostics with Gemini**: Connect your Google AI Studio API key (BYOK) in Settings to analyze reduced trace summaries with Gemini and receive actionable frame rate optimization recommendations.
 - **Automated visualization \& file management** : Open captured traces in the Perfetto Web UI with pre-configured viewport parameters (`visStart` and `visEnd`) and access saved captures from the default output directory.
-[Analyze performance traces](http://developer.android.com/develop/xr/engine-hub/performance-tracing) [![](http://developer.android.com/static/images/picto-icons/prepare.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices#sideload-apk)
+[Analyze performance traces](http://developer.android.com/develop/xr/engine-hub/performance-tracing.md.txt) [![](http://developer.android.com/static/images/picto-icons/prepare.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#sideload-apk)
 
-### [Sideload APK \& package installation](http://developer.android.com/develop/xr/engine-hub/manage-devices#sideload-apk)
+### [Sideload APK \& package installation](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#sideload-apk)
 
 Install and test local APK builds directly on your connected Android XR device without switching to a command-line terminal.
 
 - **Direct APK installation** : Browse and sideload local `.apk` files from the Device Actions card with real-time progress and status notifications.
 - **Configurable install flags** : Enable **Allow Downgrade** (`-d`) to test older version codes or **Grant All Permissions** (`-g`) to automatically grant manifest permissions upon installation.
-[Sideload an APK](http://developer.android.com/develop/xr/engine-hub/manage-devices#sideload-apk) [![](http://developer.android.com/static/images/picto-icons/policy.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices#feature-permissions)
+[Sideload an APK](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#sideload-apk) [![](http://developer.android.com/static/images/picto-icons/policy.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#feature-permissions)
 
-### [Feature permissions controller](http://developer.android.com/develop/xr/engine-hub/manage-devices#feature-permissions)
+### [Feature permissions controller](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#feature-permissions)
 
 Inspect and toggle runtime Android XR perception permissions for any installed application in real time.
 
 - **XR capability groups** : View real-time status badges (**Granted** , **Denied** , or **Not Requested**) and toggle permissions for Head Tracking, Hand Tracking, Eye Tracking, Spatial Anchors, Scene Understanding, Camera, Microphone, and Face Tracking.
 - **Batch \& granular controls** : Use **Grant All** or **Revoke All** to rapidly test permission states, or expand any capability group to toggle individual Android permission strings.
-[Manage feature permissions](http://developer.android.com/develop/xr/engine-hub/manage-devices#feature-permissions) [![](http://developer.android.com/static/images/picto-icons/code.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices#adb-commands)
+[Manage feature permissions](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#feature-permissions) [![](http://developer.android.com/static/images/picto-icons/code.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#adb-commands)
 
-### [ADB commands \& shortcuts](http://developer.android.com/develop/xr/engine-hub/manage-devices#adb-commands)
+### [ADB commands \& shortcuts](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#adb-commands)
 
 Run custom ADB commands and one-click diagnostic presets directly from the Device Manager dashboard.
 
 - **Built-in diagnostic presets**: Run one-click preset chips for Battery Status, Display Size, Third-Party Apps, WLAN IP Address, and Wake Up Screen.
 - **Custom command shortcuts**: Execute arbitrary ADB commands with live exit codes and terminal output, and bookmark up to 10 custom commands as reusable shortcut chips.
-[Run ADB commands](http://developer.android.com/develop/xr/engine-hub/manage-devices#adb-commands) ![](http://developer.android.com/static/images/picto-icons/brackets.svg)
+[Run ADB commands](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt#adb-commands) ![](http://developer.android.com/static/images/picto-icons/brackets.svg)
 
 ### Device logcat streaming
 
@@ -73,15 +75,15 @@ Mirror your Android XR device screen directly to your workstation in real time w
 
 ### Screenshot \& screen recording
 
-Capture screenshots and record video of your connected XR device display with a single click. Media is automatically saved and immediately opened in your default viewer for instant inspection. [![](http://developer.android.com/static/images/picto-icons/tools-2.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices)
+Capture screenshots and record video of your connected XR device display with a single click. Media is automatically saved and immediately opened in your default viewer for instant inspection. [![](http://developer.android.com/static/images/picto-icons/tools-2.svg)](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt)
 
-### [Remote configuration](http://developer.android.com/develop/xr/engine-hub/manage-devices)
+### [Remote configuration](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt)
 
 Configure device settings, debug toggles, and runtime performance overlays directly from the desktop interface.
 
 - **Performance Insight** : Toggle **Show XR performance data overlay** to enable or disable real-time on-device performance metric overlays with a single click.
 - **Stay awake mode** : Toggle **Stay awake while charging (even when doffed)** to prevent your headset from entering sleep mode between test sessions.
-[Manage and debug devices](http://developer.android.com/develop/xr/engine-hub/manage-devices)
+[Manage and debug devices](http://developer.android.com/develop/xr/engine-hub/manage-devices.md.txt)
 
 ## Download Android XR Engine Hub
 

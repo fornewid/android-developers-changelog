@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/state-callbacks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 In Jetpack Compose, an object can implement [`RememberObserver`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/RememberObserver.md.txt) to receive
 callbacks when it's used with `remember` to know when it starts and stops being
 remembered in the composition hierarchy. Similarly, you can use

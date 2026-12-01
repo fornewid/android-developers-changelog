@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/externalpaymentlinks/inte
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/externalpaymentlinks/llms.txt
+
 This document describes how to integrate the Play Billing Library APIs to
 offer external payments in eligible apps. To learn more about this program,
 see [program requirements](https://support.google.com/googleplay/android-developer/answer/16787536).

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/relationships/nest
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/relationships/llms.txt
+
 Sometimes, you might need to query a set of three or more tables that are all
 related to each other. In that case, you define *nested relationships* between
 the tables.

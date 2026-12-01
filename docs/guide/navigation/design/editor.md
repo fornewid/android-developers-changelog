@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/design/editor
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/design/llms.txt
+
 Android Studio contains a GUI that lets you create and edit a navigation graph.
 This is essentially an editor for the underlying XML resource file.
 
@@ -24,12 +26,16 @@ navigation graphs or directly edit the underlying XML.
 Click the **Text** tab to see the corresponding XML, which should look similar
 to the following snippet:
 
-    <?xml version="1.0" encoding="utf-8"?>
-    <navigation xmlns:android="http://schemas.android.com/apk/res/android"
-                xmlns:app="http://schemas.android.com/apk/res-auto"
-                android:id="@+id/nav_graph">
 
-    </navigation>
+```xml
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/nav_graph">
+
+</navigation>
+```
+
+<br />
 
 The `<navigation>` element is the root element of a navigation graph. As you add
 destinations and connecting actions to your graph, you can see the corresponding
@@ -51,7 +57,7 @@ destination using the Navigation Editor, do the following:
 Back in the Navigation Editor, notice that Android Studio has added this
 destination to the graph.
 
-Figure 2 shows an example of a destination and a [placeholder destination](https://developer.android.com/guide/navigation/design/editor#placeholders).
+Figure 2 shows an example of a destination and a [placeholder destination](https://developer.android.com/guide/navigation/design/editor.md.txt#placeholders).
 ![](https://developer.android.com/static/images/topic/libraries/architecture/navigation-destination-and-placeholder_2x.png) **Figure 2.**A destination and a placeholder
 
 For other ways to add destinations to your navigation graph, see [Additional
@@ -78,7 +84,7 @@ To add a new destination type using the Navigation Editor, do the following:
 Back in the Navigation Editor, notice that Android Studio has added this
 destination to the graph.
 
-Figure 3 shows an example of a destination and a [placeholder destination](https://developer.android.com/guide/navigation/design/editor#placeholders).
+Figure 3 shows an example of a destination and a [placeholder destination](https://developer.android.com/guide/navigation/design/editor.md.txt#placeholders).
 ![](https://developer.android.com/static/images/topic/libraries/architecture/navigation-destination-and-placeholder_2x.png) **Figure 3.**A destination and a placeholder
 
 ### Anatomy of a destination
@@ -87,7 +93,7 @@ Click a destination to select it, and note the following attributes in the
 **Attributes** panel:
 
 - The **Type** field indicates whether the destination is implemented as a fragment, activity, or other custom class in your source code.
-- The **Label** field contains the user-readable name of the destination. This might be surfaced to the UI---for example, if you connect the [`NavGraph`](https://developer.android.com/reference/androidx/navigation/NavGraph) to a `Toolbar` using [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI#setupWithNavController(androidx.appcompat.widget.Toolbar,androidx.navigation.NavController,androidx.navigation.ui.AppBarConfiguration)). For this reason, use resource strings for this value.
+- The **Label** field contains the user-readable name of the destination. This might be surfaced to the UI---for example, if you connect the [`NavGraph`](https://developer.android.com/reference/androidx/navigation/NavGraph.md.txt) to a `Toolbar` using [`setupWithNavController()`](https://developer.android.com/reference/androidx/navigation/ui/NavigationUI.md.txt#setupWithNavController(androidx.appcompat.widget.Toolbar,androidx.navigation.NavController,androidx.navigation.ui.AppBarConfiguration)). For this reason, use resource strings for this value.
 - The **ID** field contains the destination ID, which is used to refer to the destination in code.
 - The **Class** drop-down shows the name of the class that is associated with the destination. Click this drop-down to change the associated class to another destination type.
 
@@ -95,8 +101,8 @@ Click the **Text** tab to show the XML view of your navigation graph. The XML
 contains the same `id`, `name`, `label`, and `layout` attributes for the
 destination, as in the following snippet:
 
+
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -109,9 +115,11 @@ destination, as in the following snippet:
 </navigation>
 ```
 
+<br />
+
 ## NavHostFragment
 
-You can also use the [Layout Editor](https://developer.android.com/studio/views/layout-editor) to add a `NavHostFragment` to an
+You can also use the [Layout Editor](https://developer.android.com/studio/views/layout-editor.md.txt) to add a `NavHostFragment` to an
 activity by doing the following:
 
 1. In your list of project files, double-click your activity's layout XML file to open it in the Layout Editor.

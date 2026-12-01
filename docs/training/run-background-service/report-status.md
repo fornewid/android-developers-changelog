@@ -10,25 +10,25 @@ source: md.txt
 
 This guide shows you how to report the status of a work request run in a background service
 to the component that sent the request. This allows you, for example, to report the status of
-the request in an `https://developer.android.com/reference/android/app/Activity` object's UI. The recommended way to send and
-receive status is to use a `https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager`, which
-limits broadcast `https://developer.android.com/reference/android/content/Intent` objects to components in your own app.
+the request in an `Activity` object's UI. The recommended way to send and
+receive status is to use a `LocalBroadcastManager`, which
+limits broadcast `Intent` objects to components in your own app.
 
 ## Report status from a JobIntentService
 
 
 To send the status of a work request in an
-[`JobIntentService`](https://developer.android.com/reference/androidx/core/app/JobIntentService) to other
-components, first create an `https://developer.android.com/reference/android/content/Intent` that contains the status in its
+[`JobIntentService`](https://developer.android.com/reference/androidx/core/app/JobIntentService.md.txt) to other
+components, first create an `Intent` that contains the status in its
 extended data. As an option, you can add an action and data URI to this
-`https://developer.android.com/reference/android/content/Intent`.
+`Intent`.
 
 
-Next, send the `https://developer.android.com/reference/android/content/Intent` by calling
-`https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager#sendBroadcast(android.content.Intent)`. This sends the `https://developer.android.com/reference/android/content/Intent` to any
+Next, send the `Intent` by calling
+`LocalBroadcastManager.sendBroadcast()`. This sends the `Intent` to any
 component in your application that has registered to receive it.
-To get an instance of `https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager`, call
-`https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager#getInstance(android.content.Context)`.
+To get an instance of `LocalBroadcastManager`, call
+`getInstance()`.
 
 
 For example:
@@ -90,19 +90,19 @@ public class RSSPullService extends JobIntentService {
 ```
 
 
-The next step is to handle the incoming broadcast `https://developer.android.com/reference/android/content/Intent` objects in
+The next step is to handle the incoming broadcast `Intent` objects in
 the component that sent the original work request.
 
 ## Receive status broadcasts from a JobIntentService
 
 
-To receive broadcast `https://developer.android.com/reference/android/content/Intent` objects, use a subclass of
-`https://developer.android.com/reference/android/content/BroadcastReceiver`. In the subclass, implement the
-`https://developer.android.com/reference/android/content/BroadcastReceiver#onReceive(android.content.Context, android.content.Intent)` callback
-method, which `https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager` invokes when it receives
-an `https://developer.android.com/reference/android/content/Intent`. `https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager`
-passes the incoming `https://developer.android.com/reference/android/content/Intent` to
-`https://developer.android.com/reference/android/content/BroadcastReceiver#onReceive(android.content.Context, android.content.Intent)`.
+To receive broadcast `Intent` objects, use a subclass of
+`BroadcastReceiver`. In the subclass, implement the
+`BroadcastReceiver.onReceive()` callback
+method, which `LocalBroadcastManager` invokes when it receives
+an `Intent`. `LocalBroadcastManager`
+passes the incoming `Intent` to
+`BroadcastReceiver.onReceive()`.
 
 
 For example:
@@ -142,9 +142,9 @@ private class DownloadStateReceiver extends BroadcastReceiver
 ```
 
 
-Once you've defined the `https://developer.android.com/reference/android/content/BroadcastReceiver`, you can define filters
+Once you've defined the `BroadcastReceiver`, you can define filters
 for it that match specific actions, categories, and data. To do this, create
-an `https://developer.android.com/reference/android/content/IntentFilter`. This first snippet shows how to define the filter:
+an `IntentFilter`. This first snippet shows how to define the filter:
 
 ### Kotlin
 
@@ -184,12 +184,12 @@ public class DisplayActivity extends FragmentActivity {
 ```
 
 
-To register the `https://developer.android.com/reference/android/content/BroadcastReceiver` and the
-`https://developer.android.com/reference/android/content/IntentFilter` with the system, get an instance of
-`https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager` and call its
-`https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager#registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter)`
-method. This next snippet shows how to register the `https://developer.android.com/reference/android/content/BroadcastReceiver`
-and its `https://developer.android.com/reference/android/content/IntentFilter`:
+To register the `BroadcastReceiver` and the
+`IntentFilter` with the system, get an instance of
+`LocalBroadcastManager` and call its
+`registerReceiver()`
+method. This next snippet shows how to register the `BroadcastReceiver`
+and its `IntentFilter`:
 
 ### Kotlin
 
@@ -216,14 +216,14 @@ and its `https://developer.android.com/reference/android/content/IntentFilter`:
 ```
 
 
-A single `https://developer.android.com/reference/android/content/BroadcastReceiver` can handle more than one type of broadcast
-`https://developer.android.com/reference/android/content/Intent` object, each with its own action. This feature allows you to
+A single `BroadcastReceiver` can handle more than one type of broadcast
+`Intent` object, each with its own action. This feature allows you to
 run different code for each action, without having to define a separate
-`https://developer.android.com/reference/android/content/BroadcastReceiver` for each action. To define another
-`https://developer.android.com/reference/android/content/IntentFilter` for the same
-`https://developer.android.com/reference/android/content/BroadcastReceiver`, create the `https://developer.android.com/reference/android/content/IntentFilter` and
+`BroadcastReceiver` for each action. To define another
+`IntentFilter` for the same
+`BroadcastReceiver`, create the `IntentFilter` and
 repeat the call to
-`https://developer.android.com/reference/androidx/localbroadcastmanager/content/LocalBroadcastManager#registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter)`.
+`registerReceiver()`.
 For example:
 
 ### Kotlin
@@ -254,11 +254,11 @@ For example:
 ```
 
 
-Sending a broadcast `https://developer.android.com/reference/android/content/Intent` doesn't start or resume an
-`https://developer.android.com/reference/android/app/Activity`. The `https://developer.android.com/reference/android/content/BroadcastReceiver` for an
-`https://developer.android.com/reference/android/app/Activity` receives and processes `https://developer.android.com/reference/android/content/Intent` objects even
+Sending a broadcast `Intent` doesn't start or resume an
+`Activity`. The `BroadcastReceiver` for an
+`Activity` receives and processes `Intent` objects even
 when your app is in the background, but doesn't force your app to the foreground. If you
 want to notify the user about an event that happened in the background while your app was not
-visible, use a `https://developer.android.com/reference/android/app/Notification`. *Never* start an
-`https://developer.android.com/reference/android/app/Activity` in response to an incoming broadcast
-`https://developer.android.com/reference/android/content/Intent`.
+visible, use a `Notification`. *Never* start an
+`Activity` in response to an incoming broadcast
+`Intent`.

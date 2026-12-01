@@ -4,16 +4,18 @@ url: https://developer.android.com/studio/test/espresso-api
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/test/llms.txt
+
 Use the Espresso Device API to test your app when the device undergoes common
 configuration changes, such as rotation and screen unfolding. The Espresso
 Device API is the recommended tool for performing device-level actions
 alongside your Jetpack Compose testing rules. If you're new to writing UI tests
-for Jetpack Compose, see [Testing your Compose layout](https://developer.android.com/develop/ui/compose/testing).
+for Jetpack Compose, see [Testing your Compose layout](https://developer.android.com/develop/ui/compose/testing.md.txt).
 
 The Espresso Device API lets you trigger configuration changes on a
 virtual device and execute your tests synchronously, so only one UI action or
 assertion happens at a time and your test results are more reliable. If you're
-new to writing UI tests with Espresso, see its [documentation](https://developer.android.com/training/testing/espresso).
+new to writing UI tests with Espresso, see its [documentation](https://developer.android.com/training/testing/espresso.md.txt).
 
 To use the Espresso Device API, you need the following:
 
@@ -29,19 +31,23 @@ To set up your project so it supports the Espresso Device API, do the following:
 1. To let the test pass commands to the test device, add the required network
    permissions to the manifest file in the `androidTest` source set:
 
-         <uses-permission android:name="android.permission.INTERNET" />
-         <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+   ```xml
+     <uses-permission android:name="android.permission.INTERNET" />
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+   ```
 
    If your test targets **Android 17 (API level 37) or higher** , you must also
    declare the `ACCESS_LOCAL_NETWORK` permission:
 
-         <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
-
+   ```xml
+     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+   ```
 2. Enable the `enableEmulatorControl` experimental flag in the
    `gradle.properties` file:
 
-         android.experimental.androidTest.enableEmulatorControl=true
-
+   ```xml
+     android.experimental.androidTest.enableEmulatorControl=true
+   ```
 3. Enable the `emulatorControl` option in the module-level build script:
 
    ### Kotlin
@@ -103,26 +109,28 @@ rotates:
    class to set the device to a consistent starting state (like portrait
    mode):
 
-       import androidx.compose.ui.test.assertIsDisplayed
-       import androidx.compose.ui.test.assertDoesNotExist
-       import androidx.compose.ui.test.junit4.createComposeRule
-       import androidx.compose.ui.test.onNodeWithTag
-       import androidx.test.espresso.device.EspressoDevice.onDevice
-       import androidx.test.espresso.device.action.ScreenOrientation
-       import androidx.test.espresso.device.rules.ScreenOrientationRule
-       import org.junit.Rule
-       import org.junit.Test
+   ```kotlin
+   import androidx.compose.ui.test.assertIsDisplayed
+   import androidx.compose.ui.test.assertDoesNotExist
+   import androidx.compose.ui.test.junit4.createComposeRule
+   import androidx.compose.ui.test.onNodeWithTag
+   import androidx.test.espresso.device.EspressoDevice.onDevice
+   import androidx.test.espresso.device.action.ScreenOrientation
+   import androidx.test.espresso.device.rules.ScreenOrientationRule
+   import org.junit.Rule
+   import org.junit.Test
 
-       class MyConfigurationTest {
+   class MyConfigurationTest {
 
-           // 1. Define the Compose test rule
-           @get:Rule
-           val composeTestRule = createComposeRule()
+       // 1. Define the Compose test rule
+       @get:Rule
+       val composeTestRule = createComposeRule()
 
-           // 2. Define the Espresso Device rule for a consistent starting state
-           @get:Rule
-           val screenOrientationRule = ScreenOrientationRule(ScreenOrientation.PORTRAIT)
-       }
+       // 2. Define the Espresso Device rule for a consistent starting state
+       @get:Rule
+       val screenOrientationRule = ScreenOrientationRule(ScreenOrientation.PORTRAIT)
+   }
+   ```
 
    If your test targets Android 17 (API level 37) or higher, the
    Espresso Device API requires the `ACCESS_LOCAL_NETWORK` permission. You must
@@ -132,43 +140,47 @@ rotates:
 
    <br />
 
-       import androidx.test.rule.GrantPermissionRule
-       import org.junit.rules.RuleChain
+   ```kotlin
+   import androidx.test.rule.GrantPermissionRule
+   import org.junit.rules.RuleChain
 
-       class MyConfigurationTest {
-           val grantPermissionRule = GrantPermissionRule.grant(android.Manifest.permission.ACCESS_LOCAL_NETWORK)
-           val composeTestRule = createComposeRule()
-           val screenOrientationRule = ScreenOrientationRule(ScreenOrientation.PORTRAIT)
+   class MyConfigurationTest {
+       val grantPermissionRule = GrantPermissionRule.grant(android.Manifest.permission.ACCESS_LOCAL_NETWORK)
+       val composeTestRule = createComposeRule()
+       val screenOrientationRule = ScreenOrientationRule(ScreenOrientation.PORTRAIT)
 
-           @get:Rule
-           val chain = RuleChain
-               .outerRule(grantPermissionRule)
-               .around(composeTestRule)
-               .around(screenOrientationRule)
-       }
-
+       @get:Rule
+       val chain = RuleChain
+           .outerRule(grantPermissionRule)
+           .around(composeTestRule)
+           .around(screenOrientationRule)
+   }
+   ```
 2. Create a test that sets the device to landscape orientation during test
    execution:
 
-       @Test
-       fun myRotationTest() {
-         ...
-         // Sets the device to landscape orientation during test execution.
-         onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
-         ...
-       }
-
+   ```kotlin
+   @Test
+   fun myRotationTest() {
+     ...
+     // Sets the device to landscape orientation during test execution.
+     onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
+     ...
+   }
+   ```
 3. After the screen rotates, use `composeTestRule` to check that your
    composables adapt to the new state as expected.
 
-       @Test
-       fun myRotationTest() {
-         ...
-         // Sets the device to landscape orientation during test execution.
-         onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
-         composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
-         composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
-       }
+   ```kotlin
+   @Test
+   fun myRotationTest() {
+     ...
+     // Sets the device to landscape orientation during test execution.
+     onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
+     composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
+     composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
+   }
+   ```
 
 ### Test against screen unfolding
 
@@ -179,26 +191,29 @@ device and the screen unfolds:
    `onDevice().setClosedMode()`. Make sure that your composables adapt to the
    compact screen width.
 
-       @Test
-       fun myUnfoldedTest() {
-         onDevice().setClosedMode()
-         composeTestRule.onNodeWithTag("BottomBar").assertIsDisplayed()
-         composeTestRule.onNodeWithTag("NavRail").assertDoesNotExist()
-         ...
-       }
-
+   ```kotlin
+   @Test
+   fun myUnfoldedTest() {
+     onDevice().setClosedMode()
+     composeTestRule.onNodeWithTag("BottomBar").assertIsDisplayed()
+     composeTestRule.onNodeWithTag("NavRail").assertDoesNotExist()
+     ...
+   }
+   ```
 2. To transition to a fully unfolded state, call
    `onDevice().setFlatMode()`. Check that the composables adapt to the
    expanded size class.
 
-       @Test
-       fun myUnfoldedTest() {
-         onDevice().setClosedMode()
-         ...
-         onDevice().setFlatMode()
-         composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
-         composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
-       }
+   ```kotlin
+   @Test
+   fun myUnfoldedTest() {
+     onDevice().setClosedMode()
+     ...
+     onDevice().setFlatMode()
+     composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
+     composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
+   }
+   ```
 
 ## Specify what devices your tests need
 
@@ -213,8 +228,10 @@ For example, to specify that a test should only be run on devices that support
 unfolding to a flat configuration, add the following `@RequiresDeviceMode` code
 to your test:
 
-    @Test
-    @RequiresDeviceMode(mode = FLAT)
-    fun myUnfoldedTest() {
-      ...
-    }
+```kotlin
+@Test
+@RequiresDeviceMode(mode = FLAT)
+fun myUnfoldedTest() {
+  ...
+}
+```

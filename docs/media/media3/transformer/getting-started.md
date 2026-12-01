@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/getting-started
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 Getting started with `Transformer` consists of the following steps:
 
 1. Add Media3 Transformer as a dependency in your project.

@@ -40,7 +40,7 @@ inspection or `lint` task.
 
 The Jetpack Annotations library is published on
 [Google's Maven Repository](https://developer.android.com/studio/build/dependencies#google-maven).
-To add the Jetpack Anotations library to your project, include the following
+To add the Jetpack Annotations library to your project, include the following
 line in the `dependencies` block of your `build.gradle` or
 `build.gradle.kts` file:
 

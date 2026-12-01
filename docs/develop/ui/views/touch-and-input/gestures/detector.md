@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/touch-and-input/gestures/det
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/touch-and-input/gestures/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use touch and input in Compose. [Gestures →](https://developer.android.com/jetpack/compose/touch-input/pointer-input) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 A *touch gesture* occurs when a user places one or more fingers on the
@@ -16,15 +18,15 @@ are two phases to gesture detection:
 #### AndroidX classes
 
 The examples in this document use the
-`https://developer.android.com/reference/androidx/core/view/GestureDetectorCompat`
+`GestureDetectorCompat`
 and
-`https://developer.android.com/reference/androidx/core/view/MotionEventCompat`
+`MotionEventCompat`
 classes. These classes are in the [AndroidX
 Library](https://developer.android.com/jetpack/androidx). Use AndroidX classes where possible to provide compatibility with
 earlier devices.
 
 `MotionEventCompat` is *not* a replacement for the
-`https://developer.android.com/reference/android/view/MotionEvent`
+`MotionEvent`
 class. Rather, it provides static utility methods to which you pass your
 `MotionEvent` object to receive the action associated with that
 event.
@@ -33,7 +35,7 @@ event.
 
 When a user places one or more fingers on the screen, this triggers the
 callback
-`https://developer.android.com/reference/android/view/View#onTouchEvent(android.view.MotionEvent)`
+`onTouchEvent()`
 on the view that receives the touch events. For each sequence of touch
 events---such as position, pressure, size, and addition of another
 finger---that is identified as a gesture, `onTouchEvent()` is
@@ -55,7 +57,7 @@ To intercept touch events in an `Activity` or
 `View`, override the `onTouchEvent()` callback.
 
 The following code snippet uses
-`https://developer.android.com/reference/android/view/MotionEvent#getAction()`
+`getAction()`
 to extract the action the user performs from the `event` parameter.
 This gives you the raw data you need to determine whether a gesture you care
 about occurs.
@@ -139,18 +141,18 @@ For custom gestures, you can then do your own processing on these events to
 determine whether they represent a gesture you need to handle. However, if your
 app uses common gestures, such as double-tap, touch \& hold, fling, and so on,
 you can take advantage of the
-`https://developer.android.com/reference/android/view/GestureDetector`
+`GestureDetector`
 class. `GestureDetector` makes it easier for you to detect common
 gestures without processing the individual touch events yourself. This is
-discussed further in [Detect gestures](https://developer.android.com/develop/ui/views/touch-and-input/gestures/detector#detect).
+discussed further in [Detect gestures](https://developer.android.com/develop/ui/views/touch-and-input/gestures/detector.md.txt#detect).
 
 ### Capture touch events for a single view
 
 As an alternative to `onTouchEvent()`, you can attach a
-`https://developer.android.com/reference/android/view/View.OnTouchListener`
-object to any `https://developer.android.com/reference/android/view/View`
+`View.OnTouchListener`
+object to any `View`
 object using the
-`https://developer.android.com/reference/android/view/View#setOnTouchListener(android.view.View.OnTouchListener)`
+`setOnTouchListener()`
 method. This makes it possible to listen for touch events without subclassing an
 existing `View`, as shown in the following example:
 
@@ -176,10 +178,10 @@ myView.setOnTouchListener(new OnTouchListener() {
 ```
 
 Beware of creating a listener that returns `false` for the
-`https://developer.android.com/reference/android/view/MotionEvent#ACTION_DOWN` event.
+`ACTION_DOWN` event.
 If you do this, the listener isn't called for the subsequent
-`https://developer.android.com/reference/android/view/MotionEvent#ACTION_MOVE` and
-`https://developer.android.com/reference/android/view/MotionEvent#ACTION_UP` sequence of
+`ACTION_MOVE` and
+`ACTION_UP` sequence of
 events. This is because `ACTION_DOWN` is the starting point for all
 touch events.
 
@@ -190,10 +192,10 @@ If you are creating a custom view, you can override
 
 Android provides the `GestureDetector` class for detecting common
 gestures. Some of the gestures it supports include
-`https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener#onDown(android.view.MotionEvent)`,
-`https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener#onLongPress(android.view.MotionEvent)`,
+`onDown()`,
+`onLongPress()`,
 and
-`https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener#onFling(android.view.MotionEvent, android.view.MotionEvent, float, float)`.
+`onFling()`.
 You can use `GestureDetector` in conjunction with the
 `onTouchEvent()` method described earlier.
 
@@ -201,7 +203,7 @@ You can use `GestureDetector` in conjunction with the
 
 When you instantiate a `GestureDetectorCompat` object, one of the
 parameters it takes is a class that implements the
-`https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener`
+`GestureDetector.OnGestureListener`
 interface. `GestureDetector.OnGestureListener` notifies users when a
 particular touch event occurs. To make it possible for your
 `GestureDetector` object to receive events, override the view or
@@ -398,7 +400,7 @@ public class MainActivity extends Activity implements
 ### Detect a subset of supported gestures
 
 If you only want to process a few gestures, you can extend
-`https://developer.android.com/reference/android/view/GestureDetector.SimpleOnGestureListener`
+`GestureDetector.SimpleOnGestureListener`
 instead of implementing the `GestureDetector.OnGestureListener`
 interface.
 

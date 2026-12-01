@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/block-store
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/block-store/llms.txt
+
 > [!IMPORTANT]
 > **Important:** For an updated user experience and other improvements, consider using [Passkeys with Credential Manager](https://developer.android.com/identity/sign-in/credential-manager) instead.
 

@@ -4,8 +4,10 @@ url: https://developer.android.com/guide/topics/ui/accessibility/service
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/topics/ui/accessibility/llms.txt
+
 > [!NOTE]
-> **Note:** Documentation across [developer.android.com](https://developer.android.com/) is being refactored to show how to accomplish tasks with Compose. We recommend using Compose for your app, but you can still access the Views-specific information for the concepts on this page at [Create your own accessibility service (Views)](https://developer.android.com/guide/topics/ui/accessibility/views/service).
+> **Note:** Documentation across [developer.android.com](https://developer.android.com/) is being refactored to show how to accomplish tasks with Compose. We recommend using Compose for your app, but you can still access the Views-specific information for the concepts on this page at [Create your own accessibility service (Views)](https://developer.android.com/guide/topics/ui/accessibility/views/service.md.txt).
 
 An *accessibility service* is an app that enhances the user interface to assist
 users with disabilities or who might temporarily be unable to fully interact
@@ -19,13 +21,13 @@ This guide covers the basics of building an Android accessibility service.
 > [!CAUTION]
 > **Caution:** An accessibility service is a specialized tool, not a standard way to make your app accessible.
 >
-> - If you want to make your app accessible to existing services like TalkBack, use standard Android accessibility APIs. For more information, see [Accessibility in Jetpack Compose](https://developer.android.com/develop/ui/compose/accessibility).
+> - If you want to make your app accessible to existing services like TalkBack, use standard Android accessibility APIs. For more information, see [Accessibility in Jetpack Compose](https://developer.android.com/develop/ui/compose/accessibility.md.txt).
 > - Only build an accessibility service if you are creating a general-purpose assistive tool.
 
 ## Accessibility service lifecycle
 
 To create an accessibility service, you must extend the
-[`AccessibilityService`](https://developer.android.com/reference/kotlin/android/accessibilityservice/AccessibilityService)
+[`AccessibilityService`](https://developer.android.com/reference/kotlin/android/accessibilityservice/AccessibilityService.md.txt)
 class and declare the service in your app's manifest.
 
 ### Create the service class
@@ -71,7 +73,7 @@ class MyAccessibilityService : AccessibilityService() {
 
 Register your service in the `AndroidManifest.xml` file. You must strictly
 enforce the
-[`BIND_ACCESSIBILITY_SERVICE`](https://developer.android.com/reference/kotlin/android/Manifest.permission#bind_accessibility_service)
+[`BIND_ACCESSIBILITY_SERVICE`](https://developer.android.com/reference/kotlin/android/Manifest.permission.md.txt#bind_accessibility_service)
 permission so that only the system can bind to your service.
 
 To make sure the settings button works, declare the `ServiceSettingsActivity`.
@@ -126,7 +128,7 @@ The configuration file includes the following key attributes:
 - **`android:accessibilityFlags`** : Combine flags to enable features. `flagRequestFingerprintGestures` is required for fingerprint gestures. `flagRequestAccessibilityButton` is required for the software accessibility button.
 
 For a full list of configuration options, see
-[`AccessibilityServiceInfo`](https://developer.android.com/reference/kotlin/android/accessibilityservice/AccessibilityServiceInfo).
+[`AccessibilityServiceInfo`](https://developer.android.com/reference/kotlin/android/accessibilityservice/AccessibilityServiceInfo.md.txt).
 
 ### Runtime configuration
 
@@ -162,7 +164,7 @@ When `onAccessibilityEvent()` triggers, the system provides an
 *accessibility tree*, a hierarchical representation of the screen content.
 
 Your service interacts primarily with
-[`AccessibilityNodeInfo`](https://developer.android.com/reference/kotlin/android/view/accessibility/AccessibilityNodeInfo)
+[`AccessibilityNodeInfo`](https://developer.android.com/reference/kotlin/android/view/accessibility/AccessibilityNodeInfo.md.txt)
 objects, which represent UI elements like buttons, lists, and text. Data about
 these UI elements is normalized into `AccessibilityNodeInfo`.
 
@@ -449,9 +451,9 @@ To learn more, see the following resources:
 
 ### Guides
 
-- [Build accessible apps](https://developer.android.com/guide/topics/ui/accessibility)
-- [Accessibility in Jetpack Compose](https://developer.android.com/develop/ui/compose/accessibility)
-- [Quick Guide: Accessibility in Compose](https://developer.android.com/develop/ui/compose/quick-guides/content/video/accessibility-in-compose)
+- [Build accessible apps](https://developer.android.com/guide/topics/ui/accessibility.md.txt)
+- [Accessibility in Jetpack Compose](https://developer.android.com/develop/ui/compose/accessibility.md.txt)
+- [Quick Guide: Accessibility in Compose](https://developer.android.com/develop/ui/compose/quick-guides/content/video/accessibility-in-compose.md.txt)
 
 ### Codelabs
 
@@ -459,4 +461,4 @@ To learn more, see the following resources:
 
 ### Views content
 
-- [Create your accessibility service (Views)](https://developer.android.com/guide/topics/ui/accessibility/views/service)
+- [Create your accessibility service (Views)](https://developer.android.com/guide/topics/ui/accessibility/views/service.md.txt)

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/media-session
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/llms.txt
+
 Create a
 [`MediaSession`](https://developer.android.com/reference/android/media/session/MediaSession.md.txt#MediaSession(android.content.Context,java.lang.String))
 when your app is preparing to play media. The following code snippet

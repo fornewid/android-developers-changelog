@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/gr
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
+
 Density independent pixels (dp) and scalable pixels (sp) are essential for
 building layouts and presenting fonts that respond uniformly to the wide range
 of screen densities, size classes, form factors, and aspect ratios that make up

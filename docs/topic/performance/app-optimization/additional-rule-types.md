@@ -18,7 +18,7 @@ The rules fall into the following categories:
   - `-maximumremovedandroidloglevel`
 
 > [!NOTE]
-> **Note:** For more rule types, see [Add keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules), [Troubleshooting rules](https://developer.android.com/topic/performance/app-optimization/troubleshooting-rules), and [Global options](https://developer.android.com/topic/performance/app-optimization/global-options).
+> **Note:** For more rule types, see [Add keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt), [Troubleshooting rules](https://developer.android.com/topic/performance/app-optimization/troubleshooting-rules.md.txt), and [Global options](https://developer.android.com/topic/performance/app-optimization/global-options.md.txt).
 
 ## Assumptions
 
@@ -26,7 +26,7 @@ These rules tell R8 that it can make specific assumptions about specific code
 behavior at runtime.
 
 > [!WARNING]
-> **Warning:** Assumptions instruct R8 to force further optimizations on your code, beyond what the code is analyzed to do. Use assumptions with caution, because forcing optimizations can break your app. Make sure to [test the optimization](https://developer.android.com/topic/performance/app-optimization/test-the-optimization) thoroughly when using these rules.
+> **Warning:** Assumptions instruct R8 to force further optimizations on your code, beyond what the code is analyzed to do. Use assumptions with caution, because forcing optimizations can break your app. Make sure to [test the optimization](https://developer.android.com/topic/performance/app-optimization/test-the-optimization.md.txt) thoroughly when using these rules.
 
 ### `-assumevalues`
 
@@ -41,7 +41,7 @@ value or range when optimizing the code. This lets R8 perform aggressive
 optimizations.
 
 The syntax for `-assumevalues` is similar to the syntax for keeping a
-[`member_specification`](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#member-spec), but additionally includes a `return clause` as
+[`member_specification`](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#member-spec), but additionally includes a `return clause` as
 follows:
 
     <member_specification> return <value> | <range>
@@ -75,27 +75,29 @@ You can use this rule in the following situations:
 The following example shows a class where R8 removes debug tools from
 the optimized version of an app:
 
-    package com.example;
+```java
+package com.example;
 
-    public class MyConfig {
-        // This field is initialized to false but is overwritten by a resource
-        // value or other mechanism in the final build process. R8's static analysis
-        // might see the initial 'false' but the runtime value is known to be
-        // 'true'.
-        public static final boolean IS_OPTIMIZED_VERSION = false;
-    }
+public class MyConfig {
+    // This field is initialized to false but is overwritten by a resource
+    // value or other mechanism in the final build process. R8's static analysis
+    // might see the initial 'false' but the runtime value is known to be
+    // 'true'.
+    public static final boolean IS_OPTIMIZED_VERSION = false;
+}
 
-    // In another class:
-    public void initFeatures() {
-        if (MyConfig.IS_OPTIMIZED_VERSION) {
-            System.out.println("Starting optimized features...");
-            android.util.Log.d(TAG, "Starting optimized features...");
-            initOptimizedService();
-        } else {
-            android.util.Log.d(TAG, "Starting debug/logging features...");
-            initDebugTools();
-        }
+// In another class:
+public void initFeatures() {
+    if (MyConfig.IS_OPTIMIZED_VERSION) {
+        System.out.println("Starting optimized features...");
+        android.util.Log.d(TAG, "Starting optimized features...");
+        initOptimizedService();
+    } else {
+        android.util.Log.d(TAG, "Starting debug/logging features...");
+        initDebugTools();
     }
+}
+```
 
 The following rule shows how to tell R8 that the variable
 `IS_OPTIMIZED_VERSION` is always expected to be set to `true`.
@@ -111,7 +113,7 @@ specified members have no side effects. R8 can completely remove calls to such
 methods that have no return values or that return a fixed value.
 
 The syntax for `-assumenosideeffects` is similar to the syntax for keeping a
-[`member_specification`](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#member-spec).
+[`member_specification`](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#member-spec).
 
 The following sample shows how to tell R8 that all
 `public static` methods named `log` within the `DebugLogger` class should have
@@ -154,15 +156,17 @@ The syntax for `-convertchecknotnull` is as follows:
 For example, if you have class `Preconditions` with the method `checkNotNull` as
 follows:
 
-    class Preconditions {
-        fun <T> checkNotNull(value: T?): T {
-            if (value == null) {
-                throw NullPointerException()
-            } else {
-                return value
-            }
+```kotlin
+class Preconditions {
+    fun <T> checkNotNull(value: T?): T {
+        if (value == null) {
+            throw NullPointerException()
+        } else {
+            return value
         }
     }
+}
+```
 
 Use the following rule:
 
@@ -202,16 +206,18 @@ The log levels are as follows:
 
 For example, if you have the following code:
 
-    class Foo {
-      private static final String TAG = "Foo";
-      void logSomething() {
-        if (Log.isLoggable(TAG, WARNING)) {
-          Log.e(TAG, "Won't be logged");
-        }
-        Log.w(TAG, "Won't be logged");
-        Log.e(TAG, "Will be logged");
-      }
+```java
+class Foo {
+  private static final String TAG = "Foo";
+  void logSomething() {
+    if (Log.isLoggable(TAG, WARNING)) {
+      Log.e(TAG, "Won't be logged");
     }
+    Log.w(TAG, "Won't be logged");
+    Log.e(TAG, "Will be logged");
+  }
+}
+```
 
 With the following rule:
 
@@ -220,12 +226,14 @@ With the following rule:
 
 The optimized code is as follows:
 
-    class Foo {
-      private static final String TAG = "Foo";
-      void logSomething() {
-        Log.e(TAG, "Will be logged");
-      }
-    }
+```java
+class Foo {
+  private static final String TAG = "Foo";
+  void logSomething() {
+    Log.e(TAG, "Will be logged");
+  }
+}
+```
 
 If you provide multiple maximum log levels for the same method, R8 uses the
 minimum level. For example, given the following rules:

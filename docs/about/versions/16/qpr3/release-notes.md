@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/qpr3/release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/llms.txt
+
 ### Beta 2.1
 
 |---|---|
@@ -47,7 +49,7 @@ source: md.txt
 ## About Android 16 QPR3 Beta 2 (January 2026)
 
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -95,7 +97,7 @@ will be offered an over-the-air (OTA) update to Beta 1.1.
 
 ## About Android 16 QPR3 Beta 1 (December 2025)
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to

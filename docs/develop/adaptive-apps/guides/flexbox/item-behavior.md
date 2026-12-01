@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/flexbox/item-beh
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/adaptive-apps/guides/flexbox/llms.txt
+
 Use `Modifier.flex` to control how an item changes size, order, and is aligned
 inside a `FlexBox`.
 

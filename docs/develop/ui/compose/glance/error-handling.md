@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/error-handling
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 API features for improving error handling on Glance are included beginning in
 Android 15. This page provides best practices regarding these APIs.
 

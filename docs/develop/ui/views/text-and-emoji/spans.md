@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/text-and-emoji/spans
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use text in Compose. [Multiple styles in text →](https://developer.android.com/jetpack/compose/text/style-text#multiple-styles) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />

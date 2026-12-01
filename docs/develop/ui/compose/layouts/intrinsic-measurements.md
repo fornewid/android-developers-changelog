@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/layouts/intrinsic-measurem
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/layouts/llms.txt
+
 [Video](https://www.youtube.com/watch?v=l6rAoph5UgI)
 
 One of the rules of Compose is that you should only measure your children once;

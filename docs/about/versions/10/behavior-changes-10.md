@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/10/behavior-changes-10
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/10/llms.txt
+
 Android 10 includes updated system behavior changes that may affect your app.
 The changes listed on this page apply exclusively to apps that are targeting
 API 29 or higher. If your app sets `targetSdkVersion` to "29" or
@@ -23,12 +25,12 @@ the following:
 
 These changes, which affect apps that target API level 29 or higher,
 enhance user privacy. To learn more about how to support these changes, see
-the [Privacy changes](https://developer.android.com/about/versions/10/privacy/changes) page.
+the [Privacy changes](https://developer.android.com/about/versions/10/privacy/changes.md.txt) page.
 
 ## Updates to non-SDK interface restrictions
 
 To help ensure app stability and compatibility, the platform started restricting
-which [non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces)
+which [non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt)
 your app can use in Android 9 (API level 28). Android 10 includes updated lists
 of restricted non-SDK interfaces based on collaboration with Android developers
 and the latest internal testing. Our goal is to make sure that public
@@ -36,20 +38,20 @@ alternatives are available before we restrict non-SDK interfaces.
 
 If you will not be targeting Android 10 (API level 29), some of these changes
 might not immediately affect you. However, while you can currently use some
-non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names)),
+non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names)),
 using any non-SDK method or field always carries a high risk of breaking your
 app.
 
 If you are unsure if your app uses non-SDK interfaces, you can
-[test your app](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#test-for-non-sdk) to
+[test your app](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#test-for-non-sdk) to
 find out. If your app relies on non-SDK interfaces, you should begin planning a
 migration to SDK alternatives. Nevertheless, we understand that some apps have
 valid use cases for using non-SDK interfaces. If you cannot find an alternative
 to using a non-SDK interface for a feature in your app, you should
-[request a new public API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#feature-request).
+[request a new public API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#feature-request).
 
-To learn more, see [Updates to non-SDK interface restrictions in Android 10](https://developer.android.com/about/versions/10/non-sdk-q)
-and see [Restrictions on non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces).
+To learn more, see [Updates to non-SDK interface restrictions in Android 10](https://developer.android.com/about/versions/10/non-sdk-q.md.txt)
+and see [Restrictions on non-SDK interfaces](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt).
 
 ## Shared memory
 
@@ -107,7 +109,7 @@ Apps that target Android 10 or higher and use notifications with
 [fullscreen
 intents](https://developer.android.com/training/notify-user/build-notification#urgent-message) must request
 the
-[`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission#USE_FULL_SCREEN_INTENT)
+[`USE_FULL_SCREEN_INTENT`](https://developer.android.com/reference/android/Manifest.permission.md.txt#USE_FULL_SCREEN_INTENT)
 permission in their app's manifest file. This is a [normal
 permission](https://developer.android.com/guide/topics/permissions/normal-permissions), so the system
 automatically grants it to the requesting app.
@@ -126,8 +128,8 @@ Package your-package-name: Use of fullScreenIntent requires the USE_FULL_SCREEN_
 Android 10 has changes that support foldables and large screen devices.
 
 When an app runs on Android 10, the
-[`onResume()`](https://developer.android.com/reference/android/app/Activity#onResume()) and
-[`onPause()`](https://developer.android.com/reference/android/app/Activity#onPause()) methods work
+[`onResume()`](https://developer.android.com/reference/android/app/Activity.md.txt#onResume()) and
+[`onPause()`](https://developer.android.com/reference/android/app/Activity.md.txt#onPause()) methods work
 differently. When multiple apps appear at the same time in multi-window or
 multi-display mode, all the focusable top activities in visible stacks
 are in the resumed state, but only one of them, the "topmost resumed" activity,
@@ -142,7 +144,7 @@ top-resumed, but not have focus (for example, if the notification shade is
 expanded).
 
 In Android 10 (API level 29) and later, you can subscribe to the
-[`onTopResumedActivityChanged()`](https://developer.android.com/reference/android/app/Activity#onTopResumedActivityChanged(boolean)) callback
+[`onTopResumedActivityChanged()`](https://developer.android.com/reference/android/app/Activity.md.txt#onTopResumedActivityChanged(boolean)) callback
 to be notified when your activity acquires or loses the topmost resumed
 position. This is the equivalent of the resumed state before Android 10 and can be useful
 as a hint if your app is using exclusive or singleton resources that might need
@@ -156,7 +158,7 @@ when the available screen size changes, or if the app moves from one screen to
 another.
 
 Apps can use the
-[`android:minAspectRatio`](https://developer.android.com/reference/android/R.attr#minAspectRatio)
+[`android:minAspectRatio`](https://developer.android.com/reference/android/R.attr.md.txt#minAspectRatio)
 attribute, introduced in Android 10, to indicate the [screen
 ratios](https://developer.android.com/guide/topics/ui/foldables#new_screen_ratios) that your app supports.
 

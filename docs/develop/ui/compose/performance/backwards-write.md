@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/performance/backwards-writ
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/performance/llms.txt
+
 Compose executes a frame in three strictly ordered, forward-flowing phases:
 ![Three forward-flowing phases: 1. Composition, 2. Layout, 3. Drawing](https://developer.android.com/static/develop/ui/compose/performance/images/compose_phases.png) **Figure 1.** The three phases of a Compose frame
 

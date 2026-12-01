@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/data/dynamic
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 Wear OS supports dynamic updates to information that appears in your [tiles](https://developer.android.com/training/wearables/tiles.md.txt)
 and [complications](https://developer.android.com/training/wearables/tiles/complications).
 

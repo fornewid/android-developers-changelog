@@ -4,7 +4,7 @@ url: https://developer.android.com/guide/topics/connectivity/cross-device-sdk/se
 source: md.txt
 ---
 
-Building on the [Device Discovery](https://developer.android.com/guide/topics/connectivity/cross-device-sdk/device-discovery) and [Secure Connection](https://developer.android.com/guide/topics/connectivity/cross-device-sdk/secure-connection) APIs, the
+Building on the [Device Discovery](https://developer.android.com/guide/topics/connectivity/cross-device-sdk/device-discovery.md.txt) and [Secure Connection](https://developer.android.com/guide/topics/connectivity/cross-device-sdk/secure-connection.md.txt) APIs, the
 Sessions API provides a powerful abstraction to build seamless cross-device
 experiences. A session represents an application user experience that can be
 transferred and shared across devices.

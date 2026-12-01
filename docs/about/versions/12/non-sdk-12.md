@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/12/non-sdk-12
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/12/llms.txt
+
 Android 12 includes updated lists of restricted non-SDK
 interfaces based on collaboration with Android developers and the latest
 internal testing. Whenever possible, we make sure that public alternatives are
@@ -11,7 +13,7 @@ available before we restrict non-SDK interfaces.
 
 If your app does not target Android 12, some of these changes
 might not immediately affect you. However, while you can currently use some
-non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names)),
+non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names)),
 using any non-SDK method or field always carries a high risk of breaking your
 app.
 
@@ -27,8 +29,8 @@ new public API](https://developer.android.com/guide/app-compatibility/restrictio
 
 The list changes in Android 12 fall into the following categories:
 
-- Non-SDK interfaces that were unsupported (greylisted) in Android 11 (API level 30) that are [blocked in Android 12](https://developer.android.com/about/versions/12/non-sdk-12#new-blocked).
-- Non-SDK interfaces that were [added to the Android SDK in Android 12](https://developer.android.com/about/versions/12/non-sdk-12#new-sdk).
+- Non-SDK interfaces that were unsupported (greylisted) in Android 11 (API level 30) that are [blocked in Android 12](https://developer.android.com/about/versions/12/non-sdk-12.md.txt#new-blocked).
+- Non-SDK interfaces that were [added to the Android SDK in Android 12](https://developer.android.com/about/versions/12/non-sdk-12.md.txt#new-sdk).
 
 For a complete list of all non-SDK interfaces for Android 12, download the
 following file:
@@ -65,7 +67,7 @@ Landroid/app/StatusBarManager;->collapsePanels()V
 Landroid/app/TaskStackListener;->onActivityDismissingDockedTask()V
 Landroid/app/usage/IUsageStatsManager;->queryUsageStats(IJJLjava/lang/String;I)Landroid/content/pm/ParceledListSlice;
 Landroid/appwidget/AppWidgetHost;-><init>(Landroid/content/Context;ILandroid/widget/RemoteViews$InteractionHandler;Landroid/os/Looper;)V
-Landroid/content/pm/PackageManager;->getResourcesForApplicationAsUser(Ljava/lang/String;I)Landroid/content/res/Resources;   # Use Context#createContextAsUser(UserHandle, int) to create the relevant user context, https://developer.android.com/reference/android/content/Context#getPackageManager() and https://developer.android.com/reference/android/content/pm/PackageManager#getResourcesForApplication(java.lang.String)
+Landroid/content/pm/PackageManager;->getResourcesForApplicationAsUser(Ljava/lang/String;I)Landroid/content/res/Resources;   # Use Context#createContextAsUser(UserHandle, int) to create the relevant user context, android.content.Context#getPackageManager() and android.content.pm.PackageManager#getResourcesForApplication(java.lang.String) instead.
 Landroid/graphics/Bitmap;->createAshmemBitmap()Landroid/graphics/Bitmap;   # Use #asShared() instead.
 Landroid/location/LocationRequest;->mInterval:J   # Use LocationRequest instead.
 Landroid/location/LocationRequest;->mProvider:Ljava/lang/String;   # Use LocationManager methods to provide the provider explicitly.
@@ -81,9 +83,9 @@ Landroid/view/Choreographer;->mFrameIntervalNanos:J   # Use android.view.Display
 Landroid/view/InputDevice;-><init>(IIILjava/lang/String;IILjava/lang/String;ZIILandroid/view/KeyCharacterMap;ZZZZ)V
 Landroid/view/IRemoteAnimationRunner;->onAnimationStart(I[Landroid/view/RemoteAnimationTarget;[Landroid/view/RemoteAnimationTarget;[Landroid/view/RemoteAnimationTarget;Landroid/view/IRemoteAnimationFinishedCallback;)V
 Landroid/view/textservice/TextServicesManager;->getCurrentSpellChecker()Landroid/view/textservice/SpellCheckerInfo; # Use getCurrentSpellCheckerInfo() instead.
-Landroid/view/ViewRootImpl;->detachFunctor(J)V   # Use https://developer.android.com/reference/android/webkit/WebView instead.
-Landroid/view/ViewRootImpl;->invokeFunctor(JZ)V   # Use https://developer.android.com/reference/android/webkit/WebView instead.
-Lcom/android/internal/os/IDropBoxManagerService;->getNextEntry(Ljava/lang/String;JLjava/lang/String;)Landroid/os/DropBoxManager$Entry;   # Use https://developer.android.com/reference/android/os/DropBoxManager#getNextEntry(java.lang.String,%2520long) instead.
+Landroid/view/ViewRootImpl;->detachFunctor(J)V   # Use android.webkit.WebView instead.
+Landroid/view/ViewRootImpl;->invokeFunctor(JZ)V   # Use android.webkit.WebView instead.
+Lcom/android/internal/os/IDropBoxManagerService;->getNextEntry(Ljava/lang/String;JLjava/lang/String;)Landroid/os/DropBoxManager$Entry;   # Use android.os.DropBoxManager#getNextEntry instead.
 Lcom/android/internal/telephony/BaseCommands;->mAllowedNetworkTypesBitmask:I
 Lcom/android/internal/telephony/PhoneFactory;->calculatePreferredNetworkType(I)I
 Lcom/android/internal/telephony/ServiceStateTracker;->mAllowedNetworkTypes:I
@@ -91,7 +93,7 @@ Lcom/android/internal/telephony/ServiceStateTracker;->mAllowedNetworkTypes:I
 # Based on internal testing data, the following non-SDK interfaces, which were
 added to the unsupported list in Android 9 (API level 28), have little or no usage and so are now
 restricted. If you discover during testing that your app does use one of these resources,
-https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#feature-request for that interface.
+request a new public API for that interface.
 
 Landroid/accessibilityservice/AccessibilityServiceInfo;->setCapabilities(I)V
 Landroid/accounts/Account;->accessId:Ljava/lang/String;

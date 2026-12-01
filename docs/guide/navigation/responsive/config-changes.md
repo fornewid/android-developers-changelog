@@ -204,8 +204,6 @@ conditions, then the default layout resource
 In handling navigation events, you need to wire up only the events that correspond
 to the widgets that are currently present, as shown in the following example.
 
-### Kotlin
-
 ```kotlin
 class MainActivity : AppCompatActivity() {
 
@@ -242,54 +240,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     ...
-}
-```
-
-### Java
-
-```java
-public class MainActivity extends AppCompatActivity {
-
-   private AppBarConfiguration appBarConfiguration;
-
-   @Override
-   protected void onCreate(@Nullable Bundle savedInstanceState) {
-       super.onCreate(savedInstanceState);
-       setContentView(R.layout.navigation_activity);
-       NavHostFragment host = (NavHostFragment) getSupportFragmentManager()
-               .findFragmentById(R.id.my_nav_host_fragment);
-       NavController navController = host.getNavController();
-
-       DrawerLayout drawerLayout = findViewById(R.id.drawer_layout);
-       appBarConfiguration = new AppBarConfiguration.Builder(
-               R.id.home_dest, R.id.deeplink_dest)
-               .setDrawerLayout(drawerLayout)
-               .build();
-
-       // Initialize the app bar with the navigation drawer if present.
-       // If the drawerLayout is not null here, a Navigation button will be added to
-       // the app bar whenever the user is on a top-level destination.
-       NavigationUI.setupActionBarWithNavController(
-               this, navController, appBarConfiguration);
-
-
-       // Initialize the NavigationView if it is present,
-       // so that clicking an item takes
-       // the user to the appropriate destination.
-       NavigationView sideNavView = findViewById(R.id.nav_view);
-       if(sideNavView != null) {
-           NavigationUI.setupWithNavController(sideNavView, navController);
-       }
-
-       // Initialize the BottomNavigationView if it is present,
-       // so that clicking an item takes
-       // the user to the appropriate destination.
-       BottomNavigationView bottomNav = findViewById(R.id.bottom_nav_view);
-       if(bottomNav != null) {
-           NavigationUI.setupWithNavController(bottomNav, navController);
-       }
-
-   }
 }
 ```
 

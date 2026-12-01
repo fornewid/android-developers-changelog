@@ -4,12 +4,14 @@ url: https://developer.android.com/develop/ui/compose/tutorial
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Tutorial
 
 # Jetpack Compose Tutorial
 
 - 4 lessons
-- [Get set up \>](https://developer.android.com/develop/ui/compose/setup)
+- [Get set up \>](https://developer.android.com/develop/ui/compose/setup.md.txt)
 
 Jetpack Compose is a modern toolkit for building native Android UI. Jetpack Compose
 simplifies and accelerates UI development on Android with less code, powerful tools,
@@ -22,8 +24,8 @@ functions to define what elements you want, and the Compose compiler will do the
 ![Full Preview](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/00-hero-device.png)
 
 - 4 lessons
-- [Get setup \>](https://developer.android.com/develop/ui/compose/setup)
-![Full Preview](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/hero.png) [](https://developer.android.com/develop/ui/compose/tutorial#top_of_page)
+- [Get setup \>](https://developer.android.com/develop/ui/compose/setup.md.txt)
+![Full Preview](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/hero.png) [](https://developer.android.com/develop/ui/compose/tutorial.md.txt#top_of_page)
 
 ## Lesson 1: Composable functions
 
@@ -38,7 +40,7 @@ attaching it to a parent, etc.). To create a composable function, just add the
 #### Add a text element
 
 
-To begin, download the most recent version of [Android Studio](https://developer.android.com/studio), and create an app by selecting **New Project** , and under the
+To begin, download the most recent version of [Android Studio](https://developer.android.com/studio.md.txt), and create an app by selecting **New Project** , and under the
 **Phone and Tablet** category, select **Empty Activity** .
 Name your app **ComposeTutorial** and click **Finish**. The default
 template already contains some Compose elements, but in this tutorial you will build it up step
@@ -47,7 +49,7 @@ by step.
 
 First, display a "Hello world!" text by adding a text element inside the
 `onCreate` method. You do this by defining a content
-block, and calling the [`Text`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#Text(kotlin.String,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.font.FontStyle,androidx.compose.ui.text.font.FontWeight,androidx.compose.ui.text.font.FontFamily,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.style.TextDecoration,androidx.compose.ui.text.style.TextAlign,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.style.TextOverflow,kotlin.Boolean,kotlin.Int,kotlin.Function1,androidx.compose.ui.text.TextStyle)) composable function. The
+block, and calling the [`Text`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#Text(kotlin.String,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.font.FontStyle,androidx.compose.ui.text.font.FontWeight,androidx.compose.ui.text.font.FontFamily,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.style.TextDecoration,androidx.compose.ui.text.style.TextAlign,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.text.style.TextOverflow,kotlin.Boolean,kotlin.Int,kotlin.Function1,androidx.compose.ui.text.TextStyle)) composable function. The
 `setContent` block defines the activity's layout where
 composable functions are called. Composable functions can only be called from other composable
 functions.
@@ -198,7 +200,7 @@ fun PreviewMessageCard() {
 }
   
 ```
-show preview hide preview ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson1-03.png) ![Preview of a composable function in Android Studio](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson1-04.png) [](https://developer.android.com/develop/ui/compose/tutorial#top_of_page)
+show preview hide preview ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson1-03.png) ![Preview of a composable function in Android Studio](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson1-04.png) [](https://developer.android.com/develop/ui/compose/tutorial.md.txt#top_of_page)
 
 ## Lesson 2: Layouts
 
@@ -261,11 +263,11 @@ making the text unreadable.
 #### Using a Column
 
 
-The [`Column`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Column.composable#Column(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1)(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1)) function lets you arrange elements vertically.
+The [`Column`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Column.composable.md.txt#Column(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1)(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1)) function lets you arrange elements vertically.
 Add `Column` to the
 `MessageCard` function.   
 
-You can use [`Row`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Row.composable#Row(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,kotlin.Function1)(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,kotlin.Function1)) to arrange items horizontally and
+You can use [`Row`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Row.composable.md.txt#Row(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,kotlin.Function1)(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,kotlin.Function1)) to arrange items horizontally and
 [`Box`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Box.composable#Box(androidx.compose.ui.Modifier)) to stack elements.
 
 ```kotlin
@@ -286,10 +288,10 @@ show preview hide preview ![](https://developer.android.com/static/develop/ui/co
 
 
 Enrich your message card by adding a profile picture of the sender. Use the
-[Resource Manager](https://developer.android.com/studio/write/resource-manager#import)
+[Resource Manager](https://developer.android.com/studio/write/resource-manager.md.txt#import)
 to import an image from your photo library or use [this one](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/profile_picture.png). Add a
 `Row` composable to have a well structured design and an
-[`Image`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/Image.composable#Image(androidx.compose.ui.graphics.painter.Painter,kotlin.String,androidx.compose.ui.Modifier,androidx.compose.ui.Alignment,androidx.compose.ui.layout.ContentScale,kotlin.Float,androidx.compose.ui.graphics.ColorFilter)) composable inside it.
+[`Image`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/Image.composable.md.txt#Image(androidx.compose.ui.graphics.painter.Painter,kotlin.String,androidx.compose.ui.Modifier,androidx.compose.ui.Alignment,androidx.compose.ui.layout.ContentScale,kotlin.Float,androidx.compose.ui.graphics.ColorFilter)) composable inside it.
 
 ```kotlin
 // ...
@@ -478,7 +480,7 @@ fun MessageCard(msg: Message) {
 }
   
 ```
-show preview hide preview ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson2-06.png) [](https://developer.android.com/develop/ui/compose/tutorial#top_of_page)
+show preview hide preview ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson2-06.png) [](https://developer.android.com/develop/ui/compose/tutorial.md.txt#top_of_page)
 
 ## Lesson 3: Material Design
 
@@ -513,7 +515,7 @@ You will add them one by one.
 
 
 **Note:** the Empty Compose Activity template generates a default theme for your project that
-allows you to customize [`MaterialTheme`](https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialTheme.composable#MaterialTheme(androidx.compose.material3.ColorScheme,androidx.compose.material3.Shapes,androidx.compose.material3.Typography,kotlin.Function0)).
+allows you to customize [`MaterialTheme`](https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialTheme.composable.md.txt#MaterialTheme(androidx.compose.material3.ColorScheme,androidx.compose.material3.Shapes,androidx.compose.material3.Typography,kotlin.Function0)).
 
 If you named your project anything different from
 **ComposeTutorial** , you can find your custom theme in the
@@ -646,7 +648,7 @@ show preview hide preview ![](https://developer.android.com/static/develop/ui/co
 
 With `Shape`you can add the final touches. First, wrap the
 message body text around a
-[`Surface`](https://developer.android.com/reference/kotlin/androidx/compose/material/Surface.composable#Surface(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.foundation.BorderStroke,androidx.compose.ui.unit.Dp,kotlin.Function0)) composable. Doing so allows customizing the
+[`Surface`](https://developer.android.com/reference/kotlin/androidx/compose/material/Surface.composable.md.txt#Surface(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.foundation.BorderStroke,androidx.compose.ui.unit.Dp,kotlin.Function0)) composable. Doing so allows customizing the
 message body's shape and elevation. Padding is also added to the message for a better layout.
 
 ```kotlin
@@ -928,7 +930,7 @@ fun PreviewMessageCard() {
 }
   
 ```
-show preview hide preview ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson3-06.png) ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson3-07.png) Preview showing both light and dark themed composables. [](https://developer.android.com/develop/ui/compose/tutorial#top_of_page)
+show preview hide preview ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson3-06.png) ![](https://developer.android.com/static/develop/ui/compose/images/compose-tutorial/lesson3-07.png) Preview showing both light and dark themed composables. [](https://developer.android.com/develop/ui/compose/tutorial.md.txt#top_of_page)
 
 ## Lesson 4: Lists and animations
 
@@ -943,8 +945,8 @@ makes it easy to create lists and fun to add animations.
 A chat with one message feels a bit lonely, so we are going to change the conversation to have more than
 one message. You'll need to create a `Conversation` function
 that will show multiple messages. For this use case, use Compose's
-[`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyColumn(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)) and
-[`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)). These composables render only the elements
+[`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#LazyColumn(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)) and
+[`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)). These composables render only the elements
 that are visible on screen, so they are designed to be very efficient for long lists.
 
 
@@ -999,7 +1001,7 @@ Composable functions can store local state in memory by using
 `remember`, and track changes to the value passed to
 `mutableStateOf`. Composables (and their children) using
 this state will get redrawn automatically when the value is updated. This is called
-[recomposition](https://developer.android.com/develop/ui/compose/mental-model#recomposition).
+[recomposition](https://developer.android.com/develop/ui/compose/mental-model.md.txt#recomposition).
 
 
 By using Compose's state APIs like `remember` and
@@ -1334,9 +1336,9 @@ If you want to dig deeper on some of these steps, explore the resources below.
 
 Setup
 
-### [Get set up](http://developer.android.com/develop/ui/compose/setup)
+### [Get set up](http://developer.android.com/develop/ui/compose/setup.md.txt)
 
-Now that you've finished the Compose tutorial, you're ready to start building with Compose. [Create a new app](http://developer.android.com/develop/ui/compose/setup) [Add to an existing app](http://developer.android.com/develop/ui/compose/setup#setup-compose) Pathway
+Now that you've finished the Compose tutorial, you're ready to start building with Compose. [Create a new app](http://developer.android.com/develop/ui/compose/setup.md.txt) [Add to an existing app](http://developer.android.com/develop/ui/compose/setup.md.txt#setup-compose) Pathway
 
 ### [Continue learning](http://developer.android.com/courses/pathways/compose)
 

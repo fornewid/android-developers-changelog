@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/navigation
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/llms.txt
+
 This page details the different features of the Car App Library that you can use
 to implement the functionality of your turn-by-turn navigation app.
 

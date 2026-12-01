@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/parked/auto
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/parked/llms.txt
+
 On devices running Android 15 or higher, Android Auto supports running
 apps in [supported parked app categories](https://developer.android.com/training/cars.md.txt#parked) directly on the head unit. See
 [Parked apps](https://developer.android.com/training/cars/platforms/android-auto.md.txt#parked-apps) for more information about the parked app user experience on

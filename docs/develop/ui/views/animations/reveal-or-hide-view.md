@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/animations/reveal-or-hide-vi
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/animations/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use Animations in Compose. [Crossfade →](https://developer.android.com/jetpack/compose/animation/composables-modifiers#crossfade) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
@@ -23,11 +25,11 @@ animations, crossfade animations, and cardflip animations.
 ## Create a crossfade animation
 
 A crossfade animation---also known as a *dissolve* ---gradually fades out
-one [`View`](https://developer.android.com/reference/android/view/View) or
-[`ViewGroup`](https://developer.android.com/reference/android/view/ViewGroup) while simultaneously
+one [`View`](https://developer.android.com/reference/android/view/View.md.txt) or
+[`ViewGroup`](https://developer.android.com/reference/android/view/ViewGroup.md.txt) while simultaneously
 fading in another. This animation is useful for situations where you want to
 switch content or views in your app. The crossfade animation shown here uses
-[`ViewPropertyAnimator`](https://developer.android.com/reference/android/view/ViewPropertyAnimator),
+[`ViewPropertyAnimator`](https://developer.android.com/reference/android/view/ViewPropertyAnimator.md.txt),
 which is available for Android 3.1 (API level 12) and higher.
 
 Here's an example of a crossfade from a progress indicator to text content:
@@ -38,39 +40,41 @@ Here's an example of a crossfade from a progress indicator to text content:
 Create the two views that you want to crossfade. The following example creates a
 progress indicator and a scrollable text view:
 
-    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-            android:id="@+id/content"
+        <TextView style="?android:textAppearanceMedium"
+            android:lineSpacingMultiplier="1.2"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <TextView style="?android:textAppearanceMedium"
-                android:lineSpacingMultiplier="1.2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/lorem_ipsum"
-                android:padding="16dp" />
-
-        </ScrollView>
-
-        <ProgressBar android:id="@+id/loading_spinner"
-            style="?android:progressBarStyleLarge"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center" />
+            android:text="@string/lorem_ipsum"
+            android:padding="16dp" />
 
-    </FrameLayout>
+    </ScrollView>
+
+    <ProgressBar android:id="@+id/loading_spinner"
+        style="?android:progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+</FrameLayout>
+```
 
 ### Set up the crossfade animation
 
 To set up the crossfade animation, do the following:
 
 1. Create member variables for the views that you want to crossfade. You need these references later when modifying the views during the animation.
-2. Set the visibility of the view that is being faded in to [`GONE`](https://developer.android.com/reference/android/view/View#GONE). This prevents the view from using layout space and omits it from layout calculations, which speeds up processing
-3. Cache the [`config_shortAnimTime`](https://developer.android.com/reference/android/R.integer#config_shortAnimTime) system property in a member variable. This property defines a standard "short" duration for the animation. This duration is ideal for subtle animations or animations that occur frequently. [`config_longAnimTime`](https://developer.android.com/reference/android/R.integer#config_longAnimTime) and [`config_mediumAnimTime`](https://developer.android.com/reference/android/R.integer#config_mediumAnimTime) are also available.
+2. Set the visibility of the view that is being faded in to [`GONE`](https://developer.android.com/reference/android/view/View.md.txt#GONE). This prevents the view from using layout space and omits it from layout calculations, which speeds up processing
+3. Cache the [`config_shortAnimTime`](https://developer.android.com/reference/android/R.integer.md.txt#config_shortAnimTime) system property in a member variable. This property defines a standard "short" duration for the animation. This duration is ideal for subtle animations or animations that occur frequently. [`config_longAnimTime`](https://developer.android.com/reference/android/R.integer.md.txt#config_longAnimTime) and [`config_mediumAnimTime`](https://developer.android.com/reference/android/R.integer.md.txt#config_mediumAnimTime) are also available.
 
 Here's an example using the layout from the previous code snippet as the
 activity content view:
@@ -133,9 +137,9 @@ public class CrossfadeActivity extends Activity {
 
 When the views are properly set up, crossfade them by doing the following:
 
-1. For the view that is fading in, set the alpha value to 0 and the visibility to [`VISIBLE`](https://developer.android.com/reference/android/view/View#VISIBLE) from its initial setting of `GONE`. This makes the view visible but transparent.
+1. For the view that is fading in, set the alpha value to 0 and the visibility to [`VISIBLE`](https://developer.android.com/reference/android/view/View.md.txt#VISIBLE) from its initial setting of `GONE`. This makes the view visible but transparent.
 2. For the view that is fading in, animate its alpha value from 0 to 1. For the view that is fading out, animate the alpha value from 1 to 0.
-3. Using [`onAnimationEnd()`](https://developer.android.com/reference/android/animation/Animator.AnimatorListener#onAnimationEnd(android.animation.Animator)) in an [`Animator.AnimatorListener`](https://developer.android.com/reference/android/animation/Animator.AnimatorListener), set the visibility of the view that is fading out to `GONE`. Even though the alpha value is 0, setting the view's visibility to `GONE` prevents the view from using layout space and omits it from layout calculations, which speeds up processing.
+3. Using [`onAnimationEnd()`](https://developer.android.com/reference/android/animation/Animator.AnimatorListener.md.txt#onAnimationEnd(android.animation.Animator)) in an [`Animator.AnimatorListener`](https://developer.android.com/reference/android/animation/Animator.AnimatorListener.md.txt), set the visibility of the view that is fading out to `GONE`. Even though the alpha value is 0, setting the view's visibility to `GONE` prevents the view from using layout space and omits it from layout calculations, which speeds up processing.
 
 The following method shows an example of how to do this:
 
@@ -220,7 +224,7 @@ public class CrossfadeActivity extends Activity {
 
 Card flips switch between views of content by showing an animation that emulates
 a card flipping over. The card flip animation shown here uses
-[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction).
+[`FragmentTransaction`](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction.md.txt).
 
 Here's what a card flip looks like:
 **Figure 2.** Card flip animation.
@@ -234,97 +238,105 @@ animates in and from the right and when it animates out and to the right.
 
 card_flip_left_in.xml
 
-    <set xmlns:android="http://schemas.android.com/apk/res/android">
-        <!-- Before rotating, immediately set the alpha to 0. -->
-        <objectAnimator
-            android:valueFrom="1.0"
-            android:valueTo="0.0"
-            android:propertyName="alpha"
-            android:duration="0" />
+```xml
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Before rotating, immediately set the alpha to 0. -->
+    <objectAnimator
+        android:valueFrom="1.0"
+        android:valueTo="0.0"
+        android:propertyName="alpha"
+        android:duration="0" />
 
-        <!-- Rotate. -->
-        <objectAnimator
-            android:valueFrom="-180"
-            android:valueTo="0"
-            android:propertyName="rotationY"
-            android:interpolator="@android:interpolator/accelerate_decelerate"
-            android:duration="@integer/card_flip_time_full" />
+    <!-- Rotate. -->
+    <objectAnimator
+        android:valueFrom="-180"
+        android:valueTo="0"
+        android:propertyName="rotationY"
+        android:interpolator="@android:interpolator/accelerate_decelerate"
+        android:duration="@integer/card_flip_time_full" />
 
-        <!-- Halfway through the rotation, set the alpha to 1. See startOffset. -->
-        <objectAnimator
-            android:valueFrom="0.0"
-            android:valueTo="1.0"
-            android:propertyName="alpha"
-            android:startOffset="@integer/card_flip_time_half"
-            android:duration="1" />
-    </set>
+    <!-- Halfway through the rotation, set the alpha to 1. See startOffset. -->
+    <objectAnimator
+        android:valueFrom="0.0"
+        android:valueTo="1.0"
+        android:propertyName="alpha"
+        android:startOffset="@integer/card_flip_time_half"
+        android:duration="1" />
+</set>
+```
 
 card_flip_left_out.xml
 
-    <set xmlns:android="http://schemas.android.com/apk/res/android">
-        <!-- Rotate. -->
-        <objectAnimator
-            android:valueFrom="0"
-            android:valueTo="180"
-            android:propertyName="rotationY"
-            android:interpolator="@android:interpolator/accelerate_decelerate"
-            android:duration="@integer/card_flip_time_full" />
+```xml
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Rotate. -->
+    <objectAnimator
+        android:valueFrom="0"
+        android:valueTo="180"
+        android:propertyName="rotationY"
+        android:interpolator="@android:interpolator/accelerate_decelerate"
+        android:duration="@integer/card_flip_time_full" />
 
-        <!-- Halfway through the rotation, set the alpha to 0. See startOffset. -->
-        <objectAnimator
-            android:valueFrom="1.0"
-            android:valueTo="0.0"
-            android:propertyName="alpha"
-            android:startOffset="@integer/card_flip_time_half"
-            android:duration="1" />
-    </set>
+    <!-- Halfway through the rotation, set the alpha to 0. See startOffset. -->
+    <objectAnimator
+        android:valueFrom="1.0"
+        android:valueTo="0.0"
+        android:propertyName="alpha"
+        android:startOffset="@integer/card_flip_time_half"
+        android:duration="1" />
+</set>
+```
 
 card_flip_right_in.xml
 
-    <set xmlns:android="http://schemas.android.com/apk/res/android">
-        <!-- Before rotating, immediately set the alpha to 0. -->
-        <objectAnimator
-            android:valueFrom="1.0"
-            android:valueTo="0.0"
-            android:propertyName="alpha"
-            android:duration="0" />
+```xml
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Before rotating, immediately set the alpha to 0. -->
+    <objectAnimator
+        android:valueFrom="1.0"
+        android:valueTo="0.0"
+        android:propertyName="alpha"
+        android:duration="0" />
 
-        <!-- Rotate. -->
-        <objectAnimator
-            android:valueFrom="180"
-            android:valueTo="0"
-            android:propertyName="rotationY"
-            android:interpolator="@android:interpolator/accelerate_decelerate"
-            android:duration="@integer/card_flip_time_full" />
+    <!-- Rotate. -->
+    <objectAnimator
+        android:valueFrom="180"
+        android:valueTo="0"
+        android:propertyName="rotationY"
+        android:interpolator="@android:interpolator/accelerate_decelerate"
+        android:duration="@integer/card_flip_time_full" />
 
-        <!-- Halfway through the rotation, set the alpha to 1. See startOffset. -->
-        <objectAnimator
-            android:valueFrom="0.0"
-            android:valueTo="1.0"
-            android:propertyName="alpha"
-            android:startOffset="@integer/card_flip_time_half"
-            android:duration="1" />
-    </set>
+    <!-- Halfway through the rotation, set the alpha to 1. See startOffset. -->
+    <objectAnimator
+        android:valueFrom="0.0"
+        android:valueTo="1.0"
+        android:propertyName="alpha"
+        android:startOffset="@integer/card_flip_time_half"
+        android:duration="1" />
+</set>
+```
 
 card_flip_right_out.xml
 
-    <set xmlns:android="http://schemas.android.com/apk/res/android">
-        <!-- Rotate. -->
-        <objectAnimator
-            android:valueFrom="0"
-            android:valueTo="-180"
-            android:propertyName="rotationY"
-            android:interpolator="@android:interpolator/accelerate_decelerate"
-            android:duration="@integer/card_flip_time_full" />
+```xml
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Rotate. -->
+    <objectAnimator
+        android:valueFrom="0"
+        android:valueTo="-180"
+        android:propertyName="rotationY"
+        android:interpolator="@android:interpolator/accelerate_decelerate"
+        android:duration="@integer/card_flip_time_full" />
 
-        <!-- Halfway through the rotation, set the alpha to 0. See startOffset. -->
-        <objectAnimator
-            android:valueFrom="1.0"
-            android:valueTo="0.0"
-            android:propertyName="alpha"
-            android:startOffset="@integer/card_flip_time_half"
-            android:duration="1" />
-    </set>
+    <!-- Halfway through the rotation, set the alpha to 0. See startOffset. -->
+    <objectAnimator
+        android:valueFrom="1.0"
+        android:valueTo="0.0"
+        android:propertyName="alpha"
+        android:startOffset="@integer/card_flip_time_half"
+        android:duration="1" />
+</set>
+```
 
 ### Create the views
 
@@ -333,48 +345,52 @@ want, such as two text views, two images, or any combination of views to flip
 between. Use the two layouts in the fragments that you animate later. The
 following layout creates one side of a card, which shows text:
 
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#a6c"
+    android:padding="16dp"
+    android:gravity="bottom">
+
+    <TextView android:id="@android:id/text1"
+        style="?android:textAppearanceLarge"
+        android:textStyle="bold"
+        android:textColor="#fff"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="#a6c"
-        android:padding="16dp"
-        android:gravity="bottom">
+        android:layout_height="wrap_content"
+        android:text="@string/card_back_title" />
 
-        <TextView android:id="@android:id/text1"
-            style="?android:textAppearanceLarge"
-            android:textStyle="bold"
-            android:textColor="#fff"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/card_back_title" />
+    <TextView style="?android:textAppearanceSmall"
+        android:textAllCaps="true"
+        android:textColor="#80ffffff"
+        android:textStyle="bold"
+        android:lineSpacingMultiplier="1.2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/card_back_description" />
 
-        <TextView style="?android:textAppearanceSmall"
-            android:textAllCaps="true"
-            android:textColor="#80ffffff"
-            android:textStyle="bold"
-            android:lineSpacingMultiplier="1.2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/card_back_description" />
-
-    </LinearLayout>
+</LinearLayout>
+```
 
 And the next layout creates the other side of the card, which displays an
-[`ImageView`](https://developer.android.com/reference/android/widget/ImageView):
+[`ImageView`](https://developer.android.com/reference/android/widget/ImageView.md.txt):
 
-    <ImageView xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:src="@drawable/image1"
-        android:scaleType="centerCrop"
-        android:contentDescription="@string/description_image_1" />
+```xml
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:src="@drawable/image1"
+    android:scaleType="centerCrop"
+    android:contentDescription="@string/description_image_1" />
+```
 
 ### Create the fragments
 
 Create fragment classes for the front and back of the card. In your fragment
 classes, return the layouts that you created from the
-[`onCreateView()`](https://developer.android.com/reference/android/app/Fragment#onCreateView(android.view.LayoutInflater,%20android.view.ViewGroup,%20android.os.Bundle))
+[`onCreateView()`](https://developer.android.com/reference/android/app/Fragment.md.txt#onCreateView(android.view.LayoutInflater,%20android.view.ViewGroup,%20android.os.Bundle))
 method. You can then create instances of this fragment in the parent activity
 where you want to show the card.
 
@@ -446,13 +462,15 @@ public class CardFlipActivity extends FragmentActivity {
 
 Display the fragments inside a parent activity. To do this, create the layout
 for your activity. The following example creates a
-[`FrameLayout`](https://developer.android.com/reference/android/widget/FrameLayout) that you can add
+[`FrameLayout`](https://developer.android.com/reference/android/widget/FrameLayout.md.txt) that you can add
 fragments to at runtime:
 
-    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        android:id="@+id/container"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+```
 
 In the activity code, set the content view to be the layout that you create.
 It's good practice to show a default fragment when the activity is created. The
@@ -606,10 +624,10 @@ public class CardFlipActivity extends FragmentActivity {
 
 Reveal animations provide users visual continuity when you show or hide a group
 of UI elements. The
-[`ViewAnimationUtils.createCircularReveal()`](https://developer.android.com/reference/android/view/ViewAnimationUtils#createCircularReveal(android.view.View,%20int,%20int,%20float,%20float))
+[`ViewAnimationUtils.createCircularReveal()`](https://developer.android.com/reference/android/view/ViewAnimationUtils.md.txt#createCircularReveal(android.view.View,%20int,%20int,%20float,%20float))
 method lets you animate a clipping circle to reveal or hide a view. This
 animation is provided in the
-[`ViewAnimationUtils`](https://developer.android.com/reference/android/view/ViewAnimationUtils) class,
+[`ViewAnimationUtils`](https://developer.android.com/reference/android/view/ViewAnimationUtils.md.txt) class,
 which is available for Android 5.0 (API level 21) and higher.
 
 Here is an example showing how to reveal a previously invisible view:
@@ -759,7 +777,7 @@ In this case, the initial radius of the clipping circle is set to be as large as
 the view so that the view is visible before the animation starts. The final
 radius is set to zero so that the view is hidden when the animation finishes.
 Add a listener to the animation so that the view's visibility can be set to
-[`INVISIBLE`](https://developer.android.com/reference/android/view/View#INVISIBLE) when the animation
+[`INVISIBLE`](https://developer.android.com/reference/android/view/View.md.txt#INVISIBLE) when the animation
 completes.
 
 ## Additional resources

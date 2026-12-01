@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/automotive-os
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/llms.txt
+
 Android Automotive OS allows users to install apps in the car. To reach
 users on this platform, you need to distribute a driver-optimized app that is
 compatible with Android Automotive OS. You can re-use almost all of the code and
@@ -30,7 +32,7 @@ described in sections on this page:
 3. [Declare your `CarAppService` and `CarAppActivity`](https://developer.android.com/training/cars/apps/automotive-os.md.txt#car-app-activity)
 4. [Update your Gradle dependencies](https://developer.android.com/training/cars/apps/automotive-os.md.txt#update-gradle-dependencies)
 
-Use [Android Studio Bumblebee](https://developer.android.com/studio) or newer to ensure
+Use [Android Studio Bumblebee](https://developer.android.com/studio.md.txt) or newer to ensure
 that all Automotive OS features are enabled.
 
 ## Create an automotive module

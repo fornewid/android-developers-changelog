@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/accessibility/inspect-debu
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/accessibility/llms.txt
+
 ## Inspect
 
 Several tools can help you quickly inspect your content from an accessibility

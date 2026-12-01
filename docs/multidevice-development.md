@@ -12,11 +12,11 @@ We're changing the way you create compelling, cross-device experiences. By deliv
 
 ### Simplified cross-device interactions
 
-We built a software stack that abstracts away underlying connectivity technologies so you no longer need to worry about the [connectivity capabilities](https://developer.android.com/develop/connectivity) of users' devices. ![](http://developer.android.com/static/images/picto-icons/responsive-layout.svg)
+We built a software stack that abstracts away underlying connectivity technologies so you no longer need to worry about the [connectivity capabilities](https://developer.android.com/develop/connectivity.md.txt) of users' devices. ![](http://developer.android.com/static/images/picto-icons/responsive-layout.svg)
 
 ### Flexible developer toolkit
 
-Mix and match the Android [Cross device SDK](https://developer.android.com/guide/topics/connectivity/cross-device-sdk/overview) with other Google solutions. Choose the tools you need to build compelling multidevice experiences. ![](http://developer.android.com/static/images/picto-icons/accent.svg)
+Mix and match the Android [Cross device SDK](https://developer.android.com/guide/topics/connectivity/cross-device-sdk/overview.md.txt) with other Google solutions. Choose the tools you need to build compelling multidevice experiences. ![](http://developer.android.com/static/images/picto-icons/accent.svg)
 
 ### Enhanced user experiences
 

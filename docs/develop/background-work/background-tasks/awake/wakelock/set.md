@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks/awak
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/awake/wakelock/llms.txt
+
 You can set a *wake lock* to temporarily keep the device awake.
 
 > [!NOTE]

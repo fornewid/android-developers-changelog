@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-1-3-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android plugin for Gradle, revision 1.3.0 (July 2015)
@@ -13,7 +15,7 @@ source: md.txt
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 2.2.1 | 2.2.1 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 21.1.1 | 21.1.1 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
+| SDK Build Tools | 21.1.1 | 21.1.1 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
 
 **General Notes:**
 

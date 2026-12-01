@@ -4,6 +4,8 @@ url: https://developer.android.com/training/app-links/faq
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/app-links/llms.txt
+
 ### What happens on devices running lower versions of Android?
 
 Dynamic App Links on Android 15+ uses the same `handle_all_urls` relation type

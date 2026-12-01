@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/live-streaming
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 ExoPlayer plays most adaptive live streams out-of-the-box without any special
 configuration. See the [Supported Formats page](https://developer.android.com/guide/topics/media/exoplayer/supported-formats) for more details.
 

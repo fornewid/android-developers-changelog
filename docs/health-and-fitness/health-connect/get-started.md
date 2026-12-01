@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/get-started
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 <br />
 
 <br />

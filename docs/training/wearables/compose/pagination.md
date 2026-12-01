@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/compose/pagination
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/compose/llms.txt
+
 Paging lets users swipe horizontally or vertically between distinct, full-screen
 pages on Wear OS devices. Common use cases include swiping between workout
 metrics and media controls in an exercise app, or stepping through multi-page

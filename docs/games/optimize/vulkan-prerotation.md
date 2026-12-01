@@ -4,10 +4,12 @@ url: https://developer.android.com/games/optimize/vulkan-prerotation
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/optimize/llms.txt
+
 This article describes how to efficiently handle device rotation
 in your Vulkan application by implementing pre-rotation.
 
-With [Vulkan](https://developer.android.com/ndk/guides/graphics), you can
+With [Vulkan](https://developer.android.com/ndk/guides/graphics.md.txt), you can
 specify much more information about rendering state than you can with OpenGL.
 With Vulkan, you must explicitly implement things that are handled by the driver in
 OpenGL, such as **device orientation** and its relationship to
@@ -63,23 +65,25 @@ application on a landscape-identity tablet.
 To handle device rotation in your app, begin by changing the application's
 `AndroidManifest.xml` file to tell Android that your app will handle orientation
 and screen size changes. This prevents Android from destroying and recreating
-the Android [`Activity`](https://developer.android.com/reference/android/app/Activity) and calling the
-[`onDestroy()`](https://developer.android.com/reference/android/app/Activity#onDestroy()) function on the
+the Android [`Activity`](https://developer.android.com/reference/android/app/Activity.md.txt) and calling the
+[`onDestroy()`](https://developer.android.com/reference/android/app/Activity.md.txt#onDestroy()) function on the
 existing window surface when an orientation change occurs. This is done by
 adding the `orientation` (to support API level \<13) and `screenSize` attributes
 to the activity's
-[`configChanges`](https://developer.android.com/guide/topics/manifest/activity-element#config) section:
+[`configChanges`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#config) section:
 
-    <activity android:name="android.app.NativeActivity"
-              android:configChanges="orientation|screenSize">
+```xml
+<activity android:name="android.app.NativeActivity"
+          android:configChanges="orientation|screenSize">
+```
 
-If your application fixes its screen orientation using the [`screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element#screen)
+If your application fixes its screen orientation using the [`screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#screen)
 attribute, you don't need to do this. Also, if your application uses a fixed
 orientation then it will only need to set up the swapchain once on
 application startup/resume.
 
 > [!NOTE]
-> **Note:** To learn more about configuration changes, how to restrict Activity recreation if needed, and how to react to those configuration changes from the View system and Jetpack Compose, check out the [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes) page.
+> **Note:** To learn more about configuration changes, how to restrict Activity recreation if needed, and how to react to those configuration changes from the View system and Jetpack Compose, check out the [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt) page.
 
 ## Get the Identity Screen Resolution and Camera Parameters
 
@@ -93,19 +97,21 @@ store the returned extent. Swap the width and height based on the
 `currentTransform` that's also returned in order to ensure that you are storing
 the identity screen resolution:
 
-    VkSurfaceCapabilitiesKHR capabilities;
-    vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physDevice, surface, &capabilities);
+```c++
+VkSurfaceCapabilitiesKHR capabilities;
+vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physDevice, surface, &capabilities);
 
-    uint32_t width = capabilities.currentExtent.width;
-    uint32_t height = capabilities.currentExtent.height;
-    if (capabilities.currentTransform & VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ||
-        capabilities.currentTransform & VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR) {
-      // Swap to get identity width and height
-      capabilities.currentExtent.height = width;
-      capabilities.currentExtent.width = height;
-    }
+uint32_t width = capabilities.currentExtent.width;
+uint32_t height = capabilities.currentExtent.height;
+if (capabilities.currentTransform & VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ||
+    capabilities.currentTransform & VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR) {
+  // Swap to get identity width and height
+  capabilities.currentExtent.height = width;
+  capabilities.currentExtent.width = height;
+}
 
-    displaySizeIdentity = capabilities.currentExtent;
+displaySizeIdentity = capabilities.currentExtent;
+```
 
 displaySizeIdentity is a `VkExtent2D` structure that we use to store said identity
 resolution of the app's window surface in the display's natural orientation.
@@ -116,10 +122,12 @@ The most reliable way to detect an orientation change in your application is
 to verify whether the `vkQueuePresentKHR()` function returns
 `VK_SUBOPTIMAL_KHR`. For example:
 
-    auto res = vkQueuePresentKHR(queue_, &present_info);
-    if (res == VK_SUBOPTIMAL_KHR){
-      orientationChanged = true;
-    }
+```c++
+auto res = vkQueuePresentKHR(queue_, &present_info);
+if (res == VK_SUBOPTIMAL_KHR){
+  orientationChanged = true;
+}
+```
 
 **Note:** This solution only works on devices running
 Android 10 and later. These versions of Android return
@@ -141,16 +149,18 @@ by the programmer. The way you do this is by calling
 `currentTransform` field with that of the currently stored surface
 transformation (in this code example stored in `pretransformFlag`).
 
-    currFrameCount++;
-    if (currFrameCount >= pollInterval){
-      VkSurfaceCapabilitiesKHR capabilities;
-      vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physDevice, surface, &capabilities);
+```c++
+currFrameCount++;
+if (currFrameCount >= pollInterval){
+  VkSurfaceCapabilitiesKHR capabilities;
+  vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physDevice, surface, &capabilities);
 
-      if (pretransformFlag != capabilities.currentTransform) {
-        window_resized = true;
-      }
-      currFrameCount = 0;
-    }
+  if (pretransformFlag != capabilities.currentTransform) {
+    window_resized = true;
+  }
+  currFrameCount = 0;
+}
+```
 
 On a Pixel 4 running Android 10, polling
 `vkGetPhysicalDeviceSurfaceCapabilitiesKHR()` took between .120-.250ms and on a
@@ -159,20 +169,24 @@ Pixel 1XL running Android 8, polling took .110-.350ms.
 ### Using Callbacks
 
 A second option for devices running below Android 10 is to register an
-[`onNativeWindowResized()`](https://developer.android.com/ndk/reference/struct/a-native-activity-callbacks#struct_a_native_activity_callbacks_1a21b6cb2746c27f1874a3b6b5d6a1d6fb) callback to call a function that sets the
+[`onNativeWindowResized()`](https://developer.android.com/ndk/reference/struct/a-native-activity-callbacks.md.txt#struct_a_native_activity_callbacks_1a21b6cb2746c27f1874a3b6b5d6a1d6fb) callback to call a function that sets the
 `orientationChanged` flag, signaling to the application an orientation change
 has occurred:
 
-    void android_main(struct android_app *app) {
-      ...
-      app->activity->callbacks->onNativeWindowResized = ResizeCallback;
-    }
+```c++
+void android_main(struct android_app *app) {
+  ...
+  app->activity->callbacks->onNativeWindowResized = ResizeCallback;
+}
+```
 
 Where ResizeCallback is defined as:
 
-    void ResizeCallback(ANativeActivity *activity, ANativeWindow *window){
-      orientationChanged = true;
-    }
+```c++
+void ResizeCallback(ANativeActivity *activity, ANativeWindow *window){
+  orientationChanged = true;
+}
+```
 
 The problem with this solution is that `onNativeWindowResized()` only gets
 called for 90-degree orientation changes, such as going from landscape to portrait or
@@ -187,10 +201,12 @@ To handle the orientation change, call the orientation change routine at the
 top of the main rendering loop when the `orientationChanged`
 variable is set to true. For example:
 
-    bool VulkanDrawFrame() {
-     if (orientationChanged) {
-       OnOrientationChange();
-    }
+```c++
+bool VulkanDrawFrame() {
+ if (orientationChanged) {
+   OnOrientationChange();
+}
+```
 
 You do all the work necessary to recreate the swapchain within
 the `OnOrientationChange()` function. This means that you:
@@ -205,18 +221,20 @@ the `OnOrientationChange()` function. This means that you:
    need to be recreated as they
    are based on the identity resolution of the pre-rotated swapchain images.
 
-    void OnOrientationChange() {
-     vkDeviceWaitIdle(getDevice());
+```c
+void OnOrientationChange() {
+ vkDeviceWaitIdle(getDevice());
 
-     for (int i = 0; i < getSwapchainLength(); ++i) {
-       vkDestroyImageView(getDevice(), displayViews_[i], nullptr);
-       vkDestroyFramebuffer(getDevice(), framebuffers_[i], nullptr);
-     }
+ for (int i = 0; i < getSwapchainLength(); ++i) {
+   vkDestroyImageView(getDevice(), displayViews_[i], nullptr);
+   vkDestroyFramebuffer(getDevice(), framebuffers_[i], nullptr);
+ }
 
-     createSwapChain(getSwapchain());
-     createFrameBuffers(render_pass, depthBuffer.image_view);
-     orientationChanged = false;
-    }
+ createSwapChain(getSwapchain());
+ createFrameBuffers(render_pass, depthBuffer.image_view);
+ orientationChanged = false;
+}
+```
 
 And at the end of the function you reset the `orientationChanged` flag to false
 to show that you have handled the orientation change.
@@ -227,10 +245,12 @@ In the previous section we mention having to recreate the swapchain.
 The first steps to doing so involves getting the new characteristics of the
 rendering surface:
 
-    void createSwapChain(VkSwapchainKHR oldSwapchain) {
-       VkSurfaceCapabilitiesKHR capabilities;
-       vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physDevice, surface, &capabilities);
-       pretransformFlag = capabilities.currentTransform;
+```c++
+void createSwapChain(VkSwapchainKHR oldSwapchain) {
+   VkSurfaceCapabilitiesKHR capabilities;
+   vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physDevice, surface, &capabilities);
+   pretransformFlag = capabilities.currentTransform;
+```
 
 With the `VkSurfaceCapabilities` struct populated with the new information, you
 can now check to see whether an orientation change has occurred by checking the
@@ -241,19 +261,21 @@ MVP matrix.
 To do so, specify the following attributes
 in the `VkSwapchainCreateInfo` struct:
 
-    VkSwapchainCreateInfoKHR swapchainCreateInfo{
-      ...
-      .sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR,
-      .imageExtent = displaySizeIdentity,
-      .preTransform = pretransformFlag,
-      .oldSwapchain = oldSwapchain,
-    };
+```c++
+VkSwapchainCreateInfoKHR swapchainCreateInfo{
+  ...
+  .sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR,
+  .imageExtent = displaySizeIdentity,
+  .preTransform = pretransformFlag,
+  .oldSwapchain = oldSwapchain,
+};
 
-    vkCreateSwapchainKHR(device_, &swapchainCreateInfo, nullptr, &swapchain_));
+vkCreateSwapchainKHR(device_, &swapchainCreateInfo, nullptr, &swapchain_));
 
-    if (oldSwapchain != VK_NULL_HANDLE) {
-      vkDestroySwapchainKHR(device_, oldSwapchain, nullptr);
-    }
+if (oldSwapchain != VK_NULL_HANDLE) {
+  vkDestroySwapchainKHR(device_, oldSwapchain, nullptr);
+}
+```
 
 The `imageExtent` field will be populated with the `displaySizeIdentity` extent that
 you stored at application startup. The `preTransform` field will be populated
@@ -273,22 +295,24 @@ the current device orientation. You can then simply pass this updated MVP matrix
 into your vertex shader and use it as normal without the need to modify your
 shaders.
 
-    glm::mat4 pre_rotate_mat = glm::mat4(1.0f);
-    glm::vec3 rotation_axis = glm::vec3(0.0f, 0.0f, 1.0f);
+```c++
+glm::mat4 pre_rotate_mat = glm::mat4(1.0f);
+glm::vec3 rotation_axis = glm::vec3(0.0f, 0.0f, 1.0f);
 
-    if (pretransformFlag & VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR) {
-      pre_rotate_mat = glm::rotate(pre_rotate_mat, glm::radians(90.0f), rotation_axis);
-    }
+if (pretransformFlag & VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR) {
+  pre_rotate_mat = glm::rotate(pre_rotate_mat, glm::radians(90.0f), rotation_axis);
+}
 
-    else if (pretransformFlag & VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR) {
-      pre_rotate_mat = glm::rotate(pre_rotate_mat, glm::radians(270.0f), rotation_axis);
-    }
+else if (pretransformFlag & VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR) {
+  pre_rotate_mat = glm::rotate(pre_rotate_mat, glm::radians(270.0f), rotation_axis);
+}
 
-    else if (pretransformFlag & VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR) {
-      pre_rotate_mat = glm::rotate(pre_rotate_mat, glm::radians(180.0f), rotation_axis);
-    }
+else if (pretransformFlag & VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR) {
+  pre_rotate_mat = glm::rotate(pre_rotate_mat, glm::radians(180.0f), rotation_axis);
+}
 
-    MVP = pre_rotate_mat * MVP;
+MVP = pre_rotate_mat * MVP;
+```
 
 ### Consideration - Non-Full Screen Viewport and Scissor
 
@@ -297,97 +321,103 @@ will need to be updated according to the orientation of the device. This
 requires that you enable the dynamic Viewport and Scissor options during Vulkan's
 pipeline creation:
 
-    VkDynamicState dynamicStates[2] = {
-      VK_DYNAMIC_STATE_VIEWPORT,
-      VK_DYNAMIC_STATE_SCISSOR,
-    };
+```c++
+VkDynamicState dynamicStates[2] = {
+  VK_DYNAMIC_STATE_VIEWPORT,
+  VK_DYNAMIC_STATE_SCISSOR,
+};
 
-    VkPipelineDynamicStateCreateInfo dynamicInfo = {
-      .sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO,
-      .pNext = nullptr,
-      .flags = 0,
-      .dynamicStateCount = 2,
-      .pDynamicStates = dynamicStates,
-    };
+VkPipelineDynamicStateCreateInfo dynamicInfo = {
+  .sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO,
+  .pNext = nullptr,
+  .flags = 0,
+  .dynamicStateCount = 2,
+  .pDynamicStates = dynamicStates,
+};
 
-    VkGraphicsPipelineCreateInfo pipelineCreateInfo = {
-      .sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO,
-      ...
-      .pDynamicState = &dynamicInfo,
-      ...
-    };
+VkGraphicsPipelineCreateInfo pipelineCreateInfo = {
+  .sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO,
+  ...
+  .pDynamicState = &dynamicInfo,
+  ...
+};
 
-    VkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipelineCreateInfo, nullptr, &mPipeline);
+VkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipelineCreateInfo, nullptr, &mPipeline);
+```
 
 The actual computation of the viewport extent during command buffer recording looks like this:
 
-    int x = 0, y = 0, w = 500, h = 400;
+```c++
+int x = 0, y = 0, w = 500, h = 400;
 
-    glm::vec4 viewportData;
+glm::vec4 viewportData;
 
-    switch (device->GetPretransformFlag()) {
-      case VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR:
-        viewportData = {bufferWidth - h - y, x, h, w};
-        break;
-      case VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR:
-        viewportData = {bufferWidth - w - x, bufferHeight - h - y, w, h};
-        break;
-      case VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR:
-        viewportData = {y, bufferHeight - w - x, h, w};
-        break;
-      default:
-        viewportData = {x, y, w, h};
-        break;
-    }
+switch (device->GetPretransformFlag()) {
+  case VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR:
+    viewportData = {bufferWidth - h - y, x, h, w};
+    break;
+  case VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR:
+    viewportData = {bufferWidth - w - x, bufferHeight - h - y, w, h};
+    break;
+  case VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR:
+    viewportData = {y, bufferHeight - w - x, h, w};
+    break;
+  default:
+    viewportData = {x, y, w, h};
+    break;
+}
 
-    const VkViewport viewport = {
-        .x = viewportData.x,
-        .y = viewportData.y,
-        .width = viewportData.z,
-        .height = viewportData.w,
-        .minDepth = 0.0F,
-        .maxDepth = 1.0F,
-    };
+const VkViewport viewport = {
+    .x = viewportData.x,
+    .y = viewportData.y,
+    .width = viewportData.z,
+    .height = viewportData.w,
+    .minDepth = 0.0F,
+    .maxDepth = 1.0F,
+};
 
-    vkCmdSetViewport(renderer->GetCurrentCommandBuffer(), 0, 1, &viewport);
+vkCmdSetViewport(renderer->GetCurrentCommandBuffer(), 0, 1, &viewport);
+```
 
 The `x` and `y` variables define the coordinates of the top left corner of the
 viewport, while `w` and `h` define the width and height of the viewport respectively.
 The same computation can also be used to set the scissor test, and is included
 here for completeness:
 
-    int x = 0, y = 0, w = 500, h = 400;
-    glm::vec4 scissorData;
+```c++
+int x = 0, y = 0, w = 500, h = 400;
+glm::vec4 scissorData;
 
-    switch (device->GetPretransformFlag()) {
-      case VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR:
-        scissorData = {bufferWidth - h - y, x, h, w};
-        break;
-      case VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR:
-        scissorData = {bufferWidth - w - x, bufferHeight - h - y, w, h};
-        break;
-      case VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR:
-        scissorData = {y, bufferHeight - w - x, h, w};
-        break;
-      default:
-        scissorData = {x, y, w, h};
-        break;
-    }
+switch (device->GetPretransformFlag()) {
+  case VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR:
+    scissorData = {bufferWidth - h - y, x, h, w};
+    break;
+  case VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR:
+    scissorData = {bufferWidth - w - x, bufferHeight - h - y, w, h};
+    break;
+  case VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR:
+    scissorData = {y, bufferHeight - w - x, h, w};
+    break;
+  default:
+    scissorData = {x, y, w, h};
+    break;
+}
 
-    const VkRect2D scissor = {
-        .offset =
-            {
-                .x = (int32_t)viewportData.x,
-                .y = (int32_t)viewportData.y,
-            },
-        .extent =
-            {
-                .width = (uint32_t)viewportData.z,
-                .height = (uint32_t)viewportData.w,
-            },
-    };
+const VkRect2D scissor = {
+    .offset =
+        {
+            .x = (int32_t)viewportData.x,
+            .y = (int32_t)viewportData.y,
+        },
+    .extent =
+        {
+            .width = (uint32_t)viewportData.z,
+            .height = (uint32_t)viewportData.w,
+        },
+};
 
-    vkCmdSetScissor(renderer->GetCurrentCommandBuffer(), 0, 1, &scissor);
+vkCmdSetScissor(renderer->GetCurrentCommandBuffer(), 0, 1, &scissor);
+```
 
 ### Consideration - Fragment Shader Derivatives
 

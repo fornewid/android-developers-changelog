@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/interoperability-a
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/llms.txt
+
 You can include an Android View hierarchy in a Compose UI. This approach is
 particularly useful if you want to use UI elements that are not yet available in
 Compose, like

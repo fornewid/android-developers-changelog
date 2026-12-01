@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/style-paragraph
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
+
 This page describes how you can style text for your
 paragraph. To set paragraph-level styling, you can configure parameters like
 `textAlign` and `lineHeight` or define your own `ParagraphStyle`.

@@ -4,26 +4,28 @@ url: https://developer.android.com/ndk/guides/audio/midi
 source: md.txt
 ---
 
-The [AMidi](https://developer.android.com/ndk/reference/group/midi) API is
+> Documentation index: https://developer.android.com/ndk/guides/audio/llms.txt
+
+The [AMidi](https://developer.android.com/ndk/reference/group/midi.md.txt) API is
 available in Android NDK r20b and later. It gives app
 developers the ability to send and receive MIDI data with C/C++code.
 
 Android MIDI apps usually use the
-[`midi`](https://developer.android.com/reference/android/media/midi/package-summary) API to communicate with the
+[`midi`](https://developer.android.com/reference/android/media/midi/package-summary.md.txt) API to communicate with the
 Android MIDI service. MIDI apps primarily depend on the
-[`MidiManager`](https://developer.android.com/reference/android/media/midi/MidiManager) to discover, open,
+[`MidiManager`](https://developer.android.com/reference/android/media/midi/MidiManager.md.txt) to discover, open,
 and close one or more
-[`MidiDevice`](https://developer.android.com/reference/android/media/midi/MidiDevice) objects, and
+[`MidiDevice`](https://developer.android.com/reference/android/media/midi/MidiDevice.md.txt) objects, and
 pass data to and from each device via the device's
-MIDI [input](https://developer.android.com/reference/android/media/midi/MidiInputPort)
-and [output](https://developer.android.com/reference/android/media/midi/MidiOutputPort) ports:
+MIDI [input](https://developer.android.com/reference/android/media/midi/MidiInputPort.md.txt)
+and [output](https://developer.android.com/reference/android/media/midi/MidiOutputPort.md.txt) ports:
 
 ![](https://developer.android.com/static/ndk/images/midi/midi.svg)
 
 When you use AMidi you pass the address of a `MidiDevice` to the native code
 layer with a JNI call. From there, AMidi creates a reference to an `AMidiDevice`
 which has most of the functionality of a `MidiDevice`. Your native code uses
-[AMidi functions](https://developer.android.com/ndk/reference/group/midi#functions_1) that communicate
+[AMidi functions](https://developer.android.com/ndk/reference/group/midi.md.txt#functions_1) that communicate
 directly with an `AMidiDevice` The `AMidiDevice` connects directly to the
 MIDI service:
 
@@ -112,7 +114,7 @@ private List getMidiDevices(boolean isOutput){
 
 To use AMidi functions in your C/C++ code you must include
 `AMidi/AMidi.h` and link against the `amidi` library. These can be both be found
-in the [Android NDK](https://developer.android.com/ndk).
+in the [Android NDK](https://developer.android.com/ndk.md.txt).
 
 The Java side should pass one or more `MidiDevice` objects and port numbers to
 the native layer via a JNI call. The native layer should then perform the
@@ -130,7 +132,7 @@ disconnected or because the app is exiting.
 
 To release MIDI resources, your code should perform these tasks:
 
-1. Stop reading and/or writing to MIDI ports. If you were using a reading thread to poll for input (see [Implement a polling loop](https://developer.android.com/ndk/guides/audio/midi#polling) below), stop the thread.
+1. Stop reading and/or writing to MIDI ports. If you were using a reading thread to poll for input (see [Implement a polling loop](https://developer.android.com/ndk/guides/audio/midi.md.txt#polling) below), stop the thread.
 2. Close any open `AMidiInputPort` and/or `AMidiOutputPort` objects with `AMidiInputPort_close()` and/or `AMidiOutputPort_close()` functions.
 3. Release the `AMidiDevice` with `AMidiDevice_release()`.
 
@@ -488,5 +490,5 @@ pointers and constructs the callback:
 
 ## Additional resources
 
-- [AMidi reference](https://developer.android.com/ndk/reference/group/midi)
+- [AMidi reference](https://developer.android.com/ndk/reference/group/midi.md.txt)
 - See the complete [Native MIDI sample app](https://github.com/android/ndk-samples/tree/main/native-midi) on github.

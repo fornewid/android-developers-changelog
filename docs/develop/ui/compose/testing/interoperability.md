@@ -150,7 +150,7 @@ Any composable with the `Modifier.testTag(tag)` can be accessible with the use
 of [`By.res(resourceName)`](https://developer.android.com/reference/androidx/test/uiautomator/BySelector.md.txt#res) using the same `tag` as the `resourceName`.
 
 > [!CAUTION]
-> **Caution:** Make sure you don't use [`By.res(resourcePackage, resourceId)`](https://developer.android.com/reference/androidx/test/uiautomator/BySelector.md.txt#res_1) as this formats the argument as `$resourcePackage:id/$resourceId`, which is different from `Modifier.testTag`.
+> **Caution:** Make sure you don't use [`By.res(resourcePackage, resourceId)`](https://developer.android.com/reference/androidx/test/uiautomator/BySelector.md.txt#res(java.lang.String,java.lang.String)) as this formats the argument as `$resourcePackage:id/$resourceId`, which is different from `Modifier.testTag`.
 
 
 ```kotlin

@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-9-2-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 Android Gradle plugin 9.2 is a minor release that includes a variety of new
@@ -18,10 +20,10 @@ Here is other compatibility info:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 9.4.1 | 9.4.1 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 36.0.0 | 36.0.0 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 28.2.13676358 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
-| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config#jdk). |
-| Kotlin Gradle plugin (KGP) | 2.2.10 | 2.2.10 | To learn more, see [Runtime dependency on Kotlin Gradle plugin](https://developer.android.com/build/releases/agp-9-0-0-release-notes#runtime-dependency-on-kotlin-gradle-plugin). |
+| SDK Build Tools | 36.0.0 | 36.0.0 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 28.2.13676358 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
+| JDK | 17 | 17 | To learn more, see [setting the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk). |
+| Kotlin Gradle plugin (KGP) | 2.2.10 | 2.2.10 | To learn more, see [Runtime dependency on Kotlin Gradle plugin](https://developer.android.com/build/releases/agp-9-0-0-release-notes.md.txt#runtime-dependency-on-kotlin-gradle-plugin). |
 
 <br />
 
@@ -33,8 +35,8 @@ Here is other compatibility info:
 AGP 9.2.0-alpha07 introduces tasks to generate HTML dashboards that consolidate
 test results and coverage from various test types (unit and instrumentation),
 modules, and build variants, providing a comprehensive overview in a single
-dashboard. For more information, see [Generate unified code coverage reports](https://developer.android.com/studio/test/coverage-report#unified)
-and [View unified test reports](https://developer.android.com/studio/test/command-line#view-test-reports).
+dashboard. For more information, see [Generate unified code coverage reports](https://developer.android.com/studio/test/coverage-report.md.txt#unified)
+and [View unified test reports](https://developer.android.com/studio/test/command-line.md.txt#view-test-reports).
 
 ## R8 changes
 

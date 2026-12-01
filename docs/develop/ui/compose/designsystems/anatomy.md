@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/designsystems/anatomy
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/designsystems/llms.txt
+
 Themes in Jetpack Compose are made up of a number of lower-level constructs
 and related APIs. These can be seen in the
 [source code](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MaterialTheme.kt)

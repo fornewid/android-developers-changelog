@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/composition
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 The Media3 Transformer library provides a suite of tools for editing and
 manipulating media. A core component for multi-asset editing is the
 [`Composition`](https://developer.android.com/reference/androidx/media3/transformer/Composition.md.txt) API. This API lets you arrange multiple input media items,

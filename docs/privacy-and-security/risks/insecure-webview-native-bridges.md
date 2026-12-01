@@ -4,6 +4,8 @@ url: https://developer.android.com/privacy-and-security/risks/insecure-webview-n
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/privacy-and-security/risks/llms.txt
+
 <br />
 
 **OWASP category:** [MASVS-PLATFORM: Platform Interaction](https://mas.owasp.org/MASVS/09-MASVS-PLATFORM)
@@ -12,7 +14,7 @@ source: md.txt
 
 A native bridge, sometimes known as a JavaScript bridge, is a mechanism that
 facilitates communication between a WebView and native Android code, achieved by
-using the [`addJavascriptInterface`](https://developer.android.com/reference/android/webkit/WebView#addJavascriptInterface(java.lang.Object,%20java.lang.String)) method. This allows for two-way
+using the [`addJavascriptInterface`](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,%20java.lang.String)) method. This allows for two-way
 communication between JavaScript code running in the WebView and the Android
 application's Java code. The `addJavascriptInterface` method exposes a Java
 object to all of a WebView's frames, and any frame can access the object name
@@ -21,8 +23,8 @@ verify the origin of the calling frame within the WebView, which raises security
 concerns as the trustworthiness of the content remains indeterminate.
 
 A native bridge can also be implemented with HTML message channels using
-Android's [`WebViewCompat.postWebMessage`](https://developer.android.com/reference/androidx/webkit/WebViewCompat#postWebMessage(android.webkit.WebView,androidx.webkit.WebMessageCompat,android.net.Uri)) or
-[`WebMessagePort.postMessage`](https://developer.android.com/reference/android/webkit/WebMessagePort#postMessage(android.webkit.WebMessage)) to communicate with the JavaScript
+Android's [`WebViewCompat.postWebMessage`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#postWebMessage(android.webkit.WebView,androidx.webkit.WebMessageCompat,android.net.Uri)) or
+[`WebMessagePort.postMessage`](https://developer.android.com/reference/android/webkit/WebMessagePort.md.txt#postMessage(android.webkit.WebMessage)) to communicate with the JavaScript
 [`Window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage). `WebViewCompat.postWebMessage` and
 `WebMessagePort.postMessage` can accept JavaScript messages sent through
 `Window.postMessage` which will be executed within the WebView.
@@ -60,24 +62,28 @@ host application.
 #### Disable JavaScript
 
 In scenarios where WebView doesn't require JavaScript, don't call
-[`setJavaScriptEnabled`](https://developer.android.com/reference/android/webkit/WebSettings#setJavaScriptEnabled(boolean)) within [`WebSettings`](https://developer.android.com/reference/android/webkit/WebSettings) (for example, while
+[`setJavaScriptEnabled`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setJavaScriptEnabled(boolean)) within [`WebSettings`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt) (for example, while
 displaying static HTML content). By default, JavaScript execution is disabled in
 WebView.
 
 #### Remove JavaScript interface when loading untrusted content
 
 Ensure objects from the JavaScript interface are removed by calling
-[`removeJavascriptInterface`](https://developer.android.com/reference/android/webkit/WebView#removeJavascriptInterface(java.lang.String)) before untrusted content is loaded by the
+[`removeJavascriptInterface`](https://developer.android.com/reference/android/webkit/WebView.md.txt#removeJavascriptInterface(java.lang.String)) before untrusted content is loaded by the
 WebView. For example, this can be done in a call to
-[`shouldInterceptRequest`](https://developer.android.com/reference/android/webkit/WebViewClient#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest)).
+[`shouldInterceptRequest`](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest)).
 
 ### Kotlin
 
-    webView.removeJavascriptInterface("myObject")
+```kotlin
+webView.removeJavascriptInterface("myObject")
+```
 
 ### Java
 
-    webView.removeJavascriptInterface("myObject");
+```java
+webView.removeJavascriptInterface("myObject");
+```
 
 #### Only load web content over HTTPS
 
@@ -86,60 +92,66 @@ an encrypted connection (see also our guidelines on [Cleartext
 Communications](https://developer.android.com/privacy-and-security/risks/cleartext-communications)). Prevent the initial page load from being performed on
 unencrypted connections by setting `android:usesCleartextTraffic` to `false` in
 the `AndroidManifest` file or disallow HTTP traffic in a [network security
-config](https://developer.android.com/training/articles/security-config). See the [`usesCleartextTraffic`](https://developer.android.com/guide/topics/manifest/application-element#usesCleartextTraffic) documentation for more
+config](https://developer.android.com/training/articles/security-config). See the [`usesCleartextTraffic`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#usesCleartextTraffic) documentation for more
 information.
 
 ### Xml
 
-    <application
-        android:usesCleartextTraffic="false">
-        <!-- Other application elements -->
-    </application>
+```xml
+<application
+    android:usesCleartextTraffic="false">
+    <!-- Other application elements -->
+</application>
+```
 
 To ensure that redirects and further app browsing doesn't occur on unencrypted
-traffic, check for the HTTP scheme in [`loadUrl`](https://developer.android.com/reference/android/webkit/WebView#loadUrl(java.lang.String)) or
+traffic, check for the HTTP scheme in [`loadUrl`](https://developer.android.com/reference/android/webkit/WebView.md.txt#loadUrl(java.lang.String)) or
 `shouldInterceptRequest`:
 
 ### Kotlin
 
-    fun loadSecureUrl(webView: WebView?, url: String?) {
-        webView?.let { wv ->  // Ensure valid WebView and URL
-            url?.let {
-                try {
-                    val uri = URI(url)
-                    if (uri.scheme.equals("https", ignoreCase = true)) { // Enforce HTTPS scheme for security
-                        wv.loadUrl(url)
-                    } else {
-                        // Log an error or handle the case where the URL is not secure
-                        System.err.println("Attempted to load a non-HTTPS URL: $url")
-                    }
-                } catch (e: Exception) {
-                    // Handle exception for improper URL format
-                    System.err.println("Invalid URL syntax: $url")
+```kotlin
+fun loadSecureUrl(webView: WebView?, url: String?) {
+    webView?.let { wv ->  // Ensure valid WebView and URL
+        url?.let {
+            try {
+                val uri = URI(url)
+                if (uri.scheme.equals("https", ignoreCase = true)) { // Enforce HTTPS scheme for security
+                    wv.loadUrl(url)
+                } else {
+                    // Log an error or handle the case where the URL is not secure
+                    System.err.println("Attempted to load a non-HTTPS URL: $url")
                 }
+            } catch (e: Exception) {
+                // Handle exception for improper URL format
+                System.err.println("Invalid URL syntax: $url")
             }
         }
     }
+}
+```
 
 ### Java
 
-    public void loadSecureUrl(WebView webView, String url) {
-        if (webView != null && url != null) { // Ensure valid WebView and URL
-            try {
-                URI uri = new URI(url);
-                String scheme = uri.getScheme();
-                if ("https".equalsIgnoreCase(scheme)) { // Enforce HTTPS scheme for security
-                    webView.loadUrl(url);
-                } else {
-                    // Log an error or handle the case where the URL is not secure
-                    System.err.println("Attempted to load a non-HTTPS URL: " + url);
-                }
-            } catch (URISyntaxException e) {
-                // Handle exception for improper URL format
-                System.err.println("Invalid URL syntax: " + url);
+```java
+public void loadSecureUrl(WebView webView, String url) {
+    if (webView != null && url != null) { // Ensure valid WebView and URL
+        try {
+            URI uri = new URI(url);
+            String scheme = uri.getScheme();
+            if ("https".equalsIgnoreCase(scheme)) { // Enforce HTTPS scheme for security
+                webView.loadUrl(url);
+            } else {
+                // Log an error or handle the case where the URL is not secure
+                System.err.println("Attempted to load a non-HTTPS URL: " + url);
             }
+        } catch (URISyntaxException e) {
+            // Handle exception for improper URL format
+            System.err.println("Invalid URL syntax: " + url);
         }
     }
+}
+```
 
 #### Validate untrusted content
 
@@ -155,7 +167,7 @@ developer into WebView.
 #### Don't expose sensitive data
 
 If your application accesses sensitive data with a WebView, consider using the
-[`clearCache`](https://developer.android.com/reference/android/webkit/WebView#clearCache(boolean)) method to delete any files stored locally, before using the
+[`clearCache`](https://developer.android.com/reference/android/webkit/WebView.md.txt#clearCache(boolean)) method to delete any files stored locally, before using the
 JavaScript interface. You can also use server-side headers, such as no-store, to
 indicate that an application shouldn't cache particular content.
 
@@ -191,11 +203,11 @@ explicitly specify the expected sending domain.
 ## Resources
 
 - [postMessage() best practices](https://fastercapital.com/content/Channel-messaging--Best-Practices-for-Implementing-Channel-Messaging-in-JavaScript.html)
-- [addJavascriptInterface documentation](https://developer.android.com/reference/android/webkit/WebView#addJavascriptInterface(java.lang.Object,%20java.lang.String))
+- [addJavascriptInterface documentation](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,%20java.lang.String))
 - [postMessage() documentation](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#the_dispatched_event)
-- [WebMessagePort.postMessage() documentation](https://developer.android.com/reference/android/webkit/WebMessagePort#postMessage(android.webkit.WebMessage))
-- [WebViewClient.shouldInterceptRequest documentation](https://developer.android.com/reference/android/webkit/WebViewClient#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest))
-- [Documentation of security advice regarding addJavascriptInterface](https://developer.android.com/docs/quality-guidelines/core-app-quality#sc)
-- [clearCache documentation](https://developer.android.com/reference/android/webkit/WebView#clearCache(boolean))
-- [removeJavascript documentation](https://developer.android.com/reference/android/webkit/WebView#removeJavascriptInterface(java.lang.String))
-- [enabling JavaScript in WebViews](https://developer.android.com/develop/ui/views/layout/webapps/webview#EnablingJavaScript)
+- [WebMessagePort.postMessage() documentation](https://developer.android.com/reference/android/webkit/WebMessagePort.md.txt#postMessage(android.webkit.WebMessage))
+- [WebViewClient.shouldInterceptRequest documentation](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest))
+- [Documentation of security advice regarding addJavascriptInterface](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt#sc)
+- [clearCache documentation](https://developer.android.com/reference/android/webkit/WebView.md.txt#clearCache(boolean))
+- [removeJavascript documentation](https://developer.android.com/reference/android/webkit/WebView.md.txt#removeJavascriptInterface(java.lang.String))
+- [enabling JavaScript in WebViews](https://developer.android.com/develop/ui/views/layout/webapps/webview.md.txt#EnablingJavaScript)

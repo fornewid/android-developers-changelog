@@ -4,9 +4,11 @@ url: https://developer.android.com/develop/ui/compose/notifications/notification
 source: md.txt
 ---
 
-Android 13 (API level 33) and higher supports a [runtime permission](https://developer.android.com/guide/topics/permissions/overview#runtime) for
-sending [non-exempt](https://developer.android.com/develop/ui/compose/notifications/notification-permission#exemptions) (including Foreground Services (FGS)) notifications from
-an app: [`POST_NOTIFICATIONS`](https://developer.android.com/reference/android/Manifest.permission#POST_NOTIFICATIONS). This change helps users focus on the
+> Documentation index: https://developer.android.com/develop/ui/compose/notifications/llms.txt
+
+Android 13 (API level 33) and higher supports a [runtime permission](https://developer.android.com/guide/topics/permissions/overview.md.txt#runtime) for
+sending [non-exempt](https://developer.android.com/develop/ui/compose/notifications/notification-permission.md.txt#exemptions) (including Foreground Services (FGS)) notifications from
+an app: [`POST_NOTIFICATIONS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#POST_NOTIFICATIONS). This change helps users focus on the
 notifications that are most important to them.
 
 We highly recommend that you target Android 13 or higher as soon
@@ -22,9 +24,9 @@ app's functionality](https://developer.android.com/develop/ui/compose/notificati
 
 To request the new notification permission from your app, update your app to
 target Android 13 and complete a similar process compared to
-[requesting other runtime permissions](https://developer.android.com/training/permissions/requesting), as shown in the following sections.
+[requesting other runtime permissions](https://developer.android.com/training/permissions/requesting.md.txt), as shown in the following sections.
 
-The permission that you need to [declare in your app's manifest file](https://developer.android.com/training/permissions/declaring) appears
+The permission that you need to [declare in your app's manifest file](https://developer.android.com/training/permissions/declaring.md.txt) appears
 in the following code snippet:
 
 ```xml
@@ -40,9 +42,9 @@ in the following code snippet:
 
 In this dialog, users have the following actions available to them:
 
-- [Select **allow**](https://developer.android.com/develop/ui/compose/notifications/notification-permission#user-select-allow)
-- [Select **don't allow**](https://developer.android.com/develop/ui/compose/notifications/notification-permission#user-select-dont-allow)
-- [Swipe away from the dialog](https://developer.android.com/develop/ui/compose/notifications/notification-permission#user-swipe-away), without pressing either button
+- [Select **allow**](https://developer.android.com/develop/ui/compose/notifications/notification-permission.md.txt#user-select-allow)
+- [Select **don't allow**](https://developer.android.com/develop/ui/compose/notifications/notification-permission.md.txt#user-select-dont-allow)
+- [Swipe away from the dialog](https://developer.android.com/develop/ui/compose/notifications/notification-permission.md.txt#user-swipe-away), without pressing either button
 
 The following sections describe how your app behaves, based on which action the
 user takes.
@@ -51,13 +53,13 @@ user takes.
 
 If the user selects the **allow** option, your app can do the following:
 
-- Send notifications. All [notification channels](https://developer.android.com/develop/ui/compose/notifications/channels) are allowed.
-- Post [notifications related to foreground services](https://developer.android.com/develop/ui/compose/notifications#foreground-service). These notifications appear in the [notification drawer](https://developer.android.com/develop/ui/compose/notifications#bar-and-drawer).
+- Send notifications. All [notification channels](https://developer.android.com/develop/ui/compose/notifications/channels.md.txt) are allowed.
+- Post [notifications related to foreground services](https://developer.android.com/develop/ui/compose/notifications.md.txt#foreground-service). These notifications appear in the [notification drawer](https://developer.android.com/develop/ui/compose/notifications.md.txt#bar-and-drawer).
 
 ### User selects "Don't allow"
 
 If the user selects the **don't allow** option, your app can't send
-notifications unless it qualifies for an [exemption](https://developer.android.com/develop/ui/compose/notifications/notification-permission#exemptions). All notification
+notifications unless it qualifies for an [exemption](https://developer.android.com/develop/ui/compose/notifications/notification-permission.md.txt#exemptions). All notification
 channels are blocked, except for a few specific roles. This is similar to the
 behavior that occurs when the user manually turns off all notifications for your
 app in system settings.
@@ -82,12 +84,12 @@ The time at which the permissions dialog appears is based on your app's target
 SDK version:
 
 - If your app targets Android 13 or higher, your app has complete control over when the permission dialog is displayed. Use this opportunity to explain to users why the app needs this permission, encouraging them to grant it.
-- If your app targets 12L (API level 32) or lower, the system shows the permission dialog the first time your app starts an activity after you create a [notification channel](https://developer.android.com/develop/ui/compose/notifications/channels), or when your app starts an activity and then creates its first notification channel. This is usually on app startup. In single-activity apps, such as most Compose apps, the system shows the dialog when the `MainActivity` starts.
+- If your app targets 12L (API level 32) or lower, the system shows the permission dialog the first time your app starts an activity after you create a [notification channel](https://developer.android.com/develop/ui/compose/notifications/channels.md.txt), or when your app starts an activity and then creates its first notification channel. This is usually on app startup. In single-activity apps, such as most Compose apps, the system shows the dialog when the `MainActivity` starts.
 
 ## Effects on updates to existing apps
 
 To minimize disruptions associated with the notification permission, the system
-automatically pre-grants the permission to all [eligible apps](https://developer.android.com/develop/ui/compose/notifications/notification-permission#eligibility) when the user
+automatically pre-grants the permission to all [eligible apps](https://developer.android.com/develop/ui/compose/notifications/notification-permission.md.txt#eligibility) when the user
 upgrades their device to Android 13 or higher. In other words,
 these apps can continue to send notifications to users, and users don't see a
 runtime permission prompt.
@@ -113,26 +115,26 @@ upgrades to Android 13 or higher.
 This section contains the set of notifications and apps that are exempt from the
 notification permission behavior change. On Android 13 (API level 33) or higher,
 if the user denies the notification permission, they still see notices related
-to foreground services in the [Task Manager](https://developer.android.com/develop/background-work/services/fgs/handle-user-stopping) but don't see them in the
-[notification drawer](https://developer.android.com/develop/ui/compose/notifications#bar-and-drawer).
+to foreground services in the [Task Manager](https://developer.android.com/develop/background-work/services/fgs/handle-user-stopping.md.txt) but don't see them in the
+[notification drawer](https://developer.android.com/develop/ui/compose/notifications.md.txt#bar-and-drawer).
 
 ### Media sessions
 
-Notifications related to [media sessions](https://developer.android.com/media/media3/session/control-playback) are exempt from this behavior
+Notifications related to [media sessions](https://developer.android.com/media/media3/session/control-playback.md.txt) are exempt from this behavior
 change.
 
 ### Apps configured to self-manage phone calls
 
 If your app configures itself to self-manage phone calls, you don't need the
 `POST_NOTIFICATIONS` permission in order for your app to send notifications that
-use the [`Notification.CallStyle`](https://developer.android.com/reference/android/app/Notification.CallStyle) notification style.
+use the [`Notification.CallStyle`](https://developer.android.com/reference/android/app/Notification.CallStyle.md.txt) notification style.
 
 The system considers your app to have configured itself for self-managing phone
 calls if it does each of the following:
 
-1. Declares the [`MANAGE_OWN_CALLS`](https://developer.android.com/reference/android/Manifest.permission#MANAGE_OWN_CALLS) permission.
-2. Implements the [`ConnectionService`](https://developer.android.com/reference/android/telecom/ConnectionService) interface.
-3. Registers with the device's telecom provider by calling [`registerPhoneAccount()`](https://developer.android.com/reference/android/telecom/TelecomManager#registerPhoneAccount(android.telecom.PhoneAccount)).
+1. Declares the [`MANAGE_OWN_CALLS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#MANAGE_OWN_CALLS) permission.
+2. Implements the [`ConnectionService`](https://developer.android.com/reference/android/telecom/ConnectionService.md.txt) interface.
+3. Registers with the device's telecom provider by calling [`registerPhoneAccount()`](https://developer.android.com/reference/android/telecom/TelecomManager.md.txt#registerPhoneAccount(android.telecom.PhoneAccount)).
 
 ## Test your app
 
@@ -187,7 +189,7 @@ Before you ask users to grant any permissions, let them familiarize themselves
 with your app.
 
 New users may want to explore the app and realize first-hand the benefits of
-each individual notification request. You can [trigger a permissions prompt](https://developer.android.com/training/permissions/requesting#request-permission)
+each individual notification request. You can [trigger a permissions prompt](https://developer.android.com/training/permissions/requesting.md.txt#request-permission)
 from a user action. The following list shows several examples of when it's a
 good time to show the notification permission prompt:
 
@@ -196,10 +198,10 @@ good time to show the notification permission prompt:
 - The user submits an order for food delivery.
 
 Figure 1 shows a recommended workflow for requesting the notification
-permission. Unless [`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) returns
+permission. Unless [`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) returns
 `true`, your app doesn't need to display the middle screen---the one that has the
 title text "Get notified!". In Compose, you can find the current `Activity` by
-accessing [`LocalContext.current`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/package-summary#LocalContext()) and casting it to an `Activity`.
+accessing [`LocalContext.current`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/package-summary.md.txt#LocalContext()) and casting it to an `Activity`.
 
 Alternatively, you can set a request to appear after you give users a chance to
 familiarize themselves with your app. For example, you might wait until the
@@ -212,33 +214,35 @@ dialog to appear](https://developer.android.com/static/images/permissions/notifi
 ## Request the permission
 
 To request the permission within your Compose UI, use the
-[`rememberLauncherForActivityResult()`](https://developer.android.com/reference/kotlin/androidx/activity/compose/package-summary#rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContract,kotlin.Function1)) API with the
-[`ActivityResultContracts.RequestPermission()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.RequestPermission) contract.
+[`rememberLauncherForActivityResult()`](https://developer.android.com/reference/kotlin/androidx/activity/compose/package-summary.md.txt#rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContract,kotlin.Function1)) API with the
+[`ActivityResultContracts.RequestPermission()`](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.RequestPermission.md.txt) contract.
 
 The following snippet shows how to request the notification permission in
 response to a user interaction:
 
 ### Kotlin
 
-    val context = LocalContext.current
-    val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        if (isGranted) {
-            // Permission granted, you can now send notifications.
-        } else {
-            // Permission denied, handle accordingly.
-        }
+```kotlin
+val context = LocalContext.current
+val permissionLauncher = rememberLauncherForActivityResult(
+    ActivityResultContracts.RequestPermission()
+) { isGranted ->
+    if (isGranted) {
+        // Permission granted, you can now send notifications.
+    } else {
+        // Permission denied, handle accordingly.
     }
+}
 
-    // ... in your UI ...
-    Button(onClick = {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }) {
-        Text("Enable Notifications")
+// ... in your UI ...
+Button(onClick = {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
+}) {
+    Text("Enable Notifications")
+}
+```
 
 ### Request the permission in context
 
@@ -254,10 +258,10 @@ likely to grant the notification permission to your app.
 ### Check whether your app can send notifications
 
 Before your app sends a notification, confirm whether the user has enabled
-notifications for your app. To do so, call [`areNotificationsEnabled()`](https://developer.android.com/reference/android/app/NotificationManager#areNotificationsEnabled()).
+notifications for your app. To do so, call [`areNotificationsEnabled()`](https://developer.android.com/reference/android/app/NotificationManager.md.txt#areNotificationsEnabled()).
 
 ### Use the permission responsibly
 
 After you receive approval to send notifications, remember to use the permission
 responsibly. Users can see the number of daily notifications that your app
-sends, and [they can revoke the permission](https://developer.android.com/training/permissions/requesting#handle-denial) at any time.
+sends, and [they can revoke the permission](https://developer.android.com/training/permissions/requesting.md.txt#handle-denial) at any time.

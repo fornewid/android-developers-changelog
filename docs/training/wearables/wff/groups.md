@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/groups
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/llms.txt
+
 Groups allow you to separate your watch face design into a logical structure.
 
 This can be useful to help you organize components. You can give each

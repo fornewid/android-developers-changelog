@@ -4,6 +4,8 @@ url: https://developer.android.com/games/develop/vulkan/detect-rendering-api
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 While developing or optimizing Android games, it can often be helpful to
 understand which graphics pipeline your engine is using; engines may choose
 Vulkan or GLES without clearly developer-accessible signals. Unfortunately,
@@ -42,50 +44,51 @@ measure your use of Vulkan and GLES:
    rendering API counts and percentage distribution of Vulkan versus OpenGL ES
    rendering calls:
 
-       WITH raw_slices AS (
-         -- 1. Map each slice (API call) to its corresponding process or package via UTID and UPID
-         SELECT
-           p.name AS process_name,
-           s.name AS slice_name
-         FROM slice s
-         JOIN thread_track tt ON s.track_id = tt.id
-         JOIN thread t USING (utid)
-         JOIN process p USING (upid)
-         WHERE (s.name LIKE 'eglSwapBuffers%'
-           OR s.name IN ('QueuePresentKHR', 'vkQueuePresentKHR'))
-           -- Optional: To isolate your game, uncomment the following and filter by package name and thread name:
-           -- AND p.name = 'com.example.mygame'
-           -- AND t.name = 'RenderThread'
-       ),
-       process_stats AS (
-         -- 2. Aggregate counts per individual process
-         SELECT
-           process_name,
-           SUM(CASE WHEN slice_name LIKE 'eglSwapBuffers%' THEN 1 ELSE 0 END) AS egl_count,
-           SUM(CASE WHEN slice_name IN ('QueuePresentKHR', 'vkQueuePresentKHR') THEN 1 ELSE 0 END) AS vulkan_count
-         FROM raw_slices
-         GROUP BY process_name
-       ),
-       process_totals AS (
-         -- 3. Calculate total counts for denominator calculation
-         SELECT
-           process_name,
-           egl_count,
-           vulkan_count,
-           (egl_count + vulkan_count) AS total_count
-         FROM process_stats
-       )
-       -- 4. Calculate final percentage shares per row, preventing division by zero errors
-       SELECT
-         process_name,
-         egl_count,
-         vulkan_count,
-         total_count,
-         ROUND(CAST(egl_count AS REAL) * 100 / NULLIF(total_count, 0), 2) AS "egl_percentage(%)",
-         ROUND(CAST(vulkan_count AS REAL) * 100 / NULLIF(total_count, 0), 2) AS "vulkan_percentage(%)"
-       FROM process_totals
-       ORDER BY total_count DESC;
-
+   ```sql
+   WITH raw_slices AS (
+     -- 1. Map each slice (API call) to its corresponding process or package via UTID and UPID
+     SELECT
+       p.name AS process_name,
+       s.name AS slice_name
+     FROM slice s
+     JOIN thread_track tt ON s.track_id = tt.id
+     JOIN thread t USING (utid)
+     JOIN process p USING (upid)
+     WHERE (s.name LIKE 'eglSwapBuffers%'
+       OR s.name IN ('QueuePresentKHR', 'vkQueuePresentKHR'))
+       -- Optional: To isolate your game, uncomment the following and filter by package name and thread name:
+       -- AND p.name = 'com.example.mygame'
+       -- AND t.name = 'RenderThread'
+   ),
+   process_stats AS (
+     -- 2. Aggregate counts per individual process
+     SELECT
+       process_name,
+       SUM(CASE WHEN slice_name LIKE 'eglSwapBuffers%' THEN 1 ELSE 0 END) AS egl_count,
+       SUM(CASE WHEN slice_name IN ('QueuePresentKHR', 'vkQueuePresentKHR') THEN 1 ELSE 0 END) AS vulkan_count
+     FROM raw_slices
+     GROUP BY process_name
+   ),
+   process_totals AS (
+     -- 3. Calculate total counts for denominator calculation
+     SELECT
+       process_name,
+       egl_count,
+       vulkan_count,
+       (egl_count + vulkan_count) AS total_count
+     FROM process_stats
+   )
+   -- 4. Calculate final percentage shares per row, preventing division by zero errors
+   SELECT
+     process_name,
+     egl_count,
+     vulkan_count,
+     total_count,
+     ROUND(CAST(egl_count AS REAL) * 100 / NULLIF(total_count, 0), 2) AS "egl_percentage(%)",
+     ROUND(CAST(vulkan_count AS REAL) * 100 / NULLIF(total_count, 0), 2) AS "vulkan_percentage(%)"
+   FROM process_totals
+   ORDER BY total_count DESC;
+   ```
 4. **Run the query** : Click the **Run Query** button near the input field.
    After the query runs, a table appears in the results pane showing the
    process name (`process_name`), OpenGL ES presentation count (`egl_count`),
@@ -104,9 +107,10 @@ measure your use of Vulkan and GLES:
   your game, uncomment the optional filters in the main SQL query's `WHERE`
   clause and replace `'com.example.mygame'` with your game's package name:
 
-      -- AND p.name = 'com.example.mygame'
-      -- AND t.name = 'RenderThread'
-
+  ```sql
+  -- AND p.name = 'com.example.mygame'
+  -- AND t.name = 'RenderThread'
+  ```
 - **Warm-up period** : Always record the trace *after* the game's main 3D scene
   has fully loaded. Capturing during splash screens or loading transitions
   might result in misleading initializations.
@@ -118,11 +122,11 @@ qualify for a Google Play Games LevelUp exemption, there are specific hardware
 requirements for the trace to be valid.
 
 It is highly preferred that you capture your trace using one of the targeted
-[Level Up reference devices](https://developer.android.com/games/guidelines#referencedevice).
+[Level Up reference devices](https://developer.android.com/games/guidelines.md.txt#referencedevice).
 
 Furthermore, to ensure accurate validation, your trace must not be taken on a
 device utilizing an ANGLE GPU. Specifically, you cannot use the following
-devices to capture your [LevelUp exemption](https://developer.android.com/games/guidelines#exemptions-13) trace:
+devices to capture your [LevelUp exemption](https://developer.android.com/games/guidelines.md.txt#exemptions-13) trace:
 
 - Any device where the GPU vendor is SLSI (Samsung), which uses AMD Xclipse GPUs
 - The Pixel 11

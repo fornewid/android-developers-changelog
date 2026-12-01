@@ -4,6 +4,8 @@ url: https://developer.android.com/quality/excellent/intelligent
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/quality/excellent/llms.txt
+
 ## Build helpful experiences with AI
 
 ![](https://developer.android.com/static/images/quality/excellent/ai-ml-intablet.png) Intelligent

@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/metadata
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 <br />
 
 > This guide is compatible with Health Connect version [1.2.0-alpha05](https://developer.android.com/jetpack/androidx/releases/health-connect.md.txt#1.2.0-alpha05) or later.

@@ -4,10 +4,12 @@ url: https://developer.android.com/topic/performance/tracing/choose-right-method
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/tracing/llms.txt
+
 You can collect profiles using two primary methods: manual profile collection
 and the `ProfilingManager` API.
 
-- Manual profile collection involves manually running Perfetto on your local device to record profiles. You can do this using commands as described in [Recording system traces with Perfetto](https://perfetto.dev/docs/getting-started/system-tracing) or by using the Quick Settings tile, as explained in [Record using Quick Settings tile](https://developer.android.com/topic/performance/tracing/on-device#quick-settings).
+- Manual profile collection involves manually running Perfetto on your local device to record profiles. You can do this using commands as described in [Recording system traces with Perfetto](https://perfetto.dev/docs/getting-started/system-tracing) or by using the Quick Settings tile, as explained in [Record using Quick Settings tile](https://developer.android.com/topic/performance/tracing/on-device.md.txt#quick-settings).
 - `ProfilingManager` lets apps collect profiles in production.
 
 We recommend using `ProfilingManager` for collecting and analyzing data from

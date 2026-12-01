@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/components/appbar/actions
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/components/appbar/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add components in Compose. [Dynamic top app bar →](https://developer.android.com/develop/ui/compose/components/app-bars-dynamic.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 The app bar lets you add buttons for user actions. This feature lets you put

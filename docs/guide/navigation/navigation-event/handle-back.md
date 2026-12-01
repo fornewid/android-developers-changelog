@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-event/handle-back
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-event/llms.txt
+
 You can extend the abstract class `NavigationEventHandler` to handle navigation
 events across platforms. This class provides methods corresponding to the
 lifecycle of a navigation gesture.

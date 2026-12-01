@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-3-4-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android Gradle Plugin 3.4.0 (April 2019)
@@ -13,7 +15,7 @@ This version of the Android plugin requires the following:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 5.1.1 | 5.1.1 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). When using Gradle 5.0 and higher, the default Gradle daemon memory heap size decreases from 1 GB to 512 MB. This might result in a build performance regression. To override this default setting, specify the Gradle daemon heap size in your project's gradle.properties file. |
-| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
+| SDK Build Tools | 28.0.3 | 28.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
 
 **3.4.3 (July 2020)**
 
@@ -24,7 +26,7 @@ features for
 in Android 11](https://developer.android.com/about/versions/11/privacy/package-visibility).
 
 
-See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-3-4-0-release-notes#4.0.1) for details.
+See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-3-4-0-release-notes.md.txt#4.0.1) for details.
 
 **3.4.2 (July 2019)**
 
@@ -81,7 +83,7 @@ To see a list of noteable bug fixes, read the related post on the
   ```
   - In general, packaging and signing tasks should see an overall build
     speed improvement. If you notice a performance regression related to
-    these tasks, please [report a bug](https://developer.android.com/studio/report-bugs).
+    these tasks, please [report a bug](https://developer.android.com/studio/report-bugs.md.txt).
 
 <br />
 
@@ -131,12 +133,15 @@ please [report a bug](https://issuetracker.google.com/issues/new?component=32678
 You can disable R8 by adding one of the following lines to your project's
 `gradle.properties` file:
 
-          # Disables R8 for Android Library modules only.
-          android.enableR8.libraries = false
-          # Disables R8 for all modules.
-          android.enableR8 = false
-          
-        
+```none
+      # Disables R8 for Android Library modules only.
+      android.enableR8.libraries = false
+      # Disables R8 for all modules.
+      android.enableR8 = false
+      
+    
+```
+
 **Note:** For a given build type, if you set
 `useProguard` to `false` in your app
 module's `build.gradle` file, the Android Gradle plugin uses R8
@@ -158,9 +163,12 @@ disable R8 in your project's `gradle.properties` file.
   project declares acceptable package names by adding the line below to
   your `gradle.properties` file.
 
-                android.uniquePackageNames = true
-                
-              
+  ```none
+            android.uniquePackageNames = true
+            
+          
+  ```
+
   To learn more about setting a package name through the Android Gradle
   plugin, see
   [Set the application ID](https://developer.android.com/studio/build/configure-app-module#set_the_application_id).

@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/12/behavior-changes-12
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/12/llms.txt
+
 Like earlier releases, Android 12 includes behavior changes that
 may affect your app. The following behavior changes apply exclusively to apps
 that are targeting Android 12 or higher. If your app is
@@ -29,7 +31,7 @@ decoration as other notifications in all states, such as the notification's icon
 and expansion affordances (in the collapsed state) and the notification's icon,
 app name, and collapse affordance (in the expansion state). This behavior is
 nearly identical to the behavior of
-[`Notification.DecoratedCustomViewStyle`](https://developer.android.com/reference/android/app/Notification.DecoratedCustomViewStyle).
+[`Notification.DecoratedCustomViewStyle`](https://developer.android.com/reference/android/app/Notification.DecoratedCustomViewStyle.md.txt).
 
 In this way, Android 12 makes all notifications visually consistent and easy to
 scan, with a discoverable, familiar notification expansion for users.
@@ -43,11 +45,11 @@ and an expanded state:
 ![](https://developer.android.com/static/images/about/versions/12/custom-collapsed-view.png) ![](https://developer.android.com/static/images/about/versions/12/custom-expanded-view.png)
 
 The change in Android 12 affects apps that define custom subclasses of
-[`Notification.Style`](https://developer.android.com/reference/android/app/Notification.Style), or which use
-[`Notification.Builder`](https://developer.android.com/reference/android/app/Notification.Builder)'s methods
-[`setCustomContentView(RemoteViews)`](https://developer.android.com/reference/android/app/Notification.Builder#setCustomContentView(android.widget.RemoteViews)),
-[`setCustomBigContentView(RemoteViews)`](https://developer.android.com/reference/android/app/Notification.Builder#setCustomBigContentView(android.widget.RemoteViews)),
-and [`setCustomHeadsUpContentView(RemoteViews)`](https://developer.android.com/reference/android/app/Notification.Builder#setCustomHeadsUpContentView(android.widget.RemoteViews)).
+[`Notification.Style`](https://developer.android.com/reference/android/app/Notification.Style.md.txt), or which use
+[`Notification.Builder`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt)'s methods
+[`setCustomContentView(RemoteViews)`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setCustomContentView(android.widget.RemoteViews)),
+[`setCustomBigContentView(RemoteViews)`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setCustomBigContentView(android.widget.RemoteViews)),
+and [`setCustomHeadsUpContentView(RemoteViews)`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setCustomHeadsUpContentView(android.widget.RemoteViews)).
 
 If your app is using fully custom notifications, we recommend testing with the
 new template as soon as possible.
@@ -67,8 +69,8 @@ new template as soon as possible.
      to 48dp. Also, there is less horizontal space.
 
    - All notifications are expandable for apps targeting Android 12.
-     Typically, this means if you're using [`setCustomContentView`](https://developer.android.com/reference/android/app/Notification.Builder#setCustomContentView(android.widget.RemoteViews)),
-     you'll also want to use [`setBigCustomContentView`](https://developer.android.com/reference/android/app/Notification.Builder#setCustomBigContentView(android.widget.RemoteViews))
+     Typically, this means if you're using [`setCustomContentView`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setCustomContentView(android.widget.RemoteViews)),
+     you'll also want to use [`setBigCustomContentView`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setCustomBigContentView(android.widget.RemoteViews))
      to make sure collapsed and expanded states are consistent.
 
    - To make sure that the "Heads Up" state looks as you expect, don't forget
@@ -105,13 +107,13 @@ information.
 
 ### Toast redesign
 
-In Android 12, the [toast](https://developer.android.com/reference/android/widget/Toast) view has been
+In Android 12, the [toast](https://developer.android.com/reference/android/widget/Toast.md.txt) view has been
 redesigned. Toasts are now limited to two lines of text and show the application
 icon next to the text.
 ![Image of Android device showing a toast popup reading
 'Sending message' next to an app icon](https://developer.android.com/static/images/toast.png)
 
-See [Toasts overview](https://developer.android.com/guide/topics/ui/notifiers/toasts) for further details.
+See [Toasts overview](https://developer.android.com/guide/topics/ui/notifiers/toasts.md.txt) for further details.
 
 ## Security and privacy
 
@@ -174,7 +176,7 @@ app that you want to test by completing either of the following steps:
   This approach lets you test on any device running Android 5.0 (API level 21)
   or higher---including Android 12---and WebView version 89.0.4385.0
   or higher.
-- Compile your app to target Android 12 (API level 31) by [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target).
+- Compile your app to target Android 12 (API level 31) by [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target).
 
   If you use this approach, you must use a device that runs
   Android 12.
@@ -232,7 +234,7 @@ system data that is exported from the device.
 
 If your testing or development workflows rely on app data using `adb backup`,
 you can now opt in to exporting your app's data by setting
-[`android:debuggable`](https://developer.android.com/guide/topics/manifest/application-element#debug)
+[`android:debuggable`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#debug)
 to `true` in your app's manifest file.
 
 > [!CAUTION]
@@ -241,19 +243,19 @@ to `true` in your app's manifest file.
 ### Safer component exporting
 
 If your app targets Android 12 or higher and contains
-[activities](https://developer.android.com/guide/components/activities/intro-activities),
+[activities](https://developer.android.com/guide/components/activities/intro-activities.md.txt),
 [services](https://developer.android.com/guide/components/services), or [broadcast
 receivers](https://developer.android.com/guide/components/broadcasts) that use [intent
 filters](https://developer.android.com/guide/components/intents-filters#Receiving), you must explicitly
 declare the
-[`android:exported`](https://developer.android.com/guide/topics/manifest/activity-element#exported) attribute
+[`android:exported`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#exported) attribute
 for these app components.
 
 > [!WARNING]
 > **Warning:** If an activity, service, or broadcast receiver uses intent filters and doesn't have an explicitly-declared value for `android:exported`, your app can't be installed on a device that runs Android 12 or higher.
 
 If the app component includes the
-[`LAUNCHER`](https://developer.android.com/reference/android/content/Intent#CATEGORY_LAUNCHER) category, set
+[`LAUNCHER`](https://developer.android.com/reference/android/content/Intent.md.txt#CATEGORY_LAUNCHER) category, set
 `android:exported` to `true`. In most other cases, set `android:exported` to
 `false`.
 
@@ -305,13 +307,13 @@ displays the following error message:
 
 If your app targets Android 12, you must [specify the
 mutability](https://developer.android.com/guide/components/intents-filters#DeclareMutabilityPendingIntent) of
-each [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent) object that your
+each [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt) object that your
 app creates. This additional requirement improves your app's security.
 
 #### Test the pending intent mutability change
 
 To determine whether your app is missing mutability declarations, look for the
-following [lint warning](https://developer.android.com/studio/write/lint) in Android Studio:
+following [lint warning](https://developer.android.com/studio/write/lint.md.txt) in Android Studio:
 
     Warning: Missing PendingIntent mutability flag [UnspecifiedImmutableFlag]
 
@@ -321,7 +323,7 @@ To improve platform security, Android 12 and higher provide a
 debugging feature that [detects unsafe launches of
 intents](https://developer.android.com/guide/components/intents-filters#DetectUnsafeIntentLaunches). When
 the system detects such an unsafe launch, a
-[StrictMode](https://developer.android.com/reference/android/os/StrictMode) violation occurs.
+[StrictMode](https://developer.android.com/reference/android/os/StrictMode.md.txt) violation occurs.
 
 ## Performance
 
@@ -350,7 +352,7 @@ reminders" capability that appears within the **Special app access** screen in
 system settings.
 
 To obtain this special app access, request the
-[`SCHEDULE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission#SCHEDULE_EXACT_ALARM)
+[`SCHEDULE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission.md.txt#SCHEDULE_EXACT_ALARM)
 permission in the manifest.
 
 Exact alarms should only be used for user-facing features. Learn more about the
@@ -365,7 +367,7 @@ variant](https://developer.android.com/studio/build/build-variants) for testing 
 one of the following tasks:
 
 - In the **Developer options** setting screen, select **App Compatibility
-  Changes** . On the screen that appears, tap on your app's name, then turn off [**REQUIRE_EXACT_ALARM_PERMISSION**](https://developer.android.com/about/versions/12/reference/compat-framework-changes#require_exact_alarm_permission).
+  Changes** . On the screen that appears, tap on your app's name, then turn off [**REQUIRE_EXACT_ALARM_PERMISSION**](https://developer.android.com/about/versions/12/reference/compat-framework-changes.md.txt#require_exact_alarm_permission).
 - In a terminal window on your development machine, run the following command:
 
   ```
@@ -387,7 +389,7 @@ higher can't start activities from [services](https://developer.android.com/guid
 notification trampolines. In other words, after the user taps on a notification,
 or an [action button](https://developer.android.com/training/notify-user/build-notification#Actions) within
 the notification, your app cannot call
-[`startActivity()`](https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent))
+[`startActivity()`](https://developer.android.com/reference/android/content/Context.md.txt#startActivity(android.content.Intent))
 inside of a service or broadcast receiver.
 
 When your app tries to start an activity from a service or broadcast receiver
@@ -399,7 +401,7 @@ starting, and the following message appears in
     this should be avoided for performance reasons.
 
 > [!NOTE]
-> **Note:** While it's still possible for apps with the [`SYSTEM_ALERT_WINDOW`](https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW) permission to start activities using a notification trampoline, you should avoid this UX pattern and [use a `PendingIntent`
+> **Note:** While it's still possible for apps with the [`SYSTEM_ALERT_WINDOW`](https://developer.android.com/reference/android/Manifest.permission.md.txt#SYSTEM_ALERT_WINDOW) permission to start activities using a notification trampoline, you should avoid this UX pattern and [use a `PendingIntent`
 > instead](https://developer.android.com/about/versions/12/behavior-changes-12#notification-trampoline-update-app).
 
 #### Identify which app components act as notification trampolines
@@ -422,14 +424,14 @@ as the result of a notification tap.
 If your app starts an activity from a service or broadcast receiver that acts as
 a notification trampoline, complete the following migration steps:
 
-1. Create a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent) object that is associated with the activity that users see after they tap on the notification.
+1. Create a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt) object that is associated with the activity that users see after they tap on the notification.
 2. Use the `PendingIntent` object that you created in the previous step as part of [building your
    notification](https://developer.android.com/reference/android/app/Notification.Builder#setContentIntent(android.app.PendingIntent)).
 
 To identify the origin of the activity, in order to perform logging for example,
 use extras when posting the notification. For centralized logging, use
-[`ActivityLifecycleCallbacks`](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks)
-or [Jetpack lifecycle observers](https://developer.android.com/topic/libraries/architecture/lifecycle).
+[`ActivityLifecycleCallbacks`](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.md.txt)
+or [Jetpack lifecycle observers](https://developer.android.com/topic/libraries/architecture/lifecycle.md.txt).
 
 #### Toggle the behavior
 
@@ -524,7 +526,7 @@ the guide to backing up user data with Auto Backup.
 #### Manifest flag for apps
 
 Point your apps to the new XML configuration by using the
-[`android:dataExtractionRules`](https://developer.android.com/reference/android/R.attr#dataExtractionRules) attribute in your manifest
+[`android:dataExtractionRules`](https://developer.android.com/reference/android/R.attr.md.txt#dataExtractionRules) attribute in your manifest
 file. When you point to the new XML configuration, the
 `android:fullBackupContent` attribute that points to the old config is ignored
 on devices running Android 12 or higher. The following code sample shows the new
@@ -547,10 +549,10 @@ manifest file entries:
 ### Bluetooth permissions
 
 Android 12 introduces the
-[`BLUETOOTH_SCAN`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_SCAN),
-[`BLUETOOTH_ADVERTISE`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_ADVERTISE),
+[`BLUETOOTH_SCAN`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_SCAN),
+[`BLUETOOTH_ADVERTISE`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_ADVERTISE),
 and
-[`BLUETOOTH_CONNECT`](https://developer.android.com/reference/android/Manifest.permission#BLUETOOTH_CONNECT)
+[`BLUETOOTH_CONNECT`](https://developer.android.com/reference/android/Manifest.permission.md.txt#BLUETOOTH_CONNECT)
 permissions. These permissions make it easier for apps that target
 Android 12 to [interact with Bluetooth
 devices](https://developer.android.com/guide/topics/connectivity/bluetooth), especially for apps that don't
@@ -574,8 +576,8 @@ device.
 
 #### Compatibility
 
-[`WifiManager.getConnectionInfo()`](https://developer.android.com/reference/android/net/wifi/WifiManager#getConnectionInfo())
-is able to return the [`WifiInfo`](https://developer.android.com/reference/android/net/wifi/WifiInfo) for
+[`WifiManager.getConnectionInfo()`](https://developer.android.com/reference/android/net/wifi/WifiManager.md.txt#getConnectionInfo())
+is able to return the [`WifiInfo`](https://developer.android.com/reference/android/net/wifi/WifiInfo.md.txt) for
 only a single network. Because of this, the API's behavior has been changed in
 the following ways in Android 12 and higher:
 
@@ -587,7 +589,7 @@ To provide a better user experience on devices that support dual concurrent
 Wi-Fi networks, we recommend all apps---especially ones that trigger
 peer-to-peer connections---migrate away from calling
 `WifiManager.getConnectionInfo()` and instead use
-[`NetworkCallback.onCapabilitiesChanged()`](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback#onCapabilitiesChanged(android.net.Network,%20android.net.NetworkCapabilities))
+[`NetworkCallback.onCapabilitiesChanged()`](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback.md.txt#onCapabilitiesChanged(android.net.Network,%20android.net.NetworkCapabilities))
 to get all `WifiInfo` objects that match the `NetworkRequest` used to register
 the `NetworkCallback`. `getConnectionInfo()` is deprecated as of
 Android 12.
@@ -634,7 +636,7 @@ final NetworkCallback networkCallback = new NetworkCallback() {
 Android 12 changes when apps can interact with the mDNSResponder daemon using
 the [mDNSResponder native API](https://android.googlesource.com/platform/external/mdnsresponder/).
 Previously, when an app [registered a service on the network](https://developer.android.com/training/connect-devices-wirelessly/nsd#register)
-and called the [`getSystemService()`](https://developer.android.com/reference/android/content/Context#getSystemService(java.lang.String))
+and called the [`getSystemService()`](https://developer.android.com/reference/android/content/Context.md.txt#getSystemService(java.lang.String))
 method, the system's NSD service started the mDNSResponder daemon, even if the
 app had not called any `NsdManager` methods yet. The daemon then subscribed the
 device to the all-nodes multicast groups, causing the system to wake more
@@ -656,7 +658,7 @@ use the mDNSResponder native API are unaffected by this change.
 that are provided by silicon vendors or device manufacturers are not accessible
 by default if the app is targeting Android 12 (API level 31) or higher. The
 libraries are accessible only when they are explicitly requested using the
-[`<uses-native-library>`](https://developer.android.com/guide/topics/manifest/uses-native-library-element)
+[`<uses-native-library>`](https://developer.android.com/guide/topics/manifest/uses-native-library-element.md.txt)
 tag.
 
 If the app is targeting Android 11 (API level 30) or lower, the
@@ -672,7 +674,7 @@ available before we restrict non-SDK interfaces.
 
 If your app does not target Android 12, some of these changes
 might not immediately affect you. However, while you can currently use some
-non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces#list-names)),
+non-SDK interfaces ([depending on your app's target API level](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces.md.txt#list-names)),
 using any non-SDK method or field always carries a high risk of breaking your
 app.
 

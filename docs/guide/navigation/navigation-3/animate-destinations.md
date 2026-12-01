@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/animate-destina
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 [`NavDisplay`](https://developer.android.com/reference/kotlin/androidx/navigation3/ui/NavDisplay.composable.md.txt) provides built-in animation capabilities to create smooth
 visual transitions as users navigate through your app. You can customize these
 animations globally for the `NavDisplay` or at the [`Scene`](https://developer.android.com/reference/kotlin/androidx/navigation3/scene/Scene.md.txt) level using

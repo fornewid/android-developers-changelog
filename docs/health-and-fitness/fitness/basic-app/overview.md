@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/fitness/basic-app/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/fitness/llms.txt
+
 > [!NOTE]
 > **Note:** This guide uses `SensorManager` for retrieving steps data. We recommend using the [Recording API on mobile](https://developer.android.com/health-and-fitness/guides/recording-api) for recording steps in a power-efficient way.
 

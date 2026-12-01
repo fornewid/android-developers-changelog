@@ -28,12 +28,14 @@ wildcards be used to simplify the rule-writing process.
 The following example shows a few Baseline Profile rules included in the Jetpack
 Compose library:
 
-    HSPLandroidx/compose/runtime/ComposerImpl;->updateValue(Ljava/lang/Object;)V
-    HSPLandroidx/compose/runtime/ComposerImpl;->updatedNodeCount(I)I
-    HLandroidx/compose/runtime/ComposerImpl;->validateNodeExpected()V
-    PLandroidx/compose/runtime/CompositionImpl;->applyChanges()V
-    HLandroidx/compose/runtime/ComposerKt;->findLocation(Ljava/util/List;I)I
-    Landroidx/compose/runtime/ComposerImpl;
+```bash
+HSPLandroidx/compose/runtime/ComposerImpl;->updateValue(Ljava/lang/Object;)V
+HSPLandroidx/compose/runtime/ComposerImpl;->updatedNodeCount(I)I
+HLandroidx/compose/runtime/ComposerImpl;->validateNodeExpected()V
+PLandroidx/compose/runtime/CompositionImpl;->applyChanges()V
+HLandroidx/compose/runtime/ComposerKt;->findLocation(Ljava/util/List;I)I
+Landroidx/compose/runtime/ComposerImpl;
+```
 
 You can try modifying profile rules in this [sample Compiler Explorer
 project](https://godbolt.org/z/zYf5Pqb8h). Note that Compiler Explorer only
@@ -64,7 +66,9 @@ Android Studio, see the [Android Baseline Profiles](https://plugins.jetbrains.co
 
 An example of a wildcard rule might look something like this:
 
-    HSPLandroidx/compose/ui/layout/**->**(**)**
+```bash
+HSPLandroidx/compose/ui/layout/**->**(**)**
+```
 
 ### Supported types in Baseline Profile rules
 
@@ -93,7 +97,7 @@ compact binary ART profile that is specific to the APK.
 ART leverages this profile when the APK is used on devices to AOT compile a
 specific subset of the app at install-time on Android 9 (API level 28),
 or Android 7 (API level 24) when using
-[`ProfileInstaller`](https://developer.android.com/jetpack/androidx/releases/profileinstaller).
+[`ProfileInstaller`](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt).
 
 ## Manually collect Baseline Profiles
 
@@ -108,18 +112,18 @@ root access, and you need to use an emulator running an AOSP image. You can
 collect rules directly by doing the following:
 
 1. Install a release version of your app on a test device. The app build type must **not** be R8-optimized and must **not** be debuggable to capture a profile that can be used by the build system.
-2. Disable profile installation and kill the app.<br />
+2. Disable profile installation and kill the app.
+   If your APK has a dependency on the Jetpack [Profile Installer](https://developer.android.com/jetpack/androidx/releases/profileinstaller.md.txt) library, the
+   library bootstraps a profile on the first launch of your APK. This can interfere
+   with the profile generation process, so disable it with the following
+   command:
 
-   If your APK has a dependency on the Jetpack [Profile Installer](https://developer.android.com/jetpack/androidx/releases/profileinstaller) library, the library bootstraps a profile on the first launch of your APK. This can interfere with the profile generation process, so disable it with the following command:
-
-   <br />
 
    ```
    adb shell am broadcast -a androidx.profileinstaller.action.SKIP_FILE WRITE_SKIP_FILE $PACKAGE_NAME/androidx.profileinstaller.ProfileInstallReceiver
    ```
 3. Reset app compilation and clear any profiles.
 
-   <br />
 
    ### API 34 and higher
 
@@ -137,8 +141,6 @@ collect rules directly by doing the following:
 
    <br />
 
-   <br />
-
 4. Run the app and manually navigate through your critical user journeys you
    want to collect a profile for.
 
@@ -148,7 +150,6 @@ collect rules directly by doing the following:
    your APK has a dependency on the Jetpack Profile Installer library, use that to
    dump the profiles:
 
-   <br />
 
    ```
    adb shell am broadcast -a androidx.profileinstaller.action.SAVE_PROFILE $PACKAGE_NAME/androidx.profileinstaller.ProfileInstallReceiver
@@ -157,7 +158,6 @@ collect rules directly by doing the following:
    ```
    If you're not using Profile Installer, dump the profiles manually on an emulator using the following command:
 
-   <br />
 
    ```
    adb root
@@ -170,7 +170,6 @@ collect rules directly by doing the following:
 
 7. Convert the binary profiles that are generated to text:
 
-   <br />
 
    ### API 34 and higher
 
@@ -180,55 +179,45 @@ collect rules directly by doing the following:
 
    ### API 33 and lower
 
-   <br />
+   Determine whether a reference profile or a current profile has been created.
+   A reference profile is located in the following location:
 
-   Determine whether a reference profile or a current profile has been created. A reference profile is located in the following location:
-
-   <br />
 
    ```
    /data/misc/profiles/ref/$$PACKAGE_NAME/primary.prof
    ```
 
-   <br />
 
    A current profile is located in the following location:
 
-   <br />
 
    ```
    /data/misc/profiles/cur/0/$PACKAGE_NAME/primary.prof
    ```
 
-   <br />
 
    Determine the location of the APK:
 
-   <br />
 
    ```
    adb root
    adb shell pm path $PACKAGE_NAME
    ```
 
-   <br />
 
    Perform the conversion:
 
-   <br />
 
    ```
    adb root
    adb shell profman --dump-classes-and-methods --profile-file=$PROFILE_PATH --apk=$APK_PATH > /data/misc/profman/$PACKAGE_NAME-primary.prof.txt
    ```
 
-   <br />
 
    <br />
 
 8. Use `adb` to retrieve the dumped profile from the device:
 
-   <br />
 
    ```
    adb pull /data/misc/profman/$PACKAGE_NAME-primary.prof.txt PATH_TO_APP_MODULE/src/main/
@@ -238,7 +227,7 @@ collect rules directly by doing the following:
 
 This pulls the generated profile rules and installs them into your app module.
 The next time you build the app, the Baseline Profile is included. Verify this
-by following the steps in [Installation issues](https://developer.android.com/topic/performance/baselineprofiles/debug-baseline-profiles#installation_issues).
+by following the steps in [Installation issues](https://developer.android.com/topic/performance/baselineprofiles/debug-baseline-profiles.md.txt#installation_issues).
 
 ## Manually measure app improvements
 
@@ -250,15 +239,17 @@ However, if you'd like to measure improvements manually, you can get started by
 measuring the unoptimized [app
 startup](https://developer.android.com/topic/performance/issues/launch-time#time-initial) for reference.
 
-    PACKAGE_NAME=com.example.app
-    # Force Stop App
-    adb shell am force-stop $PACKAGE_NAME
-    # Reset compiled state
-    adb shell cmd package compile --reset $PACKAGE_NAME
-    # Measure App startup
-    # This corresponds to `Time to initial display` metric.
-    adb shell am start-activity -W -n $PACKAGE_NAME/.ExampleActivity \
-     | grep "TotalTime"
+```bash
+PACKAGE_NAME=com.example.app
+# Force Stop App
+adb shell am force-stop $PACKAGE_NAME
+# Reset compiled state
+adb shell cmd package compile --reset $PACKAGE_NAME
+# Measure App startup
+# This corresponds to `Time to initial display` metric.
+adb shell am start-activity -W -n $PACKAGE_NAME/.ExampleActivity \
+ | grep "TotalTime"
+```
 
 Next, sideload the Baseline Profile.
 
@@ -266,31 +257,35 @@ Next, sideload the Baseline Profile.
 > **Note:** This workflow is only supported on version Android 9 (API 28) to Android 11 (API 30). For more information, see [Compilation behavior across Android
 > versions](https://developer.android.com/topic/performance/baselineprofiles/overview#compilation-behaviors).
 
-    # Unzip the Release APK first.
-    unzip release.apk
-    # Create a ZIP archive.
-    # The name should match the name of the APK.
-    # Copy `baseline.prof{m}` and rename it `primary.prof{m}`.
-    cp assets/dexopt/baseline.prof primary.prof
-    cp assets/dexopt/baseline.profm primary.profm
-    # Create an archive.
-    zip -r release.dm primary.prof primary.profm
-    # Confirm that release.dm only contains the two profile files:
-    unzip -l release.dm
-    # Archive:  release.dm
-    #   Length      Date    Time    Name
-    # ---  --- ---   ---
-    #      3885  1980-12-31 17:01   primary.prof
-    #      1024  1980-12-31 17:01   primary.profm
-    # ---                     ---
-    #                               2 files
-    # Install APK + Profile together.
-    adb install-multiple release.apk release.dm
+```bash
+# Unzip the Release APK first.
+unzip release.apk
+# Create a ZIP archive.
+# The name should match the name of the APK.
+# Copy `baseline.prof{m}` and rename it `primary.prof{m}`.
+cp assets/dexopt/baseline.prof primary.prof
+cp assets/dexopt/baseline.profm primary.profm
+# Create an archive.
+zip -r release.dm primary.prof primary.profm
+# Confirm that release.dm only contains the two profile files:
+unzip -l release.dm
+# Archive:  release.dm
+#   Length      Date    Time    Name
+# ---  --- ---   ---
+#      3885  1980-12-31 17:01   primary.prof
+#      1024  1980-12-31 17:01   primary.profm
+# ---                     ---
+#                               2 files
+# Install APK + Profile together.
+adb install-multiple release.apk release.dm
+```
 
 To verify that the package was optimized on install, run the following command:
 
-    # Check dexopt state.
-    adb shell dumpsys package dexopt | grep -A 1 $PACKAGE_NAME
+```bash
+# Check dexopt state.
+adb shell dumpsys package dexopt | grep -A 1 $PACKAGE_NAME
+```
 
 The output must state that the package is compiled:
 
@@ -302,11 +297,13 @@ Now, you can measure app startup performance like before but without
 resetting the compiled state. Ensure that you don't reset the compiled state for
 the package.
 
-    # Force stop app
-    adb shell am force-stop $PACKAGE_NAME
-    # Measure app startup
-    adb shell am start-activity -W -n $PACKAGE_NAME/.ExampleActivity \
-     | grep "TotalTime"
+```bash
+# Force stop app
+adb shell am force-stop $PACKAGE_NAME
+# Measure app startup
+adb shell am start-activity -W -n $PACKAGE_NAME/.ExampleActivity \
+ | grep "TotalTime"
+```
 
 > [!NOTE]
 > **Note:** For greater stability and accuracy, it's recommended to use Macrobenchmark to measure performance impact, as it can measure repeatedly in a loop, capture traces for performance debugging, and increase reliability (for example, by clearing the operating system's disk cache).
@@ -328,60 +325,68 @@ SDK.
 
 These features are available in the `studio-main` branch:
 
-    ➜ ../cmdline-tools/latest/bin
-    apkanalyzer
-    avdmanager
-    lint
-    profgen
-    retrace
-    screenshot2
-    sdkmanager
+```bash
+➜ ../cmdline-tools/latest/bin
+apkanalyzer
+avdmanager
+lint
+profgen
+retrace
+screenshot2
+sdkmanager
+```
 
 ### Build compact binary profiles with Profgen-cli
 
 The commands available with Profgen-cli are `bin`, `validate`, and
 `dumpProfile`. To see the available commands, use `profgen --help`:
 
-    ➜  profgen --help
-    Usage: profgen options_list
-    Subcommands:
-        bin - Generate Binary Profile
-        validate - Validate Profile
-        dumpProfile - Dump a binary profile to a HRF
+```bash
+➜  profgen --help
+Usage: profgen options_list
+Subcommands:
+    bin - Generate Binary Profile
+    validate - Validate Profile
+    dumpProfile - Dump a binary profile to a HRF
 
-    Options:
-        --help, -h -> Usage info
+Options:
+    --help, -h -> Usage info
+```
 
 Use the `bin` command to generate the compact binary profile. The
 following is an example invocation:
 
-    profgen bin ./baseline-prof.txt \
-      --apk ./release.apk \
-      --map ./obfuscation-map.txt \
-      --profile-format v0_1_0_p \
-      --output ./baseline.prof \
+```bash
+profgen bin ./baseline-prof.txt \
+  --apk ./release.apk \
+  --map ./obfuscation-map.txt \
+  --profile-format v0_1_0_p \
+  --output ./baseline.prof \
+```
 
 To see the available options, use `profgen bin options_list`:
 
-    Usage: profgen bin options_list
-    Arguments:
-        profile -> File path to Human Readable profile { String }
-    Options:
-        --apk, -a -> File path to apk (always required) { String }
-        --output, -o -> File path to generated binary profile (always required)
-        --map, -m -> File path to name obfuscation map { String }
-        --output-meta, -om -> File path to generated metadata output { String }
-        --profile-format, -pf [V0_1_0_P] -> The ART profile format version
-          { Value should be one of [
-             v0_1_5_s, v0_1_0_p, v0_0_9_omr1, v0_0_5_o, v0_0_1_n
-            ]
-          }
-        --help, -h -> Usage info
+```bash
+Usage: profgen bin options_list
+Arguments:
+    profile -> File path to Human Readable profile { String }
+Options:
+    --apk, -a -> File path to apk (always required) { String }
+    --output, -o -> File path to generated binary profile (always required)
+    --map, -m -> File path to name obfuscation map { String }
+    --output-meta, -om -> File path to generated metadata output { String }
+    --profile-format, -pf [V0_1_0_P] -> The ART profile format version
+      { Value should be one of [
+         v0_1_5_s, v0_1_0_p, v0_0_9_omr1, v0_0_5_o, v0_0_1_n
+        ]
+      }
+    --help, -h -> Usage info
+```
 
 The first argument represents the path to the `baseline-prof.txt` HRF.
 
 Profgen-cli also needs the path to the release build of the APK and an
-[obfuscation map](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure#obfuscation-maps) that is used to obfuscate the APK when
+[obfuscation map](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure.md.txt#obfuscation-maps) that is used to obfuscate the APK when
 using R8 or Proguard. This way, `profgen` can translate source symbols in the
 HRF to their corresponding obfuscated names when building the compiled profile.
 
@@ -437,8 +442,8 @@ something like:
 On devices running API level 29 and later, the [Jetpack
 ProfileInstaller](https://developer.android.com/jetpack/androidx/releases/profileinstaller) library provides an alternative
 mechanism to *install* a profile packaged into `assets`or `dexopt` after the APK
-is installed on the device. [`ProfileInstaller`](https://developer.android.com/reference/androidx/profileinstaller/ProfileInstaller) is invoked by
-[`ProfileInstallReceiver`](https://developer.android.com/reference/androidx/profileinstaller/ProfileInstallReceiver) or by the app directly.
+is installed on the device. [`ProfileInstaller`](https://developer.android.com/reference/androidx/profileinstaller/ProfileInstaller.md.txt) is invoked by
+[`ProfileInstallReceiver`](https://developer.android.com/reference/androidx/profileinstaller/ProfileInstallReceiver.md.txt) or by the app directly.
 
 The ProfileInstaller library transcodes the profile based on the target device
 SDK version, and copies the profile into the `cur` directory on device (a
@@ -459,18 +464,20 @@ This section describes how to install a Baseline Profile given an APK.
 On devices running API 24 and later, you can broadcast a command to install the
 profile:
 
-    # Broadcast the install profile command - moves binary profile from assets
-    #     to a location where ART uses it for the next compile.
-    #     When successful, the following command prints "1":
-    adb shell am broadcast \
-        -a androidx.profileinstaller.action.INSTALL_PROFILE \
-        <pkg>/androidx.profileinstaller.ProfileInstallReceiver
+```bash
+# Broadcast the install profile command - moves binary profile from assets
+#     to a location where ART uses it for the next compile.
+#     When successful, the following command prints "1":
+adb shell am broadcast \
+    -a androidx.profileinstaller.action.INSTALL_PROFILE \
+    <pkg>/androidx.profileinstaller.ProfileInstallReceiver
 
-    # Kill the process
-    am force-stop <pkg>
+# Kill the process
+am force-stop <pkg>
 
-    # Compile the package based on profile
-    adb shell cmd package compile -f -m speed-profile <pkg>
+# Compile the package based on profile
+adb shell cmd package compile -f -m speed-profile <pkg>
+```
 
 ProfileInstaller isn't present in most APKs with Baseline Profiles---which
 is in about 77K of 450K apps in Play---though it is present in effectively
@@ -485,39 +492,45 @@ without having to have the ProfileInstaller library in the app.
 
 To do so, use Profgen-cli:
 
-    profgen extractProfile \
-            --apk app-release.apk \
-            --output-dex-metadata app-release.dm \
-            --profile-format V0_1_5_S # Select based on device and the preceding table.
+```bash
+profgen extractProfile \
+        --apk app-release.apk \
+        --output-dex-metadata app-release.dm \
+        --profile-format V0_1_5_S # Select based on device and the preceding table.
 
-    # Install APK and the profile together
-    adb install-multiple appname-release.apk appname-release.dm
+# Install APK and the profile together
+adb install-multiple appname-release.apk appname-release.dm
+```
 
 To support APK splits, run the preceding extract profile steps once per APK. At
 install time, pass each APK and associated `.dm` file, ensuring the APK and
 `.dm` names match:
 
-    adb install-multiple appname-base.apk appname-base.dm \
-    appname-split1.apk appname-split1.dm
+```bash
+adb install-multiple appname-base.apk appname-base.dm \
+appname-split1.apk appname-split1.dm
+```
 
 #### Verification
 
 To verify that the profile is correctly installed, you can use the steps from
-[Manually measure app improvements](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure#measuring-baseline).
+[Manually measure app improvements](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure.md.txt#measuring-baseline).
 
 ### Dump the contents of a binary profile
 
 To introspect the contents of a compact binary version of a
 Baseline Profile, use the Profgen-cli `dumpProfile` option:
 
-    Usage: profgen dumpProfile options_list
-    Options:
-        --profile, -p -> File path to the binary profile (always required)
-        --apk, -a -> File path to apk (always required) { String }
-        --map, -m -> File path to name obfuscation map { String }
-        --strict, -s [true] -> Strict mode
-        --output, -o -> File path for the HRF (always required) { String }
-        --help, -h -> Usage info
+```bash
+Usage: profgen dumpProfile options_list
+Options:
+    --profile, -p -> File path to the binary profile (always required)
+    --apk, -a -> File path to apk (always required) { String }
+    --map, -m -> File path to name obfuscation map { String }
+    --strict, -s [true] -> Strict mode
+    --output, -o -> File path for the HRF (always required) { String }
+    --help, -h -> Usage info
+```
 
 `dumpProfile` needs the APK because the compact binary representation only
 stores DEX offsets and, therefore, it needs them to reconstruct class and method
@@ -530,12 +543,12 @@ prevent you from being able to dump for investigation. In such cases, you can
 disable strict mode with `--strict false`. However, in most cases you should
 keep strict mode enabled.
 
-An [obfuscation map](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure#obfuscation-maps) is optional; when provided, it
+An [obfuscation map](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure.md.txt#obfuscation-maps) is optional; when provided, it
 helps remap obfuscated symbols to their human readable versions for ease of use.
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Best practices for SQLite performance](https://developer.android.com/topic/performance/sqlite-performance-best-practices)
-- [Baseline Profiles {:#baseline-profiles}](https://developer.android.com/topic/performance/baselineprofiles/overview)
-- [Stuck partial wake locks](https://developer.android.com/topic/performance/issues/stuck-wakelock)
+- [Best practices for SQLite performance](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt)
+- [Baseline Profiles {:#baseline-profiles}](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt)
+- [Stuck partial wake locks](https://developer.android.com/topic/performance/issues/stuck-wakelock.md.txt)

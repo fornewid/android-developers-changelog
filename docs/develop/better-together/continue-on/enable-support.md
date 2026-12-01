@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/better-together/continue-on/enable-su
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/better-together/continue-on/llms.txt
+
 Continue On introduces new methods and classes for you to indicate support for
 the feature and provide the necessary data that gets passed along. This lets
 you properly resume the user experience on the receiving device.
@@ -11,33 +13,35 @@ you properly resume the user experience on the receiving device.
 ## Enable support
 
 Support for Continue On (off by default) must be implemented on a per-activity
-basis. To enable the feature, call [`setHandoffEnabled`](https://developer.android.com/reference/kotlin/android/app/Activity#setHandoffEnabled(kotlin.Boolean,%20android.app.HandoffActivityParams)) to denote the
+basis. To enable the feature, call [`setHandoffEnabled`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#setHandoffEnabled(kotlin.Boolean,%20android.app.HandoffActivityParams)) to denote the
 current activity as handoff ready. Once `setHandoffEnabled(true, null)` is
 called, handoff can happen at any point for the activity, so only call it when
 the activity is ready to be handed off.
 
 You can check whether the activity has enabled Continue On with
-[`isHandoffEnabled`](https://developer.android.com/reference/kotlin/android/app/Activity#isHandoffEnabled()). If an activity has enabled handoff, it must also
-implement [`onHandoffActivityDataRequested`](https://developer.android.com/reference/kotlin/android/app/Activity#onHandoffActivityDataRequested(android.app.HandoffActivityDataRequestInfo)) to ensure it returns a
+[`isHandoffEnabled`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#isHandoffEnabled()). If an activity has enabled handoff, it must also
+implement [`onHandoffActivityDataRequested`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onHandoffActivityDataRequested(android.app.HandoffActivityDataRequestInfo)) to ensure it returns a
 non-null [`HandoffActivityData`](https://developer.android.com/reference/kotlin/android/app/HandoffActivityData), as no default behavior is implemented.
 
-    class MyHandoffActivity : Activity() {
+```kotlin
+class MyHandoffActivity : Activity() {
 
-        ...
+    ...
 
-      override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        // Do stuff
-        ...
-        // Enable handoff
-        setHandoffEnabled(true, null)
-      }
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    // Do stuff
+    ...
+    // Enable handoff
+    setHandoffEnabled(true, null)
+  }
 
-      // Override and implement onHandoffActivityDataRequested
-      override fun onHandoffActivityDataRequested(handoffRequestInfo: HandoffActivityDataRequestInfo) : HandoffActivityData {
-        // Create and return handoff data
-      }
-    }
+  // Override and implement onHandoffActivityDataRequested
+  override fun onHandoffActivityDataRequested(handoffRequestInfo: HandoffActivityDataRequestInfo) : HandoffActivityData {
+    // Create and return handoff data
+  }
+}
+```
 
 You configure the `HandoffActivityData` object with any relevant extras and a
 fallback URI to inform Continue On about how to perform the handoff to the
@@ -63,16 +67,18 @@ active request. However, do not execute this code synchronously as part of
 `onHandoffActivityDataRequested`. Instead, queue up any code to run
 asynchronously so as not to block or delay the handoff.
 
-    // Override and implement onHandoffActivityDataRequested
-    override fun onHandoffActivityDataRequested(handoffRequestInfo: HandoffActivityDataRequestInfo) : HandoffActivityData {
+```kotlin
+// Override and implement onHandoffActivityDataRequested
+override fun onHandoffActivityDataRequested(handoffRequestInfo: HandoffActivityDataRequestInfo) : HandoffActivityData {
 
-      // Check whether the handoff request is active
-      if (handoffRequestInfo.isActiveRequest()) {
-        // Asynchronously show UI to let users know a handoff is in progress
-      }
+  // Check whether the handoff request is active
+  if (handoffRequestInfo.isActiveRequest()) {
+    // Asynchronously show UI to let users know a handoff is in progress
+  }
 
-      // Create and return handoff data
-    }
+  // Create and return handoff data
+}
+```
 
 ## Create handoff data
 
@@ -84,8 +90,8 @@ The `HandoffActivityData` class represents the handoff data associated with an
 activity. `HandoffActivityData` informs Continue On about how to handle and
 recreate an activity on the receiving device. The handoff data includes:
 
-- **Component name** (required): The [`ComponentName`](https://developer.android.com/reference/kotlin/android/content/ComponentName) of a corresponding activity to launch on the receiving device to resume the user's journey after handoff. In most cases and for exact activity replication, this will be the component name for the same activity creating the `HandoffActivityData`.
-- **Extras** (optional): You can specify extras that will be included in the start [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent) of the activity. This is a [`PersistableBundle`](https://developer.android.com/reference/kotlin/android/os/PersistableBundle) that can be used to provide additional information to the component. Extras must be less than 50KB.
+- **Component name** (required): The [`ComponentName`](https://developer.android.com/reference/kotlin/android/content/ComponentName.md.txt) of a corresponding activity to launch on the receiving device to resume the user's journey after handoff. In most cases and for exact activity replication, this will be the component name for the same activity creating the `HandoffActivityData`.
+- **Extras** (optional): You can specify extras that will be included in the start [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt) of the activity. This is a [`PersistableBundle`](https://developer.android.com/reference/kotlin/android/os/PersistableBundle.md.txt) that can be used to provide additional information to the component. Extras must be less than 50KB.
 
 > [!IMPORTANT]
 > **Important:** Because `HandoffActivityData` is passed between devices, DO NOT include sensitive or personally identifiable information (for example, user credentials).
@@ -93,29 +99,31 @@ recreate an activity on the receiving device. The handoff data includes:
 To create `HandoffActivityData` objects, use the builder class,
 [`HandoffActivityData.Builder`](https://developer.android.com/reference/kotlin/android/app/HandoffActivityData.Builder). Construct a new builder by passing the
 `ComponentName` of the activity that should receive the handoff (for example,
-`this.getComponentName` for the current [`Activity`](https://developer.android.com/reference/kotlin/android/app/Activity), or an explicit
+`this.getComponentName` for the current [`Activity`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt), or an explicit
 `ComponentName(this, TargetActivity::class.java)`). Then use the `setExtras`
 method to optionally specify extras. Lastly, call `build` to create the
 `HandoffActivityData` object.
 
-    // Override and implement onHandoffActivityDataRequested
-    override fun onHandoffActivityDataRequested(handoffRequestInfo: HandoffActivityDataRequestInfo) : HandoffActivityData {
+```kotlin
+// Override and implement onHandoffActivityDataRequested
+override fun onHandoffActivityDataRequested(handoffRequestInfo: HandoffActivityDataRequestInfo) : HandoffActivityData {
 
-      // Check whether the handoff request is active
-      if (handoffRequestInfo.isActiveRequest()) {
-        // Asynchronously show UI to let users know a handoff is in progress
-      }
+  // Check whether the handoff request is active
+  if (handoffRequestInfo.isActiveRequest()) {
+    // Asynchronously show UI to let users know a handoff is in progress
+  }
 
-      val extras: PersistableBundle = PersistableBundle()
-      // Put relevant and necessary values into extras (e.g. scroll position)
-      extras.putString("data_id", getDataId())
-      extras.putInt("scroll_position", getScrollPosition())
+  val extras: PersistableBundle = PersistableBundle()
+  // Put relevant and necessary values into extras (e.g. scroll position)
+  extras.putString("data_id", getDataId())
+  extras.putInt("scroll_position", getScrollPosition())
 
-      // Create and return handoff data
-      return HandoffActivityData.Builder(getComponentName()) // Designate handoff to the same activity
-        .setExtras(extras)
-        .build()
-    }
+  // Create and return handoff data
+  return HandoffActivityData.Builder(getComponentName()) // Designate handoff to the same activity
+    .setExtras(extras)
+    .build()
+}
+```
 
 ## Set web fallback option
 
@@ -128,21 +136,25 @@ app isn't installed, pass a [`HandoffActivityParams`](https://developer.android.
 [`setAllowHandoffWithoutPackageInstalled`](https://developer.android.com/reference/kotlin/android/app/HandoffActivityParams.Builder#setAllowHandoffWithoutPackageInstalled(kotlin.Boolean)) set to `true` when calling
 `setHandoffEnabled`:
 
-    setHandoffEnabled(
-      true,
-      HandoffActivityParams.Builder()
-        .setAllowHandoffWithoutPackageInstalled(true)
-        .build()
-    )
+```kotlin
+setHandoffEnabled(
+  true,
+  HandoffActivityParams.Builder()
+    .setAllowHandoffWithoutPackageInstalled(true)
+    .build()
+)
+```
 
 Then include the fallback URL in your `HandoffActivityData`:
 
-    val fallbackWebLink: Uri = Uri.parse("https://myapp.com/fallback?query=" + paramVal)
+```kotlin
+val fallbackWebLink: Uri = Uri.parse("https://myapp.com/fallback?query=" + paramVal)
 
-    val handoffData: HandoffActivityData = HandoffActivityData.Builder(getComponentName())
-      .setExtras(extras)
-      .setFallbackUri(fallbackWebLink)
-      .build()
+val handoffData: HandoffActivityData = HandoffActivityData.Builder(getComponentName())
+  .setExtras(extras)
+  .setFallbackUri(fallbackWebLink)
+  .build()
+```
 
 ## Implement direct to web
 
@@ -151,9 +163,11 @@ with `setAllowHandoffWithoutPackageInstalled(true)` to `setHandoffEnabled`,
 and use the [`HandoffActivityData.createWebHandoff`](https://developer.android.com/reference/kotlin/android/app/HandoffActivityData#createWebHandoff(android.net.Uri)) method to generate
 the `HandoffActivityData`:
 
-    val webHandoffLink: Uri = Uri.parse("https://myapp.com/handoff?query=" + paramVal)
+```kotlin
+val webHandoffLink: Uri = Uri.parse("https://myapp.com/handoff?query=" + paramVal)
 
-    val handoffData: HandoffActivityData = HandoffActivityData.createWebHandoff(webHandoffLink)
+val handoffData: HandoffActivityData = HandoffActivityData.createWebHandoff(webHandoffLink)
+```
 
 ## Receive and handle handoff intent
 
@@ -168,29 +182,31 @@ If you're specifying the handoff to the same activity, you can receive the
 intent in the `onCreate` method of the activity so that the data can be
 retrieved and appropriately pre-populated for the user.
 
-    class MyHandoffActivity : Activity() {
+```kotlin
+class MyHandoffActivity : Activity() {
 
+    ...
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    // Do stuff
+    ...
+
+    // Get the launch intent and retrieve extras
+    val intent: Intent = getIntent()
+    if (intent != null && intent.hasExtra("data_id")) {
+      val dataID: String = intent.getStringExtra("data_id")
+      // Retrieve the data that corresponds to the data ID
+      ...
+      // Populate activity UI with relevant data
+      ...
+
+      if (intent.hasExtra("scroll_position")) {
+        val scrollPosition: Int = intent.getIntExtra("scroll_position", 0)
+        // Move the page to the scroll position
         ...
-
-      override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        // Do stuff
-        ...
-
-        // Get the launch intent and retrieve extras
-        val intent: Intent = getIntent()
-        if (intent != null && intent.hasExtra("data_id")) {
-          val dataID: String = intent.getStringExtra("data_id")
-          // Retrieve the data that corresponds to the data ID
-          ...
-          // Populate activity UI with relevant data
-          ...
-
-          if (intent.hasExtra("scroll_position")) {
-            val scrollPosition: Int = intent.getIntExtra("scroll_position", 0)
-            // Move the page to the scroll position
-            ...
-          }
-        }
       }
     }
+  }
+}
+```

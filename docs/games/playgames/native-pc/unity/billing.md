@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/native-pc/unity/billing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
+
 The Billing API lets you to sell digital goods and subscriptions. The C#
 wrapper provides a type-safe, asynchronous interface for the underlying Google
 Play Billing Library.
@@ -34,8 +36,9 @@ public class BillingManager : MonoBehaviour
     {
         try
         {
-            // Creates the client with the required UnityBillingCallbacksHandler
-            _billingClient = PlayPcSdkFactory.CreateBillingClient();
+            // Creates the client with the required BillingClientParams
+            var clientParams = new BillingClientParams { EnablePendingPurchases = true };
+            _billingClient = PlayPcSdkFactory.CreateBillingClient(clientParams);
             Debug.Log("Billing Client created successfully.");
         }
         catch (Exception ex)
@@ -67,8 +70,7 @@ public async Task GetProductDetailsAsync()
         {
             // Use ProductType.InApp for consumables/non-consumables
             new ProductId { Id = "gem_pack_100", ProductType = ProductType.InApp },
-            // Use ProductType.Subs for subscriptions
-            new ProductId { Id = "gold_subscription", ProductType = ProductType.InApp }
+            new ProductId { Id = "starter_bundle", ProductType = ProductType.InApp }
         };
 
         var queryParams = new QueryProductDetailsParams { ProductIds = productList };
@@ -125,14 +127,21 @@ public async Task BuyItemAsync(string offerToken)
         if (result.IsOk)
         {
             var purchase = result.Value.ProductPurchaseDetails;
-            Debug.Log($"Purchase Successful! Order ID: {purchase.OrderId}");
-
-            // IMPORTANT: You must now Acknowledge or Consume this purchase.
-            // If you don't, Google Play will refund the user after a few days.
-            if (!purchase.IsAcknowledged)
+            if (purchase.PurchaseState == PurchaseState.Purchased)
             {
-                // Decide based on your game logic if it's consumable or permanent
-                await HandlePurchaseAsync(purchase);
+                Debug.Log($"Purchase Successful! Order ID: {purchase.OrderId}");
+
+                // IMPORTANT: You must now Acknowledge or Consume this purchase.
+                // If you don't, Google Play will refund the user after a few days.
+                if (!purchase.IsAcknowledged)
+                {
+                    // Decide based on your game logic if it's consumable or permanent
+                    await HandlePurchaseAsync(purchase);
+                }
+            }
+            else if (purchase.PurchaseState == PurchaseState.Pending)
+            {
+                Debug.Log("Purchase is pending. Wait until PurchaseState.Purchased before granting items.");
             }
         }
         else if (result.Code == BillingError.UserCanceled)

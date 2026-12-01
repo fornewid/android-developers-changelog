@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/text/rich-text-input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/text/llms.txt
+
 > [!NOTE]
 > **Note:** The APIs discussed on this page are available starting in Compose Foundation `1.12.0` and Material 3 `1.5.0-alpha28`. Styles are saved and restored across configuration changes and process death starting in Compose Foundation `1.13.0-alpha01`.
 

@@ -1383,7 +1383,7 @@ To see a list of notable bug fixes, read the related post on the
 - Profiling is disabled when deploying your app to a device
   running Android Q Beta.
 
-- When using the Data Binding Library, `LiveDataListener.onChanged()` might fail with a NPE. A fix for this issue will be included in Android Studio 3.4.1 and is already available in the latest [Preview version](https://developer.android.com/studio/preview.md.txt) of Android Studio 3.5. (See [issue #122066788](https://issuetracker.google.com/122066788))
+- When using the Data Binding Library, `LiveDataListener.onChanged()` might fail with a NPE. A fix for this issue will be included in Android Studio 3.4.1 and is already available in the latest [Preview version](https://developer.android.com/studio/preview) of Android Studio 3.5. (See [issue #122066788](https://issuetracker.google.com/122066788))
 
 <br />
 
@@ -4640,7 +4640,7 @@ Fixes and enhancements:
 
 Various fixes and enhancements:
 
-- Added support for the [Android Wear](https://developer.android.com/design/ui/wear) watch template.
+- Added support for the [Android Wear](https://developer.android.com/design/ui/wear.md.txt) watch template.
 - Modified new project and module creation to include [`res/mipmap`](https://developer.android.com/tools/projects#mipmap) folders for density-specific launcher icons. These `res/mipmap` folders replace the [`res/drawable`](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt) folders for launcher icons.
 - Updated launcher icons to have a [Material Design](https://developer.android.com/design/material) look and added an `xxxhdpi` launcher icon.
 - Added and enhanced Lint checks for region and language combinations, launcher icons, resource names, and other common code problems.
@@ -5848,7 +5848,7 @@ bug fixes and performance improvements.
     app's manifest.
 
 - Support for [fonts
-  as resources](https://developer.android.com/guide/topics/ui/look-and-feel/fonts-in-xml) (which is a new feature introduced in [Android 8.0 (API level 26)](https://developer.android.com/about/versions/oreo)).
+  as resources](https://developer.android.com/guide/topics/ui/look-and-feel/fonts-in-xml) (which is a new feature introduced in [Android 8.0 (API level 26)](https://developer.android.com/about/versions/oreo.md.txt)).
 - Support for language-specific APKs with [Android
   Instant Apps SDK 1.1](https://developer.android.com/topic/instant-apps/release-notes#android_instant_apps_development_sdk_v110) and higher.
 - You can now change the output directory for your external native build
@@ -6103,7 +6103,7 @@ bug fixes and performance improvements.
     app's manifest.
 
 - Support for [fonts
-  as resources](https://developer.android.com/guide/topics/ui/look-and-feel/fonts-in-xml) (which is a new feature introduced in [Android 8.0 (API level 26)](https://developer.android.com/about/versions/oreo)).
+  as resources](https://developer.android.com/guide/topics/ui/look-and-feel/fonts-in-xml) (which is a new feature introduced in [Android 8.0 (API level 26)](https://developer.android.com/about/versions/oreo.md.txt)).
 - Support for language-specific APKs with [Android
   Instant Apps SDK 1.1](https://developer.android.com/topic/instant-apps/release-notes#android_instant_apps_development_sdk_v110) and higher.
 - You can now change the output directory for your external native build

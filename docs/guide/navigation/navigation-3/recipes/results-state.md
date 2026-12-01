@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/recipes/results
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 # Returning a Result (State-Based)
 
 This recipe demonstrates how to return a result from one screen to a previous screen using a state-based approach.

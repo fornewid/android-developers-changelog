@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/graphics/images/material
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/graphics/images/llms.txt
+
 The `Icon` composable is a convenient way to draw a single color icon on screen
 that follows [Material Design guidelines](https://material.io/design/iconography/system-icons.html#grid-and-keyline-shapes). To use `Icon`, include
 the [Compose Material](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt) library (or the [Compose Material 3](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt) library).

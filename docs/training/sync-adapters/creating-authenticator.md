@@ -4,6 +4,8 @@ url: https://developer.android.com/training/sync-adapters/creating-authenticator
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/sync-adapters/llms.txt
+
 The sync adapter framework assumes that your sync adapter transfers data between device storage
 associated with an account and server storage that requires login access. For this reason, the
 framework expects you to provide a component called an authenticator as part of your sync
@@ -14,20 +16,20 @@ provides a standard interface for handling user credentials such as login inform
 Even if your app doesn't use accounts, you still need to provide an authenticator component.
 If you don't use accounts or server login, the information handled by the authenticator is
 ignored, so you can provide an authenticator component that contains stub method
-implementations. You also need to provide a bound `https://developer.android.com/reference/android/app/Service` that
+implementations. You also need to provide a bound `Service` that
 allows the sync adapter framework to call the authenticator's methods.
 
 
 This lesson shows you how to define all the parts of a stub authenticator that you need to
 satisfy the requirements of the sync adapter framework. If you need to provide a real
 authenticator that handles user accounts, read the reference documentation for
-`https://developer.android.com/reference/android/accounts/AbstractAccountAuthenticator`.
+`AbstractAccountAuthenticator`.
 
 ## Add a stub authenticator component
 
 
 To add a stub authenticator component to your app, create a class that extends
-`https://developer.android.com/reference/android/accounts/AbstractAccountAuthenticator`, and then stub out the required methods,
+`AbstractAccountAuthenticator`, and then stub out the required methods,
 either by returning `null` or by throwing an exception.
 
 
@@ -181,7 +183,7 @@ Service for it. This service provides an Android binder object that allows the f
 to call your authenticator and pass data between the authenticator and the framework.
 
 
-The following snippet shows you how to define the bound `https://developer.android.com/reference/android/app/Service`:
+The following snippet shows you how to define the bound `Service`:
 
 ### Kotlin
 
@@ -260,7 +262,7 @@ has the following attributes:
 
 `android:icon`
 :
-    Pointer to a [Drawable](https://developer.android.com/guide/topics/resources/drawable-resource)
+    Pointer to a [Drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt)
     resource containing an icon. If you make the sync adapter visible by specifying the
     attribute `android:userVisible="true"` in `res/xml/syncadapter.xml`,
     then you must provide this icon resource. It appears in the **Accounts** section of
@@ -269,7 +271,7 @@ has the following attributes:
 
 `android:smallIcon`
 :
-    Pointer to a [Drawable](https://developer.android.com/guide/topics/resources/drawable-resource)
+    Pointer to a [Drawable](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt)
     resource containing a small version of the icon. This resource may be used instead of
     `android:icon` in the **Accounts** section of the system's Settings app,
     depending on the screen size.
@@ -299,12 +301,12 @@ The following snippet shows the XML file for the authenticator you created previ
 ## Declare the authenticator in the manifest
 
 
-In a previous step, you created a bound `https://developer.android.com/reference/android/app/Service` that links the authenticator
+In a previous step, you created a bound `Service` that links the authenticator
 to the sync adapter framework. To identify this service to the system, declare it in your app
 manifest by adding the following
-`https://developer.android.com/guide/topics/manifest/service-element`
+`<service>`
 element as a child element of
-`https://developer.android.com/guide/topics/manifest/application-element`:
+`<application>`:
 
 ```xml
     <service
@@ -320,22 +322,22 @@ element as a child element of
 
 
 The
-`https://developer.android.com/guide/topics/manifest/intent-filter-element`
+`<intent-filter>`
 element sets up a filter that's triggered by the intent action
 `android.accounts.AccountAuthenticator`, which sent by the system to run the
 authenticator. When the filter is triggered, the system starts `AuthenticatorService`,
-the bound `https://developer.android.com/reference/android/app/Service` you have provided to wrap the authenticator.
+the bound `Service` you have provided to wrap the authenticator.
 
 
 The
-`https://developer.android.com/guide/topics/manifest/meta-data-element`
+`<meta-data>`
 element declares the metadata for the authenticator. The
-`https://developer.android.com/guide/topics/manifest/meta-data-element#nm`
+`android:name`
 attribute links the meta-data to the authentication framework. The
-`https://developer.android.com/guide/topics/manifest/meta-data-element#rsrc`
+`android:resource`
 element specifies the name of the authenticator metadata file you created previously.
 
 
 Besides an authenticator, a sync adapter also requires a content provider. If your app doesn't
 use a content provider already, go to the next lesson to learn how to create a stub content
-provider; otherwise, go to the lesson [Creating a Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter).
+provider; otherwise, go to the lesson [Creating a Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter.md.txt).

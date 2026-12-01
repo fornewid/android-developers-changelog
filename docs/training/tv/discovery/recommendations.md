@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/discovery/recommendations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/discovery/llms.txt
+
 The Android TV *home screen* displays recommended content using *channels* and
 *programs*. Channels are displayed as individual rows on the home screen, with
 cards that display all of the available programs for that channel.

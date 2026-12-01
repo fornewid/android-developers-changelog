@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/haptics/custom-haptic-effect
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/haptics/llms.txt
+
 This page covers the examples of how to use different [haptics APIs](https://developer.android.com/develop/ui/views/haptics/haptics-apis.md.txt) to
 create custom effects beyond the standard [vibration waveforms](https://developer.android.com/develop/ui/views/haptics/actuators.md.txt) in an Android
 app.

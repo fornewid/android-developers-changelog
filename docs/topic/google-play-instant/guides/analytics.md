@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/google-play-instant/guides/analytics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/google-play-instant/llms.txt
+
 **Warning:** Google Play Instant will no longer be available. Starting December 2025,
 Instant Apps cannot be published through Google Play, and all
 [Google Play services Instant APIs](https://developers.google.com/android/reference/com/google/android/gms/instantapps/package-summary)
@@ -82,7 +84,7 @@ The following code snippet shows an activity that gets an
 Analytics instance and then sets a user property. Notice that
 the code uses
 [`PackageManagerCompat.isInstantApp()`](https://developers.google.com/android/reference/com/google/android/gms/instantapps/PackageManagerCompat.html#isInstantApp())
-in the `https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)`
+in the `onCreate(android.os.Bundle)`
 method to determine the app's context.
 
 ### Kotlin
@@ -156,8 +158,8 @@ Analytics.
 | Physical purchases | [`Firebase.Event.ECOMMERCE_PURCHASE`](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event.html#ECOMMERCE_PURCHASE) | Physical purchases. You must explicitly track this event in your code. |
 | Digital purchases | `in_app_purchase` | Digital in-app purchases. This event is automatically tracked. |
 | Time in app | `user_engagement` | Amount of time that the app spends in the foreground. This event is automatically tracked. |
-| Instant app context | `app_type` | Events raised from the app running in the instant or installed context. You must explicitly track this event in your code. See [Differentiating between installed and instant app data](https://developer.android.com/topic/google-play-instant/guides/analytics#analytics-implement) above. |
-| Return visitors | `session_start.count` and `app_type` | Audience of users who visit twice or more. You must explicitly track the `app_type` event; `session_start` is tracked for you. See [Differentiating between installed and instant app data](https://developer.android.com/topic/google-play-instant/guides/analytics#analytics-implement) above. |
+| Instant app context | `app_type` | Events raised from the app running in the instant or installed context. You must explicitly track this event in your code. See [Differentiating between installed and instant app data](https://developer.android.com/topic/google-play-instant/guides/analytics.md.txt#analytics-implement) above. |
+| Return visitors | `session_start.count` and `app_type` | Audience of users who visit twice or more. You must explicitly track the `app_type` event; `session_start` is tracked for you. See [Differentiating between installed and instant app data](https://developer.android.com/topic/google-play-instant/guides/analytics.md.txt#analytics-implement) above. |
 
 For more information about the constants for events that you can collect in
 Analytics, see

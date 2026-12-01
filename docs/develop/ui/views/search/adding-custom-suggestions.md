@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/search/adding-custom-suggest
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/search/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add search functionality in Compose. [Search bar →](https://developer.android.com/develop/ui/compose/components/search-bar.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 When using the Android search dialog or search widget, you can provide

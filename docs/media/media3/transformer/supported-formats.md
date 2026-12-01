@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/transformer/supported-formats
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/transformer/llms.txt
+
 See the [ExoPlayer supported formats
 page](https://developer.android.com/guide/topics/media/exoplayer/supported-formats) for an introduction to
 media formats in general. The same limitations on loading, extracting, and

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/dependency-injection/hilt-testing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
+
 One of the benefits of using dependency injection frameworks like Hilt is that
 it makes testing your code easier.
 
@@ -35,7 +37,7 @@ class AnalyticsAdapterTest {
 The same applies to ViewModel classes obtained by calling `hiltViewModel()` in
 your composables. In unit tests, construct the ViewModel directly with fakes.
 For information on how state flows from a ViewModel into composables, see
-[State and Jetpack Compose](https://developer.android.com/develop/ui/compose/state) and [Where to hoist state](https://developer.android.com/develop/ui/compose/state-hoisting).
+[State and Jetpack Compose](https://developer.android.com/develop/ui/compose/state.md.txt) and [Where to hoist state](https://developer.android.com/develop/ui/compose/state-hoisting.md.txt).
 
 ## End-to-end tests
 
@@ -66,7 +68,7 @@ dependencies {
 ```
 
 > [!NOTE]
-> **Note:** If you use [Jetpack integrations](https://developer.android.com/training/dependency-injection/hilt-jetpack) (like `hilt-navigation-compose` to obtain a ViewModel through `hiltViewModel()`), you must also add their annotation processors to your test dependencies.
+> **Note:** If you use [Jetpack integrations](https://developer.android.com/training/dependency-injection/hilt-jetpack.md.txt) (like `hilt-navigation-compose` to obtain a ViewModel through `hiltViewModel()`), you must also add their annotation processors to your test dependencies.
 
 ### UI test setup
 
@@ -122,7 +124,7 @@ tests](https://developer.android.com/training/testing/ui-testing), you need to c
 This makes Hilt work for all of the instrumented tests in your project. Perform
 the following steps:
 
-1. Create a custom class that extends [`AndroidJUnitRunner`](https://developer.android.com/reference/kotlin/androidx/test/runner/AndroidJUnitRunner) in the `androidTest` folder.
+1. Create a custom class that extends [`AndroidJUnitRunner`](https://developer.android.com/reference/kotlin/androidx/test/runner/AndroidJUnitRunner.md.txt) in the `androidTest` folder.
 2. Override the `newApplication` function and pass in the name of the generated Hilt test application.
 
 ```kotlin
@@ -445,9 +447,9 @@ To learn more about testing, see the following additional resources:
 
 ### Documentation
 
-- [Test your Compose layout](https://developer.android.com/develop/ui/compose/testing)
-- [Testing cheatsheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet)
+- [Test your Compose layout](https://developer.android.com/develop/ui/compose/testing.md.txt)
+- [Testing cheatsheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet.md.txt)
 
 ### Views content
 
-- [Hilt testing guide (Views)](https://developer.android.com/topic/architecture/views/dependency-injection/hilt-testing-views)
+- [Hilt testing guide (Views)](https://developer.android.com/topic/architecture/views/dependency-injection/hilt-testing-views.md.txt)

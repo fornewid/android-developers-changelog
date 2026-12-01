@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/api-guidelines
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 [Video](https://www.youtube.com/watch?v=JvbyGcqdWBA)
 
 If you're writing Compose code for your app or building Compose libraries and

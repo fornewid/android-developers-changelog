@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/playlists
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 The playlist API is defined by the `Player` interface, which is implemented by
 all `ExoPlayer` implementations. Playlists enable sequential playback of
 multiple media items. The following example shows how to start playback of a

@@ -4,6 +4,8 @@ url: https://developer.android.com/stories/apps/twitter-compose
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/stories/llms.txt
+
 [Twitter](https://twitter.com) is one of the most widely used social
 media platforms where users can see what's happening in the world at any given
 moment. The engineering team started using Jetpack Compose to **modernise their

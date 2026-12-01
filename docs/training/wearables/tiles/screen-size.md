@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/tiles/screen-size
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/tiles/llms.txt
+
 Your app's tiles should work well on Wear OS devices of all sizes, taking
 advantage of additional space where available, and still look great on smaller
 screens too. This guide provides recommendations for achieving this user

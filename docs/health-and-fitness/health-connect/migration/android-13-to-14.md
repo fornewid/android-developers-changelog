@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/migration/a
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 Health Connect will be packaged with Android 14 as a common data storage layer
 for consumer health and fitness data, protected by granular permissions and
 accessible as an Android system app (referred to throughout this document as the

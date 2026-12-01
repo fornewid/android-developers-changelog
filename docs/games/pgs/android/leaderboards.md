@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/android/leaderboards
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This guide shows you how to use leaderboards APIs in an Android app
 to create visual leaderboards, record a player's score, and compare the score
 against the player's score from previous game sessions. The APIs can be found
@@ -13,7 +15,7 @@ and [`com.google.android.gms.games.leaderboards`](https://developers.google.com/
 ## Before you begin
 
 If you haven't already done so, you might find it helpful to review the
-[leaderboards game concepts](https://developer.android.com/games/pgs/leaderboards).
+[leaderboards game concepts](https://developer.android.com/games/pgs/leaderboards.md.txt).
 
 Before you start to code using the leaderboards APIs:
 
@@ -23,13 +25,13 @@ Before you start to code using the leaderboards APIs:
 
 - Define the leaderboards that you want your game to display or update, by
   following the instructions in the
-  [Google Play Console guide](https://developer.android.com/games/pgs/leaderboards#creating_a_leaderboard).
+  [Google Play Console guide](https://developer.android.com/games/pgs/leaderboards.md.txt#creating_a_leaderboard).
 
 - Download and review the leaderboards code samples in the
-  [Android samples page](https://github.com/playgameservices/android-basic-samples) on GiHub.
+  [Android samples page](https://github.com/playgameservices/android-basic-samples) on GitHub.
 
 - Familiarize yourself with the recommendations described in
-  [Quality Checklist](https://developer.android.com/games/pgs/quality).
+  [Quality Checklist](https://developer.android.com/games/pgs/quality.md.txt).
 
 ## Get the leaderboards client
 
@@ -59,16 +61,16 @@ PlayGames.getLeaderboardsClient(this)
 A good practice is to define the leaderboard ID in your `strings.xml` file, so
 your game can reference the leaderboards by resource ID. When making calls to
 update and load player scores, make sure to also follow these
-[best practices](https://developer.android.com/games/pgs/quality) to avoid exceeding your API quota.
+[best practices](https://developer.android.com/games/pgs/quality.md.txt) to avoid exceeding your API quota.
 
 ## Display a leaderboard
 
 To display leaderboard, call
 [`LeaderboardsClient.getLeaderboardIntent()`](https://developers.google.com/android/reference/com/google/android/gms/games/LeaderboardsClient#getLeaderboardIntent(java.lang.String)) to get an
-[`Intent`](https://developer.android.com/reference/android/content/Intent) to
+[`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) to
 create the default leaderboard user interface. Your game can then bring up the
 UI by calling
-[`startActivityForResult`](https://developer.android.com/reference/android/app/Activity#startActivityForResult).
+[`startActivityForResult`](https://developer.android.com/reference/android/app/Activity.md.txt#startActivityForResult).
 
 The following code snippet shows how your app can update the player's score.
 In the code snippet, `RC_LEADERBOARD_UI` is an arbitrary integer for the request
@@ -89,7 +91,7 @@ private void showLeaderboard() {
 }
 ```
 
-You must use [`startActivityForResult`](https://developer.android.com/reference/android/app/Activity#startActivityForResult) even though it returns no result.
+You must use [`startActivityForResult`](https://developer.android.com/reference/android/app/Activity.md.txt#startActivityForResult) even though it returns no result.
 This enables the API to get the calling package's identity. The following figure
 shows an example of the default leaderboard UI.
 ![An example of the default leaderboard UI](https://developer.android.com/static/images/games/pgs/leaderboard_android.png) An example of the default leaderboard UI.

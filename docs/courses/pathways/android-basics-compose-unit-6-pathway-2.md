@@ -4,6 +4,8 @@ url: https://developer.android.com/courses/pathways/android-basics-compose-unit-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/courses/llms.txt
+
 # Use Room for data persistence
 
 
@@ -71,4 +73,4 @@ Great job! You completed this pathway and learned about persisting data with the
 ## Quiz
 
 Test your knowledge and earn your Room badge.
-[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-2/android-basics-compose-unit-6-pathway-2)
+[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-2/android-basics-compose-unit-6-pathway-2.md.txt)

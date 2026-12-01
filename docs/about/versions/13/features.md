@@ -4,13 +4,15 @@ url: https://developer.android.com/about/versions/13/features
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/13/features/llms.txt
+
 Android 13 introduces great new features and APIs for developers. The sections
 below help you learn about features for your apps and get started with the
 related APIs.
 
 For a detailed list of new, modified, and removed APIs, read the
 [API diff report](https://developer.android.com/sdk/api_diff/t-dp1/changes). For details on new APIs
-visit the [Android API reference](https://developer.android.com/reference) --- new APIs are highlighted for
+visit the [Android API reference](https://developer.android.com/reference.md.txt) --- new APIs are highlighted for
 visibility. Also, to learn about areas where platform changes may
 affect your apps, be sure to check out Android 13 behavior changes [for apps
 that target Android 13](https://developer.android.com/about/versions/13/behavior-changes-13) and [for all
@@ -60,12 +62,12 @@ multiple languages:
   Your app must declare the `android:localeConfig` attribute in your app's
   manifest to tell the system that it supports multiple languages. To learn
   more, see the instructions for
-  [creating a resource file and declaring it in your app's manifest file](https://developer.android.com/guide/topics/resources/app-languages#app-language-settings).
+  [creating a resource file and declaring it in your app's manifest file](https://developer.android.com/guide/topics/resources/app-languages.md.txt#app-language-settings).
 - **Additional APIs** : These public APIs, such as the
-  [`setApplicationLocales()`](https://developer.android.com/reference/android/app/LocaleManager#setApplicationLocales(android.os.LocaleList))
+  [`setApplicationLocales()`](https://developer.android.com/reference/android/app/LocaleManager.md.txt#setApplicationLocales(android.os.LocaleList))
   and
-  [`getApplicationLocales()`](https://developer.android.com/reference/android/app/LocaleManager#getApplicationLocales())
-  methods in [`LocaleManager`](https://developer.android.com/reference/android/app/LocaleManager), let apps
+  [`getApplicationLocales()`](https://developer.android.com/reference/android/app/LocaleManager.md.txt#getApplicationLocales())
+  methods in [`LocaleManager`](https://developer.android.com/reference/android/app/LocaleManager.md.txt), let apps
   set a different language from the system language at runtime.
 
   These APIs automatically sync with system settings; therefore, apps that use these APIs to create custom in-app language pickers will ensure
@@ -77,8 +79,8 @@ multiple languages:
 
   For backward compatibility with previous Android versions, equivalent APIs
   are also available in AndroidX. We recommend using
-  [the APIs](https://developer.android.com/guide/topics/resources/app-languages#api-implementation)
-  added in [Appcompat 1.6.0-beta01](https://developer.android.com/jetpack/androidx/releases/appcompat#1.6.0-beta01)
+  [the APIs](https://developer.android.com/guide/topics/resources/app-languages.md.txt#api-implementation)
+  added in [Appcompat 1.6.0-beta01](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#1.6.0-beta01)
   or higher.
 
 Apps that don't support multiple languages are not impacted by these changes.
@@ -94,11 +96,11 @@ Hyphenation makes wrapped text easier to read and helps make your UI more
 adaptive. Starting in Android 13, hyphenation performance is optimized by as
 much as 200% so you can enable it in your `TextView` with almost no impact on
 rendering performance. To enable faster hyphenation, use the
-[`fullFast`](https://developer.android.com/reference/android/widget/TextView#attr_android:hyphenationFrequency)
+[`fullFast`](https://developer.android.com/reference/android/widget/TextView.md.txt#attr_android:hyphenationFrequency)
 or
-[`normalFast`](https://developer.android.com/reference/android/widget/TextView#attr_android:hyphenationFrequency)
+[`normalFast`](https://developer.android.com/reference/android/widget/TextView.md.txt#attr_android:hyphenationFrequency)
 frequencies in
-[`setHyphenationFrequency()`](https://developer.android.com/reference/android/widget/TextView#setHyphenationFrequency(int)).
+[`setHyphenationFrequency()`](https://developer.android.com/reference/android/widget/TextView.md.txt#setHyphenationFrequency(int)).
 
 #### Text Conversion APIs
 
@@ -132,7 +134,7 @@ might affect your UI in non-Latin languages.
 Starting in Android 13, TextViews can wrap text by Bunsetsu (the smallest unit of words that sounds
 natural) or phrases, instead of by character, for more polished and readable
 Japanese applications. You can take advantage of this wrapping by using
-[`android:lineBreakWordStyle="phrase"`](https://developer.android.com/reference/android/R.attr#lineBreakWordStyle)
+[`android:lineBreakWordStyle="phrase"`](https://developer.android.com/reference/android/R.attr.md.txt#lineBreakWordStyle)
 with TextViews.
 ![](https://developer.android.com/static/images/about/versions/13/japanese-text-wrapping.png) Japanese text wrapping with phrase style enabled (below) and without (above).
 
@@ -170,10 +172,10 @@ To learn more about COLRv1, see the following resources:
 
 Quick Settings in the notification shade is a convenient way for users to change
 settings or take quick actions without leaving the context of an app. For apps
-that provide [custom tiles](https://developer.android.com/reference/android/service/quicksettings/TileService),
+that provide [custom tiles](https://developer.android.com/reference/android/service/quicksettings/TileService.md.txt),
 we're making it easier for users to discover and add your tiles to Quick
 Settings. Using a new
-[tile placement API](https://developer.android.com/reference/android/app/StatusBarManager#requestAddTileService(android.content.ComponentName,%20java.lang.CharSequence,%20android.graphics.drawable.Icon,%20java.util.concurrent.Executor,%20java.util.function.Consumer%3Cjava.lang.Integer%3E)), your app can now prompt the user to directly add your custom tile to the
+[tile placement API](https://developer.android.com/reference/android/app/StatusBarManager.md.txt#requestAddTileService(android.content.ComponentName,%20java.lang.CharSequence,%20android.graphics.drawable.Icon,%20java.util.concurrent.Executor,%20java.util.function.Consumer%3Cjava.lang.Integer%3E)), your app can now prompt the user to directly add your custom tile to the
 set of active Quick Settings tiles. A new system dialog lets the user add the
 tile in one step, without leaving your app, rather than having to go to Quick
 Settings to add the tile.
@@ -248,7 +250,7 @@ In Android 13 (API level 33) and higher, ART makes switching to and from native
 code much faster, with JNI calls now up to 2.5x faster. Runtime reference
 processing was also reworked to make it mostly non-blocking, which further
 reduces jank. In addition, you can use the
-[`Reference.refersTo()`](https://developer.android.com/reference/java/lang/ref/Reference#refersTo(T))
+[`Reference.refersTo()`](https://developer.android.com/reference/java/lang/ref/Reference.md.txt#refersTo(T))
 public API to reclaim unreachable objects sooner, and you'll notice the
 interpreter is now faster thanks to optimized class and method lookups. ART also
 performs more byte-code verification at install time, avoiding the expense of
@@ -264,12 +266,12 @@ ability for your app to specify whether a
 should be exported and visible to other apps on the device. On previous versions
 of Android, any app on the device could send an unprotected broadcast to a
 dynamically-registered receiver unless that receiver was guarded by a
-[signature permission](https://developer.android.com/guide/topics/permissions/overview#signature).
+[signature permission](https://developer.android.com/guide/topics/permissions/overview.md.txt#signature).
 
 This exporting configuration is available on apps that do at least one of the
 following:
 
-- Use the [`ContextCompat`](https://developer.android.com/reference/androidx/core/content/ContextCompat) class from version 1.9.0 or higher of the [AndroidX Core library](https://developer.android.com/jetpack/androidx/releases/core).
+- Use the [`ContextCompat`](https://developer.android.com/reference/androidx/core/content/ContextCompat.md.txt) class from version 1.9.0 or higher of the [AndroidX Core library](https://developer.android.com/jetpack/androidx/releases/core.md.txt).
 - Target Android 13 or higher.
 
 ### Photo picker
@@ -290,15 +292,15 @@ experience.
 ### New runtime permission for nearby Wi-Fi devices
 
 Android 13 (API level 33) introduces a new
-[runtime permission](https://developer.android.com/guide/topics/permissions/overview#runtime) in the
+[runtime permission](https://developer.android.com/guide/topics/permissions/overview.md.txt#runtime) in the
 `NEARBY_DEVICES` permission group for apps that manage a device's connections to
 nearby access points over Wi-Fi. These apps must declare the new permission,
-[`NEARBY_WIFI_DEVICES`](https://developer.android.com/reference/android/Manifest.permission#NEARBY_WIFI_DEVICES),
+[`NEARBY_WIFI_DEVICES`](https://developer.android.com/reference/android/Manifest.permission.md.txt#NEARBY_WIFI_DEVICES),
 when they
 [call several different Wi-Fi APIs](https://developer.android.com/about/versions/13/features/nearby-wifi-devices-permission#check-for-apis-that-require-permission).
 In addition, as long as apps don't derive physical location from the Wi-Fi
 APIs, they don't need to declare the
-[`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_FINE_LOCATION)
+[`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION)
 permission when they target Android 13 or higher.
 
 Learn more about the
@@ -307,7 +309,7 @@ Learn more about the
 ### New permission to use exact alarms
 
 If your app targets Android 13 or higher, you can use the
-[`USE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission#USE_EXACT_ALARM)
+[`USE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission.md.txt#USE_EXACT_ALARM)
 permission, which is automatically granted to your app. In order for your app to
 use this permission, however, it must satisfy at least one of the following
 criteria:
@@ -320,7 +322,7 @@ criteria:
 
 If your app sets exact alarms but doesn't satisfy either case shown in the
 previous list, continue to declare the
-[`SCHEDULE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission#SCHEDULE_EXACT_ALARM)
+[`SCHEDULE_EXACT_ALARM`](https://developer.android.com/reference/android/Manifest.permission.md.txt#SCHEDULE_EXACT_ALARM)
 permission instead, and be prepared for the situation where the user denies
 access to your app.
 
@@ -374,7 +376,7 @@ apksigner sign --ks keystore.jks |
 For apps that generate keys, Keystore and KeyMint now provide more detailed and
 accurate error indicators. We've added an exception class hierarchy under
 `java.security.ProviderException`, with Android-specific exceptions that include
-[Keystore/KeyMint error codes](https://developer.android.com/reference/android/security/KeyStoreException),
+[Keystore/KeyMint error codes](https://developer.android.com/reference/android/security/KeyStoreException.md.txt),
 and whether the error is retryable. You can also modify the methods for key
 generation and use (signing, encryption) to throw the new exceptions. The
 improved error reporting is not limited to key generation and should now give
@@ -388,7 +390,7 @@ and improved compatibility modes. As part of your testing, make sure your apps
 look their best on tablets and other large-screen devices.
 
 For more information about what's new and what to test, see the
-[Tablet and large-screens support](https://developer.android.com/about/versions/13/features/large-screens)
+[Tablet and large-screens support](https://developer.android.com/about/versions/13/features/large-screens.md.txt)
 page.
 
 ## Graphics
@@ -398,7 +400,7 @@ page.
 ![](https://developer.android.com/static/images/about/versions/13/agsl-shader.gif) An AGSL animated shader, adapted from this [GLSL Shader](https://twitter.com/notargs/status/1250468645030858753).
 
 Starting in Android 13, the system includes support for programmable
-[`RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader) objects, with
+[`RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader.md.txt) objects, with
 behavior defined using the Android Graphics Shading Language
 ([AGSL](https://developer.android.com/guide/topics/graphics/agsl)). AGSL shares
 much of its syntax with GLSL, but works within the Android rendering engine to
@@ -414,18 +416,18 @@ app.
 ### Choreographer improvements
 
 Android 13 introduces public API methods to
-[`Choreographer`](https://developer.android.com/ndk/reference/group/choreographer) and
-[`ASurfaceControl`](https://developer.android.com/ndk/reference/group/native-activity#asurfacecontrol) that
+[`Choreographer`](https://developer.android.com/ndk/reference/group/choreographer.md.txt) and
+[`ASurfaceControl`](https://developer.android.com/ndk/reference/group/native-activity.md.txt#asurfacecontrol) that
 provide apps with more information about the possible frame timelines and add
 more context to
 [`SurfaceFlinger`](https://source.android.com/devices/graphics/surfaceflinger-windowmanager)
 about the frame lifecycle. Similar to before, apps can
-[post a callback](https://developer.android.com/ndk/reference/group/choreographer#achoreographer_postvsynccallback)
+[post a callback](https://developer.android.com/ndk/reference/group/choreographer.md.txt#achoreographer_postvsynccallback)
 to `Choreographer` and receive frame timeline information. In Android 13 (API
 level 33), `Choreographer` returns multiple possible presentation times and
 their corresponding frame deadlines. Apps can choose the presentation time and
 subsequently
-[notify `SurfaceFlinger`](https://developer.android.com/ndk/reference/group/native-activity#asurfacetransaction_setframetimeline)
+[notify `SurfaceFlinger`](https://developer.android.com/ndk/reference/group/native-activity.md.txt#asurfacetransaction_setframetimeline)
 of the choice. `SurfaceFlinger` then doesn't attempt to apply transactions or
 latch buffers before the desired presentation time.
 ![](https://developer.android.com/static/images/about/versions/13/13-choreographer.png) If your app uses the new Choreographer and SurfaceControl methods, you can view the app's frame lifecycle in a Perfetto trace.
@@ -435,7 +437,7 @@ latch buffers before the desired presentation time.
 ### HDR video capture
 
 Starting in Android 13, the
-[Camera2 APIs](https://developer.android.com/reference/android/hardware/camera2/package-summary)
+[Camera2 APIs](https://developer.android.com/reference/android/hardware/camera2/package-summary.md.txt)
 support High Dynamic Range (HDR) video capture, which enables you to preview
 and record HDR video content using your camera. Compared to Standard Dynamic
 Range (SDR), HDR offers a wider range of colors and increases the dynamic range
@@ -458,14 +460,14 @@ documentation for details on how to integrate with this feature.
 
 To help media apps identify how their audio is going to be routed, Android 13
 introduces audio route APIs in the
-[`AudioManager`](https://developer.android.com/reference/android/media/AudioManager) class. The
-[`getAudioDevicesForAttributes()`](https://developer.android.com/reference/android/media/AudioManager#getAudioDevicesForAttributes(android.media.AudioAttributes))
+[`AudioManager`](https://developer.android.com/reference/android/media/AudioManager.md.txt) class. The
+[`getAudioDevicesForAttributes()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#getAudioDevicesForAttributes(android.media.AudioAttributes))
 API allows you to retrieve a list of devices that may be used to play the
 specified audio, and the
-[`getDirectProfilesForAttributes()`](https://developer.android.com/reference/android/media/AudioManager#getDirectProfilesForAttributes(android.media.AudioAttributes))
+[`getDirectProfilesForAttributes()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#getDirectProfilesForAttributes(android.media.AudioAttributes))
 API helps you understand whether your audio stream can be played directly. Use
 these APIs to determine the best
-[`AudioFormat`](https://developer.android.com/reference/android/media/AudioFormat) to use for your audio
+[`AudioFormat`](https://developer.android.com/reference/android/media/AudioFormat.md.txt) to use for your audio
 track.
 
 ## Accessibility
@@ -478,7 +480,7 @@ description is an additional narration track that consists of a narrator talking
 through the presentation, describing what is happening on the screen during
 natural pauses in the audio.
 Apps can follow the user's preference for audio description tracks by
-querying it with [`isAudioDescriptionRequested()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager#isAudioDescriptionRequested()),
+querying it with [`isAudioDescriptionRequested()`](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager.md.txt#isAudioDescriptionRequested()),
 as shown in the following code snippet:
 
 ### Kotlin
@@ -510,7 +512,7 @@ if(accessibilityManager.isAudioDescriptionRequested()) {
 ```
 
 Apps can monitor user's preference change by adding a listener to
-[`AccessbilityManager`](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager):
+[`AccessbilityManager`](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager.md.txt):
 
 ### Kotlin
 

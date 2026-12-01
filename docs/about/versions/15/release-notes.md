@@ -44,7 +44,7 @@ source: md.txt
 
 ## About Android 15 QPR2 Beta 3
 
-Building on the [initial release of Android 15](https://developer.android.com/about/versions/15), we continue to
+Building on the [initial release of Android 15](https://developer.android.com/about/versions/15.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -90,7 +90,7 @@ Be aware of these general advisories about the release:
 - For users with accessibility needs, this release might not be appropriate for daily use.
 - Some apps might not function as expected when running on this release. This limitation includes Google's apps as well as other apps.
 - Android 15 QPR beta builds aren't [Compatibility Test Suite
-  (CTS)](https://source.android.com/compatibility/cts/)-approved, but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use the [Play Integrity API](https://developer.android.com/google/play/integrity) ([SafetyNet APIs are
+  (CTS)](https://source.android.com/compatibility/cts/)-approved, but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use the [Play Integrity API](https://developer.android.com/google/play/integrity.md.txt) ([SafetyNet APIs are
   deprecated](https://developer.android.com/privacy-and-security/safetynet/deprecation-timeline)) might not work normally on Android 15 QPR beta builds.
 
 ### Get support
@@ -109,7 +109,7 @@ you are encountering your issue.
   You can subscribe and vote for an issue by clicking **star this issue**
   ![Star issue icon](https://developer.android.com/static/images/shared/star-issue.svg)
 
-  See [Where to report issues](https://developer.android.com/about/versions/15/feedback#templates) to find an issue template that best matches
+  See [Where to report issues](https://developer.android.com/about/versions/15/feedback.md.txt#templates) to find an issue template that best matches
   the type of issue that you are encountering.
 - **Support for issues with other apps**: Contact the app developer directly.
 
@@ -240,7 +240,7 @@ make sure you're using the latest preview build.
 | **Security patch level** | December 2024 |
 | **Google Play services** | 24.45.32 |
 
-Building on the [initial release of Android 15](https://developer.android.com/about/versions/15), we continue to
+Building on the [initial release of Android 15](https://developer.android.com/about/versions/15.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -303,7 +303,7 @@ following sections and includes fixes for some issues that are not noted here.
 | **Security patch level** | November 2024 |
 | **Google Play services** | 24.39.34 |
 
-Building on the [initial release of Android 15](https://developer.android.com/about/versions/15), we continue to
+Building on the [initial release of Android 15](https://developer.android.com/about/versions/15.md.txt), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to

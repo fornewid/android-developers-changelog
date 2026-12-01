@@ -36,5 +36,5 @@ app.
 3. Before compiling in Android Studio, developers should also have downloaded
    and installed Google Play Instant Development SDK (for Windows) or Instant
    Apps Development SDK (for Mac). If downloads were unsuccessful, you may have
-   to set up HTTP proxies for Android Studio. ![googlelay instant sdk
+   to set up HTTP proxies for Android Studio. ![google play instant sdk
    download](https://developer.android.com/static/images/games/engines/cocos/google-instant-sdk-dl.png)

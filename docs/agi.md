@@ -4,23 +4,25 @@ url: https://developer.android.com/agi
 source: md.txt
 ---
 
-[![](http://developer.android.com/static/images/agi/agi-logo.svg)](http://developer.android.com/agi/start)
+> Documentation index: https://developer.android.com/agi/llms.txt
 
-### [Android GPU Inspector (AGI)](http://developer.android.com/agi/start)
+[![](http://developer.android.com/static/images/agi/agi-logo.svg)](http://developer.android.com/agi/start.md.txt)
 
-Analyze the impact your game has on Android devices by using this powerful graphics profiler, so you can identify performance issues and areas to optimize. [Quickstart](http://developer.android.com/agi/start) [Download](http://developer.android.com/agi#downloads) [![](http://developer.android.com/static/images/games/agi/system-profile.png)](http://developer.android.com/agi/sys-trace/system-profiler) Featured
+### [Android GPU Inspector (AGI)](http://developer.android.com/agi/start.md.txt)
 
-### [System profiling](http://developer.android.com/agi/sys-trace/system-profiler)
+Analyze the impact your game has on Android devices by using this powerful graphics profiler, so you can identify performance issues and areas to optimize. [Quickstart](http://developer.android.com/agi/start.md.txt) [Download](http://developer.android.com/agi.md.txt#downloads) [![](http://developer.android.com/static/images/games/agi/system-profile.png)](http://developer.android.com/agi/sys-trace/system-profiler.md.txt) Featured
 
-Perform system-wide tracing and analysis to gain insight into the resources used by your game and system services, such as GPU, CPU, memory, battery, and GPU counters. Qualcomm® Adreno™, Arm® Mali™, and Imagination® PowerVR™ GPUs are supported. [Learn More](http://developer.android.com/agi/sys-trace/system-profiler) [![](http://developer.android.com/static/images/agi/renderpass-images/image1.png)](http://developer.android.com/agi/frame-trace/frame-profiler) New
+### [System profiling](http://developer.android.com/agi/sys-trace/system-profiler.md.txt)
 
-### [Frame profiling](http://developer.android.com/agi/frame-trace/frame-profiler)
+Perform system-wide tracing and analysis to gain insight into the resources used by your game and system services, such as GPU, CPU, memory, battery, and GPU counters. Qualcomm® Adreno™, Arm® Mali™, and Imagination® PowerVR™ GPUs are supported. [Learn More](http://developer.android.com/agi/sys-trace/system-profiler.md.txt) [![](http://developer.android.com/static/images/agi/renderpass-images/image1.png)](http://developer.android.com/agi/frame-trace/frame-profiler.md.txt) New
 
-Capture a trace from an individual application frame and then perform an in-depth analysis of your game's GPU usage. This includes more in-depth coverage and analysis of Vulkan and OpenGL ES API calls. [Learn More](http://developer.android.com/agi/frame-trace/frame-profiler)
+### [Frame profiling](http://developer.android.com/agi/frame-trace/frame-profiler.md.txt)
+
+Capture a trace from an individual application frame and then perform an in-depth analysis of your game's GPU usage. This includes more in-depth coverage and analysis of Vulkan and OpenGL ES API calls. [Learn More](http://developer.android.com/agi/frame-trace/frame-profiler.md.txt)
 
 ## AGI Downloads
 
-AGI is available for download below or on GitHub. For requirements and setup info, see the [quickstart](https://developer.android.com/agi/start). [Release notes](https://github.com/google/agi/releases) and [developer releases](https://github.com/google/agi-dev-releases/releases) are also available on GitHub.  
+AGI is available for download below or on GitHub. For requirements and setup info, see the [quickstart](https://developer.android.com/agi/start.md.txt). [Release notes](https://github.com/google/agi/releases) and [developer releases](https://github.com/google/agi-dev-releases/releases) are also available on GitHub.  
 
 ## Download Android GPU Inspector
 

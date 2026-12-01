@@ -4,7 +4,9 @@ url: https://developer.android.com/topic/architecture/views/ui-layer/events-view
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/architecture/ui-layer/events)
+> Documentation index: https://developer.android.com/topic/architecture/views/ui-layer/llms.txt
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/architecture/ui-layer/events.md.txt)
 
 *UI events* are actions that should be handled in the UI layer, either by the UI
 or by the ViewModel. The most common type of events are *user events* . The user
@@ -24,7 +26,7 @@ particular user event---for example, the user clicking on a button to refresh so
 data. Usually, the ViewModel handles this by exposing functions that the UI can
 call. User events might also have UI behavior logic that the UI can handle
 directly---for example, navigating to a different screen or showing a
-[`Snackbar`](https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar).
+[`Snackbar`](https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar.md.txt).
 
 While the *business logic* remains the same for the same app on different mobile
 platforms or form factors, the *UI behavior logic* is an implementation detail
@@ -46,27 +48,29 @@ it should be processed by the ViewModel.
 The following example shows how different buttons are used to expand a UI
 element (UI logic) and to refresh the data on the screen (business logic):
 
-    class LatestNewsActivity : AppCompatActivity() {
+```kotlin
+class LatestNewsActivity : AppCompatActivity() {
 
-        private lateinit var binding: ActivityLatestNewsBinding
-        private val viewModel: LatestNewsViewModel by viewModels()
+    private lateinit var binding: ActivityLatestNewsBinding
+    private val viewModel: LatestNewsViewModel by viewModels()
 
-        override fun onCreate(savedInstanceState: Bundle?) {
-            /* ... */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        /* ... */
 
-            // The expand details event is processed by the UI that
-            // modifies a View's internal state.
-            binding.expandButton.setOnClickListener {
-                binding.expandedSection.visibility = View.VISIBLE
-            }
+        // The expand details event is processed by the UI that
+        // modifies a View's internal state.
+        binding.expandButton.setOnClickListener {
+            binding.expandedSection.visibility = View.VISIBLE
+        }
 
-            // The refresh event is processed by the ViewModel that is in charge
-            // of the business logic.
-            binding.refreshButton.setOnClickListener {
-                viewModel.refreshNews()
-            }
+        // The refresh event is processed by the ViewModel that is in charge
+        // of the business logic.
+        binding.refreshButton.setOnClickListener {
+            viewModel.refreshNews()
         }
     }
+}
+```
 
 ### User events in RecyclerViews
 
@@ -82,32 +86,34 @@ a dependency on the `ViewModel`. Instead, the `ViewModel` exposes a state object
 called `NewsItemUiState` which contains the implementation for handling the
 event:
 
-    data class NewsItemUiState(
-        val title: String,
-        val body: String,
-        val bookmarked: Boolean = false,
-        val publicationDate: String,
-        val onBookmark: () -> Unit
-    )
+```kotlin
+data class NewsItemUiState(
+    val title: String,
+    val body: String,
+    val bookmarked: Boolean = false,
+    val publicationDate: String,
+    val onBookmark: () -> Unit
+)
 
-    class LatestNewsViewModel(
-        private val formatDateUseCase: FormatDateUseCase,
-        private val repository: NewsRepository
-    )
-        val newsListUiItems = repository.latestNews.map { news ->
-            NewsItemUiState(
-                title = news.title,
-                body = news.body,
-                bookmarked = news.bookmarked,
-                publicationDate = formatDateUseCase(news.publicationDate),
-                // Business logic is passed as a lambda function that the
-                // UI calls on click events.
-                onBookmark = {
-                    repository.addBookmark(news.id)
-                }
-            )
-        }
+class LatestNewsViewModel(
+    private val formatDateUseCase: FormatDateUseCase,
+    private val repository: NewsRepository
+)
+    val newsListUiItems = repository.latestNews.map { news ->
+        NewsItemUiState(
+            title = news.title,
+            body = news.body,
+            bookmarked = news.bookmarked,
+            publicationDate = formatDateUseCase(news.publicationDate),
+            // Business logic is passed as a lambda function that the
+            // UI calls on click events.
+            onBookmark = {
+                repository.addBookmark(news.id)
+            }
+        )
     }
+}
+```
 
 This way, the `RecyclerView` adapter only works with the data that it needs: the
 list of `NewsItemUiState` objects. The adapter doesn't have access to the entire
@@ -151,42 +157,46 @@ how those actions affect the UI state.**
 For example, consider the case of navigating to the home screen when the user is
 logged in on the login screen. You could model this in the UI state as follows:
 
-    data class LoginUiState(
-        val isLoading: Boolean = false,
-        val errorMessage: String? = null,
-        val isUserLoggedIn: Boolean = false
-    )
+```kotlin
+data class LoginUiState(
+    val isLoading: Boolean = false,
+    val errorMessage: String? = null,
+    val isUserLoggedIn: Boolean = false
+)
+```
 
 This UI reacts to changes to the `isUserLoggedIn` state and navigates to the
 correct destination as needed:
 
-    class LoginViewModel : ViewModel() {
-        private val _uiState = MutableStateFlow(LoginUiState())
-        val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
+```kotlin
+class LoginViewModel : ViewModel() {
+    private val _uiState = MutableStateFlow(LoginUiState())
+    val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
+    /* ... */
+}
+
+class LoginActivity : AppCompatActivity() {
+    private val viewModel: LoginViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
         /* ... */
-    }
 
-    class LoginActivity : AppCompatActivity() {
-        private val viewModel: LoginViewModel by viewModels()
-
-        override fun onCreate(savedInstanceState: Bundle?) {
-            /* ... */
-
-            lifecycleScope.launch {
-                repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    viewModel.uiState.collect { uiState ->
-                        if (uiState.isUserLoggedIn) {
-                            // Navigate to the Home screen.
-                        }
-                        ...
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { uiState ->
+                    if (uiState.isUserLoggedIn) {
+                        // Navigate to the Home screen.
                     }
+                    ...
                 }
             }
         }
     }
+}
+```
 
 > [!NOTE]
-> **Note:** The code examples in this section require an understanding of [coroutines](https://developer.android.com/kotlin/coroutines) and [how to use them with lifecycle-aware
+> **Note:** The code examples in this section require an understanding of [coroutines](https://developer.android.com/kotlin/coroutines.md.txt) and [how to use them with lifecycle-aware
 > components](https://developer.android.com/topic/libraries/architecture/coroutines).
 
 ### Consuming events can trigger state updates
@@ -200,69 +210,75 @@ after a timeout) can be treated as "user input" and as such, the
 ViewModel should be aware of that. In this situation, the UI state can be
 modeled as follows:
 
-    // Models the UI state for the Latest news screen.
-    data class LatestNewsUiState(
-        val news: List<News> = emptyList(),
-        val isLoading: Boolean = false,
-        val userMessage: String? = null
-    )
+```kotlin
+// Models the UI state for the Latest news screen.
+data class LatestNewsUiState(
+    val news: List<News> = emptyList(),
+    val isLoading: Boolean = false,
+    val userMessage: String? = null
+)
+```
 
 The ViewModel would update the UI state as follows when the business logic
 requires showing a new transient message to the user:
 
-    class LatestNewsViewModel(/* ... */) : ViewModel() {
+```kotlin
+class LatestNewsViewModel(/* ... */) : ViewModel() {
 
-        private val _uiState = MutableStateFlow(LatestNewsUiState(isLoading = true))
-        val uiState: StateFlow<LatestNewsUiState> = _uiState
+    private val _uiState = MutableStateFlow(LatestNewsUiState(isLoading = true))
+    val uiState: StateFlow<LatestNewsUiState> = _uiState
 
-        fun refreshNews() {
-            viewModelScope.launch {
-                // If there isn't internet connection, show a new message on the screen.
-                if (!internetConnection()) {
-                    _uiState.update { currentUiState ->
-                        currentUiState.copy(userMessage = "No Internet connection")
-                    }
-                    return@launch
+    fun refreshNews() {
+        viewModelScope.launch {
+            // If there isn't internet connection, show a new message on the screen.
+            if (!internetConnection()) {
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(userMessage = "No Internet connection")
                 }
-
-                // Do something else.
+                return@launch
             }
-        }
 
-        fun userMessageShown() {
-            _uiState.update { currentUiState ->
-                currentUiState.copy(userMessage = null)
-            }
+            // Do something else.
         }
     }
+
+    fun userMessageShown() {
+        _uiState.update { currentUiState ->
+            currentUiState.copy(userMessage = null)
+        }
+    }
+}
+```
 
 The ViewModel doesn't need to know how the UI is showing the message on the
 screen; it just knows that there's a user message that needs to be shown. Once
 the transient message has been shown, the UI needs to notify the ViewModel of
 that, causing another UI state update to clear the `userMessage` property:
 
-    class LatestNewsActivity : AppCompatActivity() {
-        private val viewModel: LatestNewsViewModel by viewModels()
+```kotlin
+class LatestNewsActivity : AppCompatActivity() {
+    private val viewModel: LatestNewsViewModel by viewModels()
 
-        override fun onCreate(savedInstanceState: Bundle?) {
-            /* ... */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        /* ... */
 
-            lifecycleScope.launch {
-                repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    viewModel.uiState.collect { uiState ->
-                        uiState.userMessage?.let {
-                            // TODO: Show Snackbar with userMessage.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { uiState ->
+                    uiState.userMessage?.let {
+                        // TODO: Show Snackbar with userMessage.
 
-                            // Once the message is displayed and
-                            // dismissed, notify the ViewModel.
-                            viewModel.userMessageShown()
-                        }
-                        ...
+                        // Once the message is displayed and
+                        // dismissed, notify the ViewModel.
+                        viewModel.userMessageShown()
                     }
+                    ...
                 }
             }
         }
     }
+}
+```
 
 Even though the message is transient, the UI state is a
 faithful representation of what's displayed on the screen at every single
@@ -270,26 +286,28 @@ point in time. Either the user message is displayed, or it isn't.
 
 ## Navigation events
 
-The [Consuming events can trigger state updates](https://developer.android.com/topic/architecture/views/ui-layer/events-views#consuming-trigger-updates)
+The [Consuming events can trigger state updates](https://developer.android.com/topic/architecture/views/ui-layer/events-views.md.txt#consuming-trigger-updates)
 section details how you use UI state to display user messages on the
 screen. Navigation events are also a common type of event in an Android app.
 
 If the event is triggered in the UI because the user tapped on a button, the UI
 takes care of that by calling the navigation controller.
 
-    class LoginActivity : AppCompatActivity() {
+```kotlin
+class LoginActivity : AppCompatActivity() {
 
-        private lateinit var binding: ActivityLoginBinding
-        private val viewModel: LoginViewModel by viewModels()
+    private lateinit var binding: ActivityLoginBinding
+    private val viewModel: LoginViewModel by viewModels()
 
-        override fun onCreate(savedInstanceState: Bundle?) {
-            /* ... */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        /* ... */
 
-            binding.helpButton.setOnClickListener {
-                navController.navigate(...) // Open help screen
-            }
+        binding.helpButton.setOnClickListener {
+            navController.navigate(...) // Open help screen
         }
     }
+}
+```
 
 If the data input requires some business logic validation before navigating, the
 ViewModel would need to expose that state to the UI. The UI would react
@@ -297,24 +315,26 @@ to that state change and navigate accordingly. The [Handle ViewModel events
 section](https://developer.android.com/topic/architecture/ui-layer/events#handle-viewmodel-events) covers
 this use case. Here's similar code:
 
-    class LoginActivity : AppCompatActivity() {
-        private val viewModel: LoginViewModel by viewModels()
+```kotlin
+class LoginActivity : AppCompatActivity() {
+    private val viewModel: LoginViewModel by viewModels()
 
-        override fun onCreate(savedInstanceState: Bundle?) {
-            /* ... */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        /* ... */
 
-            lifecycleScope.launch {
-                repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    viewModel.uiState.collect { uiState ->
-                        if (uiState.isUserLoggedIn) {
-                            // Navigate to the Home screen.
-                        }
-                        ...
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { uiState ->
+                    if (uiState.isUserLoggedIn) {
+                        // Navigate to the Home screen.
                     }
+                    ...
                 }
             }
         }
     }
+}
+```
 
 In the example above, the app works as expected because the current destination,
 Login, wouldn't be kept in the back stack. Users cannot go back to it if they
@@ -341,48 +361,50 @@ some data. Therefore, all the destinations in the registration flow are kept in
 the same back stack. Given these requirements, you could implement this screen
 as follows:
 
-    // Key that identifies the `validationInProgress` state in the Bundle
-    private const val DOB_VALIDATION_KEY = "dobValidationKey"
+```kotlin
+// Key that identifies the `validationInProgress` state in the Bundle
+private const val DOB_VALIDATION_KEY = "dobValidationKey"
 
-    class DobValidationFragment : Fragment() {
+class DobValidationFragment : Fragment() {
 
-        private var validationInProgress: Boolean = false
-        private val viewModel: DobValidationViewModel by viewModels()
+    private var validationInProgress: Boolean = false
+    private val viewModel: DobValidationViewModel by viewModels()
 
-        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-            super.onViewCreated(view, savedInstanceState)
-            val binding = // ...
-            validationInProgress = savedInstanceState?.getBoolean(DOB_VALIDATION_KEY) ?: false
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val binding = // ...
+        validationInProgress = savedInstanceState?.getBoolean(DOB_VALIDATION_KEY) ?: false
 
-            binding.continueButton.setOnClickListener {
-                viewModel.validateDob()
-                validationInProgress = true
-            }
+        binding.continueButton.setOnClickListener {
+            viewModel.validateDob()
+            validationInProgress = true
+        }
 
-            viewLifecycleOwner.lifecycleScope.launch {
-                viewModel.uiState
-                    .flowWithLifecycle(viewLifecycleOwner.lifecycle)
-                    .collect { uiState ->
-                        // Update other parts of the UI ...
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.uiState
+                .flowWithLifecycle(viewLifecycleOwner.lifecycle)
+                .collect { uiState ->
+                    // Update other parts of the UI ...
 
-                        // If the input is valid and the user wants
-                        // to navigate, navigate to the next screen
-                        // and reset `validationInProgress` flag
-                        if (uiState.isDobValid && validationInProgress) {
-                            validationInProgress = false
-                            navController.navigate(...) // Navigate to next screen
-                        }
+                    // If the input is valid and the user wants
+                    // to navigate, navigate to the next screen
+                    // and reset `validationInProgress` flag
+                    if (uiState.isDobValid && validationInProgress) {
+                        validationInProgress = false
+                        navController.navigate(...) // Navigate to next screen
                     }
-            }
-
-            return binding
+                }
         }
 
-        override fun onSaveInstanceState(outState: Bundle) {
-            super.onSaveInstanceState(outState)
-            outState.putBoolean(DOB_VALIDATION_KEY, validationInProgress)
-        }
+        return binding
     }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(DOB_VALIDATION_KEY, validationInProgress)
+    }
+}
+```
 
 The date of birth validation is *business logic* that the ViewModel is
 responsible for. Most of the time, the ViewModel would delegate that logic to
@@ -398,6 +420,6 @@ to continue to the following registration step.
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [UI layer](https://developer.android.com/topic/architecture/ui-layer)
-- [State holders and UI State {:#mad-arch}](https://developer.android.com/topic/architecture/ui-layer/stateholders)
-- [Guide to app architecture](https://developer.android.com/topic/architecture)
+- [UI layer](https://developer.android.com/topic/architecture/ui-layer.md.txt)
+- [State holders and UI State {:#mad-arch}](https://developer.android.com/topic/architecture/ui-layer/stateholders.md.txt)
+- [Guide to app architecture](https://developer.android.com/topic/architecture.md.txt)

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/apps/poi
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/apps/llms.txt
+
 This guide details the different features of the Car App Library
 that you can use to implement the functionality of your point of interest (POI)
 app.

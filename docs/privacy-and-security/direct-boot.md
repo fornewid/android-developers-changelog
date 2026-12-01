@@ -41,13 +41,13 @@ storage. Apps register with the system by marking components as
 `android:directBootAware` attribute to true in your manifest.
 
 Encryption aware components can register to receive an
-`https://developer.android.com/reference/android/content/Intent#ACTION_LOCKED_BOOT_COMPLETED` broadcast message from the
+`ACTION_LOCKED_BOOT_COMPLETED` broadcast message from the
 system when the device has been restarted. At this point device encrypted
 storage is available, and your component can execute tasks that need to be
 run during Direct Boot mode, such as triggering a scheduled alarm.
 
 The following code snippet is an example of how to register a
-`https://developer.android.com/reference/android/content/BroadcastReceiver` as encryption aware, and add an
+`BroadcastReceiver` as encryption aware, and add an
 intent filter for `ACTION_LOCKED_BOOT_COMPLETED`, in the app manifest:
 
 ```xml
@@ -66,8 +66,8 @@ device encrypted storage as well as credential encrypted storage.
 ## Access device encrypted storage
 
 To access device encrypted storage, create a second
-`https://developer.android.com/reference/android/content/Context` instance by calling
-`https://developer.android.com/reference/android/content/Context#createDeviceProtectedStorageContext()`. All storage API
+`Context` instance by calling
+`Context.createDeviceProtectedStorageContext()`. All storage API
 calls made using this context access the device encrypted storage. The
 following example accesses the device encrypted storage and opens an existing
 app data file:
@@ -107,18 +107,18 @@ register a `BroadcastReceiver` from a running component
 to listen for unlock notification messages. When the user unlocks the device
 after boot:
 
-- If your app has foreground processes that need immediate notification, listen for the `https://developer.android.com/reference/android/content/Intent#ACTION_USER_UNLOCKED` message.
-- If your app only uses background processes that can act on a delayed notification, listen for the `https://developer.android.com/reference/android/content/Intent#ACTION_BOOT_COMPLETED` message.
+- If your app has foreground processes that need immediate notification, listen for the `ACTION_USER_UNLOCKED` message.
+- If your app only uses background processes that can act on a delayed notification, listen for the `ACTION_BOOT_COMPLETED` message.
 
 If the user has unlocked the device, you can find out by calling
-`https://developer.android.com/reference/android/os/UserManager#isUserUnlocked()`.
+`UserManager.isUserUnlocked()`.
 
 ## Migrate existing data
 
 If a user updates their device to use Direct Boot mode, you might have
 existing data that needs to get migrated to device encrypted storage. Use
-`https://developer.android.com/reference/android/content/Context#moveSharedPreferencesFrom(android.content.Context, java.lang.String)` and
-`https://developer.android.com/reference/android/content/Context#moveDatabaseFrom(android.content.Context, java.lang.String)`, with the destination context as the method caller and the source context as the argument, to migrate preference and database
+`Context.moveSharedPreferencesFrom()` and
+`Context.moveDatabaseFrom()`, with the destination context as the method caller and the source context as the argument, to migrate preference and database
 data between credential encrypted storage and device encrypted storage.
 
 Don't migrate private user information, such as passwords or authorization tokens, from
@@ -184,12 +184,12 @@ other options for testing Direct Boot mode:
 ## Check device policy encryption status
 
 Device administration apps can use
-`https://developer.android.com/reference/android/app/admin/DevicePolicyManager#getStorageEncryptionStatus()`
+`DevicePolicyManager.getStorageEncryptionStatus()`
 to check the current encryption status of the device.
 
 If your app targets an API level lower than Android 7.0 (API 24),
 `getStorageEncryptionStatus()` returns
-`https://developer.android.com/reference/android/app/admin/DevicePolicyManager#ENCRYPTION_STATUS_ACTIVE`
+`ENCRYPTION_STATUS_ACTIVE`
 if the device is using either full-disk encryption
 or file-based encryption with Direct Boot. In both of these cases, data is
 always stored encrypted at rest.
@@ -197,7 +197,7 @@ always stored encrypted at rest.
 If your app is targets Android 7.0 (API 24) or higher,
 `getStorageEncryptionStatus()` returns
 `ENCRYPTION_STATUS_ACTIVE` if the device is using full-disk encryption. It returns
-`https://developer.android.com/reference/android/app/admin/DevicePolicyManager#ENCRYPTION_STATUS_ACTIVE_PER_USER` if the device is using file-based encryption
+`ENCRYPTION_STATUS_ACTIVE_PER_USER` if the device is using file-based encryption
 with Direct Boot.
 
 If you build a device administration app

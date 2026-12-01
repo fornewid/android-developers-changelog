@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/components/menus
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to add components in Compose. [Menus →](https://developer.android.com/develop/ui/compose/components/menu.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 Menus are a common user interface component in many types of apps. To

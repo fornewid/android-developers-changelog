@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/understand-wi
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 WebView manages content alignment using two viewports: the [layout viewport](https://developer.mozilla.org/en-US/docs/Glossary/Layout_viewport)
 (the page size) and the [visual viewport](https://developer.mozilla.org/en-US/docs/Glossary/Visual_Viewport) (the part of the page the user
 actually sees). While the layout viewport is generally static, the visual

@@ -4,6 +4,8 @@ url: https://developer.android.com/kotlin/multiplatform/datastore
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/kotlin/multiplatform/llms.txt
+
 The DataStore library stores data asynchronously, consistently, and
 transactionally, overcoming some of the drawbacks of SharedPreferences. This
 page focuses on creating DataStore in Kotlin Multiplatform (KMP) projects. For

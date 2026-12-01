@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/test/coverage-report
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/test/llms.txt
+
 The Android Gradle plugin can create code coverage reports that track the
 percentage of your code that your tests cover. This page describes how to
 enable coverage reporting and generate reports.
@@ -103,7 +105,7 @@ comprehensive view of your project's code coverage in a single dashboard.
 ### Prerequisites
 
 - Android Gradle Plugin 9.5.0-alpha05 or higher
-- [Enable code coverage](https://developer.android.com/studio/test/coverage-report#enable-coverage)
+- [Enable code coverage](https://developer.android.com/studio/test/coverage-report.md.txt#enable-coverage)
 
 To generate a unified report, run one of the following tasks from the command
 line:
@@ -111,7 +113,7 @@ line:
 | Coverage scope | Command | Description | Report location |
 |---|---|---|---|
 | Current module | `./gradlew :module-name:testAllSuites --continue` | Tests all test suites, and generates a unified coverage report for the current module, merging data from all test types. | `path-to-your-project/module-name/build/reports/testAllSuites/coverage-report/` |
-| Current module and dependencies | `./gradlew :module-name:testAllSuitesWithDependencies --continue` | Tests all test suites, and generates a unified coverage report for the current module and all its dependencies. This task is available for app modules and [library modules with publication enabled](https://developer.android.com/build/publish-library). | `path-to-your-project/module-name/build/reports/testAllSuitesWithDependencies/coverage-report/` |
+| Current module and dependencies | `./gradlew :module-name:testAllSuitesWithDependencies --continue` | Tests all test suites, and generates a unified coverage report for the current module and all its dependencies. This task is available for app modules and [library modules with publication enabled](https://developer.android.com/build/publish-library.md.txt). | `path-to-your-project/module-name/build/reports/testAllSuitesWithDependencies/coverage-report/` |
 
 The generated HTML report landing page shows a high-level summary of all
 modules. You can drill down from module to package, from package to class, and

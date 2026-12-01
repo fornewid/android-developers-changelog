@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/migrate/migration-scenario
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/migrate/llms.txt
+
 `CoordinatorLayout` is a `ViewGroup` that enables complex, overlapping, and
 nested layouts. It's used as a container to enable specific Material Design
 interactions, such as expanding/collapsing toolbars and bottom sheets, for Views

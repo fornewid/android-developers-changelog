@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/resources
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 To learn more about animation in Jetpack Compose, consult the following
 additional resources:
 

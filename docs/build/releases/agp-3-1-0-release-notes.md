@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-3-1-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 <br />
 
 # Android Gradle Plugin 3.1.0 (March 2018)
@@ -13,7 +15,7 @@ This version of the Android plugin requires the following:
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 4.4 | 4.4 | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 27.0.3 | 27.0.3 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. Keep in mind, you no longer need to specify a version for the build tools using the android.buildToolsVersion property---the plugin uses the minimum required version by default. |
+| SDK Build Tools | 27.0.3 | 27.0.3 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. Keep in mind, you no longer need to specify a version for the build tools using the android.buildToolsVersion property---the plugin uses the minimum required version by default. |
 
 <br />
 
@@ -30,14 +32,14 @@ better app runtime performance.
 
 D8 shouldn't change your day-to-day app development workflow. However, if
 you experience any issues related to the new compiler, please
-[report a bug](https://developer.android.com/studio/report-bugs). You can temporarily
+[report a bug](https://developer.android.com/studio/report-bugs.md.txt). You can temporarily
 disable D8 and use DX by including the following in your project's
 `gradle.properties` file:
 
           android.enableD8=false
         
 For projects that
-[use Java 8 language features](https://developer.android.com/studio/write/java8-support),
+[use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt),
 incremental desugaring is enabled by default. You can disable it by
 specifying the following in your project's `gradle.properties` file:
 
@@ -61,7 +63,7 @@ tools libraries, you get a compile error.
   `mips`, `mips64`, and `armeabi`.
 
   If you want to build APKs that target these ABIs, you must use
-  [NDK r16b or lower](https://developer.android.com/ndk/downloads/revision_history) and
+  [NDK r16b or lower](https://developer.android.com/ndk/downloads/revision_history.md.txt) and
   specify the ABIs in your `build.gradle` file, as shown below:
 
   ```groovy

@@ -4,9 +4,11 @@ url: https://developer.android.com/topic/performance/tracing/on-device
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/tracing/llms.txt
+
 Devices running Android 9 (API level 28) or higher include a system-level app
 called System Tracing. This app is similar to the
-[`systrace`](https://developer.android.com/topic/performance/tracing/command-line) command-line utility, but
+[`systrace`](https://developer.android.com/topic/performance/tracing/command-line.md.txt) command-line utility, but
 the app lets you record traces directly from a test device itself, without
 needing to plug in the device and connect to it over `adb`. You can then use the
 app to share results from these traces with your development team.
@@ -39,7 +41,7 @@ If you're using System Tracing for the first time on your test device, or if you
 don't see the **System Tracing** tile in your device's **Quick Settings** panel,
 as shown in figure 2, complete the following setup steps:
 
-1. [Enable developer options](https://developer.android.com/studio/debug/dev-options#enable).
+1. [Enable developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable).
 2. Open the **Developer Options** settings screen.
 3. In the **Debugging** section, select **System Tracing**. The System Tracing app opens, showing the app menu.
 4. From the app menu, enable **Show Quick Settings tile** , as shown in figure 1.
@@ -75,7 +77,7 @@ following steps:
    The system displays a new notification that contains the message "Saving
    trace". When saving is complete, the system dismisses the notification and
    displays a third notification, confirming that your trace is saved and that
-   you're ready to [share the system trace](https://developer.android.com/topic/performance/tracing/on-device#share-trace), as shown in figure
+   you're ready to [share the system trace](https://developer.android.com/topic/performance/tracing/on-device.md.txt#share-trace), as shown in figure
    4:
    ![Notification with the message 'Trace saved. Tap to share your
    trace.'](https://developer.android.com/static/topic/performance/images/tracing/on-device-systrace-saved.webp) **Figure 4.** Persistent notification that appears after the system finishes saving a recorded trace.
@@ -88,11 +90,11 @@ tracing and provides a switch for starting and stopping a system trace.
 To record a system trace using the System Tracing app menu, complete the
 following steps:
 
-1. [Enable developer options](https://developer.android.com/studio/debug/dev-options#enable).
+1. [Enable developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable).
 2. Open the **Developer Options** settings screen. In the **Debugging** section,
    select **System Tracing**. The System Tracing app opens.
 
-   Alternatively, if you [set up the **System Tracing** tile](https://developer.android.com/topic/performance/tracing/on-device#set-up-tile),
+   Alternatively, if you [set up the **System Tracing** tile](https://developer.android.com/topic/performance/tracing/on-device.md.txt#set-up-tile),
    you can tap and hold the tile to enter the System Tracing app.
 3. Make sure **Trace debuggable applications** is selected to include apps that
    have debugging enabled in the system trace.
@@ -103,7 +105,7 @@ following steps:
    testing Bluetooth operations or the **Memory** category for heap allocations.
 
    > [!NOTE]
-   > **Note:** These categories serve as app-level settings, so the system uses these categories when [using the **Quick Settings** tile](https://developer.android.com/topic/performance/tracing/on-device#quick-settings), too. In addition, these settings persist across device reboots.
+   > **Note:** These categories serve as app-level settings, so the system uses these categories when [using the **Quick Settings** tile](https://developer.android.com/topic/performance/tracing/on-device.md.txt#quick-settings), too. In addition, these settings persist across device reboots.
 
 5. Optionally, select **Long traces** to enable traces that are saved
    continuously to device storage. For this option, set limits for the **Maximum
@@ -111,7 +113,7 @@ following steps:
 
 6. Enable the **Record trace** switch, highlighted in figure 5. The tile becomes
    enabled, and a persistent notification appears to notify you that the system
-   is recording a trace, as shown in [figure 3](https://developer.android.com/topic/performance/tracing/on-device#systrace-start).
+   is recording a trace, as shown in [figure 3](https://developer.android.com/topic/performance/tracing/on-device.md.txt#systrace-start).
 
    ![](https://developer.android.com/static/topic/performance/images/tracing/system-trace-menu-record-trace.png) **Figure 5.** The **Record trace** switch in the System Tracing settings.
 7. Perform the actions in your app that you want the system to inspect.
@@ -124,8 +126,8 @@ following steps:
    The system displays a new notification that contains the message "Saving
    trace". When saving is complete, the system dismisses the notification and
    displays a third notification, confirming that your trace is saved and that
-   you're ready to [share the system trace](https://developer.android.com/topic/performance/tracing/on-device#share-trace), as shown in
-   [figure 4](https://developer.android.com/topic/performance/tracing/on-device#systrace-saved).
+   you're ready to [share the system trace](https://developer.android.com/topic/performance/tracing/on-device.md.txt#share-trace), as shown in
+   [figure 4](https://developer.android.com/topic/performance/tracing/on-device.md.txt#systrace-saved).
 
 ## Share a system trace
 
@@ -144,7 +146,7 @@ bug-tracking app without needing to connect a device to your development
 machine.
 
 After you record a system trace, tap on the notification that appears on
-the device, like the one shown in [figure 4](https://developer.android.com/topic/performance/tracing/on-device#systrace-saved). The platform's
+the device, like the one shown in [figure 4](https://developer.android.com/topic/performance/tracing/on-device.md.txt#systrace-saved). The platform's
 intent picker appears, letting you share your trace using the messaging app of
 your choice.
 
@@ -176,8 +178,8 @@ When sharing your trace, the report itself is in a `.perfetto-trace` file on
 devices running Android 10
 or higher, or a `.ctrace` file for all other versions.
 
-Create an HTML report from the trace file using a [web-based UI](https://developer.android.com/topic/performance/tracing/on-device#web-ui) or
-from the [command line](https://developer.android.com/topic/performance/tracing/on-device#command-line).
+Create an HTML report from the trace file using a [web-based UI](https://developer.android.com/topic/performance/tracing/on-device.md.txt#web-ui) or
+from the [command line](https://developer.android.com/topic/performance/tracing/on-device.md.txt#command-line).
 
 ### Web-based UI
 
@@ -186,7 +188,7 @@ the trace file and generate the report.
 
 For a Perfetto file, click **Open trace file** . For a Systrace file, click
 **Open with legacy UI** . The legacy UI has the same look and feel as the
-[**Systrace report**](https://developer.android.com/topic/performance/tracing/navigate-report).
+[**Systrace report**](https://developer.android.com/topic/performance/tracing/navigate-report.md.txt).
 
 ### Command line
 
@@ -207,5 +209,5 @@ Project](https://android.googlesource.com/platform/external/chromium-trace/+/mai
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Benchmark in Continuous Integration](https://developer.android.com/topic/performance/benchmarking/benchmarking-in-ci)
-- [Capture a system trace on the command line](https://developer.android.com/topic/performance/tracing/command-line)
+- [Benchmark in Continuous Integration](https://developer.android.com/topic/performance/benchmarking/benchmarking-in-ci.md.txt)
+- [Capture a system trace on the command line](https://developer.android.com/topic/performance/tracing/command-line.md.txt)

@@ -24,7 +24,7 @@ Before you start to code using the achievements API:
   [Set Up Google Play Services SDK](https://developers.google.com/android/guides/setup) guide.
 
 - Define the achievements that you want your game to unlock or display, by
-  following the instructions in the [Google Play Console guide](https://developer.android.com/games/pgs/achievements.md.txt#creating_an_achievement).
+  following the instructions in the [Google Play Console guide](https://developer.android.com/games/pgs/integrate-achievements.md.txt#add-achievements).
 
 - Download and review the achievements code samples in the
   [Android samples page](https://github.com/playgameservices/android-basic-samples).

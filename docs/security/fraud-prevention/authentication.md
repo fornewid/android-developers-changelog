@@ -275,7 +275,7 @@ flow:
 
 ## SMS Retriever API
 
-The SMS Retriever API let's you perform SMS-based user verification in your
+The SMS Retriever API lets you perform SMS-based user verification in your
 Android app automatically. In that way the user won't need to be required to
 manually type verification codes. Additionally, this API doesn't ask the user
 for extra, potentially dangerous app permissions like `RECEIVE_SMS` or

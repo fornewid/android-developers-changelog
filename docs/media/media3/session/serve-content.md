@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/session/serve-content
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/llms.txt
+
 Media apps often contain collections of media items, organized in a hierarchy.
 For example, songs in an album or TV episodes in a playlist. This hierarchy of
 media items is known as a media library.

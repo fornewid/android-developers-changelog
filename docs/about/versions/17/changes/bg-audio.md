@@ -4,9 +4,11 @@ url: https://developer.android.com/about/versions/17/changes/bg-audio
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/llms.txt
+
 Starting in Android 17, the audio framework enforces restrictions on
-background audio interactions including audio playback, [audio focus](https://developer.android.com/media/optimize/audio-focus)
-requests, and [volume change](https://developer.android.com/reference/android/media/AudioManager#adjustStreamVolume(int,%20int,%20int)) APIs to ensure that these changes are started
+background audio interactions including audio playback, [audio focus](https://developer.android.com/media/optimize/audio-focus.md.txt)
+requests, and [volume change](https://developer.android.com/reference/android/media/AudioManager.md.txt#adjustStreamVolume(int,%20int,%20int)) APIs to ensure that these changes are started
 intentionally by the user.
 
 All apps running on Android 17 that have these background audio
@@ -16,12 +18,12 @@ targets API level 37.
 
 If an app targets Android 17 (API level 37), there is an additional
 restriction. If the app is running in the background, the app must be running a
-foreground service that has [while-in-use](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start#wiu-restrictions-exemptions) (WIU) capabilities. (A foreground
+foreground service that has [while-in-use](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start.md.txt#wiu-restrictions-exemptions) (WIU) capabilities. (A foreground
 service is granted WIU capabilities if it is started in response to a
 user-initated operation or while the app is visible to the user.) However, the
 requirement for WIU capabilities is waived if the app has been granted the
-[exact alarm](https://developer.android.com/develop/background-work/services/alarms#exact) permission, and it is making changes to audio streams that have
-the [`USAGE_ALARM`](https://developer.android.com/reference/android/media/AudioAttributes#USAGE_ALARM) attribute.
+[exact alarm](https://developer.android.com/develop/background-work/services/alarms.md.txt#exact) permission, and it is making changes to audio streams that have
+the [`USAGE_ALARM`](https://developer.android.com/reference/android/media/AudioAttributes.md.txt#USAGE_ALARM) attribute.
 
 If the app tries to call audio APIs while the app is not in a valid lifecycle,
 the audio playback and volume change APIs fail silently without throwing an
@@ -54,7 +56,7 @@ an activity which is visible to the user, including using [Picture in Picture
 
 If your app provides VOIP functionality, including video calling apps, then it
 must already meet the requirements being introduced for playback (typically
-through utilizing the recommended [telecom APIs](https://developer.android.com/develop/connectivity/telecom#integrate-a-calling-solution))) to successfully record
+through utilizing the recommended [telecom APIs](https://developer.android.com/develop/connectivity/telecom.md.txt#integrate-a-calling-solution))) to successfully record
 audio, and it is thus unlikely to be impacted.
 
 If your app intends to continue audio playback **while the screen is off** or
@@ -73,7 +75,7 @@ For example, if your app starts a foreground service in response to
 
 ## Best background audio practices to mitigate impact
 
-- Use the [media3](https://developer.android.com/media/media3) jetpack library's [`MediaSessionService`](https://developer.android.com/reference/androidx/media3/session/MediaSessionService) component to
+- Use the [media3](https://developer.android.com/media/media3.md.txt) jetpack library's [`MediaSessionService`](https://developer.android.com/reference/androidx/media3/session/MediaSessionService.md.txt) component to
   manage background audio playback.
 
   If you do so, your app is not likely to be impacted by the background
@@ -145,7 +147,7 @@ app is not running a foreground service at all.
 ## Understanding FGS with while-in-use capability
 
 Generally, foreground services (FGS) must be launched while an app is in the
-foreground to extend user-initiated operations. [In some specific cases](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start#background-start-restriction-exemptions),
+foreground to extend user-initiated operations. [In some specific cases](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start.md.txt#background-start-restriction-exemptions),
 apps are allowed to launch a foreground service while the app is in the
 background. However, these foreground services are usually not granted
 While-In-Use (WIU) capabilities.
@@ -161,7 +163,7 @@ Here's a handy reference:
 - Standard FGS: Services started while the app is visible or granted [background activity launch capability](https://developer.android.com/guide/components/activities/background-starts#exceptions) are granted WIU access.
 - Background-Started FGS (BFSL): Most do not grant WIU access. The [primary
   exceptions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start#background-start-restriction-exemptions) that grant WIU are interactions involving explicit user intent for example, notification clicks, widget interactions, or media key events from an external device.
-- System started FGS: Foreground services are granted WIU access if they are started by system-server delegation (for example, from the Telecom jetpack library), or by system bindings representing an elevated foreground state to perform dedicated functionality (such as for a [`VoiceInteractionService`](https://developer.android.com/reference/android/service/voice/VoiceInteractionService)).
+- System started FGS: Foreground services are granted WIU access if they are started by system-server delegation (for example, from the Telecom jetpack library), or by system bindings representing an elevated foreground state to perform dedicated functionality (such as for a [`VoiceInteractionService`](https://developer.android.com/reference/android/service/voice/VoiceInteractionService.md.txt)).
 
 Read more in [Restrictions on starting a foreground service from the
 background](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start).
@@ -170,6 +172,6 @@ background](https://developer.android.com/develop/background-work/services/fgs/r
 
 |---|---|---|
 | Audio function | Result | Impacted APIs |
-| Audio playback | Playback is silenced No exceptions, no failure message provided by any API | [`AudioTrack.write()`](https://developer.android.com/reference/android/media/AudioTrack#write(float[],%20int,%20int,%20int)) (NDK) [`AAudioStream_write`](https://developer.android.com/ndk/reference/group/audio#group___audio_1ga052d406b198490072eb04b5f2074c9a3) [OpenSL ES for Android](https://developer.android.com/ndk/guides/audio/opensl/opensl-for-android) Any client side media libraries that manage playback such as media3, Exoplayer and Oboe could also be impacted. |
-| Audio focus request | Returns `AUDIOFOCUS_REQUEST_FAILED` No effect on audio playback of other apps, no focus acquired | [`AudioManager.requestAudioFocus()`](https://developer.android.com/reference/android/media/AudioManager#requestAudioFocus(android.media.AudioFocusRequest)) |
-| Volume and ringer mode APIs | No effect on ringer mode or volume (method call is silently ignored) No exceptions, no failure message provided by any API | [`AudioManager.setStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager#setStreamVolume(int,%20int,%20int)) [`AudioManager.setStreamMute()`](https://developer.android.com/reference/android/media/AudioManager#setStreamMute(int,%20boolean)) [`AudioManager.adjustStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager#adjustStreamVolume(int,%20int,%20int)) [`AudioManager.adjustVolume()`](https://developer.android.com/reference/android/media/AudioManager#adjustVolume(int,%20int)) [`AudioManager.adjustSuggestedStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager#adjustSuggestedStreamVolume(int,%20int,%20int)) [`AudioManager.setRingerMode()`](https://developer.android.com/reference/android/media/AudioManager#setRingerMode(int)) |
+| Audio playback | Playback is silenced No exceptions, no failure message provided by any API | [`AudioTrack.write()`](https://developer.android.com/reference/android/media/AudioTrack.md.txt#write(float[],%20int,%20int,%20int)) (NDK) [`AAudioStream_write`](https://developer.android.com/ndk/reference/group/audio.md.txt#group___audio_1ga052d406b198490072eb04b5f2074c9a3) [OpenSL ES for Android](https://developer.android.com/ndk/guides/audio/opensl/opensl-for-android.md.txt) Any client side media libraries that manage playback such as media3, Exoplayer and Oboe could also be impacted. |
+| Audio focus request | Returns `AUDIOFOCUS_REQUEST_FAILED` No effect on audio playback of other apps, no focus acquired | [`AudioManager.requestAudioFocus()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#requestAudioFocus(android.media.AudioFocusRequest)) |
+| Volume and ringer mode APIs | No effect on ringer mode or volume (method call is silently ignored) No exceptions, no failure message provided by any API | [`AudioManager.setStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setStreamVolume(int,%20int,%20int)) [`AudioManager.setStreamMute()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setStreamMute(int,%20boolean)) [`AudioManager.adjustStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#adjustStreamVolume(int,%20int,%20int)) [`AudioManager.adjustVolume()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#adjustVolume(int,%20int)) [`AudioManager.adjustSuggestedStreamVolume()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#adjustSuggestedStreamVolume(int,%20int,%20int)) [`AudioManager.setRingerMode()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setRingerMode(int)) |

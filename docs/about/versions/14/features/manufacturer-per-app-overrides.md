@@ -4,24 +4,26 @@ url: https://developer.android.com/about/versions/14/features/manufacturer-per-a
 source: md.txt
 ---
 
-Android provides overrides that change the configured behavior of apps. For example, the [`FORCE_RESIZE_APP`](https://developer.android.com/guide/topics/large-screens/large-screen-compatibility-mode#force_resize_app) override instructs the system to resize the app to fit display dimensions even if [`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element#resizeableActivity) is set in the app manifest.
+> Documentation index: https://developer.android.com/about/versions/14/features/llms.txt
+
+Android provides overrides that change the configured behavior of apps. For example, the [`FORCE_RESIZE_APP`](https://developer.android.com/guide/topics/large-screens/large-screen-compatibility-mode#force_resize_app) override instructs the system to resize the app to fit display dimensions even if [`resizeableActivity="false"`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#resizeableActivity) is set in the app manifest.
 
 Device manufacturers apply overrides to apps on select large screen devices.
 
 Per-app overrides are intended to improve the user experience on large screen devices. Apps can disable some overrides.
 
-For more information about per-app overrides, see [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode).
+For more information about per-app overrides, see [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt).
 
 > [!NOTE]
 > **Note:** To enable your app to provide the best user experience without relying on overrides, follow the [Large screen app quality](https://developer.android.com/docs/quality-guidelines/large-screen-app-quality) guidelines.
 
 ## Device manufacturer overrides
 
-Device manufacturers apply overrides to apps to improve the user experience on tablets, foldables, and other large screen devices. For a complete list of overrides, see [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode#per-app_overrides).
+Device manufacturers apply overrides to apps to improve the user experience on tablets, foldables, and other large screen devices. For a complete list of overrides, see [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#per-app_overrides).
 
 ### Disable the overrides
 
-[`PackageManager.Property`](https://developer.android.com/reference/android/content/pm/PackageManager.Property) tags enable apps to disable device manufacturer overrides. Android 14 introduces the following tags:
+[`PackageManager.Property`](https://developer.android.com/reference/android/content/pm/PackageManager.Property.md.txt) tags enable apps to disable device manufacturer overrides. Android 14 introduces the following tags:
 
 <br />
 
@@ -29,11 +31,13 @@ Device manufacturers apply overrides to apps to improve the user experience on t
 
   To disable the [`FORCE_RESIZE_APP`](https://developer.android.com/guide/topics/large-screens/large-screen-compatibility-mode#force_resize_app) and [`FORCE_NON_RESIZE_APP`](https://developer.android.com/guide/topics/large-screens/large-screen-compatibility-mode#force_non_resize_app) overrides, set the property to false in your app manifest:
 
-      <application>
-          <property
-              android:name="android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES"
-              android:value="false"/>
-      </application>
+  ```xml
+  <application>
+      <property
+          android:name="android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES"
+          android:value="false"/>
+  </application>
+  ```
 
   **Optimize your app for large screens:** Make your app resizable and implement responsive/adaptive layouts for an optimal user experience on displays of all sizes.
 
@@ -43,11 +47,13 @@ Device manufacturers apply overrides to apps to improve the user experience on t
 
   To disable [`OVERRIDE_MIN_ASPECT_RATIO`](https://developer.android.com/guide/topics/large-screens/large-screen-compatibility-mode#override_min_aspect_ratio), set the property to false in your app manifest:
 
-      <application>
-          <property
-              android:name="android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE"
-              android:value="false"/>
-      </application>
+  ```xml
+  <application>
+      <property
+          android:name="android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE"
+          android:value="false"/>
+  </application>
+  ```
 
   The property also disables the following device manufacturer overrides:
   - [`OVERRIDE_MIN_ASPECT_RATIO_PORTRAIT_ONLY`](https://developer.android.com/guide/topics/large-screens/large-screen-compatibility-mode#override_min_aspect_ratio_portrait_only): Restricts configurations that force a given minimum aspect ratio for activities with portrait‑only orientation.

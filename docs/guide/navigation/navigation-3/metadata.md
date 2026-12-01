@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-3/metadata
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-3/llms.txt
+
 In Navigation 3, you use metadata to share arbitrary information between
 different library components such as [`NavEntry`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/NavEntry.md.txt), [`Scene`](https://developer.android.com/reference/kotlin/androidx/navigation3/scene/Scene.md.txt), and
 [`NavDisplay`](https://developer.android.com/reference/kotlin/androidx/navigation3/ui/package-summary.md.txt#top-level-functions-summary). At its most basic, metadata is a `Map<String, Any>`.

@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/issues/render
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/issues/llms.txt
+
 UI rendering is the act of generating a frame from your app and displaying it on
 the screen. To help ensure that a user's interaction with your app is smooth,
 your app must render frames in under 16ms to achieve 60 frames per second (fps).
@@ -13,30 +15,30 @@ achieve 90 fps, then this window drops to 11ms, and for 120 fps it's
 8ms.
 
 If you overrun this window by 1ms, it doesn't mean that the frame is displayed
-1ms late, but [`Choreographer`](https://developer.android.com/reference/android/view/Choreographer)
+1ms late, but [`Choreographer`](https://developer.android.com/reference/android/view/Choreographer.md.txt)
 drops the frame entirely. If your app suffers from slow UI rendering, then the
 system is forced to skip frames and the user perceives stuttering in your app.
 This is called *jank*. This page shows how to diagnose and fix jank.
 
 If you are developing games that don't use the
-[`View`](https://developer.android.com/reference/android/view/View) system, then you bypass
+[`View`](https://developer.android.com/reference/android/view/View.md.txt) system, then you bypass
 `Choreographer`. In this case the [Frame Pacing
 Library](https://developer.android.com/games/sdk/frame-pacing) helps
-[OpenGL](https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl) and
-[Vulkan](https://developer.android.com/ndk/guides/graphics) games achieve smooth rendering and
+[OpenGL](https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl.md.txt) and
+[Vulkan](https://developer.android.com/ndk/guides/graphics.md.txt) games achieve smooth rendering and
 correct frame pacing on Android.
 
 > [!NOTE]
-> **Note:** For information on how Android Play Vitals tracks and reports this issue, see [Slow rendering in Android vitals](https://developer.android.com/google/play/vitals/render).
+> **Note:** For information on how Android Play Vitals tracks and reports this issue, see [Slow rendering in Android vitals](https://developer.android.com/google/play/vitals/render.md.txt).
 
 ## Identify jank
 
 Finding the code in your app that is causing jank can be difficult. This section
 describes three methods for identifying jank:
 
-- [Visual inspection](https://developer.android.com/topic/performance/issues/render#visual-inspection)
-- [Systrace](https://developer.android.com/topic/performance/issues/render#systrace)
-- [Custom performance monitoring](https://developer.android.com/topic/performance/issues/render#custom-monitoring)
+- [Visual inspection](https://developer.android.com/topic/performance/issues/render.md.txt#visual-inspection)
+- [Systrace](https://developer.android.com/topic/performance/issues/render.md.txt#systrace)
+- [Custom performance monitoring](https://developer.android.com/topic/performance/issues/render.md.txt#custom-monitoring)
 
 *Visual inspection* lets you run through all the use cases in your app in a few
 minutes, but it doesn't provide as much detail as Systrace. *Systrace* provides
@@ -57,7 +59,7 @@ Here are some tips for performing visual inspections:
 - Run a release---or at least non-debuggable---version of your app. The ART runtime disables several important optimizations to support debugging features, so make sure you're looking at something similar to what a user sees.
 - [Enable Profile GPU
   Rendering](https://developer.android.com/studio/profile/dev-options-rendering#ProfileGPURendering). Profile GPU Rendering displays bars on the screen that give you a visual representation of how much time it takes to render the frames of a UI window relative to the 16-ms-per-frame benchmark. Each bar has colored components that map to a stage in the rendering pipeline, so you can see which portion is taking the longest. For example, if the frame spends a lot of time handling input, look at your app code that handles user input.
-- Run through components that are [common sources of jank](https://developer.android.com/topic/performance/issues/render#common-jank), such as [`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView).
+- Run through components that are [common sources of jank](https://developer.android.com/topic/performance/issues/render.md.txt#common-jank), such as [`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt).
 - Launch the app from a [cold
   start](https://developer.android.com/topic/performance/issues/launch-time#cold).
 - Run your app on a slower device to exacerbate the problem.
@@ -72,9 +74,9 @@ Although Systrace is a tool that shows what the entire device is doing, it can
 be useful for identifying jank in your app. Systrace has minimal system
 overhead, so you can experience realistic jankiness during instrumentation.
 
-Record a trace with [Systrace](https://developer.android.com/topic/performance/tracing) while performing the
+Record a trace with [Systrace](https://developer.android.com/topic/performance/tracing.md.txt) while performing the
 janky use case on your device. For instructions on how to use Systrace, see
-[Capture a system trace on the command line](https://developer.android.com/topic/performance/tracing/command-line). Systrace is split by processes and
+[Capture a system trace on the command line](https://developer.android.com/topic/performance/tracing/command-line.md.txt). Systrace is split by processes and
 threads. Look for your app's process in Systrace, which look something like
 figure 1.
 ![Systrace example](https://developer.android.com/static/topic/performance/issues/images/systrace.png) **Figure 1.** Systrace example.
@@ -84,7 +86,7 @@ identifying jank:
 
 1. Systrace shows when each frame is drawn and color codes each frame to highlight slow render times. This helps you find individual janky frames more accurately than visual inspection. For more information, see [Inspect UI
    frames and alerts](https://developer.android.com/topic/performance/tracing/navigate-report#frames-alerts).
-2. Systrace detects problems in your app and displays **alerts** both in individual frames and the [alerts](https://developer.android.com/topic/performance/tracing/navigate-report#frames-alerts) panel. It's best to follow the directions in the alert.
+2. Systrace detects problems in your app and displays **alerts** both in individual frames and the [alerts](https://developer.android.com/topic/performance/tracing/navigate-report.md.txt#frames-alerts) panel. It's best to follow the directions in the alert.
 3. Parts of the Android framework and libraries, such as `RecyclerView`, contain trace markers. So, the systrace timeline shows when those methods are executed on the UI thread and how long they take to execute.
 
 After you look at the Systrace output, there might be methods in your app that
@@ -118,7 +120,7 @@ monitoring into your app to help identify the source of jank on devices in the
 field.
 
 To do this, collect frame render times from specific parts of your app with
-[`FrameMetricsAggregator`](https://developer.android.com/reference/androidx/core/app/FrameMetricsAggregator)
+[`FrameMetricsAggregator`](https://developer.android.com/reference/androidx/core/app/FrameMetricsAggregator.md.txt)
 and record and analyze the data using [Firebase Performance
 Monitoring](https://firebase.google.com/docs/perf-mon/).
 
@@ -175,7 +177,7 @@ app:
 
 To fix jank, inspect which frames aren't completing in 16ms and look for what's
 wrong. Check whether `Record View#draw` or `Layout` is taking abnormally long in
-some frames. See [Common sources of jank](https://developer.android.com/topic/performance/issues/render#common-jank) for these problems and
+some frames. See [Common sources of jank](https://developer.android.com/topic/performance/issues/render.md.txt#common-jank) for these problems and
 others.
 
 To avoid jank, run long-running tasks asynchronously outside of the UI thread.
@@ -196,7 +198,7 @@ Compose performance](https://developer.android.com/jetpack/compose/performance).
 
 ### Scrollable lists
 
-[`ListView`](https://developer.android.com/reference/android/widget/ListView)---and especially
+[`ListView`](https://developer.android.com/reference/android/widget/ListView.md.txt)---and especially
 `RecyclerView`---are commonly used for complex scrolling lists that are most
 susceptible to jank. They both contain Systrace markers, so you can use Systrace
 to see whether they are contributing to jank in your app. Pass the command-line
@@ -211,14 +213,14 @@ is doing.
 
 If you see every item in your `RecyclerView` being rebound---and thus re-laid out
 and re-drawn in one frame---make sure you're *not* calling
-[`notifyDataSetChanged()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#notifyDataSetChanged()),
-[`setAdapter(Adapter)`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#setAdapter(androidx.recyclerview.widget.RecyclerView.Adapter)),
+[`notifyDataSetChanged()`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter.md.txt#notifyDataSetChanged()),
+[`setAdapter(Adapter)`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt#setAdapter(androidx.recyclerview.widget.RecyclerView.Adapter)),
 or [`swapAdapter(Adapter,
 boolean)`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#swapAdapter(androidx.recyclerview.widget.RecyclerView.Adapter,boolean))
 for small updates. These methods signal that there are changes to the entire
 list content and show up in Systrace as **RV FullInvalidate** . Instead, use
-[`SortedList`](https://developer.android.com/reference/androidx/recyclerview/widget/SortedList) or
-[`DiffUtil`](https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil) to generate
+[`SortedList`](https://developer.android.com/reference/androidx/recyclerview/widget/SortedList.md.txt) or
+[`DiffUtil`](https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil.md.txt) to generate
 minimal updates when content is changed or added.
 
 For example, consider an app that receives a new version of a list of news
@@ -273,7 +275,7 @@ void onNewDataArrived(List<News> news) {
 ```
 
 To inform `DiffUtil` how to inspect your lists, define your `MyCallback` as a
-[`Callback`](https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil.Callback)
+[`Callback`](https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil.Callback.md.txt)
 implementation.
 
 #### RecyclerView: Nested RecyclerViews
@@ -285,7 +287,7 @@ views moving around.
 
 If you see a lot of inner items inflating when you first scroll down the page,
 you might want to check that you're sharing
-[`RecyclerView.RecycledViewPool`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.RecycledViewPool)
+[`RecyclerView.RecycledViewPool`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.RecycledViewPool.md.txt)
 between inner (horizontal) instances of `RecyclerView`. By default, each
 `RecyclerView` has its own pool of items. However, in the case with a dozen
 `itemViews` on screen at the same time, it's problematic when `itemViews` can't
@@ -333,9 +335,9 @@ class OuterAdapter extends RecyclerView.Adapter<OuterAdapter.ViewHolder> {
 ```
 
 If you want to optimize further, you can also call
-[`setInitialPrefetchItemCount(int)`](https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager#setInitialPrefetchItemCount(int))
+[`setInitialPrefetchItemCount(int)`](https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager.md.txt#setInitialPrefetchItemCount(int))
 on the
-[`LinearLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager)
+[`LinearLayoutManager`](https://developer.android.com/reference/androidx/recyclerview/widget/LinearLayoutManager.md.txt)
 of the inner `RecyclerView`. If, for example, you always have 3.5 items visible
 in a row, call `innerLLM.setInitialItemPrefetchCount(4)`. This signals to the
 `RecyclerView` that when a horizontal row is about to come on screen, it must
@@ -347,7 +349,7 @@ In most cases, the prefetch feature in `RecyclerView` can help work around the
 cost of inflation by doing the work ahead of time while the UI thread is idle.
 If you're seeing inflation during a frame and not in a section labeled **RV
 Prefetch** , be sure you're testing on a supported device and using a recent
-version of the [Support Library](https://developer.android.com/topic/libraries/support-library).
+version of the [Support Library](https://developer.android.com/topic/libraries/support-library.md.txt).
 Prefetch is only supported on Android 5.0 API Level 21 and later.
 
 If you frequently see inflation causing jank as new items come on screen, verify
@@ -379,19 +381,19 @@ doing minimal work in your bind code.
 
 If you're using basic POJO objects to hold data in your adapter, you can
 completely avoid writing the binding code in `onBindViewHolder` by using the
-[Data Binding Library](https://developer.android.com/topic/libraries/data-binding).
+[Data Binding Library](https://developer.android.com/topic/libraries/data-binding.md.txt).
 
 #### RecyclerView or ListView: Layout or draw taking too long
 
-For issues with draw and layout, see the [Layout performance](https://developer.android.com/topic/performance/issues/render#layout) and
-[Rendering performance](https://developer.android.com/topic/performance/issues/render#render) sections.
+For issues with draw and layout, see the [Layout performance](https://developer.android.com/topic/performance/issues/render.md.txt#layout) and
+[Rendering performance](https://developer.android.com/topic/performance/issues/render.md.txt#render) sections.
 
 #### ListView: Inflation
 
 You can accidentally disable recycling in `ListView`if you aren't careful. If
 you see inflation every time an item comes on screen, check that your
 implementation of
-[`Adapter.getView()`](https://developer.android.com/reference/android/widget/Adapter#getView(int,%20android.view.View,%20android.view.ViewGroup))
+[`Adapter.getView()`](https://developer.android.com/reference/android/widget/Adapter.md.txt#getView(int,%20android.view.View,%20android.view.ViewGroup))
 is musing, re-binding, and returning the `convertView` parameter. If your
 `getView()` implementation always inflates, your app doesn't get the benefits of
 recycling in `ListView`. The structure of your `getView()` must almost always be
@@ -441,7 +443,7 @@ Try avoiding `RelativeLayout` or the weight feature of`LinearLayout` in all but
 the lowest leaf nodes of the hierarchy. The following are ways you can do this:
 
 - Reorganize your structural views.
-- Define custom layout logic. See [Optimize layout hierarchies](https://developer.android.com/develop/ui/views/layout/improving-layouts/optimizing-layouts) for a specific example. You can try converting to [`ConstraintLayout`](https://developer.android.com/training/constraint-layout), which provides similar features, without the performance drawbacks.
+- Define custom layout logic. See [Optimize layout hierarchies](https://developer.android.com/develop/ui/views/layout/improving-layouts/optimizing-layouts.md.txt) for a specific example. You can try converting to [`ConstraintLayout`](https://developer.android.com/training/constraint-layout), which provides similar features, without the performance drawbacks.
 
 #### Layout performance: Frequency
 
@@ -453,17 +455,17 @@ likely to cause dropped frames.
 Generally, animations must run on drawing properties of `View`, such as the
 following:
 
-- [`setTranslationX()`](https://developer.android.com/reference/android/view/View#setTranslationX(float))
-- [`setTranslationY()`](https://developer.android.com/reference/android/view/View#setTranslationY(float))
-- [`setTranslationZ()`](https://developer.android.com/reference/android/view/View#setTranslationZ(float))
-- [`setRotation()`](https://developer.android.com/reference/android/view/View#setRotation(float))
-- [`setAlpha()`](https://developer.android.com/reference/android/view/View#setAlpha(float))
+- [`setTranslationX()`](https://developer.android.com/reference/android/view/View.md.txt#setTranslationX(float))
+- [`setTranslationY()`](https://developer.android.com/reference/android/view/View.md.txt#setTranslationY(float))
+- [`setTranslationZ()`](https://developer.android.com/reference/android/view/View.md.txt#setTranslationZ(float))
+- [`setRotation()`](https://developer.android.com/reference/android/view/View.md.txt#setRotation(float))
+- [`setAlpha()`](https://developer.android.com/reference/android/view/View.md.txt#setAlpha(float))
 
 You can change all of these much more cheaply than layout properties, such as
 padding, or margins. Generally, it's also much cheaper to change drawing
 properties of a view by calling a setter which triggers an
-[`invalidate()`](https://developer.android.com/reference/android/view/View#invalidate()), followed by
-[`draw(Canvas)`](https://developer.android.com/reference/android/view/View#draw(android.graphics.Canvas))
+[`invalidate()`](https://developer.android.com/reference/android/view/View.md.txt#invalidate()), followed by
+[`draw(Canvas)`](https://developer.android.com/reference/android/view/View.md.txt#draw(android.graphics.Canvas))
 in the next frame. This re-records drawing operations for the view that is
 invalidated and is also generally much cheaper than layout.
 
@@ -529,8 +531,8 @@ bitmapCanvas.setBitmap(null);
 If this is the sort of work you're doing on the UI thread, you can instead do
 this on the decoding thread in the background. In some cases, like the preceding
 example, you can even do the work at draw time. So, if your
-[`Drawable`](https://developer.android.com/reference/android/graphics/drawable/Drawable) or
-[`View`](https://developer.android.com/reference/android/view/View) code looks something like this:
+[`Drawable`](https://developer.android.com/reference/android/graphics/drawable/Drawable.md.txt) or
+[`View`](https://developer.android.com/reference/android/view/View.md.txt) code looks something like this:
 
 ### Kotlin
 
@@ -589,15 +591,15 @@ void onDraw(Canvas canvas) {
 
 You can also do this for background protection, such as when drawing a gradient
 on top of the bitmap, and image filtering with
-[`ColorMatrixColorFilter`](https://developer.android.com/reference/android/graphics/ColorMatrixColorFilter)---two
+[`ColorMatrixColorFilter`](https://developer.android.com/reference/android/graphics/ColorMatrixColorFilter.md.txt)---two
 other common operations done modifying bitmaps.
 
 If you're drawing to a bitmap for another reason---possibly using it as a
 cache---try to draw to the hardware-accelerated `Canvas` passed to your `View` or
 `Drawable` directly. If necessary, also consider calling
-[`setLayerType()`](https://developer.android.com/reference/android/view/View#setLayerType(int,%20android.graphics.Paint))
+[`setLayerType()`](https://developer.android.com/reference/android/view/View.md.txt#setLayerType(int,%20android.graphics.Paint))
 with
-[`LAYER_TYPE_HARDWARE`](https://developer.android.com/reference/android/view/View#LAYER_TYPE_HARDWARE)
+[`LAYER_TYPE_HARDWARE`](https://developer.android.com/reference/android/view/View.md.txt#LAYER_TYPE_HARDWARE)
 to cache complex rendering output and still take advantage of GPU rendering.
 
 #### Rendering performance: RenderThread
@@ -608,17 +610,17 @@ on the `RenderThread`. Systrace generally calls these out with alerts.
 ##### Animating large Paths
 
 When
-[`Canvas.drawPath()`](https://developer.android.com/reference/android/graphics/Canvas#drawPath(android.graphics.Path,%0Aandroid.graphics.Paint)) is called on the hardware-accelerated `Canvas` passed
+[`Canvas.drawPath()`](https://developer.android.com/reference/android/graphics/Canvas.md.txt#drawPath(android.graphics.Path,%0Aandroid.graphics.Paint)) is called on the hardware-accelerated `Canvas` passed
 to `View`, Android draws these paths first on CPU and uploads them to the GPU.
 If you have large paths, avoid editing them from frame to frame, so that they
 can be cached and drawn efficiently.
-[`drawPoints()`](https://developer.android.com/reference/android/graphics/Canvas#drawPoints(float%5B%5D,%20android.graphics.Paint)),
+[`drawPoints()`](https://developer.android.com/reference/android/graphics/Canvas.md.txt#drawPoints(float%5B%5D,%20android.graphics.Paint)),
 `drawLines()`, and `drawRect/Circle/Oval/RoundRect()` are more efficient and
 better to use even if you use more draw calls.
 
 ##### Canvas.clipPath
 
-[`clipPath(Path)`](https://developer.android.com/reference/android/graphics/Canvas#clipPath(android.graphics.Path))
+[`clipPath(Path)`](https://developer.android.com/reference/android/graphics/Canvas.md.txt#clipPath(android.graphics.Path))
 triggers expensive clipping behavior, and must generally be avoided. When
 possible, opt for drawing shapes instead of clipping to non-rectangles. It
 performs better and supports anti-aliasing. For example, the following
@@ -677,7 +679,7 @@ memory. Generally, bitmap loading libraries provide a means of requesting an
 appropriately sized bitmap.
 
 In Android 7.0, bitmap loading code---generally done by libraries---can call
-[`prepareToDraw()`](https://developer.android.com/reference/android/graphics/Bitmap#prepareToDraw()) to
+[`prepareToDraw()`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt#prepareToDraw()) to
 trigger an early upload before it's needed. This way, the upload happens early
 while the `RenderThread` is idle. You can do this after decoding or when binding
 a bitmap to a view, as long as you know the bitmap. Ideally, your bitmap loading
@@ -719,13 +721,15 @@ method if you aren't careful. However, you can find and fix them with tracing.
 If you have binder transactions, you can capture their call stacks with the
 following [`adb`](https://developer.android.com/studio/command-line/adb) commands:
 
-    $ adb shell am trace-ipc start
-    ... use the app - scroll/animate ...
-    $ adb shell am trace-ipc stop --dump-file /data/local/tmp/ipc-trace.txt
-    $ adb pull /data/local/tmp/ipc-trace.txt
+```bash
+$ adb shell am trace-ipc start
+... use the app - scroll/animate ...
+$ adb shell am trace-ipc stop --dump-file /data/local/tmp/ipc-trace.txt
+$ adb pull /data/local/tmp/ipc-trace.txt
+```
 
 Sometimes calls that seem innocuous, like
-[`getRefreshRate()`](https://developer.android.com/reference/android/view/Display#getRefreshRate()), can
+[`getRefreshRate()`](https://developer.android.com/reference/android/view/Display.md.txt#getRefreshRate()), can
 trigger binder transactions and cause big problems when they're called
 frequently. Tracing periodically can help you find and fix these issues as they
 show up.
@@ -761,6 +765,6 @@ resources spent on GC, as shown in figure 5.
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Benchmark your app](https://developer.android.com/topic/performance/benchmarking/benchmarking-overview)
-- [Overview of measuring app performance](https://developer.android.com/topic/performance/measuring-performance)
-- [Best practices for app optimization](https://developer.android.com/topic/performance/appstartup/best-practices)
+- [Benchmark your app](https://developer.android.com/topic/performance/benchmarking/benchmarking-overview.md.txt)
+- [Overview of measuring app performance](https://developer.android.com/topic/performance/measuring-performance.md.txt)
+- [Best practices for app optimization](https://developer.android.com/topic/performance/appstartup/best-practices.md.txt)

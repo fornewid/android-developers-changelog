@@ -4,14 +4,16 @@ url: https://developer.android.com/games/pgs/quality
 source: md.txt
 ---
 
-The quality of your game influences the long-term success of your game -- in
-terms of installs, player rating and reviews, engagement and player retention.
+> Documentation index: https://developer.android.com/games/llms.txt
+
+The quality of your game influences the long-term success of your game---in
+terms of installs, player rating and reviews, engagement, and player retention.
 Before publishing your game, it's important to make sure that your game meets
 the basic expectations of game players through compelling features and an
 intuitive, well-designed UI.
 
 This document guides you through key aspects of game development that
-significantly impact your game's success. It focuses on quality, feature set,
+significantly affect your game's success. It focuses on quality, feature set,
 and user interface (UI).
 
 For each focus area, this document provides:
@@ -32,19 +34,19 @@ high-quality game and deliver the best possible product to your players.
 
 The following checklist tasks apply to implementing player authentication
 functionality in your game. Learn more about how authentication works and how
-you should implement it in [Platform authentication](https://developer.android.com/games/pgs/signin). For code examples
-of how to implement authentication on mobile games, see [Platform authentication on Android](https://developer.android.com/games/pgs/android/android-signin).
+you should implement it in [Platform authentication](https://developer.android.com/games/pgs/platform-authentication.md.txt). For code examples
+of how to implement authentication on mobile games, see [Platform authentication on Android](https://developer.android.com/games/pgs/android/android-signin.md.txt).
 
 | ID | Importance | Description |
 |---|---|---|
 | 1.1 | Required | **Authenticate players with Google Play Games Services.** 1.1.1. Initialize the Google Play Games Services SDK and check if the player is authenticated. :   Automatic authentication will get players quickly authenticated and authorized to use the full set of features provided by the Google Play Games Services. |
-| 1.2 | Best practices | **Follow Google branding guidelines.** To provide players with an end-to-end experience that is attractive and consistent, implement the [Google Play Games Services branding guidelines](https://developer.android.com/games/pgs/branding). |
-| 1.3 | Best practices | **Remind players that they are authenticated.** Give authenticated players an appropriate reminder or cue when your game performs some action on their behalf. For example, when a authenticated player finishes a level, you can provide a message like this to indicate that the player's score and achievements are being automatically uploaded: *"You are authenticated with Google. Your achievements and scores will be saved automatically."* |
-| 1.4 | Required | **Back up player progress using the Play Games Services ID.** To ensure players don't lose their progress when switching or resetting devices, or if they play on multiple devices, ensure their progress is backed up to a Cloud Save solution, and use the Play Games Services ID as a key, [securely](https://developer.android.com/games/pgs/signin#secure-access) if using your own backend game server. When players authenticate with their Play Games Services ID, check whether progress exists for that account and if it does, allow the player to pick up where they left off. You can use your own cloud save solution or Play Games Services saved games. If the user is not authenticated, try to maintain the player's progress locally, then sync that progress when the player eventually authenticates. This helps to prevent losing any of the player's progress if the player postpones to authenticate your game. |
+| 1.2 | Best practices | **Follow Google branding guidelines.** To provide players with an end-to-end experience that is attractive and consistent, implement the [Google Play Games Services branding guidelines](https://developer.android.com/games/pgs/branding.md.txt). |
+| 1.3 | Best practices | **Remind players that they are authenticated.** Give authenticated players an appropriate reminder or cue when your game performs some action on their behalf. For example, when an authenticated player finishes a level, you can provide a message like this to indicate that the player's score and achievements are being automatically uploaded: *"You are authenticated with Google. Your achievements and scores will be saved automatically."* |
+| 1.4 | Required | **Back up player progress using the Play Games Services ID.** To ensure players don't lose their progress when switching or resetting devices, or if they play on multiple devices, ensure their progress is backed up to a Cloud Save solution, and use the Play Games Services ID as a key, [securely](https://developer.android.com/games/pgs/android/server-access.md.txt) if using your own backend game server. When players authenticate with their Play Games Services ID, check whether progress exists for that account and if it does, allow the player to pick up where they left off. You can use your own cloud save solution or Play Games Services saved games. If the user is not authenticated, try to maintain the player's progress locally, then sync that progress when the player eventually authenticates. This helps to prevent losing any of the player's progress if the player postpones to authenticate your game. |
 
 ## 2. Achievements
 
-The following checklist tasks apply to implementing the [Achievements](https://developer.android.com/games/pgs/achievements)
+The following checklist tasks apply to implementing the [Achievements](https://developer.android.com/games/pgs/achievements.md.txt)
 feature in your game.
 
 | ID | Importance | Description |
@@ -52,12 +54,12 @@ feature in your game.
 | 2.1 | Required | **Minimum of ten visible achievements spread across the lifetime of the game.** At least 10 visible achievements must be in a revealed state. |
 | 2.2 | Required | **At least four achievements should be reasonably and reliably achievable within an hour of gameplay by everyone who plays.** <br /> |
 | 2.3 | Required | **All achievements should have unique names and descriptions. These should make clear to users what they need to do to get the achievement.** <br /> |
-| 2.4 | Required | **All achievements should have unique icons.** Icons should be created as 512 x 512 PNG, JPEG, or JPG files on transparent background. For more information, see the [icon guidelines](https://developer.android.com/games/pgs/integrate-achievements#icon-guidelines). |
+| 2.4 | Required | **All achievements should have unique icons.** Icons should be created as 512 x 512 PNG, JPEG, or JPG files on transparent background. For more information, see the [icon guidelines](https://developer.android.com/games/pgs/integrate-achievements.md.txt#icon-guidelines). |
 | 2.5 | Required | **Ensure that all achievements are attainable.** Players must be able to unlock all achievements you create. |
-| 2.6 | Best practice | **Use [incremental achievements](https://developer.android.com/games/pgs/achievements#incremental-achievements) to show progress.** Incremental achievements are cumulative across game sessions. ![A sample incremental achievement showing the player's progress at 23%.](https://developer.android.com/static/images/games/pgs/achievementIncremental.png) Incremental achievement showing the player's progress at 23%. |
+| 2.6 | Best practice | **Use [incremental achievements](https://developer.android.com/games/pgs/achievements.md.txt#incremental-achievements) to show progress.** Incremental achievements are cumulative across game sessions. ![A sample incremental achievement showing the player's progress at 23%.](https://developer.android.com/static/images/games/pgs/achievementIncremental.png) Incremental achievement showing the player's progress at 23%. |
 | 2.7 | Best practice | **At least forty or more achievements spread across the lifetime of the game including ones that surprise and delight, recognise milestones, and capture player progress.** At least forty achievements in any state spread across the lifetime of the game. |
-| 2.9 | Best practice | **Use [hidden achievements](https://developer.android.com/games/pgs/achievements#incremental-achievements) for element of surprise and delight.** Hidden achievements means that details about the achievement are hidden from the player. |
-| 2.10 | Best practice | **Add new achievements when new levels or episodes are added to the game.** For more information, see [Points and experience](https://developer.android.com/games/pgs/achievements#points-experience). |
+| 2.9 | Best practice | **Use [hidden achievements](https://developer.android.com/games/pgs/achievements.md.txt#incremental-achievements) for element of surprise and delight.** Hidden achievements mean that details about the achievement are hidden from the player. |
+| 2.10 | Best practice | **Add new achievements when new levels or episodes are added to the game.** For more information, see [Points and experience](https://developer.android.com/games/pgs/achievements.md.txt#points-experience). |
 | 2.11 | Best practice | **Score achievements proportionately.** Achievement points should be proportional to the amount of time or skill required to earn that achievement. |
 | 2.12 | Best practice | **Design achievements for a variety of difficulty levels.** Include some easy achievements that a player could earn through casual gameplay, a number of intermediate difficulty achievements that require more skill or player dedication to earn, and one or two very difficult achievements for the most dedicated players. For example, the following screenshot shows a hard-to-earn achievement that helps to motivate and retain fans of the title. ![hard to earn achievement that requires earning 5K gems](https://developer.android.com/static/images/games/pgs/achievement-difficulty-example.png) Hard to earn achievement that requires earning 5K gems. |
 | 2.13 | Best practice | **Don't frontload achievements.** Avoid awarding more than one achievement in the first 5 minutes of gameplay, since players who are new to your game won't be deeply invested enough to care. Don't define your achievements such that they are unintentionally granted too early in gameplay. For example, watch out for achievements that are likely to be trivially earned at the start of the game, like *"Complete a level without taking damage"*. |
@@ -69,7 +71,7 @@ feature in your game.
 
 ### Examples
 
-A few examples to help you design high quality achievements:
+A few examples to help you design high-quality achievements:
 
 #### Good example
 
@@ -87,7 +89,7 @@ The following screenshot shows bad examples of achievements.
 
 The following checklist tasks apply to implementing leaderboards.
 
-For more information, see the [Leaderboards](https://developer.android.com/games/pgs/leaderboards)
+For more information, see the [Leaderboards](https://developer.android.com/games/pgs/leaderboards.md.txt)
 feature in your game.
 
 | ID | Importance | Description |
@@ -102,7 +104,7 @@ feature in your game.
 
 ## 4. Friends
 
-The following checklist tasks apply to implementing the [Friends service](https://developer.android.com/games/pgs/friends) in
+The following checklist tasks apply to implementing the [Friends service](https://developer.android.com/games/pgs/friends.md.txt) in
 your game.
 
 | ID | Importance | Description |
@@ -113,23 +115,23 @@ your game.
 | 4.4 | Best practice | If your game already contains in-game friends, use the Friends service to increase the list of friends by adding the Play Games friends. If a player is in the in-game friends list and they are also a Play Games friend, show the icon for "Friends". |
 | 4.5 | Best practice | If a player has denied the request to access their friends list, don't show the dialog asking for access again unless the user has taken an action to indicate they want to give access (for example, pressing an \*\*Import Play Games Friends\*\* button). |
 | 4.6 | Best practice | If a player has denied access to the friends list, give them a way to grant friends list access in the future (for example, after pressing an \*\*Import Play Games Friends\*\* button). |
-| 4.7 | Best practice | If you use the player ID or friends list with a backend server, you must access the ID or list [securely](https://developer.android.com/games/pgs/signin#secure-access). In addition, for some older games and players, the player ID returned by the *Android* SDK for a player may not be the same ID that other players see when viewing that player in the same game; this is particularly relevant when using the friends list. However, the `player_id` returned within the REST API is always consistent and is always the ID that is visible to other players. |
+| 4.7 | Best practice | If you use the player ID or friends list with a backend server, you must access the ID or list [securely](https://developer.android.com/games/pgs/android/server-access.md.txt). In addition, for some older games and players, the player ID returned by the *Android* SDK for a player may not be the same ID that other players see when viewing that player in the same game; this is particularly relevant when using the friends list. However, the `player_id` returned within the REST API is always consistent and is always the ID that is visible to other players. |
 
 ## 5. Quota and rate limiting
 
 The following checklist tasks apply to managing the quota and rate limiting in
 your game. To learn how to manage your game's quota and detect when its rate
-limit is exceeded, see [Managing Quota and Rate Limiting](https://developer.android.com/games/pgs/quota).
+limit is exceeded, see [Managing Quota and Rate Limiting](https://developer.android.com/games/pgs/quota.md.txt).
 
 | ID | Importance | Description |
 |---|---|---|
 | 5.1 | Best practice | **Use the client libraries.** The mobile client libraries use several strategies to reduce the number of calls you make to the service. For example, the libraries perform the following actions: - **Cache data:** The libraries cache data for achievements and leaderboards. This caching lets players view their achievements as often as they like without making multiple service calls. - **Filter scores:** The Android client library only sends a player's score to the server if it is better than a recently submitted score. - **Combine calls:** The Android library automatically combines frequent achievement increment calls when it detects rate limiting. |
-| 5.2 | Best practices | **Combine frequent calls to incremental achievements.** If you're making a fighting game and you have a 'Throw 5000 punches' achievement, don't send an achievement increment call every time somebody throws a punch. Wait until the end of the round, and then send one `increment(xxx)` call (where xxx is the total number of punches thrown that round), or wait until 50 punches are thrown before sending a single `increment(50)` call. |
+| 5.2 | Best practices | **Combine frequent calls to incremental achievements.** If you're making a fighting game and you have a 'Throw 5000 punches' achievement, don't send an achievement increment call every time somebody throws a punch. Wait until the end of the round, and then send one `increment(NUM_PUNCHES)` call (where `NUM_PUNCHES` is the total number of punches thrown that round), or wait until 50 punches are thrown before sending a single `increment(50)` call. |
 | 5.3 | Best practices | **Be aware of your usage.** Be conscious of the number of calls you make to Google Play Games Services. Even if you avoid hitting rate limits, frequent calls can lead to high network traffic, and cause the device's battery to drain more rapidly. To avoid this, you can use these techniques: - When performing saved games, keep the frequency to once every few minutes, not on every button click. - Wait until the player's game is over before submitting a high score. - Review your app's daily quota by going to your project dashboard in the Google Cloud. |
 
 ## 6. Saved games
 
-The following checklist tasks apply to implementing the [Saved Games](https://developer.android.com/games/pgs/savedgames) feature
+The following checklist tasks apply to implementing the [Saved Games](https://developer.android.com/games/pgs/savedgames.md.txt) feature
 in your game.
 
 | ID | Importance | Description |

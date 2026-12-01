@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 When users interact with your app, they often do so using non-touch input
 mechanisms:
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/data-storage/room/prepopulate
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/data-storage/room/llms.txt
+
 If you want your app to start with a database that's already loaded with a
 specific set of data, you can prepopulate the database. In Room, you can use
 APIs to prepopulate a database at initialization with contents from a

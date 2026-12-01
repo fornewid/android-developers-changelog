@@ -67,7 +67,7 @@ approach.
 
 ### Internal storage
 
-By default, files that you create on [internal storage](https://developer.android.com/guide/topics/data/data-storage#filesInternal) are accessible only
+By default, files that you create on [internal storage](https://developer.android.com/training/data-storage/app-specific.md.txt#internal) are accessible only
 to your app. Android implements this protection, and it's sufficient for most
 applications.
 
@@ -81,7 +81,7 @@ case-by-case basis.
 
 ### External storage
 
-Files created on [external storage](https://developer.android.com/guide/topics/data/data-storage#filesExternal), such as SD cards, are globally readable
+Files created on [external storage](https://developer.android.com/training/data-storage/app-specific.md.txt#external), such as SD cards, are globally readable
 and writable. Because external storage can be removed by the user and also
 modified by any application, only store non-sensitive information using external
 storage.
@@ -123,7 +123,7 @@ activates the component. The scope of these permissions can be further limited
 by the [`<grant-uri-permission>`](https://developer.android.com/guide/topics/manifest/grant-uri-permission-element.md.txt) element.
 
 When accessing a content provider, use parameterized query methods such as
-[`query`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#query(android.net.Uri,%20java.lang.String%5B%5D,%20java.lang.String,%20java.lang.String%5B%5D,%20java.lang.String))(), [`update`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#update(android.net.Uri,%20android.content.ContentValues,%20java.lang.String,%20java.lang.String%5B%5D))(), and [`delete()`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#delete(android.net.Uri,%20java.lang.String,%20java.lang.String%5B%5D)) to avoid potential SQL
+[`query`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#query(android.net.Uri,%20java.lang.String%5B%5D,%20java.lang.String,%20java.lang.String%5B%5D,%20java.lang.String)), [`update`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#update(android.net.Uri,%20android.content.ContentValues,%20java.lang.String,%20java.lang.String%5B%5D)), and [`delete()`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#delete(android.net.Uri,%20java.lang.String,%20java.lang.String%5B%5D)) to avoid potential SQL
 injection from untrusted sources. Note that using parameterized methods is not
 sufficient if the `selection` argument is built by concatenating user data prior
 to submitting it to the method.
@@ -345,7 +345,7 @@ the capability of `WebView` to the minimum functionality required by your
 application.
 
 If your application doesn't directly use JavaScript within a `WebView`, *don't*
-call [`setJavaScriptEnabled`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setJavaScriptEnabled(boolean))(). Some sample code uses this method; if you
+call [`setJavaScriptEnabled`](https://developer.android.com/reference/android/webkit/WebSettings.md.txt#setJavaScriptEnabled(boolean)). Some sample code uses this method; if you
 repurpose sample code that uses it in a production application, remove that
 method call if it's not required. By default, `WebView` doesn't execute
 JavaScript, so cross-site scripting is not possible.
@@ -397,7 +397,7 @@ credential requests in your Android apps more secure.
 
 - Connect to services that are accessible to multiple applications using [`AccountManager`](https://developer.android.com/reference/android/accounts/AccountManager.md.txt). Use the `AccountManager` class to invoke a cloud-based service, and don't store passwords on the device.
 - Before passing credentials to an [`Account`](https://developer.android.com/reference/android/accounts/Account.md.txt) retrieved with `AccountManager`, verify the signing identity of the calling application so that you don't inadvertently pass credentials to a malicious or unauthorized app.
-- If credentials are used only by applications that you create, you can verify the application that accesses the `AccountManager` using [`checkSignatures`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#checkSignatures(int,%20int))() or signature-based permission checks. Alternatively, if only one application uses the credential, you might use a [`KeyStore`](https://developer.android.com/reference/java/security/KeyStore.md.txt) for storage.
+- If credentials are used only by applications that you create, you can verify the application that accesses the `AccountManager` using [`checkSignatures`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#checkSignatures(int,%20int)) or signature-based permission checks. Alternatively, if only one application uses the credential, you might use a [`KeyStore`](https://developer.android.com/reference/java/security/KeyStore.md.txt) for storage.
 
 ### Stay vigilant
 
@@ -569,7 +569,7 @@ Use the Intent security [Android skill](https://developer.android.com/tools/agen
 
 For activities and broadcast receivers, intents are the preferred mechanism for
 asynchronous IPC on Android. Depending on your application requirements, you
-might use [`sendBroadcast`](https://developer.android.com/reference/android/content/Context.md.txt#sendBroadcast(android.content.Intent))(), [`sendOrderedBroadcast`](https://developer.android.com/reference/android/content/Context.md.txt#sendOrderedBroadcast(android.content.Intent,%20java.lang.String))(), or an explicit
+might use [`sendBroadcast`](https://developer.android.com/reference/android/content/Context.md.txt#sendBroadcast(android.content.Intent)), [`sendOrderedBroadcast`](https://developer.android.com/reference/android/content/Context.md.txt#sendOrderedBroadcast(android.content.Intent,%20java.lang.String)), or an explicit
 intent to a specific application component. For security purposes, explicit
 intents are preferred.
 

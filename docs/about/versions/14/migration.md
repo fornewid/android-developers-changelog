@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/14/migration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/14/llms.txt
+
 <br />
 
 This document offers a high-level view of typical development and testing phases
@@ -58,19 +60,19 @@ or APK.
 
 For the most part, testing compatibility with Android 14 is
 similar to ordinary app testing. This is a good time to review the [core app
-quality guidelines](https://developer.android.com/docs/quality-guidelines/core-app-quality) and [best practices for testing](https://developer.android.com/training/testing).
+quality guidelines](https://developer.android.com/docs/quality-guidelines/core-app-quality) and [best practices for testing](https://developer.android.com/training/testing.md.txt).
 
 To test, install your current published app on a device running
 Android 14, and work through all the flows and functionality
 while looking for issues. To help you focus your testing,
-**review the [behavior changes for all apps](https://developer.android.com/about/versions/14/behavior-changes-all)** introduced in
+**review the [behavior changes for all apps](https://developer.android.com/about/versions/14/behavior-changes-all.md.txt)** introduced in
 Android 14 that can affect how your app functions or cause your
 app to crash.
 
 Also make sure to **review and test for uses of [restricted non-SDK
 interfaces](https://developer.android.com/about/versions/14/changes/non-sdk-14)** . You should replace any restricted interface your app uses with
 a public SDK or NDK equivalent. Watch for logcat warnings that highlight these
-accesses, and use the `StrictMode` method [`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#detectNonSdkApiUsage()) to catch
+accesses, and use the `StrictMode` method [`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder.md.txt#detectNonSdkApiUsage()) to catch
 them programmatically.
 
 Last, make sure to fully **test the libraries and SDKs in your app** to make
@@ -93,7 +95,7 @@ You can make these updates as soon as you're ready, keeping in mind the [Google
 Play requirements](https://developer.android.com/distribute/play-policies) for targeting the new platform.
 
 As you plan your work to fully support Android 14, review the
-[behavior changes that affect apps targeting Android 14](https://developer.android.com/about/versions/14/behavior-changes-14).
+[behavior changes that affect apps targeting Android 14](https://developer.android.com/about/versions/14/behavior-changes-14.md.txt).
 These *targeted behavior changes* might cause functional issues you then need to
 address. In some cases, these changes require significant development, so we
 recommend learning about and addressing them as early as possible. To help
@@ -129,7 +131,7 @@ or APK.
 To start testing for full Android 14 support, use the latest
 preview version of Android Studio to download the Android 14 SDK
 and any other tools you need. Next, update your app's `targetSdkVersion` and
-`compileSdkVersion`, and re-compile the app. See the [SDK setup guide](https://developer.android.com/about/versions/14/setup-sdk) for
+`compileSdkVersion`, and re-compile the app. See the [SDK setup guide](https://developer.android.com/about/versions/14/setup-sdk.md.txt) for
 details.
 
 ### Test your Android 14 app
@@ -142,13 +144,13 @@ changes](https://developer.android.com/about/versions/14/behavior-changes-14) be
 
 As with basic compatibility testing, work through all the flows and
 functionality looking for issues. Focus your testing on the
-**[behavior changes for apps targeting Android 14](https://developer.android.com/about/versions/14/behavior-changes-14)** . It's
-also a good time to check your app against the [core app quality guidelines](https://developer.android.com/docs/quality-guidelines/core-app-quality)
-and [best practices for testing](https://developer.android.com/training/testing).
+**[behavior changes for apps targeting Android 14](https://developer.android.com/about/versions/14/behavior-changes-14.md.txt)** . It's
+also a good time to check your app against the [core app quality guidelines](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt)
+and [best practices for testing](https://developer.android.com/training/testing.md.txt).
 
-Make sure to review and **test for uses of [restricted non-SDK interfaces](https://developer.android.com/about/versions/14/changes/non-sdk-14)**
+Make sure to review and **test for uses of [restricted non-SDK interfaces](https://developer.android.com/about/versions/14/changes/non-sdk-14.md.txt)**
 that may apply. Watch for logcat warnings that highlight these accesses and use
-the StrictMode method [`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#detectNonSdkApiUsage()) to catch them
+the StrictMode method [`detectNonSdkApiUsage()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder.md.txt#detectNonSdkApiUsage()) to catch them
 programmatically.
 
 Last, make sure to fully **test the libraries and SDKs in your app** to make
@@ -170,4 +172,4 @@ with targeted behavior changes. For a debuggable app, the toggles let you:
 
 As you prepare for changing your app's targeting, or while you in active
 development for Android 14 support, the toggles can help. For more information,
-see [Compatibility framework changes (Android 14)](https://developer.android.com/about/versions/14/reference/compat-framework-changes).
+see [Compatibility framework changes (Android 14)](https://developer.android.com/about/versions/14/reference/compat-framework-changes.md.txt).

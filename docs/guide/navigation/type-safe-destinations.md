@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/type-safe-destinations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/llms.txt
+
 This guide outlines the process of replacing string-based routes with
 serializable Kotlin types to achieve compile-time safety and eliminate runtime
 crashes caused by typos or incorrect argument types.
@@ -45,16 +47,18 @@ const val ROUTE_PROFILE = "profile/{userId}"
 
 **After (type safe):**
 
+
 ```kotlin
-import kotlinx.serialization.Serializable
+// import kotlinx.serialization.Serializable
 
 @Serializable
 data object Home
 
 @Serializable
 data class Profile(val userId: String)
-
 ```
+
+<br />
 
 ## Step 2: Update the NavHost Configuration
 
@@ -103,10 +107,12 @@ navController.navigate("profile/user123")
 
 **After:**
 
+
 ```kotlin
 navController.navigate(Profile(userId = "user123"))
-
 ```
+
+<br />
 
 ## Step 4: Accessing Arguments in ViewModels
 
@@ -131,24 +137,28 @@ class ProfileViewModel(
 If you need to pass complex data classes (not just primitives), you must define
 a custom `NavType`.
 
-1. **Create the Custom Type** : \`\`\`kotlin val SearchFilterType = object : NavType(isNullableAllowed = false) { override fun get(bundle: Bundle, key: String): SearchFilter? = Json.decodeFromString(bundle.getString(key) ?: return null)
+1. **Create the Custom Type**:
 
-    override fun parseValue(value: String): SearchFilter =
-        Json.decodeFromString(Uri.decode(value))
+   ```kotlin
+   val SearchFilterType = object : NavType<SearchFilter>(isNullableAllowed = false) {
+       override fun get(bundle: Bundle, key: String): SearchFilter? =
+           Json.decodeFromString(bundle.getString(key) ?: return null)
 
-    override fun put(bundle: Bundle, key: String, value: SearchFilter) {
-        bundle.putString(key, Json.encodeToString(value))
-    }
+       override fun parseValue(value: String): SearchFilter =
+           Json.decodeFromString(Uri.decode(value))
 
-}
+       override fun put(bundle: Bundle, key: String, value: SearchFilter) {
+           bundle.putString(key, Json.encodeToString(value))
+       }
+   }
+   ```
+2. **Register it in the Graph**:
 
-
-
-    2. **Register it in the Graph**:
-    ```kotlin
-    composable<Search>(
-        typeMap = mapOf(typeOf<SearchFilter>() to SearchFilterType)
-    ) { ... }
+   ```kotlin
+   composable<Search>(
+       typeMap = mapOf(typeOf<SearchFilter>() to SearchFilterType)
+   ) { ... }
+   ```
 
 ## Best practices and tips
 

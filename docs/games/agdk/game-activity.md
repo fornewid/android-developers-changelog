@@ -66,7 +66,7 @@ With the Jetpack library, GameActivity is released
 with an AAR. This AAR contains the following major components:
 
 - A JAR file for Java code
-- The C/C++static library `game-activity_static` is included with GameActivity version 1.2.2 and later.
+- The C/C++ static library `game-activity_static` is included with GameActivity version 1.2.2 and later.
 - C/C++ source code (under the `/prefab` folder)
 
 The integration instructions linked to from this page assume that you can use

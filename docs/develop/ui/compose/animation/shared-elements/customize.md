@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/shared-elements/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/animation/shared-elements/llms.txt
+
 To customize how the shared element transition animation runs, there are a few
 parameters that can be used to change how the shared elements transition.
 

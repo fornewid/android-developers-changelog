@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/layering
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 This page provides a high-level overview of the architectural layers that make
 up Jetpack Compose, and the core principles that inform this design.
 

@@ -4,62 +4,65 @@ url: https://developer.android.com/courses/pathways/android-basics-compose-unit-
 source: md.txt
 ---
 
-# Setup Android Studio
+> Documentation index: https://developer.android.com/courses/llms.txt
 
 # Setup Android Studio
+
 
 Install and set up Android Studio, so that you can create your first project and run it on a device or emulator.  
-Go back  
-*check_circle*  
+
+
+Go back
 
 ## Introduction to Android Studio
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-Learn about Android Studio and how you can use it to build apps. You can find the official documentation at https://developer.android.com/studio/intro  
-Skip  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+Learn about Android Studio and how you can use it to build apps. You can find the official documentation at https://developer.android.com/studio/intro
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## Download and install Android Studio
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*emoji_objects*Codelab  
-Learn how to download and install Android Studio.  
-[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-install-android-studio)  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Codelab
+
+Learn how to download and install Android Studio.
+
+[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-install-android-studio)
 
 ## Create your first Android app
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*emoji_objects*Codelab  
-Learn how to create your first Android app.  
-[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app)  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Codelab
+
+Learn how to create your first Android app.
+
+[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app)
 
 ## Run your first app on the Android Emulator
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*emoji_objects*Codelab  
-Learn how to run an app on the Android Emulator.  
-[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-emulator)  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Codelab
+
+Learn how to run an app on the Android Emulator.
+
+[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-emulator)
 
 ## How to connect your Android device
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*emoji_objects*Codelab  
-Learn how to connect your app in Android Studio to your physical Android device.  
-[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-connect-device)  
-*check_circle*  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Codelab
+
+Learn how to connect your app in Android Studio to your physical Android device.
+
+[Take codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-connect-device)
 
 ## What's next?
 
-*keyboard_arrow_down* *keyboard_arrow_up*  
-*ondemand_video* Video*Optional*  
-Great job on learning the basics of the Kotlin programming language! Learn about what comes next in the course.  
-Skip  
+<button class="toggle gc-analytics-event" data-category="devsite-playlist: toggle button"> *keyboard_arrow_down* *keyboard_arrow_up* </button> Video *Optional*
+
+Great job on learning the basics of the Kotlin programming language! Learn about what comes next in the course.
+
+<button class="playlist-skip gc-analytics-event" data-category="devsite-playlist: skip button"> Skip </button>
 
 ## Quiz
 
-Test your knowledge of Android Studio, and earn your Android Studio badge.  
-[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-1-pathway-2/android-basics-compose-unit-1-pathway-2)
+Test your knowledge of Android Studio, and earn your Android Studio badge.
+[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-1-pathway-2/android-basics-compose-unit-1-pathway-2.md.txt)

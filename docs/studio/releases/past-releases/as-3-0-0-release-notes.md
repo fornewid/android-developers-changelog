@@ -220,8 +220,6 @@ For more information, see
 New Android Things templates in the New Project and New Module wizards to help
 you start developing for Android-powered IOT devices.
 
-For more information, see how to [create an Android Things project](https://developer.android.com/things/training/first-device/create-studio-project).
-
 <br />
 
 <br />

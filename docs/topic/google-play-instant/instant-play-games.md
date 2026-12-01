@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/google-play-instant/instant-play-games
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/google-play-instant/llms.txt
+
 **Warning:** Google Play Instant will no longer be available. Starting December 2025,
 Instant Apps cannot be published through Google Play, and all
 [Google Play services Instant APIs](https://developers.google.com/android/reference/com/google/android/gms/instantapps/package-summary)

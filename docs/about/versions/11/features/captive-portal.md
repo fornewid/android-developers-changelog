@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/11/features/captive-portal
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/11/features/llms.txt
+
 Starting in Android 11 Beta 2, the system supports a subset of
 functionality described by
 [RFC7710bis](https://tools.ietf.org/html/draft-ietf-capport-rfc7710bis)

@@ -82,27 +82,12 @@ need to call `WorkManager.initialize` yourself.
 
 Here's an example of a custom `getWorkManagerConfiguration()` implementation:
 
-### Kotlin
-
 ```kotlin
 class MyApplication() : Application(), Configuration.Provider {
      override fun getWorkManagerConfiguration() =
            Configuration.Builder()
                 .setMinimumLoggingLevel(android.util.Log.INFO)
                 .build()
-}
-```
-
-### Java
-
-```java
-class MyApplication extends Application implements Configuration.Provider {
-    @Override
-    public Configuration getWorkManagerConfiguration() {
-        return new Configuration.Builder()
-                .setMinimumLoggingLevel(android.util.Log.INFO)
-                .build();
-    }
 }
 ```
 
@@ -132,29 +117,18 @@ initializer](https://developer.android.com/topic/libraries/architecture/workmana
 Once the default initializer is removed, you can manually initialize
 WorkManager:
 
-### Kotlin
 
 ```kotlin
-// provide custom configuration
+// provide custom configuration.
 val myConfig = Configuration.Builder()
     .setMinimumLoggingLevel(android.util.Log.INFO)
     .build()
 
-// initialize WorkManager
+// initialize WorkManager.
 WorkManager.initialize(this, myConfig)
 ```
 
-### Java
-
-```java
-// provide custom configuration
-Configuration myConfig = new Configuration.Builder()
-    .setMinimumLoggingLevel(android.util.Log.INFO)
-    .build();
-
-//initialize WorkManager
-WorkManager.initialize(this, myConfig);
-```
+<br />
 
 Make sure the initialization of the [`WorkManager`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt) singleton runs either in
 [`Application.onCreate()`](https://developer.android.com/reference/android/app/Application.md.txt#onCreate()) or in a [`ContentProvider.onCreate()`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#onCreate()).

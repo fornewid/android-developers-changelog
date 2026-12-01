@@ -53,7 +53,7 @@ instant-enabled feature module.
 This behavior means that when you set `dist:instant="true"`, you cannot also
 include `<dist:on-demand />`. However, you can request instant-enabled modules
 on demand *within your instant experience* [using the Play Feature Delivery
-Library](https://developer.android.com/guide/playcore#java-kotlin-asset-delivery).
+Library](https://developer.android.com/guide/playcore#java-kotlin-feature-delivery).
 
 ## Configure a new module for instant delivery
 
@@ -106,7 +106,7 @@ from the menu bar). The default code, resources, and organization should be
 similar to those of the standard app module.
 
 After you implement a feature that you want to download on demand, learn how to
-request it [using the Play Feature Delivery Library](https://developer.android.com/guide/playcore.md.txt#java-kotlin-asset-delivery).
+request it [using the Play Feature Delivery Library](https://developer.android.com/guide/playcore.md.txt#java-kotlin-feature-delivery).
 
 ## Deploy your app
 

@@ -4,7 +4,9 @@ url: https://developer.android.com/develop/ui/views/animations/drawable-animatio
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use Animations in Compose. [Animate vector drawables →](https://developer.android.com/develop/ui/compose/animation/vectors) ![](https://developer.android.com/static/images/android-compose-ui-logo.png) ![](https://developer.android.com/static/training/animation/videos/drawable-animation.gif) **Figure 1.** An animated drawable.
+> Documentation index: https://developer.android.com/develop/ui/views/animations/llms.txt
+
+Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use Animations in Compose. [Animate vector drawables →](https://developer.android.com/develop/ui/compose/animation/vectors.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png) ![](https://developer.android.com/static/training/animation/videos/drawable-animation.gif) **Figure 1.** An animated drawable.
 
 
 In some situations, images need to be animated. This is useful if you want to display
@@ -12,18 +14,18 @@ a custom loading animation composed of several images or if you want an icon to 
 action. Android provides two options for animating drawables.
 
 
-The first option is to use an [`AnimationDrawable`](https://developer.android.com/develop/ui/views/animations/drawable-animation#AnimationDrawable). This
+The first option is to use an [`AnimationDrawable`](https://developer.android.com/develop/ui/views/animations/drawable-animation.md.txt#AnimationDrawable). This
 lets you specify several static
 [drawable files](https://developer.android.com/guide/topics/graphics/2d-graphics) that display one at a time to
 create an animation. The second option is to use an
-[`AnimatedVectorDrawable`](https://developer.android.com/develop/ui/views/animations/drawable-animation#AnimVector), which lets you animate the properties
+[`AnimatedVectorDrawable`](https://developer.android.com/develop/ui/views/animations/drawable-animation.md.txt#AnimVector), which lets you animate the properties
 of a [vector drawable](https://developer.android.com/guide/topics/graphics/vector-drawable-resources).
 
 ## Use AnimationDrawable
 
 
 One way to create an animation is to load a sequence of drawable resources, like a roll of film.
-The [`AnimationDrawable` class](https://developer.android.com/reference/android/graphics/drawable/AnimationDrawable)
+The [`AnimationDrawable` class](https://developer.android.com/reference/android/graphics/drawable/AnimationDrawable.md.txt)
 is the basis for these kinds of drawable animations.
 
 You can define the frames of an animation in your code by using the `AnimationDrawable`
@@ -53,7 +55,7 @@ the animation loops.
 If you save this XML as `rocket_thrust.xml` in the `res/drawable/`
 directory of the project, you can add it as the background image to a `View` and then
 call `start()` to make it play. Here's an example of an activity in which the animation is added to an
-`https://developer.android.com/reference/android/widget/ImageView` and then animated
+`ImageView` and then animated
 when the screen is touched:
 
 ### Kotlin
@@ -101,18 +103,18 @@ It's important to note that the `start()` method called on the
 `AnimationDrawable` can't be called during the `onCreate()` method of your
 `Activity`, because the `AnimationDrawable` is not yet fully attached to the
 window. To play the animation immediately, without requiring interaction, you can call it from the
-`` `https://developer.android.com/reference/android/app/Activity#onStart()` ``
+`` `onStart()` ``
 method in your `Activity`, which is called when Android makes the view visible on screen.
 
 
-For more information on the XML syntax and available tags and attributes, see [Animation resources](https://developer.android.com/guide/topics/resources/animation-resource).
+For more information on the XML syntax and available tags and attributes, see [Animation resources](https://developer.android.com/guide/topics/resources/animation-resource.md.txt).
 
 ## Use AnimatedVectorDrawable
 
 A [vector drawable](https://developer.android.com/guide/topics/graphics/vector-drawable-resources)
 is a type of drawable that is scalable without getting pixelated or blurry. The
 [`AnimatedVectorDrawable`
-class](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)---and [`AnimatedVectorDrawableCompat`](https://developer.android.com/reference/androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat) for backward compatibility---lets you animate the
+class](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)---and [`AnimatedVectorDrawableCompat`](https://developer.android.com/reference/androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat.md.txt) for backward compatibility---lets you animate the
 properties of a vector drawable, such as rotating it or changing the path data to morph it into a
 different image.
 
@@ -174,8 +176,8 @@ res/drawable/animatorvectordrawable.xml
 
 
 The animation definitions represent
-`https://developer.android.com/reference/android/animation/ObjectAnimator` or
-`https://developer.android.com/reference/android/animation/AnimatorSet` objects. The
+`ObjectAnimator` or
+`AnimatorSet` objects. The
 first animator in this example rotates the target group 360 degrees:
 
 res/animator/rotation.xml
@@ -225,4 +227,4 @@ Android Studio and makes it easier to refine your custom animations.
 
 
 For more information, see the API reference for
-`https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable`.
+`AnimatedVectorDrawable`.

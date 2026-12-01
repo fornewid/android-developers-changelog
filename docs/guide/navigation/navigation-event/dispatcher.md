@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/navigation/navigation-event/dispatcher
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/navigation/navigation-event/llms.txt
+
 To implement a robust navigation system, your app needs a centralized way to
 handle back gestures and other navigation signals. This page describes how to
 use [`NavigationEventDispatcher`](https://developer.android.com/reference/kotlin/androidx/navigationevent/NavigationEventDispatcher.md.txt) to coordinate and distribute these

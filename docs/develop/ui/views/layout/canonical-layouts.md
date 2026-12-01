@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/canonical-layouts
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Canonical layouts are proven, versatile layouts that provide an optimal user
 experience on a variety of form factors.
 

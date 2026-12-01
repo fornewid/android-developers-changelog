@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/grid/item-proper
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/adaptive-apps/guides/grid/llms.txt
+
 While the `Grid` config defines the overall structure,
 you use the [`gridItem`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/GridScope.md.txt#(androidx.compose.ui.Modifier).gridItem(kotlin.Int,kotlin.Int,kotlin.Int,kotlin.Int,androidx.compose.ui.Alignment)) modifier to control the position, spanning,
 and alignment of items within that structure.

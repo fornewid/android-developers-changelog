@@ -4,6 +4,8 @@ url: https://developer.android.com/media/camera/lowlight/low-light-boost-gp/use-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/camera/lowlight/low-light-boost-gp/llms.txt
+
 To use Google Low Light Boost, you'll need a [*low light boost client*](https://developers.google.com/android/reference/com/google/android/gms/cameralowlight/LowLightBoostClient).
 You can use
 the client to check if the low light boost module is installed, and to check

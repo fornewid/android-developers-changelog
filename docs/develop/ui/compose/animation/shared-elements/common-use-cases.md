@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/animation/shared-elements/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/animation/shared-elements/llms.txt
+
 When animating shared elements, there are some particular use cases that have
 specific recommendations.
 

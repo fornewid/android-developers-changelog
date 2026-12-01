@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/13/behavior-changes-all
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/13/llms.txt
+
 The Android 13 platform includes behavior changes that may affect your app. The
 following behavior changes apply to *all apps* when they run on Android 13,
 regardless of `targetSdkVersion`. You should test your app and then modify it as
@@ -31,7 +33,7 @@ stopping](https://developer.android.com/guide/components/foreground-services#han
 ### Improve prefetch job handling using JobScheduler
 
 JobScheduler provides a way for apps to mark specific jobs as "prefetch"
-jobs (using [`JobInfo.Builder.setPrefetch()`](https://developer.android.com/reference/android/app/job/JobInfo.Builder#setPrefetch(boolean))), meaning that they should ideally run
+jobs (using [`JobInfo.Builder.setPrefetch()`](https://developer.android.com/reference/android/app/job/JobInfo.Builder.md.txt#setPrefetch(boolean))), meaning that they should ideally run
 close to, and before, the next app launch to improve user experience.
 Historically, JobScheduler has only used the signal to let prefetch jobs
 opportunistically use free or excess data.
@@ -48,7 +50,7 @@ manage device battery life:
 
 - Updated rules on when the system places your app in the ["restricted" App
   Standby Bucket](https://developer.android.com/topic/performance/appstandby#restricted-bucket).
-- New limitations on the work that your app can do when the user places your app in the ["restricted" state](https://developer.android.com/topic/performance/background-optimization#bg-restrict) for background battery usage.
+- New limitations on the work that your app can do when the user places your app in the ["restricted" state](https://developer.android.com/topic/performance/background-optimization.md.txt#bg-restrict) for background battery usage.
 
 As you test your app with these changes, make sure to check the following
 things:
@@ -61,7 +63,7 @@ things:
   adb shell am set-standby-bucket PACKAGE_NAME restricted
   ```
 - Test how your app responds to the following restrictions that commonly apply
-  to apps that are in a ["restricted" state](https://developer.android.com/topic/performance/background-optimization#bg-restrict)
+  to apps that are in a ["restricted" state](https://developer.android.com/topic/performance/background-optimization.md.txt#bg-restrict)
   for background battery usage:
 
   - Can't launch foreground services
@@ -79,10 +81,10 @@ things:
 
 Android 13 (API level 33) updates [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging) (FCM) quotas to improve the reliability of high priority FCM delivery for apps that show notifications in response to high priority FCMs. The following has changed in Android 13 (API level 33):
 
-- [App Standby Buckets](https://developer.android.com/topic/performance/appstandby) no longer determine how many high priority FCMs an app can use.
+- [App Standby Buckets](https://developer.android.com/topic/performance/appstandby.md.txt) no longer determine how many high priority FCMs an app can use.
 - System now downgrades the high priority messages if it detects an app consistently sending high-priority messages that don't result in a notification.
 
-As in previous versions of Android, high priority FCMs that go over the quota are downgraded to normal priority. When starting [Foreground Services](https://developer.android.com/guide/components/foreground-services) (FGS) in response to an FCM, we recommend checking the result of [`RemoteMessage.getPriority()`](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/RemoteMessage#getPriority()) and to confirm it is [`PRIORITY_HIGH`](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/RemoteMessage#PRIORITY_HIGH) and/or handling any potential [`ForegroundServiceStartNotAllowedException`](https://developer.android.com/reference/android/app/ForegroundServiceStartNotAllowedException) exceptions.
+As in previous versions of Android, high priority FCMs that go over the quota are downgraded to normal priority. When starting [Foreground Services](https://developer.android.com/guide/components/foreground-services) (FGS) in response to an FCM, we recommend checking the result of [`RemoteMessage.getPriority()`](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/RemoteMessage#getPriority()) and to confirm it is [`PRIORITY_HIGH`](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/RemoteMessage#PRIORITY_HIGH) and/or handling any potential [`ForegroundServiceStartNotAllowedException`](https://developer.android.com/reference/android/app/ForegroundServiceStartNotAllowedException.md.txt) exceptions.
 
 If your application doesn't always post notifications in response to High Priority FCMs, we recommend that you change the priority of these FCMs to **normal** so that the messages that result in a notification don't get downgraded.
 
@@ -92,7 +94,7 @@ If your application doesn't always post notifications in response to High Priori
 
 Android 13 (API level 33) introduces a runtime
 [notification permission](https://developer.android.com/guide/topics/ui/notifiers/notification-permission):
-[`POST_NOTIFICATIONS`](https://developer.android.com/reference/android/Manifest.permission#POST_NOTIFICATIONS).
+[`POST_NOTIFICATIONS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#POST_NOTIFICATIONS).
 This change helps users focus on the notifications that are most important to
 them.
 
@@ -104,7 +106,7 @@ as possible to gain the effects of the additional control and flexibility of
 this feature.
 
 Learn more about
-[app permissions best practices](https://developer.android.com/training/permissions/usage-notes).
+[app permissions best practices](https://developer.android.com/training/permissions/usage-notes.md.txt).
 
 ### Hide sensitive content from clipboard
 
@@ -119,20 +121,23 @@ this flag prevents sensitive content from appearing in the content preview.
 To flag sensitive content, add a boolean extra to the `ClipDescription`. All
 apps should do this, regardless of the targeted API level.
 
+```kotlin
 
-    // When your app is compiled with the API level 33 SDK or higher
-    clipData.apply {
-        description.extras = PersistableBundle().apply {
-            putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
-        }
+// When your app is compiled with the API level 33 SDK or higher
+clipData.apply {
+    description.extras = PersistableBundle().apply {
+        putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
     }
+}
 
-    // If your app is compiled with a lower SDK
-    clipData.apply {
-        description.extras = PersistableBundle().apply {
-            putBoolean("android.content.extra.IS_SENSITIVE", true)
-        }
+// If your app is compiled with a lower SDK
+clipData.apply {
+    description.extras = PersistableBundle().apply {
+        putBoolean("android.content.extra.IS_SENSITIVE", true)
     }
+}
+
+```
 
 To learn more about the new clipboard UI, visit the
 [Copy and paste](https://developer.android.com/guide/topics/text/copy-paste#SensitiveContent) feature page.
@@ -142,9 +147,9 @@ To learn more about the new clipboard UI, visit the
 ### Migrate away from shared user ID
 
 If your app uses the deprecated
-[`android:sharedUserId`](https://developer.android.com/guide/topics/manifest/manifest-element#uid) attribute
+[`android:sharedUserId`](https://developer.android.com/guide/topics/manifest/manifest-element.md.txt#uid) attribute
 and no longer depends on the attribute's functionality, you can set the
-[`android:sharedUserMaxSdkVersion`](https://developer.android.com/guide/topics/manifest/manifest-element#uidmaxsdk)
+[`android:sharedUserMaxSdkVersion`](https://developer.android.com/guide/topics/manifest/manifest-element.md.txt#uidmaxsdk)
 attribute to `32`, as shown in the following code snippet:
 
 ```xml
@@ -184,7 +189,7 @@ default.
 ### Legacy copy of speech service implementation removed
 
 Android 13 removes the `SpeechService` implementation---including
-Voice IME, [`RecognitionService`](https://developer.android.com/reference/android/speech/RecognitionService)
+Voice IME, [`RecognitionService`](https://developer.android.com/reference/android/speech/RecognitionService.md.txt)
 and an [intent-based
 API](https://developer.android.com/reference/android/speech/RecognizerIntent#ACTION_RECOGNIZE_SPEECH)---from
 the Google app.

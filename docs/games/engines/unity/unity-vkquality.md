@@ -4,6 +4,8 @@ url: https://developer.android.com/games/engines/unity/unity-vkquality
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 The VkQuality plugin for the Unity engine provides launch-time recommendations
 of the graphics API---Vulkan or OpenGL ES---to use for your game on specific
 devices.
@@ -24,7 +26,7 @@ game.
 
 VkQuality requires your game to have both the OpenGL ES and Vulkan renderers
 enabled in the Unity project settings. Enable the renderers by using the [Auto
-Graphics API](https://developer.android.com/games/engines/unity/start-in-unity#auto_graphics_api) option or by [manually setting](https://developer.android.com/games/engines/unity/start-in-unity#manual_graphics_apis) the graphics APIs.
+Graphics API](https://developer.android.com/games/engines/unity/start-in-unity#auto_graphics_api) option or by [manually setting](https://developer.android.com/games/engines/unity/start-in-unity.md.txt#manual_graphics_apis) the graphics APIs.
 
 ## Get the VkQuality plugin for Unity engine
 
@@ -109,7 +111,7 @@ activity](https://docs.unity3d.com/Manual/android-custom-activity.html).
 
 If your game is already using a custom activity, see the [Add VkQuality to an
 existing custom activity](https://developer.android.com/games/engines/unity/unity-vkquality#add-vkquality-to-an-existing-custom-activity) section. To create a new custom activity for your
-game, see [Add a custom activity to your Unity project](https://developer.android.com/games/engines/unity/unity-vkquality#add-a-custom-activity-to-your-unity-project), which follows next.
+game, see [Add a custom activity to your Unity project](https://developer.android.com/games/engines/unity/unity-vkquality.md.txt#add-a-custom-activity-to-your-unity-project), which follows next.
 
 ### Add a custom activity to your Unity engine project
 

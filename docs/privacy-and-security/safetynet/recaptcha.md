@@ -4,6 +4,8 @@ url: https://developer.android.com/privacy-and-security/safetynet/recaptcha
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/privacy-and-security/safetynet/llms.txt
+
 > [!WARNING]
 > **Warning:** In order to help you safely grow your business, Google builds tools to protect your Android apps and games from abuse. We evolve these solutions as the abuse landscape changes. Delivering on this promise, Google is replacing the SafetyNet reCAPTCHA API with [reCAPTCHA](https://cloud.google.com/recaptcha/docs/instrument-android-apps). reCAPTCHA offers superior protection for mobile applications. We plan to gradually turn down the SafetyNet reCAPTCHA API starting in the third quarter of 2025. Details can be found in the [reCAPTCHA deprecation and shutdown policy](https://cloud.google.com/recaptcha/docs/deprecation-policy-mobile).
 

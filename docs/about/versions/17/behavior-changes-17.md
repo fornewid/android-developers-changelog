@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/17/behavior-changes-17
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/llms.txt
+
 <br />
 
 Like previous releases, Android 17 includes behavior changes that might affect

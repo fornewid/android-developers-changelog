@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/system/predictive-back
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 Predictive back, a gesture navigation feature, lets users preview where the
 back swipe takes them. Predictive back seamlessly integrates with Compose to
 enhance your app's navigation experience. Users enjoy smoother and more

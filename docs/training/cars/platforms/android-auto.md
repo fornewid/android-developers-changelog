@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/platforms/android-auto
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/llms.txt
+
 ![Android Auto user interface](https://developer.android.com/static/images/training/cars/android-auto.png) **Figure 1**: Android Auto
 
 Android Auto provides a driver-optimized app experience for users who have an

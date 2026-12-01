@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/13/changes/non-sdk-13
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/13/llms.txt
+
 Android 13 includes updated lists of restricted non-SDK
 interfaces based on collaboration with Android developers and the latest
 internal testing. Whenever possible, we make sure that public alternatives are
@@ -28,7 +30,7 @@ new public API](https://developer.android.com/guide/app-compatibility/restrictio
 
 The list changes in Android 13 fall into the following category:
 
-- Non-SDK interfaces that were unsupported in Android 12 (API level 31) that are [blocked in Android 13](https://developer.android.com/about/versions/13/changes/non-sdk-13#new-blocked).
+- Non-SDK interfaces that were unsupported in Android 12 (API level 31) that are [blocked in Android 13](https://developer.android.com/about/versions/13/changes/non-sdk-13.md.txt#new-blocked).
 
 For a complete list of all non-SDK interfaces for Android 13, download the
 following file:
@@ -52,8 +54,8 @@ API](https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-
 for that interface.
 
 ```
-Landroid/app/Activity;->setDisablePreviewScreenshots(Z)V # Use https://developer.android.com/reference/android/app/Activity#setRecentsScreenshotEnabled(boolean) instead.
-Landroid/os/PowerManager;->isLightDeviceIdleMode()Z # Use https://developer.android.com/reference/android/os/PowerManager#isDeviceLightIdleMode() instead.
+Landroid/app/Activity;->setDisablePreviewScreenshots(Z)V # Use setRecentsScreenshotEnabled() instead.
+Landroid/os/PowerManager;->isLightDeviceIdleMode()Z # Use isDeviceLightIdleMode() instead.
 Landroid/os/Process;->setArgV0(Ljava/lang/String;)V # In general, do not try to change the process name. If you must change the process name (for instance, for debugging), you can use pthread_setname_np() instead, though be aware that doing this might confuse the system.
-Landroid/view/accessibility/AccessibilityInteractionClient;->clearCache(I)V # Use https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#clearCache() instead.
+Landroid/view/accessibility/AccessibilityInteractionClient;->clearCache(I)V # Use android.accessibilityservice.AccessibilityService#clearCache() instead.
 ```

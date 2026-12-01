@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/features/st
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 Health Connect provides a *steps* data type for recording step counts using
 the [`StepsRecord`](https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/StepsRecord.md.txt). Steps are a fundamental measurement in health
 and fitness tracking.

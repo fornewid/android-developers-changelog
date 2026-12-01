@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/agp-4-1-0-release-notes
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 # Android Gradle Plugin 4.1.0 (August 2020)
 
 <br />
@@ -13,8 +15,8 @@ source: md.txt
 |   | Minimum version | Default version | Notes |
 |---:|:---:|:---:|:---:|
 | Gradle | 6.5 | N/A | To learn more, see [updating Gradle](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). |
-| SDK Build Tools | 29.0.2 | 29.0.2 | [Install](https://developer.android.com/studio/intro/update#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools) SDK Build Tools. |
-| NDK | N/A | 21.1.6352462 | [Install](https://developer.android.com/studio/projects/install-ndk#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk#apply-specific-version) a different version of the NDK. |
+| SDK Build Tools | 29.0.2 | 29.0.2 | [Install](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) or [configure](https://developer.android.com/tools/releases/build-tools.md.txt) SDK Build Tools. |
+| NDK | N/A | 21.1.6352462 | [Install](https://developer.android.com/studio/projects/install-ndk.md.txt#specific-version) or [configure](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version) a different version of the NDK. |
 
 <br />
 
@@ -46,7 +48,7 @@ and APIs of Android Gradle plugin 4.1 are now defined in a set of Kotlin
 interfaces separately from their implementation classes. This means that:
 
 - Nullability and mutability are now explicitly declared on Kotlin types.
-- Documentation generated from those interfaces is published in the [Kotlin API Reference](https://developer.android.com/reference/tools/gradle-api).
+- Documentation generated from those interfaces is published in the [Kotlin API Reference](https://developer.android.com/reference/tools/gradle-api.md.txt).
 - The API surface of the Android Gradle Plugin is clearly defined, to make extending Android builds less brittle in the future.
 
 Important: If you have already adopted KTS build scripts or use Kotlin in
@@ -120,7 +122,7 @@ headers from the specified directory to their dependents.
 **Note:** For users of Android Gradle plugin 4.0 and
 higher, the configuration settings for importing prebuilt C/C++ libraries
 have changed. For more information, see the
-[4.0 release notes](https://developer.android.com/build/releases/agp-4-0-0-release-notes).
+[4.0 release notes](https://developer.android.com/build/releases/agp-4-0-0-release-notes.md.txt).
 
 <br />
 
@@ -135,14 +137,16 @@ using `kotlin-reflect`.
 
 To keep Kotlin metadata, add the following keep rules:
 
-    -keep class kotlin.Metadata { *; }
+```none
+-keep class kotlin.Metadata { *; }
 
-    <br />
+<br />
 
 
 
 
-    `-keepattributes RuntimeVisibleAnnotations`
+`-keepattributes RuntimeVisibleAnnotations`
+```
 
 This will instruct R8 to keep Kotlin metadata for all classes that are
 directly kept.
@@ -198,9 +202,9 @@ dependencies, thereby reducing the size of the R class for that library.
 ### Kotlin DSL: coreLibraryDesugaringEnabled renamed
 
 The Kotlin DSL compile option `coreLibraryDesugaringEnabled` has been
-changed to [`isCoreLibraryDesugaringEnabled`](https://developer.android.com/reference/tools/gradle-api/4.1/com/android/build/api/dsl/CompileOptions#iscorelibrarydesugaringenabled).
+changed to [`isCoreLibraryDesugaringEnabled`](https://developer.android.com/reference/tools/gradle-api/4.1/com/android/build/api/dsl/CompileOptions.md.txt#iscorelibrarydesugaringenabled).
 For more information about this flag, see
-[Java 8+ API desugaring support (Android Gradle Plugin 4.0.0+)](https://developer.android.com/studio/write/java8-support#library-desugaring).
+[Java 8+ API desugaring support (Android Gradle Plugin 4.0.0+)](https://developer.android.com/studio/write/java8-support.md.txt#library-desugaring).
 
 ### Version properties removed from BuildConfig class in library projects
 
@@ -224,18 +228,22 @@ app's manifest and `BuildConfig` fields.
 You can set the path to your local NDK installation using the `android.ndkPath`
 property in your module's `build.gradle` file.
 
+```groovy
 
-    android {
-      ndkPath "your-custom-ndk-path"
-    }
+android {
+  ndkPath "your-custom-ndk-path"
+}
+```
 
+```kotlin
 
-    android {
-      ndkPath = "your-custom-ndk-path"
-    }
+android {
+  ndkPath = "your-custom-ndk-path"
+}
+```
 
 If you use this property together with the
-[`android.ndkVersion` property](https://developer.android.com/studio/projects/install-ndk#apply-specific-version),
+[`android.ndkVersion` property](https://developer.android.com/studio/projects/install-ndk.md.txt#apply-specific-version),
 then this path must contain an NDK version that matches `android.ndkVersion`.
 
 ### Library unit test behavior changes
@@ -246,8 +254,8 @@ of the library itself, resulting in the unit test consuming the library in the
 same way external subprojects do. This configuration typically results in
 better testing.
 
-In some cases library unit tests that use data binding may encounter missing [`DataBindingComponent`](https://developer.android.com/reference/android/databinding/DataBindingComponent)
-or [`BR`](https://developer.android.com/topic/libraries/data-binding/generated-binding#dynamic_variables)
+In some cases library unit tests that use data binding may encounter missing [`DataBindingComponent`](https://developer.android.com/reference/android/databinding/DataBindingComponent.md.txt)
+or [`BR`](https://developer.android.com/topic/libraries/data-binding/generated-binding.md.txt#dynamic_variables)
 classes. Those tests need to be ported to an instrumented test in the
 `androidTest` project, since compiling and running against those classes in
 a unit test may produce incorrect output.

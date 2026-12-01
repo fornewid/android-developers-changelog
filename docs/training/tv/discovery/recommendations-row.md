@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/discovery/recommendations-row
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/discovery/llms.txt
+
 When interacting with TVs, users generally prefer to give minimal input before watching
 content. An ideal scenario for many TV users is: sit down, turn on, and watch. The fewest steps
 to get users to content they enjoy is generally the path they prefer.
@@ -11,7 +13,7 @@ to get users to content they enjoy is generally the path they prefer.
 **Note:** Use the APIs described here for making recommendations
 in apps running in Android versions up to and including Android 7.1 (API level 25) only. To supply
 recommendations for apps running in Android 8.0 (API level 26) and later, your app must use
-[recommendations channels](https://developer.android.com/training/tv/discovery/recommendations-channel).
+[recommendations channels](https://developer.android.com/training/tv/discovery/recommendations-channel.md.txt).
 
 
 The Android framework assists with minimum-input interaction by providing a recommendations row
@@ -74,7 +76,7 @@ that your recommendations don't get ordered under unrelated recommendations.
 
 
 Use
-`https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder#setGroup(java.lang.String)` to set the group key string of a recommendation. For
+`NotificationCompat.Builder.setGroup()` to set the group key string of a recommendation. For
 example, to mark a recommendation as belonging to a group that contains new trending content,
 you might call `setGroup("trending")`.
 
@@ -86,7 +88,7 @@ contribute to recommendations, create a service that periodically adds listings 
 app's catalog to the system's list of recommendations.
 
 
-The following code example illustrates how to extend `https://developer.android.com/reference/android/app/IntentService` to
+The following code example illustrates how to extend `IntentService` to
 create a recommendation service for your application:
 
 ### Kotlin
@@ -240,7 +242,7 @@ app manifest. The following code snippet illustrates how to declare this class a
 
 
 Once your recommendation service starts running, it must create recommendations and pass them to
-the Android framework. The framework receives the recommendations as `https://developer.android.com/reference/android/app/Notification` objects that use a specific template and are marked with a specific
+the Android framework. The framework receives the recommendations as `Notification` objects that use a specific template and are marked with a specific
 category.
 
 ### Setting the values
@@ -310,12 +312,12 @@ public class RecommendationBuilder {
 
 
 Once you've set the values, you then build the notification, assigning the values from the builder
-class to the notification, and calling `https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder#build()`.
+class to the notification, and calling `NotificationCompat.Builder.build()`.
 
 
 Also, be sure to call
-`https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder#setLocalOnly(boolean)`
-so the `https://developer.android.com/reference/androidx/core/app/NotificationCompat.BigPictureStyle` notification won't show up
+`setLocalOnly()`
+so the `NotificationCompat.BigPictureStyle` notification won't show up
 on other devices.
 
 
@@ -385,7 +387,7 @@ public class RecommendationBuilder {
 
 Your app's recommendation service must run periodically in order to create current
 recommendations. To run your service, create a class that runs a timer and invokes
-it at regular intervals. The following code example extends the `https://developer.android.com/reference/android/content/BroadcastReceiver` class to start periodic execution of a recommendation service
+it at regular intervals. The following code example extends the `BroadcastReceiver` class to start periodic execution of a recommendation service
 every half hour:
 
 ### Kotlin
@@ -450,7 +452,7 @@ public class BootupActivity extends BroadcastReceiver {
 ```
 
 
-This implementation of the `https://developer.android.com/reference/android/content/BroadcastReceiver` class must run after start
+This implementation of the `BroadcastReceiver` class must run after start
 up of the TV device where it is installed. To accomplish this, register this class in your app
 manifest with an intent filter that listens for the completion of the device boot process. The
 following sample code demonstrates how to add this configuration to the manifest:
@@ -471,10 +473,10 @@ following sample code demonstrates how to add this configuration to the manifest
 
 
 **Important:** Receiving a boot completed notification requires that your app
-requests the `https://developer.android.com/reference/android/Manifest.permission#RECEIVE_BOOT_COMPLETED` permission.
-For more information, see `https://developer.android.com/reference/android/content/Intent#ACTION_BOOT_COMPLETED`.
+requests the `RECEIVE_BOOT_COMPLETED` permission.
+For more information, see `ACTION_BOOT_COMPLETED`.
 
-In your recommendation service class' `https://developer.android.com/reference/android/app/IntentService#onHandleIntent(android.content.Intent)`
+In your recommendation service class' `onHandleIntent()`
 method, post the recommendation to the manager as follows:
 
 ### Kotlin

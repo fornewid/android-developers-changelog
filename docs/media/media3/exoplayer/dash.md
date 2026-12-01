@@ -4,6 +4,8 @@ url: https://developer.android.com/media/media3/exoplayer/dash
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
+
 ExoPlayer supports DASH with multiple container formats. Media streams must be
 demuxed, meaning that video, audio, and text must be defined in distinct
 `AdaptationSet` elements in the DASH manifest (CEA-608 is an exception as

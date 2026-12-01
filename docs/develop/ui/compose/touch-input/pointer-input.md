@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/pointer-input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/pointer-input/llms.txt
+
 Compose provides a variety of APIs to help you detect gestures that are
 generated from user interactions. The APIs cover a wide range of use cases:
 

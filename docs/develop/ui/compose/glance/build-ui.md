@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/glance/build-ui
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+
 This page describes how to handle sizes and provide flexible and responsive
 layouts with Glance, using existing Glance components.
 

@@ -45,7 +45,7 @@ Your app makes use of native code if it:
 
 Inspect the structure of your APK file. When built, the APK is packaged with any
 native libraries needed by the app. Native libraries are stored in various
-folders based on the [ABI](https://developer.android.com/ndk/guides/abis#sa). It isn't required to support every
+folders based on the [ABI](https://developer.android.com/ndk/guides/abis.md.txt#sa). It isn't required to support every
 64-bit architecture, but for each native 32-bit architecture you support you
 must include the corresponding 64-bit architecture.
 
@@ -73,7 +73,7 @@ but not a 64-bit folder.
 
 ### Look for native libraries using APK Analyzer
 
-[APK Analyzer](https://developer.android.com/studio/debug/apk-analyzer) is a tool that lets you evaluate various
+[APK Analyzer](https://developer.android.com/studio/debug/apk-analyzer.md.txt) is a tool that lets you evaluate various
 aspects of a built APK. Use it to find any native libraries, and ensure 64-bit
 libraries are present.
 
@@ -96,7 +96,7 @@ libraries are present.
    build process to start building and packaging those artifacts in your APK.
 
 7. If you already see both libraries being packaged, you can skip ahead to
-   [testing your app on 64-bit hardware](https://developer.android.com/google/play/requirements/64-bit#test-64-bit-hardware).
+   [testing your app on 64-bit hardware](https://developer.android.com/google/play/requirements/64-bit.md.txt#test-64-bit-hardware).
 
 ### Look for native libraries by unzipping APKs
 
@@ -127,7 +127,7 @@ these steps only cover building code and libraries that you are able to build
 from source.
 
 > [!NOTE]
-> **Note:** If you are using any external SDKs or libraries, ensure you are using 64-bit versions by following [the preceding steps](https://developer.android.com/google/play/requirements/64-bit#assess-your-app). Reach out to the SDK or library owner if a 64-bit version is not available and take this into account when planning your support for 64-bit devices.
+> **Note:** If you are using any external SDKs or libraries, ensure you are using 64-bit versions by following [the preceding steps](https://developer.android.com/google/play/requirements/64-bit.md.txt#assess-your-app). Reach out to the SDK or library owner if a 64-bit version is not available and take this into account when planning your support for 64-bit devices.
 
 ### Build with Android Studio or Gradle
 
@@ -181,7 +181,7 @@ android {
 
 ### Build with CMake
 
-If your app is built using [CMake](https://developer.android.com/ndk/guides/cmake#options), you can build for 64-bit
+If your app is built using [CMake](https://developer.android.com/ndk/guides/cmake.md.txt#options), you can build for 64-bit
 ABIs by passing the
 **arm64-v8a** into the '-DANDROID_ABI' parameter:
 
@@ -190,18 +190,18 @@ ABIs by passing the
     > cmake -DANDROID_ABI=x86_64 ...
 
 > [!NOTE]
-> **Note:** This option has no effect when using `externalNativeBuild`. See the [Building with Gradle](https://developer.android.com/google/play/requirements/64-bit#android-studio-gradle) section.
+> **Note:** This option has no effect when using `externalNativeBuild`. See the [Building with Gradle](https://developer.android.com/google/play/requirements/64-bit.md.txt#android-studio-gradle) section.
 
 ### Build with ndk-build
 
-If your app is built with [ndk-build](https://developer.android.com/ndk/guides/ndk-build), you can build for
-64-bit ABIs by modifying your ['Application.mk'](https://developer.android.com/ndk/guides/application_mk) file using
+If your app is built with [ndk-build](https://developer.android.com/ndk/guides/ndk-build.md.txt), you can build for
+64-bit ABIs by modifying your ['Application.mk'](https://developer.android.com/ndk/guides/application_mk.md.txt) file using
 the `APP_ABI` variable:
 
     APP_ABI := armeabi-v7a arm64-v8a x86 x86_64
 
 > [!NOTE]
-> **Note:** This option has no effect when using `externalNativeBuild`. See the [Building with Gradle](https://developer.android.com/google/play/requirements/64-bit#android-studio-gradle) section.
+> **Note:** This option has no effect when using `externalNativeBuild`. See the [Building with Gradle](https://developer.android.com/google/play/requirements/64-bit.md.txt#android-studio-gradle) section.
 
 ### Port 32-bit code to 64-bit
 
@@ -241,20 +241,22 @@ actual return type of your function is a pointer, this works fine on a 32-bit
 system where your pointer fits into an int. However, on a 64-bit system, the
 compiler drops the top half of your pointer. For example:
 
-    // This function returns a pointer:
-    // extern char* foo();
+```c++
+// This function returns a pointer:
+// extern char* foo();
 
-    // If you don't include a header that declares it,
-    // when the compiler sees this:
-    char* result = foo();
+// If you don't include a header that declares it,
+// when the compiler sees this:
+char* result = foo();
 
-    // Instead of compiling that to:
-    result = foo();
+// Instead of compiling that to:
+result = foo();
 
-    // It compiles to something equivalent to:
-    result = foo() & 0xffffffff;
+// It compiles to something equivalent to:
+result = foo() & 0xffffffff;
 
-    // Which will then cause a SIGSEGV if you try to dereference `result`.
+// Which will then cause a SIGSEGV if you try to dereference `result`.
+```
 
 The following compiler flag turns implicit function declaration warnings into
 errors so that you can find and fix this problem more easily:
@@ -355,14 +357,14 @@ in size.
 
 ## Multi-APK and 64-bit compliance
 
-If you are using Google Play's [multiple-APK support](https://developer.android.com/google/play/publishing/multiple-apks) to
+If you are using Google Play's [multiple-APK support](https://developer.android.com/google/play/publishing/multiple-apks.md.txt) to
 publish your app, note that compliance with the 64-bit requirement is evaluated
 at the release level. However, the 64-bit requirement does not apply to APKs or
 app bundles that are not distributed to devices running Android 9 Pie or later.
 
 If one of your APKs is marked as not being compliant, but is an earlier version
 and it's not possible to bring it into compliance, one strategy is to add a
-`maxSdkVersion="27"` attribute in the [`uses-sdk`](https://developer.android.com/guide/topics/manifest/uses-sdk-element) element in
+`maxSdkVersion="27"` attribute in the [`uses-sdk`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt) element in
 that APK's manifest. This APK isn't delivered to devices running Android 9 Pie
 or later, and no longer blocks compliance.
 
@@ -377,7 +379,7 @@ issue.
 
 To fix the issue, remove any`.bc` files in your project, upgrade your
 environment to `build-tools-21.0.0` or later, and set the
-[`renderscriptTargetApi`](https://developer.android.com/guide/topics/renderscript/compute) in Android Studio to 21+, to tell
+[`renderscriptTargetApi`](https://developer.android.com/guide/topics/renderscript/compute.md.txt) in Android Studio to 21+, to tell
 the compiler to not emit `.bc` files. Then, rebuild your app, inspect for `.bc`
 files, and upload to Play Console.
 
@@ -392,8 +394,8 @@ devices have a great experience in your app.
 Whenever possible, we recommend testing your app in a strict 64-bit-only
 environment using one of the following options:
 
-- [Google Pixel with a 64-bit-only system image](https://developer.android.com/google/play/requirements/64-bit#64-bit-pixel)
-- [Android Emulator](https://developer.android.com/google/play/requirements/64-bit#64-bit-emulator)
+- [Google Pixel with a 64-bit-only system image](https://developer.android.com/google/play/requirements/64-bit.md.txt#64-bit-pixel)
+- [Android Emulator](https://developer.android.com/google/play/requirements/64-bit.md.txt#64-bit-emulator)
 
 #### Google Pixel with a 64-bit-only system image
 
@@ -410,7 +412,7 @@ you test your app for 64-bit compatibility.
 ##### Get a 64-bit-only image
 
 Similar to factory system images, you can flash a 64-bit-only image to your
-device [using the Android Flash Tool](https://developer.android.com/google/play/requirements/64-bit#flashtool) or by [flashing your
+device [using the Android Flash Tool](https://developer.android.com/google/play/requirements/64-bit.md.txt#flashtool) or by [flashing your
 device manually](https://developer.android.com/google/play/requirements/64-bit#flash), as described in the following sections.
 
 > [!NOTE]
@@ -425,7 +427,7 @@ that supports WebUSB, such as Chrome or Edge 79+.
 
 Android Flash Tool guides you step-by-step through the process of flashing your
 device---there's no need to have tools installed---but you do need to unlock your
-device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options#enable). For
+device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable). For
 complete instructions, see the [Android Flash Tool
 documentation](https://source.android.com/setup/contribute/flash).
 
@@ -459,7 +461,7 @@ performing automated testing.
 After you back up your device data and download the matching system image, you
 can [flash the image onto your device](https://developers.google.com/android/images#instructions).
 
-You can choose to [return to the latest public build](https://developer.android.com/google/play/requirements/64-bit#public) at any
+You can choose to [return to the latest public build](https://developer.android.com/google/play/requirements/64-bit.md.txt#public) at any
 time.
 
 ###### 64-bit-only factory images for Android 14 (Beta 5.3)
@@ -499,7 +501,7 @@ page and then manually flash it to the device.
 #### Android Emulator
 
 Starting in Android 12 (API level 31), Android Emulator system images are 64-bit
-only. [Create an Android Virtual Device (AVD)](https://developer.android.com/studio/run/managing-avds#createavd) using a system
+only. [Create an Android Virtual Device (AVD)](https://developer.android.com/studio/run/managing-avds.md.txt#createavd) using a system
 image with Android 12 (API level 31) or higher to get a strict 64-bit-only
 environment for app testing.
 

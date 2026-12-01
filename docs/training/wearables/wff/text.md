@@ -4,6 +4,8 @@ url: https://developer.android.com/training/wearables/wff/text
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/wff/llms.txt
+
 For digital clocks, you should aim to use `DigitalClock` where possible. For all
 other text or clocks that cannot be represented using `DigitalClock`,
 `PartText` is the container for text-based rendering.

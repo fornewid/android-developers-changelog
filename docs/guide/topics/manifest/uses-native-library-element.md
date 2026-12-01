@@ -16,7 +16,7 @@ syntax:
 contained in:
 :
     `
-    https://developer.android.com/guide/topics/manifest/application-element
+    <application>
     `
 
 description:
@@ -45,7 +45,7 @@ description:
     This element also affects the installation of the application on a particular device. If this
     element is present and its `android:required` attribute is set to
     `true`, the
-    `https://developer.android.com/reference/android/content/pm/PackageManager`
+    `PackageManager`
     framework won't let a user install the application unless the library is present on the
     user's device.
 
@@ -76,9 +76,9 @@ introduced in:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/content/pm/PackageManager`
-    - `https://developer.android.com/guide/topics/manifest/uses-library-element`
-    [](https://developer.android.com/guide/topics/manifest/uses-library-element)
+    - `PackageManager`
+    - `<uses-library>`
+    [](https://developer.android.com/guide/topics/manifest/uses-library-element.md.txt)
 
-    [](https://developer.android.com/guide/topics/manifest/uses-library-element)
-[](https://developer.android.com/guide/topics/manifest/uses-library-element)
+    [](https://developer.android.com/guide/topics/manifest/uses-library-element.md.txt)
+[](https://developer.android.com/guide/topics/manifest/uses-library-element.md.txt)

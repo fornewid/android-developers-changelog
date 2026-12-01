@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/ui/guidelin
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/llms.txt
+
 Your app's user interface (UI) should focus on articulating the benefits of
 using Health Connect, and explain key concepts in a way that enhances user
 knowledge of what an integration entails.

@@ -221,7 +221,7 @@ own keep rules.
   keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules).
 
 > [!NOTE]
-> **Note:** Keep rules are additive-they are merged from all sources. You can see which rules are applied to confirm that the consolidated keep rules are having the intended effect. To learn more, see [Check which rules are applied](https://developer.android.com/topic/performance/app-optimization/test-and-troubleshoot-the-optimization#check-which-rules-are-applied).
+> **Note:** Keep rules are additive-they are merged from all sources. You can see which rules are applied to confirm that the consolidated keep rules are having the intended effect. To learn more, see [Check which rules are applied](https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization.md.txt#unclear-or).
 
 ## Keep rules for library authors
 

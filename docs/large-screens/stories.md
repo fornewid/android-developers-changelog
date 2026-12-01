@@ -11,15 +11,15 @@ Engineering teams around the globe have improved their customer metrics by build
 
 ### Build adaptive layouts for 500M+ active large screen users
 
-Target all display sizes effortlessly with layouts that dynamically adapt to fill available space and take advantage of new device features. [![](http://developer.android.com/static/images/picto-icons/layout.svg)](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes)
+Target all display sizes effortlessly with layouts that dynamically adapt to fill available space and take advantage of new device features. [![](http://developer.android.com/static/images/picto-icons/layout.svg)](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt)
 
-### [Scale across screen sizes](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes)
+### [Scale across screen sizes](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt)
 
-Android devices come in all shapes and sizes. Discover APIs that help you manage configuration changes and layout resizing. [Get started](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes) [![](http://developer.android.com/static/images/picto-icons/responsive-layout.svg)](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode)
+Android devices come in all shapes and sizes. Discover APIs that help you manage configuration changes and layout resizing. [Get started](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes.md.txt) [![](http://developer.android.com/static/images/picto-icons/responsive-layout.svg)](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt)
 
-### [Support multitasking](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode)
+### [Support multitasking](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt)
 
-On large screens, users often have more than one application visible. Learn about multitasking and multi-window mode and how to support features users love like picture-in-picture and drag and drop. [Learn more](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode) [![](http://developer.android.com/static/images/picto-icons/foldables.svg)](http://developer.android.com/quality-guidelines/large-screen-app-quality#large_screen_ready_tests)
+On large screens, users often have more than one application visible. Learn about multitasking and multi-window mode and how to support features users love like picture-in-picture and drag and drop. [Learn more](http://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt) [![](http://developer.android.com/static/images/picto-icons/foldables.svg)](http://developer.android.com/quality-guidelines/large-screen-app-quality#large_screen_ready_tests)
 
 ### [Evaluate your application](http://developer.android.com/quality-guidelines/large-screen-app-quality#large_screen_ready_tests)
 
@@ -46,4 +46,4 @@ Optimizing for all screens means meeting your users where they are with experien
 
 ## Concepts sees 70% more time spent in app on tablets
 
-[See video](https://www.youtube.com/watch?v=WSnfe3KiXbg) [Start building for all screens](http://developer.android.com/develop/adaptive-apps)
+[See video](https://www.youtube.com/watch?v=WSnfe3KiXbg) [Start building for all screens](http://developer.android.com/develop/adaptive-apps.md.txt)

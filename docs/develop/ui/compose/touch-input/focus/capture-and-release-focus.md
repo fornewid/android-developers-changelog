@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/focus/capture-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/focus/llms.txt
+
 In specialized interaction modes (such as an embedded drawing canvas, game
 controller surface, or modal input dialog), your app might need to temporarily
 lock focus to a single component and prevent <kbd>Tab</kbd>

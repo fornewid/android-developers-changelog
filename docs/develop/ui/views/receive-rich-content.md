@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/receive-rich-content
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 ![](https://developer.android.com/static/images/develop/ui/views/copy-paste-drag-and-drop-in-split-screen.png) **Figure 1.** The unified API provides a single place to handle incoming content regardless of the specific UI mechanism, such as pasting from the touch \& hold menu or using drag-and-drop.
 
 Users love images, videos, and other expressive content, but inserting and
@@ -12,7 +14,7 @@ receive rich content, Android 12 (API level 31) introduces a unified API that
 lets your app accept content from any source: clipboard, keyboard, or dragging.
 
 You can attach an interface, such as
-[`OnReceiveContentListener`](https://developer.android.com/reference/android/view/OnReceiveContentListener),
+[`OnReceiveContentListener`](https://developer.android.com/reference/android/view/OnReceiveContentListener.md.txt),
 to UI components and get a callback when content is inserted through any
 mechanism. The callback becomes the single place for your code to handle
 receiving all content, from plain and styled text to markup, images, videos,
@@ -20,8 +22,8 @@ audio files, and others.
 
 For backward compatibility with previous Android versions, this API is also
 available in AndroidX, starting from
-[Core 1.7](https://developer.android.com/jetpack/androidx/releases/core#1.7.0) and
-[Appcompat 1.4](https://developer.android.com/jetpack/androidx/releases/appcompat#1.4.0),
+[Core 1.7](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.7.0) and
+[Appcompat 1.4](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#1.4.0),
 which we recommend you use when implementing this functionality.
 
 ## Overview
@@ -46,13 +48,13 @@ the same way.
 ## Implementation
 
 > [!NOTE]
-> **Note:** See the [Drag and Drop sample](https://github.com/android/platform-samples/tree/main/samples/user-interface/draganddrop) for a complete implementation of [`DropHelper`](https://developer.android.com/reference/kotlin/androidx/draganddrop/DropHelper), which implements `OnReceiveContentListener`. For more details, see the guide on [Enabling drag and drop](https://developer.android.com/develop/ui/views/touch-and-input/drag-drop).
+> **Note:** See the [Drag and Drop sample](https://github.com/android/platform-samples/tree/main/samples/user-interface/draganddrop) for a complete implementation of [`DropHelper`](https://developer.android.com/reference/kotlin/androidx/draganddrop/DropHelper.md.txt), which implements `OnReceiveContentListener`. For more details, see the guide on [Enabling drag and drop](https://developer.android.com/develop/ui/views/touch-and-input/drag-drop.md.txt).
 
 The API is a listener interface with a single method,
-[`OnReceiveContentListener`](https://developer.android.com/reference/android/view/OnReceiveContentListener).
+[`OnReceiveContentListener`](https://developer.android.com/reference/android/view/OnReceiveContentListener.md.txt).
 To support older versions of the Android platform, we recommend using the
 matching
-[`OnReceiveContentListener`](https://developer.android.com/reference/androidx/core/view/OnReceiveContentListener)
+[`OnReceiveContentListener`](https://developer.android.com/reference/androidx/core/view/OnReceiveContentListener.md.txt)
 interface in the AndroidX Core library.
 
 To use the API, implement the listener by specifying what types of content your
@@ -167,7 +169,7 @@ public class MyActivity extends Activity {
 ## URI permissions
 
 Read permissions are granted and released automatically by the platform for any
-[content URIs](https://developer.android.com/reference/android/content/ContentResolver#SCHEME_CONTENT) in the
+[content URIs](https://developer.android.com/reference/android/content/ContentResolver.md.txt#SCHEME_CONTENT) in the
 payload passed to the `OnReceiveContentListener`.
 
 Normally, your app processes content URIs in a service or activity. For
@@ -175,9 +177,9 @@ long-running processing, use
 [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager). When you implement
 this, extend permissions to the target service or activity by passing the
 content using
-[`Intent.setClipData`](https://developer.android.com/reference/android/content/Intent#setClipData(android.content.ClipData))
-and [setting](https://developer.android.com/reference/android/content/Intent#addFlags(int)) the flag
-[`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION).
+[`Intent.setClipData`](https://developer.android.com/reference/android/content/Intent.md.txt#setClipData(android.content.ClipData))
+and [setting](https://developer.android.com/reference/android/content/Intent.md.txt#addFlags(int)) the flag
+[`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_READ_URI_PERMISSION).
 
 Alternatively, you can use a background thread within the current context to
 process the content. In this case, you must maintain a reference to the
@@ -190,16 +192,16 @@ If your app uses a custom `View` subclass, take care to ensure that the
 `OnReceiveContentListener` isn't bypassed.
 
 If your `View` class overrides the
-[`onCreateInputConnection`](https://developer.android.com/reference/android/widget/TextView#onCreateInputConnection(android.view.inputmethod.EditorInfo))
+[`onCreateInputConnection`](https://developer.android.com/reference/android/widget/TextView.md.txt#onCreateInputConnection(android.view.inputmethod.EditorInfo))
 method, use the Jetpack API
-[`InputConnectionCompat.createWrapper`](https://developer.android.com/reference/androidx/core/view/inputmethod/InputConnectionCompat#createWrapper(android.view.View,%20android.view.inputmethod.InputConnection,%20android.view.inputmethod.EditorInfo))
+[`InputConnectionCompat.createWrapper`](https://developer.android.com/reference/androidx/core/view/inputmethod/InputConnectionCompat.md.txt#createWrapper(android.view.View,%20android.view.inputmethod.InputConnection,%20android.view.inputmethod.EditorInfo))
 to configure the `InputConnection`.
 
 If your `View` class overrides the
-[`onTextContextMenuItem`](https://developer.android.com/reference/android/widget/TextView#onTextContextMenuItem(int))
+[`onTextContextMenuItem`](https://developer.android.com/reference/android/widget/TextView.md.txt#onTextContextMenuItem(int))
 method, delegate to super when the menu item is
-[`R.id.paste`](https://developer.android.com/reference/android/R.id#paste) or
-[`R.id.pasteAsPlainText`](https://developer.android.com/reference/android/R.id#pasteAsPlainText).
+[`R.id.paste`](https://developer.android.com/reference/android/R.id.md.txt#paste) or
+[`R.id.pasteAsPlainText`](https://developer.android.com/reference/android/R.id.md.txt#pasteAsPlainText).
 
 ## Comparison with the keyboard image API
 

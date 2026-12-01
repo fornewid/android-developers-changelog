@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/layouts/basics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/layouts/llms.txt
+
 [Video](https://www.youtube.com/watch?v=xc8nAcVvpxY)
 
 Jetpack Compose makes it much easier to design and build your app's UI. Compose

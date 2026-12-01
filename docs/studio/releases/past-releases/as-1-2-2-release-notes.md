@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-1-2-2-releas
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 <br />
 
 # Android Studio v1.2.2(June 2015)

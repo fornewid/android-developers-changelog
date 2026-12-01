@@ -4,6 +4,8 @@ url: https://developer.android.com/about/versions/16/qpr2/download
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/about/versions/16/qpr2/llms.txt
+
 To find factory images for already-released, stable versions of the platform,
 see [Factory Images for Nexus and Pixel Devices](https://developers.google.com/android/images).
 
@@ -32,7 +34,7 @@ deliver flashable images at each milestone, so you can choose the approach that
 works best for your test environment.
 
 Use the following links and instructions to update your supported device to the
-latest build. See [Get Android 16 QPR2](https://developer.android.com/about/versions/16/qpr2/get) for
+latest build. See [Get Android 16 QPR2](https://developer.android.com/about/versions/16/qpr2/get.md.txt) for
 other ways to get Android 16 QPR2 for testing and development.
 
 > [!WARNING]
@@ -47,7 +49,7 @@ that supports WebUSB, such as Chrome or Edge 79+.
 
 Android Flash Tool guides you step-by-step through the process of flashing your
 device---there's no need to have tools installed---but you do need to unlock your
-device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options#enable). For
+device and [enable USB Debugging in Developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable). For
 complete instructions, see the [Android Flash Tool
 documentation](https://source.android.com/setup/contribute/flash).
 
@@ -68,7 +70,7 @@ performing automated testing.
 After you back up your device data and download the matching system image, you
 can [flash the image onto your device](https://developers.google.com/android/images#instructions).
 
-You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/qpr2/download#public) at any
+You can choose to [return to the latest public build](https://developer.android.com/about/versions/16/qpr2/download.md.txt#public) at any
 time.
 
 ### Device factory images

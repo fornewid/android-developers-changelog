@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-jellyfish-re
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Iguana.
 
 ## Patch releases
@@ -44,17 +46,17 @@ tokens to unauthorized parties.
 **The fix:** Jetbrains has
 [resolved the issue in IntelliJ platform products](https://blog.jetbrains.com/security/2024/06/updates-for-security-issue-affecting-intellij-based-ides-2023-1-and-github-plugin/),
 and the fix is now available in
-[Android Studio Jellyfish \| 2023.3.1 Patch 2 (2023.3.1.20)](https://developer.android.com/studio).
+[Android Studio Jellyfish \| 2023.3.1 Patch 2 (2023.3.1.20)](https://developer.android.com/studio.md.txt).
 
 <br />
 
 <br />
 
 If you already have an Android Studio build on the
-[stable channel](https://developer.android.com/studio/intro/update#channels), you can
+[stable channel](https://developer.android.com/studio/intro/update.md.txt#channels), you can
 get the update by clicking **Help \> Check for Updates** (or **Android
 Studio \> Check for Updates** on macOS). Otherwise,
-[download the latest stable build](https://developer.android.com/studio).
+[download the latest stable build](https://developer.android.com/studio.md.txt).
 
 <br />
 
@@ -90,7 +92,7 @@ to safeguard their code and data.
 <br />
 
 This minor update also includes
-[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.3.1#android-studio-jellyfish-|-2023.3.1-patch-2).
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.3.1.md.txt#android-studio-jellyfish-|-2023.3.1-patch-2).
 
 <br />
 
@@ -103,7 +105,7 @@ This minor update also includes
 <br />
 
 This minor update includes
-[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.3.1#android-studio-jellyfish-|-2023.3.1-patch-1).
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2023.3.1.md.txt#android-studio-jellyfish-|-2023.3.1-patch-1).
 
 <br />
 
@@ -119,7 +121,7 @@ productive by answering Android development queries. To learn more, see
 When you sign in to Android Studio with your Developer account, you benefit
 from Google developer services---such as viewing Firebase Crashlytics and Android
 Vitals reports in
-[App Quality Insights](https://developer.android.com/studio/debug/app-quality-insights),
+[App Quality Insights](https://developer.android.com/studio/debug/app-quality-insights.md.txt),
 accessing real remote devices with
 [Device Streaming in Android Studio](https://developer.android.com/studio/preview/android-device-streaming),
 and writing higher-quality code with
@@ -152,11 +154,11 @@ Firebase projects on either a Spark or Blaze plan. To get started sign into your
 Developer account from Android Studio and select a Firebase project. If you
 don't already have a Firebase project, it's easy to create one. To learn more,
 go to
-[Device Streaming in Android Studio](https://developer.android.com/studio/run/android-device-streaming).
+[Device Streaming in Android Studio](https://developer.android.com/studio/run/android-device-streaming.md.txt).
 
 ## App Quality Insights support for ANRs, custom data, and multi-events
 
-Dive deeper into [App Quality Insights (AQI)](https://developer.android.com/studio/debug/app-quality-insights)
+Dive deeper into [App Quality Insights (AQI)](https://developer.android.com/studio/debug/app-quality-insights.md.txt)
 crash reports in Android Studio Jellyfish with support for ANR
 reports, custom data, and multi-events:
 
@@ -174,11 +176,11 @@ a single tool window, and delivers significant performance gains---with a 50%
 improvement in rendering speeds. You can effortlessly toggle between deeply
 inspecting and interacting with your app, and use snapshots for 3D
 visualizations of your UI. Discover the full range of features at
-[Debug your layout with Layout Inspector](https://developer.android.com/studio/debug/layout-inspector).
+[Debug your layout with Layout Inspector](https://developer.android.com/studio/debug/layout-inspector.md.txt).
 
 ## App Links Assistant supports web associations file validation
 
-The [App Links Assistant](https://developer.android.com/studio/write/app-link-indexing) now supports
+The [App Links Assistant](https://developer.android.com/studio/write/app-link-indexing.md.txt) now supports
 validation of the
 [Digital Asset Links JSON file](https://developer.android.com/training/app-links/verify-android-applinks#web-assoc)
 that should be published on your website.
@@ -199,17 +201,17 @@ formatted for upload to your domain.
 ## Baseline Profile installation
 
 Android Studio Jellyfish automatically compiles
-[Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview) after
+[Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt) after
 installation on device for projects that use AGP 8.4 or higher. This covers
 Baseline Profiles that have been generated through a
-[Baseline Profile Generator](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile#create-new-profile)
+[Baseline Profile Generator](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile.md.txt#create-new-profile)
 module or from libraries like Compose. The automatic installation lets you
 experience the performance benefits of Baseline Profiles when installing your
 release app locally, and when using low-overhead profiling.
 
 ## New colorblind checks in Compose UI Check
 
-[Compose UI Check](https://developer.android.com/guide/topics/ui/accessibility/testing#compose-ui-check)
+[Compose UI Check](https://developer.android.com/guide/topics/ui/accessibility/testing.md.txt#compose-ui-check)
 includes new colorblind simulations and checks, empowering you to craft visually
 accessible experiences for all users. Simply enter UI Check mode from Compose
 Preview to view your Compose UI in different types of color vision deficiencies

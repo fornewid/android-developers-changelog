@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/playcore/install-prompt/kotlin-java
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/playcore/install-prompt/llms.txt
+
 This guide describes how to integrate in-app install prompts in your app using
 either Kotlin or Java.
 

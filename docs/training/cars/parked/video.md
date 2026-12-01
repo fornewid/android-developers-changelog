@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/parked/video
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/parked/llms.txt
+
 The video category is coming to Android Auto in beta Express interest in bringing your video app to Android Auto. [Nominate yourself to be an early access partner →](https://forms.gle/VsXEdDEBidxw8q8u8) ![](https://developer.android.com/static/images/picto-icons/test-tube-2.svg)
 
 In addition to the guidelines described in [Build parked apps for Android

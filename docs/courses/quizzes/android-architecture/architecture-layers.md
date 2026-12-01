@@ -4,50 +4,43 @@ url: https://developer.android.com/courses/quizzes/android-architecture/architec
 source: md.txt
 ---
 
-# Modern Android App Architecture quiz
+> Documentation index: https://developer.android.com/courses/llms.txt
 
 # Modern Android App Architecture quiz
 
 <br />
 
-Return to pathway  
+
+Return to pathway
 1.
 
    ## The ___ is the combination of UI elements and UI state.
 
-   ViewModel  
-   Architecture of an app  
-   UI  
-   Unidirectional Data Flow pattern  
+   ViewModel Architecture of an app UI Unidirectional Data Flow pattern
 2.
 
    ## Which of the following are Jetpack libraries that could be used in the data layer? Select all that apply.
 
-   Choose as many answers as you see fit.  
-   Room  
-   ViewModel  
-   DataStore  
-   Navigation  
+
+   Choose as many answers as you see fit.
+   Room ViewModel DataStore Navigation
 3.
 
    ## True or false? All UI events coming from the ViewModel should be modeled as state.
 
-   True  
-   False  
+   True False
 4.
 
    ## True or false? The UI behavior logic or UI logic should be present in a ViewModel.
 
-   True  
-   False  
+   True False
 5.
 
    ## The ___ layer avoids code duplication and encourages splitting responsibility to avoid large classes.
 
-   UI  
-   Domain  
-   Data  
+   UI Domain Data
 
-Submit answers
+<button class="button-primary devsite-quiz-submit-button" type="submit"> Submit answers </button>
 
-*error_outline*An error occurred when grading the quiz. Please try again.
+
+*error_outline* An error occurred when grading the quiz. Please try again.

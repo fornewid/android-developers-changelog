@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/data/keyvaluebackup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/llms.txt
+
 Android Backup Service provides cloud storage backup and restore for key-value
 data in your Android app. During a key-value backup operation, the app's backup
 data is passed to the device's backup transport. If the device is using the
@@ -32,24 +34,24 @@ agent is called by the Backup Manager both during backup and restore.
 To implement a backup agent, you must:
 
 1. Declare your backup agent in your manifest file with the
-   [`android:backupAgent`](https://developer.android.com/guide/topics/manifest/application-element#agent)
+   [`android:backupAgent`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#agent)
    attribute.
 
 2. Define a backup agent by doing one of the following:
 
-   - [Extending `BackupAgent`](https://developer.android.com/identity/data/keyvaluebackup#BackupAgent)
+   - [Extending `BackupAgent`](https://developer.android.com/identity/data/keyvaluebackup.md.txt#BackupAgent)
 
-     The [`BackupAgent`](https://developer.android.com/reference/android/app/backup/BackupAgent) class
+     The [`BackupAgent`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt) class
      provides the central interface that your app uses to communicate with the
      Backup Manager. If you extend this class directly, you must override
-     [`onBackup()`](https://developer.android.com/reference/android/app/backup/BackupAgent#onBackup(android.os.ParcelFileDescriptor,%20android.app.backup.BackupDataOutput,%20android.os.ParcelFileDescriptor))
+     [`onBackup()`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt#onBackup(android.os.ParcelFileDescriptor,%20android.app.backup.BackupDataOutput,%20android.os.ParcelFileDescriptor))
      and
-     [`onRestore()`](https://developer.android.com/reference/android/app/backup/BackupAgent#onRestore(android.app.backup.BackupDataInput,%20int,%20android.os.ParcelFileDescriptor))
+     [`onRestore()`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt#onRestore(android.app.backup.BackupDataInput,%20int,%20android.os.ParcelFileDescriptor))
      to handle the backup and restore operations for your data.
-   - [Extending `BackupAgentHelper`](https://developer.android.com/identity/data/keyvaluebackup#BackupAgentHelper)
+   - [Extending `BackupAgentHelper`](https://developer.android.com/identity/data/keyvaluebackup.md.txt#BackupAgentHelper)
 
      The
-     [`BackupAgentHelper`](https://developer.android.com/reference/android/app/backup/BackupAgentHelper)
+     [`BackupAgentHelper`](https://developer.android.com/reference/android/app/backup/BackupAgentHelper.md.txt)
      class provides a convenient wrapper around the `BackupAgent` class,
      minimizing the amount of code you need to write. In your
      `BackupAgentHelper`, you must use one or more helper objects, which
@@ -60,28 +62,30 @@ To implement a backup agent, you must:
 
      Android currently provides backup helpers that will back up and restore
      complete files from
-     [`SharedPreferences`](https://developer.android.com/reference/android/content/SharedPreferences) and
+     [`SharedPreferences`](https://developer.android.com/reference/android/content/SharedPreferences.md.txt) and
      [internal storage](https://developer.android.com/guide/topics/data/data-storage#filesInternal).
 
 ## Declare the backup agent in your manifest
 
 Once you've decided on the class name for your backup agent, declare it in your
 manifest using the `android:backupAgent` attribute in the
-[`<application>`](https://developer.android.com/guide/topics/manifest/application-element) tag.
+[`<application>`](https://developer.android.com/guide/topics/manifest/application-element.md.txt) tag.
 
 For example:
 
-    <manifest ... >
-        ...
-        <application android:label="MyApplication"
-                     android:backupAgent="MyBackupAgent">
-            <meta-data android:name="com.google.android.backup.api_key"
-                android:value="unused" />
-            <activity ... >
-                ...
-            </activity>
-        </application>
-    </manifest>
+```xml
+<manifest ... >
+    ...
+    <application android:label="MyApplication"
+                 android:backupAgent="MyBackupAgent">
+        <meta-data android:name="com.google.android.backup.api_key"
+            android:value="unused" />
+        <activity ... >
+            ...
+        </activity>
+    </application>
+</manifest>
+```
 
 To support older devices, we recommend adding the API key `<meta-data>`
 to your Android manifest file. The Android Backup Service no longer requires a
@@ -89,10 +93,10 @@ service key, but some older devices might still check for a key when backing
 up. Set `android:name` to `com.google.android.backup.api_key` and the
 `android:value` to `unused`.
 
-The [`android:restoreAnyVersion`](https://developer.android.com/guide/topics/manifest/application-element#restoreany) attribute takes a boolean value to
+The [`android:restoreAnyVersion`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#restoreany) attribute takes a boolean value to
 indicate whether you want to restore the app data regardless of the current app
 version compared to the version that produced the backup data. The default
-value is `false`. See [Check the restore data version](https://developer.android.com/identity/data/keyvaluebackup#RestoreVersion) for more
+value is `false`. See [Check the restore data version](https://developer.android.com/identity/data/keyvaluebackup.md.txt#RestoreVersion) for more
 information.
 
 ## Extend BackupAgentHelper
@@ -108,8 +112,8 @@ A backup helper is a specialized component that `BackupAgentHelper` summons to
 perform backup and restore operations for a particular type of data. The
 Android framework currently provides two different helpers:
 
-- [`SharedPreferencesBackupHelper`](https://developer.android.com/reference/android/app/backup/SharedPreferencesBackupHelper) to back up `SharedPreferences` files.
-- [`FileBackupHelper`](https://developer.android.com/reference/android/app/backup/FileBackupHelper) to back up files from internal storage.
+- [`SharedPreferencesBackupHelper`](https://developer.android.com/reference/android/app/backup/SharedPreferencesBackupHelper.md.txt) to back up `SharedPreferences` files.
+- [`FileBackupHelper`](https://developer.android.com/reference/android/app/backup/FileBackupHelper.md.txt) to back up files from internal storage.
 
 You can include multiple helpers in your `BackupAgentHelper`, but only one
 helper is needed for each data type. That is, if you have multiple
@@ -118,10 +122,10 @@ helper is needed for each data type. That is, if you have multiple
 
 For each helper you want to add to your `BackupAgentHelper`, you must do the
 following during your
-[`onCreate()`](https://developer.android.com/reference/android/app/backup/BackupAgent#onCreate()) method:
+[`onCreate()`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt#onCreate()) method:
 
 1. Instantiate an instance of the selected helper class. In the class constructor, you must specify the file(s) you want to back up.
-2. Call [`addHelper()`](https://developer.android.com/reference/android/app/backup/BackupAgentHelper#addHelper(java.lang.String,%20android.app.backup.BackupHelper)) to add the helper to your `BackupAgentHelper`.
+2. Call [`addHelper()`](https://developer.android.com/reference/android/app/backup/BackupAgentHelper.md.txt#addHelper(java.lang.String,%20android.app.backup.BackupHelper)) to add the helper to your `BackupAgentHelper`.
 
 The following sections describe how to create a backup agent using each of the
 available helpers.
@@ -136,38 +140,42 @@ complete backup agent using `BackupAgentHelper` looks like this:
 
 ### Kotlin
 
-    // The name of the SharedPreferences file
-    const val PREFS = "user_preferences"
+```kotlin
+// The name of the SharedPreferences file
+const val PREFS = "user_preferences"
 
-    // A key to uniquely identify the set of backup data
-    const val PREFS_BACKUP_KEY = "prefs"
+// A key to uniquely identify the set of backup data
+const val PREFS_BACKUP_KEY = "prefs"
 
-    class MyPrefsBackupAgent : BackupAgentHelper() {
-        override fun onCreate() {
-            // Allocate a helper and add it to the backup agent
-            SharedPreferencesBackupHelper(this, PREFS).also {
-                addHelper(PREFS_BACKUP_KEY, it)
-            }
+class MyPrefsBackupAgent : BackupAgentHelper() {
+    override fun onCreate() {
+        // Allocate a helper and add it to the backup agent
+        SharedPreferencesBackupHelper(this, PREFS).also {
+            addHelper(PREFS_BACKUP_KEY, it)
         }
     }
+}
+```
 
 ### Java
 
-    public class MyPrefsBackupAgent extends BackupAgentHelper {
-        // The name of the SharedPreferences file
-        static final String PREFS = "user_preferences";
+```java
+public class MyPrefsBackupAgent extends BackupAgentHelper {
+    // The name of the SharedPreferences file
+    static final String PREFS = "user_preferences";
 
-        // A key to uniquely identify the set of backup data
-        static final String PREFS_BACKUP_KEY = "prefs";
+    // A key to uniquely identify the set of backup data
+    static final String PREFS_BACKUP_KEY = "prefs";
 
-        // Allocate a helper and add it to the backup agent
-        @Override
-        public void onCreate() {
-            SharedPreferencesBackupHelper helper =
-                    new SharedPreferencesBackupHelper(this, PREFS);
-            addHelper(PREFS_BACKUP_KEY, helper);
-        }
+    // Allocate a helper and add it to the backup agent
+    @Override
+    public void onCreate() {
+        SharedPreferencesBackupHelper helper =
+                new SharedPreferencesBackupHelper(this, PREFS);
+        addHelper(PREFS_BACKUP_KEY, helper);
     }
+}
+```
 
 The `SharedPreferencesBackupHelper` includes all the code needed to back up and
 restore a `SharedPreferences` file.
@@ -183,9 +191,9 @@ specified files.
 
 When you instantiate a `FileBackupHelper`, you must include the name of one or
 more files that are saved to your app's internal storage, as specified by
-[`getFilesDir()`](https://developer.android.com/reference/android/content/ContextWrapper#getFilesDir()),
+[`getFilesDir()`](https://developer.android.com/reference/android/content/ContextWrapper.md.txt#getFilesDir()),
 which is the same location where
-[`openFileOutput()`](https://developer.android.com/reference/android/content/Context#openFileOutput(java.lang.String,%20int))
+[`openFileOutput()`](https://developer.android.com/reference/android/content/Context.md.txt#openFileOutput(java.lang.String,%20int))
 writes files.
 
 For example, to back up two files named `scores` and `stats`, a backup agent
@@ -193,39 +201,43 @@ using `BackupAgentHelper` looks like this:
 
 ### Kotlin
 
-    // The name of the file
-    const val TOP_SCORES = "scores"
-    const val PLAYER_STATS = "stats"
-    // A key to uniquely identify the set of backup data
-    const val FILES_BACKUP_KEY = "myfiles"
+```kotlin
+// The name of the file
+const val TOP_SCORES = "scores"
+const val PLAYER_STATS = "stats"
+// A key to uniquely identify the set of backup data
+const val FILES_BACKUP_KEY = "myfiles"
 
-    class MyFileBackupAgent : BackupAgentHelper() {
-        override fun onCreate() {
-            // Allocate a helper and add it to the backup agent
-            FileBackupHelper(this, TOP_SCORES, PLAYER_STATS).also {
-                addHelper(FILES_BACKUP_KEY, it)
-            }
+class MyFileBackupAgent : BackupAgentHelper() {
+    override fun onCreate() {
+        // Allocate a helper and add it to the backup agent
+        FileBackupHelper(this, TOP_SCORES, PLAYER_STATS).also {
+            addHelper(FILES_BACKUP_KEY, it)
         }
     }
+}
+```
 
 ### Java
 
-    public class MyFileBackupAgent extends BackupAgentHelper {
-        // The name of the file
-        static final String TOP_SCORES = "scores";
-        static final String PLAYER_STATS = "stats";
+```java
+public class MyFileBackupAgent extends BackupAgentHelper {
+    // The name of the file
+    static final String TOP_SCORES = "scores";
+    static final String PLAYER_STATS = "stats";
 
-        // A key to uniquely identify the set of backup data
-        static final String FILES_BACKUP_KEY = "myfiles";
+    // A key to uniquely identify the set of backup data
+    static final String FILES_BACKUP_KEY = "myfiles";
 
-        // Allocate a helper and add it to the backup agent
-        @Override
-        public void onCreate() {
-            FileBackupHelper helper = new FileBackupHelper(this,
-                    TOP_SCORES, PLAYER_STATS);
-            addHelper(FILES_BACKUP_KEY, helper);
-        }
+    // Allocate a helper and add it to the backup agent
+    @Override
+    public void onCreate() {
+        FileBackupHelper helper = new FileBackupHelper(this,
+                TOP_SCORES, PLAYER_STATS);
+        addHelper(FILES_BACKUP_KEY, helper);
     }
+}
+```
 
 The `FileBackupHelper` includes all the code necessary to back up and restore
 files that are saved to your app's internal storage.
@@ -239,15 +251,19 @@ the synchronized statements:
 
 ### Kotlin
 
-    // Object for intrinsic lock
-    companion object {
-        val sDataLock = Any()
-    }
+```kotlin
+// Object for intrinsic lock
+companion object {
+    val sDataLock = Any()
+}
+```
 
 ### Java
 
-    // Object for intrinsic lock
-    static final Object sDataLock = new Object();
+```java
+// Object for intrinsic lock
+static final Object sDataLock = new Object();
+```
 
 Then create a synchronized statement with this lock each time you read or write
 the files. For example, here's a synchronized statement for writing the latest
@@ -255,28 +271,32 @@ score in a game to a file:
 
 ### Kotlin
 
-    try {
-        synchronized(MyActivity.sDataLock) {
-            val dataFile = File(filesDir, TOP_SCORES)
-            RandomAccessFile(dataFile, "rw").apply {
-                writeInt(score)
-            }
+```kotlin
+try {
+    synchronized(MyActivity.sDataLock) {
+        val dataFile = File(filesDir, TOP_SCORES)
+        RandomAccessFile(dataFile, "rw").apply {
+            writeInt(score)
         }
-    } catch (e: IOException) {
-        Log.e(TAG, "Unable to write to file")
     }
+} catch (e: IOException) {
+    Log.e(TAG, "Unable to write to file")
+}
+```
 
 ### Java
 
-    try {
-        synchronized (MyActivity.sDataLock) {
-            File dataFile = new File(getFilesDir(), TOP_SCORES);
-            RandomAccessFile raFile = new RandomAccessFile(dataFile, "rw");
-            raFile.writeInt(score);
-        }
-    } catch (IOException e) {
-        Log.e(TAG, "Unable to write to file");
+```java
+try {
+    synchronized (MyActivity.sDataLock) {
+        File dataFile = new File(getFilesDir(), TOP_SCORES);
+        RandomAccessFile raFile = new RandomAccessFile(dataFile, "rw");
+        raFile.writeInt(score);
     }
+} catch (IOException e) {
+    Log.e(TAG, "Unable to write to file");
+}
+```
 
 You should synchronize your read statements with the same lock.
 
@@ -287,64 +307,68 @@ the following methods:
 
 ### Kotlin
 
-    @Throws(IOException::class)
-    override fun onBackup(
-            oldState: ParcelFileDescriptor,
-            data: BackupDataOutput,
-            newState: ParcelFileDescriptor
-    ) {
-        // Hold the lock while the FileBackupHelper performs back up
-        synchronized(MyActivity.sDataLock) {
-            super.onBackup(oldState, data, newState)
-        }
+```kotlin
+@Throws(IOException::class)
+override fun onBackup(
+        oldState: ParcelFileDescriptor,
+        data: BackupDataOutput,
+        newState: ParcelFileDescriptor
+) {
+    // Hold the lock while the FileBackupHelper performs back up
+    synchronized(MyActivity.sDataLock) {
+        super.onBackup(oldState, data, newState)
     }
+}
 
-    @Throws(IOException::class)
-    override fun onRestore(
-            data: BackupDataInput,
-            appVersionCode: Int,
-            newState: ParcelFileDescriptor
-    ) {
-        // Hold the lock while the FileBackupHelper restores the file
-        synchronized(MyActivity.sDataLock) {
-            super.onRestore(data, appVersionCode, newState)
-        }
+@Throws(IOException::class)
+override fun onRestore(
+        data: BackupDataInput,
+        appVersionCode: Int,
+        newState: ParcelFileDescriptor
+) {
+    // Hold the lock while the FileBackupHelper restores the file
+    synchronized(MyActivity.sDataLock) {
+        super.onRestore(data, appVersionCode, newState)
     }
+}
+```
 
 ### Java
 
-    @Override
-    public void onBackup(ParcelFileDescriptor oldState, BackupDataOutput data,
-              ParcelFileDescriptor newState) throws IOException {
-        // Hold the lock while the FileBackupHelper performs back up
-        synchronized (MyActivity.sDataLock) {
-            super.onBackup(oldState, data, newState);
-        }
+```java
+@Override
+public void onBackup(ParcelFileDescriptor oldState, BackupDataOutput data,
+          ParcelFileDescriptor newState) throws IOException {
+    // Hold the lock while the FileBackupHelper performs back up
+    synchronized (MyActivity.sDataLock) {
+        super.onBackup(oldState, data, newState);
     }
+}
 
-    @Override
-    public void onRestore(BackupDataInput data, int appVersionCode,
-            ParcelFileDescriptor newState) throws IOException {
-        // Hold the lock while the FileBackupHelper restores the file
-        synchronized (MyActivity.sDataLock) {
-            super.onRestore(data, appVersionCode, newState);
-        }
+@Override
+public void onRestore(BackupDataInput data, int appVersionCode,
+        ParcelFileDescriptor newState) throws IOException {
+    // Hold the lock while the FileBackupHelper restores the file
+    synchronized (MyActivity.sDataLock) {
+        super.onRestore(data, appVersionCode, newState);
     }
+}
+```
 
 ## Extend BackupAgent
 
 Most apps shouldn't need to extend the `BackupAgent` class directly, but should
-instead [extend `BackupAgentHelper`](https://developer.android.com/identity/data/keyvaluebackup#BackupAgentHelper) to take advantage of
+instead [extend `BackupAgentHelper`](https://developer.android.com/identity/data/keyvaluebackup.md.txt#BackupAgentHelper) to take advantage of
 the built-in helper classes that automatically back up and restore your files.
 However, you might extend `BackupAgent` directly to do the following:
 
-- **Version your data format.** For example, if you anticipate the need to revise the format in which you write your app data, you can build a backup agent to cross-check your app version during a restore operation and perform any necessary compatibility work if the version on the device is different than that of the backup data. For more information, see [Check the restore data version](https://developer.android.com/identity/data/keyvaluebackup#RestoreVersion).
+- **Version your data format.** For example, if you anticipate the need to revise the format in which you write your app data, you can build a backup agent to cross-check your app version during a restore operation and perform any necessary compatibility work if the version on the device is different than that of the backup data. For more information, see [Check the restore data version](https://developer.android.com/identity/data/keyvaluebackup.md.txt#RestoreVersion).
 - **Specify the portions of data to back up.** Instead of backing up an entire file, you can specify the portions of data to back up and how each portion is then restored to the device. This can also help you manage different versions, because you read and write your data as unique entities, rather than complete files.
 - **Back up data in a database.** If you have an SQLite database that you want to restore when the user re-installs your app, you need to build a custom `BackupAgent` that reads the appropriate data during a backup operation, then create your table and insert the data during a restore operation.
 
 If you don't need to perform any of the preceding tasks and want to back up
 complete files from `SharedPreferences` or internal storage, see
-[Extending `BackupAgentHelper`](https://developer.android.com/identity/data/keyvaluebackup#BackupAgentHelper).
+[Extending `BackupAgentHelper`](https://developer.android.com/identity/data/keyvaluebackup.md.txt#BackupAgentHelper).
 
 ### Required methods
 
@@ -352,18 +376,18 @@ When you create a `BackupAgent`, you must implement the following callback
 methods:
 
 `onBackup()`
-:   The Backup Manager calls this method after you [request a backup](https://developer.android.com/identity/data/keyvaluebackup#RequestingBackup). In this
+:   The Backup Manager calls this method after you [request a backup](https://developer.android.com/identity/data/keyvaluebackup.md.txt#RequestingBackup). In this
     method, you read your app data from the device and pass the data you want to
-    back up to the Backup Manager, as described in [Perform a back up](https://developer.android.com/identity/data/keyvaluebackup#PerformingBackup).
+    back up to the Backup Manager, as described in [Perform a back up](https://developer.android.com/identity/data/keyvaluebackup.md.txt#PerformingBackup).
 
 `onRestore()`
 
 :   The Backup Manager calls this method during a restore operation. This method
     delivers your backup data, which your app can use to restore its former
-    state, as described in [Perform a restore](https://developer.android.com/identity/data/keyvaluebackup#PerformingRestore).
+    state, as described in [Perform a restore](https://developer.android.com/identity/data/keyvaluebackup.md.txt#PerformingRestore).
 
     The system calls this method to restore any backup data when the user
-    re-installs your app, but your app can also [request a restore](https://developer.android.com/identity/data/keyvaluebackup#RequestingRestore).
+    re-installs your app, but your app can also [request a restore](https://developer.android.com/identity/data/keyvaluebackup.md.txt#RequestingRestore).
 
 ### Perform a back up
 
@@ -376,8 +400,8 @@ to the Backup Manager so it can be saved to cloud storage.
 Only the Backup Manager can call your backup agent's `onBackup()` method. Each
 time that your app data changes and you want to perform a backup, you must
 request a backup operation by calling
-[`dataChanged()`](https://developer.android.com/reference/android/app/backup/BackupManager#dataChanged()).
-See [Request a backup](https://developer.android.com/identity/data/keyvaluebackup#RequestingBackup) for more information.
+[`dataChanged()`](https://developer.android.com/reference/android/app/backup/BackupManager.md.txt#dataChanged()).
+See [Request a backup](https://developer.android.com/identity/data/keyvaluebackup.md.txt#RequestingBackup) for more information.
 
 **Tip** : While developing your app, you can initiate an immediate backup
 operation from the Backup Manager with the [`bmgr` tool](https://developer.android.com/tools/help/bmgr).
@@ -387,7 +411,7 @@ parameters:
 
 `oldState`
 :   An open, read-only
-    [`ParcelFileDescriptor`](https://developer.android.com/reference/android/os/ParcelFileDescriptor) pointing
+    [`ParcelFileDescriptor`](https://developer.android.com/reference/android/os/ParcelFileDescriptor.md.txt) pointing
     to the last backup state provided by your app. This is not the backup data
     from cloud storage, but a local representation of the data that was backed up
     the last time `onBackup()` was called, as defined by `newState` or from
@@ -397,7 +421,7 @@ parameters:
     has changed since the last backup.
 
 `data`
-:   A [`BackupDataOutput`](https://developer.android.com/reference/android/app/backup/BackupDataOutput)
+:   A [`BackupDataOutput`](https://developer.android.com/reference/android/app/backup/BackupDataOutput.md.txt)
     object, which you use to deliver your backup data to the Backup Manager.
 
 `newState`
@@ -419,44 +443,48 @@ Using these parameters, implement your `onBackup()` method to do the following:
 
    ### Kotlin
 
-       val instream = FileInputStream(oldState.fileDescriptor)
-       val dataInputStream = DataInputStream(instream)
-       try {
-           // Get the last modified timestamp from the state file and data file
-           val stateModified = dataInputStream.readLong()
-           val fileModified: Long = dataFile.lastModified()
-           if (stateModified != fileModified) {
-               // The file has been modified, so do a backup
-               // Or the time on the device changed, so be safe and do a backup
-           } else {
-               // Don't back up because the file hasn't changed
-               return
-           }
-       } catch (e: IOException) {
-           // Unable to read state file... be safe and do a backup
+   ```kotlin
+   val instream = FileInputStream(oldState.fileDescriptor)
+   val dataInputStream = DataInputStream(instream)
+   try {
+       // Get the last modified timestamp from the state file and data file
+       val stateModified = dataInputStream.readLong()
+       val fileModified: Long = dataFile.lastModified()
+       if (stateModified != fileModified) {
+           // The file has been modified, so do a backup
+           // Or the time on the device changed, so be safe and do a backup
+       } else {
+           // Don't back up because the file hasn't changed
+           return
        }
+   } catch (e: IOException) {
+       // Unable to read state file... be safe and do a backup
+   }
+   ```
 
    ### Java
 
-       // Get the oldState input stream
-       FileInputStream instream = new FileInputStream(oldState.getFileDescriptor());
-       DataInputStream in = new DataInputStream(instream);
+   ```java
+   // Get the oldState input stream
+   FileInputStream instream = new FileInputStream(oldState.getFileDescriptor());
+   DataInputStream in = new DataInputStream(instream);
 
-       try {
-           // Get the last modified timestamp from the state file and data file
-           long stateModified = in.readLong();
-           long fileModified = dataFile.lastModified();
+   try {
+       // Get the last modified timestamp from the state file and data file
+       long stateModified = in.readLong();
+       long fileModified = dataFile.lastModified();
 
-           if (stateModified != fileModified) {
-               // The file has been modified, so do a backup
-               // Or the time on the device changed, so be safe and do a backup
-           } else {
-               // Don't back up because the file hasn't changed
-               return;
-           }
-       } catch (IOException e) {
-           // Unable to read state file... be safe and do a backup
+       if (stateModified != fileModified) {
+           // The file has been modified, so do a backup
+           // Or the time on the device changed, so be safe and do a backup
+       } else {
+           // Don't back up because the file hasn't changed
+           return;
        }
+   } catch (IOException e) {
+       // Unable to read state file... be safe and do a backup
+   }
+   ```
 
    If nothing has changed and you don't need to back up, skip to step 3.
 2. If your data has changed, compared to `oldState`, write the current data to
@@ -469,12 +497,12 @@ Using these parameters, implement your `onBackup()` method to do the following:
 
    To add an entity to your backup dataset, you must:
    1. Call
-      [`writeEntityHeader()`](https://developer.android.com/reference/android/app/backup/BackupDataOutput#writeEntityHeader(java.lang.String,%20int)),
+      [`writeEntityHeader()`](https://developer.android.com/reference/android/app/backup/BackupDataOutput.md.txt#writeEntityHeader(java.lang.String,%20int)),
       passing a unique string key for the data you're about to write and the
       data size.
 
    2. Call
-      [`writeEntityData()`](https://developer.android.com/reference/android/app/backup/BackupDataOutput#writeEntityData(byte%5B%5D,%20int)),
+      [`writeEntityData()`](https://developer.android.com/reference/android/app/backup/BackupDataOutput.md.txt#writeEntityData(byte%5B%5D,%20int)),
       passing a byte buffer that contains your data and the number of bytes to
       write from the buffer, which should match the size passed to
       `writeEntityHeader()`.
@@ -484,32 +512,36 @@ Using these parameters, implement your `onBackup()` method to do the following:
 
    ### Kotlin
 
-       val buffer: ByteArray = ByteArrayOutputStream().run {
-           DataOutputStream(this).apply {
-               writeInt(playerName)
-               writeInt(playerScore)
-           }
-           toByteArray()
+   ```kotlin
+   val buffer: ByteArray = ByteArrayOutputStream().run {
+       DataOutputStream(this).apply {
+           writeInt(playerName)
+           writeInt(playerScore)
        }
-       val len: Int = buffer.size
-       data.apply {
-           writeEntityHeader(TOPSCORE_BACKUP_KEY, len)
-           writeEntityData(buffer, len)
-       }
+       toByteArray()
+   }
+   val len: Int = buffer.size
+   data.apply {
+       writeEntityHeader(TOPSCORE_BACKUP_KEY, len)
+       writeEntityData(buffer, len)
+   }
+   ```
 
    ### Java
 
-       // Create buffer stream and data output stream for our data
-       ByteArrayOutputStream bufStream = new ByteArrayOutputStream();
-       DataOutputStream outWriter = new DataOutputStream(bufStream);
-       // Write structured data
-       outWriter.writeUTF(playerName);
-       outWriter.writeInt(playerScore);
-       // Send the data to the Backup Manager using the BackupDataOutput
-       byte[] buffer = bufStream.toByteArray();
-       int len = buffer.length;
-       data.writeEntityHeader(TOPSCORE_BACKUP_KEY, len);
-       data.writeEntityData(buffer, len);
+   ```java
+   // Create buffer stream and data output stream for our data
+   ByteArrayOutputStream bufStream = new ByteArrayOutputStream();
+   DataOutputStream outWriter = new DataOutputStream(bufStream);
+   // Write structured data
+   outWriter.writeUTF(playerName);
+   outWriter.writeInt(playerScore);
+   // Send the data to the Backup Manager using the BackupDataOutput
+   byte[] buffer = bufStream.toByteArray();
+   int len = buffer.length;
+   data.writeEntityHeader(TOPSCORE_BACKUP_KEY, len);
+   data.writeEntityData(buffer, len);
+   ```
 
    Perform this for each piece of data that you want to back up. How you divide
    your data into entities is up to you. You might even use just one entity.
@@ -526,20 +558,24 @@ Using these parameters, implement your `onBackup()` method to do the following:
 
    ### Kotlin
 
-       val modified = dataFile.lastModified()
-       FileOutputStream(newState.fileDescriptor).also {
-           DataOutputStream(it).apply {
-               writeLong(modified)
-           }
+   ```kotlin
+   val modified = dataFile.lastModified()
+   FileOutputStream(newState.fileDescriptor).also {
+       DataOutputStream(it).apply {
+           writeLong(modified)
        }
+   }
+   ```
 
    ### Java
 
-       FileOutputStream outstream = new FileOutputStream(newState.getFileDescriptor());
-       DataOutputStream out = new DataOutputStream(outstream);
+   ```java
+   FileOutputStream outstream = new FileOutputStream(newState.getFileDescriptor());
+   DataOutputStream out = new DataOutputStream(outstream);
 
-       long modified = dataFile.lastModified();
-       out.writeLong(modified);
+   long modified = dataFile.lastModified();
+   out.writeLong(modified);
+   ```
 
 > [!CAUTION]
 > **Caution:** If your app data is saved to a file, make sure that you use synchronized statements while accessing the file so that your backup agent does not read the file while an activity in your app is also writing the file.
@@ -560,16 +596,16 @@ When the Backup Manager calls your `onRestore()` method, it passes three
 parameters:
 
 `data`
-:   A [`BackupDataInput`](https://developer.android.com/reference/android/app/backup/BackupDataInput) object,
+:   A [`BackupDataInput`](https://developer.android.com/reference/android/app/backup/BackupDataInput.md.txt) object,
     which lets you read your backup data.
 
 `appVersionCode`
 :   An integer representing the value of your app's
-    [`android:versionCode`](https://developer.android.com/guide/topics/manifest/manifest-element#vcode)
+    [`android:versionCode`](https://developer.android.com/guide/topics/manifest/manifest-element.md.txt#vcode)
     manifest attribute, as it was when this data was backed up. You can use this
     to cross-check the current app version and determine if the data format is
     compatible. For more information about using this to handle different
-    versions of restore data, see [Check the restore data version](https://developer.android.com/identity/data/keyvaluebackup#RestoreVersion).
+    versions of restore data, see [Check the restore data version](https://developer.android.com/identity/data/keyvaluebackup.md.txt#RestoreVersion).
 
 `newState`
 :   An open, read-write `ParcelFileDescriptor` pointing to a file in which you
@@ -581,18 +617,18 @@ parameters:
     device is restored.
 
 In your implementation of `onRestore()`, you should call
-[`readNextHeader()`](https://developer.android.com/reference/android/app/backup/BackupDataInput#readNextHeader())
+[`readNextHeader()`](https://developer.android.com/reference/android/app/backup/BackupDataInput.md.txt#readNextHeader())
 on the `data` to iterate through all entities in the dataset. For each entity
 found, do the following:
 
-1. Get the entity key with [`getKey()`](https://developer.android.com/reference/android/app/backup/BackupDataInput#getKey()).
+1. Get the entity key with [`getKey()`](https://developer.android.com/reference/android/app/backup/BackupDataInput.md.txt#getKey()).
 2. Compare the entity key to a list of known key values that you should have
    declared as static final strings inside your `BackupAgent` class. When the
    key matches one of your known key strings, enter into a statement to extract
    the entity data and save it to the device:
 
-   1. Get the entity data size with [`getDataSize()`](https://developer.android.com/reference/android/app/backup/BackupDataInput#getDataSize()) and create a byte array of that size.
-   2. Call [`readEntityData()`](https://developer.android.com/reference/android/app/backup/BackupDataInput#readEntityData(byte%5B%5D,%20int,%20int)) and pass it the byte array, which is where the data will go, and specify the start offset and the size to read.
+   1. Get the entity data size with [`getDataSize()`](https://developer.android.com/reference/android/app/backup/BackupDataInput.md.txt#getDataSize()) and create a byte array of that size.
+   2. Call [`readEntityData()`](https://developer.android.com/reference/android/app/backup/BackupDataInput.md.txt#readEntityData(byte%5B%5D,%20int,%20int)) and pass it the byte array, which is where the data will go, and specify the start offset and the size to read.
    3. Your byte array is now full. Read the data and write it to the device however you like.
 3. After you read and write your data back to the device, write the state of
    your data to the `newState` parameter the same as you do during
@@ -603,80 +639,84 @@ the previous section:
 
 ### Kotlin
 
-    @Throws(IOException::class)
-    override fun onRestore(data: BackupDataInput, appVersionCode: Int,
-                           newState: ParcelFileDescriptor) {
-        with(data) {
-            // There should be only one entity, but the safest
-            // way to consume it is using a while loop
-            while (readNextHeader()) {
-                when(key) {
-                    TOPSCORE_BACKUP_KEY -> {
-                        val dataBuf = ByteArray(dataSize).also {
-                            readEntityData(it, 0, dataSize)
-                        }
-                        ByteArrayInputStream(dataBuf).also {
-                            DataInputStream(it).apply {
-                                // Read the player name and score from the backup data
-                                playerName = readUTF()
-                                playerScore = readInt()
-                            }
-                            // Record the score on the device (to a file or something)
-                            recordScore(playerName, playerScore)
-                        }
+```kotlin
+@Throws(IOException::class)
+override fun onRestore(data: BackupDataInput, appVersionCode: Int,
+                       newState: ParcelFileDescriptor) {
+    with(data) {
+        // There should be only one entity, but the safest
+        // way to consume it is using a while loop
+        while (readNextHeader()) {
+            when(key) {
+                TOPSCORE_BACKUP_KEY -> {
+                    val dataBuf = ByteArray(dataSize).also {
+                        readEntityData(it, 0, dataSize)
                     }
-                    else -> skipEntityData()
+                    ByteArrayInputStream(dataBuf).also {
+                        DataInputStream(it).apply {
+                            // Read the player name and score from the backup data
+                            playerName = readUTF()
+                            playerScore = readInt()
+                        }
+                        // Record the score on the device (to a file or something)
+                        recordScore(playerName, playerScore)
+                    }
                 }
-            }
-        }
-
-        // Finally, write to the state blob (newState) that describes the restored data
-        FileOutputStream(newState.fileDescriptor).also {
-            DataOutputStream(it).apply {
-                writeUTF(playerName)
-                writeInt(mPlayerScore)
+                else -> skipEntityData()
             }
         }
     }
+
+    // Finally, write to the state blob (newState) that describes the restored data
+    FileOutputStream(newState.fileDescriptor).also {
+        DataOutputStream(it).apply {
+            writeUTF(playerName)
+            writeInt(mPlayerScore)
+        }
+    }
+}
+```
 
 ### Java
 
-    @Override
-    public void onRestore(BackupDataInput data, int appVersionCode,
-                          ParcelFileDescriptor newState) throws IOException {
-        // There should be only one entity, but the safest
-        // way to consume it is using a while loop
-        while (data.readNextHeader()) {
-            String key = data.getKey();
-            int dataSize = data.getDataSize();
+```java
+@Override
+public void onRestore(BackupDataInput data, int appVersionCode,
+                      ParcelFileDescriptor newState) throws IOException {
+    // There should be only one entity, but the safest
+    // way to consume it is using a while loop
+    while (data.readNextHeader()) {
+        String key = data.getKey();
+        int dataSize = data.getDataSize();
 
-            // If the key is ours (for saving top score). Note this key was used when
-            // we wrote the backup entity header
-            if (TOPSCORE_BACKUP_KEY.equals(key)) {
-                // Create an input stream for the BackupDataInput
-                byte[] dataBuf = new byte[dataSize];
-                data.readEntityData(dataBuf, 0, dataSize);
-                ByteArrayInputStream baStream = new ByteArrayInputStream(dataBuf);
-                DataInputStream in = new DataInputStream(baStream);
+        // If the key is ours (for saving top score). Note this key was used when
+        // we wrote the backup entity header
+        if (TOPSCORE_BACKUP_KEY.equals(key)) {
+            // Create an input stream for the BackupDataInput
+            byte[] dataBuf = new byte[dataSize];
+            data.readEntityData(dataBuf, 0, dataSize);
+            ByteArrayInputStream baStream = new ByteArrayInputStream(dataBuf);
+            DataInputStream in = new DataInputStream(baStream);
 
-                // Read the player name and score from the backup data
-                playerName = in.readUTF();
-                playerScore = in.readInt();
+            // Read the player name and score from the backup data
+            playerName = in.readUTF();
+            playerScore = in.readInt();
 
-                // Record the score on the device (to a file or something)
-                recordScore(playerName, playerScore);
-            } else {
-                // We don't know this entity key. Skip it. (Shouldn't happen.)
-                data.skipEntityData();
-            }
+            // Record the score on the device (to a file or something)
+            recordScore(playerName, playerScore);
+        } else {
+            // We don't know this entity key. Skip it. (Shouldn't happen.)
+            data.skipEntityData();
         }
-
-        // Finally, write to the state blob (newState) that describes the restored data
-        FileOutputStream outstream = new FileOutputStream(newState.getFileDescriptor());
-        DataOutputStream out = new DataOutputStream(outstream);
-        out.writeUTF(playerName);
-        out.writeInt(mPlayerScore);
     }
+
+    // Finally, write to the state blob (newState) that describes the restored data
+    FileOutputStream outstream = new FileOutputStream(newState.getFileDescriptor());
+    DataOutputStream out = new DataOutputStream(outstream);
+    out.writeUTF(playerName);
+    out.writeInt(mPlayerScore);
+}
+```
 
 In this example, the `appVersionCode` parameter passed to `onRestore()` is not
 used. However, you might want to use it if you've chosen to perform a backup
@@ -705,35 +745,39 @@ You can override this behavior using the `android:restoreAnyVersion` attribute:
 To help you handle different versions during a restore operation, the
 `onRestore()` method passes you the version code included with the restore
 dataset as the `appVersionCode` parameter. You can then query the current app's
-version code with the [`PackageInfo.versionCode`](https://developer.android.com/reference/android/content/pm/PackageInfo#versionCode) field. For example:
+version code with the [`PackageInfo.versionCode`](https://developer.android.com/reference/android/content/pm/PackageInfo.md.txt#versionCode) field. For example:
 
 ### Kotlin
 
-    val info: PackageInfo? = try {
-        packageManager.getPackageInfo(packageName, 0)
-    } catch (e: PackageManager.NameNotFoundException) {
-        null
-    }
+```kotlin
+val info: PackageInfo? = try {
+    packageManager.getPackageInfo(packageName, 0)
+} catch (e: PackageManager.NameNotFoundException) {
+    null
+}
 
-    val version: Int = info?.versionCode ?: 0
+val version: Int = info?.versionCode ?: 0
+```
 
 ### Java
 
-    PackageInfo info;
-    try {
-        String name = getPackageName();
-        info = getPackageManager().getPackageInfo(name, 0);
-    } catch (NameNotFoundException nnfe) {
-        info = null;
-    }
+```java
+PackageInfo info;
+try {
+    String name = getPackageName();
+    info = getPackageManager().getPackageInfo(name, 0);
+} catch (NameNotFoundException nnfe) {
+    info = null;
+}
 
-    int version;
-    if (info != null) {
-        version = info.versionCode;
-    }
+int version;
+if (info != null) {
+    version = info.versionCode;
+}
+```
 
 Then compare the `version` acquired from
-[`PackageInfo`](https://developer.android.com/reference/android/content/pm/PackageInfo) to the
+[`PackageInfo`](https://developer.android.com/reference/android/content/pm/PackageInfo.md.txt) to the
 `appVersionCode` passed into `onRestore()`.
 
 > [!CAUTION]
@@ -765,7 +809,7 @@ restore when your app is installed.
 ## Migrate to Auto Backup
 
 You can transition your app to full-data backups by setting
-[`android:fullBackupOnly`](https://developer.android.com/guide/topics/manifest/application-element#fullBackupOnly)
+[`android:fullBackupOnly`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#fullBackupOnly)
 to `true` in the `<application>` element in the manifest file. When running
 on a device with Android 5.1 (API level 22) or lower, your app ignores this
 value in the manifest, and continues performing key-value backups. When running
