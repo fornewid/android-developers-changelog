@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/android/server-access
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 We recommend that you use [GamesSignInClient](https://developers.google.com/android/reference/com/google/android/gms/games/GamesSignInClient)
 to authenticate players and securely pass the player's identity to the backend
 server. This enables your game to securely retrieve the player's identity and
@@ -17,20 +19,20 @@ code for an OAuth 2.0 token that the server can use to make calls to the
 Google Play Games Services API.
 
 For additional guidance on adding authentication in your games, see
-[Platform authentication for Android Games](https://developer.android.com/games/pgs/android/android-signin).
+[Platform authentication for Android Games](https://developer.android.com/games/pgs/android/android-signin.md.txt).
 
 The following steps are required for offline access:
 
 1. In the Google Play Console: Create a credential for your game server. The OAuth client type of the credential will be "web".
-2. In the Android app: As part of platform authentication, request a server auth code for your server's credential, and pass that to your server. The `GamesSigninClient` can request three OAuth 2.0 scopes when requesting server-side access to Play Games Services web APIs. The optional scopes are `EMAIL`, `PROFILE`, and `OPEN_ID`. The two default scopes are `DRIVE_APPFOLDER` and `GAMES_LITE`.
-3. On your game server: Exchange the server auth code for an OAuth access token using Google auth services, and then use this to call the Play Games Services [REST APIs](https://developer.android.com/games/services/web/api/rest).
+2. In the Android app: As part of platform authentication, request a server auth code for your server's credential, and pass that to your server. The `GamesSignInClient` can request three OAuth 2.0 scopes when requesting server-side access to Play Games Services web APIs. The optional scopes are `EMAIL`, `PROFILE`, and `OPEN_ID`. The two default scopes are `DRIVE_APPFOLDER` and `GAMES_LITE`.
+3. On your game server: Exchange the server auth code for an OAuth access token using Google auth services, and then use this to call the Play Games Services [REST APIs](https://developer.android.com/games/services/web/api/rest.md.txt).
 
 ## Before you begin
 
 You'll first need to add your game in the
 [Google Play Console](https://play.google.com/apps/publish/), as described in
-[Set Up Google Play Games Services](https://developer.android.com/games/pgs/console/enable-features), and
-integrate [Play Games Services platform authentication](https://developer.android.com/games/pgs/signin) with your game.
+[Set Up Google Play Games Services](https://developer.android.com/games/pgs/console/setup.md.txt), and
+integrate [Play Games Services platform authentication](https://developer.android.com/games/pgs/platform-authentication.md.txt) with your game.
 
 ## Create a server-side web app
 
@@ -39,13 +41,13 @@ support for Web games. However, it does provide backend server support
 for your Android game's server.
 
 If you want to use the
-[REST APIs for Google Play Games services](https://developer.android.com/games/services/web/api/rest)
+[REST APIs for Google Play Games services](https://developer.android.com/games/services/web/api/rest.md.txt)
 in your server-side app, follow these steps:
 
 1. In the [Google Play Console](https://google.play/business/), select a game.
 2. Go to **Play Games Services \> Setup and management \> Configuration**.
 3. Select *Add credential* to be brought to the *Add credential page* . Select *Game server* as the credential type and continue onto the *Authorization* section.
-   1. If your game server already has an OAuth client ID select it from the drop down menu. After saving your changes, move onto [the next section](https://developer.android.com/games/pgs/android/server-access#get_the_server_auth_code).
+   1. If your game server already has an OAuth client ID select it from the drop down menu. After saving your changes, move onto [the next section](https://developer.android.com/games/pgs/android/server-access.md.txt#get-auth-code).
    2. If you don't have an existing OAuth client ID for your game server, you can create one.
       1. Click *Create OAuth client* and follow the *Create OAuth Client ID* link.
       2. This will bring you to the Google Cloud Platform's *Create OAuth Client ID* page for your project associated with your game.
@@ -106,7 +108,7 @@ refresh tokens. Use the access token to call the Play Games Services API on
 behalf of the player and, optionally, store the refresh token to acquire a new
 access token when the access token expires.
 
-For more information about how Player IDs work, see [Next-generation Player IDs](https://developer.android.com/games/pgs/next-gen-player-ids).
+For more information about how Player IDs work, see [Next-generation Player IDs](https://developer.android.com/games/pgs/next-gen-player-ids.md.txt).
 
 The following code snippet shows how you might implement the server-side code in
 the Java programming language to exchange the server auth code for access
@@ -201,7 +203,7 @@ try {
     return ok ? HttpServletResponse.SC_OK :
             HttpServletResponse.SC_INTERNAL_SERVER_ERROR;
 
-  } catch (IOException e) {
+  } catch (IOException | GeneralSecurityException e) {
     e.printStackTrace();
   }
   return HttpServletResponse.SC_INTERNAL_SERVER_ERROR;
@@ -219,9 +221,36 @@ snippet shows the implementation in Java programming language.
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken.Payload;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
+import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse;
+import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
+import com.google.api.client.http.HttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import java.io.IOException;
+import java.security.GeneralSecurityException;
+import java.util.Collections;
+
+// Initialize a single shared, thread-safe HttpTransport and
+// GoogleIdTokenVerifier once so Google's public keys are cached across calls.
+private static final GoogleIdTokenVerifier VERIFIER = createVerifier();
+
+private static GoogleIdTokenVerifier createVerifier() {
+    try {
+        HttpTransport transport = GoogleNetHttpTransport.newTrustedTransport();
+        return new GoogleIdTokenVerifier.Builder(
+                transport, GsonFactory.getDefaultInstance())
+            // Specify the WEB_CLIENT_ID of the app that accesses the backend:
+            .setAudience(Collections.singletonList(WEB_CLIENT_ID))
+            // Or, if multiple clients access the backend:
+            //.setAudience(Arrays.asList(WEB_CLIENT_ID_1, WEB_CLIENT_ID_2, WEB_CLIENT_ID_3))
+            .build();
+    } catch (GeneralSecurityException | IOException e) {
+        throw new IllegalStateException(
+            "Failed to initialize GoogleIdTokenVerifier", e);
+    }
+}
 
 /**
- * Gets the GoogleIdTokenVerifier object and additional OAuth scopes.
+ * Verifies the ID token and extracts additional OAuth scopes.
  * If additional OAuth scopes are not requested, the idToken will be null.
  *
  * @param tokenResponse - the tokenResponse passed from the exchangeAuthCode
@@ -229,20 +258,17 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
  *
  **/
 
-void TokenVerifier(GoogleTokenResponse tokenResponse) {
+void TokenVerifier(GoogleTokenResponse tokenResponse)
+    throws GeneralSecurityException, IOException {
 
-    string idTokenString = tokenResponse.getIdToken();
+    String idTokenString = tokenResponse.getIdToken();
+    if (idTokenString == null) {
+        // Additional OAuth scopes were not requested.
+        return;
+    }
 
-    GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(transport, jsonFactory)
-        // Specify the WEB_CLIENT_ID of the app that accesses the backend:
-        .setAudience(Collections.singletonList(WEB_CLIENT_ID))
-        // Or, if multiple clients access the backend:
-        //.setAudience(Arrays.asList(WEB_CLIENT_ID_1, WEB_CLIENT_ID_2, WEB_CLIENT_ID_3))
-        .build();
+    GoogleIdToken idToken = VERIFIER.verify(idTokenString);
 
-    GoogleIdToken idToken = verifier.verify(idTokenString);
-
-    // The idToken can be null if additional OAuth scopes are not requested.
     if (idToken != null) {
         Payload payload = idToken.getPayload();
 
@@ -275,80 +301,79 @@ void TokenVerifier(GoogleTokenResponse tokenResponse) {
 
 ## Call REST APIs from the server
 
-See [REST APIs for Google Play Games services](https://developer.android.com/games/services/web/api/rest)
+See [REST APIs for Google Play Games services](https://developer.android.com/games/services/web/api/rest.md.txt)
 for a full description of API calls available.
 
-Examples of REST API calls that you may find useful include the following:
+Examples of REST API calls that you might find useful include the following:
 
 ### Player
 
-Want to get the authenticated with player's ID and profile data? Call
-[Players.get](https://developer.android.com/games/services/web/api/rest/v1/players/get)
+To get the authenticated player's ID and profile data, call [Players.get](https://developer.android.com/games/services/web/api/rest/v1/players/get.md.txt)
 with `'me'` as the ID.
 
 ### Friends
 
-See the [Friends](https://developer.android.com/games/pgs/friends) guide for details.
+See the [Friends](https://developer.android.com/games/pgs/friends.md.txt) guide for details.
 
 - To retrieve the player's list of friends, call
-  [Players.list](https://developer.android.com/games/services/web/api/rest/v1/players/list)
+  [Players.list](https://developer.android.com/games/services/web/api/rest/v1/players/list.md.txt)
   with `friends_all` as the `collection`.
 
 - To verify whether you have access to a friends list, call
-  [Players.get](https://developer.android.com/games/services/web/api/rest/v1/players/get)
+  [Players.get](https://developer.android.com/games/services/web/api/rest/v1/players/get.md.txt)
   with `me` as the `playerID`, and
   view the
-  [`profileSettings.friendsListVisibility`](https://developer.android.com/games/services/web/api/rest/v1/players#profileSettings.friendsListVisibility)
+  [`profileSettings.friendsListVisibility`](https://developer.android.com/games/services/web/api/rest/v1/players.md.txt#Player.FriendsListVisibility)
   field in the response.
 
 ### Achievements
 
-See the [Achievements](https://developer.android.com/games/pgs/achievements) guide for details.
+See the [Achievements](https://developer.android.com/games/pgs/achievements.md.txt) guide for details.
 
 - To get a list of current achievements, call
-  [AchievementDefinitions.list](https://developer.android.com/games/services/web/api/rest/v1/achievementDefinitions/list).
+  [AchievementDefinitions.list](https://developer.android.com/games/services/web/api/rest/v1/achievementDefinitions/list.md.txt).
 
 - Combine that with a call to
-  [Achievements.list](https://developer.android.com/games/services/web/api/rest/v1/achievements/list)
+  [Achievements.list](https://developer.android.com/games/services/web/api/rest/v1/achievements/list.md.txt)
   to find out which ones the player unlocked.
 
 - Call
-  [Achievements.unlock](https://developer.android.com/games/services/web/api/rest/v1/achievements/unlock)
+  [Achievements.unlock](https://developer.android.com/games/services/web/api/rest/v1/achievements/unlock.md.txt)
   to unlock a player achievement.
 
 - Call
-  [Achievements.increment](https://developer.android.com/games/services/web/api/rest/v1/achievements/increment)
+  [Achievements.increment](https://developer.android.com/games/services/web/api/rest/v1/achievements/increment.md.txt)
   to report progress on an achievement, and find out if the player unlocked it.
 
 - If you are debugging a game that hasn't reached production, you can call
-  [Achievements.reset](https://developer.android.com/games/services/management/api/achievements/reset)
+  [Achievements.reset](https://developer.android.com/games/services/management/api/achievements/reset.md.txt)
   or
-  [Achievements.resetAll](https://developer.android.com/games/services/management/api/achievements/resetAll)
+  [Achievements.resetAll](https://developer.android.com/games/services/management/api/achievements/resetAll.md.txt)
   from the Management APIs to reset achievements to their original state.
 
 ### Leaderboards
 
-See the [Leaderboards](https://developer.android.com/games/pgs/leaderboards) guide for details.
+See the [Leaderboards](https://developer.android.com/games/pgs/leaderboards.md.txt) guide for details.
 
 - To get a list of all scoreboards in the game, call
-  [Leaderboards.list](https://developer.android.com/games/services/web/api/rest/v1/leaderboards/list).
+  [Leaderboards.list](https://developer.android.com/games/services/web/api/rest/v1/leaderboards/list.md.txt).
 
 - If a player is done with a game, you can submit their score to
-  [Scores.submit](https://developer.android.com/games/services/web/api/rest/v1/scores/submit)
+  [Scores.submit](https://developer.android.com/games/services/web/api/rest/v1/scores/submit.md.txt)
   and find out if it is a new high score.
 
 - To display a leaderboard, get the data from
-  [Scores.list](https://developer.android.com/games/services/web/api/rest/v1/scores/list)
+  [Scores.list](https://developer.android.com/games/services/web/api/rest/v1/scores/list.md.txt)
   and show it to the user.
 
-- Use [Scores.listWindow](https://developer.android.com/games/services/web/api/rest/v1/scores/listWindow)
+- Use [Scores.listWindow](https://developer.android.com/games/services/web/api/rest/v1/scores/listWindow.md.txt)
   to find an assortment of scores close to the user's high score.
 
 - To get more information about the player's score in a particular leaderboard
   (for example, if the player is in the top 12% of all players), call
-  [Scores.get](https://developer.android.com/games/services/web/api/rest/v1/scores/get).
+  [Scores.get](https://developer.android.com/games/services/web/api/rest/v1/scores/get.md.txt).
 
 - If you are debugging a game, you can call
-  [Scores.reset](https://developer.android.com/games/services/management/api/scores/reset)
+  [Scores.reset](https://developer.android.com/games/services/management/api/scores/reset.md.txt)
   from the Management APIs to reset all scores for that player from a particular
   leaderboard.

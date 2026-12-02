@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/skills_add
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Installs a specific skill by its ID to your environment.
 
 ## Usage
 
-    android skills add [-h] [--agent=PARAM] [--all] [--project=PARAM] [<skill>]
+```bash
+android skills add [-h] [--agent=PARAM] [--all] [--project=PARAM] [<skill>]
+```
 
 ## Options
 
@@ -50,8 +54,12 @@ are installed by default for Gemini and Antigravity at
 
 Install the `edge-to-edge` skill for Gemini:
 
-    android skills add --agent=gemini edge-to-edge
+```bash
+android skills add --agent=gemini edge-to-edge
+```
 
 Install all official Android skills for all detected agents:
 
-    android skills add --all
+```bash
+android skills add --all
+```

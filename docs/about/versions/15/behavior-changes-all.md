@@ -49,7 +49,7 @@ Historically, Android has only supported 4 KB memory page sizes, which has
 optimized system memory performance for the average amount of total memory that
 Android devices have typically had. Beginning with Android 15, AOSP supports
 devices that are configured to use a page size of 16 KB (16 KB
-devices). If your app uses any [NDK](https://developer.android.com/ndk.md.txt) libraries, either directly
+devices). If your app uses any [NDK](https://developer.android.com/ndk) libraries, either directly
 or indirectly through an SDK, then you will need to rebuild your app for it to
 work on these 16 KB devices.
 

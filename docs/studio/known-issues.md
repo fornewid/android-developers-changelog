@@ -299,7 +299,9 @@ device.
 #### \[Mac OS only\] Incremental updates are not applied due to an issue with Gradle file watching on projects saved under `/System/Volumes/Data`
 
 [Gradle issue 18149](https://github.com/gradle/gradle/issues/18149) affects
-Android Gradle Plugin versions 7.0 and higher because they [require Gradle version 7.0 and higher](https://developer.android.com/studio/releases/gradle-plugin#updating-gradle). Starting in Gradle 7.0, file watching is enabled by default.
+Android Gradle Plugin versions 7.0 and higher because they [require Gradle
+version 7.0 and higher](https://developer.android.com/build/releases/about-agp#updating-gradle). Starting in Gradle 7.0, file watching is enabled
+by default.
 If you are working on Mac OS and your project is saved under
 `/System/Volumes/Data`, Gradle file watching will not properly track file changes.
 This will cause the Build System to not see any file changes and it will

@@ -172,8 +172,8 @@ unique string for the capability name in the
 `res/values/wear.xml` file.
 
 
-For example, in your mobile module, the `wear.xml` file
-could include the following:
+For example, in your mobile module, the `res/values/wear.xml` file
+includes the following:
 
 ```xml
 <resources xmlns:tools="http://schemas.android.com/tools"
@@ -185,7 +185,7 @@ could include the following:
 ```
 
 
-In your Wear OS module, the `wear.xml` file includes a
+In your Wear OS module, the `res/values/wear.xml` file includes a
 different value for the capability name,
 such as the following:
 
@@ -196,6 +196,24 @@ such as the following:
         <item>verify_remote_example_wear_app</item>
     </string-array>
 </resources>
+```
+
+
+Because Google Play services reads `android_wear_capabilities`
+directly, rather than the code in your app that references them, the resource
+shrinker can treat the array in the XML file as unused and remove it. Resource
+shrinking ignores the
+[`tools:keep`](https://developer.android.com/studio/write/tool-attributes.md.txt#toolskeep)
+attribute in `res/values/` files such as
+`res/values/wear.xml`. To keep the capability array during
+[resource
+shrinking](https://developer.android.com/topic/performance/app-optimization/customize-which-resources-to-keep), add a separate XML file in the `res/raw/` directory
+of each module, such as `res/raw/keep.xml`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@array/android_wear_capabilities" />
 ```
 
 

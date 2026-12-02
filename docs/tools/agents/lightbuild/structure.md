@@ -4,8 +4,10 @@ url: https://developer.android.com/tools/agents/lightbuild/structure
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/lightbuild/llms.txt
+
 > [!WARNING]
-> **Experimental:** Lightbuild is an experimental preview. Its design is still evolving, and it doesn't yet support all Android build features. For production apps, existing projects, or ambitious new apps, continue using Kotlin DSL. The Lightbuild preview is best suited for small apps, prototypes, and demos. For details about what it supports, see the [Kotlin DSL comparison](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison#module-type) and the [release notes](https://developer.android.com/tools/agents/lightbuild/release-notes).
+> **Experimental:** Lightbuild is an experimental preview. Its design is still evolving, and it doesn't yet support all Android build features. For production apps, existing projects, or ambitious new apps, continue using Kotlin DSL. The Lightbuild preview is best suited for small apps, prototypes, and demos. For details about what it supports, see the [Kotlin DSL comparison](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison.md.txt#module-type) and the [release notes](https://developer.android.com/tools/agents/lightbuild/release-notes.md.txt).
 
 A Lightbuild project separates app assembly from app code: an app module (or
 "app shell") assembles your app, and library modules contain your app's
@@ -30,7 +32,7 @@ modules:
 The project has three build config files: a `project.lightbuild.yaml` file in
 the root directory, and a `lightbuild.yaml` file in each module. Each module
 also has a `resolved.deps` file. For details about the settings in each config
-file, see the [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema).
+file, see the [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema.md.txt).
 
 ## App module
 
@@ -91,30 +93,36 @@ following modules:
 The paid version's `app-paid/lightbuild.yaml` file depends on all the paid
 version's modules:
 
-    android:
-      applicationId: com.example.myapp.paid
-      dependencies:
-        module:
-          - //core
-          - //di-paid
-          - //premium
+```yaml
+android:
+  applicationId: com.example.myapp.paid
+  dependencies:
+    module:
+      - //core
+      - //di-paid
+      - //premium
+```
 
 The free version's `app-free/lightbuild.yaml` file depends on the shared `core`
 module and its own DI module, and leaves out the `premium` module:
 
-    android:
-      applicationId: com.example.myapp.free
-      dependencies:
-        module:
-          - //core
-          - //di-free
+```yaml
+android:
+  applicationId: com.example.myapp.free
+  dependencies:
+    module:
+      - //core
+      - //di-free
+```
 
 Each app module has its own settings, such as its application ID and release
 signing, so you can build, install, and publish each version separately. To
 build a specific version, specify its app module when running the `build`
 command. For example:
 
-    lightbuild build app-free
+```bash
+lightbuild build app-free
+```
 
 ## Resolved dependencies
 
@@ -132,11 +140,13 @@ To lock your dependencies, for example in a CI build, add the
 this flag, the command fails if a `resolved.deps` file doesn't match the
 module's dependencies, instead of updating the file:
 
-    lightbuild resolve --locked-dependencies
+```bash
+lightbuild resolve --locked-dependencies
+```
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema)
-- [Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands)
-- [Compare Lightbuild with Kotlin DSL](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison)
+- [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema.md.txt)
+- [Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands.md.txt)
+- [Compare Lightbuild with Kotlin DSL](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison.md.txt)

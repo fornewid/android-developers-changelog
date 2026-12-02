@@ -4,9 +4,11 @@ url: https://developer.android.com/training/cars/testing/aaos-on-pixel
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/testing/llms.txt
+
 ![Android Automotive OS running on Pixel Tablet](https://developer.android.com/static/training/cars/images/aaos-on-pixel.png)
 
-In addition to the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator),
+In addition to the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator.md.txt),
 [Pixel Tablet](https://store.google.com/product/pixel_tablet) can be used as a physical hardware device to test
 your app on Android Automotive OS.
 
@@ -17,13 +19,13 @@ inclusion on an allow list. You can submit the [Android Automotive OS on Pixel
 Tablet access form](https://goo.gle/Tablet-AAOS) to gain access.
 
 > [!NOTE]
-> **Note:** When filling out the form, if you are signed into your Google Account, the email associated with your account isn't included when you submit the form. Only the email address you provide for the first question is submitted.
+> **Note:** When filling out the form, if you are signed into your Google Account, the email associated with your account isn't included when you submit the form. Only the email address you provide for the first question is submitted. The email address you provide must be associated with a Google Account. If your email isn't already associated with a Google Account, [create one first](https://accounts.google.com/SignUpWithoutGmail).
 
 ## System images
 
 The following targets have builds available on the `git_udc-car-release` branch:
 
-| Target | `adb` root | [Google Play services](https://developer.android.com/training/cars/platforms/automotive-os/google-play/google-services) | [Google Automotive App Host](https://play.google.com/store/apps/details?id=com.google.android.apps.automotive.templates.host) | Google Play Store | Google Maps | Google Assistant | [Android Auto](https://developer.android.com/training/cars/testing/aaos-on-pixel#android-auto) |
+| Target | `adb` root | [Google Play services](https://developer.android.com/training/cars/platforms/automotive-os/google-play/google-services.md.txt) | [Google Automotive App Host](https://play.google.com/store/apps/details?id=com.google.android.apps.automotive.templates.host) | Google Play Store | Google Maps | Google Assistant | [Android Auto](https://developer.android.com/training/cars/testing/aaos-on-pixel.md.txt#android-auto) |
 |---|---|---|---|---|---|---|---|
 | `tangorpro_car_ext-user` |   | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `tangorpro_car_ext-userdebug` | ✔ | ✔ | ✔ |   |   |   |   |
@@ -31,7 +33,7 @@ The following targets have builds available on the `git_udc-car-release` branch:
 The following targets have builds available on the
 `git_internal-android15-automotiveos-release` branch:
 
-| Target | `adb` root | [Google Play services](https://developer.android.com/training/cars/platforms/automotive-os/google-play/google-services) | [Google Automotive App Host](https://play.google.com/store/apps/details?id=com.google.android.apps.automotive.templates.host) | Google Play Store | Google Maps | Gemini | [Android Auto](https://developer.android.com/training/cars/testing/aaos-on-pixel#android-auto) |
+| Target | `adb` root | [Google Play services](https://developer.android.com/training/cars/platforms/automotive-os/google-play/google-services.md.txt) | [Google Automotive App Host](https://play.google.com/store/apps/details?id=com.google.android.apps.automotive.templates.host) | Google Play Store | Google Maps | Gemini | [Android Auto](https://developer.android.com/training/cars/testing/aaos-on-pixel.md.txt#android-auto) |
 |---|---|---|---|---|---|---|---|
 | `tangorpro_car_ext-user` |   | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `tangorpro_car_ext-userdebug` | ✔ |   |   |   |   |   |   |
@@ -41,7 +43,7 @@ The following targets have builds available on the
 To flash your device, follow the steps detailed in [Flash with Android Flash
 Tool](https://source.android.com/docs/setup/build/flash). Make sure you're signed in to the tool using the Google
 Account that's enrolled in the program, or you won't see the builds. When asked
-to select a build, select one from [System images](https://developer.android.com/training/cars/testing/aaos-on-pixel#system-images) that fits your needs.
+to select a build, select one from [System images](https://developer.android.com/training/cars/testing/aaos-on-pixel.md.txt#system-images) that fits your needs.
 
 ### Return to public build
 
@@ -56,11 +58,11 @@ Android Automotive OS, open the Android Auto app from the launcher grid on the
 tablet and follow the onscreen instructions to pair using Bluetooth.
 
 > [!CAUTION]
-> **Caution:** There are [known issues with wired connections](https://developer.android.com/training/cars/testing/aaos-on-pixel#issues-android-auto). Use a wireless connection if possible.
+> **Caution:** There are [known issues with wired connections](https://developer.android.com/training/cars/testing/aaos-on-pixel.md.txt#issues-android-auto). Use a wireless connection if possible.
 
 ## Emulate hardware state
 
-As with the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator#emulate-state),
+As with the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator.md.txt#emulate-state),
 the Android Automotive OS image for Pixel Tablet supports emulating hardware
 state.
 
@@ -75,7 +77,7 @@ state.
 On `userdebug` images (UAA1.250207.001 or higher), you can simulate driving
 by using the Quick Settings menu:
 
-1. Enable [Developer options](https://developer.android.com/studio/debug/dev-options).
+1. Enable [Developer options](https://developer.android.com/studio/debug/dev-options.md.txt).
 2. In the Quick Settings menu, toggle **Set driving**, as shown in the following image:
 
 ![Simulate driving with the Quick Settings menu](https://developer.android.com/static/training/cars/images/quick-setting.png) Quick Settings menu
@@ -84,26 +86,30 @@ by using the Quick Settings menu:
 
 To simulate a driving state using `adb`, you can use the following command:
 
-    adb shell cmd car_service inject-vhal-event 0x11600207 30 -t 2000 \
-    && adb shell cmd car_service inject-vhal-event 0x11400400 8 \
-    && adb shell cmd car_service inject-vhal-event 0x11200402 false
+```bash
+adb shell cmd car_service inject-vhal-event 0x11600207 30 -t 2000 \
+&& adb shell cmd car_service inject-vhal-event 0x11400400 8 \
+&& adb shell cmd car_service inject-vhal-event 0x11200402 false
+```
 
 This command does three things:
 
-1. Sets [`PREF_VEHICLE_SPEED`](https://developer.android.com/reference/android/car/VehiclePropertyIds#PERF_VEHICLE_SPEED) to 30 meters per second (about 67 mph or 108 km/h), ramping the change over 2 seconds.
-2. Sets [`GEAR_SELECTION`](https://developer.android.com/reference/android/car/VehiclePropertyIds#GEAR_SELECTION) to [`GEAR_DRIVE`](https://developer.android.com/reference/android/car/VehicleGear#GEAR_DRIVE).
-3. Sets [`PARKING_BRAKE_ON`](https://developer.android.com/reference/android/car/VehiclePropertyIds#PARKING_BRAKE_ON) to `false`.
+1. Sets [`PREF_VEHICLE_SPEED`](https://developer.android.com/reference/android/car/VehiclePropertyIds.md.txt#PERF_VEHICLE_SPEED) to 30 meters per second (about 67 mph or 108 km/h), ramping the change over 2 seconds.
+2. Sets [`GEAR_SELECTION`](https://developer.android.com/reference/android/car/VehiclePropertyIds.md.txt#GEAR_SELECTION) to [`GEAR_DRIVE`](https://developer.android.com/reference/android/car/VehicleGear.md.txt#GEAR_DRIVE).
+3. Sets [`PARKING_BRAKE_ON`](https://developer.android.com/reference/android/car/VehiclePropertyIds.md.txt#PARKING_BRAKE_ON) to `false`.
 
 To simulate a parked state (the default state upon boot), you can use the
 following command:
 
-    adb shell dumpsys car_service inject-vhal-event 0x11600207 0 \
-    && adb shell dumpsys car_service inject-vhal-event 0x11400400 4
+```bash
+adb shell dumpsys car_service inject-vhal-event 0x11600207 0 \
+&& adb shell dumpsys car_service inject-vhal-event 0x11400400 4
+```
 
 This command does two things:
 
-1. Sets [`PREF_VEHICLE_SPEED`](https://developer.android.com/reference/android/car/VehiclePropertyIds#PERF_VEHICLE_SPEED) to 0 meters per second (stopped).
-2. Sets [`GEAR_SELECTION`](https://developer.android.com/reference/android/car/VehiclePropertyIds#GEAR_SELECTION) to [`GEAR_PARK`](https://developer.android.com/reference/android/car/VehicleGear#GEAR_PARK).
+1. Sets [`PREF_VEHICLE_SPEED`](https://developer.android.com/reference/android/car/VehiclePropertyIds.md.txt#PERF_VEHICLE_SPEED) to 0 meters per second (stopped).
+2. Sets [`GEAR_SELECTION`](https://developer.android.com/reference/android/car/VehiclePropertyIds.md.txt#GEAR_SELECTION) to [`GEAR_PARK`](https://developer.android.com/reference/android/car/VehicleGear.md.txt#GEAR_PARK).
 
 > [!NOTE]
 > **Note:** You can create an [alias](https://en.wikipedia.org/wiki/Alias_(command)) for each command to simplify their use.
@@ -127,16 +133,16 @@ star for an issue in the tracker. For more information, see
 ### Location
 
 Because the Pixel Tablet doesn't have a GPS sensor and Android Automotive OS
-devices [aren't required to support network location](https://developer.android.com/training/cars/platforms/automotive-os/coarse-location), Pixel Tablets running
+devices [aren't required to support network location](https://developer.android.com/training/cars/platforms/automotive-os/coarse-location.md.txt), Pixel Tablets running
 Android Automotive OS don't report their own location.
 
 > [!IMPORTANT]
-> **Important:** All cars with Google built-in must have a GPS receiver and make location information accessible to apps. In addition to the options in this section, you can also use the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator) to test any location-based experiences using the [location extended controls](https://developer.android.com/studio/run/emulator-extended-controls#location).
+> **Important:** All cars with Google built-in must have a GPS receiver and make location information accessible to apps. In addition to the options in this section, you can also use the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator.md.txt) to test any location-based experiences using the [location extended controls](https://developer.android.com/studio/run/emulator-extended-controls.md.txt#location).
 
 #### Mock location using an app
 
-To test an app that requires location readings, [enable developer options](https://developer.android.com/studio/debug/dev-options#enable)
-and [install a mock location app](https://developer.android.com/studio/debug/dev-options#debugging).
+To test an app that requires location readings, [enable developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable)
+and [install a mock location app](https://developer.android.com/studio/debug/dev-options.md.txt#debugging).
 
 #### Mock location using `adb`
 
@@ -151,7 +157,7 @@ commands:
 
     # Add a mock location provider named PROVIDER_NAME
     # If your app uses a specific type of location provider, you should use the standard
-    # name of that provider, such as https://developer.android.com/reference/android/location/LocationManager#FUSED_PROVIDER, https://developer.android.com/reference/android/location/LocationManager#GPS_PROVIDER, https://developer.android.com/reference/android/location/LocationManager#NETWORK_PROVIDER, or https://developer.android.com/reference/android/location/LocationManager#PASSIVE_PROVIDER
+    # name of that provider, such as "fused", "gps", "network", or "passive"
     adb shell cmd location providers add-test-provider PROVIDER_NAME
 
     # Use the mock location provider named PROVIDER_NAME
@@ -225,7 +231,7 @@ This release has builds available on the `git_udc-car-release` branch.
 
 #### Updates
 
-- Adds support for [Car Ready Mobile Apps](https://developer.android.com/training/cars/car-ready-mobile-apps#test).
+- Adds support for [Car Ready Mobile Apps](https://developer.android.com/training/cars/car-ready-mobile-apps.md.txt#test).
 - Improves audio stability for volume control.
 - Disables wake up from unplugging a USB cable and performing a tap gesture to reduce battery consumption.
 - Enables camera services.

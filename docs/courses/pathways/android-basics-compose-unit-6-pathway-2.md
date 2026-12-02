@@ -73,4 +73,4 @@ Great job! You completed this pathway and learned about persisting data with the
 ## Quiz
 
 Test your knowledge and earn your Room badge.
-[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-2/android-basics-compose-unit-6-pathway-2.md.txt)
+[Take the quiz](https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-2/android-basics-compose-unit-6-pathway-2)

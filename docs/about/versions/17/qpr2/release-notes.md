@@ -89,7 +89,7 @@ source: md.txt
 
 ### Android 17 QPR 2 Beta 7.1 (October 2026)
 
-Building on the [initial release of Android 17](https://developer.android.com/about/versions/17.md.txt), we continue to
+Building on the [initial release of Android 17](https://developer.android.com/about/versions/17), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to

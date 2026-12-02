@@ -202,7 +202,9 @@ the following modifications to your app project:
      ```
    - If you override the `Application`
      class but it's not possible to change the base class, then
-     instead override the [`attachBaseContext()`](https://developer.android.com/reference/android/content/ContextWrapper.md.txt#attachBaseContext(android.content.Context)) method and call `MultiDex.install(this)` to enable
+     instead override the
+     [`attachBaseContext()`](https://developer.android.com/reference/android/content/ContextWrapper.md.txt#attachBaseContext(android.content.Context))
+     method and call `MultiDex.install(this)` to enable
      multidex:
 
      ### Kotlin
@@ -251,9 +253,9 @@ The multidex library has some known limitations.
 When you incorporate the library into your app build configuration, consider the following:
 
 - The installation of DEX files during startup onto a device's data partition is complex and can result in Application Not Responding (ANR) errors if the secondary DEX files are large. To avoid this issue, [enable code shrinking](https://developer.android.com/studio/build/shrink-code) to minimize the size of DEX files and remove unused portions of code.
-- When running on versions prior to Android 5.0 (API level 21), using multidex is not enough to work around the linearalloc limit ([issue 37008143](https://issuetracker.google.com/issues/37008143)). This limit was increased in Android 4.0 (API level 14), but that didn't solve the issue completely.
-
-  <br />
+- When running on versions prior to Android 5.0 (API level 21), using
+  multidex is not enough to work around the linearalloc limit ([issue 37008143](https://issuetracker.google.com/issues/37008143)). This limit was increased in
+  Android 4.0 (API level 14), but that didn't solve the issue completely.
 
   On versions lower than Android 4.0, you might reach the linearalloc limit before
   reaching the DEX index limit. So if you are targeting API levels lower than
@@ -280,7 +282,9 @@ required in the primary DEX file.
 
 If you receive `java.lang.NoClassDefFoundError`, you
 must manually specify the additional classes required in the primary DEX
-file by declaring them with the [`multiDexKeepProguard`](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/VariantDimension.md.txt#multiDexKeepProguard()) property in your build type. If a class is matched in
+file by declaring them with the
+[`multiDexKeepProguard`](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/VariantDimension.md.txt#multiDexKeepProguard())
+property in your build type. If a class is matched in
 the `multiDexKeepProguard` file, then that class
 is added to the primary DEX file.
 
@@ -354,9 +358,14 @@ Pre-dexing relies on an ART format available only on Android 5.0
 when deploying your app to a device running Android 5.0 (API level 21) or higher.
 However, if you're running Gradle builds from the command line, you need to set the
 `minSdkVersion` to 21 or higher to enable pre-dexing.
-To preserve settings for your production build, you can create two versions of your app [using product flavors](https://developer.android.com/studio/build/build-variants#product-flavors)---one version with a development flavor and one version with a release flavor---with different values for `minSdkVersion`, as shown:
 
-<br />
+
+To preserve settings for your
+production build, you can create two versions of your app
+[using product flavors](https://developer.android.com/studio/build/build-variants#product-flavors)---one version
+with a development flavor and one version with a release flavor---with
+different values for `minSdkVersion`,
+as shown:
 
 ### Groovy
 

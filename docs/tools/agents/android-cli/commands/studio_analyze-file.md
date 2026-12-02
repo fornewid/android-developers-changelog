@@ -4,17 +4,21 @@ url: https://developer.android.com/tools/agents/android-cli/commands/studio_anal
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Analyzes a file in Android Studio.
 
 ## Usage
 
-    android studio analyze-file [-h] [--pid=PARAM] [--project=PARAM] <path>
+```bash
+android studio analyze-file [-h] [--pid=PARAM] [--project=PARAM] <path>
+```
 
 ## Options
 
 - `-h,--help` - Shows the help message for the specified command.
 - `--pid=PARAM` - The PID of the Android Studio instance to connect to.
-- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check) to get the names of available projects.
+- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check.md.txt) to get the names of available projects.
 
 `android` options:
 
@@ -38,6 +42,8 @@ Requires Android Studio Quail 2 or higher.
 
 Analyze `MainActivity.kt` in the `MyApplication` project:
 
-    android studio analyze-file \
-      --project=MyApplication \
-      app/src/main/java/com/example/myapp/MainActivity.kt
+```bash
+android studio analyze-file \
+  --project=MyApplication \
+  app/src/main/java/com/example/myapp/MainActivity.kt
+```

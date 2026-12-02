@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Disconnects a remote device.
 
 ## Usage
 
-    android device remote disconnect [-h] <reservation-id>
+```bash
+android device remote disconnect [-h] <reservation-id>
+```
 
 ## Options
 
@@ -38,4 +42,6 @@ can connect to the device again with `android device remote connect`.
 
 Disconnect the device of reservation `abc123`:
 
-    android device remote disconnect abc123 --project=my-project
+```bash
+android device remote disconnect abc123 --project=my-project
+```

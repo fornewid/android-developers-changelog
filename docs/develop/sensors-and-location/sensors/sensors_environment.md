@@ -44,17 +44,14 @@ acquire data from these sensors you first create an instance of the `SensorManag
 Then you register a sensor listener in the `onResume()` method, and start handling incoming sensor data in the `onSensorChanged()` callback method. The
 following code shows you how to do this:
 
-### Kotlin
-
 ```kotlin
-class SensorActivity : Activity(), SensorEventListener {
+class SensorActivity : ComponentActivity(), SensorEventListener {
 
     private lateinit var sensorManager: SensorManager
     private var pressure: Sensor? = null
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.main)
 
         // Get an instance of the sensor service, and use that to get an instance of
         // a particular sensor.
@@ -81,51 +78,6 @@ class SensorActivity : Activity(), SensorEventListener {
         // Be sure to unregister the sensor when the activity pauses.
         super.onPause()
         sensorManager.unregisterListener(this)
-    }
-}
-```
-
-### Java
-
-```java
-public class SensorActivity extends Activity implements SensorEventListener {
-    private SensorManager sensorManager;
-    private Sensor pressure;
-
-    @Override
-    public final void onCreate(Bundle savedInstanceState) {
-      super.onCreate(savedInstanceState);
-      setContentView(R.layout.main);
-
-      // Get an instance of the sensor service, and use that to get an instance of
-      // a particular sensor.
-      sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-      pressure = sensorManager.getDefaultSensor(Sensor.TYPE_PRESSURE);
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int accuracy) {
-      // Do something here if sensor accuracy changes.
-    }
-
-    @Override
-    public final void onSensorChanged(SensorEvent event) {
-      float millibarsOfPressure = event.values[0];
-      // Do something with this sensor data.
-    }
-
-    @Override
-    protected void onResume() {
-      // Register a listener for the sensor.
-      super.onResume();
-      sensorManager.registerListener(this, pressure, SensorManager.SENSOR_DELAY_NORMAL);
-    }
-
-    @Override
-    protected void onPause() {
-      // Be sure to unregister the sensor when the activity pauses.
-      super.onPause();
-      sensorManager.unregisterListener(this);
     }
 }
 ```

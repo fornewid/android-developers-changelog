@@ -71,7 +71,7 @@ layer's entry point.
 The layers aren't required to do anything with the information
 `AndroidGLESLayer_Initialize` and `get_next_layer_proc_address` provide, but
 providing the data makes it easier for existing layers, like
-[Android GPU Inspector](https://developer.android.com/agi.md.txt) and
+[Android GPU Inspector](https://developer.android.com/agi) and
 [RenderDoc](https://renderdoc.org/), to support
 Android. With that data, a layer can look up functions independently instead of
 waiting for calls to `AndroidGLESLayer_GetProcAddress`. If the layers choose to

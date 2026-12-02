@@ -104,21 +104,9 @@ direction and magnitude of gravity. Typically, this sensor is used to determine
 the device's relative orientation in space. The following code shows you how to
 get an instance of the default gravity sensor:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_GRAVITY)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_GRAVITY);
 ```
 
 The units are the same as those used by the acceleration
@@ -136,21 +124,9 @@ this value to perform gesture detection. The value can also serve as input to an
 inertial navigation system, which uses dead reckoning. The following code shows
 you how to get an instance of the default linear acceleration sensor:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION);
 ```
 
 Conceptually, this sensor provides you with acceleration data according to the following
@@ -178,21 +154,9 @@ The rotation vector represents the orientation of the device as a combination of
 axis, in which the device has rotated through an angle θ around an axis (x, y, or z). The following
 code shows you how to get an instance of the default rotation vector sensor:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
 ```
 
 The three elements of the rotation vector are expressed as follows:
@@ -225,8 +189,6 @@ user's location; for example walking, biking, or sitting in a moving car. The fo
 how to get an instance of the default significant motion sensor and how to register an event
 listener:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val mSensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION)
@@ -238,26 +200,6 @@ val triggerEventListener = object : TriggerEventListener() {
 mSensor?.also { sensor ->
     sensorManager.requestTriggerSensor(triggerEventListener, sensor)
 }
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-private TriggerEventListener triggerEventListener;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION);
-
-triggerEventListener = new TriggerEventListener() {
-    @Override
-    public void onTrigger(TriggerEvent event) {
-        // Do work
-    }
-};
-
-sensorManager.requestTriggerSensor(triggerEventListener, mSensor);
 ```
 
 For more information, see `TriggerEventListener`.
@@ -276,21 +218,9 @@ Android 10 (API level 29) or higher.
 The following code shows you how to get an instance of the default step
 counter sensor:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
 ```
 
 To preserve the battery on devices running your app, you should use the
@@ -312,21 +242,9 @@ Android 10 (API level 29) or higher.
 The following code shows you how to get an instance of the default step
 detector sensor:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR);
 ```
 
 ## Work with raw data
@@ -342,21 +260,9 @@ of values to reduce noise.
 An acceleration sensor measures the acceleration applied to the device, including the force of
 gravity. The following code shows you how to get an instance of the default acceleration sensor:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-  ...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
 ```
 
 **Note:** If your app targets Android 12 (API level 31) or
@@ -381,8 +287,6 @@ the accelerometer data. This can be achieved by applying a high-pass filter. Con
 filter can be used to isolate the force of gravity. The following example shows how you can do
 this:
 
-### Kotlin
-
 ```kotlin
 override fun onSensorChanged(event: SensorEvent) {
     // In this example, alpha is calculated as t / (t + dT),
@@ -400,28 +304,6 @@ override fun onSensorChanged(event: SensorEvent) {
     linear_acceleration[0] = event.values[0] - gravity[0]
     linear_acceleration[1] = event.values[1] - gravity[1]
     linear_acceleration[2] = event.values[2] - gravity[2]
-}
-```
-
-### Java
-
-```java
-public void onSensorChanged(SensorEvent event){
-    // In this example, alpha is calculated as t / (t + dT),
-    // where t is the low-pass filter's time-constant and
-    // dT is the event delivery rate.
-
-    final float alpha = 0.8;
-
-    // Isolate the force of gravity with the low-pass filter.
-    gravity[0] = alpha * gravity[0] + (1 - alpha) * event.values[0];
-    gravity[1] = alpha * gravity[1] + (1 - alpha) * event.values[1];
-    gravity[2] = alpha * gravity[2] + (1 - alpha) * event.values[2];
-
-    // Remove the gravity contribution with the high-pass filter.
-    linear_acceleration[0] = event.values[0] - gravity[0];
-    linear_acceleration[1] = event.values[1] - gravity[1];
-    linear_acceleration[2] = event.values[2] - gravity[2];
 }
 ```
 
@@ -451,21 +333,9 @@ low-pass and high-pass filters to eliminate gravitational forces and reduce nois
 The gyroscope measures the rate of rotation in rad/s around a device's x, y,
 and z axis. The following code shows you how to get an instance of the default gyroscope:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
 ```
 
 **Note:** If your app targets Android 12 (API level 31) or
@@ -482,8 +352,6 @@ roll that is used by the orientation sensor.
 
 Usually, the output of the gyroscope is integrated over time to calculate a rotation describing
 the change of angles over the timestep. For example:
-
-### Kotlin
 
 ```kotlin
 // Create a constant to convert nanoseconds to seconds.
@@ -533,56 +401,6 @@ override fun onSensorChanged(event: SensorEvent?) {
 }
 ```
 
-### Java
-
-```java
-// Create a constant to convert nanoseconds to seconds.
-private static final float NS2S = 1.0f / 1000000000.0f;
-private final float[] deltaRotationVector = new float[4]();
-private float timestamp;
-
-public void onSensorChanged(SensorEvent event) {
-    // This timestep's delta rotation to be multiplied by the current rotation
-    // after computing it from the gyro sample data.
-    if (timestamp != 0) {
-      final float dT = (event.timestamp - timestamp) * NS2S;
-      // Axis of the rotation sample, not normalized yet.
-      float axisX = event.values[0];
-      float axisY = event.values[1];
-      float axisZ = event.values[2];
-
-      // Calculate the angular speed of the sample
-      float omegaMagnitude = sqrt(axisX*axisX + axisY*axisY + axisZ*axisZ);
-
-      // Normalize the rotation vector if it's big enough to get the axis
-      // (that is, EPSILON should represent your maximum allowable margin of error)
-      if (omegaMagnitude > EPSILON) {
-        axisX /= omegaMagnitude;
-        axisY /= omegaMagnitude;
-        axisZ /= omegaMagnitude;
-      }
-
-      // Integrate around this axis with the angular speed by the timestep
-      // in order to get a delta rotation from this sample over the timestep
-      // We will convert this axis-angle representation of the delta rotation
-      // into a quaternion before turning it into the rotation matrix.
-      float thetaOverTwo = omegaMagnitude * dT / 2.0f;
-      float sinThetaOverTwo = sin(thetaOverTwo);
-      float cosThetaOverTwo = cos(thetaOverTwo);
-      deltaRotationVector[0] = sinThetaOverTwo * axisX;
-      deltaRotationVector[1] = sinThetaOverTwo * axisY;
-      deltaRotationVector[2] = sinThetaOverTwo * axisZ;
-      deltaRotationVector[3] = cosThetaOverTwo;
-    }
-    timestamp = event.timestamp;
-    float[] deltaRotationMatrix = new float[9];
-    SensorManager.getRotationMatrixFromVector(deltaRotationMatrix, deltaRotationVector);
-    // User code should concatenate the delta rotation we computed with the current rotation
-    // in order to get the updated rotation.
-    // rotationCurrent = rotationCurrent * deltaRotationMatrix;
-}
-```
-
 Standard gyroscopes provide raw rotational data without any filtering or correction for noise and
 drift (bias). In practice, gyroscope noise and drift will introduce errors that need to be
 compensated for. You usually determine the drift (bias) and noise by monitoring other sensors, such
@@ -610,21 +428,9 @@ In addition to the rates of rotation, the uncalibrated gyroscope also provides t
 drift around each axis. The following code shows you how to get an instance of the default
 uncalibrated gyroscope:
 
-### Kotlin
-
 ```kotlin
 val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
 val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE_UNCALIBRATED)
-```
-
-### Java
-
-```java
-private SensorManager sensorManager;
-private Sensor sensor;
-...
-sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-sensor = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE_UNCALIBRATED);
 ```
 
 ## Additional code samples

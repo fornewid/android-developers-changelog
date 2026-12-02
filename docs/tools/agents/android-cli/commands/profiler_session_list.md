@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/profiler_se
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 List active profiling sessions.
 
 ## Usage
 
-    android profiler session list [-h] [--all]
+```bash
+android profiler session list [-h] [--all]
+```
 
 ## Options
 

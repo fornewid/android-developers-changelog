@@ -11,7 +11,7 @@ built to empower your development workflows using the agent and tools of your
 choice.
 
 This page lists the new features in every Android CLI release. To download
-Android CLI, go to the [download page](https://developer.android.com/tools/agents). To learn more,
+Android CLI, go to the [download page](https://developer.android.com/tools/agents/android-cli/download.md.txt). To learn more,
 see the [Android CLI overview](https://developer.android.com/tools/agents/android-cli.md.txt).
 
 ## Version 1.1.16919734 (November 2026)

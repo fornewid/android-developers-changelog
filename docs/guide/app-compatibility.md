@@ -74,9 +74,9 @@ are welcome.
 
 Learn more about the latest Android releases:
 
-- [Android 16 (API level 36)](https://developer.android.com/about/versions/16.md.txt)
-- [Android 15 (API level 35)](https://developer.android.com/about/versions/15.md.txt)
-- [Android 14 (API level 34)](https://developer.android.com/about/versions/14.md.txt)
-- [Android 13 (API level 33)](https://developer.android.com/about/versions/13.md.txt)
-- [Android 12 (API levels 31, 32)](https://developer.android.com/about/versions/12.md.txt)
-- [Android 11 (API level 30)](https://developer.android.com/about/versions/11.md.txt)
+- [Android 16 (API level 36)](https://developer.android.com/about/versions/16)
+- [Android 15 (API level 35)](https://developer.android.com/about/versions/15)
+- [Android 14 (API level 34)](https://developer.android.com/about/versions/14)
+- [Android 13 (API level 33)](https://developer.android.com/about/versions/13)
+- [Android 12 (API levels 31, 32)](https://developer.android.com/about/versions/12)
+- [Android 11 (API level 30)](https://developer.android.com/about/versions/11)

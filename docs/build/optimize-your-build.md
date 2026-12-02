@@ -4,12 +4,14 @@ url: https://developer.android.com/build/optimize-your-build
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/build/llms.txt
+
 Long build times slow down your development process. This page provides some techniques to help
 resolve build speed bottlenecks.
 
 The general process of improving your app's build speed is as follows:
 
-1. [Optimize your build configuration](https://developer.android.com/build/optimize-your-build#optimize) by taking a few steps that immediately benefit most Android Studio projects.
+1. [Optimize your build configuration](https://developer.android.com/build/optimize-your-build.md.txt#optimize) by taking a few steps that immediately benefit most Android Studio projects.
 2. [Profile your build](https://developer.android.com/studio/build/profile-your-build) to identify and diagnose some of the trickier bottlenecks that may be specific to your project or workstation.
 
 
@@ -40,7 +42,7 @@ every update. Some tips on this page assume you're using the latest
 version. To take advantage of the latest optimizations, keep the following up
 to date:
 
-- [Android Studio and SDK tools](https://developer.android.com/studio/intro/update)
+- [Android Studio and SDK tools](https://developer.android.com/studio/intro/update.md.txt)
 - [The Android Gradle plugin](https://developer.android.com/studio/releases/gradle-plugin)
 
 ### Use KSP instead of kapt
@@ -48,70 +50,93 @@ to date:
 
 The Kotlin Annotation Processing Tool (kapt) is significantly slower than the Kotlin
 Symbol Processor (KSP). If you are writing annotated Kotlin source and using tooling that
-processes annotations (such as [Room](https://developer.android.com/training/data-storage/room))
-that supports KSP, you'll want to [migrate to KSP](https://developer.android.com/build/migrate-to-ksp).
+processes annotations (such as [Room](https://developer.android.com/training/data-storage/room.md.txt))
+that supports KSP, you'll want to [migrate to KSP](https://developer.android.com/build/migrate-to-ksp.md.txt).
 
 ### Avoid compiling unnecessary resources
 
 
 Avoid compiling and packaging resources that you aren't testing, such as
-additional language localizations and screen-density resources. Instead, only specify one
-language resource and screen density for your "dev" flavor, as shown in the following sample:
-
-### Groovy
-
-```groovy
-android {
-    ...
-    productFlavors {
-        dev {
-            ...
-            // The following configuration limits the "dev" flavor to using
-            // English stringresources and xxhdpi screen-density resources.
-            resourceConfigurations "en", "xxhdpi"
-        }
-        ...
-    }
-}
-```
+additional language localizations. Instead, only specify one
+language resource for your "debug" build type, as shown in the following sample:
 
 ### Kotlin
 
 ```kotlin
-android {
-    ...
-    productFlavors {
-        create("dev") {
-            ...
-            // The following configuration limits the "dev" flavor to using
-            // English stringresources and xxhdpi screen-density resources.
-            resourceConfigurations("en", "xxhdpi")
-        }
-        ...
-    }
+androidComponents {
+  onVariants(selector().withBuildType("debug")) { debug ->
+    debug.androidResources.localeFilters.addAll("fr")
+  }
 }
 ```
 
-### Experiment with putting the Gradle Plugin Portal last
+### Groovy
 
+```groovy
+androidComponents {
+  onVariants(selector().withBuildType("debug")) { debug ->
+    debug.androidResources.localeFilters.addAll("fr")
+  }
+}
+```
 
-In Android, all plugins are found in the `google()` and
-`mavenCentral()` repositories. However, your build might
-need third-party plugins that are resolved using the
-[`gradlePluginPortal()`](https://plugins.gradle.org/)
-service.
+### Experiment with content filtering with multiple repositories
 
-Gradle searches repositories in the order that they're declared,
-so build performance is improved if the repositories listed first contain
-most of the plugins. Therefore, experiment with the `gradlePluginPortal()`
-entry by putting it last in the repository block in your `settings.gradle`
-file. In most cases, this minimizes the number of redundant plugin searches and
-improves your build speed.
+For Android projects, many important plugins are found in the `google()`
+repository, with the rest typically in either the
+[`mavenCentral()`](https://central.sonatype.com/) or
+[`gradlePluginPortal()`](https://plugins.gradle.org/) repositories.
 
+Gradle searches repositories in the order that they're declared, so build
+performance is improved if the repositories listed first contain most of the
+plugins. For best results, use
+[content filtering](https://docs.gradle.org/current/userguide/best_practices_dependencies.html#use_content_filtering)
+to positively declare which plugins come from which repositories. Gradle won't
+search a repository with a non-matching filter. See the following for an example:
 
-For more information about how Gradle navigates multiple repositories, see
-[Declaring multiple repositories](https://docs.gradle.org/current/userguide/declaring_repositories.html#sec:declaring_multiple_repositories)
-in the Gradle documentation.
+### Kotlin
+
+```kotlin
+pluginManagement {
+  repositories {
+    exclusiveContent {
+      forRepository {
+        google()
+      }
+      filter {
+        includeGroupByRegex("androidx.*")
+        includeGroupByRegex("com\\.android.*")
+        includeGroup("com.google.gms")
+      }
+    }
+    // Fallback repositories
+    mavenCentral()
+    gradlePluginPortal()
+  }
+}
+```
+
+### Groovy
+
+```groovy
+pluginManagement {
+  repositories {
+    exclusiveContent {
+      forRepository {
+        google()
+      }
+      filter {
+        includeGroupByRegex("androidx.*")
+        includeGroupByRegex("com\\.android.*")
+        includeGroup("com.google.gms")
+      }
+    }
+    // Fallback repositories
+    mavenCentral()
+    gradlePluginPortal()
+  }
+}
+```
 
 ### Use static build config values with your debug build
 
@@ -128,38 +153,43 @@ dynamic properties, then isolate those properties to your release build variants
 the values static for your debug builds, as shown in the following sample:
 
 ```kotlin
-  ...
+import com.android.build.api.variant.VariantOutputConfiguration.OutputType
+
+...
+
+androidComponents {
   // Use a filter to apply onVariants() to a subset of the variants.
   onVariants(selector().withBuildType("release")) { variant ->
-      // Because an app module can have multiple outputs when using multi-APK, versionCode
-      // is only available on the variant output.
-      // Gather the output when we are in single mode and there is no multi-APK.
-      val mainOutput = variant.outputs.single { it.outputType == OutputType.SINGLE }
+    // Because an app module can have multiple outputs when using multi-APK, versionCode
+    // is only available on the variant output.
+    // Gather the output when we are in single mode and there is no multi-APK.
+    val mainOutput = variant.outputs.single { it.outputType == OutputType.SINGLE }
 
-      // Create the version code generating task.
-      val versionCodeTask = project.tasks.register("computeVersionCodeFor${variant.name}", VersionCodeTask::class.java) {
-          it.outputFile.set(project.layout.buildDirectory.file("versionCode${variant.name}.txt"))
-      }
+    // Create the version code generating task.
+    val versionCodeTask = project.tasks.register("computeVersionCodeFor${variant.name}", VersionCodeTask::class.java) {
+      outputFile.set(project.layout.buildDirectory.file("versionCode${variant.name}.txt"))
+    }
 
-      // Wire the version code from the task output.
-      // map will create a lazy Provider that:
-      // 1. Runs just before the consumer(s), ensuring that the producer (VersionCodeTask) has run
-      //    and therefore the file is created.
-      // 2. Contains task dependency information so that the consumer(s) run after the producer.
-      mainOutput.versionCode.set(versionCodeTask.flatMap { it.outputFile.map { it.asFile.readText().toInt() } })
+    // Wire the version code from the task output.
+    // map will create a lazy Provider that:
+    // 1. Runs just before the consumer(s), ensuring that the producer (VersionCodeTask) has run
+    //    and therefore the file is created.
+    // 2. Contains task dependency information so that the consumer(s) run after the producer.
+    mainOutput.versionCode.set(versionCodeTask.flatMap { it.outputFile.map { it.asFile.readText().toInt() } })
   }
   ...
+}
 
-  abstract class VersionCodeTask : DefaultTask() {
+abstract class VersionCodeTask : DefaultTask() {
 
-    @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+  @get:OutputFile
+  abstract val outputFile: RegularFileProperty
 
-    @TaskAction
-    fun action() {
-        outputFile.get().asFile.writeText("1.1.1")
-    }
+  @TaskAction
+  fun action() {
+    outputFile.get().asFile.writeText("1")
   }
+}
 ```
 
 See the [setVersionsFromTask recipe](https://github.com/android/gradle-recipes/blob/agp-7.3/BuildSrc/setVersionsFromTask) on GitHub to learn how to set
@@ -177,21 +207,25 @@ Use static version numbers instead.
 ### Create library modules
 
 
-Look for code in your app that you can convert into an [Android library module](https://developer.android.com/studio/projects/android-library).
+Look for code in your app that you can convert into a library module, either a Kotlin/JVM
+module or an [Android library module](https://developer.android.com/studio/projects/android-library.md.txt).
 Modularizing your code this way allows the build system to compile only the
 modules you modify and cache those outputs for future builds. Modularization also makes
-[parallel project execution](https://docs.gradle.org/current/userguide/performance.html#parallel_execution) more effective when you
-enable that optimization.
+[parallel project execution](https://docs.gradle.org/current/userguide/performance.html#sec:enable_parallel_execution) more effective.
+
+Whenever possible, use Kotlin/JVM modules instead of Android library modules
+because they're faster to build, simpler to configure, and easier to test. For more information,
+see [Best practices for very large projects](https://developer.android.com/build/large-projects.md.txt).
 
 ### Create tasks for custom build logic
 
 
-After you [create a build profile](https://developer.android.com/studio/build/profile-your-build), if the build
-profile shows that a relatively long portion of the build time is spent in the \*\*Configuring
-Projects\*\* phase, review your `build.gradle` scripts and look for
+After you [create a build profile](https://developer.android.com/build/profile-your-build.md.txt), if the build
+profile shows that a relatively long portion of the build time is spent in the **Configuring
+Projects** phase, review your `build.gradle` scripts and look for
 code to include in a custom Gradle task. By moving some build logic
 into a task, you help ensure that the task runs only when required, results can be cached for
-subsequent builds, and that build logic becomes eligible to run in parallel if you enable [parallel project execution](https://docs.gradle.org/current/userguide/performance.html#parallel_execution). To learn more about taks for custom build
+subsequent builds, and that build logic becomes eligible to run in parallel if you enable [parallel project execution](https://docs.gradle.org/current/userguide/performance.html#sec:enable_parallel_execution). To learn more about taks for custom build
 logic, read the [official Gradle documentation](https://docs.gradle.org/current/userguide/more_about_tasks.html).
 
 
@@ -226,19 +260,6 @@ If you're using [Android Gradle plugin 3.0.0](https://developer.android.com/stud
 or higher, PNG crunching is disabled by default for the "debug" build type. To disable this
 optimization for other build types, add the following to your `build.gradle` file:
 
-### Groovy
-
-```groovy
-android {
-    buildTypes {
-        release {
-            // Disables PNG crunching for the "release" build type.
-            crunchPngs false
-        }
-    }
-}
-```
-
 ### Kotlin
 
 ```kotlin
@@ -252,81 +273,74 @@ android {
 }
 ```
 
+### Groovy
+
+```groovy
+android {
+    buildTypes {
+        release {
+            // Disables PNG crunching for the "release" build type.
+            crunchPngs false
+        }
+    }
+}
+```
+
 
 Because build types or product flavors don't define this property, you need
 to manually set this property to `true` when building the release
 version of your app.
 
-### Experiment with the JVM parallel garbage collector
+### Use the latest JDK
 
+Using the latest JDK generally improves build performance. Newer releases typically feature
+performance improvements, including faster garbage collection. You should limit your experiments with
+JVM tuning, since developing reliable benchmarks is difficult, error-prone, and time-consuming especially
+on heterogeneous developer machines.
 
-Build performance can be improved by configuring the optimal JVM garbage collector used by Gradle.
-While JDK 8 is configured to use the parallel garbage collector by default, JDK 9 and higher are
-configured to use
-[the G1 garbage collector](https://docs.oracle.com/javase/9/gctuning/garbage-first-garbage-collector.htm#JSGCT-GUID-ED3AB6D3-FD9B-4447-9EDF-983ED2F7A573).
+### Increase the JVM heap size and set other helpful JVM arguments
 
+Consider setting the following JVM arguments for fast, reliable builds. The
+default value for the `org.gradle.jvmargs` property is `-Xmx512m "-XX:MaxMetaspaceSize=384m"`.
 
-To potentially improve build performance, we recommend
-[testing your Gradle builds](https://developer.android.com/studio/build/profile-your-build) with the parallel
-garbage collector. In `gradle.properties` set the following:
-
-```
-org.gradle.jvmargs=-XX:+UseParallelGC
-```
-
-
-If there are other options already set in this field, add a new option:
-
-```
-org.gradle.jvmargs=-Xmx1536m -XX:+UseParallelGC
+```java
+org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 -XX:+HeapDumpOnOutOfMemoryError
 ```
 
+Setting this property does the following:
 
-To measure build speed with different configurations, see
-[Profile your build](https://developer.android.com/studio/build/profile-your-build#profiling_different_memorycpu_settings).
+- Sets max heap space to 4GB.
+- Sets the max metaspace to 1GB.
+- Sets the file encoding to UTF-8.
+- Tells the JVM to emit a heap dump when there's an out of memory error.
+- Adds the JVM arguments to the `kotlin.daemon.jvmargs` property. To learn more, see [Gradle daemon arguments inheritance](https://kotlinlang.org/docs/gradle-compilation-and-caches.html#gradle-daemon-arguments-inheritance).
 
-> [!NOTE]
-> **Note:** Be aware of Gradle [issue #19750](https://github.com/gradle/gradle/issues/19750): setting the `org.gradle.jvmargs` property can lead to "Daemon disappeared" failures. Until the bug is fixed you must explicitly set JVM argument defaults. The key JVM arguments that you must explicitly set are the `-XX:MaxMetaspaceSize=256m` and `-XX:+HeapDumpOnOutOfMemoryError` arguments; for the full list of arguments, see the [`java` command documentation](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html).
-
-### Increase the JVM heap size
-
-
-If you observe slow builds, and in particular the garbage collection takes more than 15% of the
-build time in your
-[Build Analyzer](https://developer.android.com/studio/build/build-analyzer)
-results, then you should increase the Java Virtual Machine (JVM) heap size.
-In the `gradle.properties` file, set the limit to 4, 6, or 8 gigabytes
-as shown in the following example:
-
-```
-org.gradle.jvmargs=-Xmx6g
-```
+If you observe slow builds, and in particular if garbage collection takes more than
+5% of the build time in the
+[Build Analyzer](https://developer.android.com/build/build-analyzer.md.txt), then
+increasing the max heap size (`-Xmx`) from its default value of 512m is particularly
+important.
 
 
-Then test for build speed improvement. The easiest way to determine the optimal heap
-size is to increase the limit by a small amount and then test for sufficient build
+Each time you change the max heap size, you should test for build speed changes.
+Increasing by too much can have the paradoxical effect of worsening build
+performance. The easiest way to determine the optimal heap size is to
+increase the limit by a small amount and then test for sufficient build
 speed improvement.
 
-> [!NOTE]
-> **Note:** If you change the default memory limit, you also have to set the `-XX:MaxMetaspaceSize=1g` argument due to [Gradle issue #19750](https://github.com/gradle/gradle/issues/19750).
 
+**Note:** If you explicitly set a value for `org.gradle.jvmargs`,
+then you should also set max heap space and max metaspace, due to
+[Gradle issue #19750](https://github.com/gradle/gradle/issues/19750).
+The values you set aren't additive to the defaults; they replace the defaults.
 
-If you also use the
-[JVM parallel garbage collector](https://developer.android.com/studio/build/profile-your-build#experiment-gc),
-then the entire line should look like:
-
-```
-org.gradle.jvmargs=-Xmx6g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8 -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g
-```
-
-
-You can analyze the JVM memory errors by turning the [HeapDumpOnOutOfMemoryError](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/clopts001.html)
-flag on. By doing so, the JVM will generate a heap dump, when running out of memory.
+For more information, see
+[Configuring Gradle](https://docs.gradle.org/current/userguide/config_gradle.html).
 
 ### Use non-transitive R classes
 
 
-Use non-transitive [`R` classes](https://developer.android.com/reference/android/R) to have faster builds
+Use non-transitive [`R` classes](https://developer.android.com/reference/android/R.md.txt) to have faster builds
 for apps with multiple modules. Doing so helps prevent resource duplication by ensuring that
 each module's `R` class only contains references to its own resources without pulling references from
 its dependencies. This leads to faster builds and the corresponding benefits of compilation
@@ -337,13 +351,33 @@ Starting with Android Studio Bumblebee, non-transitive `R` classes are on by def
 For projects created with earlier versions of Android Studio, update them to use non-transitive
 `R` classes by going to **Refactor \> Migrate to Non-Transitive R Classes**.
 
+
+Also, it's important to set a [resource prefix](https://developer.android.com/reference/tools/gradle-api/9.2/com/android/build/api/dsl/CommonExtension.md.txt#resourcePrefix()), since
+`R` class resource references in XML documents are never non-transitive.
+
+### Kotlin
+
+```kotlin
+android {
+  resourcePrefix = "unique_name_for_module_"
+}
+```
+
+### Groovy
+
+```groovy
+android {
+  resourcePrefix = "unique_name_for_module_"
+}
+```
+
 To learn more about app resources and the `R` class, see
-[App resources overview](https://developer.android.com/guide/topics/resources/providing-resources).
+[App resources overview](https://developer.android.com/guide/topics/resources/providing-resources.md.txt).
 
 ### Use non-constant R classes
 
 
-Use non-constant [`R` class](https://developer.android.com/reference/android/R)
+Use non-constant [`R` class](https://developer.android.com/reference/android/R.md.txt)
 fields in apps and tests to improve the incrementality of Java compilation
 and allow for more precise resource shrinking. `R` class fields
 are always not constant for libraries, as the resources are numbered
@@ -373,7 +407,7 @@ Gradle doesn't have to reconfigure the whole build again.
 
 To enable the configuration cache, follow these steps:
 
-1. Check that all project plugins are compatible.<br />
+1. Check that all project plugins are compatible.
 
    Use the
    [Build Analyzer](https://developer.android.com/studio/build/build-analyzer#warnings-types) to check whether your
@@ -383,15 +417,12 @@ To enable the configuration cache, follow these steps:
    a list of plugins that are supported.
 2. Add the following code to the `gradle.properties` file:
 
-   <br />
-
    ```
      org.gradle.configuration-cache=true
+     org.gradle.configuration-cache.parallel=true
      # Use this flag carefully, in case some of the plugins are not fully compatible.
-     org.gradle.configuration-cache.problems=warn
+     # org.gradle.configuration-cache.problems=warn
    ```
-
-   <br />
 
 When the configuration cache is enabled, the first time you run your project the build output
 says `Calculating task graph as no configuration cache is available for tasks`. During
@@ -415,10 +446,10 @@ Gradle 8.1 and higher, slowing build performance.
 The following are treated as cache inputs in AGP 8.1:
 
 | Input | Issue Tracker | Fixed in |
+|---|---|---|
 | $GRADLE_USER_HOME/android/FakeDependency.jar | [Issue #289232054](https://issuetracker.google.com/289232054) | AGP 8.2 |
 | cmake output | [Issue #287676077](https://issuetracker.google.com/287676077) | AGP 8.2 |
 | $GRADLE_USER_HOME/.android/analytics.settings | [Issue #278767328](https://issuetracker.google.com/278767328) | AGP 8.3 |
-|---|---|---|
 
 
 If you use these APIs or a plugin that uses these APIs,

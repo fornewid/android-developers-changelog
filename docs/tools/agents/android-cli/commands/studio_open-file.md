@@ -4,17 +4,21 @@ url: https://developer.android.com/tools/agents/android-cli/commands/studio_open
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Opens a file in Android Studio.
 
 ## Usage
 
-    android studio open-file [-h] [--pid=PARAM] [--project=PARAM] <path>
+```bash
+android studio open-file [-h] [--pid=PARAM] [--project=PARAM] <path>
+```
 
 ## Options
 
 - `-h,--help` - Shows the help message for the specified command.
 - `--pid=PARAM` - The PID of the Android Studio instance to connect to.
-- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check) to get the names of available projects.
+- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check.md.txt) to get the names of available projects.
 
 `android` options:
 
@@ -37,4 +41,6 @@ Requires Android Studio Quail 2 or higher.
 
 Open a Kotlin source file in the active Android Studio editor:
 
-    android studio open-file app/src/main/java/com/example/myapp/ui/DetailScreen.kt
+```bash
+android studio open-file app/src/main/java/com/example/myapp/ui/DetailScreen.kt
+```

@@ -4,21 +4,24 @@ url: https://developer.android.com/tools/agents/android-cli/download
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/llms.txt
+
 This page provides download links for the latest Android CLI releases. Select
-your platform using the tabs, and choose an installation method from the
-drop-down list. For the fastest way to download and install, run the curl
-command for your operating system in your terminal.
+your platform using the tabs to view the available installation methods. For the
+fastest way to download and install, run the curl command for your operating
+system in your terminal.
 
 ## Linux
 
-Select installer curl \| bash apt-get Direct download
 -
 
   ### Download for Linux using curl \| bash
 
   **Local installation**
 
-  Install the CLI only for your user account. Local installation does not require elevated permissions.
+
+  Install the CLI only for your user account. Local installation does
+  not require elevated permissions.
 
   ```
   curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install.sh | bash
@@ -26,7 +29,9 @@ Select installer curl \| bash apt-get Direct download
 
   **Global installation**
 
-  Install the CLI for all users on this machine. Global installation requires sudo or Admin privileges.
+
+  Install the CLI for all users on this machine. Global installation
+  requires sudo or admin privileges.
 
   ```
   curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install_root.sh | bash
@@ -48,19 +53,19 @@ Select installer curl \| bash apt-get Direct download
   ### Download for Linux directly
 
 
-  [Download Android CLI for Linux
-  download](https://dl.google.com/android/cli/latest/linux_x86_64/android)
+  [Download Android CLI for Linux](https://dl.google.com/android/cli/latest/linux_x86_64/android)
 
 ## Mac with Apple chip
 
-Select installer curl \| bash homebrew Direct download
 -
 
   ### Download for Mac with Apple chip using curl \| bash
 
   **Local installation**
 
-  Install the CLI only for your user account. Local installation does not require elevated permissions.
+
+  Install the CLI only for your user account. Local installation does
+  not require elevated permissions.
 
   ```
   curl -fsSL https://dl.google.com/android/cli/latest/darwin_arm64/install.sh | bash
@@ -68,16 +73,21 @@ Select installer curl \| bash homebrew Direct download
 
   **Global installation**
 
-  Install the CLI for all users on this machine. Global installation requires sudo or Admin privileges.
+
+  Install the CLI for all users on this machine. Global installation
+  requires sudo or admin privileges.
 
   ```
   curl -fsSL https://dl.google.com/android/cli/latest/darwin_arm64/install_root.sh | bash
   ```
 -
 
-  ### Download for Mac with Apple chip using homebrew
+  ### Download for Mac with Apple chip using Homebrew
 
-  We distribute Android CLI through a Homebrew tap. Make sure that you have [Homebrew](https://brew.sh/) installed before proceeding.
+
+  Android CLI is available through a Homebrew tap. Make sure that you
+  have [Homebrew](https://brew.sh/)
+  installed before proceeding.
 
   ```
   brew tap android/tap
@@ -88,19 +98,19 @@ Select installer curl \| bash homebrew Direct download
   ### Download for Mac with Apple chip directly
 
 
-  [Download Android CLI for Mac with Apple chip
-  download](https://dl.google.com/android/cli/latest/darwin_arm64/android)
+  [Download Android CLI for Mac with Apple chip](https://dl.google.com/android/cli/latest/darwin_arm64/android)
 
 ## Mac with Intel chip
 
-Select installer curl \| bash homebrew Direct download
 -
 
   ### Download for Mac with Intel chip using curl \| bash
 
   **Local installation**
 
-  Install the CLI only for your user account. Local installation does not require elevated permissions.
+
+  Install the CLI only for your user account. Local installation does
+  not require elevated permissions.
 
   ```
   curl -fsSL https://dl.google.com/android/cli/latest/darwin_x86_64/install.sh | bash
@@ -108,16 +118,21 @@ Select installer curl \| bash homebrew Direct download
 
   **Global installation**
 
-  Install the CLI for all users on this machine. Global installation requires sudo or Admin privileges.
+
+  Install the CLI for all users on this machine. Global installation
+  requires sudo or admin privileges.
 
   ```
   curl -fsSL https://dl.google.com/android/cli/latest/darwin_x86_64/install_root.sh | bash
   ```
 -
 
-  ### Download for Mac with Intel chip using homebrew
+  ### Download for Mac with Intel chip using Homebrew
 
-  We distribute Android CLI through a Homebrew tap. Make sure that you have [Homebrew](https://brew.sh/) installed before proceeding.
+
+  Android CLI is available through a Homebrew tap. Make sure that you
+  have [Homebrew](https://brew.sh/)
+  installed before proceeding.
 
   ```
   brew tap android/tap
@@ -128,8 +143,7 @@ Select installer curl \| bash homebrew Direct download
   ### Download for Mac with Intel chip directly
 
 
-  [Download Android CLI for Mac with Intel chip
-  download](https://dl.google.com/android/cli/latest/darwin_x86_64/android)
+  [Download Android CLI for Mac with Intel chip](https://dl.google.com/android/cli/latest/darwin_x86_64/android)
 
 ## Windows
 
@@ -138,15 +152,16 @@ Select installer curl \| bash homebrew Direct download
   ### Download for Windows directly
 
 
-  [Download Android CLI for Windows
-  download](https://dl.google.com/android/cli/latest/windows_x86_64/android.exe)
+  [Download Android CLI for Windows](https://dl.google.com/android/cli/latest/windows_x86_64/android.exe)
 -
 
   ### Download for Windows using curl \| cmd
 
   **Local installation**
 
-  Install the CLI only for your user account. Local installation does not require elevated permissions.
+
+  Install the CLI only for your user account. Local installation does
+  not require elevated permissions.
 
   ```
   curl.exe -fsSL https://dl.google.com/android/cli/latest/windows_x86_64/install.cmd -o "%TEMP%\i.cmd" && "%TEMP%\i.cmd"
@@ -154,7 +169,9 @@ Select installer curl \| bash homebrew Direct download
 
   **Global installation**
 
-  Install the CLI for all users on this machine. Global installation requires sudo or Admin privileges.
+
+  Install the CLI for all users on this machine. Global installation
+  requires sudo or admin privileges.
 
   ```
   curl.exe -fsSL https://dl.google.com/android/cli/latest/windows_x86_64/install_admin.cmd -o "%TEMP%\i.cmd" && "%TEMP%\i.cmd"

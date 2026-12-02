@@ -439,7 +439,7 @@ additions to the Canvas graphics system.
 Android hardware has evolved quite a bit from the early days where the core OS
 would run on a single CPU and GPUs were accessed using APIs based on
 fixed-function pipelines. The [Vulkan® graphics API](https://developer.android.com/ndk/guides/graphics.md.txt) has been available in the
-[NDK](https://developer.android.com/ndk.md.txt) since Android 7.0 (API level 24) with a lower-level abstraction that
+[NDK](https://developer.android.com/ndk) since Android 7.0 (API level 24) with a lower-level abstraction that
 better reflects modern GPU hardware, scales better to support multiple CPU
 cores, and offers reduced CPU driver overhead --- leading to improved app
 performance. Vulkan is supported by all modern game engines.

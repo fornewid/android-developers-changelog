@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Lists available remote device models.
 
 ## Usage
 
-    android device remote models [-h]
+```bash
+android device remote models [-h]
+```
 
 ## Options
 
@@ -38,8 +42,12 @@ that project.
 
 List the available devices:
 
-    android device remote models
+```bash
+android device remote models
+```
 
 List the devices available to the `my-project` project:
 
-    android device remote models --project=my-project
+```bash
+android device remote models --project=my-project
+```

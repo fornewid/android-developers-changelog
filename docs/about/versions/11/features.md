@@ -17,7 +17,7 @@ visibility. Also, to learn about areas where platform changes may
 affect your apps, be sure to check out Android 11 behavior
 changes [for apps that target Android R](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt)
 and [for all apps](https://developer.android.com/about/versions/11/behavior-changes-all.md.txt), as well as
-[privacy changes](https://developer.android.com/about/versions/11/privacy.md.txt).
+[privacy changes](https://developer.android.com/about/versions/11/privacy).
 
 ## New experiences
 
@@ -130,7 +130,7 @@ For information on displaying 5G indicators on users' devices, see
 
 Android 11 introduces a large number of changes and
 restrictions to enhance user privacy. To learn more, see the
-[Privacy](https://developer.android.com/about/versions/11/privacy.md.txt) page.
+[Privacy](https://developer.android.com/about/versions/11/privacy) page.
 
 ## Security
 

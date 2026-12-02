@@ -35,65 +35,59 @@ We recommend using the [Jetpack Room library](https://developer.android.com/trai
 
 ## Configure the database for performance
 
-Follow the steps in this section to configure your database for optimal
-performance in SQLite.
+Enable Write-Ahead Logging (WAL) through the framework or Room instead of
+running `PRAGMA journal_mode=WAL` yourself. On Android 9 (API level 28) and
+higher, enabling WAL through the framework or Room opens a connection pool and
+applies the WAL synchronous mode (`NORMAL` in AOSP) without manual
+configuration. For more information, see [Enable Write-Ahead Logging](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#enable-write-ahead).
 
-### Relax the synchronization mode
-
-SQLite has an option to [control synchronous mode](https://sqlite.org/pragma.html#pragma_synchronous). In `FULL` mode, every
-commit issues an `fsync` to help ensure that the data reaches the disk. This
-improves data durability but slows down your commits. With WAL, the `NORMAL`
-mode doesn't sync on every commit and still protects the database from
-corruption.
-
-When you enable WAL through the framework, Android applies the device's default
-WAL synchronous mode, which is `NORMAL` in AOSP for Android 9 and higher.
-Device manufacturers can change this default, and databases that don't use WAL
-default to `FULL`. To make sure that your database uses `NORMAL`, set it when
-you open the database:
+For example, enable WAL in the constructor of your `SQLiteOpenHelper` subclass
+so that it applies before the database opens:
 
 ### Kotlin
 
 ```kotlin
-// When opening the database
-val params = SQLiteDatabase.OpenParams.Builder()
-    .addOpenFlags(SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING)
-    // SYNC_MODE_NORMAL is available in API level 33 and higher.
-    // On API levels 28 to 32, pass "NORMAL" instead.
-    .setSynchronousMode(SQLiteDatabase.SYNC_MODE_NORMAL)
-    .build()
-// With SQLiteOpenHelper, call setOpenParams(params) in your constructor.
+class AppDatabaseHelper(context: Context) :
+    SQLiteOpenHelper(context, "app.db", null, DATABASE_VERSION) {
 
-// Or: after having opened the database
-db.execSQL("PRAGMA synchronous = NORMAL")
+    init {
+        setWriteAheadLoggingEnabled(true)
+    }
+
+    override fun onCreate(db: SQLiteDatabase) {
+        // Create tables and indexes
+    }
+
+    override fun onUpgrade(
+        db: SQLiteDatabase,
+        oldVersion: Int,
+        newVersion: Int
+    ) {
+        // Migrate the schema
+    }
+}
 ```
 
 ### Java
 
 ```java
-// When opening the database
-SQLiteDatabase.OpenParams params = new SQLiteDatabase.OpenParams.Builder()
-    .addOpenFlags(SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING)
-    // SYNC_MODE_NORMAL is available in API level 33 and higher.
-    // On API levels 28 to 32, pass "NORMAL" instead.
-    .setSynchronousMode(SQLiteDatabase.SYNC_MODE_NORMAL)
-    .build();
-// With SQLiteOpenHelper, call setOpenParams(params) in your constructor.
+public class AppDatabaseHelper extends SQLiteOpenHelper {
+  public AppDatabaseHelper(Context context) {
+    super(context, "app.db", null, DATABASE_VERSION);
+    setWriteAheadLoggingEnabled(true);
+  }
 
-// Or: after having opened the database
-db.execSQL("PRAGMA synchronous = NORMAL");
+  @Override
+  public void onCreate(SQLiteDatabase db) {
+    // Create tables and indexes
+  }
+
+  @Override
+  public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    // Migrate the schema
+  }
+}
 ```
-
-In this setting, a commit can return before the data is stored in a disk. If a
-device shutdown occurs, such as on loss of power or a kernel panic, the
-committed data might be lost. However, because of logging, your database isn't
-corrupted.
-
-If only your app crashes, your data still reaches the disk. For most apps, this
-setting yields performance improvements at no material cost.
-
-> [!NOTE]
-> **Note:** If your app has multiple databases, use the same synchronous setting everywhere in case there are data dependencies between different databases.
 
 ## Improve query performance
 
@@ -139,6 +133,45 @@ try (Cursor cursor = db.rawQuery("""
 }
 ```
 
+Don't limit rows in Kotlin or Java code:
+
+### Kotlin
+
+```kotlin
+// Avoid: Cursor reads all matching rows before you break out of the loop.
+db.rawQuery("""
+    SELECT name
+    FROM Customers;
+    """.trimIndent(),
+    null
+).use { cursor ->
+    var count = 0
+    while (count < 10 && cursor.moveToNext()) {
+        // Process cursor data
+        count++
+    }
+}
+```
+
+### Java
+
+```java
+// Avoid: Cursor reads all matching rows before you break out of the loop.
+try (Cursor cursor = db.rawQuery("""
+    SELECT name
+    FROM Customers;
+    """, null)) {
+  for (int i = 0; i < 10 && cursor.moveToNext(); i++) {
+    // Process cursor data
+  }
+}
+```
+
+Even though the loop stops after 10 rows, `SQLiteCursor` evaluates lazily and
+fills a `CursorWindow` on first movement, and in Android 17 (API level 37) and
+lower also counts all matching rows in SQLite. Add `LIMIT` in SQL so SQLite
+stops scanning after it produces those rows.
+
 ### Read only the columns you need
 
 Avoid selecting unneeded columns, which can
@@ -150,13 +183,11 @@ In the following example, you select `id`, `name`, and `phone`:
 ### Kotlin
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: reads id and phone columns even though only name is used.
 db.rawQuery(
     """
     SELECT id, name, phone
-    FROM customers;
+    FROM Customers;
     """.trimIndent(),
     null
 ).use { cursor ->
@@ -170,12 +201,10 @@ db.rawQuery(
 ### Java
 
 ```java
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: reads id and phone columns even though only name is used.
 try (Cursor cursor = db.rawQuery("""
     SELECT id, name, phone
-    FROM customers;
+    FROM Customers;
     """, null)) {
   while (cursor.moveToNext()) {
     String name = cursor.getString(1);
@@ -216,6 +245,8 @@ try (Cursor cursor = db.rawQuery("""
 }
 ```
 
+Also avoid `SELECT *` in production queries.
+
 ### Parameterize queries
 
 Your query string might include a parameter that is only known at runtime, such
@@ -224,9 +255,10 @@ as the following:
 ### Kotlin
 
 ```kotlin
+// Avoid: string interpolation prevents statement reuse.
 fun getNameById(id: Long): String? {
     db.rawQuery(
-        "SELECT name FROM customers WHERE id=$id", null
+        "SELECT name FROM Customers WHERE id=$id", null
     ).use { cursor ->
         return if (cursor.moveToFirst()) {
             cursor.getString(0)
@@ -240,10 +272,11 @@ fun getNameById(id: Long): String? {
 ### Java
 
 ```java
+// Avoid: string concatenation prevents statement reuse.
 @Nullable
 public String getNameById(long id) {
   try (Cursor cursor = db.rawQuery(
-      "SELECT name FROM customers WHERE id=" + id, null)) {
+      "SELECT name FROM Customers WHERE id=" + id, null)) {
     if (cursor.moveToFirst()) {
       return cursor.getString(0);
     } else {
@@ -253,11 +286,8 @@ public String getNameById(long id) {
 }
 ```
 
-In the preceding code, every query constructs a different string, and thus
-doesn't benefit from the statement cache. Each call requires SQLite to compile
-it before it can execute. Instead, you can replace the `id` argument with a
-[parameter](https://www.sqlite.org/lang_expr.html#varparam) and
-bind the value with `selectionArgs`:
+Instead, replace the `id` argument with a `?` [parameter](https://www.sqlite.org/lang_expr.html#varparam) and bind the
+value with `selectionArgs`:
 
 ### Kotlin
 
@@ -266,7 +296,7 @@ fun getNameById(id: Long): String? {
     db.rawQuery(
         """
           SELECT name
-          FROM customers
+          FROM Customers
           WHERE id=?
         """.trimIndent(), arrayOf(id.toString())
     ).use { cursor ->
@@ -286,7 +316,7 @@ fun getNameById(id: Long): String? {
 public String getNameById(long id) {
   try (Cursor cursor = db.rawQuery("""
           SELECT name
-          FROM customers
+          FROM Customers
           WHERE id=?
       """, new String[] {String.valueOf(id)})) {
     if (cursor.moveToFirst()) {
@@ -298,11 +328,49 @@ public String getNameById(long id) {
 }
 ```
 
-Now the query can be compiled once and cached. The compiled query is reused
-between different invocations of `getNameById(long)`.
+The same applies to text queries, `ContentResolver` queries, and Room. Room
+`@Query` methods bind `:arg` parameters as `?` placeholders, whereas
+`SimpleSQLiteQuery` instances built with concatenated SQL cause the same issue:
 
-> [!CAUTION]
-> **Caution:** If the input argument is some other object less constrained than just a number, string concatenation might lead to a SQL injection security vulnerability. Always use parameters for variables or untrusted data.
+### Kotlin
+
+```kotlin
+// Avoid: evicts cached statements and introduces a SQL injection risk.
+db.rawQuery("SELECT id FROM Customers WHERE city='$city'", null)
+    .use { cursor ->
+        // Process cursor data
+    }
+
+// Recommended: reuses one compiled statement safely.
+db.rawQuery("SELECT id FROM Customers WHERE city=?", arrayOf(city))
+    .use { cursor ->
+        // Process cursor data
+    }
+```
+
+### Java
+
+```java
+// Avoid: evicts cached statements and introduces a SQL injection risk.
+try (Cursor cursor = db.rawQuery(
+    "SELECT id FROM Customers WHERE city='" + city + "'", null)) {
+  // Process cursor data
+}
+
+// Recommended: reuses one compiled statement safely.
+try (Cursor cursor = db.rawQuery(
+    "SELECT id FROM Customers WHERE city=?", new String[] {city})) {
+  // Process cursor data
+}
+```
+
+Concatenating runtime literals into SQL is a common source of SQL injection
+security vulnerabilities. Always use parameters for unescaped or unvalidated
+data. Even if you mitigate security issues by other means, including variables
+in SQL causes performance and diagnostics problems:
+
+- **Statement cache eviction**: Each connection caches 25 prepared statements by default in a least recently used (LRU) cache. Every unique SQL string misses the cache, forces SQLite to compile the statement again, and evicts reusable parameterized statements from the other slots.
+- **Unparameterized literals in Perfetto and `dumpsys`** : Android's `database` [Perfetto tracing](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#perfetto-tracing) and [`dumpsys dbinfo`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#dumpsys-dbinfo) omit bound arguments and log only `?` placeholders. Any literal number or string visible in a Perfetto SQLite slice or `dumpsys dbinfo -v` cache dump comes from unparameterized SQL in app code. In Android 16 (API level 36) and lower, each distinct SQL string also spawns its own async track.
 
 ### Use `DISTINCT` for unique values
 
@@ -348,9 +416,7 @@ following code checks whether there is at least one matching row:
 ### Kotlin
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: fetches rows when you only need to test whether a match exists.
 db.rawQuery("""
     SELECT id, name
     FROM Customers
@@ -360,19 +426,16 @@ db.rawQuery("""
 ).use { cursor ->
     if (cursor.moveToFirst()) {
         // At least one customer from Paris
-        // Handle found
     } else {
         // No customers from Paris
-        // Handle not found
+    }
 }
 ```
 
 ### Java
 
 ```java
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: fetches rows when you only need to test whether a match exists.
 try (Cursor cursor = db.rawQuery("""
     SELECT id, name
     FROM Customers
@@ -380,16 +443,14 @@ try (Cursor cursor = db.rawQuery("""
     """, null)) {
   if (cursor.moveToFirst()) {
     // At least one customer from Paris
-    // Handle found
   } else {
     // No customers from Paris
-    // Handle not found
   }
 }
 ```
 
-To only fetch the first row, you can use `EXISTS()` to return `0` if a matching
-row does not exist and `1` if one or more rows match:
+To only check whether a matching row exists, use `EXISTS()` to return `0` if a
+matching row doesn't exist and `1` if one or more rows match:
 
 ### Kotlin
 
@@ -398,17 +459,15 @@ db.rawQuery("""
     SELECT EXISTS (
         SELECT null
         FROM Customers
-        WHERE city = 'Paris';
+        WHERE city = 'Paris'
     );
     """.trimIndent(),
     null
 ).use { cursor ->
     if (cursor.moveToFirst() && cursor.getInt(0) == 1) {
         // At least one customer from Paris
-        // Handle found
     } else {
         // No customers from Paris
-        // Handle not found
     }
 }
 ```
@@ -425,10 +484,8 @@ try (Cursor cursor = db.rawQuery("""
     """, null)) {
   if (cursor.moveToFirst() && cursor.getInt(0) == 1) {
     // At least one customer from Paris
-    // Handle found
   } else {
     // No customers from Paris
-    // Handle not found
   }
 }
 ```
@@ -444,17 +501,15 @@ code:
 
 ### Use `COUNT()` instead of `Cursor.getCount()`
 
-In the
-following example, the
-[`Cursor.getCount()`](https://developer.android.com/reference/android/database/Cursor.md.txt#getCount()) function
-reads all the rows from the database and returns all the row values:
+`SQLiteCursor` evaluates queries lazily when you first move the cursor or call
+[`Cursor.getCount`](https://developer.android.com/reference/android/database/Cursor.md.txt#getCount()). Calling `getCount` forces SQLite to step through every
+matching row (even past the first `CursorWindow`) to compute the total row
+count. Whenever you only need the count, use SQL's `COUNT()` aggregate function:
 
 ### Kotlin
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: forces SQLite to step through every row just to count them.
 db.rawQuery("""
     SELECT id
     FROM Customers;
@@ -469,9 +524,7 @@ db.rawQuery("""
 ### Java
 
 ```java
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: forces SQLite to step through every row just to count them.
 try (Cursor cursor = db.rawQuery("""
     SELECT id
     FROM Customers;
@@ -511,6 +564,13 @@ try (Cursor cursor = db.rawQuery("""
   // Use count
 }
 ```
+
+In Android 17 (API level 37) and lower, calling `getCount` right before
+iterating every row in a `while (cursor.moveToNext())` loop adds no extra work
+because the first move computes the count anyway. By contrast, calling
+`cursor.getCount() > 0` for an existence check or `moveToFirst` without
+`LIMIT 1` triggers a full scan instead of stopping at the first match, so prefer
+`SELECT EXISTS(...)` or `LIMIT 1`.
 
 ### Nest queries instead of code
 
@@ -595,13 +655,13 @@ db.rawQuery("""
         SELECT city
         FROM Customers
         GROUP BY city
-        ORDER BY COUNT (*) DESC
-        LIMIT 1;
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
     );
     """.trimIndent(),
     null
 ).use { cursor ->
-    if (cursor.moveToNext()) {
+    while (cursor.moveToNext()) {
         // Process cursor data
     }
 }
@@ -634,19 +694,17 @@ table, then it might be more efficient to enforce that uniqueness as a column
 constraint.
 
 In the following example, one query is run to validate the row to be
-inserted and another to actually insert:
+inserted and another to insert:
 
 ### Kotlin
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: runs two round trips instead of letting SQLite enforce uniqueness.
 db.rawQuery(
     """
     SELECT EXISTS (
         SELECT null
-        FROM customers
+        FROM Customers
         WHERE username = ?
     );
     """.trimIndent(),
@@ -657,7 +715,7 @@ db.rawQuery(
     }
 }
 db.execSQL(
-    "INSERT INTO customers VALUES (?, ?, ?)",
+    "INSERT INTO Customers VALUES (?, ?, ?)",
     arrayOf(
         customer.id.toString(),
         customer.name,
@@ -669,13 +727,11 @@ db.execSQL(
 ### Java
 
 ```java
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: runs two round trips instead of letting SQLite enforce uniqueness.
 try (Cursor cursor = db.rawQuery("""
     SELECT EXISTS (
       SELECT null
-      FROM customers
+      FROM Customers
       WHERE username = ?
     );
     """, new String[] { customer.username })) {
@@ -684,7 +740,7 @@ try (Cursor cursor = db.rawQuery("""
   }
 }
 db.execSQL(
-    "INSERT INTO customers VALUES (?, ?, ?)",
+    "INSERT INTO Customers VALUES (?, ?, ?)",
     new String[] {
       String.valueOf(customer.id),
       customer.name,
@@ -800,6 +856,14 @@ try {
 }
 ```
 
+Outside of an explicit transaction, each write runs in its own implicit
+transaction and pays the full cost of a commit, including an `fsync` in `FULL`
+synchronous mode. Even when WAL and `NORMAL` synchronous mode are enabled,
+unbatched writes still acquire and release write locks per statement, write
+separate WAL frames, trigger periodic checkpoint `fsync` calls, and leave
+partial updates if your app stops unexpectedly. Batching pays the commit cost
+once, which can make a batch of writes an order of magnitude or more faster.
+
 Keep non-database work out of the transaction. Don't hold an open write
 transaction across blocking file I/O such as `File.delete`, network requests,
 interprocess communication such as `ContentResolver` calls or broadcasts, or
@@ -825,7 +889,7 @@ pass queries active rows and deletes unreferenced files without racing an
 in-flight writer.
 
 > [!NOTE]
-> **Note:** Only one write transaction can occur at a time. Use `MoreExecutors.newSequentialExecutor(Executor)` to serialize writes.
+> **Note:** Only one write transaction can occur at a time. Use `MoreExecutors.newSequentialExecutor(Executor)` to serialize writes, and prefer [`beginTransaction`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransaction()) over `beginTransactionNonExclusive` unless WAL mode is enabled. In rollback-journal mode on Android 17 (API level 37) and lower, a `SQLITE_BUSY` failure on commit after `beginTransactionNonExclusive` can leave the connection in an open transaction, whereas both methods behave identically in WAL mode. On Android 15 (API level 35) and higher, use [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) for read-only transactions that need snapshot consistency across multiple queries, because it runs concurrently with other read-only transactions and with WAL writes.
 
 ## Recommended for you
 

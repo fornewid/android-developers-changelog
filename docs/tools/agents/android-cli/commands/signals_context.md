@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/signals_con
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Lists accessible Crashlytics projects and apps.
 
 ## Usage
 
-    android signals context [-h] [--firebase-project=PARAM] [--format=PARAM]
+```bash
+android signals context [-h] [--firebase-project=PARAM] [--format=PARAM]
+```
 
 ## Options
 
@@ -40,12 +44,18 @@ apps of a single project, along with the app ID that you can pass to
 
 List accessible Firebase projects and apps:
 
-    android signals context
+```bash
+android signals context
+```
 
 List the Android apps of the `my-firebase-project` Firebase project:
 
-    android signals context --firebase-project=my-firebase-project
+```bash
+android signals context --firebase-project=my-firebase-project
+```
 
 Print the context as JSON:
 
-    android signals context --format=json
+```bash
+android signals context --format=json
+```

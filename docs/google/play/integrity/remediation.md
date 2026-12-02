@@ -499,7 +499,7 @@ dialog to fix a remediable client side error reported by Integrity API.
 
 ## Integrity dialog codes
 
-### [GET_LICENSED](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#GET_LICENSED) (Type Code 1)
+### [GET_LICENSED](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#GET_LICENSED()) (Type Code 1)
 
 #### Verdict issue
 
@@ -527,7 +527,7 @@ When the user completes the dialog, subsequent integrity checks return
 
 ![](https://developer.android.com/static/images/google/play/integrity/get_licensing_ux.png) **Figure 1.** GET_LICENSED Play dialog.
 
-### [CLOSE_UNKNOWN_ACCESS_RISK](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#CLOSE_UNKNOWN_ACCESS_RISK) (Type Code 2)
+### [CLOSE_UNKNOWN_ACCESS_RISK](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#CLOSE_UNKNOWN_ACCESS_RISK()) (Type Code 2)
 
 #### Verdict issue
 
@@ -547,7 +547,7 @@ If the user taps the `Close all` button, all such apps are closed.
 
 ![](https://developer.android.com/static/images/google/play/integrity/close_unknown_access_risk_ux.png) **Figure 2.** Dialog for close unknown access risk.
 
-### [CLOSE_ALL_ACCESS_RISK](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#CLOSE_ALL_ACCESS_RISK) (Type Code 3)
+### [CLOSE_ALL_ACCESS_RISK](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#CLOSE_ALL_ACCESS_RISK()) (Type Code 3)
 
 #### Verdict issue
 
@@ -566,7 +566,7 @@ user taps the `Close all` button, all such apps are closed on the device.
 
 ![](https://developer.android.com/static/images/google/play/integrity/close_unknown_access_risk_ux.png) **Figure 3.** Dialog for close all access risk.
 
-### [GET_INTEGRITY](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#GET_INTEGRITY) (Type Code 4)
+### [GET_INTEGRITY](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#GET_INTEGRITY()) (Type Code 4)
 
 #### Verdict issue
 
@@ -617,7 +617,7 @@ including:
 
 ![](https://developer.android.com/static/images/google/play/integrity/get_integrity_network_error_ux.gif) **Figure 4.** GET_INTEGRITY dialog network error remediation flow
 
-### [GET_STRONG_INTEGRITY](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#GET_STRONG_INTEGRITY) (Type Code 5)
+### [GET_STRONG_INTEGRITY](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityDialogTypeCode.md.txt#GET_STRONG_INTEGRITY()) (Type Code 5)
 
 #### Verdict issue
 

@@ -44,7 +44,7 @@ For a complete description of Android CLI commands and options, see the
 
 To install Android CLI, follow these steps:
 
-1. [Download Android CLI](https://developer.android.com/tools/agents).
+1. [Download Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt).
 
 2. To make sure you're using the latest version, update
    Android CLI:

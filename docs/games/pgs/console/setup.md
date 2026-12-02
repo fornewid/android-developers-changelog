@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/console/setup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This page describes how to set up Google Play Games Services for your Android game using
 Google Play Console. The Play Console provides a centralized
 place for you to manage game services and configure the metadata used to
@@ -44,7 +46,8 @@ with your project.
 
 ### Console
 
-[Enable Google Play Game Services API](https://console.cloud.google.com/apis/api/games.googleapis.com)
+[Enable Google Play Game Services
+API](https://console.cloud.google.com/apis/api/games.googleapis.com)
 
 ### gcloud
 
@@ -69,9 +72,9 @@ To add your game, follow these steps:
 
 2. Go to **Grow users \> Play Games Services \> Setup and management \> Configuration**.
 
-3. Specify whether your game already uses Google APIs (such as Firebase). It is
-   important that you choose the correct option; otherwise, your game may
-   experience issues when using Google APIs. Here's the options:
+3. Specify whether your game already uses Google APIs (such as Firebase).
+   Choose the correct option; otherwise, your game might experience issues
+   when using Google APIs. Here are the options:
 
    - **No, my game doesn't use Google APIs** : If you are creating a new game,
      or you have never set up a Google API for it, choose this option. Enter
@@ -93,7 +96,7 @@ To add your game, follow these steps:
    A Play Games Services game project is created, and a corresponding entry is
    created for you in the [Google Cloud Console](https://console.developers.google.com/apis/api).
 4. In the **Properties** section, click **Edit Properties** to add information,
-   such as the description, category, and graphic assets for your game. Here's
+   such as the description, category, and graphic assets for your game. Here are
    some guidelines for configuring the properties:
 
    - Only the display name is required for testing. The other fields must be
@@ -120,7 +123,7 @@ For more detailed instructions, see the following steps:
 ### Configure the OAuth consent screen
 
 If you haven't yet configured the OAuth consent screen, the **Credentials**
-section will display a message prompting you to configure.
+section displays a message prompting you to configure it.
 ![Prompt to configure OAuth consent screen](https://developer.android.com/static/images/games/pgs/pgs-configure-oauth-prompt.png) **Figure 1.**: Prompt to configure OAuth consent screen.
 
 Click **Configure**. This opens a dialog with further instructions and a deep
@@ -156,7 +159,7 @@ Follow the instructions specific to your credential type.
 *Set up credential details*
 
 Ensure that the name in the *Name* field matches the name of your game.
-Choose whether to enable [Anti-Piracy](https://developer.android.com/games/pgs/android/anti-piracy).
+Choose whether to enable [Anti-Piracy](https://developer.android.com/games/pgs/android/anti-piracy.md.txt).
 
 *Set up authorization*
 
@@ -186,7 +189,7 @@ In **Google Cloud**, follow these steps:
    Note: On Windows, the debug keystore is located at
    `C:\Users\<USERNAME>\.android\debug.keystore`. On Mac or Linux, the debug
    keystore is typically located at `~/.android/debug.keystore`.
-6. Optional: If you have [created a new keystore](https://developer.android.com/games/pgs/unity/unity-start#create-newkey)
+6. Optional: If you have [created a new keystore](https://developer.android.com/games/pgs/unity/unity-start.md.txt#create-newkey)
    using Unity Hub, don't create a new certificate using the instructions in
    the previous step. Use the SHA-1 fingerprint that you created in
    Unity.
@@ -217,7 +220,7 @@ fingerprint, and one with the debug certificate fingerprint. Make sure to
 use the same package name for both. This allows Google Play Games Services
 to recognize calls from your linked APKs that are signed with either
 certificate. For more information about certificate signing for Android, see
-[Sign your app](https://developer.android.com/studio/publish/app-signing).
+[Sign your app](https://developer.android.com/studio/publish/app-signing.md.txt).
 
 ### Game server
 
@@ -258,7 +261,7 @@ test your game services before publishing your game changes on Google Play.
 If your game is in an unpublished state, grant access to your testers by adding
 their user accounts to the allowlist. Otherwise, your testers will encounter
 OAuth and 404 errors when attempting to access Play Games Services endpoints,
-such as the [platform authentication](https://developer.android.com/games/pgs/platform-authentication) endpoint.
+such as the [platform authentication](https://developer.android.com/games/pgs/platform-authentication.md.txt) endpoint.
 
 Users with authorized test accounts will have access to your unpublished Play
 Games Services game project and can test that your configured Play Games Services
@@ -280,11 +283,11 @@ To add individual testers to your game project:
 1. Open the **Testers** tab for your game in the Google Play Console (**Grow users \>
    Play Games Services \> Setup and
    management \> Testers**).
-2. Click the **Add testers** button.
+2. Click **Add testers**.
 3. In the dialog that appears, enter the email addresses of the Google Accounts that you want to add as testers (separated with commas or one email address per line).
 4. Click **Add** to save the users as testers. The tester accounts you added should be able to access Play Games Services within a couple of hours.
 
-![](https://developer.android.com/static/images/games/pgs/consoleAddTesters.png) **Figure 4.**: .
+![Add testers dialog in Google Play Console showing a field to enter Google Account email addresses.](https://developer.android.com/static/images/games/pgs/consoleAddTesters.png) **Figure 4.** Add testers dialog in Google Play Console.
 
 To give testing access to a group, enable a release track to access
 Play Games Services:
@@ -316,11 +319,11 @@ To avoid common setup mistakes, make sure to follow these recommendations
 when setting up your game to use Google Play Games Services.
 
 1. Set up your game with the Play Console
-:   If you created an Oauth 2.0 client ID for your app in the Google Cloud
-    Console, Google Play Games Services won't know about the association between
-    the game's achievement and leaderboards and the client ID. To create this
-    association, you must create a credential using the Oauth 2.0 client ID as
-    described in [Create a credential](https://developer.android.com/games/pgs/console/setup#create-credential).
+:   If you created an OAuth 2.0 client ID for your app in the Google Cloud
+    Console, Google Play Games Services doesn't know about the association between the
+    game's achievements and leaderboards and the client ID. To create this
+    association, you must create a credential using the OAuth 2.0 client ID as
+    described in [Create a credential](https://developer.android.com/games/pgs/console/setup.md.txt#create-credential).
 
 2. Use the correct application ID in Android
 :   The application ID is a required string resource that you must reference
@@ -338,7 +341,7 @@ when setting up your game to use Google Play Games Services.
     the release certificate fingerprint and another with the debug certificate
     fingerprint, and use the same package name for both. To learn more about how
     to specify the signing certificate in the Play Console, see
-    [Signing Your Applications](https://developer.android.com/studio/publish/app-signing).
+    [Signing Your Applications](https://developer.android.com/studio/publish/app-signing.md.txt).
 
 4. When developing for Android, include the Play Games SDK as a
 library project, not as a standalone JAR.
@@ -353,7 +356,7 @@ library project, not as a standalone JAR.
     you might encounter errors during testing if you are not signed in with a
     tester account. You should always enable your Play Console
     publisher account for testing. To learn how to manage tester accounts, see
-    [Enabling accounts for testing](https://developer.android.com/games/pgs/console/publish#enable_accounts_for_testing).
+    [Enabling accounts for testing](https://developer.android.com/games/pgs/console/publish.md.txt#enable_accounts_for_testing).
 
 6. Publish the consent screen in Google Cloud
 :   Before publishing the app in the Play Console, publish the consent screen in
@@ -369,13 +372,13 @@ first before you publish your game
     releasing your game, remember to first publish your game settings by using
     the *Publish Game* option in the Play Console. To learn how
     to publish your changes, see
-    [Publishing your game changes](https://developer.android.com/games/pgs/console/publish#publish_game_changes).
+    [Publishing your game changes](https://developer.android.com/games/pgs/console/publish.md.txt#publish_game_changes).
 
 For additional tips, see the
-[Android troubleshooting guide](https://developer.android.com/games/pgs/android/troubleshooting).
+[Android troubleshooting guide](https://developer.android.com/games/pgs/android/troubleshooting.md.txt).
 
 ## Next steps
 
 Once you complete the initial setup tasks, you can
-[enable Play Games Services features](https://developer.android.com/games/pgs/console/enable-features) for
+[enable Play Games Services features](https://developer.android.com/games/pgs/console/enable-features.md.txt) for
 your game, such as saved games, leaderboards, and achievements.

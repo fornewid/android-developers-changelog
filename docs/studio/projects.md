@@ -185,7 +185,7 @@ and directories, including the following:
 
         `cpp/`
         :   Contains native C or C++ code using the Java Native Interface (JNI). For more information, see
-            the [Android NDK documentation](https://developer.android.com/ndk.md.txt).
+            the [Android NDK documentation](https://developer.android.com/ndk).
 
         `main/`
         :   Contains the "main" source set files: the Android code and resources

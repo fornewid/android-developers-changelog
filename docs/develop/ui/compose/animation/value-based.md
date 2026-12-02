@@ -479,11 +479,45 @@ LaunchedEffect(anim) {
 Unlike `TargetBasedAnimation`, [`DecayAnimation`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/DecayAnimation.md.txt) doesn't require a
 `targetValue` to be provided. Instead, it calculates its `targetValue` based on
 the starting conditions, set by `initialVelocity` and `initialValue` and the
-supplied `DecayAnimationSpec`.
+supplied [`DecayAnimationSpec`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/DecayAnimationSpec.md.txt).
 
 Decay animations are often used after a fling gesture to slow elements to a
-stop. The animation velocity starts at the value that `initialVelocityVector`
-sets and slows down over time.
+stop. The animation velocity starts at the value that `initialVelocity` sets
+and slows down over time.
+
+For most fling animations, use [`Animatable.animateDecay`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/Animatable.md.txt#animateDecay(kotlin.Any,androidx.compose.animation.core.DecayAnimationSpec,kotlin.Function1)). To control
+play time manually on each frame, pass a `DecayAnimationSpec` such as
+[`exponentialDecay`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/package-summary.md.txt#exponentialDecay(kotlin.Float,kotlin.Float)) to `DecayAnimation`:
+
+
+```kotlin
+val anim = remember {
+    DecayAnimation(
+        animationSpec = exponentialDecay(),
+        typeConverter = Float.VectorConverter,
+        initialValue = 0f,
+        initialVelocity = 1000f
+    )
+}
+var animationValue by remember { mutableFloatStateOf(0f) }
+
+LaunchedEffect(anim) {
+    val startTime = withFrameNanos { it }
+
+    do {
+        val playTime = withFrameNanos { it } - startTime
+        animationValue = anim.getValueFromNanos(playTime)
+    } while (!anim.isFinishedFromNanos(playTime))
+}
+
+Box(
+    Modifier
+        .size(100.dp)
+        .graphicsLayer { translationX = animationValue }
+)
+```
+
+<br />
 
 ## Recommended for you
 

@@ -85,7 +85,7 @@ You can learn how to install Android 17 Beta by visiting each partner's site.
 Each partner provides a system image that you can download and flash. Some
 partners might also support over-the-air (OTA) delivery. Each partner provides
 support resources to guide you through the installation process---use the
-**Get the Beta** link on the [Android 17 Beta devices](https://developer.android.com/about/versions/17/devices.md.txt) page to jump to the
+**Get the Beta** link on the [Android 17 Beta devices](https://developer.android.com/about/versions/17/devices) page to jump to the
 partner's download and OTA information.
 
 Each Android 17 Beta partner provides its own channel for reporting issues found
@@ -93,7 +93,7 @@ on their supported Beta devices. We highly recommend using each partner's
 feedback channel to report bugs and feedback that are specific to their devices.
 
 
-[Go to partners list](https://developer.android.com/about/versions/17/devices.md.txt)
+[Go to partners list](https://developer.android.com/about/versions/17/devices)
 
 ## Set up the Android Emulator
 

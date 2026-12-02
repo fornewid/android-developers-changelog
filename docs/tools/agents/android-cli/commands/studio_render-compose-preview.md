@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/studio_rend
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Renders a Compose preview in Android Studio.
 
 ## Usage
 
-    android studio render-compose-preview [-h] [--output-image-file=PARAM] [--pid=PARAM] [--print-semantics] [--project=PARAM] <path> <composable>
+```bash
+android studio render-compose-preview [-h] [--output-image-file=PARAM] [--pid=PARAM] [--print-semantics] [--project=PARAM] <path> <composable>
+```
 
 ## Options
 
@@ -16,7 +20,7 @@ Renders a Compose preview in Android Studio.
 - `--output-image-file=PARAM` - The filename to write the resulting image to.
 - `--pid=PARAM` - The PID of the Android Studio instance to connect to.
 - `--print-semantics` - If `true`, prints out the semantics tree.
-- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check) to get the names of available projects.
+- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check.md.txt) to get the names of available projects.
 
 `android` options:
 
@@ -54,8 +58,10 @@ instead, including stack traces.
 Render `HotelDetailScreenPreview` to `preview_hotel.png` and print its semantics
 tree:
 
-    android studio render-compose-preview \
-      --output-image-file=preview_hotel.png \
-      --print-semantics \
-      app/src/main/java/com/example/myapp/ui/DetailScreen.kt \
-      HotelDetailScreenPreview
+```bash
+android studio render-compose-preview \
+  --output-image-file=preview_hotel.png \
+  --print-semantics \
+  app/src/main/java/com/example/myapp/ui/DetailScreen.kt \
+  HotelDetailScreenPreview
+```

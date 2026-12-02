@@ -18,7 +18,7 @@ properly, connect `PlayerView` to a
 
 To learn more about media playback controls, see the following documentation:
 
-- [Media developer center](https://developer.android.com/media.md.txt): Review best practices and step-by-step guides for writing a media app.
+- [Media developer center](https://developer.android.com/media): Review best practices and step-by-step guides for writing a media app.
 - [Audio and Video guide](https://developer.android.com/guide/topics/media/media3): Learn about AndroidX Media3.
 - [Media3 ExoPlayer guide](https://developer.android.com/guide/topics/media/exoplayer) Develop a player.
 - [Media3 UI guide](https://developer.android.com/guide/topics/media/ui/playerview) Browse details about the `PlayerView` and customization options.

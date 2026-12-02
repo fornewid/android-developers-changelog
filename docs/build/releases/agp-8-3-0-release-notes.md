@@ -152,7 +152,7 @@ support in Android Studio.
 
 Android Studio displays lint warnings in `build.gradle.kts` and `build.gradle`
 files and in the **Project Structure Dialog** for public SDKs that have Play
-policy violations in the [Google Play SDK Index](https://developer.android.com/distribute/sdk-index.md.txt). You should update any
+policy violations in the [Google Play SDK Index](https://developer.android.com/distribute/sdk-index). You should update any
 dependencies that violate Play policies because these violations could prevent
 you from publishing to the Google Play Console in the future. The policy
 violation warnings supplement the [outdated version warnings](https://developer.android.com/build/dependencies.md.txt#sdk-insights) displayed by

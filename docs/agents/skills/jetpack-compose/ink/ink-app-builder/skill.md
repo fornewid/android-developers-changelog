@@ -27,8 +27,8 @@ build files.
 
 ```toml
 [versions]
-ink = "<latest_version>"
-inputMotionPrediction = "<latest_version>"
+ink = "1.0.0"
+inputMotionPrediction = "1.0.1"
 
 [libraries]
 # Core Ink modules

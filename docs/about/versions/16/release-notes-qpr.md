@@ -98,7 +98,7 @@ will be offered an over-the-air (OTA) update to Beta 3.1.
 
 ## About Android 16 QPR1 Beta 3 (July 2025)
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -175,7 +175,7 @@ make sure you're using the latest preview build.
 
 ## About Android 16 QPR1 Beta 2 (June 2025)
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -227,7 +227,7 @@ will be offered an over-the-air (OTA) update to QPR Beta 2.1.
 
 ## About Android 16 QPR1 Beta 1 (May 2025)
 
-Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to
+Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to

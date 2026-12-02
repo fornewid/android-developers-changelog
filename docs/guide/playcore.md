@@ -17,7 +17,7 @@ Play Store. Some of the things you can do include the following:
 
 - [Download additional language resources](https://developer.android.com/guide/playcore/feature-delivery/on-demand.md.txt#lang_resources)
 - [Manage delivery of feature modules](https://developer.android.com/guide/playcore/feature-delivery.md.txt)
-- [Manage delivery of asset packs](https://developer.android.com/guide/playcore/asset-delivery.md.txt)
+- [Manage delivery of asset packs](https://developer.android.com/guide/playcore/asset-delivery)
 - [Trigger in-app updates](https://developer.android.com/guide/playcore/in-app-updates.md.txt)
 - [Request in-app reviews](https://developer.android.com/guide/playcore/in-app-review.md.txt)
 

@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Removes a remote device reservation.
 
 ## Usage
 
-    android device remote remove [-h] <reservation-id>
+```bash
+android device remote remove [-h] <reservation-id>
+```
 
 ## Options
 
@@ -37,4 +41,6 @@ Remove reservations as soon as you are done to stop being billed for the device.
 
 Remove reservation `abc123`:
 
-    android device remote remove abc123 --project=my-project
+```bash
+android device remote remove abc123 --project=my-project
+```

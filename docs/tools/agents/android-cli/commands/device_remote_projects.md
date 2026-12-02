@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Lists Google Cloud projects available for device streaming.
 
 ## Usage
 
-    android device remote projects [-h] [--all]
+```bash
+android device remote projects [-h] [--all]
+```
 
 ## Options
 
@@ -42,8 +46,12 @@ more than 10 projects, their readiness isn't checked and all of them are listed.
 
 List the projects that are ready for streaming:
 
-    android device remote projects
+```bash
+android device remote projects
+```
 
 List all projects and the issues that prevent them from being ready:
 
-    android device remote projects --all
+```bash
+android device remote projects --all
+```

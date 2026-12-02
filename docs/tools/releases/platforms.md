@@ -38,7 +38,7 @@ images, but you should always keep them up to date.
 
 ## Android 16 (API level 36)
 
-For details about the platform changes, see the [Android 16 documentation](https://developer.android.com/about/versions/16.md.txt).
+For details about the platform changes, see the [Android 16 documentation](https://developer.android.com/about/versions/16).
 
 #### Revision 1 (March 2025)
 
@@ -47,7 +47,7 @@ Released to the stable channel (no longer in preview) when
 
 ## Android 15 (API level 35)
 
-For details about the platform changes, see the [Android 15 documentation](https://developer.android.com/about/versions/15.md.txt).
+For details about the platform changes, see the [Android 15 documentation](https://developer.android.com/about/versions/15).
 
 #### Revision 1 (June 2024)
 
@@ -56,7 +56,7 @@ Released to the stable channel (no longer in preview) when
 
 ## Android 14 (API level 34)
 
-For details about the platform changes, see the [Android 14 documentation](https://developer.android.com/about/versions/14.md.txt).
+For details about the platform changes, see the [Android 14 documentation](https://developer.android.com/about/versions/14).
 
 #### Revision 1 (June 2023)
 
@@ -65,7 +65,7 @@ Released to the stable channel (no longer in preview) when
 
 ## Android 13 (API level 33)
 
-For details about the platform changes, see the [Android 13 documentation](https://developer.android.com/about/versions/13.md.txt).
+For details about the platform changes, see the [Android 13 documentation](https://developer.android.com/about/versions/13).
 
 #### Revision 1 (June 2022)
 
@@ -76,7 +76,7 @@ Released to the stable channel (no longer in preview) when
 
 12L feature drop (API level 32)
 :   For details about the platform changes, see
-    the [12L documentation](https://developer.android.com/about/versions/12/12L.md.txt).
+    the [12L documentation](https://developer.android.com/about/versions/12/12L).
 
     #### Revision 1 (March 2022)
 
@@ -84,7 +84,7 @@ Released to the stable channel (no longer in preview) when
 
 Android 12 (API level 31)
 :   For details about the platform changes, see the
-    [Android 12 documentation](https://developer.android.com/about/versions/12.md.txt).
+    [Android 12 documentation](https://developer.android.com/about/versions/12).
 
     #### Revision 1 (August 2021)
 
@@ -111,7 +111,7 @@ Android 12 ATD system images
 
 ## Android 11 (API level 30)
 
-For details about the platform changes, see the [Android 11 documentation](https://developer.android.com/about/versions/11.md.txt).
+For details about the platform changes, see the [Android 11 documentation](https://developer.android.com/about/versions/11).
 
 #### Revision 1 (July 2020)
 

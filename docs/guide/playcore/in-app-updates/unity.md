@@ -182,7 +182,7 @@ var appUpdateOptions = AppUpdateOptions.FlexibleAppUpdateOptions();
 ```
 
 The `AppUpdateOptions` object also contains an `AllowAssetPackDeletion` field
-that defines whether the update is allowed to clear [asset packs](https://developer.android.com/guide/app-bundle/asset-delivery) in case of
+that defines whether the update is allowed to clear [asset packs](https://developer.android.com/guide/playcore/asset-delivery) in case of
 limited device storage. This field is set to `false` by default, but you can
 pass the `allowAssetPackDeletion` optional argument to
 `ImmediateAppUpdateOptions()` or `FlexibleAppUpdateOptions()` to set it to

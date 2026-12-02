@@ -278,7 +278,7 @@ Filtering for technical compatibility---such as required hardware
 components---is always based on information contained within your APK or AAB
 file. But filtering for nontechnical reasons---such as geographic
 locale---is always handled in the
-[Google Play Console](https://developer.android.com/distribute/console.md.txt).
+[Google Play Console](https://developer.android.com/distribute/console).
 
 ## Additional resources:
 

@@ -386,7 +386,7 @@ both.
 | Memory and Storage: Internal Storage (Advanced) | Override the amount of non-removable memory space available on the device set by the hardware manufacturer. Enter a size and select the units, one of B (byte), KB (kilobyte), MB (megabyte), GB (gigabyte), or TB (terabyte). |
 | Memory and Storage: SD Card (Advanced) | Specify the amount of removable memory space available to store data on the device. To use a virtual SD card managed by Android Studio, select **Studio-managed**, enter a size, and select the units, one of B (byte), KB (kilobyte), MB (megabyte), GB (gigabyte), or TB (terabyte). A minimum of 100 MB is recommended to use the camera. To manage the space in a file, select **External file** and click **...** to specify the file and location. For more information, see `mksdcard` and [AVD data directory](https://developer.android.com/studio/run/emulator-commandline.md.txt#data-filedir). |
 | Device Frame: Enable Device Frame | Select to enable a frame around the emulator window that mimics the look of a real device. |
-| Custom Skin Definition (Advanced) | Select a skin that controls what the device looks like when displayed in the emulator. Specifying a screen size that's too big for the skin can mean that the screen is cut off, so you can't see the whole screen. See the [Create an emulator skin](https://developer.android.com/tools/devices/managing-avds#skins) section for more information. |
+| Custom Skin Definition (Advanced) | Select a skin that controls what the device looks like when displayed in the emulator. Specifying a screen size that's too big for the skin can mean that the screen is cut off, so you can't see the whole screen. See the [Create an emulator skin](https://developer.android.com/studio/run/managing-avds.md.txt#skins) section for more information. |
 | Keyboard: Enable Keyboard Input (Advanced) | Select this option to use your hardware keyboard to interact with the emulator. This option is disabled for Wear OS and Android TV. |
 
 ## Hardware profile properties
@@ -422,7 +422,7 @@ configuration properties
 | Sensors: Gyroscope | Select this option if the device has hardware that detects rotation or twist. In combination with an accelerometer, a gyroscope can provide smoother orientation detection and support a six-axis orientation system. |
 | Sensors: GPS | Select this option if the device has hardware that supports the Global Positioning System (GPS) satellite-based navigation system. |
 | Sensors: Proximity Sensor | Select this option if the device has hardware that detects when the device is close to the user's face during a phone call to disable input from the screen. |
-| Default Skin | Select a skin that controls what the device looks like when displayed in the emulator. Specifying a screen size that's too big for the resolution can mean that the screen is cut off, so you can't see the whole screen. See the section that follows about [creating an emulator skin](https://developer.android.com/tools/devices/managing-avds#skins) for more information. |
+| Default Skin | Select a skin that controls what the device looks like when displayed in the emulator. Specifying a screen size that's too big for the resolution can mean that the screen is cut off, so you can't see the whole screen. See the section that follows about [creating an emulator skin](https://developer.android.com/studio/run/managing-avds.md.txt#skins) for more information. |
 
 ## Create an emulator skin
 

@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/init
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Initializes the environment for Android CLI. Sets up required configurations,
 directories, and default skills.
 
 ## Usage
 
-    android init [-h]
+```bash
+android init [-h]
+```
 
 ## Options
 
@@ -28,10 +32,12 @@ installing the bundled `android-cli` skill into all detected agent skill
 directories.
 
 > [!NOTE]
-> **Note:** To install additional Android skills or manage skills for specific agents and projects, use [`android skills add`](https://developer.android.com/tools/agents/android-cli/commands/skills_add).
+> **Note:** To install additional Android skills or manage skills for specific agents and projects, use [`android skills add`](https://developer.android.com/tools/agents/android-cli/commands/skills_add.md.txt).
 
 ### Examples
 
 Initialize the `android-cli` skill for your environment:
 
-    android init
+```bash
+android init
+```

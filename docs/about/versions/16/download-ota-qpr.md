@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/about/versions/16/llms.txt
 
 > [!WARNING]
-> **Warning:** Hey Googler! Before sideloading a new release, check your Building on the [initial release of Android 16](https://developer.android.com/about/versions/16.md.txt), we continue to update the platform with fixes and improvements that are then rolled out to supported devices. These releases happen on a quarterly cadence through *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to Google Pixel devices as part of *Feature Drops*.
+> **Warning:** Hey Googler! Before sideloading a new release, check your Building on the [initial release of Android 16](https://developer.android.com/about/versions/16), we continue to update the platform with fixes and improvements that are then rolled out to supported devices. These releases happen on a quarterly cadence through *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to Google Pixel devices as part of *Feature Drops*.
 
 Although these updates don't include app-impacting API changes, we provide
 images of the latest QPR beta builds so you can test your app with these builds

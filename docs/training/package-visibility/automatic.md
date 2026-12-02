@@ -24,7 +24,7 @@ targets Android 11 (API level 30) or higher:
 - Any app that launches an activity in your app using the [`startActivityForResult()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#startactivityforresult) method, as described in the guide about [getting a result from an activity](https://developer.android.com/training/basics/intents/result.md.txt).
 - Any app that starts or binds to a [service](https://developer.android.com/guide/components/services) in your app.
 - Any app that accesses a [content provider](https://developer.android.com/guide/topics/providers/content-providers.md.txt) in your app.
-- Any app that has a content provider that your app has been [granted URI permissions](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#getting-access-with-temporary-permissions) to access.
+- Any app that has a content provider that your app has been [granted URI permissions](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#get-access-with-temporary-permissions) to access.
 - Any app that receives input from your app. This case applies only when your app provides input as an [input method editor](https://developer.android.com/guide/topics/text/creating-input-method).
 
 ## System packages that are visible automatically

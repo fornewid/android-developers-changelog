@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/emulator_re
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Deletes a virtual device.
 
 ## Usage
 
-    android emulator remove [-h] [--force] <device>
+```bash
+android emulator remove [-h] [--force] <device>
+```
 
 ## Options
 
@@ -23,7 +27,7 @@ Deletes a virtual device.
 
 ## Positional arguments
 
-- `<device>` - The Android Virtual Device (AVD) to remove. Use [`android emulator list`](https://developer.android.com/tools/agents/android-cli/commands/emulator_list) to see available devices.
+- `<device>` - The Android Virtual Device (AVD) to remove. Use [`android emulator list`](https://developer.android.com/tools/agents/android-cli/commands/emulator_list.md.txt) to see available devices.
 
 ## Description
 
@@ -37,8 +41,12 @@ corresponding `.avd` directory no longer exists.
 
 Remove the `medium_phone` virtual device:
 
-    android emulator remove medium_phone
+```bash
+android emulator remove medium_phone
+```
 
 Force remove a broken or partially deleted virtual device:
 
-    android emulator remove --force medium_phone
+```bash
+android emulator remove --force medium_phone
+```

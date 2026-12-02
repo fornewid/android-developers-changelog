@@ -33,7 +33,7 @@ The following attributes help suppress lint warning messages:
 
 **Intended for:** Any element
 
-**Used by:** [Lint](https://developer.android.com/studio/write/lint.md.txt#configuring-lint-checking-in-xml)
+**Used by:** [Lint](https://developer.android.com/studio/write/lint.md.txt#configure-lint-checking-in-xml)
 
 This attribute accepts a comma-separated list of lint issue IDs that you'd like
 the tools to ignore on this element or any of its descendants.

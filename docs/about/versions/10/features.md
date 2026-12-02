@@ -15,7 +15,7 @@ To learn about the APIs, read the
 API level 29". Also be sure to check out Android 10 behavior
 changes for [apps targeting API level 29](https://developer.android.com/about/versions/10/behavior-changes-10.md.txt) and for
 [all apps](https://developer.android.com/about/versions/10/behavior-changes-all.md.txt), as well as
-[privacy changes](https://developer.android.com/about/versions/10/privacy.md.txt), to learn about areas where
+[privacy changes](https://developer.android.com/about/versions/10/privacy), to learn about areas where
 platform changes might affect your apps.
 
 ## Security enhancements

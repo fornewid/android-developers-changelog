@@ -81,6 +81,7 @@ checking `.equals()` on every item can take longer than recomposing. This cost
 doubles if you pass an `ImmutableList` property from a `data class` to a child
 composable:
 
+
 ```kotlin
 data class SnackCategory(
     val name: String,
@@ -95,6 +96,8 @@ fun CategorySection(category: SnackCategory) {
     HighlightedSnacks(snacks = category.snacks)
 }
 ```
+
+<br />
 
 Instead of forcing structural equality on collections, preserve the collection's
 instance reference across emissions (for example, by caching transformations in
@@ -132,6 +135,7 @@ The following snippet provides a minimal example of a flat data class (without
 collection properties) annotated as immutable when defined in a module where the
 compiler cannot infer stability:
 
+
 ```kotlin
 @Immutable
 data class SnackSummary(
@@ -140,6 +144,8 @@ data class SnackSummary(
     val price: Long
 )
 ```
+
+<br />
 
 Whether you use the `@Immutable` or `@Stable` annotation, the Compose compiler
 marks the `SnackSummary` class as stable and compares it using

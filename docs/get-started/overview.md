@@ -15,7 +15,7 @@ Complete a codelab or dive deep into a training course for an overview of key An
 
 ### Hello, world!
 
-Follow this introductory codelab for step-by-step instructions about how to create an Android Hello World app. [Start codelab](http://developer.android.com/codelabs/basic-android-kotlin-compose-first-app) [Video](https://www.youtube.com/watch?v=qX6zmKY4KP0)
+Follow this introductory codelab for step-by-step instructions about how to create an Android Hello World app. Or explore how to [build Android apps with AI agents](https://developer.android.com/tools/agents.md.txt). [Start codelab](http://developer.android.com/codelabs/basic-android-kotlin-compose-first-app) [Build with AI agents](http://developer.android.com/tools/agents.md.txt) [Video](https://www.youtube.com/watch?v=qX6zmKY4KP0)
 
 ### Develop a scalable, modularized, testable Android app
 
@@ -47,21 +47,25 @@ more-advanced topics, including Compose, app architecture, and accessibility.
 ### [Compose:
 Build compelling user interfaces](http://developer.android.com/compose)
 
-Jetpack Compose simplifies and accelerates UI development on Android. Write less code and use powerful tools and intuitive Kotlin APIs. [Use Compose](http://developer.android.com/compose) [![](http://developer.android.com/static/images/logos/kotlin.svg)](http://developer.android.com/kotlin.md.txt)
+Jetpack Compose simplifies and accelerates UI development on Android. Write less code and use powerful tools and intuitive Kotlin APIs. [Use Compose](http://developer.android.com/compose) [![](http://developer.android.com/static/images/logos/kotlin.svg)](http://developer.android.com/kotlin)
 
 ### [Kotlin:
 A modern, concise, powerful language](http://developer.android.com/kotlin)
 
-More than 95% of the the top 1,000 Android apps use Kotlin to boost productivity, developer satisfaction, and code safety. [Learn more](http://developer.android.com/kotlin.md.txt) [![](http://developer.android.com/static/images/spot-icons/jetpack.svg)](http://developer.android.com/jetpack.md.txt)
+More than 95% of the the top 1,000 Android apps use Kotlin to boost productivity, developer satisfaction, and code safety. [Learn more](http://developer.android.com/kotlin) [![](http://developer.android.com/static/images/spot-icons/jetpack.svg)](http://developer.android.com/jetpack)
 
 ### [Jetpack:
 Libraries for easier app development](http://developer.android.com/jetpack)
 
-Check out the Android suite of libraries, which implement our best practices and reduce boilerplate code. [Get started](http://developer.android.com/jetpack.md.txt) [![](http://developer.android.com/static/images/logos/android-studio-round.svg)](http://developer.android.com/studio.md.txt)
+Check out the Android suite of libraries, which implement our best practices and reduce boilerplate code. [Get started](http://developer.android.com/jetpack) [![](http://developer.android.com/static/images/logos/android-studio-round.svg)](http://developer.android.com/studio.md.txt)
 
 ### [Use Android Studio for development](http://developer.android.com/studio.md.txt)
 
-Android Studio is the official IDE for Android app development, featuring Compose design tools, flexible build system, and Android Emulator. [Android Studio](http://developer.android.com/studio.md.txt) [![](http://developer.android.com/static/images/logos/android.svg)](http://developer.android.com/about/versions)
+Android Studio is the official IDE for Android app development, featuring Compose design tools, flexible build system, and Android Emulator. [Android Studio](http://developer.android.com/studio.md.txt) [![](http://developer.android.com/static/images/picto-icons/machine-learning.svg)](http://developer.android.com/tools/agents.md.txt)
+
+### [Build with AI agents](http://developer.android.com/tools/agents.md.txt)
+
+Accelerate your development using AI coding agents equipped with Android CLI, Android skills, and the Android Knowledge Base. [Explore agentic guides](http://developer.android.com/tools/agents.md.txt) [![](http://developer.android.com/static/images/logos/android.svg)](http://developer.android.com/about/versions)
 
 ### [Target the latest Android version](http://developer.android.com/about/versions)
 

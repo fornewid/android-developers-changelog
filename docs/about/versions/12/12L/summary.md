@@ -104,7 +104,7 @@ and handle changes in the inset's dimensions as described in
 
 ## Improved compatibility experience
 
-[Many apps are already optimized for large screen devices](https://developer.android.com/large-screens/stories.md.txt)
+[Many apps are already optimized for large screen devices](https://developer.android.com/large-screens/stories)
 and offer great experiences through responsive layouts, support for multi-window
 mode, continuity across screen size and device posture changes, and more.
 

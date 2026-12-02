@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Lists remote device reservations.
 
 ## Usage
 
-    android device remote list [-h] [--all] [--short] [<reservation-id>]
+```bash
+android device remote list [-h] [--all] [--short] [<reservation-id>]
+```
 
 ## Options
 
@@ -48,12 +52,18 @@ state.
 
 List your active reservations:
 
-    android device remote list --project=my-project
+```bash
+android device remote list --project=my-project
+```
 
 List the IDs of all reservations, including the ones that have ended:
 
-    android device remote list --all --short --project=my-project
+```bash
+android device remote list --all --short --project=my-project
+```
 
 Show the details of a single reservation:
 
-    android device remote list abc123 --project=my-project
+```bash
+android device remote list abc123 --project=my-project
+```

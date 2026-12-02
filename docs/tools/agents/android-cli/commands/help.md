@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/help
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Shows the help information for a specified command.
 
 ## Usage
 
-    android help [-h] [COMMAND]
+```bash
+android help [-h] [COMMAND]
+```
 
 ## Options
 
@@ -38,8 +42,12 @@ or `--help` to any command or subcommand (for example,
 
 Display help for all commands:
 
-    android help
+```bash
+android help
+```
 
 Display help for a specific command:
 
-    android help emulator
+```bash
+android help emulator
+```

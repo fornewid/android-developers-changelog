@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/auth_logout
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Log out from Google services for Android CLI.
 
 ## Usage
 
-    android auth logout [-h]
+```bash
+android auth logout [-h]
+```
 
 ## Options
 
@@ -31,4 +35,6 @@ link where you can revoke access manually.
 
 Sign out:
 
-    android auth logout
+```bash
+android auth logout
+```

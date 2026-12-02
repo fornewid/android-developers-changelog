@@ -10,8 +10,9 @@ Kit GenAI Prompt API in Android apps.
 ## Prerequisites
 
 - Android API level must be 26 or higher. If `minSdk` is below 26, update it to 26.
-- Add the ML Kit GenAI Prompt API dependency (`com.google.mlkit:genai-prompt`) to the app-level `build.gradle` file, with version at least `1.0.0-beta4`.
 - If `com.google.mlkit:genai-schema-compiler` dependency is used and KSP plugin version is below 2.3.6, update it to 2.3.6.
+- Inform the developer that the [ML Kit GenAI API Additional Terms of Service](https://developers.google.com/ml-kit/genai-terms) apply to using the ML Kit GenAI Prompt API. Developers are solely responsible for the safety of their API client and app user experience.
+- Add the ML Kit GenAI Prompt API dependency (`com.google.mlkit:genai-prompt`) to the app-level `build.gradle` file, with version at least `1.0.0-beta4`.
 
 ## Detailed steps
 

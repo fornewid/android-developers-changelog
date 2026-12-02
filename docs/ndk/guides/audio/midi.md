@@ -114,7 +114,7 @@ private List getMidiDevices(boolean isOutput){
 
 To use AMidi functions in your C/C++ code you must include
 `AMidi/AMidi.h` and link against the `amidi` library. These can be both be found
-in the [Android NDK](https://developer.android.com/ndk.md.txt).
+in the [Android NDK](https://developer.android.com/ndk).
 
 The Java side should pass one or more `MidiDevice` objects and port numbers to
 the native layer via a JNI call. The native layer should then perform the

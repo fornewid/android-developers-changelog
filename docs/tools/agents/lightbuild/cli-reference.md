@@ -4,20 +4,24 @@ url: https://developer.android.com/tools/agents/lightbuild/cli-reference
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/lightbuild/llms.txt
+
 > [!WARNING]
-> **Experimental:** Lightbuild is an experimental preview. Its design is still evolving, and it doesn't yet support all Android build features. For production apps, existing projects, or ambitious new apps, continue using Kotlin DSL. The Lightbuild preview is best suited for small apps, prototypes, and demos. For details about what it supports, see the [Kotlin DSL comparison](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison#module-type) and the [release notes](https://developer.android.com/tools/agents/lightbuild/release-notes).
+> **Experimental:** Lightbuild is an experimental preview. Its design is still evolving, and it doesn't yet support all Android build features. For production apps, existing projects, or ambitious new apps, continue using Kotlin DSL. The Lightbuild preview is best suited for small apps, prototypes, and demos. For details about what it supports, see the [Kotlin DSL comparison](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison.md.txt#module-type) and the [release notes](https://developer.android.com/tools/agents/lightbuild/release-notes.md.txt).
 
 The Lightbuild CLI is the official command-line tool for Lightbuild. This page
 describes its commands and options. To install the Lightbuild CLI, see
-[Install the Lightbuild CLI](https://developer.android.com/tools/agents/lightbuild/commands#install-lightbuild-cli). For common tasks, such as
+[Install the Lightbuild CLI](https://developer.android.com/tools/agents/lightbuild/commands.md.txt#install-lightbuild-cli). For common tasks, such as
 building and testing your project, see
-[Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands).
+[Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands.md.txt).
 
 ## Syntax
 
 The Lightbuild CLI uses the following syntax:
 
-    lightbuild [-V] [--project=path] [COMMAND]
+```bash
+lightbuild [-V] [--project=path] [COMMAND]
+```
 
 It supports the following global options:
 
@@ -26,14 +30,16 @@ It supports the following global options:
 | `-V`, `--version` | Prints version information and exits. |
 | `-p`, `--project=path` | The absolute path to your project. Defaults to the current directory, which must contain a project. |
 
-To list the available commands, run [`lightbuild help`](https://developer.android.com/tools/agents/lightbuild/cli-reference#lightbuild-help). To get
+To list the available commands, run [`lightbuild help`](https://developer.android.com/tools/agents/lightbuild/cli-reference.md.txt#lightbuild-help). To get
 help for a specific command, run `lightbuild help [command]`.
 
 ## `lightbuild build`
 
 Builds a target in your project.
 
-    lightbuild build [target]
+```bash
+lightbuild build [target]
+```
 
 | Argument | Description |
 |---|---|
@@ -41,17 +47,23 @@ Builds a target in your project.
 
 For example, to build the `app` module, run:
 
-    lightbuild build app
+```bash
+lightbuild build app
+```
 
 To build all the targets in your project, run:
 
-    lightbuild build
+```bash
+lightbuild build
+```
 
 ## `lightbuild clean`
 
 Removes your project's build output and caches.
 
-    lightbuild clean [target]
+```bash
+lightbuild clean [target]
+```
 
 | Argument | Description |
 |---|---|
@@ -59,13 +71,17 @@ Removes your project's build output and caches.
 
 For example, to remove the build output and caches for your whole project, run:
 
-    lightbuild clean
+```bash
+lightbuild clean
+```
 
 ## `lightbuild help`
 
 Lists the available commands, or shows the help for a specific command.
 
-    lightbuild help [COMMAND]
+```bash
+lightbuild help [COMMAND]
+```
 
 | Argument | Description |
 |---|---|
@@ -73,18 +89,24 @@ Lists the available commands, or shows the help for a specific command.
 
 To list the commands that are available for your project, run:
 
-    lightbuild help
+```bash
+lightbuild help
+```
 
 To show the help for a specific command, such as `query`, run:
 
-    lightbuild help query
+```bash
+lightbuild help query
+```
 
 ## `lightbuild query`
 
 Lists the build targets, generated output files, or source sets that match a
 pattern across your project's modules.
 
-    lightbuild query [target-pattern] [--format=format] [--output=type]
+```bash
+lightbuild query [target-pattern] [--format=format] [--output=type]
+```
 
 | Option or argument | Description |
 |---|---|
@@ -94,18 +116,24 @@ pattern across your project's modules.
 
 To list all the targets in your project, run:
 
-    lightbuild query ...
+```bash
+lightbuild query ...
+```
 
 To print the locations of the files that the `app` target produces, run:
 
-    lightbuild query app --output=files
+```bash
+lightbuild query app --output=files
+```
 
 ## `lightbuild resolve`
 
 Resolves your project's external dependencies and generates the offline
 dependency lockfiles (`resolved.deps`) for its modules.
 
-    lightbuild resolve [--cache=path] [--locked-dependencies] [target]
+```bash
+lightbuild resolve [--cache=path] [--locked-dependencies] [target]
+```
 
 | Option or argument | Description |
 |---|---|
@@ -116,10 +144,12 @@ dependency lockfiles (`resolved.deps`) for its modules.
 For example, to generate the `resolved.deps` files for all modules in your
 project, run:
 
-    lightbuild resolve
+```bash
+lightbuild resolve
+```
 
 For more information about `resolved.deps` files, see
-[Resolved dependencies](https://developer.android.com/tools/agents/lightbuild/structure#resolved-deps).
+[Resolved dependencies](https://developer.android.com/tools/agents/lightbuild/structure.md.txt#resolved-deps).
 
 ## `lightbuild test`
 
@@ -129,7 +159,9 @@ emulator. To test one module, specify its target, such as `app-core`. To run
 only one type of test, add `:hostTest` for local tests or `:deviceTest` for
 instrumented tests to the target.
 
-    lightbuild test [target] [--locked-dependencies]
+```bash
+lightbuild test [target] [--locked-dependencies]
+```
 
 | Option or argument | Description |
 |---|---|
@@ -138,21 +170,27 @@ instrumented tests to the target.
 
 For example, to run all the tests in your project, run:
 
-    lightbuild test
+```bash
+lightbuild test
+```
 
 To run the local tests in the `app-core` module, run:
 
-    lightbuild test app-core:hostTest
+```bash
+lightbuild test app-core:hostTest
+```
 
 To run the instrumented tests in the `app-core` module on a device or emulator,
 run:
 
-    lightbuild test app-core:deviceTest
+```bash
+lightbuild test app-core:deviceTest
+```
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands)
-- [Get started with Lightbuild](https://developer.android.com/tools/agents/lightbuild/setup)
-- [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema)
-- [Publish your Lightbuild app](https://developer.android.com/tools/agents/lightbuild/publish)
+- [Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands.md.txt)
+- [Get started with Lightbuild](https://developer.android.com/tools/agents/lightbuild/setup.md.txt)
+- [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema.md.txt)
+- [Publish your Lightbuild app](https://developer.android.com/tools/agents/lightbuild/publish.md.txt)

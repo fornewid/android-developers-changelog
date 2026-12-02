@@ -4,6 +4,8 @@ url: https://developer.android.com/tools/agents/workflows/app-migrations
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/llms.txt
+
 The New Project Wizard in Android Studio includes the Migration Assistant, which
 can translate existing iOS, Flutter, and React Native projects into Kotlin and
 Jetpack Compose. This guide explains how to set up, initiate, and monitor
@@ -19,7 +21,7 @@ Follow these steps to get the Migration Assistant ready for use:
    in Android Studio](https://developer.android.com/studio/gemini/get-started) to make sure you're signed in and Gemini in Android Studio is enabled.
 
 > [!NOTE]
-> **Note:** App migration is a long-horizon task. For best results, you should use the most powerful model you have access to. To learn more about using non-default models in Android Studio, see [Use a remote model](https://developer.android.com/studio/gemini/use-a-remote-model) and [Use a local
+> **Note:** App migration is a long-horizon task. For best results, you should use the most powerful model you have access to. To learn more about using non-default models in Android Studio, see [Use a remote model](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt) and [Use a local
 > model](https://developer.android.com/studio/gemini/use-a-local-model).
 
 ## Initiate a codebase migration with the New Project Wizard

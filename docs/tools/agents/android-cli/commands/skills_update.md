@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/skills_upda
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Updates installed skills.
 
 ## Usage
 
-    android skills update [-h] [--agent=PARAM] [--all] [--project=PARAM] [<skill>]
+```bash
+android skills update [-h] [--agent=PARAM] [--all] [--project=PARAM] [<skill>]
+```
 
 ## Options
 
@@ -39,8 +43,12 @@ to update all installed skills across your configured agents.
 
 Update all installed skills for all detected agents:
 
-    android skills update --all
+```bash
+android skills update --all
+```
 
 Update only the `edge-to-edge` skill for Gemini:
 
-    android skills update --agent=gemini edge-to-edge
+```bash
+android skills update --agent=gemini edge-to-edge
+```

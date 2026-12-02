@@ -8,41 +8,27 @@ source: md.txt
 
 ![Android logo below the word 'Android'](https://developer.android.com/static/images/lockups/android-stacked.svg)
 
-You can get Android 17 QPR 2 in any of the following ways:
+You can get Android 17 QPR2 in any of the following ways:
 
-- [Get Android 17 QPR 2 on a Google Pixel device](https://developer.android.com/about/versions/17/qpr2/get.md.txt#on_pixel)
+- [Get Android 17 QPR2 on a Google Pixel device](https://developer.android.com/about/versions/17/qpr2/get.md.txt#on_pixel)
 - [Set up the Android Emulator](https://developer.android.com/about/versions/17/qpr2/get.md.txt#on_emulator)
 - [Get a generic system image (GSI)](https://developer.android.com/about/versions/17/qpr2/get.md.txt#on_gsi)
 
-## Get Android 17 Beta on a Google Pixel device
+## Get Android 17 QPR2 on a Google Pixel device
 
-To get Android 17 QPR 2 on a supported Google Pixel device, [enroll your device
-in the Android Beta for Pixel program](https://g.co/androidbeta).
+If you have a [supported Pixel device](https://developer.android.com/about/versions/17/qpr2/get.md.txt#google-pixel-devices), you can [check and update your
+Android version](https://support.google.com/pixelphone/answer/7680439) to receive Android 17 QPR2 over the air.
 
 <br />
 
-Enrolling is a simple and fast process, and it's highly recommended for early
-adopters and developers. In most cases, you don't need to do a full reset of
-your data to move to the Android 17 QPR 2 Beta, but it's recommended that you
-back up data before enrolling your device.
+In most cases, you don't need to do a full reset of your data to move to Android
+17 QPR2, but it's recommended that you back up data before installing Android 17
+QPR2 on your device.
 
-Once enrolled, your device will receive regular over-the-air (OTA) updates for
-the duration of the platform's release cycle---including Quarterly Platform
-Releases (QPRs)---unless you opt out earlier.
-
-During the Android Beta for Pixel program's release cycle, there are four stable
-releases to the public (the official platform release followed by three
-Quarterly Platform Releases). When you apply a stable release update, you can
-opt out of future Beta updates **without a data wipe** for a limited time (until
-you apply the next Beta update, if you choose to do so).
-
-
-[Enroll in Android 17 QPR 2 Beta for
-Pixel](https://www.google.com/android/beta)
 
 ### Supported Google Pixel devices
 
-Android 17 QPR 2 OTAs and downloads are available for the following Pixel
+Android 17 QPR2 OTAs and downloads are available for the following Pixel
 devices:
 
 - Pixel 6a
@@ -71,13 +57,16 @@ devices:
 
 ### Flash or manually install a system image
 
-Alternatively, if you'd rather flash your device, we recommend using the [Android Flash
-Tool](https://flash.android.com/preview/cinnamonbun-qpr2-beta7.1). If you need to flash your device manually for some other reason, you can get an Android 17 QPR 2 system image for your device on the [Pixel downloads page](https://developer.android.com/about/versions/17/qpr2/download.md.txt). See the general instructions on the downloads page for how to flash a system image to your device. This approach can be useful when you need more control over testing, such as for automated testing or regression testing. Android 17 QPR 2 Beta images are available for [supported Pixel devices](https://developer.android.com/about/versions/17/qpr2/get.md.txt#google-pixel-devices).
+Alternatively, if you'd rather flash your device, we recommend using the [Android Flash Tool](https://flash.android.com/release/17.2.0).
 
 <br />
 
-> [!NOTE]
-> **Note:** After you've flashed a Beta build to a supported Pixel device, you're automatically enrolled in over-the-air updates of all subsequent Beta builds through the final release.
+If you need to flash your device manually for some other reason, you can get the
+Android 17 QPR2 system image for your device on the [Pixel downloads page](https://developers.google.com/android/images).
+Read the general instructions for how to [flash a system image](https://developers.google.com/android/images#instructions) to your
+device. This approach can be useful when you need more control over testing,
+such as for automated testing or regression testing.
+
 
 ## Set up the Android Emulator
 
@@ -95,7 +84,7 @@ of virtual devices from these device categories:
 
 To set up a virtual device to emulate a typical phone, follow these steps:
 
-1. Install [Android Studio Meerkat \| 2024.3.1](https://developer.android.com/studio.md.txt).
+1. Install [Android Studio Quail 4 \| 2026.1.4](https://developer.android.com/studio.md.txt).
 2. In Android Studio, click **Tools \> SDK Manager**.
 3. In the **SDK Tools tab** , select the latest version of **Android Emulator** , and then click the **OK** button. This action installs the latest version if it isn't already installed.
 4. In Android Studio, click **Tools \> Device Manager** . In the
@@ -109,8 +98,8 @@ To set up a virtual device to emulate a typical phone, follow these steps:
 5. From the **Phone Category tab** , select a device definition for a
    [supported Pixel device](https://developer.android.com/about/versions/17/qpr2/get.md.txt#on_pixel), then click the **Next** button.
 
-6. Find the Android 17 system image, named **CinnamonBun** , and click the
-   **Download** button ![Download
+6. Find the Android 17 system image, named **API 37.2 "CinnamonBun";
+   Android 17.0** , and click the **Download** button ![Download
    icon](https://developer.android.com/static/about/versions/17/images/17-studio-download.png)
    next to the **Release Name** . After the download completes, select
    this system image, and then click the **Next** button.
@@ -127,7 +116,7 @@ To set up a virtual device to emulate a typical phone, follow these steps:
 To set up a virtual device to emulate a tablet or other large-screen device,
 follow these steps:
 
-1. Install [Android Studio Meerkat \| 2024.3.1](https://developer.android.com/studio.md.txt).
+1. Install [Android Studio Quail 4 \| 2026.1.4](https://developer.android.com/studio.md.txt).
 2. In Android Studio, click **Tools \> SDK Manager**.
 3. In the **SDK Tools tab** , select the latest version of **Android Emulator** , and then click the **OK** button. This action installs the latest version if it isn't already installed.
 4. In Android Studio, click **Tools \> Device Manager** . In the **Device
@@ -141,8 +130,8 @@ follow these steps:
    screen, such as the **Pixel Tablet** , or from the **Phone Category tab** ,
    select the **Pixel Fold** . Then, click the **Next** button.
 
-6. Find the Android 17 system image, named **CinnamonBun** , and click the
-   **Download** button ![Download
+6. Find the Android 17 system image, named **API 37.2 "CinnamonBun";
+   Android 17.0** , and click the **Download** button ![Download
    icon](https://developer.android.com/static/about/versions/17/images/17-studio-download.png)
    next to the **Release Name** . After the download completes, select
    this system image, and then click the **Next** button.

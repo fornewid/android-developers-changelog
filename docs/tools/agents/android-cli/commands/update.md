@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/update
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Updates Android CLI to the latest version.
 
 ## Usage
 
-    android update [-h] [--url=PARAM]
+```bash
+android update [-h] [--url=PARAM]
+```
 
 ## Options
 
@@ -30,4 +34,6 @@ binary in place.
 
 Update Android CLI to the latest release:
 
-    android update
+```bash
+android update
+```

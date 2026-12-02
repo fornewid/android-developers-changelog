@@ -4,11 +4,13 @@ url: https://developer.android.com/identity/digital-credentials
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/digital-credentials/llms.txt
+
 Digital credentials are cryptographically verifiable digital documents that your
 users can use to provide information about themselves, and use to authenticate
 or authorize themselves. Digital credentials are based on the [open W3C Digital
 Credentials API industry standard](https://www.w3.org/TR/digital-credentials/). On Android, this is
-implemented through [Credential Manager's](https://developer.android.com/identity/credential-manager) [Digital Credentials API](https://developer.android.com/reference/kotlin/androidx/credentials/DigitalCredential).
+implemented through [Credential Manager's](https://developer.android.com/identity/credential-manager.md.txt) [Digital Credentials API](https://developer.android.com/reference/kotlin/androidx/credentials/DigitalCredential.md.txt).
 ![Image showing the flow of using a digital credential](https://developer.android.com/static/identity/digital-credentials/images/digital_credentials.png) **Figure 1.** Using a digital credential in a sample app.
 
 ## Benefits of digital credentials
@@ -27,8 +29,8 @@ The Digital Credentials API can be used across a broad set of use cases such as
 the following:
 
 - **Accept government-issued IDs**: Apps can request and use official government document attributes, for flows including age verification, account recovery, Know-Your-Customer (KYC) process.
-- **Verify phone numbers** : Apps can use the API for phone number verification, by exchanging digital credentials derived from the phone's SIM card directly with the user's carrier. This removes the need for one-time passwords (OTPs), improves security, and reduces transmission costs. For more information, see the [phone number verification guide](https://developer.android.com/identity/digital-credentials/credential-verifier/about-verifying-phone-numbers).
-- **Verify email addresses** : The API lets your app retrieve verified emails directly from the user's device, removing the need for OTPs, for frictionless sign-up, sign-in, and account recovery. For more information, see the [email verification guide](https://developer.android.com/identity/digital-credentials/email-verification).
+- **Verify phone numbers** : Apps can use the API for phone number verification, by exchanging digital credentials derived from the phone's SIM card directly with the user's carrier. This removes the need for one-time passwords (OTPs), improves security, and reduces transmission costs. For more information, see the [phone number verification guide](https://developer.android.com/identity/digital-credentials/credential-verifier/about-verifying-phone-numbers.md.txt).
+- **Verify email addresses** : The API lets your app retrieve verified emails directly from the user's device, removing the need for OTPs, for frictionless sign-up, sign-in, and account recovery. For more information, see the [email verification guide](https://developer.android.com/identity/digital-credentials/email-verification.md.txt).
 - **Custom credentials**: The extensibility of the API lets any app begin issuing its own custom digital credentials, which corresponding verifiers can request.
 - **Confirm payment credentials and transactions**: The API lets you secure payment authorizations and Digital Payment Credentials (DPC) with native, cryptographically bound wallet confirmation.
 
@@ -36,8 +38,8 @@ the following:
 
 The digital credential ecosystem involves three primary categories of apps:
 
-- **Issuers** : Issuers are apps that securely create and [issue](https://developer.android.com/identity/digital-credentials/credential-issuer/issue-credentials) credentials.
-- **Holders (wallets)** : Holders are apps on a user's device that store credentials. They should be able to share these credentials with requesting apps through a [presentation](https://developer.android.com/identity/digital-credentials/credential-holder/present-credentials) process.
+- **Issuers** : Issuers are apps that securely create and [issue](https://developer.android.com/identity/digital-credentials/credential-issuer/issue-credentials.md.txt) credentials.
+- **Holders (wallets)** : Holders are apps on a user's device that store credentials. They should be able to share these credentials with requesting apps through a [presentation](https://developer.android.com/identity/digital-credentials/credential-holder/present-credentials.md.txt) process.
 - **Verifiers**: Verifiers are apps that verify and use digital credentials.
 
 Credential Manager's Digital Credentials API orchestrates the interaction
@@ -112,7 +114,7 @@ To test the flow, complete the following steps:
 
 - For more information about issuing digital credentials, see the [issuer
   guide](https://developer.android.com/identity/digital-credentials/credential-issuer/issue-credentials).
-- For more information about holder apps, see the [holder guide](https://developer.android.com/identity/digital-credentials/credential-holder/present-credentials).
-- For more information about verifying users based on digital credentials, see the [verifier guide](https://developer.android.com/identity/digital-credentials/credential-verifier/request-credential).
+- For more information about holder apps, see the [holder guide](https://developer.android.com/identity/digital-credentials/credential-holder/present-credentials.md.txt).
+- For more information about verifying users based on digital credentials, see the [verifier guide](https://developer.android.com/identity/digital-credentials/credential-verifier/request-credential.md.txt).
 - For more information about digital credentials on the web, see [digital
   credentials on the web](https://developer.chrome.com/blog/digital-credentials-api-shipped).

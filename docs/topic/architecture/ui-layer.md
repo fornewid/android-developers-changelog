@@ -55,7 +55,7 @@ layer.
 
 The term *UI* refers to UI elements such as containers and composable functions
 that display data. For building Android UIs,
-[Jetpack Compose](https://developer.android.com/compose.md.txt) is the recommended toolkit.
+[Jetpack Compose](https://developer.android.com/compose) is the recommended toolkit.
 Because the role of the [data
 layer](https://developer.android.com/jetpack/guide/data-layer) is to hold, manage, and provide access to the
 app data, the UI layer must perform the following steps:

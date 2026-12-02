@@ -92,7 +92,7 @@ address these issues and improve your game's performance.
 ## What is Swappy
 
 The Android [Frame Pacing library](https://developer.android.com/games/sdk/frame-pacing.md.txt), also known as Swappy, is part of the
-[AGDK libraries](https://developer.android.com/games/agdk#game-libraries). Swappy helps OpenGL and Vulkan games
+[AGDK libraries](https://developer.android.com/games/agdk/overview.md.txt#libraries). Swappy helps OpenGL and Vulkan games
 achieve smooth rendering and correct frame pacing on Android.
 
 Frame pacing is the synchronization of a game's logic and rendering loop with
@@ -130,7 +130,7 @@ distribute frames for less variance in frame rate, creating smoother gameplay.
 ### How to use Swappy in Unreal game engine
 
 Unreal 4.25 and higher integrate the [Android Frame Pacing Library](https://developer.android.com/games/sdk/frame-pacing.md.txt), which is part of the
-[Android Game Development Kit](https://developer.android.com/games/agdk). The [Mobile Frame Pacing](https://docs.unrealengine.com/SharingAndReleasing/Mobile/Rendering/MobileFramePacing/) article explains how to enable the Android
+[Android Game Development Kit](https://developer.android.com/games/agdk/overview.md.txt). The [Mobile Frame Pacing](https://docs.unrealengine.com/SharingAndReleasing/Mobile/Rendering/MobileFramePacing/) article explains how to enable the Android
 Frame Pacing Library and how to control frame pacing from C++ code.
 
 ## What is Vulkan
@@ -156,7 +156,7 @@ your Vulkan rendering pipeline on Android and render your game graphics.
 ### How to use Vulkan in Unity game engine
 
 To enable automatic device selection on Unity, follow the steps to configure
-[Auto Graphics API](https://developer.android.com/games/engines/unity/start-in-unity.md.txt#auto_graphics_api).
+[Auto Graphics API](https://developer.android.com/games/engines/unity/start-in-unity.md.txt#auto-graphics-api).
 ![Project settings dialog.](https://developer.android.com/static/topic/performance/issues/images/unity-vulkan.png) **Figure 2.** Enable Unity Auto Graphics API.
 
 Alternatively, you can enable Vulkan manually by disabling *Auto Graphics API* ,
@@ -210,7 +210,7 @@ Use the [Android Dynamic Performance Framework (ADPF)](https://developer.android
 integrate dynamic thermal, performance, and game-state signals into your native
 game:
 
-- [Thermal API](https://developer.android.com/games/optimize/adpf.md.txt#thermal): Listen to device thermal condition and react before the device falls into thermal throttling state.
+- [Thermal API](https://developer.android.com/games/optimize/adpf/thermal.md.txt): Listen to device thermal condition and react before the device falls into thermal throttling state.
 - [Game Mode API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions.md.txt): Understand player optimization preferences (maximize performance or preserve battery) and adjust accordingly.
 - [Game State API](https://developer.android.com/reference/android/app/GameState.md.txt): Let the system know the state of your game (loading, playing, UI, etc.), and the system can adjust resources accordingly (boost I/O, or CPU, GPU, etc.).
 - [Performance Hint API](https://developer.android.com/reference/android/os/PerformanceHintManager.md.txt): Let the system know your threading model and workload so that the system can allocate resources accordingly.

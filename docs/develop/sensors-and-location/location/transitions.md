@@ -61,69 +61,41 @@ following data:
 
 The following code shows how to create a list of `ActivityTransition` objects:
 
-### Kotlin
 
 ```kotlin
 val transitions = mutableListOf<ActivityTransition>()
 
 transitions +=
-        ActivityTransition.Builder()
-          .setActivityType(DetectedActivity.IN_VEHICLE)
-          .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-          .build()
+    ActivityTransition.Builder()
+        .setActivityType(DetectedActivity.IN_VEHICLE)
+        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
+        .build()
 
 transitions +=
-        ActivityTransition.Builder()
-          .setActivityType(DetectedActivity.IN_VEHICLE)
-          .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-          .build()
+    ActivityTransition.Builder()
+        .setActivityType(DetectedActivity.IN_VEHICLE)
+        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
+        .build()
 
 transitions +=
-        ActivityTransition.Builder()
-          .setActivityType(DetectedActivity.WALKING)
-          .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-          .build()
+    ActivityTransition.Builder()
+        .setActivityType(DetectedActivity.WALKING)
+        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
+        .build()
 ```
 
-### Java
-
-```java
-List<ActivityTransition> transitions = new ArrayList<>();
-
-transitions.add(
-        new ActivityTransition.Builder()
-          .setActivityType(DetectedActivity.IN_VEHICLE)
-          .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-          .build());
-
-transitions.add(
-        new ActivityTransition.Builder()
-          .setActivityType(DetectedActivity.IN_VEHICLE)
-          .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-          .build());
-
-transitions.add(
-        new ActivityTransition.Builder()
-          .setActivityType(DetectedActivity.WALKING)
-          .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-          .build());
-```
+<br />
 
 You can create an [`ActivityTransitionRequest`](https://developers.google.com/android/reference/com/google/android/gms/location/ActivityTransitionRequest) object by passing the list of
 `ActivityTransitions` to the `ActivityTransitionRequest` class, as shown in the
 following example:
 
-### Kotlin
 
 ```kotlin
 val request = ActivityTransitionRequest(transitions)
 ```
 
-### Java
-
-```java
-ActivityTransitionRequest request = new ActivityTransitionRequest(transitions);
-```
+<br />
 
 You can register for activity transition updates by passing your instance of
 [`ActivityTransitionRequest`](https://developers.google.com/android/reference/com/google/android/gms/location/ActivityTransitionRequest) and your [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt) object to the
@@ -131,47 +103,22 @@ You can register for activity transition updates by passing your instance of
 `requestActivityTransitionUpdates()` method returns a [`Task`](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task) object that
 you can check for success or failure, as shown in the following code example:
 
-### Kotlin
 
 ```kotlin
 // myPendingIntent is the instance of PendingIntent where the app receives callbacks.
 val task = ActivityRecognition.getClient(context)
-        .requestActivityTransitionUpdates(request, myPendingIntent)
+    .requestActivityTransitionUpdates(request, myPendingIntent)
 
 task.addOnSuccessListener {
-    // Handle success
+    // Handle success.
 }
 
 task.addOnFailureListener { e: Exception ->
-    // Handle error
+    // Handle error.
 }
 ```
 
-### Java
-
-```java
-// myPendingIntent is the instance of PendingIntent where the app receives callbacks.
-Task<Void> task = ActivityRecognition.getClient(context)
-          .requestActivityTransitionUpdates(request, myPendingIntent);
-
-task.addOnSuccessListener(
-    new OnSuccessListener<Void>() {
-        @Override
-        public void onSuccess(Void result) {
-            // Handle success
-        }
-    }
-);
-
-task.addOnFailureListener(
-    new OnFailureListener() {
-        @Override
-        public void onFailure(Exception e) {
-            // Handle error
-        }
-    }
-);
-```
+<br />
 
 After successfully registering for activity transition updates, your app
 receives notifications in the registered `PendingIntent`.
@@ -194,7 +141,6 @@ the list of activity transition events. For more information, see
 [Broadcasts](https://developer.android.com/guide/components/broadcasts). The following example shows how to implement the `onReceive`
 method:
 
-### Kotlin
 
 ```kotlin
 override fun onReceive(context: Context, intent: Intent) {
@@ -207,19 +153,7 @@ override fun onReceive(context: Context, intent: Intent) {
 }
 ```
 
-### Java
-
-```java
-@Override
-public void onReceive(Context context, Intent intent) {
-    if (ActivityTransitionResult.hasResult(intent)) {
-        ActivityTransitionResult result = ActivityTransitionResult.extractResult(intent);
-        for (ActivityTransitionEvent event : result.getTransitionEvents()) {
-            // chronological sequence of events....
-        }
-    }
-}
-```
+<br />
 
 > [!NOTE]
 > **Note:** The latency of event detection might vary by device.
@@ -231,47 +165,22 @@ You can deregister for activity transition updates by calling the
 [`ActivityRecognitionClient`](https://developers.google.com/android/reference/com/google/android/gms/location/ActivityRecognitionClient) and passing your [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt) object
 as a parameter, as shown in the following example:
 
-### Kotlin
 
 ```kotlin
 // myPendingIntent is the instance of PendingIntent where the app receives callbacks.
 val task = ActivityRecognition.getClient(context)
-        .removeActivityTransitionUpdates(myPendingIntent)
+    .removeActivityTransitionUpdates(myPendingIntent)
 
 task.addOnSuccessListener {
     myPendingIntent.cancel()
 }
 
 task.addOnFailureListener { e: Exception ->
-    Log.e("MYCOMPONENT", e.message)
+    Log.e("MYCOMPONENT", e.message.toString())
 }
 ```
 
-### Java
-
-```java
-// myPendingIntent is the instance of PendingIntent where the app receives callbacks.
-Task<Void> task = ActivityRecognition.getClient(context)
-        .removeActivityTransitionUpdates(myPendingIntent);
-
-task.addOnSuccessListener(
-    new OnSuccessListener<Void>() {
-        @Override
-        public void onSuccess(Void result) {
-            myPendingIntent.cancel();
-        }
-    }
-);
-
-task.addOnFailureListener(
-    new OnFailureListener() {
-        @Override
-        public void onFailure(Exception e) {
-            Log.e("MYCOMPONENT", e.getMessage());
-        }
-    }
-);
-```
+<br />
 
 ## Additional resources
 

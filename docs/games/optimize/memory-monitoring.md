@@ -60,7 +60,7 @@ memory pressure and capture detailed memory diagnostics at runtime.
 
 The system uses [`onTrimMemory`](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#onTrimMemory(int)) to notify your app of lifecycle events that
 present a good opportunity for your app to voluntarily reduce its memory usage
-and avoid being killed by the [low-memory killer (LMK)](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory_killer) to release memory for
+and avoid being killed by the [low-memory killer (LMK)](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory-killer) to release memory for
 other apps to use.
 
 If the system kills your app in the background, the user experiences a slow
@@ -146,7 +146,7 @@ game's memory usage accurately.
 
 ### `meminfo`
 
-This tool collects memory statistics to show how much [PSS memory](https://developer.android.com/topic/performance/memory-management.md.txt#calculating_memory_footprint) was
+This tool collects memory statistics to show how much [PSS memory](https://developer.android.com/topic/performance/memory-management.md.txt#calculate-memory) was
 allocated and the categories for which it was used.
 
 Print the [`meminfo`](https://developer.android.com/studio/command-line/dumpsys#meminfo) statistics in one of the following ways:
@@ -161,7 +161,7 @@ of this amount becomes available to the system when that process is killed.
 
 ### Memory tracepoints
 
-Memory tracepoints track the amount of [RSS memory](https://developer.android.com/topic/performance/memory-management.md.txt#calculating_memory_footprint) your game is using.
+Memory tracepoints track the amount of [RSS memory](https://developer.android.com/topic/performance/memory-management.md.txt#calculate-memory) your game is using.
 Calculating RSS memory usage is much faster than calculating PSS usage. Because
 it's faster to calculate, RSS shows finer granularity on changes in the memory
 size for more accurate measurements of peak memory usage. Therefore, it's easier

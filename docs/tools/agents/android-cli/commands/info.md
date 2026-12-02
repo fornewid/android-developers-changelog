@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/info
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Prints environment information including SDK location and configuration
 variables.
 
 ## Usage
 
-    android info [-h] [<field>]
+```bash
+android info [-h] [<field>]
+```
 
 ## Options
 
@@ -44,8 +48,12 @@ only the raw value of that field---useful for shell scripts and automation.
 
 Print all environment information:
 
-    android info
+```bash
+android info
+```
 
 Print only the default Android SDK path:
 
-    android info sdk
+```bash
+android info sdk
+```

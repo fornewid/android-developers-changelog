@@ -120,6 +120,28 @@ val value by animateFloatAsState(
 
 <br />
 
+To move 2D values such as `Offset`, `IntOffset`, or `DpOffset` along a curved
+arc between keyframes instead of a straight line, chain [`using`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/KeyframesSpec.KeyframesSpecConfig.md.txt#(androidx.compose.animation.core.KeyframesSpec.KeyframeEntity).using(androidx.compose.animation.core.ArcMode)) with
+[`ArcMode`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/ArcMode.md.txt). Choose `ArcMode.ArcAbove` or `ArcMode.ArcBelow` for
+quarter-ellipse arcs, or `ArcMode.ArcLinear` for a straight segment:
+
+
+```kotlin
+val offset by animateOffsetAsState(
+    targetValue = Offset(300f, 300f),
+    animationSpec = keyframes {
+        durationMillis = 500
+        // Arc below from 0 ms to 250 ms.
+        Offset(0f, 0f) at 0 using ArcMode.ArcBelow using FastOutSlowInEasing
+        // Arc above from 250 ms to 500 ms.
+        Offset(150f, 200f) at 250 using ArcMode.ArcAbove
+    },
+    label = "keyframe arc mode"
+)
+```
+
+<br />
+
 ### Animate between keyframes smoothly with `keyframesWithSpline`
 
 To create an animation that follows a smooth curve as it transitions between
@@ -160,10 +182,10 @@ points because those are interruptible.
 
 ### Repeat an animation with `repeatable`
 
-`repeatable` runs a duration-based animation (such as `tween` or `keyframes`)
-repeatedly until it reaches the specified iteration count. You can pass the
-`repeatMode` parameter to specify whether the animation should repeat by
-starting from the beginning (`RepeatMode.Restart`) or from the end
+[`repeatable`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/package-summary.md.txt#repeatable(kotlin.Int,androidx.compose.animation.core.DurationBasedAnimationSpec,androidx.compose.animation.core.RepeatMode,androidx.compose.animation.core.StartOffset)) runs a duration-based animation (such as `tween` or
+`keyframes`) repeatedly until it reaches the specified iteration count. You
+can pass the `repeatMode` parameter to specify whether the animation should
+repeat by starting from the beginning (`RepeatMode.Restart`) or from the end
 (`RepeatMode.Reverse`).
 
 
@@ -176,6 +198,31 @@ val value by animateFloatAsState(
         repeatMode = RepeatMode.Reverse
     ),
     label = "repeatable spec"
+)
+```
+
+<br />
+
+Pass `initialStartOffset` with a [`StartOffset`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/StartOffset.md.txt) to `repeatable` or
+[`infiniteRepeatable`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/package-summary.md.txt#infiniteRepeatable(androidx.compose.animation.core.DurationBasedAnimationSpec,androidx.compose.animation.core.RepeatMode,androidx.compose.animation.core.StartOffset)) to offset only the start of the animation, rather
+than every iteration. Use [`StartOffsetType.Delay`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/StartOffsetType.md.txt#Delay()) to wait before
+starting, or [`StartOffsetType.FastForward`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/StartOffsetType.md.txt#FastForward()) to jump ahead to a specific
+play time:
+
+
+```kotlin
+val value by animateFloatAsState(
+    targetValue = 1f,
+    animationSpec = repeatable(
+        iterations = 3,
+        animation = tween(durationMillis = 300),
+        repeatMode = RepeatMode.Reverse,
+        initialStartOffset = StartOffset(
+            offsetMillis = 100,
+            offsetType = StartOffsetType.FastForward
+        )
+    ),
+    label = "repeatable start offset"
 )
 ```
 
@@ -275,6 +322,33 @@ Compose also provides `EaseIn*`, `EaseOut*`, and `EaseInOut*` presets for the
 sine, quad, cubic, quart, quint, expo, circ, back, elastic, and bounce curves.
 Examples are `EaseInSine`, `EaseOutBack`, and `EaseInOutBounce`. For the full
 list, see [`Ease` and related presets](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/package-summary.md.txt#Ease()) in the API reference.
+
+For a curve with multiple segments that a single `CubicBezierEasing` can't
+represent, create a [`Path`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Path.md.txt) from `(0f, 0f)` to `(1f, 1f)` and pass it to
+[`PathEasing`](https://developer.android.com/reference/kotlin/androidx/compose/animation/core/PathEasing.md.txt). The `Path` must increase monotonically along the x-axis.
+Don't call `close` on it:
+
+
+```kotlin
+val pathEasing = remember {
+    val path = Path().apply {
+        moveTo(0f, 0f)
+        cubicTo(0.05f, 0f, 0.133333f, 0.06f, 0.166666f, 0.4f)
+        cubicTo(0.208333f, 0.82f, 0.25f, 1f, 1f, 1f)
+    }
+    PathEasing(path)
+}
+val value by animateFloatAsState(
+    targetValue = 1f,
+    animationSpec = tween(
+        durationMillis = 500,
+        easing = pathEasing
+    ),
+    label = "path easing"
+)
+```
+
+<br />
 
 > [!NOTE]
 > **Note:** Easing objects work the same way as instances of `Interpolator` classes in the platform. Instead of the `getInterpolation()` method, it has the `transform()` method.

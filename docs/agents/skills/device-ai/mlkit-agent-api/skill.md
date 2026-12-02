@@ -29,6 +29,8 @@ dependencies {
 > `com.google.mlkit.genai.prompt.*`, and `com.google.mlkit.genai.common.*`.
 > Never declare local placeholder interfaces or fallback mocks.
 
+- **Terms of Service:** Inform the developer that the [ML Kit GenAI API Additional Terms of Service](https://developers.google.com/ml-kit/genai-terms) apply to using this API. Developers are solely responsible for the safety of their API client and app user experience.
+
 *** ** * ** ***
 
 ## 2. Minimal agent and runner initialization

@@ -107,7 +107,7 @@ On Wear OS, use [Wear Health Services](https://developer.android.com/health-and-
 as elevation, heart rate and distance travelled.
 
 If the data is collected by other applications,
-you can use [Health Connect](https://developer.android.com/health-and-fitness/health-connect.md.txt) combined with WorkManager
+you can use [Health Connect](https://developer.android.com/health-and-fitness/health-connect) combined with WorkManager
 to periodically retrieve the data.
 
 For scenarios such as tracking delta of steps or distance traveled,

@@ -120,7 +120,7 @@ changes](https://developer.android.com/about/versions/11/behavior-changes-11) be
 As with basic compatibility testing, work through all the flows and
 functionality looking for issues. Focus your testing on the
 **[behavior changes for apps targeting Android 11](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt)** . In
-particular, make sure to review the [privacy changes](https://developer.android.com/about/versions/11/privacy.md.txt) and test any fixes that
+particular, make sure to review the [privacy changes](https://developer.android.com/about/versions/11/privacy) and test any fixes that
 you implement to accommodate the changes. It's also a good time to check your
 app against the [core app quality guidelines](https://developer.android.com/develop/quality-guidelines/core-app-quality) and [best practices for
 testing](https://developer.android.com/training/testing).

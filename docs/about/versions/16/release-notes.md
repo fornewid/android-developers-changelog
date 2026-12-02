@@ -142,7 +142,7 @@ See [Get Android 16](https://developer.android.com/about/versions/16/get.md.txt)
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
-Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview).
+Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt).
 
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:
@@ -159,7 +159,7 @@ Be aware of these general advisories about the release:
 - For users with accessibility needs, this release might not be appropriate for daily use.
 - Some apps might not function as expected when running on this release. This limitation includes Google's apps as well as other apps.
 - Android 16 Beta builds aren't [Compatibility Test Suite
-  (CTS)‑approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity.md.txt) ([SafetyNet APIs are
+  (CTS)‑approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity) ([SafetyNet APIs are
   deprecated](https://developer.android.com/privacy-and-security/safetynet/deprecation-timeline)) might not work normally on Android 16 Beta builds.
 
 ### Get support
@@ -297,7 +297,7 @@ If you're already running a Developer Preview or Beta build, you will automatica
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
-Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview).
+Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt).
 
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:

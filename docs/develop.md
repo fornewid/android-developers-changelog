@@ -6,37 +6,45 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/develop/llms.txt
 
-[![](http://developer.android.com/static/images/cluster-illustrations/build-apps.svg)](http://developer.android.com/get-started/overview)
+[![](http://developer.android.com/static/images/cluster-illustrations/build-apps.svg)](http://developer.android.com/get-started/overview.md.txt)
 
-### [Develop for Android](http://developer.android.com/get-started/overview)
+### [Develop for Android](http://developer.android.com/get-started/overview.md.txt)
 
 The code samples, guides, and API reference you need---whether you're building for phones, watches, tablets, laptops, foldables, TVs, cars, or XR. Take advantage of these resources to develop your app faster and with higher quality.  
 
-[I'm new to Android](http://developer.android.com/get-started/overview) [![](http://developer.android.com/static/images/cluster-illustrations/samples.svg)](http://developer.android.com/samples.md.txt)
+[I'm new to Android](http://developer.android.com/get-started/overview.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/android-studio.svg)](http://developer.android.com/studio.md.txt)
 
-### [Download samples](http://developer.android.com/samples.md.txt)
+### [Develop with Android Studio](http://developer.android.com/studio.md.txt)
 
-Accelerate your app development by example. [See code](http://developer.android.com/samples.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/android-studio.svg)](http://developer.android.com/studio/write.md.txt)
+Code in the IDE custom-built for Android. [Get Android Studio](http://developer.android.com/studio.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/tools.svg)](http://developer.android.com/cli.md.txt)
 
-### [Develop with Android Studio](http://developer.android.com/studio/write.md.txt)
+### [Build with Android CLI](http://developer.android.com/cli.md.txt)
 
-Code in the IDE custom-built for Android. [Write code](http://developer.android.com/studio/write.md.txt) [![](http://developer.android.com/static/images/picto-icons/code.svg)](http://developer.android.com/reference.md.txt)
+Connect your terminal and coding agents directly to Android projects, devices, and emulators. [Get Android CLI](http://developer.android.com/cli.md.txt) [![](http://developer.android.com/static/images/picto-icons/machine-learning.svg)](http://developer.android.com/ai-tools.md.txt)
+
+### [Agentic development](http://developer.android.com/ai-tools.md.txt)
+
+Turn prompts into real Android experiences with AI agents, skills, and workflows. [Explore AI tools](http://developer.android.com/ai-tools.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/samples.svg)](http://developer.android.com/samples)
+
+### [Download samples](http://developer.android.com/samples)
+
+Accelerate your app development by example. [See code](http://developer.android.com/samples) [![](http://developer.android.com/static/images/picto-icons/code.svg)](http://developer.android.com/reference.md.txt)
 
 ### [Browse API reference](http://developer.android.com/reference.md.txt)
 
-Find information about the Android APIs you're using. [Look up code](http://developer.android.com/reference.md.txt) [![](http://developer.android.com/static/images/logos/gemini.svg)](http://developer.android.com/ai.md.txt)
+Find information about the Android APIs you're using. [Look up code](http://developer.android.com/reference.md.txt) [![](http://developer.android.com/static/images/logos/gemini.svg)](http://developer.android.com/ai)
 
-### [Integrate AI into your apps](http://developer.android.com/ai.md.txt)
+### [Integrate AI into your apps](http://developer.android.com/ai)
 
-Use Google's full suite of AI and ML tools to make your apps more useful and intuitive. [Get started with AI on Android](http://developer.android.com/ai.md.txt)
+Use Google's full suite of AI and ML tools to make your apps more useful and intuitive. [Get started with AI on Android](http://developer.android.com/ai)
 
 ## Devices
 
-[![](http://developer.android.com/static/images/hero-illustrations/everything-on-android-hero.svg)](http://developer.android.com/develop/adaptive-apps.md.txt)
+[![](http://developer.android.com/static/images/hero-illustrations/everything-on-android-hero.svg)](http://developer.android.com/develop/adaptive-apps)
 
-### [Adaptive apps](http://developer.android.com/develop/adaptive-apps.md.txt)
+### [Adaptive apps](http://developer.android.com/develop/adaptive-apps)
 
-Build apps that adapt seamlessly to phones, tablets, foldables, and other device form factors. Learn how to create flexible user interfaces that adjust to different screen sizes, orientations, and device postures. [About adaptive layouts](http://developer.android.com/develop/adaptive-apps.md.txt) [![](http://developer.android.com/static/images/picto-icons/dual-screen-devices.svg)](http://developer.android.com/guide/topics/large-screens/get-started-with-large-screens)
+Build apps that adapt seamlessly to phones, tablets, foldables, and other device form factors. Learn how to create flexible user interfaces that adjust to different screen sizes, orientations, and device postures. [About adaptive layouts](http://developer.android.com/develop/adaptive-apps) [![](http://developer.android.com/static/images/picto-icons/dual-screen-devices.svg)](http://developer.android.com/guide/topics/large-screens/get-started-with-large-screens)
 
 ### [Large screens](http://developer.android.com/guide/topics/large-screens/get-started-with-large-screens)
 
@@ -64,9 +72,9 @@ Easily make your app compatible with multiple devices. [![](http://developer.and
 
 ### [Health Connect](http://developer.android.com/guide/health-and-fitness/health-connect)
 
-Tap into and share on-device health and fitness data. [![](http://developer.android.com/static/images/develop/xr/xr-devices.svg)](http://developer.android.com/develop/xr.md.txt)
+Tap into and share on-device health and fitness data. [![](http://developer.android.com/static/images/develop/xr/xr-devices.svg)](http://developer.android.com/develop/xr)
 
-### [Android XR](http://developer.android.com/develop/xr.md.txt)
+### [Android XR](http://developer.android.com/develop/xr)
 
 Build immersive and augmented experiences for ground-breaking devices. [![](http://developer.android.com/static/images/logos/gemini.svg)](http://developer.android.com/ai/overview.md.txt)
 
@@ -76,27 +84,27 @@ Build AI-powered experiences with Gemini, Google's most capable AI model.
 
 ## Developer centers
 
-[![](http://developer.android.com/static/images/home/productivity.svg)](http://developer.android.com/productivity.md.txt) New
+[![](http://developer.android.com/static/images/home/productivity.svg)](http://developer.android.com/productivity) New
 
-### [Productivity](http://developer.android.com/productivity.md.txt)
+### [Productivity](http://developer.android.com/productivity)
 
-Level up your productivity app with media, adaptive layouts, and more. [Learn more](http://developer.android.com/productivity.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/enhance-media-16-9.svg)](http://developer.android.com/media.md.txt) Dev center
+Level up your productivity app with media, adaptive layouts, and more. [Learn more](http://developer.android.com/productivity) [![](http://developer.android.com/static/images/cluster-illustrations/enhance-media-16-9.svg)](http://developer.android.com/media) Dev center
 
-### [Media apps](http://developer.android.com/media.md.txt)
+### [Media apps](http://developer.android.com/media)
 
-Learn how to build and extend engaging media experiences to users across Android's multidevice ecosystem. [Learn more](http://developer.android.com/media.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/controllers.svg)](http://developer.android.com/games.md.txt) Dev center
+Learn how to build and extend engaging media experiences to users across Android's multidevice ecosystem. [Learn more](http://developer.android.com/media) [![](http://developer.android.com/static/images/cluster-illustrations/controllers.svg)](http://developer.android.com/games) Dev center
 
-### [Games](http://developer.android.com/games.md.txt)
+### [Games](http://developer.android.com/games)
 
-You use a game engine for most of your game design and development, but you still need to use Android tools to get the job done. [Learn more](http://developer.android.com/games.md.txt) [![](http://developer.android.com/static/images/picto-icons/health-premium-experience.svg)](http://developer.android.com/health-and-fitness.md.txt) Dev center
+You use a game engine for most of your game design and development, but you still need to use Android tools to get the job done. [Learn more](http://developer.android.com/games) [![](http://developer.android.com/static/images/picto-icons/health-premium-experience.svg)](http://developer.android.com/health-and-fitness) Dev center
 
-### [Health \& Fitness](http://developer.android.com/health-and-fitness.md.txt)
+### [Health \& Fitness](http://developer.android.com/health-and-fitness)
 
-Take your health and fitness app to the next level using Health Services with Health Connect. [Learn more](http://developer.android.com/health-and-fitness.md.txt) [![](http://developer.android.com/static/images/picto-icons/chat-bubbles-2.svg)](http://developer.android.com/social-and-messaging.md.txt) Dev center
+Take your health and fitness app to the next level using Health Services with Health Connect. [Learn more](http://developer.android.com/health-and-fitness) [![](http://developer.android.com/static/images/picto-icons/chat-bubbles-2.svg)](http://developer.android.com/social-and-messaging) Dev center
 
-### [Social \& Messaging](http://developer.android.com/social-and-messaging.md.txt)
+### [Social \& Messaging](http://developer.android.com/social-and-messaging)
 
-Build apps that connect, communicate, and share information. [Learn more](http://developer.android.com/social-and-messaging.md.txt)
+Build apps that connect, communicate, and share information. [Learn more](http://developer.android.com/social-and-messaging)
 
 ## Core areas
 
@@ -104,7 +112,7 @@ Build apps that connect, communicate, and share information. [Learn more](http:/
 
 ### User interfaces
 
-The guides you need to write the code for your UI---whether you're using Jetpack Compose or view-based APIs, or migrating from views to Compose. [Develop your UI](http://developer.android.com/develop/ui.md.txt) Guides
+The guides you need to write the code for your UI---whether you're using Jetpack Compose or view-based APIs, or migrating from views to Compose. [Develop your UI](http://developer.android.com/develop/ui) Guides
 
 ### [Data \& files](http://developer.android.com/guide/topics/data)
 
@@ -154,7 +162,7 @@ Orient your app in the real world. Guides
 
 Make your app location aware. Guides
 
-### [Connectivity](http://developer.android.com/develop/connectivity.md.txt)
+### [Connectivity](http://developer.android.com/develop/connectivity)
 
 Connect your app through various protocols. Guides
 

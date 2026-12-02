@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/sdk_list
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Lists installed and available SDK packages.
 
 ## Usage
 
-    android sdk list [-h] [--all] [--all-versions] [--beta] [--canary] [<pattern>]
+```bash
+android sdk list [-h] [--all] [--all-versions] [--beta] [--canary] [<pattern>]
+```
 
 ## Options
 
@@ -54,13 +58,15 @@ are also supported for compatibility.
 
 ### Understand the output
 
-    Installed packages:
-      cmdline-tools/latest    12.0                   Android SDK Command-line Tools (latest)
-      platforms/android-34    3.0        ->  3.1     Android SDK Platform 34
+```bash
+Installed packages:
+  cmdline-tools/latest    12.0                   Android SDK Command-line Tools (latest)
+  platforms/android-34    3.0        ->  3.1     Android SDK Platform 34
 
-    Available packages:
-      build-tools/34.0.0      34.0.0                 Android SDK Build-Tools 34
-      emulator                33.1.24                Android Emulator
+Available packages:
+  build-tools/34.0.0      34.0.0                 Android SDK Build-Tools 34
+  emulator                33.1.24                Android Emulator
+```
 
 In the preceding output:
 
@@ -71,12 +77,18 @@ In the preceding output:
 
 List installed packages:
 
-    android sdk list
+```bash
+android sdk list
+```
 
 List all available packages matching a pattern:
 
-    android sdk list --all "platforms/*"
+```bash
+android sdk list --all "platforms/*"
+```
 
 List all available package versions including canary builds:
 
-    android sdk list --all --all-versions --canary
+```bash
+android sdk list --all --all-versions --canary
+```

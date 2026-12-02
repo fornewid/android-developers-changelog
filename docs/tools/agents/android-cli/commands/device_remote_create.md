@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Creates a reservation for a remote device.
 
 ## Usage
 
-    android device remote create [-h] [--connect] [<codename>/<api>]
+```bash
+android device remote create [-h] [--connect] [<codename>/<api>]
+```
 
 ## Options
 
@@ -48,8 +52,12 @@ the device to `adb`, as `android device remote connect` does.
 Reserve a `tokay` device running API level 34 in the `my-project` project and
 connect to it:
 
-    android device remote create tokay/34 --project=my-project
+```bash
+android device remote create tokay/34 --project=my-project
+```
 
 Reserve a `tokay` device running API level 34 without connecting to it:
 
-    android device remote create tokay/34 --connect=false --project=my-project
+```bash
+android device remote create tokay/34 --connect=false --project=my-project
+```

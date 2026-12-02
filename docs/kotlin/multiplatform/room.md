@@ -728,6 +728,4 @@ Android and isn't available in common or other platforms.
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Migrate existing apps to Room KMP Codelab](https://developer.android.com/codelabs/kmp-migrate-room)
-- [Get Started with KMP Codelab](https://developer.android.com/codelabs/kmp-get-started)
 - [Save data in local database with Room](https://developer.android.com/training/data-storage/room.md.txt)

@@ -4,6 +4,8 @@ url: https://developer.android.com/tools/agents/android-cli/agent-plugins
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/llms.txt
+
 Android CLI is available to install as an official plugin for Antigravity,
 Claude Code, and OpenAI's Codex. Each plugin adds the `android-cli` skill,
 enabling your coding agent to create projects, manage virtual devices, inspect
@@ -31,7 +33,9 @@ To install the plugin from within an Antigravity CLI session, run:
 
 Or run the following command from your terminal:
 
-    agy plugin install android-cli-plugin@antigravity-plugins-official
+```bash
+agy plugin install android-cli-plugin@antigravity-plugins-official
+```
 
 In Antigravity, you can also open **Customizations \> Build with Google** and
 install **Android CLI**.
@@ -47,9 +51,10 @@ run:
 
 Or run the following commands from your terminal:
 
-    claude plugin marketplace add android/android-cli-plugin
-    claude plugin install android-cli@android-cli-plugin
-
+```bash
+claude plugin marketplace add android/android-cli-plugin
+claude plugin install android-cli@android-cli-plugin
+```
 ![Android CLI plugin installed and enabled in Claude Code.](https://developer.android.com/static/tools/agents/images/claude-plugin.png) **Figure 4.** Android CLI plugin installed in Claude Code.
 
 ## Install in Codex
@@ -57,7 +62,8 @@ Or run the following commands from your terminal:
 Run the following commands in your terminal to add the marketplace and install
 the plugin in Codex:
 
-    codex plugin marketplace add android/android-cli-plugin
-    codex plugin add android-cli@android-cli-plugin
-
+```bash
+codex plugin marketplace add android/android-cli-plugin
+codex plugin add android-cli@android-cli-plugin
+```
 ![Android CLI plugin installed in Codex.](https://developer.android.com/static/tools/agents/images/codex-plugin.png) **Figure 5.** Android CLI plugin installed in Codex.

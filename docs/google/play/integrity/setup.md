@@ -269,7 +269,7 @@ by default:
 
 ### Google Play Games for PC
 
-If you distribute to [Google Play Games for PC](https://developer.android.com/games/playgames/overview.md.txt), you will automatically be
+If you distribute to [Google Play Games for PC](https://developer.android.com/games/playgames/overview), you will automatically be
 opted in to receive an additional label in the device integrity verdict:
 
 | Response field | Label | Description |

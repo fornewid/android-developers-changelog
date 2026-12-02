@@ -918,6 +918,30 @@ The following are features currently available in Studio Labs.
 |---|---|---|
 | Journeys for Android Studio | Use natural language to describe steps and assertions for end-to-end tests. | [Journeys for Android Studio](https://developer.android.com/studio/gemini/journeys.md.txt) |
 
+
+## Patch releases
+
+The following is a list of the patch releases in Android Studio Rabbit 2.
+
+### Android Studio Rabbit 2 \| 2026.2.2 Patch 3 and AGP 9.5.3 (November 2026)
+
+This minor update includes a security fix for the bundled JetBrains
+Runtime (JBR), as well as
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2026.2.2.md.txt#android-studio-rabbit-2-|-2026.2.2-patch-3)
+and improvements to Android Studio and the Android Gradle plugin.
+
+### Android Studio Rabbit 2 \| 2026.2.2 Patch 2 and AGP 9.5.2 (November 2026)
+
+This minor update includes
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2026.2.2.md.txt#android-studio-rabbit-2-|-2026.2.2-patch-2).
+
+### Android Studio Rabbit 2 \| 2026.2.2 Patch 1 and AGP 9.5.1 (November 2026)
+
+This minor update includes
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2026.2.2.md.txt#android-studio-rabbit-2-|-2026.2.2-patch-1).
+
+<br />
+
 ## New features
 
 The following are new features in Android Studio Rabbit 2.

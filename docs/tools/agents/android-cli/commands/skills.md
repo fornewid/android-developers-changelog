@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/skills
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Manages Android CLI skills. Includes commands to install, remove, list, and
 search for skills by keyword.
 
 ## Usage
 
-    android skills [-h]
+```bash
+android skills [-h]
+```
 
 ## Options
 
@@ -23,11 +27,11 @@ search for skills by keyword.
 
 ## Subcommands
 
-- **[`add`](https://developer.android.com/tools/agents/android-cli/commands/skills_add)** - Installs a specific skill by its ID to your environment.
-- **[`find`](https://developer.android.com/tools/agents/android-cli/commands/skills_find)** - Searches for available skills in the repository matching a keyword.
-- **[`list`](https://developer.android.com/tools/agents/android-cli/commands/skills_list)** - Lists installed and available skills.
-- **[`remove`](https://developer.android.com/tools/agents/android-cli/commands/skills_remove)** - Removes an installed skill by its ID.
-- **[`update`](https://developer.android.com/tools/agents/android-cli/commands/skills_update)** - Updates installed skills.
+- **[`add`](https://developer.android.com/tools/agents/android-cli/commands/skills_add.md.txt)** - Installs a specific skill by its ID to your environment.
+- **[`find`](https://developer.android.com/tools/agents/android-cli/commands/skills_find.md.txt)** - Searches for available skills in the repository matching a keyword.
+- **[`list`](https://developer.android.com/tools/agents/android-cli/commands/skills_list.md.txt)** - Lists installed and available skills.
+- **[`remove`](https://developer.android.com/tools/agents/android-cli/commands/skills_remove.md.txt)** - Removes an installed skill by its ID.
+- **[`update`](https://developer.android.com/tools/agents/android-cli/commands/skills_update.md.txt)** - Updates installed skills.
 
 ## Description
 

@@ -95,7 +95,7 @@ address these issues and improve your game's performance.
 ## What is Swappy
 
 The Android [Frame Pacing library](https://developer.android.com/games/sdk/frame-pacing.md.txt), also known as Swappy, is part
-of the [AGDK libraries](https://developer.android.com/games/agdk#game-libraries). Swappy helps OpenGL and Vulkan games
+of the [AGDK libraries](https://developer.android.com/games/agdk/overview.md.txt#libraries). Swappy helps OpenGL and Vulkan games
 achieve smooth rendering and correct frame pacing on Android.
 
 Frame pacing is the synchronization of a game's logic and rendering loop with
@@ -137,7 +137,7 @@ rate, creating smoother gameplay.
 
 Unreal 4.25 and higher integrate the
 [Android Frame Pacing Library](https://developer.android.com/games/sdk/frame-pacing.md.txt), which is part of the
-[Android Game Development Kit](https://developer.android.com/games/agdk). The
+[Android Game Development Kit](https://developer.android.com/games/agdk/overview.md.txt). The
 [Mobile Frame Pacing](https://docs.unrealengine.com/SharingAndReleasing/Mobile/Rendering/MobileFramePacing/) article explains how to
 enable the Android Frame Pacing Library and how to control frame pacing from
 C++ code.
@@ -164,7 +164,7 @@ rendering pipeline on Android and render your game graphics.
 ### How to use Vulkan in Unity game engine
 
 To enable automatic device selection on Unity, follow the steps to configure
-[Auto Graphics API](https://developer.android.com/games/engines/unity/start-in-unity.md.txt#auto_graphics_api).
+[Auto Graphics API](https://developer.android.com/games/engines/unity/start-in-unity.md.txt#auto-graphics-api).
 ![Unity Project Settings window with Auto Graphics API enabled.](https://developer.android.com/static/topic/performance/issues/images/unity-vulkan.png) **Figure 3.** Enable Unity Auto Graphics API.
 
 Alternatively, you can enable Vulkan manually by disabling *Auto Graphics API* ,
@@ -206,7 +206,7 @@ optimize game performance at a sustainable level that doesn't overheat devices.
 Here are the main ADPF features:
 
 - [Thermal API](https://developer.android.com/games/optimize/adpf/thermal.md.txt): Monitor the thermal state of a device so that the application can proactively adjust workload before it becomes unsustainable.
-- [CPU Performance Hint API](https://developer.android.com/games/optimize/adpf/performance-hint-api): Provide performance hints that let Android choose the right performance settings (for example, CPU operating point or core) for the workload.
+- [CPU Performance Hint API](https://source.android.com/docs/core/perf/performance-hint-api): Provide performance hints that let Android choose the right performance settings (for example, CPU operating point or core) for the workload.
 - [Game Mode API and Game State API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions.md.txt): Enable game play optimization by prioritizing performance or battery life characteristics, based on user's settings and game specific configurations.
 - [Fixed Performance Mode](https://developer.android.com/games/optimize/adpf/fixed-performance-mode.md.txt): Enable fixed-performance mode on a device during benchmarking to get measurements that aren't altered by dynamic CPU clocking.
 - [Power Efficiency Mode](https://developer.android.com/reference/android/os/PerformanceHintManager.Session.md.txt#setPreferPowerEfficiency(boolean)): Indicate to the session that the threads in the Performance Hint Session can be safely scheduled to prefer power efficiency over performance. Available in Android 15 (API level 35).
@@ -217,7 +217,7 @@ Use the [Android Dynamic Performance Framework (ADPF)](https://developer.android
 integrate dynamic thermal, performance, and game-state signals into your native
 game:
 
-- [Thermal API](https://developer.android.com/games/optimize/adpf.md.txt#thermal): Listen to device thermal condition and react before the device falls into thermal throttling state.
+- [Thermal API](https://developer.android.com/games/optimize/adpf/thermal.md.txt): Listen to device thermal condition and react before the device falls into thermal throttling state.
 - [Game Mode API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions.md.txt): Understand player optimization preferences (maximize performance or preserve battery) and adjust accordingly.
 - [Game State API](https://developer.android.com/reference/android/app/GameState.md.txt): Let the system know the state of your game (loading, playing, UI, etc.), and the system can adjust resources accordingly (boost I/O, or CPU, GPU, etc.).
 - [Performance Hint API](https://developer.android.com/reference/android/os/PerformanceHintManager.md.txt): Let the system know your threading model and workload so that the system can allocate resources accordingly.

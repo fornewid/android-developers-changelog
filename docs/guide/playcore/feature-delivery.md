@@ -45,7 +45,7 @@ inherits certain configurations. So, you should omit the following in the
 feature module's `build.gradle` file:
 
 - **Signing configurations:** App bundles are signed using signing configurations that you specify in the base module.
-- **The `minifyEnabled` property:** You can [enable code shrinking](https://developer.android.com/studio/build/shrink-code#shrink-code) for your entire app project from only the base module's build configuration. So, you should omit this property from feature modules. You can, however, [specify additional ProGuard rules](https://developer.android.com/guide/playcore/feature-delivery.md.txt#dynamic_feature_proguard) for each feature module.
+- **The `minifyEnabled` property:** You can [enable code shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#enable) for your entire app project from only the base module's build configuration. So, you should omit this property from feature modules. You can, however, [specify additional ProGuard rules](https://developer.android.com/guide/playcore/feature-delivery.md.txt#dynamic_feature_proguard) for each feature module.
 - **`versionCode` and `versionName`** : When building your app bundle, Gradle uses app version information that the base module provides. You should omit these properties from your feature module's `build.gradle` file.
 
 ### Establish a relationship to the base module

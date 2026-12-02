@@ -44,12 +44,12 @@ I have read and agree with the above terms and conditions <button class="button 
 
 1. Do either of the following:
 
-   - Install [Android Studio](https://developer.android.com/studio) version 4.0 or higher. Use the SDK Manager UI to install Android SDK Platform version 10.0 (API level 29).
-   - Install the [Android SDK command-line tools](https://developer.android.com/studio#command-tools) and use [`sdkmanager`](https://developer.android.com/studio/command-line/sdkmanager) to install Android SDK Platform version 10.0 (API level 29).
+   - Install [Android Studio](https://developer.android.com/studio.md.txt) version 4.0 or higher. Use the SDK Manager UI to install Android SDK Platform version 10.0 (API level 29).
+   - Install the [Android SDK command-line tools](https://developer.android.com/studio.md.txt#command-line-tools-only) and use [`sdkmanager`](https://developer.android.com/tools/sdkmanager.md.txt) to install Android SDK Platform version 10.0 (API level 29).
 2. Prepare Android Studio for native development by using the
-   [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) to install the latest
-   CMake and Android Native Development Kit (NDK). For more information on
-   creating or importing native projects, see
+   [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) to install CMake and the Android Native
+   Development Kit (NDK). For more information about creating or importing
+   native projects, see
    [Getting Started with the NDK](https://developer.android.com/ndk/guides.md.txt).
 
 3. Download the zip file and extract it alongside your project.
@@ -370,7 +370,7 @@ AppUpdateErrorCode error_code = AppUpdateOptions_createOptions(APP_UPDATE_TYPE_I
 ```
 
 The `AppUpdateOptions` object also contains an `AllowAssetPackDeletion` field
-that defines whether the update is allowed to clear [asset packs](https://developer.android.com/guide/app-bundle/asset-delivery) in case of
+that defines whether the update is allowed to clear [asset packs](https://developer.android.com/guide/playcore/asset-delivery) in case of
 limited device storage. This field is set to `false` by default, but you can use
 the [`AppUpdateOptions_setAssetPackDeletionAllowed()`](https://developer.android.com/reference/native/play/core/group/appupdate.md.txt#appupdateoptions_setassetpackdeletionallowed) method to set it to
 `true` instead:
@@ -436,7 +436,7 @@ This section describes solutions for common errors indicated by specific
 
 - An error code of `-110, APP_UPDATE_INITIALIZATION_NEEDED` indicates that the API has not been initialized successfully. Call `AppUpdateManager_init()` to initialize the API.
 - An error code of `-4, APP_UPDATE_INVALID_REQUEST` indicates that some parameters of the update flow request are malformed. Check to make sure that the `AppUpdateInfo` and `AppUpdateOptions` objects are not null and are correctly formatted.
-- An error code of `-5, APP_UPDATE_UNAVAILABLE` indicates that there is no applicable update available. Make sure that the target version has the same [package name](https://developer.android.com/studio/build/configure-app-module#change_the_package_name), [application ID](https://developer.android.com/build/configure-app-module.md.txt#set-application-id), and [signing key](https://developer.android.com/studio/publish/app-signing.md.txt). If there is an update available, clear the app's cache and call `AppUpdateManager_requestInfo()` again to refresh `AppUpdateInfo`.
+- An error code of `-5, APP_UPDATE_UNAVAILABLE` indicates that there is no applicable update available. Make sure that the target version has the same [package name](https://developer.android.com/build/configure-app-module.md.txt#change_the_package_name), [application ID](https://developer.android.com/build/configure-app-module.md.txt#set-application-id), and [signing key](https://developer.android.com/studio/publish/app-signing.md.txt). If there is an update available, clear the app's cache and call `AppUpdateManager_requestInfo()` again to refresh `AppUpdateInfo`.
 - An error code of `-6, APP_UPDATE_NOT_ALLOWED` indicates that the update type indicated by the `AppUpdateOption` object is not allowed. Check whether the `AppUpdateInfo` object indicates that the update type is allowed before starting the update flow.
 
 ## Next steps

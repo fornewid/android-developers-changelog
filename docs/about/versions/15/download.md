@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/about/versions/15/llms.txt
 
-Building on the [initial release of Android 15](https://developer.android.com/about/versions/15.md.txt), we continue to
+Building on the [initial release of Android 15](https://developer.android.com/about/versions/15), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to

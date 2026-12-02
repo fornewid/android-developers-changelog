@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/skills_find
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Searches for available skills in the repository matching a keyword.
 
 ## Usage
 
-    android skills find [-h] keyword
+```bash
+android skills find [-h] keyword
+```
 
 ## Options
 
@@ -33,8 +37,12 @@ whose name or description matches the given `keyword`.
 
 Search for skills related to performance:
 
-    android skills find performance
+```bash
+android skills find performance
+```
 
 Search for skills related to Jetpack Compose:
 
-    android skills find compose
+```bash
+android skills find compose
+```

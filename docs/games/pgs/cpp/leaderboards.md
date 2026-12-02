@@ -4,15 +4,17 @@ url: https://developer.android.com/games/pgs/cpp/leaderboards
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This guide shows you how to use the Play Games Services c++ SDK Leaderboards
 APIs to create visual leaderboards, record a player's score, and compare the
 score against the player's score from previous game sessions. The APIs can be
-found in [`LeaderboardsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games#pgsleaderboardsclient).
+found in [`LeaderboardsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games.md.txt#pgsleaderboardsclient).
 
 ## Before you begin
 
 If you haven't already done so, you might find it helpful to review the
-[leaderboards game concepts](https://developer.android.com/games/pgs/leaderboards).
+[leaderboards game concepts](https://developer.android.com/games/pgs/leaderboards.md.txt).
 
 Before you start to code using the leaderboards APIs:
 
@@ -22,16 +24,16 @@ Before you start to code using the leaderboards APIs:
 
 - Define the leaderboards that you want your game to display or update, by
   following the instructions in the
-  [Google Play Console guide](https://developer.android.com/games/pgs/leaderboards#creating_a_leaderboard).
+  [Google Play Console guide](https://developer.android.com/games/pgs/leaderboards.md.txt#create-leaderboard).
 
 - Familiarize yourself with the recommendations described in
-  [Quality Checklist](https://developer.android.com/games/pgs/quality).
+  [Quality Checklist](https://developer.android.com/games/pgs/quality.md.txt).
 
 ## Get the leaderboards client
 
 To start using the leaderboards API, your game must first obtain a
-[`LeaderboardsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games#pgsleaderboardsclient) object.
-You can do this by calling the [`PgsLeaderboardsClient_create()`](https://developer.android.com/games/services/cpp/v2/api/group/play-games#pgsleaderboardsclient_create)
+[`LeaderboardsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games.md.txt#pgsleaderboardsclient) object.
+You can do this by calling the [`PgsLeaderboardsClient_create()`](https://developer.android.com/games/services/cpp/v2/api/group/play-games.md.txt#pgsleaderboardsclient_create)
 method and passing in the activity.
 
 > [!NOTE]
@@ -41,7 +43,7 @@ method and passing in the activity.
 
 When the player's score changes (for example, when the player finishes the
 game), your game can update their score on the leaderboard by calling
-[`PgsLeaderboardsClient_submitScoreImmediate`](https://developer.android.com/games/services/cpp/v2/api/group/leaderboards#pgsleaderboardsclient_submitscoreimmediate). You need to pass the
+[`PgsLeaderboardsClient_submitScoreImmediate`](https://developer.android.com/games/services/cpp/v2/api/group/leaderboards.md.txt#pgsleaderboardsclient_submitscoreimmediate). You need to pass the
 leaderboard ID, the raw score value, an optional score tag, and a callback
 function.
 
@@ -84,7 +86,7 @@ within your c++ code.
 
 ## Display a leaderboard
 
-To display the default leaderboard user interface for a specific leaderboard, call [`PgsLeaderboardsClient_showLeaderboardUI`](https://developer.android.com/games/services/cpp/v2/api/group/leaderboards#pgsleaderboardsclient_showleaderboardui). This function requires the client
+To display the default leaderboard user interface for a specific leaderboard, call [`PgsLeaderboardsClient_showLeaderboardUI`](https://developer.android.com/games/services/cpp/v2/api/group/leaderboards.md.txt#pgsleaderboardsclient_showleaderboardui). This function requires the client
 handle, the activity, the leaderboard ID, the time span and collection,
 and a callback.
 

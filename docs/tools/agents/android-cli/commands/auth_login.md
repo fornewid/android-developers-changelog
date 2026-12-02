@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/auth_login
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Log in to Google services for Android CLI.
 
 ## Usage
 
-    android auth login [-h] [--no-use-keyring]
+```bash
+android auth login [-h] [--no-use-keyring]
+```
 
 ## Options
 
@@ -42,8 +46,12 @@ readable only by you, and the command prints a warning. On Linux, install
 
 Sign in with your Google account:
 
-    android auth login
+```bash
+android auth login
+```
 
 Sign in without using the system keyring:
 
-    android auth login --no-use-keyring
+```bash
+android auth login --no-use-keyring
+```

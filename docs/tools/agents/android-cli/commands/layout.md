@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/layout
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Returns the layout tree of an app.
 
 ## Usage
 
-    android layout [-dhp] [--device=PARAM] [--flat] [--full] [--no-idle] [--output=PARAM]
+```bash
+android layout [-dhp] [--device=PARAM] [--flat] [--full] [--no-idle] [--output=PARAM]
+```
 
 ## Options
 
@@ -48,8 +52,12 @@ without relying solely on visual screenshots.
 
 Print the pretty-formatted UI layout tree of the active screen:
 
-    android layout --pretty
+```bash
+android layout --pretty
+```
 
 Save the full UI hierarchy (including non-interactive elements) to a file:
 
-    android layout --pretty --full --output=./hierarchy.json
+```bash
+android layout --pretty --full --output=./hierarchy.json
+```

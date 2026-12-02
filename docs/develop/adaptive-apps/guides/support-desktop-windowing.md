@@ -66,7 +66,7 @@ lifecycleScope.launch(Dispatchers.Main) {
 
 <br />
 
-To learn more, see [Design for desktop](https://developer.android.com/design/ui/desktop.md.txt).
+To learn more, see [Design for desktop](https://developer.android.com/design/ui/desktop).
 
 ## Resizability and compatibility mode
 

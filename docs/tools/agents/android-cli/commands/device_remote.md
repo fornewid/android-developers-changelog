@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Manage remote physical devices. Includes commands to list, reserve, connect to,
 and manage remote device reservations.
 
 ## Usage
 
-    android device remote [-h] [--project=PARAM]
+```bash
+android device remote [-h] [--project=PARAM]
+```
 
 ## Options
 
@@ -24,14 +28,14 @@ and manage remote device reservations.
 
 ## Subcommands
 
-- **[`connect`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_connect)** - Connects to a reserved remote device.
-- **[`create`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_create)** - Creates a reservation for a remote device.
-- **[`disconnect`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_disconnect)** - Disconnects a remote device.
-- **[`extend`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_extend)** - Extends a remote device reservation.
-- **[`list`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_list)** - Lists remote device reservations.
-- **[`models`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_models)** - Lists available remote device models.
-- **[`projects`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_projects)** - Lists Google Cloud projects available for device streaming.
-- **[`remove`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_remove)** - Removes a remote device reservation.
+- **[`connect`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_connect.md.txt)** - Connects to a reserved remote device.
+- **[`create`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_create.md.txt)** - Creates a reservation for a remote device.
+- **[`disconnect`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_disconnect.md.txt)** - Disconnects a remote device.
+- **[`extend`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_extend.md.txt)** - Extends a remote device reservation.
+- **[`list`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_list.md.txt)** - Lists remote device reservations.
+- **[`models`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_models.md.txt)** - Lists available remote device models.
+- **[`projects`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_projects.md.txt)** - Lists Google Cloud projects available for device streaming.
+- **[`remove`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_remove.md.txt)** - Removes a remote device reservation.
 
 ## Description
 
@@ -47,12 +51,12 @@ with device streaming enabled.
 
 Here is the sequence of commands for a typical workflow:
 
-1. Run [`android device remote projects`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_projects) to find a Google Cloud project that is ready for device streaming.
-2. Run [`android device remote models`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_models) to find the `<codename>/<api>` of the device you want.
-3. Run [`android device remote create <codename>/<api>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_create) to reserve the device and connect it to `adb`.
-4. If you passed `--connect=false` to `create`, run [`android device remote connect <reservation-id>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_connect) to connect the device to `adb`.
+1. Run [`android device remote projects`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_projects.md.txt) to find a Google Cloud project that is ready for device streaming.
+2. Run [`android device remote models`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_models.md.txt) to find the `<codename>/<api>` of the device you want.
+3. Run [`android device remote create <codename>/<api>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_create.md.txt) to reserve the device and connect it to `adb`.
+4. If you passed `--connect=false` to `create`, run [`android device remote connect <reservation-id>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_connect.md.txt) to connect the device to `adb`.
 5. Use the device with `android run`, `android install`, `adb`, and other device commands.
-6. Run [`android device remote disconnect <reservation-id>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_disconnect) and [`android device remote remove <reservation-id>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_remove) when you are done.
+6. Run [`android device remote disconnect <reservation-id>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_disconnect.md.txt) and [`android device remote remove <reservation-id>`](https://developer.android.com/tools/agents/android-cli/commands/device_remote_remove.md.txt) when you are done.
 
 ### Select a project (`--project`)
 
@@ -63,4 +67,6 @@ command prints the projects that are ready for streaming.
 To avoid passing `--project` every time, add a default to your `~/.androidrc`
 file. It's picked up by all `android device remote` commands:
 
-    device remote --project my-project
+```bash
+device remote --project my-project
+```

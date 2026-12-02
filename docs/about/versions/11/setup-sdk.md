@@ -9,7 +9,7 @@ source: md.txt
 Android 11 contains a variety of great ways you can extend your
 app. Android 11
 also includes behavior changes to improve battery life and security, and to
-[enhance user privacy](https://developer.android.com/about/versions/11/privacy.md.txt). Some of these behavior changes [only affect apps that
+[enhance user privacy](https://developer.android.com/about/versions/11/privacy). Some of these behavior changes [only affect apps that
 target Android 11](https://developer.android.com/about/versions/11/behavior-changes-11), while others [affect all apps when they are running on an
 Android 11 device](https://developer.android.com/about/versions/11/behavior-changes-all), regardless of an app's `targetSDKVersion`.
 
@@ -84,7 +84,7 @@ app so you can begin testing for them, read the following pages:
 
 - [Android 11 behavior changes affecting all apps](https://developer.android.com/about/versions/11/behavior-changes-all.md.txt)
 - [Android 11 behavior changes affecting apps that target Android 11](https://developer.android.com/about/versions/11/behavior-changes-11.md.txt)
-- [Android 11 privacy changes](https://developer.android.com/about/versions/11/privacy.md.txt)
+- [Android 11 privacy changes](https://developer.android.com/about/versions/11/privacy)
 
 To learn more about new APIs available in Android 11, read
 [Android 11 features and APIs](https://developer.android.com/about/versions/11/features.md.txt).

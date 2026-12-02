@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/sdk
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Manages the Android SDK installation. Includes commands to install, update,
 remove, and list available and installed SDK packages.
 
 ## Usage
 
-    android sdk [-h] [--ignore-outdated-xmls] [--platform=PARAM]
+```bash
+android sdk [-h] [--ignore-outdated-xmls] [--platform=PARAM]
+```
 
 ## Options
 
@@ -25,10 +29,10 @@ remove, and list available and installed SDK packages.
 
 ## Subcommands
 
-- **[`install`](https://developer.android.com/tools/agents/android-cli/commands/sdk_install)** - Installs SDK packages.
-- **[`list`](https://developer.android.com/tools/agents/android-cli/commands/sdk_list)** - Lists installed and available SDK packages.
-- **[`remove`](https://developer.android.com/tools/agents/android-cli/commands/sdk_remove)** - Removes packages from the SDK.
-- **[`update`](https://developer.android.com/tools/agents/android-cli/commands/sdk_update)** - Updates one or all packages to the latest version.
+- **[`install`](https://developer.android.com/tools/agents/android-cli/commands/sdk_install.md.txt)** - Installs SDK packages.
+- **[`list`](https://developer.android.com/tools/agents/android-cli/commands/sdk_list.md.txt)** - Lists installed and available SDK packages.
+- **[`remove`](https://developer.android.com/tools/agents/android-cli/commands/sdk_remove.md.txt)** - Removes packages from the SDK.
+- **[`update`](https://developer.android.com/tools/agents/android-cli/commands/sdk_update.md.txt)** - Updates one or all packages to the latest version.
 
 ## Description
 

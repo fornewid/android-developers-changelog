@@ -85,8 +85,8 @@ the new version code.
 
 ### Other considerations
 
-- **App signing** : If you include signing information in your build files, you should only include it in the base module's build configuration file. For more information, see [Configure Gradle to sign your app](https://developer.android.com/studio/publish/app-signing.md.txt#gradle-sign).
-- **Code shrinking** : If you want to [enable code shrinking](https://developer.android.com/studio/build/shrink-code#shrink-code) for your entire app project (including its feature modules), you must do so from the base module's `build.gradle` file. That is, you can include custom ProGuard rules in a feature module, but the `minifyEnabled` property in feature module build configurations is ignored.
+- **App signing** : If you include signing information in your build files, you should only include it in the base module's build configuration file. For more information, see [Configure Gradle to sign your app](https://developer.android.com/build/build-variants.md.txt#signing).
+- **Code shrinking** : If you want to [enable code shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#enable) for your entire app project (including its feature modules), you must do so from the base module's `build.gradle` file. That is, you can include custom ProGuard rules in a feature module, but the `minifyEnabled` property in feature module build configurations is ignored.
 - **The `splits` block is ignored** : When building an app bundle, Gradle ignores properties in the `android.splits` block. If you want to control which types of configuration APKs your app bundle supports, instead use `android.bundle` to [disable types of configuration APKs](https://developer.android.com/guide/app-bundle/configure-base.md.txt#disable_config_apks).
 - **App versioning** : The base module determines the version code and version name for your entire app project. For more information, see [Version code and app updates](https://developer.android.com/guide/app-bundle/configure-base.md.txt#version_and_updates).
 

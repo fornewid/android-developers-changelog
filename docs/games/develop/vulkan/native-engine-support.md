@@ -90,7 +90,7 @@ To add Vulkan to your project you need to:
 ### Include Vulkan API headers
 
 Your game needs to include the Vulkan API header files to compile code that uses
-Vulkan. You can find a copy of the Vulkan headers in the [Android NDK](https://developer.android.com/ndk.md.txt) or
+Vulkan. You can find a copy of the Vulkan headers in the [Android NDK](https://developer.android.com/ndk) or
 packaged in [Vulkan SDK releases](https://www.vulkan.org/tools#download-these-essential-development-tools). Any particular NDK version
 only includes Vulkan headers available at the time of the NDK release. If you
 use Vulkan headers from the NDK, use NDK version 25 or higher, which includes
@@ -316,7 +316,7 @@ Use the open source [RenderDoc](https://developer.android.com/games/develop/vulk
 games running on Android. RenderDoc supports frame capture of both Vulkan and
 OpenGL ES.
 
-The [Android GPU Inspector (AGI)](https://developer.android.com/agi.md.txt) can also be used to capture Vulkan frames.
+The [Android GPU Inspector (AGI)](https://developer.android.com/agi) can also be used to capture Vulkan frames.
 
 ### Performance analysis tools
 

@@ -86,7 +86,7 @@ Android Studio, proceed as follows:
       ```
 
       > [!NOTE]
-      > **Note:** If you enable resource shrinking, such as for your release builds, the shrinker may remove the module title string resource if code in your base module does not reference it. To make sure the string resource remains in the build output, include the resource in a [custom resource keep file](https://developer.android.com/studio/build/shrink-code#keep-resources).
+      > **Note:** If you enable resource shrinking, such as for your release builds, the shrinker may remove the module title string resource if code in your base module does not reference it. To make sure the string resource remains in the build output, include the resource in a [custom resource keep file](https://developer.android.com/topic/performance/app-optimization/customize-which-resources-to-keep.md.txt).
 
    6. Check the box next to **Fusing** if you want this module to be available
       to devices running Android 4.4 (API level 20) and lower and included in

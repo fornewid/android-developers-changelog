@@ -137,16 +137,11 @@ using `kotlin-reflect`.
 
 To keep Kotlin metadata, add the following keep rules:
 
-```none
--keep class kotlin.Metadata { *; }
-
 <br />
 
+    -keep class kotlin.Metadata { *; }
 
-
-
-`-keepattributes RuntimeVisibleAnnotations`
-```
+    -keepattributes RuntimeVisibleAnnotations
 
 This will instruct R8 to keep Kotlin metadata for all classes that are
 directly kept.
@@ -159,8 +154,6 @@ When you build the debug version of your app using Android Gradle
 plugin 4.1.0 and higher, the built-in compiler (D8) will rewrite your app's code
 to enable assertions at compile time, so you always have assertion checks
 active.
-
-<br />
 
 <br />
 

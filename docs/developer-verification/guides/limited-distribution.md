@@ -4,6 +4,8 @@ url: https://developer.android.com/developer-verification/guides/limited-distrib
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/developer-verification/guides/llms.txt
+
 We're committed to keeping Android an open platform for you to learn,
 experiment, and build for fun. If you are a developer who doesn't distribute
 apps widely, we recognize that your needs may be different from commercial

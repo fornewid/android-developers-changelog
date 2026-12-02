@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/device_remo
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Connects to a reserved remote device.
 
 ## Usage
 
-    android device remote connect [-h] <reservation-id>
+```bash
+android device remote connect [-h] <reservation-id>
+```
 
 ## Options
 
@@ -43,4 +47,6 @@ background process log file.
 
 Connect to the device of reservation `abc123`:
 
-    android device remote connect abc123 --project=my-project
+```bash
+android device remote connect abc123 --project=my-project
+```

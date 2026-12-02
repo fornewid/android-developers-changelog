@@ -187,4 +187,4 @@ Google Play game controller must still be shown on the same screen
 ## Download files
 
 You can download the image files for Play Games Services branding on the
-[downloads](https://developer.android.com/games/pgs/downloads.md.txt#graphics) page.
+[downloads](https://developer.android.com/games/pgs/downloads.md.txt#images-resources) page.

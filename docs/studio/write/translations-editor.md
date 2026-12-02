@@ -179,7 +179,7 @@ the key.
 
 To add a key, do the following:
 
-1. In the **Translations Editor** , click **Add Key** ![](https://developer.android.com/static/studio/images/buttons/add-sign-green-icon.png).
+1. In the **Translations Editor** , click **Add Key** ![](https://developer.android.com/static/studio/images/buttons/add-sign-icon.png).
 2. In the dialog, enter a key name, default value, and the location of the
    default **strings.xml** file.
 

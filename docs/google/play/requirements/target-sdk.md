@@ -250,7 +250,7 @@ platform features to modernize your apps and delight your users.
 - Consider using [CameraX](https://developer.android.com/camerax), which is in Beta, to make the most of using the camera.
 - Use [Jetpack](https://developer.android.com/jetpack) components to help you follow best practices, free you from writing boilerplate code, and simplify complex tasks so that you can focus on the code you care about.
 - Use [Kotlin](https://developer.android.com/kotlin) to write better apps faster, and with less code.
-- Ensure you are following [privacy](https://developer.android.com/privacy.md.txt) requirements and best practices.
+- Ensure you are following [privacy](https://developer.android.com/privacy) requirements and best practices.
 - Add [dark theme](https://developer.android.com/guide/topics/ui/look-and-feel/darktheme) support to your apps.
 - Add [gesture navigation](https://developer.android.com/guide/navigation/gesturenav) support to your apps.
 - [Migrate your app](https://developers.google.com/cloud-messaging/android/android-migrate-fcm) from Google Cloud Messaging (GCM) to the latest version of Firebase Cloud Messaging.

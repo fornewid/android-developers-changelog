@@ -19,9 +19,9 @@ Use the following tools to evaluate and improve your game's CPU performance:
 
 ## Memory
 
-- **Meminfo:** Collects memory statistics to show how much [PSS memory](https://developer.android.com/topic/performance/memory-management.md.txt#calculating_memory_footprint) was allocated and the categories for which it was used. Use the command `adb shell dumpsys meminfo package-name` or the [`MemoryInfo`](https://developer.android.com/reference/android/os/Debug.MemoryInfo.md.txt) call.
+- **Meminfo:** Collects memory statistics to show how much [PSS memory](https://developer.android.com/topic/performance/memory-management.md.txt#calculate-memory) was allocated and the categories for which it was used. Use the command `adb shell dumpsys meminfo package-name` or the [`MemoryInfo`](https://developer.android.com/reference/android/os/Debug.MemoryInfo.md.txt) call.
 - **Perfetto:** Collects performance and memory information on a device and displays it in a web-based UI. [Perfetto](https://docs.perfetto.dev) supports arbitrarily long traces so you can view how RSS changes over time. Enable long traces from the [System Tracing app](https://developer.android.com/topic/performance/tracing/on-device.md.txt).
-- **bugreport:** Shows if your game crashed because it ran out of memory or if it was killed by the [LMK](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory_killer). Use the command `adb bugreport bugreport-name` or go to **Developer Options \> Bug report**.
+- **bugreport:** Shows if your game crashed because it ran out of memory or if it was killed by the [LMK](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory-killer). Use the command `adb bugreport bugreport-name` or go to **Developer Options \> Bug report**.
 
 ## Graphics
 

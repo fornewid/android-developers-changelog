@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/digital-credentials/credential-holde
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/digital-credentials/llms.txt
+
 The Credential Manager Holder API lets your Android holder (also called
 "wallet") app to manage and present digital credentials to verifiers.
 ![Image showing the digital credentials UI in Credential Manager](https://developer.android.com/static/identity/digital-credentials/images/digital-credential-selector-ui.png) **Figure 1.** The digital credentials selector UI.
@@ -47,7 +49,7 @@ creates a registry record that serves two key purposes:
 
 Use the `OpenId4VpRegistry` class to register your digital credentials,
 as it supports both mdoc and SD-JWT credential formats. Verifiers will send
-[OpenID4VP requests](https://developer.android.com/identity/digital-credentials/credential-verifier/request-credential#add-dependencies) to request these credentials.
+[OpenID4VP requests](https://developer.android.com/identity/digital-credentials/credential-verifier/request-credential.md.txt#add-dependencies) to request these credentials.
 
 ### Credential issuance methods
 

@@ -4,11 +4,13 @@ url: https://developer.android.com/develop/ui/compose/performance/stability/stro
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/compose/performance/stability/llms.txt
+
 Strong Skipping is a mode available in the Compose compiler. When enabled, it
 changes the compiler's behavior in two ways:
 
-- Composables with unstable parameters become [skippable](https://developer.android.com/develop/ui/compose/performance/stability#functions)
-- Lambdas with unstable captures are [remembered](https://developer.android.com/develop/ui/compose/state#state-in-composables)
+- Composables with unstable parameters become [skippable](https://developer.android.com/develop/ui/compose/performance/stability.md.txt#functions)
+- Lambdas with unstable captures are [remembered](https://developer.android.com/develop/ui/compose/state.md.txt#state-in-composables)
 
 > [!NOTE]
 > **Note:** Strong Skipping is enabled by default in Kotlin 2.0.20. The full list of options are available in the [Compose Compiler Gradle Plugin reference](https://kotlinlang.org/docs/compose-compiler-options.html).
@@ -29,7 +31,7 @@ the `composeCompiler` block of your Gradle configuration:
 
 ## Composable skippability
 
-Strong skipping mode relaxes some of the [stability](https://developer.android.com/develop/ui/compose/performance/stability) rules normally applied
+Strong skipping mode relaxes some of the [stability](https://developer.android.com/develop/ui/compose/performance/stability.md.txt) rules normally applied
 by the Compose compiler when it comes to skipping and composable functions. By
 default, the Compose compiler marks a composable function as skippable if all of
 its arguments have stable values. Strong skipping mode changes this.
@@ -42,7 +44,7 @@ Non-restartable composable functions remain unskippable.
 
 To determine whether to skip a composable during recomposition, Compose compares
 the value of each parameter with their previous values. The type of comparison
-depends on the [stability](https://developer.android.com/develop/ui/compose/performance/stability) of the parameter.
+depends on the [stability](https://developer.android.com/develop/ui/compose/performance/stability.md.txt) of the parameter.
 
 - Unstable parameters are compared using instance equality (`===`)
 - Stable parameters are compared using object equality (`Object.equals()`)
@@ -54,9 +56,14 @@ You might want a composable to opt out of strong skipping. That is, you might
 want a restartable but non-skippable composable. In this case, use the
 `@NonSkippableComposable` annotation.
 
-    @NonSkippableComposable
-    @Composable
-    fun MyNonSkippableComposable {}
+
+```kotlin
+@NonSkippableComposable
+@Composable
+fun MyNonSkippableComposable() {}
+```
+
+<br />
 
 ### Annotate classes as stable
 
@@ -84,26 +91,36 @@ captures of the lambda.
 
 Consider a case where you have a lambda as in the following example:
 
-    @Composable
-    fun MyComposable(unstableObject: Unstable, stableObject: Stable) {
-        val lambda = {
-            use(unstableObject)
-            use(stableObject)
-        }
+
+```kotlin
+@Composable
+fun MyComposable(unstableObject: Unstable, stableObject: StableObject) {
+    val lambda = {
+        use(unstableObject)
+        use(stableObject)
     }
+}
+```
+
+<br />
 
 With strong skipping enabled, the compiler memoizes the lambda by wrapping it in
 a `remember` call:
 
-    @Composable
-    fun MyComposable(unstableObject: Unstable, stableObject: Stable) {
-        val lambda = remember(unstableObject, stableObject) {
-            {
-                use(unstableObject)
-                use(stableObject)
-            }
+
+```kotlin
+@Composable
+fun MyComposable(unstableObject: Unstable, stableObject: StableObject) {
+    val lambda = remember(unstableObject, stableObject) {
+        {
+            use(unstableObject)
+            use(stableObject)
         }
     }
+}
+```
+
+<br />
 
 The keys follow the same comparison rules as composable functions. The runtime
 compares unstable keys using instance equality. It compares stable keys using
@@ -128,9 +145,14 @@ the last composition. This results in recomposition.
 If you have a lambda that you don't want to memoize, use the `@DontMemoize`
 annotation.
 
-    val lambda = @DontMemoize {
-        ...
-    }
+
+```kotlin
+val lambda = @DontMemoize {
+    // ...
+}
+```
+
+<br />
 
 ## APK Size
 

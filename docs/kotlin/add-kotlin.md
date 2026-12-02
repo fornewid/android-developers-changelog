@@ -15,7 +15,7 @@ If you're starting a new project and want to use Kotlin, see
 [Create a project](https://developer.android.com/studio/projects/create-project.md.txt).
 
 For samples, check out our
-[Kotlin code samples](https://developer.android.com/samples.md.txt?language=kotlin).
+[Kotlin code samples](https://developer.android.com/samples?language=kotlin).
 
 ## Add Kotlin to an existing project
 
@@ -166,7 +166,7 @@ optimizations to the converted code. For example, you might want to refine how
 the converted code handles nullable types.
 
 > [!NOTE]
-> **Note:** For new UI code in Kotlin, build screens with [Jetpack Compose](https://developer.android.com/compose.md.txt) (or [migrate XML Views to Jetpack Compose](https://developer.android.com/develop/ui/compose/migrate/migrate-xml-views-to-jetpack-compose.md.txt) incrementally) instead of creating new fragments and views. The following `Fragment` example shows how Android Studio converts existing view-based Java code.
+> **Note:** For new UI code in Kotlin, build screens with [Jetpack Compose](https://developer.android.com/compose) (or [migrate XML Views to Jetpack Compose](https://developer.android.com/develop/ui/compose/migrate/migrate-xml-views-to-jetpack-compose.md.txt) incrementally) instead of creating new fragments and views. The following `Fragment` example shows how Android Studio converts existing view-based Java code.
 
 In Android, it is common to delay initialization of `View` objects and other
 components until the fragment or activity they are attached to reaches the

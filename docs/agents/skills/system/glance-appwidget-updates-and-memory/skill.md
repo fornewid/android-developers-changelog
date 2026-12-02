@@ -128,8 +128,7 @@ Read [FeedCollectionGlanceWidget.kt](https://developer.android.com/agents/skills
 Read [WidgetStateAndActions.kt](https://developer.android.com/agents/skills/system/glance-appwidget-updates-and-memory/references/WidgetStateAndActions.kt.rawcontent.md.txt), [proguard-rules.pro](https://developer.android.com/agents/skills/system/glance-appwidget-updates-and-memory/references/proguard-rules.pro.rawcontent.md.txt), and
 [ClassicWidgetImageUpdater.kt](https://developer.android.com/agents/skills/system/glance-appwidget-updates-and-memory/references/ClassicWidgetImageUpdater.kt.rawcontent.md.txt) to implement these patterns:
 
-1. **Push DataStore updates** (requires `androidx.datastore:datastore-preferences-core:1.2.1` and `import
-   androidx.glance.appwidget.GlanceAppWidgetManager`, `import
+1. **Push DataStore updates** (requires `androidx.datastore:datastore-preferences-core:1.3.0` and `import androidx.glance.appwidget.GlanceAppWidgetManager`, `import
    androidx.glance.appwidget.state.updateAppWidgetState`, and `import
    androidx.glance.appwidget.updateAll`): In `pushWidgetRevisionUpdate(context)` (see [WidgetStateAndActions.kt](https://developer.android.com/agents/skills/system/glance-appwidget-updates-and-memory/references/WidgetStateAndActions.kt.rawcontent)), iterate over `for (glanceId in
    GlanceAppWidgetManager(context).getGlanceIds(Widget::class.java))`, mutate state inside `updateAppWidgetState(context, glanceId) { prefs -> ... }` (passing both `context` and `glanceId`), and immediately call `widget.update(context, glanceId)` (or `widget.updateAll(context)`).

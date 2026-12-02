@@ -144,6 +144,7 @@ unstable class Snack {
 
 For reference, the following is the definition of `Snack`:
 
+
 ```kotlin
 data class Snack(
     val id: Long,
@@ -154,6 +155,8 @@ data class Snack(
     val tags: Set<String> = emptySet()
 )
 ```
+
+<br />
 
 The Compose compiler has marked `Snack` as unstable. This is because the type of
 the `tags` parameter is `Set<String>`. This is an immutable type, given that it

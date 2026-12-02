@@ -33,7 +33,7 @@ We recommend using the [Jetpack Room library](https://developer.android.com/trai
 
 ## Configure the database for performance
 
-Follow the steps in this section to configure your database for optimal
+Follow the guidance in this section to configure your database for optimal
 performance in SQLite.
 
 ### Enable Write-Ahead Logging
@@ -41,8 +41,7 @@ performance in SQLite.
 SQLite implements mutations by appending them to a log, which it occasionally
 compacts into the database. This is called [Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html).
 
-[Enable WAL](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#enableWriteAheadLogging())
-unless you are using [`ATTACH DATABASE`](https://www.sqlite.org/lang_attach.html).
+[Enable WAL](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#enableWriteAheadLogging()) unless you are using [`ATTACH DATABASE`](https://www.sqlite.org/lang_attach.html).
 
 Enable WAL through the framework instead of running `PRAGMA journal_mode=WAL`
 yourself. Room enables WAL by default on devices that aren't low-RAM devices.
@@ -52,51 +51,48 @@ Without Room, use one of the following:
 - The [`ENABLE_WRITE_AHEAD_LOGGING`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#ENABLE_WRITE_AHEAD_LOGGING) open flag
 - The [`setWriteAheadLoggingEnabled`](https://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper.md.txt#setWriteAheadLoggingEnabled(boolean)) method of `SQLiteOpenHelper`
 
-When the framework knows that the database uses WAL, it opens a pool of
-connections so that reads can run concurrently with a write, and it applies the
-WAL synchronous mode described in the next section. If you run
-`PRAGMA journal_mode=WAL` yourself, the framework still treats the database as
-a rollback journal database. It uses a single connection, and commits keep the
-default `FULL` synchronous mode.
-
-### Relax the synchronization mode
-
-SQLite has an option to [control synchronous mode](https://sqlite.org/pragma.html#pragma_synchronous). In `FULL` mode, every
-commit issues an `fsync` to help ensure that the data reaches the disk. This
-improves data durability but slows down your commits. With WAL, the `NORMAL`
-mode doesn't sync on every commit and still protects the database from
-corruption.
-
-When you enable WAL through the framework, Android applies the device's default
-WAL synchronous mode, which is `NORMAL` in AOSP for Android 9 and higher.
-Device manufacturers can change this default, and databases that don't use WAL
-default to `FULL`. To make sure that your database uses `NORMAL`, set it when
-you open the database:
+For example, enable WAL in the constructor of your `SQLiteOpenHelper` subclass
+so that it applies before the database opens:
 
 ```kotlin
-// When opening the database
-val params = SQLiteDatabase.OpenParams.Builder()
-    .addOpenFlags(SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING)
-    // SYNC_MODE_NORMAL is available in API level 33 and higher.
-    // On API levels 28 to 32, pass "NORMAL" instead.
-    .setSynchronousMode(SQLiteDatabase.SYNC_MODE_NORMAL)
-    .build()
-// With SQLiteOpenHelper, call setOpenParams(params) in your constructor.
+class AppDatabaseHelper(context: Context) :
+    SQLiteOpenHelper(context, "app.db", null, DATABASE_VERSION) {
 
-// Or: after having opened the database
-db.execSQL("PRAGMA synchronous = NORMAL")
+    init {
+        setWriteAheadLoggingEnabled(true)
+    }
+
+    override fun onCreate(db: SQLiteDatabase) {
+        // Create tables and indexes
+    }
+
+    override fun onUpgrade(
+        db: SQLiteDatabase,
+        oldVersion: Int,
+        newVersion: Int
+    ) {
+        // Migrate the schema
+    }
+}
 ```
 
-In this setting, a commit can return before the data is stored in a disk. If a
-device shutdown occurs, such as on loss of power or a kernel panic, the
-committed data might be lost. However, because of logging, your database isn't
-corrupted.
+When you enable WAL through the framework or Room, Android opens a pool of
+connections so that reads can run concurrently with a write, and on Android 9
+(API level 28) and higher it applies the WAL [synchronous mode](https://sqlite.org/pragma.html#pragma_synchronous) (`NORMAL` in
+AOSP). In `FULL` mode, every commit issues an `fsync` to help ensure that data
+reaches disk, which slows down commits. With WAL, `NORMAL` skips per-commit
+`fsync` calls and still protects the database from corruption. If your app
+crashes, committed data still reaches disk. If a device loses power or hits a
+kernel panic, the most recent uncheckpointed commits might be lost, although the
+database stays intact.
 
-If only your app crashes, your data still reaches the disk. For most apps, this
-setting yields performance improvements at no material cost.
+You don't need to configure synchronous mode manually when you enable WAL
+through the framework or Room. If you run `PRAGMA journal_mode=WAL` yourself,
+the framework still treats the database as a rollback journal database, opens a
+single connection, and keeps `FULL` synchronous mode.
 
-> [!NOTE]
-> **Note:** If your app has multiple databases, use the same synchronous setting everywhere in case there are data dependencies between different databases.
+> [!CAUTION]
+> **Caution:** Don't set `synchronous` to `NORMAL` on a database that doesn't use WAL. Rollback journal databases require `FULL` to avoid corruption after a power loss or system crash.
 
 ## Manage connections and memory
 
@@ -130,19 +126,19 @@ file.
 
 ### Size the prepared statement cache
 
-Android caches compiled statements for each connection. The cache holds 25
-statements by default, and you can raise it up to
-[`MAX_SQL_CACHE_SIZE`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#MAX_SQL_CACHE_SIZE) (100) with [`setMaxSqlCacheSize`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#setMaxSqlCacheSize(int)). If a database
-runs more than 25 distinct statements in its hot paths, the cache thrashes and
-SQLite compiles the same statements over and over.
+Android caches compiled statements for each connection in a least recently
+used (LRU) cache. The cache holds 25 statements by default, and you can raise
+it up to [`MAX_SQL_CACHE_SIZE`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#MAX_SQL_CACHE_SIZE) (100) with [`setMaxSqlCacheSize`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#setMaxSqlCacheSize(int)). If a
+database runs more than 25 distinct statements in its hot paths, the cache
+thrashes and SQLite compiles the same statements repeatedly.
 
-First, [parameterize your queries](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#parameterize-queries). No cache size can
-help SQL that's built with string concatenation, because every string is a new
-statement. Then check the statement cache hits and misses under `POOL STATS` in
-[`dumpsys meminfo`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#dumpsys-meminfo). For example, the `phenotype.db` database
-in that section's sample output has 147,921 hits and 89,616 misses, which is a
-38% miss rate. Raising the cache size on a database like this one can remove
-almost all of the misses. Each cached statement uses a few kilobytes of memory.
+First, [parameterize your queries](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#parameterize-queries). No cache size can help SQL that's built
+with string concatenation, because each unique literal string becomes a new
+entry that evicts reusable statements from the cache. Then check the statement
+cache hits and misses under `POOL STATS` in [`dumpsys meminfo`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#dumpsys-meminfo). For
+example, a `settings.db` database with 147,921 hits and 89,616 misses has a 38%
+miss rate. Raising the cache size on a database like this can eliminate most
+misses while using only a few kilobytes of memory per cached statement.
 
 To raise the cache size, override `onConfigure` in your `SQLiteOpenHelper`
 subclass:
@@ -166,21 +162,26 @@ when you're done.
 
 To close idle databases safely, follow these guidelines:
 
-- Room can close an idle database for you with [`setAutoCloseTimeout`](https://developer.android.com/reference/androidx/room/RoomDatabase.Builder.md.txt#setAutoCloseTimeout(kotlin.Long,java.util.concurrent.TimeUnit)), which is an experimental API. Room reopens the database on the next access and runs your `onOpen` callback again, so put any connection configuration there.
-- Avoid the `setIdleConnectionTimeout` methods of `SQLiteOpenHelper` and `SQLiteDatabase.OpenParams.Builder`. They're deprecated in API level 29 because they close connections without restoring settings that you applied with `PRAGMA` statements.
+- Room can close an idle database for you with [`setAutoCloseTimeout`](https://developer.android.com/reference/androidx/room/RoomDatabase.Builder.md.txt#setAutoCloseTimeout(kotlin.Long,java.util.concurrent.TimeUnit)), which is an experimental API. Room reopens the database on the next access and runs your `onOpen` callback again, so put any connection configuration there. Don't combine `setAutoCloseTimeout` with [`enableMultiInstanceInvalidation`](https://developer.android.com/reference/androidx/room/RoomDatabase.Builder.md.txt#enableMultiInstanceInvalidation()), because Room's auto-close callback runs a database operation that can fail with `SQLiteDatabaseLockedException` (`SQLITE_BUSY`) if another write is active.
+- Avoid the `setIdleConnectionTimeout` methods of `SQLiteOpenHelper` and `SQLiteDatabase.OpenParams.Builder`. They're deprecated in Android 10 (API level 29) because they close connections without restoring settings that you applied with `PRAGMA` statements.
 - Don't close a database that you query every few seconds. A timeout that's shorter than the gap between your queries makes the database close and reopen repeatedly, which discards its page cache and statement cache every time and makes the next query slower.
 
 ### Account for SQLite memory
 
 SQLite memory can be hard to spot. The SQLite page cache and statement cache are
-native heap allocations. But Android doesn't enable the memory-mapped I/O of
-SQLite by default, so SQLite reads database files with regular file reads, and
-the file contents that the kernel caches are unmapped file pages. They don't
-count toward your app's PSS in `dumpsys meminfo`. On devices that use cgroup v2
-memory accounting, the kernel still charges these pages to your app's memory
-cgroup. To reduce this hidden footprint, read fewer pages by using indexes and
-reading only the rows and columns you need. Closing databases you don't need
-also frees their SQLite caches.
+native heap allocations. Android intentionally keeps SQLite's memory-mapped I/O
+disabled by default (`mmap_size` 0) to protect apps from crashes caused by
+storage faults or file truncation and to keep I/O predictable, so don't enable
+memory-mapped I/O manually.
+
+Because SQLite reads database files with standard file reads instead of mapping
+them, the file blocks cached by the kernel stay as unmapped file pages.
+`dumpsys meminfo` measures only memory mapped into your app's virtual address
+space, so these unmapped pages don't count toward your app's PSS. On devices
+that use cgroup v2 memory accounting, the kernel still charges these pages to
+your app's memory cgroup. To reduce this hidden footprint, read fewer pages by
+using indexes and reading only the rows and columns you need. Closing databases
+you don't need also frees their SQLite caches.
 
 ## Define efficient table schemas
 
@@ -252,6 +253,7 @@ In the previous example, filtering by `city` requires scanning the entire table:
 
 ```sql
 SELECT id, name
+FROM Customers
 WHERE city = 'London, England';
 ```
 
@@ -288,6 +290,7 @@ For example, given the following query:
 
 ```sql
 SELECT id, name
+FROM Customers
 WHERE city = 'London, England'
 ORDER BY city, name
 ```
@@ -325,13 +328,13 @@ If you want to associate large data with a row, such as a thumbnail of an image
 or a photo for a contact, you can store the data either in a `BLOB` column or in
 a file, and then store the path in the column.
 
-Files are generally rounded up to 4 KB increments. For very small files, where
+Files are generally rounded up to 4 KB increments. For small files, where
 the rounding error is significant, it's more efficient to store them in the
 database as a `BLOB`. SQLite minimizes file system calls and is
-[faster than the underlying filesystem](https://www.sqlite.org/fasterthanfs.html) in some cases.
+[faster than the underlying file system](https://www.sqlite.org/fasterthanfs.html) in some cases.
 
 > [!NOTE]
-> **Note:** On Android, consider using a file for any data that is several multiples of 4 KB.
+> **Note:** On Android, consider using a file for any data that is several multiples of 4 KB. On Android 15 (API level 35) and higher, calling [`createRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#createRawStatement(java.lang.String)) within an active transaction returns a [`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt) that reads columns directly without `CursorWindow` buffering.
 
 ## Improve query performance
 
@@ -361,6 +364,29 @@ db.rawQuery("""
 }
 ```
 
+Don't limit rows in Kotlin code:
+
+```kotlin
+// Avoid: Cursor reads all matching rows before you break out of the loop.
+db.rawQuery("""
+    SELECT name
+    FROM Customers;
+    """.trimIndent(),
+    null
+).use { cursor ->
+    var count = 0
+    while (count < 10 && cursor.moveToNext()) {
+        // Process cursor data
+        count++
+    }
+}
+```
+
+Even though the loop stops after 10 rows, `SQLiteCursor` evaluates lazily and
+fills a `CursorWindow` on first movement, and in Android 17 (API level 37) and
+lower also counts all matching rows in SQLite. Add `LIMIT` in SQL so SQLite
+stops scanning after it produces those rows.
+
 ### Read only the columns you need
 
 Avoid selecting unneeded columns, which can
@@ -370,13 +396,11 @@ that are used.
 In the following example, you select `id`, `name`, and `phone`:
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: reads id and phone columns even though only name is used.
 db.rawQuery(
     """
     SELECT id, name, phone
-    FROM customers;
+    FROM Customers;
     """.trimIndent(),
     null
 ).use { cursor ->
@@ -403,15 +427,18 @@ db.rawQuery("""
 }
 ```
 
+Also avoid `SELECT *` in production queries.
+
 ### Parameterize queries
 
 Your query string might include a parameter that is only known at runtime, such
 as the following:
 
 ```kotlin
-fun getNameById(id: Long): String?
+// Avoid: string interpolation prevents statement reuse.
+fun getNameById(id: Long): String? {
     db.rawQuery(
-        "SELECT name FROM customers WHERE id=$id", null
+        "SELECT name FROM Customers WHERE id=$id", null
     ).use { cursor ->
         return if (cursor.moveToFirst()) {
             cursor.getString(0)
@@ -422,18 +449,15 @@ fun getNameById(id: Long): String?
 }
 ```
 
-In the preceding code, every query constructs a different string, and thus
-doesn't benefit from the statement cache. Each call requires SQLite to compile
-it before it can execute. Instead, you can replace the `id` argument with a
-[parameter](https://www.sqlite.org/lang_expr.html#varparam) and
-bind the value with `selectionArgs`:
+Instead, replace the `id` argument with a `?` [parameter](https://www.sqlite.org/lang_expr.html#varparam) and bind the
+value with `selectionArgs`:
 
 ```kotlin
 fun getNameById(id: Long): String? {
     db.rawQuery(
         """
           SELECT name
-          FROM customers
+          FROM Customers
           WHERE id=?
         """.trimIndent(), arrayOf(id.toString())
     ).use { cursor ->
@@ -446,11 +470,31 @@ fun getNameById(id: Long): String? {
 }
 ```
 
-Now the query can be compiled once and cached. The compiled query is reused
-between different invocations of `getNameById(long)`.
+The same applies to text queries, `ContentResolver` queries, and Room. Room
+`@Query` methods bind `:arg` parameters as `?` placeholders, whereas
+`SimpleSQLiteQuery` instances built with concatenated SQL cause the same issue:
 
-> [!CAUTION]
-> **Caution:** If the input argument is some other object less constrained than just a number, string concatenation might lead to a SQL injection security vulnerability. Always use parameters for variables or untrusted data.
+```kotlin
+// Avoid: evicts cached statements and introduces a SQL injection risk.
+db.rawQuery("SELECT id FROM Customers WHERE city='$city'", null)
+    .use { cursor ->
+        // Process cursor data
+    }
+
+// Recommended: reuses one compiled statement safely.
+db.rawQuery("SELECT id FROM Customers WHERE city=?", arrayOf(city))
+    .use { cursor ->
+        // Process cursor data
+    }
+```
+
+Concatenating runtime literals into SQL is a common source of SQL injection
+security vulnerabilities. Always use parameters for unescaped or unvalidated
+data. Even if you mitigate security issues by other means, including variables
+in SQL causes performance and diagnostics problems:
+
+- **Statement cache eviction**: Each connection caches 25 prepared statements by default in an LRU cache. Every unique SQL string misses the cache, forces SQLite to compile the statement again, and evicts reusable parameterized statements from the other slots.
+- **Unparameterized literals in Perfetto and `dumpsys`** : Android's `database` tracing and `dumpsys dbinfo` omit bound arguments and log only `?` placeholders. Any literal number or string visible in a Perfetto SQLite slice or `dumpsys dbinfo -v` cache dump comes from unparameterized SQL in app code. In Android 16 (API level 36) and lower, each distinct SQL string also spawns its own async track.
 
 ### Iterate in SQL, not in code
 
@@ -484,9 +528,7 @@ Use aggregate functions for aggregate results without row data. For example, the
 following code checks whether there is at least one matching row:
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: fetches rows when you only need to test whether a match exists.
 db.rawQuery("""
     SELECT id, name
     FROM Customers
@@ -496,32 +538,29 @@ db.rawQuery("""
 ).use { cursor ->
     if (cursor.moveToFirst()) {
         // At least one customer from Paris
-        // Handle found
     } else {
         // No customers from Paris
-        // Handle not found
+    }
 }
 ```
 
-To only fetch the first row, you can use `EXISTS()` to return `0` if a matching
-row does not exist and `1` if one or more rows match:
+To only check whether a matching row exists, use `EXISTS()` to return `0` if a
+matching row doesn't exist and `1` if one or more rows match:
 
 ```kotlin
 db.rawQuery("""
     SELECT EXISTS (
         SELECT null
         FROM Customers
-        WHERE city = 'Paris';
+        WHERE city = 'Paris'
     );
     """.trimIndent(),
     null
 ).use { cursor ->
     if (cursor.moveToFirst() && cursor.getInt(0) == 1) {
         // At least one customer from Paris
-        // Handle found
     } else {
         // No customers from Paris
-        // Handle not found
     }
 }
 ```
@@ -537,15 +576,13 @@ code:
 
 ### Use `COUNT()` instead of `Cursor.getCount()`
 
-In the
-following example, the
-[`Cursor.getCount()`](https://developer.android.com/reference/android/database/Cursor.md.txt#getCount()) function
-reads all the rows from the database and returns all the row values:
+`SQLiteCursor` evaluates queries lazily when you first move the cursor or call
+[`Cursor.getCount`](https://developer.android.com/reference/android/database/Cursor.md.txt#getCount()). Calling `getCount` forces SQLite to step through every
+matching row (even past the first `CursorWindow`) to compute the total row
+count. Whenever you only need the count, use SQL's `COUNT()` aggregate function:
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: forces SQLite to step through every row just to count them.
 db.rawQuery("""
     SELECT id
     FROM Customers;
@@ -572,6 +609,13 @@ db.rawQuery("""
     // Use count
 }
 ```
+
+In Android 17 (API level 37) and lower, calling `getCount` right before
+iterating every row in a `while (cursor.moveToNext())` loop adds no extra work
+because the first move computes the count anyway. By contrast, calling
+`cursor.getCount() > 0` for an existence check or `moveToFirst` without
+`LIMIT 1` triggers a full scan instead of stopping at the first match, so prefer
+`SELECT EXISTS(...)` or `LIMIT 1`.
 
 ### Nest queries instead of code
 
@@ -624,13 +668,13 @@ db.rawQuery("""
         SELECT city
         FROM Customers
         GROUP BY city
-        ORDER BY COUNT (*) DESC
-        LIMIT 1;
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
     );
     """.trimIndent(),
     null
 ).use { cursor ->
-    if (cursor.moveToNext()) {
+    while (cursor.moveToNext()) {
         // Process cursor data
     }
 }
@@ -643,17 +687,15 @@ table, then it might be more efficient to enforce that uniqueness as a column
 constraint.
 
 In the following example, one query is run to validate the row to be
-inserted and another to actually insert:
+inserted and another to insert:
 
 ```kotlin
-// This is not the most efficient way of doing this.
-// See the following example for a better approach.
-
+// Avoid: runs two round trips instead of letting SQLite enforce uniqueness.
 db.rawQuery(
     """
     SELECT EXISTS (
         SELECT null
-        FROM customers
+        FROM Customers
         WHERE username = ?
     );
     """.trimIndent(),
@@ -664,7 +706,7 @@ db.rawQuery(
     }
 }
 db.execSQL(
-    "INSERT INTO customers VALUES (?, ?, ?)",
+    "INSERT INTO Customers VALUES (?, ?, ?)",
     arrayOf(
         customer.id.toString(),
         customer.name,
@@ -743,8 +785,11 @@ try {
 
 Outside of an explicit transaction, each write runs in its own implicit
 transaction and pays the full cost of a commit, including an `fsync` in `FULL`
-synchronous mode. Batching pays that cost once, which can make a batch of
-writes an order of magnitude or more faster.
+synchronous mode. Even when WAL and `NORMAL` synchronous mode are enabled,
+unbatched writes still acquire and release write locks per statement, write
+separate WAL frames, trigger periodic checkpoint `fsync` calls, and leave
+partial updates if your app stops unexpectedly. Batching pays the commit cost
+once, which can make a batch of writes an order of magnitude or more faster.
 
 Keep non-database work out of the transaction. Don't hold an open write
 transaction across blocking file I/O such as `File.delete`, network requests,
@@ -771,7 +816,7 @@ pass queries active rows and deletes unreferenced files without racing an
 in-flight writer.
 
 > [!NOTE]
-> **Note:** Only one write transaction can occur at a time. Use `MoreExecutors.newSequentialExecutor(Executor)` to serialize writes.
+> **Note:** Only one write transaction can occur at a time. Use `MoreExecutors.newSequentialExecutor(Executor)` to serialize writes, and prefer [`beginTransaction`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransaction()) over `beginTransactionNonExclusive` unless WAL mode is enabled. In rollback-journal mode on Android 17 (API level 37) and lower, a `SQLITE_BUSY` failure on commit after `beginTransactionNonExclusive` can leave the connection in an open transaction, whereas both methods behave identically in WAL mode. On Android 15 (API level 35) and higher, use [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) for read-only transactions that need snapshot consistency across multiple queries, because it runs concurrently with other read-only transactions and with WAL writes.
 
 ## Use troubleshooting tools
 
@@ -816,7 +861,7 @@ SELECT id, name
 FROM Customers
 WHERE city = 'Paris';
 QUERY PLAN
-`--SEARCH test USING INDEX Idx1 (city=?
+`--SEARCH Customers USING INDEX Idx1 (city=?)
 ```
 
 If you're using the interactive shell, you can ask SQLite to always explain
@@ -862,6 +907,11 @@ Slow operations appear in logcat under the `SQLiteConnection` tag with their
 duration, SQL, and database path. To set the threshold for a single app, use
 `db.log.slow_query_threshold.<uid>`, where `<uid>` is the UID of the app.
 
+In Android 15 (API level 35) QPR1 and higher, Android also logs
+`Long db operation` (rate-limited) for any database operation or transaction
+that takes longer than 2 seconds, and keeps the last 10 such operations in
+[`dumpsys dbinfo`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#dumpsys-dbinfo).
+
 ### Perfetto tracing
 
 When [configuring Perfetto](https://perfetto.dev/docs/concepts/config), add the `database` atrace category to include
@@ -892,13 +942,13 @@ missed.
 
 The track layout depends on the Android version:
 
-- In Android 17 and higher, each connection has an async track in the app process named `SQLiteConnection-` followed by a connection number. Transactions appear as `TRANSACTION-EXCLUSIVE`, `TRANSACTION-IMMEDIATE`, or `TRANSACTION-DEFERRED` slices, with the statements that ran in them nested underneath. The thread that runs an operation also gets `START-` and `END-` instant events on its thread track, for every transaction and for every statement outside a transaction. The names of these events end with the connection track name, for example `-SQLiteConnection-0`.
-- In Android 16 and lower, each distinct SQL statement has its own async track in the app process, and transactions aren't traced.
+- In Android 17 (API level 37) and higher, each connection has an async track in the app process named `SQLiteConnection-` followed by a connection identifier. Transactions appear as `TRANSACTION-EXCLUSIVE`, `TRANSACTION-IMMEDIATE`, or `TRANSACTION-DEFERRED` slices, with the statements that ran in them nested underneath. The thread that runs an operation also gets `START-` and `END-` instant events on its thread track, for every transaction and for every statement outside a transaction. The names of these events end with the connection track name, for example `-SQLiteConnection-0`.
+- In Android 16 (API level 36) and lower, each distinct SQL statement has its own async track in the app process, and transactions aren't traced.
 
-Connection numbers restart at 0 for each database, so the primary connections
-of all the databases in a process share the `SQLiteConnection-0` track. If your
-app uses more than one database at the same time, measure durations with the
-`START-` and `END-` events on the thread tracks.
+In Android 17, connections in the same process share the `SQLiteConnection-0`
+track, so concurrent operations across connections or databases can interleave
+or truncate async slices. Measure durations with the `START-` and `END-` events
+on the thread tracks.
 
 ![The main thread and SQLiteConnection-0 tracks in Perfetto, showing a
 LIKE query that scans the whole table for 12 milliseconds on the main
@@ -971,7 +1021,7 @@ SELECT process_name, thread_name,
     OR sql GLOB 'UPDATE *' OR sql GLOB 'DELETE *' OR sql GLOB 'REPLACE *'))
     AS autocommit_writes
 FROM ops
-GROUP BY utid
+GROUP BY process_name, thread_name, utid
 HAVING autocommit_writes > 0
 ORDER BY autocommit_writes DESC
 LIMIT 10;
@@ -981,53 +1031,39 @@ LIMIT 10;
 
 `adb shell dumpsys meminfo <package-name>` prints stats related to the app's
 memory usage, including details about SQLite in the `DATABASES` section. For
-example, this was taken from the output of
-`adb shell dumpsys meminfo com.google.android.gms.persistent` on a developer's
-device:
+example, this trimmed sample output from `com.example.app` shows per-connection
+and pool statistics:
 
     DATABASES
           pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
     PER CONNECTION STATS
-             4       52             45     8    41     6  /data/user/10/com.google.android.gms/databases/gaia-discovery
+             4       52             45     8    41     6  .../databases/cache.db
              4        8                    0     0     0    (attached) temp
-             4       52             56     5    23     6  /data/user/10/com.google.android.gms/databases/gaia-discovery (1)
-             4      252             95   233   124    12  /data/user_de/10/com.google.android.gms/databases/phenotype.db
+             4       52             56     5    23     6  .../databases/cache.db (1)
+             4      252             95   233   124    12  .../databases/sync.db
              4        8                    0     0     0    (attached) temp
-             4      252             17     0    17     1  /data/user_de/10/com.google.android.gms/databases/phenotype.db (1)
-             4     9280            105 103169 69805    25  /data/user/10/com.google.android.gms/databases/phenotype.db
+             4      252             17     0    17     1  .../databases/sync.db (1)
+             4     9280            105 103169 69805   25  .../databases/settings.db
              4       20                    0     0     0    (attached) temp
-             4     9280            108 13877  6394    25  /data/user/10/com.google.android.gms/databases/phenotype.db (2)
+             4     9280            108 13877  6394    25  .../databases/settings.db (2)
              4        8                    0     0     0    (attached) temp
-             4     9280            105 12548  5519    25  /data/user/10/com.google.android.gms/databases/phenotype.db (3)
+             4     9280            105 12548  5519    25  .../databases/settings.db (3)
              4        8                    0     0     0    (attached) temp
-             4     9280            107 18328  7886    25  /data/user/10/com.google.android.gms/databases/phenotype.db (1)
+             4     9280            107 18328  7886    25  .../databases/settings.db (1)
              4        8                    0     0     0    (attached) temp
-             4       36             51   156    29     5  /data/user/10/com.google.android.gms/databases/mobstore_gc_db_v0
-             4       36             97    47    27    10  /data/user/10/com.google.android.gms/databases/context_feature_default.db
-             4       36             56     3    16     4  /data/user/10/com.google.android.gms/databases/context_feature_default.db (2)
-             4      300             40  2111    24     5  /data/user/10/com.google.android.gms/databases/gservices.db
-             4      300             39     3    17     4  /data/user/10/com.google.android.gms/databases/gservices.db (1)
-             4       20             17     0    14     1  /data/user/10/com.google.android.gms/databases/gms.notifications.db
-             4       20             33     1    15     2  /data/user/10/com.google.android.gms/databases/gms.notifications.db (1)
-             4      120             40   143   163     4  /data/user/10/com.google.android.gms/databases/android_pay
-             4      120            123    86    32    19  /data/user/10/com.google.android.gms/databases/android_pay (1)
-             4       28             33     4    17     3  /data/user/10/com.google.android.gms/databases/googlesettings.db
+             4      300             40  2111    24     5  .../databases/events.db
+             4      300             39     3    17     4  .../databases/events.db (1)
     POOL STATS
          cache hits  cache misses    cache size  Dbname
-                 13            68            81  /data/user/10/com.google.android.gms/databases/gaia-discovery
-                233           145           378  /data/user_de/10/com.google.android.gms/databases/phenotype.db
-             147921         89616        237537  /data/user/10/com.google.android.gms/databases/phenotype.db
-                156            30           186  /data/user/10/com.google.android.gms/databases/mobstore_gc_db_v0
-                 50            57           107  /data/user/10/com.google.android.gms/databases/context_feature_default.db
-               2114            43          2157  /data/user/10/com.google.android.gms/databases/gservices.db
-                  1            31            32  /data/user/10/com.google.android.gms/databases/gms.notifications.db
-                229           197           426  /data/user/10/com.google.android.gms/databases/android_pay
-                  4            18            22  /data/user/10/com.google.android.gms/databases/googlesettings.db
+                 13            68            81  .../databases/cache.db
+                233           145           378  .../databases/sync.db
+             147921         89616        237537  .../databases/settings.db
+               2114            43          2157  .../databases/events.db
 
-Android 14 and higher print the `PER CONNECTION STATS` and `POOL STATS` tables
-shown in the example. Android 13 and lower print only the per-connection table,
-with the cache stats combined into a single `cache` column as
-`hits/misses/size`.
+Android 14 (API level 34) and higher print the `PER CONNECTION STATS` and
+`POOL STATS` tables shown in the example. Android 13 (API level 33) and lower
+print only the per-connection table, with the cache stats combined into a single
+`cache` column as `hits/misses/size`.
 
 Under `PER CONNECTION STATS`, you'll find:
 
@@ -1035,7 +1071,7 @@ Under `PER CONNECTION STATS`, you'll find:
 - `dbsz`: the size of the entire database file, in KB.
 - `Lookaside(b)`: the number of [lookaside memory slots](https://www.sqlite.org/malloc.html#lookaside) that the connection uses. Despite the `(b)` in the header, this is a count of slots, not bytes.
 - `cache hits`, `cache misses`, and `cache size`: stats for the prepared statement cache of the connection. These values count compiled SQL statements, not database pages.
-- `Dbname`: the path to the database file. Additional connections to the same database have a number in parentheses appended, such as `(1)`. With WAL, a database can have several connections so that reads can run in parallel.
+- `Dbname`: the path to the database file. Additional connections to the same database have a number in parentheses appended, such as `(1)`. With WAL, a database can have several connections so that reads can run in parallel. `pgsz`, `dbsz`, and `Lookaside(b)` are populated only for idle connections.
 
 Under `POOL STATS`, you'll find the prepared statement cache stats for each
 connection pool:

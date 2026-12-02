@@ -6,6 +6,15 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/about/versions/llms.txt
 
+### Beta 5
+
+|---|---|
+| **Release date** | December 1, 2026 |
+| **Builds** | DP11.261109.008 |
+| **Emulator support** | x86 (64-bit), ARM (v8-A) |
+| **Security patch level** | 2026-11-05 |
+| **Google Play services** | 26.41.31 |
+
 ### Beta 4
 
 |---|---|
@@ -42,9 +51,9 @@ source: md.txt
 | **Security patch level** | 2026-08-05 |
 | **Google Play services** | 26.32.34 |
 
-### Android 17 QPR 3 Beta 4 (November 2026)
+### Android 17 QPR 3 Beta 5 (December 2026)
 
-Building on the [initial release of Android 17](https://developer.android.com/about/versions/17.md.txt), we continue to
+Building on the [initial release of Android 17](https://developer.android.com/about/versions/17), we continue to
 update the platform with fixes and improvements that are then rolled out to
 supported devices. These releases happen on a quarterly cadence through
 *Quarterly Platform Releases* (QPRs), which are delivered both to AOSP and to
@@ -54,6 +63,21 @@ Although these updates don't include app-impacting API changes, we provide
 images of the latest QPR beta builds so you can test your app with these builds
 as needed (for example, if there are upcoming features that might impact the
 user experience of your app).
+
+### Top Issues fixed in Beta 5 (December 2026)
+
+Top issues fixed include:
+
+- *The Do Not Disturb icon on the lock screen is not visible due to poor contrast. ([**Issue #528969677**](https://issuetracker.google.com/issues/528969677), [**Issue #576285210**](https://issuetracker.google.com/issues/576285210), [**Issue #586138686**](https://issuetracker.google.com/issues/586138686))*
+- *The notification shade cannot be dismissed by swiping up when the device is in landscape orientation. ([**Issue #574663550**](https://issuetracker.google.com/issues/574663550))*
+- *The home screen fails to display apps and widgets after unlocking the device. ([**Issue #526349932**](https://issuetracker.google.com/issues/526349932))*
+- *The clipboard overlay appears excessively large when using the device in desktop mode. ([**Issue #572416777**](https://issuetracker.google.com/issues/572416777))*
+- *Connections to enterprise Wi-Fi networks fail during PEAP authentication due to timeouts during the TLS handshake. ([**Issue #571083377**](https://issuetracker.google.com/issues/571083377), [**Issue #576360374**](https://issuetracker.google.com/issues/576360374), [**Issue #582552053**](https://issuetracker.google.com/issues/582552053), [**Issue #585624836**](https://issuetracker.google.com/issues/585624836), [**Issue #586596567**](https://issuetracker.google.com/issues/586596567))*
+- *Connecting to Android Auto erroneously activates Bedtime Mode and disables the Always-on Display. ([**Issue #589153208**](https://issuetracker.google.com/issues/589153208))*
+- *Quick settings action icons appear compressed or distorted in the notification shade. ([**Issue #578019332**](https://issuetracker.google.com/issues/578019332))*
+- *The NFC system service crashes and restarts in a loop during routing configuration. ([**Issue #579995062**](https://issuetracker.google.com/issues/579995062))*
+- *Default app settings fail to persist and the NFC service crashes when configuring default wallet apps. ([**Issue #580667314**](https://issuetracker.google.com/issues/580667314))*
+- *Wireless charging indicates an active connection but fails to provide adequate power to charge the battery. ([**Issue #585228097**](https://issuetracker.google.com/issues/585228097))*
 
 ### Top Issues fixed in Beta 4 (November 2026)
 

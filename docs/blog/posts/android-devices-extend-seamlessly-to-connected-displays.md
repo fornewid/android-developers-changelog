@@ -191,7 +191,7 @@ Dive into the updated documentation on [multi-display support](https://developer
 
 #### **Feedback**
 
-Your feedback is crucial as we continue to refine the connected display desktop experience. Share your thoughts and report any issues through our [official feedback channels](https://developer.android.com/about/versions/16/qpr3/feedback).
+Your feedback is crucial as we continue to refine the connected display desktop experience. Share your thoughts and report any issues through our [official feedback channels](https://developer.android.com/about/versions/16/qpr3/feedback.md.txt).
 
 We're committed to making Android a versatile platform that adapts to the many ways users want to interact with their apps and devices. The improvements to connected display support are another step in that direction, and we think your users will love the desktop experiences you'll build!
 

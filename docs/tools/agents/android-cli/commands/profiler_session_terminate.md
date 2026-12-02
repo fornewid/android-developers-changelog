@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/profiler_se
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Terminate profiling session and restore device.
 
 ## Usage
 
-    android profiler session terminate [-h] [--device=PARAM] [--session=PARAM]
+```bash
+android profiler session terminate [-h] [--device=PARAM] [--session=PARAM]
+```
 
 ## Options
 

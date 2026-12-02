@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/emulator_li
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Lists available virtual devices.
 
 ## Usage
 
-    android emulator list [-h] [--long]
+```bash
+android emulator list [-h] [--long]
+```
 
 ## Options
 
@@ -33,8 +37,12 @@ and Serial) for each AVD.
 
 List all available virtual devices:
 
-    android emulator list
+```bash
+android emulator list
+```
 
 List virtual devices with detailed configuration information:
 
-    android emulator list --long
+```bash
+android emulator list --long
+```

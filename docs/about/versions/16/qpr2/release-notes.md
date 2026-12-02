@@ -195,7 +195,7 @@ started.
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
-Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview).
+Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt).
 
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:
@@ -211,7 +211,7 @@ While a key goal of this release is maintaining app compatibility:
 - For users with accessibility needs, this release might not be appropriate for daily use.
 - Some apps might not function as expected when running on this release. This limitation includes Google's apps as well as other apps.
 - Android 16 Beta builds aren't [Compatibility Test Suite
-  (CTS)-approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity.md.txt) might not work normally on Android 16 Beta builds.
+  (CTS)-approved](https://source.android.com/compatibility/cts/), but they have passed preliminary testing and provide a stable set of pre-release APIs for developers. Apps that depend on CTS-approved builds or use [Play Integrity API](https://developer.android.com/google/play/integrity) might not work normally on Android 16 Beta builds.
 
 ### Get support
 

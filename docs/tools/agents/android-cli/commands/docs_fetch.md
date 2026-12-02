@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/docs_fetch
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Fetches an Android documentation article from a URL starting with `kb://`.
 
 ## Usage
 
-    android docs fetch [-h] <url>
+```bash
+android docs fetch [-h] <url>
+```
 
 ## Options
 
@@ -22,18 +26,20 @@ Fetches an Android documentation article from a URL starting with `kb://`.
 
 ## Positional arguments
 
-- `<url>` - The specific URL of the documentation article to fetch. You can find available URLs by running [`android docs search <query>`](https://developer.android.com/tools/agents/android-cli/commands/docs_search) first.
+- `<url>` - The specific URL of the documentation article to fetch. You can find available URLs by running [`android docs search <query>`](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt) first.
 
 ## Description
 
 `android docs fetch` downloads and prints the full content of an article from
-the [Android Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources) using its `kb://` URL.
+the [Android Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources.md.txt) using its `kb://` URL.
 
-To discover valid `kb://` URLs, run [`android docs search <query>`](https://developer.android.com/tools/agents/android-cli/commands/docs_search)
+To discover valid `kb://` URLs, run [`android docs search <query>`](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt)
 first.
 
 ### Examples
 
 Fetch the performance overview article from the Android Knowledge Base:
 
-    android docs fetch kb://android/topic/performance/overview
+```bash
+android docs fetch kb://android/topic/performance/overview
+```

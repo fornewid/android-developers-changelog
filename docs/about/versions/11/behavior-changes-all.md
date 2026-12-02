@@ -29,7 +29,7 @@ privacy, including the following:
 - **[Permanent
   SIM identifiers](https://developer.android.com/training/articles/user-data-ids#mobile-service-subscriptions):** On Android 11 and higher, access to the non-resettable ICCIDs through the [`getIccId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo.md.txt#getIccId%28%29) method is restricted. The method returns a non-null, empty string. To uniquely identify an installed SIM on the device, use the [`getSubscriptionId()`](https://developer.android.com/reference/android/telephony/SubscriptionInfo.md.txt#getSubscriptionId()) method instead. The Subscription ID provides an index value (starting at 1) for uniquely identifying installed SIMs, including physical and electronic. The value of this identifier is stable for a given SIM unless the device is factory reset.
 
-To learn more, see the [Privacy](https://developer.android.com/about/versions/11/privacy.md.txt) page.
+To learn more, see the [Privacy](https://developer.android.com/about/versions/11/privacy) page.
 
 ## Exposure Notifications
 

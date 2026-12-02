@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/emulator_st
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Launches the specified virtual device. This command returns when the emulator is
 fully started and ready to use.
 
 ## Usage
 
-    android emulator start [-h] [--cold] [--headless] <device>
+```bash
+android emulator start [-h] [--cold] [--headless] <device>
+```
 
 ## Options
 
@@ -25,7 +29,7 @@ fully started and ready to use.
 
 ## Positional arguments
 
-- `<device>` - The Android Virtual Device (AVD) to start. Use [`android emulator list`](https://developer.android.com/tools/agents/android-cli/commands/emulator_list) to see available devices.
+- `<device>` - The Android Virtual Device (AVD) to start. Use [`android emulator list`](https://developer.android.com/tools/agents/android-cli/commands/emulator_list.md.txt) to see available devices.
 
 ## Description
 
@@ -42,8 +46,12 @@ CLI commands.
 
 Start the `medium_phone` virtual device:
 
-    android emulator start medium_phone
+```bash
+android emulator start medium_phone
+```
 
 Cold-boot the `medium_phone` virtual device in headless mode:
 
-    android emulator start --cold --headless medium_phone
+```bash
+android emulator start --cold --headless medium_phone
+```

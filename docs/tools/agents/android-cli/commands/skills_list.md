@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/skills_list
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Lists installed and available skills.
 
 ## Usage
 
-    android skills list [-h] [--agent=PARAM] [--long] [--project=PARAM]
+```bash
+android skills list [-h] [--agent=PARAM] [--long] [--project=PARAM]
+```
 
 ## Options
 
@@ -34,8 +38,12 @@ Pass `--agent` to list all skills currently installed for the specified agents.
 
 List all available skills and their descriptions:
 
-    android skills list --long
+```bash
+android skills list --long
+```
 
 List only the skills installed for Gemini:
 
-    android skills list --agent=gemini
+```bash
+android skills list --agent=gemini
+```

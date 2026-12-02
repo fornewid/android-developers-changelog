@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/profiler_sy
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Stop trace recording segment and pull artifact.
 
 ## Usage
 
-    android profiler systemtrace stop [-h] [--device=PARAM] [--keep-session] [--session=PARAM]
+```bash
+android profiler systemtrace stop [-h] [--device=PARAM] [--keep-session] [--session=PARAM]
+```
 
 ## Options
 
@@ -27,23 +31,27 @@ Stop trace recording segment and pull artifact.
 
 `android profiler systemtrace stop` stops the recording of the active session,
 pulls the trace file from the device, and saves it to the output passed to
-[`android profiler systemtrace start`](https://developer.android.com/tools/agents/android-cli/commands/profiler_systemtrace_start).
+[`android profiler systemtrace start`](https://developer.android.com/tools/agents/android-cli/commands/profiler_systemtrace_start.md.txt).
 
 ### Keep the session alive (`--keep-session`)
 
 By default, the session ends after the recording stops, and the device and the
 app are restored. Pass `--keep-session` to keep the session alive, so you can
 run `start` again to record another trace with the same setup. When you are
-done, run [`android profiler session terminate`](https://developer.android.com/tools/agents/android-cli/commands/profiler_session_terminate) to end the
+done, run [`android profiler session terminate`](https://developer.android.com/tools/agents/android-cli/commands/profiler_session_terminate.md.txt) to end the
 session.
 
 ### Examples
 
 Stop the recording and end the session:
 
-    android profiler systemtrace stop
+```bash
+android profiler systemtrace stop
+```
 
 Stop the recording of the session named `my-session`, and keep the session
 alive:
 
-    android profiler systemtrace stop --session=my-session --keep-session
+```bash
+android profiler systemtrace stop --session=my-session --keep-session
+```

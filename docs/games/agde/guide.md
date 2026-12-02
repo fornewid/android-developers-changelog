@@ -11,7 +11,7 @@ Android Game Development Extension lets you add Android as another target platfo
 existing Visual C++ project. You can then use Visual Studio on Windows to build
 and deploy the Android version of your game to physical devices or an emulator.
 
-![UI of the Android Game Development Extension](https://developer.android.com/static/games/preview/extension/images/extension-hero.png)  
+![UI of the Android Game Development Extension](https://developer.android.com/static/images/agde/extension-hero.png)  
 
 **Figure
 1**. Sample code running from Visual Studio on an

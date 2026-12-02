@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/completion
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+
 Installs shell autocomplete configuration for Android CLI in the current user
 profile.
 
 ## Usage
 
-    android completion [-h] [<shell>]
+```bash
+android completion [-h] [<shell>]
+```
 
 ## Options
 
@@ -45,14 +49,20 @@ standard output without modifying any files on disk.
 
 Automatically install autocomplete into your current user profile:
 
-    android completion
+```bash
+android completion
+```
 
 Print the Bash autocomplete script to standard output or load it in the current
 session:
 
-    source <(android completion bash)
+```bash
+source <(android completion bash)
+```
 
 Print the Zsh autocomplete script to standard output or load it in the current
 session:
 
-    source <(android completion zsh)
+```bash
+source <(android completion zsh)
+```

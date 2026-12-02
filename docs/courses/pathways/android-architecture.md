@@ -129,4 +129,4 @@ Page that consolidates and centralizes important best practices you can find in 
 ## Android Architecture quiz
 
 Test your knowledge of Android Architecture and earn your Architecture badge.
-[Take the quiz](https://developer.android.com/courses/quizzes/android-architecture/architecture-layers.md.txt)
+[Take the quiz](https://developer.android.com/courses/quizzes/android-architecture/architecture-layers)
