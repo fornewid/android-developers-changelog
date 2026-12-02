@@ -1,0 +1,22 @@
+diff --git a/docs/guide/playcore/feature-delivery/install-time.md b/docs/guide/playcore/feature-delivery/install-time.md
+index baa8e945..2e8c612c 100644
+--- a/docs/guide/playcore/feature-delivery/install-time.md
++++ b/docs/guide/playcore/feature-delivery/install-time.md
+@@ -48,7 +48,7 @@ proceed as follows:
+ 3. In the **Create New Module** dialog, select **Dynamic Feature Module** and click **Next**.
+ 4. In the **Configure your new module** section, complete the following:
+    1. Select the **Base application module** for your app project from the drop-down menu.
+-   2. Specify a **Module name** . The IDE uses this name to identify the module as a Gradle subproject in your [Gradle settings file](https://developer.android.com/studio/build#settings-file). When you build your app bundle, Gradle uses the last element of the subproject name to inject the `<manifest split>` attribute in the [feature module's manifest](https://developer.android.com/guide/app-bundle/dynamic-delivery#dynamic_feature_manifest).
++   2. Specify a **Module name** . The IDE uses this name to identify the module as a Gradle subproject in your [Gradle settings file](https://developer.android.com/studio/build#settings-file). When you build your app bundle, Gradle uses the last element of the subproject name to inject the `<manifest split>` attribute in the [feature module's manifest](https://developer.android.com/guide/playcore/feature-delivery.md.txt#feature-module-manifest).
+    3. Specify the module's **package name**. By default, Android Studio suggests a package name that combines the root package name of the base module and the module name you specified in the previous step.
+    4. Select the **Minimum API level** you want the module to support. This value should match that of the base module.
+ 5. Click **Next**.
+@@ -73,7 +73,7 @@ proceed as follows:
+       the shrinker might remove the module title string resource if code in your
+       base module does not reference it. To make sure the string resource
+       remains in the build output, include the resource in a
+-      [custom resource keep file](https://developer.android.com/studio/build/shrink-code#keep-resources).
++      [custom resource keep file](https://developer.android.com/topic/performance/app-optimization/customize-which-resources-to-keep.md.txt).
+    2. In the drop-down menu under **Install-time inclusion** , select **Include
+       module at install-time**. Android Studio injects the following in the
+       module's manifest to reflect your choice:

@@ -1,0 +1,38 @@
+diff --git a/docs/tools/agents/android-cli/commands/skills_remove.md b/docs/tools/agents/android-cli/commands/skills_remove.md
+index 06980e73..c5422e22 100644
+--- a/docs/tools/agents/android-cli/commands/skills_remove.md
++++ b/docs/tools/agents/android-cli/commands/skills_remove.md
+@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/skills_remo
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Removes an installed skill by its ID.
+ 
+ ## Usage
+ 
+-    android skills remove [-h] [--agent=PARAM] [--project=PARAM] [<skill>]
++```bash
++android skills remove [-h] [--agent=PARAM] [--project=PARAM] [<skill>]
++```
+ 
+ ## Options
+ 
+@@ -38,8 +42,12 @@ agents.
+ 
+ Remove the `edge-to-edge` skill from all detected agents:
+ 
+-    android skills remove edge-to-edge
++```bash
++android skills remove edge-to-edge
++```
+ 
+ Remove the `edge-to-edge` skill only from Gemini:
+ 
+-    android skills remove --agent=gemini edge-to-edge
+\ No newline at end of file
++```bash
++android skills remove --agent=gemini edge-to-edge
++```
+\ No newline at end of file

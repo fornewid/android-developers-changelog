@@ -1,0 +1,53 @@
+diff --git a/docs/tools/agents/android-cli/commands/docs.md b/docs/tools/agents/android-cli/commands/docs.md
+index fa6a23e1..e0003d04 100644
+--- a/docs/tools/agents/android-cli/commands/docs.md
++++ b/docs/tools/agents/android-cli/commands/docs.md
+@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/docs
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Searches and fetches developer documentation from the official Android Knowledge
+ Base.
+ 
+ ## Usage
+ 
+-    android docs [-h]
++```bash
++android docs [-h]
++```
+ 
+ ## Options
+ 
+@@ -23,20 +27,22 @@ Base.
+ 
+ ## Subcommands
+ 
+-- **[`fetch`](https://developer.android.com/tools/agents/android-cli/commands/docs_fetch)** - Fetches an Android documentation article from a URL starting with `kb://`.
+-- **[`search`](https://developer.android.com/tools/agents/android-cli/commands/docs_search)** - Searches Android documentation. Enclose keywords in quotes.
++- **[`fetch`](https://developer.android.com/tools/agents/android-cli/commands/docs_fetch.md.txt)** - Fetches an Android documentation article from a URL starting with `kb://`.
++- **[`search`](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt)** - Searches Android documentation. Enclose keywords in quotes.
+ 
+ ## Description
+ 
+ The `android docs` command set provides two-step access to the official [Android
+ Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources) directly from your terminal:
+ 
+-1. Run [`android docs search`](https://developer.android.com/tools/agents/android-cli/commands/docs_search) with a natural-language query or keywords to find matching documentation articles and their `kb://` URLs.
+-2. Run [`android docs fetch`](https://developer.android.com/tools/agents/android-cli/commands/docs_fetch) with a `kb://` URL returned by `search` to output the full Markdown content of the article to standard output.
++1. Run [`android docs search`](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt) with a natural-language query or keywords to find matching documentation articles and their `kb://` URLs.
++2. Run [`android docs fetch`](https://developer.android.com/tools/agents/android-cli/commands/docs_fetch.md.txt) with a `kb://` URL returned by `search` to output the full Markdown content of the article to standard output.
+ 
+ ### Examples
+ 
+ Search for articles about app performance and fetch a matching result:
+ 
+-    android docs search "How do I improve my app performance?"
+-    android docs fetch kb://android/topic/performance/overview
+\ No newline at end of file
++```bash
++android docs search "How do I improve my app performance?"
++android docs fetch kb://android/topic/performance/overview
++```
+\ No newline at end of file

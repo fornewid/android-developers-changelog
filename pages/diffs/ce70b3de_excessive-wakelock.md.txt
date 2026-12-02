@@ -1,0 +1,13 @@
+diff --git a/docs/google/play/vitals/excessive-wakelock.md b/docs/google/play/vitals/excessive-wakelock.md
+index 1537de95..f74e7822 100644
+--- a/docs/google/play/vitals/excessive-wakelock.md
++++ b/docs/google/play/vitals/excessive-wakelock.md
+@@ -27,7 +27,7 @@ Android vitals reports partial wake lock use as **excessive** when **all of the
+ partial wake locks** , added together, run for 2 or more hours in a 24-hour
+ period. Android vitals tracks wake lock duration only if the wake lock
+ is held when the app is in the background or is running a foreground service.
+-Currently, Android vitals exempts wake locks created by [audio](https://developer.android.com/develop/background-work/background-tasks/awake/wakelock/identify-wls.md.txt#audio),
++Currently, Android vitals exempts wake locks created by [audio](https://developer.android.com/develop/background-work/background-tasks/awake/wakelock/identify-wls.md.txt#media),
+ [location](https://developer.android.com/develop/background-work/background-tasks/awake/wakelock/identify-wls.md.txt#location), and [JobScheduler](https://developer.android.com/develop/background-work/background-tasks/awake/wakelock/identify-wls.md.txt#job) user-initiated APIs
+ from the wake lock calculation.
+ 

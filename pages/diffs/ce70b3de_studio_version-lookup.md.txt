@@ -1,0 +1,47 @@
+diff --git a/docs/tools/agents/android-cli/commands/studio_version-lookup.md b/docs/tools/agents/android-cli/commands/studio_version-lookup.md
+index 4d9dcf27..7e9d033e 100644
+--- a/docs/tools/agents/android-cli/commands/studio_version-lookup.md
++++ b/docs/tools/agents/android-cli/commands/studio_version-lookup.md
+@@ -4,18 +4,22 @@ url: https://developer.android.com/tools/agents/android-cli/commands/studio_vers
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Looks up the latest available versions of Maven artifacts, Android versions, and
+ SDK tools.
+ 
+ ## Usage
+ 
+-    android studio version-lookup [-h] [--pid=PARAM] [--project=PARAM] <artifacts...>
++```bash
++android studio version-lookup [-h] [--pid=PARAM] [--project=PARAM] <artifacts...>
++```
+ 
+ ## Options
+ 
+ - `-h,--help` - Shows the help message for the specified command.
+ - `--pid=PARAM` - The PID of the Android Studio instance to connect to.
+-- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check) to get the names of available projects.
++- `--project=PARAM` - The name or path of the project open in Android Studio to query. Use [`android studio check`](https://developer.android.com/tools/agents/android-cli/commands/studio_check.md.txt) to get the names of available projects.
+ 
+ `android` options:
+ 
+@@ -79,8 +83,10 @@ You can query multiple space-separated identifiers in a single command:
+ Look up the latest versions of Compose UI, the Android app plugin, AGP, and
+ Kotlin:
+ 
+-    android studio version-lookup \
+-      androidx.compose.ui:ui \
+-      com.android.application \
+-      agp \
+-      kotlin
+\ No newline at end of file
++```bash
++android studio version-lookup \
++  androidx.compose.ui:ui \
++  com.android.application \
++  agp \
++  kotlin
++```
+\ No newline at end of file

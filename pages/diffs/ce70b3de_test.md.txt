@@ -1,0 +1,40 @@
+diff --git a/docs/guide/app-bundle/test.md b/docs/guide/app-bundle/test.md
+index 232a3f66..99ba2ac5 100644
+--- a/docs/guide/app-bundle/test.md
++++ b/docs/guide/app-bundle/test.md
+@@ -18,7 +18,7 @@ If you are new to app bundles, read [About Android App Bundles](https://develope
+ 
+ ## Build an app bundle using Android Studio
+ 
+-If you're using Android Studio, you can [build your project](https://developer.android.com/studio/run.md.txt#reference) as a signed app
++If you're using Android Studio, you can [build your project](https://developer.android.com/build/build-for-release.md.txt) as a signed app
+ bundle in just a few clicks. If you're not using the IDE, you can
+ [build an app bundle from the command line](https://developer.android.com/studio/build/building-cmdline#build_bundle). Then,
+ [upload your app bundle](https://developer.android.com/studio/publish/upload-bundle.md.txt) to the Play Console to test or publish your app.
+@@ -28,7 +28,7 @@ To build app bundles, follow these steps:
+ 1. [Download Android Studio 3.2 or higher](https://developer.android.com/studio.md.txt)---it's the easiest way to add
+    feature modules and build app bundles.
+ 
+-2. [Build an Android App Bundle](https://developer.android.com/studio/run.md.txt#reference) using Android Studio. You can also deploy
++2. [Build an Android App Bundle](https://developer.android.com/build/build-for-release.md.txt) using Android Studio. You can also deploy
+    your app to a connected device from an app bundle by
+    [modifying your run/debug configuration](https://developer.android.com/studio/run/rundebugconfig.md.txt#android-application) and selecting the option to
+    deploy **APK from app bundle**. Keep in mind, using this option results in
+@@ -56,7 +56,7 @@ verify the following:
+ - Your app functions on the target device as you expect.
+ 
+ > [!NOTE]
+-> **Note:** If you are interested only in building an app bundle using Android Studio, read [Build your project](https://developer.android.com/studio/run.md.txt#reference).
++> **Note:** If you are interested only in building an app bundle using Android Studio, read [Build your project](https://developer.android.com/build/build-for-release.md.txt).
+ 
+ By default, when you deploy your app from Android Studio to a connected device,
+ the IDE builds and deploys APKs for the target device configuration. That's
+@@ -162,7 +162,7 @@ way provides these benefits:
+ - Testers get access only to the specific test version of your app that was shared with them.
+ - Test builds can be signed with any key or not signed at all, so uploaders also don't need access to your production or upload key.
+ - Version codes don't need to be unique, so you can reuse an existing version code and don't need to increment it to upload.
+-- Test custom delivery options, such as downloading features on demand and [in-app updates](https://developer.android.com/guide/playcore/in-app-updates.md.txt#internal-app-sharing).
++- Test custom delivery options, such as downloading features on demand and [in-app updates](https://developer.android.com/guide/playcore/in-app-updates/test.md.txt#internal-app-sharing).
+ - Capture important data and logs by sharing a debuggable version of your app.
+ 
+ When users click the URL from their Android-powered device, the device

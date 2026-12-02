@@ -1,0 +1,23 @@
+diff --git a/docs/kotlin/multiplatform.md b/docs/kotlin/multiplatform.md
+index 7272ee13..514b90f4 100644
+--- a/docs/kotlin/multiplatform.md
++++ b/docs/kotlin/multiplatform.md
+@@ -135,15 +135,11 @@ For further information about the overall multiplatform ecosystem and more advan
+ 
+ ### [Kotlin Multiplatform samples](https://github.com/android/kotlin-multiplatform-samples)
+ 
+-A set of Kotlin Multiplatform samples that demonstrate how to use the Jetpack libraries for Android and iOS. [Sample](https://github.com/android/kotlin-multiplatform-samples) [![](http://developer.android.com/static/images/picto-icons/theming.svg)](http://developer.android.com/codelabs/kmp-get-started)
++A set of Kotlin Multiplatform samples that demonstrate how to use the Jetpack libraries for Android and iOS. [Sample](https://github.com/android/kotlin-multiplatform-samples) [![](http://developer.android.com/static/images/picto-icons/graph-line.svg)](http://developer.android.com/kotlin/multiplatform/room.md.txt)
+ 
+-### [Get started with Kotlin Multiplatform](http://developer.android.com/codelabs/kmp-get-started)
++### [Room for Kotlin Multiplatform](http://developer.android.com/kotlin/multiplatform/room.md.txt)
+ 
+-Guided onboarding on how to add KMP to your project. [Codelab](http://developer.android.com/codelabs/kmp-get-started) [![](http://developer.android.com/static/images/picto-icons/graph-line.svg)](http://developer.android.com/codelabs/kmp-migrate-room)
+-
+-### [Migrate Room to Kotlin Multiplatform](http://developer.android.com/codelabs/kmp-migrate-room)
+-
+-Guided migration of Android-only Room to KMP. [Codelab](http://developer.android.com/codelabs/kmp-migrate-room) [![](http://developer.android.com/static/images/picto-icons/kmp.svg)](https://kotlinlang.org/docs/multiplatform/get-started.html)
++Set up and migrate an Android-only Room database for Kotlin Multiplatform. [Guide](http://developer.android.com/kotlin/multiplatform/room.md.txt) [![](http://developer.android.com/static/images/picto-icons/kmp.svg)](https://kotlinlang.org/docs/multiplatform/get-started.html)
+ 
+ ### [In-depth Guidance](https://kotlinlang.org/docs/multiplatform/get-started.html)
+ 

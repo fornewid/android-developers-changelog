@@ -1,0 +1,13 @@
+diff --git a/docs/about/versions/17/changes/ff-restrictions-ignored.md b/docs/about/versions/17/changes/ff-restrictions-ignored.md
+index cae7cc02..6a7b8bf7 100644
+--- a/docs/about/versions/17/changes/ff-restrictions-ignored.md
++++ b/docs/about/versions/17/changes/ff-restrictions-ignored.md
+@@ -28,7 +28,7 @@ provided in Android 16.
+ This change introduces a new standard platform behavior. Android is moving
+ toward a model where apps are expected to adapt to various orientations, display
+ sizes, and aspect ratios. Restrictions like fixed orientation or limited
+-resizability hinder app adaptability. [Make your app adaptive](https://developer.android.com/adaptive-apps.md.txt) to deliver the
++resizability hinder app adaptability. [Make your app adaptive](https://developer.android.com/adaptive-apps) to deliver the
+ best possible user experience.
+ 
+ You can also test this behavior by using the [app compatibility framework](https://developer.android.com/guide/app-compatibility/test-debug.md.txt)

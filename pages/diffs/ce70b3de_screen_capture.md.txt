@@ -1,0 +1,48 @@
+diff --git a/docs/tools/agents/android-cli/commands/screen_capture.md b/docs/tools/agents/android-cli/commands/screen_capture.md
+index cc1b44e2..0223b0fc 100644
+--- a/docs/tools/agents/android-cli/commands/screen_capture.md
++++ b/docs/tools/agents/android-cli/commands/screen_capture.md
+@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/screen_capt
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Outputs the device screen to a PNG.
+ 
+ ## Usage
+ 
+-    android screen capture [-ah] [--debug] [--device=PARAM] [--distance=PARAM] [--edge-thresh-strong=PARAM] [--edge-thresh-weak=PARAM] [--features=PARAM] [--min-area=PARAM] [--min-nested-area=PARAM] [--min-rect=PARAM] [--min-round=PARAM] [--output=PARAM] [--threshold=PARAM]
++```bash
++android screen capture [-ah] [--debug] [--device=PARAM] [--distance=PARAM] [--edge-thresh-strong=PARAM] [--edge-thresh-weak=PARAM] [--features=PARAM] [--min-area=PARAM] [--min-nested-area=PARAM] [--min-rect=PARAM] [--min-round=PARAM] [--output=PARAM] [--threshold=PARAM]
++```
+ 
+ ## Options
+ 
+@@ -46,7 +50,7 @@ output.
+ Pass `-a, --annotate` to detect UI elements on the screen and overlay numbered
+ bounding boxes (`#1`, `#2`, and so on) around each detected element. The output
+ PNG also embeds bounding-box metadata so
+-[`android screen resolve`](https://developer.android.com/tools/agents/android-cli/commands/screen_resolve) can translate `#N` labels into screen
++[`android screen resolve`](https://developer.android.com/tools/agents/android-cli/commands/screen_resolve.md.txt) can translate `#N` labels into screen
+ `(x, y)` coordinates.
+ 
+ You can fine-tune detection sensitivity using options such as
+@@ -58,9 +62,13 @@ You can fine-tune detection sensitivity using options such as
+ 
+ Save a screenshot of the connected device to `ui.png`:
+ 
+-    android screen capture --output=ui.png
++```bash
++android screen capture --output=ui.png
++```
+ 
+ Capture an annotated screenshot with labeled UI bounding boxes for visual
+ targeting:
+ 
+-    android screen capture --annotate --output=ui_annotated.png
+\ No newline at end of file
++```bash
++android screen capture --annotate --output=ui_annotated.png
++```
+\ No newline at end of file

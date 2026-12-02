@@ -1,0 +1,55 @@
+diff --git a/docs/tools/agents/android-cli/commands/sdk_install.md b/docs/tools/agents/android-cli/commands/sdk_install.md
+index 25743ce7..096024b8 100644
+--- a/docs/tools/agents/android-cli/commands/sdk_install.md
++++ b/docs/tools/agents/android-cli/commands/sdk_install.md
+@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/sdk_install
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Installs SDK packages.
+ 
+ ## Usage
+ 
+-    android sdk install [-h] [--beta] [--canary] [--force] [--no-downgrade] <package>[@<version>]
++```bash
++android sdk install [-h] [--beta] [--canary] [--force] [--no-downgrade] <package>[@<version>]
++```
+ 
+ ## Options
+ 
+@@ -37,7 +41,7 @@ Installs SDK packages.
+ 
+ `android sdk install` installs one or more SDK packages into your SDK directory.
+ To browse available package paths before installing, run
+-[`android sdk list --all`](https://developer.android.com/tools/agents/android-cli/commands/sdk_list).
++[`android sdk list --all`](https://developer.android.com/tools/agents/android-cli/commands/sdk_list.md.txt).
+ 
+ Packages are specified as `<package>[@<version>]` where `<package>` is the SDK
+ package path. If `@<version>` is omitted, the latest version available in the
+@@ -59,13 +63,19 @@ If the requested package version is older than what is currently installed, pass
+ 
+ Install the latest Android Emulator and Platform 34 from the stable channel:
+ 
+-    android sdk install emulator platforms/android-34
++```bash
++android sdk install emulator platforms/android-34
++```
+ 
+ Revert to version 1 of the Android SDK Platform 33 package from the stable
+ channel:
+ 
+-    android sdk install --force platforms/android-33@1
++```bash
++android sdk install --force platforms/android-33@1
++```
+ 
+ Install a canary release of platform tools:
+ 
+-    android sdk install platform-tools --canary
+\ No newline at end of file
++```bash
++android sdk install platform-tools --canary
++```
+\ No newline at end of file

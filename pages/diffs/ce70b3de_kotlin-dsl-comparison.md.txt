@@ -1,0 +1,267 @@
+diff --git a/docs/tools/agents/lightbuild/kotlin-dsl-comparison.md b/docs/tools/agents/lightbuild/kotlin-dsl-comparison.md
+index 8025930a..10b3496f 100644
+--- a/docs/tools/agents/lightbuild/kotlin-dsl-comparison.md
++++ b/docs/tools/agents/lightbuild/kotlin-dsl-comparison.md
+@@ -4,14 +4,16 @@ url: https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/lightbuild/llms.txt
++
+ > [!WARNING]
+-> **Experimental:** Lightbuild is an experimental preview. Its design is still evolving, and it doesn't yet support all Android build features. For production apps, existing projects, or ambitious new apps, continue using Kotlin DSL. The Lightbuild preview is best suited for small apps, prototypes, and demos. For details about what it supports, see the [Kotlin DSL comparison](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison#module-type) and the [release notes](https://developer.android.com/tools/agents/lightbuild/release-notes).
++> **Experimental:** Lightbuild is an experimental preview. Its design is still evolving, and it doesn't yet support all Android build features. For production apps, existing projects, or ambitious new apps, continue using Kotlin DSL. The Lightbuild preview is best suited for small apps, prototypes, and demos. For details about what it supports, see the [Kotlin DSL comparison](https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison.md.txt#module-type) and the [release notes](https://developer.android.com/tools/agents/lightbuild/release-notes.md.txt).
+ 
+ If you're familiar with configuring Android builds with Kotlin DSL, this page
+ shows how common Kotlin DSL configurations map to Lightbuild.
+ 
+ The examples on this page use Kotlin DSL and Android Gradle plugin (AGP) 9.0 or
+-higher, which includes [built-in Kotlin support](https://developer.android.com/build/migrate-to-built-in-kotlin).
++higher, which includes [built-in Kotlin support](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt).
+ 
+ ## Build files
+ 
+@@ -43,14 +45,16 @@ modules, and the repositories to resolve dependencies from:
+ 
+ In Lightbuild, the `project.lightbuild.yaml` file defines the same settings:
+ 
+-    project:
+-      name: MyApp
+-    modules:
+-      - app
+-      - app-core
+-    repositories:
+-      - google
+-      - mavenCentral
++```yaml
++project:
++  name: MyApp
++modules:
++  - app
++  - app-core
++repositories:
++  - google
++  - mavenCentral
++```
+ 
+ The following table compares project-wide settings:
+ 
+@@ -107,25 +111,27 @@ module's `build.gradle.kts` file:
+ In Lightbuild, you configure the same settings in the `android` block of a
+ module's `lightbuild.yaml` file:
+ 
+-    platform: android
+-    type: application
+-    android:
+-      namespace: com.example.myapp.app
+-      compileSdk:
+-        version:
+-          release:
+-            apiLevel: 36
+-      minSdk:
+-        version:
+-          release:
+-            apiLevel: 24
+-      targetSdk:
+-        version:
+-          release:
+-            apiLevel: 36
+-      applicationId: com.example.myapp
+-      versionCode: 1
+-      versionName: "1.0"
++```yaml
++platform: android
++type: application
++android:
++  namespace: com.example.myapp.app
++  compileSdk:
++    version:
++      release:
++        apiLevel: 36
++  minSdk:
++    version:
++      release:
++        apiLevel: 24
++  targetSdk:
++    version:
++      release:
++        apiLevel: 36
++  applicationId: com.example.myapp
++  versionCode: 1
++  versionName: "1.0"
++```
+ 
+ The following table compares these settings:
+ 
+@@ -138,7 +144,7 @@ The following table compares these settings:
+ | Application ID | `applicationId` in `defaultConfig` | `applicationId` |
+ | Version code | `versionCode` in `defaultConfig` | `versionCode` |
+ | Version name | `versionName` in `defaultConfig` | `versionName` |
+-| Release signing | `signingConfigs`, and `signingConfig` in the `release` build type | `packaging.release.signing`. For more information, see [Publish your Lightbuild app](https://developer.android.com/tools/agents/lightbuild/publish). |
++| Release signing | `signingConfigs`, and `signingConfig` in the `release` build type | `packaging.release.signing`. For more information, see [Publish your Lightbuild app](https://developer.android.com/tools/agents/lightbuild/publish.md.txt). |
+ 
+ ## Dependencies
+ 
+@@ -153,12 +159,14 @@ configurations such as `implementation`:
+ In Lightbuild, you list module dependencies under `module`, and external
+ libraries under `maven`:
+ 
+-    android:
+-      dependencies:
+-        module:
+-          - //app-core
+-        maven:
+-          - androidx.core:core-ktx:1.18.0
++```yaml
++android:
++  dependencies:
++    module:
++      - //app-core
++    maven:
++      - androidx.core:core-ktx:1.18.0
++```
+ 
+ Kotlin DSL uses other configurations, such as `api`, `compileOnly`, and
+ `runtimeOnly`, to control how a module uses a dependency:
+@@ -171,17 +179,19 @@ Kotlin DSL uses other configurations, such as `api`, `compileOnly`, and
+ In Lightbuild, you add `compile` and `runtime` settings to the dependency
+ instead:
+ 
+-    android:
+-      dependencies:
+-        module:
+-          - //data:
+-              compile: public
+-        maven:
+-          - androidx.annotation:annotation:1.9.1:
+-              runtime: off
++```yaml
++android:
++  dependencies:
++    module:
++      - //data:
++          compile: public
++    maven:
++      - androidx.annotation:annotation:1.9.1:
++          runtime: off
++```
+ 
+ For more information about these settings, see
+-[Dependency settings](https://developer.android.com/tools/agents/lightbuild/schema#dependency-settings).
++[Dependency settings](https://developer.android.com/tools/agents/lightbuild/schema.md.txt#dependency-settings).
+ 
+ The following table compares common dependency declarations:
+ 
+@@ -215,15 +225,17 @@ configuration:
+ In Lightbuild, you add processors to the `kspProcessors` block, and Lightbuild
+ applies the KSP plugin automatically:
+ 
+-    type: library
+-    android:
+-      dependencies:
+-        maven:
+-          - com.squareup.moshi:moshi:1.15.2
+-          - com.squareup.moshi:moshi-kotlin:1.15.2
+-      kspProcessors:
+-        maven:
+-          - com.squareup.moshi:moshi-kotlin-codegen:1.15.2
++```yaml
++type: library
++android:
++  dependencies:
++    maven:
++      - com.squareup.moshi:moshi:1.15.2
++      - com.squareup.moshi:moshi-kotlin:1.15.2
++  kspProcessors:
++    maven:
++      - com.squareup.moshi:moshi-kotlin-codegen:1.15.2
++```
+ 
+ ## Tests
+ 
+@@ -246,24 +258,26 @@ you add test dependencies with the `testImplementation` and
+ In Lightbuild, you configure local tests in `tests.test` and instrumented tests
+ in `tests.androidTest`:
+ 
+-    android:
+-      tests:
+-        test:
+-          dependencies:
+-            maven:
+-              - junit:junit:4.13.2
+-        androidTest:
+-          runner: androidx.test.runner.AndroidJUnitRunner
+-          dependencies:
+-            maven:
+-              - androidx.test.ext:junit:1.3.0
+-              - androidx.test.espresso:espresso-core:3.7.0
++```yaml
++android:
++  tests:
++    test:
++      dependencies:
++        maven:
++          - junit:junit:4.13.2
++    androidTest:
++      runner: androidx.test.runner.AndroidJUnitRunner
++      dependencies:
++        maven:
++          - androidx.test.ext:junit:1.3.0
++          - androidx.test.espresso:espresso-core:3.7.0
++```
+ 
+ ## Build commands
+ 
+ With Kotlin DSL, you build and test from the command line by running Gradle
+ tasks with the Gradle wrapper. With Lightbuild, you use the
+-[Lightbuild CLI](https://developer.android.com/tools/agents/lightbuild/commands).
++[Lightbuild CLI](https://developer.android.com/tools/agents/lightbuild/commands.md.txt).
+ 
+ | Task | Gradle wrapper | Lightbuild CLI |
+ |---|---|---|
+@@ -274,8 +288,8 @@ tasks with the Gradle wrapper. With Lightbuild, you use the
+ | Run all tests | `./gradlew test connectedAndroidTest` | `lightbuild test` |
+ | Remove build output and caches | `./gradlew clean` | `lightbuild clean` |
+ 
+-For more information, see [Build your app from the command line](https://developer.android.com/build/building-cmdline)
+-and [Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands).
++For more information, see [Build your app from the command line](https://developer.android.com/build/building-cmdline.md.txt)
++and [Build Lightbuild projects from the command line](https://developer.android.com/tools/agents/lightbuild/commands.md.txt).
+ 
+ ## Dependency locking
+ 
+@@ -291,7 +305,9 @@ To lock your dependencies, for example in a CI build, add the
+ this flag, the command fails if a `resolved.deps` file doesn't match the
+ module's dependencies, instead of updating the file:
+ 
+-    lightbuild resolve --locked-dependencies
++```bash
++lightbuild resolve --locked-dependencies
++```
+ 
+ ## Unsupported features
+ 
+@@ -299,16 +315,16 @@ Lightbuild doesn't support the following Kotlin DSL features:
+ 
+ - Version catalogs and convention plugins
+ - Custom plugins
+-- Product flavors. Instead, create a separate app module for each version of your app. For more information, see [Multiple app modules](https://developer.android.com/tools/agents/lightbuild/structure#multiple-apps).
++- Product flavors. Instead, create a separate app module for each version of your app. For more information, see [Multiple app modules](https://developer.android.com/tools/agents/lightbuild/structure.md.txt#multiple-apps).
+ - Kotlin Multiplatform (KMP) modules
+ - Dependency resolution through a proxy server
+ 
+ In addition, a project can't mix Kotlin DSL and Lightbuild modules. For known
+-issues, see the [Lightbuild release notes](https://developer.android.com/tools/agents/lightbuild/release-notes).
++issues, see the [Lightbuild release notes](https://developer.android.com/tools/agents/lightbuild/release-notes.md.txt).
+ 
+ ## Recommended for you
+ 
+ - Note: link text is displayed when JavaScript is off
+-- [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema)
+-- [Lightbuild project structure](https://developer.android.com/tools/agents/lightbuild/structure)
+-- [Get started with Lightbuild](https://developer.android.com/tools/agents/lightbuild/setup)
+\ No newline at end of file
++- [Lightbuild configuration reference](https://developer.android.com/tools/agents/lightbuild/schema.md.txt)
++- [Lightbuild project structure](https://developer.android.com/tools/agents/lightbuild/structure.md.txt)
++- [Get started with Lightbuild](https://developer.android.com/tools/agents/lightbuild/setup.md.txt)
+\ No newline at end of file

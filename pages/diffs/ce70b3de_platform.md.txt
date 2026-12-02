@@ -1,0 +1,13 @@
+diff --git a/docs/studio/platform.md b/docs/studio/platform.md
+index 02efef88..f0974710 100644
+--- a/docs/studio/platform.md
++++ b/docs/studio/platform.md
+@@ -49,7 +49,7 @@ AI in Android Studio
+ Use the **Built-in Agent** in AI in Android Studio to plan multi-step changes, run Soong target builds, and execute platform tests (`atest`) directly from the editor.
+ 
+ Choose the model that fits your workflow---including built-in Gemini models, Gemini Code Assist, Gemini Enterprise, or custom third-party models using Bring Your Own Model (BYOM) API keys.
+-[Learn about AI in Android Studio](https://developer.android.com/ai-in-android) ![Built-in Agent in AI in Android Studio executing Soong build and test tools in ASfP](https://developer.android.com/static/studio/platform/images/asfp-agent-example.png) Configure and sync
++[Learn about AI in Android Studio](https://developer.android.com/ai-in-android.md.txt) ![Built-in Agent in AI in Android Studio executing Soong build and test tools in ASfP](https://developer.android.com/static/studio/platform/images/asfp-agent-example.png) Configure and sync
+ 
+ ### Faster project setup, templates, and partial sync
+ 

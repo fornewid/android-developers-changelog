@@ -1,0 +1,13 @@
+diff --git a/docs/build/dependencies.md b/docs/build/dependencies.md
+index 600ff56a..7d757993 100644
+--- a/docs/build/dependencies.md
++++ b/docs/build/dependencies.md
+@@ -295,7 +295,7 @@ our support page on
+ 
+ Android Studio shows lint warnings in the version catalog file and the **Project
+ Structure Dialog** for public SDKs in the
+-[Google Play SDK Index](https://developer.android.com/distribute/sdk-index.md.txt) when the following issues apply:
++[Google Play SDK Index](https://developer.android.com/distribute/sdk-index) when the following issues apply:
+ 
+ - The SDKs are marked as outdated by their authors.
+ - The SDKs violate Play policies.

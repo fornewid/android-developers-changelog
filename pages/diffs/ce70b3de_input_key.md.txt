@@ -1,0 +1,21 @@
+diff --git a/docs/tools/agents/android-cli/commands/input_key.md b/docs/tools/agents/android-cli/commands/input_key.md
+index 443cd72e..3d4ea446 100644
+--- a/docs/tools/agents/android-cli/commands/input_key.md
++++ b/docs/tools/agents/android-cli/commands/input_key.md
+@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/input_key
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Press a hardware button, navigation key, or Android keycode.
+ 
+ ## Usage
+ 
+-    android input key [-h] [--alt] [--ctrl] [--shift] <key>
++```bash
++android input key [-h] [--alt] [--ctrl] [--shift] <key>
++```
+ 
+ ## Options
+ 

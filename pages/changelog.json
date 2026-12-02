@@ -1,5 +1,857 @@
 [
   {
+    "date": "2026-12-02T15:10:30Z",
+    "commit_hash": "ce70b3de",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/15/download\" target=\"_blank\">Factory images for Google Pixel</a>",
+        "path": "about/versions/15/download.md",
+        "summary": "Updated the link in the Android 15 download documentation from a direct markdown text file reference to the main web documentation URL, ensuring users are directed to the proper landing page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_download.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/16/qpr2/release-notes\" target=\"_blank\">Release notes</a>",
+        "path": "about/versions/16/qpr2/release-notes.md",
+        "summary": "Updated documentation links in the Android 16 QPR2 release notes. Specifically, the Android Studio preview link was modified to append \".md.txt\", and the Play Integrity API link was updated to remove the \".md.txt\" extension.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/changes/ff-restrictions-ignored\" target=\"_blank\">Restrictions on orientation and resizability are ignored</a>",
+        "path": "about/versions/17/changes/ff-restrictions-ignored.md",
+        "summary": "Updated documentation links within the Android 17 change notes for ignoring fixed-form restrictions by removing internal file extensions (such as .md.txt) from the adaptive apps and app compatibility framework URLs, ensuring correct navigation to the live developer documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_ff-restrictions-ignored.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/get\" target=\"_blank\">Get Android 17</a>",
+        "path": "about/versions/17/get.md",
+        "summary": "Updated the links for the Android 17 Beta devices page by removing the obsolete '.md.txt' file extension. This ensures users are directed to the correct, functional web URLs instead of raw documentation files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_get.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr1/download-ota\" target=\"_blank\">OTA images for Google Pixel</a>",
+        "path": "about/versions/17/qpr1/download-ota.md",
+        "summary": "Updated documentation references from Android 17 QPR1 to Android 17 QPR3, including corresponding updates to analytics event categories in download buttons across supported Pixel devices. This ensures users and analytics tracking are aligned with the correct QPR release cycle.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_download-ota.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr2\" target=\"_blank\">Android 17 QPR2</a>",
+        "path": "about/versions/17/qpr2.md",
+        "summary": "Updated the Android 17 QPR2 documentation to reflect the official stable release rather than the beta phase. The changes remove references to the Beta program and Beta 7.1, update section headers, and add a step for testing app flows to help developers prepare for the final release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_qpr2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr2/get\" target=\"_blank\">Get Android 17 QPR2</a>",
+        "path": "about/versions/17/qpr2/get.md",
+        "summary": "Updated documentation for getting Android 17 QPR2, removing references to the Android Beta program in favor of standard over-the-air update instructions and updated manual flashing links. Additionally, updated Android Studio requirements to version Quail 4 (2026.1.4) and refined the displayed system image name for the Android Emulator.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_get.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/download-ota\" target=\"_blank\">OTA images for Google Pixel</a>",
+        "path": "about/versions/17/qpr3/download-ota.md",
+        "summary": "Updated the download-ota documentation for Android 17 QPR3 Beta, including new build identifiers (DP11.261109.008), a December 1, 2026 release date, a November 5, 2026 security patch level, and updated OTA image download links and SHA-256 checksums for supported Pixel devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_download-ota.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/download\" target=\"_blank\">Factory images for Google Pixel</a>",
+        "path": "about/versions/17/qpr3/download.md",
+        "summary": "Updated the Android 17 QPR3 documentation to reflect a new beta release (Beta 5, build DP11.261109.008) dated December 1, 2026. This includes updated factory image download links, build identifiers, SHA-256 checksums, and a newer security patch level (2026-11-05).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_download.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/get\" target=\"_blank\">Get Android 17 QPR 3</a>",
+        "path": "about/versions/17/qpr3/get.md",
+        "summary": "Updated the Android Flash Tool link to point to the cinnamonbun-qpr3-beta5 release instead of beta4. This ensures developers use the latest available beta image for flashing and testing their devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_get.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/gsi-release-notes\" target=\"_blank\">Android 17 QPR 3 GSI binaries and release notes</a>",
+        "path": "about/versions/17/qpr3/gsi-release-notes.md",
+        "summary": "Updated the Android 17 QPR3 Generic System Image (GSI) documentation to reflect the release of beta 5 (build DP11.261109.008 with the November 2026 security patch). This update provides developers with the latest build links, direct flash URLs, and updated SHA-256 checksums for ARM64 and x86_64 architectures.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_gsi-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/release-notes\" target=\"_blank\">Release notes</a>",
+        "path": "about/versions/17/qpr3/release-notes.md",
+        "summary": "Added release notes for Android 17 QPR 3 Beta 5, detailing build information, security patch levels, and a comprehensive list of fixed issues ranging from UI bugs in landscape and lock screen modes to critical connectivity and NFC service stability fixes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/skill\" target=\"_blank\">Implement ML Kit GenAI Prompt API</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/skill.md",
+        "summary": "Updated the prerequisites for the ML Kit GenAI Prompt API by adding a mandatory notice regarding the ML Kit GenAI API Additional Terms of Service and developer responsibility for safety and user experience, alongside a reordering of dependency instructions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/mlkit-agent-api/skill\" target=\"_blank\">ML Kit GenAI Agent API</a>",
+        "path": "agents/skills/device-ai/mlkit-agent-api/skill.md",
+        "summary": "Added a new 'Terms of Service' section to the ML Kit Agent API documentation. This change informs developers about the applicability of the ML Kit GenAI API Additional Terms of Service and clarifies their sole responsibility for API client safety and app user experience, ensuring compliance and setting proper expectations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/identity/verified-email/skill\" target=\"_blank\">Android Verified Email using Credential Manager Skill</a>",
+        "path": "agents/skills/identity/verified-email/skill.md",
+        "summary": "Updated the verified-email documentation skill.md to format code blocks with proper syntax highlighting (Kotlin) and appended '.md.txt' to internal reference links. These changes improve code readability and documentation referencing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/ink/ink-app-builder/references/persistence-and-advanced\" target=\"_blank\">Persistence, bitmap export, and gesture coexistence</a>",
+        "path": "agents/skills/jetpack-compose/ink/ink-app-builder/references/persistence-and-advanced.md",
+        "summary": "Updated the low-latency motion prediction documentation to specify the exact version (`1.0.1`) of the `androidx.input:input-motionprediction` dependency and recommended the use of version catalogs (`libs.androidx.input.motionprediction`), making it easier for developers to correctly integrate stylus prediction libraries into their builds.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_persistence-and-advanced.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/ink/ink-app-builder/skill\" target=\"_blank\">Core Ink modules</a>",
+        "path": "agents/skills/jetpack-compose/ink/ink-app-builder/skill.md",
+        "summary": "Updated the version placeholders in the TOML configuration example for the Ink and Input Motion Prediction libraries to stable release versions ('1.0.0' and '1.0.1' respectively). This matters because it provides developers with accurate, working version numbers rather than generic placeholders for their build configurations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/security/android-intent-security/skill\" target=\"_blank\">Android intent and component security: Audit and remediation guide</a>",
+        "path": "agents/skills/security/android-intent-security/skill.md",
+        "summary": "Updated the code comment regarding SQLite query builder strict validation methods (`setStrictColumns` and `setStrictGrammar`) to correctly reflect that they require API 30+ instead of being tied to minSdk 36. This matters for accuracy in API level requirements and backward compatibility considerations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/system/glance-appwidget-updates-and-memory/skill\" target=\"_blank\">Manage Jetpack Glance state and AppWidget bitmap memory</a>",
+        "path": "agents/skills/system/glance-appwidget-updates-and-memory/skill.md",
+        "summary": "Updated the minimum required version for `androidx.datastore:datastore-preferences-core` from `1.2.1` to `1.3.0` in the Glance AppWidget documentation to ensure compatibility with the latest DataStore updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai-tools\" target=\"_blank\">Start with an idea. Build with AI. Ship on Android</a>",
+        "path": "ai-tools.md",
+        "summary": "Updated documentation in ai-tools.md to reflect the release of Google Antigravity 2.0, revised CLI and agentic workflow target links, and improved descriptions for integrating command-line AI workflows with Android Studio.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_ai-tools.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-devices-extend-seamlessly-to-connected-displays\" target=\"_blank\">Android devices extend seamlessly to connected displays</a>",
+        "path": "blog/posts/android-devices-extend-seamlessly-to-connected-displays.md",
+        "summary": "The feedback link for the connected display desktop experience was updated to point directly to the text version of the feedback documentation page (feedback.md.txt).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_android-devices-extend-seamlessly-to-connected-displays.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-native-android-apps-in-google-ai-studio\" target=\"_blank\">Build native Android apps in Google AI Studio</a>",
+        "path": "blog/posts/build-native-android-apps-in-google-ai-studio.md",
+        "summary": "Updated documentation links to reference internal markdown files (`.md.txt`) for Android Studio and Android CLI resources, improving consistency and navigation for developers transitioning from Google AI Studio to local development environments.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_build-native-android-apps-in-google-ai-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio\" target=\"_blank\">Supercharge your Android development with 6 expert tips for Gemini in Android Studio</a>",
+        "path": "blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md",
+        "summary": "Updated the Android Studio download link URL in the Gemini expert tips blog post to point directly to the text file (`studio.md.txt`), ensuring users download the correct resource or follow the updated link structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/build-analyzer\" target=\"_blank\">Troubleshoot build performance with Build Analyzer</a>",
+        "path": "build/build-analyzer.md",
+        "summary": "The Build Analyzer documentation was updated to expand the security software impact section—generalized from Windows-only to cover cross-platform antivirus concerns with manual review advice, while clarifying Windows Defender automation behavior. Additionally, minor UI terminology references were updated from 'dropdown' to 'menu' and internal link extensions were adjusted.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_build-analyzer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/dependencies\" target=\"_blank\">Add build dependencies</a>",
+        "path": "build/dependencies.md",
+        "summary": "Updated the URL for the Google Play SDK Index in the dependencies documentation to remove the obsolete '.md.txt' extension, ensuring the link directs users to the correct live documentation page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_dependencies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/dependency-resolution-errors\" target=\"_blank\">Debug dependency resolution errors</a>",
+        "path": "build/dependency-resolution-errors.md",
+        "summary": "Expanded the dependency resolution guide with advanced strategies for managing and modifying dependency metadata. Added practical Kotlin and Groovy code examples for applying `ComponentMetadataRule` locally, generalizing transitive dependency exclusions across test configurations, and configuring build failures using version constraints to catch forbidden dependencies early.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_dependency-resolution-errors.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/large-projects\" target=\"_blank\">Set JVM args</a>",
+        "path": "build/large-projects.md",
+        "summary": "This new guide provides best practices for managing large Gradle builds in Android projects by optimizing performance and reducing build complexity.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/optimize-your-build\" target=\"_blank\">Optimize your build speed</a>",
+        "path": "build/optimize-your-build.md",
+        "summary": "Updated the build optimization documentation to include modern best practices, such as using Kotlin/JVM modules alongside Android library modules, configuring repository content filtering for improved dependency resolution, updating resource filter examples for variants, and revising recommended JVM arguments and JDK usage guidelines.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_optimize-your-build.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/troubleshoot\" target=\"_blank\">or</a>",
+        "path": "build/troubleshoot.md",
+        "summary": "Added a comprehensive troubleshooting guide for Android builds and the Android Gradle Plugin (AGP). The new documentation covers debugging techniques using breakpoints and the Execute Gradle Task action, identifying failures across different Gradle lifecycle phases (initialization, configuration, and execution), utilizing verbose logging and daemon logs, and investigating issues related to stale outputs and underdefined task inputs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_troubleshoot.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/cli\" target=\"_blank\">Android CLI</a>",
+        "path": "cli.md",
+        "summary": "Added comprehensive installation instructions and download options for the Android CLI across multiple platforms, including Linux (via curl, apt-get, and direct download), macOS Apple/Intel chips (via curl, Homebrew, and direct download), and Windows (via curl, winget, and direct download). This replaces the previous 'device not supported' placeholder text and provides developers with automated script installations for both local and global use.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_cli.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/design/ui/mobile/guides/styles/themes\" target=\"_blank\">Themes</a>",
+        "path": "design/ui/mobile/guides/styles/themes.md",
+        "summary": "Updated documentation links to include local file extensions (.md.txt) and improved code block formatting for both Kotlin and XML snippets to enhance readability and structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_themes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop\" target=\"_blank\">Develop for Android</a>",
+        "path": "develop.md",
+        "summary": "Updated documentation links across the development guide, removing the '.md.txt' file extensions from various resource paths and introducing a new section for agentic development with AI tools and CLI options.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_develop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/background-tasks/persistent\" target=\"_blank\">Task scheduling</a>",
+        "path": "develop/background-work/background-tasks/persistent.md",
+        "summary": "The documentation changes primarily update internal reference links by appending '.md.txt' to target URLs, add an LLMs documentation index link at the top, and remove the Java code example for work chaining, leaving only the Kotlin implementation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_persistent.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment\" target=\"_blank\">Environment sensors</a>",
+        "path": "develop/sensors-and-location/sensors/sensors_environment.md",
+        "summary": "Updated the environment sensors documentation by removing the Java code example entirely and modernizing the Kotlin code snippet. The Kotlin example now extends `ComponentActivity` instead of `Activity` and removes the outdated `setContentView(R.layout.main)` call, reflecting current Android development best practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sensors_environment.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion\" target=\"_blank\">Motion sensors</a>",
+        "path": "develop/sensors-and-location/sensors/sensors_motion.md",
+        "summary": "Removed all Java code snippets from the motion sensors documentation, leaving only the Kotlin implementations. This update modernizes the documentation by focusing exclusively on Kotlin as the preferred language for Android development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sensors_motion.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview\" target=\"_blank\">Sensors Overview</a>",
+        "path": "develop/sensors-and-location/sensors/sensors_overview.md",
+        "summary": "The sensors documentation was updated to modernize the code samples. Java examples and XML layout references (such as main.xml and TextView bindings) were removed, and the Activity base class was updated from Activity to ComponentActivity in the Kotlin samples to align with modern Android development practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sensors_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/sensors/sensors_position\" target=\"_blank\">Position sensors</a>",
+        "path": "develop/sensors-and-location/sensors/sensors_position.md",
+        "summary": "The position sensors documentation was updated to remove all Java code examples, retaining only Kotlin samples. Additionally, the Kotlin examples were modernized by migrating from the legacy `Activity` base class to `ComponentActivity` and removing traditional layout inflation (`setContentView`), reflecting current Android development best practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sensors_position.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/animation/customize\" target=\"_blank\">Customize animations</a>",
+        "path": "develop/ui/compose/animation/customize.md",
+        "summary": "The Jetpack Compose animation documentation has been updated to include instructions and code examples for three new advanced animation capabilities: using ArcMode with keyframes to move 2D values along curved arcs, configuring initial start offsets (delay or fast-forward) for repeatable and infinite repeatable animations, and creating custom multi-segment easing curves using Path and PathEasing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_customize.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/animation/value-based\" target=\"_blank\">Value-based animations</a>",
+        "path": "develop/ui/compose/animation/value-based.md",
+        "summary": "Added documentation and a concrete code example for `DecayAnimation` in Jetpack Compose. This update explains how to use `DecayAnimation` with `DecayAnimationSpec` for manual frame-by-frame control of fling animations and links relevant API references, helping developers better understand physics-based decay animations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_value-based.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/performance/stability/strongskipping\" target=\"_blank\">Strong skipping mode</a>",
+        "path": "develop/ui/compose/performance/stability/strongskipping.md",
+        "summary": "Updated the strong skipping documentation for Jetpack Compose to fix internal documentation links, improve code block formatting with proper Kotlin syntax highlighting, and correct minor snippet errors such as adding function parentheses and updating type names.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_strongskipping.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/distribute/age-appropriate-experiences/regional-protections\" target=\"_blank\">Regional age-related protections on Play</a>",
+        "path": "distribute/age-appropriate-experiences/regional-protections.md",
+        "summary": "Updated the regional protections documentation for the United States (Alabama) by replacing the 'Details coming soon' placeholder with specific information regarding the Play Age Signals API and upcoming age verification requirements following the Alabama Attorney General's rules expected in mid-2027. This change is crucial for developers preparing to comply with new regional age verification mandates and API behavior in Alabama.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_regional-protections.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/agde/guide\" target=\"_blank\">Android Game Development Extension overview</a>",
+        "path": "games/agde/guide.md",
+        "summary": "Updated the image URL for the Android Game Development Extension (AGDE) hero graphic to point to the new static image directory. This ensures the documentation correctly displays the UI screenshot after a resource relocation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_guide.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/server-access\" target=\"_blank\">Server-side access to Google Play Games Services</a>",
+        "path": "games/pgs/android/server-access.md",
+        "summary": "Updated the Java token verification implementation to initialize a single shared, thread-safe `GoogleIdTokenVerifier` instance for better performance and proper key caching. The code snippet was expanded to include required imports and setup helpers, and internal links throughout the document were updated to point directly to markdown targets.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_server-access.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/next-gen-player-ids\" target=\"_blank\">Next generation Player IDs</a>",
+        "path": "games/pgs/next-gen-player-ids.md",
+        "summary": "Updated documentation for Google Play Games Services (PGS) next-generation Player IDs, most notably adding a critical warning that enabling next-generation Player IDs in the Google Play Console is irreversible. The updates also improve image alt-text, fix link references, and refine guidance on testing and developer player keys.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_next-gen-player-ids.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/checklist\" target=\"_blank\">Launch checklist</a>",
+        "path": "games/playgames/native-pc/checklist.md",
+        "summary": "Updated documentation links in the Google Play Games on PC checklist. Specifically, the desktop shortcut reference was redirected to a more specific anchor (#Initialization) in the FAQ, and the SDK download link was updated to remove the file extension for better accessibility.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_checklist.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/migrate_api_sdk\" target=\"_blank\">API to SDK migration</a>",
+        "path": "games/playgames/native-pc/migrate_api_sdk.md",
+        "summary": "Updated documentation links for the Play Games native PC billing migration guide. The anchor links for functions like `QueryProductDetails`, `QueryPurchases`, `LaunchPurchaseFlow`, and purchase processing were corrected to point to the new section IDs in the billing reference documentation, ensuring developers are directed to the appropriate steps.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_migrate_api_sdk.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/get-started/overview\" target=\"_blank\">Build your first app</a>",
+        "path": "get-started/overview.md",
+        "summary": "The get-started documentation was updated to introduce resources for building Android apps using AI agents. This includes a new section dedicated to AI coding agents, updated links pointing directly to documentation pages instead of raw markdown files, and expanded introductory guidance for developers exploring modern development workflows.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/integrity/native-setup\" target=\"_blank\">Native setup</a>",
+        "path": "google/play/integrity/native-setup.md",
+        "summary": "Updated documentation links for Android Studio, command-line tools, and SDK components in the native setup guide for Google Play Integrity. These changes ensure users are directed to valid internal documentation paths (.md.txt files) instead of external URLs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_native-setup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/vitals/code-optimization\" target=\"_blank\">DEX code optimization</a>",
+        "path": "google/play/vitals/code-optimization.md",
+        "summary": "Added documentation regarding R8 version statistics overflow issues, advising upgrades to AGP or R8 to prevent issues with large apps, alongside standard link and formatting updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_code-optimization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/vitals/excessive-wakelock\" target=\"_blank\">Excessive partial wake locks</a>",
+        "path": "google/play/vitals/excessive-wakelock.md",
+        "summary": "Updated the documentation for excessive partial wake locks in Android vitals to correct the link URL for audio-related wake locks, changing the target anchor reference from '#audio' to '#media'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_excessive-wakelock.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/vitals/memory-usage\" target=\"_blank\">Memory usage (anonymous RSS + swap)</a>",
+        "path": "google/play/vitals/memory-usage.md",
+        "summary": "Added documentation on how to verify UID states and OOM adjustments to help developers debug background memory usage and Android vitals state bucket assignments. This includes explanations of the differences between process state (`procState`), UID state, and `oom_score_adj`, along with practical `adb` commands for inspecting these values live.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_memory-usage.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/app-bundle/test\" target=\"_blank\">Build and test your Android App Bundle</a>",
+        "path": "guide/app-bundle/test.md",
+        "summary": "Updated documentation links to point to the new URL structure for Android Studio build guides and internal app sharing update instructions. This ensures developers are directed to the correct, up-to-date documentation pages when building app bundles and testing features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_test.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/playcore/engage/tv/entitlements\" target=\"_blank\">Share App Entitlements with Google TV Using the Engage SDK</a>",
+        "path": "guide/playcore/engage/tv/entitlements.md",
+        "summary": "Updated code blocks across the Google TV Engage SDK entitlements documentation to use explicit Markdown syntax highlighting (JSON and Kotlin). Additionally, internal documentation links were updated to target specific markdown references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_entitlements.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/playcore/feature-delivery\" target=\"_blank\">Overview of Play Feature Delivery</a>",
+        "path": "guide/playcore/feature-delivery.md",
+        "summary": "Updated the documentation link for the `minifyEnabled` property to point to the new app optimization guide. This ensures developers have access to the correct and current instructions for enabling code shrinking in their Android projects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_feature-delivery.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/playcore/feature-delivery/install-time\" target=\"_blank\">Configure install-time delivery</a>",
+        "path": "guide/playcore/feature-delivery/install-time.md",
+        "summary": "Updated documentation links for configuring install-time dynamic feature modules. Specifically, the link pointing to the feature module's manifest details and the link for the custom resource keep file have been corrected to point to their proper documentation paths, ensuring developers have accurate references when building app bundles.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_install-time.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/playcore/feature-delivery/instant\" target=\"_blank\">Configure instant delivery</a>",
+        "path": "guide/playcore/feature-delivery/instant.md",
+        "summary": "Updated the documentation for Play Core feature delivery instant modules to fix a broken link regarding custom resource keep files. This ensures developers are directed to the correct, current URL for configuring resource shrinking behavior.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_instant.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/playcore/in-app-review/native\" target=\"_blank\">Integrate in-app reviews (Native)</a>",
+        "path": "guide/playcore/in-app-review/native.md",
+        "summary": "Updated documentation links for the Android SDK command-line tools and sdkmanager, and refined phrasing regarding the installation of CMake and the NDK for native development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_native.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/passkeys/create-passkeys\" target=\"_blank\">Create a passkey</a>",
+        "path": "identity/passkeys/create-passkeys.md",
+        "summary": "This update improves the passkey creation documentation by adding proper syntax highlighting (JSON and Kotlin) to code snippets and fixing internal documentation links to point correctly to local reference targets. These formatting improvements enhance readability for developers integrating passkeys via Credential Manager.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_create-passkeys.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/passkeys/sign-in-with-passkeys\" target=\"_blank\">Sign in with a passkey</a>",
+        "path": "identity/passkeys/sign-in-with-passkeys.md",
+        "summary": "Updated code snippets and internal links across the passkey sign-in guide, formatting plain text code blocks into proper Markdown JSON and Kotlin blocks and updating links to include file extensions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sign-in-with-passkeys.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/kotlin/add-kotlin\" target=\"_blank\">gradle/libs.versions.toml</a>",
+        "path": "kotlin/add-kotlin.md",
+        "summary": "The documentation links for Kotlin code samples and Jetpack Compose have been updated to remove obsolete file extensions ('*.md.txt'), ensuring users are directed to the correct, active web URLs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_add-kotlin.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/kotlin/multiplatform\" target=\"_blank\">Kotlin Multiplatform</a>",
+        "path": "kotlin/multiplatform.md",
+        "summary": "Updated the multiplatform documentation to replace the general getting started and migration codelabs with a direct guide focused on using Room for Kotlin Multiplatform, streamlining the developer resources for database management in cross-platform projects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_multiplatform.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ndk/downloads\" target=\"_blank\">NDK Downloads</a>",
+        "path": "ndk/downloads.md",
+        "summary": "Updated the NDK downloads documentation to include the new pre-release version r31 beta 1, added a documentation index link for LLMs, and standardized platform naming conventions (e.g., changing '64-bit' and 'Mac' to 'x86_64' and 'macOS (arm64/x86_64)') across the download options and download button labels.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_downloads.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/registered-app-stores/faq\" target=\"_blank\">Frequently asked questions</a>",
+        "path": "registered-app-stores/faq.md",
+        "summary": "The FAQ documentation was updated to expand the list of supported regions for Registered App Store status. This matters because it provides developers and store operators with an up-to-date and comprehensive list of countries and territories where the status is applicable.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_faq.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference the latest 2026-12-01 release (version 2026.3.1.5) across Windows, Mac, and Linux download links, allowing developers to access the most recent build and fixes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_nightly.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/platform\" target=\"_blank\">Android Studio for Platform</a>",
+        "path": "studio/platform.md",
+        "summary": "Updated the documentation link for 'AI in Android Studio' from an external web URL to a local Markdown reference (`ai-in-android.md.txt`), ensuring correct internal navigation within the documentation repository.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_platform.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases\" target=\"_blank\">Android Studio Rabbit 2</a>",
+        "path": "studio/releases.md",
+        "summary": "Added documentation for Android Studio Rabbit 2 patch releases, specifically detailing Patch 1, Patch 2, and Patch 3 (along with corresponding AGP 9.5.x versions and security updates). This matters as it keeps developers informed about recent bug fixes, security patches, and minor stability updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_releases.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/past-releases/as-4-1-0-release-notes\" target=\"_blank\">Android Studio 4.1 (August 2020)</a>",
+        "path": "studio/releases/past-releases/as-4-1-0-release-notes.md",
+        "summary": "Updated the documentation link for the Android Studio 4.2 preview release in the Android Studio 4.1 release notes to point to the correct markdown file path.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_as-4-1-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents\" target=\"_blank\">Build Android apps with AI agents</a>",
+        "path": "tools/agents.md",
+        "summary": "Rewrote the documentation for AI agents in Android development to provide a comprehensive conceptual guide. The update explains how LLMs generate text via autoregression, the role of context and harnesses, and details the three core elements of agent architecture: foundation (system and project instructions, user preferences, memory), capabilities (tools and skills), and execution (the agent loop and lifecycle hooks).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_agents.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands\" target=\"_blank\">Android CLI command reference</a>",
+        "path": "tools/agents/android-cli/commands.md",
+        "summary": "Updated the Android CLI command reference documentation to append '.md.txt' to all command hyperlinks and added a documentation index link. This ensures links point directly to the correct raw text documentation files for LLMs and tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_commands.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/completion\" target=\"_blank\">android completion</a>",
+        "path": "tools/agents/android-cli/commands/completion.md",
+        "summary": "Updated the completion command documentation to include a documentation index link and improved the formatting of code snippets by wrapping them in proper Markdown code blocks, enhancing readability and developer experience.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_completion.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/create\" target=\"_blank\">android create</a>",
+        "path": "tools/agents/android-cli/commands/create.md",
+        "summary": "Updated the `create.md` documentation by adding a link to the documentation index (`llms.txt`) and formatting inline command examples into proper Markdown code blocks. These changes improve readability and provide better navigation for AI agents and developers using the Android CLI.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_create.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/describe\" target=\"_blank\">android describe</a>",
+        "path": "tools/agents/android-cli/commands/describe.md",
+        "summary": "Updated the `describe.md` documentation for the Android CLI tool by adding a link to the documentation index, improving code block formatting for usage and examples using Markdown fenced code blocks, and correcting internal links to point to `.md.txt` files for `android install` and `android run` commands. These updates improve readability and ensure correct navigation for AI agents and developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_describe.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/docs\" target=\"_blank\">android docs</a>",
+        "path": "tools/agents/android-cli/commands/docs.md",
+        "summary": "Updated the Android CLI documentation command reference (`docs.md`) to include a link to the LLMs text index, added proper Markdown code block formatting for usage instructions and examples, and updated subcommand and link references to point to their `.md.txt` extensions. These improvements enhance readability and ensure correct navigation for developers utilizing the CLI documentation agents.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_docs.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/docs_search\" target=\"_blank\">android docs search</a>",
+        "path": "tools/agents/android-cli/commands/docs_search.md",
+        "summary": "Updated the `docs_search.md` documentation for the Android CLI tool by adding a link to the documentation index, improving code block formatting for usage and examples, and updating internal documentation links to point to their `.md.txt` source files. These updates improve readability and ensure correct navigation between CLI command documentation pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_docs_search.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/help\" target=\"_blank\">android help</a>",
+        "path": "tools/agents/android-cli/commands/help.md",
+        "summary": "The help.md documentation for the Android CLI was updated to include a reference link to the documentation index (llms.txt) and improved code block formatting by wrapping command-line examples in markdown bash code blocks instead of using indented text.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_help.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/info\" target=\"_blank\">android info</a>",
+        "path": "tools/agents/android-cli/commands/info.md",
+        "summary": "Updated the documentation formatting to improve readability by adding a documentation index reference link and converting indented code blocks to standard markdown fenced code blocks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_info.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/input_key\" target=\"_blank\">android input key</a>",
+        "path": "tools/agents/android-cli/commands/input_key.md",
+        "summary": "The documentation for the `input key` command was updated to include a link to the documentation index (`llms.txt`) and improve the formatting of the usage section by wrapping the command syntax in a proper Markdown code block. These changes enhance discoverability and readability for developers utilizing the Android CLI tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_input_key.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/layout\" target=\"_blank\">android layout</a>",
+        "path": "tools/agents/android-cli/commands/layout.md",
+        "summary": "Updated the layout command documentation to include a link to the documentation index and improved the formatting of code blocks by wrapping usage examples and commands in standard Markdown code fences.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_layout.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_session_list\" target=\"_blank\">android profiler session list</a>",
+        "path": "tools/agents/android-cli/commands/profiler_session_list.md",
+        "summary": "The documentation for the `android profiler session list` command was updated to include a link to the Android CLI documentation index (llms.txt) and improved the formatting of the usage command block by replacing standard indentation with a markdown code block for better readability.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_profiler_session_list.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_session_terminate\" target=\"_blank\">android profiler session terminate</a>",
+        "path": "tools/agents/android-cli/commands/profiler_session_terminate.md",
+        "summary": "The documentation for the `profiler_session_terminate` command was updated to include a link to the Android CLI documentation index and improved markdown formatting by wrapping the usage command in a proper bash code block. These changes enhance readability and provide better navigation for developers referencing the CLI tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_profiler_session_terminate.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/screen_capture\" target=\"_blank\">android screen capture</a>",
+        "path": "tools/agents/android-cli/commands/screen_capture.md",
+        "summary": "The screen_capture.md documentation was updated to improve code block formatting with markdown syntax highlighting, add a link to the documentation index, and fix a relative link reference to the screen_resolve command documentation. These changes enhance readability and ensure proper navigation within the agent CLI command reference.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_screen_capture.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/sdk_install\" target=\"_blank\">android sdk install</a>",
+        "path": "tools/agents/android-cli/commands/sdk_install.md",
+        "summary": "The sdk_install.md documentation was updated to include a documentation index link, format code snippets with proper markdown code blocks, and correct internal link extensions. These changes improve readability and fix broken cross-references within the Android CLI documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sdk_install.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/sdk_remove\" target=\"_blank\">android sdk remove</a>",
+        "path": "tools/agents/android-cli/commands/sdk_remove.md",
+        "summary": "The `sdk_remove.md` documentation has been updated to include a link to the documentation index (`llms.txt`) and to improve readability by formatting code snippets using standard Markdown bash code blocks instead of indented text.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sdk_remove.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/sdk_update\" target=\"_blank\">android sdk update</a>",
+        "path": "tools/agents/android-cli/commands/sdk_update.md",
+        "summary": "Updated the `sdk_update.md` documentation by adding a link to the documentation index and formatting the CLI usage and examples into proper Markdown code blocks. This improves readability and provides better navigation for developers utilizing the Android CLI tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sdk_update.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/skills_find\" target=\"_blank\">android skills find</a>",
+        "path": "tools/agents/android-cli/commands/skills_find.md",
+        "summary": "Updated the `skills_find.md` documentation by adding a reference link to the documentation index (`llms.txt`) and formatting code snippets with proper markdown code blocks. These changes improve readability and provide better navigation for developers using the Android CLI agent tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skills_find.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/skills_remove\" target=\"_blank\">android skills remove</a>",
+        "path": "tools/agents/android-cli/commands/skills_remove.md",
+        "summary": "The documentation for the `skills remove` command was updated to include a reference link to the Android CLI documentation index and to format command-line usage examples and snippets using proper Markdown code blocks instead of indented text.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_skills_remove.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/studio_analyze-file\" target=\"_blank\">android studio analyze-file</a>",
+        "path": "tools/agents/android-cli/commands/studio_analyze-file.md",
+        "summary": "Updated the `studio_analyze-file.md` documentation by adding a documentation index reference link, improving markdown code block formatting for the usage syntax and examples, and updating the project check command link to point to the correct `.md.txt` source file.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_studio_analyze-file.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/studio_check\" target=\"_blank\">android studio check</a>",
+        "path": "tools/agents/android-cli/commands/studio_check.md",
+        "summary": "The documentation for the `studio_check` command was updated to improve readability and structure. It now includes a reference to the documentation index, formats code blocks and command usage with proper Markdown syntax (using ```bash), and ensures standard output and example sections are correctly wrapped in code blocks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_studio_check.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/studio_find-declaration\" target=\"_blank\">android studio find-declaration</a>",
+        "path": "tools/agents/android-cli/commands/studio_find-declaration.md",
+        "summary": "The documentation updates for the `studio_find-declaration` command include the addition of a documentation index link, improved Markdown code block formatting for usage examples, and a corrected internal link to the `studio_check` command. These changes improve readability and ensure valid cross-references for users and agents navigating the CLI documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_studio_find-declaration.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/studio_version-lookup\" target=\"_blank\">android studio version-lookup</a>",
+        "path": "tools/agents/android-cli/commands/studio_version-lookup.md",
+        "summary": "Updated the 'studio_version-lookup.md' documentation by adding a documentation index reference link, improving code block formatting for usage examples and queries using Markdown syntax, and fixing a relative link path for the 'android studio check' command to ensure proper navigation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_studio_version-lookup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/update\" target=\"_blank\">android update</a>",
+        "path": "tools/agents/android-cli/commands/update.md",
+        "summary": "The documentation for the Android CLI 'update' command was updated to include a link to the documentation index (llms.txt) and improved code block formatting for better readability.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_update.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/journeys\" target=\"_blank\">Android CLI support for Journeys</a>",
+        "path": "tools/agents/android-cli/journeys.md",
+        "summary": "The documentation updates add a reference link to the Android CLI LLMs index and append the '.md.txt' extension to internal documentation links. This ensures LLMs and automated tools can correctly resolve the documentation paths.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_journeys.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/lightbuild/commands\" target=\"_blank\">Build Lightbuild projects from the command line</a>",
+        "path": "tools/agents/lightbuild/commands.md",
+        "summary": "Updated documentation links to include explicit '.md.txt' extensions, added a documentation index header, and formatted code blocks using proper markdown syntax instead of indentation. These changes improve compatibility and rendering for LLM-focused documentation ingestion.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_commands.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/lightbuild/kotlin-dsl-comparison\" target=\"_blank\">Compare Lightbuild with Kotlin DSL</a>",
+        "path": "tools/agents/lightbuild/kotlin-dsl-comparison.md",
+        "summary": "Updated documentation links to include '.md.txt' extensions and wrapped raw code blocks in proper Markdown fenced code blocks (yaml/bash) to improve formatting and documentation index compliance.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_kotlin-dsl-comparison.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/lightbuild/publish\" target=\"_blank\">Publish your Lightbuild app</a>",
+        "path": "tools/agents/lightbuild/publish.md",
+        "summary": "Updated internal documentation links to point directly to their `.md.txt` source equivalents and added markdown code block syntax formatting for better readability across command-line snippets and YAML configurations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_publish.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/lightbuild/structure\" target=\"_blank\">Lightbuild project structure</a>",
+        "path": "tools/agents/lightbuild/structure.md",
+        "summary": "The Lightbuild structure documentation was updated to include an LLM index reference link and fix internal links to point directly to their corresponding .md.txt files. Additionally, plain text blocks containing YAML snippets and command-line instructions were formatted into proper Markdown code blocks to improve readability.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_structure.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/quickstart\" target=\"_blank\">Quickstart</a>",
+        "path": "tools/agents/quickstart.md",
+        "summary": "Added a new quickstart guide for agent-assisted Android development that helps developers choose the right tools, harnesses, and grounding resources based on their experience level and project goals.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/generic-system-image/releases\" target=\"_blank\">Generic System Image releases</a>",
+        "path": "topic/generic-system-image/releases.md",
+        "summary": "Updated the Generic System Image (GSI) documentation to reference Android 17 QPR3 Beta 5 builds. This update includes new flash tool links, build identifiers (DP11.261109.008), November 2026 security patch levels, and updated download URLs and SHA-256 checksums for ARM64 and x86_64 architectures.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_releases.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/app-optimization/test-the-optimization\" target=\"_blank\">Test the optimization</a>",
+        "path": "topic/performance/app-optimization/test-the-optimization.md",
+        "summary": "The documentation was updated to include instructions for verifying local R8 optimizations using the `android analyze` command and the R8 Configuration Analyzer. This matters because it provides developers with concrete tooling and specific Android Gradle Plugin (AGP) version requirements to confirm that shrinking, optimization, and obfuscation are working correctly before releasing to production.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_test-the-optimization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization\" target=\"_blank\">Fix optimization problems</a>",
+        "path": "topic/performance/app-optimization/troubleshoot-the-optimization.md",
+        "summary": "Updated the R8 optimization troubleshooting documentation to include references to the R8 Configuration Analyzer and the `android analyze` CLI command for analyzing keep rules and shrinking ratios. The path for R8 mapping configuration files was also updated to include variant-specific directory structures, internal bug tracker links were updated to the public Issue Tracker, and documentation links were updated with appropriate extensions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_troubleshoot-the-optimization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/app-score\" target=\"_blank\">Get your App Performance Score</a>",
+        "path": "topic/performance/app-score.md",
+        "summary": "Updated the app performance score documentation to include more comprehensive Android vitals monitoring categories, expand Level 5 custom telemetry with JankStats integration, refresh Jetpack Compose BOM and AGP criteria recommendations, and update various reference links and interactive embedded frames.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_app-score.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/tracing/profiling-manager/release-notes\" target=\"_blank\">ProfilingManager release notes</a>",
+        "path": "topic/performance/tracing/profiling-manager/release-notes.md",
+        "summary": "Updated the ProfilingManager release notes documentation to fix minor formatting issues, remove an extraneous reference to result listener APIs from the May 2025 release entry, and correctly attribute the registration and unregistration APIs to the Android 15 release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/views/sqlite-performance-best-practices-views\" target=\"_blank\">Best practices for SQLite performance (Views)</a>",
+        "path": "topic/performance/views/sqlite-performance-best-practices-views.md",
+        "summary": "Updated the SQLite performance best practices documentation with detailed guidance on Write-Ahead Logging (WAL) configuration, avoiding row limits in app code instead of SQL, risks of string concatenation and unparameterized queries (including statement cache eviction and Perfetto/dumpsys impacts), and optimization tips regarding `Cursor.getCount()` and `EXISTS()`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_sqlite-performance-best-practices-views.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/testing/other-components/content-providers\" target=\"_blank\">Test content providers</a>",
+        "path": "training/testing/other-components/content-providers.md",
+        "summary": "The changes primarily consist of link adjustments (appending .md.txt) and the removal of the Java-specific code example for setting up the ProviderTestCase2 context. These updates are minor maintenance or artifact changes that do not introduce new technical guidance.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_content-providers.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/testing/other-components/services\" target=\"_blank\">Test your service</a>",
+        "path": "training/testing/other-components/services.md",
+        "summary": "The service testing documentation was updated to remove Java code examples and language tabs, standardizing the guide exclusively around Kotlin. Additionally, internal documentation links were updated to point to `.md.txt` source paths, and a link to the LLMs documentation index was added.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_services.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/testing/other-components/ui-automator-legacy\" target=\"_blank\">Use the UI Automator legacy API</a>",
+        "path": "training/testing/other-components/ui-automator-legacy.md",
+        "summary": "Updated internal documentation links throughout the UI Automator legacy testing guide to append '.md.txt' extensions and streamlined the code example formatting for Kotlin and Java.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/ce70b3de_ui-automator-legacy.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-01T15:10:23Z",
     "commit_hash": "87f63ab2",
     "entries": [

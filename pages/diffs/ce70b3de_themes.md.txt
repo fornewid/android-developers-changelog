@@ -1,0 +1,79 @@
+diff --git a/docs/design/ui/mobile/guides/styles/themes.md b/docs/design/ui/mobile/guides/styles/themes.md
+index f9ff53f4..ec514b52 100644
+--- a/docs/design/ui/mobile/guides/styles/themes.md
++++ b/docs/design/ui/mobile/guides/styles/themes.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/styles/themes
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/design/ui/mobile/llms.txt
++
+ ![](https://developer.android.com/static/images/design/ui/mobile/themes-hero.png)
+ 
+ A theme is a set of styles or attributes such as color, type, and shape, which
+@@ -69,7 +71,7 @@ and system UI. This color palette is used as the starting point to generate
+ light and dark color schemes.
+ 
+ Font settings can also be updated within device settings to meet the user's
+-preferences and [accessibility](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) needs. These settings can and
++preferences and [accessibility](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility.md.txt) needs. These settings can and
+ should carry into apps, so make sure to utilize scalable pixel values for fonts.
+ ![](https://developer.android.com/static/images/design/ui/mobile/themes-3-scheme-derived-from-wallpaper.png) **Figure 3:** UI color scheme derived from wallpaper
+ 
+@@ -148,7 +150,7 @@ defining brand identity.
+ 
+ Within a theme, a color scheme is the group of tones assigned to specific roles
+ that are mapped to components. Learn more about
+-[color in Android UI](https://developer.android.com/design/ui/mobile/guides/styles/color)
++[color in Android UI](https://developer.android.com/design/ui/mobile/guides/styles/color.md.txt)
+ and the
+ [Material Color System](https://m3.material.io/styles/color/the-color-system/key-colors-tones).
+ 
+@@ -212,25 +214,35 @@ behavioral concepts, which you model using classes with theming values.
+ See [Material Design 3 in Compose](https://developer.android.com/jetpack/compose/designsystems/material3) for more information on using Jetpack
+ Compose to create an implementation of the Material Design 3 theme.
+ 
+-    Color.kt
+-    val md_theme_light_primary = Color(0xFF476810)
+-    val md_theme_light_onPrimary = Color(0xFFFFFFFF)
+-    val md_theme_light_primaryContainer = Color(0xFFC7F089)
+-    val md_theme_dark_primary = Color(0xFFACD370)
+-    val md_theme_dark_onPrimary = Color(0xFF213600)
+-    val md_theme_dark_primaryContainer = Color(0xFF324F00)
++`Color.kt`
++
++
++```kotlin
++val md_theme_light_primary = Color(0xFF476810)
++val md_theme_light_onPrimary = Color(0xFFFFFFFF)
++val md_theme_light_primaryContainer = Color(0xFFC7F089)
++val md_theme_dark_primary = Color(0xFFACD370)
++val md_theme_dark_onPrimary = Color(0xFF213600)
++val md_theme_dark_primaryContainer = Color(0xFF324F00)
++```
++
++<br />
+ 
+ ##### Implement a theme in Views
+ 
+ Themes are a collection of semantically-named resources that can be used
+ throughout your app. Themes share the same style syntax.
+ 
+-[Get started with Views](https://developer.android.com/develop/ui/views/theming/dynamic-colors#get-started-views).
++[Get started with Views](https://developer.android.com/develop/ui/views/theming/dynamic-colors.md.txt#get-started-views).
++
++<br />
+ 
+-    Colors.xml
+-    <resources>
+-    <color name="home_yellow">#E8D655</color>
+-    </resources>
++```xml
++Colors.xml
++<resources>
++<color name="home_yellow">#E8D655</color>
++</resources>
++```
+ 
+ **Webviews**
+ 

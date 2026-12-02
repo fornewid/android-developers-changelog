@@ -1,0 +1,78 @@
+diff --git a/docs/develop/background-work/background-tasks/persistent.md b/docs/develop/background-work/background-tasks/persistent.md
+index 41086053..fa88c48c 100644
+--- a/docs/develop/background-work/background-tasks/persistent.md
++++ b/docs/develop/background-work/background-tasks/persistent.md
+@@ -4,8 +4,10 @@ url: https://developer.android.com/develop/background-work/background-tasks/pers
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/background-work/background-tasks/persistent/llms.txt
++
+ When you want to execute tasks that will continue to run even if the app leaves
+-the visible state, we recommend using the Jetpack library [WorkManager](https://developer.android.com/reference/androidx/work/WorkManager).
++the visible state, we recommend using the Jetpack library [WorkManager](https://developer.android.com/reference/androidx/work/WorkManager.md.txt).
+ WorkManager features a robust scheduling mechanism that lets tasks persist
+ across app restarts and device reboots.
+ 
+@@ -45,8 +47,8 @@ network, when the device is idle, or when it has sufficient battery.
+ 
+ ### Robust scheduling
+ 
+-WorkManager allows you to [schedule work](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work) to run [one-time](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest) or
+-[repeatedly](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest) using flexible scheduling windows. Work can be tagged and named
++WorkManager allows you to [schedule work](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work) to run [one-time](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest.md.txt) or
++[repeatedly](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt) using flexible scheduling windows. Work can be tagged and named
+ as well, allowing you to schedule unique, replaceable work and monitor or cancel
+ groups of work together.
+ 
+@@ -55,7 +57,7 @@ WorkManager takes care of ensuring that this work persists and is rescheduled
+ across device reboots.
+ 
+ In addition, WorkManager adheres to power-saving features and best practices
+-like [Doze mode](https://developer.android.com/training/monitoring-device-state/doze-standby), so you don't have to worry about it.
++like [Doze mode](https://developer.android.com/training/monitoring-device-state/doze-standby.md.txt), so you don't have to worry about it.
+ 
+ ### Expedited work
+ 
+@@ -66,7 +68,7 @@ the user and which complete within a few minutes.
+ ### Flexible retry policy
+ 
+ Sometimes work fails. WorkManager offers [flexible retry policies](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#retries_backoff), including
+-a configurable [exponential backoff policy](https://developer.android.com/reference/androidx/work/BackoffPolicy).
++a configurable [exponential backoff policy](https://developer.android.com/reference/androidx/work/BackoffPolicy.md.txt).
+ 
+ ### Work chaining
+ 
+@@ -74,7 +76,6 @@ For complex related work, [chain individual work tasks together](https://develop
+ intuitive interface that allows you to control which pieces run sequentially and
+ which run in parallel.
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val continuation = WorkManager.getInstance(context)
+@@ -94,14 +95,7 @@ val continuation = WorkManager.getInstance(context)
+     )
+ ```
+ 
+-### Java
+-
+-```java
+-WorkManager.getInstance(...)
+-.beginWith(Arrays.asList(workA, workB))
+-.then(workC)
+-.enqueue();
+-```
++<br />
+ 
+ For each work task, you can [define input and output data](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#input_output) for that work.
+ When chaining work together, WorkManager automatically passes output data from
+@@ -150,7 +144,7 @@ background scheduling APIs, including [`FirebaseJobDispatcher`](https://develope
+ 
+ ## Get started
+ 
+-Check out the [Getting started guide](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started) to start using WorkManager in your
++Check out the [Getting started guide](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started.md.txt) to start using WorkManager in your
+ app.
+ 
+ ### Additional resources

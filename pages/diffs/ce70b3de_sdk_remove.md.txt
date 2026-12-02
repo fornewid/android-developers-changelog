@@ -1,0 +1,38 @@
+diff --git a/docs/tools/agents/android-cli/commands/sdk_remove.md b/docs/tools/agents/android-cli/commands/sdk_remove.md
+index c5a47c6c..f3851043 100644
+--- a/docs/tools/agents/android-cli/commands/sdk_remove.md
++++ b/docs/tools/agents/android-cli/commands/sdk_remove.md
+@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/sdk_remove
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Removes packages from the SDK.
+ 
+ ## Usage
+ 
+-    android sdk remove [-h] <package>
++```bash
++android sdk remove [-h] <package>
++```
+ 
+ ## Options
+ 
+@@ -44,8 +48,12 @@ Package names use slashes (`/`) as the delimiter (for example,
+ 
+ Remove an installed platform SDK:
+ 
+-    android sdk remove platforms/android-33
++```bash
++android sdk remove platforms/android-33
++```
+ 
+ Remove multiple packages at once:
+ 
+-    android sdk remove build-tools/30.0.3 platforms/android-30
+\ No newline at end of file
++```bash
++android sdk remove build-tools/30.0.3 platforms/android-30
++```
+\ No newline at end of file

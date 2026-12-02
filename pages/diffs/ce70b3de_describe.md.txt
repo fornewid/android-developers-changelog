@@ -1,0 +1,50 @@
+diff --git a/docs/tools/agents/android-cli/commands/describe.md b/docs/tools/agents/android-cli/commands/describe.md
+index b17fecfe..65c52cba 100644
+--- a/docs/tools/agents/android-cli/commands/describe.md
++++ b/docs/tools/agents/android-cli/commands/describe.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/tools/agents/android-cli/commands/describe
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Analyzes an Android project to generate descriptive metadata. This command
+ identifies and outputs the paths to JSON files that detail the project's
+ structure, including build targets and their corresponding output artifact
+@@ -12,7 +14,9 @@ locate build artifacts efficiently.
+ 
+ ## Usage
+ 
+-    android describe [-h] [--project_dir=PARAM]
++```bash
++android describe [-h] [--project_dir=PARAM]
++```
+ 
+ ## Options
+ 
+@@ -33,7 +37,7 @@ APK files or redirect files).
+ 
+ AI agents and automation scripts can use `android describe` to discover where
+ build outputs are located before deploying them with
+-[`android install`](https://developer.android.com/tools/agents/android-cli/commands/install) or [`android run`](https://developer.android.com/tools/agents/android-cli/commands/run).
++[`android install`](https://developer.android.com/tools/agents/android-cli/commands/install.md.txt) or [`android run`](https://developer.android.com/tools/agents/android-cli/commands/run.md.txt).
+ 
+ ### Specify a project directory (`--project_dir`)
+ 
+@@ -44,8 +48,12 @@ current working directory.
+ 
+ Describe the Android project in the current working directory:
+ 
+-    android describe
++```bash
++android describe
++```
+ 
+ Describe an Android project in a specific directory:
+ 
+-    android describe --project_dir=/path/to/your/project
+\ No newline at end of file
++```bash
++android describe --project_dir=/path/to/your/project
++```
+\ No newline at end of file

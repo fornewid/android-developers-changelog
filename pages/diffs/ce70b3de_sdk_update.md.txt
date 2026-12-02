@@ -1,0 +1,52 @@
+diff --git a/docs/tools/agents/android-cli/commands/sdk_update.md b/docs/tools/agents/android-cli/commands/sdk_update.md
+index f8cbdb47..68a2db58 100644
+--- a/docs/tools/agents/android-cli/commands/sdk_update.md
++++ b/docs/tools/agents/android-cli/commands/sdk_update.md
+@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/sdk_update
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Updates one or all packages to the latest version.
+ 
+ ## Usage
+ 
+-    android sdk update [-h] [--beta] [--canary] [--force] [--no-downgrade] [<package>]
++```bash
++android sdk update [-h] [--beta] [--canary] [--force] [--no-downgrade] [<package>]
++```
+ 
+ ## Options
+ 
+@@ -69,16 +73,24 @@ their installed version.
+ 
+ Update all installed packages to the latest stable versions:
+ 
+-    android sdk update
++```bash
++android sdk update
++```
+ 
+ Update only the emulator package:
+ 
+-    android sdk update emulator
++```bash
++android sdk update emulator
++```
+ 
+ Update packages including Canary releases:
+ 
+-    android sdk update --canary
++```bash
++android sdk update --canary
++```
+ 
+ Force downgrade canary packages to the stable release:
+ 
+-    android sdk update --force
+\ No newline at end of file
++```bash
++android sdk update --force
++```
+\ No newline at end of file

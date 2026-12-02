@@ -1,0 +1,141 @@
+diff --git a/docs/develop/sensors-and-location/sensors/sensors_overview.md b/docs/develop/sensors-and-location/sensors/sensors_overview.md
+index 60e0482e..95ea4755 100644
+--- a/docs/develop/sensors-and-location/sensors/sensors_overview.md
++++ b/docs/develop/sensors-and-location/sensors/sensors_overview.md
+@@ -183,6 +183,8 @@ service. To do this, you create an instance of the `SensorManager` class by
+ calling the `getSystemService()` method and passing
+ in the `SENSOR_SERVICE` argument. For example:
+ 
++<br />
++
+ ### Kotlin
+ 
+ ```kotlin
+@@ -202,18 +204,10 @@ sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+ Next, you can get a listing of every sensor on a device by calling the
+ `getSensorList()` method and using the `TYPE_ALL` constant. For example:
+ 
+-### Kotlin
+-
+ ```kotlin
+ val deviceSensors: List<Sensor> = sensorManager.getSensorList(Sensor.TYPE_ALL)
+ ```
+ 
+-### Java
+-
+-```java
+-List<Sensor> deviceSensors = sensorManager.getSensorList(Sensor.TYPE_ALL);
+-```
+-
+ If you want to list all of the sensors of a given type, you could use another constant instead of
+ `TYPE_ALL` such as `TYPE_GYROSCOPE`,
+ `TYPE_LINEAR_ACCELERATION`, or
+@@ -225,6 +219,8 @@ sensors must be designated as the default sensor. If a default sensor does not e
+ type of sensor, the method call returns null, which means the device does not have that type of
+ sensor. For example, the following code checks whether there's a magnetometer on a device:
+ 
++<br />
++
+ ### Kotlin
+ 
+ ```kotlin
+@@ -272,6 +268,8 @@ this. In this sample, we're looking for a gravity sensor that lists Google LLC a
+ has a version number of 3. If that particular sensor is not present on the device, we try to use the
+ accelerometer.
+ 
++<br />
++
+ ### Kotlin
+ 
+ ```kotlin
+@@ -376,20 +374,16 @@ these methods whenever the following occurs:
+   data that the sensor recorded.
+ 
+ The following code shows how to use the `onSensorChanged()` method to monitor data from
+-the light sensor. This example displays the raw sensor data in a `TextView`
+-that is
+-defined in the main.xml file as `sensor_data`.
++the light sensor.
+ 
+-### Kotlin
+ 
+ ```kotlin
+-class SensorActivity : Activity(), SensorEventListener {
++class SensorActivity : ComponentActivity(), SensorEventListener {
+     private lateinit var sensorManager: SensorManager
+     private var mLight: Sensor? = null
+ 
+     public override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
+-        setContentView(R.layout.main)
+ 
+         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+         mLight = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)
+@@ -420,48 +414,7 @@ class SensorActivity : Activity(), SensorEventListener {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-public class SensorActivity extends Activity implements SensorEventListener {
+-    private SensorManager sensorManager;
+-    private Sensor mLight;
+-
+-    @Override
+-    public final void onCreate(Bundle savedInstanceState) {
+-        super.onCreate(savedInstanceState);
+-        setContentView(R.layout.main);
+-
+-        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+-        mLight = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT);
+-    }
+-
+-    @Override
+-    public final void onAccuracyChanged(Sensor sensor, int accuracy) {
+-        // Do something here if sensor accuracy changes.
+-    }
+-
+-    @Override
+-    public final void onSensorChanged(SensorEvent event) {
+-        // The light sensor returns a single value.
+-        // Many sensors return 3 values, one for each axis.
+-        float lux = event.values[0];
+-        // Do something with this sensor value.
+-    }
+-
+-    @Override
+-    protected void onResume() {
+-        super.onResume();
+-        sensorManager.registerListener(this, mLight, SensorManager.SENSOR_DELAY_NORMAL);
+-    }
+-
+-    @Override
+-    protected void onPause() {
+-        super.onPause();
+-        sensorManager.unregisterListener(this);
+-    }
+-}
+-```
++<br />
+ 
+ In this example, the default data delay (`SENSOR_DELAY_NORMAL`) is specified when the `registerListener()` method is invoked. The data
+ delay (or sampling rate) controls the interval at which sensor events are sent to your application
+@@ -518,6 +471,8 @@ sensor framework to detect the absence of the pressure sensor at runtime and the
+ portion of your application's UI that displays pressure. For example, the following code checks
+ whether there's a pressure sensor on a device:
+ 
++<br />
++
+ ### Kotlin
+ 
+ ```kotlin
+@@ -683,6 +638,8 @@ activity pauses. If a sensor listener is registered and its activity is paused,
+ continue to acquire data and use battery resources unless you unregister the sensor. The following
+ code shows how to use the `onPause()` method to unregister a listener:
+ 
++<br />
++
+ ### Kotlin
+ 
+ ```kotlin

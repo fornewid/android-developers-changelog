@@ -1,0 +1,31 @@
+diff --git a/docs/tools/agents/android-cli/commands/update.md b/docs/tools/agents/android-cli/commands/update.md
+index 3b458ea4..879ad336 100644
+--- a/docs/tools/agents/android-cli/commands/update.md
++++ b/docs/tools/agents/android-cli/commands/update.md
+@@ -4,11 +4,15 @@ url: https://developer.android.com/tools/agents/android-cli/commands/update
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Updates Android CLI to the latest version.
+ 
+ ## Usage
+ 
+-    android update [-h] [--url=PARAM]
++```bash
++android update [-h] [--url=PARAM]
++```
+ 
+ ## Options
+ 
+@@ -30,4 +34,6 @@ binary in place.
+ 
+ Update Android CLI to the latest release:
+ 
+-    android update
+\ No newline at end of file
++```bash
++android update
++```
+\ No newline at end of file

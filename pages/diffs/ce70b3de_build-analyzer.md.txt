@@ -1,0 +1,104 @@
+diff --git a/docs/build/build-analyzer.md b/docs/build/build-analyzer.md
+index 658aed2a..c8ece06b 100644
+--- a/docs/build/build-analyzer.md
++++ b/docs/build/build-analyzer.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/build/build-analyzer
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/build/llms.txt
++
+ Use the Build Analyzer to inspect the build performance of your project. For
+ each build you perform, the Build Analyzer tries to present the most important
+ information so that you can quickly identify and resolve regressions in your
+@@ -42,7 +44,7 @@ displays an overview of the build analysis, as shown in figure 1.
+ 
+ To see a breakdown of plugins with tasks determining the build's duration, click
+ **Plugins with tasks impacting build duration** on the overview page. You can
+-also select **Tasks** from the dropdown and confirm that you're grouping by
++also select **Tasks** from the menu and confirm that you're grouping by
+ plugin. The graph orders the plugins and their related tasks by the total time
+ they take to complete.
+ ![](https://developer.android.com/static/studio/images/plugins-breakdown.png) **Figure 2.** The Build Analyzer provides a breakdown of plugins that affect your build's duration.
+@@ -51,17 +53,17 @@ they take to complete.
+ 
+ To view a breakdown of the tasks that contribute to your build's duration, click
+ **Tasks impacting build duration** on the overview page or select **Tasks** from
+-the dropdown. If your project uses AGP 8.0 or higher the tasks are grouped by
++the menu. If your project uses AGP 8.0 or higher the tasks are grouped by
+ category by default, so it's easier to identify areas that impact build
+-duration. Click on each child task to learn more about its execution.
++duration. Click each child task to learn more about its execution.
+ ![](https://developer.android.com/static/studio/images/tasks-breakdown.png) **Figure 3.** The Build Analyzer provides a breakdown of tasks most responsible for your build's duration.
+ 
+ ## Inspect warnings
+ 
+ If the Build Analyzer detects that some tasks could be configured to run more
+ efficiently, it provides a warning. To see all the warnings the Build Analyzer
+-has identified for your build, click on **All warnings** on the overview page or
+-select **Warnings** from the dropdown.
++has identified for your build, click **All warnings** on the overview page or
++select **Warnings** from the menu.
+ 
+ Some warnings have a **Generate report** link, as shown in figure 4. When you
+ click the **Generate report** link, a dialog appears with additional information
+@@ -105,8 +107,7 @@ The Build Analyzer reports the following warning types:
+ - **Non-incremental annotation processor:** This warning is generated in
+   situations where an annotation processor is non-incremental and causes the
+   `JavaCompile` task to always run non-incrementally. To address this warning,
+-  [switch to an incremental annotation
+-  processor](https://developer.android.com/studio/build/optimize-your-build?utm_source=android-studio#incremental-annotation-processor-support).
++  switch to an incremental annotation processor.
+ 
+ - **Configuration cache:** This warning is presented if [configuration
+   caching](https://medium.com/androiddevelopers/configuration-caching-deep-dive-bcb304698070)
+@@ -116,7 +117,7 @@ The Build Analyzer reports the following warning types:
+   on from the Build Analyzer.
+ 
+ - **Check Jetifier:** This warning is presented if the
+-  [`enableJetifier` flag is present](https://developer.android.com/jetpack/androidx/migrate)
++  [`enableJetifier` flag is present](https://developer.android.com/jetpack/androidx/migrate.md.txt)
+   and enabled in your project; that is, if you have `android.enableJetifier=true`
+   in your `gradle.properties` file. The Build Analyzer can perform a check to see
+   whether the flag can be safely removed to enable your project to have better
+@@ -127,8 +128,8 @@ The Build Analyzer reports the following warning types:
+ 
+ Build Analyzer provides a summary of time spent downloading dependencies and a
+ detailed view of downloads per repository. To check the impact of downloads,
+-select **Downloads** from the dropdown. This info is also available in the
+-[**Sync**](https://developer.android.com/studio/run#gradle-console) window.
++select **Downloads** from the menu. This info is also available in the
++[**Sync**](https://developer.android.com/studio/run.md.txt#gradle-console) window.
+ 
+ You can use this information to determine whether unexpected dependency
+ downloads are negatively impacting your build performance. This is especially
+@@ -142,11 +143,19 @@ could indicate that the repository should be removed or moved lower in your
+ repository configuration.
+ ![](https://developer.android.com/static/studio/images/build/build-analyzer/build-analyzer-download-impact.png) **Figure 5.** The Build Analyzer shows the impact of downloads on build duration.
+ 
+-## \[Windows-only\] Check antivirus software impact
+-
+-Build Analyzer informs you if antivirus software might be impacting your build
+-performance. This can happen if antivirus software, such as Windows Defender,
+-is doing real-time scanning of directories used by Gradle. Build Analyzer
+-recommends a list of directories to exclude from active scanning and, if
+-possible, it offers a link to add them to the Windows Defender folder exclusion
+-list.
+\ No newline at end of file
++## Check antivirus and other security software impact
++
++Antivirus software can [negatively impact build
++performance](https://intellij-support.jetbrains.com/hc/en-us/articles/360006298560-Antivirus-Impact-on-Build-Speed)
++by performing real-time scanning of directories used by Gradle. If you
++experience slow build speeds, you may review your security settings; however,
++note that excluding directories from active scanning may reduce your system's
++protection against security threats. For non-Windows environments, you must do
++this review manually.
++
++In the case of Windows Defender, Build Analyzer will inform you if it might be
++impacting your build performance. Build Analyzer can identify a list of
++directories that may be causing this impact and, if you choose to proceed, can
++offer a link directing you to instructions on how to manually configure your
++active scanning settings. If possible, the tool may also offer a link to
++automatically add them to the Windows Defender folder exclusion list.
+\ No newline at end of file

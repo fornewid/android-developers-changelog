@@ -1,0 +1,46 @@
+diff --git a/docs/tools/agents/android-cli/commands/create.md b/docs/tools/agents/android-cli/commands/create.md
+index 2535fb16..632600b4 100644
+--- a/docs/tools/agents/android-cli/commands/create.md
++++ b/docs/tools/agents/android-cli/commands/create.md
+@@ -4,12 +4,16 @@ url: https://developer.android.com/tools/agents/android-cli/commands/create
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
++
+ Creates a new Android project from available templates. You can specify the
+ project name, output directory, `minSdk` value, and dry-run execution.
+ 
+ ## Usage
+ 
+-    android create [-h] [--application-id=PARAM] [--force] [--list] [--min-sdk=PARAM] [--name=PARAM] [--namespace=PARAM] [--output=PARAM] [<template-name>]
++```bash
++android create [-h] [--application-id=PARAM] [--force] [--list] [--min-sdk=PARAM] [--name=PARAM] [--namespace=PARAM] [--output=PARAM] [<template-name>]
++```
+ 
+ ## Options
+ 
+@@ -59,12 +63,18 @@ descriptions without creating a project.
+ 
+ List all available project templates:
+ 
+-    android create --list
++```bash
++android create --list
++```
+ 
+ Create a new Android project in `./my-app` with a custom app name and app ID:
+ 
+-    android create --name="My Application" --application-id=com.example.myapp --output=./my-app
++```bash
++android create --name="My Application" --application-id=com.example.myapp --output=./my-app
++```
+ 
+ Create a project using a specific template and minimum SDK version:
+ 
+-    android create --name="Wear App" --min-sdk=30 --output=./wear-app empty-activity-compose
+\ No newline at end of file
++```bash
++android create --name="Wear App" --min-sdk=30 --output=./wear-app empty-activity-compose
++```
+\ No newline at end of file

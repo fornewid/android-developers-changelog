@@ -1,0 +1,35 @@
+diff --git a/docs/games/playgames/native-pc/migrate_api_sdk.md b/docs/games/playgames/native-pc/migrate_api_sdk.md
+index d11782a2..69b2842e 100644
+--- a/docs/games/playgames/native-pc/migrate_api_sdk.md
++++ b/docs/games/playgames/native-pc/migrate_api_sdk.md
+@@ -64,14 +64,14 @@ In the API solution, your backend server retrieves the product list using the
+ Play Developer API [`inappproduct.gets`](https://developers.google.com/android-publisher/api-ref/rest/v3/inappproducts/get) endpoint.
+ 
+ In the SDK, retrieve the in-app product list directly on the client using the
+-[`QueryProductDetails`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-2) function.
++[`QueryProductDetails`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#show-products) function.
+ 
+ ### Get purchases
+ 
+ In the API solution, your backend server retrieves user purchases using the Play
+ Developer API [`purchases.products.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.products/get) endpoint.
+ 
+-In the SDK, use the [`QueryPurchases`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-1) function directly from your game
++In the SDK, use the [`QueryPurchases`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#query-purchases) function directly from your game
+ client.
+ 
+ ### Launch purchase flow
+@@ -80,11 +80,11 @@ In the API solution, launching the purchase flow requires calling multiple
+ endpoints for setup and acquiring the necessary tokens.
+ 
+ In the SDK, launch the process by calling the `BillingClient`'s
+-[`LaunchPurchaseFlow`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-3) function. The SDK handles all necessary work.
++[`LaunchPurchaseFlow`](https://developer.android.com/games/playgames/native-pc/billing.md.txt#launch-purchase-flow) function. The SDK handles all necessary work.
+ 
+ ### Process the purchase
+ 
+-[Processing the user's purchase](https://developer.android.com/games/playgames/native-pc/billing.md.txt#step-4)
++[Processing the user's purchase](https://developer.android.com/games/playgames/native-pc/billing.md.txt#process-purchase)
+ involves acknowledging and consuming the purchase after successfully validating
+ that it is legitimate. Both API-solution and SDK-solution recommends the steps
+ to be completed from your backend for security purposes.
