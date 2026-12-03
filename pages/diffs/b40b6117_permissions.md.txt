@@ -1,0 +1,15 @@
+diff --git a/docs/develop/sensors-and-location/location/permissions.md b/docs/develop/sensors-and-location/location/permissions.md
+index 64b90c14..97d2300e 100644
+--- a/docs/develop/sensors-and-location/location/permissions.md
++++ b/docs/develop/sensors-and-location/location/permissions.md
+@@ -165,10 +165,6 @@ more.
+ For more information about location permissions in Android, view the following
+ materials:
+ 
+-### Codelabs
+-
+-- [Privacy best practices](https://developer.android.com/codelabs/android-privacy-codelab)
+-
+ ### Videos
+ 
+ - [How to find possible background location usage](https://www.youtube.com/watch?v=xTVeFJZQ28c)

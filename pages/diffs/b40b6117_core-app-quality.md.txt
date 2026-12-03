@@ -1,0 +1,13 @@
+diff --git a/docs/develop/adaptive-apps/quality-guidelines/core-app-quality.md b/docs/develop/adaptive-apps/quality-guidelines/core-app-quality.md
+index 42337706..3db9e667 100644
+--- a/docs/develop/adaptive-apps/quality-guidelines/core-app-quality.md
++++ b/docs/develop/adaptive-apps/quality-guidelines/core-app-quality.md
+@@ -14,7 +14,7 @@ Adaptive app quality
+ 
+ Android apps run on a wide variety of devices---everything from compact phones to tablets, foldables, desktops, connected displays, car infotainment systems, TV, and XR. Windowing modes like split‑screen and desktop windowing enable apps to run in resizable portions of a screen.
+ 
+-Follow the [adaptive app quality](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt) guidelines---in conjunction with the core app quality guidelines---to:
++Follow the [Adaptive app quality guidelines](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality.md.txt)---in conjunction with the Core app quality guidelines---to:
+ 
+ - Create apps optimized for all form factors and display sizes
+ - Get your apps ranked higher in Google Play listings and search

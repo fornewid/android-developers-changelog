@@ -1,0 +1,12 @@
+diff --git a/docs/jetpack/androidx/explorer.md b/docs/jetpack/androidx/explorer.md
+index 1876883e..2aa32bbe 100644
+--- a/docs/jetpack/androidx/explorer.md
++++ b/docs/jetpack/androidx/explorer.md
+@@ -64,6 +64,7 @@ Select a category:
+ | [locationbutton](https://developer.android.com/jetpack/androidx/releases/locationbutton) |   |
+ | [core](https://developer.android.com/jetpack/androidx/releases/core.md.txt) | Target the latest platform features and APIs while also supporting older devices. |
+ | [core.uwb](https://developer.android.com/jetpack/androidx/releases/core-uwb.md.txt) | Implement UWB (ultra-wideband) on supported devices. |
++| [credentials.agesignals](https://developer.android.com/jetpack/androidx/releases/credentials_agesignals) | -- |
+ | [credentials](https://developer.android.com/jetpack/androidx/releases/credentials.md.txt) | This library provides unified access to a user's credentials. This can include passwords, passkeys and federated credentials. This library should be used to provide seamless and secure sign-in experiences. |
+ | [credentials.providerevents](https://developer.android.com/jetpack/androidx/releases/credentials-providerevents.md.txt) | This library provides a set of APIs for credential providers to participate in provider events, such as credential transfer and signal credential changes. |
+ | [credentials.registry](https://developer.android.com/jetpack/androidx/releases/credentials-registry.md.txt) | To solve for these, we are adding a new registry mechanism that allows an app to provide digital credentials in a privacy-preserving way. At a high level, the provider app will be pre-registering all their candidate digital credentials with the Credential Manager; When Credential Manager receives an app request for a specific digital credential, it will run the credential matching and user selector UI in a sandbox. |

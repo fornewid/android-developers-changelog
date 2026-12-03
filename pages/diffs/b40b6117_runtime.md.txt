@@ -1,0 +1,15 @@
+diff --git a/docs/develop/sensors-and-location/location/permissions/runtime.md b/docs/develop/sensors-and-location/location/permissions/runtime.md
+index a1910f42..1e840e8b 100644
+--- a/docs/develop/sensors-and-location/location/permissions/runtime.md
++++ b/docs/develop/sensors-and-location/location/permissions/runtime.md
+@@ -230,10 +230,6 @@ The process for performing incremental requests is as follows:
+ For more information about location permissions in Android, view the following
+ materials:
+ 
+-### Codelabs
+-
+-- [Privacy best practices](https://developer.android.com/codelabs/android-privacy-codelab)
+-
+ ### Videos
+ 
+ - [How to find possible background location usage](https://www.youtube.com/watch?v=xTVeFJZQ28c)

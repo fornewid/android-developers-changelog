@@ -1,0 +1,56 @@
+diff --git a/docs/jetpack/androidx/releases/wear-compose-remote.md b/docs/jetpack/androidx/releases/wear-compose-remote.md
+index 1ba0a9d5..8a1f177f 100644
+--- a/docs/jetpack/androidx/releases/wear-compose-remote.md
++++ b/docs/jetpack/androidx/releases/wear-compose-remote.md
+@@ -12,7 +12,7 @@ Write Widgets and other Remote UI for Wear OS using the Material 3 Expressive de
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | - | - | - | [1.0.0-alpha16](https://developer.android.com/jetpack/androidx/releases/wear-compose-remote.md.txt#1.0.0-alpha16) |
++| December 02, 2026 | - | - | - | [1.0.0-alpha17](https://developer.android.com/jetpack/androidx/releases/wear-compose-remote.md.txt#1.0.0-alpha17) |
+ 
+ ## Declaring dependencies
+ 
+@@ -28,7 +28,7 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.wear.compose.remote:remote-material3:1.0.0-alpha16"
++    implementation "androidx.wear.compose.remote:remote-material3:1.0.0-alpha17"
+ }
+ ```
+ 
+@@ -36,7 +36,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.wear.compose.remote:remote-material3:1.0.0-alpha16")
++    implementation("androidx.wear.compose.remote:remote-material3:1.0.0-alpha17")
+ }
+ ```
+ 
+@@ -58,6 +58,24 @@ for more information.
+ 
+ ## Version 1.0
+ 
++### Version 1.0.0-alpha17
++
++December 02, 2026
++
++`androidx.wear.compose.remote:remote-material3:1.0.0-alpha17` is released. Version 1.0.0-alpha17 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/wear/compose/remote/remote-material3).
++
++**API Changes**
++
++- Moved `defaultTimeString` and `is24HourFormat` from `RemoteTimeDefaults` into `RemoteTimeTextDefaults`. ([Ia8fc3](https://android-review.googlesource.com/#/q/Ia8fc31c28547dbf2386a5b2fe8be8604343544f3))
++- Updated `RemoteTimeText` and `RemoteTimeTextDefaults.FontVariationSettings` to use `RemoteFontVariation.Settings` instead of `FontVariation.Settings`. ([I28b10](https://android-review.googlesource.com/#/q/I28b1071d2c262e33fce784d9a641925d1118b6e8))
++- Updated `RemoteButtonDefaults.containerPainter` and `RemoteCardDefaults.containerPainter` to take `RemoteContentScale` instead of `ContentScale`. ([I256a9](https://android-review.googlesource.com/#/q/I256a9548dd214af97a4d28f01a817dfd0f1dc36c))
++
++**Bug Fixes**
++
++- Fixed asymmetric expansion of a pressed middle button in `RemoteButtonGroup` when one neighbor is narrower than half the expansion width. ([I1e7db](https://android-review.googlesource.com/#/q/I1e7dbeba3a2174afa1a07241d31d67ab84b2ca67))
++- Updated `RemoteButtonDefaults.scrimBrush` to use `RemoteMaterialTheme.colorScheme.surfaceContainer` so image button scrims respect custom and dynamic themes. ([Id4a20](https://android-review.googlesource.com/#/q/Id4a20b6f08b807530d63380293edf00c10020cfa))
++- Updated Wear Material 3 interactive components (`RemoteButton`, `RemoteCard`, `RemoteEdgeButton`, `RemoteRoundButton`, `RemoteSelectionButton`, `RemoteSlider`, and split toggle buttons) to pass `enabled: RemoteBoolean` directly to `RemoteModifier.clickable`. ([I47f86](https://android-review.googlesource.com/#/q/I47f8637e3ff84a25f332fecde92e98ebc4a89d51))
++
+ ### Version 1.0.0-alpha16
+ 
+ November 18, 2026

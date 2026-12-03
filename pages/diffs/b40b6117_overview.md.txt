@@ -1,0 +1,52 @@
+diff --git a/docs/media/media3/ui/overview.md b/docs/media/media3/ui/overview.md
+index 47518036..2a88e780 100644
+--- a/docs/media/media3/ui/overview.md
++++ b/docs/media/media3/ui/overview.md
+@@ -7,8 +7,8 @@ source: md.txt
+ > Documentation index: https://developer.android.com/media/media3/llms.txt
+ 
+ An app playing media requires user interface components for displaying media and
+-controlling playback. The Media3 library includes two UI modules that contain a
+-number of UI components.
++controlling playback. The Media3 library includes three UI modules that contain
++a number of UI components.
+ 
+ To use the [Views-based UI module](https://developer.android.com/media/media3/ui/playerview.md.txt), add the following dependency:
+ 
+@@ -24,7 +24,12 @@ implementation("androidx.media3:media3-ui:1.11.1")
+ implementation "androidx.media3:media3-ui:1.11.1"
+ ```
+ 
+-To depend on the [Jetpack Compose-based UI module](https://developer.android.com/media/media3/ui/compose-material3.md.txt), add the following
++For Jetpack Compose, choose between the two Compose UI modules (you don't need
++to add both, because `media3-ui-compose-material3` depends on
++`media3-ui-compose`). See [Getting started with Compose-based UI](https://developer.android.com/media/media3/ui/compose.md.txt) to decide
++which one fits your app.
++
++To depend on the [core Jetpack Compose UI module](https://developer.android.com/media/media3/ui/compose-customization.md.txt), add the following
+ dependency:
+ 
+ ### Kotlin
+@@ -39,7 +44,7 @@ implementation("androidx.media3:media3-ui-compose:1.11.1")
+ implementation "androidx.media3:media3-ui-compose:1.11.1"
+ ```
+ 
+-To depend on the [Jetpack Compose-based UI module with Material3](https://developer.android.com/media/media3/ui/compose-customization.md.txt), add the
++To depend on the [Jetpack Compose UI module with Material3](https://developer.android.com/media/media3/ui/compose-material3.md.txt), add the
+ following dependency:
+ 
+ ### Kotlin
+@@ -55,7 +60,8 @@ implementation "androidx.media3:media3-ui-compose-material3:1.11.1"
+ ```
+ 
+ We highly encourage you to develop your app in a Compose-first fashion or
+-[migrate from using Views](https://developer.android.com/develop/ui/compose/migrate).
++[migrate from using Views](https://developer.android.com/develop/ui/compose/migrate), and to avoid wrapping `PlayerView` in Compose's
++`AndroidView`.
+ 
+-**Note:** The `media3-ui-compose` and `media3-ui-compose-material3` modules are
+-not yet at parity with the `media3-ui` module.
+\ No newline at end of file
++> [!NOTE]
++> **Note:** The `media3-ui-compose` and `media3-ui-compose-material3` modules are not yet at full parity with `media3-ui`. Continue using `PlayerView` for existing View-based UIs or features without full Compose parity yet, such as built-in controller features (auto-hide controls, settings and track menus, or a fullscreen button), ad overlays (`AdViewProvider`), advanced `SubtitleView` styling, image playback, or spherical and extension GL surfaces.
+\ No newline at end of file

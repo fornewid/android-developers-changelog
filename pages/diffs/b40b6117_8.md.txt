@@ -1,0 +1,30 @@
+diff --git a/docs/blog/latest/8.md b/docs/blog/latest/8.md
+index f529177a..b436925d 100644
+--- a/docs/blog/latest/8.md
++++ b/docs/blog/latest/8.md
+@@ -9,6 +9,12 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Garan Jenkin's profile](https://developer.android.com/static/blog/assets/Garan_Jenkin_0529dbfef9_1KFeue.webp)](https://developer.android.com/blog/authors/garan-jenkin.md.txt) 18 Dec 2025 18 Dec 2025 ![](https://developer.android.com/static/blog/assets/Androidify_Watch_e91b9acf51_Z20RUfq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Bringing Androidify to Wear OS with Watch Face Push](https://developer.android.com/blog/posts/bringing-androidify-to-wear-os-with-watch-face-push.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/bringing-androidify-to-wear-os-with-watch-face-push.md.txt) A few months ago we relaunched Androidify as an app for generating personalized Android bots. Androidify transforms your selfie photo into a playful Android bot using Gemini and Imagen.
++  [Garan Jenkin](https://developer.android.com/blog/authors/garan-jenkin.md.txt) • 3 min read
+ - [![View Donovan McMurray's profile](https://developer.android.com/static/blog/assets/Donovan_Mc_Murray_9413499dd8_1V0INl.webp)](https://developer.android.com/blog/authors/donovan-mcmurray.md.txt) 17 Dec 2025 17 Dec 2025 ![](https://developer.android.com/static/blog/assets/Brighten_Real_Time_0d4c07ef35_ZnMjzn.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Brighten Your Real-Time Camera Feeds with Low Light Boost](https://developer.android.com/blog/posts/brighten-your-real-time-camera-feeds-with-low-light-boost.md.txt)
+@@ -123,12 +129,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/deeper-performance-considerations.md.txt) We're covering Profile Guided Optimization, Jetpack Compose performance improvements and considerations on working behind the scenes.
+   [Ben Weiss](https://developer.android.com/blog/authors/ben-weiss.md.txt), [Breana Tate](https://developer.android.com/blog/authors/breana-tate.md.txt), [Jossi Wolf](https://developer.android.com/blog/authors/jossi-wolf.md.txt) • 8 min read
+-- [![View Dom Elliott's profile](https://developer.android.com/static/blog/assets/dom_elliot_d78b0628db_ZAGWES.webp)](https://developer.android.com/blog/authors/dom-elliott.md.txt)[![View Eric Lynch's profile](https://developer.android.com/static/blog/assets/Eric_Lynch_bb0a252f52_ZRW5B5.webp)](https://developer.android.com/blog/authors/eric-lynch.md.txt) 19 Nov 2025 19 Nov 2025 ![](https://developer.android.com/static/blog/assets/SS_Alt_Playbrand_Integrity_API_21cd2391d2_Z2k9Cew.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Stronger threat detection, simpler integration: Protect your growth with the Play Integrity API](https://developer.android.com/blog/posts/stronger-threat-detection-simpler-integration-protect-your-growth-with-the-play-integrity-api.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/stronger-threat-detection-simpler-integration-protect-your-growth-with-the-play-integrity-api.md.txt) In the mobile ecosystem, abuse can threaten your revenue, growth, and user trust. To help developers thrive, Google Play offers a resilient threat detection service, Play Integrity API.
+-  [Dom Elliott](https://developer.android.com/blog/authors/dom-elliott.md.txt), [Eric Lynch](https://developer.android.com/blog/authors/eric-lynch.md.txt) • 5 min read
+ [arrow_back](https://developer.android.com/blog/latest/7.md.txt)
+ 
+ #### Page 8

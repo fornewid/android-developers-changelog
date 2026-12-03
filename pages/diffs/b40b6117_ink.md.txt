@@ -1,0 +1,105 @@
+diff --git a/docs/jetpack/androidx/releases/ink.md b/docs/jetpack/androidx/releases/ink.md
+index 2a05517a..d85828ff 100644
+--- a/docs/jetpack/androidx/releases/ink.md
++++ b/docs/jetpack/androidx/releases/ink.md
+@@ -12,7 +12,7 @@ Inspire best-in-class pen apps. Lower the developer barrier to entry for high pe
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.0.0) | - | - | [1.1.0-alpha12](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.1.0-alpha12) |
++| December 02, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.0.0) | - | - | [1.1.0-alpha13](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.1.0-alpha13) |
+ 
+ ## Declaring dependencies
+ 
+@@ -28,16 +28,16 @@ your app or module:
+ ```groovy
+ dependencies {
+   
+-    implementation "androidx.ink:ink-authoring:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-authoring-compose:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-brush:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-brush-compose:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-geometry:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-geometry-compose:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-nativeloader:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-rendering:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-storage:1.1.0-alpha12"
+-    implementation "androidx.ink:ink-strokes:1.1.0-alpha12"
++    implementation "androidx.ink:ink-authoring:1.1.0-alpha13"
++    implementation "androidx.ink:ink-authoring-compose:1.1.0-alpha13"
++    implementation "androidx.ink:ink-brush:1.1.0-alpha13"
++    implementation "androidx.ink:ink-brush-compose:1.1.0-alpha13"
++    implementation "androidx.ink:ink-geometry:1.1.0-alpha13"
++    implementation "androidx.ink:ink-geometry-compose:1.1.0-alpha13"
++    implementation "androidx.ink:ink-nativeloader:1.1.0-alpha13"
++    implementation "androidx.ink:ink-rendering:1.1.0-alpha13"
++    implementation "androidx.ink:ink-storage:1.1.0-alpha13"
++    implementation "androidx.ink:ink-strokes:1.1.0-alpha13"
+     
+ }
+ ```
+@@ -48,16 +48,16 @@ dependencies {
+ dependencies {
+ 
+ 
+-    implementation("androidx.ink:ink-authoring:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-authoring-compose:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-brush:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-brush-compose:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-geometry:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-geometry-compose:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-nativeloader:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-rendering:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-storage:1.1.0-alpha12")
+-    implementation("androidx.ink:ink-strokes:1.1.0-alpha12")
++    implementation("androidx.ink:ink-authoring:1.1.0-alpha13")
++    implementation("androidx.ink:ink-authoring-compose:1.1.0-alpha13")
++    implementation("androidx.ink:ink-brush:1.1.0-alpha13")
++    implementation("androidx.ink:ink-brush-compose:1.1.0-alpha13")
++    implementation("androidx.ink:ink-geometry:1.1.0-alpha13")
++    implementation("androidx.ink:ink-geometry-compose:1.1.0-alpha13")
++    implementation("androidx.ink:ink-nativeloader:1.1.0-alpha13")
++    implementation("androidx.ink:ink-rendering:1.1.0-alpha13")
++    implementation("androidx.ink:ink-storage:1.1.0-alpha13")
++    implementation("androidx.ink:ink-strokes:1.1.0-alpha13")
+ }
+ ```
+ 
+@@ -89,6 +89,37 @@ for more information.
+ 
+ ## Ink Version 1.1
+ 
++### Version 1.1.0-alpha13
++
++December 02, 2026
++
++`androidx.ink:ink-*:1.1.0-alpha13` is released. Version 1.1.0-alpha13 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/ink).
++
++**API Changes**
++
++- Expose `ExperimentalInkBrushCompatibilityApi`
++  `getEncodedTextureId`, which can be used to rename texture IDs
++  during serialization of `BrushFamily` objects. ([I98485](https://android-review.googlesource.com/#/q/I98485923ad0c4ec51bcdb1881f1fc1a369fbebe3))
++
++- Expose `ExperimentalInkBrushCompatibilityApi`s for
++  `BrushFamily.hasFallbacks`, `encodeMultiple` (`common`,
++  `jvmAndAndroid`, `android`, `ios`), and `decodeMultiple` (`common`,
++  `jvmAndAndroid`, `android`, `ios`), for serializing `BrushFamily` objects
++  portable across multiple versions of Ink. ([I2b921](https://android-review.googlesource.com/#/q/I2b9217e8fe7f242e88ae1725edf2e59f6dbddac2))
++
++- Add `@ExperimentalInkAnimationApi` annotation for opting into experimental Ink animated stroke APIs ([I8be98](https://android-review.googlesource.com/#/q/I8be98775711af6529051a7b6fac6ffb7af23e42b))
++
++- Add experimental Ink brush behavior `Source`s for stylus barrel twist data ([I9f817](https://android-review.googlesource.com/#/q/I9f81775fc7242b22c8f9c740bee2fe9e5c8f1681))
++
++- Add experimental barrel twist attributes to Ink stroke input types ([I0a2d7](https://android-review.googlesource.com/#/q/I0a2d7577c34a747ea3804e3b0b0681bb57e1d813))
++
++- Add paint animation support to iOS Metal renderer ([Ib9e65](https://android-review.googlesource.com/#/q/Ib9e65a47aecd61586312ab2f5d9c6598c71ea238))
++
++**Bug Fixes**
++
++- Improve timestamp consistency in `InProgressShape` ([Ib9e65](https://android-review.googlesource.com/#/q/Ib9e65a47aecd61586312ab2f5d9c6598c71ea238), [b/552666754](https://issuetracker.google.com/issues/552666754))
++- Improve rendering consistency on Android API\<26 ([Ib9e65](https://android-review.googlesource.com/#/q/Ib9e65a47aecd61586312ab2f5d9c6598c71ea238))
++
+ ### Version 1.1.0-alpha12
+ 
+ November 18, 2026

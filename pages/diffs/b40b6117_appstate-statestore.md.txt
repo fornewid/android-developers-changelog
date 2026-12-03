@@ -1,0 +1,60 @@
+diff --git a/docs/jetpack/androidx/releases/appstate-statestore.md b/docs/jetpack/androidx/releases/appstate-statestore.md
+index b28eadfa..eb36afc1 100644
+--- a/docs/jetpack/androidx/releases/appstate-statestore.md
++++ b/docs/jetpack/androidx/releases/appstate-statestore.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | - | - | - | [1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/appstate-statestore.md.txt#1.0.0-alpha03) |
++| December 02, 2026 | - | - | - | [1.0.0-alpha04](https://developer.android.com/jetpack/androidx/releases/appstate-statestore.md.txt#1.0.0-alpha04) |
+ 
+ ## Declaring dependencies
+ 
+@@ -27,10 +27,10 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.appstate.statestore:statestore:1.0.0-alpha03"
+-    implementation "androidx.appstate.statestore:statestore-datastore:1.0.0-alpha03"
+-    implementation "androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha03"
+-    implementation "androidx.appstate.statestore:statestore-wasm:1.0.0-alpha03"
++    implementation "androidx.appstate.statestore:statestore:1.0.0-alpha04"
++    implementation "androidx.appstate.statestore:statestore-datastore:1.0.0-alpha04"
++    implementation "androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha04"
++    implementation "androidx.appstate.statestore:statestore-wasm:1.0.0-alpha04"
+ }
+ ```
+ 
+@@ -38,10 +38,10 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.appstate.statestore:statestore:1.0.0-alpha03")
+-    implementation("androidx.appstate.statestore:statestore-datastore:1.0.0-alpha03")
+-    implementation("androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha03")
+-    implementation("androidx.appstate.statestore:statestore-wasm:1.0.0-alpha03")
++    implementation("androidx.appstate.statestore:statestore:1.0.0-alpha04")
++    implementation("androidx.appstate.statestore:statestore-datastore:1.0.0-alpha04")
++    implementation("androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha04")
++    implementation("androidx.appstate.statestore:statestore-wasm:1.0.0-alpha04")
+ }
+ ```
+ 
+@@ -62,6 +62,16 @@ for more information.
+ 
+ ## Version 1.0
+ 
++### Version 1.0.0-alpha04
++
++December 02, 2026
++
++`androidx.appstate.statestore:statestore-*:1.0.0-alpha04` is released. Version 1.0.0-alpha04 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/6dce8f813f5a350c8a2bfe33665c2e1ff5eb55cb..5086ec67fb0ed9263046241f1efff502af9cf5ba/appstate/statestore).
++
++**API Changes**
++
++- Removed built-in auto-clear behavior from `StateStore.setState` and removed `autoClearKey` and `shouldClearState` from `StateStoreKey`. To clear dependent keys reactively, observe trigger keys with `listener` and reset state via `StateStore.setState(key, key.defaultValue)`. ([Idf57e](https://android-review.googlesource.com/#/q/Idf57e53e8f990b2b84f191b898c1411b652d5d64))
++
+ ### Version 1.0.0-alpha03
+ 
+ November 18, 2026

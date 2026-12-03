@@ -1,0 +1,118 @@
+diff --git a/docs/jetpack/androidx/releases/compose-remote.md b/docs/jetpack/androidx/releases/compose-remote.md
+index a3cd7b3c..5cf59105 100644
+--- a/docs/jetpack/androidx/releases/compose-remote.md
++++ b/docs/jetpack/androidx/releases/compose-remote.md
+@@ -12,7 +12,7 @@ Remote Compose is a framework to create UI for remote surfaces
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | - | - | - | [1.0.0-alpha24](https://developer.android.com/jetpack/androidx/releases/compose-remote.md.txt#1.0.0-alpha24) |
++| December 02, 2026 | - | - | - | [1.0.0-alpha25](https://developer.android.com/jetpack/androidx/releases/compose-remote.md.txt#1.0.0-alpha25) |
+ 
+ ## Declaring dependencies
+ 
+@@ -28,21 +28,21 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.compose.remote:remote-core:1.0.0-alpha24"
++    implementation "androidx.compose.remote:remote-core:1.0.0-alpha25"
+ 
+     // Use to create Remote Compose documents
+-    implementation "androidx.compose.remote:remote-creation:1.0.0-alpha24"
+-    implementation "androidx.compose.remote:remote-creation-core:1.0.0-alpha24"
+-    implementation "androidx.compose.remote:remote-creation-android:1.0.0-alpha24"
+-    implementation "androidx.compose.remote:remote-creation-jvm:1.0.0-alpha24"
+-    implementation "androidx.compose.remote:remote-creation-compose:1.0.0-alpha24"
++    implementation "androidx.compose.remote:remote-creation:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-creation-core:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-creation-android:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-creation-jvm:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-creation-compose:1.0.0-alpha25"
+ 
+     // Use to render a Remote Compose document
+-    implementation "androidx.compose.remote:remote-player-core:1.0.0-alpha24"
+-    implementation "androidx.compose.remote:remote-player-view:1.0.0-alpha24"
++    implementation "androidx.compose.remote:remote-player-core:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-player-view:1.0.0-alpha25"
+ 
+-    implementation "androidx.compose.remote:remote-tooling-preview:1.0.0-alpha24"
+-    implementation "androidx.compose.remote:remote-generator:1.0.0-alpha24"
++    implementation "androidx.compose.remote:remote-tooling-preview:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-generator:1.0.0-alpha25"
+ }
+ ```
+ 
+@@ -50,21 +50,21 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.compose.remote:remote-core:1.0.0-alpha24")
++    implementation("androidx.compose.remote:remote-core:1.0.0-alpha25")
+ 
+     // Use to create Remote Compose documents
+-    implementation("androidx.compose.remote:remote-creation:1.0.0-alpha24")
+-    implementation("androidx.compose.remote:remote-creation-core:1.0.0-alpha24")
+-    implementation("androidx.compose.remote:remote-creation-android:1.0.0-alpha24")
+-    implementation("androidx.compose.remote:remote-creation-jvm:1.0.0-alpha24")
+-    implementation("androidx.compose.remote:remote-creation-compose:1.0.0-alpha24")
++    implementation("androidx.compose.remote:remote-creation:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-creation-core:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-creation-android:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-creation-jvm:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-creation-compose:1.0.0-alpha25")
+ 
+     // Use to render a Remote Compose document
+-    implementation("androidx.compose.remote:remote-player-core:1.0.0-alpha24")
+-    implementation("androidx.compose.remote:remote-player-view:1.0.0-alpha24")
++    implementation("androidx.compose.remote:remote-player-core:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-player-view:1.0.0-alpha25")
+ 
+-    implementation("androidx.compose.remote:remote-tooling-preview:1.0.0-alpha24")
+-    implementation("androidx.compose.remote:remote-generator:1.0.0-alpha24")
++    implementation("androidx.compose.remote:remote-tooling-preview:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-generator:1.0.0-alpha25")
+ }
+ ```
+ 
+@@ -86,6 +86,40 @@ for more information.
+ 
+ ## Version 1.0
+ 
++### Version 1.0.0-alpha25
++
++December 02, 2026
++
++`androidx.compose.remote:remote-*:1.0.0-alpha25` is released. Version 1.0.0-alpha25 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/remote).
++
++**New Features**
++
++- Added experimental clip-path support via the `MODIFIER_CLIP_PATH` operation, `RemoteComposeWriter.addClipPathModifier`, and `PathShape` (internal/restricted APIs). ([I5d1f3](https://android-review.googlesource.com/#/q/I5d1f326f9d9f0296ac70bcea2dae4c64aede4d65), [I43e4c](https://android-review.googlesource.com/#/q/I43e4ce2d8d567e6a0ab96788cce9733192dc6f54))
++
++**API Changes**
++
++- Added `RemoteSerializationCodeGenerator` in `remote-generator` for generating wire bindings. ([I3b01e](https://android-review.googlesource.com/#/q/I3b01ead2ff3405ce971f27aa23731f00e17daebe))
++- Promoted `LocalRemoteLayoutDirection` to public API. ([Ic6b91](https://android-review.googlesource.com/#/q/Ic6b9136ee50d517ab82e53fa5cfdcdd66b71f10b))
++- Renamed `RemoteState` and `MutableRemoteState` to `RemoteValue` and `MutableRemoteValue`. ([Ib1280](https://android-review.googlesource.com/#/q/Ib12807a1c0525ff3ebea75c41c42ec61a26ea802))
++- Converted `RemoteFloat`, `RemoteString`, and other `Remote*` / `MutableRemote*` state types to sealed interfaces and made `BaseRemoteState` internal. ([Iaa772](https://android-review.googlesource.com/#/q/Iaa7728dac17d1e8ae7b809b8087585b7da8e5b3d))
++- Renamed `RemoteStateLayout` to `RemoteAllStatesLayout` and replaced `vararg states` with `stateCount` on the `RemoteInt` overload. ([I1987f](https://android-review.googlesource.com/#/q/I1987f4c99c27fc09df5052a89ab693616c080aaa))
++- Made `RemoteTimeVariables.epochSecond` and `RemoteTimeVariables.animationDeltaTime` internal. ([Id2377](https://android-review.googlesource.com/#/q/Id23776cab01105df6da91d6a241b8159bc31c072))
++- Changed `RemoteModifier.clickable`, `RemoteSemanticsProperties.Enabled`, and `RemoteSemanticsPropertyReceiver.isEnabled` (renamed from `enabled`) to take `RemoteBoolean`. ([I47f86](https://android-review.googlesource.com/#/q/I47f8637e3ff84a25f332fecde92e98ebc4a89d51), [Ia8fc3](https://android-review.googlesource.com/#/q/Ia8fc31c28547dbf2386a5b2fe8be8604343544f3))
++- Removed primitive `Float` overloads for `RemoteCollapsibleColumnScope.weight`, `RemoteCollapsibleRowScope.weight`, and `RemoteScrollState`. ([I036ac](https://android-review.googlesource.com/#/q/I036ac58036f57cf7cf6688bd394e94a79bf65af1))
++- Removed redundant `createNamedRemoteImageBitmap` overloads and `rememberNamedRemoteImageBitmap`; use `remember { RemoteImageBitmap.createNamedRemoteImageBitmap(name, defaultValue, domain) }` instead. ([If4bdd](https://android-review.googlesource.com/#/q/If4bdd636aa85ead83dd19a04037a32b372d4e4f6))
++- Introduced sealed `RemoteBoxScope` for `RemoteBox` and `RemoteFitBox`, replaced `RemoteFitBox`'s `horizontalAlignment` / `verticalArrangement` parameters with `contentAlignment: RemoteAlignment`, converted `RemoteColumnScope`, `RemoteRowScope`, `RemoteCollapsibleColumnScope`, `RemoteCollapsibleRowScope`, and `RemoteStateScope` to sealed interfaces, moved `RemoteModifier.alignByBaseline()` onto `RemoteRowScope`, renamed `RemoteStateScope.remoteDensity` to `density`, and renamed constant conversion helpers (`asConstantColor*`, `asDp*`, `asConstantTextUnit*`) to `toConstantColor*`, `toConstantDp*`, and `toConstantTextUnit*`. ([I3e7b9](https://android-review.googlesource.com/#/q/I3e7b9e5843dc36f8c0c1902e431ebe02ef93b7d6))
++- Moved `RemoteTimeDefaults` to `RemoteTimeTextDefaults` in `androidx.wear.compose.remote:remote-material3`, converted `RemoteDensityBehavior` to a value class, deprecated `createCreationDisplayInfo` in favor of `createRemoteCreationDisplayInfo`, sealed `RemoteAlignment` and `RemoteSemanticsPropertyReceiver`, renamed `RemotePaddingValues` `leftPadding`/`rightPadding` to `startPadding`/`endPadding`, updated `RemoteDrawScope.drawTextOnCircle` to take `center: RemoteOffset`, replaced `RemoteSize.offsetSize` with `minus`, renamed `RemoteOutline.Rounded.offset` to `topLeft`, removed redundant `RemotePathScope` aliases (`cubicTo`, `quadraticTo`, `relative*`), consolidated `RemoteModifier.animationSpec` overloads and removed `remoteFadeIn`/`remoteFadeOut`, added `RemoteVisibility` with a `RemoteModifier.visibility(RemoteEnum<RemoteVisibility>)` overload, replaced `RemotePaint.Companion.invoke` with top-level `RemotePaint`, and removed `Color.asRemoteColor`. ([Ia8fc3](https://android-review.googlesource.com/#/q/Ia8fc31c28547dbf2386a5b2fe8be8604343544f3))
++- Annotated pure `RemoteModifier`, `RemoteArrangement.spacedBy`, and value/shape factory APIs with `@Stable` and added structural `equals`/`hashCode` to `RemoteModifier.Element` implementations and value types (`RemoteTextStyle`, `RemoteSize`, `RemoteRoundedCornerShape`, `RemoteOutline`, `RemoteCreationDisplayInfo`). ([Id012b](https://android-review.googlesource.com/#/q/Id012ba62d1350cdf0e401bfceb582610a45d6d6d), [Ia8fc3](https://android-review.googlesource.com/#/q/Ia8fc31c28547dbf2386a5b2fe8be8604343544f3))
++
++**Bug Fixes**
++
++- Fixed a `StringIndexOutOfBoundsException` when measuring multi-line text ending with a trailing newline. ([I53522](https://android-review.googlesource.com/#/q/I53522036d5451fba00854cd3996329c5784bf9c8))
++- Fixed `RootLayoutComponent` re-applying root data operations during root bounds animations, which reset updated document values. ([If1ae5](https://android-review.googlesource.com/#/q/If1ae5346d717f808429c0895ea57fa78e970fc20))
++- Fixed a byte sign-extension bug in `RemoteBitmapDecoder` for `TYPE_RAW8888` bitmaps that corrupted color and alpha channels. ([Ib646d](https://android-review.googlesource.com/#/q/Ib646d217551ba208341b00c676da90e82c628720))
++- Fixed duplicate `NamedVariable` emission when a named remote value is read both inside and outside a `RemoteCanvas` or `drawWithContent` block, and now throw `IllegalStateException` on duplicate qualified variable names within a document. ([Ife0aa](https://android-review.googlesource.com/#/q/Ife0aa552345c0e41d9d2f00a597dbcf440d3e47d))
++- Fixed `RemoteComposeNode` ignoring nested `LocalRemoteLayoutDirection` overrides for `RemoteText` and `padding` modifiers. ([I0fcb7](https://android-review.googlesource.com/#/q/I0fcb78a8b525726fb3b28c8ab5a95cf23787f666))
++- Fixed `equals` and `hashCode` for `RemoteEnum` and mutable vs. read-only remote values wrapping the same `RemoteInt`. ([I33f49](https://android-review.googlesource.com/#/q/I33f49745e0262343e15cb98545bd41d15c1e418a))
++
+ ### Version 1.0.0-alpha24
+ 
+ November 18, 2026

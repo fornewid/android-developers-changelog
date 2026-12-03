@@ -1,0 +1,330 @@
+diff --git a/docs/training/dependency-injection/dagger-basics.md b/docs/training/dependency-injection/dagger-basics.md
+index 33613368..bdaa940a 100644
+--- a/docs/training/dependency-injection/dagger-basics.md
++++ b/docs/training/dependency-injection/dagger-basics.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/training/dependency-injection/dagger-basics
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
++
+ Manual dependency injection or service
+ locators in an Android app can be problematic depending on the size of your
+ project. You can limit your project's complexity as it scales up by using
+@@ -15,7 +17,7 @@ and more performant than other reflection-based solutions such as
+ [Guice](https://en.wikipedia.org/wiki/Google_Guice).
+ 
+ > [!NOTE]
+-> **Note:** Use [Hilt](https://developer.android.com/training/dependency-injection/hilt-android) for dependency injection on Android. Hilt is built on top of Dagger and it provides a standard way to incorporate Dagger dependency injection into an Android application.
++> **Note:** Use [Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt) for dependency injection on Android. Hilt is built on top of Dagger and it provides a standard way to incorporate Dagger dependency injection into an Android application.
+ 
+ ## Benefits of using Dagger
+ 
+@@ -60,61 +62,29 @@ following diagram:
+ 
+ Define `UserRepository` as follows:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ class UserRepository(
+     private val localDataSource: UserLocalDataSource,
+     private val remoteDataSource: UserRemoteDataSource
+-) { ... }
++) { /* ... */ }
+ ```
+ 
+-### Java
+-
+-```java
+-public class UserRepository {
+-
+-    private final UserLocalDataSource userLocalDataSource;
+-    private final UserRemoteDataSource userRemoteDataSource;
+-
+-    public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
+-        this.userLocalDataSource = userLocalDataSource;
+-        this.userRemoteDataSource = userRemoteDataSource;
+-    }
+-
+-    ...
+-}
+-```
++<br />
+ 
+ Add an `@Inject` annotation to the `UserRepository` constructor so Dagger knows
+ how to create a `UserRepository`:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // @Inject lets Dagger know how to create instances of this object
+ class UserRepository @Inject constructor(
+     private val localDataSource: UserLocalDataSource,
+     private val remoteDataSource: UserRemoteDataSource
+-) { ... }
++) { /* ... */ }
+ ```
+ 
+-### Java
+-
+-```java
+-public class UserRepository {
+-
+-    private final UserLocalDataSource userLocalDataSource;
+-    private final UserRemoteDataSource userRemoteDataSource;
+-
+-    // @Inject lets Dagger know how to create instances of this object
+-    @Inject
+-    public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
+-        this.userLocalDataSource = userLocalDataSource;
+-        this.userRemoteDataSource = userRemoteDataSource;
+-    }
+-}
+-```
++<br />
+ 
+ In the above snippet of code, you're telling Dagger:
+ 
+@@ -127,27 +97,14 @@ Now Dagger knows how to create an instance of `UserRepository`, but it doesn't
+ know how to create its dependencies. If you annotate the other classes too,
+ Dagger knows how to create them:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // @Inject lets Dagger know how to create instances of these objects
+-class UserLocalDataSource @Inject constructor() { ... }
+-class UserRemoteDataSource @Inject constructor() { ... }
++class UserLocalDataSource @Inject constructor() { /* ... */ }
++class UserRemoteDataSource @Inject constructor() { /* ... */ }
+ ```
+ 
+-### Java
+-
+-```java
+-public class UserLocalDataSource {
+-    @Inject
+-    public UserLocalDataSource() { }
+-}
+-
+-public class UserRemoteDataSource {
+-    @Inject
+-    public UserRemoteDataSource() { }
+-}
+-```
++<br />
+ 
+ ## Dagger components
+ 
+@@ -164,7 +121,6 @@ types it exposes. This is called a *Dagger component*; it contains
+ a graph that consists of the objects that Dagger knows how to
+ provide and their respective dependencies.
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // @Component makes Dagger create a graph of dependencies
+@@ -176,17 +132,7 @@ interface ApplicationGraph {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-// @Component makes Dagger create a graph of dependencies
+-@Component
+-public interface ApplicationGraph {
+-    // The return type  of functions inside the component interface is
+-    // what can be consumed from the graph
+-    UserRepository userRepository();
+-}
+-```
++<br />
+ 
+ When you build the project, Dagger generates an implementation of the
+ `ApplicationGraph` interface for you: `DaggerApplicationGraph`. With its
+@@ -195,7 +141,6 @@ relationships between the three classes (`UserRepository`,
+ `UserLocalDatasource`, and `UserRemoteDataSource`) with only one entry point:
+ getting a `UserRepository` instance. You can use it as follows:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Create an instance of the application graph
+@@ -204,19 +149,10 @@ val applicationGraph: ApplicationGraph = DaggerApplicationGraph.create()
+ val userRepository: UserRepository = applicationGraph.repository()
+ ```
+ 
+-### Java
+-
+-```java
+-// Create an instance of the application graph
+-ApplicationGraph applicationGraph = DaggerApplicationGraph.create();
+-
+-// Grab an instance of UserRepository from the application graph
+-UserRepository userRepository = applicationGraph.userRepository();
+-```
++<br />
+ 
+ Dagger creates a new instance of `UserRepository` every time it's requested.
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val applicationGraph: ApplicationGraph = DaggerApplicationGraph.create()
+@@ -227,16 +163,7 @@ val userRepository2: UserRepository = applicationGraph.repository()
+ assert(userRepository != userRepository2)
+ ```
+ 
+-### Java
+-
+-```java
+-ApplicationGraph applicationGraph = DaggerApplicationGraph.create();
+-
+-UserRepository userRepository = applicationGraph.userRepository();
+-UserRepository userRepository2 = applicationGraph.userRepository();
+-
+-assert(userRepository != userRepository2)
+-```
++<br />
+ 
+ Sometimes, you need to have a unique instance of a dependency in a container.
+ You might want this for several reasons:
+@@ -273,7 +200,6 @@ in `ApplicationGraph`, use the same scope annotation for the `@Component`
+ interface and `UserRepository`. You can use the `@Singleton` annotation that
+ already comes with the `javax.inject` package that Dagger uses:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Scope annotations on a @Component interface informs Dagger that classes annotated
+@@ -290,40 +216,14 @@ interface ApplicationGraph {
+ class UserRepository @Inject constructor(
+     private val localDataSource: UserLocalDataSource,
+     private val remoteDataSource: UserRemoteDataSource
+-) { ... }
++) { /* ... */ }
+ ```
+ 
+-### Java
+-
+-```java
+-// Scope annotations on a @Component interface informs Dagger that classes annotated
+-// with this annotation (i.e. @Singleton) are scoped to the graph and the same
+-// instance of that type is provided every time the type is requested.
+-@Singleton
+-@Component
+-public interface ApplicationGraph {
+-    UserRepository userRepository();
+-}
+-
+-// Scope this class to a component using @Singleton scope (i.e. ApplicationGraph)
+-@Singleton
+-public class UserRepository {
+-
+-    private final UserLocalDataSource userLocalDataSource;
+-    private final UserRemoteDataSource userRemoteDataSource;
+-
+-    @Inject
+-    public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
+-        this.userLocalDataSource = userLocalDataSource;
+-        this.userRemoteDataSource = userRemoteDataSource;
+-    }
+-}
+-```
++<br />
+ 
+ Alternatively, you can create and use a custom scope annotation.
+ You can create a scope annotation as follows:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Creates MyCustomScope
+@@ -333,18 +233,10 @@ You can create a scope annotation as follows:
+ annotation class MyCustomScope
+ ```
+ 
+-### Java
+-
+-```java
+-// Creates MyCustomScope
+-@Scope
+-@Retention(RetentionPolicy.RUNTIME)
+-public @interface MyCustomScope {}
+-```
++<br />
+ 
+ Then, you can use it as before:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ @MyCustomScope
+@@ -357,38 +249,16 @@ interface ApplicationGraph {
+ class UserRepository @Inject constructor(
+     private val localDataSource: UserLocalDataSource,
+     private val service: UserService
+-) { ... }
++) { /* ... */ }
+ ```
+ 
+-### Java
+-
+-```java
+-@MyCustomScope
+-@Component
+-public interface ApplicationGraph {
+-    UserRepository userRepository();
+-}
+-
+-@MyCustomScope
+-public class UserRepository {
+-
+-    private final UserLocalDataSource userLocalDataSource;
+-    private final UserRemoteDataSource userRemoteDataSource;
+-
+-    @Inject
+-    public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
+-        this.userLocalDataSource = userLocalDataSource;
+-        this.userRemoteDataSource = userRemoteDataSource;
+-    }
+-}
+-```
++<br />
+ 
+ In both cases, the object is provided with the same scope used to annotate the
+ `@Component` interface. Thus, every time you call
+ `applicationGraph.repository()`, you get the same instance of
+ `UserRepository`.
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val applicationGraph: ApplicationGraph = DaggerApplicationGraph.create()
+@@ -399,20 +269,11 @@ val userRepository2: UserRepository = applicationGraph.repository()
+ assert(userRepository == userRepository2)
+ ```
+ 
+-### Java
+-
+-```java
+-ApplicationGraph applicationGraph = DaggerApplicationGraph.create();
+-
+-UserRepository userRepository = applicationGraph.userRepository();
+-UserRepository userRepository2 = applicationGraph.userRepository();
+-
+-assert(userRepository == userRepository2)
+-```
++<br />
+ 
+ ## Conclusion
+ 
+ It is important to be aware of Dagger's benefits and the basics of how it works
+ before you can use it in more complicated scenarios.
+ 
+-In the [next page](https://developer.android.com/training/dependency-injection/dagger-android), you'll learn how to add Dagger to an Android application.
+\ No newline at end of file
++In the [next page](https://developer.android.com/training/dependency-injection/dagger-android.md.txt), you'll learn how to add Dagger to an Android application.
+\ No newline at end of file

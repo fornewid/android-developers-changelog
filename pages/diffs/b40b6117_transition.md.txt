@@ -1,0 +1,89 @@
+diff --git a/docs/jetpack/androidx/releases/transition.md b/docs/jetpack/androidx/releases/transition.md
+index 91c8d5b1..e12d0c51 100644
+--- a/docs/jetpack/androidx/releases/transition.md
++++ b/docs/jetpack/androidx/releases/transition.md
+@@ -4,16 +4,18 @@ url: https://developer.android.com/jetpack/androidx/releases/transition
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
++
+ # Transition
+ 
+ [User Guide](https://developer.android.com/guide/navigation/navigation-animate-transitions) [Code Sample](https://github.com/android/animation-samples/tree/main/Motion) Animate motion in the UI with starting and ending layouts.
+ 
+ > [!CAUTION]
+-> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first) for more information.
++> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first.md.txt) for more information.
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| September 23, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/transition#1.7.2) | - | - | - |
++| December 02, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.7.2) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.8.0-alpha01) |
+ 
+ ## Declaring dependencies
+ 
+@@ -61,6 +63,18 @@ clicking the star button.
+ See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
+ for more information.
+ 
++## Version 1.8
++
++### Version 1.8.0-alpha01
++
++December 02, 2026
++
++`androidx.transition:transition:1.8.0-alpha01` and `androidx.transition:transition-ktx:1.8.0-alpha01` are released. Version 1.8.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/4172300bc5e76b68763b0aedc4028b6181927dcc..015c35dd988db618b5b70c580dd6563a5f8780a8/transition).
++
++**External Contribution**
++
++- Merge `transition-ktx` into the transition library. All Kotlin extensions are now part of the main transition artifact. `transition-ktx` is now an empty artifact for compatibility. ([Idb5a1](https://android-review.googlesource.com/#/q/Idb5a1474b6489dbc6e4d4d19ea49a7a87b3c0b66))
++
+ ## Version 1.7
+ 
+ ### Version 1.7.2
+@@ -172,7 +186,7 @@ May 1, 2024
+ 
+ **Important changes since 1.4.0**
+ 
+-- Transitions support seeking on API 34 and above. A new API was added to `TransitionManager`, `controlDelayedTransition()`, which returns a `TransitionSeekController` that allows seeking the `Transition`. This functionality is used by [Fragment 1.7.0](https://developer.android.com/jetpack/androidx/releases/fragment#1.7.0) to automatically seek transitions when using the Predictive Back Gesture.
++- Transitions support seeking on API 34 and above. A new API was added to `TransitionManager`, `controlDelayedTransition()`, which returns a `TransitionSeekController` that allows seeking the `Transition`. This functionality is used by [Fragment 1.7.0](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.7.0) to automatically seek transitions when using the Predictive Back Gesture.
+ - Transitions have a new method, `getRootTransition()`, that returns the Transition containing the current Transition or the current Transition if it isn't contained by any other Transition. This can be useful if the developer needs to have listeners for when the entire Transition starts or ends.
+ - `TransitionListeners` now have new `onTransitionStart()` and `onTransitionEnd()` listeners that allow the developer to know whether the transition is starting or ending going in reverse or not. This can be important for developing seekable transitions that have `TransitionListeners`.
+ 
+@@ -184,7 +198,7 @@ April 17, 2024
+ 
+ **Dependency Update**
+ 
+-- Updated Fragment dependency to [version 1.7.0-rc02](https://developer.android.com/jetpack/androidx/releases/fragment#1.7.0-rc02) which fixed a bug where if a non-seekable shared element was added to a transaction where all other transitions were seekable, there would be a crash.
++- Updated Fragment dependency to [version 1.7.0-rc02](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.7.0-rc02) which fixed a bug where if a non-seekable shared element was added to a transaction where all other transitions were seekable, there would be a crash.
+ 
+ ### Version 1.5.0-rc01
+ 
+@@ -246,7 +260,7 @@ September 20, 2023
+ 
+ **New Features**
+ 
+-- Transition now provides support for in-app Predictive Back animations on Android 14 devices when used with [Fragment `1.7.0-alpha05`](https://developer.android.com/jetpack/androidx/releases/fragment#1.7.0-alpha05).
++- Transition now provides support for in-app Predictive Back animations on Android 14 devices when used with [Fragment `1.7.0-alpha05`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.7.0-alpha05).
+ 
+ **Bug Fixes**
+ 
+@@ -365,7 +379,7 @@ January 22, 2020
+ 
+ **Important changes since 1.2.0**
+ 
+-- **Improvements for Fragment 1.2.0** : Improved the integration with [Fragment 1.2.0](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.0) to ensure that the Fragment's View is not destroyed before the transition completes and that transitions are cancelled at the appropriate time
++- **Improvements for Fragment 1.2.0** : Improved the integration with [Fragment 1.2.0](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.0) to ensure that the Fragment's View is not destroyed before the transition completes and that transitions are cancelled at the appropriate time
+ 
+ ### Version 1.3.0-rc02
+ 
+@@ -391,7 +405,7 @@ October 9, 2019
+ 
+ **New features**
+ 
+-- Improved the integration with [Fragment `1.2.0-beta01`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.0-beta01) to ensure that the Fragment's View is not destroyed before the transition completes and that transitions are cancelled at the appropriate time. ([aosp/1119841](https://android-review.googlesource.com/1119841))
++- Improved the integration with [Fragment `1.2.0-beta01`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.0-beta01) to ensure that the Fragment's View is not destroyed before the transition completes and that transitions are cancelled at the appropriate time. ([aosp/1119841](https://android-review.googlesource.com/1119841))
+ 
+ ## Version 1.2.0
+ 

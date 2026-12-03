@@ -1,0 +1,13 @@
+diff --git a/docs/training/wearables/compose/previews.md b/docs/training/wearables/compose/previews.md
+index bde991e3..ed33d9f7 100644
+--- a/docs/training/wearables/compose/previews.md
++++ b/docs/training/wearables/compose/previews.md
+@@ -27,7 +27,7 @@ following dependencies to your module's `build.gradle.kts` file:
+ dependencies {
+     // Provides @WearPreview* multipreview annotations
+     // (such as @WearPreviewDevices and @WearPreviewFontScales)
+-    implementation("androidx.wear.compose:compose-ui-tooling:1.8.0-alpha04")
++    implementation("androidx.wear.compose:compose-ui-tooling:1.8.0-alpha05")
+ 
+     // Provides WearDevices constants
+     // (such as WearDevices.SMALL_ROUND and WearDevices.LARGE_ROUND)

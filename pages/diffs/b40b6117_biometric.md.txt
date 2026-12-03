@@ -1,0 +1,44 @@
+diff --git a/docs/jetpack/androidx/releases/biometric.md b/docs/jetpack/androidx/releases/biometric.md
+index 416c7fb6..4c7d004f 100644
+--- a/docs/jetpack/androidx/releases/biometric.md
++++ b/docs/jetpack/androidx/releases/biometric.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.1.0](https://developer.android.com/jetpack/androidx/releases/biometric.md.txt#1.1.0) | [1.4.0-rc01](https://developer.android.com/jetpack/androidx/releases/biometric.md.txt#1.4.0-rc01) | - | - |
++| December 02, 2026 | [1.4.0](https://developer.android.com/jetpack/androidx/releases/biometric.md.txt#1.4.0) | - | - | - |
+ 
+ ## Declaring dependencies
+ 
+@@ -28,7 +28,7 @@ your app or module:
+ ```groovy
+ dependencies {
+     // Java language implementation
+-    implementation "androidx.biometric:biometric:1.1.0"
++    implementation "androidx.biometric:biometric:1.4.0"
+ 
+     // Kotlin
+     implementation "androidx.biometric:biometric-ktx:1.4.0-alpha02"
+@@ -40,7 +40,7 @@ dependencies {
+ ```kotlin
+ dependencies {
+     // Java language implementation
+-    implementation("androidx.biometric:biometric:1.1.0")
++    implementation("androidx.biometric:biometric:1.4.0")
+ 
+     // Kotlin
+     implementation("androidx.biometric:biometric:1.4.0-alpha02")
+@@ -64,6 +64,12 @@ for more information.
+ 
+ ## Version 1.4
+ 
++### Version 1.4.0
++
++December 02, 2026
++
++`androidx.biometric:biometric:1.4.0` and `androidx.biometric:biometric-compose:1.4.0` are released. Version 1.4.0 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/c70e4a93bc85cc874a265a67336315991aff82e5..2c27b7d8f223c3e2d69aa7cdb14c24cbe58b9f0c/biometric).
++
+ ### Version 1.4.0-rc01
+ 
+ November 18, 2026

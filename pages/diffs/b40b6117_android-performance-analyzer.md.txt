@@ -1,0 +1,18 @@
+diff --git a/docs/android-performance-analyzer.md b/docs/android-performance-analyzer.md
+index 608c889d..b522dfd5 100644
+--- a/docs/android-performance-analyzer.md
++++ b/docs/android-performance-analyzer.md
+@@ -236,7 +236,7 @@ Linux](https://dl.google.com/android/apa/ide-zips/v1.0.0-stable-spin2/android-pe
+ | Windows | [android-performance-analyzer-windows.zip](https://dl.google.com/android/apa/ide-zips/v1.0.0-stable-spin2/android-performance-analyzer-windows.zip) 7a7b338ee9fb561e18a84cf3c38e51fdf7d7e1542282d19adcae42af32b73d0b | 617.8 MB |
+ | Mac | [android-performance-analyzer-mac.dmg](https://dl.google.com/android/apa/install/v1.0.0-stable-spin2/android-performance-analyzer-mac.dmg) 59fb2b957429f37d588edd5ff50653b28b7693bd588535c726fd065cb63d3188 | 590.7 MB |
+ | Linux | [android-performance-analyzer-linux.tar.gz](https://dl.google.com/android/apa/ide-zips/v1.0.0-stable-spin2/android-performance-analyzer-linux.tar.gz) 91fc2691c49668c80a664dbb739ae5923dd091d041aeafedf57e4b660f0091ea | 664.1 MB |
+-| **Canary:** 0.10.0-canary6 |||
+-| Windows | [android-performance-analyzer-windows.zip](https://dl.google.com/android/apa/ide-zips/v0.10.0-canary6/android-performance-analyzer-windows.zip) af9a9061b10093e47fe8b830c164a3a3ed0bb64faefcefb68b9bb015abbb7f9d | 619.6 MB |
+-| Mac | [android-performance-analyzer-mac.dmg](https://dl.google.com/android/apa/install/v0.10.0-canary6/android-performance-analyzer-mac.dmg) 75cdffd1364a72d429e67523476fb41317e996b61c154c3ed08cbc3ef512ce00 | 593.2 MB |
+-| Linux | [android-performance-analyzer-linux.tar.gz](https://dl.google.com/android/apa/ide-zips/v0.10.0-canary6/android-performance-analyzer-linux.tar.gz) ae994359c3c1e2d0082b3f250520f69cf39a207fe130aba76c7c94e383f6fa57 | 663.9 MB |
+\ No newline at end of file
++| **Canary:** 1.1.0.1-canary1 |||
++| Windows | [android-performance-analyzer-windows.zip](https://dl.google.com/android/apa/ide-zips/v1.1.0.1-canary1-spin2/android-performance-analyzer-windows.zip) fc4f6706b4874a2a8cb8d473490eb385b592cc8b74ce3ac9b8a42952cafe1c60 | 617.2 MB |
++| Mac | [android-performance-analyzer-mac.dmg](https://dl.google.com/android/apa/install/v1.1.0.1-canary1-spin2/android-performance-analyzer-mac.dmg) 49e7551e5bf65d7f132381ae6c07f44e4d52c262107d9aecc972d553dc6a2c3e | 589.8 MB |
++| Linux | [android-performance-analyzer-linux.tar.gz](https://dl.google.com/android/apa/ide-zips/v1.1.0.1-canary1-spin2/android-performance-analyzer-linux.tar.gz) 4ec151ac78eeb61905dc777608fd8d0679e20baa098f5623412e03ec00bc3de8 | 664.3 MB |
+\ No newline at end of file

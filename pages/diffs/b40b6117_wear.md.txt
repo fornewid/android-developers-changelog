@@ -1,0 +1,25 @@
+diff --git a/docs/wear.md b/docs/wear.md
+index cf81f488..02d992ac 100644
+--- a/docs/wear.md
++++ b/docs/wear.md
+@@ -8,7 +8,7 @@ source: md.txt
+ 
+ ## Build apps for the wrist with Wear OS
+ 
+-Write apps that help users live more present, healthy, and productive lives with Wear OS. With major improvements to the core experience and big changes to the platform, there's a lot to be excited about. [![](http://developer.android.com/static/wear/images/hero/code.svg)](http://developer.android.com/wear/gallery.md.txt) [Explore the Wear OS gallery](http://developer.android.com/wear/gallery.md.txt) [Develop your app](http://developer.android.com/training/wearables/get-started/creating.md.txt) ![](http://developer.android.com/static/images/picto-icons/personal.svg)
++Write apps that help users live more present, healthy, and productive lives with Wear OS. With major improvements to the core experience and big changes to the platform, there's a lot to be excited about. [![](http://developer.android.com/static/wear/images/hero/code.svg)](http://developer.android.com/wear/gallery) [Explore the Wear OS gallery](http://developer.android.com/wear/gallery) [Develop your app](http://developer.android.com/training/wearables/get-started/creating.md.txt) ![](http://developer.android.com/static/images/picto-icons/personal.svg)
+ 
+ ### Reach more users
+ 
+@@ -46,9 +46,9 @@ Find out how to assess the quality of your app and fulfill the upcoming requirem
+ 
+ [![](http://developer.android.com/static/wear/images/callouts/wear-new-features.svg)](http://developer.android.com/training/wearables/versions/latest)
+ 
+-### [Wear OS 7](http://developer.android.com/training/wearables/versions/latest)
++### [Wear OS 7.1](http://developer.android.com/training/wearables/versions/latest)
+ 
+-The latest version of Wear OS---complete with dynamic Wear OS widgets and Live Updates---is here! Test your app using the official emulator in Android Studio. [Get your apps ready](http://developer.android.com/training/wearables/versions/latest)
++The latest version of Wear OS---complete with third-party media controls for bridged phone sessions, notification ranking sync, and emulator support for one-handed gestures---is here! Test your app using the official emulator in Android Studio. [Get your apps ready](http://developer.android.com/training/wearables/versions/latest)
+ 
+ ## Highlighted samples \& codelabs
+ 

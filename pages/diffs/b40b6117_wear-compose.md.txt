@@ -1,0 +1,58 @@
+diff --git a/docs/jetpack/androidx/releases/wear-compose.md b/docs/jetpack/androidx/releases/wear-compose.md
+index e4cef968..d3ecb20e 100644
+--- a/docs/jetpack/androidx/releases/wear-compose.md
++++ b/docs/jetpack/androidx/releases/wear-compose.md
+@@ -14,7 +14,7 @@ Write Jetpack Compose applications for Wear OS devices by providing functionalit
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.7.2) | - | - | [1.8.0-alpha04](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.8.0-alpha04) |
++| December 02, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.7.2) | - | - | [1.8.0-alpha05](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.8.0-alpha05) |
+ 
+ > [!NOTE]
+ > **Note:** The `androidx.wear.compose:compose-material` library is superseded by the [`androidx.wear.compose:compose-material3`](https://developer.android.com/jetpack/androidx/releases/wear-compose-m3.md.txt) library. We recommend that developers use the Wear Compose Material 3 library to get the latest features, including [Material 3 Expressive design](https://android-developers.googleblog.com/2025/05/whats-new-in-wear-os-6.html).
+@@ -93,6 +93,44 @@ for more information.
+ 
+ ## Version 1.8
+ 
++### Version 1.8.0-alpha05
++
++December 02, 2026
++
++`androidx.wear.compose:compose-*:1.8.0-alpha05` is released. Version 1.8.0-alpha05 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/wear/compose).
++
++**API Changes**
++
++- Exposed `snapSegmentThreshold` on `TransformingLazyColumnVisibleItemInfo` so custom snapping behaviors can read each item's requested snap segment threshold. ([Ic0fc2](https://android-review.googlesource.com/#/q/Ic0fc217f7538686b1cff999f8795a47e4898894a))
++- Added `DrawCurvedToEdgeDefaults.Anchor` for the recommended anchor angle ([I65c73](https://android-review.googlesource.com/#/q/I65c730b2c14b7afc0244648a64bea6dfacad962e))
++
++**Bug Fixes**
++
++- Fixed `rememberTransformationSpec(vararg specs)` recomputing on every recomposition and `ResponsiveTransformationSpec` equality ignoring `screenSize`. ([Ic2494](https://android-review.googlesource.com/#/q/Ic2494652b0dccc017ef7ff6b51adee42f67b11f1))
++- Fixed `TransformingLazyColumnState.layoutInfo.reverseLayout` reporting `false` when `reverseLayout = true` on an empty list, and fixed `TransformingLazyColumn` item `scrollProgress`, horizontal `contentPadding`, and edge click threshold not updating when `state`, `LocalLayoutDirection`, or `LocalDensity` changes. ([I72642](https://android-review.googlesource.com/#/q/I72642e3029e229e62595da1720bfdc4823c6bd07))
++- Fixed `EdgeButton` temporarily growing and shrinking back when deleting the last item of a `TransformingLazyColumn` with placement animations. ([Ie2dcd](https://android-review.googlesource.com/#/q/Ie2dcdbe57537e6de9bfe5335507b57eb4e63a07d))
++- Fixed `ScrollIndicator(TransformingLazyColumnState)` to remember its state adapter and update when `LocalReduceMotion` or overscroll changes. ([Ibbab3](https://android-review.googlesource.com/#/q/Ibbab3a9baac4ca5347f4b2d74292f649823608c7))
++- Fixed `ResponsiveTransformationSpec` ignoring custom `targetValue` in `TransformationVariableSpec`. ([I696d7](https://android-review.googlesource.com/#/q/I696d726d43e1703e12afff729c46868123af264d))
++- Fixed `TransformingLazyColumn` edge item click visibility threshold when `reverseLayout` is enabled or off-screen animated items are present. ([I7e186](https://android-review.googlesource.com/#/q/I7e186f13d5bae4f119830e77870a0d370256669f))
++- Removed unused direct dependencies from published Wear Compose libraries: `material-icons-core` from `compose-material3`, `compose-foundation` and `material-ripple` from `compose-material-core`, and `annotation` from `compose-ui-tooling`. ([I7e521](https://android-review.googlesource.com/#/q/I7e521e37fbc0987050e685d12dd00e2132683120))
++- Fixed an issue where the system status bar could unexpectedly disappear when navigating between or popping multiple `AppScaffold` instances sharing the same Activity window (whilst it is recommended to have an single `AppScaffold` for your app, some apps needed to support multiple `AppScaffold`s during Compose adoption). ([I8c6d1](https://android-review.googlesource.com/#/q/I8c6d11193bc1824c1117c2fdeea90a7776de6524))
++- One-handed gesture accessibility announcements now describe the gesture bound to the action using the system-provided gesture name, when available - otherwise, they fallback to the existing `double-pinch` and `wrist-turn` descriptions. ([I0d3dc](https://android-review.googlesource.com/#/q/I0d3dc7fff8c9779e282ce03e7d4ff9ccae9a68d5))
++- Clarified sample code and system status bar support levels for `Modifier.suppressStatusBar` ([I7d87b](https://android-review.googlesource.com/#/q/I7d87bab2b365a410073793f7466b676b9faf0fcd))
++- Improved `ScalingLazyColumn` performance by avoiding double composition of inline items during initial positioning. ([Ica331](https://android-review.googlesource.com/#/q/Ica331f4644a83a6e845932b63443543a8ae3f57d))
++- Fixed an issue in `TransformingLazyColumn` where tall items could end up off-center after `scrollToItem`, `requestScrollToItem`, `animateScrollToItem`, initial layout, or state restoration. ([I09806](https://android-review.googlesource.com/#/q/I0980685ec6b51605f88fce6a7994f67c52cd4fde))
++- `FontVariation.Settings` with the same settings in a different
++  order are now equal, and `settings` and `toString()` may no longer
++  follow the order the settings were passed in. ([Idf8ca](https://android-review.googlesource.com/#/q/Idf8ca0dac2247ea5840ee4eb2f3e3f1f9ec426ce))
++
++- Fixed delayed `TimeText` restoration during predictive back in `SwipeDismissableNavHost`. ([I65765](https://android-review.googlesource.com/#/q/I65765644ecbd27cd1dde17c2a52351d7302199cc))
++
++- Reduced memory used by the default Wear Compose Material3
++  typography: styles with identical font variation settings now share a
++  single typeface. ([If1a25](https://android-review.googlesource.com/#/q/If1a253f57fe038555b55a60fc6e61ad9e9717f70))
++
++- Fixed `TimePicker` confirm button not receiving focus when
++  `initialSelection` is `TimePickerSelection.ConfirmButton`. ([I518ff](https://android-review.googlesource.com/#/q/I518ff2c19b2222bf3eac8c024913e33ef6cd99cc))
++
+ ### Version 1.8.0-alpha04
+ 
+ November 18, 2026

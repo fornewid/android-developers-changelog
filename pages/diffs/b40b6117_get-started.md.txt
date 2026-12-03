@@ -1,0 +1,13 @@
+diff --git a/docs/guide/navigation/navigation-3/get-started.md b/docs/guide/navigation/navigation-3/get-started.md
+index 2de27422..0e1176e9 100644
+--- a/docs/guide/navigation/navigation-3/get-started.md
++++ b/docs/guide/navigation/navigation-3/get-started.md
+@@ -27,7 +27,7 @@ your `libs.versions.toml`:
+ ```toml
+ [versions]
+ nav3Core = "1.2.2"
+-lifecycleViewmodelNav3 = "2.12.0-alpha06"
++lifecycleViewmodelNav3 = "2.12.0-alpha07"
+ kotlinSerialization = "2.2.21"
+ kotlinxSerializationCore = "1.9.0"
+ material3AdaptiveNav3 = "1.4.0-alpha03"

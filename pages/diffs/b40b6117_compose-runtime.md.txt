@@ -1,0 +1,76 @@
+diff --git a/docs/jetpack/androidx/releases/compose-runtime.md b/docs/jetpack/androidx/releases/compose-runtime.md
+index 65f01d67..9273992e 100644
+--- a/docs/jetpack/androidx/releases/compose-runtime.md
++++ b/docs/jetpack/androidx/releases/compose-runtime.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.13.0](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.0) | - | - | [1.14.0-alpha01](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha01) |
++| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha02) |
+ 
+ ## Structure
+ 
+@@ -49,9 +49,9 @@ plugins {
+ }
+ 
+ dependencies {
+-    implementation "androidx.compose.runtime:runtime:1.13.0"
+-    implementation "androidx.compose.runtime:runtime-livedata:1.13.0"
+-    implementation "androidx.compose.runtime:runtime-rxjava2:1.13.0"
++    implementation "androidx.compose.runtime:runtime:1.13.1"
++    implementation "androidx.compose.runtime:runtime-livedata:1.13.1"
++    implementation "androidx.compose.runtime:runtime-rxjava2:1.13.1"
+ }
+ 
+ android {
+@@ -74,9 +74,9 @@ plugins {
+ }
+ 
+ dependencies {
+-    implementation("androidx.compose.runtime:runtime:1.13.0")
+-    implementation("androidx.compose.runtime:runtime-livedata:1.13.0")
+-    implementation("androidx.compose.runtime:runtime-rxjava2:1.13.0")
++    implementation("androidx.compose.runtime:runtime:1.13.1")
++    implementation("androidx.compose.runtime:runtime-livedata:1.13.1")
++    implementation("androidx.compose.runtime:runtime-rxjava2:1.13.1")
+ }
+ 
+ android {
+@@ -108,6 +108,19 @@ for more information.
+ 
+ ## Version 1.14
+ 
++### Version 1.14.0-alpha02
++
++December 02, 2026
++
++`androidx.compose.runtime:runtime-*:1.14.0-alpha02` is released. Version 1.14.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/runtime).
++
++**Bug Fixes**
++
++- Optimized `SnapshotIdSet` window eviction and bitset iteration ([I84da8](https://android-review.googlesource.com/#/q/I84da81191f54f5e409ac261c43402a1098b45caa))
++- Fixed a race in recomposition tracing where initial startup state reads and writes could be missed ([I44d23](https://android-review.googlesource.com/#/q/I44d2350af49666f21b8a597474eeb7dd360660e9))
++- Optimized `SnapshotIdSet` window bounds checks and bit lookup ([Id6a5d](https://android-review.googlesource.com/#/q/Id6a5d711fdac2260f4ed5232bbb6a2812d774745))
++- Updated R8 rules to reference previously refactored Composer implementations ([Iae80e](https://android-review.googlesource.com/#/q/Iae80ea622de3a4e20a8499c69f73d7202c4ee9c5))
++
+ ### Version 1.14.0-alpha01
+ 
+ November 18, 2026
+@@ -141,6 +154,16 @@ November 18, 2026
+ 
+ ## Version 1.13
+ 
++### Version 1.13.1
++
++December 02, 2026
++
++`androidx.compose.runtime:runtime-*:1.13.1` is released. Version 1.13.1 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/ac6d2ce3d991b07d9b981d616bddc6d3ab461eab..baec1a2224f4776c726619546fdf561d8ea17fa0/compose/runtime).
++
++**Bug Fixes**
++
++- Fixed a race in recomposition tracing where initial startup state reads and writes could be missed. ([I44d23](https://android-review.googlesource.com/#/q/I44d2350af49666f21b8a597474eeb7dd360660e9))
++
+ ### Version 1.13.0
+ 
+ November 18, 2026

@@ -1,0 +1,31 @@
+diff --git a/docs/jetpack/androidx/releases/benchmark.md b/docs/jetpack/androidx/releases/benchmark.md
+index 712244cd..6f473875 100644
+--- a/docs/jetpack/androidx/releases/benchmark.md
++++ b/docs/jetpack/androidx/releases/benchmark.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.5.0) | - | - | [1.6.0-alpha02](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.6.0-alpha02) |
++| December 02, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.5.0) | - | - | [1.6.0-alpha03](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.6.0-alpha03) |
+ 
+ ## Declaring dependencies
+ 
+@@ -140,6 +140,17 @@ for more information.
+ 
+ ## Version 1.6
+ 
++### Version 1.6.0-alpha03
++
++December 02, 2026
++
++`androidx.benchmark:benchmark-*:1.6.0-alpha03` is released. Version 1.6.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/benchmark).
++
++**Bug Fixes**
++
++- Fixed `lockClocks` Gradle task failing on unrooted devices. ([I85ab3](https://android-review.googlesource.com/#/q/I85ab3fa41b54a025a855c40b82b39d20c347e1cc), [b/586452771](https://issuetracker.google.com/issues/586452771))
++- Moved `BlackHole` and `CpuCounterJni` R8 keep rules from benchmark-junit4 to benchmark-common ([I10b85](https://android-review.googlesource.com/#/q/I10b85a1f1f61588be8a99df644009d61f349cc4f))
++
+ ### Version 1.6.0-alpha02
+ 
+ November 18, 2026

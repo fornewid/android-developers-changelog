@@ -1,0 +1,75 @@
+diff --git a/docs/jetpack/androidx/releases/compose-foundation.md b/docs/jetpack/androidx/releases/compose-foundation.md
+index 97b2ac01..9e410e69 100644
+--- a/docs/jetpack/androidx/releases/compose-foundation.md
++++ b/docs/jetpack/androidx/releases/compose-foundation.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.13.0](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.0) | - | - | [1.14.0-alpha01](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha01) |
++| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha02) |
+ 
+ ## Structure
+ 
+@@ -49,7 +49,7 @@ plugins {
+ }
+ 
+ dependencies {
+-    implementation "androidx.compose.foundation:foundation:1.13.0"
++    implementation "androidx.compose.foundation:foundation:1.13.1"
+ }
+ 
+ android {
+@@ -72,7 +72,7 @@ plugins {
+ }
+ 
+ dependencies {
+-    implementation("androidx.compose.foundation:foundation:1.13.0")
++    implementation("androidx.compose.foundation:foundation:1.13.1")
+ }
+ 
+ android {
+@@ -104,6 +104,26 @@ for more information.
+ 
+ ## Version 1.14
+ 
++### Version 1.14.0-alpha02
++
++December 02, 2026
++
++`androidx.compose.foundation:foundation-*:1.14.0-alpha02` is released. Version 1.14.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/foundation).
++
++**API Changes**
++
++- Added `ComposeFoundationFlags.isLazyLayoutBringIntoViewContentPaddingEnabled` flag (off by default) to control whether bring-into-view requests in lazy layouts account for main-axis `contentPadding` when scrolling items into view. ([I07f79](https://android-review.googlesource.com/#/q/I07f79b57568a0c6b65475cb78d887eb707bb0187))
++- Fixed an `IllegalArgumentException` crash in `BasicTextField` and Material `TextField` when restoring a saved scroll position whose orientation no longer matches `singleLine`. If needed, this behavior can be temporarily disabled by setting `ComposeFoundationFlags.isTextFieldScrollerOrientationRestoreFixEnabled = false` before Compose is initialized. ([I9709b](https://android-review.googlesource.com/#/q/I9709bb5ba123682617fa6884581e59e6e1af2ecf), [b/458518880](https://issuetracker.google.com/issues/458518880))
++- Added `ComposeFoundationFlags.isTextLookaheadOptimizationEnabled` flag (default `false`). ([If1500](https://android-review.googlesource.com/#/q/If15006b93d9cf9f560e716ed3abb05de4dffb759))
++
++**Bug Fixes**
++
++- Fixed an `IllegalStateException` when tapping Autofill in the text context menu after a `BasicTextField` leaves composition. ([Ie842f](https://android-review.googlesource.com/#/q/Ie842fc79cb8cca6689e592521170d4267aca6f10), [b/516844145](https://issuetracker.google.com/issues/516844145), [b/481087608](https://issuetracker.google.com/issues/481087608), [b/573893622](https://issuetracker.google.com/issues/573893622))
++
++**External Contribution**
++
++- Added new common `ClipEntry` and `ClipMetadata` methods to simplify `Clipboard` usage in the common code ([Ifc8ef](https://android-review.googlesource.com/#/q/Ifc8ef425c39e3fbbf6aacf339757b4c2a497e70c))
++
+ ### Version 1.14.0-alpha01
+ 
+ November 18, 2026
+@@ -166,6 +186,16 @@ November 18, 2026
+ 
+ ## Version 1.13
+ 
++### Version 1.13.1
++
++December 02, 2026
++
++`androidx.compose.foundation:foundation-*:1.13.1` is released. Version 1.13.1 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/ac6d2ce3d991b07d9b981d616bddc6d3ab461eab..baec1a2224f4776c726619546fdf561d8ea17fa0/compose/foundation).
++
++**Bug Fixes**
++
++- Fixed an issue where changing only `isNonScrollCachingEnabled` on a `LazyLayoutCacheWindow` had no effect because the windows were considered equal. ([I16d57](https://android-review.googlesource.com/#/q/I16d5710dc73edb5ac6490fda9774c86c65a73b96))
++
+ ### Version 1.13.0
+ 
+ November 18, 2026

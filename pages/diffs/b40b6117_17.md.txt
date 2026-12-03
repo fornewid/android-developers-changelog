@@ -1,0 +1,20 @@
+diff --git a/docs/blog/authors/17.md b/docs/blog/authors/17.md
+index ee3f8212..0feefea3 100644
+--- a/docs/blog/authors/17.md
++++ b/docs/blog/authors/17.md
+@@ -8,6 +8,15 @@ source: md.txt
+ 
+ # Authors
+ 
++-
++
++  ## [Vladimír Marko](https://developer.android.com/blog/authors/vladimir-marko.md.txt)
++
++  ###### Software Engineer
++
++  [read_more
++  1 post](https://developer.android.com/blog/authors/vladimir-marko) [read_more
++  1 post](https://developer.android.com/blog/authors/vladimir-marko) ![](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg) ![View Charles Munger's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)
+ -
+ 
+   ## [Wei Wang](https://developer.android.com/blog/authors/wei-wang.md.txt)

@@ -1,0 +1,186 @@
+diff --git a/docs/topic/architecture/views/resources/runtime-changes-views.md b/docs/topic/architecture/views/resources/runtime-changes-views.md
+index 99ebb857..7302046d 100644
+--- a/docs/topic/architecture/views/resources/runtime-changes-views.md
++++ b/docs/topic/architecture/views/resources/runtime-changes-views.md
+@@ -4,7 +4,9 @@ url: https://developer.android.com/topic/architecture/views/resources/runtime-ch
+ source: md.txt
+ ---
+ 
+-[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/resources/runtime-changes)
++> Documentation index: https://developer.android.com/topic/architecture/llms.txt
++
++[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt)
+ 
+ Some device configurations can change while the app is running. These include,
+ but aren't limited to:
+@@ -23,7 +25,7 @@ available to your app. Connecting to external displays or moving an app between
+ displays with different pixel densities alters the screen density and display
+ size. Likewise, altering device settings like display scaling, font size,
+ language, or preferred theme changes their respective values in the
+-[`Configuration`](https://developer.android.com/reference/android/content/res/Configuration) object.
++[`Configuration`](https://developer.android.com/reference/android/content/res/Configuration.md.txt) object.
+ 
+ > [!NOTE]
+ > **Note:** Connecting or disconnecting external peripherals and multi-tasking are more common on [large screen devices](https://developer.android.com/large-screens) such as tablets, foldables, or ChromeOS. Configuration changes can occur more often in those devices due to their flexibility.
+@@ -35,8 +37,8 @@ This mechanism is *`Activity` recreation*.
+ ## Activity recreation
+ 
+ The system recreates an `Activity` when a configuration change occurs. To do
+-this, the system calls [`onDestroy`](https://developer.android.com/reference/android/app/Activity#onDestroy()) and destroys the existing `Activity`
+-instance. It then creates a new instance using [`onCreate`](https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)), and this new
++this, the system calls [`onDestroy`](https://developer.android.com/reference/android/app/Activity.md.txt#onDestroy()) and destroys the existing `Activity`
++instance. It then creates a new instance using [`onCreate`](https://developer.android.com/reference/android/app/Activity.md.txt#onCreate(android.os.Bundle)), and this new
+ `Activity` instance is initialized with the new, updated configuration. This
+ also means that the system also recreates the UI with the new configuration.
+ 
+@@ -61,12 +63,12 @@ remaining references to it or its contained objects are stale. They can cause
+ bugs, memory leaks, and crashes.
+ 
+ > [!NOTE]
+-> **Note:** `Activity` recreation due to configuration changes is only one of the cases in which the system might destroy an `Activity` and recreate it later. For more information, read about the [`Activity` lifecycle](https://developer.android.com/guide/components/activities/intro-activities#mtal).
++> **Note:** `Activity` recreation due to configuration changes is only one of the cases in which the system might destroy an `Activity` and recreate it later. For more information, read about the [`Activity` lifecycle](https://developer.android.com/guide/components/activities/intro-activities.md.txt#mtal).
+ 
+ ## User expectations
+ 
+ The user of an app expects state to be preserved. If a user is filling out a
+-form and opens another app in [multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode) to reference information,
++form and opens another app in [multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt) to reference information,
+ it is a bad user experience if they return to a cleared form or to somewhere
+ else in the app entirely. As a developer, you must provide a consistent user
+ experience through configuration changes and activity recreation.
+@@ -94,19 +96,19 @@ There are three primary approaches you can take to preserve relevant state
+ through `Activity` recreation. Which to use depends on the type of state you
+ want to preserve:
+ 
+-- [Local persistence](https://developer.android.com/topic/libraries/architecture/saving-states#local) to handle process death for complex or large data. Persistent local storage includes databases or [`DataStore`](https://developer.android.com/topic/libraries/architecture/datastore).
+-- [Retained objects](https://developer.android.com/topic/libraries/architecture/saving-states#viewmodel) such as [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel) instances to handle UI-related state in memory while the user is actively using the app.
+-- [Saved instance state](https://developer.android.com/topic/libraries/architecture/saving-states#onsaveinstancestate) to handle system-initiated process death and keep transient state that depends on user input or navigation.
++- [Local persistence](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#local) to handle process death for complex or large data. Persistent local storage includes databases or [`DataStore`](https://developer.android.com/topic/libraries/architecture/datastore.md.txt).
++- [Retained objects](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#viewmodel) such as [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) instances to handle UI-related state in memory while the user is actively using the app.
++- [Saved instance state](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#onsaveinstancestate) to handle system-initiated process death and keep transient state that depends on user input or navigation.
+ 
+ To read about the APIs for each of these in detail,
+-and when using each is appropriate, see [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states).
++and when using each is appropriate, see [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt).
+ 
+ ## React to configuration changes in the View system
+ 
+ In the `View` system, when a configuration change occurs for which you have
+ disabled `Activity` recreation, the activity receives a call to
+-[`Activity.onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity#onConfigurationChanged(android.content.res.Configuration)). Any attached views also receive a
+-call to [`View.onConfigurationChanged`](https://developer.android.com/reference/kotlin/android/view/View#onconfigurationchanged). For configuration changes you
++[`Activity.onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity.md.txt#onConfigurationChanged(android.content.res.Configuration)). Any attached views also receive a
++call to [`View.onConfigurationChanged`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#onconfigurationchanged). For configuration changes you
+ haven't added to `android:configChanges`, the system recreates the activity
+ as usual.
+ 
+@@ -114,7 +116,7 @@ as usual.
+ > **Warning:** In the `View` system, disabling `Activity` recreation can make it much more difficult to use alternative resources. This is because the system no longer applies them for you. In apps built with the `View` system, only disable `Activity` recreation as a last resort when you must avoid restarts due to a configuration change. It is not recommended for most applications.
+ 
+ The `onConfigurationChanged` callback method receives a
+-[`Configuration`](https://developer.android.com/reference/android/content/res/Configuration) object that specifies the new device configuration. Read
++[`Configuration`](https://developer.android.com/reference/android/content/res/Configuration.md.txt) object that specifies the new device configuration. Read
+ the fields in the `Configuration` object to determine what your new
+ configuration is. To make the subsequent changes, update the resources
+ you use in your interface. When the system calls this method, your activity's
+@@ -125,32 +127,21 @@ restarting your activity.
+ For example, the following `onConfigurationChanged` implementation checks
+ whether a keyboard is available:
+ 
+-### Kotlin
+ 
+-    override fun onConfigurationChanged(newConfig: Configuration) {
+-        super.onConfigurationChanged(newConfig)
++```kotlin
++override fun onConfigurationChanged(newConfig: Configuration) {
++    super.onConfigurationChanged(newConfig)
+ 
+-        // Checks whether a keyboard is available
+-        if (newConfig.keyboardHidden === Configuration.KEYBOARDHIDDEN_YES) {
+-            Toast.makeText(this, "Keyboard available", Toast.LENGTH_SHORT).show()
+-        } else if (newConfig.keyboardHidden === Configuration.KEYBOARDHIDDEN_NO) {
+-            Toast.makeText(this, "No keyboard", Toast.LENGTH_SHORT).show()
+-        }
++    // Checks whether a keyboard is available
++    if (newConfig.keyboardHidden == Configuration.KEYBOARDHIDDEN_NO) {
++        Toast.makeText(this, "Keyboard available", Toast.LENGTH_SHORT).show()
++    } else if (newConfig.keyboardHidden == Configuration.KEYBOARDHIDDEN_YES) {
++        Toast.makeText(this, "No keyboard", Toast.LENGTH_SHORT).show()
+     }
++}
++```
+ 
+-### Java
+-
+-    @Override
+-    public void onConfigurationChanged(Configuration newConfig) {
+-        super.onConfigurationChanged(newConfig);
+-
+-        // Checks whether a keyboard is available
+-        if (newConfig.keyboardHidden == Configuration.KEYBOARDHIDDEN_YES) {
+-            Toast.makeText(this, "Keyboard available", Toast.LENGTH_SHORT).show();
+-        } else if (newConfig.keyboardHidden == Configuration.KEYBOARDHIDDEN_NO){
+-            Toast.makeText(this, "No keyboard", Toast.LENGTH_SHORT).show();
+-        }
+-    }
++<br />
+ 
+ If you don't need to update your application based on these configuration
+ changes, you can instead not implement `onConfigurationChanged`. In that
+@@ -167,7 +158,7 @@ activity lifecycle. This is because of the following:
+ - **Process death:** your application must be able to handle system-initiated process death. If the user leaves your application and the app goes to the background, the system might destroy the app.
+ 
+ > [!IMPORTANT]
+-> **Important:** When you disable activity recreation for a configuration change, you are responsible for resetting any elements for which you provide alternatives. For example, if you disable activity recreation for an `Activity` that has images that change between landscape and portrait, you must reassign each resource to each element during [`onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity#onConfigurationChanged(android.content.res.Configuration)).
++> **Important:** When you disable activity recreation for a configuration change, you are responsible for resetting any elements for which you provide alternatives. For example, if you disable activity recreation for an `Activity` that has images that change between landscape and portrait, you must reassign each resource to each element during [`onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity.md.txt#onConfigurationChanged(android.content.res.Configuration)).
+ 
+ ## Configuration changes: Key concepts and best practices
+ 
+@@ -178,21 +169,21 @@ changes:
+ - **Configuration changes:** configurations change through user interaction. For example, the user might change device settings or how they physically interact with the device. There's no way to prevent configuration changes.
+ - **`Activity` recreation:** configuration changes result in `Activity` recreation by default. This is a built-in mechanism to re-initialize app state for the new configuration.
+ - **`Activity` destruction:** `Activity` recreation causes the system to destroy the old `Activity` instance and create a new one in its place. The old instance is now obsolete. Any remaining references to it result in memory leaks, bugs, or crashes.
+-- **State:** state in the old `Activity` instance is not present in the new `Activity` instance, because they are two different object instances. Preserve the app and user's state as described in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states).
++- **State:** state in the old `Activity` instance is not present in the new `Activity` instance, because they are two different object instances. Preserve the app and user's state as described in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt).
+ - **Opt-out:** opting out of activity recreation for a type of configuration change is a potential optimization. It requires that your app properly updates in reaction to the new configuration.
+ 
+ To provide a good user experience, observe the following best practices:
+ 
+ - **Be prepared for frequent configuration changes:** don't assume that configuration changes are rare or never happen, regardless of API level, form factor, or UI toolkit. When a user causes a configuration change, they expect apps to update and continue to work correctly with the new configuration.
+-- **Preserve state:** don't lose the user's state when `Activity` recreation occurs. Preserve the state as described in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states).
+-- **Avoid opting out as a quick fix:** don't opt out of `Activity` recreation as a shortcut to avoid state loss. Opting out of activity recreation requires you to fulfill the promise of handling the change, and you can still lose the state due to `Activity` recreation from other configuration changes, process death, or closing the app. It is impossible to entirely disable `Activity` recreation. Preserve the state as described in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states).
++- **Preserve state:** don't lose the user's state when `Activity` recreation occurs. Preserve the state as described in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt).
++- **Avoid opting out as a quick fix:** don't opt out of `Activity` recreation as a shortcut to avoid state loss. Opting out of activity recreation requires you to fulfill the promise of handling the change, and you can still lose the state due to `Activity` recreation from other configuration changes, process death, or closing the app. It is impossible to entirely disable `Activity` recreation. Preserve the state as described in [Save UI states](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt).
+ - **Don't avoid configuration changes:** don't put restrictions on orientation, aspect ratio, or resizability to avoid configuration changes and `Activity` recreation. This negatively impacts users who want to use your app in their preferred way.
+ 
+ ## Handle size-based config changes
+ 
+ Size-based configuration changes can happen at any time and are more likely
+ when your app runs on a [large screen](https://developer.android.com/guide/topics/large-screens/get-started-with-large-screens) device where users can enter
+-[multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode#config). They expect your app to work well in that
++[multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt#config). They expect your app to work well in that
+ environment.
+ 
+ There are two general types of size changes: significant and
+@@ -205,8 +196,8 @@ those that the app defines itself and those from any of its libraries.
+ 
+ When you disable `Activity` recreation for size-based configuration changes, the
+ system doesn't recreate the `Activity`. Instead, it receives a call to
+-[`Activity.onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity#onConfigurationChanged(android.content.res.Configuration)). Any attached views receive a call to
+-[`View.onConfigurationChanged`](https://developer.android.com/reference/kotlin/android/view/View#onconfigurationchanged).
++[`Activity.onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity.md.txt#onConfigurationChanged(android.content.res.Configuration)). Any attached views receive a call to
++[`View.onConfigurationChanged`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#onconfigurationchanged).
+ 
+ > [!IMPORTANT]
+ > **Important:** In Android 12 (API level 31) and Android 12L (API level 32), `Activity.onConfigurationChanged` is called only when the change is significant. This is a bug that was fixed in future API versions.
+@@ -221,8 +212,8 @@ in your manifest file.
+ On Android 7.0 (API level 24) and higher, `Activity` recreation *only* occurs
+ for size-based configuration changes if the size change is significant. When
+ the system doesn't recreate an `Activity` due to insufficient size, the system
+-might call [`Activity.onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity#onConfigurationChanged(android.content.res.Configuration)) and
+-[`View.onConfigurationChanged`](https://developer.android.com/reference/kotlin/android/view/View#onconfigurationchanged) instead.
++might call [`Activity.onConfigurationChanged`](https://developer.android.com/reference/android/app/Activity.md.txt#onConfigurationChanged(android.content.res.Configuration)) and
++[`View.onConfigurationChanged`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#onconfigurationchanged) instead.
+ 
+ There are some caveats to observe regarding the `Activity` and `View`
+ callbacks when the `Activity` isn't recreated:

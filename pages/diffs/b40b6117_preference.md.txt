@@ -1,0 +1,137 @@
+diff --git a/docs/jetpack/androidx/releases/preference.md b/docs/jetpack/androidx/releases/preference.md
+index 532c9a2e..95056de9 100644
+--- a/docs/jetpack/androidx/releases/preference.md
++++ b/docs/jetpack/androidx/releases/preference.md
+@@ -4,16 +4,18 @@ url: https://developer.android.com/jetpack/androidx/releases/preference
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
++
+ # Preference
+ 
+ [User Guide](https://developer.android.com/guide/topics/ui/settings) [Code Sample](https://github.com/android/user-interface-samples/tree/main/Preferences) Build interactive settings screens without needing to interact with device storage or manage the UI.
+ 
+ > [!CAUTION]
+-> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first) for more information.
++> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first.md.txt) for more information.
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| July 26, 2023 | [1.2.1](https://developer.android.com/jetpack/androidx/releases/preference#1.2.1) | - | - | - |
++| December 02, 2026 | [1.2.1](https://developer.android.com/jetpack/androidx/releases/preference.md.txt#1.2.1) | - | - | [1.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/preference.md.txt#1.3.0-alpha01) |
+ 
+ ## Declaring dependencies
+ 
+@@ -65,6 +67,66 @@ clicking the star button.
+ See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
+ for more information.
+ 
++## Version 1.3
++
++### Version 1.3.0-alpha01
++
++December 02, 2026
++
++`androidx.preference:preference:1.3.0-alpha01` and `androidx.preference:preference-ktx:1.3.0-alpha01` are released. Version 1.3.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/7f6fe3affdeda13640daa22bb3c6d5dab579483f..015c35dd988db618b5b70c580dd6563a5f8780a8/preference).
++
++This release contains minor improvements, and is released primarily to enable us to merge preference-ktx into preference. This library continues to be in maintenance mode.
++
++**External Contribution**
++
++- Merge preference-ktx into the preference library. All Kotlin extensions are now part of the main preference artifact. preference-ktx is now an empty artifact for compatibility. ([I2de90](https://android-review.googlesource.com/#/q/I2de907fd9803a4b9b72c24d3b6942ee5c9d428ea))
++
++**API Changes**
++
++- Removing obsolete `@RequiresApi(21)` annotations ([Ic4792](https://android-review.googlesource.com/#/q/Ic47923dcc82f4b7c4638fadb10c2c0268b414fcd))
++- Deprecated `ViewCompat.LAYOUT_DIRECTION_ APIs` ([I51710](https://android-review.googlesource.com/#/q/I5171051c40ebe77a9ac6690abfe18810d794d99d), [b/317055535](https://issuetracker.google.com/issues/317055535))
++- Merged public and experimental API files for n- thru t-paths ([I103c7](https://android-review.googlesource.com/#/q/I103c708874e07493c33c4ee76472978faa62ad31), [b/278769092](https://issuetracker.google.com/issues/278769092))
++- There is now a `@NonNull` annotation on the key variable in the
++  `newInstance()` function of the `ListPreferenceDialogFragmentCompat`
++  class. ([I0b78a](https://android-review.googlesource.com/#/q/I0b78a158079194d6d90a6cb6b0675ddeac20ce0e), [b/236487039](https://issuetracker.google.com/issues/236487039))
++
++- There is now a `@NonNull` annotation on the key variable in the
++  `newInstance()` function of the `MultiSelectListPreferenceDialogFragmentCompat`
++  class. ([Ib6472](https://android-review.googlesource.com/#/q/Ib647258c9ba404148e66cb5d9468e3c80065360f), [b/236487055](https://issuetracker.google.com/issues/236487055))
++
++- There is now a `@NonNull` annotation on the key variable in the
++  `newInstance()` function of the `EditTextPreferenceDialogFragmentCompat`
++  class. ([I42087](https://android-review.googlesource.com/#/q/I42087a7aa2e0cfe797d936a2e2a1ee400b04bd02), [b/236487093](https://issuetracker.google.com/issues/236487093))
++
++- Added `@NonNull` annotation to `PreferenceDataStore` keys. ([Ief3fc](https://android-review.googlesource.com/#/q/Ief3fca8f439f2a304f43da7a8349d852b8412935), [b/236487019](https://issuetracker.google.com/issues/236487019))
++
++- Updated nullability in core and appcompat to match Tiramisu DP2 ([I0cbb7](https://android-review.googlesource.com/#/q/I0cbb7f22651e725a4bb36d20388a949a72cc5903))
++
++**Bug Fixes**
++
++- `androidx.lifecycle:lifecycle-runtime` dependency was updated to 2.10.0. This version is required for bundled lifecycle runtime lint checks to run with AGP version 9.5.0-alpha04 or later. ([I99bfd](https://android-review.googlesource.com/#/q/I99bfdb355ffd7f1083dbdac4167b1f5577740116), [b/556807521](https://issuetracker.google.com/issues/556807521))
++- Moving the default minSdk from API 21 to API 23 ([Ibdfca](https://android-review.googlesource.com/#/q/Ibdfca5942dbb414ca07594ba240093db14aad4df), [b/380448311](https://issuetracker.google.com/issues/380448311), [b/435705964](https://issuetracker.google.com/issues/435705964), [b/435705223](https://issuetracker.google.com/issues/435705223))
++- This library now uses [JSpecify nullness annotations](https://jspecify.dev/), which are type-use. Kotlin developers should use the following compiler arguments to enforce correct usage: -Xjspecify-annotations=strict, -Xtype-enhancement-improvements-strict-mode ([I253dd](https://android-review.googlesource.com/#/q/I253ddd43a5798d5b33edf777cb82536a5d43c20d), [b/326456246](https://issuetracker.google.com/issues/326456246))
++- Removed manual outlining of access to new platform APIs
++  since this happens automatically via API modeling when using R8 with
++  AGP 7.3 or later (e.g. R8 version 3.3) and for all builds when using
++  AGP 8.1 or later (e.g. D8 version 8.1). Clients who are not using
++  AGP are advised to update to D8 version 8.1 or later. See
++  [this article](https://medium.com/androiddevelopers/mitigating-soft-verification-issues-in-r8-and-d8-7e9e06827dfd)
++  for more details. ([If6b4c](https://android-review.googlesource.com/#/q/If6b4ccfca0a943b45971a422b58949b13a10bada), [b/345472586](https://issuetracker.google.com/issues/345472586))
++
++- `PreferenceHeaderFragmentCompat` now correctly handles
++  the system back button when used within a `ComponentDialog` or
++  when using libraries like Hilt's `@AndroidEntryPoint` that wrap the
++  Fragment's `Context`. ([Ie5d22](https://android-review.googlesource.com/#/q/Ie5d229c9494d37ad7cceb5b412987d70bcee5e3f), [b/286899046](https://issuetracker.google.com/issues/286899046))
++
++- Preference now depends on Activity 1.5.1. ([Ie5d22](https://android-review.googlesource.com/#/q/Ie5d229c9494d37ad7cceb5b412987d70bcee5e3f), [b/286899046](https://issuetracker.google.com/issues/286899046))
++
++- Fixed an issue where Android Studio
++  would fail to load the preview for a
++  `PreferenceScreen` built with Preferences
++  `1.2.0-alpha02` or higher. ([I533aa](https://android-review.googlesource.com/#/q/I533aa2e0627df3e6f9fcecb3272c69e3f2cf68c8), [b/209572848](https://issuetracker.google.com/issues/209572848))
++
+ ## Version 1.2
+ 
+ ### Version 1.2.1
+@@ -89,11 +151,13 @@ January 26, 2022
+ 
+ - Added `PreferenceHeaderFragmentCompat` for two-pane preference that automatically adapts based on size of the device used, making it suitable for use on phones, foldables, and tablets. The header pane is provided by overriding the `onCreatePreferenceHeader()` method on `PreferenceHeaderFragmentCompat`. Any `<Preference>` in the header `PreferenceFragmentCompat` that uses `app:fragment` will cause that fragment to appear in the second detail pane. The initial detail fragment that should be displayed before any preference is manually selected can be customized by overriding `onCreateInitialDetailFragment()`. The default implementation returns the first preference that has a fragment defined on it.
+ 
+-    class TwoPanePreference : PreferenceHeaderFragmentCompat() {
+-        override fun onCreatePreferenceHeader(): PreferenceFragmentCompat {
+-            return PreferenceHeader()
+-        }
++```kotlin
++class TwoPanePreference : PreferenceHeaderFragmentCompat() {
++    override fun onCreatePreferenceHeader(): PreferenceFragmentCompat {
++        return PreferenceHeader()
+     }
++}
++```
+ 
+ - Added nullability annotations to many of the
+   APIs that previously did not specify `@NonNull` or
+@@ -158,7 +222,7 @@ April 15, 2020
+ 
+ **Dependency updates**
+ 
+-- Preference now depends on [Fragment `1.2.4`](https://developer.android.com/jetpack/androidx/releases/fragment#1.2.4). ([aosp/1277317](https://android-review.googlesource.com/1277317))
++- Preference now depends on [Fragment `1.2.4`](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.2.4). ([aosp/1277317](https://android-review.googlesource.com/1277317))
+ - The `preference-ktx` dependency now depends on `androidx.core:core-ktx:1.1.0` and `androidx.fragment:fragment-ktx:1.2.4`, mirroring the dependencies of the main `preference` artifact and ensuring that upgrading `preference-ktx` updates both the main and `-ktx` artifacts of transitive dependencies. ([aosp/1277319](https://android-review.googlesource.com/1277319))
+ 
+ ### Version 1.1.0
+@@ -175,7 +239,7 @@ If this is the first `1.1.*` release you are updating to, here is a concise list
+ - You can now set a `SummaryProvider` on a Preference to dynamically configure its summary whenever the Preference is updated, or becomes visible to the user. See the [guide](https://developer.android.com/guide/topics/ui/settings/customize-your-settings#dynamically_update_summaries) for more information.
+ - Added `EditTextPreference.OnBindEditTextListener` interface. This allows customizing the `EditText` displayed in the corresponding dialog after the dialog has been bound. This is a direct replacement for using attributes such as `android:inputType` directly on the `EditTextPreference`, which is not supported in the AndroidX library. See the [guide](https://developer.android.com/guide/topics/ui/settings/customize-your-settings#customize_an_edittextpreference_dialog) for more information.
+ - Added `Preference.setCopyingEnabled()` When set, long pressing on the Preference will show a context menu that allows copying the summary of the Preference.
+-- Updated `SeekBarPreference` styling to match Material specifications. See the detailed [changelog](https://developer.android.com/jetpack/androidx/releases/preference#1.1.0-alpha04) for other changes to `SeekBarPreference`.
++- Updated `SeekBarPreference` styling to match Material specifications. See the detailed [changelog](https://developer.android.com/jetpack/androidx/releases/preference.md.txt#1.1.0-alpha04) for other changes to `SeekBarPreference`.
+ - A large amount of bug fixes, style updates, API level compatibility fixes, and general QOL improvements.
+ 
+ ### Version 1.1.0-rc01
+@@ -203,7 +267,7 @@ If this is the first 1.1.\* release you are updating to, here is a concise list
+ - You can now set a SummaryProvider on a Preference to dynamically configure its summary whenever the Preference is updated, or becomes visible to the user. See the [guide](https://developer.android.com/guide/topics/ui/settings/customize-your-settings#dynamically_update_summaries) for more information.
+ - Added `EditTextPreference.OnBindEditTextListener` interface. This allows customizing the EditText displayed in the corresponding dialog after the dialog has been bound. This is a direct replacement for using attributes such as android:inputType directly on the EditTextPreference, which is not supported in the AndroidX library. See the [guide](https://developer.android.com/guide/topics/ui/settings/customize-your-settings#customize_an_edittextpreference_dialog) for more information.
+ - Added `Preference.setCopyingEnabled()` When set, long pressing on the Preference will show a context menu that allows copying the summary of the Preference.
+-- Updated SeekBarPreference styling to match Material specifications. See the detailed [changelog](https://developer.android.com/jetpack/androidx/releases/preference#1.1.0-alpha04) for other changes to SeekBarPreference.
++- Updated SeekBarPreference styling to match Material specifications. See the detailed [changelog](https://developer.android.com/jetpack/androidx/releases/preference.md.txt#1.1.0-alpha04) for other changes to SeekBarPreference.
+ - A large amount of bug fixes, style updates, API level compatibility fixes, and general QOL improvements.
+ 
+ **API changes since 1.1.0-alpha05**

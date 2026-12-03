@@ -1,0 +1,107 @@
+diff --git a/docs/jetpack/androidx/releases/security.md b/docs/jetpack/androidx/releases/security.md
+index 3b846ece..bc2d7734 100644
+--- a/docs/jetpack/androidx/releases/security.md
++++ b/docs/jetpack/androidx/releases/security.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/jetpack/androidx/releases/security
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
++
+ # Security
+ 
+ [User Guide](https://developer.android.com/topic/security/data) [Code Sample](https://github.com/android/security-samples) Safely manage keys and encrypt files and sharedpreferences.
+@@ -13,12 +15,12 @@ This table lists all the artifacts in the `androidx.security` group.
+ 
+ | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| security-crypto | [1.1.0](https://developer.android.com/jetpack/androidx/releases/security#security-crypto-1.1.0) | - | - | - |
+-| security-app-authenticator | [1.0.0](https://developer.android.com/jetpack/androidx/releases/security#security-app-authenticator-1.0.0) | - | - | - |
+-| security-app-authenticator-testing | [1.0.0](https://developer.android.com/jetpack/androidx/releases/security#security-app-authenticator-testing-1.0.0) | - | - | - |
+-| security-identity-credential | - | - | - | [1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/security#security-identity-credential-1.0.0-alpha03) |
++| security-crypto | [1.1.0](https://developer.android.com/jetpack/androidx/releases/security.md.txt#security-crypto-1.1.0) | - | - | - |
++| security-app-authenticator | [1.0.0](https://developer.android.com/jetpack/androidx/releases/security.md.txt#security-app-authenticator-1.0.0) | - | - | - |
++| security-app-authenticator-testing | [1.0.0](https://developer.android.com/jetpack/androidx/releases/security.md.txt#security-app-authenticator-testing-1.0.0) | - | - | - |
++| security-identity-credential | - | - | - | [1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/security.md.txt#security-identity-credential-1.0.0-alpha03) |
+ 
+-This library was last updated on: September 09, 2026
++This library was last updated on: December 02, 2026
+ 
+ ## Declaring dependencies
+ 
+@@ -46,6 +48,18 @@ for more information.
+ 
+ ## Security-State-Provider
+ 
++### Version 1.1
++
++#### Version 1.1.0-alpha01
++
++December 02, 2026
++
++`androidx.security:security-state-provider:1.1.0-alpha01` is released. Version 1.1.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/ff80d903ddb04cd2b9866895381d939bcf6b1ba0..5086ec67fb0ed9263046241f1efff502af9cf5ba/security/security-state-provider).
++
++**API Changes**
++
++- Added `getLastCheckTimeMillis(component)` and `setLastCheckTimeMillis(component, timestampMillis)` to `UpdateInfoManager`, and populated `UpdateCheckResult.componentLastCheckTimesMillis` in `UpdateInfoService`. ([I0a91b](https://android-review.googlesource.com/#/q/I0a91b0b88955f4df4228ac97106e6ec10416310e))
++
+ ### Version 1.0
+ 
+ #### Version 1.0.0
+@@ -56,9 +70,9 @@ September 09, 2026
+ 
+ **Major features of 1.0.0:**
+ 
+-- **[`UpdateInfoService`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/UpdateInfoService) Framework:** Base service enabling OEM OTA clients and update services to declare and broadcast available security update metadata.
++- **[`UpdateInfoService`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/UpdateInfoService.md.txt) Framework:** Base service enabling OEM OTA clients and update services to declare and broadcast available security update metadata.
+ - **Available Security Patch Level (ASPL):** Standardizes reporting the newest available patch level across system and subsystem updates to on-device consumers.
+-- **Kotlin \& Java Compatibility:** Provides [`UpdateInfoService`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/UpdateInfoService) for Kotlin Coroutines ([`fetchUpdates()`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/UpdateInfoService#fetchUpdates())) and [`ListenableFutureUpdateInfoService`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/ListenableFutureUpdateInfoService) for Java clients using Guava `ListenableFuture` ([`fetchUpdatesAsync()`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/ListenableFutureUpdateInfoService#fetchUpdatesAsync())).
++- **Kotlin \& Java Compatibility:** Provides [`UpdateInfoService`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/UpdateInfoService.md.txt) for Kotlin Coroutines ([`fetchUpdates()`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/UpdateInfoService.md.txt#fetchUpdates())) and [`ListenableFutureUpdateInfoService`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/ListenableFutureUpdateInfoService.md.txt) for Java clients using Guava `ListenableFuture` ([`fetchUpdatesAsync()`](https://developer.android.com/reference/kotlin/androidx/security/state/provider/ListenableFutureUpdateInfoService.md.txt#fetchUpdatesAsync())).
+ - **Extensible Provider Configuration:** Includes configurable caching, rate-limiting, and error-handling hooks.
+ 
+ #### Version 1.0.0-rc01
+@@ -144,6 +158,18 @@ September 24, 2025
+ 
+ ## Security-State
+ 
++### Version 1.2
++
++#### Version 1.2.0-alpha01
++
++December 02, 2026
++
++`androidx.security:security-state:1.2.0-alpha01` is released. Version 1.2.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/ff80d903ddb04cd2b9866895381d939bcf6b1ba0..5086ec67fb0ed9263046241f1efff502af9cf5ba/security/security-state).
++
++**API Changes**
++
++- Added `componentLastCheckTimesMillis` and `getLastCheckTimeMillis(component)` to `UpdateCheckResult` so callers can inspect per-component update-check freshness independently of the provider-wide `lastCheckTimeMillis`. ([Ifb490](https://android-review.googlesource.com/#/q/Ifb490656f5cb6a101dfd8cbec55294dbca81902e))
++
+ ### Version 1.1
+ 
+ #### Version 1.1.0
+@@ -154,11 +180,11 @@ September 09, 2026
+ 
+ **Major features of 1.1.0**
+ 
+-- **Unified Security State Querying ([`SecurityPatchState`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState)):** Provides a unified programmatic view of on-device security patch levels across the system, system modules (Mainline), and kernel.
+-- **Pending Update Discovery ([`queryAllAvailableUpdates()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState#queryAllAvailableUpdates(kotlin.Long)) \& [`fetchAvailableSecurityPatchLevel()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState#fetchAvailableSecurityPatchLevel(kotlin.String,kotlin.Long))):** Aggregates data from registered on-device update providers to discover pending security updates across system components.
+-- **Granular Vulnerability Verification ([`areCvesPatched()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState#areCvesPatched(kotlin.collections.List))):** Checks whether specific CVEs have been resolved on the device, including evaluating vendor supplemental patch records.
+-- **Update Readiness Assessment ([`isDeviceFullyUpdated()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState#isDeviceFullyUpdated())):** Provides high-level checks to evaluate whether a device has installed all available security patches.
+-- **Vulnerability Reporting ([`createVulnerabilityReportUrl()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState#createVulnerabilityReportUrl(android.net.Uri))):** Generates standardized URLs for security bulletins and CVE details.
++- **Unified Security State Querying ([`SecurityPatchState`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState.md.txt)):** Provides a unified programmatic view of on-device security patch levels across the system, system modules (Mainline), and kernel.
++- **Pending Update Discovery ([`queryAllAvailableUpdates()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState.md.txt#queryAllAvailableUpdates(kotlin.Long)) \& [`fetchAvailableSecurityPatchLevel()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState.md.txt#fetchAvailableSecurityPatchLevel(kotlin.String,kotlin.Long))):** Aggregates data from registered on-device update providers to discover pending security updates across system components.
++- **Granular Vulnerability Verification ([`areCvesPatched()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState.md.txt#areCvesPatched(kotlin.collections.List))):** Checks whether specific CVEs have been resolved on the device, including evaluating vendor supplemental patch records.
++- **Update Readiness Assessment ([`isDeviceFullyUpdated()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState.md.txt#isDeviceFullyUpdated())):** Provides high-level checks to evaluate whether a device has installed all available security patches.
++- **Vulnerability Reporting ([`createVulnerabilityReportUrl()`](https://developer.android.com/reference/kotlin/androidx/security/state/SecurityPatchState.md.txt#createVulnerabilityReportUrl(android.net.Uri))):** Generates standardized URLs for security bulletins and CVE details.
+ - **Kotlin \& Java Compatibility:** Complete asynchronous support via Kotlin Coroutines / Flow and Java `ListenableFuture` APIs.
+ 
+ #### Version 1.1.0-rc01
+@@ -635,7 +661,7 @@ The commits included in this version can be found in this [commit log](https://a
+ 
+ **Bug fixes**
+ 
+-- Fixed issue retrieving key/values associated with shared preferences from [`getAll()`](https://developer.android.com/reference/androidx/security/crypto/EncryptedSharedPreferences#getAll()).
++- Fixed issue retrieving key/values associated with shared preferences from [`getAll()`](https://developer.android.com/reference/androidx/security/crypto/EncryptedSharedPreferences.md.txt#getAll()).
+ - Blocked usage of restricted preference keys.
+ - Minor Javadoc updates.
+ 

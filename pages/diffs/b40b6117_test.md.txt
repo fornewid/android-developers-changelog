@@ -1,0 +1,54 @@
+diff --git a/docs/google/play/billing/test.md b/docs/google/play/billing/test.md
+index 53eeb28d..641b3a0a 100644
+--- a/docs/google/play/billing/test.md
++++ b/docs/google/play/billing/test.md
+@@ -614,7 +614,7 @@ Play Billing Lab, you must be a [license tester](https://developer.android.com/g
+ **Step 2 - Acquire the out-of-app product**
+ 
+ - [Featured products](https://developer.android.com/google/play/billing/test.md.txt#featured-products)
+-- [Purchase recommendations](https://developer.android.com/google/play/billing/test.md.txt#purchase-recommendations) (after abandoning a purchase)
++- [Purchase recommendations](https://developer.android.com/google/play/billing/test.md.txt#purchase-recommendations) (after abandoning or completing a purchase)
+ - [Play Games Rewards](https://developer.android.com/google/play/billing/test.md.txt#play-games-rewards)
+ - [Agentic commerce](https://developer.android.com/google/play/billing/test.md.txt#agentic-commerce) (Gemini)
+ 
+@@ -667,6 +667,22 @@ third screen shows a cart with the new item, and the user clicking on
+ the button to complete the purchase. The fourth screen shows the
+ purchase being processed. The fifth screen shows purchase success.](https://developer.android.com/static/images/google/play/billing/play-billing-lab-purchase-recommendation.png) **Figure 13.** Purchase recommendation (abandoned cart) purchase flow.
+ 
++**After a successful purchase:**
++
++1. Restart your app.
++2. Initiate a purchase flow for a one-time product in your app.
++3. Complete the purchase.
++4. Check for the purchase recommendation after the payment successful screen.
++5. Accept the recommendation and complete the purchase.
++
++![Four screens showing a purchase recommendation after a successful
++purchase. The first screen shows the cart for the item the user intends
++to purchase, with the user tapping the button to buy. The second screen
++shows payment success. The third screen shows a recommendation for
++another item, with the user tapping the button to continue. The fourth
++screen shows the cart for the recommended item, with the user tapping
++the button to complete the purchase.](https://developer.android.com/static/images/google/play/billing/play-billing-lab-post-purchase-recommendation.png) **Figure 14.** Purchase recommendation (after a successful purchase) purchase flow.
++
+ ### Play Games Rewards
+ 
+ > [!NOTE]
+@@ -678,7 +694,7 @@ rewards must be [processed](https://developer.android.com/google/play/billing/in
+ first screen the user can selects to grant the reward. The second screen
+ shows the reward being successfully granted by Play, then the user
+ clicks for the reward to be granted again. The third screen shows an
+-error state since the first reward hasn't been properly processed.](https://developer.android.com/static/images/google/play/billing/play-billing-lab-games-rewards-testing.png) **Figure 14.** Play Games Rewards testing flow.
++error state since the first reward hasn't been properly processed.](https://developer.android.com/static/images/google/play/billing/play-billing-lab-games-rewards-testing.png) **Figure 15.** Play Games Rewards testing flow.
+ 
+ ### Agentic commerce
+ 
+@@ -704,7 +720,7 @@ The first screen shows the user entering a prompt that starts with
+ second screen shows Gemini's response with a Google Play card for the
+ product and its price. The third screen shows the Google Play purchase
+ bottom sheet with the product, price, and test payment method, and a
+-button to complete the purchase.](https://developer.android.com/static/images/google/play/billing/play-billing-lab-agentic-commerce.png) **Figure 15.** Agentic commerce purchase flow in Gemini.
++button to complete the purchase.](https://developer.android.com/static/images/google/play/billing/play-billing-lab-agentic-commerce.png) **Figure 16.** Agentic commerce purchase flow in Gemini.
+ 
+ If Gemini doesn't show the product that you configured, check the following:
+ 

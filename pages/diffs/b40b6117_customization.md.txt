@@ -1,0 +1,15 @@
+diff --git a/docs/media/media3/ui/customization.md b/docs/media/media3/ui/customization.md
+index 12300f64..258b84e3 100644
+--- a/docs/media/media3/ui/customization.md
++++ b/docs/media/media3/ui/customization.md
+@@ -6,6 +6,10 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/media/media3/llms.txt
+ 
++Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Customize media player UIs natively in Compose with Media3. [Customize Media3 Compose UI →](https://developer.android.com/media/media3/ui/compose-customization.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
++
++<br />
++
+ Media3 provides a default [`PlayerView`](https://developer.android.com/guide/topics/media/ui/playerview) that provides some customization
+ options.
+ 

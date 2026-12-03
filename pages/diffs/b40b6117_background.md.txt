@@ -1,0 +1,15 @@
+diff --git a/docs/develop/sensors-and-location/location/permissions/background.md b/docs/develop/sensors-and-location/location/permissions/background.md
+index 1134e845..c2befa55 100644
+--- a/docs/develop/sensors-and-location/location/permissions/background.md
++++ b/docs/develop/sensors-and-location/location/permissions/background.md
+@@ -67,10 +67,6 @@ approximate location access in the background as well.
+ For more information about location permissions in Android, view the following
+ materials:
+ 
+-### Codelabs
+-
+-- [Privacy best practices](https://developer.android.com/codelabs/android-privacy-codelab)
+-
+ ### Videos
+ 
+ - [How to find possible background location usage](https://www.youtube.com/watch?v=xTVeFJZQ28c)

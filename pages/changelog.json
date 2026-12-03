@@ -1,5 +1,1050 @@
 [
   {
+    "date": "2026-12-03T15:10:32Z",
+    "commit_hash": "b40b6117",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/android-performance-analyzer\" target=\"_blank\">Android Performance Analyzer (APA)</a>",
+        "path": "android-performance-analyzer.md",
+        "summary": "Updated the Android Performance Analyzer documentation to include download links, file hashes, and sizes for the new Canary version 1.1.0.1-canary1 across Windows, Mac, and Linux, replacing the older 0.10.0-canary6 release. This ensures developers have access to the latest tooling updates and builds.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_android-performance-analyzer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/android-performance-analyzer/release-notes\" target=\"_blank\">Android Performance Analyzer release notes</a>",
+        "path": "android-performance-analyzer/release-notes.md",
+        "summary": "The release notes were updated to introduce version 1.1.0.1-Canary 1 of the Android Performance Analyzer, alongside minor date formatting cleanups for older releases. The new canary version introduces significant feature additions, including AI Agent integration for the Frame Profiler, a new Frame Inspector for analyzing Vulkan command trees and shaders, Vulkan device memory tracking, and thermal state monitoring tools in the System Profiler. It also includes several bug fixes addressing UI issues, frame replay hangs, and GPU settings restoration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android Developers' Blog</a>",
+        "path": "blog.md",
+        "summary": "Added a new blog post regarding Vulkan as an essential standard for high-performance Android gaming by Dohyun Kim, and removed an older post about expanding buyer reach across new surfaces with Google Play by Phalene Gowling and Rejane França.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/10\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/10.md",
+        "summary": "The author documentation was updated to add Product Manager Mayank Jain and remove Developer Relations Engineer Nataraj K R from the authors list, keeping the directory of Android blog contributors current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/11\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/11.md",
+        "summary": "The authors list has been updated to include a new author, Nataraj K R (Developer Relations Engineer), and remove Paul Zhou (Senior Staff Software Engineer). This keeps the Android developer blog's author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/12\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/12.md",
+        "summary": "Updated the authors documentation page by adding Paul Zhou as a Senior Staff Software Engineer and removing Rejane França. This keeps the Android developer blog author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_12.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/13\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/13.md",
+        "summary": "The author documentation was updated to add a new author (Rejane França) and remove another (Sameer Samat). These changes keep the Android blog's author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_13.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/14\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/14.md",
+        "summary": "The authors list in the documentation was updated to include Sameer Samat as President of Android Ecosystem, while Simon Cooke was removed from the list. This matters for keeping the official Android blog author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_14.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/16\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/16.md",
+        "summary": "The authors documentation was updated to add a new author, Tibian Elsheikh (Product Manager), and remove Vladimír Marko (Software Engineer). These changes keep the Android developer blog's author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/17\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/17.md",
+        "summary": "Added a new author profile for Vladimír Marko, a Software Engineer, including their avatar, role, and a link to their posts. This update expands the Android blog's author directory to accurately attribute articles written by the new contributor.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/5\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/5.md",
+        "summary": "Updated the Android blog authors directory on page 5 by adding Dohyun Kim (Game Developer Relations Engineer) and removing Esteban de la Canal. This keeps the contributors list up to date with recent team changes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/7\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/7.md",
+        "summary": "The authors documentation was updated to add author István Nádor and remove author Jonathan Starup. This keeps the Android developer blog author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/8\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/8.md",
+        "summary": "The author list on page 8 has been updated to include Jonathan Starup and remove Loryn Hairston. These adjustments keep the Android developer blog's author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/9\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/9.md",
+        "summary": "The authors documentation was updated to add Loryn Hairston as a Product Marketing Manager and remove Mayank Jain from the author directory. This keeps the Android developer blog's author roster accurate and up-to-date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/dohyun-kim\" target=\"_blank\">Dohyun Kim</a>",
+        "path": "blog/authors/dohyun-kim.md",
+        "summary": "This new author profile page for Dohyun Kim, Game Developer Relations Engineer at Google Play, documents their published articles such as the guide on Vulkan for high-performance Android gaming. It matters because it centralizes contributor insights and links developers directly to essential graphics optimization content.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/how-tos\" target=\"_blank\">How-tos</a>",
+        "path": "blog/categories/how-tos.md",
+        "summary": "The how-tos documentation was updated to add a new blog post entry about Vulkan for high-performance Android gaming by Dohyun Kim, and to remove an older post regarding cloud and hybrid inference in the intelligent Android apps series. This keeps the category page current with the latest developer guides and articles.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_how-tos.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/how-tos/2\" target=\"_blank\">How-tos</a>",
+        "path": "blog/categories/how-tos/2.md",
+        "summary": "The How-tos blog category page was updated to include a new article entry on building intelligent Android apps using cloud and hybrid inference, while removing an older post regarding the AI sample catalog app. This keeps the developer documentation current with the latest AI-focused guides.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/how-tos/3\" target=\"_blank\">How-tos</a>",
+        "path": "blog/categories/how-tos/3.md",
+        "summary": "Updated the How-tos blog category page by adding a new post about exploring AI on Android with a sample catalog app by Thomas Ezan and Ivy Knight, and removing an older post about the Cahier GitHub sample for large screens.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/how-tos/4\" target=\"_blank\">How-tos</a>",
+        "path": "blog/categories/how-tos/4.md",
+        "summary": "Updated the how-tos blog category page by adding a new post introducing \"Cahier\" (a new Android GitHub sample highlighting the beta release of the Ink API for large screen productivity) and removing an older post about creating a spotlight effect with CameraX and Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/how-tos/5\" target=\"_blank\">How-tos</a>",
+        "path": "blog/categories/how-tos/5.md",
+        "summary": "Added a new how-to guide by Jolanda Verhoef titled 'Create a spotlight effect with CameraX and Jetpack Compose' to the documentation. This addition matters as it provides developers with a practical tutorial on combining CameraX and Jetpack Compose with face detection to implement engaging visual effects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest.md",
+        "summary": "Added a new blog post entry titled 'Vulkan: The Essential Standard for High-Performance Android Gaming' by Dohyun Kim, highlighting Vulkan's role in high-performance graphics, while removing an older post about the Googlebook Linux Terminal Preview.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_latest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "The Android blog index was updated to include a new post introducing 'Cahier', a GitHub sample for large-screen productivity showcasing the Ink API beta release, while an older post regarding Android vitals wake lock metrics was removed from this page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "Added a new blog post entry by Alice Yuan titled 'Optimize your app battery using Android vitals wake lock metric' to the latest updates page. This addition helps developers discover best practices for managing wake locks and improving app battery performance using Play Console metrics.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/2\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/2.md",
+        "summary": "The updates to the blog index page include the addition of a new announcement for the 'Googlebook Linux Terminal Preview' introducing a VM-backed environment for AI and development, alongside the removal of an older Jetpack Compose release post.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "Added a new blog post announcement for the Jetpack Compose August '26 stable release by Nick Butcher and removed an older post regarding building a mixed-reality tour guide with Android XR, keeping the latest Android updates and announcements current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "The latest blog updates page was updated to include a new post about building a mixed-reality tour guide using Android XR, the Geospatial API, and Gemini, while an older post regarding Compose-first UI development was removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "Updated the latest blog page to include an announcement about Android UI development shifting to a Compose-first approach by Nick Butcher, while removing an older post regarding Gemma 4.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "Added a new blog post announcement for 'Gemma 4: The new standard for local agentic intelligence on Android' by Matthew McCullough, highlighting its complex reasoning and autonomous tool-calling capabilities. Simultaneously, an older post regarding ecosystem choice and openness by Sameer Samat was removed from the latest updates feed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "The Android blog updates page was modified to include a new product news post titled 'A new era for choice and openness' by Sameer Samat from March 2026, while an older post regarding Androidify on Wear OS from December 2025 was removed. These updates keep the latest developer news feed current with recent announcements and platform updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "The latest Android blog documentation page has been updated to include a new article about bringing Androidify to Wear OS via Watch Face Push, while removing an older post regarding the Play Integrity API. This keeps the developer feed current with the most recent announcements and feature rollouts.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/9\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/9.md",
+        "summary": "The Android latest blog documentation was updated to include a new product announcement regarding the Play Integrity API (\"Stronger threat detection, simpler integration: Protect your growth with the Play Integrity API\") authored by Dom Elliott and Eric Lynch, while an older post about the Cahier GitHub sample was removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-developer-verification-early-access-starts-now-as-we-continue-to-build-with-your-feedback\" target=\"_blank\">Android developer verification: Early access starts now as we continue to build with your feedback</a>",
+        "path": "blog/posts/android-developer-verification-early-access-starts-now-as-we-continue-to-build-with-your-feedback.md",
+        "summary": "The 'Continue reading' section at the end of the blog post was updated to include a recent article on Vulkan high-performance Android gaming while removing an older post about Media3 1.11, keeping the recommended reading list fresh and relevant for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_android-developer-verification-early-access-starts-now-as-we-continue-to-build-with-your-feedback.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/explore-ai-on-android-with-our-sample-catalog-app\" target=\"_blank\">Explore AI on Android with Our Sample Catalog App</a>",
+        "path": "blog/posts/explore-ai-on-android-with-our-sample-catalog-app.md",
+        "summary": "Updated the 'Continue reading' section of the blog post by adding a new recommendation for 'Vulkan: The Essential Standard for High-Performance Android Gaming' by Dohyun Kim and removing an older recommendation regarding in-app agentic workflows. This ensures readers are directed to the most up-to-date and relevant Android development content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_explore-ai-on-android-with-our-sample-catalog-app.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/leveling-guide-for-your-performance-journey\" target=\"_blank\">Leveling Guide for your Performance Journey</a>",
+        "path": "blog/posts/leveling-guide-for-your-performance-journey.md",
+        "summary": "Updated the 'Continue reading' section in the performance journey leveling guide to replace a related article recommendation on R8 DEX code optimization by Breana Tate with a new post about Vulkan for high-performance Android gaming by Dohyun Kim. This ensures readers are directed to the most relevant and up-to-date graphics performance content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_leveling-guide-for-your-performance-journey.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/media3-1-11-whats-new\" target=\"_blank\">Media3 1.11 - What's new?</a>",
+        "path": "blog/posts/media3-1-11-whats-new.md",
+        "summary": "Updated the 'media3-1-11-whats-new.md' documentation to include a new related blog post about Vulkan for high-performance Android gaming and removed an older post regarding cloud and hybrid inference for intelligent apps, keeping the recommended reading section fresh and relevant.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_media3-1-11-whats-new.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/vulkan-high-performance-android-gaming\" target=\"_blank\">Vulkan: The Essential Standard for High-Performance Android Gaming</a>",
+        "path": "blog/posts/vulkan-high-performance-android-gaming.md",
+        "summary": "Added a new developer blog post detailing how Vulkan improves Android gaming performance by reducing CPU overhead, enhancing thermal efficiency, and stabilizing frame rates. It highlights migration strategies for modern engines like Unity and Unreal alongside success stories from studios like Square Enix and Vertigo Games.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/multidex\" target=\"_blank\">Enable multidex for apps with over 64K methods</a>",
+        "path": "build/multidex.md",
+        "summary": "Updated documentation links throughout the multidex guide to point to new URLs for code optimization, keep rules, build variants, and build speed optimization. These link maintenance updates ensure readers are directed to the correct, current documentation paths.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_multidex.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/adaptive-apps/quality-guidelines/core-app-quality\" target=\"_blank\">Core app quality guidelines</a>",
+        "path": "develop/adaptive-apps/quality-guidelines/core-app-quality.md",
+        "summary": "Updated links and text casing in the documentation to correctly reference the 'Adaptive app quality guidelines' and 'Core app quality guidelines', ensuring accurate navigation and consistent terminology across the developer site.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_core-app-quality.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/location/permissions\" target=\"_blank\">Request location permissions</a>",
+        "path": "develop/sensors-and-location/location/permissions.md",
+        "summary": "The location permissions documentation was updated to remove the reference to the 'Privacy best practices' codelab from the related materials section. This cleanup matters to developers as it removes a dead or deprecated link, keeping the resource list up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_permissions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/location/permissions/background\" target=\"_blank\">Request background location</a>",
+        "path": "develop/sensors-and-location/location/permissions/background.md",
+        "summary": "The background location documentation was updated to remove the link to the 'Privacy best practices' codelab from the related materials section, streamlining the list of external resources for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_background.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/location/permissions/runtime\" target=\"_blank\">Request location access at runtime</a>",
+        "path": "develop/sensors-and-location/location/permissions/runtime.md",
+        "summary": "Removed the link to the Privacy best practices codelab from the related materials section in the location runtime permissions documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_runtime.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/text/migrate-state-based\" target=\"_blank\">Migrate to state-based text fields</a>",
+        "path": "develop/ui/compose/text/migrate-state-based.md",
+        "summary": "Added a comprehensive parameter mapping reference table to help developers migrate from value-based `TextField`s to state-based `TextFieldState` overloads. Enhanced explanations on `OutputTransformation` granular edits, updated ViewModel integration notes with specific `savedStateHandle` code snippets, and included additional reference resources at the end of the document.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_migrate-state-based.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/distribute/aep/aep-req-restore-credentials\" target=\"_blank\">AEP guideline: Restore Credentials</a>",
+        "path": "distribute/aep/aep-req-restore-credentials.md",
+        "summary": "Updated the Restore Credentials documentation to clarify backend requirements for federated sign-in. The changes specify that even without user-facing passkeys, backends must expose WebAuthn relying-party endpoints to issue creation challenges and verify assertions during device restore, rather than relying solely on the largeBlob extension workaround.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_aep-req-restore-credentials.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test\" target=\"_blank\">Test your Google Play Billing Library integration</a>",
+        "path": "google/play/billing/test.md",
+        "summary": "Updated the Play Billing test documentation to include instructions and visual aids for testing purchase recommendations triggered after completing a successful purchase, alongside necessary figure numbering adjustments.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_test.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/components/activities/secure-bal\" target=\"_blank\">Activity security</a>",
+        "path": "guide/components/activities/secure-bal.md",
+        "summary": "Removed all Java code snippets from the background activity launch (BAL) documentation, standardizing the code examples to exclusively use Kotlin. Additionally, minor syntax corrections and formatting improvements were applied to the remaining Kotlin snippets.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_secure-bal.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/navigation/navigation-3/get-started\" target=\"_blank\">Core Navigation 3 libraries</a>",
+        "path": "guide/navigation/navigation-3/get-started.md",
+        "summary": "Updated the version of lifecycleViewmodelNav3 from 2.12.0-alpha06 to 2.12.0-alpha07 in the Navigation 3 get-started guide. This ensures developers use the latest library release with recent bug fixes and API updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_get-started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/drawable-resource\" target=\"_blank\">Drawable resources</a>",
+        "path": "guide/topics/resources/drawable-resource.md",
+        "summary": "Updated the drawable resource documentation to remove Java code snippets and references, standardizing code examples and resource references exclusively to Kotlin. Additionally, minor text corrections and terminology updates (such as changing 'datatype' to 'data type') were applied.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_drawable-resource.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/more-resources\" target=\"_blank\">More resource types</a>",
+        "path": "guide/topics/resources/more-resources.md",
+        "summary": "This update modernizes the resource documentation by completely removing Java code snippets and references in favor of idiomatic Kotlin examples. It also updates deprecated API usages, such as switching to resource retrieval methods with theme support and leveraging Kotlin's `use` extension function for safe resource management with `TypedArray`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_more-resources.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\" target=\"_blank\">String resources</a>",
+        "path": "guide/topics/resources/string-resource.md",
+        "summary": "Updated documentation links across the string resources guide to point to local markdown file formats (adding .md.txt extensions) and cleaned up code snippets by removing redundant XML declaration headers and updating function and variable type references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_string-resource.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/autofill/autofill-optimize\" target=\"_blank\">Optimize your app for autofill</a>",
+        "path": "identity/autofill/autofill-optimize.md",
+        "summary": "The documentation for Android Autofill was updated to upgrade the notice regarding the deprecation of `AUTOFILL_HINT_NAME` from a standard note to a warning block. It also adds specific version information (Autofill 1.0.0) and helpful documentation links for both the deprecated constant and its replacement, `AUTOFILL_HINT_PERSON_NAME`, ensuring developers are more prominently alerted to migrate their code.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_autofill-optimize.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/providers/people-directory\" target=\"_blank\">About People Directory</a>",
+        "path": "identity/providers/people-directory.md",
+        "summary": "Introduces the People Provider ecosystem starting in Android 17 QPR2, which acts as a central aggregator for person and group identities across communication apps. It matters because it provides a standardized API surface (`PeopleContract`) allowing communication apps to sync contacts and client apps like system dialers to query unified records and route interactions efficiently.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/providers/people-directory/expose-contacts\" target=\"_blank\">Expose contacts as a People Directory</a>",
+        "path": "identity/providers/people-directory/expose-contacts.md",
+        "summary": "This new documentation page explains how to implement a People Directory in VoIP and communication apps by exposing user identities and reachability capabilities to the system's People Provider ecosystem.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/providers/people-directory/plan\" target=\"_blank\">Plan your People Directory integration</a>",
+        "path": "identity/providers/people-directory/plan.md",
+        "summary": "This new planning guide outlines architectural decisions and best practices for communication apps integrating with the Android People Provider ecosystem, covering data synchronization, photo hosting, capability bitmasks, and security permissions.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/providers/people-directory/query-directories\" target=\"_blank\">Query aggregated People Directories</a>",
+        "path": "identity/providers/people-directory/query-directories.md",
+        "summary": "Added a new guide explaining how client apps like system dialers and contact managers can query the People Provider to fetch unified reachability records and route users into communication flows.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack\" target=\"_blank\">Android Jetpack Dev Resources - Android Developers</a>",
+        "path": "jetpack.md",
+        "summary": "Added the `credentials.agesignals` library to the Jetpack libraries list. This addition expands the Android Credential Manager ecosystem to support age-related signaling features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_jetpack.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/explorer\" target=\"_blank\">Explore the Jetpack libraries by type</a>",
+        "path": "jetpack/androidx/explorer.md",
+        "summary": "Added the new 'credentials.agesignals' library entry to the AndroidX explorer documentation, expanding the Credential Manager ecosystem to support age-related signaling features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_explorer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/a2ui-compose\" target=\"_blank\">A2UI Compose</a>",
+        "path": "jetpack/androidx/releases/a2ui-compose.md",
+        "summary": "Jetpack Compose A2UI renderer has been updated to version 1.0.0-alpha03. This release introduces a new `compose-ui-tooling-preview` artifact for rendering A2UI surfaces inside Compose `@Preview`s, includes significant API restructurings around catalogs and message processors (such as renaming and relocating core catalog and component definition classes), updates property naming conventions, and fixes an `IllegalStateException` bug related to missing dynamic bindings during component animations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_a2ui-compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/a2ui\" target=\"_blank\">A2ui</a>",
+        "path": "jetpack/androidx/releases/a2ui.md",
+        "summary": "Updated the A2UI library documentation to reflect the release of version 1.0.0-alpha03. This update includes dependency updates, structural API changes moving core catalog and component definition classes from `a2ui-engine` to `a2ui-model` with corresponding renames, and security enhancements to `A2uiOpenUrlFunction` to restrict allowed URL schemes and prevent control characters.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_a2ui.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/appfunctions\" target=\"_blank\">appfunctions</a>",
+        "path": "jetpack/androidx/releases/appfunctions.md",
+        "summary": "Android Jetpack AppFunctions has been updated to version 1.1.0-alpha01, introducing new APIs such as `@AppFunctionBehaviorHints` for advisory behavior metadata and an `AppFunctionManager.executeAppFunction` overload accepting `AppInteractionSession`. This release also adds the `appfunctions-evaluation` artifact and fixes a metadata observation bug on API 36.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_appfunctions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/appstate-statestore\" target=\"_blank\">Appstate Statestore</a>",
+        "path": "jetpack/androidx/releases/appstate-statestore.md",
+        "summary": "Released version 1.0.0-alpha04 of the `androidx.appstate.statestore` library and updated dependency snippets. This release introduces a breaking API change by removing the built-in auto-clear behavior from `StateStore.setState`, as well as removing `autoClearKey` and `shouldClearState` from `StateStoreKey`, requiring developers to handle dependent key clearing reactively using listeners.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_appstate-statestore.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/appstate-transform\" target=\"_blank\">Appstate Transform</a>",
+        "path": "jetpack/androidx/releases/appstate-transform.md",
+        "summary": "Updated the Jetpack AppState Transform library documentation to reflect the release of version 1.0.0-alpha04. This includes updating the latest release date, dependency declarations for Gradle (Groovy and Kotlin DSL) across all artifacts (transform, testing, and wasm variants), and adding the release notes entry for version 1.0.0-alpha04.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_appstate-transform.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/benchmark\" target=\"_blank\">Benchmark</a>",
+        "path": "jetpack/androidx/releases/benchmark.md",
+        "summary": "Android Jetpack Benchmark library has been updated to version 1.6.0-alpha03. This release introduces important bug fixes, notably resolving an issue where the `lockClocks` Gradle task would fail on unrooted devices, and relocating R8 keep rules for `BlackHole` and `CpuCounterJni` from benchmark-junit4 to benchmark-common to ensure proper code shrinking.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_benchmark.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/biometric\" target=\"_blank\">Biometric</a>",
+        "path": "jetpack/androidx/releases/biometric.md",
+        "summary": "AndroidX Biometric version 1.4.0 has been promoted to a stable release. This update updates the stable dependency versions for both Java and Kotlin configurations, marking the official release of version 1.4.0 and biometric-compose 1.4.0.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_biometric.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-animation\" target=\"_blank\">Compose Animation</a>",
+        "path": "jetpack/androidx/releases/compose-animation.md",
+        "summary": "Updated the Compose Animation documentation to include release notes for version 1.14.0-alpha02 and patch release 1.13.1. Key updates include bug fixes for `animateValueAsState` invalidation issues and enabling nanosecond precision by default for various animation specs in the 1.14 alpha track.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-animation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-foundation\" target=\"_blank\">Compose Foundation</a>",
+        "path": "jetpack/androidx/releases/compose-foundation.md",
+        "summary": "This update introduces version 1.13.1, featuring a bug fix for LazyLayoutCacheWindow caching equality, and version 1.14.0-alpha02, which adds new feature flags (`ComposeFoundationFlags`) for lazy layouts and text lookahead optimization, fixes crashes in text fields and autofill, and introduces common `ClipEntry` and `ClipMetadata` methods.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-foundation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-material\" target=\"_blank\">Compose Material</a>",
+        "path": "jetpack/androidx/releases/compose-material.md",
+        "summary": "Jetpack Compose Material releases have been updated to include version 1.13.1 as the new stable release and version 1.14.0-alpha02 as the latest alpha release, providing developers with the latest bug fixes and pre-release features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-material.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-material3\" target=\"_blank\">Compose Material 3</a>",
+        "path": "jetpack/androidx/releases/compose-material3.md",
+        "summary": "Released Compose Material 3 version 1.6.0-alpha02 and Material3 A2UI version 1.0.0-alpha03. This update introduces new shape tokens (`Shapes.full`, `Shapes.none`, etc.) and ripple flags, addresses several text field, switch, tooltip, and time picker bug fixes, improves expressive list item performance, aligns typography letter spacing with the M3 spec, and updates A2UI dependency versions with corresponding breaking API changes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-material3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-remote-foundation\" target=\"_blank\">Compose Remote Foundation</a>",
+        "path": "jetpack/androidx/releases/compose-remote-foundation.md",
+        "summary": "Updated the Compose Remote Foundation library documentation to reflect the release of version 1.0.0-alpha08, including updated dependency declarations and release notes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-remote-foundation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-remote\" target=\"_blank\">remote compose</a>",
+        "path": "jetpack/androidx/releases/compose-remote.md",
+        "summary": "Released version 1.0.0-alpha25 of Compose Remote, introducing experimental clip-path support, API modernizations such as sealed state types and scoping interfaces, and critical bug fixes for text measurement, bitmap decoding, and variable emission.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-remote.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-runtime\" target=\"_blank\">Compose Runtime</a>",
+        "path": "jetpack/androidx/releases/compose-runtime.md",
+        "summary": "Jetpack Compose Runtime releases have been updated, introducing version 1.13.1 as the new stable release and 1.14.0-alpha02 as the new alpha release. Version 1.13.1 includes a fix for a race condition in recomposition tracing, while version 1.14.0-alpha02 incorporates this fix alongside snapshot performance optimizations and updated R8 rules.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-runtime.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-ui\" target=\"_blank\">Compose UI</a>",
+        "path": "jetpack/androidx/releases/compose-ui.md",
+        "summary": "This update introduces Compose UI version 1.13.1 (stable) and version 1.14.0-alpha02. The new alpha release brings several API additions and improvements, such as `runOnEachSnapshotApply` for test rule validation, updated reference device specifications with additional media query parameters, accessibility and focus fixes, and various bug fixes addressing text rendering, graphics layer snapshot behaviors, and SurfaceView captures.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-ui.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose\" target=\"_blank\">Compose</a>",
+        "path": "jetpack/androidx/releases/compose.md",
+        "summary": "Updated Jetpack Compose library versions across multiple groups (animation, foundation, material, material3, runtime, and ui), bumping stable releases to 1.13.1 (and material3 to 1.6.0-alpha02 for alpha channels) along with the latest update date to December 02, 2026.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/coordinatorlayout\" target=\"_blank\">Coordinatorlayout</a>",
+        "path": "jetpack/androidx/releases/coordinatorlayout.md",
+        "summary": "Updated the CoordinatorLayout documentation to reflect the release of version 1.4.0-rc01, transitioning the library from beta to the release candidate phase with no changes since the previous beta version.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_coordinatorlayout.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/core\" target=\"_blank\">Core</a>",
+        "path": "jetpack/androidx/releases/core.md",
+        "summary": "AndroidX Core library updates include the release of version 1.20.0-rc01, introducing scoped View extensions for lifecycle-aware removal of ViewTreeObserver listeners, and deprecating certain shortcut builder capabilities. Additionally, version 1.2.0-alpha01 of Core-telecom has been released, adding support for contact URIs and group call attributes in CallAttributesCompat alongside several important audio and disconnect cause bug fixes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_core.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/credentials-agesignals\" target=\"_blank\">Credentials Agesignals</a>",
+        "path": "jetpack/androidx/releases/credentials-agesignals.md",
+        "summary": "Introduces the new Jetpack Credentials Age Signals library with the initial 1.0.0-alpha01 release, adding core models, callbacks, and the AgeSignalManager and AgeSignalProvider APIs to support age verification features.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/dynamicanimation\" target=\"_blank\">Dynamicanimation</a>",
+        "path": "jetpack/androidx/releases/dynamicanimation.md",
+        "summary": "Android released version 1.2.0-alpha01 of the `androidx.dynamicanimation` library, which introduces bug fixes for frame timing in `AnimationHandler` and merges `dynamicanimation-ktx` into the main `dynamicanimation` artifact.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_dynamicanimation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/glance-adaptive\" target=\"_blank\">Glance Adaptive</a>",
+        "path": "jetpack/androidx/releases/glance-adaptive.md",
+        "summary": "Glance Adaptive libraries have been updated to version 1.0.0-alpha06. This release introduces new API changes, notably adding `GlanceAdaptiveAction` and `GlanceAdaptiveActionCallback` to the `glance-adaptive-core` artifact, allowing developers to implement new adaptive interaction patterns.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_glance-adaptive.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/glance-wear\" target=\"_blank\">Glance Wear</a>",
+        "path": "jetpack/androidx/releases/glance-wear.md",
+        "summary": "Glance Wear has been updated to version 1.0.0-alpha24, introducing the new `wear-testing` submodule and new APIs such as the `WearWidgetDocument` constructor and `WearWidgetPreview` overload with support for `@RemoteComposable` backgrounds. Additionally, `WearWidgetBrush` is deprecated in favor of composable backgrounds, resulting in the removal of its associated background lint checks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_glance-wear.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/ink\" target=\"_blank\">ink</a>",
+        "path": "jetpack/androidx/releases/ink.md",
+        "summary": "Jetpack Ink libraries have been updated to version 1.1.0-alpha13. This release introduces new experimental APIs including brush compatibility serialization features, animated stroke APIs, stylus barrel twist data support, and paint animation support for the iOS Metal renderer. It also includes bug fixes for timestamp consistency in InProgressShape and rendering consistency on older Android versions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_ink.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/lifecycle\" target=\"_blank\">Lifecycle</a>",
+        "path": "jetpack/androidx/releases/lifecycle.md",
+        "summary": "Android Jetpack Lifecycle libraries have been updated to version 2.12.0-alpha07. This release introduces API changes such as renaming SavedStateContainer accessors to standard Kotlin operators (get, set, getOrPut, remove) and removing the R type parameter, along with bug fixes like adding system tracing to ViewModelProvider creation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_lifecycle.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/navigation3\" target=\"_blank\">navigation3</a>",
+        "path": "jetpack/androidx/releases/navigation3.md",
+        "summary": "Navigation 3 has been updated to version 1.3.0-alpha06. This release introduces the ResultEventBus.removeAllResults() API for cleaning up cached result channels, updates library dependencies to alpha06, and upgrades to Compose Animation 1.14 to fix shared element transition issues.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_navigation3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/photopicker\" target=\"_blank\">photopicker</a>",
+        "path": "jetpack/androidx/releases/photopicker.md",
+        "summary": "The Photopicker library has been updated to version 1.0.0-beta01. This release promotes key embedded photo picker components—such as EmbeddedPhotoPicker, EmbeddedPhotoPickerState, and rememberEmbeddedPhotoPickerState—to stable APIs by removing the experimental annotation, signaling increased API maturity for developers integrating the library in Compose and Android Views.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_photopicker.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/preference\" target=\"_blank\">Preference</a>",
+        "path": "jetpack/androidx/releases/preference.md",
+        "summary": "Released Version 1.3.0-alpha01 of the Preference library, which merges `preference-ktx` directly into the main `preference` artifact (leaving `-ktx` as an empty compatibility artifact), bumps the minimum SDK requirement to API 23, introduces numerous nullability annotations using JSpecify, updates dependency requirements, and addresses several bug fixes including back-button handling and Android Studio preview loading issues.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_preference.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/savedstate\" target=\"_blank\">Savedstate</a>",
+        "path": "jetpack/androidx/releases/savedstate.md",
+        "summary": "AndroidX SavedState version 1.6.0-alpha07 has been released, updating the latest release date and introducing API changes for SavedStateContainer by renaming accessors to Kotlin operator functions (`operator get`, `operator set`, `getOrPut`, and `remove`) and removing the R type parameter.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_savedstate.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/security\" target=\"_blank\">Security</a>",
+        "path": "jetpack/androidx/releases/security.md",
+        "summary": "Added release notes for androidx.security:security-state-provider:1.1.0-alpha01 and androidx.security:security-state:1.2.0-alpha01. The updates introduce new APIs to support per-component last check timestamps (`getLastCheckTimeMillis`, `setLastCheckTimeMillis`, and `componentLastCheckTimesMillis`), improving granularity for update freshness tracking.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_security.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/test-backup\" target=\"_blank\">Test Backup  |  Jetpack  |  Android Developers</a>",
+        "path": "jetpack/androidx/releases/test-backup.md",
+        "summary": "Updated the Test Backup documentation to include release notes for version 1.0.0-alpha05. This release introduces enhanced test reporting with step execution details, device diagnostics, and failure notices, alongside performance optimizations for local backup and restore flows, logic refinements for app UI handling, and a security upgrade for Guava.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_test-backup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/text-vertical\" target=\"_blank\">text-vertical</a>",
+        "path": "jetpack/androidx/releases/text-vertical.md",
+        "summary": "AndroidX text-vertical library has been updated to version 1.0.0-rc01, bringing important bug fixes for VerticalText and VerticalTextLayout regarding column measurements, text clipping, and edge-case crashes with empty ranges or ruby/tate-chu-yoko runs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_text-vertical.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/transition\" target=\"_blank\">Transition</a>",
+        "path": "jetpack/androidx/releases/transition.md",
+        "summary": "Added release notes for Transition version 1.8.0-alpha01, which merges `transition-ktx` directly into the main transition artifact, leaving `transition-ktx` as an empty compatibility artifact. Various documentation links were also updated.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_transition.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/wear-compose-remote\" target=\"_blank\">Wear Remote Compose Material 3</a>",
+        "path": "jetpack/androidx/releases/wear-compose-remote.md",
+        "summary": "Released Wear Compose Remote Material3 version 1.0.0-alpha17, introducing several API updates and bug fixes. Key changes include relocating time string utilities to `RemoteTimeDefaults`, updating font variation and content scale parameters to use remote-specific equivalents (`RemoteFontVariation.Settings` and `RemoteContentScale`), fixing asymmetric expansion in `RemoteButtonGroup`, updating image button scrims to respect custom and dynamic themes via `RemoteMaterialTheme`, and passing `enabled: RemoteBoolean` directly to `RemoteModifier.clickable` across interactive components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_wear-compose-remote.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/wear-compose\" target=\"_blank\">Wear Compose</a>",
+        "path": "jetpack/androidx/releases/wear-compose.md",
+        "summary": "Released Wear Compose version 1.8.0-alpha05, introducing new APIs such as `snapSegmentThreshold` on `TransformingLazyColumnVisibleItemInfo` and `DrawCurvedToEdgeDefaults.Anchor`. This update also includes numerous bug fixes for `TransformingLazyColumn`, `AppScaffold`, and navigation components, alongside performance improvements for `ScalingLazyColumn` and reduced memory usage in Material 3 typography.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_wear-compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/web\" target=\"_blank\">Web</a>",
+        "path": "jetpack/androidx/releases/web.md",
+        "summary": "AndroidX Web library has been updated to version 1.0.0-alpha02, introducing the new `androidx.web:web-compose` artifact alongside version bumps for core web components. This release adds new APIs such as `WebSurface`, `retainWebContent`, `WebViewBridge`, and `WebChromeClientBridge`, and updates `WebFeature.WEB_CONTENT` to require a newer WebView version with bug fixes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_web.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/webkit\" target=\"_blank\">Webkit</a>",
+        "path": "jetpack/androidx/releases/webkit.md",
+        "summary": "AndroidX Webkit version 1.19.0-alpha03 has been released. This update introduces new APIs such as `NavigationParameters.Builder#setReferrer`, `androidx.webkit.WebGPU.getWGPUProcGetProcAddress`, and `SharedArrayBuffer` support for web messages. Additionally, it fixes a `NullPointerException` in `WebViewAssetLoader` when handling opaque or malformed URIs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_webkit.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/xr-glimmer\" target=\"_blank\">Jetpack Compose Glimmer</a>",
+        "path": "jetpack/androidx/releases/xr-glimmer.md",
+        "summary": "Jetpack Compose Glimmer has been updated to version 1.0.0-alpha23. This release introduces new determinate and indeterminate progress indicators (including linear wavy variants), refactors several color calculation methods in button, toggle button, and surface defaults to be non-composable, removes unselected indicator alpha properties for pagers, and limits `ButtonGroup` scrolling to one item per gesture. Additionally, the underlying `compileSdk` requirement has been bumped to 37.2.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_xr-glimmer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions\" target=\"_blank\">AndroidX releases</a>",
+        "path": "jetpack/androidx/versions.md",
+        "summary": "Updated AndroidX library versions across multiple artifact groups for the December 02, 2026 release cycle. Notable updates include new alpha releases for the A2UI protocol, appfunctions, appstate, benchmark, and Jetpack Compose (such as animation, foundation, material, material3, runtime, and ui moving to stable patch 1.13.1 and alpha02), as well as biometric reaching stable version 1.4.0.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_versions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/all-channel\" target=\"_blank\">Recent Release Notes</a>",
+        "path": "jetpack/androidx/versions/all-channel.md",
+        "summary": "The Jetpack library release notes were updated to include a new batch of updates for December 02, 2026. This release introduces new alpha, beta, rc, and stable versions across various AndroidX libraries, notably adding updates for Compose (Animation, Foundation, Material, Runtime, UI), Navigation3, Lifecycle, Biometric, and several XR and Wear components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_all-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/alpha-channel\" target=\"_blank\">Alpha Releases</a>",
+        "path": "jetpack/androidx/versions/alpha-channel.md",
+        "summary": "Added a new release entry for December 02, 2026, detailing alpha-channel updates across various Jetpack and AndroidX libraries, including Compose (Animation, Foundation, Material, Runtime, UI), Lifecycle, Navigation3, Benchmark, and XR Glimmer components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_alpha-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/beta-channel\" target=\"_blank\">Beta Releases</a>",
+        "path": "jetpack/androidx/versions/beta-channel.md",
+        "summary": "Added release notes for Photopicker Version 1.0.0-beta01 under the December 02, 2026 entry. This matters for developers tracking the latest beta releases of Jetpack libraries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_beta-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/rc-channel\" target=\"_blank\">RC Releases</a>",
+        "path": "jetpack/androidx/versions/rc-channel.md",
+        "summary": "Added release candidate entries for December 02, 2026, including updates for Coordinatorlayout (1.4.0-rc01), Core libraries (1.20.0-rc01), and Text-Vertical (1.0.0-rc01). This documentation update keeps developers informed about the latest stable-bound artifacts approaching official release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_rc-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/stable-channel\" target=\"_blank\">Stable Releases</a>",
+        "path": "jetpack/androidx/versions/stable-channel.md",
+        "summary": "Added release entries for December 02, 2026, documenting stable updates to AndroidX Biometric 1.4.0, several core Compose libraries (Animation, Foundation, Material, Runtime, and UI) at version 1.13.1, and Wear Ongoing 1.1.1. This matters for developers tracking the latest stable AndroidX and Jetpack Compose dependency updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_stable-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/kotlin/multiplatform\" target=\"_blank\">Kotlin Multiplatform</a>",
+        "path": "kotlin/multiplatform.md",
+        "summary": "Updated the KMP library release table to reflect the latest versions as of December 02, 2026. This includes bumping alpha versions for Compose runtime, Lifecycle/ViewModel, Navigation3, and SavedState to bring developers the newest multiplatform enhancements and bug fixes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_multiplatform.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/latest-updates\" target=\"_blank\">Android latest updates</a>",
+        "path": "latest-updates.md",
+        "summary": "Updated the Jetpack library releases list, Wear OS version info, and Compose Maven group versions for December 2026. This includes new stable and alpha releases for libraries like Compose, Media3, Lifecycle, Navigation3, and Wear ongoing, ensuring developers have the latest tracking information for compatibility and testing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_latest-updates.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3\" target=\"_blank\">Introduction to Jetpack Media3</a>",
+        "path": "media/media3.md",
+        "summary": "The Media3 documentation has been updated to include comprehensive details about new Compose UI components, such as Material3 Compose composables (`Player`, `MiniController`, `ContentFrame`, and `PlayerSurface`). Additionally, documentation links throughout the file were updated to point to the new developer.android.com/media URLs, minor grammatical clarifications were made for `MediaController` and `MediaBrowser`, and new links were added to the 'Useful links' section including the Media3 Compose demo app.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_media3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/cast/create-castplayer\" target=\"_blank\">Getting started with CastPlayer</a>",
+        "path": "media/media3/cast/create-castplayer.md",
+        "summary": "Updated the CastPlayer integration documentation to reflect modern Media3 initialization patterns. This includes replacing the legacy manifest-based options provider with explicit `Cast.initialize()` calls in the Application class, adding support for the new `media3-ui-compose-material3` dependency, updating Compose-based `MediaRouteButton` state hoisting examples, and documenting Android API level 37+ requirements for system output switchers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_create-castplayer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/cast/customize-castoptions\" target=\"_blank\">Configure Cast options</a>",
+        "path": "media/media3/cast/customize-castoptions.md",
+        "summary": "Updated the Cast configuration documentation to recommend using `Cast.initialize()` with `CastParams` instead of the legacy manifest-based `OptionsProvider`. This new programmatic approach prevents conflicts with Media3's built-in media session management, supports remote-to-local playback transfer, integrates with the system output switcher on API 37+, and provides Kotlin and Java code snippets for implementation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_customize-castoptions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer/hello-world\" target=\"_blank\">Getting started</a>",
+        "path": "media/media3/exoplayer/hello-world.md",
+        "summary": "The Hello World documentation for ExoPlayer/Media3 was updated to improve the Jetpack Compose UI integration guide, adding best practices for handling the `showControls` state with the `Player` composable and ensuring correct API annotations. Additionally, playlist navigation method names were updated to match the current Media3 API, and comments were added to clarify UI dependency choices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_hello-world.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer/live-streaming\" target=\"_blank\">Live streaming</a>",
+        "path": "media/media3/exoplayer/live-streaming.md",
+        "summary": "The live-streaming documentation was updated to reflect API changes in Media3, replacing `Player.isCurrentWindowLive` and `Player.isCurrentWindowDynamic` with `Player.isCurrentMediaItemLive` and `Player.isCurrentMediaItemDynamic`. Additionally, the description of the `ProgressSlider` composable's behavior was refined to better explain how it keeps playback position steady relative to the sliding window.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_live-streaming.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer/scrubbing\" target=\"_blank\">Scrubbing mode</a>",
+        "path": "media/media3/exoplayer/scrubbing.md",
+        "summary": "The scrubbing documentation has been updated to reflect new behavior in Jetpack Compose's `media3-ui-compose-material3` library. Specifically, `ProgressSlider` now automatically applies a 2dp width-based fractional seek tolerance in `ExoPlayer`'s `ScrubbingModeParameters` when connected to an ExoPlayer and clears it on disposal, while also providing an experimental `scrubbingEnabled = false` opt-out parameter. The text clarifies that `ProgressSlider` manages this tolerance automatically (overwriting manual values), whereas custom scrubbers or `PlayerView` still require manual configuration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_scrubbing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/androidtv\" target=\"_blank\">Android TV</a>",
+        "path": "media/media3/ui/androidtv.md",
+        "summary": "The Android TV documentation for Media3 was updated to clarify how to handle D-pad navigation and focus management when using Compose. It now explicitly details how to wrap PlayerView in an AndroidView or use the native Player composable from media3-ui-compose-material3, including how control slots are structured with focus groups and how to manage visibility and initial focus using the experimental Player API.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_androidtv.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/compose-customization\" target=\"_blank\">Core Compose</a>",
+        "path": "media/media3/ui/compose-customization.md",
+        "summary": "Updated the Jetpack Media3 Compose UI documentation to include new components such as `PlaybackSpeedControl`, `ProgressIndicator`, `CurrentMediaItemBox`, `ErrorText`, and `MiniController`. The update also refreshes reference links, details new animation behavior for control slot visibility via `showControls`, and updates code snippets to use the latest composable APIs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-customization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/compose-material3\" target=\"_blank\">Material3 Compose</a>",
+        "path": "media/media3/ui/compose-material3.md",
+        "summary": "The documentation for the `media3-ui-compose-material3` library has been updated to include new features such as error overlays, subtitles, customization via `PlayerDefaults`, the `MiniController` component, and new buttons like `PlaybackSpeedToggleButton`. It also provides updated code snippets demonstrating how to handle control visibility using the experimental API and how to implement custom layouts and themes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose-material3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/compose\" target=\"_blank\">Getting started with Compose-based UI</a>",
+        "path": "media/media3/ui/compose.md",
+        "summary": "Updated the Media3 Compose documentation to include stability notes regarding `@UnstableApi` and `@ExperimentalApi` annotations. It also expands details on foundational components (such as `Artwork` and unstyled state-container composables in `media3-ui-compose`), clarifies the full playback features of the Material3 `Player` composable, adjusts dependencies, and adds links to new related guides.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/customization\" target=\"_blank\">UI customizations</a>",
+        "path": "media/media3/ui/customization.md",
+        "summary": "Added a promotional callout promoting Jetpack Compose as the recommended UI toolkit for Android, along with a link to the new Media3 Compose UI customization documentation and a logo image.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_customization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/overview\" target=\"_blank\">Media3 UI modules</a>",
+        "path": "media/media3/ui/overview.md",
+        "summary": "The Media3 UI documentation was updated to reflect the presence of three UI modules instead of two, distinguishing between the core Jetpack Compose UI module and the Material3 variant. It now explicitly advises developers to avoid wrapping `PlayerView` in Compose's `AndroidView` and expands the note on feature parity gaps—such as missing built-in controller features, ad overlays, and advanced styling—to help developers decide when to stick with `PlayerView`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/playerview\" target=\"_blank\">Getting started with Views-based UI</a>",
+        "path": "media/media3/ui/playerview.md",
+        "summary": "Added a promotional banner for Jetpack Compose along with a critical usage note advising developers not to wrap `PlayerView` in Compose's `AndroidView`. Instead, it clarifies when to continue using `PlayerView` (for existing View-based UIs or features lacking Compose parity, such as built-in controllers, ad overlays, and advanced subtitle styling) and points them to the new Media3 Compose documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_playerview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/surface\" target=\"_blank\">Surface types</a>",
+        "path": "media/media3/ui/surface.md",
+        "summary": "Updated the Media3 surface documentation to reflect modern API usages and requirements. The changes remove outdated pre-Android 7.0 animation workarounds (since Media3 1.12+ requires API level 24 or higher), update display metrics APIs to recommend WindowManager.getCurrentWindowMetrics() for API level 30 and higher, clarify TextureView use cases (such as transformations and alpha blending), and clean up Compose-related API links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_surface.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio\" target=\"_blank\">Download Android Studio</a>",
+        "path": "studio.md",
+        "summary": "Updated Android Studio wallpaper preview and download assets to version 3. Cleaned up the command-line tools download links and tables by removing explicit build version numbers (such as `-15859902`) and file sizes/checksums, pointing users directly to the generic latest versions across all platforms.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/install\" target=\"_blank\">Install Android Studio</a>",
+        "path": "studio/install.md",
+        "summary": "Updated the download URLs and filenames for the Android Command Line Tools across all platforms (Linux, macOS Intel, macOS ARM, and Windows) to point to the generic latest version packages instead of the specific build ID 15859902. This ensures users always download the most up-to-date command line tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_install.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases\" target=\"_blank\">Android Studio Rabbit 2</a>",
+        "path": "studio/releases.md",
+        "summary": "Updated the download URLs and filenames for the Android Command Line Tools across Linux, Mac (Intel), Mac (ARM), and Windows platforms to use the generic 'latest.zip' naming convention instead of version-specific identifiers (15859902). This ensures users always download the most recent version directly from the standard links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_releases.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/architecture/views/resources/runtime-changes-views\" target=\"_blank\">Handle configuration changes (views)</a>",
+        "path": "topic/architecture/views/resources/runtime-changes-views.md",
+        "summary": "Updated documentation links to include local .md.txt references and cleaned up code examples for handling configuration changes in Kotlin, specifically correcting the keyboard visibility logic in the onConfigurationChanged snippet while removing Java-specific code.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_runtime-changes-views.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/dependency-injection/dagger-android\" target=\"_blank\">Using Dagger in Android apps</a>",
+        "path": "training/dependency-injection/dagger-android.md",
+        "summary": "Removed all Java code snippets from the Dagger documentation, standardizing the guide entirely on Kotlin. This streamlines the examples and keeps the tutorial focused on modern Android development practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_dagger-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/dependency-injection/dagger-basics\" target=\"_blank\">Dagger basics</a>",
+        "path": "training/dependency-injection/dagger-basics.md",
+        "summary": "Removed all Java code snippets from the Dagger documentation, standardizing the examples to Kotlin only. Additionally, internal documentation links were updated to target `.md.txt` formats.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_dagger-basics.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/dependency-injection/dagger-multi-module\" target=\"_blank\">Using Dagger in multi-module apps</a>",
+        "path": "training/dependency-injection/dagger-multi-module.md",
+        "summary": "Removed all Java code snippets from the Dagger multi-module documentation, leaving only the Kotlin examples. This streamlines the guide to focus exclusively on modern Android development practices with Kotlin.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_dagger-multi-module.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/compose\" target=\"_blank\">Use Jetpack Compose on Wear OS</a>",
+        "path": "training/wearables/compose.md",
+        "summary": "Updated the dependency version for `androidx.compose.ui:ui-tooling-preview` from 1.13.0 to 1.13.1 in the Wear OS Compose documentation. This ensures developers use the latest patch version containing bug fixes and improvements for Compose previews.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/compose/navigation3\" target=\"_blank\">Navigation 3</a>",
+        "path": "training/wearables/compose/navigation3.md",
+        "summary": "Updated the core Navigation 3 dependency versions (navigation3-runtime and navigation3-ui) from version 1.3.0-alpha05 to 1.3.0-alpha06 in the setup guide. This ensures developers use the latest library fixes and API updates when building Wear OS navigation with Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_navigation3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/compose/previews\" target=\"_blank\">Preview your UI in Compose for Wear OS</a>",
+        "path": "training/wearables/compose/previews.md",
+        "summary": "Updated the dependency version for `androidx.wear.compose:compose-ui-tooling` from `1.8.0-alpha04` to `1.8.0-alpha05` in the Wear OS Compose previews documentation. This ensures developers use the latest alpha release containing the `@WearPreview*` multipreview annotations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_previews.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/notifications/ongoing-activity\" target=\"_blank\">Display ongoing activities</a>",
+        "path": "training/wearables/notifications/ongoing-activity.md",
+        "summary": "Updated the `androidx.wear:wear-ongoing` dependency version from 1.1.0 to 1.1.1 in the Ongoing Activity API documentation. This matters to developers as it ensures they use the latest stable release containing bug fixes and improvements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_ongoing-activity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/status-bar\" target=\"_blank\">Coordinate your UI with the system status bar</a>",
+        "path": "training/wearables/status-bar.md",
+        "summary": "Updated the Wear Compose dependency versions from 1.8.0-alpha04 to 1.8.0-alpha05 across the documentation and code snippets to reflect the latest release required for system status bar support on Wear OS.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_status-bar.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/versions/7-1\" target=\"_blank\">Wear OS 7.1</a>",
+        "path": "training/wearables/versions/7-1.md",
+        "summary": "This new documentation page introduces Wear OS 7.1, based on Android 17 QPR2 (API level 37.2), detailing key platform enhancements like third-party media controls for bridged phone sessions, notification ranking sync with AI summaries, tethered call audio focus, and one-handed gesture support.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/versions/emulator/2026/12\" target=\"_blank\">Wear OS 7.1 stable emulator for December 2026</a>",
+        "path": "training/wearables/versions/emulator/2026/12.md",
+        "summary": "Introduces documentation for the Wear OS 7.1 stable emulator (based on Android 17 QPR2, API level 37.2), detailing its capabilities like one-handed gesture simulation and setup instructions for Android Studio.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/widgets/get_started\" target=\"_blank\">Get started with widgets</a>",
+        "path": "training/wearables/widgets/get_started.md",
+        "summary": "Updated the Wear OS widget dependencies in the 'get_started.md' guide to reflect the latest library versions (incrementing Remote Compose and Glance Wear libraries to alpha25/alpha24 and Material3 to alpha17). This ensures developers copy-paste up-to-date and compatible versions when setting up their projects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_get_started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/wear\" target=\"_blank\">Wear OS</a>",
+        "path": "wear.md",
+        "summary": "The Wear OS documentation was updated to reference Wear OS 7.1 instead of Wear OS 7, highlighting new features such as third-party media controls for bridged phone sessions, notification ranking sync, and emulator support for one-handed gestures. Additionally, outdated gallery links in the introductory section were corrected.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b40b6117_wear.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-02T15:10:30Z",
     "commit_hash": "ce70b3de",
     "entries": [

@@ -1,0 +1,71 @@
+diff --git a/docs/jetpack/androidx/releases/photopicker.md b/docs/jetpack/androidx/releases/photopicker.md
+index 13ecabbb..85ccdebf 100644
+--- a/docs/jetpack/androidx/releases/photopicker.md
++++ b/docs/jetpack/androidx/releases/photopicker.md
+@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/photopicker
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
++
+ # photopicker
+ 
+ This library provides an integration for Compose and Android Views for the embedded photo picker.
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| October 21, 2026 | - | - | - | [1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/photopicker#1.0.0-alpha03) |
++| December 02, 2026 | - | - | [1.0.0-beta01](https://developer.android.com/jetpack/androidx/releases/photopicker.md.txt#1.0.0-beta01) | - |
+ 
+ ## Declaring dependencies
+ 
+@@ -26,9 +28,9 @@ your app or module:
+ ```groovy
+ dependencies {
+     // For apps using Compose
+-    implementation "androidx.photopicker:photopicker-compose:1.0.0-alpha03"
++    implementation "androidx.photopicker:photopicker-compose:1.0.0-beta01"
+     // For apps using Android views
+-    implementation "androidx.photopicker:photopicker:1.0.0-alpha03"
++    implementation "androidx.photopicker:photopicker:1.0.0-beta01"
+ }
+     
+ ```
+@@ -38,9 +40,9 @@ dependencies {
+ ```kotlin
+ dependencies {
+     // For apps using Compose
+-    implementation("androidx.photopicker:photopicker-compose:1.0.0-alpha03")
++    implementation("androidx.photopicker:photopicker-compose:1.0.0-beta01")
+     // For apps using Android views
+-    implementation("androidx.photopicker:photopicker:1.0.0-alpha03")
++    implementation("androidx.photopicker:photopicker:1.0.0-beta01")
+ }
+     
+ ```
+@@ -64,6 +66,16 @@ There are no release notes for this artifact.
+ 
+ ## Version 1.0
+ 
++### Version 1.0.0-beta01
++
++December 02, 2026
++
++`androidx.photopicker:photopicker-*:1.0.0-beta01` is released. Version 1.0.0-beta01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..5086ec67fb0ed9263046241f1efff502af9cf5ba/photopicker).
++
++**API Changes**
++
++- Removed `ExperimentalPhotoPickerComposeApi` and promoted `EmbeddedPhotoPicker`, `EmbeddedPhotoPickerState`, and `rememberEmbeddedPhotoPickerState` to stable APIs. ([I6b244](https://android-review.googlesource.com/#/q/I6b244db7e1aa77405719bc7df678720324f94a5c), [b/467142973](https://issuetracker.google.com/issues/467142973))
++
+ ### Version 1.0.0-alpha03
+ 
+ October 21, 2026
+@@ -112,7 +124,7 @@ June 4, 2025
+ 
+ **New Features**
+ 
+-- The initial alpha release of androidx implementations of the [Embedded PhotoPicker](https://developer.android.com/reference/android/widget/photopicker/package-summary) that enable both View based and Compose based applications to easily integrate with the Embedded Photopicker service.
++- The initial alpha release of androidx implementations of the [Embedded PhotoPicker](https://developer.android.com/reference/android/widget/photopicker/package-summary.md.txt) that enable both View based and Compose based applications to easily integrate with the Embedded Photopicker service.
+ 
+ **API Changes**
+ 

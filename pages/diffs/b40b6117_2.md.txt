@@ -1,0 +1,32 @@
+diff --git a/docs/blog/latest/2.md b/docs/blog/latest/2.md
+index 48f38758..a87a0938 100644
+--- a/docs/blog/latest/2.md
++++ b/docs/blog/latest/2.md
+@@ -9,6 +9,13 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Cyrus Stoller's profile](https://developer.android.com/static/blog/assets/unnamed_26_f996d1f7cf_2bofD0.webp)](https://developer.android.com/blog/authors/cyrus-stoller.md.txt) 12 Oct 2026 12 Oct 2026 ![](https://developer.android.com/static/blog/assets/1006_ABL_141_Strapi_1_540d64279e_Z1veewf.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Introducing the Googlebook Linux Terminal Preview: A VM-Backed Environment for AI and Development](https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm.md.txt) With Googlebook, we're excited to help users express themselves and gain access to these tools.
++  [Cyrus Stoller](https://developer.android.com/blog/authors/cyrus-stoller.md.txt) • 2 min read
++  - [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
+ - [![View Simona Milanovic's profile](https://developer.android.com/static/blog/assets/Screenshot_2026_05_19_at_9_30_31_AM_4ebf3b750d_OxFbo.webp)](https://developer.android.com/blog/authors/simona-milanovic.md.txt) 02 Oct 2026 02 Oct 2026 ![](https://developer.android.com/static/blog/assets/ABL_135_Android_CLI_and_Android_skills_Strapi_d22702426a_ZIUXgH.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Device Streaming and Android skills - available in Android CLI](https://developer.android.com/blog/posts/android-cli-device-streaming-and-skills.md.txt)
+@@ -161,13 +168,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+   - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+   - [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
+   - +1 ↩
+-- [![View Nick Butcher's profile](https://developer.android.com/static/blog/assets/Nick_Butcher_5393f4552a_2d47S.webp)](https://developer.android.com/blog/authors/nick-butcher.md.txt) 11 Aug 2026 11 Aug 2026 ![](https://developer.android.com/static/blog/assets/Social_Android_Jetpack_Compose_January_24_ba31d9063b_ZrjgNw.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [What's new in the Jetpack Compose August '26 release](https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-august-26-release.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-august-26-release.md.txt) Today, the Jetpack Compose August '26 release is stable!
+-  [Nick Butcher](https://developer.android.com/blog/authors/nick-butcher.md.txt) • 5 min read
+-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+ [arrow_back](https://developer.android.com/blog/latest.md.txt)
+ 
+ #### Page 2
