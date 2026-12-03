@@ -8,18 +8,18 @@ A string resource provides text strings for your application with optional text
 styling and formatting. There are three types of resources that can provide
 your application with strings:
 
-[**String**](https://developer.android.com/guide/topics/resources/string-resource#String)
+[**String**](https://developer.android.com/guide/topics/resources/string-resource.md.txt#String)
 :   XML resource that provides a single string.
 
-[**String Array**](https://developer.android.com/guide/topics/resources/string-resource#StringArray)
+[**String Array**](https://developer.android.com/guide/topics/resources/string-resource.md.txt#StringArray)
 :   XML resource that provides an array of strings.
 
-[**Quantity Strings (Plurals)**](https://developer.android.com/guide/topics/resources/string-resource#Plurals)
+[**Quantity Strings (Plurals)**](https://developer.android.com/guide/topics/resources/string-resource.md.txt#Plurals)
 :   XML resource that carries different strings for pluralization.
 
 All strings are capable of applying some styling markup and formatting
 arguments. For information about styling and formatting strings, see the
-section about [Formatting and Styling](https://developer.android.com/guide/topics/resources/string-resource#FormattingAndStyling).
+section about [Formatting and Styling](https://developer.android.com/guide/topics/resources/string-resource.md.txt#FormattingAndStyling).
 
 ## String
 
@@ -36,7 +36,7 @@ file location:
     resource ID.
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/java/lang/String`.
+:   Resource pointer to a `String`.
 
 resource reference:
 :
@@ -66,7 +66,7 @@ elements:
 
     `<string>`
     :   A string, which can include styling tags. Beware that you must escape apostrophes and
-        quotation marks. For more information about how to properly style and format your strings see [Formatting and Styling](https://developer.android.com/guide/topics/resources/string-resource#FormattingAndStyling), below.
+        quotation marks. For more information about how to properly style and format your strings see [Formatting and Styling](https://developer.android.com/guide/topics/resources/string-resource.md.txt#FormattingAndStyling), below.
 
         attributes:
 
@@ -78,15 +78,16 @@ elements:
 example:
 :   XML file saved at `res/values/strings.xml`:
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <resources>
         <string name="hello">Hello!</string>
     </resources>
     ```
 
 
-    This application code retrieves a string from inside a composable with `https://developer.android.com/develop/ui/compose/resources#strings`:
+    This application code retrieves a string from inside a composable with `stringResource()`:
+
 
     ```kotlin
     @Composable
@@ -122,7 +123,7 @@ file location:
     resource ID.
 
 compiled resource datatype:
-:   Resource pointer to an array of `https://developer.android.com/reference/java/lang/String`s.
+:   Resource pointer to an array of `String`s.
 
 resource reference:
 :
@@ -165,7 +166,7 @@ elements:
     :   A string, which can include styling tags. The value can be a reference to another
         string resource. Must be a child of a `<string-array>` element. Beware that you
         must escape apostrophes and
-        quotation marks. See [Formatting and Styling](https://developer.android.com/guide/topics/resources/string-resource#FormattingAndStyling), below, for
+        quotation marks. See [Formatting and Styling](https://developer.android.com/guide/topics/resources/string-resource.md.txt#FormattingAndStyling), below, for
         information about how to properly style and format your strings.
 
         No attributes.
@@ -174,8 +175,8 @@ elements:
 example:
 :   XML file saved at `res/values/strings.xml`:
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <resources>
         <string-array name="planets_array">
             <item>Mercury</item>
@@ -193,7 +194,7 @@ example:
     ```kotlin
     @Composable
     fun PlanetList() {
-        val planets: Array =
+        val planets: Array<String> =
             stringArrayResource(R.array.planets_array)
         // Render the array, e.g. inside a LazyColumn.
     }
@@ -214,7 +215,7 @@ distinctions. The full set supported by Android is `zero`, `one`, `two`, `few`,
 
 The rules for deciding which case to use for a given language and quantity can
 be very complex, so Android provides you with methods such as
-[`pluralStringResource()`](https://developer.android.com/develop/ui/compose/resources#string-plurals) to select the appropriate resource for you.
+[`pluralStringResource()`](https://developer.android.com/develop/ui/compose/resources.md.txt#string-plurals) to select the appropriate resource for you.
 
 Although historically called "quantity strings" (and still called that in API),
 quantity strings should *only* be used for plurals. It would be a mistake to
@@ -248,7 +249,7 @@ It's often possible to avoid quantity strings by using quantity-neutral
 formulations such as "Books: 1". This makes your life and your translators'
 lives easier, if it's an acceptable style for your application.
 
-On API 24+ you can use the much more powerful ICU [`MessageFormat`](https://developer.android.com/reference/kotlin/android/icu/text/MessageFormat)
+On API 24+ you can use the much more powerful ICU [`MessageFormat`](https://developer.android.com/reference/kotlin/android/icu/text/MessageFormat.md.txt)
 class instead.
 
 > [!NOTE]
@@ -324,7 +325,6 @@ example:
 :   XML file saved at `res/values/strings.xml`:
 
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <resources>
         <plurals name="numberOfSongsAvailable">
             <!--
@@ -343,7 +343,6 @@ example:
     XML file saved at `res/values-pl/strings.xml`:
 
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <resources>
         <plurals name="numberOfSongsAvailable">
             <item quantity="one">Znaleziono %d piosenkę.</item>
@@ -353,7 +352,7 @@ example:
     </resources>
     ```
 
-    This application code retrieves a plural string from inside a composable with `https://developer.android.com/develop/ui/compose/resources#string-plurals`:
+    This application code retrieves a plural string from inside a composable with `pluralStringResource()`:
 
     ```kotlin
     @Composable
@@ -368,11 +367,11 @@ example:
     }
     ```
 
-    When using the `https://developer.android.com/develop/ui/compose/resources#string-plurals` function, you need to pass the `count` twice if your string includes
-    [string formatting](https://developer.android.com/guide/topics/resources/string-resource#FormattingAndStyling) with a number. For example, for the string
+    When using the `pluralStringResource()` function, you need to pass the `count` twice if your string includes
+    [string formatting](https://developer.android.com/guide/topics/resources/string-resource.md.txt#FormattingAndStyling) with a number. For example, for the string
     `%d songs found`, the first `count` parameter selects the appropriate plural string and
     the second `count` parameter is inserted into the `%d` placeholder. If your plural
-    strings do not include string formatting, you don't need to pass the third parameter to `https://developer.android.com/develop/ui/compose/resources#string-plurals`.
+    strings do not include string formatting, you don't need to pass the third parameter to `pluralStringResource`.
 
     **Note:** To retrieve a plural string outside of a composable function, use `context.resources.getQuantityString(R.plurals.numberOfSongsAvailable, count, count)`.
 
@@ -422,12 +421,16 @@ If you need to format your strings, then you can do so by putting your format
 arguments in the string resource, as demonstrated by the following example
 resource.
 
+
 ```xml
 <string name="welcome_messages">Hello, %1$s! You have %2$d new messages.</string>
 ```
 
+<br />
+
 This application code formats the string from inside a composable by passing
 arguments directly into `stringResource()`:
+
 
 ```kotlin
 @Composable
@@ -442,16 +445,20 @@ fun WelcomeMessage(username: String, mailCount: Int) {
 }
 ```
 
+<br />
+
 ### Styling with HTML markup
 
 You can add styling to your strings with HTML markup. For example:
 
+
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="welcome">Welcome to <b>Android</b>!</string>
 </resources>
 ```
+
+<br />
 
 The following HTML elements are supported:
 
@@ -494,13 +501,14 @@ Because `fromHtml()` formats all HTML entities, be sure to escape any possible
 HTML characters in the strings you use with the formatted text, using
 `TextUtils.htmlEncode()`.
 
+
 ```kotlin
-import android.text.TextUtils
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.fromHtml
+// import android.text.TextUtils
+// import androidx.compose.material3.Text
+// import androidx.compose.runtime.Composable
+// import androidx.compose.ui.res.stringResource
+// import androidx.compose.ui.text.AnnotatedString
+// import androidx.compose.ui.text.fromHtml
 
 @Composable
 fun WelcomeHtmlMessage(username: String, mailCount: Int) {
@@ -519,6 +527,8 @@ fun WelcomeHtmlMessage(username: String, mailCount: Int) {
 }
 ```
 
+<br />
+
 ### Styling with AnnotatedString
 
 An `AnnotatedString` is a Compose text object that you can style with
@@ -526,6 +536,7 @@ properties such as color and font weight. Build styled text programmatically
 using `buildAnnotatedString` and `withStyle`.
 
 This application code creates a single text element with mixed styles:
+
 
 ```kotlin
 @Composable
@@ -541,8 +552,11 @@ fun StyledGreeting() {
 }
 ```
 
+<br />
+
 To apply color, font size, and text decoration, use `SpanStyle`. To apply
 paragraph-level styling (like alignment or line height), use `ParagraphStyle`:
+
 
 ```kotlin
 @Composable
@@ -567,6 +581,8 @@ fun RichText() {
 }
 ```
 
+<br />
+
 > [!NOTE]
 > **Note:** If you need to read complex `<annotation>` tags directly from an XML string resource, you must retrieve the string as a legacy `Spanned` object using `context.getText(R.string.your_string)` and convert the spans into an `AnnotatedString` manually.
 
@@ -583,6 +599,7 @@ annotation regardless of where it lands in the sentence. Read the string with
 `context.resources.getText()`, walk its `Annotation` spans, and convert the
 result into an `AnnotatedString`:
 
+
 ```kotlin
 @Composable
 fun AnnotatedTitle() {
@@ -593,11 +610,12 @@ fun AnnotatedTitle() {
         source.getSpans(0, source.length, Annotation::class.java)
             .forEach { annotation ->
                 if (annotation.key == "font" &&
-                    annotation.value == "title_emphasis") {
+                    annotation.value == "title_emphasis"
+                ) {
                     addStyle(
                         SpanStyle(
                             fontFamily = FontFamily(
-                                Font(R.font.permanent_marker)
+                                Font(R.font.raleway_regular)
                             )
                         ),
                         source.getSpanStart(annotation),
@@ -610,6 +628,8 @@ fun AnnotatedTitle() {
 }
 ```
 
+<br />
+
 The `<annotation>` tag in your XML is unchanged. Only the retrieval code
 differs. Translators still move the tag to wrap the correct word in each
 language.
@@ -621,11 +641,11 @@ resources:
 
 ### Documentation
 
-- [Display text](https://developer.android.com/develop/ui/compose/text/display-text)
-- [Style text](https://developer.android.com/develop/ui/compose/text/style-text)
-- [Style paragraph](https://developer.android.com/develop/ui/compose/text/style-paragraph)
-- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources#strings)
+- [Display text](https://developer.android.com/develop/ui/compose/text/display-text.md.txt)
+- [Style text](https://developer.android.com/develop/ui/compose/text/style-text.md.txt)
+- [Style paragraph](https://developer.android.com/develop/ui/compose/text/style-paragraph.md.txt)
+- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources.md.txt#strings)
 
 ### Views content
 
-- [String resources (Views)](https://developer.android.com/topic/architecture/views/resources/string-resource-views)
+- [String resources (Views)](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt)

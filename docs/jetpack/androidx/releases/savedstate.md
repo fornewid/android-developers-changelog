@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.5.0) | - | - | [1.6.0-alpha06](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.6.0-alpha06) |
+| December 02, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.5.0) | - | - | [1.6.0-alpha07](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.6.0-alpha07) |
 
 ## Declaring dependencies
 
@@ -63,6 +63,16 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.6
+
+### Version 1.6.0-alpha07
+
+December 02, 2026
+
+`androidx.savedstate:savedstate-*:1.6.0-alpha07` is released. Version 1.6.0-alpha07 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/savedstate).
+
+**API Changes**
+
+- Renamed `SavedStateContainer` accessors to `operator get`, `operator set`, `getOrPut`, and `remove`, and removed the R type parameter. ([Iaead4](https://android-review.googlesource.com/#/q/Iaead4cb6201cd2f49bb734662063ec7516f5fc5d))
 
 ### Version 1.6.0-alpha06
 

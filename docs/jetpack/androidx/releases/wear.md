@@ -4,6 +4,8 @@ url: https://developer.android.com/jetpack/androidx/releases/wear
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Wear
 
 [User Guide](https://developer.android.com/training/wearables) [Code Sample](https://github.com/android/wear-os-samples) Create applications for Wear OS by Google smartwatches.
@@ -13,14 +15,14 @@ This table lists all the artifacts in the `androidx.wear` group.
 
 | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| wear | [1.4.0](https://developer.android.com/jetpack/androidx/releases/wear#wear-1.4.0) | - | - | - |
-| wear-input | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear#wear-input-1.2.0) | - | - | - |
-| wear-input-testing | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear#wear-input-testing-1.2.0) | - | - | - |
-| wear-ongoing | [1.1.0](https://developer.android.com/jetpack/androidx/releases/wear#wear-ongoing-1.1.0) | - | - | - |
-| wear-phone-interactions | [1.1.1](https://developer.android.com/jetpack/androidx/releases/wear#wear-phone-interactions-1.1.1) | - | - | - |
-| wear-remote-interactions | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear#wear-remote-interactions-1.2.0) | [1.3.0-rc01](https://developer.android.com/jetpack/androidx/releases/wear#wear-remote-interactions-1.3.0-rc01) | - | - |
+| wear | [1.4.0](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-1.4.0) | - | - | - |
+| wear-input | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-input-1.2.0) | - | - | - |
+| wear-input-testing | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-input-testing-1.2.0) | - | - | - |
+| wear-ongoing | [1.1.1](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-ongoing-1.1.1) | - | - | - |
+| wear-phone-interactions | [1.1.1](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-phone-interactions-1.1.1) | - | - | - |
+| wear-remote-interactions | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-remote-interactions-1.2.0) | [1.3.0-rc01](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-remote-interactions-1.3.0-rc01) | - | - |
 
-This library was last updated on: November 04, 2026
+This library was last updated on: December 02, 2026
 
 ## Declaring dependencies
 
@@ -42,7 +44,7 @@ dependencies {
     implementation "androidx.wear:wear-input-testing:1.2.0"
 
     // Use to implement wear ongoing activities
-    implementation "androidx.wear:wear-ongoing:1.1.0"
+    implementation "androidx.wear:wear-ongoing:1.1.1"
 
     // Use to implement support for interactions from the Wearables to Phones
     implementation "androidx.wear:wear-phone-interactions:1.1.1"
@@ -62,7 +64,7 @@ dependencies {
     implementation("androidx.wear:wear-input-testing:1.2.0")
 
     // Use to implement wear ongoing activities
-    implementation("androidx.wear:wear-ongoing:1.1.0")
+    implementation("androidx.wear:wear-ongoing:1.1.1")
 
     // Use to implement support for interactions from the Wearables to Phones
     implementation("androidx.wear:wear-phone-interactions:1.1.1")
@@ -382,43 +384,47 @@ September 15, 2021
 
 - Added CurvedText component for easily writing curved text following the curvature of the largest circle that can be inscribed in the view. An usage example:
 
-      <androidx.wear.widget.CurvedText
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:text="example curved text"
-              app:anchorAngleDegrees="180"
-              app:anchorPosition="center"
-              app:clockwise="false"
-              style="@android:style/TextAppearance.Large"
-      />
+  ```xml
+  <androidx.wear.widget.CurvedText
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="example curved text"
+          app:anchorAngleDegrees="180"
+          app:anchorPosition="center"
+          app:clockwise="false"
+          style="@android:style/TextAppearance.Large"
+  />
+  ```
 
   ![An example of curved text in Android Wear](https://developer.android.com/static/images/jetpack/release-notes/wear-example-curved-text.png)
 - Added ArcLayout container for laying out its child elements one by one on an arc in either the clockwise or counterclockwise direction. Its children can be both standard android widget or "curved" widgets which implement the `ArcLayout.Widget` interface. ([I536da](https://android-review.googlesource.com/q/I536da16ff800021b8d37c09cc00a25159997d4f3)) An usage example:
 
-      <androidx.wear.widget.ArcLayout
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              app:anchorPosition="center">
-            <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_launcher"
-            />
-            <androidx.wear.widget.CurvedText
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:text="Curved Text"
-                    style="@android:style/TextAppearance.Small"
-                    android:padding="2dp"
-             />
-        </androidx.wear.widget.WearArcLayout>
+  ```xml
+  <androidx.wear.widget.ArcLayout
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          app:anchorPosition="center">
+        <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_launcher"
+        />
+        <androidx.wear.widget.CurvedText
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="Curved Text"
+                style="@android:style/TextAppearance.Small"
+                android:padding="2dp"
+         />
+    </androidx.wear.widget.WearArcLayout>
+  ```
 
   ![An example of arch text in Android Wear](https://developer.android.com/static/images/jetpack/release-notes/wear-example-arch-text.png)
 - Added a new layout container, DismissibleFrameLayout, which handles back-button-dismiss and/or swipe-to-dismiss, intended for use within an activity. At least one listener must be added to act on a dismissal action. A listener will typically remove a containing view or a fragment from the current activity. setSwipeDismissible(boolean) \& setBackButtonDismissible(boolean) are provided for direct control over the features. This new layout is meant to replace the existing SwipeDismissFrameLayout.
 
 - Added support for indicating that an Activity can be "auto-resumed" when the device leaves ambient mode in the AmbientModeSupport class. This functionality was previously available in the deprecated WearableActivity class from WearableSupportLibrary. ([I336ab](https://android-review.googlesource.com/#/q/I336abf5db96568ea75f421990301cfa383f54285))
 
-- Migrated WearableCalendarContract class from Wearable Support Library. This API provides a subset of the data available through [CalendarContract](http://developer.android.com/reference/android/provider/CalendarContract.html), but is automatically synced to wearable devices. ([I6f2d7](https://android-review.googlesource.com/#/q/I6f2d777b4c869eaa09a92ef56577fd06be829e2f))
+- Migrated WearableCalendarContract class from Wearable Support Library. This API provides a subset of the data available through [CalendarContract](http://developer.android.com/reference/android/provider/CalendarContract.md.txt), but is automatically synced to wearable devices. ([I6f2d7](https://android-review.googlesource.com/#/q/I6f2d777b4c869eaa09a92ef56577fd06be829e2f))
 
 - Added a new API `WearTypeHelper` in `androidx.wear.utils` for determining whether the given wear device is for China. ([Ib01a9](https://android-review.googlesource.com/#/q/Ib01a930f280286abf7824604a93cae0fece23cb5))
 
@@ -551,7 +557,7 @@ January 27, 2021
 **API Changes**
 
 - Migrate the Ongoing Activities library to a new sub-library: wear-ongoing. Classes now live in the androidx.wear.ongoing package (previously was androidx.wear.ongoingactivities) ([I7c029](https://android-review.googlesource.com/#/q/I7c02947659bbf33c9b66757001eccfa225f4168f))
-- Migrate WearableCalendarContract class from Wearable Support Library to AndroidX. This API provides a subset of the data available through [CalendarContract](http://developer.android.com/reference/android/provider/CalendarContract.html), but is automatically synced to wearable devices. ([I6f2d7](https://android-review.googlesource.com/#/q/I6f2d777b4c869eaa09a92ef56577fd06be829e2f))
+- Migrate WearableCalendarContract class from Wearable Support Library to AndroidX. This API provides a subset of the data available through [CalendarContract](http://developer.android.com/reference/android/provider/CalendarContract.md.txt), but is automatically synced to wearable devices. ([I6f2d7](https://android-review.googlesource.com/#/q/I6f2d777b4c869eaa09a92ef56577fd06be829e2f))
 
 **Bug Fixes**
 
@@ -624,37 +630,41 @@ October 28, 2020
 
 - Added WearCurvedTextView component for easily writing curved text following the curvature of the largest circle that can be inscribed in the view. An usage example:
 
-    <androidx.wear.widget.WearCurvedTextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="example curved text"
-            app:anchorAngleDegrees="180"
-            app:anchorPosition="center"
-            app:clockwise="false"
-            style="@android:style/TextAppearance.Large"
-    />
+```xml
+<androidx.wear.widget.WearCurvedTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="example curved text"
+        app:anchorAngleDegrees="180"
+        app:anchorPosition="center"
+        app:clockwise="false"
+        style="@android:style/TextAppearance.Large"
+/>
+```
 
 ![An example of curved text in Android Wear](https://developer.android.com/static/images/jetpack/release-notes/wear-example-curved-text.png)
 
 - Added WearArcLayout container for laying out its child elements one by one on an arc in either the clockwise or counterclockwise direction. Its children can be both standard android widget or "curved" widgets which implement its ArcLayoutWidget interface. An usage example:
 
-    <androidx.wear.widget.WearArcLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:anchorPosition="center">
-          <ImageView
-                  android:layout_width="20dp"
-                  android:layout_height="20dp"
-                  android:src="@drawable/ic_launcher"
-          />
-          <androidx.wear.widget.WearCurvedTextView
-                  android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:text="Curved Text"
-                  style="@android:style/TextAppearance.Small"
-                  android:padding="2dp"
-           />
-      </androidx.wear.widget.WearArcLayout>
+```xml
+<androidx.wear.widget.WearArcLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:anchorPosition="center">
+      <ImageView
+              android:layout_width="20dp"
+              android:layout_height="20dp"
+              android:src="@drawable/ic_launcher"
+      />
+      <androidx.wear.widget.WearCurvedTextView
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:text="Curved Text"
+              style="@android:style/TextAppearance.Small"
+              android:padding="2dp"
+       />
+  </androidx.wear.widget.WearArcLayout>
+```
 
 ![An example of arch text in Android Wear](https://developer.android.com/static/images/jetpack/release-notes/wear-example-arch-text.png)
 
@@ -973,7 +983,7 @@ This release is identical to `1.0.0-rc01`.
 
 **Major features of 1.0.0**
 
-- Migration of [WearableButtons](https://developer.android.com/reference/android/support/wearable/input/WearableButtons) functionality from Wearable Support Library to Jetpack.
+- Migration of [WearableButtons](https://developer.android.com/reference/android/support/wearable/input/WearableButtons.md.txt) functionality from Wearable Support Library to Jetpack.
 
 - Added `androidx.wear.input.test.TestWearableButtonsProvider` which implements `androidx.wear.input.WearableButtonsProvider` to aid testing applications developed with `androidx.wear:wear-input` library.
 
@@ -1009,11 +1019,21 @@ September 2, 2020
 
 **New Features**
 
-Migration of [WearableButtons](https://developer.android.com/reference/android/support/wearable/input/WearableButtons) functionality from Wearable Support Library to Jetpack. Additional testing support will be provided in `androidx.wear:wear-input-testing` library in the next Jetpack release.
+Migration of [WearableButtons](https://developer.android.com/reference/android/support/wearable/input/WearableButtons.md.txt) functionality from Wearable Support Library to Jetpack. Additional testing support will be provided in `androidx.wear:wear-input-testing` library in the next Jetpack release.
 
 ## Wear-Ongoing
 
 ### Version 1.1
+
+#### Version 1.1.1
+
+December 02, 2026
+
+`androidx.wear:wear-ongoing:1.1.1` is released. Version 1.1.1 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/f7c11850362170040fd4f364d8393a1d64845413..8c897bd1a2b034674c577b30bdabc04f180d5f40/wear/wear-ongoing).
+
+**Bug Fixes**
+
+- Fixed a crash when a non-String `CharSequence` (such as the result of `HtmlCompat.fromHtml()`) was passed to `Status.Builder.addTemplate()`. Templates are now sent as plain text; any styling is dropped. ([I94704](https://android-review.googlesource.com/#/q/I94704e00a06e90b9ad5e983a557e36d7477406f3))
 
 #### Version 1.1.0
 
@@ -1468,7 +1488,7 @@ August 23, 2023
 ### Version 1.0
 
 > [!NOTE]
-> **Note:** As of `1.0.0-alpha23`, the `watchface` and `complications` libraries have been moved to a unified `androidx.wear.watchface` group. Please see the [Wear Watchface](https://developer.android.com/jetpack/androidx/releases/wear-watchface) release note page for more details.
+> **Note:** As of `1.0.0-alpha23`, the `watchface` and `complications` libraries have been moved to a unified `androidx.wear.watchface` group. Please see the [Wear Watchface](https://developer.android.com/jetpack/androidx/releases/wear-watchface.md.txt) release note page for more details.
 
 #### Version 1.0.0-alpha22
 

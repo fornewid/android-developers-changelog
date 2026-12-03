@@ -71,6 +71,7 @@ the target activity as the root. This setting lets the same document be
 opened in more than one task. The following code demonstrates how the main
 activity does this and starts the new Activity from your composable:
 
+
 ```kotlin
 private fun newDocumentIntent(context: Context): Intent =
     Intent(context, NewDocumentActivity::class.java).apply {
@@ -93,6 +94,8 @@ fun CreateDocumentButton() {
 }
 ```
 
+<br />
+
 > [!NOTE]
 > **Note:** Activities launched with the `FLAG_ACTIVITY_NEW_DOCUMENT` flag must have the `android:launchMode="standard"` attribute value (the default) set in the manifest.
 
@@ -107,6 +110,7 @@ the intent data, it brings that task to the front and passes the new intent to
 [`onNewIntent()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onnewintent_1).
 The new activity gets the intent and creates a new document in the Recents
 screen, as shown in the following example:
+
 
 ```kotlin
 class DocumentCentricActivity : ComponentActivity() {
@@ -164,6 +168,8 @@ fun DocumentScreen(count: Int, @StringRes textResId: Int) {
     }
 }
 ```
+
+<br />
 
 In the preceding code, the Activity handles the OS-level routing (`onCreate`
 and `onNewIntent`), while the `@Composable` function is responsible only for
@@ -236,20 +242,23 @@ calling the
 [`finishAndRemoveTask()`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask.md.txt#finishandremovetask)
 method:
 
+
 ```kotlin
 @Composable
 fun RemoveTaskButton() {
-    val context = LocalContext.current
+    val activity = LocalActivity.current
     Button(
         onClick = {
             // It is good practice to remove a document from the overview stack if not needed anymore.
-            (context as? Activity)?.finishAndRemoveTask()
+            activity?.finishAndRemoveTask()
         }
     ) {
         Text("Remove from Recents")
     }
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** Using the [`finishAndRemoveTask()`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.AppTask.md.txt#finishandremovetask) method overrides the use of the [`FLAG_ACTIVITY_RETAIN_IN_RECENTS`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#flag_activity_retain_in_recents) flag discussed in the next section.
@@ -263,14 +272,19 @@ flag in the
 [`addFlags()`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt#addflags) method of the
 intent that launches the activity.
 
+
 ```kotlin
 private fun newDocumentIntent() =
-        Intent(this, NewDocumentActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT or
-                    android.content.Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS)
-            putExtra(KEY_EXTRA_NEW_DOCUMENT_COUNTER, getAndIncrement())
-        }
+    Intent(this, NewDocumentActivity::class.java).apply {
+        addFlags(
+            Intent.FLAG_ACTIVITY_NEW_DOCUMENT or
+                android.content.Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS
+        )
+        putExtra(KEY_EXTRA_NEW_DOCUMENT_COUNTER, getAndIncrement())
+    }
 ```
+
+<br />
 
 To achieve the same effect, set the
 [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt) attribute
@@ -292,6 +306,7 @@ Any app can enable Recents linking for users by providing a web UI and
 overriding
 [`onProvideAssistContent()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onprovideassistcontent),
 as shown in the following example:
+
 
 ```kotlin
 class MainActivity : ComponentActivity() {
@@ -322,3 +337,5 @@ class MainActivity : ComponentActivity() {
     }
 }
 ```
+
+<br />

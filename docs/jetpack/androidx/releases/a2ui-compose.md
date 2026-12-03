@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/a2ui-compose
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # A2UI Compose
 
 The Jetpack Compose Agent-to-UI (A2UI) renderer provides an implementation of the [A2UI protocol](https://a2ui.org/), enabling AI agents to generate rich, interactive user interfaces that render native Compose components---without executing arbitrary code.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| October 21, 2026 | - | - | - | [1.0.0-alpha02](https://developer.android.com/jetpack/androidx/releases/a2ui_compose#1.0.0-alpha02) |
+| December 02, 2026 | - | - | - | [1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/a2ui_compose#1.0.0-alpha03) |
 
 ## Declaring dependencies
 
@@ -25,9 +27,10 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.a2ui.compose:compose-runtime:1.0.0-alpha02"
-    implementation "androidx.a2ui.compose:compose-ui:1.0.0-alpha02"
-    androidTestImplementation "androidx.a2ui.compose:compose-ui-testing:1.0.0-alpha02"
+    implementation "androidx.a2ui.compose:compose-runtime:1.0.0-alpha03"
+    implementation "androidx.a2ui.compose:compose-ui:1.0.0-alpha03"
+    androidTestImplementation "androidx.a2ui.compose:compose-ui-testing:1.0.0-alpha03"
+    implementation "androidx.a2ui.compose:compose-ui-tooling-preview:1.0.0-alpha03"
 }
 ```
 
@@ -35,9 +38,10 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.a2ui.compose:compose-runtime:1.0.0-alpha02")
-    implementation("androidx.a2ui.compose:compose-ui:1.0.0-alpha02")
-    androidTestImplementation("androidx.a2ui.compose:compose-ui-testing:1.0.0-alpha02")
+    implementation("androidx.a2ui.compose:compose-runtime:1.0.0-alpha03")
+    implementation("androidx.a2ui.compose:compose-ui:1.0.0-alpha03")
+    androidTestImplementation("androidx.a2ui.compose:compose-ui-testing:1.0.0-alpha03")
+    implementation("androidx.a2ui.compose:compose-ui-tooling-preview:1.0.0-alpha03")
 }
 ```
 
@@ -57,6 +61,41 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.0
+
+### Version 1.0.0-alpha03
+
+December 02, 2026
+
+`androidx.a2ui.compose:compose-*:1.0.0-alpha03` is released. Version 1.0.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..5086ec67fb0ed9263046241f1efff502af9cf5ba/a2ui/compose).
+
+**New Features**
+
+- A new `androidx.a2ui.compose:compose-ui-tooling-preview` artifact is available that provides APIs for rendering A2UI surfaces in Compose `@Preview`s. With `A2uiPreviewParameterProvider` or `rememberA2uiPreviewSurface`, a preview creates an `A2uiSurfaceModel` from an `A2uiCatalog` and raw A2UI JSON protocol messages, so you can see how a catalog renders them without connecting to an agent. ([I43315](https://android-review.googlesource.com/#/q/I43315a52940961788f6ecc1cc497257b1f1894f7))
+
+**API Changes**
+
+- Removed `A2uiRuntimeCatalog`. Moved `A2uiCoreCatalog`,
+  `A2uiCoreComponentDefinition`, and
+  `A2uiCoreComponentDefinitionCollection` from `a2ui-engine` to
+  `a2ui-model` as `A2uiCatalogDefinition`, `A2uiComponentDefinition`,
+  and `A2uiComponentDefinitionCollection`, together with
+  `A2uiComponentDefinition.toSchema()`.
+  `androidx.a2ui.compose.runtime.A2uiMessageProcessor` now takes
+  `A2uiCatalogDefinition`s. `A2uiCatalog` now extends
+  `A2uiCatalogDefinition`, and the `A2uiCatalog` factory function
+  takes an optional `title` and `description`. Renamed
+  `A2uiCoreCatalogSerializer` to
+  `A2uiCoreCatalogDefinitionSerializer` and removed
+  `obtainSerializer()`; use the constructor of the serializer
+  instead. ([Ifd5b7](https://android-review.googlesource.com/#/q/Ifd5b76ef73fbeccd3e4907bf2923fec61df221c3), [b/564575022](https://issuetracker.google.com/issues/564575022))
+
+- Renamed `a2uiRuntimeMessageProcessor` to `A2uiMessageProcessor`. Removed `androidx.a2ui.compose.ui.A2uiMessageProcessor`; use `androidx.a2ui.compose.runtime.A2uiMessageProcessor` instead. ([Icb3a3](https://android-review.googlesource.com/#/q/Icb3a3c3fc8b679e6eea3b6c11c8003a91e7c9378), [b/564575022](https://issuetracker.google.com/issues/564575022))
+
+- Renamed `A2uiProperty.dynamicValue` to `dynamicAny`, and `A2uiProperty.nested` and `nestedList` to `nestedObject` and `nestedObjectList`. ([Ibd298](https://android-review.googlesource.com/#/q/Ibd2986d2305dd0871a1b1f4f3afc8b13bbd067b4), [b/552062007](https://issuetracker.google.com/issues/552062007))
+
+**Bug Fixes**
+
+- Fixed an `IllegalStateException` ("Required property `<key>` is missing.") thrown by `A2uiBasicCatalogV1` components when the data behind a required dynamic binding is removed or becomes invalid while the component is still composed, for example while it animates out of a Material 3 container. ([I4a599](https://android-review.googlesource.com/#/q/I4a5990594a12d91cd8a9b0d0c9692107e4cd4cf4), [b/582263795](https://issuetracker.google.com/issues/582263795))
 
 ### Version 1.0.0-alpha02
 

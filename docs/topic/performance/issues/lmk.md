@@ -4,11 +4,13 @@ url: https://developer.android.com/topic/performance/issues/lmk
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/issues/llms.txt
+
 The Android platform runs on the premise that free memory is wasted memory. Android
 tries to use all available memory at all times. For example, the system keeps
 apps in memory after they've been closed so the user can quickly switch back to
 them. For this reason, Android devices often run with very little free memory
-(see [Android Memory allocation here](https://developer.android.com/topic/performance/memory-management)).
+(see [Android Memory allocation here](https://developer.android.com/topic/performance/memory-management.md.txt)).
 
 The Android [low memory killer (LMK) daemon](https://source.android.com/docs/core/perf/lmkd)
 process monitors the memory state of a running Android system and reacts to
@@ -17,7 +19,7 @@ system performing at acceptable levels.
 
 To decide which process to kill, the LMK daemon uses an *out of memory* score called
 [oom_adj_score](https://android.googlesource.com/platform/system/memory/lmkd/+/master/README.md)
-to [prioritize the running processes](https://developer.android.com/topic/performance/memory-management#low-memory_killer).
+to [prioritize the running processes](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory-killer).
 Processes with a high score are killed first. Background apps are killed first;
 system processes, last. The following table
 lists the LMK scoring categories from high to low. Items in the
@@ -31,7 +33,7 @@ services, perceptible apps, foreground app, persistent, system, and native.](htt
 <br />
 
 > [!NOTE]
-> **Note:** For information on how Android Play Vitals tracks and reports this issue, see [Low memory killers in Android vitals](https://developer.android.com/google/play/vitals/lmk).
+> **Note:** For information on how Android Play Vitals tracks and reports this issue, see [Low memory killers in Android vitals](https://developer.android.com/google/play/vitals/lmk.md.txt).
 
 ## Memory profiling tools
 
@@ -43,7 +45,7 @@ following ways:
 - Record your app's memory allocations, inspect all allocated objects, and view the stack trace for each allocation.
 
 If your game is running on a native engine, use
-[HWAddress Sanitizer](https://developer.android.com/ndk/guides/hwasan) to debug native memory allocation.
+[HWAddress Sanitizer](https://developer.android.com/ndk/guides/hwasan.md.txt) to debug native memory allocation.
 
 ### Android Studio Memory Profiler
 
@@ -97,13 +99,13 @@ and determine why previous game runs were terminated.
 
 ### Callbacks
 
-Don't register for deprecated [trim](https://developer.android.com/reference/android/content/ComponentCallbacks2#summary)
+Don't register for deprecated [trim](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#summary)
 callbacks. Android doesn't have any
 APIs for detecting native memory pressure events when the system is running into memory limits.
 Trim callbacks haven't been helpful at preventing low-memory kills,
-so Android deprecated [all of them](https://developer.android.com/reference/android/content/ComponentCallbacks2#summary)
-other than [`TRIM_MEMORY_UI_HIDDEN`](https://developer.android.com/reference/android/content/ComponentCallbacks2#TRIM_MEMORY_UI_HIDDEN)
-and [`TRIM_MEMORY_BACKGROUND`](https://developer.android.com/reference/android/content/ComponentCallbacks2#TRIM_MEMORY_BACKGROUND).
+so Android deprecated [all of them](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#summary)
+other than [`TRIM_MEMORY_UI_HIDDEN`](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#TRIM_MEMORY_UI_HIDDEN)
+and [`TRIM_MEMORY_BACKGROUND`](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#TRIM_MEMORY_BACKGROUND).
 
 ### Game termination
 
@@ -115,9 +117,9 @@ normal device operation.
 Information, insights, and best practices to help you achieve better game memory
 usage include the following:
 
-- Use [`ApplicationExitInfo`](https://developer.android.com/reference/android/app/ApplicationExitInfo): This API returns the reason why the previous game run was killed by the Android system. Use `ApplicationExitInfo`to check for low memory as a reason for a previous process run [death](https://developer.android.com/reference/android/app/ApplicationExitInfo#REASON_LOW_MEMORY). Check whether the game was killed due to low memory so the game can be optimized to use less memory on that device.
-- Look at total [physical RAM](https://developer.android.com/reference/android/app/ActivityManager.MemoryInfo#totalMem): To prevent games from being killed when in the foreground and to match the device's capabilities, look at the total physical RAM per device for fine granularity to adjust game memory usage based on that. If the goal is to prevent apps from being killed shortly after moving to the background (to allow the player to multitask), use the [trim](https://developer.android.com/reference/android/content/ComponentCallbacks2#constants_1) callbacks ([`TRIM_MEMORY_UI_HIDDEN`](https://developer.android.com/reference/android/content/ComponentCallbacks2#TRIM_MEMORY_UI_HIDDEN) specifically) to reduce your game memory usage.
+- Use [`ApplicationExitInfo`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt): This API returns the reason why the previous game run was killed by the Android system. Use `ApplicationExitInfo`to check for low memory as a reason for a previous process run [death](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#REASON_LOW_MEMORY). Check whether the game was killed due to low memory so the game can be optimized to use less memory on that device.
+- Look at total [physical RAM](https://developer.android.com/reference/android/app/ActivityManager.MemoryInfo.md.txt#totalMem): To prevent games from being killed when in the foreground and to match the device's capabilities, look at the total physical RAM per device for fine granularity to adjust game memory usage based on that. If the goal is to prevent apps from being killed shortly after moving to the background (to allow the player to multitask), use the [trim](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#constants_1) callbacks ([`TRIM_MEMORY_UI_HIDDEN`](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#TRIM_MEMORY_UI_HIDDEN) specifically) to reduce your game memory usage.
 
 ## Additional resources
 
-- [Overview of memory management](https://developer.android.com/topic/performance/memory-overview)
+- [Overview of memory management](https://developer.android.com/topic/performance/memory-overview.md.txt)

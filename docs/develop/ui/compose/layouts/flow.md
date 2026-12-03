@@ -315,5 +315,5 @@ FlowColumn(
 
 - Note: link text is displayed when JavaScript is off
 - [Compose layout basics](https://developer.android.com/jetpack/compose/layouts/basics)
-- [ConstraintLayout in Compose](https://developer.android.com/jetpack/compose/layouts/constraintlayout)
+- [ConstraintLayout in Compose](https://developer.android.com/develop/ui/compose/layouts/constraintlayout.md.txt)
 - [Editor actions {:#editor-actions}](https://developer.android.com/jetpack/compose/tooling/editor-actions)

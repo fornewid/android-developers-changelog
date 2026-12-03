@@ -15,7 +15,7 @@ This table lists all the artifacts in the `androidx.core` group.
 
 | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| core | [1.19.1](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.19.1) | - | - | [1.20.0-alpha01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.20.0-alpha01) |
+| core | [1.19.1](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.19.1) | [1.20.0-rc01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.20.0-rc01) | - | - |
 | core-animation | [1.0.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-animation-1.0.0) | - | - | - |
 | core-google-shortcuts | [1.1.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-google-shortcuts-1.1.0) | - | - | [1.2.0-alpha01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-google-shortcuts-1.2.0-alpha01) |
 | core-performance | [1.0.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.0.0) | - | - | - |
@@ -23,7 +23,7 @@ This table lists all the artifacts in the `androidx.core` group.
 | core-role | [1.1.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-role-1.1.0) | - | - | - |
 | core-splashscreen | [1.2.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-splashscreen-1.2.0) | - | - | - |
 
-This library was last updated on: November 18, 2026
+This library was last updated on: December 02, 2026
 
 ## Declaring dependencies
 
@@ -118,6 +118,17 @@ for more information.
 ## Core and Core-ktx
 
 ### Version 1.20
+
+#### Version 1.20.0-rc01
+
+December 02, 2026
+
+`androidx.core:core:1.20.0-rc01`, `androidx.core:core-ktx:1.20.0-rc01`, and `androidx.core:core-testing:1.20.0-rc01` are released. Version 1.20.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..801623dd97a99336ffa649d4f33bd24f4a647251/core).
+
+**API Changes**
+
+- Added `View` extensions such as `addOnGlobalLayoutListener` and `addOnPreDrawListener` that take a `LifecycleOwner` or a `View` as a scope and remove the `ViewTreeObserver` listener when the owner is destroyed or the view is detached. ([I0c9fe](https://android-review.googlesource.com/#/q/I0c9fe75b26807dd042803253bb350eefa16f9359))
+- Deprecated `ShortcutInfoCompat.Builder.addCapabilityBinding`. `ShortcutInfoChangeListener` is no longer invoked for apps targeting API level 38 or higher. ([I4fcaf](https://android-review.googlesource.com/#/q/I4fcaf697fa29335e5f670ab2239eb9bccc8e53e7))
 
 #### Version 1.20.0-alpha01
 
@@ -2955,6 +2966,24 @@ July 2, 2019
 - Added `RoleManagerCompat` containing the name and documentation for roles that might be available in the system.
 
 ## Core-telecom
+
+### Version 1.2
+
+#### Version 1.2.0-alpha01
+
+December 02, 2026
+
+`androidx.core:core-telecom:1.2.0-alpha01` is released. Version 1.2.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/b44a77505e345a9f0af437b0405e3f6cd3b534b2..b3959b28e603e20ba6aabb4effcf1bec4cc99e73/core/core-telecom).
+
+**API Changes**
+
+- Added `CallAttributesCompat.contactUri` and `CallAttributesCompat.isGroupCall` to allow specifying a Contacts Provider or `VoIP` contact directory URI and indicating whether a call is a group call. ([Iddc59](https://android-review.googlesource.com/#/q/Iddc59d31efc92fc347b9db923e9bf0354e013b4e))
+
+**Bug Fixes**
+
+- Fixed an issue on legacy (non-transactional) calls where `availableEndpoints` could remain empty when Telecom delays or withholds `onCallAudioStateChanged`. ([Ib46b0](https://android-review.googlesource.com/#/q/Ib46b07002647b7ea0987290f617c214227db9e0d))
+- Normalized `DisconnectCause.UNKNOWN` to `DisconnectCause.LOCAL` and handled platform call aborts with `DisconnectCause.CANCELED` in `onDisconnect` so that platform-initiated disconnects report consistent causes across API levels. ([I3049f](https://android-review.googlesource.com/#/q/I3049fd3a4c97f3d44ac8ee244f05253abe499259))
+- Fixed an issue where video calls on a Bluetooth headset could unexpectedly switch to speakerphone during transient audio route updates. ([Ie435a](https://android-review.googlesource.com/#/q/Ie435aa53b036e1fdaa01c188be3321d7155a3d20))
 
 ### Version 1.1
 

@@ -78,35 +78,20 @@ an instance of that component in your custom `Application` class and call it
 every time you need the application graph, as shown in the following code
 snippet:
 
-### Kotlin
 
 ```kotlin
 // Definition of the Application graph
 @Component
-interface ApplicationComponent { ... }
+interface ApplicationComponent { /* ... */ }
 
 // appComponent lives in the Application class to share its lifecycle
-class MyApplication: Application() {
+class MyApplication : Application() {
     // Reference to the application graph that is used across the whole app
     val appComponent = DaggerApplicationComponent.create()
 }
 ```
 
-### Java
-
-```java
-// Definition of the Application graph
-@Component
-public interface ApplicationComponent {
-}
-
-// appComponent lives in the Application class to share its lifecycle
-public class MyApplication extends Application {
-
-    // Reference to the application graph that is used across the whole app
-    ApplicationComponent appComponent = DaggerApplicationComponent.create();
-}
-```
+<br />
 
 Because certain Android framework classes such as activities and fragments are
 instantiated by the system, Dagger can't create them for you. For activities
@@ -123,25 +108,15 @@ method, you want Dagger to populate those dependencies for you. For field
 injection, you instead apply the `@Inject` annotation to the fields that you
 want to get from the Dagger graph.
 
-### Kotlin
 
 ```kotlin
-class LoginActivity: Activity() {
+class LoginActivity : Activity() {
     // You want Dagger to provide an instance of LoginViewModel from the graph
     @Inject lateinit var loginViewModel: LoginViewModel
 }
 ```
 
-### Java
-
-```java
-public class LoginActivity extends Activity {
-
-    // You want Dagger to provide an instance of LoginViewModel from the graph
-    @Inject
-    LoginViewModel loginViewModel;
-}
-```
+<br />
 
 For simplicity, `LoginViewModel` is not an [Android Architecture Components
 ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel); it's just a regular class that acts as a ViewModel.
@@ -165,7 +140,6 @@ graph. In this case, you need to tell Dagger about an object (`LoginActivity`
 in this case) that requires a dependency to be injected. For that, you expose
 a function that takes as a parameter the object that requests injection.
 
-### Kotlin
 
 ```kotlin
 @Component
@@ -176,16 +150,7 @@ interface ApplicationComponent {
 }
 ```
 
-### Java
-
-```java
-@Component
-public interface ApplicationComponent {
-    // This tells Dagger that LoginActivity requests injection so the graph needs to
-    // satisfy all the dependencies of the fields that LoginActivity is injecting.
-    void inject(LoginActivity loginActivity);
-}
-```
+<br />
 
 This function tells Dagger that `LoginActivity` wants to access the graph and
 requests injection. Dagger needs to satisfy all the dependencies that
@@ -210,10 +175,9 @@ an activity attaches fragments that might want to access activity bindings.
 When using fragments, inject Dagger in the fragment's `onAttach()`
 method. In this case, it can be done before or after calling `super.onAttach()`.
 
-### Kotlin
 
 ```kotlin
-class LoginActivity: Activity() {
+class LoginActivity : Activity() {
     // You want Dagger to provide an instance of LoginViewModel from the graph
     @Inject lateinit var loginViewModel: LoginViewModel
 
@@ -229,88 +193,28 @@ class LoginActivity: Activity() {
 // @Inject tells Dagger how to create instances of LoginViewModel
 class LoginViewModel @Inject constructor(
     private val userRepository: UserRepository
-) { ... }
+) { /* ... */ }
 ```
 
-### Java
-
-```java
-public class LoginActivity extends Activity {
-
-    // You want Dagger to provide an instance of LoginViewModel from the graph
-    @Inject
-    LoginViewModel loginViewModel;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        // Make Dagger instantiate @Inject fields in LoginActivity
-        ((MyApplication) getApplicationContext()).appComponent.inject(this);
-        // Now loginViewModel is available
-
-        super.onCreate(savedInstanceState);
-    }
-}
-
-public class LoginViewModel {
-
-    private final UserRepository userRepository;
-
-    // @Inject tells Dagger how to create instances of LoginViewModel
-    @Inject
-    public LoginViewModel(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
-}
-```
+<br />
 
 Let's tell Dagger how to provide the rest of the dependencies to build
 the graph:
 
-### Kotlin
 
 ```kotlin
 class UserRepository @Inject constructor(
     private val localDataSource: UserLocalDataSource,
     private val remoteDataSource: UserRemoteDataSource
-) { ... }
+) { /* ... */ }
 
-class UserLocalDataSource @Inject constructor() { ... }
+class UserLocalDataSource @Inject constructor() { /* ... */ }
 class UserRemoteDataSource @Inject constructor(
     private val loginService: LoginRetrofitService
-) { ... }
+) { /* ... */ }
 ```
 
-### Java
-
-```java
-public class UserRepository {
-
-    private final UserLocalDataSource userLocalDataSource;
-    private final UserRemoteDataSource userRemoteDataSource;
-
-    @Inject
-    public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
-        this.userLocalDataSource = userLocalDataSource;
-        this.userRemoteDataSource = userRemoteDataSource;
-    }
-}
-
-public class UserLocalDataSource {
-
-    @Inject
-    public UserLocalDataSource() {}
-}
-
-public class UserRemoteDataSource {
-
-    private final LoginRetrofitService loginRetrofitService;
-
-    @Inject
-    public UserRemoteDataSource(LoginRetrofitService loginRetrofitService) {
-        this.loginRetrofitService = loginRetrofitService;
-    }
-}
-```
+<br />
 
 ### Dagger modules
 
@@ -326,7 +230,6 @@ provide an instance of a class: the information inside Dagger modules. A Dagger
 module is a class that is annotated with `@Module`. There, you can define
 dependencies with the `@Provides` annotation.
 
-### Kotlin
 
 ```kotlin
 // @Module informs Dagger that this class is a Dagger Module
@@ -341,34 +244,14 @@ class NetworkModule {
         // Whenever Dagger needs to provide an instance of type LoginRetrofitService,
         // this code (the one inside the @Provides method) is run.
         return Retrofit.Builder()
-                .baseUrl("https://example.com")
-                .build()
-                .create(LoginService::class.java)
+            .baseUrl("https://example.com")
+            .build()
+            .create(LoginService::class.java)
     }
 }
 ```
 
-### Java
-
-```java
-// @Module informs Dagger that this class is a Dagger Module
-@Module
-public class NetworkModule {
-
-    // @Provides tell Dagger how to create instances of the type that this function
-    // returns (i.e. LoginRetrofitService).
-    // Function parameters are the dependencies of this type.
-    @Provides
-    public LoginRetrofitService provideLoginRetrofitService() {
-        // Whenever Dagger needs to provide an instance of type LoginRetrofitService,
-        // this code (the one inside the @Provides method) is run.
-        return new Retrofit.Builder()
-                .baseUrl("https://example.com")
-                .build()
-                .create(LoginService.class);
-    }
-}
-```
+<br />
 
 > [!NOTE]
 > **Note:** You can use the `@Provides` annotation in Dagger modules to tell Dagger how to provide classes that your project doesn't own (e.g. an instance of `Retrofit`).  
@@ -387,7 +270,6 @@ because the method has no parameters. If you had declared an `OkHttpClient` as a
 parameter, Dagger would need to provide an `OkHttpClient` instance from the
 graph to satisfy the dependencies of `LoginRetrofitService`. For example:
 
-### Kotlin
 
 ```kotlin
 @Module
@@ -396,47 +278,28 @@ class NetworkModule {
     @Provides
     fun provideLoginRetrofitService(
         okHttpClient: OkHttpClient
-    ): LoginRetrofitService { ... }
-}
-```
-
-### Java
-
-```java
-@Module
-public class NetworkModule {
-
-    @Provides
-    public LoginRetrofitService provideLoginRetrofitService(OkHttpClient okHttpClient) {
-        ...
+    ): LoginRetrofitService {
+        // ...
     }
 }
 ```
 
+<br />
+
 In order for the Dagger graph to know about this module, you have to add it to
 the `@Component` interface as follows:
 
-### Kotlin
 
 ```kotlin
 // The "modules" attribute in the @Component annotation tells Dagger what Modules
 // to include when building the graph
 @Component(modules = [NetworkModule::class])
 interface ApplicationComponent {
-    ...
+    // ...
 }
 ```
 
-### Java
-
-```java
-// The "modules" attribute in the @Component annotation tells Dagger what Modules
-// to include when building the graph
-@Component(modules = NetworkModule.class)
-public interface ApplicationComponent {
-    ...
-}
-```
+<br />
 
 The recommended way to add types to the Dagger graph is by using constructor
 injection (i.e. with the `@Inject` annotation on the constructor of the class).
@@ -482,7 +345,6 @@ and the objects you want to reuse across the whole application.
 > [!NOTE]
 > **Note:** You can use **any** scope annotation to have a unique instance of a type in a component as long as the component and the type are annotated with it. `@Singleton` comes with the Dagger library and is usually used to annotate the application component, but you can create a custom one with a different name (e.g. `@ApplicationScope`).
 
-### Kotlin
 
 ```kotlin
 @Singleton
@@ -495,47 +357,20 @@ interface ApplicationComponent {
 class UserRepository @Inject constructor(
     private val localDataSource: UserLocalDataSource,
     private val remoteDataSource: UserRemoteDataSource
-) { ... }
+) { /* ... */ }
 
 @Module
 class NetworkModule {
     // Way to scope types inside a Dagger Module
     @Singleton
     @Provides
-    fun provideLoginRetrofitService(): LoginRetrofitService { ... }
-}
-```
-
-### Java
-
-```java
-@Singleton
-@Component(modules = NetworkModule.class)
-public interface ApplicationComponent {
-    void inject(LoginActivity loginActivity);
-}
-
-@Singleton
-public class UserRepository {
-
-    private final UserLocalDataSource userLocalDataSource;
-    private final UserRemoteDataSource userRemoteDataSource;
-
-    @Inject
-    public UserRepository(UserLocalDataSource userLocalDataSource, UserRemoteDataSource userRemoteDataSource) {
-        this.userLocalDataSource = userLocalDataSource;
-        this.userRemoteDataSource = userRemoteDataSource;
+    fun provideLoginRetrofitService(): LoginRetrofitService {
+        // ...
     }
 }
-
-@Module
-public class NetworkModule {
-
-    @Singleton
-    @Provides
-    public LoginRetrofitService provideLoginRetrofitService() { ... }
-}
 ```
+
+<br />
 
 > [!CAUTION]
 > **Caution:** Modules that use a scope annotation can only be used in components that are annotated with the same scope.
@@ -570,26 +405,18 @@ a new component (a new subgraph) for the login flow and a new scope.
 
 Let's create a graph specific to the login flow.
 
-### Kotlin
 
 ```kotlin
 @Component
-interface LoginComponent {}
+interface LoginComponent
 ```
 
-### Java
-
-```java
-@Component
-public interface LoginComponent {
-}
-```
+<br />
 
 Now, `LoginActivity` should get injections from `LoginComponent` because it
 has a login-specific configuration. This removes the responsibility to inject
 `LoginActivity` from the `ApplicationComponent` class.
 
-### Kotlin
 
 ```kotlin
 @Component
@@ -598,14 +425,7 @@ interface LoginComponent {
 }
 ```
 
-### Java
-
-```java
-@Component
-public interface LoginComponent {
-    void inject(LoginActivity loginActivity);
-}
-```
+<br />
 
 `LoginComponent` must be able to access the objects from `ApplicationComponent`
 because `LoginViewModel` depends on `UserRepository`. The way to tell Dagger that
@@ -626,7 +446,6 @@ In the example, you must define `LoginComponent` as a subcomponent of
 `ApplicationComponent`. To do this, annotate `LoginComponent` with
 `@Subcomponent`:
 
-### Kotlin
 
 ```kotlin
 // @Subcomponent annotation informs Dagger this interface is a Dagger Subcomponent
@@ -640,24 +459,11 @@ interface LoginComponent {
 }
 ```
 
-### Java
-
-```java
-// @Subcomponent annotation informs Dagger this interface is a Dagger Subcomponent
-@Subcomponent
-public interface LoginComponent {
-
-    // This tells Dagger that LoginActivity requests injection from LoginComponent
-    // so that this subcomponent graph needs to satisfy all the dependencies of the
-    // fields that LoginActivity is injecting
-    void inject(LoginActivity loginActivity);
-}
-```
+<br />
 
 You also must define a subcomponent factory inside `LoginComponent` so that
 `ApplicationComponent` knows how to create instances of `LoginComponent`.
 
-### Kotlin
 
 ```kotlin
 @Subcomponent
@@ -673,21 +479,7 @@ interface LoginComponent {
 }
 ```
 
-### Java
-
-```java
-@Subcomponent
-public interface LoginComponent {
-
-    // Factory that is used to create instances of this subcomponent
-    @Subcomponent.Factory
-    interface Factory {
-        LoginComponent create();
-    }
-
-    void inject(LoginActivity loginActivity);
-}
-```
+<br />
 
 To tell Dagger that `LoginComponent` is a subcomponent of
 `ApplicationComponent`, you have to indicate it by:
@@ -695,47 +487,28 @@ To tell Dagger that `LoginComponent` is a subcomponent of
 1. Creating a new Dagger module (e.g. `SubcomponentsModule`) passing the
    subcomponent's class to the `subcomponents` attribute of the annotation.
 
-   ### Kotlin
 
    ```kotlin
    // The "subcomponents" attribute in the @Module annotation tells Dagger what
    // Subcomponents are children of the Component this module is included in.
-   @Module(subcomponents = LoginComponent::class)
-   class SubcomponentsModule {}
+   @Module(subcomponents = [LoginComponent::class])
+   class SubcomponentsModule
    ```
 
-   ### Java
+   <br />
 
-   ```java
-   // The "subcomponents" attribute in the @Module annotation tells Dagger what
-   // Subcomponents are children of the Component this module is included in.
-   @Module(subcomponents = LoginComponent.class)
-   public class SubcomponentsModule {
-   }
-   ```
 2. Adding the new module (i.e. `SubcomponentsModule`) to `ApplicationComponent`:
 
-   ### Kotlin
 
    ```kotlin
    // Including SubcomponentsModule, tell ApplicationComponent that
    // LoginComponent is its subcomponent.
    @Singleton
    @Component(modules = [NetworkModule::class, SubcomponentsModule::class])
-   interface ApplicationComponent {
-   }
+   interface ApplicationComponent
    ```
 
-   ### Java
-
-   ```java
-   // Including SubcomponentsModule, tell ApplicationComponent that
-   // LoginComponent is its subcomponent.
-   @Singleton
-   @Component(modules = {NetworkModule.class, SubcomponentsModule.class})
-   public interface ApplicationComponent {
-   }
-   ```
+   <br />
 
    Note that `ApplicationComponent` doesn't need to inject `LoginActivity` anymore
    because that responsibility now belongs to `LoginComponent`, so you can remove
@@ -748,29 +521,18 @@ To tell Dagger that `LoginComponent` is a subcomponent of
 3. Expose the factory that creates instances of `LoginComponent`in the
    interface:
 
-   ### Kotlin
 
    ```kotlin
    @Singleton
    @Component(modules = [NetworkModule::class, SubcomponentsModule::class])
    interface ApplicationComponent {
-   // This function exposes the LoginComponent Factory out of the graph so consumers
-   // can use it to obtain new instances of LoginComponent
-   fun loginComponent(): LoginComponent.Factory
+       // This function exposes the LoginComponent Factory out of the graph so consumers
+       // can use it to obtain new instances of LoginComponent
+       fun loginComponent(): LoginComponent.Factory
    }
    ```
 
-   ### Java
-
-   ```java
-   @Singleton
-   @Component(modules = { NetworkModule.class, SubcomponentsModule.class} )
-   public interface ApplicationComponent {
-   // This function exposes the LoginComponent Factory out of the graph so consumers
-   // can use it to obtain new instances of LoginComponent
-   LoginComponent.Factory loginComponent();
-   }
-   ```
+   <br />
 
 ### Assigning scopes to subcomponents
 
@@ -792,27 +554,16 @@ keep a reference to the component in the activity in the same way you kept the
 reference to the `applicationComponent` in the `Application` class. That way,
 fragments can access it.
 
-### Kotlin
 
 ```kotlin
-class LoginActivity: Activity() {
+class LoginActivity : Activity() {
     // Reference to the Login graph
     lateinit var loginComponent: LoginComponent
-    ...
+    // ...
 }
 ```
 
-### Java
-
-```java
-public class LoginActivity extends Activity {
-
-    // Reference to the Login graph
-    LoginComponent loginComponent;
-
-    ...
-}
-```
+<br />
 
 Notice that the variable `loginComponent` is not annotated with `@Inject`
 because you're not expecting that variable to be provided by Dagger.
@@ -820,10 +571,9 @@ because you're not expecting that variable to be provided by Dagger.
 You can use the `ApplicationComponent` to get a reference to `LoginComponent`
 and then inject `LoginActivity` as follows:
 
-### Kotlin
 
 ```kotlin
-class LoginActivity: Activity() {
+class LoginActivity : FragmentActivity() {
     // Reference to the Login graph
     lateinit var loginComponent: LoginComponent
 
@@ -833,7 +583,7 @@ class LoginActivity: Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Creation of the login graph using the application graph
         loginComponent = (applicationContext as MyDaggerApplication)
-                            .appComponent.loginComponent().create()
+            .appComponent.loginComponent().create()
 
         // Make Dagger instantiate @Inject fields in LoginActivity
         loginComponent.inject(this)
@@ -845,33 +595,7 @@ class LoginActivity: Activity() {
 }
 ```
 
-### Java
-
-```java
-public class LoginActivity extends Activity {
-
-    // Reference to the Login graph
-    LoginComponent loginComponent;
-
-    // Fields that need to be injected by the login graph
-    @Inject
-    LoginViewModel loginViewModel;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        // Creation of the login graph using the application graph
-        loginComponent = ((MyApplication) getApplicationContext())
-                                .appComponent.loginComponent().create();
-
-        // Make Dagger instantiate @Inject fields in LoginActivity
-        loginComponent.inject(this);
-
-        // Now loginViewModel is available
-
-        super.onCreate(savedInstanceState);
-    }
-}
-```
+<br />
 
 `LoginComponent` is created in the activity's `onCreate()` method, and it'll get
 implicitly destroyed when the activity gets destroyed.
@@ -899,7 +623,6 @@ annotations can be reused by sibling components such as `RegistrationComponent`
 and `SettingsComponent`. That's why you should call it `@ActivityScope` instead
 of `@LoginScope`.
 
-### Kotlin
 
 ```kotlin
 // Definition of a custom scope called ActivityScope
@@ -911,50 +634,23 @@ annotation class ActivityScope
 // instance of that type is provided every time the type is requested.
 @ActivityScope
 @Subcomponent
-interface LoginComponent { ... }
+interface LoginComponent { /* ... */ }
 
 // A unique instance of LoginViewModel is provided in Components
 // annotated with @ActivityScope
 @ActivityScope
 class LoginViewModel @Inject constructor(
     private val userRepository: UserRepository
-) { ... }
+) { /* ... */ }
 ```
 
-### Java
-
-```java
-// Definition of a custom scope called ActivityScope
-@Scope
-@Retention(RetentionPolicy.RUNTIME)
-public @interface ActivityScope {}
-
-// Classes annotated with @ActivityScope are scoped to the graph and the same
-// instance of that type is provided every time the type is requested.
-@ActivityScope
-@Subcomponent
-public interface LoginComponent { ... }
-
-// A unique instance of LoginViewModel is provided in Components
-// annotated with @ActivityScope
-@ActivityScope
-public class LoginViewModel {
-
-    private final UserRepository userRepository;
-
-    @Inject
-    public LoginViewModel(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
-}
-```
+<br />
 
 Now, if you had two fragments that need `LoginViewModel`, both of them are
 provided with the same instance. For example, if you have a
 `LoginUsernameFragment` and a `LoginPasswordFragment` they need to get injected
 by the `LoginComponent`:
 
-### Kotlin
 
 ```kotlin
 @ActivityScope
@@ -975,35 +671,15 @@ interface LoginComponent {
 }
 ```
 
-### Java
-
-```java
-@ActivityScope
-@Subcomponent
-public interface LoginComponent {
-
-    @Subcomponent.Factory
-    interface Factory {
-        LoginComponent create();
-    }
-
-    // All LoginActivity, LoginUsernameFragment and LoginPasswordFragment
-    // request injection from LoginComponent. The graph needs to satisfy
-    // all the dependencies of the fields those classes are injecting
-    void inject(LoginActivity loginActivity);
-    void inject(LoginUsernameFragment loginUsernameFragment);
-    void inject(LoginPasswordFragment loginPasswordFragment);
-}
-```
+<br />
 
 The components access the instance of the component that lives in the
 `LoginActivity` object. Example code for `LoginUserNameFragment` appears in the
 following code snippet:
 
-### Kotlin
 
 ```kotlin
-class LoginUsernameFragment: Fragment() {
+class LoginUsernameFragment : Fragment() {
 
     // Fields that need to be injected by the login graph
     @Inject lateinit var loginViewModel: LoginViewModel
@@ -1021,35 +697,13 @@ class LoginUsernameFragment: Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class LoginUsernameFragment extends Fragment {
-
-    // Fields that need to be injected by the login graph
-    @Inject
-    LoginViewModel loginViewModel;
-
-    @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-
-        // Obtaining the login graph from LoginActivity and instantiate
-        // the @Inject fields with objects from the graph
-        ((LoginActivity) getActivity()).loginComponent.inject(this);
-
-        // Now you can access loginViewModel here and onCreateView too
-        // (shared instance with the Activity and the other Fragment)
-    }
-}
-```
+<br />
 
 And the same for `LoginPasswordFragment`:
 
-### Kotlin
 
 ```kotlin
-class LoginPasswordFragment: Fragment() {
+class LoginPasswordFragment : Fragment() {
 
     // Fields that need to be injected by the login graph
     @Inject lateinit var loginViewModel: LoginViewModel
@@ -1065,26 +719,7 @@ class LoginPasswordFragment: Fragment() {
 }
 ```
 
-### Java
-
-```java
-public class LoginPasswordFragment extends Fragment {
-
-    // Fields that need to be injected by the login graph
-    @Inject
-    LoginViewModel loginViewModel;
-
-    @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-
-        ((LoginActivity) getActivity()).loginComponent.inject(this);
-
-        // Now you can access loginViewModel here and onCreateView too
-        // (shared instance with the Activity and the other Fragment)
-    }
-}
-```
+<br />
 
 Figure 3 shows how the Dagger graph looks with the new subcomponent. The classes
 with a white dot (`UserRepository`, `LoginRetrofitService`, and `LoginViewModel`)
@@ -1156,13 +791,12 @@ directly just as you would if they weren't annotated.
 
 For example, when testing `LoginViewModel`:
 
-### Kotlin
 
 ```kotlin
 @ActivityScope
 class LoginViewModel @Inject constructor(
     private val userRepository: UserRepository
-) { ... }
+) { /* ... */ }
 
 class LoginViewModelTest {
 
@@ -1176,31 +810,7 @@ class LoginViewModelTest {
 }
 ```
 
-### Java
-
-```java
-@ActivityScope
-public class LoginViewModel {
-
-    private final UserRepository userRepository;
-
-    @Inject
-    public LoginViewModel(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
-}
-
-public class LoginViewModelTest {
-
-    @Test
-    public void happyPath() {
-        // You don't need Dagger to create an instance of LoginViewModel
-        // You can pass a fake or mock UserRepository
-        LoginViewModel viewModel = new LoginViewModel(fakeUserRepository);
-        assertEquals(...);
-    }
-}
-```
+<br />
 
 ### End-to-end tests
 
@@ -1212,7 +822,6 @@ This requires more up-front [design of the modules](https://dagger.dev/testing.h
 your application. The testing component extends the production component and
 installs a different set of modules.
 
-### Kotlin
 
 ```kotlin
 // TestApplicationComponent extends from ApplicationComponent to have them both
@@ -1221,27 +830,14 @@ installs a different set of modules.
 // This sample uses FakeNetworkModule instead of NetworkModule
 @Singleton
 @Component(modules = [FakeNetworkModule::class, SubcomponentsModule::class])
-interface TestApplicationComponent : ApplicationComponent {
-}
+interface TestApplicationComponent : ApplicationComponent
 ```
 
-### Java
-
-```java
-// TestApplicationComponent extends from ApplicationComponent to have them both
-// with the same interface methods. You need to include the modules of the
-// Component here as well, and you can replace the ones you want to override.
-// This sample uses FakeNetworkModule instead of NetworkModule
-@Singleton
-@Component(modules = {FakeNetworkModule.class, SubcomponentsModule.class})
-public interface TestApplicationComponent extends ApplicationComponent {
-}
-```
+<br />
 
 `FakeNetworkModule` has a fake implementation of the original `NetworkModule`.
 There you can provide fake instances or mocks of whatever you want to replace.
 
-### Kotlin
 
 ```kotlin
 // In the FakeNetworkModule, pass a fake implementation of LoginRetrofitService
@@ -1255,41 +851,20 @@ class FakeNetworkModule {
 }
 ```
 
-### Java
-
-```java
-// In the FakeNetworkModule, pass a fake implementation of LoginRetrofitService
-// that you can use in your tests.
-@Module
-public class FakeNetworkModule {
-
-    @Provides
-    public LoginRetrofitService provideLoginRetrofitService() {
-        return new FakeLoginService();
-    }
-}
-```
+<br />
 
 In your integration or end-to-end tests, you'd use a `TestApplication` that
 creates the `TestApplicationComponent` instead of an `ApplicationComponent`.
 
-### Kotlin
 
 ```kotlin
 // Your test application needs an instance of the test graph
-class MyTestApplication: MyApplication() {
+class MyTestApplication : MyApplication() {
     override val appComponent = DaggerTestApplicationComponent.create()
 }
 ```
 
-### Java
-
-```java
-// Your test application needs an instance of the test graph
-public class MyTestApplication extends MyApplication {
-    ApplicationComponent appComponent = DaggerTestApplicationComponent.create();
-}
-```
+<br />
 
 Then, this test application is used in a custom `TestRunner` that you'll use to
 run instrumentation tests.
@@ -1312,63 +887,38 @@ Good practice dictates that modules should only be declared once in a component
 Let's say you have your graph configured in this way. `ApplicationComponent`
 includes `Module1` and `Module2` and `Module1` includes `ModuleX`.
 
-### Kotlin
 
 ```kotlin
 @Component(modules = [Module1::class, Module2::class])
-interface ApplicationComponent { ... }
+interface ApplicationComponent { /* ... */ }
 
 @Module(includes = [ModuleX::class])
-class Module1 { ... }
+class Module1 { /* ... */ }
 
 @Module
-class Module2 { ... }
+class Module2 { /* ... */ }
 ```
 
-### Java
-
-```java
-@Component(modules = {Module1.class, Module2.class})
-public interface ApplicationComponent { ... }
-
-@Module(includes = {ModuleX.class})
-public class Module1 { ... }
-
-@Module
-public class Module2 { ... }
-```
+<br />
 
 If now `Module2` depends on classes provided by `ModuleX`. A **bad practice**
 is including `ModuleX` in `Module2` because `ModuleX` is included twice in
 the graph as seen in the following code snippet:
 
-### Kotlin
 
 ```kotlin
 // Bad practice: ModuleX is declared multiple times in this Dagger graph
 @Component(modules = [Module1::class, Module2::class])
-interface ApplicationComponent { ... }
+interface ApplicationComponent { /* ... */ }
 
 @Module(includes = [ModuleX::class])
-class Module1 { ... }
+class Module1 { /* ... */ }
 
 @Module(includes = [ModuleX::class])
-class Module2 { ... }
+class Module2 { /* ... */ }
 ```
 
-### Java
-
-```java
-// Bad practice: ModuleX is declared multiple times in this Dagger graph.
-@Component(modules = {Module1.class, Module2.class})
-public interface ApplicationComponent { ... }
-
-@Module(includes = ModuleX.class)
-public class Module1 { ... }
-
-@Module(includes = ModuleX.class)
-public class Module2 { ... }
-```
+<br />
 
 Instead, you should do one of the following:
 
@@ -1383,31 +933,19 @@ each dependency is coming from.
 
 **Good practice (Option 1)**: ModuleX is declared once in the Dagger graph.
 
-### Kotlin
 
 ```kotlin
 @Component(modules = [Module1::class, Module2::class, ModuleX::class])
-interface ApplicationComponent { ... }
+interface ApplicationComponent { /* ... */ }
 
 @Module
-class Module1 { ... }
+class Module1 { /* ... */ }
 
 @Module
-class Module2 { ... }
+class Module2 { /* ... */ }
 ```
 
-### Java
-
-```java
-@Component(modules = {Module1.class, Module2.class, ModuleX.class})
-public interface ApplicationComponent { ... }
-
-@Module
-public class Module1 { ... }
-
-@Module
-public class Module2 { ... }
-```
+<br />
 
 **Good practice (Option 2)** : Common dependencies from `Module1` and `Module2`
 in `ModuleX` are extracted out to a new module named `ModuleXCommon` that is
@@ -1416,49 +954,28 @@ included in the component. Then two other modules named
 created with the dependencies that are specific to each module. All modules
 are declared once in the Dagger graph.
 
-### Kotlin
 
 ```kotlin
 @Component(modules = [Module1::class, Module2::class, ModuleXCommon::class])
-interface ApplicationComponent { ... }
+interface ApplicationComponent { /* ... */ }
 
 @Module
-class ModuleXCommon { ... }
+class ModuleXCommon { /* ... */ }
 
 @Module
-class ModuleXWithModule1SpecificDependencies { ... }
+class ModuleXWithModule1SpecificDependencies { /* ... */ }
 
 @Module
-class ModuleXWithModule2SpecificDependencies { ... }
+class ModuleXWithModule2SpecificDependencies { /* ... */ }
 
 @Module(includes = [ModuleXWithModule1SpecificDependencies::class])
-class Module1 { ... }
+class Module1 { /* ... */ }
 
 @Module(includes = [ModuleXWithModule2SpecificDependencies::class])
-class Module2 { ... }
+class Module2 { /* ... */ }
 ```
 
-### Java
-
-```java
-@Component(modules = {Module1.class, Module2.class, ModuleXCommon.class})
-public interface ApplicationComponent { ... }
-
-@Module
-public class ModuleXCommon { ... }
-
-@Module
-public class ModuleXWithModule1SpecificDependencies { ... }
-
-@Module
-public class ModuleXWithModule2SpecificDependencies { ... }
-
-@Module(includes = ModuleXWithModule1SpecificDependencies.class)
-public class Module1 { ... }
-
-@Module(includes = ModuleXWithModule2SpecificDependencies.class)
-public class Module2 { ... }
-```
+<br />
 
 ## Assisted injection
 

@@ -13,7 +13,7 @@ mode and provides the explicit configurations needed to migrate your project
 safely and avoid common runtime crashes.
 
 > [!NOTE]
-> **Note:** R8 full mode has been the default since Android Gradle Plugin (AGP) 8.0. For more information, see [AGP and R8 version behavior changes](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization#agp-r8-behavior-changes).
+> **Note:** R8 full mode has been the default since Android Gradle Plugin (AGP) 8.0. For more information, see [AGP and R8 version behavior changes](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt#agp-r8-behavior-changes).
 
 ### Enable full mode
 
@@ -36,7 +36,9 @@ information after type erasure), `InnerClasses` and `EnclosingMethod`
 The following code shows what a `Signature` attribute looks like for a field in
 bytecode. For a field:
 
-    List<User> users;
+```java
+List<User> users;
+```
 
 The compiled class file would contain the following bytecode:
 
@@ -61,36 +63,38 @@ keeping the classes, fields, or methods being reflected upon, you must also
 explicitly keep the attributes they rely on.
 
 > [!NOTE]
-> **Note:** For the specific purpose of this example, Gson is used to demonstrate behavior changes in keep rules for attributes. However, this is for illustrative purposes only and does not represent a best practice. Avoid using Gson as it relies heavily on reflection. For more information about reflection, see [Optimization for libraries](https://developer.android.com/topic/performance/app-optimization/library-optimization#use-codegen).
+> **Note:** For the specific purpose of this example, Gson is used to demonstrate behavior changes in keep rules for attributes. However, this is for illustrative purposes only and does not represent a best practice. Avoid using Gson as it relies heavily on reflection. For more information about reflection, see [Optimization for libraries](https://developer.android.com/topic/performance/app-optimization/library-optimization.md.txt#requirements).
 
 Consider the following example where we deserialize a list of users using the
 Gson library.
 
+```kotlin
 
-    import com.google.gson.Gson
-    import com.google.gson.reflect.TypeToken
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
-    data class User(
-        @SerializedName("username")
-        var username: String? = null,
-        @SerializedName("age")
-        var age: Int = 0
-    )
+data class User(
+    @SerializedName("username")
+    var username: String? = null,
+    @SerializedName("age")
+    var age: Int = 0
+)
 
-    fun GsonRemoteJsonListExample() {
-        val gson = Gson()
+fun GsonRemoteJsonListExample() {
+    val gson = Gson()
 
-        // 1. The JSON string for a list of users returned from remote
-        val jsonOutput = """[{"username":"alice","age":30}, {"username":"bob","age":25}]"""
+    // 1. The JSON string for a list of users returned from remote
+    val jsonOutput = """[{"username":"alice","age":30}, {"username":"bob","age":25}]"""
 
-        // 2. Deserialize the JSON string into a List<User>
-        // We must use TypeToken for generic types like List
-        val listType = object : TypeToken<List<User>>() {}.type
-        val deserializedList: List<User> = gson.fromJson(jsonOutput, listType)
+    // 2. Deserialize the JSON string into a List<User>
+    // We must use TypeToken for generic types like List
+    val listType = object : TypeToken<List<User>>() {}.type
+    val deserializedList: List<User> = gson.fromJson(jsonOutput, listType)
 
-        // Print the list
-        println("First user from list: ${deserializedList}")
-    }
+    // Print the list
+    println("First user from list: ${deserializedList}")
+}
+```
 
 During compilation, Java's type erasure removes generic type arguments. This
 means that at runtime, both `List<String>` and `List<User>` appear as a raw
@@ -189,30 +193,32 @@ require additional rules in compatibility mode, in full mode, the default
 constructor of `PrecacheTask` would be removed. Therefore, a specific keep
 rule is required.
 
-    // In library
-    interface StartupTask {
-        fun run()
+```kotlin
+// In library
+interface StartupTask {
+    fun run()
+}
+// The library object that loads and executes the task.
+object TaskRunner {
+    fun execute(taskClass: Class<out StartupTask>) {
+        // The class isn't removed, but its constructor might be.
+        val task = taskClass.getDeclaredConstructor().newInstance()
+        task.run()
     }
-    // The library object that loads and executes the task.
-    object TaskRunner {
-        fun execute(taskClass: Class<out StartupTask>) {
-            // The class isn't removed, but its constructor might be.
-            val task = taskClass.getDeclaredConstructor().newInstance()
-            task.run()
-        }
-    }
+}
 
-    // In app
-    class PreCacheTask : StartupTask {
-        override fun run() {
-            Log.d("Pre cache task", "Warming up the cache...")
-        }
+// In app
+class PreCacheTask : StartupTask {
+    override fun run() {
+        Log.d("Pre cache task", "Warming up the cache...")
     }
+}
 
-    fun runTaskRunner() {
-        // The library is given a direct reference to the app's task class.
-        TaskRunner.execute(PreCacheTask::class.java)
-    }
+fun runTaskRunner() {
+    // The library is given a direct reference to the app's task class.
+    TaskRunner.execute(PreCacheTask::class.java)
+}
+```
 
     # Full mode keep rule
     # default constructor needs to be specified
@@ -237,7 +243,7 @@ also preserve their original visibility.
 > [!NOTE]
 > **Note:** When compiling a library or an app, R8 won't change the visibility of members within classes that you explicitly `-keep`.
 
-For more information, see this [example](https://developer.android.com/topic/performance/app-optimization/keep-rule-examples#reflection-to-access-private-members) to understand why accessing private
+For more information, see this [example](https://developer.android.com/topic/performance/app-optimization/keep-rule-examples.md.txt#reflection-to-access-private-members) to understand why accessing private
 members using reflection is not advised and the keep rules to retain those
 fields/methods.
 

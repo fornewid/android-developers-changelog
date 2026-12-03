@@ -62,9 +62,9 @@ public void onCreate(@Nullable Bundle savedInstanceState) {
 
 <br />
 
-If you are using Compose on Android TV, you need to make the [`AndroidView`](https://developer.android.com/reference/kotlin/androidx/compose/ui/viewinterop/AndroidView.composable.md.txt#AndroidView(kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Function1))
-focusable and delegate the event by passing the modifier parameter into the
-`AndroidView` accordingly:
+If you are wrapping `PlayerView` in an [`AndroidView`](https://developer.android.com/reference/kotlin/androidx/compose/ui/viewinterop/AndroidView.composable.md.txt#AndroidView(kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Function1)) in Compose on Android
+TV, make the `AndroidView` focusable and delegate key events by passing a
+modifier to it (or use the native [`Player` composable](https://developer.android.com/media/media3/ui/androidtv.md.txt#compose) instead):
 
 
 ```kotlin
@@ -78,14 +78,20 @@ AndroidView(
 
 ### Use the `Player` composable
 
-If you use the [`Player`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/Player.composable.md.txt) composable from the `media3-ui-compose-material3`
-library, D-pad navigation is supported by default. The `Player` and
-[`PlayerDefaults`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/PlayerDefaults.md.txt) components have an automatic [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt) instance that
-traverses the components with the D-pad, so you don't need additional code or
-[`Modifier.focusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/package-summary.md.txt#(androidx.compose.ui.Modifier).focusRequester(androidx.compose.ui.focus.FocusRequester)) to handle focus and key events:
+The [`Player`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/Player.composable.md.txt) composable from the `media3-ui-compose-material3` library wraps
+its `topControls`, `centerControls`, and `bottomControls` slots in focus groups
+connected with [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt)s. Once controls are visible, sequential focus
+traversal moves across the top, center, and bottom slots without needing extra
+[`Modifier.focusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/package-summary.md.txt#(androidx.compose.ui.Modifier).focusRequester(androidx.compose.ui.focus.FocusRequester)) wiring between those regions.
 
-The [`PlayerDefaults`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/PlayerDefaults.md.txt) are arranged in top, center, and bottom slots so the
-D-pad navigation feels intuitive. For any customizations and overrides to those
-slots, ensure you provide a well-navigable component. Note that most Compose
-components, such as `Slider` or `Row` containing buttons, manage focus
-out-of-the-box.
+Because `showControls` defaults to `false` and `Player` does not intercept key
+events to toggle control visibility or request initial focus, use the
+`@ExperimentalApi` overload of `Player` that accepts `showControls` and handle
+D-pad key events (for example, with `Modifier.onKeyEvent`) to show and hide
+controls and move initial focus into them.
+
+By default, `Player` populates its three control slots with
+[`PlayerDefaults`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/PlayerDefaults.md.txt) layouts (`TopControls`, `CenterControls`, and
+`BottomControls`). When overriding those slots with custom composables, make
+sure your components support focus traversal. Most Compose components, such as
+`Slider` or a `Row` of buttons, handle focus out of the box.

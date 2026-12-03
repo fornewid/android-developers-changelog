@@ -9,8 +9,7 @@ source: md.txt
 ![Picker dialog appears with media files on your device so you can select an item to share with the app.](https://developer.android.com/static/images/training/data-storage/kotlin-picker.gif) **Figure 1.** The photo picker provides an intuitive UI for sharing photos with your app.
 
 The photo picker provides a browsable interface that presents the
-user with their media library, sorted by date from newest to oldest. As shown in
-the [privacy best practices codelab](https://developer.android.com/codelabs/android-privacy-codelab), the
+user with their media library, sorted by date from newest to oldest. The
 photo picker provides a safe, built-in way for users to grant your app access to
 only selected images and videos, instead of their entire media library.
 

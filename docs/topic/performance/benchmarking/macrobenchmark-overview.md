@@ -18,7 +18,7 @@ Use the Macrobenchmark library in a continuous integration (CI) environment, as
 described in [Benchmark in Continuous Integration](https://developer.android.com/topic/performance/benchmarking/benchmarking-in-ci.md.txt).
 
 You can use Macrobenchmark to generate Baseline Profiles. First, set up the
-Macrobenchmark library, then you can [create a Baseline Profile](https://developer.android.com/topic/performance/baselineprofiles#creating-profile-rules).
+Macrobenchmark library, then you can [create a Baseline Profile](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile.md.txt).
 
 Macrobenchmark is the recommended tool for testing UIs created with Jetpack
 Compose. To learn how to write UI Automator tests that interact with your
@@ -30,7 +30,7 @@ We recommend you use Macrobenchmark with the latest version of Android Studio.
 
 ### Set up the Macrobenchmark module
 
-Macrobenchmarks require a [`com.android.test`](https://developer.android.com/studio/test.md.txt#use_separate_test_modules_for_instrumented_tests) module---separate from your app
+Macrobenchmarks require a [`com.android.test`](https://developer.android.com/studio/test/advanced-test-setup.md.txt#use-separate-test-modules-for-instrumented-tests) module---separate from your app
 code---that is responsible for running the tests that measure your app.
 
 In Android Studio, a template is available to simplify Macrobenchmark module
@@ -54,7 +54,7 @@ To use the module template to create a new module, do the following:
 ### Set up the app
 
 To benchmark an app---known as the *target* of the Macrobenchmark---the app must be
-[`profileable`](https://developer.android.com/studio/profile.md.txt#profileable-apps), which enables reading detailed trace information without
+[`profileable`](https://developer.android.com/studio/profile.md.txt#profileable-v-debuggable), which enables reading detailed trace information without
 affecting performance. The module wizard adds the [`<profileable>`](https://developer.android.com/guide/topics/manifest/profileable-element.md.txt) tag
 automatically to the app's `AndroidManifest.xml` file.
 
@@ -411,7 +411,7 @@ figure 7:
 ![Studio trace process selection.](https://developer.android.com/static/topic/performance/images/benchmark_images/studio_process-R2.png) **Figure 7.** Studio trace process selection.
 
 After the trace file is loaded, Studio shows the results in the [CPU profiler
-tool](https://developer.android.com/studio/profile/cpu-profiler#system-trace):
+tool](https://developer.android.com/studio/profile/cpu-profiler):
 ![Studio trace.](https://developer.android.com/static/topic/performance/images/benchmark_images/macrobenchmark_trace-R2.png) **Figure 8.** Studio trace.
 
 JSON reports and any profiling traces are also automatically copied from the

@@ -25,7 +25,8 @@ authentication guideline](https://developer.android.com/distribute/aep/aep-req-p
 | AEP-RC-GAA | To qualify for AEP, your app must successfully integrate the Restore Credentials API in its latest production version. For the avoidance of doubt, restore credentials works with all accepted SSO providers from the [phishing resistant authentication guideline](https://developer.android.com/distribute/aep/aep-req-phishing-resistant-auth.md.txt#accepted-federated). |
 
 > [!NOTE]
-> **Note:** Restore Credentials works alongside passwords, passkeys, and accepted federated SSO providers without requiring user-facing passkeys. Your app can verify `RestoreCredential` assertions on a WebAuthn relying party server (recommended) or, for token-based backends without WebAuthn endpoints, use the WebAuthn `largeBlob` extension on Google Play services `26.43` and higher to store and restore login session tokens directly. For architectural trade-offs and implementation steps, see [Implement Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt).
+> **Note:** Restore Credentials works alongside passwords, passkeys, and accepted federated SSO providers. Even if your app uses federated sign-in without user-facing passkeys, your backend must expose WebAuthn relying-party endpoints to issue creation challenges and verify `RestoreCredential` assertions during device restore. For implementation details, see [Implement Restore
+> Credentials](https://developer.android.com/identity/sign-in/restore-credentials-implementation).
 
 ## Guideline applicability
 

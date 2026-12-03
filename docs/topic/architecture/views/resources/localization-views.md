@@ -4,7 +4,9 @@ url: https://developer.android.com/topic/architecture/views/resources/localizati
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/resources/localization)
+> Documentation index: https://developer.android.com/topic/architecture/llms.txt
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/resources/localization.md.txt)
 
 Android runs on many devices in many regions. To reach the most users, make sure
 that your app handles text, audio files, numbers, currency, and graphics in
@@ -13,19 +15,19 @@ ways appropriate to the locales where your app is used.
 This page describes some best practices for localizing Android apps.
 
 You need to have a working knowledge of either Kotlin or the Java programming
-language and be familiar with [Android resource loading](https://developer.android.com/guide/topics/resources/providing-resources),
+language and be familiar with [Android resource loading](https://developer.android.com/guide/topics/resources/providing-resources.md.txt),
 [declaring user interface elements in XML](https://developer.android.com/guide/topics/ui/declaring-layout), development considerations
-such as the [activity lifecycle](https://developer.android.com/guide/components/activities/activity-lifecycle),
+such as the [activity lifecycle](https://developer.android.com/guide/components/activities/activity-lifecycle.md.txt),
 and general principles of internationalization and localization.
 
 It is good practice to use the Android resource framework to separate the
 localized aspects of your app as much as possible from core app functionality.
 
-- Put most or all of the *contents* of your app's user interface into resource files, as described on this page and in the [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources).
+- Put most or all of the *contents* of your app's user interface into resource files, as described on this page and in the [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources.md.txt).
 - The *behavior* of the user interface, on the other hand, is driven by your Kotlin-based or Java-based code. For example, if users input data that needs to be formatted or sorted differently depending on locale, then you use Kotlin or the Java programming language to handle the data programmatically. This page doesn't cover how to localize your Kotlin-based or Java-based code.
 
 For a short guide to localizing strings in your app, see
-[Support different languages and cultures](https://developer.android.com/training/basics/supporting-devices/languages).
+[Support different languages and cultures](https://developer.android.com/training/basics/supporting-devices/languages.md.txt).
 
 ## Use resources for localization
 
@@ -77,19 +79,13 @@ two ways:
 
 #### Use the Android Context object for manual locale lookup
 
-You can look up the locale using the [`Context`](https://developer.android.com/reference/android/content/Context) object
+You can look up the locale using the [`Context`](https://developer.android.com/reference/android/content/Context.md.txt) object
 that Android makes available, as shown in the following example:
 
-### Kotlin
 
 ```kotlin
 val primaryLocale: Locale = context.resources.configuration.locales[0]
 val locale: String = primaryLocale.displayName
 ```
 
-### Java
-
-```java
-Locale primaryLocale = context.getResources().getConfiguration().getLocales().get(0);
-String locale = primaryLocale.getDisplayName();
-```
+<br />

@@ -19,15 +19,15 @@ Browse a list of core features critical to building secure apps. [View checklist
 
 ### [Build for privacy](http://developer.android.com/privacy-and-security/about.md.txt)
 
-Review a list of common guidelines and tools to help ensure your users' privacy. [View checklist](http://developer.android.com/privacy-and-security/about.md.txt) [![](http://developer.android.com/static/images/picto-icons/key.svg)](http://developer.android.com/identity.md.txt)
+Review a list of common guidelines and tools to help ensure your users' privacy. [View checklist](http://developer.android.com/privacy-and-security/about.md.txt) [![](http://developer.android.com/static/images/picto-icons/key.svg)](http://developer.android.com/identity)
 
-### [Manage identity](http://developer.android.com/identity.md.txt)
+### [Manage identity](http://developer.android.com/identity)
 
-Authenticate users and ensure that only authorized users can access sensitive data. [Go to identity](http://developer.android.com/identity.md.txt) [![](http://developer.android.com/static/images/picto-icons/security-2.svg)](http://developer.android.com/security/fraud-prevention.md.txt)
+Authenticate users and ensure that only authorized users can access sensitive data. [Go to identity](http://developer.android.com/identity) [![](http://developer.android.com/static/images/picto-icons/security-2.svg)](http://developer.android.com/security/fraud-prevention)
 
-### [Prevent fraud](http://developer.android.com/security/fraud-prevention.md.txt)
+### [Prevent fraud](http://developer.android.com/security/fraud-prevention)
 
-Reduce the risk of fraud and theft by using modern methods and practices. [Go to fraud prevention](http://developer.android.com/security/fraud-prevention.md.txt) ![](http://developer.android.com/static/images/picto-icons/layout.svg)
+Reduce the risk of fraud and theft by using modern methods and practices. [Go to fraud prevention](http://developer.android.com/security/fraud-prevention) ![](http://developer.android.com/static/images/picto-icons/layout.svg)
 
 ## Build for security
 
@@ -35,7 +35,7 @@ Prevent unauthorized access to sensitive information, protect users from malware
 
 ## Build for privacy
 
-Prioritize privacy so that your users' data is handled responsibly and securely. By incorporating robust privacy measures into your apps, you contribute to a safer and more secure environment for all. [Privacy checklist](http://developer.android.com/privacy-and-security/about.md.txt) [Minimise permission requests](http://developer.android.com/privacy-and-security/minimize-permission-requests.md.txt) [Privacy cheat sheet](http://developer.android.com/privacy-and-security/about.md.txt#privacy-cheatsheet) [Privacy codelab](http://developer.android.com/codelabs/android-privacy-codelab) ![](http://developer.android.com/static/images/picto-icons/brackets.svg)
+Prioritize privacy so that your users' data is handled responsibly and securely. By incorporating robust privacy measures into your apps, you contribute to a safer and more secure environment for all. [Privacy checklist](http://developer.android.com/privacy-and-security/about.md.txt) [Minimise permission requests](http://developer.android.com/privacy-and-security/minimize-permission-requests.md.txt) [Privacy cheat sheet](http://developer.android.com/privacy-and-security/about.md.txt#privacy-cheatsheet) [Audit data access](http://developer.android.com/privacy-and-security/audit-data-access.md.txt) ![](http://developer.android.com/static/images/picto-icons/brackets.svg)
 
 ## Encrypt your data
 

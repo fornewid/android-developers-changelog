@@ -12,7 +12,7 @@ TODO
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | - | - | - | [1.0.0-alpha05](https://developer.android.com/jetpack/androidx/releases/glance_adaptive#1.0.0-alpha05) |
+| December 02, 2026 | - | - | - | [1.0.0-alpha06](https://developer.android.com/jetpack/androidx/releases/glance_adaptive#1.0.0-alpha06) |
 
 ## Declaring dependencies
 
@@ -27,9 +27,9 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.glance.adaptive:adaptive-appwidget:1.0.0-alpha05"
-    implementation "androidx.glance.adaptive:adaptive-core:1.0.0-alpha05"
-    implementation "androidx.glance.adaptive:adaptive-wear:1.0.0-alpha05"
+    implementation "androidx.glance.adaptive:adaptive-appwidget:1.0.0-alpha06"
+    implementation "androidx.glance.adaptive:adaptive-core:1.0.0-alpha06"
+    implementation "androidx.glance.adaptive:adaptive-wear:1.0.0-alpha06"
 }
 ```
 
@@ -37,9 +37,9 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.glance.adaptive:adaptive-appwidget:1.0.0-alpha05")
-    implementation("androidx.glance.adaptive:adaptive-core:1.0.0-alpha05")
-    implementation("androidx.glance.adaptive:adaptive-wear:1.0.0-alpha05")
+    implementation("androidx.glance.adaptive:adaptive-appwidget:1.0.0-alpha06")
+    implementation("androidx.glance.adaptive:adaptive-core:1.0.0-alpha06")
+    implementation("androidx.glance.adaptive:adaptive-wear:1.0.0-alpha06")
 }
 ```
 
@@ -59,6 +59,16 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.0
+
+### Version 1.0.0-alpha06
+
+December 02, 2026
+
+`androidx.glance.adaptive:adaptive-appwidget:1.0.0-alpha06`, `androidx.glance.adaptive:adaptive-core:1.0.0-alpha06`, and `androidx.glance.adaptive:adaptive-wear:1.0.0-alpha06` are released. Version 1.0.0-alpha06 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/glance/adaptive).
+
+**API Changes**
+
+- Added `GlanceAdaptiveAction` and `GlanceAdaptiveActionCallback` to glance-adaptive-core. ([Ia3322](https://android-review.googlesource.com/#/q/Ia332295d29bab174a9f99a4d3ae1c801b9f0775f))
 
 ### Version 1.0.0-alpha05
 

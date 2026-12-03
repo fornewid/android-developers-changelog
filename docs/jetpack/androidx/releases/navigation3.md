@@ -12,7 +12,7 @@ Navigation 3 is a new navigation library designed to work with Compose.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.2.2](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.2.2) | - | - | [1.3.0-alpha05](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.3.0-alpha05) |
+| December 02, 2026 | [1.2.2](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.2.2) | - | - | [1.3.0-alpha06](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.3.0-alpha06) |
 
 ## Declaring dependencies
 
@@ -27,9 +27,9 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.navigation3:navigation3-runtime:1.3.0-alpha05"
-    implementation "androidx.navigation3:navigation3-ui:1.3.0-alpha05"
-    implementation "androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha05"
+    implementation "androidx.navigation3:navigation3-runtime:1.3.0-alpha06"
+    implementation "androidx.navigation3:navigation3-ui:1.3.0-alpha06"
+    implementation "androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha06"
 }
 ```
 
@@ -37,9 +37,9 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.navigation3:navigation3-runtime:1.3.0-alpha05")
-    implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha05")
-    implementation("androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha05")
+    implementation("androidx.navigation3:navigation3-runtime:1.3.0-alpha06")
+    implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha06")
+    implementation("androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha06")
 }
 ```
 
@@ -59,6 +59,16 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.3
+
+### Version 1.3.0-alpha06
+
+December 02, 2026
+
+`androidx.navigation3:navigation3-*:1.3.0-alpha06` is released. Version 1.3.0-alpha06 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/navigation3).
+
+**API Changes**
+
+- Added `ResultEventBus.removeAllResults()` to remove all channels cached inside `ResultEventBus` and close all the discarded channels. Buffered values will be cleared when channels are closed so that they are not replayed when the channel is recreated under the same key. This API should be used to clean up `ResultEventBus` hoisted outside of composition. ([I56fdd](https://android-review.googlesource.com/#/q/I56fddef2826dd04265dff2866563e59b43ddf2ed), [b/570354832](https://issuetracker.google.com/issues/570354832))
 
 ### Version 1.3.0-alpha05
 
@@ -147,6 +157,10 @@ Dynamic feature modules, a.k.a. [Play Feature Delivery](https://developer.androi
 **Bug Fixes**
 
 - Fixed `ConcurrentModificationException` from calling `NavBackStack.toList()` on a background thread while mutating the back stack on the Main thread. `NavBackStack` now has a custom `toList()` that delegates to the internal `SnapshotStateList's` thread-safe `toList()`. ([Id9bb7](https://android-review.googlesource.com/#/q/Id9bb7c7ac9b3a9217d49914a2e169a7034fb5548), [b/576097101](https://issuetracker.google.com/issues/576097101))
+
+**Known Issue Fixes**
+
+- `Navigation3` now depends on [Compose Animation `1.14`](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.14.0-alpha01), which addresses the shared element known issues noted in [1.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.3.0-alpha01): shared elements now render in the incoming scene during transitions instead of the outgoing scene ([b/582354988](https://issuetracker.google.com/issues/582354988)) and can seek toward their target bounds during the deferred (gesture) phase.
 
 ### Version 1.3.0-alpha04
 

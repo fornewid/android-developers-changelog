@@ -26,8 +26,8 @@ live playback by querying various `Player` and `Timeline.Window` methods, as
 listed later and shown in the following figure.
 ![Live window query API](https://developer.android.com/static/guide/topics/media/exoplayer/images/live-window.png) **Figure 1.** Live window.
 
-- `Player.isCurrentWindowLive` indicates whether the currently playing media item is a livestream. This value is still true even if the livestream has ended.
-- `Player.isCurrentWindowDynamic` indicates whether the currently playing media item is still being updated. This is usually true for livestreams that are not yet ended. Note that this flag is also true for non-live streams in some cases.
+- `Player.isCurrentMediaItemLive` indicates whether the currently playing media item is a livestream. This value is still true even if the livestream has ended.
+- `Player.isCurrentMediaItemDynamic` indicates whether the currently playing media item is still being updated. This is usually true for livestreams that are not yet ended. Note that this flag is also true for non-live streams in some cases.
 - `Player.getCurrentLiveOffset` returns the offset between the current real time and the playback position (if available).
 - `Player.getDuration` returns the length of the current live window.
 - `Player.getCurrentPosition` returns the playback position relative to the start of the live window.
@@ -63,9 +63,10 @@ and modify it to suit your needs.
 
 The [`ProgressSlider`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/indicator/ProgressSlider.composable.md.txt) composable in the `media3-ui-compose-material3` library
 smooths out these jumps. It measures the playback position from a window start
-that advances smoothly in real time, so the position moves forward steadily
-instead of jumping backward whenever the live window is updated. To build your
-own live UI with the same behavior, use [`ProgressStateWithTickCount`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/state/ProgressStateWithTickCount.md.txt) or
+that advances smoothly in real time, so the position stays steady relative to
+the sliding window during playback instead of creeping forward and jumping
+backward whenever the live window is updated. To build your own live UI with the
+same behavior, use [`ProgressStateWithTickCount`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/state/ProgressStateWithTickCount.md.txt) or
 [`ProgressStateWithTickInterval`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/state/ProgressStateWithTickInterval.md.txt) from the `media3-ui-compose` library. Both
 expose the smoothed position together with `isLive` and `liveOffsetMs`. To show
 whether playback is at the live edge and let users return to it, add the

@@ -18,6 +18,43 @@ to 2018.
 To view the current versions for every component,
 see the [versions page](https://developer.android.com/jetpack/androidx/versions.md.txt).
 
+## December 02, 2026
+
+- [A2ui Compose Version 1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/a2ui-compose.md.txt#1.0.0-alpha03)
+- [A2ui Version 1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/a2ui.md.txt#1.0.0-alpha03)
+- [Agesignals Agesignals-provider-play-services Version 1.0.0-alpha01](https://developer.android.com/jetpack/androidx/releases/credentials-agesignals.md.txt#1.0.0-alpha01)
+- [Appfunctions Version 1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.1.0-alpha01)
+- [Appstate Statestore Version 1.0.0-alpha04](https://developer.android.com/jetpack/androidx/releases/appstate-statestore.md.txt#1.0.0-alpha04)
+- [Appstate Transform Version 1.0.0-alpha04](https://developer.android.com/jetpack/androidx/releases/appstate-transform.md.txt#1.0.0-alpha04)
+- [Benchmark Version 1.6.0-alpha03](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.6.0-alpha03)
+- [Compose Animation Version 1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.14.0-alpha02)
+- [Compose Foundation Version 1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha02)
+- [Compose Material 3 Version 1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#material3-a2ui-1.0.0-alpha03)
+- [Compose Material 3 Version 1.6.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.6.0-alpha02)
+- [Compose Material Version 1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha02)
+- [Compose Remote Foundation Version 1.0.0-alpha08](https://developer.android.com/jetpack/androidx/releases/compose-remote-foundation.md.txt#1.0.0-alpha08)
+- [Compose Remote Version 1.0.0-alpha25](https://developer.android.com/jetpack/androidx/releases/compose-remote.md.txt#1.0.0-alpha25)
+- [Compose Runtime Version 1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha02)
+- [Compose UI Version 1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha02)
+- [Core-telecom Version 1.2.0-alpha01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-telecom-1.2.0-alpha01)
+- [Dynamicanimation Version 1.2.0-alpha01](https://developer.android.com/jetpack/androidx/releases/dynamicanimation.md.txt#1.2.0-alpha01)
+- [Glance Adaptive Version 1.0.0-alpha06](https://developer.android.com/jetpack/androidx/releases/glance-adaptive.md.txt#1.0.0-alpha06)
+- [Glance Wear Version 1.0.0-alpha24](https://developer.android.com/jetpack/androidx/releases/glance-wear.md.txt#1.0.0-alpha24)
+- [Ink Version 1.1.0-alpha13](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.1.0-alpha13)
+- [Lifecycle Version 2.12.0-alpha07](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.12.0-alpha07)
+- [Navigation3 Version 1.3.0-alpha06](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.3.0-alpha06)
+- [Preference Version 1.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/preference.md.txt#1.3.0-alpha01)
+- [Savedstate Version 1.6.0-alpha07](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.6.0-alpha07)
+- [Security-state Version 1.2.0-alpha01](https://developer.android.com/jetpack/androidx/releases/security.md.txt#security-state-1.2.0-alpha01)
+- [Security-state-provider Version 1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/security.md.txt#security-state-provider-1.1.0-alpha01)
+- [Test Backup Version 1.0.0-alpha05](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha05)
+- [Transition Version 1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.8.0-alpha01)
+- [Wear Compose Remote Version 1.0.0-alpha17](https://developer.android.com/jetpack/androidx/releases/wear-compose-remote.md.txt#1.0.0-alpha17)
+- [Wear Compose Version 1.8.0-alpha05](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.8.0-alpha05)
+- [Web Web-compose Version 1.0.0-alpha02](https://developer.android.com/jetpack/androidx/releases/web.md.txt#1.0.0-alpha02)
+- [Webkit Version 1.19.0-alpha03](https://developer.android.com/jetpack/androidx/releases/webkit.md.txt#1.19.0-alpha03)
+- [Xr Glimmer Version 1.0.0-alpha23](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt#1.0.0-alpha23)
+
 ## November 18, 2026
 
 - [Appstate Statestore Version 1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/appstate-statestore.md.txt#1.0.0-alpha03)

@@ -165,10 +165,6 @@ more.
 For more information about location permissions in Android, view the following
 materials:
 
-### Codelabs
-
-- [Privacy best practices](https://developer.android.com/codelabs/android-privacy-codelab)
-
 ### Videos
 
 - [How to find possible background location usage](https://www.youtube.com/watch?v=xTVeFJZQ28c)

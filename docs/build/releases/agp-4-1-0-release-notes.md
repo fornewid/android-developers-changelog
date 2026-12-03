@@ -24,11 +24,11 @@ source: md.txt
     <ul>
       <li>
         <p><a href="https://docs.gradle.org/6.5.1/release-notes.html">Gradle 6.5</a>.
-        To learn more, read the section about <a href="#updating-gradle">updating
+        To learn more, read the section about <a href="/build/releases/about-agp#updating-gradle">updating
         Gradle</a>.</p>
       </li>
       <li>
-        <p><a href="/studio/releases/build-tools.html#notes">SDK Build Tools
+        <p><a href="/tools/releases/build-tools#notes">SDK Build Tools
         29.0.2</a> or higher.</p>
       </li>
     </ul>
@@ -75,7 +75,7 @@ plugin Kotlin APIs and DSL, please [report a bug](https://issuetracker.google.co
 
 Android Gradle plugin 4.0 added the ability to
 [import Prefab
-packages in AAR dependencies](https://developer.android.com/studio/releases/gradle-plugin#native-dependencies). In AGP 4.1,
+packages in AAR dependencies](https://developer.android.com/build/releases/agp-4-0-0-release-notes#native-dependencies). In AGP 4.1,
 it's now possible to export libraries from your external C/C++ build in an
 AAR for an Android Library project.
 
@@ -180,7 +180,7 @@ Starting with this release, fields from R classes are
 may result in significant APK size savings for apps that enable code
 shrinking. This should not result in a behavior change unless you
 are accessing R classes by reflection, in which case it is necessary to
-[add keep rules](https://developer.android.com/studio/build/shrink-code#keep-code) for those R classes.
+[add keep rules](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt) for those R classes.
 
 ### android.namespacedRClass property renamed to android.nonTransitiveRClass
 

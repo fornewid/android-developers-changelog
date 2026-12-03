@@ -43,18 +43,18 @@ icons, and a string resource file. The resource
 directory names are important and are described in Table 1.
 
 **Note:** For more information about using the mipmap folders, see
-[Put app icons in mipmap directories](https://developer.android.com/training/multiscreen/screendensities#mipmap).
+[Put app icons in mipmap directories](https://developer.android.com/training/multiscreen/screendensities.md.txt#mipmap).
 
 **Table 1.** Resource directories
 supported inside project `res/` directory.
 
 | Directory | Resource Type |
 |---|---|
-| `drawable/` | Bitmap files (PNG, `.9.png`, JPG, or GIF) or XML files that are compiled into the following drawable resource subtypes: - Bitmap files - Nine-patches (re-sizable bitmaps) - State lists - Shapes - Animation drawables - Other drawables For more information, see [Drawable resources](https://developer.android.com/guide/topics/resources/drawable-resource). |
-| `mipmap/` | Drawable files for different launcher icon densities. For more information on managing launcher icons with `mipmap/` folders, see [Put app icons in mipmap directories](https://developer.android.com/training/multiscreen/screendensities#mipmap). |
-| `raw/` | Arbitrary files to save in their raw form. To open these resources with a raw `https://developer.android.com/reference/java/io/InputStream`, call `https://developer.android.com/reference/kotlin/android/content/res/Resources#openrawresource` with the resource ID, which is `R.raw.filename`. However, if you need access to the original filenames and file hierarchy, consider saving resources in the `assets/` directory instead of `res/raw/`. Files in `assets/` aren't given a resource ID, so you can only read them using `https://developer.android.com/reference/kotlin/android/content/res/AssetManager`. |
-| `values/` | XML files that contain simple values, such as strings, integers, and colors. Whereas XML resource files in other `res/` subdirectories define a single resource based on the XML filename, files in the `values/` directory describe multiple resources. For a file in this directory, each child of the `<resources>` element defines a single resource. For example, a `<string>` element creates an `R.string` resource, and a `<color>` element creates an `R.color` resource. Because each resource is defined with its own XML element, you can name the file whatever you want and place different resource types in one file. However, for clarity, you might want to place unique resource types in different files. For example, here are some filename conventions for resources you can create in this directory: - `arrays.xml` for resource arrays ([Typed arrays](https://developer.android.com/guide/topics/resources/more-resources#TypedArray)) - `strings.xml` for [String values](https://developer.android.com/guide/topics/resources/string-resource) For more information, see [String resources](https://developer.android.com/guide/topics/resources/string-resource), [Style resource](https://developer.android.com/guide/topics/resources/style-resource), and [More resource types](https://developer.android.com/guide/topics/resources/more-resources). |
-| `xml/` | Arbitrary XML files that can be read at runtime by calling `https://developer.android.com/reference/kotlin/android/content/res/Resources#getxml`. Various XML configuration files must be saved here. |
+| `drawable/` | Bitmap files (PNG, `.9.png`, JPG, or GIF) or XML files that are compiled into the following drawable resource subtypes: - Bitmap files - Nine-patches (re-sizable bitmaps) - State lists - Shapes - Animation drawables - Other drawables For more information, see [Drawable resources](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt). |
+| `mipmap/` | Drawable files for different launcher icon densities. For more information on managing launcher icons with `mipmap/` folders, see [Put app icons in mipmap directories](https://developer.android.com/training/multiscreen/screendensities.md.txt#mipmap). |
+| `raw/` | Arbitrary files to save in their raw form. To open these resources with a raw `InputStream`, call `Resources.openRawResource` with the resource ID, which is `R.raw.filename`. However, if you need access to the original filenames and file hierarchy, consider saving resources in the `assets/` directory instead of `res/raw/`. Files in `assets/` aren't given a resource ID, so you can only read them using `AssetManager`. |
+| `values/` | XML files that contain simple values, such as strings, integers, and colors. Whereas XML resource files in other `res/` subdirectories define a single resource based on the XML filename, files in the `values/` directory describe multiple resources. For a file in this directory, each child of the `<resources>` element defines a single resource. For example, a `<string>` element creates an `R.string` resource, and a `<color>` element creates an `R.color` resource. Because each resource is defined with its own XML element, you can name the file whatever you want and place different resource types in one file. However, for clarity, you might want to place unique resource types in different files. For example, here are some filename conventions for resources you can create in this directory: - `arrays.xml` for resource arrays ([Typed arrays](https://developer.android.com/guide/topics/resources/more-resources.md.txt#TypedArray)) - `strings.xml` for [String values](https://developer.android.com/guide/topics/resources/string-resource.md.txt) For more information, see [String resources](https://developer.android.com/guide/topics/resources/string-resource.md.txt), [Style resource](https://developer.android.com/guide/topics/resources/style-resource.md.txt), and [More resource types](https://developer.android.com/guide/topics/resources/more-resources.md.txt). |
+| `xml/` | Arbitrary XML files that can be read at runtime by calling `Resources.getXML`. Various XML configuration files must be saved here. |
 | `font/` | Font files with extensions such as TTF, OTF, or TTC, or XML files that include a `<font-family>` element. For more information about fonts as resources, see [Add a font as an XML resource](https://developer.android.com/guide/topics/ui/look-and-feel/fonts-in-xml). |
 
 **Caution:** Never save resource files directly inside the
@@ -77,7 +77,7 @@ in Compose](https://developer.android.com/develop/ui/compose/designsystems/anato
 ## Provide alternative resources
 
 Most apps provide alternative resources to support specific device
-configurations. For instance, include alternative drawable resources for different
+configurations. For example, include alternative drawable resources for different
 screen densities and alternative string resources for different languages. At runtime, Android
 detects the current device configuration and loads the appropriate
 resources for your app.
@@ -132,20 +132,20 @@ names.
 
 | Configuration | Qualifier values | Description |
 |---|---|---|
-| MCC and MNC | Examples: `mcc310` `mcc310-mnc004` `mcc208-mnc00` | The mobile country code (MCC), optionally followed by the mobile network code (MNC) from the SIM card in the device. For example, `mcc310` is U.S. on any carrier, `mcc310-mnc004` is U.S. on Verizon, and `mcc208-mnc00` is France on Orange. If the device uses a radio connection (that is, it's a GSM phone), the MCC and MNC values come from the SIM card. You can also use the MCC alone, for example, to include country-specific legal resources in your app. If you need to specify based on the language only, then use the *language, script (optional), and region (optional)* qualifier instead. If you use the MCC and MNC qualifier, do so with care and test that it works as expected. Also see the configuration fields `https://developer.android.com/reference/kotlin/android/content/res/Configuration#mcc` and `https://developer.android.com/reference/kotlin/android/content/res/Configuration#mnc`, which indicate the current mobile country code and mobile network code, respectively. |
-| Language, script (optional), and region (optional) | Examples: `en` `fr` `en-rUS` `fr-rFR` `fr-rCA` `b+en` `b+en+US` `b+es+419` `b+zh+Hant` `b+sr+Latn+RS` | The language is defined by a two-letter [ISO 639-1](http://www.loc.gov/standards/iso639-1/code_list.php) language code, optionally followed by a two-letter [ISO 3166-1-alpha-2](https://www.iso.org/obp/ui/#iso:pub:PUB500001:en) region code (preceded by lowercase `r`). The codes are *not* case-sensitive. The `r` prefix is used to distinguish the region portion. You can't specify a region alone. Android 7.0 (API level 24) introduced support for [BCP 47 language tags](https://tools.ietf.org/html/bcp47), which you can use to qualify language- and region-specific resources. A language tag is composed from a sequence of one or more subtags, each of which refines or narrows the range of language identified by the overall tag. For more information about language tags, see [Tags for Identifying Languages](https://tools.ietf.org/html/rfc5646). To use a BCP 47 language tag, concatenate `b+` and a two-letter [ISO 639-1](http://www.loc.gov/standards/iso639-1/code_list.php) language code, optionally followed by additional subtags separated by `+`. The language tag can change during the life of your app if users change their language in the system settings. For information about how this can affect your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes). For a complete guide to localizing your app for other languages, See [Localize your app](https://developer.android.com/guide/topics/resources/localization). Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#getlocales` method, which provides the defined list of locales. This list includes the primary locale. |
-| Grammatical gender | `masculine` `feminine` `neuter` | The user's grammatical gender. Used for languages that have grammatical gender. For example, if you need to provide different resources for French speaking users, then you can use directories like the following: `res/` ` values-fr/` ` strings.xml` (default strings with unspecified gender) ` values-fr-masculine/` ` strings.xml` (strings with masculine gender) ` values-fr-feminine/` ` strings.xml` (strings with feminine gender) ` values-fr-neuter/` ` strings.xml` (strings with neutral gender) See [Personalize your app's UI with grammatical gender](https://developer.android.com/about/versions/14/features/grammatical-inflection). Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#getGrammaticalGender()` configuration method, which indicates the grammatical gender. *Added in API level 34.* |
-| Wide Color Gamut | `widecg` `nowidecg` | - `widecg`: displays with a wide color gamut such as Display P3 or AdobeRGB - `nowidecg`: displays with a narrow color gamut such as sRGB *Added in API level 26.* Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#isscreenwidecolorgamut` configuration method, which indicates whether the screen has a wide color gamut. |
-| High Dynamic Range (HDR) | `highdr` `lowdr` | - `highdr`: displays with a high dynamic range - `lowdr`: displays with a low/standard dynamic range *Added in API level 26.* Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#isscreenhdr` configuration method, which indicates whether the screen has HDR capabilities. |
-| UI mode | `car` `desk` `television` `appliance` `watch` `vrheadset` | - `car`: device is displaying in a car dock - `desk`: device is displaying in a desk dock - `television`: device is displaying on a television, providing a "ten-foot" experience where its UI is on a large screen that the user is far away from, and the experience is primarily oriented around D-pad or other non-pointer interaction - `appliance`: device is serving as an appliance, with no display - `watch`: device has a display and is worn on the wrist - `vrheadset`: device is displaying in a virtual reality headset *Added in API level 8; television added in API 13; appliance added in API 16; watch added in API 20; vrheadset added in API 26.* For information about how your app can respond when the device is inserted into or removed from a dock, read [Determine and monitor the docking state and type](https://developer.android.com/training/monitoring-device-state/docking-monitoring). This can change during the life of your app if the user places the device in a dock. You can enable or disable some of these modes using `https://developer.android.com/reference/kotlin/android/app/UiModeManager`. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes). |
-| Night mode | `night` `notnight` | - `night`: night time - `notnight`: day time *Added in API level 8.* This can change during the life of your app if night mode is left in auto mode (default), in which case the mode changes based on the time of day. You can enable or disable this mode using `https://developer.android.com/reference/kotlin/android/app/UiModeManager`. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes). |
-| Screen pixel density (dpi) | `ldpi` `mdpi` `hdpi` `xhdpi` `xxhdpi` `xxxhdpi` `nodpi` `tvdpi` `anydpi` `nnndpi` | - `ldpi`: low-density screens; approximately 120 dpi. - `mdpi`: medium-density (on traditional HVGA) screens; approximately 160 dpi. - `hdpi`: high-density screens; approximately 240 dpi. - `xhdpi`: extra-high-density screens; approximately 320 dpi. *Added in API level 8.* - `xxhdpi`: extra-extra-high-density screens; approximately 480 dpi. *Added in API level 16.* - `xxxhdpi`: extra-extra-extra-high-density uses (launcher icon only---see [Support different pixel densities](https://developer.android.com/training/multiscreen/screendensities)); approximately 640 dpi. *Added in API level 18.* - `nodpi`: used for bitmap resources that you don't want to be scaled to match the device density. - `tvdpi`: screens somewhere between mdpi and hdpi; approximately 213 dpi. This isn't considered a "primary" density group. It is mostly intended for 720p televisions, and most apps don't need it. For 1080p TV panels, use `xhdpi`, and for 4K TV panels, use `xxxhdpi`. *Added in API level 13.* - `anydpi`: matches all screen densities and takes precedence over other qualifiers. This is useful for [vector drawables](https://developer.android.com/develop/ui/views/graphics/vector-drawable-resources). *Added in API level 21.* - `nnndpi`: used to represent non-standard densities, where `nnn` is a positive integer screen density. This isn't used in most cases. Using standard density buckets greatly reduces the overhead of supporting the various device screen densities on the market. There is a 3:4:6:8:12:16 scaling ratio between the six primary densities (ignoring the tvdpi density). So, a 9x9 bitmap in ldpi is 12x12 in mdpi, 18x18 in hdpi, 24x24 in xhdpi, and so on. **Note:** Using a density qualifier doesn't imply that the resources are *only* for screens of that density. If you don't provide alternative resources with qualifiers that better match the current device configuration, the system uses whichever resources are the [best match](https://developer.android.com/guide/topics/resources/providing-resources#BestMatch). For more information about how to handle different screen densities and how Android might scale your bitmaps to fit the current density, see [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support). |
-| Touchscreen type | `notouch` `finger` | - `notouch`: device doesn't have a touchscreen. - `finger`: device has a touchscreen that is intended to be used through direct interaction of the user's finger. Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#touchscreen` configuration field, which indicates the type of touchscreen on the device. |
-| Keyboard availability | `keysexposed` `keyshidden` `keyssoft` | - `keysexposed`: device has a keyboard available. If the device has a software keyboard enabled (which is likely), this is used even when the hardware keyboard *isn't* exposed to the user or when the device has no hardware keyboard. If no software keyboard is provided or it's disabled, then this is only used when a hardware keyboard is exposed. - `keyshidden`: device has a hardware keyboard available but it is hidden *and* the device does *not* have a software keyboard enabled. - `keyssoft`: device has a software keyboard enabled, whether it's visible or not. If you provide `keysexposed` resources, but not `keyssoft` resources, the system uses the `keysexposed` resources regardless of whether a keyboard is visible, as long as the system has a software keyboard enabled. This can change during the life of your app if the user opens a hardware keyboard. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes). Also see the configuration fields `https://developer.android.com/reference/kotlin/android/content/res/Configuration#hardkeyboardhidden` and `https://developer.android.com/reference/kotlin/android/content/res/Configuration#keyboardhidden`, which indicate the visibility of a hardware keyboard and the visibility of any kind of keyboard (including software), respectively. |
-| Primary text input method | `nokeys` `qwerty` `12key` | - `nokeys`: device has no hardware keys for text input. - `qwerty`: device has a hardware QWERTY keyboard, whether it's visible to the user or not. - `12key`: device has a hardware 12-key keyboard, whether it's visible to the user or not. Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#keyboard` configuration field, which indicates the primary text input method available. |
-| Navigation key availability | `navexposed` `navhidden` | - `navexposed`: navigation keys are available to the user. - `navhidden`: navigation keys aren't available (such as behind a closed lid). This can change during the life of your app if the user reveals the navigation keys. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes). Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#navigationhidden` configuration field, which indicates whether the navigation keys are hidden. |
-| Primary non-touch navigation method | `nonav` `dpad` `trackball` `wheel` | - `nonav`: device has no navigation facility other than using the touchscreen. - `dpad`: device has a directional-pad (D-pad) for navigation. - `trackball`: device has a trackball for navigation. - `wheel`: device has a directional wheel(s) for navigation (uncommon). Also see the `https://developer.android.com/reference/kotlin/android/content/res/Configuration#navigation` configuration field, which indicates the type of navigation method available. |
-| Platform version (API level) | Examples: `v3` `v4` `v7` etc. | The API level supported by the device. For example, `v1` for API level 1 (devices with Android 1.0 or higher) and `v4` for API level 4 (devices with Android 1.6 or higher). For more information about these values, see the [Android API levels](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels) document. |
+| MCC and MNC | Examples: `mcc310` `mcc310-mnc004` `mcc208-mnc00` | The mobile country code (MCC), optionally followed by the mobile network code (MNC) from the SIM card in the device. For example, `mcc310` is US on any carrier, `mcc310-mnc004` is US on Verizon, and `mcc208-mnc00` is France on Orange. If the device uses a radio connection (that is, it's a GSM phone), the MCC and MNC values come from the SIM card. You can also use the MCC alone, for example, to include country-specific legal resources in your app. If you need to specify based on the language only, then use the *language, script (optional), and region (optional)* qualifier instead. If you use the MCC and MNC qualifier, do so with care and test that it works as expected. Also see the configuration fields `mcc` and `mnc`, which indicate the current mobile country code and mobile network code, respectively. |
+| Language, script (optional), and region (optional) | Examples: `en` `fr` `en-rUS` `fr-rFR` `fr-rCA` `b+en` `b+en+US` `b+es+419` `b+zh+Hant` `b+sr+Latn+RS` | The language is defined by a two-letter [ISO 639-1](http://www.loc.gov/standards/iso639-1/code_list.php) language code, optionally followed by a two-letter [ISO 3166-1-alpha-2](https://www.iso.org/obp/ui/#iso:pub:PUB500001:en) region code (preceded by lowercase `r`). The codes are *not* case-sensitive. The `r` prefix is used to distinguish the region portion. You can't specify a region alone. Android 7.0 (API level 24) introduced support for [BCP 47 language tags](https://tools.ietf.org/html/bcp47), which you can use to qualify language- and region-specific resources. A language tag is composed from a sequence of one or more subtags, each of which refines or narrows the range of language identified by the overall tag. For more information about language tags, see [Tags for Identifying Languages](https://tools.ietf.org/html/rfc5646). To use a BCP 47 language tag, concatenate `b+` and a two-letter [ISO 639-1](http://www.loc.gov/standards/iso639-1/code_list.php) language code, optionally followed by additional subtags separated by `+`. The language tag can change during the life of your app if users change their language in the system settings. For information about how this can affect your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt). For a complete guide to localizing your app for other languages, See [Localize your app](https://developer.android.com/guide/topics/resources/localization.md.txt). Also see the ` getLocales` method, which provides the defined list of locales. This list includes the primary locale. |
+| Grammatical gender | `masculine` `feminine` `neuter` | The user's grammatical gender. Used for languages that have grammatical gender. For example, if you need to provide different resources for French speaking users, then you can use directories like the following: `res/` ` values-fr/` ` strings.xml` (default strings with unspecified gender) ` values-fr-masculine/` ` strings.xml` (strings with masculine gender) ` values-fr-feminine/` ` strings.xml` (strings with feminine gender) ` values-fr-neuter/` ` strings.xml` (strings with neutral gender) See [Personalize your app's UI with grammatical gender](https://developer.android.com/about/versions/14/features/grammatical-inflection.md.txt). Also see the ` getGrammaticalGender` configuration method, which indicates the grammatical gender. *Added in API level 34.* |
+| Wide Color Gamut | `widecg` `nowidecg` | - `widecg`: displays with a wide color gamut such as Display P3 or AdobeRGB - `nowidecg`: displays with a narrow color gamut such as sRGB *Added in API level 26.* Also see the `isScreenWideColorGamut` configuration method, which indicates whether the screen has a wide color gamut. |
+| High Dynamic Range (HDR) | `highdr` `lowdr` | - `highdr`: displays with a high dynamic range - `lowdr`: displays with a low/standard dynamic range *Added in API level 26.* Also see the `isScreenHdr` configuration method, which indicates whether the screen has HDR capabilities. |
+| UI mode | `car` `desk` `television` `appliance` `watch` `vrheadset` | - `car`: device is displaying in a car dock - `desk`: device is displaying in a desk dock - `television`: device is displaying on a television, providing a "ten-foot" experience where its UI is on a large screen that the user is far away from, and the experience is primarily oriented around D-pad or other non-pointer interaction - `appliance`: device is serving as an appliance, with no display - `watch`: device has a display and is worn on the wrist - `vrheadset`: device is displaying in a virtual reality headset *Added in API level 8; television added in API 13; appliance added in API 16; watch added in API 20; vrheadset added in API 26.* For information about how your app can respond when the device is inserted into or removed from a dock, read [Determine and monitor the docking state and type](https://developer.android.com/training/monitoring-device-state/docking-monitoring.md.txt). This can change during the life of your app if the user places the device in a dock. You can enable or disable some of these modes using `UiModeManager`. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt). |
+| Night mode | `night` `notnight` | - `night`: night time - `notnight`: day time *Added in API level 8.* This can change during the life of your app if night mode is left in auto mode (default), in which case the mode changes based on the time of day. You can enable or disable this mode using `UiModeManager`. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt). |
+| Screen pixel density (dpi) | `ldpi` `mdpi` `hdpi` `xhdpi` `xxhdpi` `xxxhdpi` `nodpi` `tvdpi` `anydpi` `nnndpi` | - `ldpi`: low-density screens; approximately 120 dpi. - `mdpi`: medium-density (on traditional HVGA) screens; approximately 160 dpi. - `hdpi`: high-density screens; approximately 240 dpi. - `xhdpi`: extra-high-density screens; approximately 320 dpi. *Added in API level 8.* - `xxhdpi`: extra-extra-high-density screens; approximately 480 dpi. *Added in API level 16.* - `xxxhdpi`: extra-extra-extra-high-density uses (launcher icon only---see [Support different pixel densities](https://developer.android.com/training/multiscreen/screendensities.md.txt)); approximately 640 dpi. *Added in API level 18.* - `nodpi`: used for bitmap resources that you don't want to be scaled to match the device density. - `tvdpi`: screens somewhere between mdpi and hdpi; approximately 213 dpi. This isn't considered a "primary" density group. It is mostly intended for 720p televisions, and most apps don't need it. For 1080p TV panels, use `xhdpi`, and for 4K TV panels, use `xxxhdpi`. *Added in API level 13.* - `anydpi`: matches all screen densities and takes precedence over other qualifiers. This is useful for [vector drawables](https://developer.android.com/develop/ui/views/graphics/vector-drawable-resources.md.txt). *Added in API level 21.* - `nnndpi`: used to represent non-standard densities, where `nnn` is a positive integer screen density. This isn't used in most cases. Using standard density buckets greatly reduces the overhead of supporting the various device screen densities on the market. There is a 3:4:6:8:12:16 scaling ratio between the six primary densities (ignoring the tvdpi density). So, a 9x9 bitmap in ldpi is 12x12 in mdpi, 18x18 in hdpi, 24x24 in xhdpi, and so on. **Note:** Using a density qualifier doesn't imply that the resources are *only* for screens of that density. If you don't provide alternative resources with qualifiers that better match the current device configuration, the system uses whichever resources are the [best match](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#BestMatch). For more information about how to handle different screen densities and how Android might scale your bitmaps to fit the current density, see [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt). |
+| Touchscreen type | `notouch` `finger` | - `notouch`: device doesn't have a touchscreen. - `finger`: device has a touchscreen that is intended to be used through direct interaction of the user's finger. Also see the `touchscreen` configuration field, which indicates the type of touchscreen on the device. |
+| Keyboard availability | `keysexposed` `keyshidden` `keyssoft` | - `keysexposed`: device has a keyboard available. If the device has a software keyboard enabled (which is likely), this is used even when the hardware keyboard *isn't* exposed to the user or when the device has no hardware keyboard. If no software keyboard is provided or it's disabled, then this is only used when a hardware keyboard is exposed. - `keyshidden`: device has a hardware keyboard available but it is hidden *and* the device does *not* have a software keyboard enabled. - `keyssoft`: device has a software keyboard enabled, whether it's visible or not. If you provide `keysexposed` resources, but not `keyssoft` resources, the system uses the `keysexposed` resources regardless of whether a keyboard is visible, as long as the system has a software keyboard enabled. This can change during the life of your app if the user opens a hardware keyboard. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt). Also see the configuration fields `hardKeyboardHidden` and `keyboardHidden`, which indicate the visibility of a hardware keyboard and the visibility of any kind of keyboard (including software), respectively. |
+| Primary text input method | `nokeys` `qwerty` `12key` | - `nokeys`: device has no hardware keys for text input. - `qwerty`: device has a hardware QWERTY keyboard, whether it's visible to the user or not. - `12key`: device has a hardware 12-key keyboard, whether it's visible to the user or not. Also see the `keyboard` configuration field, which indicates the primary text input method available. |
+| Navigation key availability | `navexposed` `navhidden` | - `navexposed`: navigation keys are available to the user. - `navhidden`: navigation keys aren't available (such as behind a closed lid). This can change during the life of your app if the user reveals the navigation keys. For information about how this affects your app during runtime, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt). Also see the `navigationHidden` configuration field, which indicates whether the navigation keys are hidden. |
+| Primary non-touch navigation method | `nonav` `dpad` `trackball` `wheel` | - `nonav`: device has no navigation facility other than using the touchscreen. - `dpad`: device has a directional-pad (D-pad) for navigation. - `trackball`: device has a trackball for navigation. - `wheel`: device has a directional wheel(s) for navigation (uncommon). Also see the `navigation` configuration field, which indicates the type of navigation method available. |
+| Platform version (API level) | Examples: `v3` `v4` `v7` etc. | The API level supported by the device. For example, `v1` for API level 1 (devices with Android 1.0 or higher) and `v4` for API level 4 (devices with Android 1.6 or higher). For more information about these values, see the [Android API levels](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#ApiLevels) document. |
 
 **Note:** Not all versions of Android support all the qualifiers. Using a new qualifier implicitly
 adds the platform version qualifier so that older devices can ignore it. To avoid any issues, always include a set of
@@ -157,14 +157,14 @@ In Compose apps, layout- and dimension-related configuration qualifiers aren't n
 still exist, they are excluded from Table 2. These qualifiers include: layout direction, smallest
 width, available width, available height, screen size, screen aspect, round screen, and screen
 orientation. For the full table of configuration qualifiers in order of precedence, see
-[App resources overview (Views)](https://developer.android.com/topic/architecture/views/resources/providing-resources-views).
+[App resources overview (Views)](https://developer.android.com/topic/architecture/views/resources/providing-resources-views.md.txt).
 
 ### Qualifier name rules
 
 Here are some rules about using configuration qualifier names:
 
 - You can specify multiple qualifiers for a single set of resources, separated by dashes. For example, `drawable-en-rUS-night` applies to US-English devices in night mode.
-- The qualifiers must be in the order listed in [Table 2](https://developer.android.com/guide/topics/resources/providing-resources#table2).
+- The qualifiers must be in the order listed in [Table 2](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#table2).
   - Wrong: `drawable-hdpi-night/`
   - Correct: `drawable-night-hdpi/`
 - Alternative resource directories can't be nested. For example, you can't have `res/drawable/drawable-en/`.
@@ -218,7 +218,6 @@ To create an alias to an existing string, use the resource ID of the desired
 string as the value for the new string:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hello">Hello</string>
     <string name="hi">@string/hello</string>
@@ -227,7 +226,7 @@ string as the value for the new string:
 
 The `R.string.hi` resource is now an alias for the `R.string.hello`.
 
-[Other simple values](https://developer.android.com/guide/topics/resources/more-resources) work the
+[Other simple values](https://developer.android.com/guide/topics/resources/more-resources.md.txt) work the
 same way, such as colors:
 
 ```xml
@@ -263,12 +262,12 @@ Jetpack Compose provides built-in, composable-aware functions to access resource
 
 - **Strings:**
 
-  ```
+  ```kotlin
   stringResource(id = R.string.hello)
   ```
 - **Drawables:**
 
-  ```
+  ```kotlin
   painterResource(id = R.drawable.my_icon)
   ```
 
@@ -279,12 +278,12 @@ If you need to access resources outside of your UI hierarchy---such as in a
 resolve them using the `Context`.
 
 ```kotlin
-// Retrieve a localized string resource
+// Retrieve a localized string resource.
 val greeting = context.getString(R.string.hello_world)
 ```
 
-You can also retrieve individual resources using methods in `https://developer.android.com/reference/kotlin/android/content/res/Resources`, which you can get an instance of
-with `https://developer.android.com/reference/kotlin/android/content/Context#getresources`.
+You can also retrieve individual resources using methods in `Resources`, which you can get an instance of
+with `getResources`.
 
 #### Syntax
 
@@ -299,7 +298,7 @@ Here's the syntax to reference a resource in code:
 - *`<resource_name>`* is either the resource filename without the extension or the `android:name` attribute value in the XML element, for simple values.
 
 For more information about each resource type and how to reference them, see
-[Resources in Compose](https://developer.android.com/develop/ui/compose/resources).
+[Resources in Compose](https://developer.android.com/develop/ui/compose/resources.md.txt).
 
 ### Access original files
 
@@ -311,11 +310,11 @@ saving your files in `res/` won't work for you, because the only way to read a r
 Files saved in the `assets/` directory are *not* given a resource
 ID, so you can't reference them through the `R` class or from XML resources. Instead, you can
 query files in the `assets/` directory like a normal file system and read raw data using
-`https://developer.android.com/reference/kotlin/android/content/res/AssetManager`.
+`AssetManager`.
 
 However, if all you require is the ability to read raw data (such as a video or audio file),
 then save the file in the `res/raw/` directory and read a stream of bytes using
-`https://developer.android.com/reference/kotlin/android/content/res/Resources#openrawresource`.
+`openRawResource`.
 
 ### Access platform resources
 
@@ -328,7 +327,7 @@ these, qualify your resource reference with the `android` package class. For exa
 For your app to support multiple device configurations, it's very important that
 you always provide default resources for each type of resource that your app uses.
 
-For example, if your app supports several languages, always include a `values/` directory (in which your strings are saved) *without* a [language and region qualifier](https://developer.android.com/guide/topics/resources/providing-resources#LocaleQualifier). If you instead put all your string files
+For example, if your app supports several languages, always include a `values/` directory (in which your strings are saved) *without* a [language and region qualifier](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#LocaleQualifier). If you instead put all your string files
 in directories that have a language and region qualifier, then your app crashes when run
 on a device set to a language that your strings don't support.
 
@@ -343,7 +342,7 @@ but maintain code compatibility with lower versions of Android, then when a lowe
 Android runs your app, it crashes if you don't provide default resources, because it
 can't use the resources named with the new qualifier.
 
-For example, if your [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#min) is set to 4, and you qualify all of your drawable resources using [night mode](https://developer.android.com/guide/topics/resources/providing-resources#NightQualifier) (`night` or `notnight`, which were added in API
+For example, if your [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#min) is set to 4, and you qualify all of your drawable resources using [night mode](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#NightQualifier) (`night` or `notnight`, which were added in API
 level 8), then an API level 4 device can't access your drawable resources and crashes. In this
 case, you probably want `notnight` to be your default resources, so exclude that
 qualifier and put your drawable resources in either `drawable/` or `drawable-night/`.
@@ -352,9 +351,9 @@ In short, to provide the best device compatibility, always provide default
 resources for the resources your app needs to perform properly. Then create alternative
 resources for specific device configurations using configuration qualifiers.
 
-There is one exception to this rule: If your app's [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#min) is 4 or
+There is one exception to this rule: If your app's [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#min) is 4 or
 greater, you *don't* need default drawable resources when you provide alternative drawable
-resources with the [screen density](https://developer.android.com/guide/topics/resources/providing-resources#DensityQualifier) qualifier. Even without default
+resources with the [screen density](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#DensityQualifier) qualifier. Even without default
 drawable resources, Android can find the best match among the alternative screen densities and scale
 the bitmaps as necessary. However, for the best experience on all types of devices,
 provide alternative drawables for all three types of density.
@@ -415,8 +414,8 @@ best-matching resource.
    **Exception:** Screen pixel density is the one qualifier that is not
    eliminated due to a contradiction. Even though the screen density of the device is hdpi,
    `drawable-night-ldpi/` isn't eliminated because every screen density is
-   considered to be a match at this point. For information, see [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support).
-2. Find the next-highest-precedence qualifier in the list ([Table 2](https://developer.android.com/guide/topics/resources/providing-resources#table2)). (Start with MCC.)
+   considered to be a match at this point. For information, see [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt).
+2. Find the next-highest-precedence qualifier in the list ([Table 2](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#table2)). (Start with MCC.)
 3. Do any of the resource directories include this qualifier?
    - If no, return to step two and look at the next qualifier. In this example, the answer is "no" until the language qualifier is reached.
    - If yes, continue to step four.
@@ -463,7 +462,7 @@ the only available resources are *larger* than the current screen, the system
 configuration. This happens, for example, if all layout resources are tagged with the `xlarge` qualifier,
 but the device is a normal-size screen.
 
-**Note:** The *precedence* of the qualifier (in [Table 2](https://developer.android.com/guide/topics/resources/providing-resources#table2)) is more important
+**Note:** The *precedence* of the qualifier (in [Table 2](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#table2)) is more important
 than the number of qualifiers that exactly match the device. In the preceding example, at step four
 the last choice on the list includes three qualifiers that exactly match the device (night mode,
 touchscreen type, and input method), while `drawable-en` has only one parameter that matches
@@ -476,8 +475,8 @@ To learn more about app resources, see the following additional resources:
 
 ### Documentation
 
-- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources)
+- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources.md.txt)
 
 ### Views content
 
-- [App resources overview (Views)](https://developer.android.com/topic/architecture/views/resources/providing-resources-views)
+- [App resources overview (Views)](https://developer.android.com/topic/architecture/views/resources/providing-resources-views.md.txt)

@@ -63,6 +63,8 @@ quality:
 | Content | WT-3.2 | Widget doesn't update after user completes a related action from within the app. |
 | Content | WT-4 | Widget UI isn't functional or content is cropped. |
 
+*** ** * ** ***
+
 ![Icon for Tier 2 Standard](https://developer.android.com/static/images/docs/quality-guidelines/tier-2/tier_2_icon.svg)
 
 TIER 2
@@ -100,6 +102,8 @@ Ensure sufficient color contrast. ![](https://developer.android.com/static/image
 ### Don't
 
 Use colors with insufficient color contrast. Your browser doesn't support HTML5 video. [Download the video](https://developer.android.com/static/images/design/ui/mobile/layout-basics-video-1.mp4) and watch it with a video player. **Figure 1:**Don't create a widget with inaccurate preview.
+
+*** ** * ** ***
 
 ![Icon for Tier 1 Differentiated](https://developer.android.com/static/images/docs/quality-guidelines/tier-1/tier_1_icon.svg)
 

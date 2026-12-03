@@ -114,6 +114,7 @@ to receive launch requests. The [`<data>`](https://developer.android.com/guide/t
 data that this activity can send. The following code snippet shows how to call
 the activity described above to compose an email:
 
+
 ```kotlin
 fun composeEmail(addresses: Array<String>, subject: String) {
     val intent = Intent(Intent.ACTION_SENDTO).apply {
@@ -126,6 +127,8 @@ fun composeEmail(addresses: Array<String>, subject: String) {
     }
 }
 ```
+
+<br />
 
 If you intend for your app to be self-contained and not allow other apps to
 activate its activities, you don't need any other intent filters. Activities
@@ -143,55 +146,58 @@ image arrays. By routing these varied inputs through a centralized
 `ACTION_SEND_MULTIPLE` actions are correctly parsed and delegated to the
 ViewModel for a reactive UI update.
 
+
 ```kotlin
 class ExampleActivity : ComponentActivity() {
-  private val viewModel: MyViewModel by viewModels()
+    private val viewModel: MyViewModel by viewModels()
 
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    handleIntent(intent)
-    setContent {
-      ComposeApp(viewModel)
-    }
-  }
-
-  override fun onNewIntent(intent: Intent) {
-    super.onNewIntent(intent)
-    setIntent(intent)
-    handleIntent(intent)
-  }
-
-  private fun handleIntent(intent: Intent?) {
-    when (intent?.action) {
-      Intent.ACTION_SEND -> {
-        if ("text/plain" == intent.type) {
-          intent.getStringExtra(Intent.EXTRA_TEXT)?.let {
-            viewModel.handleText(it) // Update UI to reflect text being shared
-          }
-        } else if (intent.type?.startsWith("image/") == true) {
-          (intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java))?.let {
-            viewModel.handleImage(it) // Update UI to reflect image being shared
-          }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        handleIntent(intent)
+        setContent {
+            ComposeApp(viewModel)
         }
-      }
-
-      Intent.ACTION_SEND_MULTIPLE -> {
-          if (intent.type?.startsWith("image/") == true) {
-              intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)?.let {
-                  viewModel.handleMultipleImages(it) // Update UI to reflect multiple images being shared
-              }
-          } else {
-              // Handle other types
-          }
-      }
-
-      else -> {
-          // Handle other intents
-      }
     }
-  }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        when (intent?.action) {
+            Intent.ACTION_SEND -> {
+                if ("text/plain" == intent.type) {
+                    intent.getStringExtra(Intent.EXTRA_TEXT)?.let {
+                        viewModel.handleText(it) // Update UI to reflect text being shared
+                    }
+                } else if (intent.type?.startsWith("image/") == true) {
+                    (intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java))?.let {
+                        viewModel.handleImage(it) // Update UI to reflect image being shared
+                    }
+                }
+            }
+
+            Intent.ACTION_SEND_MULTIPLE -> {
+                if (intent.type?.startsWith("image/") == true) {
+                    intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)?.let {
+                        viewModel.handleMultipleImages(it) // Update UI to reflect multiple images being shared
+                    }
+                } else {
+                    // Handle other types
+                }
+            }
+
+            else -> {
+                // Handle other intents
+            }
+        }
+    }
 }
 ```
+
+<br />
 
 ### Declare permissions
 
@@ -243,6 +249,7 @@ activity: For example, your app should create views and bind data to lists here.
 In a Compose app, use this callback to set up your host composable using
 `setContent`, as shown below:
 
+
 ```kotlin
 class MyActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -253,6 +260,8 @@ class MyActivity : ComponentActivity() {
     }
 }
 ```
+
+<br />
 
 When [`onCreate`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#oncreate_1) finishes, the next callback is always [`onStart`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onstart).
 

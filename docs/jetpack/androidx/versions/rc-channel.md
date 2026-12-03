@@ -18,6 +18,12 @@ prior to 2018.
 To view the current versions for every component,
 see the [versions page](https://developer.android.com/jetpack/androidx/versions.md.txt).
 
+## December 02, 2026
+
+- [Coordinatorlayout Version 1.4.0-rc01](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.4.0-rc01)
+- [Core Core-ktx Core-testing Version 1.20.0-rc01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.20.0-rc01)
+- [Text-Vertical Version 1.0.0-rc01](https://developer.android.com/jetpack/androidx/releases/text-vertical.md.txt#1.0.0-rc01)
+
 ## November 25, 2026
 
 - [Media3 Version 1.12.0-rc01](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.12.0-rc01)

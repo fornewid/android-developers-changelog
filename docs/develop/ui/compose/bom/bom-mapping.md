@@ -8,10 +8,11 @@ source: md.txt
 
 The URL on the Group Release Note column is updated depending on which BOM
 version is selected from the drop-down.
-Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.01 2026.05.00 2026.04.01 2026.04.00 2026.03.01 2026.03.00 2026.02.01 2026.02.00 2026.01.01 2026.01.00 2025.12.01 2025.12.00 2025.11.01 2025.11.00 2025.10.01 2025.10.00 2025.09.01 2025.09.00 2025.08.01 2025.08.00 2025.07.01 2025.07.00 2025.06.01 2025.06.00 2025.05.01 2025.05.00 2025.04.01 2025.04.00 2025.03.01 2025.03.00 2025.02.00 2025.01.01 2025.01.00 2024.12.01 2024.11.00 2024.10.01 2024.10.00 2024.09.03 2024.09.02 2024.09.01 2024.09.00 2024.08.00 2024.06.00 2024.05.00 2024.04.01 2024.04.00 2024.03.00 2024.02.02 2024.02.01 2024.02.00 2024.01.00 2023.10.01 2023.10.00 2023.09.02 2023.09.01 2023.09.00 2023.08.00 2023.06.01 2023.06.00 2023.05.01 2023.05.00 2023.04.01 2023.04.00 2023.03.00 2023.01.00 2022.12.00 2022.11.00 2022.10.00
+Make a selection 2026.12.00 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.01 2026.05.00 2026.04.01 2026.04.00 2026.03.01 2026.03.00 2026.02.01 2026.02.00 2026.01.01 2026.01.00 2025.12.01 2025.12.00 2025.11.01 2025.11.00 2025.10.01 2025.10.00 2025.09.01 2025.09.00 2025.08.01 2025.08.00 2025.07.01 2025.07.00 2025.06.01 2025.06.00 2025.05.01 2025.05.00 2025.04.01 2025.04.00 2025.03.01 2025.03.00 2025.02.00 2025.01.01 2025.01.00 2024.12.01 2024.11.00 2024.10.01 2024.10.00 2024.09.03 2024.09.02 2024.09.01 2024.09.00 2024.08.00 2024.06.00 2024.05.00 2024.04.01 2024.04.00 2024.03.00 2024.02.02 2024.02.01 2024.02.00 2024.01.00 2023.10.01 2023.10.00 2023.09.02 2023.09.01 2023.09.00 2023.08.00 2023.06.01 2023.06.00 2023.05.01 2023.05.00 2023.04.01 2023.04.00 2023.03.00 2023.01.00 2022.12.00 2022.11.00 2022.10.00
 
 | Library | BOM Versions | Group Release Note |
 |---|---|---|
+| androidx.compose.animation:animation | 1.13.1 | [Compose Animation Group](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.13.1) |
 | androidx.compose.animation:animation | 1.13.0 | [Compose Animation Group](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.13.0) |
 | androidx.compose.animation:animation | 1.12.1 | [Compose Animation Group](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.12.1) |
 | androidx.compose.animation:animation | 1.12.0 | [Compose Animation Group](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.12.0) |
@@ -85,6 +86,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.animation:animation | 1.3.2 | [Compose Animation Group](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.3.2) |
 | androidx.compose.animation:animation | 1.3.1 | [Compose Animation Group](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.3.1) |
 | androidx.compose.animation:animation | 1.3.0 | [Compose Animation Group](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.3.0) |
+| androidx.compose.animation:animation-core | 1.13.1 |   |
 | androidx.compose.animation:animation-core | 1.13.0 |   |
 | androidx.compose.animation:animation-core | 1.12.1 |   |
 | androidx.compose.animation:animation-core | 1.12.0 |   |
@@ -158,6 +160,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.animation:animation-core | 1.3.2 |   |
 | androidx.compose.animation:animation-core | 1.3.1 |   |
 | androidx.compose.animation:animation-core | 1.3.0 |   |
+| androidx.compose.animation:animation-graphics | 1.13.1 |   |
 | androidx.compose.animation:animation-graphics | 1.13.0 |   |
 | androidx.compose.animation:animation-graphics | 1.12.1 |   |
 | androidx.compose.animation:animation-graphics | 1.12.0 |   |
@@ -231,6 +234,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.animation:animation-graphics | 1.3.2 |   |
 | androidx.compose.animation:animation-graphics | 1.3.1 |   |
 | androidx.compose.animation:animation-graphics | 1.3.0 |   |
+| androidx.compose.foundation:foundation | 1.13.1 | [Compose Foundation Group](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.1) |
 | androidx.compose.foundation:foundation | 1.13.0 | [Compose Foundation Group](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.0) |
 | androidx.compose.foundation:foundation | 1.12.1 | [Compose Foundation Group](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.12.1) |
 | androidx.compose.foundation:foundation | 1.12.0 | [Compose Foundation Group](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.12.0) |
@@ -304,6 +308,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.foundation:foundation | 1.3.2 | [Compose Foundation Group](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.3.2) |
 | androidx.compose.foundation:foundation | 1.3.1 | [Compose Foundation Group](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.3.1) |
 | androidx.compose.foundation:foundation | 1.3.0 | [Compose Foundation Group](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.3.0) |
+| androidx.compose.foundation:foundation-layout | 1.13.1 |   |
 | androidx.compose.foundation:foundation-layout | 1.13.0 |   |
 | androidx.compose.foundation:foundation-layout | 1.12.1 |   |
 | androidx.compose.foundation:foundation-layout | 1.12.0 |   |
@@ -377,6 +382,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.foundation:foundation-layout | 1.3.2 |   |
 | androidx.compose.foundation:foundation-layout | 1.3.1 |   |
 | androidx.compose.foundation:foundation-layout | 1.3.0 |   |
+| androidx.compose.material:material | 1.13.1 | [Compose Material Group](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.1) |
 | androidx.compose.material:material | 1.13.0 | [Compose Material Group](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.0) |
 | androidx.compose.material:material | 1.12.1 | [Compose Material Group](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.12.1) |
 | androidx.compose.material:material | 1.12.0 | [Compose Material Group](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.12.0) |
@@ -523,6 +529,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material:material-icons-core | 1.7.8 |   |
 | androidx.compose.material:material-icons-core | 1.7.8 |   |
 | androidx.compose.material:material-icons-core | 1.7.8 |   |
+| androidx.compose.material:material-icons-core | 1.7.8 |   |
 | androidx.compose.material:material-icons-extended | 1.7.8 |   |
 | androidx.compose.material:material-icons-extended | 1.7.8 |   |
 | androidx.compose.material:material-icons-extended | 1.7.8 |   |
@@ -596,6 +603,8 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material:material-icons-extended | 1.7.8 |   |
 | androidx.compose.material:material-icons-extended | 1.7.8 |   |
 | androidx.compose.material:material-icons-extended | 1.7.8 |   |
+| androidx.compose.material:material-icons-extended | 1.7.8 |   |
+| androidx.compose.material:material-ripple | 1.13.1 |   |
 | androidx.compose.material:material-ripple | 1.13.0 |   |
 | androidx.compose.material:material-ripple | 1.12.1 |   |
 | androidx.compose.material:material-ripple | 1.12.0 |   |
@@ -670,6 +679,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material:material-ripple | 1.3.1 |   |
 | androidx.compose.material:material-ripple | 1.3.0 |   |
 | androidx.compose.material3:material3 | 1.5.0 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.5.0) |
+| androidx.compose.material3:material3 | 1.5.0 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.5.0) |
 | androidx.compose.material3:material3 | 1.4.0 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.4.0) |
 | androidx.compose.material3:material3 | 1.4.0 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.4.0) |
 | androidx.compose.material3:material3 | 1.4.0 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.4.0) |
@@ -742,6 +752,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material3:material3 | 1.0.1 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.0.1) |
 | androidx.compose.material3:material3 | 1.0.1 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.0.1) |
 | androidx.compose.material3:material3 | 1.0.0 | [Compose Material3 Group](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.0.0) |
+| androidx.compose.material3:material3-window-size-class | 1.5.0 |   |
 | androidx.compose.material3:material3-window-size-class | 1.5.0 |   |
 | androidx.compose.material3:material3-window-size-class | 1.4.0 |   |
 | androidx.compose.material3:material3-window-size-class | 1.4.0 |   |
@@ -818,6 +829,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material3.adaptive:adaptive | 1.3.0 | [Compose Material3 Adaptive Group](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.3.0) |
 | androidx.compose.material3.adaptive:adaptive | 1.3.0 | [Compose Material3 Adaptive Group](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.3.0) |
 | androidx.compose.material3.adaptive:adaptive | 1.3.0 | [Compose Material3 Adaptive Group](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.3.0) |
+| androidx.compose.material3.adaptive:adaptive | 1.3.0 | [Compose Material3 Adaptive Group](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.3.0) |
 | androidx.compose.material3.adaptive:adaptive | 1.2.0 | [Compose Material3 Adaptive Group](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.2.0) |
 | androidx.compose.material3.adaptive:adaptive | 1.2.0 | [Compose Material3 Adaptive Group](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.2.0) |
 | androidx.compose.material3.adaptive:adaptive | 1.2.0 | [Compose Material3 Adaptive Group](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.2.0) |
@@ -888,6 +900,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material3.adaptive:adaptive |   |   |
 | androidx.compose.material3.adaptive:adaptive |   |   |
 | androidx.compose.material3.adaptive:adaptive |   |   |
+| androidx.compose.material3.adaptive:adaptive-layout | 1.3.0 |   |
 | androidx.compose.material3.adaptive:adaptive-layout | 1.3.0 |   |
 | androidx.compose.material3.adaptive:adaptive-layout | 1.3.0 |   |
 | androidx.compose.material3.adaptive:adaptive-layout | 1.3.0 |   |
@@ -964,6 +977,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material3.adaptive:adaptive-navigation | 1.3.0 |   |
 | androidx.compose.material3.adaptive:adaptive-navigation | 1.3.0 |   |
 | androidx.compose.material3.adaptive:adaptive-navigation | 1.3.0 |   |
+| androidx.compose.material3.adaptive:adaptive-navigation | 1.3.0 |   |
 | androidx.compose.material3.adaptive:adaptive-navigation | 1.2.0 |   |
 | androidx.compose.material3.adaptive:adaptive-navigation | 1.2.0 |   |
 | androidx.compose.material3.adaptive:adaptive-navigation | 1.2.0 |   |
@@ -1034,6 +1048,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.material3.adaptive:adaptive-navigation |   |   |
 | androidx.compose.material3.adaptive:adaptive-navigation |   |   |
 | androidx.compose.material3.adaptive:adaptive-navigation |   |   |
+| androidx.compose.runtime:runtime | 1.13.1 | [Compose Runtime Group](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.1) |
 | androidx.compose.runtime:runtime | 1.13.0 | [Compose Runtime Group](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.0) |
 | androidx.compose.runtime:runtime | 1.12.1 | [Compose Runtime Group](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.12.1) |
 | androidx.compose.runtime:runtime | 1.12.0 | [Compose Runtime Group](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.12.0) |
@@ -1107,6 +1122,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.runtime:runtime | 1.3.2 | [Compose Runtime Group](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.3.2) |
 | androidx.compose.runtime:runtime | 1.3.1 | [Compose Runtime Group](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.3.1) |
 | androidx.compose.runtime:runtime | 1.3.0 | [Compose Runtime Group](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.3.0) |
+| androidx.compose.runtime:runtime-livedata | 1.13.1 |   |
 | androidx.compose.runtime:runtime-livedata | 1.13.0 |   |
 | androidx.compose.runtime:runtime-livedata | 1.12.1 |   |
 | androidx.compose.runtime:runtime-livedata | 1.12.0 |   |
@@ -1180,6 +1196,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.runtime:runtime-livedata | 1.3.2 |   |
 | androidx.compose.runtime:runtime-livedata | 1.3.1 |   |
 | androidx.compose.runtime:runtime-livedata | 1.3.0 |   |
+| androidx.compose.runtime:runtime-rxjava2 | 1.13.1 |   |
 | androidx.compose.runtime:runtime-rxjava2 | 1.13.0 |   |
 | androidx.compose.runtime:runtime-rxjava2 | 1.12.1 |   |
 | androidx.compose.runtime:runtime-rxjava2 | 1.12.0 |   |
@@ -1253,6 +1270,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.runtime:runtime-rxjava2 | 1.3.2 |   |
 | androidx.compose.runtime:runtime-rxjava2 | 1.3.1 |   |
 | androidx.compose.runtime:runtime-rxjava2 | 1.3.0 |   |
+| androidx.compose.runtime:runtime-rxjava3 | 1.13.1 |   |
 | androidx.compose.runtime:runtime-rxjava3 | 1.13.0 |   |
 | androidx.compose.runtime:runtime-rxjava3 | 1.12.1 |   |
 | androidx.compose.runtime:runtime-rxjava3 | 1.12.0 |   |
@@ -1326,6 +1344,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.runtime:runtime-rxjava3 | 1.3.2 |   |
 | androidx.compose.runtime:runtime-rxjava3 | 1.3.1 |   |
 | androidx.compose.runtime:runtime-rxjava3 | 1.3.0 |   |
+| androidx.compose.runtime:runtime-saveable | 1.13.1 |   |
 | androidx.compose.runtime:runtime-saveable | 1.13.0 |   |
 | androidx.compose.runtime:runtime-saveable | 1.12.1 |   |
 | androidx.compose.runtime:runtime-saveable | 1.12.0 |   |
@@ -1399,6 +1418,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.runtime:runtime-saveable | 1.3.2 |   |
 | androidx.compose.runtime:runtime-saveable | 1.3.1 |   |
 | androidx.compose.runtime:runtime-saveable | 1.3.0 |   |
+| androidx.compose.ui:ui | 1.13.1 | [Compose UI Group](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.1) |
 | androidx.compose.ui:ui | 1.13.0 | [Compose UI Group](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.0) |
 | androidx.compose.ui:ui | 1.12.1 | [Compose UI Group](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.1) |
 | androidx.compose.ui:ui | 1.12.0 | [Compose UI Group](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.0) |
@@ -1472,6 +1492,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui | 1.3.2 | [Compose UI Group](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.3.2) |
 | androidx.compose.ui:ui | 1.3.1 | [Compose UI Group](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.3.1) |
 | androidx.compose.ui:ui | 1.3.0 | [Compose UI Group](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.3.0) |
+| androidx.compose.ui:ui-geometry | 1.13.1 |   |
 | androidx.compose.ui:ui-geometry | 1.13.0 |   |
 | androidx.compose.ui:ui-geometry | 1.12.1 |   |
 | androidx.compose.ui:ui-geometry | 1.12.0 |   |
@@ -1545,6 +1566,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-geometry | 1.3.2 |   |
 | androidx.compose.ui:ui-geometry | 1.3.1 |   |
 | androidx.compose.ui:ui-geometry | 1.3.0 |   |
+| androidx.compose.ui:ui-graphics | 1.13.1 |   |
 | androidx.compose.ui:ui-graphics | 1.13.0 |   |
 | androidx.compose.ui:ui-graphics | 1.12.1 |   |
 | androidx.compose.ui:ui-graphics | 1.12.0 |   |
@@ -1618,6 +1640,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-graphics | 1.3.2 |   |
 | androidx.compose.ui:ui-graphics | 1.3.1 |   |
 | androidx.compose.ui:ui-graphics | 1.3.0 |   |
+| androidx.compose.ui:ui-test | 1.13.1 |   |
 | androidx.compose.ui:ui-test | 1.13.0 |   |
 | androidx.compose.ui:ui-test | 1.12.1 |   |
 | androidx.compose.ui:ui-test | 1.12.0 |   |
@@ -1691,6 +1714,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-test | 1.3.2 |   |
 | androidx.compose.ui:ui-test | 1.3.1 |   |
 | androidx.compose.ui:ui-test | 1.3.0 |   |
+| androidx.compose.ui:ui-test-junit4 | 1.13.1 |   |
 | androidx.compose.ui:ui-test-junit4 | 1.13.0 |   |
 | androidx.compose.ui:ui-test-junit4 | 1.12.1 |   |
 | androidx.compose.ui:ui-test-junit4 | 1.12.0 |   |
@@ -1764,6 +1788,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-test-junit4 | 1.3.2 |   |
 | androidx.compose.ui:ui-test-junit4 | 1.3.1 |   |
 | androidx.compose.ui:ui-test-junit4 | 1.3.0 |   |
+| androidx.compose.ui:ui-test-manifest | 1.13.1 |   |
 | androidx.compose.ui:ui-test-manifest | 1.13.0 |   |
 | androidx.compose.ui:ui-test-manifest | 1.12.1 |   |
 | androidx.compose.ui:ui-test-manifest | 1.12.0 |   |
@@ -1837,6 +1862,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-test-manifest | 1.3.2 |   |
 | androidx.compose.ui:ui-test-manifest | 1.3.1 |   |
 | androidx.compose.ui:ui-test-manifest | 1.3.0 |   |
+| androidx.compose.ui:ui-text | 1.13.1 |   |
 | androidx.compose.ui:ui-text | 1.13.0 |   |
 | androidx.compose.ui:ui-text | 1.12.1 |   |
 | androidx.compose.ui:ui-text | 1.12.0 |   |
@@ -1910,6 +1936,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-text | 1.3.2 |   |
 | androidx.compose.ui:ui-text | 1.3.1 |   |
 | androidx.compose.ui:ui-text | 1.3.0 |   |
+| androidx.compose.ui:ui-text-google-fonts | 1.13.1 |   |
 | androidx.compose.ui:ui-text-google-fonts | 1.13.0 |   |
 | androidx.compose.ui:ui-text-google-fonts | 1.12.1 |   |
 | androidx.compose.ui:ui-text-google-fonts | 1.12.0 |   |
@@ -1983,6 +2010,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-text-google-fonts | 1.3.2 |   |
 | androidx.compose.ui:ui-text-google-fonts | 1.3.1 |   |
 | androidx.compose.ui:ui-text-google-fonts | 1.3.0 |   |
+| androidx.compose.ui:ui-tooling | 1.13.1 |   |
 | androidx.compose.ui:ui-tooling | 1.13.0 |   |
 | androidx.compose.ui:ui-tooling | 1.12.1 |   |
 | androidx.compose.ui:ui-tooling | 1.12.0 |   |
@@ -2056,6 +2084,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-tooling | 1.3.2 |   |
 | androidx.compose.ui:ui-tooling | 1.3.1 |   |
 | androidx.compose.ui:ui-tooling | 1.3.0 |   |
+| androidx.compose.ui:ui-tooling-data | 1.13.1 |   |
 | androidx.compose.ui:ui-tooling-data | 1.13.0 |   |
 | androidx.compose.ui:ui-tooling-data | 1.12.1 |   |
 | androidx.compose.ui:ui-tooling-data | 1.12.0 |   |
@@ -2129,6 +2158,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-tooling-data | 1.3.2 |   |
 | androidx.compose.ui:ui-tooling-data | 1.3.1 |   |
 | androidx.compose.ui:ui-tooling-data | 1.3.0 |   |
+| androidx.compose.ui:ui-tooling-preview | 1.13.1 |   |
 | androidx.compose.ui:ui-tooling-preview | 1.13.0 |   |
 | androidx.compose.ui:ui-tooling-preview | 1.12.1 |   |
 | androidx.compose.ui:ui-tooling-preview | 1.12.0 |   |
@@ -2202,6 +2232,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-tooling-preview | 1.3.2 |   |
 | androidx.compose.ui:ui-tooling-preview | 1.3.1 |   |
 | androidx.compose.ui:ui-tooling-preview | 1.3.0 |   |
+| androidx.compose.ui:ui-unit | 1.13.1 |   |
 | androidx.compose.ui:ui-unit | 1.13.0 |   |
 | androidx.compose.ui:ui-unit | 1.12.1 |   |
 | androidx.compose.ui:ui-unit | 1.12.0 |   |
@@ -2275,6 +2306,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-unit | 1.3.2 |   |
 | androidx.compose.ui:ui-unit | 1.3.1 |   |
 | androidx.compose.ui:ui-unit | 1.3.0 |   |
+| androidx.compose.ui:ui-util | 1.13.1 |   |
 | androidx.compose.ui:ui-util | 1.13.0 |   |
 | androidx.compose.ui:ui-util | 1.12.1 |   |
 | androidx.compose.ui:ui-util | 1.12.0 |   |
@@ -2348,6 +2380,7 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 | androidx.compose.ui:ui-util | 1.3.2 |   |
 | androidx.compose.ui:ui-util | 1.3.1 |   |
 | androidx.compose.ui:ui-util | 1.3.0 |   |
+| androidx.compose.ui:ui-viewbinding | 1.13.1 |   |
 | androidx.compose.ui:ui-viewbinding | 1.13.0 |   |
 | androidx.compose.ui:ui-viewbinding | 1.12.1 |   |
 | androidx.compose.ui:ui-viewbinding | 1.12.0 |   |
@@ -2424,11 +2457,11 @@ Make a selection 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.00 2026.05.
 
 ## Compare BOM versions
 
-<iframe src="https://android.devsite.google/frame/develop/ui/compose/bom/bom-mapping_f895d3eb859b7be8ba2ce87bda9de18e731db5b34cc35973b293da465bbd978c.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+<iframe src="https://android.devsite.google/frame/develop/ui/compose/bom/bom-mapping_c2be6b34075d19e5ab48683e7920783bbd4617d61f35bbe6cf00270ba56e6281.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
 
 ## Compare BOM release notes
 
 
 Select two BOM versions to compare the Compose release notes---including new features, API changes, and bug fixes---between those versions across each Compose library group.
 
-<iframe src="https://android.devsite.google/frame/develop/ui/compose/bom/bom-mapping_c361943baa5a788db6219de6324f04694fe0bb041d0a6c3e6b6cd060669a7b3c.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+<iframe src="https://android.devsite.google/frame/develop/ui/compose/bom/bom-mapping_96ba69b53bec96263b6da9a2e1a938b7a818c1845f49e8eb5daa9b7d1f485c78.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>

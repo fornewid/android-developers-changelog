@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/web
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Web
 
 --
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 04, 2026 | - | - | - | [1.0.0-alpha01](https://developer.android.com/jetpack/androidx/releases/web#1.0.0-alpha01) |
+| December 02, 2026 | - | - | - | [1.0.0-alpha02](https://developer.android.com/jetpack/androidx/releases/web.md.txt#1.0.0-alpha02) |
 
 ## Declaring dependencies
 
@@ -25,7 +27,8 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.web:web:1.0.0-alpha01"
+    implementation "androidx.web:web:1.0.0-alpha02"
+    implementation "androidx.web:web-compose:1.0.0-alpha02"
 }
 ```
 
@@ -33,7 +36,8 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.web:web:1.0.0-alpha01")
+    implementation("androidx.web:web:1.0.0-alpha02")
+    implementation("androidx.web:web-compose:1.0.0-alpha02")
 }
 ```
 
@@ -55,6 +59,21 @@ for more information.
 ## Web
 
 ### Version 1.0
+
+#### Version 1.0.0-alpha02
+
+December 02, 2026
+
+`androidx.web:web:1.0.0-alpha02` and `androidx.web:web-compose:1.0.0-alpha02` are released. Version 1.0.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/b4510a0ac49baf283afedaa15ee936afa8a25ff4..5086ec67fb0ed9263046241f1efff502af9cf5ba/web).
+
+**API Changes**
+
+- Introducing `WebSurface`, `retainWebContent`, `WebViewBridge`, and `WebChromeClientBridge`. ([Ifcd83](https://android-review.googlesource.com/#/q/Ifcd83aaf1451b402d9349a51d498454d3f078373))
+
+**Bug Fixes**
+
+- Updated `WebFeature.WEB_CONTENT` to require newer `WebView` version with bug fixes. ([Ibeb2a](https://android-review.googlesource.com/#/q/Ibeb2a18b4f54b08fa9eb37e4465fb1ff615547b0))
+- Document that javascript interfaces are persisted on `WebContent` ([I2bfae](https://android-review.googlesource.com/#/q/I2bfaec24e3a5133c2e58c95faa40ab0680a32f66))
 
 #### Version 1.0.0-alpha01
 

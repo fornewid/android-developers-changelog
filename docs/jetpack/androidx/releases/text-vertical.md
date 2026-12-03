@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/text-vertical
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # text-vertical
 
 --
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| October 21, 2026 | - | - | [1.0.0-beta03](https://developer.android.com/jetpack/androidx/releases/text-vertical#1.0.0-beta03) | - |
+| December 02, 2026 | - | [1.0.0-rc01](https://developer.android.com/jetpack/androidx/releases/text-vertical.md.txt#1.0.0-rc01) | - | - |
 
 ## Declaring dependencies
 
@@ -25,7 +27,7 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.text:text-vertical:1.0.0-beta03"
+    implementation "androidx.text:text-vertical:1.0.0-rc01"
 }
 ```
 
@@ -33,7 +35,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.text:text-vertical:1.0.0-beta03")
+    implementation("androidx.text:text-vertical:1.0.0-rc01")
 }
 ```
 
@@ -54,6 +56,17 @@ for more information.
 
 ## Version 1.0
 
+### Version 1.0.0-rc01
+
+December 02, 2026
+
+`androidx.text:text-vertical:1.0.0-rc01` and `androidx.text:text-vertical-compose:1.0.0-rc01` are released. Version 1.0.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..e98d49b4b7f02a9419018c1fabd18ed8fb8a3b35/text).
+
+**Bug Fixes**
+
+- Fixed `VerticalText` so empty text reserves `minColumns` width, columns past `maxColumns` no longer draw or add height, and every `TextOverflow` except `Visible` clips. `VerticalText` now throws `IllegalArgumentException` when `minColumns` or `maxColumns` is negative or `minColumns` is greater than `maxColumns`. ([I3969e](https://android-review.googlesource.com/#/q/I3969e2362454b45a8f7be681a3856604f003b33e), [b/571750156](https://issuetracker.google.com/issues/571750156))
+- Fixed a crash where `VerticalTextLayout` threw `IllegalArgumentException` when `start == end`, including empty text, or when a ruby or tate-chu-yoko run taller than the height constraint ended the text or a paragraph. It now returns a layout with zero lines and zero width for an empty range. `VerticalTextLayout` now throws `IllegalArgumentException` for a negative `start`. ([Ifc14c](https://android-review.googlesource.com/#/q/Ifc14cc29bb3ffe7ee200b7707a3c5122f8b22591), [b/571750156](https://issuetracker.google.com/issues/571750156))
+
 ### Version 1.0.0-beta03
 
 October 21, 2026
@@ -64,7 +77,7 @@ October 21, 2026
 
 **New Features**
 
-- Added a "Subtitle Cue" tab to `VerticalTextSampleActivity` to demonstrate `VerticalText` capabilities, including rendering with wrapped height, `toVerticalTextStyle()`, `RubySpan`, `EmphasisSpan`, Tate-chu-yoko, `FontShearSpan`, `UnderlineSpan`, and `StrikethroughSpan`. [I4799d1](https://android-review.googlesource.com/q/I4799d1fec43f8be481c55c263599c3ed5def5f72) [b/571750156](https://buganizer.corp.google.com/issues/571750156)
+- Added a "Subtitle Cue" tab to `VerticalTextSampleActivity` to demonstrate `VerticalText` capabilities, including rendering with wrapped height, `toVerticalTextStyle()`, `RubySpan`, `EmphasisSpan`, Tate-chu-yoko, `FontShearSpan`, `UnderlineSpan`, and `StrikethroughSpan`. [I4799d1](https://android-review.googlesource.com/q/I4799d1fec43f8be481c55c263599c3ed5def5f72) [b/571750156](https://issuetracker.google.com/issues/571750156)
 
 **Bug Fixes**
 
@@ -81,7 +94,7 @@ October 21, 2026
 - Fixed horizontal ruby layout leaving the shared working paint scaled after initialization. ([I33760](https://android-review.googlesource.com/#/q/I3376022398a402d632d9d55ec310154607802fcb), [b/561269843](https://issuetracker.google.com/issues/561269843))
 - Fixed the vertical text sample app so that a pan gesture cannot move the text out of view. ([If0108](https://android-review.googlesource.com/#/q/If01084db6c6a72bcb665f803788860b1202aad70), [b/563461635](https://issuetracker.google.com/issues/563461635))
 - Fixed the test app to demo emphasis mark position ([I3ffa3](https://android-review.googlesource.com/#/q/I3ffa3802cea6a2301afd8827d0c32db91261a9f5), [b/559972132](https://issuetracker.google.com/issues/559972132))
-- Added Kex symbolic execution branch tests for `LineLayout`, `TextUtils`, `CanvasCompat`, and `PaintCompat`. [I47edf](https://android-review.googlesource.com/q/I47edfe364a9eea5ee7c7be9bfbd01115827808b1) [b/569212211](https://buganizer.corp.google.com/issues/569212211)
+- Added Kex symbolic execution branch tests for `LineLayout`, `TextUtils`, `CanvasCompat`, and `PaintCompat`. [I47edf](https://android-review.googlesource.com/q/I47edfe364a9eea5ee7c7be9bfbd01115827808b1) [b/569212211](https://issuetracker.google.com/issues/569212211)
 
 ### Version 1.0.0-beta02
 
@@ -220,7 +233,7 @@ August 27, 2025
 
 **New Features**
 
-- A new vertical text library to support vertical text layout mainly for Japanese, by leveraging the new [VERTICAL_TEXT_FLAG](https://developer.android.com/reference/android/graphics/Paint#VERTICAL_TEXT_FLAG) flag added in Android 16.
+- A new vertical text library to support vertical text layout mainly for Japanese, by leveraging the new [VERTICAL_TEXT_FLAG](https://developer.android.com/reference/android/graphics/Paint.md.txt#VERTICAL_TEXT_FLAG) flag added in Android 16.
 - Added `VerticalTextLayout` that displayed vertical text with proper line breaks, mixed orientation (e.g., horizontal Latin characters within a vertical line), and ruby text. ([8b3a10](https://android.googlesource.com/platform/frameworks/support/+/8b3a10cb8bc1ad17da5da6bb1386499453a4899e))
 - Added `FontShearSpan` for italic-like style in vertical text. ([1ffd78](https://android.googlesource.com/platform/frameworks/support/+/1ffd782e24d6143a899c18c1599a95cab0d6cf64))
 - Added `EmphasisRun` for emphasis marks. ([fe12d9](https://android.googlesource.com/platform/frameworks/support/+/fe12d9efff8394cfed4717324fe5dc648dc1e927))

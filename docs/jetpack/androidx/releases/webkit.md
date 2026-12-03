@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.18.0](https://developer.android.com/jetpack/androidx/releases/webkit.md.txt#1.18.0) | - | - | [1.19.0-alpha02](https://developer.android.com/jetpack/androidx/releases/webkit.md.txt#1.19.0-alpha02) |
+| December 02, 2026 | [1.18.0](https://developer.android.com/jetpack/androidx/releases/webkit.md.txt#1.18.0) | - | - | [1.19.0-alpha03](https://developer.android.com/jetpack/androidx/releases/webkit.md.txt#1.19.0-alpha03) |
 
 ## Declaring dependencies
 
@@ -55,6 +55,30 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.19
+
+### Version 1.19.0-alpha03
+
+December 02, 2026
+
+`androidx.webkit:webkit:1.19.0-alpha03` is released. Version 1.19.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/webkit/webkit).
+
+**API Changes**
+
+- Adds `NavigationParameters.Builder#setReferrer` to set the
+  referrer of a `WebViewCompat#navigate` navigation. ([I9f277](https://android-review.googlesource.com/#/q/I9f2772778760006f44e4947688b0fa2cbf53bbec), [b/408974593](https://issuetracker.google.com/issues/408974593))
+
+- Added `androidx.webkit.WebGPU.getWGPUProcGetProcAddress(int, long)`
+  so the `androidx.webgpu` library can perform the Dawn stable C ABI version
+  handshake and obtain `WebGPU` from Android System WebView. ([I38efd](https://android-review.googlesource.com/#/q/I38efd0818ba49f49105b512f754b060bd5716f5e))
+
+- Adds `SharedArrayBuffer` which supplies
+  a `ByteBuffer` for the shared memory, this can be used
+  in `WebMessageCompat` for `WebViewCompat#postWebMessage`
+  and `JavaScriptReplyProxy#postMessage`. ([I54a6c](https://android-review.googlesource.com/#/q/I54a6c8dca63185abf684aa2af1b7610e42a46eca), [b/552897761](https://issuetracker.google.com/issues/552897761))
+
+**Bug Fixes**
+
+- Fixed a `NullPointerException` in `WebViewAssetLoader` when handling opaque or malformed URIs (such as `about:blank`, `data:`, `blob:`, or URIs missing a scheme, authority, or path). ([Ib653b](https://android-review.googlesource.com/#/q/Ib653b4c41800b487db2c26845705e579ca3626de))
 
 ### Version 1.19.0-alpha02
 

@@ -23,7 +23,7 @@ Learn about Google Play's requirements for how your app should handle user data 
 
 ### [Build apps to be private](http://developer.android.com/privacy/cheat-sheet)
 
-In the Android ecosystem, privacy is a fundamental principle. As the platform advances, it consistently integrates privacy-centric features. With increasing user awareness of the data that apps can gather, Android developers must proactively prioritize user trust in their applications. [Cheatsheet](http://developer.android.com/privacy/cheat-sheet) [Codelab](http://developer.android.com/codelabs/android-privacy-codelab)
+In the Android ecosystem, privacy is a fundamental principle. As the platform advances, it consistently integrates privacy-centric features. With increasing user awareness of the data that apps can gather, Android developers must proactively prioritize user trust in their applications. [Cheatsheet](http://developer.android.com/privacy/cheat-sheet) [Privacy checklist](http://developer.android.com/privacy-and-security/about.md.txt)
 
 ## Android platform privacy
 

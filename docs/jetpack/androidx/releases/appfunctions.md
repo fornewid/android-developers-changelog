@@ -12,7 +12,7 @@ Allows apps to share functionality and data with AI assistants, enabling them to
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.0.0) | - | - | - |
+| December 02, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.0.0) | - | - | [1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.1.0-alpha01) |
 
 ## Declaring dependencies
 
@@ -27,10 +27,11 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.appfunctions:appfunctions:1.0.0"
+    implementation "androidx.appfunctions:appfunctions:1.1.0-alpha01"
     // Use Kotlin Symbol Processing (KSP) for the appfunctions compiler plugin.
     // See KSP Quickstart to add KSP to your build
-    ksp "androidx.appfunctions:appfunctions-compiler:1.0.0"
+    ksp "androidx.appfunctions:appfunctions-compiler:1.1.0-alpha01"
+    implementation "androidx.appfunctions:appfunctions-evaluation:1.1.0-alpha01"
 }
 ```
 
@@ -38,10 +39,11 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.appfunctions:appfunctions:1.0.0")
+    implementation("androidx.appfunctions:appfunctions:1.1.0-alpha01")
     // Use Kotlin Symbol Processing (KSP) for the appfunctions compiler plugin.
     // See KSP Quickstart to add KSP to your build
-    ksp("androidx.appfunctions:appfunctions-compiler:1.0.0")
+    ksp("androidx.appfunctions:appfunctions-compiler:1.1.0-alpha01")
+    implementation("androidx.appfunctions:appfunctions-evaluation:1.1.0-alpha01")
 }
 ```
 
@@ -59,6 +61,23 @@ clicking the star button.
 
 See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
 for more information.
+
+## Version 1.1
+
+### Version 1.1.0-alpha01
+
+December 02, 2026
+
+`androidx.appfunctions:appfunctions-*:1.1.0-alpha01` is released. Version 1.1.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/695eabffd8060f9778aa2c081502c4b86af4e69d..78e189ed624549d73564036ccc6508810721a3af/appfunctions).
+
+**API Changes**
+
+- Added `@AppFunctionBehaviorHints` to declare advisory behavior hints for an app function, exposed via `AppFunctionMetadata.behaviorHints`. ([I4edd5](https://android-review.googlesource.com/#/q/I4edd5a98ac85a50c6a358093fad89b777c8699a6))
+- Added `AppFunctionManager.executeAppFunction` overload accepting `AppInteractionSession`. ([I74181](https://android-review.googlesource.com/#/q/I74181e618edc53e42c06fbd884db60902db8ee25))
+
+**Bug Fixes**
+
+- Fixed the issue that `AppFunctionManager#observeAppFunction` not emitting `MetadataChanged` event when package is uninstalled on API 36. ([I8f683](https://android-review.googlesource.com/#/q/I8f683ff174c96b552b5f5c03daaa09355de02a62))
 
 There are no release notes for this artifact.
 

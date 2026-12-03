@@ -10,7 +10,6 @@ to another XML resource with attributes such as `android:drawable` and `android:
 There are several types of drawables:
 
 [Bitmap file](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Bitmap)
-
 :   A bitmap graphic file (PNG, WEBP, JPG, or GIF).
     Creates a `BitmapDrawable`.
 
@@ -88,39 +87,31 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `BitmapDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
 example:
-:   With an image saved at `res/drawable/myimage.png`, this layout XML applies
+:   With an image saved at `res/drawable/cupcake.jpg`, this layout XML applies
     the image to a view:
 
     ```xml
     <ImageView
         android:layout_height="wrap_content"
         android:layout_width="wrap_content"
-        android:src="@drawable/myimage" />
+        android:src="@drawable/cupcake" />
     ```
 
     The following application code retrieves the image as a `Drawable`:
 
-    ### Kotlin
 
     ```kotlin
-    val drawable: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.myimage, null)
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    Drawable drawable = ResourcesCompat.getDrawable(res, R.drawable.myimage, null);
+    val drawable: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.cupcake, null)
     ```
 
 see also:
@@ -145,12 +136,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `BitmapDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -284,12 +275,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `NinePatchDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -319,12 +310,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `NinePatchDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -384,12 +375,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `LayerDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -542,12 +533,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `StateListDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -709,12 +700,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `LevelListDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -795,12 +786,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `TransitionDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -889,23 +880,11 @@ example:
 
     And the following code performs a 500 ms transition from the first item to the second:
 
-    ### Kotlin
-
     ```kotlin
     val button: ImageButton = findViewById(R.id.button)
     val drawable: Drawable = button.drawable
     if (drawable is TransitionDrawable) {
         drawable.startTransition(500)
-    }
-    ```
-
-    ### Java
-
-    ```java
-    ImageButton button = (ImageButton) findViewById(R.id.button);
-    Drawable drawable = button.getDrawable();
-    if (drawable instanceof TransitionDrawable) {
-        ((TransitionDrawable) drawable).startTransition(500);
     }
     ```
 
@@ -924,12 +903,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `InsetDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -1003,12 +982,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `ClipDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -1099,23 +1078,11 @@ example:
     The following code gets the drawable and increases the amount of clipping to
     progressively reveal the image:
 
-    ### Kotlin
-
     ```kotlin
     val imageview: ImageView = findViewById(R.id.image)
     val drawable: Drawable = imageview.background
     if (drawable is ClipDrawable) {
         drawable.level = drawable.level + 1000
-    }
-    ```
-
-    ### Java
-
-    ```java
-    ImageView imageview = (ImageView) findViewById(R.id.image);
-    Drawable drawable = imageview.getBackground();
-    if (drawable instanceof ClipDrawable) {
-        ((ClipDrawable)drawable).setLevel(drawable.getLevel() + 1000);
     }
     ```
 
@@ -1142,12 +1109,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `ScaleDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -1236,12 +1203,12 @@ file location:
 
     The filename is the resource ID
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `GradientDrawable`
 
 resource reference:
 :
-    In Java: `R.drawable.filename`  
+    In Kotlin: `R.drawable.filename`  
 
     In XML: `@[package:]drawable/filename`
 
@@ -1318,7 +1285,7 @@ elements:
 
         `android:innerRadiusRatio`
         :   *Float* . The radius for the inner
-            part of the ring, expressed as a ratio of the ring's width. For instance, if `android:innerRadiusRatio="5"`, then the inner radius equals the ring's width divided by 5. This
+            part of the ring, expressed as a ratio of the ring's width. For example, if `android:innerRadiusRatio="5"`, then the inner radius equals the ring's width divided by 5. This
             value is overridden by `android:innerRadius`. The default value is 9.
 
         `android:thickness`
@@ -1327,7 +1294,7 @@ elements:
 
         `android:thicknessRatio`
         :   *Float* . The thickness of the ring
-            expressed as a ratio of the ring's width. For instance, if `android:thicknessRatio="2"`, then
+            expressed as a ratio of the ring's width. For example, if `android:thicknessRatio="2"`, then
             the thickness equals the ring's width divided by 2. This value is overridden by `android:innerRadius`. The default value is 3.
 
         `android:useLevel`
@@ -1489,23 +1456,11 @@ example:
 
     This application code gets the shape drawable and applies it to a view:
 
-    ### Kotlin
-
     ```kotlin
     val shape: Drawable? = getDrawable(resources, R.drawable.gradient_box, getTheme())
 
     val tv: TextView = findViewById(R.id.textview)
     tv.background = shape
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    Drawable shape = ResourcesCompat.getDrawable(res, R.drawable.gradient_box, getTheme());
-
-    TextView tv = (TextView)findViewById(R.id.textview);
-    tv.setBackground(shape);
     ```
 
 see also:

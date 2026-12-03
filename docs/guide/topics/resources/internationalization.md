@@ -93,7 +93,7 @@ Here are a few reminders:
 
 If you are already using the ICU4J APIs in your app, and the
 `android.icu` APIs meet your requirements, then migrating to
-the framework APIs requires you to change your Java imports
+the framework APIs requires you to change your imports
 from `com.ibm.icu` to `android.icu`. You can then
 remove your own copy of ICU4J files from the app.
 
@@ -161,21 +161,12 @@ from Android 7.0 (API level 24) through Android 15 (API level 35).
 
 ICU on Android doesn't observe the user's 24h/12h time format setting, obtained from [`DateFormat.is24HourFormat()`](https://developer.android.com/reference/android/text/format/DateFormat.md.txt#is24HourFormat(android.content.Context)). To observe this setting, either use [`DateFormat`](https://developer.android.com/reference/android/text/format/DateFormat.md.txt) or [`DateUtils`](https://developer.android.com/reference/android/text/format/DateUtils.md.txt) time formatting methods or use ICU time formatting patterns with appropriate hour pattern symbols ('h' for 12h, 'H' for 24h) for different `is24HourFormat()` return values. For example, this code generates a string with the current time that observes the user's 12h/24h setting:
 
-### Kotlin
-
 ```kotlin
 val skeleton: String = if (DateFormat.is24HourFormat(context)) "Hm" else "hm"
 val formattedTime: String = android.icu.text.DateFormat.getInstanceForSkeleton(
-        skeleton,
-        Locale.getDefault()).format(Date()
-)
-```
-
-### Java
-
-```java
-String skeleton = DateFormat.is24HourFormat(context) ? "Hm" : "hm";
-String formattedTime = android.icu.text.DateFormat.getInstanceForSkeleton(skeleton, Locale.getDefault()).format(new Date());
+    skeleton,
+    Locale.getDefault()
+).format(Date())
 ```
 
 ### Stability of Transliterator

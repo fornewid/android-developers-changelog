@@ -140,8 +140,8 @@ When requesting people's names, you can use hints such as the following:
   - [`AUTOFILL_HINT_PERSON_NAME_FAMILY`](https://developer.android.com/reference/androidx/autofill/HintConstants.md.txt#AUTOFILL_HINT_PERSON_NAME_FAMILY())
   - [`AUTOFILL_HINT_PERSON_NAME_SUFFIX`](https://developer.android.com/reference/androidx/autofill/HintConstants.md.txt#AUTOFILL_HINT_PERSON_NAME_SUFFIX())
 
-> [!NOTE]
-> **Note:** `AUTOFILL_HINT_NAME` is deprecated and has been replaced with `AUTOFILL_HINT_PERSON_NAME`.
+> [!WARNING]
+> **[`AUTOFILL_HINT_NAME`](https://developer.android.com/reference/androidx/autofill/HintConstants.md.txt#AUTOFILL_HINT_NAME()) is deprecated in Autofill 1.0.0.** Use [`AUTOFILL_HINT_PERSON_NAME`](https://developer.android.com/reference/androidx/autofill/HintConstants.md.txt#AUTOFILL_HINT_PERSON_NAME()) instead.
 
 #### Phone numbers
 

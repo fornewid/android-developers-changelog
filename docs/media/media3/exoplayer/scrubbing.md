@@ -28,13 +28,16 @@ connected directly to an `ExoPlayer` instance (not wrapped in a
 [`ForwardingPlayer`](https://developer.android.com/reference/androidx/media3/common/ForwardingPlayer.md.txt) or accessed through a
 [`MediaController`](https://developer.android.com/reference/androidx/media3/session/MediaController.md.txt)):
 
-- **Jetpack Compose (`media3-ui-compose-material3`)** : Both the [`Player`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/Player.composable.md.txt) composable and standalone [`ProgressSlider`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/indicator/ProgressSlider.composable.md.txt) use scrubbing mode **by default** . When a user drags the slider thumb, `ProgressSlider` calls `setScrubbingModeEnabled(true)` at the start of the drag, dispatches `seekTo` updates during the drag, and calls `setScrubbingModeEnabled(false)` when the drag ends or the composable leaves composition. For more information, see [Material3 Compose](https://developer.android.com/media/media3/ui/compose-material3.md.txt).
+- **Jetpack Compose (`media3-ui-compose-material3`)** : Both the [`Player`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/Player.composable.md.txt) composable and standalone [`ProgressSlider`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/indicator/ProgressSlider.composable.md.txt) use scrubbing mode **by default** . When a user drags the slider thumb, `ProgressSlider` calls `setScrubbingModeEnabled(true)` at the start of the drag, dispatches `seekTo` updates during the drag, and calls `setScrubbingModeEnabled(false)` when the drag ends or the composable leaves composition. When connected to an `ExoPlayer`, `ProgressSlider` also automatically sets a `2dp` width-based fractional seek tolerance in `ExoPlayer`'s [`ScrubbingModeParameters`](https://developer.android.com/reference/androidx/media3/exoplayer/ScrubbingModeParameters.md.txt) and clears it when disposed. To opt out of scrubbing mode, pass `scrubbingEnabled = false` to the `@ExperimentalApi` overload of `ProgressSlider`. For more information, see [Material3 Compose](https://developer.android.com/media/media3/ui/compose-material3.md.txt).
 - **Views (`media3-ui`)** : [`PlayerView`](https://developer.android.com/reference/androidx/media3/ui/PlayerView.md.txt) and [`PlayerControlView`](https://developer.android.com/reference/androidx/media3/ui/PlayerControlView.md.txt) include scrubbing mode integration that is **disabled by default** , seeking only once when the user releases the time bar. Enable continuous scrubbing in XML by setting `app:time_bar_scrubbing_enabled="true"` on `PlayerView`, or in code by calling [`setTimeBarScrubbingEnabled(true)`](https://developer.android.com/reference/androidx/media3/ui/PlayerView.md.txt#setTimeBarScrubbingEnabled(boolean)).
 
 Even when you use `ProgressSlider` or `PlayerView`, you can customize
 [`ScrubbingModeParameters`](https://developer.android.com/reference/androidx/media3/exoplayer/ScrubbingModeParameters.md.txt) on the `ExoPlayer`
-instance, such as [setting a fractional seek tolerance from the scrubber
-width](https://developer.android.com/media/media3/exoplayer/scrubbing#fractional-seek-tolerance).
+instance (for example, which track types are disabled while scrubbing). For
+`PlayerView` or custom scrubbers, we also recommend [setting a fractional seek
+tolerance from the scrubber width](https://developer.android.com/media/media3/exoplayer/scrubbing#fractional-seek-tolerance); `ProgressSlider`
+manages fractional seek tolerance automatically when `scrubbingEnabled` is
+`true` and overwrites manual tolerance values.
 
 ## When to turn scrubbing mode on and off
 
@@ -145,7 +148,9 @@ matches the scrubber's measured pixel width, and update the tolerance whenever
 the scrubber's width or display density changes, such as on initial layout or
 screen rotation.
 
-In Jetpack Compose, convert the `dp` tolerance to pixels with `LocalDensity`,
+In Jetpack Compose, `ProgressSlider` already applies a `2dp` width-based
+tolerance automatically when connected to `ExoPlayer`. If you build a custom
+slider instead, convert the `dp` tolerance to pixels with `LocalDensity`,
 measure your custom slider with `Modifier.onSizeChanged`, and update
 `scrubbingModeParameters` when the player, width, or density changes. If the
 `ExoPlayer` instance outlives the composable, clear the tolerance on disposal:

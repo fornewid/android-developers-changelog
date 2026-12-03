@@ -32,8 +32,8 @@ your project.
 ```groovy
 dependencies {
     // Core Navigation 3 APIs
-    implementation "androidx.navigation3:navigation3-runtime:1.3.0-alpha05"
-    implementation "androidx.navigation3:navigation3-ui:1.3.0-alpha05"
+    implementation "androidx.navigation3:navigation3-runtime:1.3.0-alpha06"
+    implementation "androidx.navigation3:navigation3-ui:1.3.0-alpha06"
 
     // Wear OS specific Navigation 3 integration
     implementation "androidx.wear.compose:compose-navigation3:1.7.2"
@@ -48,8 +48,8 @@ dependencies {
 ```kotlin
 dependencies {
     // Core Navigation 3 APIs
-    implementation("androidx.navigation3:navigation3-runtime:1.3.0-alpha05")
-    implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha05")
+    implementation("androidx.navigation3:navigation3-runtime:1.3.0-alpha06")
+    implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha06")
 
     // Wear OS specific Navigation 3 integration
     implementation("androidx.wear.compose:compose-navigation3:1.7.2")

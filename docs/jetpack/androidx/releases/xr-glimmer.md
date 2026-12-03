@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/xr-glimmer
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Jetpack Compose Glimmer
 
 Design language and UI toolkit for building augmented Android XR experiences
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| October 21, 2026 | - | - | - | [1.0.0-alpha22](https://developer.android.com/jetpack/androidx/releases/xr-glimmer#1.0.0-alpha22) |
+| December 02, 2026 | - | - | - | [1.0.0-alpha23](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt#1.0.0-alpha23) |
 
 ## Declaring dependencies
 
@@ -27,7 +29,7 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.xr.glimmer:glimmer:1.0.0-alpha22"
+    implementation "androidx.xr.glimmer:glimmer:1.0.0-alpha23"
 }
 ```
 
@@ -35,7 +37,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.xr.glimmer:glimmer:1.0.0-alpha22")
+    implementation("androidx.xr.glimmer:glimmer:1.0.0-alpha23")
 }
 ```
 
@@ -55,6 +57,29 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.0
+
+### Version 1.0.0-alpha23
+
+December 02, 2026
+
+`androidx.xr.glimmer:glimmer:1.0.0-alpha23` and `androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha23` are released. Version 1.0.0-alpha23 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..5086ec67fb0ed9263046241f1efff502af9cf5ba/xr/glimmer).
+
+**API Changes**
+
+- Adds determinate and indeterminate `LinearWavyProgressIndicator` and `LinearProgressIndicator` ([I76d5c](https://android-review.googlesource.com/#/q/I76d5c0b342f380dacdf9ef06f78377ff8dc60bce))
+- Removed `GlimmerHorizontalPagerDefaults.UnselectedIndicatorAlpha`. The default `PageIndicator` now draws unselected dots in an opaque, less prominent shade of the content color. ([I7335a](https://android-review.googlesource.com/#/q/I7335a7c92f3494d679a89fe9665fcf0535ce97dd))
+- `ButtonDefaults.focusedColor` replaced with non-Composable `ButtonDefaults.calculateFocusedColor`. `focusedBackgroundColor`, `checkedBackgroundColor` and `focusedCheckedBackgroundColor` in `ToggleButtonDefaults` and `IconToggleButtonDefaults` replaced with non-Composable `calculateFocusedBackgroundColor`, `calculateCheckedBackgroundColor` and `calculateFocusedCheckedBackgroundColor`. ([I17f59](https://android-review.googlesource.com/#/q/I17f591b79950f95b540eb25376653395e969bbbf))
+- `SurfaceDefaults.focusedColor` replaced with non-Composable `SurfaceDefaults.calculateFocusedColor` ([I7b910](https://android-review.googlesource.com/#/q/I7b910a651491260884ed9a3bea5b8ab06a6a6964))
+
+**Bug Fixes**
+
+- `compileSdk` for Compose UI and the Compose libraries that
+  build against it (Animation, Foundation, Material 3, UI Test,
+  UI Tooling, UI `ViewBinding` and Navigation3 UI) updated to 37.2.
+  This will require transitively updating `compileSdk` for all
+  apps and libraries using them. ([I2859d](https://android-review.googlesource.com/#/q/I2859d6c2a90dea97c73f0c19bb1558ee6d076166))
+
+- `ButtonGroup` scrolling is now limited to moving one item per scroll gesture ([I67909](https://android-review.googlesource.com/#/q/I679096f5f984b5215f436b7edc4e68d96a6a6964))
 
 ### Version 1.0.0-alpha22
 

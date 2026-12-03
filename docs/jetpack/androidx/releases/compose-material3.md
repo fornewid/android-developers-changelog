@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.5.0) | - | - | [1.6.0-alpha01](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.6.0-alpha01) |
+| December 02, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.5.0) | - | - | [1.6.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.6.0-alpha02) |
 
 > [!NOTE]
 > **Note:** To develop UIs for Wear OS apps using Material 3 Expressive, use the [Wear Compose Material 3](https://developer.android.com/jetpack/androidx/releases/wear-compose-m3.md.txt) library instead of this one.
@@ -54,7 +54,7 @@ plugins {
 dependencies {
     implementation "androidx.compose.material3:material3:1.5.0"
     implementation "androidx.compose.material3:material3-window-size-class:1.5.0"
-    implementation "androidx.compose.material3:material3-adaptive-navigation-suite:1.6.0-alpha01"
+    implementation "androidx.compose.material3:material3-adaptive-navigation-suite:1.6.0-alpha02"
 }
 
 android {
@@ -79,7 +79,7 @@ plugins {
 dependencies {
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.material3:material3-window-size-class:1.5.0")
-    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.6.0-alpha01")
+    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.6.0-alpha02")
 }
 
 android {
@@ -110,6 +110,49 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.6
+
+### Version 1.6.0-alpha02
+
+December 02, 2026
+
+`androidx.compose.material3:material3-*:1.6.0-alpha02` is released. Version 1.6.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/7d68a49549322900fdd694b32f5eed2c74fc17fe..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/material3).
+
+**API Changes**
+
+- Added `Shapes.full`, `Shapes.none`, `ShapeDefaults.Full`, and `ShapeDefaults.None` so `CornerFull` and `CornerNone` tokens can be overridden via `MaterialTheme.shapes`. Fixed `Shapes.copy()` resetting `largeIncreased`, `extraLargeIncreased`, and `extraExtraLarge` to their default values. ([I2c390](https://android-review.googlesource.com/#/q/I2c390818c5c237dad7cf398f246605c22c42d55f), [b/243851370](https://issuetracker.google.com/issues/243851370))
+- Added `ComposeMaterial3RippleFlags.isBorderRendererFocusRingEnabled` (disabled by default) to guard migrating inset focus rings in `material3-ripple` to `BorderRenderer`. ([Ia4ed8](https://android-review.googlesource.com/#/q/Ia4ed84f5b6e3925c7bb5cf0afb14ef0df893293e))
+- Added `ButtonGroupMenuState.Saver` and fixed `ButtonGroup` overflow menu state not being saved across configuration changes. ([I2a624](https://android-review.googlesource.com/#/q/I2a6248ee01b50abac0e11a1b0f9ea2ff95ce1d71))
+
+**Bug Fixes**
+
+- Fixed text field `prefix`, `suffix`, and `placeholder` not appearing when initially null or toggled. ([I0967a](https://android-review.googlesource.com/#/q/I0967aef63d2ea4c088d8aaf45f273e5920c78733), [b/580289631](https://issuetracker.google.com/issues/580289631))
+- Added documentation to `RippleNodeConfiguration.FocusConfiguration.InsetRing` and `RippleThemeConfiguration.Focus.InsetRing` noting that negative inset values are not supported and are treated as `0.dp`. ([I0ff27](https://android-review.googlesource.com/#/q/I0ff2734216ccb7d059436882ddca46ad1b4c6e03))
+- Fixed a bug in `createRippleModifierNode` where inset focus rings stayed visible after unfocusing a hovered item, and where `InsetRing` or `None` configurations cleared active state layers. ([I92460](https://android-review.googlesource.com/#/q/I92460ee375aa9da1211527977aee80fd6a8f2714))
+- Improved performance of expressive `ListItem` and `SegmentedListItem`. ([I9012c](https://android-review.googlesource.com/#/q/I9012c2be901b92522145468d0f5400c9577e9018), [b/574351719](https://issuetracker.google.com/issues/574351719))
+- Fixed `TimePicker` hour and minute selectors missing `selectableGroup` and traversal group semantics for accessibility. ([Iff494](https://android-review.googlesource.com/#/q/Iff4941a4ccd069d900b6cf13c5346f1b65912932), [b/575912010](https://issuetracker.google.com/issues/575912010))
+- Fixed the `letterSpacing` of `displayLarge` (`-0.25.sp`),
+  `titleMedium` (`0.15.sp`), `bodyMedium` (`0.25.sp`),
+  `displayLargeEmphasized` (`-0.25.sp`) and `bodyLargeEmphasized`
+  (`0.5.sp`) in `Typography` to match the M3 type scale spec. To keep the
+  previous values, override these styles with
+  `.copy(letterSpacing = ...)`. ([I7736f](https://android-review.googlesource.com/#/q/I7736f922e34f1aca01c1b6dd43770e31030cc77a), [b/579968328](https://issuetracker.google.com/issues/579968328))
+
+- Fixed Switch click handling and mid-animation reversal. ([I93545](https://android-review.googlesource.com/#/q/I9354540ac05072024ead05475f26b1d3b1238167))
+
+- Fixed `rememberTooltipState` losing tooltip visibility across configuration changes. ([I5f101](https://android-review.googlesource.com/#/q/I5f1014436b4e2e46f273a6ff89ef03d16870d4cb))
+
+- Material 3 Switch now supports dragging the thumb between checked and unchecked states and animates thumb press transitions instead of snapping. ([I9a674](https://android-review.googlesource.com/#/q/I9a674d4d8f017052bc012625e57f43bc70addd15), [b/280046577](https://issuetracker.google.com/issues/280046577), [b/426929719](https://issuetracker.google.com/issues/426929719))
+
+- Inset focus rings in `material3-ripple` now use `BorderRenderer` by default. If needed, this behavior can be temporarily disabled by setting `ComposeMaterial3RippleFlags.isBorderRendererFocusRingEnabled = false` before Compose is initialized. ([Iadeb0](https://android-review.googlesource.com/#/q/Iadeb079738538af73f7bc6ae01844cf7718c20ea))
+
+- Fixed an `IllegalStateException` ("Required property 'key' is missing.") thrown by `A2uiBasicCatalogV1` components when the data behind a required dynamic binding is removed or becomes invalid while the component is still composed, for example while it animates out of a Material 3 container. ([I4a599](https://android-review.googlesource.com/#/q/I4a5990594a12d91cd8a9b0d0c9692107e4cd4cf4), [b/582263795](https://issuetracker.google.com/issues/582263795))
+
+- Fixed an issue where a Tooltip's caret was misaligned or
+  detached under rounded corners when anchored near screen edges. ([I64b54](https://android-review.googlesource.com/#/q/I64b5439a0e831a1142fef6439b72924ec375e847), [b/533476458](https://issuetracker.google.com/issues/533476458))
+
+**External Contribution**
+
+- Fixed the stretch overscroll of a horizontal scrollable inside a `ModalBottomSheet` playing against the fling direction after it settles. ([I8a77c](https://android-review.googlesource.com/#/q/I8a77c7072e835a04a05f67172939c219b7d4439f), [b/577461569](https://issuetracker.google.com/issues/577461569))
 
 ### Version 1.6.0-alpha01
 
@@ -174,6 +217,20 @@ November 18, 2026
 ## Material3-A2ui
 
 ### Version 1.0
+
+#### Version 1.0.0-alpha03
+
+December 02, 2026
+
+`androidx.compose.material3:material3-a2ui:1.0.0-alpha03` is released. Version 1.0.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/material3/material3-a2ui).
+
+**Bug Fixes**
+
+- Fixed an `IllegalStateException` ("`Required property '<key>' is missing.`") thrown by `A2uiBasicCatalogV1` components when the data behind a required dynamic binding is removed or becomes invalid while the component is still composed, for example while it animates out of a Material 3 container. ([I4a599](https://android-review.googlesource.com/#/q/I4a5990594a12d91cd8a9b0d0c9692107e4cd4cf4), [b/582263795](https://issuetracker.google.com/issues/582263795))
+
+**Dependency Updates**
+
+- `material3-a2ui` now depends on [A2UI `1.0.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/a2ui.md.txt#1.0.0-alpha03) and [A2UI Compose `1.0.0-alpha03`](https://developer.android.com/jetpack/androidx/releases/a2ui-compose.md.txt#1.0.0-alpha03). These releases contain breaking API changes: for example, `androidx.a2ui.compose.ui.A2uiMessageProcessor` is removed in favor of `androidx.a2ui.compose.runtime.A2uiMessageProcessor`. See their release notes for the full list.
 
 #### Version 1.0.0-alpha02
 

@@ -20,8 +20,8 @@ multiple languages:
   learn more, see the instructions for [enabling automatic per-app language
   support](https://developer.android.com/guide/topics/resources/app-languages#auto-localeconfig).
 - **Additional APIs** : These public APIs, such as the
-  [`setApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager#setapplicationlocales) and [`getApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager#getapplicationlocales) methods in
-  [`LocaleManager`](https://developer.android.com/reference/kotlin/android/app/LocaleManager), let apps set a different language from the system
+  [`setApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager.md.txt#setapplicationlocales) and [`getApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager.md.txt#getapplicationlocales) methods in
+  [`LocaleManager`](https://developer.android.com/reference/kotlin/android/app/LocaleManager.md.txt), let apps set a different language from the system
   language at runtime.
 
   These APIs automatically sync with system settings; therefore, apps that use
@@ -35,7 +35,7 @@ multiple languages:
   are also available in AndroidX. However, the backward compatible APIs work
   with the AppCompatActivity context, not the application context, for Android
   12 (API level 32) and earlier. Access the backward compatible APIs with
-  [Appcompat 1.6.0](https://developer.android.com/jetpack/androidx/releases/appcompat#version_160_3) or higher.
+  [Appcompat 1.6.0](https://developer.android.com/jetpack/androidx/releases/appcompat.md.txt#version_160_3) or higher.
 
 ## Overview of implementing this feature
 
@@ -44,8 +44,8 @@ cases.
 
 | Use case | Recommended implementation |
 |---|---|
-| Your app doesn't have an in-app language picker | 1. Enable automatic per-app language support to generate a `LocaleConfig` file and add your app's languages to system settings. 2. Optionally, if you want to add an in-app language picker: implement one in Compose or use the AndroidX library and opt in to our [API implementation](https://developer.android.com/guide/topics/resources/app-languages#compose-impl) to support backward compatibility through `autoStoreLocales`. |
-| Your app already has an in-app language picker | 1. Enable automatic per-app language support to generate a `LocaleConfig` file and add your app's languages to system settings. 2. Migrate your app's custom logic to use Compose or the [public APIs](https://developer.android.com/guide/topics/resources/app-languages#framework-impl) to ensure users see a consistent experience. 3. Handle the following corner cases: 1. Call `AppCompatDelegate.setApplicationLocales` the first time your app is run on a device running Android 13. 2. Call `AppCompatDelegate.setApplicationLocales` to provide pre-existing user-requested locales to the system for the following cases: - If you opt your app in to auto-storage for Android 12 (API level 32) and lower - If your app needs to [migrate data from a custom backup storage location](https://developer.android.com/guide/topics/resources/app-languages#custom-storage) |
+| Your app doesn't have an in-app language picker | 1. Enable automatic per-app language support to generate a `LocaleConfig` file and add your app's languages to system settings. 2. Optionally, if you want to add an in-app language picker: implement one in Compose or use the AndroidX library and opt in to our [API implementation](https://developer.android.com/guide/topics/resources/app-languages.md.txt#compose-impl) to support backward compatibility through `autoStoreLocales`. |
+| Your app already has an in-app language picker | 1. Enable automatic per-app language support to generate a `LocaleConfig` file and add your app's languages to system settings. 2. Migrate your app's custom logic to use Compose or the [public APIs](https://developer.android.com/guide/topics/resources/app-languages.md.txt#framework-impl) to ensure users see a consistent experience. 3. Handle the following corner cases: 1. Call `AppCompatDelegate.setApplicationLocales` the first time your app is run on a device running Android 13. 2. Call `AppCompatDelegate.setApplicationLocales` to provide pre-existing user-requested locales to the system for the following cases: - If you opt your app in to auto-storage for Android 12 (API level 32) and lower - If your app needs to [migrate data from a custom backup storage location](https://developer.android.com/guide/topics/resources/app-languages.md.txt#custom-storage) |
 
 ## System settings for users
 
@@ -61,10 +61,10 @@ This is the recommended way to add per-app language support to your apps,
 because it doesn't require XML modifications.
 
 > [!NOTE]
-> **Note:** This feature won't make changes to your project in the same way as the [manual setup process](https://developer.android.com/guide/topics/resources/app-languages#use-localeconfig). All changes from the automatic process are done in generated files. For example, you won't see an `android:localeConfig` entry in your app's manifest or a file at `res/xml/locale_config.xml`. That is expected since all of the changes are generated automatically when the app is built.
+> **Note:** This feature won't make changes to your project in the same way as the [manual setup process](https://developer.android.com/guide/topics/resources/app-languages.md.txt#use-localeconfig). All changes from the automatic process are done in generated files. For example, you won't see an `android:localeConfig` entry in your app's manifest or a file at `res/xml/locale_config.xml`. That is expected since all of the changes are generated automatically when the app is built.
 
 Starting with Android Studio Giraffe and AGP 8.1, you can configure your app to
-support [per-app language preferences](https://developer.android.com/guide/topics/resources/app-languages) automatically. Based on your project
+support [per-app language preferences](https://developer.android.com/guide/topics/resources/app-languages.md.txt) automatically. Based on your project
 resources, AGP generates the `LocaleConfig` file and adds a reference to it in
 the final manifest file, so you no longer have to do it manually. AGP uses the
 resources in the `res` folders of your app modules and any library module
@@ -87,25 +87,29 @@ To enable automatic per-app language support, follow these steps:
 
 ### Kotlin
 
-        android {
-          androidResources {
-            generateLocaleConfig = true
-          }
-        }
+```kotlin
+    android {
+      androidResources {
+        generateLocaleConfig = true
+      }
+    }
+```
 
 ### Groovy
 
-      android {
-        androidResources {
-          generateLocaleConfig true
-        }
-      }
+```java
+  android {
+    androidResources {
+      generateLocaleConfig true
+    }
+  }
+```
 
 1. Specify a default locale:
    1. In the app module's `res` folder, create a new file called `resources.properties`.
-   2. In the `resources.properties` file, set the default locale with the `unqualifiedResLocale` label. To format the locale names, see [How to form locale names](https://developer.android.com/guide/topics/resources/app-languages#locale-names).
+   2. In the `resources.properties` file, set the default locale with the `unqualifiedResLocale` label. To format the locale names, see [How to form locale names](https://developer.android.com/guide/topics/resources/app-languages.md.txt#locale-names).
 
-AGP adds this default locale and any [alternative locales](https://developer.android.com/guide/topics/resources/localization#creating-alternatives) you've specified,
+AGP adds this default locale and any [alternative locales](https://developer.android.com/guide/topics/resources/localization.md.txt#creating-alternatives) you've specified,
 using `values-*` directories in the `res` folder, to the auto-generated
 `LocaleConfig` file.
 
@@ -123,12 +127,14 @@ region codes, separating each with a dash:
 
 For example if your default locale is American English:
 
-    unqualifiedResLocale=en-US
+```groovy
+unqualifiedResLocale=en-US
+```
 
 ### Use `android:localeConfig` to add supported languages to system settings
 
 > [!NOTE]
-> **Note:** We recommend [enabling automatic per-app language support](https://developer.android.com/guide/topics/resources/app-languages#auto-localeconfig) instead of configuring it manually if possible.
+> **Note:** We recommend [enabling automatic per-app language support](https://developer.android.com/guide/topics/resources/app-languages.md.txt#auto-localeconfig) instead of configuring it manually if possible.
 
 You can manually set up your app to ensure its languages are configurable in
 system settings on devices running Android 13 or higher. To do this, create a
@@ -140,11 +146,11 @@ independent of their system language within their system settings.
 To manually add your app's supported languages to a user's system settings:
 
 1. Create a file called `res/xml/locale_config.xml` and specify your app's
-   languages, including your app's [ultimate fallback locale](https://developer.android.com/guide/topics/resources/multilingual-support), which is the
+   languages, including your app's [ultimate fallback locale](https://developer.android.com/guide/topics/resources/multilingual-support.md.txt), which is the
    locale specified in `res/values/strings.xml`.
 
-   See [How to form locale names](https://developer.android.com/guide/topics/resources/app-languages#locale-names) for the format requirements. See also the
-   [sample `locale_config.xml` file](https://developer.android.com/guide/topics/resources/app-languages#sample-config) for a list of the most commonly used
+   See [How to form locale names](https://developer.android.com/guide/topics/resources/app-languages.md.txt#locale-names) for the format requirements. See also the
+   [sample `locale_config.xml` file](https://developer.android.com/guide/topics/resources/app-languages.md.txt#sample-config) for a list of the most commonly used
    locales.
 
    For example, format the `locale_config.xml` file like this for an app that
@@ -156,25 +162,31 @@ To manually add your app's supported languages to a user's system settings:
    - Chinese (Simplified, Macau)
    - Chinese (Traditional, Macau)
 
-       <?xml version="1.0" encoding="utf-8"?>
-       <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
-          <locale android:name="en-US"/>
-          <locale android:name="en-GB"/>
-          <locale android:name="fr"/>
-          <locale android:name="ja"/>
-          <locale android:name="zh-Hans-MO"/>
-          <locale android:name="zh-Hant-MO"/>
-       </locale-config>
+
+   ```xml
+   <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+      <locale android:name="en-US"/>
+      <locale android:name="en-GB"/>
+      <locale android:name="fr"/>
+      <locale android:name="ja"/>
+      <locale android:name="zh-Hans-MO"/>
+      <locale android:name="zh-Hant-MO"/>
+   </locale-config>
+   ```
+
+   <br />
 
 2. In the manifest, add a line pointing to this new file:
 
-       <manifest>
+   ```xml
+   <manifest>
+       ...
+       <application
            ...
-           <application
-               ...
-               android:localeConfig="@xml/locale_config">
-           </application>
-       </manifest>
+           android:localeConfig="@xml/locale_config">
+       </application>
+   </manifest>
+   ```
 
 You can dynamically update your app's `localeConfig` with
 `LocaleManager.setOverrideLocaleConfig` to customize the set of languages
@@ -183,37 +195,49 @@ customize the language list per region, run A/B experiments, and provide updated
 locales if your app utilizes server-side localization pushes as shown in the
 following example:
 
-    //For setOverrideLocaleConfig
-    val localeManager = applicationContext
-        .getSystemService(LocaleManager::class.java)
-    localeManager.overrideLocaleConfig = LocaleConfig(
+
+```kotlin
+// For setOverrideLocaleConfig
+val localeManager = applicationContext
+    .getSystemService(LocaleManager::class.java)
+localeManager.overrideLocaleConfig = LocaleConfig(
     LocaleList.forLanguageTags("en-US,ja-JP,zh-Hans-SG")
-    )
+)
 
-    //For getOverrideLocaleConfig
-    // The app calls the API to get the override LocaleConfig
-    val overrideLocaleConfig = localeManager.overrideLocaleConfig
-    // If the returned overrideLocaleConfig isn't equal to NULL, then the app calls the API to get the supported Locales
-    val supportedLocales = overrideLocaleConfig.supportedLocales()
+// For getOverrideLocaleConfig
+// The app calls the API to get the override LocaleConfig
+val overrideLocaleConfig = localeManager.overrideLocaleConfig
+// If the returned overrideLocaleConfig isn't equal to NULL, then the app calls the API to get the supported Locales
+val supportedLocales = overrideLocaleConfig?.supportedLocales
+```
 
-Additionally, IMEs can now use [`LocaleManager.getApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager#getapplicationlocales_1) to
+<br />
+
+Additionally, IMEs can now use [`LocaleManager.getApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager.md.txt#getapplicationlocales_1) to
 know the UI language of the current app to update the keyboard language as
 shown:
 
-    val currentAppLocales: LocaleList = applicationContext.getSystemService(LocaleManager::class.java).getApplicationLocales(appPackageName)
+
+```kotlin
+val currentAppLocales: LocaleList = applicationContext.getSystemService(LocaleManager::class.java).getApplicationLocales(appPackageName)
+```
+
+<br />
 
 ### Specify supported languages in Gradle
 
 If not already present, specify the same languages using the
-[`resourceConfigurations`](https://developer.android.com/reference/tools/gradle-api/7.4/com/android/build/api/dsl/BaseFlavor#resourceConfigurations()) property in your app's module-level
+[`resourceConfigurations`](https://developer.android.com/reference/tools/gradle-api/7.4/com/android/build/api/dsl/BaseFlavor.md.txt#resourceConfigurations()) property in your app's module-level
 `build.gradle` file:
 
-    android {
-      ...
-      defaultConfig {
-        resourceConfigurations += ["en", "en-rGB", "fr", "ja", "b+zh+Hans+MO", "b+zh+Hant+MO"]
-      }
-    }
+```groovy
+android {
+  ...
+  defaultConfig {
+    resourceConfigurations += ["en", "en-rGB", "fr", "ja", "b+zh+Hans+MO", "b+zh+Hant+MO"]
+  }
+}
+```
 
 When the `resourceConfigurations` property is present, the build system only
 includes language resources in the APK for these specified languages, preventing
@@ -222,7 +246,7 @@ languages that your app does not support. For more information, see [Specify the
 languages your app supports](https://developer.android.com/guide/topics/resources/multilingual-support#specify-the-languages-your-app-supports).
 
 > [!IMPORTANT]
-> **Important:** If you're adding support for any languages for the first time, make sure to follow the guidance in [localize your app](https://developer.android.com/guide/topics/resources/localization) for those languages. Adding per-app language settings does not automatically translate your app's resources into those languages.
+> **Important:** If you're adding support for any languages for the first time, make sure to follow the guidance in [localize your app](https://developer.android.com/guide/topics/resources/localization.md.txt) for those languages. Adding per-app language settings does not automatically translate your app's resources into those languages.
 
 ### How users select an app language in system settings
 
@@ -255,41 +279,46 @@ For backward compatibility with Android 12 (API level 32) and lower, we strongly
 recommend using the AndroidX support library (`AppCompatDelegate`) when
 implementing an in-app language picker. If you use this approach, the activity
 hosting your Compose UI must extend `AppCompatActivity`. However, you can also
-[implement the framework APIs directly](https://developer.android.com/guide/topics/resources/app-languages#framework-impl) if you need to.
+[implement the framework APIs directly](https://developer.android.com/guide/topics/resources/app-languages.md.txt#framework-impl) if you need to.
 
 The following code snippet shows an example of how to read the current app
 locale and set a new one within a composable function:
 
-    import androidx.appcompat.app.AppCompatDelegate
-    import androidx.compose.material3.Button
-    import androidx.compose.material3.Text
-    import androidx.compose.runtime.Composable
-    import androidx.core.os.LocaleListCompat
 
-    @Composable
-    fun LanguageSelector() {
-        // Retrieve the currently configured app locale.
-        // If no app-specific locale is set, LocaleListCompat.get(0) returns null,
-        // so we safely fall back to a default (e.g., "en").
-        val appLocales = AppCompatDelegate.getApplicationLocales()
-        val currentLocaleTag = appLocales.get(0)?.toLanguageTag() ?: "en"
+```kotlin
+// import androidx.appcompat.app.AppCompatDelegate
+// import androidx.compose.material3.Button
+// import androidx.compose.material3.Text
+// import androidx.compose.runtime.Composable
+// import androidx.core.os.LocaleListCompat
 
-        // Example UI: A button to toggle between English and Spanish
-        Button(
-            onClick = {
-                val newLanguageTag = if (currentLocaleTag == "en") "es" else "en"
-                val localeList = LocaleListCompat.forLanguageTags(newLanguageTag)
+@Composable
+fun LanguageSelector() {
+    // Retrieve the currently configured app locale.
+    // If no app-specific locale is set, LocaleListCompat.get(0) returns null,
+    // so we safely fall back to a default (e.g., "en").
+    val appLocales = AppCompatDelegate.getApplicationLocales()
+    val currentLocaleTag = appLocales.get(0)?.toLanguageTag() ?: "en"
 
-                // Setting the locale re-creates the Activity by default,
-                // which automatically applies the new configuration to Compose.
-                AppCompatDelegate.setApplicationLocales(localeList)
-            }
-        ) {
-            Text(
-                text = if (currentLocaleTag == "en") "Switch to Spanish" else "Switch to English"
-            )
+    // Example UI: A button to toggle between English and Spanish
+    Button(
+        onClick = {
+            val newLanguageTag = if (currentLocaleTag == "en") "es" else "en"
+            val localeList = LocaleListCompat.forLanguageTags(newLanguageTag)
+
+            // Setting the locale re-creates the Activity by default,
+            // which automatically applies the new configuration to Compose.
+            AppCompatDelegate.setApplicationLocales(localeList)
         }
+    ) {
+        Text(
+            text = if (currentLocaleTag == "en") "Switch to Spanish" else "Switch to English"
+        )
     }
+}
+```
+
+<br />
 
 > [!CAUTION]
 > **Caution:** If you're using Compose with `setApplicationLocales`, you must extend your activity from `AppCompatActivity`. Otherwise, setting the app locale won't work.
@@ -297,14 +326,19 @@ locale and set a new one within a composable function:
 To set a user's preferred language, you would ask the user to select a locale in
 the language picker, then set that value in the system:
 
-    val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags("xx-YY")
-    // Call this on the main thread as it may require Activity.restart()
-    AppCompatDelegate.setApplicationLocales(appLocale)
+
+```kotlin
+val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags("xx-YY")
+// Call this on the main thread as it may require Activity.restart()
+AppCompatDelegate.setApplicationLocales(appLocale)
+```
+
+<br />
 
 Note that calling `setApplicationLocales` recreates your `Activity`, unless
-your app [handles locale configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes) by itself.
+your app [handles locale configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt) by itself.
 
-Use [`AppCompatDelegate.getApplicationLocales`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatDelegate#getApplicationLocales()) to retrieve the user's
+Use [`AppCompatDelegate.getApplicationLocales`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatDelegate.md.txt#getApplicationLocales()) to retrieve the user's
 preferred locale. The user might have selected their app locale from [system
 settings](https://developer.android.com/guide/topics/resources/app-languages#app-language-settings) or from your in-app language picker.
 
@@ -316,23 +350,25 @@ AndroidX to handle locale storage by setting an `autoStoreLocales` value to
 `AppLocalesMetadataHolderService` service, as shown in the following code
 snippet:
 
-    <application
-      ...
-      <service
-        android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
-        android:enabled="false"
-        android:exported="false">
-        <meta-data
-          android:name="autoStoreLocales"
-          android:value="true" />
-      </service>
-      ...
-    </application>
+```xml
+<application
+  ...
+  <service
+    android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+    android:enabled="false"
+    android:exported="false">
+    <meta-data
+      android:name="autoStoreLocales"
+      android:value="true" />
+  </service>
+  ...
+</application>
+```
 
 Note that setting an `autoStoreLocales` value to `true` causes a blocking read
-on the main thread and might cause a [`StrictMode`](https://developer.android.com/reference/kotlin/android/os/StrictMode) `diskRead` and
+on the main thread and might cause a [`StrictMode`](https://developer.android.com/reference/kotlin/android/os/StrictMode.md.txt) `diskRead` and
 `diskWrite` violation if you are logging thread violations. See
-[`AppCompatDelegate.setApplicationLocales`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatDelegate#setApplicationLocales(androidx.core.os.LocaleListCompat)) for more information.
+[`AppCompatDelegate.setApplicationLocales`](https://developer.android.com/reference/kotlin/androidx/appcompat/app/AppCompatDelegate.md.txt#setApplicationLocales(androidx.core.os.LocaleListCompat)) for more information.
 
 ##### Custom storage handling
 
@@ -354,44 +390,49 @@ by retrieving the locales from your custom storage and passing the locales into
 
 While we strongly recommend that you use the AndroidX support library to
 implement in-app language pickers, you can also use the
-[`setApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager#setapplicationlocales) and [`getApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager#getapplicationlocales) methods in the
+[`setApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager.md.txt#setapplicationlocales) and [`getApplicationLocales`](https://developer.android.com/reference/kotlin/android/app/LocaleManager.md.txt#getapplicationlocales) methods in the
 Android framework for devices running Android 13.
 
 The following code snippet shows how to set and get the user's preferred
 language using the `LocaleManager` system service:
 
-    import android.app.LocaleManager
-    import android.content.Context
-    import android.os.Build
-    import android.os.LocaleList
-    import androidx.annotation.RequiresApi
-    import java.util.Locale
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    fun setAppLanguage(context: Context, languageTag: String) {
-        // 1. Retrieve the system service
-        val localeManager = context.getSystemService(LocaleManager::class.java)
+```kotlin
+// import android.app.LocaleManager
+// import android.content.Context
+// import android.os.Build
+// import android.os.LocaleList
+// import androidx.annotation.RequiresApi
+// import java.util.Locale
 
-        // 2. Create a LocaleList from the language tag (e.g., "es-ES" or "ja")
-        val localeList = LocaleList(Locale.forLanguageTag(languageTag))
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+fun setAppLanguage(context: Context, languageTag: String) {
+    // 1. Retrieve the system service
+    val localeManager = context.getSystemService(LocaleManager::class.java)
 
-        // 3. Set the locale. The system automatically updates the locale and
-        // restarts the app, including any necessary configuration updates.
-        localeManager.applicationLocales = localeList
+    // 2. Create a LocaleList from the language tag (e.g., "es-ES" or "ja")
+    val localeList = LocaleList(Locale.forLanguageTag(languageTag))
+
+    // 3. Set the locale. The system automatically updates the locale and
+    // restarts the app, including any necessary configuration updates.
+    localeManager.applicationLocales = localeList
+}
+
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+fun getAppLanguage(context: Context): String {
+    val localeManager = context.getSystemService(LocaleManager::class.java)
+    val currentLocales = localeManager.applicationLocales
+
+    // Return the primary app locale, or fall back to the system default
+    return if (!currentLocales.isEmpty) {
+        currentLocales.get(0).toLanguageTag()
+    } else {
+        Locale.getDefault().toLanguageTag()
     }
+}
+```
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    fun getAppLanguage(context: Context): String {
-        val localeManager = context.getSystemService(LocaleManager::class.java)
-        val currentLocales = localeManager.applicationLocales
-
-        // Return the primary app locale, or fall back to the system default
-        return if (!currentLocales.isEmpty) {
-            currentLocales.get(0).toLanguageTag()
-        } else {
-            Locale.getDefault().toLanguageTag()
-        }
-    }
+<br />
 
 ## Additional best practices
 
@@ -400,13 +441,13 @@ Take note of the following best practices.
 ### Consider language when invoking an intent in another app
 
 Language-focused intents might allow you to specify the language you want the
-invoked app to be in. One example is the [`EXTRA_LANGUAGE`](https://developer.android.com/reference/kotlin/android/speech/RecognizerIntent#extra_language) feature from the
+invoked app to be in. One example is the [`EXTRA_LANGUAGE`](https://developer.android.com/reference/kotlin/android/speech/RecognizerIntent.md.txt#extra_language) feature from the
 Speech Recognizer API.
 
 ### Consider the Accept-Language header for Chrome Custom tab
 
 Consider adding the [Accept-Language Header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Language) through the
-[`Browser.EXTRA_HEADERS`](https://developer.android.com/reference/kotlin/android/provider/Browser#extra_headers) to open a web page in your app's language when
+[`Browser.EXTRA_HEADERS`](https://developer.android.com/reference/kotlin/android/provider/Browser.md.txt#extra_headers) to open a web page in your app's language when
 invoking a Chrome Custom tab.
 
 ### If you remove per-app language preferences within system settings, reset your app locale to the system locale
@@ -417,18 +458,23 @@ easily reset their app language back to the system default.
 
 For this reason, if you remove `android:localeConfig`, consider resetting the
 app locale to the system locale using
-[`LocaleListCompat.getEmptyLocaleList`](https://developer.android.com/reference/androidx/core/os/LocaleListCompat#getEmptyLocaleList()) or
-[`LocaleList.getEmptyLocaleList`](https://developer.android.com/reference/kotlin/android/os/LocaleList#getemptylocalelist) as seen in the following code snippet:
+[`LocaleListCompat.getEmptyLocaleList`](https://developer.android.com/reference/androidx/core/os/LocaleListCompat.md.txt#getEmptyLocaleList()) or
+[`LocaleList.getEmptyLocaleList`](https://developer.android.com/reference/kotlin/android/os/LocaleList.md.txt#getemptylocalelist) as seen in the following code snippet:
 
-    // Use the AndroidX APIs to reset to the system locale for backward and forward compatibility
-    AppCompatDelegate.setApplicationLocales(
-      LocaleListCompat.getEmptyLocaleList()
-    )
 
-    // Or use the Framework APIs for Android 13 and above to reset to the system locale
-    val context = LocalContext.current
-    context.getSystemService(LocaleManager::class.java)
-      .applicationLocales = LocaleList.getEmptyLocaleList()
+```kotlin
+// Use the AndroidX APIs to reset to the system locale for backward and forward compatibility
+AppCompatDelegate.setApplicationLocales(
+    LocaleListCompat.getEmptyLocaleList()
+)
+
+// Or use the Framework APIs for Android 13 and above to reset to the system locale
+val context = LocalContext.current
+context.getSystemService(LocaleManager::class.java)
+    .applicationLocales = LocaleList.getEmptyLocaleList()
+```
+
+<br />
 
 ## Sample locale_config.xml file
 
@@ -439,92 +485,96 @@ suggested format for each of these locales. Reference this sample file to help
 you construct your own `locale_config.xml` file for the set of languages that
 your app supports.
 
-    <?xml version="1.0" encoding="utf-8"?>
-    <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
-       <locale android:name="af"/> <!-- Afrikaans -->
-       <locale android:name="am"/> <!-- Amharic -->
-       <locale android:name="ar"/> <!-- Arabic -->
-       <locale android:name="as"/> <!-- Assamese -->
-       <locale android:name="az"/> <!-- Azerbaijani -->
-       <locale android:name="be"/> <!-- Belarusian -->
-       <locale android:name="bg"/> <!-- Bulgarian -->
-       <locale android:name="bn"/> <!-- Bengali -->
-       <locale android:name="bs"/> <!-- Bosnian -->
-       <locale android:name="ca"/> <!-- Catalan -->
-       <locale android:name="cs"/> <!-- Czech -->
-       <locale android:name="da"/> <!-- Danish -->
-       <locale android:name="de"/> <!-- German -->
-       <locale android:name="el"/> <!-- Greek -->
-       <locale android:name="en-AU"/> <!-- English (Australia) -->
-       <locale android:name="en-CA"/> <!-- English (Canada) -->
-       <locale android:name="en-GB"/> <!-- English (United Kingdom) -->
-       <locale android:name="en-IN"/> <!-- English (India) -->
-       <locale android:name="en-US"/> <!-- English (United States) -->
-       <locale android:name="es"/> <!-- Spanish (Spain) -->
-       <locale android:name="es-US"/> <!-- Spanish (United States) -->
-       <locale android:name="et"/> <!-- Estonian -->
-       <locale android:name="eu"/> <!-- Basque -->
-       <locale android:name="fa"/> <!-- Farsi -->
-       <locale android:name="fi"/> <!-- Finnish -->
-       <locale android:name="fil"/> <!-- Filipino -->
-       <locale android:name="fr"/> <!-- French (France) -->
-       <locale android:name="fr-CA"/> <!-- French (Canada) -->
-       <locale android:name="gl"/> <!-- Galician -->
-       <locale android:name="gu"/> <!-- Gujarati -->
-       <locale android:name="hi"/> <!-- Hindi -->
-       <locale android:name="hr"/> <!-- Croatian -->
-       <locale android:name="hu"/> <!-- Hungarian -->
-       <locale android:name="hy"/> <!-- Armenian -->
-       <locale android:name="in"/> <!-- Indonesian -->
-       <locale android:name="is"/> <!-- Icelandic -->
-       <locale android:name="it"/> <!-- Italian -->
-       <locale android:name="iw"/> <!-- Hebrew -->
-       <locale android:name="ja"/> <!-- Japanese -->
-       <locale android:name="ka"/> <!-- Georgian -->
-       <locale android:name="kk"/> <!-- Kazakh -->
-       <locale android:name="km"/> <!-- Khmer -->
-       <locale android:name="kn"/> <!-- Kannada -->
-       <locale android:name="ko"/> <!-- Korean -->
-       <locale android:name="ky"/> <!-- Kyrgyz -->
-       <locale android:name="lo"/> <!-- Lao -->
-       <locale android:name="lt"/> <!-- Lithuanian -->
-       <locale android:name="lv"/> <!-- Latvian -->
-       <locale android:name="mk"/> <!-- Macedonian -->
-       <locale android:name="ml"/> <!-- Malayalam -->
-       <locale android:name="mn"/> <!-- Mongolian -->
-       <locale android:name="mr"/> <!-- Marathi -->
-       <locale android:name="ms"/> <!-- Malay -->
-       <locale android:name="my"/> <!-- Burmese -->
-       <locale android:name="nb"/> <!-- Norwegian -->
-       <locale android:name="ne"/> <!-- Nepali -->
-       <locale android:name="nl"/> <!-- Dutch -->
-       <locale android:name="or"/> <!-- Odia -->
-       <locale android:name="pa"/> <!-- Punjabi -->
-       <locale android:name="pl"/> <!-- Polish -->
-       <locale android:name="pt-BR"/> <!-- Portuguese (Brazil) -->
-       <locale android:name="pt-PT"/> <!-- Portuguese (Portugal) -->
-       <locale android:name="ro"/> <!-- Romanian -->
-       <locale android:name="ru"/> <!-- Russian -->
-       <locale android:name="si"/> <!-- Sinhala -->
-       <locale android:name="sk"/> <!-- Slovak -->
-       <locale android:name="sl"/> <!-- Slovenian -->
-       <locale android:name="sq"/> <!-- Albanian -->
-       <locale android:name="sr"/> <!-- Serbian (Cyrillic) -->
-       <locale android:name="sr-Latn"/> <!-- Serbian (Latin) -->
-       <locale android:name="sv"/> <!-- Swedish -->
-       <locale android:name="sw"/> <!-- Swahili -->
-       <locale android:name="ta"/> <!-- Tamil -->
-       <locale android:name="te"/> <!-- Telugu -->
-       <locale android:name="th"/> <!-- Thai -->
-       <locale android:name="tr"/> <!-- Turkish -->
-       <locale android:name="uk"/> <!-- Ukrainian -->
-       <locale android:name="ur"/> <!-- Urdu -->
-       <locale android:name="uz"/> <!-- Uzbek -->
-       <locale android:name="vi"/> <!-- Vietnamese -->
-       <locale android:name="zh-Hans"/> <!-- Chinese (Simplified) -->
-       <locale android:name="zh-Hant"/> <!-- Chinese (Traditional) -->
-       <locale android:name="zu"/> <!-- Zulu -->
-    </locale-config>
+
+```xml
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+   <locale android:name="af"/> <!-- Afrikaans -->
+   <locale android:name="am"/> <!-- Amharic -->
+   <locale android:name="ar"/> <!-- Arabic -->
+   <locale android:name="as"/> <!-- Assamese -->
+   <locale android:name="az"/> <!-- Azerbaijani -->
+   <locale android:name="be"/> <!-- Belarusian -->
+   <locale android:name="bg"/> <!-- Bulgarian -->
+   <locale android:name="bn"/> <!-- Bengali -->
+   <locale android:name="bs"/> <!-- Bosnian -->
+   <locale android:name="ca"/> <!-- Catalan -->
+   <locale android:name="cs"/> <!-- Czech -->
+   <locale android:name="da"/> <!-- Danish -->
+   <locale android:name="de"/> <!-- German -->
+   <locale android:name="el"/> <!-- Greek -->
+   <locale android:name="en-AU"/> <!-- English (Australia) -->
+   <locale android:name="en-CA"/> <!-- English (Canada) -->
+   <locale android:name="en-GB"/> <!-- English (United Kingdom) -->
+   <locale android:name="en-IN"/> <!-- English (India) -->
+   <locale android:name="en-US"/> <!-- English (United States) -->
+   <locale android:name="es"/> <!-- Spanish (Spain) -->
+   <locale android:name="es-US"/> <!-- Spanish (United States) -->
+   <locale android:name="et"/> <!-- Estonian -->
+   <locale android:name="eu"/> <!-- Basque -->
+   <locale android:name="fa"/> <!-- Farsi -->
+   <locale android:name="fi"/> <!-- Finnish -->
+   <locale android:name="fil"/> <!-- Filipino -->
+   <locale android:name="fr"/> <!-- French (France) -->
+   <locale android:name="fr-CA"/> <!-- French (Canada) -->
+   <locale android:name="gl"/> <!-- Galician -->
+   <locale android:name="gu"/> <!-- Gujarati -->
+   <locale android:name="hi"/> <!-- Hindi -->
+   <locale android:name="hr"/> <!-- Croatian -->
+   <locale android:name="hu"/> <!-- Hungarian -->
+   <locale android:name="hy"/> <!-- Armenian -->
+   <locale android:name="in"/> <!-- Indonesian -->
+   <locale android:name="is"/> <!-- Icelandic -->
+   <locale android:name="it"/> <!-- Italian -->
+   <locale android:name="iw"/> <!-- Hebrew -->
+   <locale android:name="ja"/> <!-- Japanese -->
+   <locale android:name="ka"/> <!-- Georgian -->
+   <locale android:name="kk"/> <!-- Kazakh -->
+   <locale android:name="km"/> <!-- Khmer -->
+   <locale android:name="kn"/> <!-- Kannada -->
+   <locale android:name="ko"/> <!-- Korean -->
+   <locale android:name="ky"/> <!-- Kyrgyz -->
+   <locale android:name="lo"/> <!-- Lao -->
+   <locale android:name="lt"/> <!-- Lithuanian -->
+   <locale android:name="lv"/> <!-- Latvian -->
+   <locale android:name="mk"/> <!-- Macedonian -->
+   <locale android:name="ml"/> <!-- Malayalam -->
+   <locale android:name="mn"/> <!-- Mongolian -->
+   <locale android:name="mr"/> <!-- Marathi -->
+   <locale android:name="ms"/> <!-- Malay -->
+   <locale android:name="my"/> <!-- Burmese -->
+   <locale android:name="nb"/> <!-- Norwegian -->
+   <locale android:name="ne"/> <!-- Nepali -->
+   <locale android:name="nl"/> <!-- Dutch -->
+   <locale android:name="or"/> <!-- Odia -->
+   <locale android:name="pa"/> <!-- Punjabi -->
+   <locale android:name="pl"/> <!-- Polish -->
+   <locale android:name="pt-BR"/> <!-- Portuguese (Brazil) -->
+   <locale android:name="pt-PT"/> <!-- Portuguese (Portugal) -->
+   <locale android:name="ro"/> <!-- Romanian -->
+   <locale android:name="ru"/> <!-- Russian -->
+   <locale android:name="si"/> <!-- Sinhala -->
+   <locale android:name="sk"/> <!-- Slovak -->
+   <locale android:name="sl"/> <!-- Slovenian -->
+   <locale android:name="sq"/> <!-- Albanian -->
+   <locale android:name="sr"/> <!-- Serbian (Cyrillic) -->
+   <locale android:name="sr-Latn"/> <!-- Serbian (Latin) -->
+   <locale android:name="sv"/> <!-- Swedish -->
+   <locale android:name="sw"/> <!-- Swahili -->
+   <locale android:name="ta"/> <!-- Tamil -->
+   <locale android:name="te"/> <!-- Telugu -->
+   <locale android:name="th"/> <!-- Thai -->
+   <locale android:name="tr"/> <!-- Turkish -->
+   <locale android:name="uk"/> <!-- Ukrainian -->
+   <locale android:name="ur"/> <!-- Urdu -->
+   <locale android:name="uz"/> <!-- Uzbek -->
+   <locale android:name="vi"/> <!-- Vietnamese -->
+   <locale android:name="zh-Hans"/> <!-- Chinese (Simplified) -->
+   <locale android:name="zh-Hant"/> <!-- Chinese (Traditional) -->
+   <locale android:name="zu"/> <!-- Zulu -->
+</locale-config>
+```
+
+<br />
 
 ## Additional resources
 
@@ -535,4 +585,4 @@ See our code samples, blog articles, and videos for additional information.
 - [Per-App Language Preferences Part 1](https://android-developers.googleblog.com/2022/11/per-app-language-preferences-part-1.html) blog
 - [Per-App Language Preferences Part 2](https://android-developers.googleblog.com/2022/12/per-app-language-preferences-part-2.html) blog
 - [Building for a multilingual world](https://www.youtube.com/watch?v=Tq7TSUzAGm8) video
-- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources)
+- [Resources in Compose](https://developer.android.com/develop/ui/compose/resources.md.txt)

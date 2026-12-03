@@ -18,6 +18,10 @@ to 2018.
 To view the current versions for every component,
 see the [versions page](https://developer.android.com/jetpack/androidx/versions.md.txt).
 
+## December 02, 2026
+
+- [Photopicker Version 1.0.0-beta01](https://developer.android.com/jetpack/androidx/releases/photopicker.md.txt#1.0.0-beta01)
+
 ## November 18, 2026
 
 - [Concurrent Version 1.4.0-beta01](https://developer.android.com/jetpack/androidx/releases/concurrent.md.txt#1.4.0-beta01)

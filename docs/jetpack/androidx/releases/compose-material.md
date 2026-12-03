@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.13.0](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.0) | - | - | [1.14.0-alpha01](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha01) |
+| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha02) |
 
 ## Structure
 
@@ -49,7 +49,7 @@ plugins {
 }
 
 dependencies {
-    implementation "androidx.compose.material:material:1.13.0"
+    implementation "androidx.compose.material:material:1.13.1"
 }
 
 android {
@@ -72,7 +72,7 @@ plugins {
 }
 
 dependencies {
-    implementation("androidx.compose.material:material:1.13.0")
+    implementation("androidx.compose.material:material:1.13.1")
 }
 
 android {
@@ -104,6 +104,12 @@ for more information.
 
 ## Version 1.14
 
+### Version 1.14.0-alpha02
+
+December 02, 2026
+
+`androidx.compose.material:material-*:1.14.0-alpha02` is released. Version 1.14.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/material).
+
 ### Version 1.14.0-alpha01
 
 November 18, 2026
@@ -111,6 +117,12 @@ November 18, 2026
 `androidx.compose.material:material-*:1.14.0-alpha01` is released. Version 1.14.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/57354ca42849ed417dfe0f797132477674d917e0..cb8e6388acf70f4bc3af425c928a3f0761fb6478/compose/material).
 
 ## Version 1.13
+
+### Version 1.13.1
+
+December 02, 2026
+
+`androidx.compose.material:material-*:1.13.1` is released. Version 1.13.1 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/ac6d2ce3d991b07d9b981d616bddc6d3ab461eab..baec1a2224f4776c726619546fdf561d8ea17fa0/compose/material).
 
 ### Version 1.13.0
 

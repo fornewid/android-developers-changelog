@@ -89,7 +89,7 @@ To start using the Ongoing Activity API in your app, add the following
 dependencies to your app's `build.gradle` file:
 
     dependencies {
-      implementation "androidx.wear:wear-ongoing:1.1.0"
+      implementation "androidx.wear:wear-ongoing:1.1.1"
       implementation "androidx.core:core:1.19.1"
     }
 

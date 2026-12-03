@@ -97,18 +97,6 @@ interaction with your app.
 Use [ActivityOptions.setPendingIntentBackgroundActivityStartMode()](https://developer.android.com/reference/android/app/ActivityOptions.md.txt#setPendingIntentBackgroundActivityStartMode(int)) to grant
 privileges.
 
-```java
-// Sender Side
-ActivityOptions options = ActivityOptions.makeBasic()
-    .setPendingIntentBackgroundActivityStartMode(
-        ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE);
-
-try {
-    myPendingIntent.send(options.toBundle());
-} catch (PendingIntent.CanceledException e) {
-    Log.e(TAG, "The PendingIntent was canceled", e);
-}
-```
 
 ```kotlin
 // Sender Side
@@ -123,6 +111,8 @@ try {
 }
 ```
 
+<br />
+
 > [!NOTE]
 > **Note:** Always prefer the stricter `MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE`.This recommended mode ensures the launch is tied to user interaction by requiring your app to be visible on-screen. Reserve the more permissive `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` only for necessary background launches where your app is not visible, such as those from a `BroadcastReceiver`, as it can otherwise create unexpected interruptions for the user.
 
@@ -136,13 +126,6 @@ must explicitly opt-in.
 Use [ActivityOptions.setPendingIntentCreatorBackgroundActivityStartMode()](https://developer.android.com/reference/android/app/ActivityOptions.md.txt#setPendingIntentCreatorBackgroundActivityStartMode(int)) to
 grant privileges.
 
-```java
-// Creator Side
-Intent intent = new Intent(context, MyActivity.class);
-ActivityOptions options = ActivityOptions.makeBasic().setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
-
-PendingIntent pendingIntent = PendingIntent.getActivity(context, REQUEST_CODE, intent, PendingIntent.FLAG_IMMUTABLE, options.toBundle());
-```
 
 ```kotlin
 // Creator Side
@@ -151,9 +134,13 @@ val options = ActivityOptions.makeBasic().apply {
     pendingIntentCreatorBackgroundActivityStartMode = ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
 }
 
-val pendingIntent = PendingIntent.getActivity(context, REQUEST_CODE, intent,
-        PendingIntent.FLAG_IMMUTABLE, options.toBundle())
+val pendingIntent = PendingIntent.getActivity(
+    context, REQUEST_CODE, intent,
+    PendingIntent.FLAG_IMMUTABLE, options.toBundle()
+)
 ```
+
+<br />
 
 ### Launching with IntentSender
 
@@ -164,43 +151,35 @@ requirements.
 
 - Starting with Android 14 (API 34) using [Context.startIntentSender()](https://developer.android.com/reference/android/content/Context.md.txt#startIntentSender(android.content.IntentSender,%20android.content.Intent,%20int,%20int,%20int,%20android.os.Bundle)) requires a sender-side opt-in. You must provide the `ActivityOptions` bundle here as well.
 
-```java
-ActivityOptions options = ActivityOptions.makeBasic()
-        .setPendingIntentBackgroundActivityStartMode(
-            ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
-
-context.startIntentSender(myIntentSender, fillInIntent, flagsMask,
-        flagsValues, extraFlags, options.toBundle());
-```
 
 ```kotlin
 val options = ActivityOptions.makeBasic().apply {
     pendingIntentBackgroundActivityStartMode = ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
 }
 
-context.startIntentSender(myIntentSender, fillInIntent, flagsMask,
-        flagsValues, extraFlags, options.toBundle())
+context.startIntentSender(
+    myIntentSender, fillInIntent, flagsMask,
+    flagsValues, extraFlags, options.toBundle()
+)
 ```
+
+<br />
 
 - Starting with Android 17 (API 37+) using [IntentSender.sendIntent()](https://developer.android.com/reference/android/content/IntentSender.md.txt#sendIntent(android.content.Context,%20int,%20android.content.Intent,%20java.lang.String,%20android.os.Bundle,%20java.util.concurrent.Executor,%20android.content.IntentSender.OnFinished)) requires a sender-side opt-in.
 
-```java
-ActivityOptions options = ActivityOptions.makeBasic()
-        .setPendingIntentBackgroundActivityStartMode(
-            ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
-
-myIntentSender.sendIntent(context, code, intent, onFinished, handler,
-        requiredPermission, options.toBundle());
-```
 
 ```kotlin
 val options = ActivityOptions.makeBasic().apply {
     pendingIntentBackgroundActivityStartMode = ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
 }
 
-myIntentSender.sendIntent(context, code, intent, onFinished, handler,
-        requiredPermission, options.toBundle())
+myIntentSender.sendIntent(
+    context, code, intent, requiredPermission,
+    options.toBundle(), executor, onFinished
+)
 ```
+
+<br />
 
 - Using [ActivityResultLauncher\<IntentSenderRequest\>](https://developer.android.com/reference/kotlin/androidx/activity/result/ActivityResultLauncher.md.txt): This AndroidX API uses [Context.startIntentSender() internally](https://developer.android.com/reference/android/content/Context.md.txt#startIntentSender(android.content.IntentSender,%20android.content.Intent,%20int,%20int,%20int,%20android.os.Bundle)) and is therefore affected by BAL restrictions.
 
@@ -292,15 +271,17 @@ the app's target SDK is raised).
 Example code to enable from early in your Application, Activity, or other
 application component's **Application.onCreate()** method:
 
+
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
-     super.onCreate(savedInstanceState)
-     StrictMode.setVmPolicy(
-         StrictMode.VmPolicy.Builder()
-         .detectBlockedBackgroundActivityLaunch()
-         .penaltyLog()
-         .build());
-     )
- }
-
+    super.onCreate(savedInstanceState)
+    StrictMode.setVmPolicy(
+        StrictMode.VmPolicy.Builder()
+            .detectBlockedBackgroundActivityLaunch()
+            .penaltyLog()
+            .build()
+    )
+}
 ```
+
+<br />

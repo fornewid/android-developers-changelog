@@ -114,7 +114,7 @@ Review your app's direct and transitive dependencies
     you avoid the DEX reference limit.
 
 Remove unused code with R8
-:   [Enable code shrinking](https://developer.android.com/studio/build/shrink-code) to run R8
+:   [Enable code shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) to run R8
     for your release builds. Enable shrinking to help ensure that you
     aren't shipping unused code with your APKs. If code shrinking is configured correctly, it
     can also remove unused code and resources from your dependencies.
@@ -252,7 +252,7 @@ available DEX files for your methods.
 The multidex library has some known limitations.
 When you incorporate the library into your app build configuration, consider the following:
 
-- The installation of DEX files during startup onto a device's data partition is complex and can result in Application Not Responding (ANR) errors if the secondary DEX files are large. To avoid this issue, [enable code shrinking](https://developer.android.com/studio/build/shrink-code) to minimize the size of DEX files and remove unused portions of code.
+- The installation of DEX files during startup onto a device's data partition is complex and can result in Application Not Responding (ANR) errors if the secondary DEX files are large. To avoid this issue, [enable code shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) to minimize the size of DEX files and remove unused portions of code.
 - When running on versions prior to Android 5.0 (API level 21), using
   multidex is not enough to work around the linearalloc limit ([issue 37008143](https://issuetracker.google.com/issues/37008143)). This limit was increased in
   Android 4.0 (API level 14), but that didn't solve the issue completely.
@@ -262,7 +262,7 @@ When you incorporate the library into your app build configuration, consider the
   14, test thoroughly on those versions of the platform, because your app might
   have issues at startup or when particular groups of classes are loaded.
 
-  [Code shrinking](https://developer.android.com/studio/build/shrink-code) can reduce or
+  [Code shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) can reduce or
   possibly eliminate these issues.
 
 ## Declare classes required in the primary DEX file
@@ -293,7 +293,7 @@ is added to the primary DEX file.
 
 The `multiDexKeepProguard` file uses the same format as ProGuard and supports the
 entire ProGuard grammar. For more information about how to customize what is kept in your app, see
-[Customize which code to keep](https://developer.android.com/studio/build/shrink-code#keep-code).
+[Customize which code to keep](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt).
 
 
 The file you specify in `multiDexKeepProguard` should contain `-keep`
@@ -362,7 +362,7 @@ However, if you're running Gradle builds from the command line, you need to set 
 
 To preserve settings for your
 production build, you can create two versions of your app
-[using product flavors](https://developer.android.com/studio/build/build-variants#product-flavors)---one version
+[using product flavors](https://developer.android.com/build/build-variants.md.txt#product-flavors)---one version
 with a development flavor and one version with a release flavor---with
 different values for `minSdkVersion`,
 as shown:
@@ -448,9 +448,9 @@ dependencies {
 
 
 To learn more strategies to help improve build speeds from either Android Studio or the command
-line, read [Optimize your build speed](https://developer.android.com/studio/build/optimize-your-build).
+line, read [Optimize your build speed](https://developer.android.com/build/optimize-your-build.md.txt).
 For more information about using build variants, see
-[Configure build variants](https://developer.android.com/studio/build/build-variants).
+[Configure build variants](https://developer.android.com/build/build-variants.md.txt).
 
 
 **Tip:** If you have different build variants for different

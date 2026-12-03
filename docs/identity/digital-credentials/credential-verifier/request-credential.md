@@ -48,14 +48,18 @@ dependencies {
 
 Next, initialize an instance of the `CredentialManager` class.
 
+
 ```kotlin
 val credentialManager = CredentialManager.create(context)
 ```
+
+<br />
 
 #### Construct a digital credential request
 
 Construct a digital credential request and use it to initialize a
 `DigitalCredentialOption`.
+
 
 ```kotlin
 // The request in the JSON format to conform with
@@ -69,6 +73,8 @@ val getCredRequest = GetCredentialRequest(
     listOf(digitalCredentialOption)
 )
 ```
+
+<br />
 
 The following example demonstrates an OpenId4Vp[1](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) request.
 For details about the fields in this request, see the OpenID documentation.
@@ -130,6 +136,7 @@ available credential options and collect their selection. Next, the wallet app
 that contains the chosen credential option will display UIs to collect consent
 and perform actions needed to generate a digital credential response.
 
+
 ```kotlin
 coroutineScope.launch {
     try {
@@ -138,7 +145,7 @@ coroutineScope.launch {
             request = getCredRequest
         )
         verifyResult(result)
-    } catch (e : GetCredentialException) {
+    } catch (e: GetCredentialException) {
         handleFailure(e)
     }
 }
@@ -160,7 +167,7 @@ fun verifyResult(result: GetCredentialResponse) {
 
 // Handle failure.
 fun handleFailure(e: GetCredentialException) {
-  when (e) {
+    when (e) {
         is GetCredentialCancellationException -> {
             // The user intentionally canceled the operation and chose not
             // to share the credential.
@@ -175,6 +182,9 @@ fun handleFailure(e: GetCredentialException) {
     }
 }
 ```
+
+<br />
+
 ![Image showing the displayed digital credential selector when calling
 getCredential.](https://developer.android.com/static/identity/digital-credentials/images/get-credential-ui.png) **Figure 1.** The displayed digital credential selector when calling getCredential.
 
@@ -238,6 +248,7 @@ multiple types of credentials.](https://developer.android.com/static/identity/di
 After making the credential request, handle the `GetCredentialResponse`
 returned from `CredentialManager`.
 
+
 ```kotlin
 // Handle the successfully returned credential.
 fun verifyResult(result: GetCredentialResponse) {
@@ -255,10 +266,13 @@ fun verifyResult(result: GetCredentialResponse) {
 }
 ```
 
+<br />
+
 ### Handle exceptions
 
 Your app should handle errors that can be thrown, including if there are
 no credentials on the device or if the user cancels the operation:
+
 
 ```kotlin
 // Handle failure.
@@ -290,3 +304,5 @@ fun handleFailure(e: GetCredentialException) {
     }
 }
 ```
+
+<br />

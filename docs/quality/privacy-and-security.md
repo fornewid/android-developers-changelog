@@ -43,12 +43,12 @@ Follow best practices for user safety, whether you're developing an app or creat
 
 As threats to privacy evolve, the Android platform adds features and enhancements to help you protect users. See a timeline of features by release.
 
-### [![Android 11](https://developer.android.com/static/images/quality/privacy-and-security/Android11.svg)](http://developer.android.com/about/versions/11/privacy.md.txt)
+### [![Android 11](https://developer.android.com/static/images/quality/privacy-and-security/Android11.svg)](http://developer.android.com/about/versions/11/privacy)
 
 - Scoped storage enhancements
 - Separate request for background location
 - Data access auditing
-[Learn more](http://developer.android.com/about/versions/11/privacy.md.txt)
+[Learn more](http://developer.android.com/about/versions/11/privacy)
 
 ### [![Android 12](https://developer.android.com/static/images/quality/privacy-and-security/Android12.svg)](http://developer.android.com/about/versions/12/behavior-changes-all.md.txt#security-privacy)
 
@@ -68,7 +68,7 @@ As threats to privacy evolve, the Android platform adds features and enhancement
 
 ## Build apps to be private
 
-Android is private by design. As the Android platform evolves, it continues to introduce new privacy-preserving capabilities. Because users are becoming more aware of the information that apps can collect, it's important to take proactive steps in your apps to maintain user trust. [View cheat sheet](http://developer.android.com/privacy/cheat-sheet) [View codelab](http://developer.android.com/codelabs/android-privacy-codelab) ![](http://developer.android.com/static/images/picto-icons/actionable.svg)
+Android is private by design. As the Android platform evolves, it continues to introduce new privacy-preserving capabilities. Because users are becoming more aware of the information that apps can collect, it's important to take proactive steps in your apps to maintain user trust. [View cheat sheet](http://developer.android.com/privacy/cheat-sheet) [View privacy checklist](http://developer.android.com/privacy-and-security/about.md.txt) ![](http://developer.android.com/static/images/picto-icons/actionable.svg)
 
 ## Minimize permissions
 
@@ -213,12 +213,12 @@ Set up a vulnerability disclosure program (VDP) to provide guidelines for securi
 
 ### [Help us design privacy preserving APIs for advertising](https://services.google.com/fb/forms/privacysandbox/)
 
-To contribute to the Privacy Sandbox effort or just follow along, sign up to receive regular updates. [Sign up](https://services.google.com/fb/forms/privacysandbox/) [Learn more](http://developer.android.com/design-for-safety/privacy-sandbox) [![](http://developer.android.com/static/images/cluster-illustrations/quality-guidelines.svg)](http://developer.android.com/distribute/play-policies.md.txt) Featured
+To contribute to the Privacy Sandbox effort or just follow along, sign up to receive regular updates. [Sign up](https://services.google.com/fb/forms/privacysandbox/) [Learn more](http://developer.android.com/design-for-safety/privacy-sandbox) [![](http://developer.android.com/static/images/cluster-illustrations/quality-guidelines.svg)](http://developer.android.com/distribute/play-policies) Featured
 
 ### Google Play Policy
 
 Google Play partners with you to deliver your apps and games safely to billions of people worldwide. Learn the latest policies, timeline, and implications for your apps.
-[Learn more](http://developer.android.com/distribute/play-policies.md.txt)
+[Learn more](http://developer.android.com/distribute/play-policies)
 
 ## Latest News
 

@@ -248,10 +248,13 @@ your strings more effectively.
 
 Here is an example:
 
+
 ```xml
 <!-- The action for submitting a form. This text is on a button that can fit 30 chars -->
 <string name="login_submit_button">Sign in</string>
 ```
+
+<br />
 
 Consider providing context information like the following:
 
@@ -270,17 +273,21 @@ To mark text that isn't to be translated, use an `<xliff:g>` placeholder tag.
 Here is an example tag that indicates that the text `"%1$s"` isn't to be
 changed during translation, to avoid breaking the message:
 
+
 ```xml
 <string name="countdown">
   <xliff:g id="time" example="5 days">%1$s</xliff:g> until holiday
 </string>
 ```
 
+<br />
+
 When you declare a placeholder tag, add an ID attribute that explains what the
 placeholder is for. If your app later replaces the placeholder value, be sure
 to provide an example attribute to clarify the expected use.
 
 Here are some more examples of placeholder tags:
+
 
 ```xml
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
@@ -301,9 +308,11 @@ Here are some more examples of placeholder tags:
 <string name="promo_message">
     Please use the "<xliff:g id="promotion_code">ABCDEFG</xliff:g>" to get a discount.
 </string>
-...
+<!-- ... -->
 </resources>
 ```
+
+<br />
 
 ## Localization checklist
 
@@ -360,9 +369,12 @@ defined in `res/values/strings.xml`.
 You can look up the locale using the `LocalConfiguration`
 that Android makes available, as shown in the following example:
 
+
 ```kotlin
 val locale = LocalConfiguration.current.locales[0]
 ```
+
+<br />
 
 #### Use the app translation service
 

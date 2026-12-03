@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/a2ui
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # A2ui
 
 The Jetpack Compose Agent-to-UI (A2UI) renderer provides an implementation of the [A2UI protocol](https://a2ui.org/), enabling AI agents to generate rich, interactive user interfaces that render native Compose components---without executing arbitrary code.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| October 21, 2026 | - | - | - | [1.0.0-alpha02](https://developer.android.com/jetpack/androidx/releases/a2ui#1.0.0-alpha02) |
+| December 02, 2026 | - | - | - | [1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/a2ui.md.txt#1.0.0-alpha03) |
 
 ## Declaring dependencies
 
@@ -25,8 +27,8 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.a2ui:a2ui-engine:1.0.0-alpha02"
-    implementation "androidx.a2ui:a2ui-model:1.0.0-alpha02"
+    implementation "androidx.a2ui:a2ui-engine:1.0.0-alpha03"
+    implementation "androidx.a2ui:a2ui-model:1.0.0-alpha03"
 }
 ```
 
@@ -34,8 +36,8 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.a2ui:a2ui-engine:1.0.0-alpha02")
-    implementation("androidx.a2ui:a2ui-model:1.0.0-alpha02")
+    implementation("androidx.a2ui:a2ui-engine:1.0.0-alpha03")
+    implementation("androidx.a2ui:a2ui-model:1.0.0-alpha03")
 }
 ```
 
@@ -55,6 +57,20 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.0
+
+### Version 1.0.0-alpha03
+
+December 02, 2026
+
+`androidx.a2ui:a2ui-engine:1.0.0-alpha03` and `androidx.a2ui:a2ui-model:1.0.0-alpha03` are released. Version 1.0.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..5086ec67fb0ed9263046241f1efff502af9cf5ba/a2ui).
+
+**API Changes**
+
+- Moved `A2uiCoreCatalog`, `A2uiCoreComponentDefinition`, and `A2uiCoreComponentDefinitionCollection` from `a2ui-engine` to `a2ui-model` as `A2uiCatalogDefinition`, `A2uiComponentDefinition`, and `A2uiComponentDefinitionCollection`, together with `A2uiComponentDefinition.toSchema()`. Renamed `A2uiCoreCatalogSerializer` to `A2uiCoreCatalogDefinitionSerializer` and removed `obtainSerializer()`; use the constructor of the serializer instead. ([Ifd5b7](https://android-review.googlesource.com/#/q/Ifd5b76ef73fbeccd3e4907bf2923fec61df221c3), [b/564575022](https://issuetracker.google.com/issues/564575022))
+
+**External Contribution**
+
+- `A2uiOpenUrlFunction` now only opens http, https, mailto and tel URLs. It throws `A2uiRuntimeException` for any other scheme, for a URL without a scheme, and for a URL that contains control characters. ([I1ce46](https://android-review.googlesource.com/#/q/I1ce4665594284fe147b04352bf62575f4528ed4a), [b/570039622](https://issuetracker.google.com/issues/570039622))
 
 ### Version 1.0.0-alpha02
 

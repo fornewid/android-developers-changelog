@@ -4,24 +4,26 @@ url: https://developer.android.com/topic/architecture/views/resources/string-res
 source: md.txt
 ---
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/resources/string-resource)
+> Documentation index: https://developer.android.com/topic/architecture/llms.txt
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/guide/topics/resources/string-resource.md.txt)
 
 A string resource provides text strings for your application with optional text
 styling and formatting. There are three types of resources that can provide
 your application with strings:
 
-[**String**](https://developer.android.com/topic/architecture/views/resources/string-resource-views#String)
+[**String**](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt#String)
 :   XML resource that provides a single string.
 
-[**String Array**](https://developer.android.com/topic/architecture/views/resources/string-resource-views#StringArray)
+[**String Array**](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt#StringArray)
 :   XML resource that provides an array of strings.
 
-[**Quantity Strings (Plurals)**](https://developer.android.com/topic/architecture/views/resources/string-resource-views#Plurals)
+[**Quantity Strings (Plurals)**](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt#Plurals)
 :   XML resource that carries different strings for pluralization.
 
 All strings are capable of applying some styling markup and formatting
 arguments. For information about styling and formatting strings, see the
-section about [Formatting and Styling](https://developer.android.com/topic/architecture/views/resources/string-resource-views#FormattingAndStyling).
+section about [Formatting and Styling](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt#FormattingAndStyling).
 
 ## String
 
@@ -38,7 +40,7 @@ file location:
     resource ID.
 
 compiled resource datatype:
-:   Resource pointer to a `https://developer.android.com/reference/java/lang/String`.
+:   Resource pointer to a `String`.
 
 resource reference:
 :
@@ -68,7 +70,7 @@ elements:
 
     `<string>`
     :   A string, which can include styling tags. Beware that you must escape apostrophes and
-        quotation marks. For more information about how to properly style and format your strings see [Formatting and Styling](https://developer.android.com/topic/architecture/views/resources/string-resource-views#FormattingAndStyling), below.
+        quotation marks. For more information about how to properly style and format your strings see [Formatting and Styling](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt#FormattingAndStyling), below.
 
         attributes:
 
@@ -100,17 +102,14 @@ example:
 
     This application code retrieves a string:
 
-    ### Kotlin
 
-        val string: String = https://developer.android.com/reference/android/content/Context#getString(int)(R.string.hello)
-
-    ### Java
-
-        String string = https://developer.android.com/reference/android/content/Context#getString(int)(R.string.hello);
+    ```kotlin
+    val string: String = getString(R.string.hello)
+    ```
 
 
-    You can use either `https://developer.android.com/reference/android/content/Context#getString(int)` or
-    `https://developer.android.com/reference/android/content/Context#getText(int)` to retrieve a string. `https://developer.android.com/reference/android/content/Context#getText(int)` retains any rich text styling applied to the string.
+    You can use either `getString(int)` or
+    `getText(int)` to retrieve a string. `getText(int)` retains any rich text styling applied to the string.
 
 
 ## String array
@@ -127,7 +126,7 @@ file location:
     resource ID.
 
 compiled resource datatype:
-:   Resource pointer to an array of `https://developer.android.com/reference/java/lang/String`s.
+:   Resource pointer to an array of `String`s.
 
 resource reference:
 :
@@ -170,7 +169,7 @@ elements:
     :   A string, which can include styling tags. The value can be a reference to another
         string resource. Must be a child of a `<string-array>` element. Beware that you
         must escape apostrophes and
-        quotation marks. See [Formatting and Styling](https://developer.android.com/topic/architecture/views/resources/string-resource-views#FormattingAndStyling), below, for
+        quotation marks. See [Formatting and Styling](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt#FormattingAndStyling), below, for
         information about how to properly style and format your strings.
 
         No attributes.
@@ -194,15 +193,10 @@ example:
 
     This application code retrieves a string array:
 
-    ### Kotlin
 
-        val array: Array<String> = https://developer.android.com/reference/android/content/Context#getResources().https://developer.android.com/reference/android/content/res/Resources#getStringArray(int)(R.array.planets_array)
-
-    ### Java
-
-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
-        String[] planets = res.https://developer.android.com/reference/android/content/res/Resources#getStringArray(int)(R.array.planets_array);
-
+    ```kotlin
+    val array: Array<String> = resources.getStringArray(R.array.planets_array)
+    ```
 
 ## Quantity strings (plurals)
 
@@ -215,9 +209,9 @@ distinctions. The full set supported by Android is `zero`, `one`, `two`, `few`,
 
 The rules for deciding which case to use for a given language and quantity can
 be very complex, so Android provides you with methods such as
-[`getQuantityString()`](https://developer.android.com/reference/android/content/res/Resources#getQuantityString(int,%20int)) to select the appropriate resource for you.
+[`getQuantityString()`](https://developer.android.com/reference/android/content/res/Resources.md.txt#getQuantityString(int,%20int)) to select the appropriate resource for you.
 
-On API 24+ you can use the much more powerful ICU [`MessageFormat`](https://developer.android.com/reference/android/icu/text/MessageFormat)
+On API 24+ you can use the much more powerful ICU [`MessageFormat`](https://developer.android.com/reference/android/icu/text/MessageFormat.md.txt)
 class instead.
 
 > [!NOTE]
@@ -331,24 +325,20 @@ example:
     <br />
 
 
-    ### Kotlin
+    ```kotlin
+    val count = getNumberOfSongsAvailable()
+    val songsFound = resources.getQuantityString(R.plurals.numberOfSongsAvailable, count, count)
+    ```
 
-        val count = getNumberOfSongsAvailable()
-        val songsFound = resources.https://developer.android.com/reference/android/content/res/Resources#getQuantityString(int, int, java.lang.Object...)(R.plurals.numberOfSongsAvailable, count, count)
-
-    ### Java
-
-        int count = getNumberOfSongsAvailable();
-        Resources res = https://developer.android.com/reference/android/content/Context#getResources();
-        String songsFound = res.https://developer.android.com/reference/android/content/res/Resources#getQuantityString(int, int, java.lang.Object...)(R.plurals.numberOfSongsAvailable, count, count);
+    <br />
 
 
-    When using the [`getQuantityString()`](https://developer.android.com/reference/android/content/res/Resources#getQuantityString(int,%20int,%20java.lang.Object[])) method, you need to pass the `count`
-    twice if your string includes [string formatting](https://developer.android.com/topic/architecture/views/resources/string-resource-views#FormattingAndStyling). For example, for the
+    When using the [`getQuantityString()`](https://developer.android.com/reference/android/content/res/Resources.md.txt#getQuantityString(int,%20int,%20java.lang.Object[])) method, you need to pass the `count`
+    twice if your string includes [string formatting](https://developer.android.com/topic/architecture/views/resources/string-resource-views.md.txt#FormattingAndStyling). For example, for the
     string `%d songs found`, the first `count` parameter selects the appropriate
     plural string and the second `count` parameter is inserted into the `%d`
     placeholder. If your plural strings do not include string formatting, you don't
-    need to pass the third parameter to [`getQuantityString`](https://developer.android.com/reference/android/content/Context#getString(int,%20java.lang.Object[])).
+    need to pass the third parameter to [`getQuantityString`](https://developer.android.com/reference/android/content/Context.md.txt#getString(int,%20java.lang.Object[])).
 
 
     <br />
@@ -372,19 +362,14 @@ resource.
 
 In this example, the format string has two arguments: `%1$s` is a string and
 `%2$d` is a decimal number. Then, format the string by calling
-[`getString(int, Object...)`](https://developer.android.com/reference/android/content/Context#getString(int,%20java.lang.Object[])). For example:
+[`getString(int, Object...)`](https://developer.android.com/reference/android/content/Context.md.txt#getString(int,%20java.lang.Object[])). For example:
 
-### Kotlin
 
 ```kotlin
 var text = getString(R.string.welcome_messages, username, mailCount)
 ```
 
-### Java
-
-```java
-String text = getString(R.string.welcome_messages, username, mailCount);
-```
+<br />
 
 ### Styling with HTML markup
 
@@ -398,12 +383,12 @@ You can add styling to your strings with HTML markup. For example:
 ```
 
 If you aren't applying formatting, you can set `TextView` text directly by
-calling [`setText(java.lang.CharSequence)`](https://developer.android.com/reference/android/widget/TextView#setText(java.lang.CharSequence)). In some cases, however, you may
+calling [`setText(java.lang.CharSequence)`](https://developer.android.com/reference/android/widget/TextView.md.txt#setText(java.lang.CharSequence)). In some cases, however, you may
 want to create a styled text resource that is also used as a format string.
-Normally, this doesn't work because the [`format(String, Object...)`](https://developer.android.com/reference/java/lang/String#format(java.lang.String,%20java.lang.Object[])) and
-[`getString(int, Object...)`](https://developer.android.com/reference/android/content/Context#getString(int,%20java.lang.Object[])) methods strip all the style information from
+Normally, this doesn't work because the [`format(String, Object...)`](https://developer.android.com/reference/java/lang/String.md.txt#format(java.lang.String,%20java.lang.Object[])) and
+[`getString(int, Object...)`](https://developer.android.com/reference/android/content/Context.md.txt#getString(int,%20java.lang.Object[])) methods strip all the style information from
 the string. The work-around to this is to write the HTML tags with escaped
-entities, which are then recovered with [`fromHtml(String)`](https://developer.android.com/reference/android/text/Html#fromHtml(java.lang.String)), after the
+entities, which are then recovered with [`fromHtml(String)`](https://developer.android.com/reference/android/text/Html.md.txt#fromHtml(java.lang.String)), after the
 formatting takes place. For example:
 
 1. Store your styled text resource as an HTML-escaped string:
@@ -416,55 +401,41 @@ formatting takes place. For example:
 
    In this formatted string, a `<b>` element is added. Notice that the opening bracket is
    HTML-escaped, using the `&lt;` notation.
-2. Then format the string as usual, but also call `https://developer.android.com/reference/android/text/Html#fromHtml(java.lang.String)` to convert the HTML text into styled text:
-
-   ### Kotlin
+2. Then format the string as usual, but also call `fromHtml(String)` to convert the HTML text into styled text:
 
    ```kotlin
    val text: String = getString(R.string.welcome_messages, username, mailCount)
    val styledText: Spanned = Html.fromHtml(text, FROM_HTML_MODE_LEGACY)
    ```
 
-   ### Java
-
-   ```java
-   String text = getString(R.string.welcome_messages, username, mailCount);
-   Spanned styledText = Html.fromHtml(text, FROM_HTML_MODE_LEGACY);
-   ```
-
-Because the [`fromHtml(String)`](https://developer.android.com/reference/android/text/Html#fromHtml(java.lang.String)) method formats all HTML entities, be sure
+Because the [`fromHtml(String)`](https://developer.android.com/reference/android/text/Html.md.txt#fromHtml(java.lang.String)) method formats all HTML entities, be sure
 to escape any possible HTML characters in the strings you use with the formatted
-text, using [`htmlEncode(String)`](https://developer.android.com/reference/android/text/TextUtils#htmlEncode(java.lang.String)). For instance, if you are formatting a
+text, using [`htmlEncode(String)`](https://developer.android.com/reference/android/text/TextUtils.md.txt#htmlEncode(java.lang.String)). For instance, if you are formatting a
 string that contains characters such as "\<" or "\&", then they must be
 escaped before formatting, so that when the formatted string is passed through
-[`fromHtml(String)`](https://developer.android.com/reference/android/text/Html#fromHtml(java.lang.String)), the characters come out the way they were originally
+[`fromHtml(String)`](https://developer.android.com/reference/android/text/Html.md.txt#fromHtml(java.lang.String)), the characters come out the way they were originally
 written. For example:
 
-### Kotlin
 
-    val escapedUsername: String = TextUtils.https://developer.android.com/reference/android/text/TextUtils#htmlEncode(java.lang.String)(username)
+```kotlin
+val escapedUsername: String = TextUtils.htmlEncode(username)
 
-    val text: String = getString(R.string.welcome_messages, escapedUsername, mailCount)
-    val styledText: Spanned = Html.fromHtml(text, FROM_HTML_MODE_LEGACY)
+val text: String = getString(R.string.welcome_messages, escapedUsername, mailCount)
+val styledText: Spanned = Html.fromHtml(text, FROM_HTML_MODE_LEGACY)
+```
 
-### Java
-
-    String escapedUsername = TextUtils.https://developer.android.com/reference/android/text/TextUtils#htmlEncode(java.lang.String)(username);
-
-    String text = getString(R.string.welcome_messages, escapedUsername, mailCount);
-    Spanned styledText = Html.fromHtml(text);
+<br />
 
 ## Styling with spannables
 
-A [`Spannable`](https://developer.android.com/reference/android/text/Spannable) is a text object that you can style with typeface properties
-such as color and font weight. You use [`SpannableStringBuilder`](https://developer.android.com/reference/android/text/SpannableStringBuilder) to build
-your text and then apply styles defined in the [`android.text.style`](https://developer.android.com/reference/android/text/style/package-summary)
+A [`Spannable`](https://developer.android.com/reference/android/text/Spannable.md.txt) is a text object that you can style with typeface properties
+such as color and font weight. You use [`SpannableStringBuilder`](https://developer.android.com/reference/android/text/SpannableStringBuilder.md.txt) to build
+your text and then apply styles defined in the [`android.text.style`](https://developer.android.com/reference/android/text/style/package-summary.md.txt)
 package to the text.
 
 You can use the following helper methods to set up much of the work of creating
 spannable text:
 
-### Kotlin
 
 ```kotlin
 /**
@@ -503,7 +474,7 @@ private fun Spannable.openTags(tags: Array<out Any>) {
  */
 private fun Spannable.closeTags(tags: Array<out Any>) {
     tags.forEach { tag ->
-    if (length > 0) {
+        if (length > 0) {
             setSpan(tag, 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         } else {
             removeSpan(tag)
@@ -512,62 +483,13 @@ private fun Spannable.closeTags(tags: Array<out Any>) {
 }
 ```
 
-### Java
-
-```java
-/**
- * Returns a CharSequence that concatenates the specified array of CharSequence
- * objects and then applies a list of zero or more tags to the entire range.
- *
- * @param content an array of character sequences to apply a style to
- * @param tags the styled span objects to apply to the content
- *        such as android.text.style.StyleSpan
- *
- */
-private static CharSequence applyStyles(CharSequence[] content, Object[] tags) {
-    SpannableStringBuilder text = new SpannableStringBuilder();
-    openTags(text, tags);
-    for (CharSequence item : content) {
-        text.append(item);
-    }
-    closeTags(text, tags);
-    return text;
-}
-
-/**
- * Iterates over an array of tags and applies them to the beginning of the specified
- * Spannable object so that future text appended to the text will have the styling
- * applied to it. Do not call this method directly.
- */
-private static void openTags(Spannable text, Object[] tags) {
-    for (Object tag : tags) {
-        text.setSpan(tag, 0, 0, Spannable.SPAN_MARK_MARK);
-    }
-}
-
-/**
- * "Closes" the specified tags on a Spannable by updating the spans to be
- * endpoint-exclusive so that future text appended to the end will not take
- * on the same styling. Do not call this method directly.
- */
-private static void closeTags(Spannable text, Object[] tags) {
-    int len = text.length();
-    for (Object tag : tags) {
-        if (len > 0) {
-            text.setSpan(tag, 0, len, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        } else {
-            text.removeSpan(tag);
-        }
-    }
-}
-```
+<br />
 
 The following `bold`, `italic`, and `color` methods wrap the helper methods
 above and demonstrate specific examples of applying styles defined in the
-[`android.text.style`](https://developer.android.com/reference/android/text/style/package-summary) package. You can create similar methods to do other
+[`android.text.style`](https://developer.android.com/reference/android/text/style/package-summary.md.txt) package. You can create similar methods to do other
 types of text styling.
 
-### Kotlin
 
 ```kotlin
 /**
@@ -587,57 +509,25 @@ fun italic(vararg content: CharSequence): CharSequence = apply(content, StyleSpa
  * concatenation of the specified CharSequence objects.
  */
 fun color(color: Int, vararg content: CharSequence): CharSequence =
-        apply(content, ForegroundColorSpan(color))
+    apply(content, ForegroundColorSpan(color))
 ```
 
-### Java
-
-```java
-/**
- * Returns a CharSequence that applies boldface to the concatenation
- * of the specified CharSequence objects.
- */
-public static CharSequence bold(CharSequence... content) {
-    return apply(content, new StyleSpan(Typeface.BOLD));
-}
-
-/**
- * Returns a CharSequence that applies italics to the concatenation
- * of the specified CharSequence objects.
- */
-public static CharSequence italic(CharSequence... content) {
-    return apply(content, new StyleSpan(Typeface.ITALIC));
-}
-
-/**
- * Returns a CharSequence that applies a foreground color to the
- * concatenation of the specified CharSequence objects.
- */
-public static CharSequence color(int color, CharSequence... content) {
-    return apply(content, new ForegroundColorSpan(color));
-}
-```
+<br />
 
 Here's an example of how to chain these methods together to apply various styles
 to individual words within a phrase:
 
-### Kotlin
 
 ```kotlin
 // Create an italic "hello, " a red "world",
 // and bold the entire sequence.
-val text: CharSequence = bold(italic(getString(R.string.hello)),
-        color(Color.RED, getString(R.string.world)))
+val text: CharSequence = bold(
+    italic(getString(R.string.hello)),
+    color(Color.RED, getString(R.string.world))
+)
 ```
 
-### Java
-
-```java
-// Create an italic "hello, " a red "world",
-// and bold the entire sequence.
-CharSequence text = bold(italic(getString(R.string.hello)),
-    color(Color.RED, getString(R.string.world)));
-```
+<br />
 
 The core-ktx Kotlin module also contains extension functions that make working
 with spans even easier. You can check out the [`android.text`](http://www.google.com/url?sa=D&q=https://android.github.io/android-ktx/core-ktx/androidx.text/index.html)
@@ -650,7 +540,7 @@ For more information on working with spans, see the following links:
 
 ## Styling with annotations
 
-You can apply complex or custom styling by using the [`Annotation`](https://developer.android.com/reference/android/text/Annotation)
+You can apply complex or custom styling by using the [`Annotation`](https://developer.android.com/reference/android/text/Annotation.md.txt)
 class along with the `<annotation>` tag in your strings.xml resource files. The
 annotation tag allows you to mark parts of the string for custom styling by
 defining custom key-value pairs in the XML that the framework then converts
@@ -680,8 +570,6 @@ tag to all translations of the string in every strings.xml file.
 2. Load the string resource and find the annotations with the *font* key. Then create a
    custom span and replace the existing span.
 
-   ### Kotlin
-
    ```kotlin
    // get the text as SpannedString so we can get the spans attached to the text
    val titleText = getText(R.string.title) as SpannedString
@@ -695,59 +583,26 @@ tag to all translations of the string in every strings.xml file.
 
    // iterate through all the annotation spans
    for (annotation in annotations) {
-      // look for the span with the key font
-      if (annotation.key == "font") {
-         val fontName = annotation.value
-         // check the value associated to the annotation key
-         if (fontName == "title_emphasis") {
-            // create the typeface
-            val typeface = getFontCompat(R.font.permanent_marker)
-            // set the span at the same indices as the annotation
-            spannableString.setSpan(CustomTypefaceSpan(typeface),
-               titleText.getSpanStart(annotation),
-               titleText.getSpanEnd(annotation),
-               Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
-         }
-      }
+       // look for the span with the key font
+       if (annotation.key == "font") {
+           val fontName = annotation.value
+           // check the value associated to the annotation key
+           if (fontName == "title_emphasis") {
+               // create the typeface
+               val typeface = getFontCompat(R.font.robotoflex_static_regular)
+               // set the span at the same indices as the annotation
+               spannableString.setSpan(
+                   CustomTypefaceSpan(typeface),
+                   titleText.getSpanStart(annotation),
+                   titleText.getSpanEnd(annotation),
+                   Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+               )
+           }
+       }
    }
 
    // now, the spannableString contains both the annotation spans and the CustomTypefaceSpan
    styledText.text = spannableString
-   ```
-
-   ### Java
-
-   ```java
-   // get the text as SpannedString so we can get the spans attached to the text
-   SpannedString titleText = (SpannedString) getText(R.string.title);
-
-   // get all the annotation spans from the text
-   Annotation[] annotations = titleText.getSpans(0, titleText.length(), Annotation.class);
-
-   // create a copy of the title text as a SpannableString.
-   // the constructor copies both the text and the spans. so we can add and remove spans
-   SpannableString spannableString = new SpannableString(titleText);
-
-   // iterate through all the annotation spans
-   for (Annotation annotation: annotations) {
-     // look for the span with the key font
-     if (annotation.getKey().equals("font")) {
-       String fontName = annotation.getValue();
-       // check the value associated to the annotation key
-       if (fontName.equals("title_emphasis")) {
-       // create the typeface
-       Typeface typeface = ResourcesCompat.getFont(this, R.font.roboto_mono);
-       // set the span at the same indices as the annotation
-       spannableString.setSpan(new CustomTypefaceSpan(typeface),
-         titleText.getSpanStart(annotation),
-         titleText.getSpanEnd(annotation),
-         Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-       }
-     }
-   }
-
-   // now, the spannableString contains both the annotation spans and the CustomTypefaceSpan
-   styledText.text = spannableString;
    ```
 
 If you're using the same text multiple times, you should construct the
@@ -769,7 +624,6 @@ first need to add `Annotation` spans to your text. You can do this in the XML
 resources via the `<annotation>` tag, as shown in the example above, or in code
 by creating a new `Annotation` and setting it as a span, as shown below:
 
-### Kotlin
 
 ```kotlin
 val spannableString = SpannableString("My spantastic text")
@@ -782,35 +636,18 @@ intent.putExtra(TEXT_EXTRA, spannableString)
 startActivity(intent)
 ```
 
-### Java
-
-```java
-SpannableString spannableString = new SpannableString("My spantastic text");
-Annotation annotation = new Annotation("font", "title_emphasis");
-spannableString.setSpan(annotation, 3, 7, 33);
-
-// start Activity with text with spans
-Intent intent = new Intent(this, MainActivity.class);
-intent.putExtra(TEXT_EXTRA, spannableString);
-this.startActivity(intent);
-```
+<br />
 
 Retrieve the text from the `Bundle` as a `SpannableString` and then parse the
 annotations attached, as shown in the example above.
 
-### Kotlin
 
 ```kotlin
 // read text with Spans
 val intentCharSequence = intent.getCharSequenceExtra(TEXT_EXTRA) as SpannableString
 ```
 
-### Java
-
-```java
-// read text with Spans
-SpannableString intentCharSequence = (SpannableString)intent.getCharSequenceExtra(TEXT_EXTRA);
-```
+<br />
 
 For more information on text styling, see the following links:
 

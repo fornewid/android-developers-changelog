@@ -210,16 +210,21 @@ In the following example, a composable displays a date with a specific format.
 The composable reacts to system locale configuration changes by calling
 [`ConfigurationCompat.getLocales`](https://developer.android.com/reference/kotlin/androidx/core/os/ConfigurationCompat.md.txt#getLocales(android.content.res.Configuration)) with `LocalConfiguration.current`.
 
-    @Composable
-    fun DateText(year: Int, dayOfYear: Int) {
-        val dateTimeFormatter = DateTimeFormatter.ofPattern(
-            "MMM dd",
-            ConfigurationCompat.getLocales(LocalConfiguration.current)[0]
-        )
-        Text(
-            dateTimeFormatter.format(LocalDate.ofYearDay(year, dayOfYear))
-        )
-    }
+
+```kotlin
+@Composable
+fun DateText(year: Int, dayOfYear: Int) {
+    val dateTimeFormatter = DateTimeFormatter.ofPattern(
+        "MMM dd",
+        ConfigurationCompat.getLocales(LocalConfiguration.current)[0]
+    )
+    Text(
+        dateTimeFormatter.format(LocalDate.ofYearDay(year, dayOfYear))
+    )
+}
+```
+
+<br />
 
 To avoid `Activity` recreation when the locale changes, the `Activity` hosting
 the Compose code needs to opt out of locale configuration changes. To do so, you

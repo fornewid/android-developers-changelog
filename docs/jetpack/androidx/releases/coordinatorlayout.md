@@ -15,7 +15,7 @@ Position top-level application widgets, such as AppBarLayout and FloatingActionB
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.3.0](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.3.0) | - | [1.4.0-beta01](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.4.0-beta01) | - |
+| December 02, 2026 | [1.3.0](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.3.0) | [1.4.0-rc01](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.4.0-rc01) | - | - |
 
 ## Declaring dependencies
 
@@ -58,6 +58,12 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.4
+
+### Version 1.4.0-rc01
+
+December 02, 2026
+
+`androidx.coordinatorlayout:coordinatorlayout:1.4.0-rc01` is released. Version 1.4.0-rc01 contains [no changes](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..a886bee01ce1e0f9dc37ffadfc1ec714afe432d6/coordinatorlayout/coordinatorlayout) since the previous beta release.
 
 ### Version 1.4.0-beta01
 

@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.13.0](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.0) | - | - | [1.14.0-alpha01](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha01) |
+| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha02) |
 
 ## Structure
 
@@ -49,7 +49,7 @@ plugins {
 }
 
 dependencies {
-    implementation "androidx.compose.ui:ui:1.13.0"
+    implementation "androidx.compose.ui:ui:1.13.1"
 }
 
 android {
@@ -72,7 +72,7 @@ plugins {
 }
 
 dependencies {
-    implementation("androidx.compose.ui:ui:1.13.0")
+    implementation("androidx.compose.ui:ui:1.13.1")
 }
 
 android {
@@ -103,6 +103,62 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.14
+
+### Version 1.14.0-alpha02
+
+December 02, 2026
+
+`androidx.compose.ui:ui-*:1.14.0-alpha02` is released. Version 1.14.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/ui).
+
+**API Changes**
+
+- Added `runOnEachSnapshotApply` to `ComposeUiTest` and `ComposeTestRule`. It runs a block every time a snapshot is applied to global state, so tests can check that state stays valid after every change, not only where they assert. ([Id355f](https://android-review.googlesource.com/#/q/Id355f9ea7a7ecb1d53b1cd7dac3433004c4e561c), [b/218684312](https://issuetracker.google.com/issues/218684312))
+- Renamed `SavedStateContainer` accessors to `operator get`,
+  `operator set`, `getOrPut`, and `remove`, and removed the R type
+  parameter. ([Iaead4](https://android-review.googlesource.com/#/q/Iaead4cb6201cd2f49bb734662063ec7516f5fc5d))
+
+- Updated `Devices.TV_720p` and `Devices.TV_1080p` to include TV
+  media query parameters for posture, pointer precision, keyboard kind,
+  camera, microphone, and viewing distance. ([I1b8b7](https://android-review.googlesource.com/#/q/I1b8b7710155fff24d35f037ea58505021dade07f))
+
+- Updated reference device specifications in Devices (PHONE,
+  FOLDABLE, TABLET, and DESKTOP) and `PreviewScreenSizes` to include
+  media query parameters for posture, pointer precision, keyboard
+  kind, camera, microphone, and viewing distance. ([Ib6f19](https://android-review.googlesource.com/#/q/Ib6f1995f327a7997685a3983fcf01ede8403dbbf))
+
+- Deprecated `FontStyle(value: Int)` constructor now validates that `value` is in `0..1` and throws `IllegalArgumentException` for invalid values. ([I917ff](https://android-review.googlesource.com/#/q/I917ff4986a2ca1452e7b7c6aaa50e20714fbcd20))
+
+- Added `ComposeUiTextFlags.isPackedTextStylesEnabled`. ([Ia911e](https://android-review.googlesource.com/#/q/Ia911e25f6306a466ff6f4c17ff1c560fc4210e24))
+
+- Removed the feature flag `AndroidComposeUiFlags.isShowOnScreenContentPaddingEnabled` ([Iefc04](https://android-review.googlesource.com/#/q/Iefc042902920795d5afda84a84cb7cc16689058c))
+
+- Added experimental `View.isComposeScrollCaptureInProgress` so a host that runs its own scroll capture can make `LocalScrollCaptureInProgress` true in Compose views nested below it. ([I2993a](https://android-review.googlesource.com/#/q/I2993a49a3f118697c64d9821ecf08d34351b7bfb), [b/562897665](https://issuetracker.google.com/issues/562897665))
+
+- Clipped focusable merging containers now act as accessibility traversal groups by default so clipped child controls keep their expected reading order (guarded by `ComposeUiFlags.isSemanticsSortUnclippedFallbackEnabled`). Set `isTraversalGroup = false` to opt out. ([Idf3f0](https://android-review.googlesource.com/#/q/Idf3f0ef08d5e1b34475191daa442a91855093d97), [b/330744631](https://issuetracker.google.com/issues/330744631))
+
+**Bug Fixes**
+
+- `FontVariation.Settings` with the same settings in a different
+  order are now equal, and `settings` and `toString()` may no longer
+  follow the order the settings were passed in. ([Idf8ca](https://android-review.googlesource.com/#/q/Idf8ca0dac2247ea5840ee4eb2f3e3f1f9ec426ce))
+
+- Fixes a bug where `GraphicsLayer.toImageBitmap()`, on API
+  27 and below, would render the content darker because of applying the
+  alpha twice. ([I76d06](https://android-review.googlesource.com/#/q/I76d069a4dbe2d0a49eb18fde9093557e217b1e9b), [b/562108906](https://issuetracker.google.com/issues/562108906))
+
+- Fixed `captureToImage()` capturing `SurfaceView` content as black
+  when the `SurfaceView` is transformed by a graphics layer or the captured node
+  is offset from the root. ([I8b062](https://android-review.googlesource.com/#/q/I8b06259fe5a501f49b9984afae96808918f50537))
+
+- Cleared stale screen reader focus and sent
+  `TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED` when a focused node leaves the
+  tree or hides from screen readers. ([I907a5](https://android-review.googlesource.com/#/q/I907a567bcd210b74f61871e101916c99c331e554), [b/330744631](https://issuetracker.google.com/issues/330744631))
+
+**External Contribution**
+
+- Fixed `DrawScope.drawText(TextMeasurer, ...)` overloads using the brush/color, alpha, shadow, text decoration and draw style from a previous call when a cached layout is used. Fixed `DrawScope.drawText(TextLayoutResult, ...)` overloads using the color, alpha, shadow, text decoration and draw style from a previous call when they are not specified. ([I29101](https://android-review.googlesource.com/#/q/I291012270994ff97eedc75951f0d319ea04c5180), [b/404174137](https://issuetracker.google.com/issues/404174137))
+- Fixed `MultiParagraph` not applying a `ShaderBrush` across the full text when there are more than two paragraphs, and prevented mutating reused `Shader` instances. ([Id42cd](https://android-review.googlesource.com/#/q/Id42cd6de556b48b1b754e79eace27805d86e3f70))
+- Added new common `ClipEntry` and `ClipMetadata` methods to simplify `Clipboard` usage in the common code ([Ifc8ef](https://android-review.googlesource.com/#/q/Ifc8ef425c39e3fbbf6aacf339757b4c2a497e70c))
 
 ### Version 1.14.0-alpha01
 
@@ -169,6 +225,12 @@ November 18, 2026
 - Allow reversed (end \< start) selection when made via a mouse gesture in a `TextField(TextFieldState)`. Previously it would be automatically made "normal" (start \< end). ([I42559](https://android-review.googlesource.com/#/q/I4255958976f8dd18efc58792878e83394703de11))
 
 ## Version 1.13
+
+### Version 1.13.1
+
+December 02, 2026
+
+`androidx.compose.ui:ui-*:1.13.1` is released. Version 1.13.1 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/ac6d2ce3d991b07d9b981d616bddc6d3ab461eab..baec1a2224f4776c726619546fdf561d8ea17fa0/compose/ui).
 
 ### Version 1.13.0
 

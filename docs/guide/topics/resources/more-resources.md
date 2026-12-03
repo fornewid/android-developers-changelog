@@ -46,7 +46,7 @@ file location:
 
 resource reference:
 :
-    In Java: `R.bool.bool_name`  
+    In Kotlin: `R.bool.bool_name`  
 
     In XML: `@[package:]bool/bool_name`
 
@@ -93,17 +93,9 @@ example:
 
     The following application code retrieves the boolean:
 
-    ### Kotlin
 
     ```kotlin
     val screenIsSmall: Boolean = resources.getBoolean(R.bool.screen_small)
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    boolean screenIsSmall = res.getBoolean(R.bool.screen_small);
     ```
 
     The following layout XML uses the boolean for an attribute:
@@ -144,7 +136,7 @@ file location:
 
 resource reference:
 :
-    In Java: `R.color.color_name`  
+    In Kotlin: `R.color.color_name`  
 
     In XML: `@[package:]color/color_name`
 
@@ -189,17 +181,9 @@ example:
 
     The following application code retrieves the color resource:
 
-    ### Kotlin
 
     ```kotlin
-    val color: Int = resources.getColor(R.color.opaque_red)
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    int color = res.getColor(R.color.opaque_red);
+    val color: Int = resources.getColor(R.color.opaque_red, null)
     ```
 
     The following layout XML applies the color to an attribute:
@@ -220,7 +204,10 @@ The following units of measure are supported by Android:
 
 `dp`
 
-:   Density-independent pixels: an abstract unit that is based on the physical density of the screen. These units are relative to a 160 dpi (dots per inch) screen, on which 1 dp is roughly equal to 1 px. When running on a higher density screen, the number of pixels used to draw 1 dp is scaled up by a factor appropriate for the screen's dpi.<br />
+:   Density-independent pixels: an abstract unit that is based on the physical density of the
+    screen. These units are relative to a 160 dpi (dots per inch) screen, on which 1 dp is roughly equal
+    to 1 px. When running on a higher density screen, the number of pixels used to draw 1 dp is scaled up
+    by a factor appropriate for the screen's dpi.
 
     Likewise, when on a lower-density screen, the number
     of pixels used for 1 dp is scaled down. The ratio of dps to pixels changes with the screen density,
@@ -261,7 +248,7 @@ file location:
 
 resource reference:
 :
-    In Java: `R.dimen.dimension_name`  
+    In Kotlin: `R.dimen.dimension_name`  
 
     In XML: `@[package:]dimen/dimension_name`
 
@@ -308,17 +295,9 @@ example:
 
     The following application code retrieves a dimension:
 
-    ### Kotlin
 
     ```kotlin
     val fontSize: Float = resources.getDimension(R.dimen.font_size)
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    float fontSize = res.getDimension(R.dimen.font_size);
     ```
 
     The following layout XML applies dimensions to attributes:
@@ -333,7 +312,7 @@ example:
 ## ID
 
 A unique resource ID defined in XML. Using the name you provide in the `<item>`
-element, the Android developer tools create a unique integer in your project's `R.java` class, which you can use as an
+element, the Android developer tools create a unique integer in your project's `R` class, which you can use as an
 identifier for an application resources, such as a `View` in your UI layout,
 or a unique integer for use in your application code, such as an ID for a dialog or a
 result code.
@@ -352,7 +331,7 @@ file location:
 
 resource reference:
 :
-    In Java: `R.id.name`  
+    In Kotlin: `R.id.name`  
 
     In XML: `@[package:]id/name`
 
@@ -413,21 +392,11 @@ example:
     As another example, the following code snippet uses the `"dialog_exit"` ID as a unique identifier
     for a dialog:
 
-    ### Kotlin
-
     ```kotlin
     showDialog(R.id.dialog_exit)
     ```
 
-    ### Java
-
-    ```java
-    showDialog(R.id.dialog_exit);
-    ```
-
     In the same application, the `"dialog_exit"` ID is compared when creating a dialog:
-
-    ### Kotlin
 
     ```kotlin
     override fun onCreateDialog(id: Int): Dialog? {
@@ -439,22 +408,6 @@ example:
                 null
             }
         }
-    }
-    ```
-
-    ### Java
-
-    ```java
-    protected Dialog onCreateDialog(int id) {
-        Dialog dialog;
-        switch(id) {
-        case R.id.dialog_exit:
-            ...
-            break;
-        default:
-            dialog = null;
-        }
-        return dialog;
     }
     ```
 
@@ -475,7 +428,7 @@ file location:
 
 resource reference:
 :
-    In Java: `R.integer.integer_name`  
+    In Kotlin: `R.integer.integer_name`  
 
     In XML: `@[package:]integer/integer_name`
 
@@ -520,17 +473,8 @@ example:
 
     The following application code retrieves an integer:
 
-    ### Kotlin
-
     ```kotlin
     val maxSpeed: Int = resources.getInteger(R.integer.max_speed)
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    int maxSpeed = res.getInteger(R.integer.max_speed);
     ```
 
 ## Integer array
@@ -548,12 +492,12 @@ file location:
     The filename is arbitrary. The `<integer-array>` element's `name` is used as the
     resource ID.
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to an array of integers.
 
 resource reference:
 :
-    In Java: `R.array.integer_array_name`  
+    In Kotlin: `R.array.integer_array_name`  
 
     In XML: `@[package:]array/integer_array_name`
 
@@ -613,17 +557,9 @@ example:
 
     The following application code retrieves the integer array:
 
-    ### Kotlin
 
     ```kotlin
     val bits: IntArray = resources.getIntArray(R.array.bits)
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    int[] bits = res.getIntArray(R.array.bits);
     ```
 
 ## Typed array
@@ -644,12 +580,12 @@ file location:
     The filename is arbitrary. The `<array>` element's `name` is used as the
     resource ID.
 
-compiled resource datatype:
+compiled resource data type:
 :   Resource pointer to a `TypedArray`.
 
 resource reference:
 :
-    In Java: `R.array.array_name`  
+    In Kotlin: `R.array.array_name`  
 
     In XML: `@[package:]array/array_name`
 
@@ -712,23 +648,13 @@ example:
 
     The following application code retrieves each array and then obtains the first entry in each array:
 
-    ### Kotlin
 
     ```kotlin
-    val icons: TypedArray = resources.obtainTypedArray(R.array.icons)
-    val drawable: Drawable = icons.getDrawable(0)
+    val drawable: Drawable? = resources.obtainTypedArray(R.array.icons).use { icons ->
+        icons.getDrawable(0)
+    }
 
-    val colors: TypedArray = resources.obtainTypedArray(R.array.colors)
-    val color: Int = colors.getColor(0,0)
-    ```
-
-    ### Java
-
-    ```java
-    Resources res = getResources();
-    TypedArray icons = res.obtainTypedArray(R.array.icons);
-    Drawable drawable = icons.getDrawable(0);
-
-    TypedArray colors = res.obtainTypedArray(R.array.colors);
-    int color = colors.getColor(0,0);
+    val color: Int = resources.obtainTypedArray(R.array.colors).use { colors ->
+        colors.getColor(0, 0)
+    }
     ```

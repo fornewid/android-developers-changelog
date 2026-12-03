@@ -4,16 +4,18 @@ url: https://developer.android.com/jetpack/androidx/releases/dynamicanimation
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Dynamicanimation
 
 [User Guide](https://developer.android.com/guide/topics/graphics/spring-animation) [Code Sample](https://github.com/android/animation-samples/tree/main/Motion#list--oscillation) Create smooth animations with a physics-based animation API.
 
 > [!CAUTION]
-> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first) for more information.
+> **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first.md.txt) for more information.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| April 9, 2025 | [1.1.0](https://developer.android.com/jetpack/androidx/releases/dynamicanimation#1.1.0) | - | - | - |
+| December 02, 2026 | [1.1.0](https://developer.android.com/jetpack/androidx/releases/dynamicanimation.md.txt#1.1.0) | - | - | [1.2.0-alpha01](https://developer.android.com/jetpack/androidx/releases/dynamicanimation.md.txt#1.2.0-alpha01) |
 
 ## Declaring dependencies
 
@@ -32,7 +34,7 @@ dependencies {
     implementation "androidx.dynamicanimation:dynamicanimation:1.1.0"
 
     // Kotlin
-    implementation "androidx.dynamicanimation:dynamicanimation-ktx:"
+    implementation "androidx.dynamicanimation:dynamicanimation-ktx:1.2.0-alpha01"
 }
 ```
 
@@ -44,7 +46,7 @@ dependencies {
     implementation("androidx.dynamicanimation:dynamicanimation:1.1.0")
 
     // Kotlin
-    implementation("androidx.dynamicanimation:dynamicanimation-ktx:")
+    implementation("androidx.dynamicanimation:dynamicanimation-ktx:1.2.0-alpha01")
 }
 ```
 
@@ -62,6 +64,23 @@ clicking the star button.
 
 See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
 for more information.
+
+## Version 1.2
+
+### Version 1.2.0-alpha01
+
+December 02, 2026
+
+`androidx.dynamicanimation:dynamicanimation:1.2.0-alpha01` and `androidx.dynamicanimation:dynamicanimation-ktx:1.2.0-alpha01` are released. Version `1.2.0-alpha01` contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/d5923c378c00b537f3421786eb3a50e6f6868386..015c35dd988db618b5b70c580dd6563a5f8780a8/dynamicanimation).
+
+**Bug Fixes**
+
+- Pass Choreographer frame time directly in `AnimationHandler`. ([I2bbf1](https://android-review.googlesource.com/#/q/I2bbf19484da046ec6434fe7736fde9952ab50b73))
+- Use `AnimationUtils.currentAnimationTimeMillis()` in `AnimationHandler` when dispatching animation frames. ([I7268f](https://android-review.googlesource.com/#/q/I7268f79546b796664a75d0fd9eddb884aa37455d))
+
+**External Contribution**
+
+- Merge `dynamicanimation-ktx` into the `dynamicanimation` library. All Kotlin extensions are now part of the main `dynamicanimation` artifact. `dynamicanimation-ktx` is now an empty artifact for compatibility. ([I0c426](https://android-review.googlesource.com/#/q/I0c4265388d0367b0af02476a90a281c45d978eae))
 
 ## Version 1.1.0
 
@@ -108,7 +127,7 @@ July 2, 2019
 `androidx.dynamicanimation:dynamicanimation:1.1.0-alpha02` is released. The commits included in this version can be found [here](https://android.googlesource.com/platform/frameworks/support/+log/21e165dc2f0fe0acc7ced317d75f4e92155a8e35..668764cd97f4074bc1f309fa4b55467402332773/dynamic-animation).
 
 > [!NOTE]
-> **Note:** This version is dependent on the Java 8 programming language. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support) to learn how to use it in your project.
+> **Note:** This version is dependent on the Java 8 programming language. Please read [Use Java 8 language features](https://developer.android.com/studio/write/java8-support.md.txt) to learn how to use it in your project.
 
 **Bug fixes**
 

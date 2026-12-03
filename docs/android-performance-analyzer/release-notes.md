@@ -95,12 +95,38 @@ Android Performance Analyzer is publicly released.
 
 ## Canary
 
-## 0.10.0-Canary 6 (5th November 2026)
+## 1.1.0.1-Canary 1 (December 2, 2026)
+
+This Canary release previews new tools for inspecting Vulkan frames, tracking
+Vulkan memory, and monitoring thermal state. This comes after 1.0.0-Stable was
+released in November 2026.
+
+### New features
+
+- **Frame Profiler - AI Agent can see and control the Frame Profiler:** It reads your open capture and answers questions about frame timing, render stages, and GPU counters. You can also control the Frame Profiler with natural language and tell the AI Agent what you want to see. For example: "Show the slowest render stage on the GPU timeline," "Select the GPU counter for memory reads," or "Explain the counter that I selected." The AI Agent updates the view for you: it selects render stages and GPU counters, switches tabs, and zooms the GPU timeline.
+- **Frame Inspector:** Switch a Frame Profiler capture to Frame Inspector to see the Vulkan command tree. The tree groups commands under your app's Vulkan debug labels, uses your app's colors, and shows object debug names. Select a draw call node in the tree to inspect draw call state information, including render pass and pipeline configuration. You can also open the draw call's shader as read-only GLSL. Opening shaders isn't available on Windows yet.
+- **System Profiler - Vulkan device memory:** Record memory use with the new **Device Memory (Experimental)** option. Then select snapshots to see what was allocated, freed, and changed.
+- **System Profiler - Thermal state:** New **Thermal Sensors** and **Thermal
+  State** recording options capture device temperature, thermal status, and headroom. Throttling thresholds are marked on the tracks.
+
+### Bug fixes
+
+- Fixed the pin icon not showing correctly on expanded track groups with long names.
+- Frame Profiler fixes:
+  - Failed replays now stop right away instead of hanging.
+  - Your device's GPU settings are restored after a replay.
+  - Scrolling inside a capture no longer scrolls the editor tabs.
+
+### Other changes
+
+- System Profiler: The **Thermals** track group is renamed **Thermal Sensors**.
+
+## 0.10.0-Canary 6 (November 5, 2026)
 
 - Improved trace selection and visuals: Selecting and viewing trace data is now easier. Using `Shift+drag` selects across entire tracks, selected items stand out with a high-contrast outline, and a 1-pixel gap ensures tiny trace slices are no longer hidden.
 - Better visibility for thread activity: Trace rows for processes without CPU data no longer appear completely empty; they now display the activity of up to 8 of their busiest threads.
 - Faster loading and UI fixes: Frame Profiler captures now load faster in Canary builds, and several bugs have been fixed, including issues with lost selections and forgotten recording settings.
 
-## 0.10.0-Canary 1 (1st September 2026)
+## 0.10.0-Canary 1 (September 1, 2026)
 
 This release brings the experimental rollout of the Frame Profiler component.

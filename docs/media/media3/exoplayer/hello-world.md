@@ -36,6 +36,7 @@ you can add dependencies on the modules like this:
 ```kotlin
 implementation("androidx.media3:media3-exoplayer:1.11.1")
 implementation("androidx.media3:media3-exoplayer-dash:1.11.1")
+// Include either the Views or Jetpack Compose UI module
 implementation("androidx.media3:media3-ui:1.11.1")
 implementation("androidx.media3:media3-ui-compose-material3:1.11.1")
 ```
@@ -45,8 +46,9 @@ implementation("androidx.media3:media3-ui-compose-material3:1.11.1")
 ```groovy
 implementation "androidx.media3:media3-exoplayer:1.11.1"
 implementation "androidx.media3:media3-exoplayer-dash:1.11.1"
+// Include either the Views or Jetpack Compose UI module
 implementation "androidx.media3:media3-ui:1.11.1"
-implementation("androidx.media3:media3-ui-compose-material3:1.11.1")
+implementation "androidx.media3:media3-ui-compose-material3:1.11.1"
 ```
 
 where 1.11.1 is your preferred version (the latest version can be
@@ -156,23 +158,29 @@ attribute. You can investigate other actions that keep the device awake in the
 android:keepScreenOn="true"
 ```
 
-If your app uses Jetpack Compose for its UI, you can use the `Player` Composable
-from the `media3-ui-compose-material3` library. The `Player` displays video and
-includes pre-populated values for playback controls slots. To attach a
-`androidx.media3.common.Player` object to a
-`androidx.media3.ui.compose.material3.Player` Composable, just pass it as an
-argument:
+If your app uses Jetpack Compose for its UI, you can use the
+[`Player` composable](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/Player.composable.md.txt) from the `media3-ui-compose-material3`
+library. `Player` displays video, artwork, subtitles, and prebuilt playback
+control slots. Because `showControls` defaults to `false` so controls don't
+occlude the video, pass `showControls` (requiring
+`@OptIn(UnstableApi::class, ExperimentalApi::class)`) and toggle it when the
+user interacts with the player:
 
 
 ```kotlin
-// Bind the player to the composable.
-Player(player = player)
+// Bind the player to the composable and toggle controls on tap.
+var showControls by remember { mutableStateOf(true) }
+Player(
+  player = player,
+  modifier = Modifier.clickable { showControls = !showControls },
+  showControls = showControls,
+)
 ```
 
 <br />
 
-Read more about using Media3 UI components and their customisation on the [UI
-page](https://developer.android.com/guide/topics/media/ui/overview).
+Read more about using Media3 UI components and their customization on the
+[UI page](https://developer.android.com/media/media3/ui/overview.md.txt) and the [Material3 Compose](https://developer.android.com/media/media3/ui/compose-material3.md.txt) guide.
 
 ## Populate the playlist and preparing the player
 
@@ -261,15 +269,15 @@ on the player. Here are some of the most commonly used methods:
 
 - `play` and `pause` start and pause playback.
 - `seekTo` allows seeking within the media.
-- `hasPrevious`, `hasNext`, `previous` and `next` allow navigating through the playlist.
+- `hasPreviousMediaItem`, `hasNextMediaItem`, `seekToPrevious`, and `seekToNext` allow navigating through the playlist.
 - `setRepeatMode` controls if and how media is looped.
 - `setShuffleModeEnabled` controls playlist shuffling.
 - `setPlaybackParameters` adjusts playback speed and audio pitch.
 - `setScrubbingModeEnabled` optimizes the player for frequent seeks while a user drags a scrubber bar. For details, see [Scrubbing mode](https://developer.android.com/media/media3/exoplayer/scrubbing.md.txt).
 
-If the player is bound to a `PlayerView` or `PlayerControlView`, then user
-interaction with these components will cause corresponding methods on the player
-to be invoked.
+If the player is bound to a `PlayerView`, `PlayerControlView`, or Compose UI
+components from `media3-ui-compose-material3`, user interaction with these
+components invokes the corresponding methods on the player.
 
 ## Release the player
 
