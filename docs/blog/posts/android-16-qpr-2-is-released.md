@@ -118,7 +118,7 @@ A new system-level security state, Secure Lock Device, is being introduced. When
 
 If you're not in the Beta or Canary programs, your Pixel device should get the Android 16 QPR2 release shortly. If you don't have a Pixel device, you can [use the 64-bit system images with the Android Emulator](https://developer.android.com/about/versions/16/get.md.txt#on_emulator) in Android Studio. If you are currently on the Android 16 QPR2 Beta and have not yet installed the Android 16 QPR3 beta, you can opt out of the program and you will then be offered the release version of Android 16 QPR2 over the air.
 
-For the best development experience with Android 16 QPR2, we recommend that you use the latest Canary build of [Android Studio Otter](https://developer.android.com/studio/preview).
+For the best development experience with Android 16 QPR2, we recommend that you use the latest Canary build of [Android Studio Otter](https://developer.android.com/studio/preview.md.txt).
 
 Thank you again to everyone who participated in our Android beta program. We're looking forward to seeing how your apps take advantage of the updates in Android 16 QPR2.
 

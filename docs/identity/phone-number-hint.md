@@ -54,17 +54,12 @@ provided [`GetPhoneNumberHintIntentRequest.Builder()`](https://developers.google
 method. This request object can then be used to get an `Intent` to start the
 Phone Number Hint flow.
 
-### Kotlin
 
 ```kotlin
 val request: GetPhoneNumberHintIntentRequest = GetPhoneNumberHintIntentRequest.builder().build()
 ```
 
-### Java
-
-```java
-GetPhoneNumberHintIntentRequest request = GetPhoneNumberHintIntentRequest.builder().build();
-```
+<br />
 
 ### Requesting Phone Number Hint
 
@@ -72,78 +67,43 @@ Call [`SignInClient.getPhoneNumberHintIntent()`](https://developers.google.com/a
 passing in the previous `GetPhoneNumberHintIntentRequest` object,
 to retrieve the `PendingIntent` to initiate the Phone Number Hint flow.
 
-### Kotlin
 
 ```kotlin
 val phoneNumberHintIntentResultLauncher = ...
 
 Identity.getSignInClient(activity)
-  .getPhoneNumberHintIntent(request)
-  .addOnSuccessListener { result: PendingIntent ->
-    try {
-      phoneNumberHintIntentResultLauncher.launch(
-        IntentSenderRequest.Builder(result).build()
-      )
-    } catch (e: Exception) {
-        Log.e(TAG, "Launching the PendingIntent failed")
-    }
-  }
-  .addOnFailureListener {
-      Log.e(TAG, "Phone Number Hint failed")
-  }
-```
-
-### Java
-
-```java
-ActivityResultLauncher<Intent> phoneNumberHintIntentResultLauncher = ...
-
-Identity.getSignInClient(activity)
     .getPhoneNumberHintIntent(request)
-    .addOnSuccessListener( result -> {
+    .addOnSuccessListener { result: PendingIntent ->
         try {
-            phoneNumberHintIntentResultLauncher.launch(result.getIntentSender());
-        } catch(Exception e) {
-            Log.e(TAG, "Launching the PendingIntent failed", e);
+            phoneNumberHintIntentResultLauncher.launch(
+                IntentSenderRequest.Builder(result).build()
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Launching the PendingIntent failed")
         }
-    })
-    .addOnFailureListener(e -> {
-        Log.e(TAG, "Phone Number Hint failed", e);
-    });
+    }
+    .addOnFailureListener {
+        Log.e(TAG, "Phone Number Hint failed")
+    }
 ```
+
+<br />
 
 ### Retrieving the phone number
 
 Pass in the `Intent` to [`SignInClient.getPhoneNumberFromIntent`](https://developers.google.com/android/reference/com/google/android/gms/auth/api/identity/SignInClient#getPhoneNumberFromIntent(android.content.Intent))
 to retrieve the phone number.
 
-### Kotlin
 
 ```kotlin
 val phoneNumberHintIntentResultLauncher =
-  registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+    registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         try {
             val phoneNumber = Identity.getSignInClient(activity).getPhoneNumberFromIntent(result.data)
-        } catch(e: Exception) {
+        } catch (e: Exception) {
             Log.e(TAG, "Phone Number Hint failed")
         }
     }
 ```
 
-### Java
-
-```java
-ActivityResultLauncher<Intent> phoneNumberHintIntentResultLauncher =
-    registerForActivityResult(
-        new ActivityResultContracts.StartActivityForResult(),
-        new ActivityResultCallback<ActivityResult>() {
-            @Override
-            public void onActivityResult(ActivityResult result) {
-                try {
-                    String phoneNumber = Identity.getSignInClient(activity).getPhoneNumberFromIntent(result.getData());
-                } catch {
-                    Log.e(TAG, "Phone Number Hint failed", e);
-                }
-            }
-    });
-```
+<br />

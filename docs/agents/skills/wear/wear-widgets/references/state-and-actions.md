@@ -17,7 +17,7 @@ Mutate it directly inside the host player using
 - Call `remoteInt.toRemoteString` as a **member function** on `RemoteInt` (for example, `"Label: ".rs + remoteInt.toRemoteString`). **NEVER** import `toRemoteString` as a top-level extension.
 
 ```kotlin
-import androidx.compose.remote.creation.compose.action.valueChange
+import androidx.compose.remote.creation.compose.action.valueChangeAction
 import androidx.compose.remote.creation.compose.layout.RemoteAlignment
 import androidx.compose.remote.creation.compose.layout.RemoteArrangement
 import androidx.compose.remote.creation.compose.layout.RemoteColumn
@@ -25,17 +25,18 @@ import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.creation.compose.layout.RemoteRow
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
+import androidx.compose.remote.creation.compose.state.MutableRemoteInt
 import androidx.compose.remote.creation.compose.state.rdp
-import androidx.compose.remote.creation.compose.state.rememberMutableRemoteInt
 import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.wear.compose.remote.material3.RemoteButton
 import androidx.wear.compose.remote.material3.RemoteText
 
 @RemoteComposable
 @Composable
 fun StatefulAdjusterSection() {
-    val value = rememberMutableRemoteInt(0)
+    val value = remember { MutableRemoteInt(0) }
 
     RemoteColumn(
         modifier = RemoteModifier.fillMaxSize(),
@@ -45,10 +46,10 @@ fun StatefulAdjusterSection() {
         // Call value.toRemoteString() as a member method (no extension import)
         RemoteText(text = "Value: ".rs + value.toRemoteString())
         RemoteRow(horizontalArrangement = RemoteArrangement.spacedBy(8.rdp)) {
-            RemoteButton(onClick = valueChange(value, value - 1)) {
+            RemoteButton(onClick = valueChangeAction(value, value - 1)) {
                 RemoteText("-".rs)
             }
-            RemoteButton(onClick = valueChange(value, value + 1)) {
+            RemoteButton(onClick = valueChangeAction(value, value + 1)) {
                 RemoteText("+".rs)
             }
         }
@@ -70,7 +71,8 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.compose.remote.creation.compose.action.pendingIntentAction
+import android.util.Log
+import androidx.compose.remote.creation.compose.action.rememberPendingIntentAction
 import androidx.compose.remote.creation.compose.layout.RemoteColumn
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
@@ -80,6 +82,7 @@ import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.runtime.Composable
 import androidx.wear.compose.remote.material3.RemoteButton
 import androidx.wear.compose.remote.material3.RemoteText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -90,7 +93,7 @@ fun InteractiveHeaderAndRefreshSection(
     activityClass: Class<*>,
     receiverClass: Class<out BroadcastReceiver>,
 ) {
-    val launchActivityAction = pendingIntentAction { ctx ->
+    val launchActivityAction = rememberPendingIntentAction { ctx ->
         val intent = Intent(ctx, activityClass).apply {
             flags =
                 Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -103,7 +106,7 @@ fun InteractiveHeaderAndRefreshSection(
         )
     }
 
-    val backgroundRefreshAction = pendingIntentAction { ctx ->
+    val backgroundRefreshAction = rememberPendingIntentAction { ctx ->
         val intent = Intent(ctx, receiverClass).apply {
             action = ACTION_REFRESH_WIDGET
         }
@@ -134,6 +137,10 @@ class WidgetUpdateReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 MyWidget().triggerUpdateAll(context)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("WidgetUpdateReceiver", "Failed to update widget", t)
             } finally {
                 pendingResult.finish()
             }

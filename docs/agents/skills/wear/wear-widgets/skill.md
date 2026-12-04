@@ -82,7 +82,13 @@ class MyWidget : GlanceWearWidget() {
         params: WearWidgetParams,
     ): WearWidgetData =
         WearWidgetDocument(
-            background = WearWidgetBrush.color(Color(0xFF1C1B1F).rc)
+            background = {
+                RemoteBox(
+                    modifier =
+                        RemoteModifier.fillMaxSize()
+                            .background(Color(0xFF1C1B1F).rc)
+                )
+            }
         ) {
             MyWidgetContent(params = params)
         }

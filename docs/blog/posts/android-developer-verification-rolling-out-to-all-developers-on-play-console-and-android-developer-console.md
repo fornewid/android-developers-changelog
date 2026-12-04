@@ -14,7 +14,7 @@ source: md.txt
 
 **To clarify, rollout details have been updated since this post was published. On September 30, 2026, developer verification protections will begin rolling out to** [**participating stores**](https://developer.android.com/developer-verification/guides.md.txt)**in select regions on certified Android devices. In 2027, we'll expand this globally.**
 
-**Find the latest guidance and timeline at** [**developer.android.com/developer-verification**](https://developer.android.com/developer-verification)**.**
+**Find the latest guidance and timeline at** [**developer.android.com/developer-verification**](https://developer.android.com/developer-verification.md.txt)**.**
 
 *** ** * ** ***
 
@@ -61,7 +61,7 @@ We're rolling this out carefully and working closely with developers, users, and
 - **September 30, 2026:** Apps must be registered by verified developers in order to be installed and updated on certified Android devices in Brazil, Indonesia, Singapore, and Thailand. Unregistered apps can be sideloaded with ADB or advanced flow.
 - **2027 and beyond:** We will roll out this requirement globally.
 
-We're committed to an Android that is both open and safe. Check out our [developer guides](https://developer.android.com/developer-verification) to get started today.
+We're committed to an Android that is both open and safe. Check out our [developer guides](https://developer.android.com/developer-verification.md.txt) to get started today.
 Written by:
 
 -

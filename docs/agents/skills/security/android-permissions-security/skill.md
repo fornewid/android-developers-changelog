@@ -415,7 +415,7 @@ class RuntimePermissionsActivity : ComponentActivity() {
 ## 7. Zero-permission alternatives and sequential flows
 
 When implementing photo or media selection, you must follow the instructions in
-the [Photo Picker API guide](https://developer.android.com/training/data-storage/shared/photopicker) to avoid requesting broad storage permissions.
+the [Photo Picker API guide](https://developer.android.com/training/data-storage/shared/photo-picker.md.txt) to avoid requesting broad storage permissions.
 
 - **Photo Picker** : Prefer `ActivityResultContracts.PickVisualMedia()` over requesting wide storage permissions (`READ_MEDIA_IMAGES`, `READ_EXTERNAL_STORAGE`).
 - **Sequential Location Flow** : Request `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` first. Never request `ACCESS_BACKGROUND_LOCATION` simultaneously. Only request background location in a separate step after foreground is granted.

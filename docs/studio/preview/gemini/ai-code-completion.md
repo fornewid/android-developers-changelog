@@ -13,8 +13,6 @@ source: html-scrape
 
 
 
-
-
 **Note:** [Next Edit Prediction](/studio/gemini/next-edit-prediction) is now the
 default experience for users on some Gemini flash models. We encourage you to
 try it out. You can toggle between Next Edit Prediction and traditional AI code

@@ -6,7 +6,7 @@ source: md.txt
 
 The Recents screen, also called the Overview screen, recent task
 list, or recent apps screen, is a system-level UI that lists recently accessed
-[activities](https://developer.android.com/guide/components/activities) and [tasks](https://developer.android.com/guide/components/activities/tasks-and-back-stack.md.txt).
+[activities](https://developer.android.com/guide/components/activities/intro-activities.md.txt) and [tasks](https://developer.android.com/guide/components/activities/tasks-and-back-stack.md.txt).
 The user can navigate through the list, select a task to
 resume, or remove a task from the list by swiping it away.
 

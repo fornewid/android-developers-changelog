@@ -171,7 +171,7 @@ val formattedTime: String = android.icu.text.DateFormat.getInstanceForSkeleton(
 
 ### Stability of Transliterator
 
-Starting from Android 10 (API level 29), [`Transliterator`](https://developer.android.com/reference/android/icu/text/Transliterator.md.txt) is provided to transliterate text from one format to another. The set of available transliteation IDs is unstable across Android releases and devices. Device manufacturers might add extra transliteration IDs. Developers must check the available IDs, obtained from [`Transliterator.getAvailableIDs()`](https://developer.android.com/reference/android/icu/text/Transliterator.md.txt#getAvailableIDs()), before transliterating text.
+Starting from Android 10 (API level 29), [`Transliterator`](https://developer.android.com/reference/android/icu/text/Transliterator.md.txt) is provided to transliterate text from one format to another. The set of available transliteration IDs is unstable across Android releases and devices. Device manufacturers might add extra transliteration IDs. Developers must check the available IDs, obtained from [`Transliterator.getAvailableIDs()`](https://developer.android.com/reference/android/icu/text/Transliterator.md.txt#getAvailableIDs()), before transliterating text.
 
 ## Licensing
 

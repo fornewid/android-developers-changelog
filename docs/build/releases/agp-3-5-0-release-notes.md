@@ -51,7 +51,7 @@ fixes and performance improvements.
 
 This minor update supports Android Studio 3.5.2 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/11/android-studio-352-available.html).
 
 **3.5.1 (October 2019)**
@@ -59,7 +59,7 @@ To see a list of noteable bug fixes, read the related post on the
 
 This minor update supports Android Studio 3.5.1 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/10/android-studio-351-available.html).
 
 <br />

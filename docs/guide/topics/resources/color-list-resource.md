@@ -133,8 +133,8 @@ elements:
 example:
 :   XML file saved at `res/color/button_text.xml`:
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <selector xmlns:android="http://schemas.android.com/apk/res/android">
         <item android:state_pressed="true"
               android:color="#ffff0000"/> <!-- pressed -->

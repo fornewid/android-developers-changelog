@@ -33,6 +33,10 @@ To get the latest product updates delivered to you in an RSS feed, add the URL o
 
 These Jetpack libraries have been recently updated.
 
+## December 03, 2026
+
+- [Test Backup Version 1.0.0-alpha06](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha06)
+
 ## December 02, 2026
 
 - [A2ui Compose Version 1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/a2ui-compose.md.txt#1.0.0-alpha03)

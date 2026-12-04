@@ -29,7 +29,7 @@ multiple languages:
   have a consistent user experience regardless of where they select their
   language preferences. The public APIs also help you reduce the amount of
   boilerplate code, they support split APKs, and they support [Auto Backup for
-  Apps](https://developer.android.com/guide/topics/data/autobackup) to store app-level user language settings.
+  Apps](https://developer.android.com/identity/data/autobackup) to store app-level user language settings.
 
   For backward compatibility with previous Android versions, equivalent APIs
   are also available in AndroidX. However, the backward compatible APIs work

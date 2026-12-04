@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/build/llms.txt
 
 > [!IMPORTANT]
-> **Important:** For a detailed log of Android Gradle plugin API deprecations and removals, see the [Android Gradle plugin API updates](https://developer.android.com/studio/releases/gradle-plugin-api-updates).
+> **Important:** For a detailed log of Android Gradle plugin API deprecations and removals, see the [Android Gradle plugin API updates](https://developer.android.com/build/releases/gradle-plugin-api-updates.md.txt).
 
 The Android Studio build system is based on Gradle, and the Android Gradle
 plugin adds several features that are specific to build Android apps.
@@ -16,7 +16,7 @@ This page explains how to keep your Gradle tools up to date. For release notes
 on the Android Gradle plugin, see the [release notes page](https://developer.android.com/build/releases/gradle-plugin).
 
 For a high-level summary of upcoming breaking changes in the Android Gradle
-plugin, see the [Android Gradle plugin roadmap](https://developer.android.com/studio/releases/gradle-plugin-roadmap).
+plugin, see the [Android Gradle plugin roadmap](https://developer.android.com/build/releases/gradle-plugin-roadmap.md.txt).
 
 For details about how to configure your Android builds with Gradle,
 see the following pages:

@@ -38,7 +38,7 @@ Building with Kotlin and Android Studio? You'll feel right at home with the **Je
 
 ### Creating with Jetpack XR SDK
 
-The Jetpack XR SDK includes new [Jetpack](https://developer.android.com/jetpack) libraries purpose-built for XR. The highlights include:
+The Jetpack XR SDK includes new [Jetpack](https://developer.android.com/jetpack.md.txt) libraries purpose-built for XR. The highlights include:
 
 - [**Jetpack Compose for XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/develop-ui) - enables you to declaratively create spatial UI layouts and spatialize your existing 2D UI built with Compose or Views
 - [**Material Design for XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/material-design.md.txt) - includes components and layouts that automatically adapt for XR
@@ -55,7 +55,7 @@ Learn more about [developing with the Jetpack XR SDK](https://developer.android.
 
 *The JetNews sample app is an Android large-screen app adapted for Android XR*
 
-We're also introducing new tools and capabilities to the latest preview of [Android Studio Meerkat](https://developer.android.com/studio/preview) to boost productivity and simplify your creation process for Android XR.
+We're also introducing new tools and capabilities to the latest preview of [Android Studio Meerkat](https://developer.android.com/studio/preview.md.txt) to boost productivity and simplify your creation process for Android XR.
 
 - Use the new **Android XR Emulator** to create a virtualized XR device for deploying and testing apps built with the Jetpack XR SDK. The emulator includes XR-specific controls for using a keyboard and mouse to navigate an emulated virtual space.
 - Use the Android XR template to get a jump-start on creating an app with Jetpack Compose for XR.

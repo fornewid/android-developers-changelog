@@ -16,16 +16,16 @@ sheet](https://developer.android.com/privacy-and-security/about#privacy-cheatshe
 ![](https://developer.android.com/static/privacy-and-security/images/permissions.svg) Build trust with your users by being transparent and providing
 users control over how they experience your app.
 
-- **Request the minimum permissions that your feature needs:** when introducing major changes to your app, review the [requested permissions](https://developer.android.com/training/permissions/usage-notes#avoid_requesting_unnecessary_permissions) to confirm that your app's features still need them.
+- **Request the minimum permissions that your feature needs:** when introducing major changes to your app, review the [requested permissions](https://developer.android.com/training/permissions/usage-notes.md.txt#avoid_requesting_unnecessary_permissions) to confirm that your app's features still need them.
   - Newer versions of Android often introduce ways to access data in a privacy-conscious manner without requiring permissions. For more information, see [Evaluate whether your app needs to declare
     permissions](https://developer.android.com/training/permissions/evaluating).
   - If your app is distributed on Google Play, you can use [Android
     vitals](https://developer.android.com/google/play/vitals/permissions#android-vitals) to obtain the percentage of users that deny permissions in your app. Use this data to reassess the design of features whose required permissions are most commonly denied.
-- **Explain why a feature in your app needs a permission:** follow the [recommended flow](https://developer.android.com/training/permissions/requesting#explain) to do so. Request the permission when it's needed, rather than at app startup, so that the permission need is clear to users.
+- **Explain why a feature in your app needs a permission:** follow the [recommended flow](https://developer.android.com/training/permissions/requesting.md.txt#explain) to do so. Request the permission when it's needed, rather than at app startup, so that the permission need is clear to users.
 - **Be aware that users or the system can deny the permission multiple
   times:** Android respects this user choice by ignoring permission requests from the same app.
 - **Degrade gracefully without permission:** your app should degrade gracefully when users deny or revoke a permission---for example, disabling voice input if the user doesn't grant the microphone permission.
-- **Remove access to unnecessary permissions** : when you update your app, [remove its access](https://developer.android.com/training/permissions/requesting#remove-access) to any runtime permissions that it no longer needs.
+- **Remove access to unnecessary permissions** : when you update your app, [remove its access](https://developer.android.com/training/permissions/requesting.md.txt#remove-access) to any runtime permissions that it no longer needs.
 - **Understand the permissions required by an SDK or library:** if you're using an SDK or library that accesses data guarded by dangerous permissions, users generally attribute this to your app. Make sure you [understand the
   permissions that your SDKs require and why](https://developer.android.com/training/permissions/usage-notes#sdk-libraries).
 
@@ -65,14 +65,14 @@ following checklist as guidance to handle user data more safely in your app.
 
 - **Declare package visibility needs:** if your app targets Android 11 or
   higher, the system makes certain apps invisible to your app by default.
-  Learn how to [make those other apps visible to your app](https://developer.android.com/training/package-visibility/declaring).
+  Learn how to [make those other apps visible to your app](https://developer.android.com/training/package-visibility/declaring.md.txt).
 
 - **Support scoped storage:** to give users more control and limit file
   clutter, apps targeting Android 10 (API level 29) or higher
   automatically
-  have scoped access into external storage, or [*scoped storage*](https://developer.android.com/training/data-storage#scoped-storage).
+  have scoped access into external storage, or [*scoped storage*](https://developer.android.com/training/data-storage.md.txt#scoped-storage).
   Such apps have access only to their own directory and media they've created.
-  Learn how to [migrate to scoped storage](https://developer.android.com/training/data-storage/use-cases).
+  Learn how to [migrate to scoped storage](https://developer.android.com/training/data-storage/use-cases.md.txt).
 
 - **Work with user-resettable identifiers:** to protect the privacy of your
   users, use the most restrictive identifier that satisfies your use
@@ -108,7 +108,7 @@ more information.
 
 - **Don't access IMEI or the device serial number:** these identifiers are
   persistent. An app targeting Android 10 (API level 29) or higher
-  causes a [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException) if it
+  causes a [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException.md.txt) if it
   tries to access these identifiers.
 
 - **Only use an advertising ID for user profiling or ads use cases:** always
@@ -138,13 +138,13 @@ following checklist as guidance to ensure your app safely handles user data.
   location, microphone, and camera information. Learn more about [providing
   this explanation to users](https://developer.android.com/training/permissions/explaining-access#privacy-dashboard).
 
-- **Prompt the user to disable app hiberation** : if a user hasn't interacted
+- **Prompt the user to disable app hibernation** : if a user hasn't interacted
   with an app that targets Android 11 (API level 30) or higher for a
-  few months, the system places that app in a hiberation state. Learn about
-  [app hibernation and how to ask the user to disable it](https://developer.android.com/topic/performance/app-hibernation).
+  few months, the system places that app in a hibernation state. Learn about
+  [app hibernation and how to ask the user to disable it](https://developer.android.com/topic/performance/app-hibernation.md.txt).
 
 - **Securely pass sensitive data to other apps:** if you need to pass
-  sensitive data to another app, use an [explicit intent](https://developer.android.com/guide/components/intents-filters#Types).
+  sensitive data to another app, use an [explicit intent](https://developer.android.com/guide/components/intents-filters.md.txt#Types).
   [Grant one-time data access](https://developer.android.com/topic/security/best-practices#permissions-share-data) to further restrict another
   app's access.
 

@@ -19,7 +19,7 @@ code for an OAuth 2.0 token that the server can use to make calls to the
 Google Play Games Services API.
 
 For additional guidance on adding authentication in your games, see
-[Platform authentication](https://developer.android.com/games/pgs/signin).
+[Platform authentication](https://developer.android.com/games/pgs/platform-authentication.md.txt).
 
 The following steps are required for offline access:
 
@@ -47,7 +47,7 @@ in your server-side app, follow these steps:
 2. Go to **Grow users \> Play Games Services \> Setup and management \>
    Configuration**.
 3. Select **Add credential** to open the **Add credential** page. Select **Game server** as the credential type and continue to the **Authorization** section.
-   1. If your game server already has an OAuth client ID select it from the drop-down menu. After saving your changes, move onto [the next section](https://developer.android.com/games/pgs/cpp/server-access.md.txt#get_the_server_auth_code).
+   1. If your game server already has an OAuth client ID select it from the drop-down menu. After saving your changes, move onto [the next section](https://developer.android.com/games/pgs/cpp/server-access.md.txt#get-auth-code).
    2. If you don't have an existing OAuth client ID for your game server, you can create one.
       1. Click *Create OAuth client* and follow the *Create OAuth Client ID* link.
       2. This will bring you to the Google Cloud Platform's *Create OAuth Client ID* page for your project associated with your game.

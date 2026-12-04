@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/publishing/publishing-start
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 To start making calls to the Publishing API, you must link to an API
 project directly from the
 [Google Play Console](https://play.google.com/apps/publish/)
@@ -11,7 +13,7 @@ and enable the Publishing API for that project. Once your API project is
 set up, it can be used to manage other game projects you own.
 
 The Publishing API can only be configured by the owner of your
-[Google Play Developer account](https://developer.android.com/distribute/googleplay/developer-console#account-details).
+[Google Play Developer account](https://support.google.com/googleplay/android-developer/answer/6112435).
 The following instructions explain how to:
 
 - Set up a new or existing API project
@@ -23,7 +25,7 @@ The following instructions explain how to:
 Before you can access the Publishing API, you must link Google Play Console
 to an API project. In most cases, you are encouraged to create a new API
 project, though current
-[Google Play Developer Publishing API](https://developer.android.com/distribute/googleplay/developer-console#account-details)
+[Google Play Developer Publishing API](https://developers.google.com/android-publisher)
 users can link to an existing API project. Keep in mind that each API project
 can only be linked to a single Google Play Console account.
 
@@ -65,7 +67,7 @@ own credentials using an
 [OAuth](https://developers.google.com/accounts/docs/OAuth2) client.
 
 > [!NOTE]
-> **Note:** Your Oauth client must share the same project as your [service account](https://developer.android.com/games/pgs/publishing/publishing-start#use_a_service_account).
+> **Note:** Your Oauth client must share the same project as your [service account](https://developer.android.com/games/pgs/publishing/publishing-start.md.txt#use_a_service_account).
 
 A user's actions are limited to those permitted via the
 [User Accounts \& Rights](https://play.google.com/apps/publish/#AdminPlace)

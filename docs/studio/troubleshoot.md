@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/troubleshoot
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/llms.txt
+
 This page contains guidance for troubleshooting common issues and configuration
 problems in Android Studio.
 
@@ -57,7 +59,7 @@ issues:
 
 - If most of the Android Studio UI looks fine, but one particular icon is blurry or pixelated, or one particular UI element uses the wrong size font, that particular element probably has not yet been fully updated for HiDPI support. Please file a bug by clicking **Help \> Submit Feedback**. Please include a screenshot and as much information as possible on your system configuration.
 - If you are using a Windows or Linux machine and your display uses a scaling factor other than 100% or 200%, images may appear slightly blurred due to the scaling.
-- If you are using a Windows machine and you have have changed the Windows font size in the Control Panel, you may experience blurred or pixelated font. You can resolve this issue by signing out of Windows and then signing back in.
+- If you are using a Windows machine and you have changed the Windows font size in the Control Panel, you may experience blurred or pixelated font. You can resolve this issue by signing out of Windows and then signing back in.
 - On a multi-monitor setup running Windows 8.1 or later, when you move a window from one display to another display with a different resolution or DPI, you may experience font or image problems (see bug [186007](https://code.google.com/p/android/issues/detail?id=186007)). There is no known workaround at this time.
 - Older versions of the JRE 1.8 had an issue for blurry fonts (JRE 1.8.0_25-b18 amd64 in particular, see bug [192316](https://code.google.com/p/android/issues/detail?id=192316).) As of version 2.2, Android studio includes a bundled version of the latest supported JDK, which includes the JDE. To resolve this issue, update Android Studio to version 2.2 or higher and switch to use the bundled JDK by clicking **File \> Project Structure \> SDK Location** and checking the **Use
   embedded JDK** checkbox.
@@ -65,7 +67,7 @@ issues:
 ### Incorrectly-sized elements on high-density displays
 
 If the entire Android Studio UI is the wrong size on your high-density display,
-see [Scaling factor settings](https://developer.android.com/studio/troubleshoot#scaling-factor). If some elements of
+see [Scaling factor settings](https://developer.android.com/studio/troubleshoot.md.txt#scaling-factor). If some elements of
 the Android Studio UI are the wrong size on your high-density display, but
 others are correctly-sized, you may be experiencing one of the following issues:
 
@@ -120,12 +122,12 @@ Suggestion: use tools:overrideLibrary="android.support.v7.appcompat" to force us
 To resolve this issue, use the SDK manager to update to the latest (non-preview)
 versions of the Android Support Libraries. For more information about setting
 up the Support Libraries, see
-[Support Library setup](https://developer.android.com/topic/libraries/support-library/setup).
+[Support Library setup](https://developer.android.com/topic/libraries/support-library/setup.md.txt).
 
 
 ## Android Emulator issues
 
-See [Android Emulator troubleshooting](https://developer.android.com/studio/run/emulator-troubleshooting).
+See [Android Emulator troubleshooting](https://developer.android.com/studio/run/emulator-troubleshooting.md.txt).
 
 ## Directories
 
@@ -158,7 +160,7 @@ caches, plugins, and logs.
 
 Each directory is listed in the following format:
 
-- `<informal directory name>` ([`<IDE property>`](https://developer.android.com/studio/intro/studio-config#customize_ide)): `<default path>`.
+- `<informal directory name>` ([`<IDE property>`](https://developer.android.com/studio/intro/studio-config.md.txt#customize_ide)): `<default path>`.
 
 Replace:
 

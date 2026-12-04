@@ -143,7 +143,7 @@ Recommended:
 With the exception of microphone and notification permissions,
 Google Play Games on PC doesn't display permissions dialogs, so you shouldn't
 attempt to display them or request permissions at runtime. If you
-[displayed permission dialogs previously](https://developer.android.com/training/permissions/usage-notes.md.txt#be_transparent),
+[displayed permission dialogs previously](https://developer.android.com/training/permissions/usage-notes.md.txt),
 you should update your game so it no longer displays them on PCs.
 
 ## Unsupported Android features and permissions
@@ -178,12 +178,12 @@ To make your game compatible with PCs, the following changes are required:
   code paths. You don't need to update your manifest.
 
 For more information about app manifest compatibility, see the
-[Chromebook app manifest compatibility](https://developer.android.com/topic/arc/manifest) guide.
+[Chromebook app manifest compatibility](https://developer.android.com/develop/devices/chromeos/learn/manifest.md.txt) guide.
 
 ### Functional testing requirements
 
 Remove these hardware features before submitting the first
-[test build](https://developer.android.com/games/playgames/checklist.md.txt#m1-requirements) to
+[test build](https://developer.android.com/games/playgames/checklist.md.txt#playable-game-requirements) to
 Google Play Console:
 
 - `android.hardware.wifi`
@@ -196,13 +196,13 @@ Some of these features may be listed as supported when running
 more information about how to remove the `android.hardware.wifi` feature, see
 [Monitor connectivity status and connection metering](https://developer.android.com/training/monitoring-device-state/connectivity-status-type.md.txt). For a
 complete list of unsupported features, see the [app manifest compatibility guide
-for Chromebooks](https://developer.android.com/topic/arc/manifest#unsupported-hardware-features).
+for Chromebooks](https://developer.android.com/develop/devices/chromeos/learn/manifest#incompat-hardware-features).
 
 ### Quality testing requirements
 
 These commonly-used hardware features *aren't compatible* with PCs, so you must
 remove them before the
-[final submission](https://developer.android.com/games/playgames/checklist.md.txt#m2-requirements) to
+[final submission](https://developer.android.com/games/playgames/checklist.md.txt#optimized-requirements) to
 Google Play Console:
 
 - `android.hardware.audio.pro`
@@ -256,7 +256,7 @@ Google Play Games on PC environment. This is an ideal experience for players in
 most situations.
 
 To ease porting, Google Play Games on PC does support
-[WebView](https://developer.android.com/reference/android/webkit/WebView.md.txt). Since
+[`WebView`](https://developer.android.com/reference/android/webkit/WebView.md.txt). Since
 this opens in the Google Play Games on PC environment, it will lack the typical
 desktop browser. If you were previously using `WebView` for sharing your Terms
 of Service, Privacy Policy, or other similar content, you should instead
@@ -279,7 +279,7 @@ These modules are currently available and supported by
 Google Play Games on PC, with plans for additional feature support:
 
 - [Google Sign-In](https://developers.google.com/identity/sign-in/android/start-integrating) (not including [account transfer](https://developers.google.com/android/reference/com/google/android/gms/auth/api/accounttransfer/package-summary), [SmartLock](https://developers.google.com/identity/smartlock-passwords/android), [SMS verification](https://developers.google.com/identity/sms-retriever), [Password complexity calculation](https://developers.google.com/android/reference/com/google/android/gms/auth/managed/password/package-summary))
-- [Cronet](https://developer.android.com/guide/topics/connectivity/cronet/start)
+- [Cronet](https://developer.android.com/develop/connectivity/cronet/start.md.txt)
 - [Google Play Games Services](https://developers.google.com/games/services/android/quickstart)
 - [Tasks](https://developers.google.com/android/reference/com/google/android/gms/tasks/package-summary)
 - [Vision](https://developers.google.com/android/reference/com/google/android/gms/vision/barcode/package-summary)
@@ -320,7 +320,7 @@ issues in Google Play Games on PC when they fail:
 - [Panorama](https://developers.google.com/android/reference/com/google/android/gms/panorama/package-summary)
 - [Places](https://developers.google.com/android/reference/com/google/android/gms/location/places/package-summary)
 - [Google+](https://developers.google.com/android/reference/com/google/android/gms/plus/package-summary)
-- [SafetyNet](https://developer.android.com/training/safetynet) (Deprecated, please fill the [interest form](https://services.google.com/fb/forms/play-integrity-api-eap-interest/) for opting-in to the upcoming [Play Integrity API](https://developer.android.com/google/play/integrity))
+- [SafetyNet](https://developer.android.com/privacy-and-security/safetynet.md.txt) (Deprecated, please fill the [interest form](https://services.google.com/fb/forms/play-integrity-api-eap-interest/) for opting-in to the upcoming [Play Integrity API](https://developer.android.com/google/play/integrity))
 - [Google Tag Manager](https://developers.google.com/tag-manager/android/v5)
 - [Wear OS](https://developers.google.com/android/reference/com/google/android/gms/wearable/package-summary)
 

@@ -30,15 +30,6 @@ Plot locations of interest on a map, and give users control over what they see o
 
 ## Latest news
 
-## Additional resources
-
-To learn more about requesting access to location information in your app, see the following additional resources:
-
-### Codelabs
-
-- [Location
-  in Android 10 with Kotlin](https://codelabs.developers.google.com/codelabs/while-in-use-location/#0): Learn how to request location on devices that run Android 10, including requesting location while the app is in use.
-
 ## Samples
 
 Location samples are part of [Android OS Platform Samples](https://github.com/android/platform-samples) . Refer to the [location module]() in Android OS platform Samples and follow [instructions](https://github.com/android/platform-samples#how-to-run) on how to run samples.

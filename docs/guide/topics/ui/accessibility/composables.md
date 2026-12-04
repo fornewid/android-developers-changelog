@@ -13,8 +13,6 @@ source: html-scrape
 
 
 
-
-
 **Note:** Documentation across [developer.android.com](/) is being refactored to
 show how to accomplish tasks with Compose. We recommend using Compose for your
 app, but you can still access the Views-specific information for the concepts

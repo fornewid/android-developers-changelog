@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/libraries/architecture/paging/v3-transf
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/paging/llms.txt
+
 When you [work with paged
 data](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data), you often need to
 transform the data stream as you load it. For example, you might need to filter
@@ -19,7 +21,7 @@ library](https://developer.android.com/topic/libraries/architecture/paging/v3-pa
 
 ## Apply basic transformations
 
-Because [`PagingData`](https://developer.android.com/reference/kotlin/androidx/paging/PagingData) is
+Because [`PagingData`](https://developer.android.com/reference/kotlin/androidx/paging/PagingData.md.txt) is
 encapsulated in a reactive stream, you can apply transform operations on the
 data incrementally between loading the data and presenting it.
 
@@ -28,15 +30,18 @@ place the transformations inside a
 [`map()`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/map.html)
 operation on the stream:
 
+
 ```kotlin
 pager.flow // Type is Flow<PagingData<User>>.
-  // Map the outer stream so that the transformations are applied to
-  // each new generation of PagingData.
-  .map { pagingData ->
-    // Transformations in this block are applied to the items
-    // in the paged data.
-}
+    // Map the outer stream so that the transformations are applied to
+    // each new generation of PagingData.
+    .map { pagingData ->
+        // Transformations in this block are applied to the items
+        // in the paged data.
+    }
 ```
+
+<br />
 
 ### Convert data
 
@@ -49,12 +54,15 @@ One common use case for this is to map a network or database layer object onto
 an object specifically used in the UI layer. The example below demonstrates how
 to apply this type of map operation:
 
+
 ```kotlin
 pager.flow // Type is Flow<PagingData<User>>.
-  .map { pagingData ->
-    pagingData.map { user -> UiModel(user) }
-  }
+    .map { pagingData ->
+        pagingData.map { user -> UiModel(user) }
+    }
 ```
+
+<br />
 
 Another common data conversion is taking an input from the user, such as a query
 string, and converting it to the request output to display. Setting this up
@@ -65,26 +73,32 @@ You can listen for the query input using a stream API. Keep the stream reference
 in your `ViewModel`. The UI layer should not have direct access to it; instead,
 define a function to notify the ViewModel of the user's query.
 
+
 ```kotlin
 private val queryFlow = MutableStateFlow("")
 
 fun onQueryChanged(query: String) {
-  queryFlow.value = query
+    queryFlow.value = query
 }
 ```
+
+<br />
 
 When the query value changes in the data stream, you can perform operations to
 convert the query value to the desired data type and return the result to the UI
 layer. The specific conversion function depends on the language and framework
 used, but they all provide similar functionality.
 
+
 ```kotlin
 val querySearchResults: Flow<User> = queryFlow.flatMapLatest { query ->
-  // The database query returns a Flow which is output through
-  // querySearchResults
-  userDatabase.searchBy(query)
+    // The database query returns a Flow which is output through
+    // querySearchResults.
+    userDatabase.searchBy(query)
 }
 ```
+
+<br />
 
 Using operations like `flatMapLatest` or `switchMap` ensures that only the
 latest results are returned to the UI. If the user changes their query input
@@ -102,12 +116,15 @@ filter applies to the `PagingData` object. Once the data is filtered out of the
 `PagingData`, the new `PagingData` instance is passed to the UI layer to
 display.
 
+
 ```kotlin
 pager.flow // Type is Flow<PagingData<User>>.
-  .map { pagingData ->
-    pagingData.filter { user -> !user.hiddenFromUi }
-  }
+    .map { pagingData ->
+        pagingData.filter { user -> !user.hiddenFromUi }
+    }
 ```
+
+<br />
 
 ## Add list separators
 
@@ -140,15 +157,18 @@ Suppose that you want to add separators to a paged list of `User` items. The
 following snippet shows how to create a base class where the instances can be
 either a `UserModel` or a `SeparatorModel`:
 
+
 ```kotlin
 sealed class UiModel {
-  class UserModel(val id: String, val label: String) : UiModel() {
-    constructor(user: User) : this(user.id, user.label)
-  }
+    class UserModel(val id: String, val label: String) : UiModel() {
+        constructor(user: User) : this(user.id, user.label)
+    }
 
-  class SeparatorModel(val description: String) : UiModel()
+    class SeparatorModel(val description: String) : UiModel()
 }
 ```
+
+<br />
 
 ### Transform the data stream
 
@@ -165,28 +185,31 @@ The following example shows transformation operations to update the
 `PagingData<User>` stream to a `PagingData<UiModel>` stream with separators
 added:
 
+
 ```kotlin
 pager.flow.map { pagingData: PagingData<User> ->
-  // Map outer stream, so you can perform transformations on
-  // each paging generation.
-  pagingData
-  .map { user ->
-    // Convert items in stream to UiModel.UserModel.
-    UiModel.UserModel(user)
-  }
-  .insertSeparators<UiModel.UserModel, UiModel> { before, after ->
-    when {
-      before == null -> UiModel.SeparatorModel("HEADER")
-      after == null -> UiModel.SeparatorModel("FOOTER")
-      shouldSeparate(before, after) -> UiModel.SeparatorModel(
-        "BETWEEN ITEMS $before AND $after"
-      )
-      // Return null to avoid adding a separator between two items.
-      else -> null
-    }
-  }
+    // Map outer stream, so you can perform transformations on
+    // each paging generation.
+    pagingData
+        .map { user ->
+            // Convert items in stream to UiModel.UserModel.
+            UiModel.UserModel(user)
+        }
+        .insertSeparators<UiModel.UserModel, UiModel> { before, after ->
+            when {
+                before == null -> UiModel.SeparatorModel("HEADER")
+                after == null -> UiModel.SeparatorModel("FOOTER")
+                shouldSeparate(before, after) -> UiModel.SeparatorModel(
+                    "BETWEEN ITEMS $before AND $after"
+                )
+                // Return null to avoid adding a separator between two items.
+                else -> null
+            }
+        }
 }
 ```
+
+<br />
 
 ### Handle separators in the UI
 
@@ -196,29 +219,32 @@ each emitted `UiModel`. When iterating through your paged data, use a `when`
 statement to call the appropriate composable. This lets you provide a distinct
 UI for data items and separators.
 
+
 ```kotlin
-@Composable fun UserList(pagingItems: LazyPagingItems) {
-  LazyColumn {
-    items(
-      count = pagingItems.itemCount,
-      key = { index ->
-        val item = pagingItems.peek(index)
-        when (item) {
-          is UiModel.UserModel -> item.user.id
-          is UiModel.SeparatorModel -> item.description
-          else -> index
+@Composable fun UserList(pagingItems: LazyPagingItems<UiModel>) {
+    LazyColumn {
+        items(
+            count = pagingItems.itemCount,
+            key = { index ->
+                val item = pagingItems.peek(index)
+                when (item) {
+                    is UiModel.UserModel -> item.user.id
+                    is UiModel.SeparatorModel -> item.description
+                    else -> index
+                }
+            }
+        ) { index ->
+            when (val item = pagingItems[index]) {
+                is UiModel.UserModel -> UserItemComposable(item.user)
+                is UiModel.SeparatorModel -> SeparatorComposable(item.description)
+                null -> PlaceholderComposable()
+            }
         }
-      }
-    ) { index ->
-      when (val item = pagingItems[index]) {
-        is UiModel.UserModel -> UserItemComposable(item.user)
-        is UiModel.SeparatorModel -> SeparatorComposable(item.description)
-        null -> PlaceholderComposable()
-      }
     }
-  }
 }
 ```
+
+<br />
 
 ## Avoid duplicate work
 
@@ -234,14 +260,17 @@ exposing the `Flow` to your composables.
 To manage the cache correctly, pass a `CoroutineScope` to `cachedIn()`, as shown
 in the following example using `viewModelScope`.
 
+
 ```kotlin
 pager.flow // Type is Flow<PagingData<User>>.
-  .map { pagingData ->
-    pagingData.filter { user -> !user.hiddenFromUi }
-      .map { user -> UiModel.UserModel(user) }
-  }
-  .cachedIn(viewModelScope)
+    .map { pagingData ->
+        pagingData.filter { user -> !user.hiddenFromUi }
+            .map { user -> UiModel.UserModel(user) }
+    }
+    .cachedIn(viewModelScope)
 ```
+
+<br />
 
 For more information on using `cachedIn()` with a stream of `PagingData`, see
 [Set up a stream of
@@ -256,15 +285,15 @@ To learn more about the Paging library, see the following additional resources:
 
 ### Documentation
 
-- [AndroidX Paging Library](https://developer.android.com/jetpack/androidx/releases/paging)
+- [AndroidX Paging Library](https://developer.android.com/jetpack/androidx/releases/paging.md.txt)
 
 ### Views content
 
-- [Transform data streams (Views)](https://developer.android.com/topic/libraries/architecture/views/paging/v3-transform-views)
+- [Transform data streams (Views)](https://developer.android.com/topic/libraries/architecture/views/paging/v3-transform-views.md.txt)
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Load and display paged data](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data)
-- [Test your Paging implementation](https://developer.android.com/topic/libraries/architecture/paging/test)
-- [Manage and present loading states](https://developer.android.com/topic/libraries/architecture/paging/load-state)
+- [Load and display paged data](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data.md.txt)
+- [Test your Paging implementation](https://developer.android.com/topic/libraries/architecture/paging/test.md.txt)
+- [Manage and present loading states](https://developer.android.com/topic/libraries/architecture/paging/load-state.md.txt)

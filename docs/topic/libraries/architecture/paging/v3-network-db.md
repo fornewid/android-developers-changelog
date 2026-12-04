@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/libraries/architecture/paging/v3-networ
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/paging/llms.txt
+
 Provide an improved user experience by making sure that your app can be used
 when network connections are unreliable or when the user is offline. One way to
 do this is to page from the network and from a local database at the same time.
@@ -17,22 +19,22 @@ library](https://developer.android.com/topic/libraries/architecture/paging/v3-pa
 ## Coordinate data loads
 
 The Paging library provides the
-[`RemoteMediator`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator) component
+[`RemoteMediator`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.md.txt) component
 for this use case. `RemoteMediator` acts as a signal from the Paging library
 when the app has run out of cached data. You can use this signal to load
 additional data from the network and store it in the local database, where a
-[`PagingSource`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource) can load it and
+[`PagingSource`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource.md.txt) can load it and
 provide it to the UI to display.
 
 When additional data is needed, the Paging library calls the
-[`load()`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator#load) method from
+[`load()`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.md.txt#load) method from
 the `RemoteMediator` implementation. This is a suspending function so it is safe
 to perform long-running work. This function typically fetches the new data from
 a network source and saves it to local storage.
 
 This process works with new data, but over time the data stored in the database
 requires invalidation, such as when the user manually triggers a refresh. This
-is represented by the [`LoadType`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType)
+is represented by the [`LoadType`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType.md.txt)
 property passed to the `load()` method. The `LoadType` informs the
 `RemoteMediator` whether it needs to refresh the existing data or fetch
 additional data that needs to be appended or prepended to the existing list.
@@ -44,15 +46,15 @@ users want to see in the appropriate order.
 
 When paging directly from the network, the `PagingSource` loads the data and
 returns a
-[`LoadResult`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource.LoadResult)
+[`LoadResult`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource.LoadResult.md.txt)
 object. The `PagingSource` implementation is passed to the
-[`Pager`](https://developer.android.com/reference/kotlin/androidx/paging/Pager) through the
+[`Pager`](https://developer.android.com/reference/kotlin/androidx/paging/Pager.md.txt) through the
 `pagingSourceFactory` parameter.
 
 As new data is required by the UI, the `Pager` calls the
-[`load()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource#load) method from the
+[`load()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource.md.txt#load) method from the
 `PagingSource` and returns a stream of
-[`PagingData`](https://developer.android.com/reference/kotlin/androidx/paging/PagingData) objects that
+[`PagingData`](https://developer.android.com/reference/kotlin/androidx/paging/PagingData.md.txt) objects that
 encapsulate the new data. Each `PagingData` object is typically cached in the
 `ViewModel` before being sent to the UI to display.
 ![](https://developer.android.com/static/topic/libraries/architecture/images/paging3-layered-lifecycle.png) **Figure 1.** Diagram of the lifecycle of Paging with PagingSource and RemoteMediator.
@@ -82,19 +84,22 @@ from the database into the UI.
 The first step is to use the [Room persistence
 library](https://developer.android.com/topic/libraries/architecture/room) to define a database that holds a
 local cache of paged data from the network data source. Start with an
-implementation of [`RoomDatabase`](https://developer.android.com/reference/kotlin/androidx/room/RoomDatabase)
+implementation of [`RoomDatabase`](https://developer.android.com/reference/kotlin/androidx/room/RoomDatabase.md.txt)
 as described in [Save data in a local database using
 Room](https://developer.android.com/training/data-storage/room).
 
 Next, define a Room entity to represent a table of list items as described in
-[Defining data using Room entities](https://developer.android.com/training/data-storage/room/defining-data).
+[Defining data using Room entities](https://developer.android.com/training/data-storage/room/defining-data.md.txt).
 Give it an `id` field as a primary key, as well as fields for any other
 information that your list items contain.
+
 
 ```kotlin
 @Entity(tableName = "users")
 data class User(val id: String, val label: String)
 ```
+
+<br />
 
 You must also define a data access object (DAO) for this Room entity as
 described in [Accessing data using Room
@@ -105,19 +110,23 @@ entity must include the following methods:
 - A method that takes the query string as a parameter and returns a `PagingSource` object for the list of results. This way, a `Pager` object can use this table as a source of paged data.
 - A `clearAll()` method that deletes all of the table's data.
 
+
 ```kotlin
 @Dao
 interface UserDao {
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
-  suspend fun insertAll(users: List<User>)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(users: List<User>)
 
-  @Query("SELECT * FROM users WHERE label LIKE :query")
-  fun pagingSource(query: String): PagingSource<Int, User>
+    @Query("SELECT * FROM users WHERE label LIKE :query")
+    fun pagingSource(query: String): PagingSource<Int, User>
 
-  @Query("DELETE FROM users")
-  suspend fun clearAll()
+    @Query("DELETE FROM users")
+    suspend fun clearAll()
+    // ...
 }
 ```
+
+<br />
 
 ### Implement a RemoteMediator
 
@@ -138,23 +147,26 @@ Create a `RemoteMediator<Key, Value>` implementation. The `Key` type and the
 selecting type parameters, see [Select key and value
 types](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data#key-value).
 
+
 ```kotlin
 @OptIn(ExperimentalPagingApi::class)
 class ExampleRemoteMediator(
-  private val query: String,
-  private val database: RoomDb,
-  private val networkService: ExampleBackendService
+    private val query: String,
+    private val database: RoomDb,
+    private val networkService: ExampleBackendService
 ) : RemoteMediator<Int, User>() {
-  val userDao = database.userDao()
+    val userDao = database.userDao()
 
-  override suspend fun load(
-    loadType: LoadType,
-    state: PagingState<Int, User>
-  ): MediatorResult {
-    // ...
-  }
+    override suspend fun load(
+        loadType: LoadType,
+        state: PagingState<Int, User>
+    ): MediatorResult {
+        // ...
+    }
 }
 ```
+
+<br />
 
 The `load()` method is responsible for updating the backing dataset and
 invalidating the `PagingSource`. Some libraries that support paging (like Room)
@@ -163,15 +175,15 @@ implement.
 
 The `load()` method takes in two parameters:
 
-- [`PagingState`](https://developer.android.com/reference/kotlin/androidx/paging/PagingState), which contains information about the pages loaded so far, the most recently accessed index, and the [`PagingConfig`](https://developer.android.com/reference/kotlin/androidx/paging/PagingConfig) object that you used to initialize the paging stream.
-- [`LoadType`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType), which indicates the type of the load: [`REFRESH`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType#REFRESH), [`APPEND`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType#APPEND), or [`PREPEND`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType#PREPEND).
+- [`PagingState`](https://developer.android.com/reference/kotlin/androidx/paging/PagingState.md.txt), which contains information about the pages loaded so far, the most recently accessed index, and the [`PagingConfig`](https://developer.android.com/reference/kotlin/androidx/paging/PagingConfig.md.txt) object that you used to initialize the paging stream.
+- [`LoadType`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType.md.txt), which indicates the type of the load: [`REFRESH`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType.md.txt#REFRESH), [`APPEND`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType.md.txt#APPEND), or [`PREPEND`](https://developer.android.com/reference/kotlin/androidx/paging/LoadType.md.txt#PREPEND).
 
 The return value of the `load()` method is a
-[`MediatorResult`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.MediatorResult)
+[`MediatorResult`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.MediatorResult.md.txt)
 object. `MediatorResult` can either be
-[`MediatorResult.Error`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.MediatorResult.Error)
+[`MediatorResult.Error`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.MediatorResult.Error.md.txt)
 (which includes the error description) or
-[`MediatorResult.Success`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.MediatorResult.Success)
+[`MediatorResult.Success`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.MediatorResult.Success.md.txt)
 (which includes a signal stating whether or not there is more data to load).
 
 The `load()` method must perform the following steps:
@@ -183,75 +195,78 @@ The `load()` method must perform the following steps:
    - If the load is successful and either the received list of items is empty or it is the last page index, then return `MediatorResult.Success(endOfPaginationReached = true)`. After the data is stored, invalidate the data source to notify the Paging library of the new data.
    - If the request causes an error, then return `MediatorResult.Error`.
 
+
 ```kotlin
 override suspend fun load(
-  loadType: LoadType,
-  state: PagingState<Int, User>
+    loadType: LoadType,
+    state: PagingState<Int, User>
 ): MediatorResult {
-  return try {
-    // The network load method takes an optional after=<user.id>
-    // parameter. For every page after the first, pass the last user
-    // ID to let it continue from where it left off. For REFRESH,
-    // pass null to load the first page.
-    val loadKey = when (loadType) {
-      LoadType.REFRESH -> null
-      // In this example, you never need to prepend, since REFRESH
-      // will always load the first page in the list. Immediately
-      // return, reporting end of pagination.
-      LoadType.PREPEND ->
-        return MediatorResult.Success(endOfPaginationReached = true)
-      LoadType.APPEND -> {
-        val lastItem = state.lastItemOrNull()
+    return try {
+        // The network load method takes an optional after=<user.id>
+        // parameter. For every page after the first, pass the last user
+        // ID to let it continue from where it left off. For REFRESH,
+        // pass null to load the first page.
+        val loadKey = when (loadType) {
+            LoadType.REFRESH -> null
+            // In this example, you never need to prepend, since REFRESH
+            // will always load the first page in the list. Immediately
+            // return, reporting end of pagination.
+            LoadType.PREPEND ->
+                return MediatorResult.Success(endOfPaginationReached = true)
+            LoadType.APPEND -> {
+                val lastItem = state.lastItemOrNull()
 
-        // You must explicitly check if the last item is null when
-        // appending, since passing null to networkService is only
-        // valid for initial load. If lastItem is null it means no
-        // items were loaded after the initial REFRESH and there are
-        // no more items to load.
-        if (lastItem == null) {
-          return MediatorResult.Success(
-            endOfPaginationReached = true
-          )
+                // You must explicitly check if the last item is null when
+                // appending, since passing null to networkService is only
+                // valid for initial load. If lastItem is null it means no
+                // items were loaded after the initial REFRESH and there are
+                // no more items to load.
+                if (lastItem == null) {
+                    return MediatorResult.Success(
+                        endOfPaginationReached = true
+                    )
+                }
+
+                lastItem.id
+            }
         }
 
-        lastItem.id
-      }
+        // Suspending network load via Retrofit. This doesn't need to be
+        // wrapped in a withContext(Dispatcher.IO) { ... } block since
+        // Retrofit's Coroutine CallAdapter dispatches on a worker
+        // thread.
+        val response = networkService.searchUsers(
+            query = query, after = loadKey
+        )
+
+        database.withTransaction {
+            if (loadType == LoadType.REFRESH) {
+                userDao.deleteByQuery(query)
+            }
+
+            // Insert new users into database, which invalidates the
+            // current PagingData, allowing Paging to present the updates
+            // in the DB.
+            userDao.insertAll(response.users)
+        }
+
+        MediatorResult.Success(
+            endOfPaginationReached = response.nextKey == null
+        )
+    } catch (e: IOException) {
+        MediatorResult.Error(e)
+    } catch (e: HttpException) {
+        MediatorResult.Error(e)
     }
-
-    // Suspending network load via Retrofit. This doesn't need to be
-    // wrapped in a withContext(Dispatcher.IO) { ... } block since
-    // Retrofit's Coroutine CallAdapter dispatches on a worker
-    // thread.
-    val response = networkService.searchUsers(
-      query = query, after = loadKey
-    )
-
-    database.withTransaction {
-      if (loadType == LoadType.REFRESH) {
-        userDao.deleteByQuery(query)
-      }
-
-      // Insert new users into database, which invalidates the
-      // current PagingData, allowing Paging to present the updates
-      // in the DB.
-      userDao.insertAll(response.users)
-    }
-
-    MediatorResult.Success(
-      endOfPaginationReached = response.nextKey == null
-    )
-  } catch (e: IOException) {
-    MediatorResult.Error(e)
-  } catch (e: HttpException) {
-    MediatorResult.Error(e)
-  }
 }
 ```
+
+<br />
 
 ### Define the initialize method
 
 `RemoteMediator` implementations can also override the
-[`initialize()`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator#initialize)
+[`initialize()`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.md.txt#initialize)
 method to check whether cached data is out of date and decide whether to trigger
 a remote refresh. This method runs before any loading is performed, so you can
 manipulate the database (for example, to clear old data) before triggering any
@@ -264,25 +279,27 @@ case is that the cached data is only valid for a certain period of time. The
 case the Paging library needs to fully refresh the data. Implementations of
 `initialize()` should return an `InitializeAction` as follows:
 
-- In cases where the local data needs to be fully refreshed, `initialize()` should return [`InitializeAction.LAUNCH_INITIAL_REFRESH`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.InitializeAction#LAUNCH_INITIAL_REFRESH). This causes the `RemoteMediator` to perform a remote refresh to fully reload the data. Any remote `APPEND` or `PREPEND` loads wait for the `REFRESH` load to succeed before proceeding.
-- In cases where the local data doesn't need to be refreshed, `initialize()` should return [`InitializeAction.SKIP_INITIAL_REFRESH`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.InitializeAction#SKIP_INITIAL_REFRESH). This causes the `RemoteMediator` to skip the remote refresh and load the cached data.
+- In cases where the local data needs to be fully refreshed, `initialize()` should return [`InitializeAction.LAUNCH_INITIAL_REFRESH`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.InitializeAction.md.txt#LAUNCH_INITIAL_REFRESH). This causes the `RemoteMediator` to perform a remote refresh to fully reload the data. Any remote `APPEND` or `PREPEND` loads wait for the `REFRESH` load to succeed before proceeding.
+- In cases where the local data doesn't need to be refreshed, `initialize()` should return [`InitializeAction.SKIP_INITIAL_REFRESH`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.InitializeAction.md.txt#SKIP_INITIAL_REFRESH). This causes the `RemoteMediator` to skip the remote refresh and load the cached data.
+
 
 ```kotlin
 override suspend fun initialize(): InitializeAction {
-  val cacheTimeout = TimeUnit.MILLISECONDS.convert(1, TimeUnit.HOURS)
-  return if (System.currentTimeMillis() - db.lastUpdated() <= cacheTimeout)
-  {
-    // Cached data is up-to-date, so there is no need to re-fetch
-    // from the network.
-    InitializeAction.SKIP_INITIAL_REFRESH
-  } else {
-    // Need to refresh cached data from network; returning
-    // LAUNCH_INITIAL_REFRESH here will also block RemoteMediator's
-    // APPEND and PREPEND from running until REFRESH succeeds.
-    InitializeAction.LAUNCH_INITIAL_REFRESH
-  }
+    val cacheTimeout = TimeUnit.MILLISECONDS.convert(1, TimeUnit.HOURS)
+    return if (System.currentTimeMillis() - db.lastUpdated() <= cacheTimeout) {
+        // Cached data is up-to-date, so there is no need to re-fetch
+        // from the network.
+        InitializeAction.SKIP_INITIAL_REFRESH
+    } else {
+        // Need to refresh cached data from network; returning
+        // LAUNCH_INITIAL_REFRESH here will also block RemoteMediator's
+        // APPEND and PREPEND from running until REFRESH succeeds.
+        InitializeAction.LAUNCH_INITIAL_REFRESH
+    }
 }
 ```
+
+<br />
 
 ### Create a Pager
 
@@ -293,15 +310,18 @@ there are two things you must do differently:
 - Instead of passing a `PagingSource` constructor directly, you must provide the query method that returns a `PagingSource` object from the DAO.
 - You must provide an instance of your `RemoteMediator` implementation as the `remoteMediator` parameter.
 
+
 ```kotlin
 val userDao = database.userDao()
 val pager = Pager(
-  config = PagingConfig(pageSize = 50)
-  remoteMediator = ExampleRemoteMediator(query, database, networkService)
+    config = PagingConfig(pageSize = 50),
+    remoteMediator = ExampleRemoteMediator(query, database, networkService)
 ) {
-  userDao.pagingSource(query)
+    userDao.pagingSource(query)
 }
 ```
+
+<br />
 
 ## Handle race conditions
 
@@ -360,84 +380,87 @@ item from the database and use its ID to load the next page of data. If there
 are no items in the database, then `endOfPaginationReached` is set to true,
 indicating that a data refresh is needed.
 
+
 ```kotlin
 @OptIn(ExperimentalPagingApi::class)
 class ExampleRemoteMediator(
-  private val query: String,
-  private val database: RoomDb,
-  private val networkService: ExampleBackendService
+    private val query: String,
+    private val database: RoomDb,
+    private val networkService: ExampleBackendService
 ) : RemoteMediator<Int, User>() {
-  val userDao = database.userDao()
+    val userDao = database.userDao()
 
-  override suspend fun load(
-    loadType: LoadType,
-    state: PagingState<Int, User>
-  ): MediatorResult {
-    return try {
-      // The network load method takes an optional String
-      // parameter. For every page after the first, pass the String
-      // token returned from the previous page to let it continue
-      // from where it left off. For REFRESH, pass null to load the
-      // first page.
-      val loadKey = when (loadType) {
-        LoadType.REFRESH -> null
-        // In this example, you never need to prepend, since REFRESH
-        // will always load the first page in the list. Immediately
-        // return, reporting end of pagination.
-        LoadType.PREPEND -> return MediatorResult.Success(
-          endOfPaginationReached = true
-        )
-        // Get the last User object id for the next RemoteKey.
-        LoadType.APPEND -> {
-          val lastItem = state.lastItemOrNull()
+    override suspend fun load(
+        loadType: LoadType,
+        state: PagingState<Int, User>
+    ): MediatorResult {
+        return try {
+            // The network load method takes an optional String
+            // parameter. For every page after the first, pass the String
+            // token returned from the previous page to let it continue
+            // from where it left off. For REFRESH, pass null to load the
+            // first page.
+            val loadKey = when (loadType) {
+                LoadType.REFRESH -> null
+                // In this example, you never need to prepend, since REFRESH
+                // will always load the first page in the list. Immediately
+                // return, reporting end of pagination.
+                LoadType.PREPEND -> return MediatorResult.Success(
+                    endOfPaginationReached = true
+                )
+                // Get the last User object id for the next RemoteKey.
+                LoadType.APPEND -> {
+                    val lastItem = state.lastItemOrNull()
 
-          // You must explicitly check if the last item is null when
-          // appending, since passing null to networkService is only
-          // valid for initial load. If lastItem is null it means no
-          // items were loaded after the initial REFRESH and there are
-          // no more items to load.
-          if (lastItem == null) {
-            return MediatorResult.Success(
-              endOfPaginationReached = true
+                    // You must explicitly check if the last item is null when
+                    // appending, since passing null to networkService is only
+                    // valid for initial load. If lastItem is null it means no
+                    // items were loaded after the initial REFRESH and there are
+                    // no more items to load.
+                    if (lastItem == null) {
+                        return MediatorResult.Success(
+                            endOfPaginationReached = true
+                        )
+                    }
+
+                    lastItem.id
+                }
+            }
+
+            // Suspending network load via Retrofit. This doesn't need to
+            // be wrapped in a withContext(Dispatcher.IO) { ... } block
+            // since Retrofit's Coroutine CallAdapter dispatches on a
+            // worker thread.
+            val response = networkService.searchUsers(query, loadKey)
+
+            // Store loaded data, and next key in transaction, so that
+            // they're always consistent.
+            database.withTransaction {
+                if (loadType == LoadType.REFRESH) {
+                    userDao.deleteByQuery(query)
+                }
+
+                // Insert new users into database, which invalidates the
+                // current PagingData, allowing Paging to present the updates
+                // in the DB.
+                userDao.insertAll(response.users)
+            }
+
+            // End of pagination has been reached if no users are returned from the
+            // service.
+            MediatorResult.Success(
+                endOfPaginationReached = response.users.isEmpty()
             )
-          }
-
-          lastItem.id
+        } catch (e: IOException) {
+            MediatorResult.Error(e)
+        } catch (e: HttpException) {
+            MediatorResult.Error(e)
         }
-      }
-
-      // Suspending network load via Retrofit. This doesn't need to
-      // be wrapped in a withContext(Dispatcher.IO) { ... } block
-      // since Retrofit's Coroutine CallAdapter dispatches on a
-      // worker thread.
-      val response = networkService.searchUsers(query, loadKey)
-
-      // Store loaded data, and next key in transaction, so that
-      // they're always consistent.
-      database.withTransaction {
-        if (loadType == LoadType.REFRESH) {
-          userDao.deleteByQuery(query)
-        }
-
-        // Insert new users into database, which invalidates the
-        // current PagingData, allowing Paging to present the updates
-        // in the DB.
-        userDao.insertAll(response.users)
-      }
-
-      // End of pagination has been reached if no users are returned from the
-      // service
-      MediatorResult.Success(
-        endOfPaginationReached = response.users.isEmpty()
-      )
-    } catch (e: IOException) {
-      MediatorResult.Error(e)
-    } catch (e: HttpException) {
-      MediatorResult.Error(e)
     }
-  }
 }
 ```
+
+<br />
 
 ### Page keys
 
@@ -450,122 +473,131 @@ When remote keys are not directly associated with list items, it is best to
 store them in a separate table in the local database. Define a Room entity that
 represents a table of remote keys:
 
+
 ```kotlin
 @Entity(tableName = "remote_keys")
 data class RemoteKey(val label: String, val nextKey: String?)
 ```
 
+<br />
+
 You must also define a DAO for the `RemoteKey` entity:
+
 
 ```kotlin
 @Dao
 interface RemoteKeyDao {
-  @Insert(onConflict = OnConflictStrategy.REPLACE)
-  suspend fun insertOrReplace(remoteKey: RemoteKey)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertOrReplace(remoteKey: RemoteKey)
 
-  @Query("SELECT * FROM remote_keys WHERE label = :query")
-  suspend fun remoteKeyByQuery(query: String): RemoteKey
+    @Query("SELECT * FROM remote_keys WHERE label = :query")
+    suspend fun remoteKeyByQuery(query: String): RemoteKey
 
-  @Query("DELETE FROM remote_keys WHERE label = :query")
-  suspend fun deleteByQuery(query: String)
+    @Query("DELETE FROM remote_keys WHERE label = :query")
+    suspend fun deleteByQuery(query: String)
 }
 ```
+
+<br />
 
 #### Load with remote keys
 
 When your `load()` method needs to manage remote page keys, you must define it
-differently in the following ways as compared to [basic usage](https://developer.android.com/topic/libraries/architecture/paging/v3-network-db#basic-usage) of
+differently in the following ways as compared to [basic usage](https://developer.android.com/topic/libraries/architecture/paging/v3-network-db.md.txt#basic-usage) of
 `RemoteMediator`:
 
 - Include an additional property that holds a reference to the DAO for your remote key table.
 - Determine which key to load next by querying the remote key table instead of using `PagingState`.
 - Insert or store the returned remote key from the network data source in addition to the paged data itself.
 
+
 ```kotlin
 @OptIn(ExperimentalPagingApi::class)
 class ExampleRemoteMediator(
-  private val query: String,
-  private val database: RoomDb,
-  private val networkService: ExampleBackendService
+    private val query: String,
+    private val database: RoomDb,
+    private val networkService: ExampleBackendService
 ) : RemoteMediator<Int, User>() {
-  val userDao = database.userDao()
-  val remoteKeyDao = database.remoteKeyDao()
+    val userDao = database.userDao()
+    val remoteKeyDao = database.remoteKeyDao()
 
-  override suspend fun load(
-    loadType: LoadType,
-    state: PagingState<Int, User>
-  ): MediatorResult {
-    return try {
-      // The network load method takes an optional String
-      // parameter. For every page after the first, pass the String
-      // token returned from the previous page to let it continue
-      // from where it left off. For REFRESH, pass null to load the
-      // first page.
-      val loadKey = when (loadType) {
-        LoadType.REFRESH -> null
-        // In this example, you never need to prepend, since REFRESH
-        // will always load the first page in the list. Immediately
-        // return, reporting end of pagination.
-        LoadType.PREPEND -> return MediatorResult.Success(
-          endOfPaginationReached = true
-        )
-        // Query remoteKeyDao for the next RemoteKey.
-        LoadType.APPEND -> {
-          val remoteKey = database.withTransaction {
-            remoteKeyDao.remoteKeyByQuery(query)
-          }
+    override suspend fun load(
+        loadType: LoadType,
+        state: PagingState<Int, User>
+    ): MediatorResult {
+        return try {
+            // The network load method takes an optional String
+            // parameter. For every page after the first, pass the String
+            // token returned from the previous page to let it continue
+            // from where it left off. For REFRESH, pass null to load the
+            // first page.
+            val loadKey = when (loadType) {
+                LoadType.REFRESH -> null
+                // In this example, you never need to prepend, since REFRESH
+                // will always load the first page in the list. Immediately
+                // return, reporting end of pagination.
+                LoadType.PREPEND -> return MediatorResult.Success(
+                    endOfPaginationReached = true
+                )
+                // Query remoteKeyDao for the next RemoteKey.
+                LoadType.APPEND -> {
+                    val remoteKey = database.withTransaction {
+                        remoteKeyDao.remoteKeyByQuery(query)
+                    }
 
-          // You must explicitly check if the page key is null when
-          // appending, since null is only valid for initial load.
-          // If you receive null for APPEND, that means you have
-          // reached the end of pagination and there are no more
-          // items to load.
-          if (remoteKey.nextKey == null) {
-            return MediatorResult.Success(
-              endOfPaginationReached = true
+                    // You must explicitly check if the page key is null when
+                    // appending, since null is only valid for initial load.
+                    // If you receive null for APPEND, that means you have
+                    // reached the end of pagination and there are no more
+                    // items to load.
+                    if (remoteKey.nextKey == null) {
+                        return MediatorResult.Success(
+                            endOfPaginationReached = true
+                        )
+                    }
+
+                    remoteKey.nextKey
+                }
+            }
+
+            // Suspending network load via Retrofit. This doesn't need to
+            // be wrapped in a withContext(Dispatcher.IO) { ... } block
+            // since Retrofit's Coroutine CallAdapter dispatches on a
+            // worker thread.
+            val response = networkService.searchUsers(query, loadKey)
+
+            // Store loaded data, and next key in transaction, so that
+            // they're always consistent.
+            database.withTransaction {
+                if (loadType == LoadType.REFRESH) {
+                    remoteKeyDao.deleteByQuery(query)
+                    userDao.deleteByQuery(query)
+                }
+
+                // Update RemoteKey for this query.
+                remoteKeyDao.insertOrReplace(
+                    RemoteKey(query, response.nextKey)
+                )
+
+                // Insert new users into database, which invalidates the
+                // current PagingData, allowing Paging to present the updates
+                // in the DB.
+                userDao.insertAll(response.users)
+            }
+
+            MediatorResult.Success(
+                endOfPaginationReached = response.nextKey == null
             )
-          }
-
-          remoteKey.nextKey
+        } catch (e: IOException) {
+            MediatorResult.Error(e)
+        } catch (e: HttpException) {
+            MediatorResult.Error(e)
         }
-      }
-
-      // Suspending network load via Retrofit. This doesn't need to
-      // be wrapped in a withContext(Dispatcher.IO) { ... } block
-      // since Retrofit's Coroutine CallAdapter dispatches on a
-      // worker thread.
-      val response = networkService.searchUsers(query, loadKey)
-
-      // Store loaded data, and next key in transaction, so that
-      // they're always consistent.
-      database.withTransaction {
-        if (loadType == LoadType.REFRESH) {
-          remoteKeyDao.deleteByQuery(query)
-          userDao.deleteByQuery(query)
-        }
-
-        // Update RemoteKey for this query.
-        remoteKeyDao.insertOrReplace(
-          RemoteKey(query, response.nextKey)
-        )
-
-        // Insert new users into database, which invalidates the
-        // current PagingData, allowing Paging to present the updates
-        // in the DB.
-        userDao.insertAll(response.users)
-      }
-
-      MediatorResult.Success(
-        endOfPaginationReached = response.nextKey == null
-      )
-    } catch (e: IOException) {
-      MediatorResult.Error(e)
-    } catch (e: HttpException) {
-      MediatorResult.Error(e)
     }
-  }
 }
 ```
+
+<br />
 
 ## Refresh in place
 
@@ -578,7 +610,7 @@ into the local database, then you must provide support for resuming pagination
 starting at the anchor, the user's scroll position. Room's `PagingSource`
 implementation handles this for you, but if you're not using Room you can do
 this by overriding
-[`PagingSource.getRefreshKey()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource#getrefreshkey).
+[`PagingSource.getRefreshKey()`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource.md.txt#getrefreshkey).
 For an example implementation of `getRefreshKey()`, see [Define the
 PagingSource](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data#pagingsource).
 
@@ -594,11 +626,11 @@ To learn more about the Paging library, see the following additional resources:
 
 ### Views content
 
-- [Page from network and database (Views)](https://developer.android.com/topic/libraries/architecture/views/paging/v3-network-db-views)
+- [Page from network and database (Views)](https://developer.android.com/topic/libraries/architecture/views/paging/v3-network-db-views.md.txt)
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Load and display paged data](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data)
-- [Test your Paging implementation](https://developer.android.com/topic/libraries/architecture/paging/test)
-- [Migrate to Paging 3](https://developer.android.com/topic/libraries/architecture/paging/v3-migration)
+- [Load and display paged data](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data.md.txt)
+- [Test your Paging implementation](https://developer.android.com/topic/libraries/architecture/paging/test.md.txt)
+- [Migrate to Paging 3](https://developer.android.com/topic/libraries/architecture/paging/v3-migration.md.txt)

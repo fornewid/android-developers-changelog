@@ -4,12 +4,14 @@ url: https://developer.android.com/develop/devices/assistant/intents-assistant-n
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 Gemini and Google Assistant uses three different formats of intents that your
 navigation app can support.
 You can achieve interoperability and integrate your app and Gemini or Google
 Assistant by declaring the intent filters detailed in this page in your app's
 manifest. To learn more about intents, see
-[`Intent`](https://developer.android.com/reference/android/content/Intent).
+[`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt).
 
 The Gemini or Google Assistant navigation app `Intent` class supports the
 following intents:
@@ -32,7 +34,7 @@ you're passing. Some parameters are always supplied in the data. This means you
 can expect them to always have an explicit value. Optional
 parameters, however, don't always have a value set in the data.
 For more information, see
-[Data test](https://developer.android.com/guide/components/intents-filters#DataTest).
+[Data test](https://developer.android.com/guide/components/intents-filters.md.txt#DataTest).
 
 ### Offline intents
 
@@ -81,19 +83,23 @@ intents.
 
 **All form factors except Android Auto and Android Automotive OS:**
 
-    <intent-filter>
-      <action android:name="android.intent.action.NAVIGATE" />
-      <category android:name="android.intent.category.DEFAULT"/>
-      <data android:scheme="geo" />
-    </intent-filter>
+```xml
+<intent-filter>
+  <action android:name="android.intent.action.NAVIGATE" />
+  <category android:name="android.intent.category.DEFAULT"/>
+  <data android:scheme="geo" />
+</intent-filter>
+```
 
 **Android Auto and Android Automotive OS:**
 
-    <intent-filter>
-      <action android:name="androidx.car.app.action.NAVIGATE" />
-      <category android:name="android.intent.category.DEFAULT"/>
-      <data android:scheme="geo" />
-    </intent-filter>
+```xml
+<intent-filter>
+  <action android:name="androidx.car.app.action.NAVIGATE" />
+  <category android:name="android.intent.category.DEFAULT"/>
+  <data android:scheme="geo" />
+</intent-filter>
+```
 
 ### Supplied parameters
 
@@ -140,7 +146,7 @@ Defines the user intent. If this parameter isn't set, then the default user
 intent is considered as `navigation`.
 
 > [!NOTE]
-> **Note:** This is different from the [`Intent`](https://developer.android.com/reference/android/content/Intent#intent-structure) class available in Android.
+> **Note:** This is different from the [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt#intent-structure) class available in Android.
 
 **Parameter key:** `intent`  
 
@@ -155,7 +161,7 @@ intent is considered as `navigation`.
 with the current coordinates \[47.6, -122.2\].
 
 > [!TIP]
-> **Tip:** You can use the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator) to test these intents.
+> **Tip:** You can use the [Android Automotive OS emulator](https://developer.android.com/training/cars/testing/emulator.md.txt) to test these intents.
 
 #### Avoid
 
@@ -226,7 +232,7 @@ The `Intent` class uses the following format for search intents:
 **Suggested app behavior:** Open a list of locations that fit the user query.
 
 > [!TIP]
-> **Tip:** Navigation app intent and search intent have different action types. Navigation is [`ACTION_NAVIGATE`](https://developer.android.com/reference/androidx/car/app/CarContext#ACTION_NAVIGATE()) while Search is [`ACTION_VIEW`](https://developer.android.com/reference/android/content/Intent#ACTION_VIEW) as outlined in the [Manifest intent filters](https://developer.android.com/develop/devices/assistant/intents-assistant-nav-app#search-intent-manifest).
+> **Tip:** Navigation app intent and search intent have different action types. Navigation is [`ACTION_NAVIGATE`](https://developer.android.com/reference/androidx/car/app/CarContext.md.txt#ACTION_NAVIGATE()) while Search is [`ACTION_VIEW`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_VIEW) as outlined in the [Manifest intent filters](https://developer.android.com/develop/devices/assistant/intents-assistant-nav-app.md.txt#search-intent-manifest).
 
 ### Manifest intent filters
 
@@ -234,11 +240,13 @@ Declare the following intent format in your app's manifest file so that
 Gemini or Google Assistant knows that your navigation app can receive search
 intents:
 
-    <intent-filter>
-      <action android:name="android.intent.action.VIEW" />
-      <category android:name="android.intent.category.DEFAULT"/>
-      <data android:scheme="geo" />
-    </intent-filter>
+```xml
+<intent-filter>
+  <action android:name="android.intent.action.VIEW" />
+  <category android:name="android.intent.category.DEFAULT"/>
+  <data android:scheme="geo" />
+</intent-filter>
+```
 
 ### Supplied parameters
 
@@ -284,11 +292,13 @@ Declare the following intent format in your app's manifest file to let
 Gemini or Google Assistant know that your navigation app can receive custom
 action intents.
 
-    <intent-filter>
-      <action android:name="android.intent.action.VIEW" />
-      <category android:name="android.intent.category.DEFAULT"/>
-      <data android:scheme="geo.action" />
-    </intent-filter>
+```html
+<intent-filter>
+  <action android:name="android.intent.action.VIEW" />
+  <category android:name="android.intent.category.DEFAULT"/>
+  <data android:scheme="geo.action" />
+</intent-filter>
+```
 
 ### Supplied parameters
 
@@ -327,8 +337,10 @@ query:
 
 **Key-value pair:**
 
-    "act": "report_crash"
-    "road_direction": other_side"
+```xml
+"act": "report_crash"
+"road_direction": other_side"
+```
 
 Every custom action always has an `act` parameter as the key. In the
 aforementioned example code, some actions can have additional key-value pairs.
@@ -413,9 +425,9 @@ action the user is trying to fulfill on the navigation app.
 To help ensure that Gemini can provide accurate, real-time information to the
 user when they ask about their trip status, your app must provide navigation
 metadata using the
-[`NavigationManager`](https://developer.android.com/reference/androidx/car/app/navigation/NavigationManager)
+[`NavigationManager`](https://developer.android.com/reference/androidx/car/app/navigation/NavigationManager.md.txt)
 car service. In particular, your app needs to provide the capabilities and the
 user consent to share the information with Gemini using
-[`NavigationManager.setVoiceAssistantCapabilities`](https://developer.android.com/reference/androidx/car/app/navigation/NavigationManager#setVoiceAssistantCapabilities(androidx.car.app.navigation.model.NavigationVoiceAssistantCapabilities)).
+[`NavigationManager.setVoiceAssistantCapabilities`](https://developer.android.com/reference/androidx/car/app/navigation/NavigationManager.md.txt#setVoiceAssistantCapabilities(androidx.car.app.navigation.model.NavigationVoiceAssistantCapabilities)).
 For implementation guidance, see
-[Communicate navigation metadata](https://developer.android.com/training/cars/apps/navigation#communicate-navigation-metadata).
+[Communicate navigation metadata](https://developer.android.com/training/cars/apps/navigation.md.txt#communicate-navigation-metadata).

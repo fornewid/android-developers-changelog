@@ -865,10 +865,6 @@ To learn more about Jetpack DataStore, see the following additional resources:
 
 - [Prefer Storing Data with Jetpack DataStore](https://android-developers.googleblog.com/2020/09/prefer-storing-data-with-jetpack.html)
 
-### Codelabs
-
-- [Working with Proto DataStore](https://developer.android.com/codelabs/android-proto-datastore)
-
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off

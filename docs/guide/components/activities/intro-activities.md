@@ -14,7 +14,7 @@ stages of its lifecycle.
 This document introduces the concept of activities, and then provides some
 lightweight guidance about how to work with them. For additional information
 about best practices in architecting your app, see
-[Guide to app architecture](https://developer.android.com/topic/libraries/architecture/guide).
+[Guide to app architecture](https://developer.android.com/topic/architecture.md.txt).
 
 ## The concept of activities
 
@@ -238,7 +238,7 @@ You use a series of callbacks to handle transitions between states. The
 following sections introduce these callbacks. In a Compose app, hooking directly
 into these callbacks is not recommended. Instead, use the Lifecycle API to
 observe state changes. For more information, see [Integrate lifecycle with
-Compose](https://developer.android.com/topic/libraries/architecture/compose).
+Compose](https://developer.android.com/topic/libraries/architecture/lifecycle).
 
 ### onCreate
 
@@ -297,7 +297,7 @@ focus, the user expects their UI to continue updating.
 
 You should **not** use [`onPause`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onpause) to save application or user data, make
 network calls, or execute database transactions. For information about saving
-data, see [Saving and restoring transient UI state](https://developer.android.com/guide/components/activities/activity-lifecycle.md.txt#saras).
+data, see [Saving and restoring transient UI state](https://developer.android.com/guide/components/activities/activity-lifecycle.md.txt#saving-and).
 
 Once [`onPause`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onpause) finishes executing, the next callback is either
 [`onStop`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onstop) or [`onResume`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onresume), depending on what happens after the activity

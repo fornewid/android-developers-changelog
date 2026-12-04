@@ -8,8 +8,8 @@ A style resource defines the format and look for a UI.
 A style can be applied to an individual `View` (from within a layout file) or to
 an entire `Activity` or application (from within the manifest file).
 
-For more information about creating and applying styles, please read
-[Styles and Themes](https://developer.android.com/guide/topics/ui/themes).
+For more information about creating and applying styles, see
+[Styles and Themes](https://developer.android.com/develop/ui/views/theming/themes.md.txt).
 
 **Note:** A style is a simple resource that is referenced
 using the value provided in the `name` attribute (not the name of the XML file). As
@@ -40,6 +40,7 @@ syntax:
         </style>
     </resources>
     ```
+
 
 elements:
 :
@@ -80,8 +81,8 @@ example:
     XML file for the style (saved in `res/values/`):
     :
 
+
         ```xml
-        <?xml version="1.0" encoding="utf-8"?>
         <resources>
             <style name="CustomText" parent="@style/Text">
                 <item name="android:textSize">20sp</item>

@@ -15,8 +15,6 @@ source: md.txt
 ## Codelabs
 
 - 
-- [Working with Proto
-  DataStore](https://developer.android.com/codelabs/android-proto-datastore)
 - [Advanced WorkManager](https://developer.android.com/codelabs/android-adv-workmanager)
 
 ## Training

@@ -27,14 +27,17 @@ and more generic API.
 calling other composables within it. For example, consider how `Card` contains a
 call to `Text` in the following minimal example:
 
+
 ```kotlin
 @Composable
 fun CardMinimalExample() {
-    Card() {
+    Card {
         Text(text = "Hello, world!")
     }
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** By default, a `Card` wraps its content in a `Column` composable and places each item inside the card below the previous one.
@@ -160,7 +163,7 @@ Cards don't come with inherent scroll or dismiss actions, but can integrate into
 composables offering these features. For example, to implement swipe to dismiss
 on a card, integrate it with the [`SwipeToDismiss`](https://developer.android.com/reference/kotlin/androidx/compose/material3/SwipeToDismissBox.composable.md.txt) composable. To integrate
 with scroll, use scroll modifiers such as [`verticalScroll`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/verticalScroll.modifier.md.txt#(androidx.compose.ui.Modifier).verticalScroll(androidx.compose.foundation.ScrollState,kotlin.Boolean,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean)). See the [Scroll
-documentation](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/scroll) for more information.
+documentation](https://developer.android.com/develop/ui/compose/touch-input/scroll/scroll-modifiers) for more information.
 
 ## Additional resources
 

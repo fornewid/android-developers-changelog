@@ -8,7 +8,7 @@ source: md.txt
 
 **Note:** With the release of Android 9.0 (API level 28) there is
 a new version of the support library called
-[AndroidX](https://developer.android.com/jetpack/androidx.md.txt) which is part of [Jetpack](https://developer.android.com/jetpack).
+[AndroidX](https://developer.android.com/jetpack/androidx.md.txt) which is part of [Jetpack](https://developer.android.com/jetpack.md.txt).
 The AndroidX library
 contains the existing support library and also includes the latest Jetpack components.
 

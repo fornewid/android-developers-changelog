@@ -99,7 +99,7 @@ Supporting different form factors often requires specific ABIs, assets, librarie
 You can also use [Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery), Google Play's solution for delivering large amounts of game assets with flexible delivery methods and high performance.
 
 > [!NOTE]
-> **Note:** For apps that target Android 16 (API level 36), the system ignores screen orientation, aspect ratio, and app resizablility restrictions to improve the layout of apps on form factors with smallest width \>= 600dp. See [App
+> **Note:** For apps that target Android 16 (API level 36), the system ignores screen orientation, aspect ratio, and app resizability restrictions to improve the layout of apps on form factors with smallest width \>= 600dp. See [App
 > orientation, aspect ratio, and resizability](https://developer.android.com/develop/ui/compose/layouts/adaptive/app-orientation-aspect-ratio-resizability).
 
 ## Explore games by form factor

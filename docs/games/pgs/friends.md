@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/friends
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Use the Friends APIs to complement and enhance your existing in-game friends system
 and other social systems your game may access. This lets you enable players to:
 
@@ -50,10 +52,10 @@ icon next to these friends, which shows the other player's profile when pressed,
 so your users can know who the friends are.
 
 When using the friends list from a backend server,
-[load it securely](https://developer.android.com/games/pgs/signin#secure-access)
+[load it securely](https://developer.android.com/games/pgs/android/server-access.md.txt)
 using the REST API rather than passing the result of the Android API. Make sure
 to use the player ID returned by
-[`players.get(me)`](https://developer.android.com/games/services/web/api/rest/v1/players/get)
+[`players.get(me)`](https://developer.android.com/games/services/web/api/rest/v1/players/get.md.txt)
 in the REST API for the currently authenticated player, as this will be consistent
 with the ID seen by other players.
 
@@ -90,7 +92,7 @@ application, and if the users are friends in Play Games. To support this
 feature, the game exposes a control to the user. This control uses the
 `collection` argument to select the social view of the leaderboard. To learn
 more, see the section on
-[public and social leaderboards](https://developer.android.com/games/pgs/leaderboards#public_and_social_leaderboards).
+[public and social leaderboards](https://developer.android.com/games/pgs/leaderboards.md.txt#public-social-leaderboards).
 
 If you implement the social leaderboards collection, the call to load the
 leaderboard scores may return a consent-required resolution exception similar to
@@ -107,5 +109,5 @@ Before you start to use the Friends APIs, do the following:
 - Download and review a code sample:
   - [Java](https://github.com/playgameservices/android-basic-samples)
   - [Unity sample app](https://github.com/playgameservices/play-games-plugin-for-unity/tree/master/Samples/SmokeTest) using the [Unity plugin](https://github.com/playgameservices/play-games-plugin-for-unity)
-- Familiarize yourself with the recommendations described in the [Quality Checklist](https://developer.android.com/games/pgs/quality#friends).
-- Implement the [Friends APIs in a Java client](https://developer.android.com/games/pgs/android/friends).
+- Familiarize yourself with the recommendations described in the [Quality Checklist](https://developer.android.com/games/pgs/quality.md.txt#friends).
+- Implement the [Friends APIs in a Java client](https://developer.android.com/games/pgs/android/friends.md.txt).

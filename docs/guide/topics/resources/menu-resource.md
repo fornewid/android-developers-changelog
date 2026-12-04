@@ -7,7 +7,7 @@ source: md.txt
 A menu resource defines an application menu---an options menu, context menu, or submenu---that
 can be inflated with `MenuInflater`.
 
-For a guide to using menus, see [Add menus](https://developer.android.com/guide/topics/ui/menus).
+For a guide to using menus, see [Add menus](https://developer.android.com/develop/ui/views/components/menus.md.txt).
 
 file location:
 :   `res/menu/filename.xml`  
@@ -104,7 +104,7 @@ elements:
             callback to `onOptionsItemSelected()`. See the
             example at the end of this page.
 
-            **Warning:** If you obfuscate your code using [ProGuard](https://developer.android.com/tools/help/proguard) or a similar tool,
+            **Warning:** If you obfuscate your code using [ProGuard](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) or a similar tool,
             be sure to exclude the method you specify in this attribute from renaming, because it can break the
             functionality.
 
@@ -124,7 +124,7 @@ elements:
             | `collapseActionView` | The action view associated with this action item (as declared by `android:actionLayout` or `android:actionViewClass`) is collapsible. Introduced in API level 14. |
 
 
-            See [Add the app bar](https://developer.android.com/training/appbar)
+            See [Add the app bar](https://developer.android.com/develop/ui/views/components/appbar.md.txt)
             for more information.
 
             Introduced in API level 11.
@@ -133,7 +133,7 @@ elements:
         :   *Layout resource* . A layout to use as the action view.
 
             For more information, see [Use action
-            views and action providers](https://developer.android.com/training/appbar/action-views).
+            views and action providers](https://developer.android.com/develop/ui/views/components/appbar/action-views).
 
             Introduced in API level 11.
 
@@ -143,9 +143,9 @@ elements:
             `"android.widget.SearchView"` to use `SearchView` as an action view.
 
             For more information, see [Use action
-            views and action providers](https://developer.android.com/training/appbar/action-views).
+            views and action providers](https://developer.android.com/develop/ui/views/components/appbar/action-views).
 
-            **Warning:** If you obfuscate your code using [ProGuard](https://developer.android.com/tools/help/proguard) or a similar tool,
+            **Warning:** If you obfuscate your code using [ProGuard](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) or a similar tool,
             be sure to exclude the class you specify in this attribute from renaming, because it can break the
             functionality.
 
@@ -156,9 +156,9 @@ elements:
             `"android.widget.ShareActionProvider"` to use `ShareActionProvider`.
 
             For more information, see [Use action
-            views and action providers](https://developer.android.com/training/appbar/action-views).
+            views and action providers](https://developer.android.com/develop/ui/views/components/appbar/action-views).
 
-            **Warning:** If you obfuscate your code using [ProGuard](https://developer.android.com/tools/help/proguard) or a similar tool,
+            **Warning:** If you obfuscate your code using [ProGuard](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) or a similar tool,
             be sure to exclude the class you specify in this attribute from renaming, because it can break the
             functionality.
 
@@ -299,6 +299,7 @@ elements:
 example:
 :   XML file saved at `res/menu/example_menu.xml`:
 
+
     ```xml
     <menu xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto">
@@ -330,7 +331,6 @@ example:
     The following application code inflates the menu from the `onCreateOptionsMenu(Menu)` callback and also declares the on-click
     callback for two of the items:
 
-    ### Kotlin
 
     ```kotlin
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -339,22 +339,6 @@ example:
     }
 
     fun onGroupItemClick(item: MenuItem) {
-        // One of the group items (using the onClick attribute) was clicked.
-        // The item parameter passed here indicates which item it is.
-        // All other menu item clicks are handled by Activity.onOptionsItemSelected.
-    }
-    ```
-
-    ### Java
-
-    ```java
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.example_menu, menu);
-        return true;
-    }
-
-    public void onGroupItemClick(MenuItem item) {
         // One of the group items (using the onClick attribute) was clicked.
         // The item parameter passed here indicates which item it is.
         // All other menu item clicks are handled by Activity.onOptionsItemSelected.

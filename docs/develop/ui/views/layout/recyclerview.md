@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/develop/ui/llms.txt
 
 # Create dynamic lists with RecyclerView
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
 
 
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to work with layouts in Compose. [Lazy Lists and Grids →](https://developer.android.com/jetpack/compose/lists#lazy) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)

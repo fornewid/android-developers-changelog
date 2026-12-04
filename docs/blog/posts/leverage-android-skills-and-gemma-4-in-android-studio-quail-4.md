@@ -86,7 +86,7 @@ The Android Studio Quail 4 release continues our focus on accelerating developer
 
 Android Studio Quail 4 is now available in the stable channel. Ditch the manual configuration, multitask across parallel threads, and build with expert-grounded AI intelligence.
 
-👉[**Download Android Studio Quail 4 Stable Today**](https://developer.android.com/studio)
+👉[**Download Android Studio Quail 4 Stable Today**](https://developer.android.com/studio.md.txt)
 
 As always, your feedback shapes the future of Android development. Please check out[known issues](https://developer.android.com/studio/known-issues.md.txt) or file bug reports and feature requests directly on our[official bug tracker](https://developer.android.com/studio/report-bugs.md.txt).
 

@@ -71,10 +71,10 @@ achieved by meeting one of the following criteria:
 
 For both embedded SCTs and those delivered using OCSP or TLS, Log Operator
 uniqueness is defined as having separate entries within the operators section
-of the [log list](https://developer.android.com/privacy-and-security/certificate-transparency-policy#log-list).
+of the [log list](https://developer.android.com/privacy-and-security/certificate-transparency-policy.md.txt#log-list).
 
 In the rare situation that a CT Log changes operators during its lifetime,
-CT logs optionally contain an list of `previous_operators`, accompanied by the
+CT logs optionally contain a list of `previous_operators`, accompanied by the
 final timestamp that this log was operated by the previous operator.
 To prevent log operator changes from breaking existing certificates, each SCT's
 log operator is determined to be the operator at the time of SCT issuance, by

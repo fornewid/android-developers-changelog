@@ -4,6 +4,8 @@ url: https://developer.android.com/media/platform/integrate-eclipsa-video
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/media/platform/llms.txt
+
 High Dynamic Range (HDR) video delivery on mobile devices often suffers from a
 major flaw: visual inconsistency across different panels. When browsing
 mixed-content feeds where Standard Dynamic Range (SDR) and HDR elements coexist,
@@ -68,10 +70,10 @@ ExoPlayer extracts and applies the metadata seamlessly, requiring no custom
 player configurations.
 
 - **Standard player initialization:** To instantiate your player surface, see
-  [Overview of Media3 ExoPlayer](https://developer.android.com/media/media3/exoplayer).
+  [Overview of Media3 ExoPlayer](https://developer.android.com/media/media3/exoplayer.md.txt).
 
 - **Track overrides:** If your app programmatically queries or locks specific
-  HDR profiles, see [Media3 track selection API](https://developer.android.com/media/media3/exoplayer/track-selection).
+  HDR profiles, see [Media3 track selection API](https://developer.android.com/media/media3/exoplayer/track-selection.md.txt).
 
 We recommend offloading playback pipelines to Jetpack Media3. ExoPlayer natively
 handles low-level container extraction, which completely bypasses known
@@ -88,7 +90,7 @@ After device support is validated using `CameraCharacteristics`, route the
 stream to your encoder surface using the
 `DynamicRangeProfiles.HLG10_SMPTE_2094_50` profile. For instructions on how to
 query and configure dynamic range profiles in camera sessions, see
-[HDR video capture](https://developer.android.com/media/camera/camera2/hdr-video-capture).
+[HDR video capture](https://developer.android.com/media/camera/camera2/hdr-video-capture.md.txt).
 
 No explicit codec configuration is required for SMPTE 2094-50 metadata. The
 Android media framework automatically attaches and passes the metadata down if
@@ -96,9 +98,11 @@ it exists in the active dynamic profile.
 
 ## Compatibility and performance considerations
 
-To monitor performance, retrieve the active `Display` object and check for
-`LutProperties` on the `OverlayProperties` returned by `getOverlaySupport()` to
-identify the availability of hardware-accelerated paths.
+To monitor performance, retrieve the active `Display` object and call
+[`OverlayProperties.getLutProperties()`](https://developer.android.com/reference/android/hardware/OverlayProperties.md.txt#getLutProperties()) on the `OverlayProperties` returned
+by `getOverlaySupport()` to identify the availability of hardware-accelerated
+paths. Starting in Android 17, `getLutProperties()` is annotated with
+`@Nullable`, so handle a `null` return value when checking device support.
 
 For devices that don't have hardware-acceleration capabilities, support for
 opting out of Eclipsa video rendering in Exoplayer is in development.

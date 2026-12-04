@@ -39,19 +39,19 @@ To implement a snackbar, you first create [`SnackbarHost`](https://developer.and
 [`showSnackbar()`](https://developer.android.com/reference/kotlin/androidx/compose/material3/SnackbarHostState.md.txt#showsnackbar) function which you can use to display your snackbar.
 
 This suspending function requires a `CoroutineScope` such as with using
-[`rememberCoroutineScope`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/package-summary.md.txt#remembercoroutinescope) --- and can be called in response to UI events to
-show a [`Snackbar`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#snackbar) within `Scaffold`.
-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-snackbar-notification_1c449282d5273d469a5bd0e0a2dedb5d4380e5a6fcb63aaa058aff874d096c2c.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+[`rememberCoroutineScope`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rememberCoroutineScope.composable.md.txt) --- and can be called in response to UI events to
+show a [`Snackbar`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Snackbar.composable.md.txt) within `Scaffold`.
+<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-snackbar-notification_fc07b9a0b16d835b8b2cb79bd74e5c42022193bf8d77a9bf026c7104687eebba.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
 
 ## Create a snackbar with action
 
 You can provide an optional action and adjust the duration of the `Snackbar`.
 The `snackbarHostState.showSnackbar()` function accepts additional `actionLabel`
 and `duration` parameters, and returns a [`SnackbarResult`](https://developer.android.com/reference/kotlin/androidx/compose/material3/SnackbarResult.md.txt).
-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-snackbar-notification_757e3b7258863774af82e8d10b1e1d31e0cf7bc1f8dc5970dde46e3b237e10a2.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-snackbar-notification_f5fc930656193811df7bbe9f08570a78b4ec6492af1e0e5736f19ce8131eb7ae.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
 
 You can provide a custom `Snackbar` with the `snackbarHost` parameter. See the
-[`SnackbarHost` API reference docs](https://developer.android.com/reference/kotlin/androidx/compose/material/package-summary.md.txt#snackbarhost) for more information.
+[`SnackbarHost` API reference docs](https://developer.android.com/reference/kotlin/androidx/compose/material3/SnackbarHost.composable.md.txt) for more information.
 
 ## Collections that contain this guide
 

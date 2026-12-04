@@ -10,7 +10,7 @@ This topic covers how to implement mouse input for Google Play Games on PC for
 games where input translation mode doesn't provide an ideal player experience.
 
 PC players typically have a keyboard and mouse rather than a touchscreen, making
-it important to consider whether your game accomodates mouse input. By default,
+it important to consider whether your game accommodates mouse input. By default,
 Google Play Games on PC converts any left-click mouse event into a single
 virtual tap event. This is known as "input translation mode".
 

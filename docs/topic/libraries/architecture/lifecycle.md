@@ -5,24 +5,24 @@ source: md.txt
 ---
 
 # Lifecycle in Jetpack Compose
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
 
 Lifecycle-aware components perform actions in response to a change in the
 lifecycle status of the host activity. The
-[`androidx.lifecycle.compose`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary)
+[`androidx.lifecycle.compose`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary.md.txt)
 artifact provides dedicated APIs that automatically clean up resources when they
 leave the screen or when the application goes into the background.
 
 Key APIs include the following:
 
-- [Flows](https://developer.android.com/kotlin/flow) for the current [`Lifecycle.State`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.State).
-- `LifecycleEffects`, which lets you run a block based on a specific [`Lifecycle.Event`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.Event).
+- [Flows](https://developer.android.com/kotlin/flow.md.txt) for the current [`Lifecycle.State`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.State.md.txt).
+- `LifecycleEffects`, which lets you run a block based on a specific [`Lifecycle.Event`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.Event.md.txt).
 
 These integrations provide convenient hooks to manage lifecycles within the
 Compose hierarchy. This document outlines how you can use them in your app.
 
 > [!NOTE]
-> **Note:** The APIs described in this document were introduced in [Lifecycle version 2.7.0](https://developer.android.com/jetpack/androidx/releases/lifecycle).
+> **Note:** The APIs described in this document were introduced in [Lifecycle version 2.7.0](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt).
 
 ## Collect lifecycle state with flows
 
@@ -31,49 +31,62 @@ Lifecycle exposes a `currentStateFlow` property that provides the current
 `State`. This allows your app to read changes in the Lifecycle during
 composition.
 
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val stateFlow = lifecycleOwner.lifecycle.currentStateFlow
-    ...
-    val currentLifecycleState by stateFlow.collectAsState()
+
+```kotlin
+val lifecycleOwner = LocalLifecycleOwner.current
+val stateFlow = lifecycleOwner.lifecycle.currentStateFlow
+// ...
+val currentLifecycleState by stateFlow.collectAsState()
+```
+
+<br />
 
 The preceding example is accessible using the `lifecycle-common` module. The
 `currentStateAsState()` method is available in the `lifecycle-runtime-compose`
 module, which lets you conveniently read the current Lifecycle state with a
 single line. The following example demonstrates this:
 
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val currentLifecycleState = lifecycleOwner.lifecycle.currentStateAsState()
+
+```kotlin
+val lifecycleOwner = LocalLifecycleOwner.current
+val currentLifecycleState = lifecycleOwner.lifecycle.currentStateAsState()
+```
+
+<br />
 
 ## Run code on lifecycle events
 
 Instead of creating a separate class that implements
-[`DefaultLifecycleObserver`](https://developer.android.com/reference/androidx/lifecycle/DefaultLifecycleObserver)
+[`DefaultLifecycleObserver`](https://developer.android.com/reference/androidx/lifecycle/DefaultLifecycleObserver.md.txt)
 and manually adding it to the lifecycle, you can declare lifecycle logic inline
 using specific effects. `LifecycleEffects` lets you run a block when a
 particular `Lifecycle.Event` occurs directly within the composition.
 
 ### LifecycleEventEffect
 
-Use [`LifecycleEventEffect`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary#LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event,androidx.lifecycle.LifecycleOwner,kotlin.Function0)) to run a block of code
+Use [`LifecycleEventEffect`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary.md.txt#LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event,androidx.lifecycle.LifecycleOwner,kotlin.Function0)) to run a block of code
 when a specific event occurs. This is best for one-shot events like logging or
 analytics, where neither success nor an immediate outcome is needed.
 
-    @Composable
-    fun AnalyticsTracker(screenName: String) {
-        // Log an event when the app receives ON_RESUME (e.g. comes to foreground)
-        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-            Analytics.logView(screenName)
-        }
-    }
 
-> [!WARNING]
-> **Warning:** You can't use `LifecycleEventEffect` to listen for `Lifecycle.Event.ON_DESTROY` because the composition ends and the composable is disposed of before this signal is sent.
+```kotlin
+@Composable
+fun AnalyticsTracker(screenName: String) {
+    // Log an event when the app receives ON_RESUME (e.g. comes to foreground).
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        Analytics.logView(screenName)
+    }
+}
+```
+Warning: You can't use `LifecycleEventEffect` to listen for `Lifecycle.Event.ON_DESTROY` because the composition ends and the composable is disposed of before this signal is sent.
+
+<br />
 
 ### LifecycleStartEffect
 
 For paired start/stop operations that need to run while the app is started
 (visible) and clean up when the app is stopped (in the background), use
-[`LifecycleStartEffect`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary#LifecycleStartEffect(kotlin.Any,androidx.lifecycle.LifecycleOwner,kotlin.Function1)).
+[`LifecycleStartEffect`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary.md.txt#LifecycleStartEffect(kotlin.Any,androidx.lifecycle.LifecycleOwner,kotlin.Function1)).
 
 Similar to other Compose effects (like `LaunchedEffect`), `LifecycleStartEffect`
 accepts keys. When the key changes, it triggers the block to run again.
@@ -82,28 +95,33 @@ When a `Lifecycle.Event.ON_STOP` event occurs or the effect exits the
 composition, it executes the `onStopOrDispose` block to clean up any work that
 was part of the starting block.
 
-    @Composable
-    fun LocationMonitor(locationManager: LocationManager) {
-        // Starts monitoring when ON_START is dispatched
-        // Stops monitoring when ON_STOP is dispatched
-        //   (or the composable leaves the screen)
-        LifecycleStartEffect(locationManager) {
-            val listener = LocationListener { location ->
-                /* update UI */
-            }
-            locationManager.requestLocationUpdates(listener)
-            // The cleanup block automatically runs on ON_STOP or on disposal
-            onStopOrDispose {
-                locationManager.removeUpdates(listener)
-            }
+
+```kotlin
+@Composable
+fun LocationMonitor(locationManager: LocationManager) {
+    // Starts monitoring when ON_START is dispatched.
+    // Stops monitoring when ON_STOP is dispatched
+    //   (or the composable leaves the screen).
+    LifecycleStartEffect(locationManager) {
+        val listener = LocationListener { location ->
+            /* update UI */
+        }
+        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 5000L, 0f, listener)
+        // The cleanup block automatically runs on ON_STOP or on disposal.
+        onStopOrDispose {
+            locationManager.removeUpdates(listener)
         }
     }
+}
+```
+
+<br />
 
 > [!NOTE]
 > **Note:** The `onStopOrDispose` block is always required for a `LifecycleStartEffect`. If your operation doesn't actually require cleanup, use `LifecycleEventEffect` instead, passing in `Lifecycle.Event.ON_START`.
 
 For information about other types of side effects, see
-[Side-effects in Compose](https://developer.android.com/develop/ui/compose/side-effects).
+[Side-effects in Compose](https://developer.android.com/develop/ui/compose/side-effects.md.txt).
 
 ### LifecycleResumeEffect
 
@@ -115,25 +133,35 @@ is dispatched or the composable leaves the screen.
 This API is useful for resources that need to be active only when the user is
 interacting with the app---for example, cameras or animations.
 
-    @Composable
-    fun CameraPreview(cameraController: CameraController) {
-        LifecycleResumeEffect(cameraController) {
-            cameraController.startPreview()
 
-            onPauseOrDispose {
-                cameraController.stopPreview()
-            }
+```kotlin
+@Composable
+fun CameraPreview(cameraController: CameraController) {
+    LifecycleResumeEffect(cameraController) {
+        cameraController.startPreview()
+
+        onPauseOrDispose {
+            cameraController.stopPreview()
         }
     }
+}
+```
+
+<br />
 
 ## Access the LifecycleOwner
 
 In Compose, the
-[`LifecycleOwner`](https://developer.android.com/reference/kotlin/androidx/lifecycle/LifecycleOwner) is
+[`LifecycleOwner`](https://developer.android.com/reference/kotlin/androidx/lifecycle/LifecycleOwner.md.txt) is
 implicitly available through the `CompositionLocal` named `LocalLifecycleOwner`. By
 default, the root host of your composition hierarchy provides this owner.
 
-    val lifecycleOwner = LocalLifecycleOwner.current
+
+```kotlin
+val lifecycleOwner = LocalLifecycleOwner.current
+```
+
+<br />
 
 For many apps, inspecting this default owner or passing it to lifecycle-aware
 effects is sufficient. However, for custom navigation or complex layouts, you
@@ -147,39 +175,44 @@ individual screen its own lifecycle.
 The `rememberLifecycleOwner()` API lets you create and remember a custom
 `LifecycleOwner`. This is especially useful for components like a
 `HorizontalPager`, where you want only the visible, settled page to be
-`RESUMED`, while setting a `maxState` of `STARTED` for the adjacent, off-screen
-pages.
+`RESUMED`, while setting a `maxLifecycle` of `STARTED` for the adjacent,
+off-screen pages.
 
-    val pagerState = rememberPagerState(pageCount = { 10 })
 
-    HorizontalPager(state = pagerState) { pageNum ->
-        val pageLifecycleOwner = rememberLifecycleOwner(
-            maxState = if (pagerState.settledPage == pageNum) {
-                Lifecycle.State.RESUMED
-            } else {
-                Lifecycle.State.STARTED
-            }
-        )
+```kotlin
+val pagerState = rememberPagerState(pageCount = { 10 })
 
-        CompositionLocalProvider(LocalLifecycleOwner provides pageLifecycleOwner) {
-            // Your pages here. Their lifecycle-aware components respect the
-            // custom maxState defined above.
+HorizontalPager(state = pagerState) { pageNum ->
+    val pageLifecycleOwner = rememberLifecycleOwner(
+        maxLifecycle = if (pagerState.settledPage == pageNum) {
+            Lifecycle.State.RESUMED
+        } else {
+            Lifecycle.State.STARTED
         }
+    )
+
+    CompositionLocalProvider(LocalLifecycleOwner provides pageLifecycleOwner) {
+        // Your pages here. Their lifecycle-aware components respect the
+        // custom maxLifecycle defined above.
     }
+}
+```
+
+<br />
 
 For more information on `CompositionLocal`, see [Locally scoped data with
 CompositionLocal](https://developer.android.com/develop/ui/compose/compositionlocal).
 
 ## Best practices for lifecycle-aware components
 
-- Keep your UI controllers as lean as possible. They should not try to acquire their own data; instead, use a [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel) to do that, and observe a `StateFlow` object to reflect the changes back to the UI.
-- Try to write data-driven UIs where your UI controller's responsibility is to update the UI as data changes, or notify user actions back to the [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel).
-- Put your data logic in your [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel) class. [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel) should serve as the connector between your UI controller and the rest of your app. Be careful though, it isn't [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel)'s responsibility to fetch data (for example, from a network). Instead, [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel) should call the appropriate component to fetch the data, then provide the result back to the UI controller.
-- Use [Kotlin coroutines](https://developer.android.com/topic/libraries/architecture/coroutines) to manage long-running tasks and other operations that can run asynchronously.
+- Keep your UI controllers as lean as possible. They should not try to acquire their own data; instead, use a [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) to do that, and observe a `StateFlow` object to reflect the changes back to the UI.
+- Try to write data-driven UIs where your UI controller's responsibility is to update the UI as data changes, or notify user actions back to the [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt).
+- Put your data logic in your [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) class. [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) should serve as the connector between your UI controller and the rest of your app. Be careful though, it isn't [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt)'s responsibility to fetch data (for example, from a network). Instead, [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) should call the appropriate component to fetch the data, then provide the result back to the UI controller.
+- Use [Kotlin coroutines](https://developer.android.com/topic/libraries/architecture/coroutines.md.txt) to manage long-running tasks and other operations that can run asynchronously.
 - Keep start/stop logic inside the composable that actually needs it. This way, the logic is automatically removed if that specific UI element is removed from the screen (for example, inside a navigation graph or when visibility is conditional).
 - Use `collectAsStateWithLifecycle` for data. Do not manually start or stop `Flow` collection based on lifecycle events. Instead, use `collectAsStateWithLifecycle` to convert streams into UI state efficiently. This saves battery and resources because `Flow`s are paused when the app is in the background.
 
-For more information on `Flow`s, see [Other supported types of state](https://developer.android.com/develop/ui/compose/state#use-other-types-of-state-in-jetpack-compose).
+For more information on `Flow`s, see [Other supported types of state](https://developer.android.com/develop/ui/compose/state.md.txt#use-other-types-of-state-in-jetpack-compose).
 
 ## Use cases for lifecycle-aware components
 
@@ -198,7 +231,7 @@ Compose is designed to handle `ON_STOP` events safely.
 - **State is safe:** You can update `MutableState` (for example, with `uiState.value = ...`) at any time, even when the app is in the background. Compose waits until the app is visible to render the changes.
 - **Automatic cleanup:** With effects like `LifecycleStartEffect`, your cleanup block (`onStopOrDispose`) runs exactly when the lifecycle moves to `STOPPED`. This prevents you from holding heavy resources (like camera or location) while the app is in the background.
 
-For more information on `MutableState`, see [State and Jetpack Compose](https://developer.android.com/develop/ui/compose/state).
+For more information on `MutableState`, see [State and Jetpack Compose](https://developer.android.com/develop/ui/compose/state.md.txt).
 
 ## Additional resources
 
@@ -207,11 +240,11 @@ consult the following additional resources.
 
 ### Views content
 
-- [Handling lifecycles with lifecycle-aware components (Views)](https://developer.android.com/topic/architecture/views/lifecycle-views)
+- [Handling lifecycles with lifecycle-aware components (Views)](https://developer.android.com/topic/architecture/views/lifecycle-views.md.txt)
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [LiveData overview](https://developer.android.com/topic/libraries/architecture/livedata)
-- [Use Kotlin coroutines with lifecycle-aware components](https://developer.android.com/topic/libraries/architecture/coroutines)
-- [Saved State module for ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate)
+- [LiveData overview](https://developer.android.com/topic/libraries/architecture/livedata.md.txt)
+- [Use Kotlin coroutines with lifecycle-aware components](https://developer.android.com/topic/libraries/architecture/coroutines.md.txt)
+- [Saved State module for ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate.md.txt)

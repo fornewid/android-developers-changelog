@@ -148,9 +148,6 @@ packs, given
 and
 [`AssetPackConfig`](https://developer.android.com/reference/unity/class/Google/Android/AppBundle/Editor/AssetPackConfig.md.txt).
 
-For a guided tutorial, see the
-[Using Play Asset Delivery in Unity games Codelab](https://codelabs.developers.google.com/codelabs/unity-gamepad).
-
 ### Integrate with Play Asset Delivery Unity API
 
 The

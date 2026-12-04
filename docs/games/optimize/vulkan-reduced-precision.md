@@ -48,7 +48,7 @@ vectors. The shader compiler may be able to use scalar values in vector
 operations. However, if you rely on the compiler to optimize scalars, inspect
 the compiler output to verify vectorization.
 
-Converting to and from 32-bit and 16-bit\&#ndash;precision floating point has a
+Converting to and from 32-bit and 16-bit--precision floating point has a
 computational cost. Reduce overhead by minimizing precision conversions in your
 code.
 

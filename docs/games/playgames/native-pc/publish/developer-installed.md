@@ -20,6 +20,16 @@ will assist you with the next steps.
 > [!NOTE]
 > **Note:** Most games should use [Play Managed Publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation.md.txt). Installer Publishing is available by exception for games that need their own installer, and access is granted per package. Request access before your first upload by emailing [google-play-games-pc@google.com](mailto:google-play-games-pc@google.com). You can't switch between Installer Publishing and Play Managed Publishing after a Windows app bundle has been uploaded.
 
+## Third-party launcher requirements
+
+If you distribute a third-party launcher with your game on
+Google Play Games on PC, your installer and launcher must meet the following
+requirements:
+
+- **Single-title and shared launcher scope:** Google recommends distributing a dedicated single-title (1:1) launcher with your game. If you use a shared multi-title (1:M) launcher, every title shown in the launcher distributed through Google Play Games on PC must also be distributed on Google Play Games on PC.
+- **Prohibited content and links:** Launchers installed through Google Play Games on PC must not distribute non-Play PC executables, link to third-party PC storefronts, or display external webstore or non-Play billing top-up links.
+- **Desktop and Start menu shortcuts:** Any desktop or Start menu shortcut that your installer or launcher creates must launch the game through Google Play Games on PC using `googleplaygames://launch/?pid=2&id=PACKAGE_NAME` (where `PACKAGE_NAME` is your app's package name), rather than opening a standalone launcher executable that bypasses Google Play Billing or displays non-Play titles.
+
 ## Package your game as a WAB file
 
 Google Play Games on PC requires your game's installer to be uploaded to

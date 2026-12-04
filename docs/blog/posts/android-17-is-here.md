@@ -279,7 +279,7 @@ Your Pixel device should get Android 17 shortly if you haven't already been on t
 Android 17 is available in beta on handset, tablet, and foldable form factors [from partners](https://developer.android.com/about/versions/17/devices) including Honor, iQOO, Lenovo, OnePlus, OPPO, Realme, Sharp, vivo, and Xiaomi.
 ![android-17-beta-partners.jpg](https://developer.android.com/static/blog/assets/android_17_beta_partners_f983e5def9_Z9pYRm.webp)
 
-For the best development experience with Android 17, we recommend that you use the latest Canary build of [Android Studio Quail](https://developer.android.com/studio/preview). Once you're set up, here are some of the things you should do:
+For the best development experience with Android 17, we recommend that you use the latest Canary build of [Android Studio Quail](https://developer.android.com/studio/preview.md.txt). Once you're set up, here are some of the things you should do:
 
 - Test your current app for compatibility, learn whether your app is [affected by changes in Android 17](https://developer.android.com/about/versions/17/behavior-changes-all.md.txt), and install your app onto a device or [Android Emulator](https://developer.android.com/studio/run/emulator.md.txt) running Android 17 and extensively test it.
 

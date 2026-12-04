@@ -156,7 +156,7 @@ app may encounter. See the table below to understand the difference.
 |   | Slow frames | Frozen frames | ANRs |
 |---|---|---|---|
 | Rendering time | Between 16ms and 700ms | Between 700ms and 5s | Greater than 5s |
-| Visible user impact area | - `RecyclerView` scroll behaving abruptly - On screens with complex animations not animating properly | - During app startup - Moving from one screen to anothe---for example, screen transitioning | - While your activity is in the foreground, your app has not responded to an input event or `BroadcastReceiver`---such as key press or screen tap events---within five seconds. - While you don't have an activity in the foreground, your `BroadcastReceiver` hasn't finished executing within a considerable amount of time. |
+| Visible user impact area | - `RecyclerView` scroll behaving abruptly - On screens with complex animations not animating properly | - During app startup - Moving from one screen to another---for example, screen transitioning | - While your activity is in the foreground, your app has not responded to an input event or `BroadcastReceiver`---such as key press or screen tap events---within five seconds. - While you don't have an activity in the foreground, your `BroadcastReceiver` hasn't finished executing within a considerable amount of time. |
 
 ### Track slow frames and frozen frames separately
 
@@ -375,7 +375,7 @@ the simplicity and features of XML.
 Bind---that is, [`onBindViewHolder(VH,
 int)`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onBindViewHolder(VH,%0Aint))--- must be straightforward and take much less than one millisecond for
 everything but the most complex items. It must take plain old Java object (POJO)
-items from your adapter's internal item data and call setters on views inthe
+items from your adapter's internal item data and call setters on views in the
 `ViewHolder`. If **RV OnBindView** is taking a long time, verify that you're
 doing minimal work in your bind code.
 

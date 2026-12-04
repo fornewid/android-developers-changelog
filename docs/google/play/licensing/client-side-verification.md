@@ -414,7 +414,7 @@ The diagram above illustrates how a typical license check takes place:
    `reason` argument. The `allow()` method's reason is usually `Policy.LICENSED` or `Policy.RETRY` and the `dontAllow()` reason is usually `Policy.NOT_LICENSED` or `Policy.RETRY`. These response values are useful so you can show
    an appropriate response for the user, such as by providing a "Retry" button when `dontAllow()` responds with `Policy.RETRY`, which might have been because the service was
    unavailable.
-5. In case of a application error, such as when the application attempts to check the license of an invalid package name, `LicenseChecker` passes an error response to the LicenseCheckerCallback's `applicationError()` method.
+5. In case of an application error, such as when the application attempts to check the license of an invalid package name, `LicenseChecker` passes an error response to the LicenseCheckerCallback's `applicationError()` method.
 
 Note that, in addition to initiating the license check and handling the
 result, which are described in the sections below, your application also needs

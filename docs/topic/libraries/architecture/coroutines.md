@@ -40,8 +40,9 @@ resources.
 You can access the `CoroutineScope` of a `ViewModel` through the
 `viewModelScope` property of the `ViewModel`, as shown in the following example:
 
+
 ```kotlin
-class MyViewModel: ViewModel() {
+class MyViewModel : ViewModel() {
     init {
         viewModelScope.launch {
             // Coroutine that will be canceled when the ViewModel is cleared.
@@ -49,6 +50,8 @@ class MyViewModel: ViewModel() {
     }
 }
 ```
+
+<br />
 
 For more advanced use cases, you can pass a custom `CoroutineScope` directly
 into the ViewModel's constructor to replace the default `viewModelScope`. This
@@ -153,16 +156,19 @@ In Compose, you can collect multiple flows in parallel by declaring multiple
 state variables. Because `collectAsStateWithLifecycle` manages its own
 underlying scope, parallel collection is handled automatically:
 
+
 ```kotlin
 @Composable
 fun DashboardScreen(viewModel: DashboardViewModel = viewModel()) {
-    // Both flows are collected safely in parallel and will emit updates when either changes, the composables will recompose
+    // Both flows are collected safely in parallel and will emit updates when either changes, the composables will recompose.
     val userData by viewModel.userFlow.collectAsStateWithLifecycle()
     val feedData by viewModel.feedFlow.collectAsStateWithLifecycle()
 
     // ...
 }
 ```
+
+<br />
 
 ## Calculate values asynchronously using Flows
 
@@ -173,16 +179,19 @@ The following snippet uses a standard `Flow` converted to a `StateFlow`. The
 [`WhileSubscribed(5000)`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-while-subscribed.html) parameter keeps the subscription active for five
 seconds after the UI disappears to handle configuration changes.
 
+
 ```kotlin
 val uiState: StateFlow<Result> = flow {
     emit(repository.fetchData())
 }
-.stateIn(
-    scope = viewModelScope,
-    started = SharingStarted.WhileSubscribed(5_000),
-    initialValue = Result.Loading
-)
+    .stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = Result.Loading
+    )
 ```
+
+<br />
 
 Use `collectAsStateWithLifecycle` to convert the collected values into Compose
 [`State`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/State.md.txt), so that your UI can reactively update whenever the data changes.

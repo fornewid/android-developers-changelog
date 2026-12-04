@@ -43,7 +43,7 @@ documentation](https://github.com/JetBrains/kotlin/blob/master/plugins/compose/d
 
 Compose compiler reports are not enabled by default. You can activate them with
 a compiler flag. The [exact setup](https://github.com/JetBrains/kotlin/blob/master/plugins/compose/design/compiler-metrics.md#enabling-metrics) varies depending on your
-project, but for projects using the [Compose compiler gradle plugin](https://developer.android.com/develop/ui/compose/compiler) you can
+project, but for projects using the [Compose compiler gradle plugin](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler.md.txt) you can
 add the following in each module's `build.gradle` file.
 
 ```kotlin

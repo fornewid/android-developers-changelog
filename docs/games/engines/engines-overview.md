@@ -4,6 +4,8 @@ url: https://developer.android.com/games/engines/engines-overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 ![Beaker, light-bulb, lightning
 bolt](https://developer.android.com/static/images/cluster-illustrations/sample-app-16-9.svg)
 
@@ -15,7 +17,7 @@ entire technology stack.
 ## Take advantage of Android development tools
 
 Android development tools can assist your Android game development no matter
-which game engine is being used. [Android Studio](https://developer.android.com/games/develop/develop-as)
+which game engine is being used. [Android Studio](https://developer.android.com/games/develop/develop-as.md.txt)
 includes tools you can use to:
 
 - Examine the performance of your game using system, CPU and memory profilers
@@ -36,24 +38,24 @@ below.
 ### Google Play requirements
 
 Starting in August 2021, Google Play will require all Android apps to be
-submitted as [Android App Bundles](https://developer.android.com/guide/app-bundle#get_started), and to use a
+submitted as [Android App Bundles](https://developer.android.com/guide/app-bundle.md.txt#get_started), and to use a
 [target API level](https://developer.android.com/distribute/best-practices/develop/target-sdk) of 30 or
 higher. Verify that the engine you want to use can meet these requirements.
 
 > [!NOTE]
-> **Note:** For apps that target Android 16 (API level 36), the system ignores screen orientation, aspect ratio, and app resizablility restrictions to improve the layout of apps on form factors with smallest width \>= 600dp. See [App
+> **Note:** For apps that target Android 16 (API level 36), the system ignores screen orientation, aspect ratio, and app resizability restrictions to improve the layout of apps on form factors with smallest width \>= 600dp. See [App
 > orientation, aspect ratio, and resizability](https://developer.android.com/develop/ui/compose/layouts/adaptive/app-orientation-aspect-ratio-resizability).
 
 ### In-app purchases
 
 If your game design uses in-app purchases verify that your engine has support
-for the [Google Play Billing Library](https://developer.android.com/google/play/billing) (GPBL). Depending on
+for the [Google Play Billing Library](https://developer.android.com/google/play/billing.md.txt) (GPBL). Depending on
 the engine, GPBL may be directly integrated into the engine, or may be
 accessible via an add-on or plugin.
 
 ### Google Play Core features
 
-The [Google Play Core Library](https://developer.android.com/guide/playcore) provides a runtime interface to
+The [Google Play Core Library](https://developer.android.com/guide/playcore.md.txt) provides a runtime interface to
 the Google Play Store. With the Play Core Library, you can:
 
 - Notify the user about app updates
@@ -66,7 +68,7 @@ Google Play Core Library, either directly or using an add-on or plugin.
 ### Application permissions
 
 Some Android features require user consent before they can be used by a game.
-The Android [Permissions](https://developer.android.com/guide/topics/permissions/overview) system is used to
+The Android [Permissions](https://developer.android.com/guide/topics/permissions/overview.md.txt) system is used to
 request access to these features. If your game requires permissions, make sure
 the engine has a method of specifying them in its project options, or allows you
 to customize the application manifest to include required permissions.
@@ -99,9 +101,9 @@ supported in the Defold engine through a plugin system.
 
 #### Guides
 
-- [Install and configure projects for Android](https://developer.android.com/games/engines/defold/defold-configure)
-- [Support multiple form factors and screen sizes](https://developer.android.com/games/engines/defold/defold-formfactor)
-- [Export to Android](https://developer.android.com/games/engines/defold/defold-export)
+- [Install and configure projects for Android](https://developer.android.com/games/engines/defold/defold-configure.md.txt)
+- [Support multiple form factors and screen sizes](https://developer.android.com/games/engines/defold/defold-formfactor.md.txt)
+- [Export to Android](https://developer.android.com/games/engines/defold/defold-export.md.txt)
 
 ### Godot
 
@@ -117,10 +119,10 @@ debugging support for the GDScript language.
 
 #### Guides
 
-- [Install and configure projects for Android](https://developer.android.com/games/engines/godot/godot-configure)
-- [Godot renderer options](https://developer.android.com/games/engines/godot/godot-renderers)
-- [Support multiple form factors and screen sizes](https://developer.android.com/games/engines/godot/godot-formfactor)
-- [Export to Android](https://developer.android.com/games/engines/godot/godot-export)
+- [Install and configure projects for Android](https://developer.android.com/games/engines/godot/godot-configure.md.txt)
+- [Godot renderer options](https://developer.android.com/games/engines/godot/godot-renderers.md.txt)
+- [Support multiple form factors and screen sizes](https://developer.android.com/games/engines/godot/godot-formfactor.md.txt)
+- [Export to Android](https://developer.android.com/games/engines/godot/godot-export.md.txt)
 
 ### Cocos
 
@@ -133,10 +135,10 @@ metaverse, and so on.
 
 #### Guides
 
-- [Steps to build a game for Android in Cocos Creator](https://developer.android.com/games/engines/cocos/cocos-overview)
-- [Publish your game as Google Play Instant app in Cocos Creator](https://developer.android.com/games/engines/cocos/cocos-playinstant)
-- [Publish your game with Android App Bundle in Cocos Creator](https://developer.android.com/games/engines/cocos/cocos-aab)
-- [Remote debugging on Android](https://developer.android.com/games/engines/cocos/cocos-remotedebugging)
+- [Steps to build a game for Android in Cocos Creator](https://developer.android.com/games/engines/cocos/cocos-overview.md.txt)
+- [Publish your game as Google Play Instant app in Cocos Creator](https://developer.android.com/games/engines/cocos/cocos-playinstant.md.txt)
+- [Publish your game with Android App Bundle in Cocos Creator](https://developer.android.com/games/engines/cocos/cocos-aab.md.txt)
+- [Remote debugging on Android](https://developer.android.com/games/engines/cocos/cocos-remotedebugging.md.txt)
 
 ### Unity
 
@@ -153,11 +155,11 @@ available for use in Unity projects.
 
 #### Guides
 
-- [Android development with Unity](https://developer.android.com/games/engines/unity/unity-on-android)
+- [Android development with Unity](https://developer.android.com/games/engines/unity/unity-on-android.md.txt)
 - [Create an Android App Bundle with Unity](https://blogs.unity3d.com/2018/10/03/support-for-android-app-bundle-aab-in-unity-2018-3-beta/)
-- [Integrate Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery/integrate-unity)
-- [Lighting for mobile games in Unity](https://developer.android.com/games/optimize/lighting-for-mobile-games-with-unity)
-- [Use Android Performance Tuner with Unity](https://developer.android.com/games/sdk/performance-tuner/unity)
+- [Integrate Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery/integrate-unity.md.txt)
+- [Lighting for mobile games in Unity](https://developer.android.com/games/optimize/lighting-for-mobile-games-with-unity.md.txt)
+- [Use Android Performance Tuner with Unity](https://developer.android.com/games/sdk/performance-tuner/unity.md.txt)
 
 ### Unreal
 
@@ -173,4 +175,4 @@ Engine Marketplace has a wide variety of prebuilt art and code assets available,
 both free and paid, for use in Unreal projects. The [Android Game Development
 Extension](https://developer.android.com/games/agde) can be used to debug Unreal projects running on Android.
 
-For information, see [Android development with Unreal](https://developer.android.com/games/engines/unreal/unreal-on-android).
+For information, see [Android development with Unreal](https://developer.android.com/games/engines/unreal/unreal-on-android.md.txt).

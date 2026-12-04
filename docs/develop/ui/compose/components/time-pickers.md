@@ -173,6 +173,7 @@ fun DialUseStateExample(
 
 You could then call the composable like this:
 
+
 ```kotlin
 var selectedTime: TimePickerState? by remember { mutableStateOf(null) }
 
@@ -182,8 +183,7 @@ DialUseStateExample(
     onDismiss = {
         showDialExample = false
     },
-    onConfirm = {
-            time ->
+    onConfirm = { time ->
         selectedTime = time
         showDialExample = false
     },
@@ -191,16 +191,16 @@ DialUseStateExample(
 
 // ...
 
-if (selectedTime != null) {
-    val cal = Calendar.getInstance()
-    cal.set(Calendar.HOUR_OF_DAY, selectedTime!!.hour)
-    cal.set(Calendar.MINUTE, selectedTime!!.minute)
-    cal.isLenient = false
-    Text("Selected time = ${formatter.format(cal.time)}")
+val currentSelectedTime = selectedTime
+if (currentSelectedTime != null) {
+    val time = LocalTime(currentSelectedTime.hour, currentSelectedTime.minute)
+    Text("Selected time = ${time.format(formatter)}")
 } else {
     Text("No time selected.")
 }
 ```
+
+<br />
 
 For more detail, see the [full implementation in the snippets
 app](https://github.com/android/snippets/blob/main/compose/snippets/src/main/java/com/example/compose/snippets/components/TimePickers.kt).

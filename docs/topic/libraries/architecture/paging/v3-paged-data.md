@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/libraries/architecture/paging/v3-paged-
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/paging/llms.txt
+
 The Paging library provides powerful capabilities for loading and displaying
 paged data from a larger dataset. This guide demonstrates how to use the Paging
 library to set up a stream of paged data from a network data source and display
@@ -32,54 +34,57 @@ and `User` as the `Value` type.
 The following example implements a [`PagingSource`](https://developer.android.com/reference/kotlin/androidx/paging/PagingSource.md.txt) that loads pages of items
 by page number. The `Key` type is `Int` and the `Value` type is `User`.
 
+
 ```kotlin
 class ExamplePagingSource(
     val backend: ExampleBackendService,
     val query: String
 ) : PagingSource<Int, User>() {
-  override suspend fun load(
-    params: LoadParams<Int>
-  ): LoadResult<Int, User> {
-
     init {
-        // the data source is expected to be immutable
-        // invalidate PagingSource if data source
-        // has updated
-        backEnd.addDatabaseOnChangedListener {
+        // The data source is expected to be immutable.
+        // Invalidate PagingSource if data source
+        // has updated.
+        backend.addDatabaseOnChangedListener {
             invalidate()
         }
     }
 
-    try {
-      // Start refresh at page 1 if undefined.
-      val nextPageNumber = params.key ?: 1
-      val response = backend.searchUsers(query, nextPageNumber)
-      return LoadResult.Page(
-        data = response.users,
-        prevKey = null, // Only paging forward.
-        nextKey = nextPageNumber + 1
-      )
-    } catch (e: Exception) {
-      // Handle errors in this block and return LoadResult.Error for
-      // expected errors (such as a network failure).
+    override suspend fun load(
+        params: LoadParams<Int>
+    ): LoadResult<Int, User> {
+        try {
+            // Start refresh at page 1 if undefined.
+            val nextPageNumber = params.key ?: 1
+            val response = backend.searchUsers(query, nextPageNumber)
+            return LoadResult.Page(
+                data = response.users,
+                prevKey = null, // Only paging forward.
+                nextKey = nextPageNumber + 1
+            )
+        } catch (e: Exception) {
+            // Handle errors in this block and return LoadResult.Error for
+            // expected errors (such as a network failure).
+            // ...
+        }
     }
-  }
 
-  override fun getRefreshKey(state: PagingState<Int, User>): Int? {
-    // Try to find the page key of the closest page to anchorPosition from
-    // either the prevKey or the nextKey; you need to handle nullability
-    // here.
-    //  * prevKey == null -> anchorPage is the first page.
-    //  * nextKey == null -> anchorPage is the last page.
-    //  * both prevKey and nextKey are null -> anchorPage is the
-    //    initial page, so return null.
-    return state.anchorPosition?.let { anchorPosition ->
-      val anchorPage = state.closestPageToPosition(anchorPosition)
-      anchorPage?.prevKey?.plus(1) ?: anchorPage?.nextKey?.minus(1)
+    override fun getRefreshKey(state: PagingState<Int, User>): Int? {
+        // Try to find the page key of the closest page to anchorPosition from
+        // either the prevKey or the nextKey; you need to handle nullability
+        // here.
+        //  * prevKey == null -> anchorPage is the first page.
+        //  * nextKey == null -> anchorPage is the last page.
+        //  * both prevKey and nextKey are null -> anchorPage is the
+        //    initial page, so return null.
+        return state.anchorPosition?.let { anchorPosition ->
+            val anchorPage = state.closestPageToPosition(anchorPosition)
+            anchorPage?.prevKey?.plus(1) ?: anchorPage?.nextKey?.minus(1)
+        }
     }
-  }
 }
 ```
+
+<br />
 
 A typical `PagingSource` implementation passes parameters provided in its
 constructor to the `load` method to load appropriate data for a query. In the
@@ -138,15 +143,18 @@ over a network. Report errors encountered during loading by returning a
 For example, you can catch and report loading errors in `ExamplePagingSource`
 from the previous example by adding the following to the `load` method:
 
+
 ```kotlin
 catch (e: IOException) {
-  // IOException for network failures.
-  return LoadResult.Error(e)
+    // IOException for network failures.
+    return LoadResult.Error(e)
 } catch (e: HttpException) {
-  // HttpException for any non-2xx HTTP status codes.
-  return LoadResult.Error(e)
+    // HttpException for any non-2xx HTTP status codes.
+    return LoadResult.Error(e)
 }
 ```
+
+<br />
 
 For more information on handling Retrofit errors, see the samples in the
 `PagingSource` API reference.
@@ -174,6 +182,7 @@ from either edge of loaded content trigger the next fetch.
 > [!NOTE]
 > **Note:** To support placeholders, make sure to set `PagingConfig.enablePlaceholders` to true. Custom paging sources must also implement `nextKey` and `prevKey` in the returned `LoadResult.Page`.
 
+
 ```kotlin
 class UserViewModel(
     private val backend: ExampleBackendService,
@@ -196,10 +205,12 @@ class UserViewModel(
             ExamplePagingSource(backend, query)
         }
     )
-    .flow
-    .cachedIn(viewModelScope)
+        .flow
+        .cachedIn(viewModelScope)
 }
 ```
+
+<br />
 
 The `cachedIn` operator makes the data stream shareable and caches the loaded
 data with the provided `CoroutineScope`. Without `cachedIn`, the `PagingData`
@@ -215,6 +226,7 @@ providing it with the [`LoadParams`](https://developer.android.com/reference/kot
 To connect the paged stream to the UI, obtain the flow from your `ViewModel` and
 pass it to your list composable.
 
+
 ```kotlin
 @Composable
 fun UserScreen(viewModel: UserViewModel = viewModel()) {
@@ -223,6 +235,8 @@ fun UserScreen(viewModel: UserViewModel = viewModel()) {
 }
 ```
 
+<br />
+
 Use `collectAsLazyPagingItems` to convert the `PagingData` flow into
 `LazyPagingItems`. Then, use the `items` API within a `LazyColumn` to lay out
 each item.
@@ -230,6 +244,7 @@ each item.
 Make sure to provide a unique, stable identifier for each item using `itemKey`.
 The following example uses `it.id` (referencing the `User.id` property) because
 it stays stable for the `User` instance across data updates.
+
 
 ```kotlin
 @Composable
@@ -250,6 +265,8 @@ fun UserList(flow: Flow<PagingData<User>>) {
     }
 }
 ```
+
+<br />
 
 The Paging library uses `null` for placeholders while a page is loading, so if
 you have enabled placeholders, you must handle `null` values in the content

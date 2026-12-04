@@ -148,7 +148,13 @@ class HelloWidget : GlanceWearWidget() {
         params: WearWidgetParams,
     ): WearWidgetData {
         return WearWidgetDocument(
-            background = WearWidgetBrush.color(Color.Blue.rc),
+            background = {
+                RemoteBox(
+                    modifier =
+                        RemoteModifier.fillMaxSize()
+                            .background(Color.Blue.rc),
+                )
+            },
         ) {
             HelloWidgetContent()
         }

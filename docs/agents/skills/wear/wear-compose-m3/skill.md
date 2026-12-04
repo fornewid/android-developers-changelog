@@ -319,7 +319,10 @@ the component syntax.
    - \[ \] Ensure the `androidx.wear.compose:compose-ui-tooling` dependency is included.
 10. Ambient mode
 
-    - \[ \] Use `LocalAmbientModeManager` (provided by `CompositionLocalProvider` and `rememberAmbientModeManager()`) instead of `AmbientLifecycleObserver`.
+    - \[ \] Use `LocalAmbientModeManager` and `rememberAmbientModeManager()` instead of `AmbientLifecycleObserver`.
+    - \[ \] Provide `LocalAmbientModeManager` exactly **once** , at the root of the composition in the `Activity` `setContent` block (for example, in `MainActivity`): `CompositionLocalProvider(LocalAmbientModeManager
+      provides rememberAmbientModeManager()) { ... }`.
+    - \[ \] In child composables (for example, `WearApp()` and its screens), read `LocalAmbientModeManager.current` and handle its nullable value with safe calls. Do **NOT** add a second or fallback `CompositionLocalProvider` for `LocalAmbientModeManager` in a child composable.
     - \[ \] Use `AmbientTickEffect` for periodic (\~once-per-minute) UI state updates in ambient mode instead of `onUpdateAmbient()` or legacy `AlarmManager` ambient refresh loops.
     - \[ \] Do **NOT** manually shift UI elements when `isBurnInProtectionRequired` is `true`; the system handles burn-in shifting (`ScreenScaffold` already provides safe edge padding).
 11. Navigation

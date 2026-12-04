@@ -313,7 +313,7 @@ example:
 
 A unique resource ID defined in XML. Using the name you provide in the `<item>`
 element, the Android developer tools create a unique integer in your project's `R` class, which you can use as an
-identifier for an application resources, such as a `View` in your UI layout,
+identifier for an application resource, such as a `View` in your UI layout,
 or a unique integer for use in your application code, such as an ID for a dialog or a
 result code.
 

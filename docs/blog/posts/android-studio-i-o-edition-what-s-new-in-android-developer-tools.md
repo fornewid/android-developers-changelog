@@ -85,7 +85,7 @@ Android Studio allows developers to bring any model they choose into the IDE for
 Earlier this year we launched Android Bench, the benchmark and leaderboard designed to evaluate how effectively LLMs handle real-world Android development tasks. The goal is to accelerate AI improvements, leading to more helpful models for you to use for AI assistance, which will lead to better quality apps for Android users.  
 
 You asked us to evaluate open models, so we added them to [the leaderboard](http://d.android.com/bench) to help you see how LLMs with additional privacy and offline access measure up. We are also working on significantly increasing the difficulty of challenges we're giving LLMs, to continue encouraging improvements. This includes creating long running tasks, which take a typical Android engineer multiple days to complete.
-![Android_Bench_update.png](https://developer.android.com/static/blog/assets/Android_Bench_update_6c56b8335f_1tVIg4.webp) Latest results as of May 18th 2026, check [here](https://developer.android.com/bench) for updates
+![Android_Bench_update.png](https://developer.android.com/static/blog/assets/Android_Bench_update_6c56b8335f_1tVIg4.webp) Latest results as of May 18th 2026, check [here](https://developer.android.com/bench.md.txt) for updates
 
 ## 3: As always, performance and quality remain top priorities:
 
@@ -106,7 +106,7 @@ Android Studio now gives you the ability to upload new releases of your app dire
 
 ### Android developer verification support
 
-You can now see your app's registration status right in Android Studio when you generate a signed App Bundle or APK. Seeing this information in Android Studio enables you to address registration issues early and ensure your apps are ready before the [verification requirement](https://developer.android.com/developer-verification) goes into effect for certified Android devices starting in September 2026.
+You can now see your app's registration status right in Android Studio when you generate a signed App Bundle or APK. Seeing this information in Android Studio enables you to address registration issues early and ensure your apps are ready before the [verification requirement](https://developer.android.com/developer-verification.md.txt) goes into effect for certified Android devices starting in September 2026.
 ![DeveloperVerificationAndroidStudio.png](https://developer.android.com/static/blog/assets/Developer_Verification_Android_Studio_ef245fd61d_Z1HPwpQ.webp) App registration status with Android developer verification
 
 ### Memory leak detection with LeakCanary

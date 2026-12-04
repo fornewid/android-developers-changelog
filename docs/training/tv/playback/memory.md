@@ -163,7 +163,7 @@ Use appropriate image formats and resolutions.
 - **Use hardware-backed bitmaps** when possible.
   - On libraries like Glide, enable the [`Downsampler.ALLOW_HARDWARE_CONFIG`](https://bumptech.github.io/glide/doc/hardwarebitmaps.html#how-do-we-enable-hardware-bitmaps) feature which is disabled by default. Enabling this avoids duplicating bitmaps which otherwise would be in both graphics memory and anonymous memory.
 - **Avoid intermediate renders** and re-renders
-  - These can be identified with [Android GPU Inspector](https://developer.android.com/agi.md.txt):
+  - These can be identified with [Android GPU Inspector](https://developer.android.com/agi):
   - Look on the "Textures" section for images that are steps towards the final render rather than being only the elements forming them, this is commonly a so called *"intermediate render".*
   - For Android SDK applications you can often remove these by using the layout flag [`forceHasOverlappedRendering:false`](https://developer.android.com/reference/android/view/View.md.txt#attr_android:forceHasOverlappingRendering) to disable intermediate renders for this layout.
   - See [Avoid Overlapping Renders](https://www.youtube.com/watch?v=wIy8g8yNhNk) on overlapping renders as a great resource.
@@ -214,10 +214,10 @@ as it's not needed.
 
 **Typical bindings** and best practices:
 
-- [Play integrity API](https://developer.android.com/google/play/integrity.md.txt): Used to check for device integrity
+- [Play integrity API](https://developer.android.com/google/play/integrity): Used to check for device integrity
   - Check for device integrity after the loading screen and before media playback
   - Release references to PlayIntegrity [`StandardIntegrityManager`](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/StandardIntegrityManager.md.txt) before playing content.
-- [Play Billing Library](https://developer.android.com/distribute/play-billing.md.txt): Used for managing subscriptions and purchases using Google Play
+- [Play Billing Library](https://developer.android.com/distribute/play-billing): Used for managing subscriptions and purchases using Google Play
   - Initialize the library after the loading screen, and handle all the billing work before playing any media.
   - Use [`BillingClient.endConnection()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#endConnection()) when done using the library and always before playing video or media.
   - Use [`BillingClient.isReady()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#isReady()) and [`BillingClient.getConnectionState()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#getConnectionState()) to check if the service was disconnected in case any billing work needs to be done again, and then do [`BillingClient.endConnection()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#endConnection()) again after finishing.
@@ -328,4 +328,4 @@ this sense, allocating threads are not limited to application code calls like
 - Use the [Android Studio memory profiler](https://developer.android.com/studio/profile/memory-profiler) tool to check for your memory consumption during usage.
   - Use [heapdump](https://developer.android.com/studio/profile/memory-profiler#capture-heap-dump) to check specific object and bitmap allocations.
   - Use [native memory profiler](https://developer.android.com/studio/profile/memory-profiler#native-memory-profiler) to check non Java or Kotlin allocations.
-- Use [Android GPU Inspector](https://developer.android.com/agi.md.txt) to check graphics allocations.
+- Use [Android GPU Inspector](https://developer.android.com/agi) to check graphics allocations.

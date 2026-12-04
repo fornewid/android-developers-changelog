@@ -4,8 +4,10 @@ url: https://developer.android.com/training/wearables/data/cloud-backup-restore
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/wearables/llms.txt
+
 Data backup on Wear OS 4 is similar to [data backup](https://developer.android.com/guide/topics/data/backup) for mobile apps, and it
-follows [similar rules for automatically backing up user data](https://developer.android.com/training/wearables/data/cloud-backup-restore#automatic-backup). This document
+follows [similar rules for automatically backing up user data](https://developer.android.com/training/wearables/data/cloud-backup-restore.md.txt#automatic-backup). This document
 explains how you can add support for backup and restore in your Wear OS app.
 
 On devices that support backup and run Wear OS 4 or higher, users can back up
@@ -14,7 +16,7 @@ restore data from the cloud to transfer data onto a new Wear OS device. For
 example, users can [perform backup and restore on Google Pixel Watch](https://support.google.com/googlepixelwatch/answer/13579590#zippy=%2Cpair-your-phone-with-a-new-pixel-watch).
 
 > [!NOTE]
-> **Note:** Cloud backup and restore, where the user restores data to a new Wear OS device, is different from [transferring Wear OS data to a new mobile device](https://developer.android.com/training/wearables/data/transfer-to-new-mobile), where the user connects their existing Wear OS device to a new mobile device.
+> **Note:** Cloud backup and restore, where the user restores data to a new Wear OS device, is different from [transferring Wear OS data to a new mobile device](https://developer.android.com/training/wearables/data/transfer-to-new-mobile.md.txt), where the user connects their existing Wear OS device to a new mobile device.
 
 ## Simulate cloud transfer using local storage
 
@@ -30,7 +32,7 @@ these steps:
    > **Note:** If you implement a custom [`BackupAgent`](https://developer.android.com/guide/topics/data/autobackup#ImplementingBackupAgent), you should avoid calling the [Data Layer](https://developer.android.com/training/wearables/data/data-layer) inside your backup agent's methods because it may not work correctly if called there.
 
 2. Connect your device that's running Wear OS 4 or higher to your development
-   machine using a [Wi-Fi connection](https://developer.android.com/training/wearables/get-started/debugging#connect-wifi).
+   machine using a [Wi-Fi connection](https://developer.android.com/training/wearables/get-started/debugging.md.txt#connect-wifi).
 
 3. Follow the steps in the guide to [test cloud backup and restore](https://developer.android.com/guide/topics/data/testingbackup#TestingBackup).
 
@@ -48,8 +50,13 @@ automatically back up data, each of the following conditions must be true:
 Unlike other devices, wearables running Wear OS aren't required to be idle
 before backups occur automatically.
 
-In addition, the system automatically backs up any [tiles](https://developer.android.com/training/wearables/tiles),
+In addition, the system automatically backs up any [tiles](https://developer.android.com/training/wearables/tiles.md.txt),
 [complications](https://developer.android.com/training/wearables/tiles/complications), and [watch faces](https://developer.android.com/training/wearables/watch-faces) associated with your Wear OS app.
+
+While the system restores watch face complication assignments, your app must
+back up and restore configuration data for configurable complications on
+Wear OS 5 (Android 14, API level 34) and higher. See [Back up and restore
+complication configuration](https://developer.android.com/training/wearables/complications/exposing-data#config-backup-restore).
 
 ## Backup storage and size limit
 
@@ -67,6 +74,6 @@ unless you explicitly exclude the corresponding files and directories.
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Save simple data with SharedPreferences](https://developer.android.com/training/data-storage/shared-preferences)
-- [DataStore (Kotlin Multiplatform)](https://developer.android.com/kotlin/multiplatform/datastore)
-- [Working with Proto DataStore](https://developer.android.com/codelabs/android-proto-datastore)
+- [Save simple data with SharedPreferences](https://developer.android.com/training/data-storage/shared-preferences.md.txt)
+- [DataStore (Kotlin Multiplatform)](https://developer.android.com/kotlin/multiplatform/datastore.md.txt)
+- [DataStore](https://developer.android.com/topic/libraries/architecture/datastore.md.txt)

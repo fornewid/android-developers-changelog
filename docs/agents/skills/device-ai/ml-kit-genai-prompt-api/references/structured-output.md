@@ -47,7 +47,7 @@ The Structured Output API has the following limitations:
 
 To get started with the Structured Output API, follow these steps:
 
-1. [Add the ML Kit Prompt API as a dependency](https://developer.android.com/agents/skills/device-ai/prompt-api/references/get-started#configure-project) in your
+1. [Add the ML Kit Prompt API as a dependency](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started.md.txt) in your
    app-level `build.gradle.kts` (or `build.gradle`) file, if you haven't
    already.
 
@@ -222,7 +222,7 @@ error codes:
 ## Count tokens
 
 To check if your structured prompt is within the input token limit, calculate
-the token count using the [`countTokens()`](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/GenerativeModel#countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest)) method.
+the token count using the [`countTokens()`](https://developers.google.com/android/reference/com/google/mlkit/genai/prompt/GenerativeModel#countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest)) method.
 
 Because structured output requests need to instruct the model on the schema
 structure, counting tokens on just the raw prompt text (using a

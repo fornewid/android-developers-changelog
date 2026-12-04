@@ -32,7 +32,7 @@ the project configuration, and how you invoke the agent at runtime.
 
 The ADK for Android library has the following development requirements:
 
-- [Android Studio](https://developer.android.com/studio)
+- [Android Studio](https://developer.android.com/studio.md.txt)
 - Android SDK (compileSdk 34 or higher, minSdk 24 or higher)
 
 ### Configure your Android project

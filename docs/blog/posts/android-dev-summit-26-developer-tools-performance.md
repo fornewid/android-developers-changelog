@@ -38,7 +38,7 @@ You've told us how hard it is to review large changes your agents made and under
 
 ### Choose the right model with Android Bench
 
-With so many models and agents to choose from, how do you know which one is right for your project? We built [Android Bench](https://developer.android.com/bench) to give you more transparency into how LLMs can help you build for Android. Android Bench 2.0 is an LLM leaderboard which evaluates how models and agent harnesses perform on long-running, real-world Android development tasks, such as migrating an app's UI or building a new app from mocks. The tasks are designed to be ones that take an Android engineer days to complete. Each solution is graded on whether it actually works, not just whether it compiles as well as measured for cost and time. Check out the [latest results](https://developer.android.com/bench) to see how the models stack up.
+With so many models and agents to choose from, how do you know which one is right for your project? We built [Android Bench](https://developer.android.com/bench.md.txt) to give you more transparency into how LLMs can help you build for Android. Android Bench 2.0 is an LLM leaderboard which evaluates how models and agent harnesses perform on long-running, real-world Android development tasks, such as migrating an app's UI or building a new app from mocks. The tasks are designed to be ones that take an Android engineer days to complete. Each solution is graded on whether it actually works, not just whether it compiles as well as measured for cost and time. Check out the [latest results](https://developer.android.com/bench.md.txt) to see how the models stack up.
 
 ### Build for Android XR with Emulators
 
@@ -174,12 +174,12 @@ Getting rejected from review is a frustrating way to slow down a launch. The `pl
 
 Ready to dive in? Here's how to get started:
 
-- Download [the latest stable version of Android Studio](https://developer.android.com/studio) to try Bring Your Own Agent, Change Review, and the XR Emulators.
-- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview) to try Lightbuild.
+- Download [the latest stable version of Android Studio](https://developer.android.com/studio.md.txt) to try Bring Your Own Agent, Change Review, and the XR Emulators.
+- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) to try Lightbuild.
 - [Install Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) and run `android init` to set up your agent.
 - Install the Android plugin in Google Antigravity App.
 - Browse and install [Android skills](https://developer.android.com/tools/agents/android-skills/browse.md.txt).
-- See how models stack up on [Android Bench](https://developer.android.com/bench).
+- See how models stack up on [Android Bench](https://developer.android.com/bench.md.txt).
 
 To go deeper, watch the Tools \& Performance sessions from [Android Dev Summit](https://developer.android.com/events/dev-summit.md.txt). As always, your feedback helps shape the future of our tools. [Report a bug or share your ideas](https://developer.android.com/studio/report-bugs.md.txt), and connect with us on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), and [X](https://x.com/AndroidDev). Happy coding!
 - [#Android](https://developer.android.com/blog/topics/android.md.txt)

@@ -275,7 +275,8 @@ EditedMediaItem editedMediaItem =
 <br />
 
 To further customize the behavior of a video effect using OpenGL shaders,
-implement [`GlEffect`](https://developer.android.com/reference/androidx/media3/effect/GlEffect.md.txt) and [`GlShaderProgram`](https://developer.android.com/media/implement/for%20example,%20by%20subclassing%0A%5B%60BaseGlShaderProgram%60%5D). The `queueInputFrame` method is used to process
+implement [`GlEffect`](https://developer.android.com/reference/androidx/media3/effect/GlEffect.md.txt) and [`GlShaderProgram`](https://developer.android.com/reference/androidx/media3/effect/GlShaderProgram.md.txt) (for example, by subclassing
+[`BaseGlShaderProgram`](https://developer.android.com/reference/androidx/media3/effect/BaseGlShaderProgram.md.txt)). The `queueInputFrame` method is used to process
 input frames. See the [Transformer demo app](https://github.com/androidx/media/tree/release/demos/transformer) for examples of custom
 OpenGL shader effects.
 

@@ -61,7 +61,7 @@ To reduce their impact:
 
 - Avoid using high fps animations
   - For most animations 15 fps is recommended
-- Limit usage of dynamic elements such as [Gyro](https://developer.android.com/training/wearables/wff/common/transform/gyro) and [ArithmeticExpression](https://developer.android.com/training/wearables/wff/common/attributes/arithmetic-expression)
+- Limit usage of dynamic elements such as [Gyro](https://developer.android.com/reference/wear-os/wff/common/transform/gyro.md.txt) and [ArithmeticExpression](https://developer.android.com/reference/wear-os/wff/common/attributes/arithmetic-expression.md.txt)
   - `ArithmeticExpression` updates as frequently as its source data. High frequency sources such as `MILLISECOND` and `ACCELEROMETER` use more battery.
 - Avoid unnecessary animations in AoD mode
 
@@ -77,5 +77,5 @@ Publish your app using [Watch Face Format](https://developer.android.com/trainin
 
 - Note: link text is displayed when JavaScript is off
 - [Watch Face Format](https://developer.android.com/training/wearables/wff.md.txt)
-- [Power considerations](https://developer.android.com/design/ui/wear/guides/surfaces/watch-faces#power_considerations)
+- [Power considerations](https://developer.android.com/design/ui/wear/guides/m2-5/surfaces/watch-faces.md.txt#power_considerations)
 - [Battery Historian](https://developer.android.com/topic/performance/power/battery-historian.md.txt)

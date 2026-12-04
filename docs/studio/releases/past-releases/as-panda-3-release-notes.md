@@ -12,8 +12,6 @@ source: html-scrape
 
 
 
-
-
 The following are new features in Android Studio Panda 3.
 
 ## Patch releases

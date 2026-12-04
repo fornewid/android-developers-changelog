@@ -20,7 +20,7 @@ Add the following dependency to your app module:
 
 ```kotlin
 dependencies {
-  implementiation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
+  implementiation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.3.0")
 }
 ```
 
@@ -181,6 +181,61 @@ setResult(RESULT_OK) // Or RESULT_CANCELED to cancel configuration
 finish()
 ```
 
+### Back up and restore complication configuration
+
+
+On Wear OS 4 (Android 13, API level 33) and higher, the system backs up
+and restores complication assignments on watch faces. Your app is
+responsible for backing up and restoring any configuration data created by
+your configuration activity.
+
+
+On Wear OS 5 (Android 14, API level 34) and higher, configurable
+complications are opted in automatically and restore in the configured
+state when your app uses
+[Android Backup and Restore](https://developer.android.com/identity/data/backup.md.txt) (enabled by
+default). If Android Backup and Restore is disabled, or on Wear OS 4,
+they restore in the "not configured" state.
+
+
+To support restoring complication configuration data, follow these
+requirements:
+
+- Back up your configuration data using [Auto Backup](https://developer.android.com/identity/data/autobackup.md.txt), which backs up app data such as `SharedPreferences` and `DataStore` by default, or key-value backup.
+- If you configure [custom
+  XML backup rules](https://developer.android.com/identity/data/autobackup#include-exclude-android-12), store complication configuration data in files with static names, such as a single `SharedPreferences` or Proto `DataStore` file. Auto Backup `<include>` rules don't support regular expressions for dynamic filenames.
+- Don't enforce client-side encryption (`disableIfNoEncryptionCapabilities="true"` or `requireFlags="clientSideEncryption"`) for non-sensitive configuration data. Enforcing encryption prevents cloud backup when the watch has no screen lock.
+- Return fallback complication data from `onComplicationRequest()` if configuration data isn't restored, such as after a transient error or from an older backup. Provide default data or a placeholder whose tap action opens your configuration activity.
+
+
+Opt out if your configuration data isn't backed up or requires client-side
+encryption. Opted-out complications restore in the "not configured" state,
+showing a `+` icon that opens your configuration activity when
+tapped.
+
+
+To opt out, add the optional `CONFIG_RESTORE_SUPPORTED`
+metadata element
+([`METADATA_KEY_CONFIG_RESTORE_SUPPORTED`](https://developer.android.com/reference/kotlin/androidx/wear/watchface/complications/datasource/ComplicationDataSourceService.md.txt#METADATA_KEY_CONFIG_RESTORE_SUPPORTED())),
+which defaults to `true`, to your complication data source
+service declaration and set its value to `false`:
+
+```xml
+<service
+    android:name=".MyComplicationDataSourceService">
+    <!-- Existing intent filter and metadata -->
+    <meta-data
+        android:name="androidx.watchface.complications.datasource.CONFIG_RESTORE_SUPPORTED"
+        android:value="false" />
+</service>
+```
+
+
+For details on Wear OS automatic backup conditions and local testing
+instructions, see
+[Use cloud backup
+and restore on supported devices](https://developer.android.com/training/wearables/data/cloud-backup-restore).
+
 ## Use push updates
 
 
@@ -294,4 +349,5 @@ In certain situations, the platform cannot evaluate dynamic values:
 ## Related resources
 
 - [Types and fields](https://developer.android.com/training/wearables/watch-faces/adding-complications#types-fields)
+- [Use cloud backup and restore on supported devices](https://developer.android.com/training/wearables/data/cloud-backup-restore.md.txt)
 - [Wear OS samples repository](https://github.com/android/wear-os-samples)

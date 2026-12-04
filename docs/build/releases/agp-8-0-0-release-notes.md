@@ -106,7 +106,7 @@ prints warnings.
 | `android.useNewJarCreator` | `true` | AGP uses the Zipflinger library when creating JAR files to improve build performance. |
 | `android.bundletool.includeRepositoriesInDependencyReport` | `true` | When adding SDK dependency information in AABs and APKs is enabled, AGP 8.0 also adds a list of project repositories to this information. To learn more, see [Dependency information for Play Console](https://developer.android.com/build/dependencies.md.txt#dependency-info-play). |
 | `android.enableArtProfiles` | `true` | Baseline profiles are now always generated. See [Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt) for details. |
-| `android.enableNewResourceShrinker` | `true` | Use the new resource shinker implementation by default. The new resource shrinker includes support for dynamic features. |
+| `android.enableNewResourceShrinker` | `true` | Use the new resource shrinker implementation by default. The new resource shrinker includes support for dynamic features. |
 | `android.enableSourceSetPathsMap` | `true` | Used for computing relative resource path mappings, so Gradle builds are up-to-date more often. |
 | `android.cacheCompileLibResources` | `true` | Compiled library resources can now be cached by default because Gradle tracks resources files relative to the project location. Requires `android.enableSourceSetPathsMap` to be enabled. |
 | `android.disableAutomaticComponentCreation` | `true` | AGP 8.0 creates no SoftwareComponent by default. Instead AGP creates SoftwareComponents only for variants that are configured to be published using the publishing DSL. |

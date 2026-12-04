@@ -4,10 +4,12 @@ url: https://developer.android.com/games/playgames/development-submit
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This guide describes how to submit your game for distribution on
 Google Play Games on PC.
 
-As you complete the tasks, ensure that you [opt in](https://developer.android.com/games/playgames/development-submit#distribution-opt-in) to the
+As you complete the tasks, ensure that you [opt in](https://developer.android.com/games/playgames/development-submit.md.txt#distribution-opt-in) to the
 **Google Play Games on PC** distribution; otherwise, your submission will fail.
 
 ## Verify that you meet the Google Play Games on PC requirements
@@ -17,7 +19,7 @@ requirements](https://developer.android.com/games/playgames/start#playability-re
 Google Play Games on PC playability requirements.
 
 For games seeking full certification for Google Play Games on PC, review the
-[Requirements Checklist](https://developer.android.com/games/playgames/start#requirements-checklist).
+[Requirements Checklist](https://developer.android.com/games/playgames/start.md.txt#requirements-checklist).
 
 ## Add the Google Play Games on PC form factor
 
@@ -91,7 +93,7 @@ the console.
 To set up game cards, visit the **Grow \> Store Presence \> Main store listing**
 or **Custom store listings** menus.
 
-1. To set up the game card backgound, select **"Google Play Games on PC feature
+1. To set up the game card background, select **"Google Play Games on PC feature
    graphic"**.
 
    1. The image must be a PNG or JPG, 16:9 aspect ratio, up to 15 MB, with each side between 720 and 7680 px.

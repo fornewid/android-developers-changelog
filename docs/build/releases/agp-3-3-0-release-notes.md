@@ -33,7 +33,7 @@ See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-3
 
 This minor update supports Android Studio 3.3.2 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/03/android-studio-332-available.html).
 
 **3.3.1 (February 2019)**

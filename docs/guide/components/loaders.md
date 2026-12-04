@@ -4,27 +4,21 @@ url: https://developer.android.com/guide/components/loaders
 source: md.txt
 ---
 
-Loaders are deprecated as of Android 9 (API level 28). The recommended option for
-dealing with loading data while handling the `Activity` and `Fragment` lifecycles is to use a
-combination of [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) objects
-and [`LiveData`](https://developer.android.com/reference/androidx/lifecycle/LiveData.md.txt).
-View models survive configuration changes, like loaders, but with
-less boilerplate code. `LiveData` provides a lifecycle-aware way of loading data that you can reuse in
-multiple view models. You can also combine `LiveData` using
-[`MediatorLiveData`](https://developer.android.com/reference/androidx/lifecycle/MediatorLiveData.md.txt).
-Any observable queries, such as those from a
-[Room database](https://developer.android.com/topic/libraries/architecture/room), can be used to observe changes
-to the data.  
-
-
-`ViewModel` and `LiveData` are also available in situations where you don't have access
-to the [`LoaderManager`](https://developer.android.com/reference/android/app/LoaderManager.md.txt), such as in a
-[`Service`](https://developer.android.com/reference/android/app/Service.md.txt). Using the two in
-tandem provides an easy way to access the data your app needs without having to deal with the UI
-lifecycle. To learn more about `LiveData`, see the
-[`LiveData` overview](https://developer.android.com/topic/libraries/architecture/livedata.md.txt). To learn more about
-`ViewModel`, see the [`ViewModel` overview](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt).
-
+> [!WARNING]
+> **[Loaders](https://developer.android.com/reference/android/app/LoaderManager.md.txt) are deprecated in API level 28.** Use a combination of [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) objects
+> and [`LiveData`](https://developer.android.com/reference/androidx/lifecycle/LiveData.md.txt) instead.
+>
+> View models survive configuration changes, like loaders, but with
+> less boilerplate code. `LiveData` provides a lifecycle-aware way of loading data that you can reuse in
+> multiple view models. You can also combine `LiveData` using
+> [`MediatorLiveData`](https://developer.android.com/reference/androidx/lifecycle/MediatorLiveData.md.txt).
+> Any observable queries, such as those from a
+> [Room database](https://developer.android.com/training/data-storage/room.md.txt), can be used to observe changes
+> to the data.
+> `ViewModel` and `LiveData` are also available in situations where you don't have access to the [`LoaderManager`](https://developer.android.com/reference/android/app/LoaderManager.md.txt), such as in a [`Service`](https://developer.android.com/reference/android/app/Service.md.txt). Using the two in tandem provides an easy way to access the data your app needs without having to deal with the UI lifecycle. To learn more about `LiveData`, see the [`LiveData` overview](https://developer.android.com/topic/libraries/architecture/livedata.md.txt). To learn more about `ViewModel`, see the [`ViewModel` overview](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt).
+>
+> <br />
+>
 The Loader API lets you load data from a
 [content provider](https://developer.android.com/guide/topics/providers/content-providers.md.txt)
 or other data source for display in a `FragmentActivity`
@@ -43,6 +37,10 @@ Loaders solve these problems and include other benefits:
 - Loaders can implement an observer to monitor for changes in the underlying data source. For example, `CursorLoader` automatically registers a `ContentObserver` to trigger a reload when data changes.
 
 ## Loader API summary
+
+[Loaders](https://developer.android.com/reference/android/app/LoaderManager.md.txt) are deprecated in API level 28. Use a combination of
+[`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) objects and
+[`LiveData`](https://developer.android.com/reference/androidx/lifecycle/LiveData.md.txt) instead.
 
 There are multiple classes and interfaces that might be involved when using
 loaders in an app. They are summarized in the following table:
@@ -601,5 +599,5 @@ public static class CursorLoaderListFragment extends ListFragment
 The following examples illustrate how to use loaders:
 
 - [LoaderCursor](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos/src/com/example/android/apis/app/LoaderCursor.java): a complete version of the preceding snippet.
-- [Retrieve a list of contacts](https://developer.android.com/training/contacts-provider/retrieve-names): a walkthrough that uses a `CursorLoader` to retrieve data from the contacts provider.
+- [Retrieve a list of contacts](https://developer.android.com/identity/providers/contacts-provider/retrieve-names.md.txt): a walkthrough that uses a `CursorLoader` to retrieve data from the contacts provider.
 - [LoaderThrottle](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos/src/com/example/android/apis/app/LoaderThrottle.java): an example of how to use throttling to reduce the number of queries a content provider performs when its data changes.

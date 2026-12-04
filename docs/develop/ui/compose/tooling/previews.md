@@ -520,7 +520,7 @@ However, this comes with the following limitations:
 
 ### Previews and `ViewModels`
 
-Previews are limited when using [`ViewModel`](https://developer.android.com/viewmodel) within a
+Previews are limited when using [`ViewModel`](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt) within a
 composable. The previews system is not capable of constructing all of the
 parameters passed to a `ViewModel`, such as repositories, use cases, managers,
 or similar. Also, if your `ViewModel` participates in dependency injection (such

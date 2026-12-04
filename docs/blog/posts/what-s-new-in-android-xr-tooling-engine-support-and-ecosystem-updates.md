@@ -22,14 +22,14 @@ Ready to dive deeper? Let's jump into the major updates that will streamline you
 [Developer Preview 4 of the Android XR SDK](https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-4.md.txt) delivers the APIs and tools you need to design and build right from your laptop. This update includes the specific libraries required to target both immersive and augmented experiences. Check out the video below for a comprehensive breakdown of the latest in Android XR:
 [Video](https://www.youtube.com/watch?v=1KOO2lqsdaA)
 
-To test all of these interactions without needing physical hardware, you can emulate and iterate on your code entirely within [Android Studio](https://developer.android.com/studio/preview). Check out our tooling deep dive to see how you can use XR emulator today:
+To test all of these interactions without needing physical hardware, you can emulate and iterate on your code entirely within [Android Studio](https://developer.android.com/studio/preview.md.txt). Check out our tooling deep dive to see how you can use XR emulator today:
 [Video](https://www.youtube.com/watch?v=saRE0t11KJY)
 
 #### Extending your mobile apps for intelligent eyewear
 
 Building for audio and display glasses doesn't mean starting from scratch. With the [Jetpack Projected library](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt#jetpack-projected), you can take your existing mobile app to create a complementary augmented experience. The new release includes a [Device Availability API](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/check-availability.md.txt) that hooks into standard Android Lifecycle states, allowing your app to natively adapt its behavior based on whether the glasses are being worn.
 
-To accelerate your development journey, use [Android CLI](https://developer.android.com/tools/agents) and the [display glasses skil](https://github.com/android/skills)l to extend your mobile app into an augmented experience. The skill is packed with specialized knowledge of Jetpack Compose Glimmer, enabling it to build your UI using our recommended design patterns.
+To accelerate your development journey, use [Android CLI](https://developer.android.com/tools/agents.md.txt) and the [display glasses skil](https://github.com/android/skills)l to extend your mobile app into an augmented experience. The skill is packed with specialized knowledge of Jetpack Compose Glimmer, enabling it to build your UI using our recommended design patterns.
 
 We've also updated [Jetpack Compose Glimmer](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer) to optimize text legibility on optical see-through displays and provide touchpad-optimized navigation components.
 

@@ -8,7 +8,7 @@ source: md.txt
 
 # Compose Material
 
-[User Guide](https://developer.android.com/jetpack/compose/tutorial) [Code Sample](https://github.com/android/compose-samples) Build Jetpack Compose UIs with ready to use Material Design Components. This is the higher level entry point of Compose, designed to provide components that match those described at www.material.io.
+[User Guide](https://developer.android.com/jetpack/compose/tutorial) [Code Sample](https://github.com/android/compose-samples) **Compose Material 2 (`androidx.compose.material:material`) is deprecated and no longer actively maintained.** Use [Compose Material 3](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt) (`androidx.compose.material3`) instead. For migration guidance, see [Migrate from Material 2 to Material 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material2-material3.md.txt). Developers who cannot migrate immediately can stay on version `1.13.x`.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ This table explains the groups and links to each set of release notes.
 | [compose.animation](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt) | Build animations in their Jetpack Compose applications to enrich the user experience. |
 | [compose.compiler](https://developer.android.com/jetpack/androidx/releases/compose-compiler.md.txt) | Transform @Composable functions and enable optimizations with a Kotlin compiler plugin. |
 | [compose.foundation](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt) | Write Jetpack Compose applications with ready to use building blocks and extend foundation to build your own design system pieces. |
-| [compose.material](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt) | Build Jetpack Compose UIs with ready to use Material Design Components. This is the higher level entry point of Compose, designed to provide components that match those described at www.material.io. |
+| [compose.material](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt) | Deprecated. Build Jetpack Compose UIs with Material Design 2 components. Use Compose Material 3 instead. |
 | [compose.material3](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt) | Build Jetpack Compose UIs with Material Design 3 Components, the next evolution of Material Design. Material 3 includes updated theming and components and Material You personalization features like dynamic color, and is designed to be cohesive with the new Android 12 visual style and system UI. |
 | [compose.runtime](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt) | Fundamental building blocks of Compose's programming model and state management, and core runtime for the Compose Compiler Plugin to target. |
 | [compose.ui](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt) | Fundamental components of compose UI needed to interact with the device, including layout, drawing, and input. |
@@ -103,6 +103,9 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.14
+
+> [!NOTE]
+> **Note:** Public APIs in `androidx.compose.material:material` are being annotated with `@Deprecated` throughout the `1.14.0` alpha cycle ahead of `1.14.0-beta01`.
 
 ### Version 1.14.0-alpha02
 

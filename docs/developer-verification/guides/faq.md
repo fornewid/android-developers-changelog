@@ -229,7 +229,7 @@ verification.
   Verification is narrowly focused on the developer's identity to establish
   accountability. Android Developer Verification does not collect information
   about the app content or functionality so no confidential app content or
-  purpose needs to be [shared](http://shared.In). *Last updated: March 25, 2026*
+  purpose needs to be shared. *Last updated: March 25, 2026*
 
 ## I need additional support
 

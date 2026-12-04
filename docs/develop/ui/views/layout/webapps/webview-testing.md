@@ -39,7 +39,7 @@ release comes out.
 
 ## Other ways to test WebView
 
-- Did you know WebView also has other testing tracks? For a more bleeding edge experience, try out the [Dev or Canary channels](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/prerelease.md#trichrome-dev).
+- Did you know WebView also has other testing tracks? For a more bleeding edge experience, try out the [Dev or Canary channels](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/prerelease.md#android-10-dev).
 - If you want to try out experimental features or report crashes back to Google, you can install the separate [WebView Beta package](https://play.google.com/store/apps/details?id=com.google.android.webview.beta) instead.
 
 ## Webview DevTools

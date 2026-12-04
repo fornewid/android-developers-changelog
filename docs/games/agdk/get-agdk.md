@@ -123,7 +123,7 @@ Samples that integrate the AGDK libraries can be found in the
 [games-samples repository](https://github.com/android/games-samples).
 
 > [!NOTE]
-> **Note:** With the release of AGDK, the Android Games SDK is now integrated as part of the AGDK libraries. Additionally, this is mirrored as part of the [Android Jetpack](https://developer.android.com/jetpack.md.txt) library.
+> **Note:** With the release of AGDK, the Android Games SDK is now integrated as part of the AGDK libraries. Additionally, this is mirrored as part of the [Android Jetpack](https://developer.android.com/jetpack) library.
 
 ## Android Studio
 
@@ -132,7 +132,7 @@ functionality, including [support for C and C++](https://developer.android.com/s
 [memory](https://developer.android.com/studio/profile/memory-profiler) profilers, [APK inspection](https://developer.android.com/studio/debug/apk-analyzer.md.txt), ability to debug and profile
 [standalone APKs](https://developer.android.com/studio/debug/apk-debugger.md.txt), and much more.
 
-See the Android Studio [release notes](https://developer.android.com/studio/releases.md.txt?db=dac-team), or [download Android Studio](https://developer.android.com/studio.md.txt).
+See the Android Studio [release notes](https://developer.android.com/studio/releases.md.txt?db=dac-team), or [download Android Studio](https://developer.android.com/studio).
 
 ## Android Game Development Extension for Visual Studio (AGDE)
 

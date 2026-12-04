@@ -174,7 +174,7 @@ The following is a list of current limitations.
 
 - Live Edit-modified classes might incur some performance penalty. Run your
   app and use a clean release build if you are [evaluating its
-  performance](https://developer.android.com/studio/profile/measuring-performance).
+  performance](https://developer.android.com/topic/performance/measuring-performance).
 
 - You must perform a full run for the debugger to operate on classes that you
   have modified with Live Edit.

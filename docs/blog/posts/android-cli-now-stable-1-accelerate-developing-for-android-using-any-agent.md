@@ -31,7 +31,7 @@ Android CLI provides a lightweight interface for AI Agents to perform tasks and 
 
 The latest version of Android CLI introduces the new `android studio` command. This enables the agent of your choice to leverage the deep, contextual capabilities of Android Studio to better understand and perform actions on an open Android project. By running Android Studio alongside your preferred agent with Android CLI, your agent's tasks can more efficiently navigate the codebase to produce more precise code changes. And, when you use Android CLI to create and iterate on your project, transitioning to Android Studio is much easier, so that you can use the purpose built tools---such as, performance profilers, Compose Previews, and Android Device Streaming---to get that production-grade polish.
 
-When you have a project open in the latest [preview version](https://developer.android.com/studio/preview) of Android Studio Quail, you (or your agent) can run the following command to check whether Android CLI has a connection established with your open project:
+When you have a project open in the latest [preview version](https://developer.android.com/studio/preview.md.txt) of Android Studio Quail, you (or your agent) can run the following command to check whether Android CLI has a connection established with your open project:
 
 ```
 $ android studio check
@@ -105,7 +105,7 @@ Once you've found the right skill, install it to your environment by running:
 
 ### Get started today
 
-To download the stable 1.0 release of the Android CLI, explore the new tools, and browse the complete documentation, head over to [d.android.com/tools/agents](https://developer.android.com/tools/agents) today! Also, make sure you update to the [latest preview version of Android Studio](https://developer.android.com/studio/preview) to unlock the latest features that Android CLI offers. We can't wait to see what you build with Android CLI 1.0 and how these new features supercharge your daily workflows. Join our vibrant community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [Medium](https://medium.com/androiddevelopers), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), or [X](https://twitter.com/androidstudio) and share your feedback.
+To download the stable 1.0 release of the Android CLI, explore the new tools, and browse the complete documentation, head over to [d.android.com/tools/agents](https://developer.android.com/tools/agents.md.txt) today! Also, make sure you update to the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt) to unlock the latest features that Android CLI offers. We can't wait to see what you build with Android CLI 1.0 and how these new features supercharge your daily workflows. Join our vibrant community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [Medium](https://medium.com/androiddevelopers), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), or [X](https://twitter.com/androidstudio) and share your feedback.
 
 Explore this announcement and all Google I/O 2026 updates on [io.google.](https://io.google/2026/?utm_source=blogpost&utm_medium=pr&utm_campaign=devblogs&utm_content)
 - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)

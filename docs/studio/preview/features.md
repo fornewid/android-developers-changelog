@@ -54,7 +54,7 @@ the corresponding version of AGP.
 
 For a detailed log of Android Gradle plugin API deprecations and removals, see
 the [Android Gradle plugin API
-updates](https://developer.android.com/studio/releases/gradle-plugin-api-updates).
+updates](https://developer.android.com/build/releases/gradle-plugin-api-updates).
 
 ## Android Studio Rabbit 3
 
@@ -154,10 +154,8 @@ settings for **Thinking** features will automatically update to reflect your sel
 Android Studio now gives you the ability to upload new releases of your app
 directly to Google Play Console test tracks. You can do this by selecting
 a new option to continue to 'Publish for Testing' at the end of the Generate
-Signed App Bundle flow. This integration supports uploading an initial
-release of a brand-new app to a Play Console internal test track. You can
-also use this feature to upload releases of existing apps to other types of
-test tracks. You need to be registered on Google Play Console to take
+Signed App Bundle flow. You can use this feature to upload releases of existing
+apps to test tracks. You need to be registered on Google Play Console to take
 advantage of this functionality.
 
 ### Editor tabs for profiler tasks and a redesigned Home tab

@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/gamestats
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Game Stats are cumulative statistics about your game that players can view on
 their [Gamer profile](https://play.google.com/games/profile). These stats let
 players track lifetime progress, see highlight moments, and compare with other
@@ -38,8 +40,8 @@ per-event values that you send:
 - **Send per-event values:** For each event, send only what happened in that event, such as the coins collected in a single run. Then set an aggregation type, such as SUM or COUNT, in your stat configuration. This ensures that repetitive stats are reusable across engagement mechanics and lets Google Play create the right player experiences.
 - **Don't send lifetime totals:** For example, don't track the total coins a player has ever collected on your game client or server and send that total with MAX aggregation. Such stats will continue to be shown on Gamer Profile UI, but Google Play won't be able to use them for powering rewarding features like leagues, quests, and sprints to improve player experience and drive impact for your game.
 
-For instructions and examples on correct event modeling, see [Player Events](https://developer.android.com/games/pgs/gamestats#flexible-player-events)
-and [Configure your stats](https://developer.android.com/games/pgs/gamestats#configure-stats).
+For instructions and examples on correct event modeling, see [Player Events](https://developer.android.com/games/pgs/gamestats.md.txt#flexible-player-events)
+and [Configure your stats](https://developer.android.com/games/pgs/gamestats.md.txt#configure-stats).
 
 ## Integration steps
 
@@ -58,10 +60,10 @@ A player event is defined and modeled as follows:
 
 The integration consists of the following steps:
 
-- **Declare the raw data schema:** Define player events using a CSV upload in the Play Console. See [Create events](https://developer.android.com/games/pgs/integrate-gamestats#create-events).
+- **Declare the raw data schema:** Define player events using a CSV upload in the Play Console. See [Create events](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#create-events).
 - **Integrate with Game Stats API:** Send raw player data in the declared format for player events and `progressUpdate` event.
-  - Send all defined events using client side or server side integration. For more information, see examples for [Player Events](https://developer.android.com/games/pgs/integrate-gamestats#flexible-events-request-body) and [`progressUpdate` event](https://developer.android.com/games/pgs/integrate-gamestats#progressupdate-event).
-- **Upload a ZIP file:** Provide 3 CSV files and all icon image files that define 5 repetitive stats and 1 player progression level. For more information, see [ZIP file guidelines](https://developer.android.com/games/pgs/integrate-gamestats#zip-file-stats-config). Include the following details:
+  - Send all defined events using client side or server side integration. For more information, see examples for [Player Events](https://developer.android.com/games/pgs/gamestats.md.txt#flexible-events-request-body) and [`progressUpdate` event](https://developer.android.com/games/pgs/gamestats.md.txt#progressupdate-event).
+- **Upload a ZIP file:** Provide 3 CSV files and all icon image files that define 5 repetitive stats and 1 player progression level. For more information, see [ZIP file guidelines](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#zip-file-stats-config). Include the following details:
   - **CSV file for repetitive stats:**
     - A unique ID for the stat.
     - Specify the event label to be used for stat calculation. You cannot use the `progressUpdate` event label here.
@@ -176,7 +178,7 @@ are usually stats that update repeatedly for any player across a very few (3-4)
 game sessions and are associated with the core game loop.
 
 To learn when to use SUM, COUNT, or MAX, see
-[Choose the right aggregation type](https://developer.android.com/games/pgs/gamestats#choose-aggregation).
+[Choose the right aggregation type](https://developer.android.com/games/pgs/gamestats.md.txt#choose-aggregation).
 
 | **Game Name** | **Game stat display name** | **Event Property** | **Calculation logic \[aggregation\]** | **Filter** |
 |---|---|---|---|---|
@@ -275,7 +277,7 @@ The backend API has strict structural validation limits:
 
 **BatchRecordEventsRequest**
 
-See [`BatchRecordEventsRequest`](https://developer.android.com/games/services/web/api/rest/v1/gameStats/batchRecordEvents).
+See [`BatchRecordEventsRequest`](https://developer.android.com/games/services/web/api/rest/v1/gameStats/batchRecordEvents.md.txt).
 
 ```json
 {
@@ -421,6 +423,6 @@ If successful, returns an HTTP 200 OK status with an empty JSON object.
 To learn about the Game Stats client implementation for your platform, see the
 following resources:
 
-- [Android](https://developer.android.com/games/pgs/android/gamestats)
-- [Unity](https://developer.android.com/games/pgs/unity/gamestats)
-- [C++](https://developer.android.com/games/pgs/cpp/gamestats)
+- [Android](https://developer.android.com/games/pgs/android/gamestats.md.txt)
+- [Unity](https://developer.android.com/games/pgs/unity/gamestats.md.txt)
+- [C++](https://developer.android.com/games/pgs/cpp/gamestats.md.txt)

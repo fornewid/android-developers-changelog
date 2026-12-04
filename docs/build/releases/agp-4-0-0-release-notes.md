@@ -13,9 +13,9 @@ source: md.txt
 This version of the Android plugin requires the following:
 
 - [Gradle 6.1.1](https://docs.gradle.org/6.1.1/release-notes.html).
-  To learn more, read the section about [updating Gradle](https://developer.android.com/build/releases/agp-4-0-0-release-notes.md.txt#updating-gradle).
+  To learn more, read the section about [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 
-- [SDK Build Tools 29.0.2](https://developer.android.com/studio/releases/build-tools#notes) or higher.
+- [SDK Build Tools 29.0.2](https://developer.android.com/tools/releases/build-tools.md.txt#notes) or higher.
 
 **4.0.1 (July 2020)**
 
@@ -29,7 +29,7 @@ apps installed on a device. Starting with Android 11 (API level 30), by
 default apps have access to only a filtered list of installed packages.
 To see a broader list of apps on the system, you now need to
 [add a
-`<queries>` element](https://developer.android.com/training/basics/intents/package-visibility#package-name) in your app or library's
+`<queries>` element](https://developer.android.com/training/package-visibility/declaring#package-name) in your app or library's
 Android manifest.
 
 Android Gradle plugin 4.1+ is already compatible with the new
@@ -41,7 +41,7 @@ may encounter manifest merging errors when building your app.
 
 To address this issue, we're releasing a set of patches for AGP 3.3 and
 higher. If you're using an older version of AGP,
-[upgrade](https://developer.android.com/studio/releases/gradle-plugin?buildsystem=ndk-build#updating-plugin)
+[upgrade](https://developer.android.com/build/releases/about-agp.md.txt#updating-plugin)
 to one of the following versions:
 
 |   | Minimum version | Default version | Notes |
@@ -78,7 +78,7 @@ window from Android Studio as follows:
      Analyzer** tab.
    - After Android Studio finishes building your project, click the link on the right side of the **Build Output** window.
 
-![](https://developer.android.com/static/studio/images/build/build-analyzer/plugins-breakdown.png)
+![](https://developer.android.com/static/studio/images/plugins-breakdown.png)
 
 The **Build Analyzer** window organizes possible build issues in a tree on the
 left. You can inspect and click on each issue to investigate its details in the
@@ -434,7 +434,7 @@ target_link_libraries(app curl::curl)
 
 You can now specify `#include "curl/curl.h"` in `app.cpp`. When you build your project, your external C/C++ build system automatically links `libapp.so`
 against `libcurl.so` and packages `libcurl.so` in the APK or app bundle. For
-additional information, refer to the [curl prefab sample](https://github.com/android/ndk-samples/tree/main/prefab/curl-ssl).
+additional information, refer to the [curl prefab sample](https://github.com/android/ndk-samples/tree/master/prefab/curl-ssl).
 
 <br />
 
@@ -497,7 +497,7 @@ used in Java-only projects; it was enabled by setting
 `gradle.properties` file, which no longer works.
 
 Instead, you should migrate to [using incremental annotation
-processors](https://developer.android.com/studio/build/optimize-your-build#annotation_processors) to improve
+processors](https://developer.android.com/build/optimize-your-build) to improve
 build performance.
 
 ### includeCompileClasspath is deprecated
@@ -513,7 +513,7 @@ might get the following error:
 To resolve this issue, you must include annotation processors in your
 `build.gradle` files using the `annotationProcessor` dependency configuration.
 To learn more, read [Add annotation
-processors](https://developer.android.com/studio/build/dependencies#annotation_processor).
+processors](https://developer.android.com/build/dependencies#annotationProcessor).
 
 ## Automatic packaging of prebuilt dependencies
 used by CMake

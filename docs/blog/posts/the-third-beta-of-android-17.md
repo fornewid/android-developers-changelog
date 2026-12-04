@@ -196,7 +196,7 @@ This update brings extensive features and refinements from OpenJDK 21 and OpenJD
 
 You can [enroll any supported Pixel device](https://www.google.com/android/beta) or [use the 64-bit system images with the Android Emulator](https://developer.android.com/about/versions/17/get.md.txt#on_emulator).
 
-- Compile against the new SDK and report issues on the [feedback page](https://developer.android.com/about/versions/17/feedback).
+- Compile against the new SDK and report issues on the [feedback page](https://developer.android.com/about/versions/17/feedback.md.txt).
 - Test your current app for compatibility and learn whether your app is affected by changes in Android 17.
 
 For complete information, visit the [Android 17 developer site](https://developer.android.com/about/versions/17).

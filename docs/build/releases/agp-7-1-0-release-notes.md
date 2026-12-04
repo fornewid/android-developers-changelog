@@ -223,7 +223,7 @@ supports shrinking apps with dynamic features.
 The new resource shrinker implementation can reduce the size of your
 shrunk app even more by modifying the resource table to remove unused
 value resources and references to unused file resources. The new resource
-shinker can delete unused file resources completely, reducing the size of
+shrinker can delete unused file resources completely, reducing the size of
 your app more. This behavior is not enabled by default yet, but you can
 opt in to try it by adding the experimental option
 `android.experimental.enableNewResourceShrinker.preciseShrinking=true`
@@ -306,7 +306,7 @@ and higher.
 
 Starting AGP 8.0, automatic component creation will be disabled by default.
 AGP 7.1 automatically creates a component for each build variant,
-which has the same name as the build variant, and an an `all`
+which has the same name as the build variant, and an `all`
 component that contains all the build variants. This automatic component
 creation will be disabled. To transition to the new behavior, you should
 manually disable automatic component creation by setting

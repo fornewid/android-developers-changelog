@@ -76,7 +76,7 @@ authors](https://developer.android.com/topic/performance/app-optimization/librar
 Add your rules to a file with the suffix `.keep` in the
 `src/<variant>/keepRules` directory. For example,
 `src/main/keepRules/custom-rules.keep`. Note that using the updated DSL for AGP
-9.3 and higher enables enables both code and resource optimization, and does
+9.3 and higher enables both code and resource optimization, and does
 *not* require you to explicitly define the default Android keep rules file
 (`proguard-android-optimize.txt`), because it is included by default, unless
 explicitly omitted.

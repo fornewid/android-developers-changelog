@@ -216,6 +216,7 @@ lifecycle owner's lifecycle.
 > [!NOTE]
 > **Note:** If your goal is to save custom data objects in Compose UI rather than writing custom lifecycle-aware components, you don't need to hook into the `SavedStateRegistry` directly. Instead, use `@Parcelize` or a custom `Saver`. For more information, see [Save UI state in Compose](https://developer.android.com/develop/ui/compose/state-saving.md.txt).
 
+
 ```kotlin
 class SearchManager : SavedStateRegistry.SavedStateProvider {
     companion object {
@@ -224,13 +225,15 @@ class SearchManager : SavedStateRegistry.SavedStateProvider {
 
     private val query: String? = null
 
-    ...
+    // ...
 
     override fun saveState(): Bundle {
-        return bundleOf(QUERY to query)
+        return Bundle().apply { putString(QUERY, query) }
     }
 }
 ```
+
+<br />
 
 To register a `SavedStateProvider`, call [`registerSavedStateProvider`](https://developer.android.com/reference/androidx/savedstate/SavedStateRegistry.md.txt#registerSavedStateProvider(java.lang.String,%20androidx.savedstate.SavedStateRegistry.SavedStateProvider)) on
 the `SavedStateRegistry`, passing a key to associate with the provider's data as
@@ -247,6 +250,7 @@ Within a `ComponentActivity`, you can register a `SavedStateProvider` in
 registration and retrieval of the previously saved state from the
 `SavedStateRegistryOwner` itself.
 
+
 ```kotlin
 class SearchManager(registryOwner: SavedStateRegistryOwner) : SavedStateRegistry.SavedStateProvider {
     companion object {
@@ -254,45 +258,49 @@ class SearchManager(registryOwner: SavedStateRegistryOwner) : SavedStateRegistry
         private const val QUERY = "query"
     }
 
-    private val query: String? = null
+    private var query: String? = null
 
     init {
-        // Register a LifecycleObserver for when the Lifecycle hits ON_CREATE
-        registryOwner.lifecycle.addObserver(LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_CREATE) {
-                val registry = registryOwner.savedStateRegistry
+        // Register a LifecycleObserver for when the Lifecycle hits ON_CREATE.
+        registryOwner.lifecycle.addObserver(
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_CREATE) {
+                    val registry = registryOwner.savedStateRegistry
 
-                // Register this object for future calls to saveState()
-                registry.registerSavedStateProvider(PROVIDER, this)
+                    // Register this object for future calls to saveState().
+                    registry.registerSavedStateProvider(PROVIDER, this)
 
-                // Get the previously saved state and restore it
-                val state = registry.consumeRestoredStateForKey(PROVIDER)
+                    // Get the previously saved state and restore it.
+                    val state = registry.consumeRestoredStateForKey(PROVIDER)
 
-                // Apply the previously saved state
-                query = state?.getString(QUERY)
+                    // Apply the previously saved state.
+                    query = state?.getString(QUERY)
+                }
             }
-        }
+        )
     }
 
     override fun saveState(): Bundle {
-        return bundleOf(QUERY to query)
+        return Bundle().apply { putString(QUERY, query) }
     }
 
-    ...
+    // ...
 }
 
 class SearchActivity : ComponentActivity() {
-  private var searchManager = SearchManager(this)
+    private var searchManager = SearchManager(this)
 
-  override fun onCreate(savedInstanceState: Bundle?) {
-      super.onCreate(savedInstanceState)
-      // Set up your Compose UI here
-      setContent {
-          // ...
-      }
-  }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Set up your Compose UI here.
+        setContent {
+            // ...
+        }
+    }
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** `SavedStateRegistry` stores data in the same `Bundle` as the other saved state APIs, therefore the same considerations and data limitations apply. To learn how `SavedStateRegistry`, `SavedStateHandle`, and `SaveableStateRegistry` coordinate hierarchical state saving using `SavedStateContainer`, see [Coordinate state saving and restoration with SavedStateContainer](https://developer.android.com/topic/libraries/architecture/saved-state-container.md.txt).

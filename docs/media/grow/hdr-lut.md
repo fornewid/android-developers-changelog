@@ -42,4 +42,6 @@ SurfaceControl.Transaction().setLuts(sc, luts).apply()
 
 You can also use [`OverlayProperties.getLutProperties()`](https://developer.android.com/reference/android/hardware/OverlayProperties.md.txt#getLutProperties()) to understand the
 LUT properties of the device, and determine if the Hardware Composer can handle
-the selected LUT.
+the selected LUT. Starting in Android 17 (API level 37), `getLutProperties()`
+is annotated with `@Nullable`, so check for a `null` return value before
+reading the returned array.

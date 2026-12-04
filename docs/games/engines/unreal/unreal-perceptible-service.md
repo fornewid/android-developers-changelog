@@ -15,8 +15,6 @@ Send feedback
 
 
 
-
-
 This guide covers the configuration and implementation needed to run an Android
 perceptible service (FGS) in a private process from an Unreal application.
 
@@ -306,6 +304,7 @@ void FPSUnrealAndroidBridge::RequestNotificationPermission()
 Java static method, using `FJavaWrapper::GameActivityThis` as the Context.
 To ensure the notification appears immediately when the service process
 starts, call `RequestNotificationPermission` in `BeginPlay`.
+
 
 
 

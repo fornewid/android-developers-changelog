@@ -785,7 +785,7 @@ To see what's been fixed in this version of Android Studio, see the
 [closed issues](https://developer.android.com/studio/releases/fixed-bugs/studio/2026.2.2.md.txt).
 
 To view the release notes for older versions of Android Studio, see
-[Past releases](https://developer.android.com/studio/past-releases/past-android-studio-releases).
+[Past releases](https://developer.android.com/studio/releases/past-releases).
 
 For early access to upcoming features and improvements, see the [Preview builds
 of Android Studio](https://developer.android.com/studio/preview).

@@ -9,7 +9,7 @@ can be individual font files or a collection of font files, known as a
 font family and defined in XML.
 
 Also see how to define [fonts
-in XML](https://developer.android.com/guide/topics/ui/look-and-feel/fonts-in-xml) or instead use [Downloadable Fonts](https://developer.android.com/guide/topics/ui/look-and-feel/downloadable-fonts).
+in XML](https://developer.android.com/develop/ui/views/text-and-emoji/fonts-in-xml) or instead use [Downloadable Fonts](https://developer.android.com/develop/ui/views/text-and-emoji/downloadable-fonts.md.txt).
 
 ## Bundled font
 
@@ -41,6 +41,7 @@ syntax:
         android:fontWeight="weight_value" />
     </font-family>
     ```
+
 
 elements:
 :
@@ -75,8 +76,8 @@ elements:
 example:
 :   XML file saved at `res/font/lobster.xml`:
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <font-family xmlns:android="http://schemas.android.com/apk/res/android">
         <font
             android:fontStyle="normal"
@@ -90,7 +91,7 @@ example:
     ```
 
     XML file saved in `res/layout/` that applies the font to a
-    `https://developer.android.com/reference/android/widget/TextView`:
+    `TextView`:
 
     ```xml
     <?xml version="1.0" encoding="utf-8"?>
@@ -126,6 +127,7 @@ syntax:
         android:fontProviderQuery="query"
         android:fontProviderCerts="@[package:]array/array_resource" />
     ```
+
 
 elements:
 :
@@ -173,10 +175,11 @@ example:
     </font-family>
     ```
 
+
     XML file saved in `res/values/` that defines the cert array:
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <resources>
         <string-array name="certs">
           <item>MIIEqDCCA5CgAwIBAgIJA071MA0GCSqGSIb3DQEBBAUAMIGUMQsww...</item>
@@ -185,7 +188,7 @@ example:
     ```
 
     XML file saved in `res/layout/` that applies the font to a
-    `https://developer.android.com/reference/android/widget/TextView`:
+    `TextView`:
 
     ```xml
     <?xml version="1.0" encoding="utf-8"?>

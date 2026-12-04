@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/libraries/architecture/paging/load-stat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/paging/llms.txt
+
 The Paging library tracks the state of load requests for paged data and exposes
 it through the [`LoadState`](https://developer.android.com/reference/kotlin/androidx/paging/LoadState.md.txt) class.
 
@@ -41,36 +43,39 @@ refresh, append, or prepend events.
 In the following example, the UI displays a loading spinner or an error message
 depending on the current state of the refresh (initial) load:
 
+
 ```kotlin
 @Composable
 fun UserListScreen(viewModel: UserViewModel) {
-  val pagingItems = viewModel.flow.collectAsLazyPagingItems()
+    val pagingItems = viewModel.flow.collectAsLazyPagingItems()
 
-  Box(modifier = Modifier.fillMaxSize()) {
-    // Show the list content
-    LazyColumn {
-      items(pagingItems.itemCount) { index ->
-        UserItem(pagingItems[index])
-      }
-    }
+    Box(modifier = Modifier.fillMaxSize()) {
+        // Show the list content.
+        LazyColumn {
+            items(pagingItems.itemCount) { index ->
+                UserItem(pagingItems[index])
+            }
+        }
 
-    // Handle the loading state
-    when (val state = pagingItems.loadState.refresh) {
-      is LoadState.Loading -> {
-        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-      }
-      is LoadState.Error -> {
-        ErrorButton(
-          message = state.error.message ?: "Unknown error",
-          onClick = { pagingItems.retry() },
-          modifier = Modifier.align(Alignment.Center)
-        )
-      }
-      else -> {} // No separate view needed for success/not loading
+        // Handle the loading state.
+        when (val state = pagingItems.loadState.refresh) {
+            is LoadState.Loading -> {
+                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+            }
+            is LoadState.Error -> {
+                ErrorButton(
+                    message = state.error.message ?: "Unknown error",
+                    onClick = { pagingItems.retry() },
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+            else -> {} // No separate view needed for success/not loading.
+        }
     }
-  }
 }
 ```
+
+<br />
 
 For more information on `LazyPagingItems`, see [Large data-sets (paging)](https://developer.android.com/develop/ui/compose/lists.md.txt#large-datasets).
 
@@ -89,65 +94,68 @@ the bottom of the list when more data is being fetched:
 > [!NOTE]
 > **Note:** The following example only works if placeholders are disabled. Otherwise, the load state items will be displayed at the end of placeholders.
 
+
 ```kotlin
 @Composable
 fun UserList(viewModel: UserViewModel) {
-  val pagingItems = viewModel.pager.flow.collectAsLazyPagingItems()
+    val pagingItems = viewModel.pager.flow.collectAsLazyPagingItems()
 
-  LazyColumn {
-    // 1. Header (Prepend state)
-    // Useful if you support bidirectional paging or jumping to the middle
-    item {
-      val prependState = pagingItems.loadState.prepend
-      if (prependState is LoadState.Loading) {
-        LoadingItem()
-      } else if (prependState is LoadState.Error) {
-        ErrorItem(
-          message = prependState.error.message ?: "Error",
-          onClick = { pagingItems.retry() }
-        )
-      }
-    }
+    LazyColumn {
+        // 1. Header (Prepend state).
+        // Useful if you support bidirectional paging or jumping to the middle.
+        item {
+            val prependState = pagingItems.loadState.prepend
+            if (prependState is LoadState.Loading) {
+                LoadingItem()
+            } else if (prependState is LoadState.Error) {
+                ErrorItem(
+                    message = prependState.error.message ?: "Error",
+                    onClick = { pagingItems.retry() }
+                )
+            }
+        }
 
-    // 2. Main Data
-    items(pagingItems.itemCount) { index ->
-      UserItem(pagingItems[index])
-    }
+        // 2. Main Data.
+        items(pagingItems.itemCount) { index ->
+            UserItem(pagingItems[index])
+        }
 
-    // 3. Footer (Append state)
-    // Shows when the user scrolls to the bottom and more data is loading
-    item {
-      val appendState = pagingItems.loadState.append
-      if (appendState is LoadState.Loading) {
-        LoadingItem()
-      } else if (appendState is LoadState.Error) {
-        ErrorItem(
-          message = appendState.error.message ?: "Error",
-          onClick = { pagingItems.retry() }
-        )
-      }
+        // 3. Footer (Append state).
+        // Shows when the user scrolls to the bottom and more data is loading.
+        item {
+            val appendState = pagingItems.loadState.append
+            if (appendState is LoadState.Loading) {
+                LoadingItem()
+            } else if (appendState is LoadState.Error) {
+                ErrorItem(
+                    message = appendState.error.message ?: "Error",
+                    onClick = { pagingItems.retry() }
+                )
+            }
+        }
     }
-  }
 }
 
 @Composable
 fun LoadingItem() {
-  Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-    CircularProgressIndicator()
-  }
+    Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator()
+    }
 }
 
 @Composable
 fun ErrorItem(message: String, onClick: () -> Unit) {
-  Column(
-    modifier = Modifier.fillMaxWidth().padding(16.dp),
-    horizontalAlignment = Alignment.CenterHorizontally
-  ) {
-    Text(text = message, color = Color.Red)
-    Button(onClick = onClick) { Text("Retry") }
-  }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = message, color = Color.Red)
+        Button(onClick = onClick) { Text("Retry") }
+    }
 }
 ```
+
+<br />
 
 ## Access additional loading state information
 
@@ -162,13 +170,14 @@ For precise control, like showing a loading spinner only when the local database
 is empty and a network sync is active, access the `source` and `mediator`
 properties directly within your composable.
 
+
 ```kotlin
 val loadState = pagingItems.loadState
 
 val isSyncing = loadState.mediator?.refresh is LoadState.Loading
 
 val isLocalEmpty = loadState.source.refresh is LoadState.NotLoading &&
-                   pagingItems.itemSnapshotList.items.isEmpty()
+    pagingItems.itemSnapshotList.items.isEmpty()
 
 if (isSyncing && isLocalEmpty) {
     FullScreenLoading()
@@ -180,6 +189,8 @@ if (isSyncing && isLocalEmpty) {
     }
 }
 ```
+
+<br />
 
 Because `pagingItems.loadState` emits a new `CombinedLoadStates` object whenever
 `prepend` or `append` changes during scrolling, wrap the refresh check in
@@ -218,21 +229,24 @@ stream. This lets you apply standard `Flow` operators like [`filter`](https://ko
 [`distinctUntilChanged`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/distinct-until-changed.html), and [`distinctUntilChangedBy`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/distinct-until-changed-by.html) to isolate
 specific events.
 
+
 ```kotlin
 val listState = rememberLazyListState()
 
 LaunchedEffect(pagingItems) {
-  // 1. Convert the state to a Flow
-  snapshotFlow { pagingItems.loadState.refresh }
-    // 2. Filter for the specific event (Refresh completed successfully)
-    .distinctUntilChanged()
-    .filter { it is LoadState.NotLoading }
-    .collect {
-      // 3. Trigger the side effect
-      listState.animateScrollToItem(0)
-    }
+    // 1. Convert the state to a Flow.
+    snapshotFlow { pagingItems.loadState.refresh }
+        // 2. Filter for the specific event (Refresh completed successfully).
+        .distinctUntilChanged()
+        .filter { it is LoadState.NotLoading }
+        .collect {
+            // 3. Trigger the side effect.
+            listState.animateScrollToItem(0)
+        }
 }
 ```
+
+<br />
 
 Similarly, you can use `distinctUntilChangedBy` on `loadState` to display an
 error `Snackbar` only when the `refresh` state transitions to

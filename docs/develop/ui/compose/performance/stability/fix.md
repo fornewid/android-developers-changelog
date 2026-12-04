@@ -207,7 +207,7 @@ An example configuration:
     com.example.GenericClass<*,_>
 
 To enable this feature, pass the path of the configuration file to the
-`composeCompiler` options block of the [Compose compiler Gradle plugin](https://developer.android.com/develop/ui/compose/compiler)
+`composeCompiler` options block of the [Compose compiler Gradle plugin](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler.md.txt#configuration-options)
 configuration.
 
 ```kotlin

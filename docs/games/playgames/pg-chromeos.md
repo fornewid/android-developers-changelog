@@ -4,14 +4,16 @@ url: https://developer.android.com/games/playgames/pg-chromeos
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This page describes how to run your game on a
 [ChromeOS device that supports Android](https://www.chromium.org/chromium-os/chrome-os-systems-supporting-android-apps/)
-for testing purposes. You can use ChromeOS as an alternate testing plarform for
+for testing purposes. You can use ChromeOS as an alternate testing platform for
 Google Play Games on PC if you don't have access to the
-[developer emulator](https://developer.android.com/games/playgames/emulator).
+[developer emulator](https://developer.android.com/games/playgames/emulator.md.txt).
 
 If you have access to the
-[developer emulator](https://developer.android.com/games/playgames/emulator), we recommend you use it to
+[developer emulator](https://developer.android.com/games/playgames/emulator.md.txt), we recommend you use it to
 test your game because it is the closest environment to
 Google Play Games on PC.
 
@@ -22,7 +24,7 @@ APK files to your ChromeOS devices. If you haven't already done so,
 we recommend that you install one of the following
 tools, which include the latest version of adb:
 
-- [Android Studio](https://developer.android.com/studio)
+- [Android Studio](https://developer.android.com/studio.md.txt)
 
 - [Android SDK Platform tools](https://developer.android.com/studio/releases/platform-tools#downloads)
 

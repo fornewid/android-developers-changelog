@@ -59,7 +59,7 @@ The runtime permission dialog for location is one of the more complex flows for 
 
 The new location privacy tools are available now in Beta 3. We're looking for your feedback to help refine these features before the general release.
 
-- Feedback: Report issues on the [\[Official Tracker\]](https://developer.android.com/about/versions/17/feedback).
+- Feedback: Report issues on the [\[Official Tracker\]](https://developer.android.com/about/versions/17/feedback.md.txt).
 
 Build a smoother, more private experience today.
 - [#Android 17](https://developer.android.com/blog/topics/android-17.md.txt)

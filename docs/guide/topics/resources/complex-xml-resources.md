@@ -13,8 +13,8 @@ examples.
 `res/drawable/avd.xml`
 :
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
         android:drawable="@drawable/vectordrawable" >
         <target
@@ -26,8 +26,8 @@ examples.
 `res/drawable/vectordrawable.xml`
 :
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
     <vector xmlns:android="http://schemas.android.com/apk/res/android"
         android:height="64dp"
         android:width="64dp"
@@ -48,9 +48,9 @@ examples.
 `res/anim/rotation.xml`
 :
 
+
     ```xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <objectAnimator xmlns:android="http://schemas.android.com/apk/android"
+    <objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
         android:duration="6000"
         android:propertyName="rotation"
         android:valueFrom="0"
@@ -103,6 +103,7 @@ For an animated vector drawable, put the file under `res/drawable/`.
         </target>
     </animated-vector>
     ```
+
 
 The XML tag `<aapt:attr >` tells AAPT to treat the tag's child as a
 resource and extract it into its own resource file. The value in the attribute name specifies where

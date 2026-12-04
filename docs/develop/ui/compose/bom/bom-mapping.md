@@ -2464,4 +2464,4 @@ Make a selection 2026.12.00 2026.11.01 2026.09.00 2026.08.00 2026.06.01 2026.06.
 
 Select two BOM versions to compare the Compose release notes---including new features, API changes, and bug fixes---between those versions across each Compose library group.
 
-<iframe src="https://android.devsite.google/frame/develop/ui/compose/bom/bom-mapping_96ba69b53bec96263b6da9a2e1a938b7a818c1845f49e8eb5daa9b7d1f485c78.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+<iframe src="https://android.devsite.google/frame/develop/ui/compose/bom/bom-mapping_d51bc242b1144e0a6d1978c85f3c1bb40f2d9f170a8dde5a1da2e4dd9c7546b5.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>

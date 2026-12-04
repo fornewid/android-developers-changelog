@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/haptics/actuators
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/haptics/llms.txt
+
 The most common vibration actuators on Android devices are [linear resonant
 actuators (LRAs)](https://medium.com/@SomaticLabs/what-is-a-linear-resonant-actuator-81cc25f85779). LRAs simulate the feeling of a button click
 on what is otherwise an unresponsive glass surface. A clear and crisp click
@@ -36,7 +38,7 @@ The frequency-to-output-acceleration mapping (FOAM) describes the maximum
 achievable output acceleration (in G peak) at a given vibration frequency (in
 Hertz). Starting in Android 16 (API level 36), the platform provides built-in
 support for this mapping through the `VibratorFrequencyProfile`. You can use
-this class, along with the [basic](https://developer.android.com/reference/android/os/VibrationEffect.BasicEnvelopeBuilder) and [advanced](https://developer.android.com/reference/android/os/VibrationEffect.WaveformEnvelopeBuilder) envelope APIs, to create
+this class, along with the [basic](https://developer.android.com/reference/android/os/VibrationEffect.BasicEnvelopeBuilder.md.txt) and [advanced](https://developer.android.com/reference/android/os/VibrationEffect.WaveformEnvelopeBuilder.md.txt) envelope APIs, to create
 haptic effects.
 
 Most LRA motors have a single peak in their FOAM, typically near their resonant
@@ -65,7 +67,7 @@ al.'s 1988 article,
 ["Four channels mediate the mechanical aspects of touch."](https://pubmed.ncbi.nlm.nih.gov/3209773/).
 
 Android automatically handles this threshold in the `BasicEnvelopeBuilder`,
-which verifies that all effects use a frequency range that prodcues vibration
+which verifies that all effects use a frequency range that produces vibration
 amplitudes that exceed the human perception detection threshold by at least
 10 dB.
 ![As frequency increases to about 20 Hz, the human detection threshold
@@ -121,19 +123,23 @@ device:
 
 ### Kotlin
 
-    val timings: LongArray = longArrayOf(50, 50, 50, 50, 50, 100, 350, 250)
-    val amplitudes: IntArray = intArrayOf(77, 79, 84, 99, 143, 255, 0, 255)
-    val repeatIndex = -1 // Don't repeat.
+```kotlin
+val timings: LongArray = longArrayOf(50, 50, 50, 50, 50, 100, 350, 250)
+val amplitudes: IntArray = intArrayOf(77, 79, 84, 99, 143, 255, 0, 255)
+val repeatIndex = -1 // Don't repeat.
 
-    vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex))
+vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex))
+```
 
 ### Java
 
-    long[] timings = new long[] { 50, 50, 50, 50, 50, 100, 350, 250 };
-    int[] amplitudes = new int[] { 77, 79, 84, 99, 143, 255, 0, 255 };
-    int repeatIndex = -1 // Don't repeat.
+```java
+long[] timings = new long[] { 50, 50, 50, 50, 50, 100, 350, 250 };
+int[] amplitudes = new int[] { 77, 79, 84, 99, 143, 255, 0, 255 };
+int repeatIndex = -1 // Don't repeat.
 
-    vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex));
+vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex));
+```
 
 The following plots show the input waveform and output acceleration
 corresponding to the preceding code snippets. Note that the acceleration
@@ -155,31 +161,35 @@ revised version:
 
 ### Kotlin
 
-    val timings: LongArray = longArrayOf(
-        25, 25, 50, 25, 25, 25, 25, 25, 25, 25, 75, 25, 25,
-        300, 25, 25, 150, 25, 25, 25
-    )
-    val amplitudes: IntArray = intArrayOf(
-        38, 77, 79, 84, 92, 99, 121, 143, 180, 217, 255, 170, 85,
-        0, 85, 170, 255, 170, 85, 0
-    )
-    val repeatIndex = -1 // Don't repeat.
+```kotlin
+val timings: LongArray = longArrayOf(
+    25, 25, 50, 25, 25, 25, 25, 25, 25, 25, 75, 25, 25,
+    300, 25, 25, 150, 25, 25, 25
+)
+val amplitudes: IntArray = intArrayOf(
+    38, 77, 79, 84, 92, 99, 121, 143, 180, 217, 255, 170, 85,
+    0, 85, 170, 255, 170, 85, 0
+)
+val repeatIndex = -1 // Don't repeat.
 
-    vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex))
+vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex))
+```
 
 ### Java
 
-    long[] timings = new long[] {
-            25, 25, 50, 25, 25, 25, 25, 25, 25, 25, 75, 25, 25,
-            300, 25, 25, 150, 25, 25, 25
-        };
-    int[] amplitudes = new int[] {
-            38, 77, 79, 84, 92, 99, 121, 143, 180, 217, 255, 170, 85,
-            0, 85, 170, 255, 170, 85, 0
-        };
-    int repeatIndex = -1; // Don't repeat.
+```java
+long[] timings = new long[] {
+        25, 25, 50, 25, 25, 25, 25, 25, 25, 25, 75, 25, 25,
+        300, 25, 25, 150, 25, 25, 25
+    };
+int[] amplitudes = new int[] {
+        38, 77, 79, 84, 92, 99, 121, 143, 180, 217, 255, 170, 85,
+        0, 85, 170, 255, 170, 85, 0
+    };
+int repeatIndex = -1; // Don't repeat.
 
-    vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex));
+vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex));
+```
 
 
 ![](https://developer.android.com/static/develop/ui/views/haptics/images/lra-input-waveform-more-steps.svg) Plot of input waveform with additional steps. ![](https://developer.android.com/static/develop/ui/views/haptics/images/lra-measured-waveform-more-steps.svg) Plot of measured waveform, showing smoother transitions.
@@ -193,7 +203,7 @@ knowledge of the LRA used in a device. For best results, use the device's
 pre-fabricated waveforms and platform-provided constants, which let you do the
 following:
 
-- Perform clear effects and [primitives](https://developer.android.com/develop/ui/views/haptics/custom-haptic-effects#primitives).
+- Perform clear effects and [primitives](https://developer.android.com/develop/ui/views/haptics/custom-haptic-effects.md.txt#primitives).
 - Concatenate them to compose new haptic effects.
 
 These predefined haptic constants and primitives can greatly speed up your work

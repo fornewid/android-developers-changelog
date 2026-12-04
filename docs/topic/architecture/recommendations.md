@@ -56,14 +56,17 @@ for the UI layer:
 The following snippet outlines how to collect the UI state in a lifecycle-aware
 manner:
 
+
 ```kotlin
-  @Composable
-  fun MyScreen(
-      viewModel: MyViewModel = viewModel()
-  ) {
-      val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-  }
+@Composable
+fun MyScreen(
+    viewModel: MyViewModel = viewModel()
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+}
 ```
+
+<br />
 
 ## ViewModel
 
@@ -80,6 +83,7 @@ data layer. Here are some best practices for ViewModels:
 | Expose a UI state. **Recommended** | Make your ViewModels expose data to the UI through a single property called `uiState`. If the UI shows multiple, unrelated pieces of data, the VM can [expose multiple UI state properties](https://developer.android.com/jetpack/guide/ui-layer#additional-considerations). - Make `uiState` a `StateFlow`. - Create the `uiState` using the [`stateIn`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/state-in.html) operator with the [`WhileSubscribed(5000)`](https://medium.com/androiddevelopers/migrating-from-livedata-to-kotlins-flow-379292f419fb) policy if the data comes as a stream of data from other layers of the hierarchy. (See [this code example](https://github.com/android/compose-samples/blob/main/JetNews/app/src/main/java/com/example/jetnews/ui/interests/InterestsViewModel.kt#L56).) - For simpler cases with no streams of data coming from the data layer, it's acceptable to use a `MutableStateFlow` exposed as an immutable `StateFlow`. - You can choose to have the `${Screen}UiState` as a data class that can contain data, errors, and loading signals. This class can also be a sealed class if the different states are exclusive. |
 
 The following snippet outlines how to expose UI state from a ViewModel:
+
 
 ```kotlin
 @HiltViewModel
@@ -101,6 +105,8 @@ class BookmarksViewModel @Inject constructor(
 }
 ```
 
+<br />
+
 ## Lifecycle
 
 Follow best practices for working with the [Activity
@@ -113,12 +119,13 @@ lifecycle](https://developer.android.com/guide/components/activities/activity-li
 The following snippet outlines how to perform operations given a certain
 Lifecycle state:
 
+
 ```kotlin
-  @Composable
-  fun LocationChangedEffect(
+@Composable
+fun LocationChangedEffect(
     locationManager: LocationManager,
     onLocationChanged: (Location) -> Unit
-  ) {
+) {
     val currentOnLocationChanged by rememberUpdatedState(onLocationChanged)
 
     LifecycleStartEffect(locationManager) {
@@ -134,15 +141,17 @@ Lifecycle state:
                 listener,
             )
         } catch (e: SecurityException) {
-            // TODO: Handle missing permissions
+            // TODO: Handle missing permissions.
         }
 
         onStopOrDispose {
             locationManager.removeUpdates(listener)
         }
     }
-  }
+}
 ```
+
+<br />
 
 ## Handle dependencies
 

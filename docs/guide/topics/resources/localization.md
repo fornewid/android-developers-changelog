@@ -190,7 +190,7 @@ In your app's Kotlin-based code, you refer to resources using the syntax
 `R.resource_type.resource_name` or
 `android.R.resource_type.resource_name`*.*
 For more information, see
-[Access your app resources](https://developer.android.com/guide/topics/resources/accessing-resources).
+[Access your app resources](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#Accessing).
 
 ## Manage strings for localization
 

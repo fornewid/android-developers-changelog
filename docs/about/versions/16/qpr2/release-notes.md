@@ -73,7 +73,7 @@ platform for release, but there are still a few new things to cover.
 
 ### Testing developer verification
 
-[Android developer verification](https://developer.android.com/developer-verification)
+[Android developer verification](https://developer.android.com/developer-verification.md.txt)
 is a
 [new requirement](https://android-developers.googleblog.com/2025/08/elevating-android-security.html)
 designed to link real-world entities (individuals and organizations) with their

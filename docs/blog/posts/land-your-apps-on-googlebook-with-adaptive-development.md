@@ -53,7 +53,7 @@ Developers are already bringing these patterns to life across the ecosystem. Whe
 
 Testing and optimizing your app for Googlebook fits naturally into your existing development workflow.
 
-With the desktop emulator in Android Studio, you can run a virtual desktop environment directly on your workstation to test free-form window resizing, verify multi-instance interactions, and debug mouse, trackpad, and keyboard interactions. Download [Android Studio Canary](https://developer.android.com/studio/preview) to set up your virtual device today.
+With the desktop emulator in Android Studio, you can run a virtual desktop environment directly on your workstation to test free-form window resizing, verify multi-instance interactions, and debug mouse, trackpad, and keyboard interactions. Download [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) to set up your virtual device today.
 
 Help speed up your layout modernization with AI-assisted development. The [adaptive skill](https://github.com/android/skills/tree/main/jetpack-compose/adaptive) gives your AI agents the necessary context to help refactor mobile layouts into responsive Compose containers automatically. Install the skill directly through the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) to streamline your implementation.
 

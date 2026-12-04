@@ -21,7 +21,7 @@ within your CI/CD pipelines to generate WABs as part of your game build process.
 
 To open and run the tool on your Windows workstation, follow these steps:
 
-1. Download the [Play PC developer tool](https://developer.android.com/games/playgames/native-pc/downloads.md.txt#play-pc-developer-tool) and extract its contents into a local directory.
+1. Download the [Play PC developer tool](https://developer.android.com/games/playgames/native-pc/downloads#play-pc-developer-tool) and extract its contents into a local directory.
 2. Open the extracted directory in your file explorer and double-click `play_pc_developer_tool.exe` to launch the main desktop user interface.
 
 ## Main dashboard
@@ -101,7 +101,7 @@ To build standard Windows App Bundle (WAB) package, the tool implements a
 structured compilation chain using the following process:
 
 1. It generates the publishing metadata XML file locally and saves it to your storage path.
-2. It passes this XML configuration path and destination parameters directly to the underlying packaging compiler tool [`play_publishing_tool.exe`](https://developer.android.com/games/playgames/native-pc/downloads.md.txt#play-publishing-tool) to generate the final Windows App Bundle (WAB) package, saving it to local files.
+2. It passes this XML configuration path and destination parameters directly to the underlying packaging compiler tool [`play_publishing_tool.exe`](https://developer.android.com/games/playgames/native-pc/downloads#play-publishing-tool) to generate the final Windows App Bundle (WAB) package, saving it to local files.
 
 The wizard monitors standard output and exit streams closely. It notifies the
 developer of compilation progress and exit statuses.

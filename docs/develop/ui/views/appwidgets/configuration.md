@@ -38,7 +38,8 @@ completion using the `AppWidgetManager` and a `RemoteViews` layout instance.
 
 If you are building a legacy Views-based widget and need to update the
 RemoteViews layout, reference the traditional [Views Update sample code on
-GitHub](https://github.com/android/user-interface-samples/blob/main/AppWidget/app/src/main/java/com/example/android/appwidget/rv/list/ListWidgetConfigureActivity.kt). For modern Compose-first widgets, see the [Update from the
+GitHub](https://github.com/android/user-interface-samples/blob/main/AppWidget/app/src/main/java/com/example/android/appwidget/rv/list/ListWidgetConfigureActivity.kt).
+For modern Compose-first widgets, see the [Update from the
 configuration activity section](https://developer.android.com/develop/ui/compose/glance/configuration#update) in the Glance documentation.
 
 ## Widget configuration options

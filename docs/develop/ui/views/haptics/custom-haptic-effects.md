@@ -170,7 +170,7 @@ if (vibrator.hasAmplitudeControl()) {
 <br />
 
 > [!NOTE]
-> **Note:** The ON/OFF pattern is actually specified in the API as a OFF/ON sequence of durations. See more details in the [API reference documentation](https://developer.android.com/reference/android/os/VibrationEffect.md.txt#createWaveform(long%5B%5D,%20int)).
+> **Note:** The ON/OFF pattern is actually specified in the API as an OFF/ON sequence of durations. See more details in the [API reference documentation](https://developer.android.com/reference/android/os/VibrationEffect.md.txt#createWaveform(long%5B%5D,%20int)).
 
 ## Timeline anchored compositions with `VibrationEffect.Builder`
 
@@ -706,9 +706,10 @@ animation.
 Don't use a gap that is longer than 100 ms, as the successive spins no longer
 integrate well and begin to feel like individual effects.
 
-Here is an example of a elastic shape that bounces back after being dragged down
-and then released. The animation is enhanced with a pair of spin effects, played
-with varying intensities that are proportional to the bounce displacement.
+Here is an example of an elastic shape that bounces back after being dragged
+down and then released. The animation is enhanced with a pair of spin effects,
+played with varying intensities that are proportional to the bounce
+displacement.
 ![](https://developer.android.com/static/develop/ui/views/haptics/images/demo-portrait.svg) ![Animation of an elastic shape bouncing](https://developer.android.com/static/develop/ui/views/haptics/images/wobble-demo.gif) ![Plot of input vibration waveform](https://developer.android.com/static/develop/ui/views/haptics/images/wobble-waveform.svg)
 
 **Figure 3.** This waveform represents the

@@ -216,8 +216,9 @@ fun HomeScreen(
 
 > [!NOTE]
 > **Note:** For an example of developing for a displayless experience, see [Handle
-> audio input using Automatic Speech Recognition](https://developer.android.com/develop/xr/jetpack-xr-sdk/asr) and [Handle audio input
-> using Text to Speech](https://developer.android.com/develop/xr/jetpack-xr-sdk/tts).
+> audio input using Automatic Speech Recognition](https://developer.android.com/develop/xr/jetpack-xr-sdk/asr) and [Handle audio output
+> using Text to Speech](https://developer.android.com/develop/xr/jetpack-xr-sdk/tts). On audio glasses, provide immediate audio feedback when your activity launches. For details, see [Build audio interactions for
+> audio glasses and display glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/audio-interactions).
 
 ## Check whether audio or display glasses are connected
 

@@ -71,19 +71,27 @@ middle of the loaded paged data. Do this by implementing
 to map the correct initial key using `state.anchorPosition` as the most recently
 accessed index.
 
+
 ```kotlin
 // Replaces ItemKeyedDataSource.
 override fun getRefreshKey(state: PagingState<String, User>): String? {
-  return state.anchorPosition?.let { anchorPosition ->
-    state.getClosestItemToPosition(anchorPosition)?.id
-  }
-}
-
-// Replacing PositionalDataSource.
-override fun getRefreshKey(state: PagingState<Int, User>): Int? {
-  return state.anchorPosition
+    return state.anchorPosition?.let { anchorPosition ->
+        state.closestItemToPosition(anchorPosition)?.id
+    }
 }
 ```
+
+<br />
+
+
+```kotlin
+// Replacing PositionalDataSource.
+override fun getRefreshKey(state: PagingState<Int, User>): Int? {
+    return state.anchorPosition
+}
+```
+
+<br />
 
 #### List transformations
 
@@ -117,16 +125,19 @@ implementation to use `Pager` and `PagingData` in Paging 3.
 - Older builder classes have been combined into a single `Pager` class.
 - `Pager` exposes an observable `Flow<PagingData>` with its `.flow` property.
 
+
 ```kotlin
 val flow = Pager(
-  // Configure how data is loaded by passing additional properties to
-  // PagingConfig, such as prefetchDistance.
-  PagingConfig(pageSize = 20)
+    // Configure how data is loaded by passing additional properties to
+    // PagingConfig, such as prefetchDistance.
+    PagingConfig(pageSize = 20)
 ) {
-  ExamplePagingSource(backend, query)
+    ExamplePagingSource(backend, query)
 }.flow
-  .cachedIn(viewModelScope)
+    .cachedIn(viewModelScope)
 ```
+
+<br />
 
 To learn more about setting up a reactive stream of `PagingData` objects using
 Paging 3, see [Set up a stream of PagingData](https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data.md.txt#pagingdata-stream).
@@ -157,17 +168,11 @@ If you currently use custom list diffing logic, migrate your implementation to
 use the `LazyPagingItems` provided in Paging 3 instead. To make sure diffing
 happens properly, specify an item key on your lazy list:
 
+
 ```kotlin
 @Composable
 fun UserScreen(viewModel: UserViewModel) {
-    // Collects the Flow into a LazyPagingItems object
-    val lazyPagingItems = viewModel.pager.flow.collectAsLazyPagingItems()
-
-    UserList(lazyPagingItems)
-}
-
-@Composable
-fun UserScreen(viewModel: UserViewModel) {
+    // Collects the Flow into a LazyPagingItems object.
     val lazyPagingItems = viewModel.pager.flow.collectAsLazyPagingItems()
 
     UserList(lazyPagingItems)
@@ -178,8 +183,8 @@ fun UserList(lazyPagingItems: LazyPagingItems<User>) {
     LazyColumn {
         items(
             count = lazyPagingItems.itemCount,
-            // Provide a stable key for each item, similar to DiffUtil in Views
-            key = lazyPagingItems.itemKey { user -> user.id } 
+            // Provide a stable key for each item, similar to DiffUtil in Views.
+            key = lazyPagingItems.itemKey { user -> user.id }
         ) { index ->
             val user = lazyPagingItems[index]
             if (user != null) {
@@ -190,6 +195,8 @@ fun UserList(lazyPagingItems: LazyPagingItems<User>) {
 }
 ```
 
+<br />
+
 For more information on item keys, see [Item keys](https://developer.android.com/develop/ui/compose/lists.md.txt#item-keys).
 
 ### Loading states
@@ -198,11 +205,12 @@ In Paging 3, you don't need a separate adapter to display headers or footers for
 loading states. The `LazyPagingItems` object exposes a `loadState` property that
 you can check directly within your `LazyColumn`.
 
+
 ```kotlin
 LazyColumn {
     // ... items(lazyPagingItems) go here ...
 
-    // Show loading spinner at bottom of list when appending data
+    // Show loading spinner at bottom of list when appending data.
     if (lazyPagingItems.loadState.append is LoadState.Loading) {
         item {
             CircularProgressIndicator(modifier = Modifier.fillMaxWidth())
@@ -210,6 +218,8 @@ LazyColumn {
     }
 }
 ```
+
+<br />
 
 ## Additional resources
 

@@ -16,6 +16,19 @@ Integrate the [Google Play Games SDK](https://developer.android.com/games/playga
 email[google-play-games-pc@google.com](mailto:google-play-games-pc@google.com) for assistance with
 the next steps.
 
+If your Play Managed Publishing bundle includes a third-party launcher, it must
+meet the [Third-party launcher requirements](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt#third-party-launcher-requirements). Google recommends a
+dedicated single-title launcher, and any titles shown in a shared launcher must
+also be distributed on Google Play Games on PC. Launchers must not distribute
+non-Play executables, link to third-party PC storefronts, or display external
+webstore or non-Play billing links. Any desktop or Start menu shortcut that your
+launcher creates must launch the game through Google Play Games on PC using
+`googleplaygames://launch/?pid=2&id=PACKAGE_NAME`, where `PACKAGE_NAME` is your
+app's package name. If your third-party launcher updates itself or downloads
+game files, use [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt) instead of Play Managed Publishing,
+because modifying managed executables in place breaks Play Managed Installation
+integrity checks.
+
 ## Package your game as a WAB file
 
 To create a Play Managed Installation WAB file, follow these steps:

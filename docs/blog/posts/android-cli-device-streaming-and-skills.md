@@ -85,7 +85,7 @@ The skill caught mistakes that the underlying model missed, such as forgetting t
 
 ## Get started today
 
-When you're ready to get started, [install Android CLI with just one command](https://developer.android.com/tools/agents). You can learn more about Android CLI by reading the [developer documentation](https://developer.android.com/tools/agents/android-cli.md.txt), and as well as checking out the [latest updates in the Android CLI release notes](https://developer.android.com/tools/agents/android-cli/release-notes.md.txt).
+When you're ready to get started, [install Android CLI with just one command](https://developer.android.com/tools/agents.md.txt). You can learn more about Android CLI by reading the [developer documentation](https://developer.android.com/tools/agents/android-cli.md.txt), and as well as checking out the [latest updates in the Android CLI release notes](https://developer.android.com/tools/agents/android-cli/release-notes.md.txt).
 
 After installing Android CLI, run android init to configure your agent, then browse the latest Android skills available for use and install them with android skills add.
 

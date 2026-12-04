@@ -60,9 +60,9 @@ Visit the [Android Developer Console Help Center](https://support.google.com/and
 
 ### [Register an app on open-source registry](http://developer.android.com/developer-verification/guides/open-source-app-registration.md.txt)
 
-Learn how to register both existing and new open source apps for distribution. [![](http://developer.android.com/static/developer-verification/assets/latestnewsheadericon.png)](https://developer.android.com/developer-verification/guides/limited-distribution.md.txt) Guide
+Learn how to register both existing and new open source apps for distribution. [![](http://developer.android.com/static/developer-verification/assets/latestnewsheadericon.png)](http://developer.android.com/developer-verification/guides/limited-distribution.md.txt) Guide
 
-### [Limited distribution accounts are now available](https://developer.android.com/developer-verification/guides/limited-distribution.md.txt)
+### [Limited distribution accounts are now available](http://developer.android.com/developer-verification/guides/limited-distribution.md.txt)
 
 Learn how students, teachers, and hobbyists can share apps with up to 50 devices without a government-issued ID or registration fee. [![](http://developer.android.com/static/developer-verification/assets/blogicon.png)](http://android-developers.googleblog.com/2026/06/android-developer-verification.html) Blog
 

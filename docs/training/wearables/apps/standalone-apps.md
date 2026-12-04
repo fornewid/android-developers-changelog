@@ -23,7 +23,7 @@ run your app.
 
 For information about setting up your app for distribution through
 the Google Play Store, see [Package and distribute Wear OS Apps](https://developer.android.com/training/wearables/packaging.md.txt) and the guide to getting started with
-[Android App Bundles](https://developer.android.com/guide/app-bundle.md.txt#get_started).
+[Android App Bundles](https://developer.android.com/guide/app-bundle.md.txt).
 
 
 For new apps, the target API level must be 34 or higher. For more information, see
@@ -33,7 +33,7 @@ on current platform versions.
 
 
 For information about network requests and high-bandwidth network access,
-see [Network access and sync on Wear OS](https://developer.android.com/training/wearables/data-layer/network-access).
+see [Network access and sync on Wear OS](https://developer.android.com/training/wearables/data/network-communication.md.txt).
 
 ### Define an app as a Wear OS app
 
@@ -282,7 +282,7 @@ watch app. Follow these steps:
 For watches paired with iPhones, use the
 [Fused Location Provider (FLP)](https://developers.google.com/android/reference/com/google/android/gms/location/FusedLocationProviderClient) to get location data on the watch.
 For more information, see
-[Detect location on Wear OS](https://developer.android.com/training/articles/wear-location-detection).
+[Detect location on Wear OS](https://developer.android.com/training/wearables/apps/location-detection.md.txt).
 
 
 If the companion phone is available, FLP uses the companion phone for
@@ -305,7 +305,7 @@ on the watch. Therefore, the following steps are recommended:
 
 
 For cases where a high-bandwidth network is needed, see
-[High-bandwidth network access](https://developer.android.com/training/wearables/data-layer/network-access#high-bandwidth-network-access).
+[High-bandwidth network access](https://developer.android.com/training/wearables/data/network-communication.md.txt#high-bandwidth-network-access).
 
 ## Additional code samples
 

@@ -10,7 +10,7 @@ Unlike most Android UI tests, Macrobenchmark tests run in a separate process
 from the app itself. This is necessary to enable things like stopping the
 app process and compiling from DEX bytecode to machine code.
 
-You can drive your app's state using the [UIAutomator library](https://developer.android.com/training/testing/ui-automator) or other
+You can drive your app's state using the [UIAutomator library](https://developer.android.com/training/testing/other-components/ui-automator.md.txt) or other
 mechanisms that can control the target app from the test process.
 You can't use [Espresso](https://developer.android.com/training/testing/espresso.md.txt) or [`ActivityScenario`](https://developer.android.com/reference/androidx/test/core/app/ActivityScenario.md.txt) for
 Macrobenchmark because they expect to run in a shared process with the app.

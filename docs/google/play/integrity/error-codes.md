@@ -129,7 +129,7 @@ Transient error has occurred on the client device.
 For Standard API requests, this is supported as of version 1.3.0 of the
 [Play Integrity API library for Kotlin and Java](https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/release-notes.md.txt#1-3-0),
 [Google Play Integrity Plugin for Unity](https://developers.google.com/unity/packages#play_integrity_api) 1.3.0 or higher and
-[Play Core Native SDK](https://developer.android.com/guide/playcore/native#play_core_native_sdk) 1.13.0 or higher.
+[Play Core Native SDK](https://developer.android.com/google/play/integrity/native-setup.md.txt) 1.13.0 or higher.
 
 #### Possible resolution
 

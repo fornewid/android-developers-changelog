@@ -190,7 +190,7 @@ You can choose to adapt your app in a number of ways:
 
 ### Increased minimum target SDK version from 23 to 24
 
-Android 15 builds on the
+Android 15 builds on
 [the changes that were made in Android 14](https://developer.android.com/about/versions/14/behavior-changes-all.md.txt#minimum-target-api-level) and extends this
 security further. In Android 15, apps with a
 [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt) lower than 24 can't be installed.

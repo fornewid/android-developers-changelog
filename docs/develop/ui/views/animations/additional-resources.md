@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/animations/additional-resour
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/animations/llms.txt
+
 Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. Learn how to use Animations in Compose. [Animations in Compose →](https://developer.android.com/jetpack/compose/animation) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 <br />
