@@ -1,0 +1,13 @@
+diff --git a/docs/topic/libraries/architecture/additional-resources.md b/docs/topic/libraries/architecture/additional-resources.md
+index d52dd6df..988beb6a 100644
+--- a/docs/topic/libraries/architecture/additional-resources.md
++++ b/docs/topic/libraries/architecture/additional-resources.md
+@@ -15,8 +15,6 @@ source: md.txt
+ ## Codelabs
+ 
+ - 
+-- [Working with Proto
+-  DataStore](https://developer.android.com/codelabs/android-proto-datastore)
+ - [Advanced WorkManager](https://developer.android.com/codelabs/android-adv-workmanager)
+ 
+ ## Training

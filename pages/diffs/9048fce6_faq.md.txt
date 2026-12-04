@@ -1,0 +1,85 @@
+diff --git a/docs/games/playgames/native-pc/faq.md b/docs/games/playgames/native-pc/faq.md
+index 8f4ccdc7..29c38e32 100644
+--- a/docs/games/playgames/native-pc/faq.md
++++ b/docs/games/playgames/native-pc/faq.md
+@@ -78,7 +78,7 @@ This document answers common questions about SDKs and publishing for Google Play
+      buy](https://developer.android.com/games/playgames/native-pc/billing#show-products) for C++, and [Query product details](https://developer.android.com/games/playgames/native-pc/unity/billing.md.txt#query-details) for Unity.
+    - **Avoid calling the APIs consecutively too many times in a short
+      period:** Don't dispatch multiple product query batches simultaneously or back-to-back without pacing. Reuse a single `BillingClient` instance, serialize requests or limit concurrency to two or three in-flight calls at a time, and add a brief delay between consecutive batches.
+-   - **Update to the latest SDK:** Update your integration to the latest Google Play Games on PC SDK release, version 26.9.261.0 for C++ or 26.9.261.0 for Unity, from the [Play Games PC SDK downloads](https://developer.android.com/games/playgames/native-pc/downloads.md.txt) page to ensure your client includes the latest billing and IPC stability improvements.
++   - **Update to the latest SDK:** Update your integration to the latest Google Play Games on PC SDK release, version 26.9.261.0 for C++ or 26.9.261.0 for Unity, from the [Play Games PC SDK downloads](https://developer.android.com/games/playgames/native-pc/downloads) page to ensure your client includes the latest billing and IPC stability improvements.
+ 10. What parameters are required when calling Query Purchases or Launch Purchase
+     Flow in the Billing Client?
+ 
+@@ -118,10 +118,36 @@ This document answers common questions about SDKs and publishing for Google Play
+     billing APIs. Switching from the REST billing APIs (with OAuth2 sign-in) to
+     the SDK flow can be a feature-flagged operation, so both can coexist for a
+     period of time while the game switches over.
+-13. Is the Launch Purchase Flow API call processed through a web browser?
+-
+-    No, the purchase flow is now completed entirely in-game using a seamless
+-    WebView overlay, without leaving the game client.
++13. When does a purchase open in the system browser instead of the in-game
++    overlay?
++
++    By default, [`LaunchPurchaseFlow`](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client.md.txt#launchpurchaseflow) in C++ and
++    `LaunchPurchaseFlowAsync` in C# complete the purchase in-game using a
++    WebView-based overlay without leaving the game client. If the user closes
++    the overlay without paying, the callback immediately receives
++    [`BillingError::kUserCanceled`](https://developer.android.com/games/playgames/native-pc/reference/namespace/google/play/billing.md.txt#billingerror) in C++ or `BillingError.UserCanceled` in
++    C#.
++
++    Google Play Games on PC falls back to opening the purchase flow in the
++    system browser only when the in-game overlay can't be used or completed,
++    such as in the following cases:
++    - A purchase-verification or account re-authentication challenge can't be completed inside the overlay (for example, when the user selects another verification method).
++    - The in-game overlay can't be started or displayed on the device.
++    - A full-screen exclusive application prevents the overlay from displaying over the game window.
++
++    When the purchase is handed off to the system browser, cancellation is
++    reported on a best-effort basis. If the user cancels on the checkout page or
++    closes the browser tab or window, the callback usually receives
++    `kUserCanceled` (`BillingError.UserCanceled` in C#) within a few seconds.
++    However, browser closure detection isn't guaranteed (for example, if the
++    browser aborts the close signal, terminates unexpectedly, or the user leaves
++    the tab open without paying). In those cases, the callback falls back to
++    returning `kUserCanceled` after a timeout of about five minutes.
++
++    Display an in-progress state while waiting for the callback, give the player
++    a way to dismiss the waiting state in your UI, and handle any purchase that
++    still completes (via the callback before the timeout, or by calling
++    `QueryPurchases` on startup and when the game returns to the foreground).
+ 14. Does a user need to sign in separately for each game to make a purchase?
+ 
+     The foreground account in Google Play Games is used for each game session,
+@@ -249,6 +275,18 @@ This document answers common questions about SDKs and publishing for Google Play
+    The installer is responsible for extracting this token and using it to
+    launch the game. If the token generation fails, GPG launches the installer
+    without the token (fallback).
++5. What are the requirements for distributing a third-party launcher on
++   Google Play Games on PC?
++
++   If you distribute a third-party launcher with your game on
++   Google Play Games on PC, your installer and launcher must meet these
++   requirements:
++   - **Single-title and shared launcher scope:** Google recommends distributing a dedicated single-title (1:1) launcher with your game. If you use a shared multi-title (1:M) launcher, every title shown in it must also be distributed on Google Play Games on PC.
++   - **Prohibited content and links:** Launchers installed through Google Play Games on PC must not distribute non-Play PC executables, link to third-party PC storefronts, or display external webstore or non-Play billing top-up links.
++   - **Desktop and Start menu shortcuts:** Any desktop or Start menu shortcut that your installer or launcher creates must launch the game through Google Play Games on PC using `googleplaygames://launch/?pid=2&id=com.company.gamename`, rather than opening a standalone launcher executable directly.
++
++   For more information, see
++   [Third-party launcher requirements](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt#third-party-launcher-requirements).
+ 
+ ## Initialization
+ 
+@@ -275,6 +313,11 @@ This document answers common questions about SDKs and publishing for Google Play
+    opened. If the client is not open, the Google Play Games client opens before
+    the game or launcher runs. You need to manage the game or launcher to
+    prevent multiple instances from running.
++
++   Desktop and Start menu shortcuts that an installer or third-party launcher
++   creates must launch through Google Play Games on PC using
++   `googleplaygames://launch/?pid=2&id=com.company.gamename`, rather than
++   pointing directly to a standalone launcher executable.
+ 4. Is there any way to verify the Google Play Games on PC installation without
+    using the SDK?
+ 

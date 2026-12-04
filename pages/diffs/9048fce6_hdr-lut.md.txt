@@ -1,0 +1,14 @@
+diff --git a/docs/media/grow/hdr-lut.md b/docs/media/grow/hdr-lut.md
+index e41335c3..4cbfc63a 100644
+--- a/docs/media/grow/hdr-lut.md
++++ b/docs/media/grow/hdr-lut.md
+@@ -42,4 +42,6 @@ SurfaceControl.Transaction().setLuts(sc, luts).apply()
+ 
+ You can also use [`OverlayProperties.getLutProperties()`](https://developer.android.com/reference/android/hardware/OverlayProperties.md.txt#getLutProperties()) to understand the
+ LUT properties of the device, and determine if the Hardware Composer can handle
+-the selected LUT.
+\ No newline at end of file
++the selected LUT. Starting in Android 17 (API level 37), `getLutProperties()`
++is annotated with `@Nullable`, so check for a `null` return value before
++reading the returned array.
+\ No newline at end of file

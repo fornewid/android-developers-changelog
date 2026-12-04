@@ -1,0 +1,231 @@
+diff --git a/docs/topic/libraries/architecture/viewmodel/viewmodel-savedstate.md b/docs/topic/libraries/architecture/viewmodel/viewmodel-savedstate.md
+index 96c751fd..922d9a6b 100644
+--- a/docs/topic/libraries/architecture/viewmodel/viewmodel-savedstate.md
++++ b/docs/topic/libraries/architecture/viewmodel/viewmodel-savedstate.md
+@@ -7,7 +7,7 @@ source: md.txt
+ > Documentation index: https://developer.android.com/topic/libraries/architecture/viewmodel/llms.txt
+ 
+ # Saved State module for ViewModel
+-Part of [Android Jetpack](https://developer.android.com/jetpack).
++Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+ 
+ As mentioned in [Saving UI States](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#use_onsaveinstancestate_as_backup_to_handle_system-initiated_process_death), [`ViewModel`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModel.md.txt) objects can handle
+ configuration changes, so you don't need to worry about state in rotations
+@@ -45,10 +45,13 @@ stack disappears and you can't restore the information in saved state. In
+ To use `SavedStateHandle`, accept it as a constructor argument to your
+ `ViewModel`.
+ 
++
+ ```kotlin
+-class SavedStateViewModel(private val state: SavedStateHandle) : ViewModel() { ... }
++class SavedStateViewModel(private val state: SavedStateHandle) : ViewModel() { /* ... */ }
+ ```
+ 
++<br />
++
+ You can then retrieve an instance of your `ViewModel` within your composables
+ without any additional configuration. The default `ViewModel` factory provides
+ the appropriate `SavedStateHandle` to your `ViewModel`.
+@@ -119,31 +122,34 @@ a query to filter a list of data.
+ > [!NOTE]
+ > **Note:** `getMutableStateFlow` support on `SavedStateHandle` was added in lifecycle version 2.9.0.
+ 
++
+ ```kotlin
+ class SavedStateViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel() {
+ 
+-    // Use getMutableStateFlow to read and write the query directly
++    // Use getMutableStateFlow to read and write the query directly.
+     private val _query = savedStateHandle.getMutableStateFlow("query", "")
+     val query: StateFlow<String> = _query.asStateFlow()
+ 
+-    // Use getStateFlow if you only need a read-only stream to react to changes
++    // Use getStateFlow if you only need a read-only stream to react to changes.
+     val filteredData: StateFlow<List<String>> =
+         query.flatMapLatest {
+             repository.getFilteredData(it)
+         }
+-        .stateIn(
+-            scope = viewModelScope,
+-            started = SharingStarted.WhileSubscribed(5000),
+-            initialValue = emptyList()
+-        )
++            .stateIn(
++                scope = viewModelScope,
++                started = SharingStarted.WhileSubscribed(5000),
++                initialValue = emptyList()
++            )
+ 
+     fun setQuery(newQuery: String) {
+-        // Updating the MutableStateFlow automatically updates the SavedStateHandle
++        // Updating the MutableStateFlow automatically updates the SavedStateHandle.
+         _query.value = newQuery
+     }
+ }
+ ```
+ 
++<br />
++
+ ### KotlinX Serialization support
+ 
+ For complex UI state, you can use the `saved` property delegate alongside
+@@ -155,12 +161,13 @@ restore its state upon recreation.
+ To use it, annotate your data class with `@Serializable` and use the `saved`
+ delegate in your ViewModel:
+ 
++
+ ```kotlin
+-import androidx.lifecycle.SavedStateHandle
+-import androidx.lifecycle.ViewModel
+-// Ensure you have the savedstate-ktx dependency
+-import androidx.savedstate.serialization.saved
+-import kotlinx.serialization.Serializable
++// import androidx.lifecycle.SavedStateHandle
++// import androidx.lifecycle.ViewModel
++// Ensure you have the savedstate-ktx dependency.
++// import androidx.lifecycle.serialization.saved
++// import kotlinx.serialization.Serializable
+ 
+ @Serializable
+ data class UserFilterState(
+@@ -178,12 +185,14 @@ class FilterViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
+     }
+ 
+     fun updateQuery(newQuery: String) {
+-        // Mutating the property automatically updates the underlying SavedStateHandle
++        // Mutating the property automatically updates the underlying SavedStateHandle.
+         filterState = filterState.copy(searchQuery = newQuery)
+     }
+ }
+ ```
+ 
++<br />
++
+ > [!NOTE]
+ > **Note:** The `saved` delegate evaluates lazily. It doesn't call the initialization lambda or save anything into `SavedStateHandle` until the property is accessed for the first time.
+ 
+@@ -196,6 +205,7 @@ Serialization, the `lifecycle-viewmodel-compose` artifact provides the
+ save using [`rememberSaveable`](https://developer.android.com/jetpack/compose/state#restore-ui-state) with a custom `Saver` can also be saved with
+ `SavedStateHandle`.
+ 
++
+ ```kotlin
+ class SavedStateViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel() {
+ 
+@@ -211,6 +221,8 @@ class SavedStateViewModel(private val savedStateHandle: SavedStateHandle) : View
+ }
+ ```
+ 
++<br />
++
+ ### Nested SavedStateHandle support
+ 
+ When a `ViewModel` delegates state management to reusable child state
+@@ -311,6 +323,7 @@ the [`ACTION_IMAGE_CAPTURE`](https://developer.android.com/reference/kotlin/andr
+ the camera should store the image. The `TempFileViewModel` encapsulates the
+ logic for creating that temporary file.
+ 
++
+ ```kotlin
+ class TempFileViewModel : ViewModel() {
+     private var tempFile: File? = null
+@@ -323,24 +336,23 @@ class TempFileViewModel : ViewModel() {
+ }
+ ```
+ 
++<br />
++
+ To ensure the temporary file is not lost if the activity's process is killed
+ and later restored, `TempFileViewModel` can use the `SavedStateHandle` to
+ persist its data. To allow `TempFileViewModel` to save its data, implement
+ `SavedStateProvider` and set it as a provider on the `SavedStateHandle` of
+ the `ViewModel`:
+ 
++
+ ```kotlin
+-private fun File.saveTempFile() = bundleOf("path", absolutePath)
++private fun File.saveTempFile() = Bundle().apply { putString("path", absolutePath) }
+ 
+ class TempFileViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
+     private var tempFile: File? = null
+     init {
+         savedStateHandle.setSavedStateProvider("temp_file") { // saveState()
+-            if (tempFile != null) {
+-                tempFile.saveTempFile()
+-            } else {
+-                Bundle()
+-            }
++            tempFile?.saveTempFile() ?: Bundle()
+         }
+     }
+ 
+@@ -352,19 +364,18 @@ class TempFileViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
+ }
+ ```
+ 
++<br />
++
+ To restore the `File` data when the user returns, retrieve the `temp_file`
+ `Bundle` from the `SavedStateHandle`. This is the same `Bundle` provided by
+ `saveTempFile()` that contains the absolute path. The absolute path can then
+ be used to instantiate a new `File`.
+ 
++
+ ```kotlin
+-private fun File.saveTempFile() = bundleOf("path", absolutePath)
++private fun File.saveTempFile() = Bundle().apply { putString("path", absolutePath) }
+ 
+-private fun Bundle.restoreTempFile() = if (containsKey("path")) {
+-    File(getString("path"))
+-} else {
+-    null
+-}
++private fun Bundle.restoreTempFile() = getString("path")?.let { File(it) }
+ 
+ class TempFileViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
+     private var tempFile: File? = null
+@@ -374,28 +385,27 @@ class TempFileViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
+             tempFile = tempFileBundle.restoreTempFile()
+         }
+         savedStateHandle.setSavedStateProvider("temp_file") { // saveState()
+-            if (tempFile != null) {
+-                tempFile.saveTempFile()
+-            } else {
+-                Bundle()
+-            }
++            tempFile?.saveTempFile() ?: Bundle()
+         }
+     }
+ 
+     fun createOrGetTempFile(): File {
+-      return tempFile ?: File.createTempFile("temp", null).also {
+-          tempFile = it
+-      }
++        return tempFile ?: File.createTempFile("temp", null).also {
++            tempFile = it
++        }
+     }
+ }
+ ```
+ 
++<br />
++
+ ## SavedStateHandle in tests
+ 
+ To test a `ViewModel` that takes a `SavedStateHandle` as a dependency, create
+ a new instance of `SavedStateHandle` with the test values it requires and pass
+ it to the `ViewModel` instance you are testing.
+ 
++
+ ```kotlin
+ class MyViewModelTest {
+ 
+@@ -409,6 +419,8 @@ class MyViewModelTest {
+ }
+ ```
+ 
++<br />
++
+ ## Additional resources
+ 
+ For more information about the Saved State module for `ViewModel`, see the

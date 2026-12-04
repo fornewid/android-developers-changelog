@@ -1,0 +1,236 @@
+diff --git a/docs/games/playgames/pg-emulator.md b/docs/games/playgames/pg-emulator.md
+index 365b5c39..4b2e72f1 100644
+--- a/docs/games/playgames/pg-emulator.md
++++ b/docs/games/playgames/pg-emulator.md
+@@ -4,7 +4,9 @@ url: https://developer.android.com/games/playgames/pg-emulator
+ source: md.txt
+ ---
+ 
+-The [Google Play Games on PC Developer Emulator](https://developer.android.com/games/playgames/emulator) is a developer-focused emulator for
++> Documentation index: https://developer.android.com/games/llms.txt
++
++The [Google Play Games on PC Developer Emulator](https://developer.android.com/games/playgames/emulator.md.txt) is a developer-focused emulator for
+ Google Play Games on PC. Unlike the player experience, you can install and
+ debug your own packages. You also can simulate various player configurations
+ such as the aspect ratio, mouse emulation, and graphics backend to help you
+@@ -53,7 +55,7 @@ keyboard shortcuts to improve navigation:
+ 
+ ## Installing a game
+ 
+-The Google Play Games on PC Developer Emulator uses the [Android Debug Bridge (adb)](https://developer.android.com/tools/adb) to
++The Google Play Games on PC Developer Emulator uses the [Android Debug Bridge (adb)](https://developer.android.com/tools/adb.md.txt) to
+ install packages.
+ 
+ ### adb compatibility
+@@ -66,9 +68,11 @@ the emulator.
+ To follow these instructions, adb should be available in your `$PATH`. You can
+ verify that `adb` is configured correctly with the `adb devices` command
+ 
+-    adb devices
+-    List of devices attached
+-    localhost:6520  device
++```bash
++adb devices
++List of devices attached
++localhost:6520  device
++```
+ 
+ > [!NOTE]
+ > **Note:** If you prefer to not modify your `$PATH` variable, run your terminal from `C:\Program Files\Google\Play Games Developer Emulator\current\emulator`. Some shells require you to type `./adb` rather than `adb` depending when doing this.
+@@ -78,21 +82,23 @@ verify that `adb` is configured correctly with the `adb devices` command
+ - Launch `Google Play Games for PC Emulator`
+ - Type `adb devices` in your command prompt. You should see:
+ 
+-      adb devices
+-      List of devices attached
+-      localhost:6520 device
+-
++  ```bash
++  adb devices
++  List of devices attached
++  localhost:6520 device
++  ```
+ - Troubleshooting:
+ 
+   - If you get an error, verify that you've followed the instructions in [Adb
+     compatibility](https://developer.android.com/games/playgames/pg-emulator#adb-compatibility).
+   - If you don't see a device, attempt to reconnect over port `6520`:
+ 
+-      adb connect localhost:6520
+-
++  ```bash
++  adb connect localhost:6520
++  ```
+ - Type `adb install path\to\your\game.apk` to install your game. If you've
+   generated an Android App Bundle (aab), see the instructions for
+-  [bundletool](https://developer.android.com/tools/bundletool#deploy_with_bundletool) and use `bundletool install-apks` instead.
++  [bundletool](https://developer.android.com/tools/bundletool.md.txt#deploy_with_bundletool) and use `bundletool install-apks` instead.
+ 
+ - Run your game by either:
+ 
+@@ -101,7 +107,7 @@ verify that `adb` is configured correctly with the `adb devices` command
+ 
+ ## Debugging a game
+ 
+-Use the [Android Debug Bridge (adb)](https://developer.android.com/tools/adb) to debug as you do for any other game.
++Use the [Android Debug Bridge (adb)](https://developer.android.com/tools/adb.md.txt) to debug as you do for any other game.
+ The emulator appears as a device connected via `localhost:6520`.
+ 
+ `adb logcat` functions as expected, as do tools that help prettify or filter
+@@ -133,16 +139,18 @@ and then **PC mode (KiwiMouse)**.
+ Google Play Games on PC has two mouse modes: an emulated mode that translates
+ mouse clicks into single taps and a passthrough "PC mode" that lets games handle
+ mouse actions natively and perform pointer capture. For details on mouse input
+-in Google Play Games on PC see [Setup mouse input](https://developer.android.com/games/playgames/input-mouse).
++in Google Play Games on PC see [Setup mouse input](https://developer.android.com/games/playgames/input-mouse.md.txt).
+ 
+ In the player client, emulation is disabled by adding this to your manifest:
+ 
+-    <manifest ...>
+-      <uses-feature
+-          android:name="android.hardware.type.pc"
+-          android:required="false" />
+-      ...
+-    </manifest>
++```xml
++<manifest ...>
++  <uses-feature
++      android:name="android.hardware.type.pc"
++      android:required="false" />
++  ...
++</manifest>
++```
+ 
+ This feature flag has no effect in the development environment.
+ 
+@@ -154,23 +162,27 @@ clicking on the system tray icon, selecting **Developer Options** , and then any
+ option in the **Display Ratio** section, you can test how the game looks on
+ different player's screens.
+ 
+-The [preferred method](https://developer.android.com/games/playgames/graphics#dynamic-display) to configure your aspect ratio
++The [preferred method](https://developer.android.com/games/playgames/graphics.md.txt#dynamic-display) to configure your aspect ratio
+ is to use `android:minAspectRatio` and `android:maxAspectRatio`.
+ 
+ For example,
+ a portrait game would have a `9/16` or `0.5625` aspect ratio so you may want to
+ set a max aspect ratio of `1` to prevent your game from going wider than square:
+ 
+-    <activity android:maxAspectRatio="1">
+-     ...
+-    </activity>
++```xml
++<activity android:maxAspectRatio="1">
++ ...
++</activity>
++```
+ 
+ Similarly, a landscape game would be `16/9` or roughly `1.778`, so you may want
+ to set a min aspect ratio of `1` to prevent it from going skinnier than square:
+ 
+-    <activity android:minAspectRatio="1">
+-     ...
+-    </activity>
++```xml
++<activity android:minAspectRatio="1">
++ ...
++</activity>
++```
+ 
+ > [!NOTE]
+ > **Note:** In practice games don't work well as they approach square aspect ratios. You should find a value that makes sense in your own testing across Android devices.
+@@ -203,7 +215,7 @@ BPTC.
+ If your game is experiencing unexpected rendering artifacts, inspect your source
+ graphics and consider moving to a PC-friendly format. Pay close attention to
+ textures used for more advanced effects, as normal or cube map issues are often
+-harder to spot than issues with albeido.
++harder to spot than issues with albedo.
+ 
+ ANGLE's conversion of your OpenGL ES commands to Vulkan will add some overhead. Validate you're
+ meeting your expected performance targets and consider switching to a Vulkan
+@@ -214,10 +226,10 @@ based renderer.
+ Since the emulator uses the same technology as the consumer client, it's a
+ suitable environment for performance profiling.
+ 
+-[Perfetto](https://developer.android.com/tools/perfetto) is a tool for analyzing performance on Android. You can gather and
++[Perfetto](https://developer.android.com/tools/perfetto.md.txt) is a tool for analyzing performance on Android. You can gather and
+ view a Perfetto trace using the following steps:
+ 
+-1. In a PowerShell prompt, start a trace using [`adb`](https://developer.android.com/games/playgames/pg-emulator#adb-compatibility)
++1. In a PowerShell prompt, start a trace using [`adb`](https://developer.android.com/games/playgames/pg-emulator.md.txt#adb-compatibility)
+ 
+        adb shell perfetto --time 10s gfx wm sched --out /data/misc/perfetto-traces/example.trace
+ 
+@@ -251,15 +263,15 @@ It is possible to perform some graphics profiling with
+ > [!NOTE]
+ > **Note:** Renderdoc can only detect the output of the emulator, after instructions from your game have been translated from the guest to the host operating system.
+ 
+-1. [Set the environment variable](https://developer.android.com/games/playgames/pg-emulator#environment-variables) `ANDROID_EMU_RENDERDOC` to a non-empty string (such as `"1"`).
+-2. [Set the environment variable](https://developer.android.com/games/playgames/pg-emulator#environment-variables) `TMP` to
++1. [Set the environment variable](https://developer.android.com/games/playgames/pg-emulator.md.txt#environment-variables) `ANDROID_EMU_RENDERDOC` to a non-empty string (such as `"1"`).
++2. [Set the environment variable](https://developer.android.com/games/playgames/pg-emulator.md.txt#environment-variables) `TMP` to
+    `%USERPROFILE%\AppData\LocalLow`. This tells Renderdoc to place its log files
+    somewhere reachable within the emulator sandbox.
+ 
+    > [!NOTE]
+    > **Note:** you may need to log out and back in at this point.
+ 
+-3. If you are using the [Vulkan](https://developer.android.com/games/playgames/pg-emulator#testing-rendering) backend. Select
++3. If you are using the [Vulkan](https://developer.android.com/games/playgames/pg-emulator.md.txt#testing-rendering) backend. Select
+    **Graphics Settings** \> **Vulkan Instance Implicit Layers** and ensure that
+    **VKLAYER_RENDERDOC_Capture** is checked.
+ 
+@@ -331,26 +343,28 @@ to re-launch and reconnect the version of `adb` that comes with the developer
+ emulator whenever you deploy.
+ 
+ If you are using an Android App bundle, you must install the latest version of
+-[Bundletool](https://developer.android.com/tools/bundletool) from the [GitHub repository](https://github.com/google/bundletool/releases).
++[Bundletool](https://developer.android.com/tools/bundletool.md.txt) from the [GitHub repository](https://github.com/google/bundletool/releases).
+ 
+ ### Scoped Storage
+ 
+-Android 11 (API level 30) or higher includes [scoped storage](https://developer.android.com/training/data-storage#scoped-storage), which provides
++Android 11 (API level 30) or higher includes [scoped storage](https://developer.android.com/training/data-storage.md.txt#scoped-storage), which provides
+ better protection to app and user data on external storage. Besides making your
+-game compatible with [scoped storage requirements](https://developer.android.com/games/playgames/pc-compatibility#scoped-storage), you need to perform
+-extra steps to load [APK Expansion Files](https://developer.android.com/google/play/expansion-files) (obb) or asset data into the
++game compatible with [scoped storage requirements](https://developer.android.com/games/playgames/pc-compatibility.md.txt#scoped-storage), you need to perform
++extra steps to load [APK Expansion Files](https://developer.android.com/google/play/expansion-files.md.txt) (obb) or asset data into the
+ Google Play Games on PC Developer Emulator. Follow these steps if you run into issues
+ accessing those files from your game:
+ 
+ 1. Create a directory that your app can read.
+ 2. Push your expansion files to the emulator.
+ 
+-    adb shell mkdir /sdcard/Android/obb/com.example.game
+-    adb push main.com.example.game.obb /sdcard/Android/obb/com.example.game
++```bash
++adb shell mkdir /sdcard/Android/obb/com.example.game
++adb push main.com.example.game.obb /sdcard/Android/obb/com.example.game
++```
+ 
+ ### Package Visibility
+ 
+-Because of the new [package visibility](https://developer.android.com/training/package-visibility) rules, apps that target Android 11
++Because of the new [package visibility](https://developer.android.com/training/package-visibility.md.txt) rules, apps that target Android 11
+ (API level 30) or higher are blocked from querying for information about the
+ other apps that are installed on a device. This means that your game is blocked
+ from accessing Play Services when sideloaded via `adb` instead of being
+@@ -358,11 +372,13 @@ installed via the Play Store. To test your IAP with a sideloaded game,
+ you must add a query to the package "`com.android.vending`" in your
+ `AndroidManifest.xml` file as follows:
+ 
+-    <manifest>
+-        <queries>
+-            <package android:name="com.android.vending" />
+-        </queries>
+-    </manifest>
++```xml
++<manifest>
++    <queries>
++        <package android:name="com.android.vending" />
++    </queries>
++</manifest>
++```
+ 
+ > [!NOTE]
+ > **Note:** You don't need to add this in the release version of your game distributed via the Play Store.

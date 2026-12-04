@@ -1,0 +1,78 @@
+diff --git a/docs/guide/topics/resources/layout-resource.md b/docs/guide/topics/resources/layout-resource.md
+index 75414196..7af4058c 100644
+--- a/docs/guide/topics/resources/layout-resource.md
++++ b/docs/guide/topics/resources/layout-resource.md
+@@ -126,7 +126,7 @@ elements:
+ 
+         The `View`
+         base class supports more attributes, and many more are supported by each implementation of
+-        `View`. For more information, read [Layouts](https://developer.android.com/guide/topics/ui/declaring-layout). For
++        `View`. For more information, read [Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout.md.txt). For
+         a reference of all available attributes,
+         see the corresponding reference documentation, for example, the [`TextView` XML attributes](https://developer.android.com/reference/android/widget/TextView.md.txt#lattrs).
+ 
+@@ -192,24 +192,16 @@ elements:
+     ```
+ 
+     The `nameTextbox` name is now a resource ID attached to this element. You can then
+-    refer to the `TextView` to which the ID is associated in Java:
+-
+-    ### Kotlin
++    refer to the `TextView` to which the ID is associated in code:
+ 
+     ```kotlin
+     val textView: TextView? = findViewById(R.id.nameTextbox)
+     ```
+ 
+-    ### Java
+-
+-    ```java
+-    TextView textView = findViewById(R.id.nameTextbox);
+-    ```
+-
+     This code returns the `TextView` object.
+ 
+ 
+-    However, if you have already defined an [ID resource](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#Id), and it isn't
++    However, if you have already defined an [ID resource](https://developer.android.com/guide/topics/resources/more-resources.md.txt#Id), and it isn't
+     already used, then you can apply that ID to a `View` element by excluding the
+     plus symbol in the `android:id` value.
+ 
+@@ -234,7 +226,7 @@ elements:
+     You can create custom `View` and `ViewGroup`
+     elements and apply them to your layout the same as a standard layout
+     element. You can also specify the attributes supported in the XML element. For more information,
+-    see [Create custom view components](https://developer.android.com/guide/topics/ui/custom-components).
++    see [Create custom view components](https://developer.android.com/develop/ui/views/layout/custom-views/custom-components.md.txt).
+ 
+ 
+ example:
+@@ -260,8 +252,6 @@ example:
+     This application code loads the layout for an `Activity` in the
+     `onCreate()` method:
+ 
+-    ### Kotlin
+-
+     ```kotlin
+     public override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
+@@ -269,17 +259,8 @@ example:
+     }
+     ```
+ 
+-    ### Java
+-
+-    ```java
+-    public void onCreate(Bundle savedInstanceState) {
+-        super.onCreate(savedInstanceState);
+-        setContentView(R.layout.main_activity);
+-    }
+-    ```
+-
+ see also:
+ :
+-    - [Layouts](https://developer.android.com/guide/topics/ui/declaring-layout)
++    - [Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout.md.txt)
+     - `View`
+     - `ViewGroup`
+\ No newline at end of file

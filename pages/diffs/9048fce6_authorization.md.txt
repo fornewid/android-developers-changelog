@@ -1,0 +1,291 @@
+diff --git a/docs/identity/authorization.md b/docs/identity/authorization.md
+index d5d0d55c..ad33a41c 100644
+--- a/docs/identity/authorization.md
++++ b/docs/identity/authorization.md
+@@ -102,61 +102,35 @@ Whenever a user performs an action that requires additional scope, call
+ `AuthorizationClient.authorize()`. For example, if a user performs an action
+ that requires access to their Drive app storage, do the following:
+ 
+-### Kotlin
+ 
+ ```kotlin
+-val requestedScopes: List<Scope> = listOf(DriveScopes.DRIVE_FILE)
++val requestedScopes: List<Scope> = listOf(Scope(DriveScopes.DRIVE_FILE))
+ val authorizationRequest = AuthorizationRequest.builder()
+     .setRequestedScopes(requestedScopes)
+     .build()
+ 
+ Identity.getAuthorizationClient(activity)
+-    .authorize(authorizationRequestBuilder.build())
++    .authorize(authorizationRequest)
+     .addOnSuccessListener { authorizationResult ->
+         if (authorizationResult.hasResolution()) {
+             val pendingIntent = authorizationResult.pendingIntent
+-            // Access needs to be granted by the user
++            // Access needs to be granted by the user.
+             startAuthorizationIntent.launch(IntentSenderRequest.Builder(pendingIntent!!.intentSender).build())
+         } else {
+-            // Access was previously granted, continue with user action
+-            saveToDriveAppFolder(authorizationResult);
++            // Access was previously granted, continue with user action.
++            saveToDriveAppFolder(authorizationResult)
+         }
+     }
+     .addOnFailureListener { e -> Log.e(TAG, "Failed to authorize", e) }
+ ```
+ 
+-### Java
+-
+-```java
+-List<Scope> requestedScopes = Arrays.asList(DriveScopes.DRIVE_FILE);
+-AuthorizationRequest authorizationRequest = AuthorizationRequest.builder()
+-    .setRequestedScopes(requestedScopes)
+-    .build();
+-
+-Identity.getAuthorizationClient(activity)
+-    .authorize(authorizationRequest)
+-    .addOnSuccessListener(authorizationResult -> {
+-        if (authorizationResult.hasResolution()) {
+-            // Access needs to be granted by the user
+-            startAuthorizationIntent.launch(
+-                new IntentSenderRequest.Builder(
+-                    authorizationResult.getPendingIntent().getIntentSender()
+-                ).build()
+-            );
+-        } else {
+-            // Access was previously granted, continue with user action
+-            saveToDriveAppFolder(authorizationResult);
+-        }
+-    })
+-    .addOnFailureListener(e -> Log.e(TAG, "Failed to authorize", e));
+-```
++<br />
+ 
+ When defining `ActivityResultLauncher`, handle the response as shown in the
+ following snippet, where we assume it is done in a fragment. The code checks
+ that the required permissions were successfully granted and then carries out
+ the user action.
+ 
+-### Kotlin
+ 
+ ```kotlin
+ private lateinit var startAuthorizationIntent: ActivityResultLauncher<IntentSenderRequest>
+@@ -170,44 +144,19 @@ override fun onCreateView(
+     startAuthorizationIntent =
+         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { activityResult ->
+             try {
+-                // extract the result
++                // extract the result.
+                 val authorizationResult = Identity.getAuthorizationClient(requireContext())
+                     .getAuthorizationResultFromIntent(activityResult.data)
+-                // continue with user action
+-                saveToDriveAppFolder(authorizationResult);
++                // continue with user action.
++                saveToDriveAppFolder(authorizationResult)
+             } catch (e: ApiException) {
+-                // log exception
++                // log exception.
+             }
+         }
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-private ActivityResultLauncher<IntentSenderRequest> startAuthorizationIntent;
+-
+-@Override
+-public View onCreateView(
+-    @NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+-// ...
+-startAuthorizationIntent =
+-    registerForActivityResult(
+-        new ActivityResultContracts.StartIntentSenderForResult(),
+-        activityResult -> {
+-            try {
+-            // extract the result
+-            AuthorizationResult authorizationResult =
+-                Identity.getAuthorizationClient(requireActivity())
+-                    .getAuthorizationResultFromIntent(activityResult.getData());
+-            // continue with user action
+-            saveToDriveAppFolder(authorizationResult);
+-            } catch (ApiException e) {
+-            // log exception
+-            }
+-        });
+-}
+-```
++<br />
+ 
+ If you are accessing Google APIs on the server side, call the
+ [`getServerAuthCode()`](https://developers.google.com/android/reference/com/google/android/gms/auth/api/identity/AuthorizationResult#public-string-getserverauthcode) method from [`AuthorizationResult`](https://developers.google.com/android/reference/com/google/android/gms/auth/api/identity/AuthorizationResult) to get an
+@@ -222,11 +171,10 @@ To revoke previously granted access, call
+ their account from your app, and your app was previously granted access to
+ `DriveScopes.DRIVE_FILE`, use the following code to revoke the access:
+ 
+-### Kotlin
+ 
+ ```kotlin
+-val requestedScopes: MutableList<Scope> = mutableListOf(DriveScopes.DRIVE_FILE)
+-RevokeAccessRequest revokeAccessRequest = RevokeAccessRequest.builder()
++val requestedScopes: MutableList<Scope> = mutableListOf(Scope(DriveScopes.DRIVE_FILE))
++val revokeAccessRequest = RevokeAccessRequest.builder()
+     .setAccount(account)
+     .setScopes(requestedScopes)
+     .build()
+@@ -237,20 +185,7 @@ Identity.getAuthorizationClient(activity)
+     .addOnFailureListener { e -> Log.e(TAG, "Failed to revoke access", e) }
+ ```
+ 
+-### Java
+-
+-```java
+-List<Scope> requestedScopes = Arrays.asList(DriveScopes.DRIVE_FILE);
+-RevokeAccessRequest revokeAccessRequest = RevokeAccessRequest.builder()
+-    .setAccount(account)
+-    .setScopes(requestedScopes)
+-    .build();
+-
+-Identity.getAuthorizationClient(activity)
+-    .revokeAccess(revokeAccessRequest)
+-    .addOnSuccessListener(unused -> Log.i(TAG, "Successfully revoked access"))
+-    .addOnFailureListener(e -> Log.e(TAG, "Failed to revoke access", e));
+-```
++<br />
+ 
+ > [!IMPORTANT]
+ > **Important:** Calling `revokeAccess()` revokes all scopes previously granted to the user for your application, not just those specified in the request. It also clears any locally cached tokens for that user. To regain access, the user must go through the authorization flow again.
+@@ -265,23 +200,15 @@ cache to make sure that the next authorization request for an access token goes
+ to the OAuth server. The following snippet removes the `invalidAccessToken` from
+ the local cache:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ Identity.getAuthorizationClient(activity)
+     .clearToken(ClearTokenRequest.builder().setToken(invalidAccessToken).build())
+     .addOnSuccessListener { Log.i(TAG, "Successfully removed the token from the cache") }
+-    .addOnFailureListener{ e -> Log.e(TAG, "Failed to clear token", e) }
++    .addOnFailureListener { e -> Log.e(TAG, "Failed to clear token", e) }
+ ```
+ 
+-### Java
+-
+-```java
+-Identity.getAuthorizationClient(activity)
+-    .clearToken(ClearTokenRequest.builder().setToken(invalidAccessToken).build())
+-    .addOnSuccessListener(unused -> Log.i(TAG, "Successfully removed the token from the cache"))
+-    .addOnFailureListener(e -> Log.e(TAG, "Failed to clear the token cache", e));
+-```
++<br />
+ 
+ ## Get user information during authorization
+ 
+@@ -359,10 +286,9 @@ for a short-lived access token on the server and a long-lived refresh token by
+ following the steps in the [account authorization guide](https://developers.google.com/identity/protocols/oauth2/web-server#exchange-authorization-code). This exchange
+ should only happen in the backend of your app.
+ 
+-### Kotlin
+ 
+ ```kotlin
+-// Ask for offline access during the first authorization request
++// Ask for offline access during the first authorization request.
+ val authorizationRequest = AuthorizationRequest.builder()
+     .setRequestedScopes(requestedScopes)
+     .requestOfflineAccess(serverClientId)
+@@ -371,37 +297,19 @@ val authorizationRequest = AuthorizationRequest.builder()
+ Identity.getAuthorizationClient(activity)
+     .authorize(authorizationRequest)
+     .addOnSuccessListener { authorizationResult ->
+-        startAuthorizationIntent.launch(IntentSenderRequest.Builder(
+-            pendingIntent!!.intentSender
+-        ).build())
++        startAuthorizationIntent.launch(
++            IntentSenderRequest.Builder(
++                authorizationResult.pendingIntent!!.intentSender
++            ).build()
++        )
+     }
+     .addOnFailureListener { e -> Log.e(TAG, "Failed to authorize", e) }
+ ```
+ 
+-### Java
+-
+-```java
+-// Ask for offline access during the first authorization request
+-AuthorizationRequest authorizationRequest = AuthorizationRequest.builder()
+-    .setRequestedScopes(requestedScopes)
+-    .requestOfflineAccess(serverClientId)
+-    .build();
+-
+-Identity.getAuthorizationClient(getContext())
+-    .authorize(authorizationRequest)
+-    .addOnSuccessListener(authorizationResult -> {
+-        startAuthorizationIntent.launch(
+-            new IntentSenderRequest.Builder(
+-                authorizationResult.getPendingIntent().getIntentSender()
+-            ).build()
+-        );
+-    })
+-    .addOnFailureListener(e -> Log.e(TAG, "Failed to authorize"));
+-```
++<br />
+ 
+ The following snippet assumes that the authorization is started from a fragment.
+ 
+-### Kotlin
+ 
+ ```kotlin
+ private lateinit var startAuthorizationIntent: ActivityResultLauncher<IntentSenderRequest>
+@@ -417,43 +325,16 @@ override fun onCreateView(
+             try {
+                 val authorizationResult = Identity.getAuthorizationClient(requireContext())
+                     .getAuthorizationResultFromIntent(activityResult.data)
+-                // short-lived access token
++                // short-lived access token.
+                 accessToken = authorizationResult.accessToken
+-                // store the authorization code used for getting a refresh token safely to your app's backend server
+-                val authCode: String = authorizationResult.serverAuthCode
++                // store the authorization code used for getting a refresh token safely to your app's backend server.
++                val authCode: String? = authorizationResult.serverAuthCode
+                 storeAuthCodeSafely(authCode)
+             } catch (e: ApiException) {
+-                // log exception
++                // log exception.
+             }
+         }
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-private ActivityResultLauncher<IntentSenderRequest> startAuthorizationIntent;
+-
+-@Override
+-public View onCreateView(
+-    @NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+-    // ...
+-    startAuthorizationIntent =
+-        registerForActivityResult(
+-            new ActivityResultContracts.StartIntentSenderForResult(),
+-            activityResult -> {
+-                try {
+-                    AuthorizationResult authorizationResult =
+-                        Identity.getAuthorizationClient(requireActivity())
+-                            .getAuthorizationResultFromIntent(activityResult.getData());
+-                    // short-lived access token
+-                    accessToken = authorizationResult.getAccessToken();
+-                    // store the authorization code used for getting a refresh token safely to your app's backend server
+-                    String authCode = authorizationResult.getServerAuthCode()
+-                    storeAuthCodeSafely(authCode);
+-                } catch (ApiException e) {
+-                    // log exception
+-                }
+-            });
+-}
+-```
+\ No newline at end of file
++<br />
+\ No newline at end of file

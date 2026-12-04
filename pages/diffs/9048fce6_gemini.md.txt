@@ -1,0 +1,14 @@
+diff --git a/docs/develop/xr/gemini.md b/docs/develop/xr/gemini.md
+index a05695bc..7314ef82 100644
+--- a/docs/develop/xr/gemini.md
++++ b/docs/develop/xr/gemini.md
+@@ -37,7 +37,8 @@ your use case.
+ After you've determined the model that fits your use case, consider these other
+ ways to enhance your app:
+ 
+-- **Provide a voice interface** : Android XR uses natural inputs like hands, gaze, and voice to navigate the system. To let your users navigate your app using their voice, use the [Gemini live API](https://developer.android.com/ai/gemini/live.md.txt) along with [function calling](https://developer.android.com/ai/gemini/live.md.txt#function).
++- **Provide a voice interface** : Android XR uses natural inputs like hands, gaze, and voice to navigate the system. To let your users navigate your app using their voice, use the [Gemini Live API](https://developer.android.com/ai/gemini/live.md.txt) along with [function calling](https://developer.android.com/ai/gemini/live.md.txt#function). For audio glasses and display glasses, see [Integrate with the Gemini Live API for audio glasses and display
++  glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/gemini-live).
+ - **Generate images with multimodal support** : generate images using Gemini models with the [Gemini Developer API](https://developer.android.com/ai/gemini/developer-api.md.txt).
+ - **Enrich game interactions in Unity apps** : Generate [structured
+   output](https://firebase.google.com/docs/ai-logic/generate-structured-output?api=dev#generate-json-basic) using the [Gemini Developer API](https://developer.android.com/ai/gemini/developer-api.md.txt) or [Vertex AI

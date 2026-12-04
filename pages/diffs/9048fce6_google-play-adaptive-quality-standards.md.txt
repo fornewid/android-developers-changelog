@@ -1,0 +1,13 @@
+diff --git a/docs/blog/posts/google-play-adaptive-quality-standards.md b/docs/blog/posts/google-play-adaptive-quality-standards.md
+index 4af13717..c4a209b3 100644
+--- a/docs/blog/posts/google-play-adaptive-quality-standards.md
++++ b/docs/blog/posts/google-play-adaptive-quality-standards.md
+@@ -79,7 +79,7 @@ Plan your roadmap around the upcoming milestones is key to keeping your app opti
+ To help you prepare, we've broken down the immediate next steps and resources available to get your app ready.
+ 
+ 1. **Review design guidelines** --- Review the [UI Design Guidelines](https://developer.android.com/develop/adaptive-apps#get-started-with-android-adaptive-design), [Figma UI Templates](https://developer.android.com/develop/adaptive-apps#get-started-with-android-adaptive-design), and the [Adaptive app quality guidelines](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality.md.txt).
+-2. **Optimize your app** ---Use the [Jetpack Compose adaptive skill](https://github.com/android/skills/blob/main/jetpack-compose/adaptive/SKILL.md) in [Android Studio](https://developer.android.com/tools/agents/android-skills.md.txt#use-android-skills) or [Android CLI](https://developer.android.com/tools/agents) with your AI agent of choice to optimize your app.
++2. **Optimize your app** ---Use the [Jetpack Compose adaptive skill](https://github.com/android/skills/blob/main/jetpack-compose/adaptive/SKILL.md) in [Android Studio](https://developer.android.com/tools/agents/android-skills.md.txt#use-android-skills) or [Android CLI](https://developer.android.com/tools/agents.md.txt) with your AI agent of choice to optimize your app.
+ 3. **Test on Android device or Android Emulator** --- Use physical devices, physical devices hosted on [Android Device Streaming](https://developer.android.com/studio/run/android-device-streaming.md.txt), or virtual Android Emulator devices to test 1:1 and 4:3 foldable device types, verifying adaptive layouts and continuity during folding, unfolding, and rotation.
+ 4. **Upload screenshot assets** --- To get ahead of the April 2027 deadline, you have the option of capturing and uploading your adaptive screens starting today. You can upload them on [Play Console](https://play.google.com/console/) by going to **Grow \> Store presence \> Store listings** . Note, [screenshots taken from the foldable](https://developer.android.com/google/play/requirements/screenshots-android-cli.md.txt) (1:1 inner display) and foldable (4:3 inner display) Android Emulators are fully compliant with the new screenshot requirements for Play Console, but you are welcome to customize per the [Google Play guidelines](https://support.google.com/googleplay/android-developer/answer/9866151#screenshots).
+ 

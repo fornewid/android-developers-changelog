@@ -1,0 +1,36 @@
+diff --git a/docs/studio/write/motion-editor.md b/docs/studio/write/motion-editor.md
+index 40bc0b95..c93bddc1 100644
+--- a/docs/studio/write/motion-editor.md
++++ b/docs/studio/write/motion-editor.md
+@@ -4,12 +4,14 @@ url: https://developer.android.com/studio/write/motion-editor
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/studio/write/llms.txt
++
+ > [!WARNING]
+-> **Deprecated:** As of Android Studio Meerkat Feature Drop, the Motion Editor is [deprecated](https://developer.android.com/studio/releases/past-releases/as-meerkat-feature-drop-release-notes#motion-editor-deprecation).
++> **Deprecated:** As of Android Studio Meerkat Feature Drop, the Motion Editor is [deprecated](https://developer.android.com/studio/releases/past-releases/as-meerkat-feature-drop-release-notes.md.txt#motion-editor-deprecation).
+ 
+ Android Studio includes a visual design editor for the
+-[MotionLayout](https://developer.android.com/training/constraint-layout/motionlayout) layout type, making it
+-easier to create and preview animations.
++[MotionLayout](https://developer.android.com/develop/ui/views/animations/motionlayout.md.txt) layout type, making it easier to create and preview
++animations.
+ 
+ The Motion Editor provides a simple interface for manipulating elements from the
+ MotionLayout library that serves as the foundation for animation in Android
+@@ -19,11 +21,11 @@ can generate this XML for you, with support for start and end states, keyframes,
+ transitions, and timelines.
+ 
+ > [!NOTE]
+-> **Note:** Before using the Motion Editor, be sure to set the `ConstraintLayout` dependency in your `build.gradle` file to version `2.0.0-beta3`, as described in the MotionLayout [reference documentation](https://developer.android.com/training/constraint-layout/motionlayout#getting_started).
++> **Note:** Before using the Motion Editor, be sure to set the `ConstraintLayout` dependency in your `build.gradle` file to version `2.0.0-beta3`, as described in the MotionLayout [reference documentation](https://developer.android.com/develop/ui/views/animations/motionlayout.md.txt#getting-started).
+ 
+ To get started with the Motion Editor:
+ 
+-1. [Create a ConstraintLayout](https://developer.android.com/training/constraint-layout#add-constraintlayout-to-your-project).
++1. [Create a ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout.md.txt#add-constraintlayout-to-your-project).
+ 2. Right-click on the preview in the Layout Editor.
+ 3. Click **Convert to MotionLayout**, as shown below.
+ 

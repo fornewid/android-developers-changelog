@@ -1,0 +1,13 @@
+diff --git a/docs/blog/posts/inside-android-skills-built-for-deprecation.md b/docs/blog/posts/inside-android-skills-built-for-deprecation.md
+index 9a3027c5..8260e05a 100644
+--- a/docs/blog/posts/inside-android-skills-built-for-deprecation.md
++++ b/docs/blog/posts/inside-android-skills-built-for-deprecation.md
+@@ -52,7 +52,7 @@ All of the evals run with access to the [Knowledge Base](https://developer.andro
+ 
+ ## Using the Android Knowledge Base (Android Studio or Android CLI)
+ 
+-If you develop Android apps, you should always use the Android Knowledge Base to have access to the official documentation. If you use the agent in Android Studio, it's already available as a tool, but if you use another agent, [install Android CLI](https://developer.android.com/tools/agents). Among other things, it contains the docs command, which gives your agent access to the official Android documentation. Having a single tool is much more efficient than installing hundreds of skills.
++If you develop Android apps, you should always use the Android Knowledge Base to have access to the official documentation. If you use the agent in Android Studio, it's already available as a tool, but if you use another agent, [install Android CLI](https://developer.android.com/tools/agents.md.txt). Among other things, it contains the docs command, which gives your agent access to the official Android documentation. Having a single tool is much more efficient than installing hundreds of skills.
+ 
+ If your model is acting overconfident, and you want it to consult the documentation more often, a very common way to motivate it is to add "Always consult the official Android documentation when dealing with Android APIs" to your AGENTS.md file or equivalent. Of course, you can also force this by asking the agent to check the documentation directly in your prompts.
+ 

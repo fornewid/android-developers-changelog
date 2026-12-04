@@ -1,0 +1,13 @@
+diff --git a/docs/guide/topics/ui/accessibility/composables.md b/docs/guide/topics/ui/accessibility/composables.md
+index 3e957a2a..7445bd7f 100644
+--- a/docs/guide/topics/ui/accessibility/composables.md
++++ b/docs/guide/topics/ui/accessibility/composables.md
+@@ -13,8 +13,6 @@ source: html-scrape
+ 
+ 
+ 
+-
+-
+ **Note:** Documentation across [developer.android.com](/) is being refactored to
+ show how to accomplish tasks with Compose. We recommend using Compose for your
+ app, but you can still access the Views-specific information for the concepts

@@ -1,0 +1,48 @@
+diff --git a/docs/develop/ui/compose/system/remote-compose.md b/docs/develop/ui/compose/system/remote-compose.md
+index 66cc1788..668b532b 100644
+--- a/docs/develop/ui/compose/system/remote-compose.md
++++ b/docs/develop/ui/compose/system/remote-compose.md
+@@ -72,7 +72,7 @@ in local app memory, they declare bindings that the remote player manages and
+ updates locally at runtime. Keep the following considerations in mind when
+ declaring state in Remote Compose:
+ 
+-- Use Remote Compose factory functions to declare state such as [`rememberMutableRemoteInt`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/rememberMutableRemoteInt.composable.md.txt), [`rememberMutableRemoteFloat`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/rememberMutableRemoteFloat.composable.md.txt), or [`rememberMutableRemoteString`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/rememberMutableRemoteString.composable.md.txt).
++- Use Remote Compose factory functions wrapped in `remember` to declare state, such as [`MutableRemoteInt`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/MutableRemoteInt.md.txt), [`MutableRemoteFloat`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/MutableRemoteFloat.md.txt), or [`MutableRemoteString`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/MutableRemoteString.md.txt) (for example, `remember { MutableRemoteInt(0) }`).
+ - Your app code cannot inspect or read the value of a remote state variable directly during composition.
+ - The player stores and updates these values locally as the user interacts with the document.
+ 
+@@ -84,7 +84,7 @@ time, such as repeating a row for each item in a list, but they can't react to a
+ remote state that changes later on. Keep the following in mind when working in
+ Remote Compose:
+ 
+-- **Branching logic:** Dynamic UI switching is done using [`RemoteStateLayout`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/layout/RemoteStateLayout.composable.md.txt) by mapping state to different `RemoteComposable` slots.
++- **Branching logic:** Dynamic UI switching is done using [`RemoteAllStatesLayout`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/layout/RemoteAllStatesLayout.composable.md.txt) by mapping state to different `RemoteComposable` slots.
+ - **Text evaluation:** Avoid standard Kotlin string interpolation ("`$remoteValue`"), which evaluates only when the document is created. Instead, pass [`RemoteString`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/RemoteString.md.txt) to [`RemoteText`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/layout/RemoteText.composable.md.txt).
+ 
+ ### Dynamic styling using `RemoteModifier`
+@@ -107,18 +107,18 @@ resolves on the host at runtime, such as the component's current size,
+ In standard Compose, click handlers are lambdas that run in your app. The host
+ can't run your app's code, so in Remote Compose you attach actions instead, for
+ example with `RemoteModifier.clickable(action)`. An action can update remote
+-state directly on the host with `valueChange`, or hand off to your app or the
+-host with `pendingIntentAction` or `hostAction`. To run several actions from one
+-click, use `combinedAction`.
++state directly on the host with `valueChangeAction`, or hand off to your app or
++the host with `rememberPendingIntentAction` or `hostAction`. To run several
++actions from one click, use `combinedAction`.
+ 
+ ## High-level paradigm comparison
+ 
+ | Feature domain | Standard Jetpack Compose | Remote Compose |
+ |---|---|---|
+ | **Click and touch events** | In-process synchronous lambdas | Declarative serialized Action objects |
+-| **Conditional logic** | Kotlin if and when control flow | Standard Kotlin `if/when` works normally for static state known when generating the document. Dynamic branching uses [`RemoteStateLayout`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/layout/RemoteStateLayout.composable.md.txt) (for UI trees). |
++| **Conditional logic** | Kotlin if and when control flow | Standard Kotlin `if/when` works normally for static state known when generating the document. Dynamic branching uses [`RemoteAllStatesLayout`](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/layout/RemoteAllStatesLayout.composable.md.txt) (for UI trees). |
+ | **Control flow loops** | Standard Kotlin for and while loops | Standard Kotlin loops (repeat, for, forEach) run only when the document is created. They can't loop over remote state on the host |
+ | **Execution host** | App process | Launcher (AppWidget), Wear OS widgets or any form factor with a supporting player |
+ | **Process lifecycle** | Process must remain active to recompose \& render | Process records UI snapshot document; the Remote Player engine parses the component tree, tracks state mutations, and redraws locally without calling back into the app. |
+ | **Side effects** | Coroutine lifecycles ([LaunchedEffect](https://developer.android.com/reference/kotlin/androidx/compose/runtime/LaunchedEffect.composable.md.txt)) | Not available on the host. Composition runs in your app to create the document, so coroutine effects can't drive the remote UI, unless the integration keeps a composition open. |
+-| **State paradigm** | Local memory state values | Factory functions ([rememberMutableRemoteInt](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/rememberMutableRemoteInt.composable.md.txt)(), [rememberNamedRemoteColor](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/rememberNamedRemoteColor.composable.md.txt)()) that return symbolic state references rather than raw values. |
+\ No newline at end of file
++| **State paradigm** | Local memory state values | Factory functions (`remember { MutableRemoteInt(...) }`, [rememberNamedRemoteColor](https://developer.android.com/reference/kotlin/androidx/compose/remote/creation/compose/state/rememberNamedRemoteColor.composable.md.txt)()) that return symbolic state references rather than raw values. |
+\ No newline at end of file

@@ -1,0 +1,13 @@
+diff --git a/docs/about/versions/16/qpr2/release-notes.md b/docs/about/versions/16/qpr2/release-notes.md
+index 47e957ce..83f2a00a 100644
+--- a/docs/about/versions/16/qpr2/release-notes.md
++++ b/docs/about/versions/16/qpr2/release-notes.md
+@@ -73,7 +73,7 @@ platform for release, but there are still a few new things to cover.
+ 
+ ### Testing developer verification
+ 
+-[Android developer verification](https://developer.android.com/developer-verification)
++[Android developer verification](https://developer.android.com/developer-verification.md.txt)
+ is a
+ [new requirement](https://android-developers.googleblog.com/2025/08/elevating-android-security.html)
+ designed to link real-world entities (individuals and organizations) with their

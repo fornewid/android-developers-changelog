@@ -1,0 +1,71 @@
+diff --git a/docs/guide/topics/resources/runtime-changes.md b/docs/guide/topics/resources/runtime-changes.md
+index 83cadd70..189e5142 100644
+--- a/docs/guide/topics/resources/runtime-changes.md
++++ b/docs/guide/topics/resources/runtime-changes.md
+@@ -24,7 +24,7 @@ language, or preferred theme changes their respective values in the
+ [`Configuration`](https://developer.android.com/reference/kotlin/android/content/res/Configuration.md.txt) object.
+ 
+ > [!NOTE]
+-> **Note:** Connecting or disconnecting external peripherals and multi-tasking are more common on [large screen devices](https://developer.android.com/large-screens) such as tablets, foldables, or ChromeOS. Configuration changes can occur more often in those devices due to their flexibility.
++> **Note:** Connecting or disconnecting external peripherals and multi-tasking are more common on [large screen devices](https://developer.android.com/adaptive-apps) such as tablets, foldables, or ChromeOS. Configuration changes can occur more often in those devices due to their flexibility.
+ 
+ These parameters usually require large enough changes to your application's UI
+ that the Android platform has a purpose-built mechanism for when they change.
+@@ -82,7 +82,7 @@ For more information about saving state in Compose, see
+ [Save UI state in Compose](https://developer.android.com/develop/ui/compose/state-saving.md.txt).
+ 
+ > [!NOTE]
+-> **Note:** `Activity` recreation due to configuration changes is only one of the cases in which the system might destroy an `Activity` and recreate it later. For more information, read about the [`Activity` lifecycle](https://developer.android.com/guide/components/activities/intro-activities.md.txt#mtal).
++> **Note:** `Activity` recreation due to configuration changes is only one of the cases in which the system might destroy an `Activity` and recreate it later. For more information, read about the [`Activity` lifecycle](https://developer.android.com/guide/components/activities/intro-activities.md.txt#managing-activity).
+ 
+ ## User expectations
+ 
+@@ -109,7 +109,7 @@ and while it is in the background. These actions include:
+ - Connecting or disconnecting a dock
+ 
+ > [!NOTE]
+-> **Note:** Historically, you could prevent some of these configuration changes by restricting supported aspect ratios and orientations or disabling resizing. In Android 12L (API level 32) and higher, an app that has added these restrictions enters a [compatibility mode](https://developer.android.com/guide/practices/enhanced-letterboxing) if it does not directly support the current device state. If an app has added these restrictions to avoid `Activity` recreation, make sure that the app functions correctly and that it does not lose state when unlocking those restrictions to make full use of the screen on all devices.
++> **Note:** Historically, you could prevent some of these configuration changes by restricting supported aspect ratios and orientations or disabling resizing. In Android 12L (API level 32) and higher, an app that has added these restrictions enters a [compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt) if it does not directly support the current device state. If an app has added these restrictions to avoid `Activity` recreation, make sure that the app functions correctly and that it does not lose state when unlocking those restrictions to make full use of the screen on all devices.
+ 
+ There are several approaches you can take to preserve relevant state through
+ `Activity` recreation. Which to use depends on the type of state you want to
+@@ -162,7 +162,7 @@ Starting with Android 17 (API level 37), the system no longer restarts
+ activities by default for several configuration changes that typically don't
+ require full UI recreation.
+ Instead, activities remain active and receive updates through the
+-[`onConfigurationChanged()`](https://developer.android.com/jetpack/compose/compositionlocal) callback.
++[`onConfigurationChanged()`](https://developer.android.com/develop/ui/compose/compositionlocal.md.txt) callback.
+ The specific configuration changes include:
+ 
+ - [`CONFIG_KEYBOARD`](https://developer.android.com/reference/android/content/pm/ActivityInfo.md.txt#CONFIG_KEYBOARD)
+@@ -197,10 +197,10 @@ The [`Configuration`](https://developer.android.com/reference/kotlin/android/con
+ the [`LocalConfiguration`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/package-summary.md.txt#LocalConfiguration()) composition local. Whenever it changes,
+ composable functions reading from `LocalConfiguration.current` recompose. For
+ information about how composition locals work, see [Locally scoped
+-data with CompositionLocal](https://developer.android.com/jetpack/compose/compositionlocal).
++data with CompositionLocal](https://developer.android.com/develop/ui/compose/compositionlocal).
+ 
+ > [!IMPORTANT]
+-> **Important:** As discussed in the [Restrict `Activity` recreation](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt#restrict-activity) section, it is impossible to entirely disable `Activity` recreation in an Android app, so it is still necessary to save state correctly when the system recreates an `Activity`. In addition, views embedded in Compose with the [interoperability APIs](https://developer.android.com/jetpack/compose/interop/interop-apis), such as `AndroidView`, can expect `Activity` recreation to occur on configuration changes. While a composable function recomposes due to a configuration change, views used inside the interoperability APIs aren't recreated.  
++> **Important:** As discussed in the [Restrict `Activity` recreation](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt#restrict-activity) section, it is impossible to entirely disable `Activity` recreation in an Android app, so it is still necessary to save state correctly when the system recreates an `Activity`. In addition, views embedded in Compose with the [interoperability APIs](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis.md.txt), such as `AndroidView`, can expect `Activity` recreation to occur on configuration changes. While a composable function recomposes due to a configuration change, views used inside the interoperability APIs aren't recreated.  
+ >
+ > Before disabling `Activity` recreation altogether, consider whether you can achieve your solution by preserving UI state using `rememberSaveable` or `ViewModel` and reading configuration values when needed using `LocalConfiguration`.
+ 
+@@ -232,7 +232,7 @@ set `android:configChanges` to `locale|layoutDirection`.
+ 
+ > [!WARNING]
+ > **Warning:** For composable functions to recompose, the read state must be of type [`State`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/State.md.txt). This is the case with configuration-related composition locals and `LocalConfiguration` in particular. Attempting to read the current locale in Compose using `Locale.getDefault` doesn't cause the composable to recompose and doesn't react to configuration changes. This is because it's not of type `State`. For more information about state in Compose, see [State and Jetpack
+-> Compose](https://developer.android.com/jetpack/compose/state).
++> Compose](https://developer.android.com/develop/ui/compose/state).
+ 
+ ## Configuration changes: Key concepts and best practices
+ 
+@@ -256,7 +256,7 @@ To provide a good user experience, observe the following best practices:
+ ## Handle size-based config changes
+ 
+ Size-based configuration changes can happen at any time and are more likely
+-when your app runs on a [large screen](https://developer.android.com/guide/topics/large-screens/get-started-with-large-screens) device where users can enter
++when your app runs on a [large screen](https://developer.android.com/guide/topics/large-screens) device where users can enter
+ [multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt#config). They expect your app to work well in that
+ environment.
+ 

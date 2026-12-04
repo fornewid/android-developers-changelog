@@ -1,5 +1,1392 @@
 [
   {
+    "date": "2026-12-04T15:09:41Z",
+    "commit_hash": "9048fce6",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/13/features/large-screens\" target=\"_blank\">Tablet and large screen support</a>",
+        "path": "about/versions/13/features/large-screens.md",
+        "summary": "Updated documentation links to point to the correct paths for device compatibility mode and enhanced letterboxing resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_large-screens.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/16/qpr2/release-notes\" target=\"_blank\">Release notes</a>",
+        "path": "about/versions/16/qpr2/release-notes.md",
+        "summary": "Updated the URL for Android developer verification in the Android 16 QPR2 release notes to point to the local documentation file (.md.txt) instead of the web link. This ensures proper internal linking within the documentation repository.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/api-contracts\" target=\"_blank\">API contracts and Java interoperability  |  Android Developers</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-decision/references/api-contracts.md",
+        "summary": "This document outlines the API contracts and Java interoperability reference signatures for the ML Kit GenAI decision library (version 1.0.0-alpha1), detailing the public SDK surface, entry points, client configurations, and usage patterns for both Kotlin and Java developers.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/edge-triage-and-calibration\" target=\"_blank\">Edge triage, question phrasing, and probability calibration  |  Android Developers</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-decision/references/edge-triage-and-calibration.md",
+        "summary": "This new documentation explains how AICore evaluates `DecisionRequest` prompts for low-latency edge triage, detailing guardrails for question phrasing, probability calibration, and performance optimization.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/error-handling\" target=\"_blank\">Error handling, quota backoff, and fallback patterns  |  Android Developers</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-decision/references/error-handling.md",
+        "summary": "Added documentation detailing error handling, quota backoffs, and fallback patterns for ML Kit GenAI operations. It provides critical rules, a recovery matrix for various error codes, and a resilient Kotlin wrapper implementation.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/skill\" target=\"_blank\">ML Kit GenAI Decisions API  |  Android Developers</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-decision/skill.md",
+        "summary": "Introduces documentation for integrating the on-device ML Kit GenAI Decisions API to evaluate typed propositions, single-select choices, and ordered rubrics with calibrated probabilities. It details Gradle setup, hard code-generation guardrails, and implementation workflows for edge triage and multimodal data.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-embedding/skill\" target=\"_blank\">ML Kit GenAI Embeddings API</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-embedding/skill.md",
+        "summary": "Added a new documentation page detailing how to implement on-device text and multimodal embeddings in Android apps using the ML Kit `genai-embedding` SDK backed by AICore and EmbeddingGemma.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/function-calling\" target=\"_blank\">Call tools with Prompt API  |  Android Developers</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/references/function-calling.md",
+        "summary": "Added a new reference documentation page explaining how to use direct function calling with the ML Kit GenAI Prompt API, detailing both AppFunction annotations and programmatic runtime tool declarations.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started\" target=\"_blank\">Get started with Prompt API</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started.md",
+        "summary": "Updated documentation references to use the correct Google Developers URLs for Kotlin and Java packages, fixed internal file path links, and wrapped all code snippets in proper markdown code blocks (kotlin and java) for improved readability.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_get-started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/prompt-optimization\" target=\"_blank\">Optimize prompts for the ML Kit Prompt API</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/references/prompt-optimization.md",
+        "summary": "Updated reference links within the prompt optimization documentation to correctly point to local `.md.txt` files (`prompt-design.md.txt`, `structured-output.md.txt`, `system-instructions.md.txt`, and `prefix-caching.md.txt`) under the ML Kit GenAI Prompt API directory structure. This ensures proper link resolution for local skill documentation references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_prompt-optimization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/adaptive/references/letterboxing\" target=\"_blank\">Letterboxing and Size Compatibility Mode</a>",
+        "path": "agents/skills/jetpack-compose/adaptive/references/letterboxing.md",
+        "summary": "This new reference documentation provides guidance on diagnosing and fixing letterboxing issues and migrating apps out of size compatibility mode by removing restrictive manifest attributes and runtime orientation locks.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/adaptive/skill\" target=\"_blank\">A guide to making an app adaptive</a>",
+        "path": "agents/skills/jetpack-compose/adaptive/skill.md",
+        "summary": "Added a new step for fixing letterboxing to the adaptive Jetpack Compose skill guide. This update renumbers the subsequent steps accordingly and links to the official letterboxing reference documentation to help agents handle window constraints and letterbox scenarios correctly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/skill\" target=\"_blank\">Android Profiler Skill</a>",
+        "path": "agents/skills/profilers/android-profiler/skill.md",
+        "summary": "Renamed the `perfetto-trace-analysis` skill to `system-trace-analysis` in the Android profiler documentation to better reflect its broader scope in diagnosing system-wide performance issues and analyzing traces.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/system-trace-analysis/references/compose\" target=\"_blank\">Jetpack Compose in a trace</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/system-trace-analysis/references/compose.md",
+        "summary": "This new documentation page provides a reference workflow for analyzing Jetpack Compose performance issues in system traces, including SQL queries for tracing phases and composables, identifying common bottlenecks like excessive recomposition or missing Baseline Profiles, and offering guard rails to isolate root causes.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/system-trace-analysis/system-trace-analysis\" target=\"_blank\">system-trace-analysis.md</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/system-trace-analysis/system-trace-analysis.md",
+        "summary": "Added a new documentation guide outlining workflows and diagnostic checks for querying Android Perfetto system traces using trace_processor and PerfettoSQL. This matters because it provides standardized instructions for diagnosing performance bottlenecks like trace health, blocked threads, frame jank, and UI composition issues.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/security/android-permissions-security/skill\" target=\"_blank\">Android permission security: Audit and remediation guide</a>",
+        "path": "agents/skills/security/android-permissions-security/skill.md",
+        "summary": "Updated the Photo Picker API guide link in the android-permissions-security skill documentation to point to the correct documentation resource, ensuring developers have an accurate reference for implementing zero-permission media selection alternatives.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/skill\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/skill.md",
+        "summary": "Updated the Wear Compose Material 3 ambient mode guidelines to specify that `LocalAmbientModeManager` must be provided exactly once at the root of the composition within the Activity's `setContent` block, and child composables should safely read `LocalAmbientModeManager.current` without creating secondary or fallback providers. This ensures correct lifecycle handling and prevents common composition scoping bugs in ambient mode.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/references/remote-compose-layouts\" target=\"_blank\">Remote Compose layouts, adaptive sizing, and backgrounds</a>",
+        "path": "agents/skills/wear/wear-widgets/references/remote-compose-layouts.md",
+        "summary": "The remote compose layouts documentation was updated to reflect API changes in the Wear widgets library. This includes transitioning from composable layout wrappers to `WearWidgetDocument` structures, renaming imports and classes such as `Action` to `RemoteAction`, updating image and background property names, and introducing `RemoteContentScale` for improved layout and widget composition.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_remote-compose-layouts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/references/state-and-actions\" target=\"_blank\">state-and-actions.md</a>",
+        "path": "agents/skills/wear/wear-widgets/references/state-and-actions.md",
+        "summary": "Updated the Wear widget reference documentation to reflect API changes in Jetpack Compose Remote creation. Key updates include migrating from `valueChange` to `valueChangeAction`, replacing `rememberMutableRemoteInt` with standard remember logic (`remember { MutableRemoteInt(0) }`), switching `pendingIntentAction` to `rememberPendingIntentAction`, and adding proper exception handling (catching `CancellationException` and throwables with logging) inside the `WidgetUpdateReceiver` background task. These changes ensure developers use the latest stable APIs and robust coroutine exception handling patterns for remote UI states and actions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_state-and-actions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/references/widget-service-and-manifest\" target=\"_blank\">Widget service, manifest, and legacy TileService migration</a>",
+        "path": "agents/skills/wear/wear-widgets/references/widget-service-and-manifest.md",
+        "summary": "Updated the Wear OS widget implementation to use the new `RemoteBox` and `RemoteModifier` APIs instead of the deprecated `WearWidgetBrush.color` approach for handling background styling in `WearWidgetDocument`. This change reflects the latest Jetpack Glance / Remote Compose API evolution, ensuring better compatibility and modern layout composition for Wear widgets.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_widget-service-and-manifest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/skill\" target=\"_blank\">Build Wear OS widgets with Glance and Remote Compose</a>",
+        "path": "agents/skills/wear/wear-widgets/skill.md",
+        "summary": "Updated the Wear OS widget background implementation in the documentation. The background property now accepts a composable lambda utilizing `RemoteBox` and `RemoteModifier` instead of a direct `WearWidgetBrush.color`, allowing for more flexible and complex remote background layouts.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source\" target=\"_blank\">API source code for Glimmer projected context</a>",
+        "path": "agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source.md",
+        "summary": "The `createHostDeviceContext` function in `ProjectedContext` has been deprecated in favor of directly using `Context.createDeviceContext(Context.DEVICE_ID_DEFAULT)`. Internal usages within the file have been updated to call the replacement API directly, ensuring future-proof code and guiding developers away from the deprecated wrapper.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_projectedcontext-source.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill\" target=\"_blank\">Display Glasses with Jetpack Compose Glimmer</a>",
+        "path": "agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill.md",
+        "summary": "Updated documentation URLs for the Jetpack XR SDK intelligent eyewear guides, changing paths from 'ai-glasses' to 'glasses' and adding '.md.txt' extensions to notification links. This matters as it ensures developers follow the correct, up-to-date documentation links for XR development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android Developers' Blog</a>",
+        "path": "blog.md",
+        "summary": "The Android blog documentation was updated to feature a new post announcing the release of Android 17 QPR2 in AOSP by Daniel Galpin, while an older post regarding R8 keep rules by Breana Tate was removed. This keeps the 'Latest' section current with recent platform announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/daniel-galpin\" target=\"_blank\">Daniel Galpin</a>",
+        "path": "blog/authors/daniel-galpin.md",
+        "summary": "Updated Daniel Galpin's author profile documentation to include a new blog post entry titled 'Android 17 QPR2 is live in AOSP', bringing his total post count from 2 to 3 and adding relevant metadata such as publication date, reading time, and topic tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_daniel-galpin.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news.md",
+        "summary": "The product news documentation was updated to include the announcement for Android 17 QPR2 going live in AOSP by Daniel Galpin, while an older post regarding the Sign in with Google Plugin for Unity was removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_product-news.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/10\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/10.md",
+        "summary": "The product news blog index was updated to include the announcement for Android XR SDK Developer Preview 4 by Amy Zeppenfeld and Stevan Silva, while removing an older post regarding the Intelligence System on Android by Matthew McCullough. This keeps the product news feed current with the latest platform milestones.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/11\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/11.md",
+        "summary": "Updated the Product News category page by adding a new blog post entry titled 'Building for the Intelligence System on Android' by Matthew McCullough and removing an older post entry regarding updated Play policies, keeping the documentation synchronized with the latest developer communications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/12\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/12.md",
+        "summary": "The product news category page has been updated to include a new blog post regarding Google Play policy updates for user privacy and business protection by Bennet Manuel, while an older post concerning Wear OS 64-bit requirements has been removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_12.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/13\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/13.md",
+        "summary": "Updated the Product News category page by adding a new blog post entry regarding Wear OS 64-bit architecture requirements and removing an older post about Android Automotive OS for software-defined vehicles.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_13.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/14\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/14.md",
+        "summary": "Added a new product news blog post entry regarding Android Automotive OS for software-defined vehicles by Eser Erdem, and removed an older post about ecosystem choice and openness by Sameer Samat from the listing page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_14.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/15\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/15.md",
+        "summary": "The product news blog index was updated to include a new post by Sameer Samat titled 'A new era for choice and openness' and removed an older post regarding Android 17's lock-free MessageQueue. These updates ensure developers have access to the latest ecosystem announcements and platform direction updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_15.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/16\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/16.md",
+        "summary": "Added a new blog post entry for Android 17 detailing the new lock-free MessageQueue implementation for apps targeting SDK 37 or higher, and removed an older post regarding trade-in mode on Android 16.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/17\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/17.md",
+        "summary": "The Product News documentation was updated to include a new blog post entry about the Trade-in mode feature introduced in Android 16+, which enables faster device assessment by bypassing the setup wizard. Additionally, an older blog entry regarding Gemini 3 Flash was removed from this page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/18\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/18.md",
+        "summary": "The product news blog index was updated to include a new post about building smarter apps with Gemini 3 Flash by Thomas Ezan, while an older post regarding the Android XR SDK Developer Preview 3 was removed from this page. These updates ensure developers have access to the most recent announcements regarding AI integration and platform capabilities.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_18.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/19\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/19.md",
+        "summary": "Updated the Product News category page to include the announcement for the Android XR SDK Developer Preview 3, focusing on building for AI glasses, while removing an older post regarding Gemini 3 availability in Android Studio.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_19.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/2\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/2.md",
+        "summary": "The product news blog category page was updated to include a new post about the open-source Sign in with Google Plugin for Unity by Michelle Martin, while an older post regarding Gemini models and agentic engineering by Jason Buchel was removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/20\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/20.md",
+        "summary": "The product news blog index has been updated to include a new entry announcing the availability of the Gemini 3 Pro model for AI assistance in Android Studio Otter, while an older post regarding ML Kit's Prompt API has been removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_20.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/21\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/21.md",
+        "summary": "The product news blog index was updated to include a new post regarding ML Kit's Prompt API for on-device Gemini Nano experiences, while an older post about AI Image Generation was removed. This keeps the developer documentation current with the latest AI feature announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_21.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/22\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/22.md",
+        "summary": "The product news blog category page was updated to include a new post about boosting user engagement with AI Image Generation by Thomas Ezan and Mozart Louis, while an older post regarding Compose Adaptive Layouts 1.2 beta was removed from this page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_22.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/23\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/23.md",
+        "summary": "Added a new blog post entry for the 'Compose Adaptive Layouts 1.2 beta' release, highlighting the importance of adaptive app development for form factors like foldables, tablets, and phones. This update keeps developers informed about the latest tooling to build flexible UI experiences.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_23.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/3\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/3.md",
+        "summary": "The product news blog index was updated to include a new post by Jason Buchel on bringing the latest frontier model to Android developers for agentic engineering, while removing an older post regarding Googlebook adaptive development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/4\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/4.md",
+        "summary": "The product news category page has been updated to include a new blog post about developing adaptive apps for 'Googlebook' while removing an older post regarding app quality and memory usage. This keeps the product news feed current with the latest announcements on new device form factors and Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/5\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/5.md",
+        "summary": "Updated the Product News category page to include a new blog post entry about elevating app quality by reducing memory usage and improving device migration, while removing an older post concerning app enhancements for the new Pixel lineup.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/6\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/6.md",
+        "summary": "Updated the product news blog index by adding a new post about enhancing apps for the new Pixel lineup, Wear OS 7, and Gemini Nano 4, while removing an older post regarding Android Bench updates. This keeps the developer documentation aligned with the latest hardware releases and platform announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/7\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/7.md",
+        "summary": "Updated the Product News category page (page 7) by adding a new blog post entry about Android Bench ('Evolving how LLMs are measured for Android') and removing an older post regarding Android XR updates. This keeps the product news feed current with the latest AI and benchmarking announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/8\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/8.md",
+        "summary": "Updated the Product News category page to include a new blog post about Android XR updates (Developer Preview 4, tooling, engine support, and ecosystem details by Stevan Silva and Vinny DaSilva) and removed an older post regarding Google TV app discovery.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/9\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/9.md",
+        "summary": "Updated the Product News blog category page by adding a new post about increasing app discovery and engagement on Google TV (featuring Gemini, Google I/O, and the Engage SDK) while removing an older post regarding the Android XR SDK Developer Preview 4 updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest.md",
+        "summary": "The latest Android documentation updates add a new blog post announcing the release of Android 17 QPR2 in AOSP by Daniel Galpin, remove an older post regarding Google Play discovery and engagement updates by Paul Feng, and include a new topic tag for AOSP in the metadata section.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_latest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "The Android blog updates page has been refreshed to include a new announcement regarding ML Kit's Prompt API for on-device Gemini Nano experiences, removed an older #WeArePlay post entry, and added the '#aosp' topic tag to the sidebar navigation. These changes help keep developers informed about the latest AI capabilities and updated resource categorization.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "Added a new #WeArePlay blog post entry featuring the founders of Geocaching and introduced the new '#aosp' topic tag to the documentation index, keeping developers informed on community highlights and AOSP-related updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/2\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/2.md",
+        "summary": "The Android blog updates page has been modified to include a new product news post by Paul Feng focusing on Google Play discovery, engagement, and business growth features. Additionally, an older post regarding the Jetpack XR SDK core libraries reaching beta was removed from this view, and a new 'aosp' topic tag was added to the sidebar taxonomy list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "The latest Android updates page has been refreshed to include an announcement about the Jetpack XR SDK core libraries reaching beta for Android XR development, remove an older post regarding Android developer verification, and add a new '#aosp' topic tag to the footer.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "The Android developer blog index was updated to include a new post regarding Android developer verification for ecosystem security, removed an older post about Wear OS 7 updates, and added the 'aosp' topic tag to the categorization list to help developers filter related content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "Updated the Android blog index page to include an announcement for 'What's New in Wear OS 7' detailing power efficiency and intelligence features, removed an older entry for Gemma 4, and added the 'aosp' topic tag to the directory.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "Updated the latest Android blog page to include the announcement of Gemma 4 in the AICore Developer Preview, remove an older post regarding battery technical quality enforcement, and add the new '#aosp' topic tag to the topics list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "Updated the latest blog list by adding a new technical post regarding battery quality enforcement and wake lock optimization by Alice Yuan, removing an older post from December 2025, and adding the 'aosp' topic tag to the footer category list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "Updated the latest Android blog documentation page by adding a new product news post on building adaptive apps (\"Goodbye Mobile Only, Hello Adaptive\") by Fahd Imtiaz, removing an older post regarding performance considerations, and including an AOSP topic tag to keep the content fresh and relevant for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/9\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/9.md",
+        "summary": "The latest Android blog page update adds a new post focusing on deeper performance considerations—covering Profile Guided Optimization, Jetpack Compose performance, and background work—while removing an older post about ML Kit's Prompt API for Gemini Nano. Additionally, a new '#aosp' topic tag was added to the topics list, keeping the index page up-to-date with recent content and taxonomy changes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/a-look-ahead-making-it-easier-and-faster-to-publish-safer-apps\" target=\"_blank\">A look ahead: Making it easier and faster to publish safer apps</a>",
+        "path": "blog/posts/a-look-ahead-making-it-easier-and-faster-to-publish-safer-apps.md",
+        "summary": "Updated links to documentation files (adding .md.txt extensions) and refreshed the 'Continue reading' recommendations section at the end of the blog post by adding a recent article on Android 17 QPR2 in AOSP and removing an older entry.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_a-look-ahead-making-it-easier-and-faster-to-publish-safer-apps.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/a-new-era-for-choice-and-openness\" target=\"_blank\">A new era for choice and openness</a>",
+        "path": "blog/posts/a-new-era-for-choice-and-openness.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a reference to the 'Android 17 QPR2 is live in AOSP' post by Daniel Galpin and remove the older reference to the game quality standards post by Aurash Mahbod. This keeps the recommended reading list current with recent developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_a-new-era-for-choice-and-openness.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations\" target=\"_blank\">Accelerating your insights with faster, smarter monetization data and recommendations</a>",
+        "path": "blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a reference to the new 'Android 17 QPR2 is live in AOSP' post by Daniel Galpin and remove the older post regarding adaptive app quality standards.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp\" target=\"_blank\">Android 17 QPR2 is live in AOSP</a>",
+        "path": "blog/posts/android-17-qpr-2-is-live-in-aosp.md",
+        "summary": "Android 17 QPR2 (SDK 37.2) is now live in AOSP, bringing targeted platform APIs, memory budgeting tools, process-exit diagnostics, and display pipeline optimizations for Android devices.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-dev-summit-26-developer-tools-performance\" target=\"_blank\">What's new in Android developer tools and performance at Android Dev Summit</a>",
+        "path": "blog/posts/android-dev-summit-26-developer-tools-performance.md",
+        "summary": "The documentation updates internal links across the Android Dev Summit blog post to point to correct Markdown (.md.txt) extensions for developer tools, Android Studio downloads, and Android Bench resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_android-dev-summit-26-developer-tools-performance.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-intelligence-system-in-app-agents-ads\" target=\"_blank\">What's new in intelligent apps at the Android Developer Summit</a>",
+        "path": "blog/posts/android-intelligence-system-in-app-agents-ads.md",
+        "summary": "Updated the \"Continue reading\" section of the blog post to replace older suggested articles with a recent announcement regarding Android 17 QPR2 in AOSP by Daniel Galpin, while removing the post on Google Play adaptive quality standards by Mekka Okereke. This keeps the related content links fresh for readers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_android-intelligence-system-in-app-agents-ads.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-studio-otter-2-feature-drop-is-stable\" target=\"_blank\">Android Studio Otter 2 Feature Drop is stable!</a>",
+        "path": "blog/posts/android-studio-otter-2-feature-drop-is-stable.md",
+        "summary": "Updated the 'Continue reading' section at the end of the Android Studio Otter 2 release post to feature newer blog posts—swapping out the Android developer verification article for the Android 17 QPR2 AOSP release announcement.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_android-studio-otter-2-feature-drop-is-stable.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/beyond-infotainment-extending-android-automotive-os-for-software-defined-vehicles\" target=\"_blank\">Beyond Infotainment: Extending Android Automotive OS for Software-defined Vehicles</a>",
+        "path": "blog/posts/beyond-infotainment-extending-android-automotive-os-for-software-defined-vehicles.md",
+        "summary": "The 'Continue reading' section at the end of the post was updated to include a reference to the Android 17 QPR2 AOSP release while removing an older entry about Google Play adaptive quality standards. This keeps the recommended reading list current with recent developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_beyond-infotainment-extending-android-automotive-os-for-software-defined-vehicles.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/boosting-user-privacy-and-business-protection-with-updated-play-policies\" target=\"_blank\">Boosting user privacy and business protection with updated Play policies</a>",
+        "path": "blog/posts/boosting-user-privacy-and-business-protection-with-updated-play-policies.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to include a reference to the 'Android 17 QPR2 is live in AOSP' article by Daniel Galpin and removed an older reference to the adaptive app quality standards post. This keeps the recommended reading list current with recent developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_boosting-user-privacy-and-business-protection-with-updated-play-policies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha\" target=\"_blank\">Bring Native Visibility to Your VoIP App Experience with Telecom's Latest Alpha</a>",
+        "path": "blog/posts/bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to feature a recent article on Android 17 QPR2 in AOSP while removing an older post regarding game quality standards on large screens and foldables.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-for-every-screen-jetpack-compose-updates\" target=\"_blank\">Build for every screen with the latest Jetpack Compose updates from Android Developer Summit</a>",
+        "path": "blog/posts/build-for-every-screen-jetpack-compose-updates.md",
+        "summary": "Updated the Android CLI link in the Jetpack Compose updates documentation to point directly to the correct Markdown file (`agents.md.txt`), ensuring developers and coding agents access the right resource.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_build-for-every-screen-jetpack-compose-updates.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development\" target=\"_blank\">Agentic and Flexible: A next era of Android development</a>",
+        "path": "blog/posts/build-it-your-way-a-next-era-of-android-development.md",
+        "summary": "Updated the 'Continue reading' section at the end of the blog post to replace a featured article about Android developer verification with a new post highlighting the release of Android 17 QPR2 in AOSP by Daniel Galpin. This keeps the recommended reading list aligned with the latest platform announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_build-it-your-way-a-next-era-of-android-development.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini\" target=\"_blank\">Building a Mixed-Reality Tour Guide with Android XR, the Geospatial API, and Gemini</a>",
+        "path": "blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the bottom of the blog post by adding a reference to the 'Android 17 QPR2 is live in AOSP' post by Daniel Galpin and removing the older post regarding game quality standards on large screens and foldables.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/contact-picker-privacy-first-contact-sharing\" target=\"_blank\">Contact Picker: Privacy-First Contact Sharing</a>",
+        "path": "blog/posts/contact-picker-privacy-first-contact-sharing.md",
+        "summary": "Updated the 'Continue reading' section at the end of the post to replace an older recommended article on developer verification with a newer post regarding the release of Android 17 QPR2 in AOSP.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_contact-picker-privacy-first-contact-sharing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/dynamic-app-links-elevating-your-android-deep-linking\" target=\"_blank\">Dynamic App Links: Elevating your Android deep linking</a>",
+        "path": "blog/posts/dynamic-app-links-elevating-your-android-deep-linking.md",
+        "summary": "Updated the \"Continue reading\" sidebar section in the dynamic app links documentation to replace an older blog post reference with a newer post about Android 17 QPR2 in AOSP, keeping related articles fresh and relevant for readers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_dynamic-app-links-elevating-your-android-deep-linking.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play\" target=\"_blank\">Elevating games: New large screens and foldables quality standards on Google Play</a>",
+        "path": "blog/posts/elevating-game-quality-foldables-large-screens-google-play.md",
+        "summary": "The 'Continue reading' section at the end of the post was updated to include a reference to the 'Android 17 QPR2 is live in AOSP' announcement while removing an older entry about Android development tools. This keeps the recommended related content fresh and relevant for readers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_elevating-game-quality-foldables-large-screens-google-play.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/enhancing-android-security-stop-malware-from-snooping-on-your-app-data\" target=\"_blank\">Enhancing Android security: Stop malware from snooping on your app data</a>",
+        "path": "blog/posts/enhancing-android-security-stop-malware-from-snooping-on-your-app-data.md",
+        "summary": "Updated the 'Continue reading' section at the end of the article to replace the previous related post about Android developer verification with a new post covering the release of Android 17 QPR2 in AOSP by Daniel Galpin. This keeps the recommended reading relevant and up to date for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_enhancing-android-security-stop-malware-from-snooping-on-your-app-data.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content\" target=\"_blank\">Ensuring Safety in the Generative AI Ecosystem: Protecting Users from Non-Consensual Intimate Content</a>",
+        "path": "blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md",
+        "summary": "Updated the \"Continue reading\" related articles section at the bottom of the blog post to replace older articles with a recent announcement regarding Android 17 QPR2 in AOSP by Daniel Galpin.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android\" target=\"_blank\">Gemma 4: The new standard for local agentic intelligence on Android</a>",
+        "path": "blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md",
+        "summary": "Updated documentation links to point to specific markdown file extensions (.md.txt) for Android Bench and Android Studio blog topics, ensuring correct navigation within the documentation site.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/get-inspired-and-take-your-apps-to-desktop\" target=\"_blank\">Get inspired and take your apps to desktop</a>",
+        "path": "blog/posts/get-inspired-and-take-your-apps-to-desktop.md",
+        "summary": "The blog post list has been updated to include a new entry for the 'Android 17 QPR2 is live in AOSP' announcement by Daniel Galpin while removing an older post entry regarding game quality standards on Google Play. This keeps the 'Read More' or related article recommendations up to date with the latest developer content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_get-inspired-and-take-your-apps-to-desktop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/google-play-adaptive-quality-standards\" target=\"_blank\">Elevating apps: New adaptive quality standards on Google Play</a>",
+        "path": "blog/posts/google-play-adaptive-quality-standards.md",
+        "summary": "Updated the Android CLI link in the optimization step to point to the correct `.md.txt` file path, ensuring developers are directed to the proper documentation for AI agents.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_google-play-adaptive-quality-standards.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/how-automated-prompt-optimization-unlocks-quality-gains-for-ml-kit-s-gen-ai-prompt-api\" target=\"_blank\">How Automated Prompt Optimization Unlocks Quality Gains for ML Kit's GenAI Prompt API</a>",
+        "path": "blog/posts/how-automated-prompt-optimization-unlocks-quality-gains-for-ml-kit-s-gen-ai-prompt-api.md",
+        "summary": "The 'Continue reading' section of the blog post was updated to replace a related article recommendation about Android developer verification with a new recommendation regarding the release of Android 17 QPR2 in AOSP, featuring updated author, date, and category metadata.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_how-automated-prompt-optimization-unlocks-quality-gains-for-ml-kit-s-gen-ai-prompt-api.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/inside-android-skills-built-for-deprecation\" target=\"_blank\">Inside Android Skills - Built for deprecation</a>",
+        "path": "blog/posts/inside-android-skills-built-for-deprecation.md",
+        "summary": "Updated a documentation link for the Android CLI tools from a web URL to a local markdown text reference (`agents.md.txt`) to ensure correct navigation within the repository.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_inside-android-skills-built-for-deprecation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/land-your-apps-on-googlebook-with-adaptive-development\" target=\"_blank\">Land your apps on Googlebook with adaptive development</a>",
+        "path": "blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md",
+        "summary": "Updated documentation links in the Googlebook adaptive development guide to point to the correct markdown files (preview.md.txt and android-cli.md.txt) for Android Studio Canary and Android CLI tools. This ensures developers access the correct reference materials when setting up their environment.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_land-your-apps-on-googlebook-with-adaptive-development.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/level-up-your-development-with-planning-mode-and-next-edit-prediction-in-android-studio-panda-4\" target=\"_blank\">Level up your development with Planning Mode and Next Edit Prediction in Android Studio Panda 4</a>",
+        "path": "blog/posts/level-up-your-development-with-planning-mode-and-next-edit-prediction-in-android-studio-panda-4.md",
+        "summary": "Updated the 'Continue reading' section at the bottom of the Android Studio Panda 4 blog post to feature a different related article and author, replacing the previous entry on Android developer verification with a new post about Android 17 QPR2 in AOSP.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_level-up-your-development-with-planning-mode-and-next-edit-prediction-in-android-studio-panda-4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/media3-1-10-is-out\" target=\"_blank\">Media3 1.10 is out</a>",
+        "path": "blog/posts/media3-1-10-is-out.md",
+        "summary": "Updated the related blog posts section at the bottom of the Media3 1.10 release notes to include a new article about Android 17 QPR2 in AOSP while removing an older post regarding Google Play game quality standards on large screens and foldables.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_media3-1-10-is-out.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences\" target=\"_blank\">ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences</a>",
+        "path": "blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the bottom of the blog post to replace a linked article about Android developer verification with a new post highlighting the release of Android 17 QPR2 in AOSP by Daniel Galpin. This keeps the related content section current with the latest Android developer ecosystem updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/modernizing-the-room\" target=\"_blank\">Room 3.0 - Modernizing the Room</a>",
+        "path": "blog/posts/modernizing-the-room.md",
+        "summary": "Updated the related blog posts section at the bottom of the document by replacing an older post about game quality standards with a newer announcement regarding the release of Android 17 QPR2 in AOSP.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_modernizing-the-room.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025\" target=\"_blank\">Notes from Google Play: A look back at the tools that powered your growth in 2025</a>",
+        "path": "blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a reference for Android 17 QPR2 live in AOSP by Daniel Galpin, and removed the older entry regarding large screen and foldables quality standards on Google Play by Aurash Mahbod.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/open-source-google-sign-in-unity\" target=\"_blank\">Powering Seamless Player Sign-In: Introducing the Open-Source Sign in with Google Plugin for Unity</a>",
+        "path": "blog/posts/open-source-google-sign-in-unity.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the bottom of the blog post to remove a reference to an article about game quality standards on large screens and foldables, and add a new recommendation for the Android 17 QPR2 AOSP release announcement.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_open-source-google-sign-in-unity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/raising-the-bar-on-battery-performance-excessive-partial-wake-locks-metric-is-now-out-of-beta\" target=\"_blank\">Raising the bar on battery performance: excessive partial wake locks metric is now out of beta</a>",
+        "path": "blog/posts/raising-the-bar-on-battery-performance-excessive-partial-wake-locks-metric-is-now-out-of-beta.md",
+        "summary": "The 'Continue reading' section at the end of the blog post was updated to include a reference to the new 'Android 17 QPR2 is live in AOSP' article while removing an older reference regarding game quality standards on foldables. This keeps the recommended related content up-to-date for readers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_raising-the-bar-on-battery-performance-excessive-partial-wake-locks-metric-is-now-out-of-beta.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/reliable-way-to-add-and-edit-contacts-android\" target=\"_blank\">A more reliable way to add and edit contacts on Android</a>",
+        "path": "blog/posts/reliable-way-to-add-and-edit-contacts-android.md",
+        "summary": "The changes update the 'Continue reading' section at the end of the blog post by removing an older related article by Matthew McCullough and adding a newer article regarding the release of Android 17 QPR2 in AOSP by Daniel Galpin. This keeps the recommended reading list current and relevant for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_reliable-way-to-add-and-edit-contacts-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/the-first-beta-of-android-17\" target=\"_blank\">The First Beta of Android 17</a>",
+        "path": "blog/posts/the-first-beta-of-android-17.md",
+        "summary": "Updated multiple documentation links pointing to the Android 17 feedback page and Android Studio preview to include the '.md.txt' extension. This ensures that documentation links correctly resolve to their raw text or markdown file counterparts within the developer portal.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_the-first-beta-of-android-17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/the-fourth-beta-of-android-17\" target=\"_blank\">The Fourth Beta of Android 17</a>",
+        "path": "blog/posts/the-fourth-beta-of-android-17.md",
+        "summary": "The blog post's 'Continue reading' section was updated to replace an older article link regarding Google Play game quality standards with a newer entry announcing the release of Android 17 QPR2 in AOSP. This keeps the recommended reading list current with recent platform developments.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_the-fourth-beta-of-android-17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/the-second-beta-of-android-17\" target=\"_blank\">The Second Beta of Android 17</a>",
+        "path": "blog/posts/the-second-beta-of-android-17.md",
+        "summary": "Updated multiple documentation links pointing to the Android 17 feedback page and Android Studio preview to include the '.md.txt' extension, ensuring correct resolution within the publishing system.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_the-second-beta-of-android-17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/trade-in-mode-on-android-16\" target=\"_blank\">Trade-in mode on Android 16+</a>",
+        "path": "blog/posts/trade-in-mode-on-android-16.md",
+        "summary": "The changes to the \"Trade-in Mode on Android 16\" blog post update the \"Continue reading\" recommendation section at the bottom of the page, replacing an older post link regarding game quality standards with a new promotional card for Android 17 QPR2 in AOSP.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_trade-in-mode-on-android-16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/whats-new-in-the-jetpack-compose-april-26-release\" target=\"_blank\">What's new in the Jetpack Compose April '26 release</a>",
+        "path": "blog/posts/whats-new-in-the-jetpack-compose-april-26-release.md",
+        "summary": "The “Continue reading” section at the end of the Jetpack Compose April release post was updated to include a reference to the Android 17 QPR2 AOSP release by Daniel Galpin, while removing the older entry regarding Google Play adaptive quality standards.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_whats-new-in-the-jetpack-compose-april-26-release.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android.md",
+        "summary": "The Android topic blog feed was updated to include a new post regarding the release of Android 17 QPR2 in AOSP by Daniel Galpin, and an older post about contact editing permissions was removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android/2\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android/2.md",
+        "summary": "Added a new blog post regarding changes to contact management and permissions (\"A more reliable way to add and edit contacts on Android\") and removed an older post (\"A look ahead: Making it easier and faster to publish safer apps\") from the Android topic page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android/3\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android/3.md",
+        "summary": "Added a new blog post titled 'A look ahead: Making it easier and faster to publish safer apps' by Vijaya Kaza, and removed an older post regarding CameraX and Jetpack Compose to keep the Android topic feed up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android/4\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android/4.md",
+        "summary": "Added a new blog post entry by Jolanda Verhoef titled 'Create a spotlight effect with CameraX and Jetpack Compose' to the Android topic documentation. This addition highlights a new tutorial combining CameraX face detection with Jetpack Compose to build visually engaging features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/aosp\" target=\"_blank\">#aosp</a>",
+        "path": "blog/topics/aosp.md",
+        "summary": "This new documentation page introduces the AOSP topic index, highlighting updates such as the release of Android 17 QPR2 to the Android Open Source Project to empower developers and device makers.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/sensors-and-location/location\" target=\"_blank\">Build location-aware apps</a>",
+        "path": "develop/sensors-and-location/location.md",
+        "summary": "The location documentation was updated to remove the outdated 'Additional resources' section, specifically dropping the link to the Android 10 location codelab. This helps maintain documentation freshness by removing older learning materials that may no longer reflect current best practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_location.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/sharing/direct-share-targets\" target=\"_blank\">Provide Direct Share targets</a>",
+        "path": "develop/ui/compose/sharing/direct-share-targets.md",
+        "summary": "The Direct Share targets documentation for Jetpack Compose was updated to remove all Java code snippets, standardizing the implementation guides to use Kotlin exclusively. Additionally, minor formatting improvements and indentation fixes were applied to the remaining code examples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_direct-share-targets.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/system/remote-compose\" target=\"_blank\">Remote Compose concepts and architecture</a>",
+        "path": "develop/ui/compose/system/remote-compose.md",
+        "summary": "Updated Remote Compose documentation to reflect recent API changes. This includes changing state declaration patterns to use `remember` wrapped around mutable state types (like `MutableRemoteInt`), updating the dynamic branching layout API from `RemoteStateLayout` to `RemoteAllStatesLayout`, and correcting action handling method names such as `valueChangeAction` and `rememberPendingIntentAction`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_remote-compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/animations/additional-resources\" target=\"_blank\">Additional resources for animation</a>",
+        "path": "develop/ui/views/animations/additional-resources.md",
+        "summary": "Added a documentation index link for Large Language Models (llms.txt) to the top of the additional resources page for Android view animations. This change helps AI tools and developers easily discover structured documentation indices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_additional-resources.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/animations/prop-animation\" target=\"_blank\">Property Animation Overview</a>",
+        "path": "develop/ui/views/animations/prop-animation.md",
+        "summary": "Cleaned up absolute reference URLs for Android API classes and packages, replacing them with standard Markdown link names and class references throughout the property animation documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_prop-animation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/components/pickers\" target=\"_blank\">Add pickers to your app</a>",
+        "path": "develop/ui/views/components/pickers.md",
+        "summary": "Updated documentation links from absolute developer.android.com reference URLs to concise class and method names, and added a documentation index reference link at the beginning of the file.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_pickers.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/layout/webapps/dark-theme\" target=\"_blank\">Darken web content in WebView</a>",
+        "path": "develop/ui/views/layout/webapps/dark-theme.md",
+        "summary": "The changes in the dark-theme documentation are trivial, consisting solely of formatting updates that append '.md.txt' extensions to internal documentation and reference links, as well as adding a documentation index link at the top of the file. These changes do not affect the technical content or instructions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_dark-theme.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/layout/webapps/webview-testing\" target=\"_blank\">Beta program</a>",
+        "path": "develop/ui/views/layout/webapps/webview-testing.md",
+        "summary": "Updated the URL for the WebView Dev and Canary channels documentation from the Trichrome-specific guide to the Android 10+ development guide, ensuring developers are directed to the most relevant and up-to-date prerelease testing resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_webview-testing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/gemini\" target=\"_blank\">Enhance your Android XR app with AI using Gemini APIs</a>",
+        "path": "develop/xr/gemini.md",
+        "summary": "Updated the Gemini documentation for Android XR to reference the correct 'Gemini Live API' naming convention and added a new link guiding developers on how to integrate the API with audio glasses and display glasses.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_gemini.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/audio-interactions\" target=\"_blank\">Build audio interactions for audio glasses and display glasses</a>",
+        "path": "develop/xr/jetpack-xr-sdk/audio-interactions.md",
+        "summary": "Updated the Jetpack XR SDK audio interactions documentation to include design patterns for responsive audio feedback on audio and display glasses. This includes recommendations for immediate launch confirmation via earcons, masking loading states exceeding 1.7 seconds, managing audio focus and input routing, and added new links to related guides such as ASR, earcons, and input routing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_audio-interactions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/gemini-live\" target=\"_blank\">Integrate with the Gemini Live API for audio glasses and display glasses</a>",
+        "path": "develop/xr/jetpack-xr-sdk/gemini-live.md",
+        "summary": "The Gemini Live API documentation for Android XR has been significantly expanded to include comprehensive implementation guidance for audio and display glasses. It now provides detailed instructions and code samples for confirming app launches immediately using earcons and SoundPool, masking latency longer than 1.7 seconds with coroutine timers, reducing cold-start and response latency by deferring camera setup and managing audio focus, and handling network errors or offline states gracefully using local Text-to-Speech (TTS).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_gemini-live.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/tts\" target=\"_blank\">Handle audio output for audio glasses and display glasses using Text to Speech</a>",
+        "path": "develop/xr/jetpack-xr-sdk/tts.md",
+        "summary": "Updated the Jetpack XR SDK Text-to-Speech (TTS) documentation to improve handling of asynchronous initialization. Added code patterns to track TTS readiness and queue pending utterances if `onStart()` executes before initialization completes, configured audio attributes, integrated earcon playback via `SoundPool` for launch confirmations, and included best practices regarding audio focus and resource cleanup.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_tts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/distribute/aep/aep-req-material-ux\" target=\"_blank\">AEP guideline: Material UX</a>",
+        "path": "distribute/aep/aep-req-material-ux.md",
+        "summary": "Updated documentation links to reference `.md.txt` files and added a documentation index link. This matters as it helps LLMs and automated tools correctly parse and traverse the Android distribution requirements for Material UX guidelines.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_aep-req-material-ux.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/gamestats\" target=\"_blank\">Game Stats</a>",
+        "path": "games/pgs/gamestats.md",
+        "summary": "The documentation links across the Game Stats guide have been updated to point to `.md.txt` files instead of HTML endpoints, and a new documentation index link was added at the top. This ensures that references correctly target the markdown versions used for LLMs and documentation tooling.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_gamestats.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/checklist\" target=\"_blank\">Launch checklist</a>",
+        "path": "games/playgames/native-pc/checklist.md",
+        "summary": "Updated the Google Play Games on PC checklist to include clearer instructions for native billing purchase flow behaviors (such as overlay usage and browser fallbacks), explicit implementation guidelines for desktop shortcuts using the URI scheme, and new compliance requirements for third-party launchers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_checklist.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/faq\" target=\"_blank\">Frequently asked questions</a>",
+        "path": "games/playgames/native-pc/faq.md",
+        "summary": "The Play Games on PC FAQ documentation has been updated to clarify purchase flow behavior, system browser fallbacks, and cancellation timeouts for in-game overlays. Additionally, new guidelines were added detailing distribution requirements, prohibited content, and shortcut naming schemes for third-party launchers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_faq.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/publish/developer-installed\" target=\"_blank\">Installer Publishing</a>",
+        "path": "games/playgames/native-pc/publish/developer-installed.md",
+        "summary": "Added a new 'Third-party launcher requirements' section to the developer-installed publishing documentation. This update outlines specific compliance rules for developers distributing third-party launchers via Google Play Games on PC, covering launcher scope restrictions, prohibitions on external storefront links/billing, and mandatory URI schemes for desktop and Start menu shortcuts.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_developer-installed.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation\" target=\"_blank\">Play Managed Publishing</a>",
+        "path": "games/playgames/native-pc/publish/play-managed-installation.md",
+        "summary": "Added documentation outlining requirements and restrictions for third-party launchers included in Play Managed Publishing bundles. This matters because it clarifies rules regarding launcher behavior, shortcut creation protocols, and the requirement to use Installer Publishing instead of Play Managed Publishing if the launcher modifies game files or updates itself.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_play-managed-installation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/pg-chromeos\" target=\"_blank\">Test your game on ChromeOS devices</a>",
+        "path": "games/playgames/pg-chromeos.md",
+        "summary": "Updated internal documentation links and fixed a typo (\"plarform\" to \"platform\"). These changes ensure proper cross-referencing within the documentation set for Google Play Games on PC and ChromeOS testing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_pg-chromeos.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/pg-emulator\" target=\"_blank\">Developing with the Google Play Games on PC Developer Emulator</a>",
+        "path": "games/playgames/pg-emulator.md",
+        "summary": "Updated the Google Play Games on PC Developer Emulator documentation to improve code readability by formatting code snippets and command blocks with proper markdown syntax, corrected minor typos (e.g., \"albeido\" to \"albedo\"), and updated internal links to include \".md.txt\" extensions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_pg-emulator.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/publish-deploy\" target=\"_blank\">Publish and deploy</a>",
+        "path": "games/playgames/publish-deploy.md",
+        "summary": "Updated the publication and deployment guide by adding a documentation index link, fixing internal Markdown links with correct extensions, and formatting a Kotlin code snippet for improved readability.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_publish-deploy.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/components/activities/intro-activities\" target=\"_blank\">Introduction to activities</a>",
+        "path": "guide/components/activities/intro-activities.md",
+        "summary": "Updated internal documentation links in the activity introduction guide. These changes correct the URLs for the Guide to app architecture, Compose lifecycle integration, and saving transient UI state to ensure developers are directed to the correct and current documentation paths.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_intro-activities.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/components/activities/recents\" target=\"_blank\">Recents screen</a>",
+        "path": "guide/components/activities/recents.md",
+        "summary": "Updated the documentation link for activities in the Recents screen overview. This ensures developers are directed to the correct, updated introductory documentation for activities rather than a deprecated path, improving navigation accuracy.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_recents.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/components/loaders\" target=\"_blank\">Loaders</a>",
+        "path": "guide/components/loaders.md",
+        "summary": "The documentation was updated to format the deprecation notice for Loaders as a warning callout block at the top of the file and repeated it before the Loader API summary section to ensure developers immediately see the recommended migration path to ViewModel and LiveData. Additionally, a broken link for the contacts provider walkthrough was fixed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_loaders.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/playcore/asset-delivery/integrate-unity\" target=\"_blank\">Integrate asset delivery (Unity)</a>",
+        "path": "guide/playcore/asset-delivery/integrate-unity.md",
+        "summary": "Removed the reference and link to the 'Using Play Asset Delivery in Unity games Codelab' from the integration guide. This removes an outdated or deprecated external learning resource, directing developers strictly to the remaining official API documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_integrate-unity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/manifest/compatible-screens-element\" target=\"_blank\"><compatible-screens></a>",
+        "path": "guide/topics/manifest/compatible-screens-element.md",
+        "summary": "Updated documentation links to point to local Markdown files (ending in .md.txt) and fixed minor markdown formatting and spacing issues throughout the compatible-screens-element.md file.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compatible-screens-element.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/app-languages\" target=\"_blank\">Per-app language preferences</a>",
+        "path": "guide/topics/resources/app-languages.md",
+        "summary": "Updated the Auto Backup for Apps documentation link in the app languages guide to point to the correct identity and data management path, ensuring developers access the accurate reference for storing app-level user language settings.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_app-languages.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/layout-resource\" target=\"_blank\">Layout resource</a>",
+        "path": "guide/topics/resources/layout-resource.md",
+        "summary": "The layout resource documentation was updated to fix and modernize several links to point to the current developer documentation paths. Additionally, Java code examples were removed in favor of focusing solely on Kotlin for referencing views and loading layouts in code.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_layout-resource.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/multilingual-support\" target=\"_blank\">Language and locale resolution overview</a>",
+        "path": "guide/topics/resources/multilingual-support.md",
+        "summary": "Added comprehensive guidance on managing multi-script languages (specifically Chinese and regional variants like Simplified and Traditional) in Android 7.0+, detailing script resolution rules, recommended resource directory structures (using BCP 47 language tags), and runtime locale comparison techniques. Additionally, updated the build configuration documentation to recommend the newer `localeFilters` property in AGP 8.8+ instead of the deprecated `resConfigs` for filtering supported app locales.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_multilingual-support.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/providing-resources\" target=\"_blank\">App resources overview</a>",
+        "path": "guide/topics/resources/providing-resources.md",
+        "summary": "Updated the documentation link for the font resource guide to point to the new path (`/develop/ui/views/text-and-emoji/fonts-in-xml.md.txt`), ensuring developers are directed to the correct and current location for adding fonts as XML resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_providing-resources.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/resources/runtime-changes\" target=\"_blank\">Handle configuration changes</a>",
+        "path": "guide/topics/resources/runtime-changes.md",
+        "summary": "Updated documentation links across the runtime changes guide to point to their correct, current locations. These URL fixes ensure that references to large screen guides, activity lifecycle management, compatibility modes, Compose composition locals, interoperability APIs, state management, and large screen getting-started pages remain valid and functional for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_runtime-changes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/ui/accessibility/composables\" target=\"_blank\">Make composables more accessible  |  App quality  |  Android Developers</a>",
+        "path": "guide/topics/ui/accessibility/composables.md",
+        "summary": "Removed redundant whitespace and formatting lines from the top of the composables accessibility documentation file.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_composables.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/authorization\" target=\"_blank\">Authorize access to Google user data</a>",
+        "path": "identity/authorization.md",
+        "summary": "Removed all Java code snippets from the authorization documentation, standardizing the examples to exclusively use Kotlin. Additionally, minor syntax corrections and type adjustments were made to the remaining Kotlin snippets.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_authorization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/block-store\" target=\"_blank\">Block Store</a>",
+        "path": "identity/block-store.md",
+        "summary": "Removed all Java code snippets from the Block Store documentation, standardizing the code examples exclusively to Kotlin, and updated related API usages such as replacing `.setKeys()` with `.setKey()` in storage samples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_block-store.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/phone-number-hint\" target=\"_blank\">Phone Number Hint</a>",
+        "path": "identity/phone-number-hint.md",
+        "summary": "The phone-number-hint.md documentation was updated to remove all Java code snippets, standardizing the implementation examples to use Kotlin exclusively. This simplifies the guide and reflects a Kotlin-first approach for the Phone Number Hint API.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_phone-number-hint.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/credential-provider\" target=\"_blank\">Integrate Credential Manager with your credential provider solution</a>",
+        "path": "identity/sign-in/credential-provider.md",
+        "summary": "The credential provider documentation has been updated to emphasize the critical requirement of verifying Digital Asset Links for native Android app callers during both passkey creation and sign-in (assertion retrieval). It clarifies that because the Android OS delegates relying party ID (rp.id) validation to credential providers, skipping this check breaks the WebAuthn security boundary and allows unauthorized apps to create or overwrite passkeys. Additionally, it refines guidance on when to skip RP ID checks for privileged web callers utilizing Related Origin Requests (ROR).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_credential-provider.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack\" target=\"_blank\">Android Jetpack Dev Resources - Android Developers</a>",
+        "path": "jetpack.md",
+        "summary": "Updated the Jetpack Compose Material library documentation entry to mark Compose Material 2 as deprecated, advising developers to transition to Compose Material 3.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_jetpack.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/explorer\" target=\"_blank\">Explore the Jetpack libraries by type</a>",
+        "path": "jetpack/androidx/explorer.md",
+        "summary": "The documentation for `compose.material` has been updated to mark the library as deprecated, explicitly pointing developers toward Compose Material 3 as the recommended replacement for building Jetpack Compose UIs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_explorer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-animation\" target=\"_blank\">Compose Animation</a>",
+        "path": "jetpack/androidx/releases/compose-animation.md",
+        "summary": "The documentation was updated to mark the `compose.material` artifact as deprecated, advising developers to transition to Compose Material 3 instead.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compose-animation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-foundation\" target=\"_blank\">Compose Foundation</a>",
+        "path": "jetpack/androidx/releases/compose-foundation.md",
+        "summary": "The documentation was updated to mark the `compose.material` library as deprecated in the release notes table, directing developers to use Compose Material 3 instead of Material Design 2 components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compose-foundation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-material\" target=\"_blank\">Compose Material</a>",
+        "path": "jetpack/androidx/releases/compose-material.md",
+        "summary": "Compose Material 2 (`androidx.compose.material:material`) has been officially deprecated in favor of Compose Material 3 (`androidx.compose.material3`). Public APIs are being annotated with `@Deprecated` starting in the 1.14 release cycle, and developers are advised to migrate or remain on version 1.13.x.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compose-material.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-material3\" target=\"_blank\">Compose Material 3</a>",
+        "path": "jetpack/androidx/releases/compose-material3.md",
+        "summary": "Updated documentation for Compose Material 3 to correct a link referencing the Wear Compose Material 3 library release notes and marked Compose Material 2 as deprecated in the structure table, advising developers to transition to Material 3.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compose-material3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-runtime\" target=\"_blank\">Compose Runtime</a>",
+        "path": "jetpack/androidx/releases/compose-runtime.md",
+        "summary": "Updated the description for 'compose.material' in the release notes table to mark it as deprecated and direct developers to use Compose Material 3 instead, ensuring developers adopt the latest Material Design standards.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compose-runtime.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose-ui\" target=\"_blank\">Compose UI</a>",
+        "path": "jetpack/androidx/releases/compose-ui.md",
+        "summary": "Updated the description for 'compose.material' to explicitly mark it as deprecated and direct developers to use Compose Material 3 instead. This helps guide users toward the latest Material Design standards for Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compose-ui.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/compose\" target=\"_blank\">Compose</a>",
+        "path": "jetpack/androidx/releases/compose.md",
+        "summary": "The documentation for `compose.material` has been updated to explicitly mark Material 2 as deprecated, directing developers to use Compose Material 3 instead. This clarifies the official deprecation status and guides developers toward the latest design system components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/test-backup\" target=\"_blank\">Test Backup</a>",
+        "path": "jetpack/androidx/releases/test-backup.md",
+        "summary": "The documentation was updated to release version 1.0.0-alpha06 of the Android Test Backup library. This release introduces new API capabilities such as `BackupRestoreController.reinstallApp` and `AppResetMode.REINSTALL` to reinstall apps before restoring data, refactors `StorageDomain.CustomData` arguments for populate and verify actions, and includes bug fixes addressing authentication data handling in cloud unencrypted backups.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_test-backup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/wear-compose\" target=\"_blank\">Wear Compose</a>",
+        "path": "jetpack/androidx/releases/wear-compose.md",
+        "summary": "Updated the Wear Compose documentation to recommend Wear Compose Material 3 (`compose-material3`) as the default library superseding the legacy Material library, added guidance for AndroidX Navigation 3 support, and appended release notes for Wear Compose Material 3 version 1.0 (covering alpha releases up to alpha37).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_wear-compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions\" target=\"_blank\">AndroidX releases</a>",
+        "path": "jetpack/androidx/versions.md",
+        "summary": "Updated the AndroidX versions documentation to bump the `test.backup` library to alpha version 1.0.0-alpha06 with a release date of December 03, 2026. This change keeps developers informed about the latest pre-release testing utilities available for backup features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_versions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/all-channel\" target=\"_blank\">Recent Release Notes</a>",
+        "path": "jetpack/androidx/versions/all-channel.md",
+        "summary": "Added release notes for Test Backup Version 1.0.0-alpha06 under a new December 03, 2026 section, keeping developers informed of the latest Jetpack library updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_all-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/alpha-channel\" target=\"_blank\">Alpha Releases</a>",
+        "path": "jetpack/androidx/versions/alpha-channel.md",
+        "summary": "Added a release entry for Test Backup Version 1.0.0-alpha06 under a new December 03, 2026 section, keeping the alpha release tracker up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_alpha-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/latest-updates\" target=\"_blank\">Android latest updates</a>",
+        "path": "latest-updates.md",
+        "summary": "Updated the latest Android Studio release information in the documentation to reflect Stingray 1 | 2026.3.1 Canary 5, released on December 3, 2026. This keeps developers informed about the most recent tool previews and stable releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_latest-updates.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/grow/hdr-lut\" target=\"_blank\">Color correct with look-up tables (LUTs)</a>",
+        "path": "media/grow/hdr-lut.md",
+        "summary": "Updated the documentation for hdr-lut.md to note that starting in Android 17 (API level 37), `OverlayProperties.getLutProperties()` is annotated with `@Nullable`. Developers must now check for a `null` return value before reading the returned array to prevent potential null pointer exceptions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_hdr-lut.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/implement/editing-app\" target=\"_blank\">Create a basic video editing app using Media3 Transformer</a>",
+        "path": "media/implement/editing-app.md",
+        "summary": "Fixed broken documentation links for `GlShaderProgram` and `BaseGlShaderProgram` in the editing app guide. This ensures developers can correctly access the reference documentation when implementing custom OpenGL shaders for video effects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_editing-app.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/privacy-and-security/safetynet/safebrowsing\" target=\"_blank\">SafetyNet Safe Browsing API</a>",
+        "path": "privacy-and-security/safetynet/safebrowsing.md",
+        "summary": "The changes in 'safebrowsing.md' primarily involve formatting updates, such as enclosing code snippets in explicit markdown code blocks (Kotlin and Java) to improve readability. Additionally, internal documentation links were updated to local relative paths.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_safebrowsing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference version 2026.3.1.6 (dated 2026-12-04), updating the download URLs, filenames, and build dates for Windows, macOS (both Apple and Intel chips), and Linux.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_nightly.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview\" target=\"_blank\">Android Studio Preview</a>",
+        "path": "studio/preview.md",
+        "summary": "Updated the Android Studio preview documentation to reference Android Studio Stingray 1 2026.3.1 Canary 5, updating all corresponding download links, file names, and version numbers across Windows, Mac, and Linux platforms.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/backup-restore-testing-release-notes\" target=\"_blank\">Backup and restore testing release notes</a>",
+        "path": "studio/preview/backup-restore-testing-release-notes.md",
+        "summary": "Added release notes for version 1.0.0-alpha05 of the automated backup and restore testing library, highlighting enhanced test reports with step details and failure diagnostics, batched seed/verify actions, optimized local transport performance, and a Guava security upgrade.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_backup-restore-testing-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/backup-restore-testing\" target=\"_blank\">Automated backup and restore testing</a>",
+        "path": "studio/preview/backup-restore-testing.md",
+        "summary": "Updated the backup and restore testing documentation to reflect the upgrade of the `androidx.test.backup` library version to `1.0.0-alpha05`, adjusted code block formatting to markdown standards, updated flow descriptions (such as removing an explicit app stop step from the test flow), and updated various reference links to include `.md.txt` extensions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_backup-restore-testing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/features\" target=\"_blank\">Release notes for Android Studio preview</a>",
+        "path": "studio/preview/features.md",
+        "summary": "Updated documentation to fix a broken link for the Android Gradle plugin API updates and streamlined the description of the Google Play Console test track publishing feature by removing redundant details about initial brand-new app uploads.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_features.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/fixed-bugs/studio/2026.3.1\" target=\"_blank\">Android Studio Stingray 1 Closed Issues</a>",
+        "path": "studio/releases/fixed-bugs/studio/2026.3.1.md",
+        "summary": "Added release notes for Android Studio Stingray 1 | 2026.3.1 Canary 5 and Android Gradle Plugin 9.6.0-alpha08. This update documents fixes for a resource compilation issue involving CDATA string quotes and line formatting, as well as a washed-out color issue when taking screenshots of mirrored Android devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_2026.3.1.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/write/motion-editor\" target=\"_blank\">Build animation with the Motion Editor</a>",
+        "path": "studio/write/motion-editor.md",
+        "summary": "Updated documentation links to reference local markdown text files and updated URLs for MotionLayout and ConstraintLayout guides following documentation restructuring. This ensures developers are directed to the correct and current documentation paths, though the Motion Editor itself remains deprecated as of the Android Studio Meerkat Feature Drop.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_motion-editor.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/quickstart\" target=\"_blank\">Quickstart</a>",
+        "path": "tools/agents/quickstart.md",
+        "summary": "Updated documentation links for the 'Bring Your Own Agent' (BYOA) feature, changing the target URL from the Android Studio preview features page to the releases page. This ensures developers are directed to the correct, up-to-date documentation regarding agent integration support.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_quickstart.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/architecture/additional-resources\" target=\"_blank\">Additional Resources for Architecture Components</a>",
+        "path": "topic/libraries/architecture/additional-resources.md",
+        "summary": "The codelab link for \"Working with Proto DataStore\" was removed from the additional resources documentation. This matters because developers looking for official guided tutorials on Proto DataStore will no longer find this link listed under the architecture resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_additional-resources.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/architecture/datastore\" target=\"_blank\">DataStore</a>",
+        "path": "topic/libraries/architecture/datastore.md",
+        "summary": "The reference to the 'Working with Proto DataStore' codelab was removed from the additional resources section in the DataStore documentation. This matters because developers will no longer find this specific direct link on the page, pointing to the need to check the main codelabs portal for updated tutorials.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_datastore.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/architecture/paging/test\" target=\"_blank\">Test your Paging implementation</a>",
+        "path": "topic/libraries/architecture/paging/test.md",
+        "summary": "This update fixes code snippets and syntax errors in the Paging testing documentation. It improves indentation, corrects generic type declarations in code blocks, updates repository and view model examples to match standard practices, and adds documentation index links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_test.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate\" target=\"_blank\">Saved State module for ViewModel</a>",
+        "path": "topic/libraries/architecture/viewmodel/viewmodel-savedstate.md",
+        "summary": "This update contains minor formatting improvements, code cleanups (such as using Kotlin idiomatic scope functions like `?.let` and `?: Bundle()`), and updates to import statements and link suffixes across the ViewModel Saved State documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_viewmodel-savedstate.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/support-library/packages\" target=\"_blank\">Support Library Packages</a>",
+        "path": "topic/libraries/support-library/packages.md",
+        "summary": "Updated documentation links referencing Android Jetpack and AndroidX to point directly to their respective markdown files (.md.txt). This ensures that LLMs and documentation parsers correctly follow internal file references within the documentation set.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_packages.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/issues/excessive-battery-usage\" target=\"_blank\">Excessive battery usage</a>",
+        "path": "topic/performance/issues/excessive-battery-usage.md",
+        "summary": "Updated documentation links for Watch Face Format elements (Gyro and ArithmeticExpression) and power consideration guides to point to their correct reference and markdown file paths.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_excessive-battery-usage.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/app-memory-budgets\" target=\"_blank\">Set app memory budgets</a>",
+        "path": "topic/performance/memory/app-memory-budgets.md",
+        "summary": "This update significantly expands the app memory budgets documentation by incorporating guidance on unmapped file-backed page cache, detailed telemetry using cgroup stats (`file_mapped`), and mitigation strategies for file-cache churn such as database optimization and file advice. It also refines the explanation of memory regimes below the knee, improves testing recommendations with realistic data, and adds robust best practices for validating budgets behind remote configurations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_app-memory-budgets.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/apps/standalone-apps\" target=\"_blank\">Standalone versus non-standalone Wear OS apps</a>",
+        "path": "training/wearables/apps/standalone-apps.md",
+        "summary": "Updated multiple documentation links across the standalone apps guide for Wear OS to point to their current paths, including links for Android App Bundles, network access and sync, and location detection. These updates ensure developers are directed to the correct and most up-to-date resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_standalone-apps.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/complications/exposing-data\" target=\"_blank\">Expose data to complications</a>",
+        "path": "training/wearables/complications/exposing-data.md",
+        "summary": "This update bumps the recommended Wear OS complications KTX dependency version to 1.3.0 and adds comprehensive guidance on backing up and restoring complication configurations for Wear OS 4 and higher. It outlines requirements for using Android Auto Backup and Restore with complication data, details how non-encrypted storage should be preferred for non-sensitive data to ensure cloud backup availability, and introduces the `CONFIG_RESTORE_SUPPORTED` metadata element to allow developers to opt out of this behavior if necessary.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_exposing-data.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/data/cloud-backup-restore\" target=\"_blank\">Use cloud backup and restore on supported devices</a>",
+        "path": "training/wearables/data/cloud-backup-restore.md",
+        "summary": "The cloud backup and restore documentation for Wear OS was updated to include a documentation index link and clarify that developers must explicitly back up and restore configuration data for configurable complications on Wear OS 5 and higher. Other changes involve internal link adjustments and recommended reading updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_cloud-backup-restore.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/widgets/get_started\" target=\"_blank\">Get started with widgets</a>",
+        "path": "training/wearables/widgets/get_started.md",
+        "summary": "Updated the `HelloWidget` background implementation in the Wearable widgets getting started guide to use `RemoteBox` with `RemoteModifier.fillMaxSize()`. This change matters because it reflects the updated API usage for configuring widget backgrounds with Glance for Wear OS.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9048fce6_get_started.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-03T15:10:32Z",
     "commit_hash": "b40b6117",
     "entries": [

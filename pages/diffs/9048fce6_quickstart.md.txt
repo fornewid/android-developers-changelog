@@ -1,0 +1,31 @@
+diff --git a/docs/tools/agents/quickstart.md b/docs/tools/agents/quickstart.md
+index 7e2f1dc0..262a6292 100644
+--- a/docs/tools/agents/quickstart.md
++++ b/docs/tools/agents/quickstart.md
+@@ -22,7 +22,7 @@ workflow with official Android resources.
+ |---|---|---|
+ | Prototype an app idea | New to coding and new to Android | [Google AI Studio](https://aistudio.google.com/docs/aistudio-android) |
+ | Integrate Android into an existing CLI workflow | Experienced coder, new to Android | Your preferred coding agent (such as Claude Code or Google Antigravity) equipped with [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), [Android skills](https://developer.android.com/tools/agents/android-skills.md.txt), and the [Android Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources.md.txt#android-knowledge-base) |
+-| Build in an Android-specific IDE using your preferred agent | Experienced coder, new to Android | [Android Studio](https://developer.android.com/studio.md.txt) with [Bring Your Own Agent (BYOA)](https://developer.android.com/studio/preview/features.md.txt#bring-your-own-agent), [Use a remote model](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt), or [Create a project with AI](https://developer.android.com/studio/gemini/create-a-new-project-with-ai.md.txt) |
++| Build in an Android-specific IDE using your preferred agent | Experienced coder, new to Android | [Android Studio](https://developer.android.com/studio.md.txt) with [Bring Your Own Agent (BYOA)](https://developer.android.com/studio/releases.md.txt#bring-your-own-agent), [Use a remote model](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt), or [Create a project with AI](https://developer.android.com/studio/gemini/create-a-new-project-with-ai.md.txt) |
+ | Migrate an existing app from another platform to Android | Experienced coder | Android Studio with the [Migration Assistant](https://developer.android.com/tools/agents/workflows/app-migrations.md.txt) |
+ | Build, profile, and optimize a production Android app | Experienced Android developer | Android Studio |
+ 
+@@ -68,7 +68,7 @@ If you want the benefits of a dedicated Android IDE---such as visual UI
+ inspection, integrated emulators, and Android-specific lint diagnostics---without
+ giving up your existing AI subscriptions or starting a project from a blank
+ slate, use Android Studio with the agent of your choice. You can [connect
+-Android Studio with an Agent Client Protocol (ACP)-compliant agent](https://developer.android.com/studio/preview/features#bring-your-own-agent),
++Android Studio with an Agent Client Protocol (ACP)-compliant agent](https://developer.android.com/studio/releases#bring-your-own-agent),
+ including Claude Agent, Codex, and Google Antigravity. Android Studio starts its
+ own instance of the agent through ACP, so it doesn't connect to an agent that's
+ already running, such as in a terminal. Your agent gets direct access to Android
+@@ -93,7 +93,7 @@ engineering. While standalone terminal agents work well for isolated code
+ generation, production Android development requires tight integration with the
+ Gradle build graph, live UI rendering across form factors, and specialized
+ profiling tools. Android Studio still lets you use the agents and models of your
+-choice---you can use the built-in agent or [connect third-party agents](https://developer.android.com/studio/preview/features.md.txt#bring-your-own-agent) and
++choice---you can use the built-in agent or [connect third-party agents](https://developer.android.com/studio/releases.md.txt#bring-your-own-agent) and
+ [models](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt).
+ 
+ Working inside Android Studio unlocks platform-aware workflows that aren't

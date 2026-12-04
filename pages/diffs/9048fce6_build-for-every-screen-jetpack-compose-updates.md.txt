@@ -1,0 +1,13 @@
+diff --git a/docs/blog/posts/build-for-every-screen-jetpack-compose-updates.md b/docs/blog/posts/build-for-every-screen-jetpack-compose-updates.md
+index 977ef6fa..ed1c45d0 100644
+--- a/docs/blog/posts/build-for-every-screen-jetpack-compose-updates.md
++++ b/docs/blog/posts/build-for-every-screen-jetpack-compose-updates.md
+@@ -47,7 +47,7 @@ Expanding beyond mobile form factors also unlocks new opportunities like with Go
+ 
+ ### **Get started with our Android skills**
+ 
+-To help you implement these patterns even faster, you can leverage [Android skills](https://developer.android.com/tools/agents/android-skills.md.txt) to help your coding agents. Whether you use Gemini in Android Studio or run the [Android CLI](https://developer.android.com/tools/agents)with other agents, these skills handle the heavy lifting for you and be compliant with the [Adaptive Quality Guidelines.](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality.md.txt)For Compose we currently have:
++To help you implement these patterns even faster, you can leverage [Android skills](https://developer.android.com/tools/agents/android-skills.md.txt) to help your coding agents. Whether you use Gemini in Android Studio or run the [Android CLI](https://developer.android.com/tools/agents.md.txt)with other agents, these skills handle the heavy lifting for you and be compliant with the [Adaptive Quality Guidelines.](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality.md.txt)For Compose we currently have:
+ 
+ - The updated [Adaptive skill](https://github.com/android/skills/tree/main/jetpack-compose/adaptive) helps agents transform compact screens into responsive multi-pane layouts and handle state and configuration change. It now adds foldable and desktop support, automatically handling windowing, keyboard shortcuts, tooltips, and trackpad hover states.
+ - New [Compose performance](https://github.com/android/skills/blob/main/jetpack-compose/jetpack-compose-performance/SKILL.md) skill to help optimize your codebase

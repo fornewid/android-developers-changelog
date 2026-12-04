@@ -1,0 +1,19 @@
+diff --git a/docs/studio/releases/fixed-bugs/studio/2026.3.1.md b/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
+index 7690b149..1034e79d 100644
+--- a/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
++++ b/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
+@@ -6,6 +6,14 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/studio/releases/llms.txt
+ 
++### Android Studio Stingray 1 \| 2026.3.1 Canary 5
++
++**Released together with:**
++
++- Android Gradle Plugin 9.6.0-alpha08
++
++Fixed Issues **Resources** [Issue #473568233](https://issuetracker.google.com/issues/473568233) CDATA string resource double quotes are stripped also line formatting. Single quote results in compilation error **Running Devices** [Issue #307160219](https://issuetracker.google.com/issues/307160219) Screenshot from Android Studio when using device mirror has washed out colors
++
+ ### Android Studio Stingray 1 \| 2026.3.1 Canary 4
+ 
+ **Released together with:**

@@ -1,0 +1,30 @@
+diff --git a/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill.md b/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill.md
+index 8ee58874..20bdd198 100644
+--- a/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill.md
++++ b/docs/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill.md
+@@ -22,7 +22,7 @@ source: md.txt
+ - Target `compileSdk` 37 or higher (`compileSdk = 37` or `compileSdk { version
+   = release(37) }`).
+ - When adding dependencies, follow [Create your first activity for intelligent
+-  eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/ai-glasses/first-activity) and [Declaring Jetpack Compose Glimmer Dependencies](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt) (check `gradle/libs.versions.toml` first; never guess `1.0.0-alpha01`):
++  eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/first-activity) and [Declaring Jetpack Compose Glimmer Dependencies](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt) (check `gradle/libs.versions.toml` first; never guess `1.0.0-alpha01`):
+   - `androidx.xr.glimmer:glimmer` (`1.0.0-alpha21+` or `libs.androidx.glimmer`)
+   - `androidx.xr.glimmer:glimmer-google-fonts` (`1.0.0-alpha21+` or `libs.androidx.glimmer.google.fonts`)
+   - `androidx.xr.projected:projected` (`1.0.0-alpha13+` or `libs.androidx.xr.projected` or `libs.androidx.projected`)
+@@ -32,7 +32,7 @@ source: md.txt
+ ## 1. Set up dependencies
+ 
+ - **Set up projected activity** : Follow [Create your first activity for
+-  intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/ai-glasses/first-activity) and [projectedcontext-source.md](https://developer.android.com/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source.md.txt). Set
++  intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/first-activity) and [projectedcontext-source.md](https://developer.android.com/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/references/projectedcontext-source.md.txt). Set
+   `android:exported="true"` and `android:requiredDisplayCategory` to
+   `android.hardware.display.category.XR_PROJECTED` in `AndroidManifest.xml`:
+ 
+@@ -747,4 +747,4 @@ Glimmer: Indirect Pointer](https://developer.android.com/develop/xr/jetpack-xr-s
+ 
+ ## 4. Integrate with system UI
+ 
+-- Follow [Understand notification behavior for intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/ai-glasses/notifications/behavior) and [Start a glasses activity on display glasses from a notification](https://developer.android.com/develop/xr/jetpack-xr-sdk/ai-glasses/notifications/start-activity).
+\ No newline at end of file
++- Follow [Understand notification behavior for intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/notifications/behavior.md.txt) and [Start a glasses activity on display glasses from a notification](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/notifications/start-activity.md.txt).
+\ No newline at end of file

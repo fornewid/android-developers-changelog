@@ -1,0 +1,51 @@
+diff --git a/docs/games/playgames/publish-deploy.md b/docs/games/playgames/publish-deploy.md
+index d94e2388..7a499593 100644
+--- a/docs/games/playgames/publish-deploy.md
++++ b/docs/games/playgames/publish-deploy.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/publish-deploy
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/llms.txt
++
+ This guide should tell you everything you need to know about development for PC,
+ including references to our ChromeOS developer documentation for areas in
+ common, such as supporting keyboard and mouse input. While our [Android on
+@@ -34,9 +36,11 @@ Once you begin developing for PC, we will provide a way to detect whether your
+ user is on a PC. While initially developing for a Chromebook, you can use the
+ following code for detection:
+ 
+-    fun isArc() : Boolean {
+-        return packageManager.hasSystemFeature("org.chromium.arc")
+-    }
++```kotlin
++fun isArc() : Boolean {
++    return packageManager.hasSystemFeature("org.chromium.arc")
++}
++```
+ 
+ Alternatively, you can [check for the presence of a physical
+ keyboard](https://developer.android.com/games/develop/all-screens#handle-interaction-models) as outlined in
+@@ -62,10 +66,10 @@ policy. Play policy sets the following size limits:
+ 
+ - Legacy APK submissions:
+   - [100 MB](https://support.google.com/googleplay/android-developer/answer/2481797) maximum APK size.
+-  - Up to 2 GB for assets for each [APK expansion file](https://developer.android.com/google/play/expansion-files) (OBB).
++  - Up to 2 GB for assets for each [APK expansion file](https://developer.android.com/google/play/expansion-files.md.txt) (OBB).
+ - App Bundle submissions:
+-  - [200 MB](https://developer.android.com/guide/app-bundle#size_restrictions) maximum base module size.
+-  - Up to 1.5 GB for each asset pack through [Play Asset Delivery](https://developer.android.com/guide/app-bundle/asset-delivery). For games with a cumulative total larger than 4 GB, contact your Google Play point of contact for additional space.
++  - [200 MB](https://developer.android.com/guide/app-bundle.md.txt#size_restrictions) maximum base module size.
++  - Up to 1.5 GB for each asset pack through [Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery). For games with a cumulative total larger than 4 GB, contact your Google Play point of contact for additional space.
+ 
+ Here are a few things to double-check before proceeding with your console
+ submission:
+@@ -126,7 +130,7 @@ Create your new Google Play Games on PC release on the closed
+ *Play multi platform users* track. You can upload either your existing APKs and
+ app bundles or a Google Play Games on PC-optimized version of the same.
+ 
+-1. Go back to the track page for your new track. See steps 1, 2, and 4 from [Create and configure your Play multi platform users track](https://developer.android.com/games/playgames/publish-deploy#users-tracks) to manage the track.
++1. Go back to the track page for your new track. See steps 1, 2, and 4 from [Create and configure your Play multi platform users track](https://developer.android.com/games/playgames/publish-deploy.md.txt#users-tracks) to manage the track.
+ 2. Click **Create release** in the top right corner. You will be navigated to the **Prepare release** page for the new release.
+ 3. Follow the on-screen instructions to prepare your release:
+    - Add your app bundles or APKs.

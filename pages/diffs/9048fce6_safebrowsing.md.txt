@@ -1,0 +1,283 @@
+diff --git a/docs/privacy-and-security/safetynet/safebrowsing.md b/docs/privacy-and-security/safetynet/safebrowsing.md
+index fdb2d68d..0d8affbe 100644
+--- a/docs/privacy-and-security/safetynet/safebrowsing.md
++++ b/docs/privacy-and-security/safetynet/safebrowsing.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/privacy-and-security/safetynet/safebrowsing
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/privacy-and-security/safetynet/llms.txt
++
+ The SafetyNet Safe Browsing API, a library powered by
+ [Google Play services](https://developers.google.com/android),
+ provides services for determining whether a URL has been marked as
+@@ -43,7 +45,7 @@ In v5, you provide this API key when creating the `SafeBrowsingClient` instance.
+ Before using the Safe Browsing API, add the SafetyNet API to your
+ project. If you are using Android Studio, add this dependency
+ to your app-level Gradle file. For more information, see
+-[Protect against security threats with SafetyNet](https://developer.android.com/training/safetynet#before-you-begin).
++[Protect against security threats with SafetyNet](https://developer.android.com/privacy-and-security/safetynet.md.txt#before_you_begin).
+ 
+ ## Initialize the API
+ 
+@@ -53,24 +55,30 @@ and waiting for it to complete. The following code snippet provides an example:
+ 
+ ### Kotlin
+ 
+-    Tasks.await(SafetyNet.getClient(this).initSafeBrowsing)
++```kotlin
++Tasks.await(SafetyNet.getClient(this).initSafeBrowsing)
++```
+ 
+ ### Java
+ 
+-    Tasks.await(SafetyNet.getClient(this).initSafeBrowsing);
++```java
++Tasks.await(SafetyNet.getClient(this).initSafeBrowsing);
++```
+ 
+ > [!NOTE]
+-> **Note:** To minimize the impact of your app's initialization, call `initSafeBrowsing` as early as possible in your activity's [`onResume`](https://developer.android.com/reference/android/app/Activity#onResume()) method.
++> **Note:** To minimize the impact of your app's initialization, call `initSafeBrowsing` as early as possible in your activity's [`onResume`](https://developer.android.com/reference/android/app/Activity.md.txt#onResume()) method.
+ 
+ In v5, GmsCore offers the Safe Browsing client. You must obtain a
+ `SafeBrowsingClient` instance. We streamlined the API surface to increase
+ efficiency and reduce bloat.
+ 
+-    // Draft interface for the new client
+-    public interface SafeBrowsingClient extends HasApiKey<SafeBrowsingApiOptions> {
+-      Task<SafeBrowsingResponse> lookupUri(String uri, @ThreatType List<Integer> threatTypes, @Protocol int protocol);
+-      Task<SupportedThreatTypesResponse> getSupportedThreatTypes();
+-    }
++```java
++// Draft interface for the new client
++public interface SafeBrowsingClient extends HasApiKey<SafeBrowsingApiOptions> {
++  Task<SafeBrowsingResponse> lookupUri(String uri, @ThreatType List<Integer> threatTypes, @Protocol int protocol);
++  Task<SupportedThreatTypesResponse> getSupportedThreatTypes();
++}
++```
+ 
+ ## Request a URL check
+ 
+@@ -85,21 +93,29 @@ the URL with or without a scheme. For example, both
+ 
+ ### Kotlin
+ 
+-    var url = "https://www.google.com"
++```kotlin
++var url = "https://www.google.com"
++```
+ 
+ ### Java
+ 
+-    String url = "https://www.google.com";
++```java
++String url = "https://www.google.com";
++```
+ 
+ and
+ 
+ ### Kotlin
+ 
+-    var url = "www.google.com"
++```kotlin
++var url = "www.google.com"
++```
+ 
+ ### Java
+ 
+-    String url = "www.google.com";
++```java
++String url = "www.google.com";
++```
+ 
+ 
+ are valid.
+@@ -108,94 +124,100 @@ The following code demonstrates how to send a URL check request:
+ 
+ ### Kotlin
+ 
+-    SafetyNet.getClient(this).lookupUri(
+-           url,
+-           SAFE_BROWSING_API_KEY,
+-           SafeBrowsingThreat.TYPE_POTENTIALLY_HARMFUL_APPLICATION,
+-           SafeBrowsingThreat.TYPE_SOCIAL_ENGINEERING
+-    )
+-           .addOnSuccessListener(this) { sbResponse ->
++```kotlin
++SafetyNet.getClient(this).lookupUri(
++       url,
++       SAFE_BROWSING_API_KEY,
++       SafeBrowsingThreat.TYPE_POTENTIALLY_HARMFUL_APPLICATION,
++       SafeBrowsingThreat.TYPE_SOCIAL_ENGINEERING
++)
++       .addOnSuccessListener(this) { sbResponse ->
++           // Indicates communication with the service was successful.
++           // Identify any detected threats.
++           if (sbResponse.detectedThreats.isEmpty()) {
++               // No threats found.
++           } else {
++               // Threats found!
++           }
++       }
++       .addOnFailureListener(this) { e: Exception ->
++           if (e is ApiException) {
++               // An error with the Google Play services API contains some
++               // additional details.
++               Log.d(TAG, "Error: ${CommonStatusCodes.getStatusCodeString(e.statusCode)}")
++
++               // Note: If the status code, s.statusCode,
++               // is SafetyNetStatusCode.SAFE_BROWSING_API_NOT_INITIALIZED,
++               // you need to call initSafeBrowsing(). It means either you
++               // haven't called initSafeBrowsing() before or that it needs
++               // to be called again due to an internal error.
++           } else {
++               // A different, unknown type of error occurred.
++               Log.d(TAG, "Error: ${e.message}")
++           }
++       }
++```
++
++### Java
++
++```java
++SafetyNet.getClient(this).lookupUri(url,
++         SAFE_BROWSING_API_KEY,
++         SafeBrowsingThreat.TYPE_POTENTIALLY_HARMFUL_APPLICATION,
++         SafeBrowsingThreat.TYPE_SOCIAL_ENGINEERING)
++   .addOnSuccessListener(this,
++       new OnSuccessListener<SafetyNetApi.SafeBrowsingResponse>() {
++           @Override
++           public void onSuccess(SafetyNetApi.SafeBrowsingResponse sbResponse) {
+                // Indicates communication with the service was successful.
+                // Identify any detected threats.
+-               if (sbResponse.detectedThreats.isEmpty()) {
++               if (sbResponse.getDetectedThreats().isEmpty()) {
+                    // No threats found.
+                } else {
+                    // Threats found!
+                }
+-           }
+-           .addOnFailureListener(this) { e: Exception ->
+-               if (e is ApiException) {
++        }
++   })
++   .addOnFailureListener(this, new OnFailureListener() {
++           @Override
++           public void onFailure(@NonNull Exception e) {
++               // An error occurred while communicating with the service.
++               if (e instanceof ApiException) {
+                    // An error with the Google Play services API contains some
+                    // additional details.
+-                   Log.d(TAG, "Error: ${CommonStatusCodes.getStatusCodeString(e.statusCode)}")
++                   ApiException apiException = (ApiException) e;
++                   Log.d(TAG, "Error: " + CommonStatusCodes
++                       .getStatusCodeString(apiException.getStatusCode()));
+ 
+-                   // Note: If the status code, s.statusCode,
++                   // Note: If the status code, apiException.getStatusCode(),
+                    // is SafetyNetStatusCode.SAFE_BROWSING_API_NOT_INITIALIZED,
+                    // you need to call initSafeBrowsing(). It means either you
+                    // haven't called initSafeBrowsing() before or that it needs
+                    // to be called again due to an internal error.
+                } else {
+                    // A different, unknown type of error occurred.
+-                   Log.d(TAG, "Error: ${e.message}")
++                   Log.d(TAG, "Error: " + e.getMessage());
+                }
+            }
+-
+-### Java
+-
+-    SafetyNet.getClient(this).lookupUri(url,
+-             SAFE_BROWSING_API_KEY,
+-             SafeBrowsingThreat.TYPE_POTENTIALLY_HARMFUL_APPLICATION,
+-             SafeBrowsingThreat.TYPE_SOCIAL_ENGINEERING)
+-       .addOnSuccessListener(this,
+-           new OnSuccessListener<SafetyNetApi.SafeBrowsingResponse>() {
+-               @Override
+-               public void onSuccess(SafetyNetApi.SafeBrowsingResponse sbResponse) {
+-                   // Indicates communication with the service was successful.
+-                   // Identify any detected threats.
+-                   if (sbResponse.getDetectedThreats().isEmpty()) {
+-                       // No threats found.
+-                   } else {
+-                       // Threats found!
+-                   }
+-            }
+-       })
+-       .addOnFailureListener(this, new OnFailureListener() {
+-               @Override
+-               public void onFailure(@NonNull Exception e) {
+-                   // An error occurred while communicating with the service.
+-                   if (e instanceof ApiException) {
+-                       // An error with the Google Play services API contains some
+-                       // additional details.
+-                       ApiException apiException = (ApiException) e;
+-                       Log.d(TAG, "Error: " + CommonStatusCodes
+-                           .getStatusCodeString(apiException.getStatusCode()));
+-
+-                       // Note: If the status code, apiException.getStatusCode(),
+-                       // is SafetyNetStatusCode.SAFE_BROWSING_API_NOT_INITIALIZED,
+-                       // you need to call initSafeBrowsing(). It means either you
+-                       // haven't called initSafeBrowsing() before or that it needs
+-                       // to be called again due to an internal error.
+-                   } else {
+-                       // A different, unknown type of error occurred.
+-                       Log.d(TAG, "Error: " + e.getMessage());
+-                   }
+-               }
+-       });
++   });
++```
+ 
+ The updated lookupUri signature takes the URI, a list of threat types,
+ and the protocol.
+ 
+-    val threatTypes = listOf(ThreatType.TYPE_SOCIAL_ENGINEERING, ThreatType.TYPE_MALWARE)
+-    val protocol = Protocol.REAL_TIME // or Protocol.LOCAL_BLOCK_LIST
++```kotlin
++val threatTypes = listOf(ThreatType.TYPE_SOCIAL_ENGINEERING, ThreatType.TYPE_MALWARE)
++val protocol = Protocol.REAL_TIME // or Protocol.LOCAL_BLOCK_LIST
+ 
+-    safeBrowsingClient.lookupUri(url, threatTypes, protocol)
+-        .addOnSuccessListener { response ->
+-            if (response.detectedThreats.isEmpty()) {
+-                // No threats found
+-            } else {
+-                // Threats detected!
+-            }
++safeBrowsingClient.lookupUri(url, threatTypes, protocol)
++    .addOnSuccessListener { response ->
++        if (response.detectedThreats.isEmpty()) {
++            // No threats found
++        } else {
++            // Threats detected!
+         }
++    }
++```
+ 
+ ### Read the URL check response
+ 
+@@ -237,14 +259,18 @@ method:
+ 
+ ### Kotlin
+ 
+-    SafetyNet.getClient(this).shutdownSafeBrowsing()
++```kotlin
++SafetyNet.getClient(this).shutdownSafeBrowsing()
++```
+ 
+ ### Java
+ 
+-    SafetyNet.getClient(this).shutdownSafeBrowsing();
++```java
++SafetyNet.getClient(this).shutdownSafeBrowsing();
++```
+ 
+ We recommend that you call `shutdownSafeBrowsing` in your
+-activity's [`onPause`](https://developer.android.com/reference/android/app/Activity#onPause()) method
++activity's [`onPause`](https://developer.android.com/reference/android/app/Activity.md.txt#onPause()) method
+ and that you call
+ [`initSafeBrowsing`](https://developers.google.com/android/reference/com/google/android/gms/safetynet/SafetyNetClient.html#initSafeBrowsing())
+ in your activity's `onResume` method. However,

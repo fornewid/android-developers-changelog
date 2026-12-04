@@ -1,0 +1,134 @@
+diff --git a/docs/topic/performance/memory/app-memory-budgets.md b/docs/topic/performance/memory/app-memory-budgets.md
+index 3a4c4567..0f49b079 100644
+--- a/docs/topic/performance/memory/app-memory-budgets.md
++++ b/docs/topic/performance/memory/app-memory-budgets.md
+@@ -783,9 +783,15 @@ it.
+ Without a budget, your app's resident footprint (`memory.current`) holds two
+ kinds of memory:
+ 
+-- **The working set**: the Java, Kotlin, and native heap and the hot file-backed pages (DEX code, native libraries, and assets) that the current user flow touches over and over
++- **The working set**: the Java, Kotlin, and native heap and the hot file-backed pages (DEX code, native libraries, assets, and active database or disk-cache pages) that the active user flow touches repeatedly
+ - **Cold slack**: bitmap caches from earlier screens, one-time startup buffers, heap slack left over after an allocation burst, and file pages that were read once and never touched again
+ 
++The `memory.current` metric counts all resident file-backed pages charged to
++your app, including unmapped page cache from SQLite queries and file reads that
++doesn't appear in page-table metrics such as RSS or PSS, or in `App Summary`
++from `dumpsys meminfo`. For more information, see [memcg: the kernel's own
++accounting](https://developer.android.com/topic/performance/memory/guide/concepts#memcg).
++
+ A budget at your unconstrained peak never reclaims the cold slack. A budget
+ below your working set makes the kernel swap out heap pages and evict code
+ pages that your app immediately faults back in. These *working-set refaults*
+@@ -829,7 +835,8 @@ shell sees the quotes:
+ PID=$(adb shell pidof -s <package-name>)
+ CG=/sys/fs/cgroup$(adb shell "sed -n 's/^0:://p' /proc/$PID/cgroup")
+ adb shell "cat $CG/memory.current $CG/memory.swap.current"
+-adb shell "grep -E '^(anon|file|workingset_refault_.*) ' $CG/memory.stat"
++adb shell \
++  "grep -E '^(anon|file|file_mapped|workingset_refault_.*) ' $CG/memory.stat"
+ ```
+ 
+ Reading these files is cheap and doesn't disturb your app, so you can sample
+@@ -837,7 +844,8 @@ them every second during a run:
+ 
+ - **`memory.current`** : resident memory charged to the process, in bytes. This is the number that `<memory-budget>` limits.
+ - **`memory.swap.current`**: memory compressed into zRAM swap, in bytes
+-- **`anon` and `file` in `memory.stat`**: resident anonymous and file-backed memory, in bytes
++- **`anon` in `memory.stat`**: resident anonymous memory, such as Java, Kotlin, and native heaps, in bytes.
++- **`file` and `file_mapped` in `memory.stat`** : total resident file-backed page cache in `file` and the portion memory-mapped into page tables such as code and mapped assets in `file_mapped`, in bytes. Both counters include mapped shared memory, so subtracting `file_mapped` from `file` shows unmapped page cache from file I/O such as SQLite `read` or `pread` operations, write-ahead logs, and disk caches.
+ - **`workingset_refault_anon` and `workingset_refault_file` in
+   `memory.stat`**: running counts of swapped-out or evicted pages that your app needed again. These counters are your main sign that a budget is too tight.
+ 
+@@ -847,12 +855,18 @@ Google Play, and then try again. On production `user` builds where `adb root`
+ isn't available, query `MemoryBudgetManager.processCurrentUsageBytes` from
+ inside your app, or use `adb shell dumpsys meminfo <package-name>` for a
+ coarser view.
++
+ In `App Summary`, `Java Heap`, `Native Heap`, and `Stack` are mostly anonymous
+ memory, and `Code` is file-backed. Software bitmaps count toward `Native Heap`
+ and your budget, while [hardware bitmaps](https://developer.android.com/topic/performance/memory/guide/bitmaps.md.txt#hardware-bitmaps) and `Graphics`
+-don't. Don't run `dumpsys meminfo` in a loop while you measure frame timing. It
+-forces a garbage collection in your app and walks all of its memory mappings,
+-which changes what you're trying to measure.
++don't. `App Summary` and `/proc` RSS or PSS telemetry don't match
++`memory.current`. Because `App Summary` derives its mapped categories from
++`/proc/<PID>/smaps` page-table mappings, it misses unmapped file cache and can
++understate `memory.current` for database- or I/O-intensive apps, whereas
++`TOTAL PSS` includes shared Zygote pages, `Graphics`, and swapped-out pages
++that `memory.current` excludes. Don't run `dumpsys meminfo` in a loop while you
++measure frame timing. It forces a garbage collection in your app and walks all
++of its memory mappings, which changes what you're trying to measure.
+ 
+ #### Sweep candidate budgets
+ 
+@@ -911,7 +925,7 @@ result with the spread of your baseline runs, not with a single run.
+ As the budget drops, your app goes through three regimes:
+ 
+ - **Above the knee** : `memory.current` follows the budget down by shedding cold `file` pages and idle heap. `anon` stays flat, refaults stay near baseline, and CPU time and frame times don't move. This is where you want to be.
+-- **Below the knee**: The cold pages are gone, so the kernel starts swapping out heap pages that your app still uses. Refaults jump by hundreds or thousands of pages per run and CPU time goes up. Frame times might barely move on an otherwise idle test device, but your app now spends CPU time and battery compressing and decompressing its own working set.
++- **Below the knee** : The cold pages are gone, so the kernel starts evicting hot mapped code or unmapped database and disk-cache pages, as well as swapping active heap pages. Because file-backed cache is reclaimed first, `workingset_refault_file` can climb sharply before `anon` drops at all, driving refaults up by hundreds or thousands of pages per run along with CPU time. Frame times might barely move on an otherwise idle test device, but your app now spends CPU time and battery reading pages back from storage or compressing and decompressing its working set.
+ - **Well below the knee** : Reclaim and swap-in faults land on the UI thread and `RenderThread`, and jank, frame times, and warm resume times all go up.
+ 
+ Compared with your unconstrained baseline, a candidate budget passes if it
+@@ -936,6 +950,15 @@ foreground sweep for a hypothetical app with a 138 MB unconstrained peak:
+ | 85 MB | 85 MB | 68 MB | 17 MB | 2,050 | 12.8 ms | Below the knee |
+ | 70 MB | 70 MB | 54 MB | 16 MB | 8,771 | 16.5 ms | Well below the knee |
+ 
++When a candidate budget fails because `workingset_refault_file` climbs sharply,
++subtract `file_mapped` from `file` to measure unmapped page cache. If unmapped
++page cache makes up a large share of `memory.current`, reduce avoidable
++page-cache churn before raising the budget:
++
++- **Evict one-time file reads** : For streamed archives, copied media, or temporary files that aren't read again, advise the kernel with `posix_fadvise` using `POSIX_FADV_DONTNEED`. For more information, see [Evict file cache pages](https://developer.android.com/topic/performance/memory/guide/page-advice.md.txt#evict-file-cache-pages).
++- **Reduce database I/O and cache churn** : Share a single `RoomDatabase` or `SQLiteOpenHelper` instance per database file, fetch only needed rows and columns with `LIMIT` and column projections, and index frequent queries so they don't scan large tables into the page cache. For more information, see [Best practices for SQLite performance](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt).
++- **Release idle caches across states**: Clear in-memory UI and image caches when leaving the foreground or switching tasks so retained heap allocations don't crowd active file-backed pages out of the budget.
++
+ #### Pick your budget
+ 
+ Set `android:maxMb` 10% to 20% above the knee, so that differences in user
+@@ -979,7 +1002,7 @@ Before you release a new or tighter budget, check the following:
+ - **Every budgeted state** : Run your foreground, perceptible, and background flows, and [validate the warm return](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#validate-warm-return) for each non-foreground budget.
+ - **Low-RAM devices**: Include at least one device from your lowest supported RAM tier.
+ - **Window sizes** : If you use `android:additionalBytesPerDisplayPixel`, test split-screen and resizable windows as well as full screen, because the scaled budget is computed from the app's window size.
+-- **Realistic data**: Test with large accounts, long lists, and many media items, and with the locales you ship in, because working sets grow with additional data.
++- **Realistic data**: Test with populated on-disk SQLite databases and disk caches alongside large accounts, long lists, many media items, and the locales you ship in, because both anonymous heaps and unmapped file cache grow with on-disk user data.
+ - **Multi-process apps** : Exercise each process that has its own `<memory-budget>` clause.
+ - **Regression gates** : Run your existing [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt) startup and jank tests with and without the budget, and fail the test if the budgeted run regresses beyond the [pass criteria](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#three-regimes).
+ 
+@@ -991,8 +1014,34 @@ manifest budget at run time. Don't ship aggressive `<memory-budget>` values in
+ `AndroidManifest.xml` and plan to relax them from a server flag. Instead,
+ release new budgets in two phases:
+ 
+-1. **Validate behind remote configuration** : Ship your APK with a single generous `<memory-budget>` safety ceiling and no `perceptible` or `background` clauses (recommended), or without `<memory-budget>`. Gate candidate budgets behind your server-side experiment or remote configuration flag, and apply the target state's budget across lifecycle transitions, such as through [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt). Catch `IllegalArgumentException`, which is thrown when an experiment's runtime budget exceeds a static or window-scaled manifest ceiling or the system memory limit on a low-RAM device. In the `catch` block, call `clearProcessBudget` or `clearPackageBudget` so a tighter runtime budget from a previous state doesn't stay active. Compare experiment arms by device RAM tier on the metrics that budgets can move: frame timing, startup and warm resume time, CPU time, and battery.
+-2. **Graduate proven budgets to the manifest** : After field data shows that the candidate budgets meet your pass criteria across device RAM tiers, move your steady-state `foreground`, `perceptible`, and `background` budgets into `<memory-budget>` clauses. Release that version in stages and watch the same metrics.
++1. **Validate behind remote configuration** : Ship your APK with a single
++   generous `<memory-budget>` safety ceiling and no `perceptible` or
++   `background` clauses (recommended), or without `<memory-budget>`. Gate
++   candidate budgets behind your server-side experiment or remote
++   configuration flag, and apply the target state's budget across lifecycle
++   transitions, such as through
++   [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt). Catch
++   `IllegalArgumentException`, which is thrown when an experiment's runtime
++   budget exceeds a static or window-scaled manifest ceiling or the system
++   memory limit on a low-RAM device. In the `catch` block, call
++   `clearProcessBudget` or `clearPackageBudget` so a tighter runtime budget
++   from a previous state doesn't stay active. Compare experiment arms by
++   device RAM tier on the metrics that budgets can move: frame timing, ANR
++   rate, startup and warm resume time, CPU time, and battery.
++
++   Measure each candidate against a randomized control arm in the same release
++   channel instead of comparing beta or closed-test cohorts against
++   production, because early-access cohorts skew toward higher-RAM devices
++   and larger user data. Test independent processes in separate experiment
++   arms so a regression in a main UI process doesn't block shipping a clean
++   budget for a dedicated background process, and update or clear runtime
++   limits when process state changes instead of leaving one flat limit
++   active everywhere.
++2. **Graduate proven budgets to the manifest** : After field data shows that
++   the candidate budgets meet your pass criteria across device RAM tiers,
++   move your steady-state `foreground`, `perceptible`, and `background`
++   budgets into `<memory-budget>` clauses. Release that version in stages
++   and watch the same metrics.
+ 
+ During runtime validation, your remote configuration flag is your kill switch.
+ When you turn the flag off, newly started processes skip setting runtime

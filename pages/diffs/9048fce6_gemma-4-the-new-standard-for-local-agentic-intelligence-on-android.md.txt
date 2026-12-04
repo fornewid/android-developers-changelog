@@ -1,0 +1,13 @@
+diff --git a/docs/blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md b/docs/blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md
+index 66165990..e87bdda2 100644
+--- a/docs/blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md
++++ b/docs/blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md
+@@ -35,7 +35,7 @@ Prepare your apps for the launch of the Gemini Nano 4 on the new flagship Androi
+ 
+ ## Local agentic intelligence with Gemma 4
+ 
+-Running Gemma 4 locally, you can leverage its advanced reasoning and tool-calling capabilities in your entire workflow, from developing with the AI coding assistant in Android Studio to shipping intelligent features in your app with ML Kit GenAI Prompt API. This local-first approach, available under Gemma's open Apache license, provides an alternative for developers to innovate in a privacy-centric and cost effective manner. In a future release, we will update [Android Bench](https://developer.android.com/bench) to include Gemma 4 and other open models, providing the quantified data you need to navigate performance trade-offs and select the best model for your use case.
++Running Gemma 4 locally, you can leverage its advanced reasoning and tool-calling capabilities in your entire workflow, from developing with the AI coding assistant in Android Studio to shipping intelligent features in your app with ML Kit GenAI Prompt API. This local-first approach, available under Gemma's open Apache license, provides an alternative for developers to innovate in a privacy-centric and cost effective manner. In a future release, we will update [Android Bench](https://developer.android.com/bench.md.txt) to include Gemma 4 and other open models, providing the quantified data you need to navigate performance trade-offs and select the best model for your use case.
+ 
+ We can't wait to see what you build!
+ - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)

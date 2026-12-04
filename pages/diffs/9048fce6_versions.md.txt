@@ -1,0 +1,21 @@
+diff --git a/docs/jetpack/androidx/versions.md b/docs/jetpack/androidx/versions.md
+index 80263f64..745f931a 100644
+--- a/docs/jetpack/androidx/versions.md
++++ b/docs/jetpack/androidx/versions.md
+@@ -199,7 +199,7 @@ release notes to view the version updates for all of the artifacts.
+ | [startup](https://developer.android.com/jetpack/androidx/releases/startup.md.txt) | September 18, 2024 | [1.2.0](https://developer.android.com/jetpack/androidx/releases/startup.md.txt#1.2.0) | - | - | - |
+ | [sqlite](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt) | November 18, 2026 | [2.7.1](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt#2.7.1) | - | - | [2.8.0-alpha04](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt#2.8.0-alpha04) |
+ | [swiperefreshlayout](https://developer.android.com/jetpack/androidx/releases/swiperefreshlayout.md.txt) | December 3, 2025 | [1.2.0](https://developer.android.com/jetpack/androidx/releases/swiperefreshlayout.md.txt#1.2.0) | - | - | - |
+-| [test.backup](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt) | December 02, 2026 | - | - | - | [1.0.0-alpha05](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha05) |
++| [test.backup](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt) | December 03, 2026 | - | - | - | [1.0.0-alpha06](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha06) |
+ | [test (\*)](https://developer.android.com/jetpack/androidx/releases/test.md.txt) | November 09, 2026 | [1.0.1](https://developer.android.com/jetpack/androidx/releases/test.md.txt#1.0.1) | - | - | [1.1.0-alpha04](https://developer.android.com/jetpack/androidx/releases/test.md.txt#1.1.0-alpha04) |
+ | [test.ext](https://developer.android.com/jetpack/androidx/releases/test-ext.md.txt) | May 19, 2026 | - | - | - | [1.0.0-alpha03](https://developer.android.com/jetpack/androidx/releases/test-ext.md.txt#1.0.0-alpha03) |
+ | [test.uiautomator](https://developer.android.com/jetpack/androidx/releases/test-uiautomator.md.txt) | November 04, 2026 | [2.4.1](https://developer.android.com/jetpack/androidx/releases/test-uiautomator.md.txt#2.4.1) | - | - | - |
+@@ -237,4 +237,4 @@ release notes to view the version updates for all of the artifacts.
+ 
+ (\*) This library has multiple artifacts. See its release notes for more information.  
+ 
+-Last updated: December 02, 2026
+\ No newline at end of file
++Last updated: December 03, 2026
+\ No newline at end of file

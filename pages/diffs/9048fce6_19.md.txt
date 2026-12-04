@@ -1,0 +1,30 @@
+diff --git a/docs/blog/categories/product-news/19.md b/docs/blog/categories/product-news/19.md
+index 43081d12..416ec6c4 100644
+--- a/docs/blog/categories/product-news/19.md
++++ b/docs/blog/categories/product-news/19.md
+@@ -11,6 +11,12 @@ source: md.txt
+ # Product News
+ 
+ Stay in the loop with the latest updates, feature releases, and behind-the-scenes looks at how we're evolving.
++- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 08 Dec 2025 08 Dec 2025 ![](https://developer.android.com/static/blog/assets/buildfor_A_Iglassesxr_5141a407fc_Z1HekUc.webp)
++
++  ## [Build for AI Glasses with the Android XR SDK Developer Preview 3 and unlock new features for immersive experiences](https://developer.android.com/blog/posts/build-for-ai-glasses-with-the-android-xr-sdk-developer-preview-3-and-unlock-new-features-for-immersive-experiences.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/build-for-ai-glasses-with-the-android-xr-sdk-developer-preview-3-and-unlock-new-features-for-immersive-experiences.md.txt) To support the expanding selection of XR devices, we are announcing Android XR SDK Developer Preview 3!
++  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 3 min read
+ - [![View Sandhya Mohan's profile](https://developer.android.com/static/blog/assets/Sandhya_Mohan_30435468a9_1PwJsP.webp)](https://developer.android.com/blog/authors/sandhya-mohan.md.txt)[![View Charles Munger's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) 04 Dec 2025 04 Dec 2025 ![](https://developer.android.com/static/blog/assets/as_Otter2_96831eedef_hH9yT.webp)
+ 
+   ## [Android Studio Otter 2 Feature Drop is stable!](https://developer.android.com/blog/posts/android-studio-otter-2-feature-drop-is-stable.md.txt)
+@@ -43,12 +49,6 @@ Stay in the loop with the latest updates, feature releases, and behind-the-scene
+   [Don Turner](https://developer.android.com/blog/authors/don-turner.md.txt) • 3 min read
+   - [#Nav3](https://developer.android.com/blog/topics/nav3.md.txt)
+   - [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
+-- [![View Tor Norbye's profile](https://developer.android.com/static/blog/assets/Tor_Norbye_7b1b17eb31_Z1JVx8k.webp)](https://developer.android.com/blog/authors/tor-norbye.md.txt) 18 Nov 2025 18 Nov 2025 ![](https://developer.android.com/static/blog/assets/gemini3as_Assitance_a5fd86cee5_ZfNyVb.webp)
+-
+-  ## [Gemini 3 is now available for AI assistance in Android Studio](https://developer.android.com/blog/posts/gemini-3-is-now-available-for-ai-assistance-in-android-studio.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/gemini-3-is-now-available-for-ai-assistance-in-android-studio.md.txt) The Gemini 3 Pro model, released today and engineered for better coding and agentic experiences, is now available for AI assistance in the latest version of Android Studio Otter.
+-  [Tor Norbye](https://developer.android.com/blog/authors/tor-norbye.md.txt) • 1 min read
+ [arrow_back](https://developer.android.com/blog/categories/product-news/18.md.txt)
+ 
+ #### Page 19

@@ -1,0 +1,25 @@
+diff --git a/docs/blog/latest/11.md b/docs/blog/latest/11.md
+index cc02c22b..e08bdaff 100644
+--- a/docs/blog/latest/11.md
++++ b/docs/blog/latest/11.md
+@@ -9,6 +9,12 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) 07 Oct 2025 07 Oct 2025 ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
++
++  ## [#WeArePlay: Meet the founders of Geocaching, the digital treasure hunt game with 3.4 million caches](https://developer.android.com/blog/posts/we-are-play-meet-the-founders-of-geocaching.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/we-are-play-meet-the-founders-of-geocaching.md.txt) In our latest #WeArePlay film, which celebrates the people behind apps and games on Google Play, we meet Bryan, Jeremy and Elias, the co-founders of Geocaching.
++  [Robbie McLachlan](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) • 2 min read
+ - [![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp)](https://developer.android.com/blog/authors/alice-yuan.md.txt) 02 Oct 2025 02 Oct 2025 ![](https://developer.android.com/static/blog/assets/6m_Evk_L_Olno_HD_56e1732bf5_lySLS.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Optimize your app battery using Android vitals wake lock metric](https://developer.android.com/blog/posts/optimize-your-app-battery-using-android-vitals-wake-lock-metric.md.txt)
+@@ -201,6 +207,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
+ - [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
+ - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)
++- [#aosp](https://developer.android.com/blog/topics/aosp.md.txt)
+ - [#authentication](https://developer.android.com/blog/topics/authentication)
+ - [#CredentialManager](https://developer.android.com/blog/topics/credential-manager)
+ - [#Layouts](https://developer.android.com/blog/topics/layouts)

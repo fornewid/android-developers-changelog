@@ -1,0 +1,38 @@
+diff --git a/docs/blog/latest/10.md b/docs/blog/latest/10.md
+index 678b53ec..86f086c9 100644
+--- a/docs/blog/latest/10.md
++++ b/docs/blog/latest/10.md
+@@ -9,6 +9,12 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- 3 Authors 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/kakao_8769e675f9_Pq2bf.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences](https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt) AI is making it easier to create personalized app experiences that transform content into the right format for users. We previously enabled developers to integrate with Gemini Nano through ML Kit GenAI APIs tailored for specific use cases like summarization and image description.
++  [Caren Chang](https://developer.android.com/blog/authors/caren-chang.md.txt), [Chengji Yan](https://developer.android.com/blog/authors/chengji-yan.md.txt), [Penny Li](https://developer.android.com/blog/authors/penny-li.md.txt) • 2 min read
+ - [![View Chris Assigbe's profile](https://developer.android.com/static/blog/assets/Chris_Assigbe_2_a72a1e1687_1TPmyU.webp)](https://developer.android.com/blog/authors/chris-assigbe.md.txt) 29 Oct 2025 29 Oct 2025 ![](https://developer.android.com/static/blog/assets/introducing_Cahier_792458c981_Z2owFHS.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+ 
+   ## [Introducing Cahier: A new Android GitHub sample for large screen productivity and creativity](https://developer.android.com/blog/posts/introducing-cahier-a-new-android-git-hub-sample-for-large-screen-productivity-and-creativity.md.txt)
+@@ -133,12 +139,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/we-are-play-building-apps-and-games-that-are-making-finance-simple.md.txt) In our latest #WeArePlay stories, we meet the founders building apps and games that are making finance simple for everyone, everywhere. From providing first-time loans in Myanmar to digitizing piggy banks for young savers in Nigeria, these founders are breaking down traditional financial barriers.
+   [Robbie McLachlan](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) • 1 min read
+-- [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) 07 Oct 2025 07 Oct 2025 ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+-
+-  ## [#WeArePlay: Meet the founders of Geocaching, the digital treasure hunt game with 3.4 million caches](https://developer.android.com/blog/posts/we-are-play-meet-the-founders-of-geocaching.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/we-are-play-meet-the-founders-of-geocaching.md.txt) In our latest #WeArePlay film, which celebrates the people behind apps and games on Google Play, we meet Bryan, Jeremy and Elias, the co-founders of Geocaching.
+-  [Robbie McLachlan](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) • 2 min read
+ [arrow_back](https://developer.android.com/blog/latest/9.md.txt)
+ 
+ #### Page 10
+@@ -228,6 +228,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
+ - [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
+ - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)
++- [#aosp](https://developer.android.com/blog/topics/aosp.md.txt)
+ - [#authentication](https://developer.android.com/blog/topics/authentication)
+ - [#CredentialManager](https://developer.android.com/blog/topics/credential-manager)
+ - [#Layouts](https://developer.android.com/blog/topics/layouts)

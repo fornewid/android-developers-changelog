@@ -1,0 +1,925 @@
+diff --git a/docs/studio/preview/backup-restore-testing.md b/docs/studio/preview/backup-restore-testing.md
+index 2248b3c8..ac21b709 100644
+--- a/docs/studio/preview/backup-restore-testing.md
++++ b/docs/studio/preview/backup-restore-testing.md
+@@ -4,12 +4,14 @@ url: https://developer.android.com/studio/preview/backup-restore-testing
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/studio/preview/llms.txt
++
+ > [!WARNING]
+ > **Experimental:** Automated backup and restore testing continues to evolve during the alpha phase, and its APIs and DSL syntax might change between releases. Report feedback and issues through the [issue tracker](https://issuetracker.google.com/issues/new?component=2258505&template=2395410).
+ 
+ When users set up a new device or reinstall your app, Android can restore your
+ app's data from a cloud backup or a device-to-device transfer. If your
+-[backup rules](https://developer.android.com/identity/data/autobackup) leave out important data, or your app can't use
++[backup rules](https://developer.android.com/identity/data/autobackup.md.txt) leave out important data, or your app can't use
+ the data that it restores, users lose their settings and progress without
+ seeing an error.
+ 
+@@ -18,15 +20,15 @@ release your app. They're JUnit 5 tests that run on your development machine
+ and control connected devices through Android Debug Bridge (adb). Each test
+ seeds app data on a device, backs up and restores the app through the Android
+ backup framework, and then checks that the data is intact. You configure the
+-tests as an Android Gradle plugin (AGP) [test suite](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/AgpTestSuite) in your
++tests as an Android Gradle plugin (AGP) [test suite](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/AgpTestSuite.md.txt) in your
+ module's build file.
+ 
+ ## How it works
+ 
+ A backup and restore test suite has two parts that work together:
+ 
+-- **Host tests** are JUnit 5 tests that run on your development machine. They use a [`BackupRestoreController`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController) for each device to seed data, back up and restore your app, and check the results.
+-- **Device actions** are classes that implement [`BackupDeviceAction`](https://developer.android.com/reference/kotlin/androidx/test/backup/BackupDeviceAction). They run in your app's process on the device, so they can read and write data through your app's own code. Host tests call device actions by class name.
++- **Host tests** are JUnit 5 tests that run on your development machine. They use a [`BackupRestoreController`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController.md.txt) for each device to seed data, back up and restore your app, and check the results.
++- **Device actions** are classes that implement [`BackupDeviceAction`](https://developer.android.com/reference/kotlin/androidx/test/backup/BackupDeviceAction.md.txt). They run in your app's process on the device, so they can read and write data through your app's own code. Host tests call device actions by class name.
+ 
+ When you run the suite, AGP builds your app and a test APK that contains your
+ device actions. The test framework installs both APKs on each device that the
+@@ -34,24 +36,24 @@ tests use and clears your app's data before each test.
+ 
+ ### Built-in storage types
+ 
+-The following table lists the [`StorageDomain`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain) subclasses that
++The following table lists the [`StorageDomain`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.md.txt) subclasses that
+ let you seed and verify data without writing device actions:
+ 
+ | Storage domain | Data |
+ |---|---|
+-| [`StorageDomain.Preference`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.Preference) | A key in a `SharedPreferences` file. |
+-| [`StorageDomain.DataStorePreference`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.DataStorePreference) | A key in a [Preferences DataStore](https://developer.android.com/topic/libraries/architecture/datastore) file. |
+-| [`StorageDomain.Database`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.Database) | A row in a SQLite database table. |
+-| [`StorageDomain.TextFile`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.TextFile) | A text file in your app's internal storage. |
+-| [`StorageDomain.BinaryFile`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.BinaryFile) | A binary file in your app's internal storage. |
+-| [`StorageDomain.ExcludedData`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.ExcludedData) | Another built-in storage domain whose data shouldn't be restored, such as data excluded by your backup rules. |
++| [`StorageDomain.Preference`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.Preference.md.txt) | A key in a `SharedPreferences` file. |
++| [`StorageDomain.DataStorePreference`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.DataStorePreference.md.txt) | A key in a [Preferences DataStore](https://developer.android.com/topic/libraries/architecture/datastore.md.txt) file. |
++| [`StorageDomain.Database`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.Database.md.txt) | A row in a SQLite database table. |
++| [`StorageDomain.TextFile`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.TextFile.md.txt) | A text file in your app's internal storage. |
++| [`StorageDomain.BinaryFile`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.BinaryFile.md.txt) | A binary file in your app's internal storage. |
++| [`StorageDomain.ExcludedData`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.ExcludedData.md.txt) | Another built-in storage domain whose data shouldn't be restored, such as data excluded by your backup rules. |
+ 
+ To test other data, such as Proto DataStore files or Room databases,
+-[write device actions](https://developer.android.com/studio/preview/backup-restore-testing#custom-actions).
++[write device actions](https://developer.android.com/studio/preview/backup-restore-testing.md.txt#custom-actions).
+ 
+ ### Transport modes
+ 
+-Each backup uses a [`BackupTransportMode`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupTransportMode) value. The following
++Each backup uses a [`BackupTransportMode`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupTransportMode.md.txt) value. The following
+ table lists the supported transport modes:
+ 
+ | Mode | Scenario |
+@@ -88,10 +90,10 @@ backup and restore testing:
+ |---|---|---|
+ | Android Studio | Rabbit 2 Canary 1 | Rabbit 2 Canary 4 or higher |
+ | Android Gradle plugin (AGP) | 9.5.0-alpha06 | 9.5.0-alpha09 or higher |
+-| `androidx.test.backup` libraries | 1.0.0-alpha01 | 1.0.0-alpha04 or higher |
++| `androidx.test.backup` libraries | 1.0.0-alpha01 | 1.0.0-alpha05 or higher |
+ 
+ Each preview version of AGP requires the matching preview version of Android
+-Studio. For more information, see [AGP previews](https://developer.android.com/studio/preview/features#agp-previews).
++Studio. For more information, see [AGP previews](https://developer.android.com/studio/preview/features.md.txt#agp-previews).
+ 
+ ## Set up your project
+ 
+@@ -103,29 +105,33 @@ following steps:
+ In your project's `gradle.properties` file, enable test suites and backup
+ tests:
+ 
+-    android.experimental.testSuiteSupport=true
+-    android.experimental.enableBackupTest=true
++```properties
++android.experimental.testSuiteSupport=true
++android.experimental.enableBackupTest=true
++```
+ 
+ ### Declare the test suite
+ 
+ In your app module's `build.gradle.kts` file, declare a backup test suite in
+ the `testOptions` block:
+ 
+-    android {
+-        testOptions {
+-            backupTests {
+-                create("backupTest") {
+-                    backupTestLibraryVersion = "1.0.0-alpha04"
+-                }
++```kotlin
++android {
++    testOptions {
++        backupTests {
++            create("backupTest") {
++                backupTestLibraryVersion = "1.0.0-alpha05"
+             }
+         }
+     }
++}
++```
+ 
+ The suite name, `backupTest` in this example, determines the source set
+ directories and the Gradle task names. You can customize the suite with the
+ following optional properties:
+ 
+-- Use `backupTestLibraryVersion` to set the version of the `androidx.test.backup` libraries that AGP adds to the suite, such as `"1.0.0-alpha04"`. This property is optional. If you omit it, AGP falls back to a default library version based on the AGP version. The examples on this page require version 1.0.0-alpha04 or higher.
++- Use the `backupTestLibraryVersion` property to set the version of the `androidx.test.backup` libraries that AGP adds to the suite, such as `"1.0.0-alpha05"`. This property is optional. If you omit it, AGP falls back to a default library version based on the AGP version. The examples on this page require version 1.0.0-alpha04 or higher.
+ - Use `targetVariants` to specify the build variants that the suite tests, such as `targetVariants.add("demoDebug")`. This property is optional. If you omit it, the suite tests the variants of your module's `testBuildType`, which is `debug` by default. We recommend testing a debuggable variant because the cloud and device-to-device transport modes require a debuggable app.
+ 
+ AGP adds the host library, `androidx.test.backup:backup-host`, and JUnit 5 to
+@@ -136,13 +142,15 @@ To add other dependencies, use the `hostJar` and `testApk` blocks of the suite.
+ For example, to use [Truth](https://truth.dev/) in your host tests, add it to the `hostJar`
+ block:
+ 
+-    create("backupTest") {
+-        hostJar {
+-            dependencies {
+-                implementation("com.google.truth:truth:1.4.2")
+-            }
++```kotlin
++create("backupTest") {
++    hostJar {
++        dependencies {
++            implementation("com.google.truth:truth:1.4.2")
+         }
+     }
++}
++```
+ 
+ ### Create the source sets
+ 
+@@ -163,7 +171,7 @@ For example, a suite named `backupTest` uses the following directory structure:
+ 
+ Tests back up and restore the data that your app's backup configuration
+ includes. Make sure that backup is enabled for your app and that your
+-[backup rules](https://developer.android.com/identity/data/autobackup) include the data that you test.
++[backup rules](https://developer.android.com/identity/data/autobackup.md.txt) include the data that you test.
+ 
+ ## Write backup and restore tests
+ 
+@@ -180,84 +188,85 @@ that it uses.
+ 
+ ### Test built-in storage types
+ 
+-To test built-in storage types, call [`runBackupRestoreFlow`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController#runBackupRestoreFlow(kotlin.collections.List,java.nio.file.Path,androidx.test.backup.host.BackupTransportMode,androidx.test.backup.host.BackupRestoreController)) with
++To test built-in storage types, call [`runBackupRestoreFlow`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController.md.txt#runBackupRestoreFlow(kotlin.collections.List,java.nio.file.Path,androidx.test.backup.host.BackupTransportMode,androidx.test.backup.host.BackupRestoreController)) with
+ the data to seed, a directory for the backup file, and a transport mode. The
+ method runs the following steps on the device:
+ 
+ 1. Seeds each storage domain.
+-2. Stops the app.
+-3. Backs up the app.
+-4. Clears the app's data.
+-5. Restores the backup.
+-6. Verifies that each storage domain has the seeded value or is absent when wrapped in `StorageDomain.ExcludedData`.
++2. Backs up the app.
++3. Clears the app's data.
++4. Restores the backup.
++5. Verifies that each storage domain has the seeded value or is absent when wrapped in `StorageDomain.ExcludedData`.
+ 
+ If a step fails, the method throws an exception, which fails the test. The
+ following example tests `SharedPreferences`, Preferences DataStore, SQLite, an
+ internal file, and an excluded file using the local backup transport:
+ 
+-    package com.example.myapp
+-
+-    import androidx.test.backup.host.BackupRestoreController
+-    import androidx.test.backup.host.BackupRestoreExtension
+-    import androidx.test.backup.host.BackupTransportMode
+-    import androidx.test.backup.host.StorageDomain
+-    import java.nio.file.Path
+-    import kotlinx.coroutines.runBlocking
+-    import org.junit.jupiter.api.Test
+-    import org.junit.jupiter.api.extension.ExtendWith
+-    import org.junit.jupiter.api.io.TempDir
+-
+-    @ExtendWith(BackupRestoreExtension::class)
+-    class SettingsBackupTest {
+-
+-        @Test
+-        fun settingsSurviveBackupAndRestore(
+-            device: BackupRestoreController,
+-            @TempDir outputDir: Path,
+-        ): Unit = runBlocking {
+-            device.runBackupRestoreFlow(
+-                storages = listOf(
+-                    StorageDomain.Preference(
+-                        prefName = "settings",
+-                        key = "channels",
+-                        value = setOf("news", "alerts"),
+-                    ),
+-                    StorageDomain.DataStorePreference(
+-                        dataStoreName = "user_prefs",
+-                        key = "font_scale",
+-                        value = 1.25f,
+-                    ),
+-                    StorageDomain.Database(
+-                        dbName = "notes.db",
+-                        table = "notes",
+-                        primaryKeyCol = "id",
+-                        primaryKeyVal = 1,
+-                        columnValues = mapOf("title" to "Groceries"),
+-                    ),
++```kotlin
++package com.example.myapp
++
++import androidx.test.backup.host.BackupRestoreController
++import androidx.test.backup.host.BackupRestoreExtension
++import androidx.test.backup.host.BackupTransportMode
++import androidx.test.backup.host.StorageDomain
++import java.nio.file.Path
++import kotlinx.coroutines.runBlocking
++import org.junit.jupiter.api.Test
++import org.junit.jupiter.api.extension.ExtendWith
++import org.junit.jupiter.api.io.TempDir
++
++@ExtendWith(BackupRestoreExtension::class)
++class SettingsBackupTest {
++
++    @Test
++    fun settingsSurviveBackupAndRestore(
++        device: BackupRestoreController,
++        @TempDir outputDir: Path,
++    ): Unit = runBlocking {
++        device.runBackupRestoreFlow(
++            storages = listOf(
++                StorageDomain.Preference(
++                    prefName = "settings",
++                    key = "channels",
++                    value = setOf("news", "alerts"),
++                ),
++                StorageDomain.DataStorePreference(
++                    dataStoreName = "user_prefs",
++                    key = "font_scale",
++                    value = 1.25f,
++                ),
++                StorageDomain.Database(
++                    dbName = "notes.db",
++                    table = "notes",
++                    primaryKeyCol = "id",
++                    primaryKeyVal = 1,
++                    columnValues = mapOf("title" to "Groceries"),
++                ),
++                StorageDomain.TextFile(
++                    path = "drafts/note.txt",
++                    content = "Buy milk",
++                ),
++                // Check that a file excluded by backup rules isn't restored.
++                StorageDomain.ExcludedData(
+                     StorageDomain.TextFile(
+-                        path = "drafts/note.txt",
+-                        content = "Buy milk",
+-                    ),
+-                    // Check that a file excluded by backup rules isn't restored.
+-                    StorageDomain.ExcludedData(
+-                        StorageDomain.TextFile(
+-                            path = "auth/session.txt",
+-                            content = "temp-token",
+-                        )
+-                    ),
++                        path = "auth/session.txt",
++                        content = "temp-token",
++                    )
+                 ),
+-                outputDir = outputDir,
+-                mode = BackupTransportMode.LOCAL,
+-            )
+-        }
++            ),
++            outputDir = outputDir,
++            mode = BackupTransportMode.LOCAL,
++        )
+     }
++}
++```
+ 
+ Keep the following in mind when you define storage domains:
+ 
+ - `Preference` takes the name of the `SharedPreferences` file without the `.xml` extension.
+ - `DataStorePreference` takes the name passed to `preferencesDataStore`. Use the same Kotlin type for `value` as your app's preference key, such as `1.25f` for `floatPreferencesKey`, so your app can read the restored entry.
+-- `TextFile` and `BinaryFile` resolve relative paths against your app's [`filesDir`](https://developer.android.com/reference/android/content/Context#getFilesDir()).
+-- `Database` writes the row with SQL and creates the table with `TEXT` columns if the table doesn't exist. If your app uses Room, test database content with [device actions](https://developer.android.com/studio/preview/backup-restore-testing#custom-actions) that use your DAOs so the database matches Room's schema.
++- `TextFile` and `BinaryFile` resolve relative paths against your app's [`filesDir`](https://developer.android.com/reference/android/content/Context.md.txt#getFilesDir()).
++- `Database` writes the row with SQL and creates the table with `TEXT` columns if the table doesn't exist. If your app uses Room, test database content with [device actions](https://developer.android.com/studio/preview/backup-restore-testing.md.txt#custom-actions) that use your DAOs so the database matches Room's schema.
+ - `ExcludedData` requires at least one non-excluded storage domain in the same `runBackupRestoreFlow` call.
+ - `Preference`, `DataStorePreference`, `Database`, `TextFile`, and `BinaryFile` target device-protected storage instead of your app's default storage when you set `isDeviceProtectedStorage = true`.
+ 
+@@ -267,99 +276,103 @@ To seed or verify data that the built-in storage types don't cover, write
+ device actions in the suite's `androidTest` source set. Implement
+ `BackupDeviceAction` and override `execute` to run the action with your app's
+ `Context` and the arguments from the host test. Return a
+-[`BackupDeviceActionResult`](https://developer.android.com/reference/kotlin/androidx/test/backup/BackupDeviceActionResult) created with
++[`BackupDeviceActionResult`](https://developer.android.com/reference/kotlin/androidx/test/backup/BackupDeviceActionResult.md.txt) created with
+ `BackupDeviceActionResult.success` or `BackupDeviceActionResult.failure`,
+ passing an error message to `failure`.
+ 
+ The `execute` method runs in your app's process on a background thread, so it
+ can block until reads and writes finish. To access the test runner's
+-instrumentation, such as [`UiAutomation`](https://developer.android.com/reference/android/app/UiAutomation), call
+-[`InstrumentationRegistry.getInstrumentation`](https://developer.android.com/reference/kotlin/androidx/test/platform/app/InstrumentationRegistry#getInstrumentation()).
++instrumentation, such as [`UiAutomation`](https://developer.android.com/reference/android/app/UiAutomation.md.txt), call
++[`InstrumentationRegistry.getInstrumentation`](https://developer.android.com/reference/kotlin/androidx/test/platform/app/InstrumentationRegistry.md.txt#getInstrumentation()).
+ 
+ The following example seeds and verifies a theme setting in a
+-[Proto DataStore](https://developer.android.com/topic/libraries/architecture/datastore), where `settingsDataStore` is a
++[Proto DataStore](https://developer.android.com/topic/libraries/architecture/datastore.md.txt), where `settingsDataStore` is a
+ `DataStore<Settings>` property defined in your app:
+ 
+-    // In app/src/backupTest/androidTest/kotlin/com/example/myapp/ThemeActions.kt
+-    package com.example.myapp
+-
+-    import android.content.Context
+-    import androidx.test.backup.BackupDeviceAction
+-    import androidx.test.backup.BackupDeviceActionArgs
+-    import androidx.test.backup.BackupDeviceActionResult
+-    import kotlinx.coroutines.flow.first
+-    import kotlinx.coroutines.runBlocking
+-
+-    class SeedThemeAction : BackupDeviceAction {
+-        override fun execute(
+-            context: Context,
+-            args: BackupDeviceActionArgs,
+-        ): BackupDeviceActionResult {
+-            val theme = args["theme"]
+-                ?: return BackupDeviceActionResult.failure("Missing theme argument")
+-            runBlocking {
+-                context.settingsDataStore.updateData {
+-                    it.toBuilder().setTheme(theme).build()
+-                }
++```kotlin
++// In app/src/backupTest/androidTest/kotlin/com/example/myapp/ThemeActions.kt
++package com.example.myapp
++
++import android.content.Context
++import androidx.test.backup.BackupDeviceAction
++import androidx.test.backup.BackupDeviceActionArgs
++import androidx.test.backup.BackupDeviceActionResult
++import kotlinx.coroutines.flow.first
++import kotlinx.coroutines.runBlocking
++
++class SeedThemeAction : BackupDeviceAction {
++    override fun execute(
++        context: Context,
++        args: BackupDeviceActionArgs,
++    ): BackupDeviceActionResult {
++        val theme = args["theme"]
++            ?: return BackupDeviceActionResult.failure("Missing theme argument")
++        runBlocking {
++            context.settingsDataStore.updateData {
++                it.toBuilder().setTheme(theme).build()
+             }
+-            return BackupDeviceActionResult.success()
+         }
++        return BackupDeviceActionResult.success()
+     }
+-
+-    class VerifyThemeAction : BackupDeviceAction {
+-        override fun execute(
+-            context: Context,
+-            args: BackupDeviceActionArgs,
+-        ): BackupDeviceActionResult {
+-            val expected = args["theme"]
+-            val actual = runBlocking {
+-                context.settingsDataStore.data.first().theme
+-            }
+-            return if (actual == expected) {
+-                BackupDeviceActionResult.success()
+-            } else {
+-                BackupDeviceActionResult.failure("Expected $expected, found $actual")
+-            }
++}
++
++class VerifyThemeAction : BackupDeviceAction {
++    override fun execute(
++        context: Context,
++        args: BackupDeviceActionArgs,
++    ): BackupDeviceActionResult {
++        val expected = args["theme"]
++        val actual = runBlocking {
++            context.settingsDataStore.data.first().theme
++        }
++        return if (actual == expected) {
++            BackupDeviceActionResult.success()
++        } else {
++            BackupDeviceActionResult.failure("Expected $expected, found $actual")
+         }
+     }
++}
++```
+ 
+ To run populate and verify actions in `runBackupRestoreFlow`, pass their class
+-names to [`StorageDomain.CustomData`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.CustomData):
+-
+-    package com.example.myapp
+-
+-    import androidx.test.backup.host.BackupRestoreController
+-    import androidx.test.backup.host.BackupRestoreExtension
+-    import androidx.test.backup.host.BackupTransportMode
+-    import androidx.test.backup.host.StorageDomain
+-    import java.nio.file.Path
+-    import kotlinx.coroutines.runBlocking
+-    import org.junit.jupiter.api.Test
+-    import org.junit.jupiter.api.extension.ExtendWith
+-    import org.junit.jupiter.api.io.TempDir
+-
+-    const val SEED_THEME = "com.example.myapp.SeedThemeAction"
+-    const val VERIFY_THEME = "com.example.myapp.VerifyThemeAction"
+-
+-    @ExtendWith(BackupRestoreExtension::class)
+-    class ThemeBackupTest {
+-
+-        @Test
+-        fun themeSurvivesCloudBackup(
+-            device: BackupRestoreController,
+-            @TempDir outputDir: Path,
+-        ): Unit = runBlocking {
+-            device.runBackupRestoreFlow(
+-                storage = StorageDomain.CustomData(
+-                    populateAction = SEED_THEME,
+-                    verifyAction = VERIFY_THEME,
+-                    args = mapOf("theme" to "dark"),
+-                ),
+-                outputDir = outputDir,
+-                mode = BackupTransportMode.CLOUD_ENCRYPTED,
+-            )
+-        }
++names to [`StorageDomain.CustomData`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/StorageDomain.CustomData.md.txt):
++
++```kotlin
++package com.example.myapp
++
++import androidx.test.backup.host.BackupRestoreController
++import androidx.test.backup.host.BackupRestoreExtension
++import androidx.test.backup.host.BackupTransportMode
++import androidx.test.backup.host.StorageDomain
++import java.nio.file.Path
++import kotlinx.coroutines.runBlocking
++import org.junit.jupiter.api.Test
++import org.junit.jupiter.api.extension.ExtendWith
++import org.junit.jupiter.api.io.TempDir
++
++const val SEED_THEME = "com.example.myapp.SeedThemeAction"
++const val VERIFY_THEME = "com.example.myapp.VerifyThemeAction"
++
++@ExtendWith(BackupRestoreExtension::class)
++class ThemeBackupTest {
++
++    @Test
++    fun themeSurvivesCloudBackup(
++        device: BackupRestoreController,
++        @TempDir outputDir: Path,
++    ): Unit = runBlocking {
++        device.runBackupRestoreFlow(
++            storage = StorageDomain.CustomData(
++                populateAction = SEED_THEME,
++                verifyAction = VERIFY_THEME,
++                args = mapOf("theme" to "dark"),
++            ),
++            outputDir = outputDir,
++            mode = BackupTransportMode.CLOUD_ENCRYPTED,
++        )
+     }
++}
++```
+ 
+ To pass values generated during seeding to the verify action, pass a map to
+ `BackupDeviceActionResult.success`. `CustomData` merges those entries into the
+@@ -367,48 +380,50 @@ verify action's arguments.
+ 
+ ### Run each step of the flow
+ 
+-To customize the flow---for example, calling [`uninstallApp`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController#uninstallApp()) and
+-[`installApk`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController#installApk(java.nio.file.Path,kotlin.collections.List)) to test an upgrade, or calling
+-[`launchApp`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController#launchApp(kotlin.String,kotlin.collections.Map,kotlin.String))---run each step yourself:
+-
+-    package com.example.myapp
+-
+-    import androidx.test.backup.host.BackupRestoreController
+-    import androidx.test.backup.host.BackupRestoreExtension
+-    import androidx.test.backup.host.BackupTransportMode
+-    import java.nio.file.Path
+-    import kotlinx.coroutines.runBlocking
+-    import org.junit.jupiter.api.Test
+-    import org.junit.jupiter.api.extension.ExtendWith
+-    import org.junit.jupiter.api.io.TempDir
+-
+-    @ExtendWith(BackupRestoreExtension::class)
+-    class CustomFlowBackupTest {
+-
+-        @Test
+-        fun themeSurvivesLaunchAfterRestore(
+-            device: BackupRestoreController,
+-            @TempDir outputDir: Path,
+-        ): Unit = runBlocking {
+-            val args = mapOf("theme" to "dark")
+-            device.runOnDevice(SEED_THEME, args).getOrThrow()
+-
+-            device.stopApp()
+-            val backupFile = device.performBackup(
+-                BackupTransportMode.CLOUD_ENCRYPTED,
+-                outputDir,
+-            )
+-            device.clearAppData()
+-            device.performRestore(backupFile)
+-            device.launchApp()
+-
+-            device.runOnDevice(VERIFY_THEME, args).getOrThrow()
+-        }
++To customize the flow---for example, calling [`uninstallApp`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController.md.txt#uninstallApp()) and
++[`installApk`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController.md.txt#installApk(java.nio.file.Path,kotlin.collections.List)) to test an upgrade, or calling
++[`launchApp`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController.md.txt#launchApp(kotlin.String,kotlin.collections.Map,kotlin.String))---run each step yourself:
++
++```kotlin
++package com.example.myapp
++
++import androidx.test.backup.host.BackupRestoreController
++import androidx.test.backup.host.BackupRestoreExtension
++import androidx.test.backup.host.BackupTransportMode
++import java.nio.file.Path
++import kotlinx.coroutines.runBlocking
++import org.junit.jupiter.api.Test
++import org.junit.jupiter.api.extension.ExtendWith
++import org.junit.jupiter.api.io.TempDir
++
++@ExtendWith(BackupRestoreExtension::class)
++class CustomFlowBackupTest {
++
++    @Test
++    fun themeSurvivesLaunchAfterRestore(
++        device: BackupRestoreController,
++        @TempDir outputDir: Path,
++    ): Unit = runBlocking {
++        val args = mapOf("theme" to "dark")
++        device.runOnDevice(SEED_THEME, args).getOrThrow()
++
++        device.stopApp()
++        val backupFile = device.performBackup(
++            BackupTransportMode.CLOUD_ENCRYPTED,
++            outputDir,
++        )
++        device.clearAppData()
++        device.performRestore(backupFile)
++        device.launchApp()
++
++        device.runOnDevice(VERIFY_THEME, args).getOrThrow()
+     }
++}
++```
+ 
+-When a device action fails, [`runOnDevice`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController#runOnDevice(kotlin.String,kotlin.collections.Map,java.time.Duration,kotlin.Boolean)) returns a
+-[`BackupActionResult.Failure`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult.Failure) instead of throwing an exception.
+-Call [`getOrThrow`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult#getOrThrow()) to get the returned [`data`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult#data()) map
++When a device action fails, [`runOnDevice`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupRestoreController.md.txt#runOnDevice(kotlin.String,kotlin.collections.Map,java.time.Duration,kotlin.Boolean)) returns a
++[`BackupActionResult.Failure`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult.Failure.md.txt) instead of throwing an exception.
++Call [`getOrThrow`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult.md.txt#getOrThrow()) to get the returned [`data`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult.md.txt#data()) map
+ on success or throw an `IOException` on failure.
+ 
+ ### Test transfers between devices
+@@ -417,48 +432,50 @@ To test a transfer between two devices, declare a `BackupRestoreController`
+ parameter for each device and pass the target device to `restoreOn` in
+ `runBackupRestoreFlow`:
+ 
+-    package com.example.myapp
+-
+-    import androidx.test.backup.host.BackupRestoreController
+-    import androidx.test.backup.host.BackupRestoreExtension
+-    import androidx.test.backup.host.BackupTransportMode
+-    import androidx.test.backup.host.Device
+-    import androidx.test.backup.host.StorageDomain
+-    import java.nio.file.Path
+-    import kotlinx.coroutines.runBlocking
+-    import org.junit.jupiter.api.Test
+-    import org.junit.jupiter.api.extension.ExtendWith
+-    import org.junit.jupiter.api.io.TempDir
+-
+-    @ExtendWith(BackupRestoreExtension::class)
+-    class ThemeTransferTest {
+-
+-        @Test
+-        fun themeTransfersToNewDevice(
+-            @Device(role = "source") source: BackupRestoreController,
+-            @Device(role = "target") target: BackupRestoreController,
+-            @TempDir outputDir: Path,
+-        ): Unit = runBlocking {
+-            source.runBackupRestoreFlow(
+-                storage = StorageDomain.DataStorePreference(
+-                    dataStoreName = "settings",
+-                    key = "theme",
+-                    value = "dark",
+-                ),
+-                outputDir = outputDir,
+-                mode = BackupTransportMode.DEVICE_TO_DEVICE,
+-                restoreOn = target,
+-            )
+-        }
++```kotlin
++package com.example.myapp
++
++import androidx.test.backup.host.BackupRestoreController
++import androidx.test.backup.host.BackupRestoreExtension
++import androidx.test.backup.host.BackupTransportMode
++import androidx.test.backup.host.Device
++import androidx.test.backup.host.StorageDomain
++import java.nio.file.Path
++import kotlinx.coroutines.runBlocking
++import org.junit.jupiter.api.Test
++import org.junit.jupiter.api.extension.ExtendWith
++import org.junit.jupiter.api.io.TempDir
++
++@ExtendWith(BackupRestoreExtension::class)
++class ThemeTransferTest {
++
++    @Test
++    fun themeTransfersToNewDevice(
++        @Device(role = "source") source: BackupRestoreController,
++        @Device(role = "target") target: BackupRestoreController,
++        @TempDir outputDir: Path,
++    ): Unit = runBlocking {
++        source.runBackupRestoreFlow(
++            storage = StorageDomain.DataStorePreference(
++                dataStoreName = "settings",
++                key = "theme",
++                value = "dark",
++            ),
++            outputDir = outputDir,
++            mode = BackupTransportMode.DEVICE_TO_DEVICE,
++            restoreOn = target,
++        )
+     }
++}
++```
+ 
+ On `source`, the flow seeds and backs up the app. On `target`, it clears app
+ data, restores the backup, and verifies the data. Restoring on another device
+ requires `DEVICE_TO_DEVICE` or a cloud transport mode, because `LOCAL` backup
+ data stays on the source device.
+ 
+-The `role` values of [`@Device`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/Device) let you
+-[choose a device for each parameter](https://developer.android.com/studio/preview/backup-restore-testing#choose-devices) when you run the tests. If
++The `role` values of [`@Device`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/Device.md.txt) let you
++[choose a device for each parameter](https://developer.android.com/studio/preview/backup-restore-testing.md.txt#choose-devices) when you run the tests. If
+ only one matching device is connected, both parameters share that device and
+ simulate the transfer on a single device.
+ 
+@@ -477,7 +494,9 @@ bind each role to a device with the
+ following command runs the suite with `emulator-5554` as the source device and
+ `emulator-5556` as the target device:
+ 
+-    ./gradlew :app:testDebugBackupTestDefaultTestSuite -Dandroidx.test.backup.device.serial.source=emulator-5554 -Dandroidx.test.backup.device.serial.target=emulator-5556
++```bash
++./gradlew :app:testDebugBackupTestDefaultTestSuite -Dandroidx.test.backup.device.serial.source=emulator-5554 -Dandroidx.test.backup.device.serial.target=emulator-5556
++```
+ 
+ A binding applies only to parameters with that role. Other parameters get the
+ remaining matching devices.
+@@ -500,7 +519,7 @@ runs, so use the `--tests` option to run only the tests that need them.
+ 
+ ### Test Restore Credentials
+ 
+-If your app uses [Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials), test that its
++If your app uses [Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials.md.txt), test that its
+ restore key survives a backup and restore. The cloud and device-to-device modes
+ back up the key with your app's data, but `LOCAL` doesn't.
+ 
+@@ -510,102 +529,106 @@ check that the restore brings back the same key. In this example,
+ `createRequestJson` and `getRequestJson` are the request JSON strings that your
+ app passes to Credential Manager:
+ 
+-    // In app/src/backupTest/androidTest/kotlin/com/example/myapp/RestoreKeyActions.kt
+-    package com.example.myapp
+-
+-    import android.content.Context
+-    import androidx.credentials.CreateRestoreCredentialRequest
+-    import androidx.credentials.CreateRestoreCredentialResponse
+-    import androidx.credentials.CredentialManager
+-    import androidx.credentials.GetCredentialRequest
+-    import androidx.credentials.GetRestoreCredentialOption
+-    import androidx.credentials.RestoreCredential
+-    import androidx.test.backup.BackupDeviceAction
+-    import androidx.test.backup.BackupDeviceActionArgs
+-    import androidx.test.backup.BackupDeviceActionResult
+-    import kotlinx.coroutines.runBlocking
+-    import org.json.JSONObject
+-
+-    class CreateRestoreKeyAction : BackupDeviceAction {
+-        override fun execute(
+-            context: Context,
+-            args: BackupDeviceActionArgs,
+-        ): BackupDeviceActionResult {
+-            val request = CreateRestoreCredentialRequest(createRequestJson)
+-            val response = runBlocking {
+-                CredentialManager.create(context).createCredential(context, request)
+-            } as CreateRestoreCredentialResponse
+-            val credentialId = JSONObject(response.responseJson).getString("id")
+-            return BackupDeviceActionResult.success(mapOf("credential_id" to credentialId))
+-        }
++```kotlin
++// In app/src/backupTest/androidTest/kotlin/com/example/myapp/RestoreKeyActions.kt
++package com.example.myapp
++
++import android.content.Context
++import androidx.credentials.CreateRestoreCredentialRequest
++import androidx.credentials.CreateRestoreCredentialResponse
++import androidx.credentials.CredentialManager
++import androidx.credentials.GetCredentialRequest
++import androidx.credentials.GetRestoreCredentialOption
++import androidx.credentials.RestoreCredential
++import androidx.test.backup.BackupDeviceAction
++import androidx.test.backup.BackupDeviceActionArgs
++import androidx.test.backup.BackupDeviceActionResult
++import kotlinx.coroutines.runBlocking
++import org.json.JSONObject
++
++class CreateRestoreKeyAction : BackupDeviceAction {
++    override fun execute(
++        context: Context,
++        args: BackupDeviceActionArgs,
++    ): BackupDeviceActionResult {
++        val request = CreateRestoreCredentialRequest(createRequestJson)
++        val response = runBlocking {
++            CredentialManager.create(context).createCredential(context, request)
++        } as CreateRestoreCredentialResponse
++        val credentialId = JSONObject(response.responseJson).getString("id")
++        return BackupDeviceActionResult.success(mapOf("credential_id" to credentialId))
+     }
+-
+-    class VerifyRestoreKeyAction : BackupDeviceAction {
+-        override fun execute(
+-            context: Context,
+-            args: BackupDeviceActionArgs,
+-        ): BackupDeviceActionResult {
+-            val option = GetRestoreCredentialOption(getRequestJson)
+-            val response = runBlocking {
+-                CredentialManager.create(context)
+-                    .getCredential(context, GetCredentialRequest(listOf(option)))
+-            }
+-            val credential = response.credential as RestoreCredential
+-            val credentialId = JSONObject(credential.authenticationResponseJson).getString("id")
+-            val expected = args["credential_id"]
+-            return if (credentialId == expected) {
+-                BackupDeviceActionResult.success()
+-            } else {
+-                BackupDeviceActionResult.failure("Expected key $expected, found $credentialId")
+-            }
++}
++
++class VerifyRestoreKeyAction : BackupDeviceAction {
++    override fun execute(
++        context: Context,
++        args: BackupDeviceActionArgs,
++    ): BackupDeviceActionResult {
++        val option = GetRestoreCredentialOption(getRequestJson)
++        val response = runBlocking {
++            CredentialManager.create(context)
++                .getCredential(context, GetCredentialRequest(listOf(option)))
++        }
++        val credential = response.credential as RestoreCredential
++        val credentialId = JSONObject(credential.authenticationResponseJson).getString("id")
++        val expected = args["credential_id"]
++        return if (credentialId == expected) {
++            BackupDeviceActionResult.success()
++        } else {
++            BackupDeviceActionResult.failure("Expected key $expected, found $credentialId")
+         }
+     }
++}
++```
+ 
+ The following host test creates the key on the source device, restores it on the
+ target device, and verifies that the credential ID matches:
+ 
+-    package com.example.myapp
+-
+-    import androidx.test.backup.host.BackupRestoreController
+-    import androidx.test.backup.host.BackupRestoreExtension
+-    import androidx.test.backup.host.BackupTransportMode
+-    import androidx.test.backup.host.Device
+-    import androidx.test.backup.host.StorageDomain
+-    import java.nio.file.Path
+-    import kotlinx.coroutines.runBlocking
+-    import org.junit.jupiter.api.Test
+-    import org.junit.jupiter.api.extension.ExtendWith
+-    import org.junit.jupiter.api.io.TempDir
+-
+-    const val CREATE_RESTORE_KEY = "com.example.myapp.CreateRestoreKeyAction"
+-    const val VERIFY_RESTORE_KEY = "com.example.myapp.VerifyRestoreKeyAction"
+-
+-    @ExtendWith(BackupRestoreExtension::class)
+-    class RestoreKeyTest {
+-
+-        @Test
+-        fun restoreKeyTransfersToNewDevice(
+-            @Device(role = "source") source: BackupRestoreController,
+-            @Device(role = "target") target: BackupRestoreController,
+-            @TempDir outputDir: Path,
+-        ): Unit = runBlocking {
+-            // Clears target (including any existing restore key) before restoring.
+-            source.runBackupRestoreFlow(
+-                storage = StorageDomain.CustomData(
+-                    populateAction = CREATE_RESTORE_KEY,
+-                    verifyAction = VERIFY_RESTORE_KEY,
+-                ),
+-                outputDir = outputDir,
+-                mode = BackupTransportMode.DEVICE_TO_DEVICE,
+-                restoreOn = target,
+-            )
+-        }
++```kotlin
++package com.example.myapp
++
++import androidx.test.backup.host.BackupRestoreController
++import androidx.test.backup.host.BackupRestoreExtension
++import androidx.test.backup.host.BackupTransportMode
++import androidx.test.backup.host.Device
++import androidx.test.backup.host.StorageDomain
++import java.nio.file.Path
++import kotlinx.coroutines.runBlocking
++import org.junit.jupiter.api.Test
++import org.junit.jupiter.api.extension.ExtendWith
++import org.junit.jupiter.api.io.TempDir
++
++const val CREATE_RESTORE_KEY = "com.example.myapp.CreateRestoreKeyAction"
++const val VERIFY_RESTORE_KEY = "com.example.myapp.VerifyRestoreKeyAction"
++
++@ExtendWith(BackupRestoreExtension::class)
++class RestoreKeyTest {
++
++    @Test
++    fun restoreKeyTransfersToNewDevice(
++        @Device(role = "source") source: BackupRestoreController,
++        @Device(role = "target") target: BackupRestoreController,
++        @TempDir outputDir: Path,
++    ): Unit = runBlocking {
++        // Clears target (including any existing restore key) before restoring.
++        source.runBackupRestoreFlow(
++            storage = StorageDomain.CustomData(
++                populateAction = CREATE_RESTORE_KEY,
++                verifyAction = VERIFY_RESTORE_KEY,
++            ),
++            outputDir = outputDir,
++            mode = BackupTransportMode.DEVICE_TO_DEVICE,
++            restoreOn = target,
++        )
+     }
++}
++```
+ 
+ To create a key with `isCloudBackupEnabled` set to `true`, the default, the
+ source device needs a Google Account with backup turned on and a screen lock.
+ Otherwise, Credential Manager throws
+-[`E2eeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/exceptions/restorecredential/E2eeUnavailableException).
++[`E2eeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/exceptions/restorecredential/E2eeUnavailableException.md.txt).
+ 
+ Unlike a cloud restore on a new device, the cloud modes don't require the same
+ Google Account or the source device's screen lock, and they restore keys created
+@@ -632,7 +655,9 @@ AGP creates a Gradle task for each variant that the suite tests, named
+ `test{Variant}{SuiteName}DefaultTestSuite`. To run the `backupTest` suite
+ against the `debug` variant, connect your devices and run the task:
+ 
+-    ./gradlew :app:testDebugBackupTestDefaultTestSuite
++```bash
++./gradlew :app:testDebugBackupTestDefaultTestSuite
++```
+ 
+ The `check`, `test`, and `connectedCheck` tasks don't run backup and restore
+ test suites, so run the suite's task explicitly.
+@@ -640,7 +665,9 @@ test suites, so run the suite's task explicitly.
+ To run a single test class or method, use the
+ [`--tests` option](https://docs.gradle.org/current/userguide/java_testing.html#test_filtering):
+ 
+-    ./gradlew :app:testDebugBackupTestDefaultTestSuite --tests "com.example.myapp.ThemeBackupTest"
++```bash
++./gradlew :app:testDebugBackupTestDefaultTestSuite --tests "com.example.myapp.ThemeBackupTest"
++```
+ 
+ ## Inspect test reports
+ 
+@@ -648,9 +675,17 @@ After a test run completes, AGP generates an HTML test report at
+ `{module}/build/reports/tests/{taskName}/index.html`, such as
+ `app/build/reports/tests/testDebugBackupTestDefaultTestSuite/index.html`.
+ 
+-When a test fails, the test framework saves logcat from each device that the
+-test used and lists the saved file paths in the failure output. To turn off log
+-saving, pass `-Dandroidx.test.backup.device.logs.enabled=false`.
++When a test fails, the test framework identifies the failed step and saves
++logcat from each device used. It lists the saved file paths in the failure
++output. With AGP 9.6.0-alpha04 or higher, the framework also diagnoses backup
++rule issues and publishes host and device logs as JUnit file attachments.
++
++To customize log and artifact capture, pass the following system properties with
++the `-D` option:
++
++- `androidx.test.backup.device.logs.enabled=false`: Turns off saving device logs when tests fail.
++- `androidx.test.backup.report.captureLogcatOnPass=true`: Saves device logcat for passing tests as well. Requires AGP 9.6.0-alpha04 or higher.
++- `androidx.test.backup.report.includeRawArchives=true`: Attaches raw backup archives to test report artifacts. Requires AGP 9.6.0-alpha04 or higher.
+ 
+ ## Troubleshoot failed restores
+ 
+@@ -670,4 +705,4 @@ limitations:
+ - Tests clear your app's data and change backup settings on the devices that they use. We recommend using dedicated test devices.
+ 
+ For changes in each release, see the
+-[backup and restore testing release notes](https://developer.android.com/studio/preview/backup-restore-testing-release-notes).
+\ No newline at end of file
++[backup and restore testing release notes](https://developer.android.com/studio/preview/backup-restore-testing-release-notes.md.txt).
+\ No newline at end of file

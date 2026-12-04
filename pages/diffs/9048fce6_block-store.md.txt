@@ -1,0 +1,451 @@
+diff --git a/docs/identity/block-store.md b/docs/identity/block-store.md
+index fc475586..f4cec05f 100644
+--- a/docs/identity/block-store.md
++++ b/docs/identity/block-store.md
+@@ -92,23 +92,6 @@ stored locally on the device.
+ The following sample shows how to save the authentication token to
+ the local device:
+ 
+-### Java
+-
+-```java
+-BlockstoreClient client = Blockstore.getClient(this);
+-byte[] bytes1 = new byte[] { 1, 2, 3, 4 };  // Store one data block.
+-String key1 = "com.example.app.key1";
+-StoreBytesData storeRequest1 = StoreBytesData.Builder()
+-.setBytes(bytes1)
+-// Call this method to set the key-value pair the data should be associated with.
+-.setKeys(Arrays.asList(key1))
+-.build();
+-client.storeBytes(storeRequest1)
+-.addOnSuccessListener(result -\> Log.d(TAG, "stored " + result + " bytes"))
+-.addOnFailureListener(e -\> Log.e(TAG, "Failed to store bytes", e));
+-```
+-
+-### Kotlin
+ 
+ ```kotlin
+ val client = Blockstore.getClient(this)
+@@ -116,19 +99,23 @@ val client = Blockstore.getClient(this)
+ val bytes1 = byteArrayOf(1, 2, 3, 4) // Store one data block.
+ val key1 = "com.example.app.key1"
+ val storeRequest1 = StoreBytesData.Builder()
+-.setBytes(bytes1) // Call this method to set the key value with which the data should be associated with.
+-.setKeys(Arrays.asList(key1))
+-.build()
++    .setBytes(bytes1) // Call this method to set the key value with which the data should be associated with.
++    .setKey(key1)
++    .build()
+ client.storeBytes(storeRequest1)
+-.addOnSuccessListener { result: Int -\>
+-Log.d(TAG,
+-"Stored $result bytes")
+-}
+-.addOnFailureListener { e -\>
+-Log.e(TAG, "Failed to store bytes", e)
+-}
++    .addOnSuccessListener { result: Int ->
++        Log.d(
++            TAG,
++            "Stored $result bytes"
++        )
++    }
++    .addOnFailureListener { e ->
++        Log.e(TAG, "Failed to store bytes", e)
++    }
+ ```
+ 
++<br />
++
+ > [!NOTE]
+ > **Note:** **Previously stored bytes without a key?** If you have previously used the `StoreBytes()` API to save your data, it is recommended that you start saving your tokens with a key. Data previously saved using StoreBytes is now saved with the key `BlockstoreClient.DEFAULT_BYTES_DATA_KEY`.
+ 
+@@ -137,39 +124,28 @@ Log.e(TAG, "Failed to store bytes", e)
+ Data saved using StoreBytes without a key uses the default key
+ `BlockstoreClient.DEFAULT_BYTES_DATA_KEY`.
+ 
+-### Java
+-
+-```java
+-BlockstoreClient client = Blockstore.getClient(this);
+-// The default key BlockstoreClient.DEFAULT_BYTES_DATA_KEY.
+-byte[] bytes = new byte[] { 9, 10 };
+-StoreBytesData storeRequest = StoreBytesData.Builder()
+-.setBytes(bytes)
+-.build();
+-client.storeBytes(storeRequest)
+-.addOnSuccessListener(result -\> Log.d(TAG, "stored " + result + " bytes"))
+-.addOnFailureListener(e -\> Log.e(TAG, "Failed to store bytes", e));
+-```
+-
+-### Kotlin
+ 
+ ```kotlin
+-val client = Blockstore.getClient(this);
++val client = Blockstore.getClient(this)
+ // the default key BlockstoreClient.DEFAULT_BYTES_DATA_KEY.
+ val bytes = byteArrayOf(1, 2, 3, 4)
+ val storeRequest = StoreBytesData.Builder()
+-  .setBytes(bytes)
+-  .build();
++    .setBytes(bytes)
++    .build()
+ client.storeBytes(storeRequest)
+-  .addOnSuccessListener { result: Int ->
+-    Log.d(TAG,
+-          "stored $result bytes")
+-  }
+-  .addOnFailureListener { e ->
+-    Log.e(TAG, "Failed to store bytes", e)
+-  }
++    .addOnSuccessListener { result: Int ->
++        Log.d(
++            TAG,
++            "stored $result bytes"
++        )
++    }
++    .addOnFailureListener { e ->
++        Log.e(TAG, "Failed to store bytes", e)
++    }
+ ```
+ 
++<br />
++
+ > [!NOTE]
+ > **Note:** On device, Block Store data is stored in Google Play services' local private data directory. No other apps can directly access the data file. They can only access Block Store data using `retrieveBytes()` API, and an app can only retrieve data stored by itself. Google Play services checks both the package name and signature.
+ 
+@@ -185,35 +161,6 @@ token can then be used to keep the user signed in on the new device.
+ The following sample shows how to retrieve multiple tokens based on specific
+ keys.
+ 
+-### Java
+-
+-```java
+-BlockstoreClient client = Blockstore.getClient(this);
+-
+-// Retrieve data associated with certain keys.
+-String key1 = "com.example.app.key1";
+-String key2 = "com.example.app.key2";
+-String key3 = BlockstoreClient.DEFAULT_BYTES_DATA_KEY; // Used to retrieve data stored without a key
+-
+-List<String> requestedKeys = Arrays.asList(key1, key2, key3); // Add keys to array
+-RetrieveBytesRequest retrieveRequest = new RetrieveBytesRequest.Builder()
+-    .setKeys(requestedKeys)
+-    .build();
+-
+-client.retrieveBytes(retrieveRequest)
+-    .addOnSuccessListener(
+-        result -> {
+-          Map<String, BlockstoreData> blockstoreDataMap = result.getBlockstoreDataMap();
+-          for (Map.Entry<String, BlockstoreData> entry : blockstoreDataMap.entrySet()) {
+-            Log.d(TAG, String.format(
+-                "Retrieved bytes %s associated with key %s.",
+-                new String(entry.getValue().getBytes()), entry.getKey()));
+-          }
+-        })
+-    .addOnFailureListener(e -> Log.e(TAG, "Failed to store bytes", e));
+-```
+-
+-### Kotlin
+ 
+ ```kotlin
+ val client = Blockstore.getClient(this)
+@@ -221,59 +168,44 @@ val client = Blockstore.getClient(this)
+ // Retrieve data associated with certain keys.
+ val key1 = "com.example.app.key1"
+ val key2 = "com.example.app.key2"
+-val key3 = BlockstoreClient.DEFAULT_BYTES_DATA_KEY // Used to retrieve data stored without a key
++val key3 = BlockstoreClient.DEFAULT_BYTES_DATA_KEY // Used to retrieve data stored without a key.
+ 
+-val requestedKeys = Arrays.asList(key1, key2, key3) // Add keys to array
++val requestedKeys = Arrays.asList(key1, key2, key3) // Add keys to array.
+ 
+ val retrieveRequest = RetrieveBytesRequest.Builder()
+-  .setKeys(requestedKeys)
+-  .build()
++    .setKeys(requestedKeys)
++    .build()
+ 
+ client.retrieveBytes(retrieveRequest)
+-  .addOnSuccessListener { result: RetrieveBytesResponse ->
+-    val blockstoreDataMap =
+-      result.blockstoreDataMap
+-    for ((key, value) in blockstoreDataMap) {
+-      Log.d(ContentValues.TAG, String.format(
+-        "Retrieved bytes %s associated with key %s.",
+-        String(value.bytes), key))
++    .addOnSuccessListener { result: RetrieveBytesResponse ->
++        val blockstoreDataMap =
++            result.blockstoreDataMap
++        for ((key, value) in blockstoreDataMap) {
++            Log.d(
++                ContentValues.TAG,
++                String.format(
++                    "Retrieved bytes %s associated with key %s.",
++                    String(value.bytes),
++                    key
++                )
++            )
++        }
++    }
++    .addOnFailureListener { e: Exception? ->
++        Log.e(
++            ContentValues.TAG,
++            "Failed to store bytes",
++            e
++        )
+     }
+-  }
+-  .addOnFailureListener { e: Exception? ->
+-    Log.e(ContentValues.TAG,
+-          "Failed to store bytes",
+-          e)
+-  }
+ ```
+ 
++<br />
++
+ #### Retrieving all tokens.
+ 
+ The following example shows how to retrieve all the tokens saved to BlockStore.
+ 
+-### Java
+-
+-```java
+-BlockstoreClient client = Blockstore.getClient(this)
+-
+-// Retrieve all data.
+-RetrieveBytesRequest retrieveRequest = new RetrieveBytesRequest.Builder()
+-    .setRetrieveAll(true)
+-    .build();
+-
+-client.retrieveBytes(retrieveRequest)
+-    .addOnSuccessListener(
+-        result -> {
+-          Map<String, BlockstoreData> blockstoreDataMap = result.getBlockstoreDataMap();
+-          for (Map.Entry<String, BlockstoreData> entry : blockstoreDataMap.entrySet()) {
+-            Log.d(TAG, String.format(
+-                "Retrieved bytes %s associated with key %s.",
+-                new String(entry.getValue().getBytes()), entry.getKey()));
+-          }
+-        })
+-    .addOnFailureListener(e -> Log.e(TAG, "Failed to store bytes", e));
+-```
+-
+-### Kotlin
+ 
+ ```kotlin
+ val client = Blockstore.getClient(this)
+@@ -282,49 +214,49 @@ val retrieveRequest = RetrieveBytesRequest.Builder()
+     .setRetrieveAll(true)
+     .build()
+ 
+-  client.retrieveBytes(retrieveRequest)
++client.retrieveBytes(retrieveRequest)
+     .addOnSuccessListener { result: RetrieveBytesResponse ->
+-      val blockstoreDataMap =
+-        result.blockstoreDataMap
+-      for ((key, value) in blockstoreDataMap) {
+-        Log.d(ContentValues.TAG, String.format(
+-          "Retrieved bytes %s associated with key %s.",
+-          String(value.bytes), key))
+-      }
++        val blockstoreDataMap =
++            result.blockstoreDataMap
++        for ((key, value) in blockstoreDataMap) {
++            Log.d(
++                ContentValues.TAG,
++                String.format(
++                    "Retrieved bytes %s associated with key %s.",
++                    String(value.bytes),
++                    key
++                )
++            )
++        }
+     }
+     .addOnFailureListener { e: Exception? ->
+-      Log.e(ContentValues.TAG,
++        Log.e(
++            ContentValues.TAG,
+             "Failed to store bytes",
+-            e)
++            e
++        )
+     }
+ ```
+ 
++<br />
++
+ > [!NOTE]
+ > **Note:** **retrieveBytes() deprecation.** `retrieveBytes()` is now deprecated. To retrieve bytes, the key `BlockstoreClient.DEFAULT_BYTES_DATA_KEY` can be used in the `RetrieveBytesRequest` instance in order to get your saved data
+ 
+ The following example shows how to retrieve the default key.
+ 
+-### Java
+-
+-```java
+-BlockStoreClient client = Blockstore.getClient(this);
+-RetrieveBytesRequest retrieveRequest = new RetrieveBytesRequest.Builder()
+-    .setKeys(Arrays.asList(BlockstoreClient.DEFAULT_BYTES_DATA_KEY))
+-    .build();
+-client.retrieveBytes(retrieveRequest);
+-```
+-
+-### Kotlin
+ 
+ ```kotlin
+ val client = Blockstore.getClient(this)
+ 
+ val retrieveRequest = RetrieveBytesRequest.Builder()
+-  .setKeys(Arrays.asList(BlockstoreClient.DEFAULT_BYTES_DATA_KEY))
+-  .build()
++    .setKeys(Arrays.asList(BlockstoreClient.DEFAULT_BYTES_DATA_KEY))
++    .build()
+ client.retrieveBytes(retrieveRequest)
+ ```
+ 
++<br />
++
+ ### Deleting tokens
+ 
+ Deleting tokens from BlockStore may be required for the following reasons:
+@@ -337,24 +269,6 @@ setting an array of keys which require deletion.
+ 
+ The following example demonstrates how to delete certain keys:
+ 
+-### Java
+-
+-```java
+-BlockstoreClient client = Blockstore.getClient(this);
+-
+-// Delete data associated with certain keys.
+-String key1 = "com.example.app.key1";
+-String key2 = "com.example.app.key2";
+-String key3 = BlockstoreClient.DEFAULT_BYTES_DATA_KEY; // Used to delete data stored without key
+-
+-List<String> requestedKeys = Arrays.asList(key1, key2, key3) // Add keys to array
+-DeleteBytesRequest deleteRequest = new DeleteBytesRequest.Builder()
+-        .setKeys(requestedKeys)
+-        .build();
+-client.deleteBytes(deleteRequest)
+-```
+-
+-### Kotlin
+ 
+ ```kotlin
+ val client = Blockstore.getClient(this)
+@@ -362,43 +276,35 @@ val client = Blockstore.getClient(this)
+ // Retrieve data associated with certain keys.
+ val key1 = "com.example.app.key1"
+ val key2 = "com.example.app.key2"
+-val key3 = BlockstoreClient.DEFAULT_BYTES_DATA_KEY // Used to retrieve data stored without a key
++val key3 = BlockstoreClient.DEFAULT_BYTES_DATA_KEY // Used to retrieve data stored without a key.
+ 
+-val requestedKeys = Arrays.asList(key1, key2, key3) // Add keys to array
++val requestedKeys = Arrays.asList(key1, key2, key3) // Add keys to array.
+ 
+ val retrieveRequest = DeleteBytesRequest.Builder()
+-      .setKeys(requestedKeys)
+-      .build()
++    .setKeys(requestedKeys)
++    .build()
+ 
+ client.deleteBytes(retrieveRequest)
+ ```
+ 
++<br />
++
+ #### Delete All Tokens
+ 
+ The following example shows how to delete all the tokens saved to Block Store:
+ 
+-### Java
+-
+-```java
+-// Delete all data.
+-DeleteBytesRequest deleteAllRequest = new DeleteBytesRequest.Builder()
+-        .setDeleteAll(true)
+-        .build();
+-client.deleteBytes(deleteAllRequest)
+-  .addOnSuccessListener(result -> Log.d(TAG, "Any data found and deleted? " + result));
+-```
+-
+-### Kotlin
+ 
+ ```kotlin
+ // Delete all data.
+ val deleteAllRequest = DeleteBytesRequest.Builder()
+-        .setDeleteAll(true)
+-        .build()
++    .setDeleteAll(true)
++    .build()
+ client.deleteBytes(deleteAllRequest)
+-  .addOnSuccessListener { result -> Log.d(TAG, "Any data found and deleted? $result") }
++    .addOnSuccessListener { result -> Log.d(TAG, "Any data found and deleted? $result") }
+ ```
+ 
++<br />
++
+ ### End-to-end encryption
+ 
+ In order for end-to-end encryption to be made available, the device must be
+@@ -409,13 +315,16 @@ be available on the device by calling [`isEndToEndEncryptionAvailable()`](https:
+ The following sample shows how to verify if encryption will be available during
+ cloud backup:
+ 
++
+ ```kotlin
+ client.isEndToEndEncryptionAvailable()
+-        .addOnSuccessListener { result ->
+-          Log.d(TAG, "Will Block Store cloud backup be end-to-end encrypted? $result")
+-        }
++    .addOnSuccessListener { result ->
++        Log.d(TAG, "Will Block Store cloud backup be end-to-end encrypted? $result")
++    }
+ ```
+ 
++<br />
++
+ > [!NOTE]
+ > **Note:** It is recommended to verify that end-to-end encryption is available prior to enabling cloud backup.
+ 
+@@ -428,29 +337,32 @@ bytes stored when `setShouldBackupToCloud()` is set as true.
+ The following sample shows how to enable cloud backup **only when cloud backup
+ is end-to-end encrypted**:
+ 
++
+ ```kotlin
+ val client = Blockstore.getClient(this)
+ val storeBytesDataBuilder = StoreBytesData.Builder()
+-        .setBytes(/* BYTE_ARRAY */)
++    .setBytes(/* BYTE_ARRAY */)
+ 
+ client.isEndToEndEncryptionAvailable()
+-        .addOnSuccessListener { isE2EEAvailable ->
+-          if (isE2EEAvailable) {
++    .addOnSuccessListener { isE2EEAvailable ->
++        if (isE2EEAvailable) {
+             storeBytesDataBuilder.setShouldBackupToCloud(true)
+             Log.d(TAG, "E2EE is available, enable backing up bytes to the cloud.")
+ 
+             client.storeBytes(storeBytesDataBuilder.build())
+                 .addOnSuccessListener { result ->
+-                  Log.d(TAG, "stored: ${result.getBytesStored()}")
++                    Log.d(TAG, "stored: $result")
+                 }.addOnFailureListener { e ->
+-                  Log.e(TAG, "Failed to store bytes", e)
++                    Log.e(TAG, "Failed to store bytes", e)
+                 }
+-          } else {
++        } else {
+             Log.d(TAG, "E2EE is not available, only store bytes for D2D restore.")
+-          }
+         }
++    }
+ ```
+ 
++<br />
++
+ > [!NOTE]
+ > **Note:** If [`storeBytes`](https://developers.google.com/android/reference/com/google/android/gms/auth/blockstore/BlockstoreClient#public-abstract-taskinteger-storebytes-storebytesdata-storebytesdata) is called with `shouldBackupToCloud` **unset** or set as **false**, then this device's bytes previously backed up to cloud will be deleted from the cloud upon next periodic sync.
+ 

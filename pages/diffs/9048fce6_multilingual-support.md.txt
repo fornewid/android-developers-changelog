@@ -1,0 +1,178 @@
+diff --git a/docs/guide/topics/resources/multilingual-support.md b/docs/guide/topics/resources/multilingual-support.md
+index 24f208e7..8ada4f1f 100644
+--- a/docs/guide/topics/resources/multilingual-support.md
++++ b/docs/guide/topics/resources/multilingual-support.md
+@@ -84,6 +84,13 @@ for Android 7.0 or higher. Here the course of action is
+ to match the closest parent dialect,
+ making resolution faster and more predictable.
+ 
++**Note:** Android doesn't fall back across
++different scripts of the same language. For multi-script languages, resolution
++skips folders with a different script and falls back to the next preferred
++locale or your default `res/values/` resources. For more information,
++see [Multi-script languages: Chinese and regional
++variants](https://developer.android.com/guide/topics/resources/multilingual-support#multi-script).
++
+ In addition to this improved resolution logic, Android now offers more
+ user languages to choose from. Let's try the above example again with Italian
+ specified as an additional user language, but without app support for French.
+@@ -100,6 +107,89 @@ user's second-preferred locale setting.
+ The user still gets a language they understand, even though the app doesn't
+ support French.
+ 
++## Multi-script languages: Chinese and regional variants
++
++Languages written in multiple scripts, such as Chinese (`zh`),
++require explicit script or region qualifiers on Android 7.0 (API level 24) and
++higher. Android resolves resource directories using both the language and the
++script (explicit or inferred from the region). If a resource folder uses a
++different script from the user's locale, Android doesn't treat it as a match.
++
++Android determines each locale's implied script and parent fallback path from
++Unicode Common Locale Data Repository (CLDR) rules. When a locale uses a
++non-default script, CLDR maps its parent to `root`---your app's default
++`res/values/` resources---rather than the unqualified language
++directory. Beyond Chinese, this cross-script rule applies to other multi-script
++languages:
++
++- Serbian in Latin script, such as `sr-Latn` and `sr-ME`, doesn't fall back to `values-sr/`, which implies Cyrillic (`sr-Cyrl`).
++- Azerbaijani in Arabic or Cyrillic script, such as `az-Arab`, `az-IR`, and `az-Cyrl`, doesn't fall back to `values-az/`, which implies Latin (`az-Latn`).
++- Punjabi in Arabic script, such as `pa-Arab` and `pa-PK`, doesn't fall back to `values-pa/`, which implies Gurmukhi (`pa-Guru`).
++- Uzbek in Arabic or Cyrillic script, such as `uz-Arab`, `uz-AF`, and `uz-Cyrl`, doesn't fall back to `values-uz/`, which implies Latin (`uz-Latn`).
++
++Because CLDR data evolves across Android releases, don't rely on a fixed list
++of script exceptions. For more information about inferred scripts and fallback
++rules, see the Unicode CLDR specification for
++[Likely Subtags](https://www.unicode.org/reports/tr35/tr35.html#Likely_Subtags) and
++[Parent Locales](https://www.unicode.org/reports/tr35/tr35.html#Parent_Locales).
++
++**Caution:** Avoid placing Chinese strings in
++an unqualified `res/values-zh/` directory. On Android 7.0 and higher,
++the system infers the Simplified Chinese script (`Hans`) for bare
++`zh`. Devices set to Traditional Chinese locales such as
++`zh-Hant-TW`, `zh-Hant-HK`, or `zh-Hant-MO`
++don't match `values-zh/` and fall back to your default
++`res/values/` resources (typically English). Library dependencies
++that ship `values-zh/` can also introduce an unqualified
++`zh` locale into your app unless you filter supported locales.
++
++
++**Table 4.** Resource resolution for Traditional Chinese users
++when an app ships bare `values-zh/` compared to script-qualified
++directories.
++
++| User settings | App resources | Resource resolution |
++|---|---|---|
++| `zh-Hant-HK` | `values/` (default, `en`) `values-zh/` (inferred as `zh-Hans`) | Try `zh-Hant-HK` =\> Fail Try `zh-Hant` =\> Fail Try children of `zh-Hant` =\> Fail Use default (`en`) |
++| `zh-Hant-HK` | `values/` (default, `en`) `values-b+zh+Hans/` `values-b+zh+Hant/` `values-zh-rTW/` `values-zh-rHK/` | Try `zh-Hant-HK` =\> Match `values-zh-rHK/` For strings not overridden in `values-zh-rHK/`, fall back to `values-b+zh+Hant/` |
++
++### Recommended Chinese resource directories
++
++Use [BCP
++47 language tags](https://developer.android.com/guide/topics/resources/providing-resources#LocaleQualifier) (prefixed with `b+`) to establish clean
++script-level baselines, then add region-specific directories only for strings
++whose terminology or conventions differ by region:
++
++
++**Table 5.** Recommended resource directories for Chinese and
++Cantonese variants on Android 7.0 and higher.
++
++| Target audience | Directory | Role |
++|---|---|---|
++| Simplified Chinese (baseline) | `values-b+zh+Hans/` | Shared baseline for `zh-Hans-CN`, `zh-Hans-SG`, and other Simplified Chinese locales. Add `values-zh-rCN/` or `values-zh-rSG/` only for regional deltas (or use `values-zh-rCN/` if your app supports Android 6.0 and lower). |
++| Traditional Chinese (baseline) | `values-b+zh+Hant/` | Shared baseline for `zh-Hant-TW`, `zh-Hant-HK`, `zh-Hant-MO`, and diaspora Traditional Chinese locales so users don't fall back to English when an exact region isn't present. |
++| Traditional Chinese (Taiwan) | `values-zh-rTW/` | Taiwan-specific terminology overrides on top of `values-b+zh+Hant/`. |
++| Traditional Chinese (Hong Kong) | `values-zh-rHK/` | Hong Kong-specific terminology overrides on top of `values-b+zh+Hant/`. Providing `values-zh-rHK/` alongside `values-zh-rTW/` prevents Hong Kong and Macau users from seeing Taiwan-only vocabulary. |
++| Cantonese (optional) | `values-b+yue/` or `values-b+yue+Hant+HK/` | Dedicated Cantonese UI strings using the three-letter ISO 639-2/3 code `yue`. |
++
++### Comparing Chinese locales at runtime
++
++On Android 7.0 and higher, runtime `Locale` instances returned by
++the system include a script subtag (for example, `zh-Hans-CN` or
++`zh-Hant-TW`). Because `Locale` constants such as
++`Locale.SIMPLIFIED_CHINESE`
++(`zh-CN`) and `Locale.TRADITIONAL_CHINESE`
++(`zh-TW`) omit the script subtag, exact equality checks
++(`locale == Locale.TRADITIONAL_CHINESE` or
++`locale.equals(Locale.SIMPLIFIED_CHINESE)`) return
++`false` at runtime.
++
++To check whether a user's locale matches a supported Chinese script or
++variant, use one of the following APIs instead of exact equality:
++
++- `LocaleListCompat.matchesLanguageAndScript()` (AndroidX Core 1.9.0 and higher) or `LocaleList.matchesLanguageAndScript()` (Android 13 (API level 33) and higher) to compare locales by language and explicit or inferred script. For example, `zh-HK` matches `zh-Hant`.
++- `ULocale.addLikelySubtags()` (Android 7.0 and higher) to resolve the effective script (`Hans` or `Hant`) before branching on script.
++
+ ## Designing your app to support additional locales
+ 
+ Android provides tools that make it easier to localize app content and engage users in their
+@@ -109,19 +199,24 @@ accommodate different languages and formatting conventions, in a scalable way.
+ ### Specify the languages your app supports
+ 
+ 
+-To ensure that languages are resolved correctly, specify the languages your app supports using the
+-`resConfigs` property in the module-level `build.gradle` file.
++To keep only the language resources your app officially supports---and prevent
++untranslated or unqualified library resources (such as a dependency's
++`values-zh/` folder) from being merged into your app---specify your
++supported locales with the
++`localeFilters`
++property inside the `androidResources` block of your module-level
++build file (Android Gradle plugin 8.8 and higher).
+ 
+-The following code sample shows how to use `resConfigs` to denote languages supported.
+-In this example, the app supports both English and Spanish.  
++The following code sample shows how to configure `localeFilters`
++for an app that supports English, Spanish, Simplified Chinese, and Traditional
++Chinese with Taiwan and Hong Kong variants:
+ 
+ ### Groovy
+ 
+ ```groovy
+ android {
+-    defaultConfig {
+-        ...
+-        resConfigs "en", "es"
++    androidResources {
++        localeFilters += ["en", "es", "b+zh+Hans", "b+zh+Hant", "zh-rTW", "zh-rHK"]
+     }
+ }
+ ```
+@@ -130,13 +225,24 @@ android {
+ 
+ ```kotlin
+ android {
+-    defaultConfig {
+-        ...
+-        resConfigs("en", "es")
++    androidResources {
++        localeFilters += listOf("en", "es", "b+zh+Hans", "b+zh+Hant", "zh-rTW", "zh-rHK")
+     }
+ }
+ ```
+-Due to the way the build system merges resources from your app and its dependencies, you must specify supported languages in this way to ensure that user language settings are received correctly.
++
++Use Android resource qualifier syntax (such as `b+zh+Hans` and
++`zh-rHK`) in `localeFilters`. If you use an Android
++Gradle plugin version lower than 8.8, specify the same values with the
++deprecated `resourceConfigurations` property in
++`defaultConfig` instead.
++
++For apps targeting Android 13 (API level 33) and higher, also enable
++`generateLocaleConfig = true` so Android Studio and the Android
++Gradle plugin automatically generate your per-app language configuration using
++the filtered locale set. For details, see
++[Enable
++automatic per-app language support](https://developer.android.com/guide/topics/resources/app-languages#auto-localeconfig).
+ 
+ ### LocaleList API
+ 
+@@ -171,7 +277,7 @@ For example, Android 7.0 and higher includes support for
+ 27 Arabic locales. These locales can share most resources,
+ but some prefer ASCII digits, while others prefer native digits. For example,
+ when you want to create a sentence with a digit variable, such as
+-"Choose a 4 digit pin", use formatters as shown below:  
++"Choose a 4 digit pin", use formatters as shown below:
+ 
+ ```
+  format(locale, "Choose a %d-digit PIN", 4)
