@@ -1,0 +1,84 @@
+diff --git a/docs/tools/agents/android-cli/commands/analyze.md b/docs/tools/agents/android-cli/commands/analyze.md
+index acec506f..7d9dbe71 100644
+--- a/docs/tools/agents/android-cli/commands/analyze.md
++++ b/docs/tools/agents/android-cli/commands/analyze.md
+@@ -17,7 +17,7 @@ android analyze [-h] [--analysis=PARAM] [--format=PARAM] <path>
+ 
+ ## Options
+ 
+-- `--analysis=PARAM` - Analysis category to filter output (basic, optimization). Supports comma-separated values (default: all).
++- `--analysis=PARAM` - Analysis category to filter output (basic, permissions, optimization). Supports comma-separated values (default: all).
+ - `-f,--format=PARAM` - Output format: json, textproto. If omitted, output is formatted for human readability.
+ - `-h,--help` - Shows the help message for the specified command.
+ 
+@@ -41,8 +41,8 @@ detailed build, structure, and performance metadata.
+ 
+ `android analyze` supports both application packages and library archives:
+ 
+-- **Android App Bundles (`.aab`) and APKs (`.apk`)**: Evaluates application-level metadata, compilation configurations, DEX characteristics, and optimization outputs.
+-- **Android Archives (`.aar`) and Java Archives (`.jar`)**: Evaluates library-level metadata, DEX compilation metrics, keep rule impact, and bundled native components.
++- **Android App Bundles (`.aab`) and APKs (`.apk`)**: Evaluates application-level metadata, declared permissions, compilation configurations, DEX characteristics, and optimization outputs.
++- **Android Archives (`.aar`) and Java Archives (`.jar`)** : Evaluates library-level metadata, declared permissions (`.aar` only), DEX compilation metrics, keep rule impact, and bundled native components.
+ 
+ ### Analysis Categories (`--analysis`)
+ 
+@@ -54,11 +54,25 @@ By default, all available analysis categories are performed. Use
+   Reports application identification details (e.g., package name, version name,
+   and version code for applications).
+ 
++- **`permissions`** : Permissions declared in the manifest:
++  Lists the full names of the permissions that the artifact's manifest declares
++  with `<uses-permission>` or `<uses-permission-sdk-23>` (e.g.,
++  `android.permission.INTERNET`). A permission that is declared for some API
++  levels only (`android:maxSdkVersion`, or `<uses-permission-sdk-23>`) is listed
++  with them, and one that is declared more than once is listed once for each
++  range of API levels. `android:minSdkVersion` isn't taken into account: only
++  Android 14 (API level 34) and higher read it. For an app bundle, it lists the
++  permissions of all its modules. Available for `.aab`, `.apk`, and `.aar`
++  files; a `.jar` file has no manifest. In an `.aar` file, an element that
++  removes a permission from the apps that use the library
++  (`tools:node="remove"`) isn't listed. A file whose manifest is missing or
++  can't be read is an error.
++
+ - **`optimization`**: Compiler optimizations, DEX sizes, and code-shrinking
+   metadata:
+ 
+   - **For applications (`.aab`, `.apk`)**: Reports Android Gradle Plugin (AGP) version, uncompressed DEX size, R8 shrinking and optimization settings and percentages, R8 resource optimization status, and DEX marker metadata.
+-  - **For libraries (`.aar`, `.jar`)** : Reports D8 and R8 DEX sizes, keep ratio, item collection summaries (kept vs. total classes, methods, and fields), used and unused package-wide keep rules with impact radius, blocked consumer keep rules, packaged native libraries (`.so` files), and warnings for detected optimization antipatterns.
++  - **For libraries (`.aar`, `.jar`)** : Reports D8, R8, and bundled DEX sizes, keep ratio, item collection summaries (kept vs. total classes, methods, and fields), used and unused package-wide keep rules with impact radius, blocked consumer keep rules, packaged native libraries (`.so` files), and warnings for detected optimization antipatterns.
+ 
+ ### Output Formatting (`-f, --format`)
+ 
+@@ -80,6 +94,32 @@ Analyze multiple artifacts together:
+ android analyze app-release.apk library.aar
+ ```
+ 
++List the permissions that an APK declares, and output the results as JSON:
++
++```bash
++android analyze --analysis=permissions -f json app-release.apk
++```
++
++Sample JSON output:
++
++```json
++{
++  "results": [
++    {
++      "artifactPath": "app-release.apk",
++      "permissions": [
++        {
++          "name": "android.permission.INTERNET"
++        },
++        {
++          "name": "android.permission.POST_NOTIFICATIONS"
++        }
++      ]
++    }
++  ]
++}
++```
++
+ Analyze an AAB and output the results as JSON:
+ 
+ ```bash

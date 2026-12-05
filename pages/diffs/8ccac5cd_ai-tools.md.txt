@@ -1,0 +1,25 @@
+diff --git a/docs/ai-tools.md b/docs/ai-tools.md
+index 1777cdea..fadb47ef 100644
+--- a/docs/ai-tools.md
++++ b/docs/ai-tools.md
+@@ -24,9 +24,9 @@ Equip your favorite tools---including Claude Code, Cursor, and custom scripts---
+ 
+ ### [Automate end to end](https://antigravity.google/docs/build-with-google/#android-cli)
+ 
+-Orchestrate autonomous, multi-turn development workflows using Google Antigravity 2.0, with integrated Android CLI and skills for expert Android app development. [![](http://developer.android.com/static/images/ai-tools/spotlight-idea-to-production.png)](http://developer.android.com/ai-in-android.md.txt)
++Orchestrate autonomous, multi-turn development workflows using Google Antigravity 2.0, with integrated Android CLI and skills for expert Android app development. [![](http://developer.android.com/static/images/ai-tools/spotlight-idea-to-production.png)](http://developer.android.com/ai-in-android)
+ 
+-### [From idea to production](http://developer.android.com/ai-in-android.md.txt)
++### [From idea to production](http://developer.android.com/ai-in-android)
+ 
+ Easily open apps you build with Android CLI in Android Studio, where visual editors, live Compose previews, integrated emulator tests, and AI assistance help you scale to production.
+ 
+@@ -44,7 +44,7 @@ Build high quality Android apps with Antigravity and Android CLI. Connect your A
+ 
+ ### Ship with Android Studio
+ 
+-Apps you build with Android CLI can be easily opened in Android Studio, where visual editors, design tools, debuggers, and AI assistance help you scale to production. [Build in Android Studio](http://developer.android.com/studio.md.txt)
++Apps you build with Android CLI can be easily opened in Android Studio, where visual editors, design tools, debuggers, and AI assistance help you scale to production. [Build in Android Studio](http://developer.android.com/studio)
+ 
+ ## Featured agentic workflows
+ 

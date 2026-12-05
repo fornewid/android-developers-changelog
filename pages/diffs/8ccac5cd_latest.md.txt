@@ -1,0 +1,59 @@
+diff --git a/docs/blog/latest.md b/docs/blog/latest.md
+index 22a7d61f..a3f9a65a 100644
+--- a/docs/blog/latest.md
++++ b/docs/blog/latest.md
+@@ -9,6 +9,16 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 04 Dec 2026 04 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_178_The_First_Beta_of_Android_18_DESIGN_Header_and_metadata_6c20f654c2_13fsc9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [The first beta of Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt) Today we're releasing the first beta of Android 18, continuing our work to build a platform that prioritizes privacy, security, and refined performance. This build kicks off our biweekly Android 18 Beta release cycle, running in parallel with the conclusion of the Android 17 QPR3 Beta program.
++  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 13 min read
++  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
++  - [#beta](https://developer.android.com/blog/topics/beta.md.txt)
++  - [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
++  - +1 ↩
+ - [![View Daniel Galpin's profile](https://developer.android.com/static/blog/assets/dgalpin_30033d2d42_16cSIX.webp)](https://developer.android.com/blog/authors/daniel-galpin.md.txt) 03 Dec 2026 03 Dec 2026 ![](https://developer.android.com/static/blog/assets/Strapi_Hero_White_e4dbee04d8_j_D3_SM_0baf8c8115_ZgOTyt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Android 17 QPR2 is live in AOSP](https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp.md.txt)
+@@ -153,13 +163,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+   [arrow_forward](https://developer.android.com/blog/posts/grab-r8-profile-guided-optimization-anr-startup-time.md.txt) Grab is Southeast Asia's leading superapp, offering deliveries, mobility, and financial services to millions of users across eight countries through a single app.
+   [Ajesh Pai](https://developer.android.com/blog/authors/ajesh-pai.md.txt), [Nguyen Van Minh](https://developer.android.com/blog/authors/nguyen-van-minh.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) • 5 min read
+   - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
+-- [![View Jason Buchel's profile](https://developer.android.com/static/blog/assets/unnamed_25_28af9250eb_I4mHO.webp)](https://developer.android.com/blog/authors/jason-buchel.md.txt) 13 Oct 2026 13 Oct 2026 ![](https://developer.android.com/static/blog/assets/Blog_0140_strapi_8d85f71a6e_ZvGJv2.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Bringing our latest frontier model to Android Developers](https://developer.android.com/blog/posts/bringing-gemini-4-argon-to-android-agentic-engineering-antigravity-cli.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/bringing-gemini-4-argon-to-android-agentic-engineering-antigravity-cli.md.txt) As agentic development accelerates, Android engineering is reaching an exciting new frontier: moving from assistive code completion to agents executing end-to-end under your direction. You have total choice and flexibility in the models and agents you use.
+-  [Jason Buchel](https://developer.android.com/blog/authors/jason-buchel.md.txt) • 3 min read
+-  - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
+ <button class="adb--button adb--standard adb--outlined adb--disabled adb--global-hover-button astro-vnzlvqnm" disabled=""> arrow_back </button>
+ 
+ #### Page 1
+@@ -190,6 +193,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Mobile App Development](https://developer.android.com/blog/topics/mobile-app-development.md.txt)
+ - [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
+ - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)
++- [#beta](https://developer.android.com/blog/topics/beta.md.txt)
+ - [#AppFunctions](https://developer.android.com/blog/topics/app-functions.md.txt)
+ - [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
+ - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+@@ -206,7 +210,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Now In Android](https://developer.android.com/blog/topics/now-in-android.md.txt)
+ - [#Android 16](https://developer.android.com/blog/topics/android-16.md.txt)
+ - [#Large Screens](https://developer.android.com/blog/topics/large-screens.md.txt)
+-- [#beta](https://developer.android.com/blog/topics/beta.md.txt)
+ - [#Generative AI](https://developer.android.com/blog/topics/generative-ai.md.txt)
+ - [#Developer Preview](https://developer.android.com/blog/topics/developer-preview.md.txt)
+ - [#Unity](https://developer.android.com/blog/topics/unity.md.txt)
+@@ -250,6 +253,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
+ - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)
+ - [#aosp](https://developer.android.com/blog/topics/aosp.md.txt)
++- [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
+ - [#authentication](https://developer.android.com/blog/topics/authentication)
+ - [#CredentialManager](https://developer.android.com/blog/topics/credential-manager)
+ - [#Layouts](https://developer.android.com/blog/topics/layouts)

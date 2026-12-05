@@ -1,0 +1,32 @@
+diff --git a/docs/blog/topics/android/3.md b/docs/blog/topics/android/3.md
+index 0e57f4b8..09a23452 100644
+--- a/docs/blog/topics/android/3.md
++++ b/docs/blog/topics/android/3.md
+@@ -8,6 +8,13 @@ source: md.txt
+ 
+ # #Android
+ 
++- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 12 May 2026 12 May 2026 ![](https://developer.android.com/static/blog/assets/Tas_Developers_cut_Strapi_3636223c9c_DKPLL.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Building for the Intelligence System on Android](https://developer.android.com/blog/posts/building-for-the-intelligence-system-on-android.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/building-for-the-intelligence-system-on-android.md.txt) Announced today during The Android Show, Android is transitioning from an operating system to an intelligence system, creating more opportunities for engagement with your apps.
++  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 4 min read
++  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+ - [![View Vijaya Kaza's profile](https://developer.android.com/static/blog/assets/Vijaya_Kaza_38a0089092_2tkw6z.webp)](https://developer.android.com/blog/authors/vijaya-kaza.md.txt) 07 May 2026 07 May 2026 ![](https://developer.android.com/static/blog/assets/260429_A_look_ahead_to_2026_Banner_Strapi_2000_x_1000_px_b302a5104a_VJ4Tk.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [A look ahead: Making it easier and faster to publish safer apps](https://developer.android.com/blog/posts/a-look-ahead-making-it-easier-and-faster-to-publish-safer-apps.md.txt)
+@@ -48,13 +55,6 @@ source: md.txt
+   [Matthew Forsythe](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) • 2 min read
+   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+   - [#identity](https://developer.android.com/blog/topics/identity.md.txt)
+-- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 20 May 2025 20 May 2025 ![](https://developer.android.com/static/blog/assets/IO_25_Blog_Hero_Template_Art_Long_01_126026f6a9_ZPukDs.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Updates to the Android XR SDK: Introducing Developer Preview 2](https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-2.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-2.md.txt) Since launching the Android XR SDK Developer Preview alongside Samsung, Qualcomm, and Unity last year, we've been blown away by all of the excitement we've been hearing from the broader Android community.
+-  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 4 min read
+-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+ [arrow_back](https://developer.android.com/blog/topics/android/2.md.txt)
+ 
+ #### Page 3

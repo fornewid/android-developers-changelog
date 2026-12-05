@@ -1,5 +1,1171 @@
 [
   {
+    "date": "2026-12-05T15:09:21Z",
+    "commit_hash": "8ccac5cd",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/behavior-changes-all\" target=\"_blank\">Behavior changes: all apps</a>",
+        "path": "about/versions/17/behavior-changes-all.md",
+        "summary": "The documentation for Android 17 behavior changes has been updated to reflect a new exit reason API. Starting in Android 17 QPR2 (API level 37.2), developers can directly use the new `REASON_MEMORY_LIMITER` exit reason via `ApplicationExitInfo.getReason()` rather than parsing the description string for \"MemoryLimiter:AnonSwap\" as required in earlier Android 17 releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_behavior-changes-all.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18\" target=\"_blank\">Android Developers</a>",
+        "path": "about/versions/18.md",
+        "summary": "This new documentation page introduces the Android 18 Beta release, providing developers with essential resources for testing, app migration, and feedback. It serves as the primary hub for accessing early preview builds, behavior changes, and new platform features.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/devices\" target=\"_blank\">Android 18 Beta devices</a>",
+        "path": "about/versions/18/devices.md",
+        "summary": "This new documentation page provides information on how to access the Android 18 Beta, detailing eligible Google Pixel devices and partner availability. It matters for developers and early adopters looking to test their apps on the upcoming Android platform.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/download-ota\" target=\"_blank\">OTA images for Google Pixel</a>",
+        "path": "about/versions/18/download-ota.md",
+        "summary": "Added documentation for downloading Android 18 OTA images to recover or update supported Pixel devices, providing necessary build details, checksums, and terms of service.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/download\" target=\"_blank\">Factory images for Google Pixel</a>",
+        "path": "about/versions/18/download.md",
+        "summary": "Added documentation for downloading and flashing Android 18 factory images onto supported Google Pixel devices. This provides developers with essential instructions for manual setup, using the Android Flash Tool, and returning to public builds.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/features-and-changes\" target=\"_blank\">New features and behavior changes</a>",
+        "path": "about/versions/18/features-and-changes.md",
+        "summary": "This document outlines new developer-facing features, API behavior modifications, and requirements for Android 18, detailing how updates affect apps universally or when targeting the new SDK version.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/feedback\" target=\"_blank\">Android Developers</a>",
+        "path": "about/versions/18/feedback.md",
+        "summary": "Added a new feedback guide for Android 18 detailing how developers can report bugs, submit feature requests, and use channels like the Google Issue Tracker and the Android Beta Feedback app.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/get\" target=\"_blank\">Get Android 18</a>",
+        "path": "about/versions/18/get.md",
+        "summary": "This new documentation page explains how developers can acquire and set up Android 18 using Google Pixel devices, the Android Emulator, or Generic System Images (GSIs). It provides essential setup instructions for testing apps against the new platform version.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/gsi-release-notes\" target=\"_blank\">Android 18 GSI binaries and release notes</a>",
+        "path": "about/versions/18/gsi-release-notes.md",
+        "summary": "Added the Android 18 Generic System Image (GSI) release notes documentation, providing developers with essential download links, installation instructions, advisories, and known issues for app testing on supported Treble-compliant devices.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/migration\" target=\"_blank\">Migrate apps to Android 18</a>",
+        "path": "about/versions/18/migration.md",
+        "summary": "This new documentation page provides a migration and testing guide for Android 18, detailing the two-phase process for ensuring app compatibility and updating target SDK versions to adopt new platform features.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/overview\" target=\"_blank\">Android Beta for developers</a>",
+        "path": "about/versions/18/overview.md",
+        "summary": "This new documentation page provides a comprehensive overview of the Android 18 Beta program, detailing its milestones, release phases, available testing tools, and support resources to help developers prepare their apps for the next Android version.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/release-notes\" target=\"_blank\">Release notes</a>",
+        "path": "about/versions/18/release-notes.md",
+        "summary": "This new documentation page outlines Android 18 Beta 1, detailing major platform changes including memory management updates, ART improvements, and Photo Picker customizations.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/setup-sdk\" target=\"_blank\">Set up the Android 18 SDK</a>",
+        "path": "about/versions/18/setup-sdk.md",
+        "summary": "This new documentation page provides instructions on how to set up the Android 18 SDK in Android Studio, update build configurations (`compileSdkPreview` and `targetSdkPreview`), and test apps against Android 18 behavior changes.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/api-contracts\" target=\"_blank\">API contracts and Java interoperability</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-decision/references/api-contracts.md",
+        "summary": "Updated the API contracts documentation for ML Kit GenAI decision-making by explicitly adding language identifiers (such as kotlin and java) to code blocks, updating frontmatter metadata URLs and sources, and refining minor list formatting without altering the underlying SDK signatures.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_api-contracts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/edge-triage-and-calibration\" target=\"_blank\">Edge triage, question phrasing, and probability calibration</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-decision/references/edge-triage-and-calibration.md",
+        "summary": "The changes in the edge-triage-and-calibration documentation are primarily trivial, consisting of markdown formatting adjustments, line wrap corrections, and the addition of a language specifier to a code block. Because these edits do not introduce substantive technical updates to the instructions or APIs, no meaningful documentation changes occurred.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_edge-triage-and-calibration.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started\" target=\"_blank\">Get started with Prompt API</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started.md",
+        "summary": "Updated the ML Kit GenAI Prompt API documentation to reference version 1.0.0 (moving out of beta), corrected API reference links, updated Java code snippets for multimodal input to use Content.Builder, added the `topP` parameter to the optional configurations, and clarified token limit and context window limitations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_get-started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/prefix-caching\" target=\"_blank\">Optimize inference speed with prefix caching</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/references/prefix-caching.md",
+        "summary": "Updated the prefix caching documentation to correct code snippets, fix broken links in bullet points, and update Java API references such as switching `PrefixCache` to `CachedContext` and adding the initialization of `CachesFutures`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_prefix-caching.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/prompt-optimization\" target=\"_blank\">Optimize prompts for the ML Kit Prompt API</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/references/prompt-optimization.md",
+        "summary": "Updated the prompt-optimization documentation to wrap unoptimized and optimized prompt examples in proper markdown code blocks (text fences). This improves readability and correctly formats the prompt text blocks across the ML Kit GenAI prompt API reference guide.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_prompt-optimization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/structured-output\" target=\"_blank\">Generate structured output</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/references/structured-output.md",
+        "summary": "Updated the ML Kit GenAI Prompt API documentation to reflect changes in feature availability checks (transitioning to `generativeModel.getAvailableFeatures()`), updated the schema compiler dependency version to stable `1.0.0`, and revised error codes, finish reasons, and exception handling logic to match the latest SDK updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_structured-output.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/skill\" target=\"_blank\">Implement ML Kit GenAI Prompt API</a>",
+        "path": "agents/skills/device-ai/ml-kit-genai-prompt-api/skill.md",
+        "summary": "Updated the ML Kit GenAI Prompt API documentation to include explicit dependency requirements (such as `com.google.mlkit:genai-prompt` and `com.google.mlkit:genai-schema`), corrected reference links to point to local markdown files, updated API availability check code snippets for structured output, and added a new section covering function calling features and `AppFunctionTools` integration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/mlkit-agent-api/references/session_lifecycle\" target=\"_blank\">Session lifecycle and ephemeral execution reference</a>",
+        "path": "agents/skills/device-ai/mlkit-agent-api/references/session_lifecycle.md",
+        "summary": "Updated the ML Kit GenAI Agent API session lifecycle documentation to include cross-restart session persistence via `AgentSessionStore`, automatic history compaction using `AgentCompactionConfig`, history retrieval via `session.getHistory()`, and updated resource cleanup behaviors.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_session_lifecycle.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/mlkit-agent-api/references/tools_and_functions\" target=\"_blank\">Local tools and function calling reference</a>",
+        "path": "agents/skills/device-ai/mlkit-agent-api/references/tools_and_functions.md",
+        "summary": "Updated the AppFunctions API documentation to reflect architectural changes requiring tool classes to extend an abstract `AppFunctionService` subclass annotated with `@AppFunctionServiceEntryPoint`. The updates also add instructions for registering the generated service and XML metadata in the `AndroidManifest.xml` file, and clarify requirements for `@AppFunctionSerializable(isDescribedByKDoc = true)` annotations starting from `1.0.0-beta01+`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_tools_and_functions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/mlkit-agent-api/skill\" target=\"_blank\">ML Kit GenAI Agent API</a>",
+        "path": "agents/skills/device-ai/mlkit-agent-api/skill.md",
+        "summary": "Updated dependencies to `com.google.mlkit:genai-agent:1.0.0-alpha2` and `androidx.appfunctions:appfunctions:1.0.0-rc01` (adding KSP compiler support), along with the necessary `minSdk 26` and `compileSdk 37` requirements. Expanded documentation and code examples to cover advanced session management features such as history inspection (`getHistory`), cross-restart persistence (`AgentSessionStore`), and automatic history compaction (`AgentCompactionConfig`). In addition, updated AppFunctions definitions to use KSP-generated service entry points (`AppFunctionService`, `AppFunctionServiceEntryPoint`), added corresponding `AndroidManifest.xml` service configurations, and updated `@AppFunctionSerializable` usage to require KDoc descriptions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/devtools/android-cli/skill\" target=\"_blank\">Journey: <Name of the journey></a>",
+        "path": "agents/skills/devtools/android-cli/skill.md",
+        "summary": "Updated the `android-cli` skill documentation to reflect new layout parsing properties (`package`, `disabled`), added `permissions` to the `analyze` command options, introduced build configuration parameters (`--build-system`, `--build-working-dir`, `--build-workspace`) across `build`, `install`, and `run` commands, added a `release` command to `preview`, and removed Compose preview commands from the `studio` command set.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai-tools\" target=\"_blank\">Start with an idea. Build with AI. Ship on Android</a>",
+        "path": "ai-tools.md",
+        "summary": "Updated documentation links in \"ai-tools.md\" by removing the \".md.txt\" file extensions from target URLs, ensuring users are directed to the correct web pages instead of raw text versions. This improves navigation and consistency across the AI tools documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_ai-tools.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/android-performance-analyzer/agentic\" target=\"_blank\">Agentic analysis</a>",
+        "path": "android-performance-analyzer/agentic.md",
+        "summary": "Updated the icon asset URL for the 'Ask AI' button within the trace view documentation to reflect the new Gemini logo branding, ensuring visual accuracy for developers following the instructions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_agentic.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/bench\" target=\"_blank\">Android Bench</a>",
+        "path": "bench.md",
+        "summary": "Updated the benchmark documentation to include new long-horizon task results and per-task performance breakdowns for Gemini 4 Neon and GPT 6.2 Astra, while adding antigravity-cli to the agent filter list. This documentation update provides developers with recent performance metrics and validation details for these newer models.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_bench.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/bench/archive\" target=\"_blank\">Android Bench</a>",
+        "path": "bench/archive.md",
+        "summary": "Added a new benchmark archive entry for November 25th, 2026, containing historical LLM performance data, pass rates, completion metrics, and per-task results for models such as Claude Fable 5.2 and Claude Sonnet 5.5.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_archive.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/bench/changelog\" target=\"_blank\">Android Bench</a>",
+        "path": "bench/changelog.md",
+        "summary": "The changelog documentation was updated to include new AI model benchmark results for December 2nd, 2026—featuring new additions from OpenAI (GPT 6.2 Astra, GPT 6.2 Sol) and Gemini—while cleaning up and standardizing the formatting of previous entries across older dates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_changelog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android Developers' Blog</a>",
+        "path": "blog.md",
+        "summary": "Updated the Android Developers' Blog documentation to feature the announcement of the first beta of Android 18. This change replaces the previous Android Dev Summit post with details about the new Android 18 release cycle, privacy and security focuses, and associated topics.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/matthew-mccullough\" target=\"_blank\">Matthew McCullough</a>",
+        "path": "blog/authors/matthew-mccullough.md",
+        "summary": "Updated Matthew McCullough's author documentation to reflect an increased post count from 18 to 19, including the addition of a new post about the first beta of Android 18, the removal of an older post regarding Gemma 4, and an update to the total page count.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_matthew-mccullough.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/matthew-mccullough/2\" target=\"_blank\">Matthew McCullough</a>",
+        "path": "blog/authors/matthew-mccullough/2.md",
+        "summary": "Updated Matthew McCullough's author post index to include a new blog post about 'Gemma 4: The new standard for local agentic intelligence on Android' and updated the total page count from 3 to 4.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/matthew-mccullough/3\" target=\"_blank\">Matthew McCullough</a>",
+        "path": "blog/authors/matthew-mccullough/3.md",
+        "summary": "Updated Matthew McCullough's author profile page to include a new blog post about Android XR (\"Start building for glasses, new devices for Android XR and more in The Android Show | XR Edition\"), adjusted the total post count to 19, paginated older entries, and updated the page navigation limits to span across 4 pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/matthew-mccullough/4\" target=\"_blank\">Matthew McCullough</a>",
+        "path": "blog/authors/matthew-mccullough/4.md",
+        "summary": "This new documentation page lists blog posts authored by Matthew McCullough, specifically highlighting the launch of the Android XR SDK Developer Preview. It provides developers with direct links to explore extended reality (XR) platform updates and related product news.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news.md",
+        "summary": "The product news documentation was updated to include the announcement of the first beta release of Android 18, detailing its biweekly release cycle and focus on privacy and performance, while removing an older article regarding Google Play buyer reach expansion.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_product-news.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/10\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/10.md",
+        "summary": "The product news blog index was updated to include a new post regarding Android for Cars (\"What's new in Android for Cars: Unifying platforms and unlocking premium experiences\") while removing an older entry about the Jetpack Telecom VoIP alpha release, keeping the product news feed current for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/11\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/11.md",
+        "summary": "Updated the Product News blog category page by adding a new post entry for Jetpack Telecom v1.1.0 alpha (bringing native visibility to VoIP apps) and removing an older post entry regarding Android 17 Beta 4 to keep the feed current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/12\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/12.md",
+        "summary": "The product news blog index was updated to include the announcement for 'The Fourth Beta of Android 17' by Daniel Galpin, marking the final scheduled beta for stability testing, while removing an older post regarding Android Studio support for Gemma 4.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_12.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/13\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/13.md",
+        "summary": "Updated the product news blog listing by adding a new post about Android Studio supporting Gemma 4 for agentic coding and removing an older post regarding the privacy-first contact picker.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_13.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/14\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/14.md",
+        "summary": "Added a new blog post entry for the \"Contact Picker: Privacy-First Contact Sharing\" feature by Roxanna Aliabadi Walker, and removed an older post regarding \"Android Bench\" from the Product News category page to keep the listing up-to-date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_14.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/15\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/15.md",
+        "summary": "Updated the Product News blog category index by adding a new post about Android Bench for AI-assisted development and removing an older post regarding intelligent OS AI agents.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_15.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/16\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/16.md",
+        "summary": "Updated the Product News blog category index (page 16) by adding a new post titled 'The Intelligent OS: Making AI agents more helpful for Android apps' by Matthew McCullough, and removing an older entry regarding 'The Embedded Photo Picker'. This keeps the product news feed current with the latest developer content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/17\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/17.md",
+        "summary": "Updated the Product News category page (page 17) to include a new blog post about \"The Embedded Photo Picker\" authored by Roxanna Aliabadi Walker and Yacine Rezgui, while removing an older post regarding Androidify on Wear OS. This ensures the product news feed reflects the latest developer content and announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/18\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/18.md",
+        "summary": "The product news blog index was updated to include a new post about bringing Androidify to Wear OS using watch face push, while removing an older post regarding Android and Google Play security. This keeps the product news feed current with the latest platform announcements and feature releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_18.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/19\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/19.md",
+        "summary": "The product news blog index was updated to include a new post titled \"Building a safer Android and Google Play, together\" by Matthew Forsythe and Ron Aquino, while removing an older entry about the stability of Jetpack Navigation 3.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_19.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/2\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/2.md",
+        "summary": "Updated the product news blog listing by adding a new post about expanding buyer reach across new surfaces with Google Play by Phalene Gowling and Rejane França, and removing an older post regarding contacts on Android.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/20\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/20.md",
+        "summary": "The product news blog index was updated to include the announcement of Jetpack Navigation 3 reaching stable status, while older entries like the Fall episode of The Android Show were removed. This keeps the product news feed current with the latest library releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_20.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/21\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/21.md",
+        "summary": "The product news blog index was updated to include a new post about the Fall episode of The Android Show—covering agentic experiences in Android Studio, new AI APIs, and Android XR—while removing an older post regarding CameraX 1.5 feature combinations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_21.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/22\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/22.md",
+        "summary": "Added a new blog post entry for CameraX 1.5 detailing feature combinations and removed an older entry for Media3 preloading Part 1, updating the product news category listing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_22.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/23\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/23.md",
+        "summary": "Added a new blog post entry to the Product News category titled 'Elevating media playback: Introducing preloading with Media3 - Part 1' by Mayuri Khinvasara Khabya. This update highlights new media preloading capabilities in Media3 aimed at improving playback startup times and user experience.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_23.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/3\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/3.md",
+        "summary": "Updated the Product News category page by adding a new post regarding changes to contact management permissions (\"A more reliable way to add and edit contacts on Android\") and removing an older post about AI agents in Android Studio.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/4\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/4.md",
+        "summary": "Added a new product news blog post about supporting custom AI coding agents in Android Studio, and removed an older post regarding Android Studio Quail 4. This update keeps the product news category current with the latest AI integration features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/5\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/5.md",
+        "summary": "Updated the Product News category page by adding a new post about Android Studio Quail 4 and Gemma 4 features by Amman Asfaw, while removing an older post regarding the Jetpack Compose August '26 release by Nick Butcher. This keeps the product news listing fresh and up to date with the latest releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/6\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/6.md",
+        "summary": "Updated the product news category page to add the latest blog post regarding the Jetpack Compose August '26 release by Nick Butcher and remove an older entry for Android Studio Quail 2.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/7\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/7.md",
+        "summary": "Updated the product news blog index to include the stable release announcement for Android Studio Quail 2 (featuring concurrent agentic workflows and memory leak profiling) while removing the older Android 17 release post. This keeps the product news category page fresh and aligned with current developer tool releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/8\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/8.md",
+        "summary": "The product news blog index was updated to add the announcement post for Android 17 by Matthew McCullough and remove an older post about adaptive development by Fahd Imtiaz. This keeps the product news category feed up to date with the latest platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/9\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/9.md",
+        "summary": "Updated the product news blog listing by adding a new post on \"Adaptive development for the expanding Android ecosystem\" highlighting the shift toward adaptive-first development with Android 17, while removing an older post regarding Android for Cars updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest.md",
+        "summary": "Added an announcement for the release of the first beta of Android 18, detailing its biweekly release cycle and focus on privacy, security, and performance. In addition, topic tags for Android 18 and beta were updated across the documentation pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_latest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "Updated the latest blog list by adding a post on new tools and programs for Google Play success by Paul Feng, removing an older #WeArePlay community post, and adjusting topic tags to include Android 18 while repositioning the beta tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "Added a new #WeArePlay blog post entry highlighting finance apps and games developers, alongside updates to the topic tags list including the addition of the #Android 18 tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/2\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/2.md",
+        "summary": "Updated the latest blog listings to include a new post on bringing frontier AI models and agentic engineering to Android developers by Jason Buchel, while removing an older Tinder case study. Additionally, minor tag updates were made, such as adding Android 18 and adjusting the placement of the beta tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "Updated the latest blog list to include a new case study on how Tinder reduced app cold starts using the R8 Configuration Analyzer, removed an older post regarding Google Play billing choices, and adjusted topic tag lists to include 'Android 18'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "Updated the latest blog listings to include a new post regarding expanded billing choices and lower fees on Google Play by Paul Feng, while removing an older entry for the Android XR SDK Developer Preview 4. Additionally, minor tag updates were made to include the #Android 18 topic and adjust the positioning of the #beta tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "Updated the latest blog listings to include the Android XR SDK Developer Preview 4 announcement, removed an older post regarding Android Studio Panda 3, and adjusted tag lists to include Android 18 and beta topics.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "Updated the latest blog index page to include an announcement for Android Studio Panda 3, highlighting increased guidance and control over agent mode. Additionally, older entries such as the WHOOP case study were removed, and topic tags were updated to include references to Android 18 and beta topics.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "The Android blog directory was updated to include a new case study detailing how WHOOP reduced excessive partial wake lock sessions by over 90%, removed an older post about Media3 1.9.0 updates, and updated the sidebar topic tags by adding '#Android 18' and repositioning '#beta'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "Updated the latest Android blog entries by adding an announcement for Media3 1.9.0 and removing an older performance guide post. Additionally, topic tags were reorganized, including the addition of the '#Android 18' tag and repositioning of the '#beta' tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/9\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/9.md",
+        "summary": "Updated the Android blog's latest feed to include a new performance leveling guide post by Alice Yuan, removed an older post regarding Google Play tools by Paul Feng, and updated the available topic tags by adding Android 18 and beta tags while reorganizing tag positions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/17-things-to-know-for-android-developers-at-google-i-o\" target=\"_blank\">17 Things to know for Android developers at Google I/O!</a>",
+        "path": "blog/posts/17-things-to-know-for-android-developers-at-google-i-o.md",
+        "summary": "Updated the 'Continue reading' section of the Android developer blog post to feature the newly released Android 18 first beta announcement while removing the older Android 17 release post.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_17-things-to-know-for-android-developers-at-google-i-o.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/a-new-era-for-choice-and-openness\" target=\"_blank\">A new era for choice and openness</a>",
+        "path": "blog/posts/a-new-era-for-choice-and-openness.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to include a reference to the first beta of Android 18 while removing an older entry regarding Google Play adaptive quality standards. This keeps the recommended reading list current with the latest Android release news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_a-new-era-for-choice-and-openness.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations\" target=\"_blank\">Accelerating your insights with faster, smarter monetization data and recommendations</a>",
+        "path": "blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to include a recent announcement about the first beta of Android 18 while removing an older entry regarding Android developer verification. This ensures readers are directed to the most current Android platform releases and developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp\" target=\"_blank\">Android 17 QPR2 is live in AOSP</a>",
+        "path": "blog/posts/android-17-qpr-2-is-live-in-aosp.md",
+        "summary": "Updated documentation links for ApplicationExitInfo.AnrInfo reference pages to include proper markdown extensions and refreshed the \"Continue reading\" blog post recommendations at the end of the article, adding the announcement for the first Android 18 beta.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_android-17-qpr-2-is-live-in-aosp.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-bench-2-0-pushing-the-frontier-with-challenging-long-horizon-tasks\" target=\"_blank\">Android Bench 2.0: Pushing the frontier with challenging long-horizon tasks</a>",
+        "path": "blog/posts/android-bench-2-0-pushing-the-frontier-with-challenging-long-horizon-tasks.md",
+        "summary": "The blog post's 'continue reading' recommendations section was updated to include a reference to the first beta of Android 18 while removing a card for the Android CLI device streaming and skills post. This keeps the related reading links up-to-date with recent platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_android-bench-2-0-pushing-the-frontier-with-challenging-long-horizon-tasks.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-devices-extend-seamlessly-to-connected-displays\" target=\"_blank\">Android devices extend seamlessly to connected displays</a>",
+        "path": "blog/posts/android-devices-extend-seamlessly-to-connected-displays.md",
+        "summary": "Updated the 'Continue reading' section of the blog post by adding a reference to the first beta of Android 18 and removing an older entry regarding Android developer verification. This keeps the related articles list current with recent developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_android-devices-extend-seamlessly-to-connected-displays.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-intelligence-system-in-app-agents-ads\" target=\"_blank\">What's new in intelligent apps at the Android Developer Summit</a>",
+        "path": "blog/posts/android-intelligence-system-in-app-agents-ads.md",
+        "summary": "The 'Continue reading' section of the blog post was updated to include a reference to the first beta of Android 18 while removing an older entry about Android developer verification. This keeps the recommended reading list current with recent platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_android-intelligence-system-in-app-agents-ads.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-studio-otter-2-feature-drop-is-stable\" target=\"_blank\">Android Studio Otter 2 Feature Drop is stable!</a>",
+        "path": "blog/posts/android-studio-otter-2-feature-drop-is-stable.md",
+        "summary": "This update fixes a broken download link by removing the '.md.txt' extension from the Android Studio download URL and replaces a 'Continue reading' recommendation from an older Android 17 QPR2 post to the newly announced Android 18 first beta post.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_android-studio-otter-2-feature-drop-is-stable.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/beyond-the-app-google-play-buyer-reach\" target=\"_blank\">Beyond the app: Expanding buyer reach across new surfaces with Google Play</a>",
+        "path": "blog/posts/beyond-the-app-google-play-buyer-reach.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to remove an older entry about Android developer verification and add a new entry announcing the first beta of Android 18, keeping the recommended reading list current with recent developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_beyond-the-app-google-play-buyer-reach.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/brighten-your-real-time-camera-feeds-with-low-light-boost\" target=\"_blank\">Brighten Your Real-Time Camera Feeds with Low Light Boost</a>",
+        "path": "blog/posts/brighten-your-real-time-camera-feeds-with-low-light-boost.md",
+        "summary": "Updated the \"Continue reading\" related articles section at the bottom of the blog post to remove an older article about Google Play adaptive quality standards and add a new entry highlighting the first beta release of Android 18. This keeps the recommended reading list fresh and relevant for developers exploring recent Android platform updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_brighten-your-real-time-camera-feeds-with-low-light-boost.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha\" target=\"_blank\">Bring Native Visibility to Your VoIP App Experience with Telecom's Latest Alpha</a>",
+        "path": "blog/posts/bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha.md",
+        "summary": "Updated the 'Continue reading' blog recommendations section at the end of the post to include a recent announcement about the first beta of Android 18 while removing an older post reference regarding Google Play adaptive quality standards. This keeps the related content links fresh for developers reading the VoIP Telecom alpha documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development\" target=\"_blank\">Agentic and Flexible: A next era of Android development</a>",
+        "path": "blog/posts/build-it-your-way-a-next-era-of-android-development.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to include a new entry for the first beta release of Android 18 while removing an older entry regarding Android 17 QPR2 in AOSP. This keeps the recommended reading list current with the latest Android release milestones.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_build-it-your-way-a-next-era-of-android-development.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-native-android-apps-in-google-ai-studio\" target=\"_blank\">Build native Android apps in Google AI Studio</a>",
+        "path": "blog/posts/build-native-android-apps-in-google-ai-studio.md",
+        "summary": "Fixed a broken link pointing to the Android Studio documentation and updated the \"Continue reading\" section at the end of the blog post by adding a reference to the first Android 18 beta release while removing an older post entry.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_build-native-android-apps-in-google-ai-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini\" target=\"_blank\">Building a Mixed-Reality Tour Guide with Android XR, the Geospatial API, and Gemini</a>",
+        "path": "blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the bottom of the blog post by adding a reference to the Android 18 first beta release and removing an older article regarding Google Play adaptive quality standards. This keeps the related content section fresh and aligned with the latest platform news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/building-for-the-intelligence-system-on-android\" target=\"_blank\">Building for the Intelligence System on Android</a>",
+        "path": "blog/posts/building-for-the-intelligence-system-on-android.md",
+        "summary": "Updated the 'Continue reading' section of the blog post by adding a reference to the newly released first beta of Android 18 and removing an older entry regarding Android 17 QPR2 in AOSP. This keeps the recommended reading list aligned with the latest platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_building-for-the-intelligence-system-on-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/contact-picker-privacy-first-contact-sharing\" target=\"_blank\">Contact Picker: Privacy-First Contact Sharing</a>",
+        "path": "blog/posts/contact-picker-privacy-first-contact-sharing.md",
+        "summary": "The 'Continue reading' section at the end of the post was updated to replace a featured article about Android 17 QPR2 in AOSP by Daniel Galpin with a new article about the first beta release of Android 18 by Matthew McCullough, keeping the recommended reading links up-to-date for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_contact-picker-privacy-first-contact-sharing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/elevating-ai-assisted-android-development-and-improving-ll-ms-with-android-bench\" target=\"_blank\">Elevating AI-assisted Android development and improving LLMs with Android Bench</a>",
+        "path": "blog/posts/elevating-ai-assisted-android-development-and-improving-ll-ms-with-android-bench.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to remove a reference to the Android 17 release and add a newer entry regarding the release of the first beta of Android 18. This keeps the related content links up to date with the latest platform milestones.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_elevating-ai-assisted-android-development-and-improving-ll-ms-with-android-bench.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play\" target=\"_blank\">Elevating games: New large screens and foldables quality standards on Google Play</a>",
+        "path": "blog/posts/elevating-game-quality-foldables-large-screens-google-play.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to include a new reference for the first beta of Android 18 while removing an older reference regarding Android developer verification, keeping the related reading list current for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_elevating-game-quality-foldables-large-screens-google-play.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content\" target=\"_blank\">Ensuring Safety in the Generative AI Ecosystem: Protecting Users from Non-Consensual Intimate Content</a>",
+        "path": "blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to include a reference to the first beta of Android 18 while removing an older post link regarding Android developer verification. This helps keep related reading suggestions current for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/faster-compiles\" target=\"_blank\">18% Faster Compiles, 0% Compromises</a>",
+        "path": "blog/posts/faster-compiles.md",
+        "summary": "Updated the \"Continue reading\" section footer links to include a recent blog post about the first beta release of Android 18 while removing an older post regarding Google Play adaptive quality standards. This keeps the recommended reading list current with the latest Android release announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_faster-compiles.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/gemini-3-is-now-available-for-ai-assistance-in-android-studio\" target=\"_blank\">Gemini 3 is now available for AI assistance in Android Studio</a>",
+        "path": "blog/posts/gemini-3-is-now-available-for-ai-assistance-in-android-studio.md",
+        "summary": "Updated the Android Studio link to point directly to the base documentation path and refreshed the \"Continue reading\" section at the bottom of the blog post to feature the latest Android 18 Beta announcement while removing an older post reference.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_gemini-3-is-now-available-for-ai-assistance-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android\" target=\"_blank\">Gemma 4: The new standard for local agentic intelligence on Android</a>",
+        "path": "blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md",
+        "summary": "Fixed a broken link pointing to the Android Bench documentation by removing the trailing extension. Additionally, updated the related reading section at the end of the post by replacing an older Android Bench entry with a new announcement for the first beta of Android 18.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/get-inspired-and-take-your-apps-to-desktop\" target=\"_blank\">Get inspired and take your apps to desktop</a>",
+        "path": "blog/posts/get-inspired-and-take-your-apps-to-desktop.md",
+        "summary": "The blog post's related articles list was updated to include an announcement for the first beta of Android 18 while removing an older post about Google Play adaptive quality standards. This keeps the recommended reading section current with the latest platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_get-inspired-and-take-your-apps-to-desktop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm\" target=\"_blank\">Introducing the Googlebook Linux Terminal Preview: A VM-Backed Environment for AI and Development</a>",
+        "path": "blog/posts/googlebook-linux-terminal-preview-vm.md",
+        "summary": "The documentation's \"Continue reading\" section was updated to include a reference to the newly released Android 18 first beta while removing an older entry regarding Android developer verification expansions. This ensures readers are directed to the most current platform news and release updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_googlebook-linux-terminal-preview-vm.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android\" target=\"_blank\">Introducing Android Performance Analyzer - The Next Evolution in Profiling for Android</a>",
+        "path": "blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md",
+        "summary": "Fixed broken preview links by removing the '.md.txt' file extension suffixes and updated the 'Continue reading' blog recommendations section at the bottom of the page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/introducing-android-xr-sdk-developer-preview\" target=\"_blank\">Introducing Android XR SDK Developer Preview</a>",
+        "path": "blog/posts/introducing-android-xr-sdk-developer-preview.md",
+        "summary": "Updated documentation links to remove unnecessary markdown file extensions (.md.txt) and refreshed the 'Continue reading' blog post recommendations at the bottom of the page to include the first beta of Android 18 while removing older Android 17 references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_introducing-android-xr-sdk-developer-preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/media3-whats-new\" target=\"_blank\">Media3 1.9.0 - What's new</a>",
+        "path": "blog/posts/media3-whats-new.md",
+        "summary": "The media3-whats-new.md documentation was updated to reflect recent Android blog post entries, adding a reference to the first beta of Android 18 and removing an older entry regarding Google Play adaptive quality standards.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_media3-whats-new.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences\" target=\"_blank\">ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences</a>",
+        "path": "blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md",
+        "summary": "Updated the \"Continue reading\" section of the ML Kit Prompt API post to replace an older reference about Android 17 QPR2 with a newer post announcement regarding the first beta of Android 18, authored by Matthew McCullough.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/modernizing-the-room\" target=\"_blank\">Room 3.0 - Modernizing the Room</a>",
+        "path": "blog/posts/modernizing-the-room.md",
+        "summary": "The blog post sidebar was updated to add a reference for the first beta release of Android 18 while removing an older entry about Google Play adaptive quality standards. This keeps the recommended reading section aligned with the latest platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_modernizing-the-room.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/new-agentic-experiences-for-android-studio-new-ai-ap-is-the-first-android-xr-device-and-more-in-our-fall-episode-of-the-android-show\" target=\"_blank\">New agentic experiences for Android Studio, new AI APIs, the first Android XR device and more, in our Fall episode of The Android Show</a>",
+        "path": "blog/posts/new-agentic-experiences-for-android-studio-new-ai-ap-is-the-first-android-xr-device-and-more-in-our-fall-episode-of-the-android-show.md",
+        "summary": "The blog post's related articles list was updated to include the announcement for the first beta of Android 18 while removing the older Android 17 release post. This keeps the recommended reading section aligned with the latest platform milestones.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_new-agentic-experiences-for-android-studio-new-ai-ap-is-the-first-android-xr-device-and-more-in-our-fall-episode-of-the-android-show.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025\" target=\"_blank\">Notes from Google Play: A look back at the tools that powered your growth in 2025</a>",
+        "path": "blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md",
+        "summary": "The blog post's 'continue reading' section was updated to include a reference to the first beta release of Android 18 while removing an older entry regarding Google Play's adaptive quality standards. This keeps the list of recommended further reading current with the latest Android release news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/prepare-your-app-for-the-resizability-and-orientation-changes-in-android-17\" target=\"_blank\">Prepare your app for the resizability and orientation changes in Android 17</a>",
+        "path": "blog/posts/prepare-your-app-for-the-resizability-and-orientation-changes-in-android-17.md",
+        "summary": "Updated the \"Continue reading\" section at the end of the documentation to replace a referenced post on Android 17 QPR2 with a new post highlighting the release of the first beta of Android 18, including corresponding metadata changes for author, date, header image, read time, and tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_prepare-your-app-for-the-resizability-and-orientation-changes-in-android-17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/reliable-way-to-add-and-edit-contacts-android\" target=\"_blank\">A more reliable way to add and edit contacts on Android</a>",
+        "path": "blog/posts/reliable-way-to-add-and-edit-contacts-android.md",
+        "summary": "Updated the related blog post recommendations at the end of the article by adding a new entry for the first beta of Android 18 and removing an older entry regarding game quality standards on Google Play. This keeps the suggested reading section current with recent developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_reliable-way-to-add-and-edit-contacts-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio\" target=\"_blank\">Supercharge your Android development with 6 expert tips for Gemini in Android Studio</a>",
+        "path": "blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md",
+        "summary": "Updated the Android Studio download link to fix a malformed URL path and refreshed the \"Continue reading\" section at the end of the blog post to feature the latest Android 18 beta announcement instead of the older Android 17 QPR2 post. These changes ensure readers are directed to valid URLs and relevant up-to-date content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/the-first-beta-of-android-18\" target=\"_blank\">The first beta of Android 18</a>",
+        "path": "blog/posts/the-first-beta-of-android-18.md",
+        "summary": "This document introduces the first beta of Android 18, detailing new platform features like per-process soft memory limits, a biweekly release cycle, and key updates to memory management and performance.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/the-third-beta-of-android-17\" target=\"_blank\">The Third Beta of Android 17</a>",
+        "path": "blog/posts/the-third-beta-of-android-17.md",
+        "summary": "Updated the 'Continue reading' section of the Android 17 third beta post by adding a reference to the newly released Android 18 first beta announcement and removing an older entry regarding Android Bench 2.0.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_the-third-beta-of-android-17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/top-ai-on-android-updates-for-building-intelligent-experiences-from-google-i-o-26\" target=\"_blank\">Top AI on Android updates for building intelligent experiences from Google I/O '26</a>",
+        "path": "blog/posts/top-ai-on-android-updates-for-building-intelligent-experiences-from-google-i-o-26.md",
+        "summary": "The 'Continue reading' recommendation section at the end of the post was updated to include the announcement for the first beta of Android 18 while removing an older post about Android developer verification. This keeps the related content section current with the latest Android release milestones.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_top-ai-on-android-updates-for-building-intelligent-experiences-from-google-i-o-26.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-2\" target=\"_blank\">Updates to the Android XR SDK: Introducing Developer Preview 2</a>",
+        "path": "blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-2.md",
+        "summary": "The blog post updates section was modified to add a reference to the first beta of Android 18 and remove an older entry regarding Android 17 QPR2 in AOSP. This keeps the 'Continue reading' and related posts section current with recent platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_updates-to-the-android-xr-sdk-introducing-developer-preview-2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/whats-new-in-the-jetpack-compose-april-26-release\" target=\"_blank\">What's new in the Jetpack Compose April '26 release</a>",
+        "path": "blog/posts/whats-new-in-the-jetpack-compose-april-26-release.md",
+        "summary": "The Jetpack Compose April release documentation has been updated to refresh the 'Continue reading' recommendations section. Specifically, it added a reference to the announcement of the first beta of Android 18 while removing an older post about Android developer verification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_whats-new-in-the-jetpack-compose-april-26-release.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android-18\" target=\"_blank\">#Android 18</a>",
+        "path": "blog/topics/android-18.md",
+        "summary": "This new documentation page introduces the release of the first beta for Android 18, initiating a biweekly beta cycle focused on privacy, security, and performance. It matters because it marks the official transition to early testing and feedback for the next major Android version.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android.md",
+        "summary": "Added a new blog post entry for the release of the first Android 18 beta, detailing its focus on privacy, security, and performance, while removing an older entry regarding Android Dev Summit developer tools from the topic list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android/2\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android/2.md",
+        "summary": "Updated the Android topic blog list by adding a new post about Android developer tools and performance from the Android Dev Summit ('26) and removing an older post regarding the Intelligence System on Android. This keeps the documentation current with the latest developer communications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android/3\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android/3.md",
+        "summary": "Added a new blog post entry regarding the transition of Android to an intelligence system ('Building for the Intelligence System on Android') by Matthew McCullough and removed an older post about the Android XR SDK Developer Preview 2. This update keeps the Android topic documentation current with the latest product announcements and developer resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android/4\" target=\"_blank\">#Android</a>",
+        "path": "blog/topics/android/4.md",
+        "summary": "Added a new blog post entry regarding the Android XR SDK Developer Preview 2 updates by Matthew McCullough. This update matters as it highlights the latest features and community momentum for spatial computing and XR development on Android.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/beta\" target=\"_blank\">#beta</a>",
+        "path": "blog/topics/beta.md",
+        "summary": "The beta topic page has been updated to include the announcement of the first beta release of Android 18 by Matthew McCullough, initiating the biweekly Android 18 Beta release cycle.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_beta.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/update-work\" target=\"_blank\">Update work that is already enqueued</a>",
+        "path": "develop/background-work/background-tasks/persistent/how-to/update-work.md",
+        "summary": "Added a prominent warning note highlighting that ExistingPeriodicWorkPolicy.REPLACE is deprecated as of WorkManager 2.8.0, and developers should use ExistingPeriodicWorkPolicy.UPDATE instead to properly update periodic work specifications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_update-work.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/network-ops/managing\" target=\"_blank\">Manage network usage</a>",
+        "path": "develop/connectivity/network-ops/managing.md",
+        "summary": "Updated multiple documentation links and references in the network management guide to point to their new locations and file paths. This ensures developers are directed to the correct, up-to-date resources for web apps, network profiling, and battery optimization.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_managing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/layout/webapps/best-practices\" target=\"_blank\">Best practices for web apps</a>",
+        "path": "develop/ui/views/layout/webapps/best-practices.md",
+        "summary": "Removed the section advising developers to disable automatic favicon downloads in WebView, and cleaned up a duplicate entry regarding WebView saved state management. This streamlines the best practices documentation for WebView optimization.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_best-practices.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/layout/webapps/debug-webview-devtools-app\" target=\"_blank\">Debug using WebView DevTools app</a>",
+        "path": "develop/ui/views/layout/webapps/debug-webview-devtools-app.md",
+        "summary": "Updated the WebView DevTools documentation to improve clarity, fix broken links (such as adding `.md.txt` extensions where necessary), and adjust heading levels for better structure. These changes help developers more accurately follow instructions for debugging WebViews, managing pre-release channels, and capturing net logs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_debug-webview-devtools-app.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-3\" target=\"_blank\">Tier 3 — Adaptive ready</a>",
+        "path": "docs/quality-guidelines/adaptive-app-quality/tier-3.md",
+        "summary": "Removed the sentence stating that Tier 3 defines the baseline quality standard for apps on foldables and large screens on Google Play, streamlining the introductory description of adaptive ready apps.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_tier-3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/app-shortcuts\" target=\"_blank\">App shortcuts</a>",
+        "path": "games/pgs/android/app-shortcuts.md",
+        "summary": "Updated documentation for Play Games Services app shortcuts to detail the new merged `PlayGamesAppShortcutsActivity` component introduced in SDK version `20.0.0`. It explains why `android:exported=\"true\"` is required, addresses security scanner considerations, outlines safeguards, and provides instructions on how to disable shortcuts and override the exported attribute using manifest merger markers if required by security policies.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_app-shortcuts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/passkeys/create-passkeys\" target=\"_blank\">Create a passkey</a>",
+        "path": "identity/passkeys/create-passkeys.md",
+        "summary": "Updated the passkey creation documentation to reflect changes in autofill suppression. The deprecated `android:isCredential` attribute has been removed in favor of using the `saveSuppressionCredential` autofill hint on Android 8.0 and higher to prevent duplicate password save dialogs when using Credential Manager.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_create-passkeys.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/passwords\" target=\"_blank\">Authenticate with passwords</a>",
+        "path": "identity/passwords.md",
+        "summary": "Updated the password management documentation to deprecate the `android:isCredential` attribute and introduce guidance on configuring autofill suppression. Added the `saveSuppressionCredential` autofill hint to prevent duplicate save dialogs when using Credential Manager alongside Autofill with Google, complete with implementation examples for Jetpack Compose, XML layouts, and Kotlin Views.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_passwords.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/biometric-auth\" target=\"_blank\">Show a biometric authentication dialog</a>",
+        "path": "identity/sign-in/biometric-auth.md",
+        "summary": "Updated the biometric authentication documentation to explicitly mention the deprecation of `createConfirmDeviceCredentialIntent()` (deprecated in API level 29) and `setDeviceCredentialAllowed()` (deprecated in Biometric 1.1.0). This clarification helps developers migrate away from deprecated APIs toward `setAllowedAuthenticators()`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_biometric-auth.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer/downloading-media\" target=\"_blank\">Downloading media</a>",
+        "path": "media/media3/exoplayer/downloading-media.md",
+        "summary": "Updated the image URL for the media downloading architecture diagram to point to the new Media3-specific static assets path. This ensures the documentation correctly resolves the image asset for ExoPlayer media downloading.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_downloading-media.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer/live-streaming\" target=\"_blank\">Live streaming</a>",
+        "path": "media/media3/exoplayer/live-streaming.md",
+        "summary": "Updated the image URL for the live window query API diagram to reflect the new media-specific documentation path structure. This ensures the diagram correctly loads within the live streaming guide.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_live-streaming.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/privacy-and-security/local-network-permission\" target=\"_blank\">Local network permission</a>",
+        "path": "privacy-and-security/local-network-permission.md",
+        "summary": "The local network permission documentation was updated to include a concrete Kotlin code example demonstrating how to check for and request the `ACCESS_LOCAL_NETWORK` runtime permission. Additionally, it added reference links to `Activity.requestPermissions()` and the general training guide for requesting runtime permissions to improve developer implementation workflows.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_local-network-permission.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/test/on-device-code-coverage\" target=\"_blank\">View code coverage reports (with on-device agent)</a>",
+        "path": "studio/test/on-device-code-coverage.md",
+        "summary": "Updated the issue tracker link components and template IDs for on-device code coverage feedback. This ensures that user reports and issues are correctly routed to the appropriate component and template in Google's issue tracker.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_on-device-code-coverage.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands\" target=\"_blank\">Android CLI command reference</a>",
+        "path": "tools/agents/android-cli/commands.md",
+        "summary": "Updated the description for the 'studio' command in the Android CLI documentation to remove the reference to rendering Compose previews. This ensures the documentation accurately reflects the current capabilities supported by the running Android Studio integration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_commands.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/analyze\" target=\"_blank\">android analyze</a>",
+        "path": "tools/agents/android-cli/commands/analyze.md",
+        "summary": "Updated the `android analyze` CLI documentation to include the new `permissions` analysis category. The changes detail how permissions are evaluated and reported across different artifact types (.aab, .apk, .aar), update optimization metrics for libraries, and add a new usage example with sample JSON output demonstrating how to query and format permission data.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_analyze.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/build\" target=\"_blank\">android build</a>",
+        "path": "tools/agents/android-cli/commands/build.md",
+        "summary": "Updated documentation for the `android build` command to include new configuration options (`--build-system`, `--build-working-dir`, `--build-workspace`) and clarified Gradle build reference syntax, variants, tasks, and usage examples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_build.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/emulator_create\" target=\"_blank\">android emulator create</a>",
+        "path": "tools/agents/android-cli/commands/emulator_create.md",
+        "summary": "Updated the emulator creation documentation to remove examples and references related to foldable device profiles, and refined the description of the profile positional argument.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_emulator_create.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/input\" target=\"_blank\">android input</a>",
+        "path": "tools/agents/android-cli/commands/input.md",
+        "summary": "Updated the `android input` command documentation to introduce the `enabled` state property for UI element selectors, add new idle wait parameters (`--idle-interval` and `--idle-timeout`) to ensure UI stability before interacting with elements, update the supported keys list, and include examples demonstrating the new idle-wait options.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_input.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/input_key\" target=\"_blank\">android input key</a>",
+        "path": "tools/agents/android-cli/commands/input_key.md",
+        "summary": "Expanded the documentation for the `android input key` command to include a comprehensive, categorized list of supported key names and aliases, usage rules for raw Android keycodes, and practical examples for various device types (including mobile, Wear OS, and raw keycodes). This matters because it provides developers and agents with clear reference material for simulating hardware button presses and navigation keys accurately.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_input_key.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/input_scroll\" target=\"_blank\">android input scroll</a>",
+        "path": "tools/agents/android-cli/commands/input_scroll.md",
+        "summary": "Updated the `android input scroll` command documentation to include new `--idle-interval` and `--idle-timeout` options for managing scroll timing, added the `enabled` state to the list of supported boolean fields, and cleaned up formatting and escaping examples for regular expressions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_input_scroll.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/input_swipe\" target=\"_blank\">android input swipe</a>",
+        "path": "tools/agents/android-cli/commands/input_swipe.md",
+        "summary": "The documentation for the `android input swipe` command has been updated to include two new options, `--idle-interval` and `--idle-timeout`, allowing users to control idle state waiting behavior before performing a swipe. Additionally, the `enabled` field was added to the list of supported boolean fields for UI element matching, and minor formatting corrections were applied to the regular expression examples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_input_swipe.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/input_tap\" target=\"_blank\">android input tap</a>",
+        "path": "tools/agents/android-cli/commands/input_tap.md",
+        "summary": "The `input tap` command documentation was updated to introduce new options (`--idle-interval` and `--idle-timeout`) for controlling wait times before tapping, added the `enabled` property to the list of supported boolean selector fields, and refined formatting for regular expression examples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_input_tap.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/input_text\" target=\"_blank\">android input text</a>",
+        "path": "tools/agents/android-cli/commands/input_text.md",
+        "summary": "Added new command-line options `--idle-interval` and `--idle-timeout` to the `android input text` command to allow controlling idle wait times before typing. Also added the `enabled` boolean field to supported selector fields and updated regular expression formatting documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_input_text.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/install\" target=\"_blank\">android install</a>",
+        "path": "tools/agents/android-cli/commands/install.md",
+        "summary": "The `android install` command documentation has been updated to include new options for configuring build systems, working directories, and workspaces (`--build-system`, `--build-working-dir`, and `--build-workspace`). It also adds detailed instructions and examples for specifying Gradle variants (such as product flavors and build types like `freeDebug` or `@release`) instead of traditional Gradle task names.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_install.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/preview\" target=\"_blank\">android preview</a>",
+        "path": "tools/agents/android-cli/commands/preview.md",
+        "summary": "Added documentation for the new `android preview release` subcommand and its corresponding usage instructions. This allows developers to free up resources held by the preview rendering engine when using the Android CLI.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/preview_list\" target=\"_blank\">android preview list</a>",
+        "path": "tools/agents/android-cli/commands/preview_list.md",
+        "summary": "Updated the `android preview list` command documentation to include new build configuration options (`--build-system`, `--build-working-dir`, and `--build-workspace`), detailed explanations and examples for Gradle target variants (e.g., `:app@freeDebug`), and improved reference formatting. This matters because it gives developers finer control over building and inspecting Compose previews across different build systems and specific product flavors/variants.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_preview_list.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/preview_release\" target=\"_blank\">android preview release</a>",
+        "path": "tools/agents/android-cli/commands/preview_release.md",
+        "summary": "This new documentation introduces the `android preview release` command, which allows developers to free up background resources held by the preview rendering engine. It matters because it helps manage system resources and cleanly terminates warm background renderers.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/preview_render\" target=\"_blank\">android preview render</a>",
+        "path": "tools/agents/android-cli/commands/preview_render.md",
+        "summary": "The `android preview render` documentation has been updated to include new build configuration options (`--build-system`, `--build-working-dir`, and `--build-workspace`), detailed Gradle target and variant selection syntax (e.g., `:app@freeDebug`), and instructions for early resource release when using the daemon via `android preview release`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_preview_render.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/run\" target=\"_blank\">android run</a>",
+        "path": "tools/agents/android-cli/commands/run.md",
+        "summary": "Updated the `android run` command documentation to include new build configuration options (`--build-system`, `--build-working-dir`, and `--build-workspace`) and added detailed guidance on specifying Gradle projects and variants (such as product flavors and build types) for building and deploying from source.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_run.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/screen_capture\" target=\"_blank\">android screen capture</a>",
+        "path": "tools/agents/android-cli/commands/screen_capture.md",
+        "summary": "Updated the `android screen capture` documentation to include support for multi-display capture via `--display-id` and `--physical-display-id` parameters. It also documents default output behavior changes (saving to `screenshot.png` instead of stdout when output is omitted) and adds usage examples for capturing specific displays.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_screen_capture.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/studio\" target=\"_blank\">android studio</a>",
+        "path": "tools/agents/android-cli/commands/studio.md",
+        "summary": "Removed references and documentation links related to the 'render-compose-preview' command across the Android CLI studio command reference. This indicates that Compose preview rendering via the CLI has been deprecated or removed from the available toolset.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/release-notes\" target=\"_blank\">Release notes for Android CLI</a>",
+        "path": "tools/agents/android-cli/release-notes.md",
+        "summary": "Release 1.1.17123800 of the Android CLI introduces several significant features and improvements, including the deprecation of `android studio render-compose-preview` in favor of `android preview render`, enhanced artifact analysis with permission declaration reporting, expanded `android skills` agent support, and new build resolution flags. It also brings improvements to preview rendering (such as deterministic output order, structured JSON error reporting, and resource management via `android preview release`), idle wait and key name extensions for input commands, and display-specific screenshot capabilities.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/dependency-injection\" target=\"_blank\">Dependency injection in Android</a>",
+        "path": "training/dependency-injection.md",
+        "summary": "The dependency injection documentation was updated to remove all Java code snippets, streamlining the guide to focus exclusively on Kotlin. Additionally, several internal link URLs were updated to include `.md.txt` suffixes, and a reference link for an LLM documentation index was added at the top.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_dependency-injection.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/data/cloud-backup-restore\" target=\"_blank\">Use cloud backup and restore on supported devices</a>",
+        "path": "training/wearables/data/cloud-backup-restore.md",
+        "summary": "Updated internal documentation links throughout the Wear OS cloud backup and restore guide to reference new paths (such as transitioning to identity/data directory references and appending .md.txt extensions). These changes ensure link integrity within the documentation repository.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8ccac5cd_cloud-backup-restore.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-04T15:09:41Z",
     "commit_hash": "9048fce6",
     "entries": [

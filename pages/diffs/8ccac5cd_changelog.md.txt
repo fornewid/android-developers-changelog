@@ -1,0 +1,101 @@
+diff --git a/docs/bench/changelog.md b/docs/bench/changelog.md
+index 59665853..5aeb0a84 100644
+--- a/docs/bench/changelog.md
++++ b/docs/bench/changelog.md
+@@ -8,67 +8,50 @@ source: md.txt
+ 
+ ## Changelog
+ 
+-Track the latest AI model benchmarks, newly introduced agent architectures, and continuous performance evaluations on the platform. **November 25th, 2026**
+-
+-- New agent results • Nov 25th   
+-  **antigravity-sdk results now available** :gemini: Gemini 4 Hydrogen, Gemini 4 Neon
+-- New agent results • Nov 25th   
+-  **qwen-coder results now available** ![](https://developer.android.com/static/images/bench/icons/qwen.png) Qwen4-Max
+-- New agent results • Nov 25th   
+-  **pi results now available** ![](https://developer.android.com/static/images/bench/icons/thinkingmachines.png) Inkling 2 Small
++Track the latest AI model benchmarks, newly introduced agent architectures, and continuous performance evaluations on the platform. **December 2nd, 2026**
++
++- New model results • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results now available antigravity-cli
++- New model results • Dec 2nd ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.2 Astra, GPT 6.2 Sol results now available codex
++- Archived models • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results archived antigravity-sdk
++**November 25th, 2026**
++
++- New model results • Nov 25th :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results now available antigravity-sdk
++- New model results • Nov 25th ![](https://developer.android.com/static/images/bench/icons/qwen.png) Qwen4-Max results now available qwen-coder
++- New model results • Nov 25th ![](https://developer.android.com/static/images/bench/icons/thinkingmachines.png) Inkling 2 Small results now available pi
+ **November 18th, 2026**
+ 
+-- New agent results • Nov 18th   
+-  **claude-code results now available** ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5.2
++- New model results • Nov 18th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5.2 results now available claude-code
+ **November 11th, 2026**
+ 
+-- New agent results • Nov 11th   
+-  **claude-code results now available** ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Haiku 5.5
+-- New agent results • Nov 11th   
+-  **antigravity-sdk results now available** :gemini: Gemini 4 Carbon
+-- New agent results • Nov 11th   
+-  **muse-code results now available** ![](https://developer.android.com/static/images/bench/icons/meta.png) Muse Wonder
++- New model results • Nov 11th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Haiku 5.5 results now available claude-code
++- New model results • Nov 11th :gemini: Gemini 4 Carbon results now available antigravity-sdk
++- New model results • Nov 11th ![](https://developer.android.com/static/images/bench/icons/meta.png) Muse Wonder results now available muse-code
+ **November 4th, 2026**
+ 
+-- New agent results • Nov 4th   
+-  **opencode results now available** ![](https://developer.android.com/static/images/bench/icons/deepseek.png) Deepseek V4.1 Flash 1017
+-- New agent results • Nov 4th   
+-  **kimi-code results now available** ![](https://developer.android.com/static/images/bench/icons/moonshotai.png) Kimi K3.1 Pro
+-- New agent results • Nov 4th   
+-  **codex results now available** ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.1 Terra
++- New model results • Nov 4th ![](https://developer.android.com/static/images/bench/icons/deepseek.png) Deepseek V4.1 Flash 1017 results now available opencode
++- New model results • Nov 4th ![](https://developer.android.com/static/images/bench/icons/moonshotai.png) Kimi K3.1 Pro results now available kimi-code
++- New model results • Nov 4th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.1 Terra results now available codex
+ **October 26th, 2026**
+ 
+ - New updates • Oct 26th ![](https://developer.android.com/static/images/bench/icons/news.png) Results now showing a reasoning effort
+-- New agent results • Oct 26th   
+-  **claude-code results now available** ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5 5
+-- New agent results • Oct 26th   
+-  **antigravity-sdk results now available** :gemini: Gemini 4 Argon
+-- New agent results • Oct 26th   
+-  **codex results now available** ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.1 Sol
+-- Archived models • Oct 26th   
+-  **claude-code results archived** ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5
+-- Archived models • Oct 26th   
+-  **codex results archived** ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Sol
++- New model results • Oct 26th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5 5 results now available claude-code
++- New model results • Oct 26th :gemini: Gemini 4 Argon results now available antigravity-sdk
++- New model results • Oct 26th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.1 Sol results now available codex
++- Archived models • Oct 26th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5 results archived claude-code
++- Archived models • Oct 26th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Sol results archived codex
+ **October 6th, 2026**
+ 
+-- New agent results • Oct 6th   
+-  **claude-code results now available** ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5.5
+-- New agent results • Oct 6th   
+-  **codex results now available** ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Luna, GPT 6 Sol
+-- Archived models • Oct 6th   
+-  **claude-code results archived** ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5
+-- Archived models • Oct 6th   
+-  **codex results archived** ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.6 Luna, GPT 5.6 Sol, GPT 5.6 Terra
++- New model results • Oct 6th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5.5 results now available claude-code
++- New model results • Oct 6th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Luna, GPT 6 Sol results now available codex
++- Archived models • Oct 6th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5 results archived claude-code
++- Archived models • Oct 6th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.6 Luna, GPT 5.6 Sol, GPT 5.6 Terra results archived codex
+ **September 17th, 2026**
+ 
+ - [New updates • Sep 17th ![](https://developer.android.com/static/images/bench/icons/news.png) Launched long-horizon tasks](https://developer.android.com/bench/methodology/2.md.txt#benchmark-design)
+ - [New updates • Sep 17th ![](https://developer.android.com/static/images/bench/icons/robot.png) Now benchmarking models using specialized agents](https://developer.android.com/bench/methodology/2.md.txt#expanding_beyond_mini-swe-agent)
+-- New agent results • Sep 17th   
+-  **antigravity-sdk results now available** :gemini: Gemini 3.6 Flash, Gemini 3.7 Flash
+-- New agent results • Sep 17th   
+-  **pi results now available** ![](https://developer.android.com/static/images/bench/icons/google.png) Gemini 3.6 Flash
+-- New agent results • Sep 17th   
+-  **codex results now available** ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.6 Luna, GPT 5.6 Sol
++- New model results • Sep 17th :gemini: Gemini 3.6 Flash, Gemini 3.7 Flash results now available antigravity-sdk
++- New model results • Sep 17th ![](https://developer.android.com/static/images/bench/icons/google.png) Gemini 3.6 Flash results now available pi
++- New model results • Sep 17th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.6 Luna, GPT 5.6 Sol results now available codex
+ **August 11th, 2026**
+ 
+ - New models • Aug 11th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5

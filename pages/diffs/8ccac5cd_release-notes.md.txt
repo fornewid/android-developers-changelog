@@ -1,0 +1,28 @@
+diff --git a/docs/tools/agents/android-cli/release-notes.md b/docs/tools/agents/android-cli/release-notes.md
+index 1ac7296a..bd841282 100644
+--- a/docs/tools/agents/android-cli/release-notes.md
++++ b/docs/tools/agents/android-cli/release-notes.md
+@@ -14,6 +14,23 @@ This page lists the new features in every Android CLI release. To download
+ Android CLI, go to the [download page](https://developer.android.com/tools/agents/android-cli/download.md.txt). To learn more,
+ see the [Android CLI overview](https://developer.android.com/tools/agents/android-cli.md.txt).
+ 
++## Version 1.1.17123800 (December 2026)
++
++- **Deprecated `android studio render-compose-preview`** : `android studio render-compose-preview` is now deprecated and will be removed in a future release. Use `android preview render` instead, which renders Jetpack Compose `@Preview` functions and exports component tree JSON files without requiring a running Android Studio instance.
++- **Declared permissions in artifact analysis** : `android analyze` now lists the permissions that the manifest of an APK, AAB, or AAR declares, with the API levels of those that are declared for some levels only. Pass `--analysis=permissions` to report only those.
++- **Skills agents** : `android skills` supports more agents and installs to each agent's current skill directories.
++- **Package and `disabled`/`enabled` support for layout and input** : `android layout` JSON windows and nodes report owning `package` names (omitted when matching an ancestor) and sparse `disabled` flags, while `android input` selectors filter by `enabled` and include these fields.
++- **Docs index failures are remembered** : When the Knowledge Base can't be indexed, `android docs` remembers the failure until the Knowledge Base changes, instead of indexing it again on every command.
++- **Build resolution flags** : `android build`, `android install`, `android run`, `android preview list`, and `android preview render` accept `--build-workspace`, `--build-working-dir`, and `--build-system` to override workspace detection, the build resolution directory, or the build system separately from the `<reference>` positional argument. Pass an empty value (for example, `--build-workspace=`) to clear a default from `~/.androidrc`.
++- **Preview render warnings in JSON output** : `android preview render --format=json` now also includes renderer warnings in each result's `issues` list with `type` set to `RENDER` and `severity` set to `WARNING`, without failing the render.
++- **Free preview resources** : Use the new `android preview release` command to free the resources used by the preview rendering engine, such as a warm renderer kept alive by `android preview render --daemon`.
++- **Preview render issues in JSON output** : In `android preview render --format=json` output, each entry in `results` now reports failures in an `issues` list instead of an `error` field. Render failures appear as items with `type` set to `RENDER` and `severity` set to `ERROR`, along with `message` and the failure details.
++- **Compose preview ids** : Each `@Preview` of a function rendered by `android preview render` now has its own preview id: the function's fully qualified name, followed by the preview's `name` and a hash of its parameters, if any (for example, `com.example.HomeKt.HomePreview_Dark_4be26859`). Its images are named after it, without the class (for example, `com/example/HomeKt/HomePreview_Dark_4be26859_0.png`), and identical `@Preview` annotations of a function are rendered once.
++- **Stable preview render output** : `android preview render` now lists its results (the JSON `results` and the printed paths) in a deterministic order (independent of `--fqn` order), so the same previews always give the same output.
++- **Idle wait options for input** : `android input tap`, `scroll`, `text`, and `swipe` accept `--idle-interval` and `--idle-timeout`. They set how long the target element must stay unchanged before the action (the default value is 200 ms) and how long to wait for that (the default value is 1000 ms). Pass `--idle-interval=0` to act without waiting.
++- **Additional input key names** : `android input key` now accepts any Android KeyEvent name (for example, `dpad-center`, `stem-1`, or `KEYCODE_MEDIA_PLAY_PAUSE`), resolved on the device, and lists common names by category in `android input key --help`.
++- **Screenshots of other displays** : `android screen capture` captures the default display of a device with more than one display. Pass `--display-id` or `--physical-display-id` to capture another physical display. A failed capture keeps an existing output file, and an error is reported if the device does not return a PNG.
++
+ ## Version 1.1.16919734 (November 2026)
+ 
+ - **Delta installs reuse repositioned files** : `android install` and `android run` no longer resend unchanged files whose position in the APK changed. To disable, pass `--use-delta-install-instructions=COPY,DATA`.

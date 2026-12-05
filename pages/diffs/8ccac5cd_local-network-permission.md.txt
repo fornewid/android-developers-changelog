@@ -1,0 +1,33 @@
+diff --git a/docs/privacy-and-security/local-network-permission.md b/docs/privacy-and-security/local-network-permission.md
+index cb286333..035e10b0 100644
+--- a/docs/privacy-and-security/local-network-permission.md
++++ b/docs/privacy-and-security/local-network-permission.md
+@@ -103,10 +103,24 @@ management that need broad, persistent access to the local network.
+ 
+ - **Declare the permission in the manifest:** Explicitly declare [`ACCESS_LOCAL_NETWORK`](https://developer.android.com/reference/kotlin/android/Manifest.permission.md.txt#access_local_network) in the `AndroidManifest.xml`.
+ 
+-- **Request Permission at Runtime:** Before attempting any local network access,
+-  applications must check if the permission has been granted. If not, they must
+-  call `Activity.requestPermissions()` to trigger the standard system prompt.
+-
++- **Request Permission at Runtime:** Before attempting any local network
++  access, applications must check if the permission has been granted. If not,
++  they must call [`Activity.requestPermissions()`](https://developer.android.com/reference/android/app/Activity.md.txt#requestPermissions(java.lang.String%5B%5D,%20int)) to trigger the standard
++  system prompt. See how to [request runtime permissions](https://developer.android.com/training/permissions/requesting.md.txt) for the complete
++  workflow, including `ActivityResultContracts.RequestPermission`.
++
++  The following example checks whether your app has the `ACCESS_LOCAL_NETWORK`
++  permission and requests it if not:
++
++  ```kotlin
++  if (checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) !=
++      PackageManager.PERMISSION_GRANTED) {
++      requestPermissions(
++          arrayOf(Manifest.permission.ACCESS_LOCAL_NETWORK),
++          REQUEST_CODE
++      )
++  }
++  ```
+ - **Pre-granted scenario:** The [`ACCESS_LOCAL_NETWORK`](https://developer.android.com/reference/kotlin/android/Manifest.permission.md.txt#access_local_network) permission is part
+   of the `NEARBY_DEVICES` permission group. If a user has already granted another
+   permission in this group (such as Bluetooth permissions), they won't be

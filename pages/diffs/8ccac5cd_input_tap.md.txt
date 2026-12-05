@@ -1,0 +1,47 @@
+diff --git a/docs/tools/agents/android-cli/commands/input_tap.md b/docs/tools/agents/android-cli/commands/input_tap.md
+index 8a6452fd..241edc4e 100644
+--- a/docs/tools/agents/android-cli/commands/input_tap.md
++++ b/docs/tools/agents/android-cli/commands/input_tap.md
+@@ -11,12 +11,14 @@ Tap on a UI element matching a selector.
+ ## Usage
+ 
+ ```bash
+-android input tap [-h] [--match=PARAM] [--wait=PARAM] <target>
++android input tap [-h] [--idle-interval=PARAM] [--idle-timeout=PARAM] [--match=PARAM] [--wait=PARAM] <target>
+ ```
+ 
+ ## Options
+ 
+ - `-h,--help` - Shows the help message for the specified command.
++- `--idle-interval=PARAM` - Interval that must be idle before tapping (ms), or 0 to skip the idle wait (default: 200).
++- `--idle-timeout=PARAM` - Maximum duration to wait for to become idle (ms) (default: 1000).
+ - `--match=PARAM` - Behavior when multiple elements match: 'single' (error on multiple matches) or 'first'.
+ - `--wait=PARAM` - Maximum duration to wait for the target element to appear in layout (ms).
+ 
+@@ -52,6 +54,7 @@ Supported boolean fields (true or false):
+ - focusable
+ - longclickable (or longclick)
+ - checked
++- enabled
+ - focused
+ - selected
+ 
+@@ -60,10 +63,9 @@ selector txt=var would match "var", "Variable", and "There was significant
+ variance". The selector txt=\* matches any non-empty value. Spaces around a value
+ are ignored, except inside a regular expression.
+ Wrap a value in slashes to use a regular expression instead. Regular expressions
+-are case-sensitive and can match any part of the value. For example,
+-`txt=/^Var$/` matches only "Var". Add the i flag for a case-insensitive match,
+-for example `txt=/^var$/i`. Escape a "/" inside a regular expression as "\\/",
+-for example `id=/:id\/submit$/`. Commas and spaces inside a regular expression
+-are part of it, for example `txt=/^Item [0-9]{1,2}$/`. A value that starts with
+-"/" is always a regular expression, so use `txt=/^\/help/` to match text that
+-starts with "/help"
+\ No newline at end of file
++are case-sensitive and can match any part of the value. For example, txt=/\^Var$/
++matches only "Var". Add the i flag for a case-insensitive match, for example
++txt=/\^var$/i. Escape a "/" inside a regular expression as "\\/", for example
++id=/:id\\/submit$/. Commas and spaces inside a regular expression are part of it,
++for example txt=/\^Item \[0-9\]{1,2}$/. A value that starts with "/" is always a
++regular expression, so use txt=/\^\\/help/ to match text that starts with "/help"
+\ No newline at end of file
