@@ -51,21 +51,25 @@ with all its dependencies.
 
 The `Repository` and `DataSource` classes of the flow look like this:
 
+
 ```kotlin
 class UserRepository(
     private val localDataSource: UserLocalDataSource,
     private val remoteDataSource: UserRemoteDataSource
-) { ... }
+) { /* ... */ }
 
-class UserLocalDataSource { ... }
+class UserLocalDataSource { /* ... */ }
 class UserRemoteDataSource(
     private val loginService: LoginRetrofitService
-) { ... }
+) { /* ... */ }
 ```
+
+<br />
 
 In Compose, `ComponentActivity` is the entry point; the dependency wiring
 happens once in `onCreate`, and the UI is described by composables called from
 `setContent`:
+
 
 ```kotlin
 class ApiService {
@@ -99,6 +103,8 @@ fun LoginScreen(userRepository: UserRepository) {
 }
 ```
 
+<br />
+
 There are issues with this approach:
 
 1. Dependencies have to be declared in order. You have to instantiate `UserRepository` before `LoginViewModel` in order to create it.
@@ -113,6 +119,7 @@ this container can be public. In the example, because you only need an instance
 of `UserRepository`, you can make its dependencies private with the option of
 making them public in the future if they need to be provided:
 
+
 ```kotlin
 // Container of objects shared across the whole app
 class AppContainer {
@@ -123,10 +130,13 @@ class AppContainer {
 }
 ```
 
+<br />
+
 Because these dependencies are used across the whole application, they need to
 be placed in a common place all activities can use: the [`Application`](https://developer.android.com/reference/android/app/Application.md.txt)
 class. Create a custom `Application` class that contains an `AppContainer`
 instance.
+
 
 ```kotlin
 // Custom Application class that needs to be specified
@@ -138,12 +148,15 @@ class MyApplication : Application() {
 }
 ```
 
+<br />
+
 > [!NOTE]
 > **Note:** `AppContainer` is just a regular class with a unique instance shared across the app placed in your `Application` class. However, `AppContainer` is not following the [singleton](https://en.wikipedia.org/wiki/Singleton_pattern) pattern; in Kotlin, it's not an `object`, and in Java, it's not accessed with the typical `Singleton.getInstance` method.
 
 With Compose, the same `AppContainer` is still created in the `Application`
 subclass. You access it either in the activity, before calling `setContent`, or
 from within a composable, using `LocalContext`:
+
 
 ```kotlin
 class LoginActivity : ComponentActivity() {
@@ -170,6 +183,8 @@ fun LoginScreen() {
 }
 ```
 
+<br />
+
 We recommend passing dependencies as composable parameters over reaching into
 `LocalContext` from deep in the tree. This keeps composables testable and their
 inputs explicit. Resolve the container once at the screen root and pass what's
@@ -184,6 +199,7 @@ centralized place where you create instances of `LoginViewModel` makes sense.
 You can move the creation of `LoginViewModel` to the container and provide new
 objects of that type with a factory. The code for a `LoginViewModelFactory`
 looks like this:
+
 
 ```kotlin
 // Definition of a Factory interface with a function to create objects of a type
@@ -201,10 +217,13 @@ class LoginViewModelFactory(private val userRepository: UserRepository) : Factor
 }
 ```
 
+<br />
+
 With Compose, the `AppContainer` update still exposes the factory. The factory
 is then consumed by the `viewModel` composable so the `ViewModel` is scoped to
 the nearest `ViewModelStoreOwner` (typically the host activity or, with
 Navigation Compose, a nav entry):
+
 
 ```kotlin
 // AppContainer exposing the factory (unchanged from the snippet above)
@@ -231,6 +250,8 @@ fun LoginScreen(factory: LoginViewModelFactory) {
     // ...
 }
 ```
+
+<br />
 
 This approach is better than the previous one, but there are still some
 challenges to consider:
@@ -264,6 +285,7 @@ multiple instances of `LoginContainer` in the app, so instead of making it a
 singleton, make it a class with the dependencies the login flow needs from the
 `AppContainer`.
 
+
 ```kotlin
 class LoginContainer(val userRepository: UserRepository) {
 
@@ -274,13 +296,15 @@ class LoginContainer(val userRepository: UserRepository) {
 
 // AppContainer contains LoginContainer now
 class AppContainer {
-    ...
+    // ...
     val userRepository = UserRepository(localDataSource, remoteDataSource)
 
     // LoginContainer will be null when the user is NOT in the login flow
     var loginContainer: LoginContainer? = null
 }
 ```
+
+<br />
 
 In Compose, the flow container's lifetime is tied to the composition rather than
 the host `Activity`. You don't need to mutate a shared
@@ -291,6 +315,7 @@ parameters or read them from a hoisted `ViewModel`. You have two options:
    your navigation graph](https://developer.android.com/guide/navigation/design).
 2. **`remember` at the screen root (for a single-screen flow or when you aren't
    using Navigation Compose).** Construct the container inside `remember` so it is created once per entry into the composition and garbage-collected when the composable leaves:
+
 
 ```kotlin
 @Composable
@@ -304,6 +329,8 @@ fun LoginFlow(appContainer: AppContainer) {
     // Render the login flow using loginContainer.loginData and viewModel.
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** If you need the container to survive configuration changes, follow the [Saving UI States guide](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt). You need to handle it the same way you handle process death; otherwise, your app might lose state on devices with less memory.

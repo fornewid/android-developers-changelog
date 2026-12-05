@@ -134,5 +134,5 @@ personalized analysis.
 - Click ![](https://developer.android.com/static/android-performance-analyzer/images/icon-trace-tab.png) **Trace** in the lop-left corner to return to the trace view.
 
 You can also let your [preferred AI agent](https://developer.android.com/android-performance-analyzer/agentic.md.txt) write a query for you. Click
-![](https://developer.android.com/static/images/picto-icons/gemini.svg) **Generate
-Query** and describe what you want to analyze in natural language.
+![](https://developer.android.com/static/images/logos/gemini.svg)
+**Generate Query** and describe what you want to analyze in natural language.

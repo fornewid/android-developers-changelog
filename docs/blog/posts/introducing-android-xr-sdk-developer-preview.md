@@ -38,7 +38,7 @@ Building with Kotlin and Android Studio? You'll feel right at home with the **Je
 
 ### Creating with Jetpack XR SDK
 
-The Jetpack XR SDK includes new [Jetpack](https://developer.android.com/jetpack.md.txt) libraries purpose-built for XR. The highlights include:
+The Jetpack XR SDK includes new [Jetpack](https://developer.android.com/jetpack) libraries purpose-built for XR. The highlights include:
 
 - [**Jetpack Compose for XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/develop-ui) - enables you to declaratively create spatial UI layouts and spatialize your existing 2D UI built with Compose or Views
 - [**Material Design for XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/material-design.md.txt) - includes components and layouts that automatically adapt for XR
@@ -55,7 +55,7 @@ Learn more about [developing with the Jetpack XR SDK](https://developer.android.
 
 *The JetNews sample app is an Android large-screen app adapted for Android XR*
 
-We're also introducing new tools and capabilities to the latest preview of [Android Studio Meerkat](https://developer.android.com/studio/preview.md.txt) to boost productivity and simplify your creation process for Android XR.
+We're also introducing new tools and capabilities to the latest preview of [Android Studio Meerkat](https://developer.android.com/studio/preview) to boost productivity and simplify your creation process for Android XR.
 
 - Use the new **Android XR Emulator** to create a virtualized XR device for deploying and testing apps built with the Jetpack XR SDK. The emulator includes XR-specific controls for using a keyboard and mouse to navigate an emulated virtual space.
 - Use the Android XR template to get a jump-start on creating an app with Jetpack Compose for XR.
@@ -126,6 +126,16 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/matthew-mccullough) ![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp) ![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)
 Continue reading
+- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 04 Dec 2026 04 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_178_The_First_Beta_of_Android_18_DESIGN_Header_and_metadata_6c20f654c2_13fsc9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [The first beta of Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt) Today we're releasing the first beta of Android 18, continuing our work to build a platform that prioritizes privacy, security, and refined performance. This build kicks off our biweekly Android 18 Beta release cycle, running in parallel with the conclusion of the Android 17 QPR3 Beta program.
+  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 13 min read
+  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+  - [#beta](https://developer.android.com/blog/topics/beta.md.txt)
+  - [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
+  - +1 ↩
 - [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 28 Oct 2026 28 Oct 2026 ![](https://developer.android.com/static/blog/assets/Mesa_de_trabajo_1_copy_8_3f8cf8a935_Z1799P4.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Agentic and Flexible: A next era of Android development](https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development.md.txt)
@@ -141,13 +151,6 @@ Continue reading
   [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 3 min read
   - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
   - [#Android Bench](https://developer.android.com/blog/topics/android-bench.md.txt)
-- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 16 Jun 2026 16 Jun 2026 ![](https://developer.android.com/static/blog/assets/Strapi_Hero_White_e4dbee04d8_jD3SM.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Android 17 is Here](https://developer.android.com/blog/posts/android-17-is-here.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/android-17-is-here.md.txt) Today we're releasing Android 17 and making it available on most supported Pixel devices. Look for new devices running Android 17 in the coming months.
-  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 13 min read
-  - [#Android 17](https://developer.android.com/blog/topics/android-17.md.txt)
 Stay in the loop
 
 

@@ -27,7 +27,7 @@ android emulator create [-h] [--list-profiles] [<profile>]
 
 ## Positional arguments
 
-- `<profile>` - Creates the appropriate device for the selected profile (for example, phone, foldable, tablet, or desktop).
+- `<profile>` - Creates a device with a specified profile. Creates the appropriate device for the selected profile (for example, phone, tablet, or desktop).
 
 ## Description
 
@@ -38,7 +38,7 @@ for the specified device profile. If `<profile>` is omitted, the default
 ### List device profiles (`--list-profiles`)
 
 Pass `--list-profiles` to display all supported hardware profiles (such as
-phones, foldables, tablets, and desktops) without creating an AVD.
+phones, tablets, and desktops) without creating an AVD.
 
 ### Examples
 
@@ -52,13 +52,6 @@ Create a virtual device using the default `medium_phone` profile:
 
 ```bash
 android emulator create
-```
-
-Create foldable virtual devices with 1:1 and 4:3 inner displays:
-
-```bash
-android emulator create foldable_1_1
-android emulator create foldable_4_3
 ```
 
 Create a virtual device using the `large_desktop` profile:

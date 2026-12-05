@@ -150,14 +150,16 @@ val generation = workInfo.getGeneration()
 
 ## Policies for updating work
 
+> [!WARNING]
+> **[`ExistingPeriodicWorkPolicy.REPLACE`](https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy.md.txt#REPLACE) is deprecated in WorkManager 2.8.0.** Use [`ExistingPeriodicWorkPolicy.UPDATE`](https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy.md.txt#UPDATE) instead.
+
 Previously, the recommended solution to updating periodic work was to enqueue a
 `PeriodicWorkRequest` with the policy [`ExistingPeriodicWorkPolicy.REPLACE`](https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy.md.txt#REPLACE).
 If there was a pending `PeriodicWorkRequest` with the same unique `id`, the new
-work request would cancel and delete it. This policy is now *deprecated* in
-favor of the workflow using the [`ExistingPeriodicWorkPolicy.UPDATE`](https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy.md.txt#UPDATE).
+work request would cancel and delete it.
 
-For example, when using [`enqueueUniquePeriodicWork`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(java.lang.String,androidx.work.ExistingPeriodicWorkPolicy,androidx.work.PeriodicWorkRequest)) with a
-`PeriodicWorkRequest`, you can initialize the new `PeriodicWorkRequest` with the
+Instead, when using [`enqueueUniquePeriodicWork`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(java.lang.String,androidx.work.ExistingPeriodicWorkPolicy,androidx.work.PeriodicWorkRequest)) with a
+`PeriodicWorkRequest`, initialize the new `PeriodicWorkRequest` with the
 `ExistingPeriodicWorkPolicy.UPDATE` policy. If there is a pending
 `PeriodicWorkRequest` with the same unique name, WorkManager updates it to the
 new specification. Following this workflow, it is not necessary to use

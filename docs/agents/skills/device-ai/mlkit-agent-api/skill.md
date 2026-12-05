@@ -18,12 +18,16 @@ in Android apps.
 // app/build.gradle.kts
 dependencies {
     // Core ML Kit GenAI Agent API
-    implementation("com.google.mlkit:genai-agent:1.0.0-alpha1")
+    implementation("com.google.mlkit:genai-agent:1.0.0-alpha2")
 
     // Android AppFunctions dependency for on-device tool declarations
-    implementation("androidx.appfunctions:appfunctions:1.0.0-alpha13")
+    implementation("androidx.appfunctions:appfunctions:1.0.0-rc01")
+    ksp("androidx.appfunctions:appfunctions-compiler:1.0.0-rc01")
 }
 ```
+
+- **SDK and AGP versions:** `com.google.mlkit:genai-agent:1.0.0-alpha2` requires `minSdk = 26`. `androidx.appfunctions:appfunctions:1.0.0-rc01` requires `compileSdk = 37` and Android Gradle Plugin `9.1.0` or higher.
+
 > \[!IMPORTANT\] Always use official SDK interfaces from
 > `com.google.mlkit.genai.agent.*`, `androidx.appfunctions.*`,
 > `com.google.mlkit.genai.prompt.*`, and `com.google.mlkit.genai.common.*`.
@@ -57,14 +61,14 @@ val runner = AgentRunner(agent)
 
 ## 3. Multi-turn chat and lifecycle (ViewModel)
 
-`AgentSession` preserves conversational history in memory and is **not
-`Parcelable`** . To preserve dialogue history across Android configuration
-changes (such as screen rotation), retain `session` inside an AndroidX
-`ViewModel`.
+`AgentSession` preserves conversational history in memory by default and isn't
+`Parcelable`. To retain dialogue history across Android configuration changes
+(such as screen rotation), hold `session` inside an AndroidX `ViewModel`.
 
-When executing single-turn ephemeral queries, managing concurrent
-multi-sessions, or requiring explicit RAM cleanup, you must follow the
-guidelines in [Session lifecycle](https://developer.android.com/agents/skills/device-ai/mlkit-agent-api/references/session_lifecycle.md.txt).
+When configuring cross-restart persistence (`AgentSessionStore`), automatic
+history compaction (`AgentCompactionConfig`), history inspection
+(`session.getHistory`), ephemeral queries, or session cleanup, consult
+[Session lifecycle](https://developer.android.com/agents/skills/device-ai/mlkit-agent-api/references/session_lifecycle.md.txt).
 
 ```kotlin
 package com.example.app
@@ -133,6 +137,9 @@ class ChatViewModel : ViewModel() {
 4. **`AgentEvent` stream** : When collecting `Flow<AgentEvent>` directly instead of `textTokens`, always include `import
    com.google.mlkit.genai.agent.AgentEvent`. Match against `AgentEvent.TextMessage(text, isPartial)`, `AgentEvent.FunctionCall(name, args)`, and `AgentEvent.FunctionResponse(name, response)`, and always include an `else
    -> {}` branch in `when (event)` expressions (`AgentEvent` is non-exhaustive for forward compatibility):
+5. **Inspecting history** : Call `suspend fun getHistory(): List<Content>` on `AgentSession` for an immutable chronological snapshot of turns. It lazy-loads persisted history from `AgentSessionStore` when present.
+6. **Cross-restart persistence** : Pass an `AgentSessionStore` implementation to `Agent.Builder.setSessionStore` to persist sessions across restarts in app-private encrypted storage (`session.close` preserves stored sessions; `session.delete`, `runner.deleteSession`, and `runner.clearAllSessions` delete from both RAM and the store).
+7. **History compaction** : Pass an `AgentCompactionConfig` to `Agent.Builder.setCompactionConfig` using `withTokenThreshold` or `withTurnInterval` (`Strategy.SUMMARIZATION` or `Strategy.SLIDING_WINDOW`). For turn-based compaction, use an effective stride of at least 2 turns so session KV caching reuses turns between compactions.
 
 ```kotlin
 import com.google.mlkit.genai.agent.AgentEvent
@@ -181,11 +188,23 @@ package com.example.app.tools
 
 import androidx.appfunctions.AppFunctionDeclaration
 import androidx.appfunctions.AppFunctionSerializable
+import androidx.appfunctions.AppFunctionService
+import androidx.appfunctions.AppFunctionServiceEntryPoint
 
-@AppFunctionSerializable
+/**
+ * Scheduled calendar events for a specific date.
+ *
+ * @property date Date string in YYYY-MM-DD format
+ * @property events List of scheduled event descriptions
+ */
+@AppFunctionSerializable(isDescribedByKDoc = true)
 data class CalendarEvents(val date: String, val events: List<String>)
 
-class CalendarTools {
+@AppFunctionServiceEntryPoint(
+    serviceName = "CalendarAppFunctionService",
+    appFunctionXmlFileName = "calendar_app_functions",
+)
+abstract class CalendarTools : AppFunctionService() {
     /**
      * Fetches scheduled calendar appointments for a specific date in
      * YYYY-MM-DD format.
@@ -207,6 +226,25 @@ class CalendarTools {
 }
 ```
 
+Register the KSP-generated service in `AndroidManifest.xml`:
+
+```xml
+<service
+    android:name="com.example.app.tools.CalendarAppFunctionService"
+    android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+    android:exported="true">
+    <property
+        android:name="android.app.appfunctions.schema"
+        android:value="app_functions_schema.xsd" />
+    <property
+        android:name="android.app.appfunctions.v2"
+        android:value="calendar_app_functions.xml" />
+    <intent-filter>
+        <action android:name="android.app.appfunctions.AppFunctionService" />
+    </intent-filter>
+</service>
+```
+
 Enable AppFunctions on `Agent.Builder` and initialize `AgentRunner`:
 
 ```kotlin
@@ -225,7 +263,8 @@ val agent = Agent.builder()
 val runner = AgentRunner(agent)
 ```
 
-- **AppFunction Contract** : Tool methods take domain parameters directly (no framework context parameter required). Returns must be primitives or `@AppFunctionSerializable` data classes (`Map<String, Any?>` isn't supported for AppFunctions).
+- **AppFunction Contract** : Tool methods take domain parameters directly (no framework context parameter required). Return types MUST be primitives or data classes annotated with `@AppFunctionSerializable(isDescribedByKDoc =
+  true)` and `@property` KDoc tags (`Map<String, Any?>` isn't supported).
 - **Tool Naming Conventions and Gemini Nano** : Name `@AppFunctionDeclaration` methods in standard Kotlin `camelCase` (such as `fetchCalendar`, not `fetch_calendar`). Match KDoc words and compound-word boundaries to the method name (for example, `draftFollowUpEmail` for `"follow-up"`). Gemini Nano decodes tool calls unconstrained and can emit near-miss names when KDoc wording diverges. The Agent API retries unrecognized tool names automatically, so aligned naming reduces extra retry turns.
 - **Restricting Callers with `ACCESS_LEVEL_SELF`** : AppFunctions don't have to be public to external callers. To restrict execution strictly to your app's internal agent (blocking external system assistants and IPC callers), annotate with `@OptIn(ExperimentalAppFunctionsApi::class)` and `@AppFunctionAccessLevel(level = AppFunctionMetadata.ACCESS_LEVEL_SELF,
   isCompatEnforcementEnabled = true)`.
@@ -310,8 +349,8 @@ fun askQuickQuestion(runner: AgentRunner, question: String): Flow<String> {
 
 - `runner.runSingleTurnAsync(content)` automatically creates and evicts an ephemeral session upon Flow completion.
 - **Cleanup reference** :
-  - `session.close`: Releases session resources and cancels coroutines (call in `ViewModel.onCleared`).
-  - `session.delete` or `runner.deleteSession(sessionId)`: Permanently deletes the session from the runner.
+  - `session.close`: Evicts RAM resources and cancels coroutines while preserving `AgentSessionStore` history (call in `ViewModel.onCleared`).
+  - `session.delete`, `runner.deleteSession(sessionId)`, or `runner.clearAllSessions`: Permanently deletes conversation history from both RAM and `AgentSessionStore`.
 
 *** ** * ** ***
 

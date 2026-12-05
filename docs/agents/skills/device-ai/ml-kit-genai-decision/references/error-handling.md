@@ -1,12 +1,8 @@
 ---
-title: Error handling, quota backoff, and fallback patterns  |  Android Developers
+title: https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/error-handling
 url: https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/error-handling
-source: html-scrape
+source: md.txt
 ---
-
-# Error handling, quota backoff, and fallback patterns Stay organized with collections Save and categorize content based on your preferences.
-
-
 
 Runtime failures in `DecisionMaker.checkStatus()`, `download()`, `warmup()`, and
 `decide()` throw `com.google.mlkit.genai.common.GenAiException` (exact casing:
@@ -14,44 +10,19 @@ lowercase `i` in `GenAi`, never `GenAIException`).
 
 ## Critical rules for exception handling
 
-1. **Preserve structured concurrency**:
-   When catching broad `Exception` or `Throwable`, catch and rethrow
-   `kotlinx.coroutines.CancellationException` first. Cancelling a
-   `viewModelScope` cancels active AICore inference.
-2. **Honor `e.retryDelay` on `ErrorCode.BUSY` (`9`)**:
-   `GenAiException.retryDelay` returns a non-null `java.time.Duration`
-   (`Duration.ZERO` when unspecified). Device-wide battery quota restrictions
-   are surfaced as `ErrorCode.BUSY`. When
-   `e.errorCode == GenAiException.ErrorCode.BUSY`, delay for
-   `e.retryDelay.toMillis().takeIf { it > 0L } ?: defaultBackoffMs` before
-   retrying up to a bounded limit.
+1. **Preserve structured concurrency** : When catching broad `Exception` or `Throwable`, catch and rethrow `kotlinx.coroutines.CancellationException` first. Cancelling a `viewModelScope` cancels active AICore inference.
+2. **Honor `e.retryDelay` on `ErrorCode.BUSY` (`9`)** : `GenAiException.retryDelay` returns a non-null `java.time.Duration` (`Duration.ZERO` when unspecified). Device-wide battery quota restrictions are surfaced as `ErrorCode.BUSY`. When `e.errorCode == GenAiException.ErrorCode.BUSY`, delay for `e.retryDelay.toMillis().takeIf { it > 0L } ?: defaultBackoffMs` before retrying up to a bounded limit.
 3. **Cooldown without spin-retrying on `PER_APP_BATTERY_USE_QUOTA_EXCEEDED`
-   (`27`)**:
-   Long-duration (for example, daily) per-UID battery quota is exhausted. Do not
-   retry in a loop. Record a cooldown until `Instant.now().plus(cooldown)` using
-   `e.retryDelay` (or a default window such as 1 hour if `e.retryDelay` is
-   zero or negative), pause non-essential triage, and use fallback logic.
-4. **Pause background queues on `ErrorCode.BACKGROUND_USE_BLOCKED` (`30`)**:
-   AICore allows inference only when the app is the top foreground app (even a
-   foreground service is blocked if the app UI is backgrounded). Pause
-   background or prefetch queues and wait until
-   `ProcessLifecycleOwner.get().lifecycle.currentState` reaches at least
-   `Lifecycle.State.STARTED`, defer bulk triage using `WorkManager` with
-   charging and device-idle constraints, or fall back to non-AICore logic.
-5. **Shorten context on `ErrorCode.REQUEST_TOO_LARGE` (`12`)**:
-   AICore enforces a 32,768-token context budget across `state` and `questions`.
-   Truncate oversized input text and retry once.
+   (`27`)** : Long-duration (for example, daily) per-UID battery quota is exhausted. Do not retry in a loop. Record a cooldown until `Instant.now().plus(cooldown)` using `e.retryDelay` (or a default window such as 1 hour if `e.retryDelay` is zero or negative), pause non-essential triage, and use fallback logic.
+4. **Pause background queues on `ErrorCode.BACKGROUND_USE_BLOCKED` (`30`)** : AICore allows inference only when the app is the top foreground app (even a foreground service is blocked if the app UI is backgrounded). Pause background or prefetch queues and wait until `ProcessLifecycleOwner.get().lifecycle.currentState` reaches at least `Lifecycle.State.STARTED`, defer bulk triage using `WorkManager` with charging and device-idle constraints, or fall back to non-AICore logic.
+5. **Shorten context on `ErrorCode.REQUEST_TOO_LARGE` (`12`)** : AICore enforces a 32,768-token context budget across `state` and `questions`. Truncate oversized input text and retry once.
 6. **Provide deterministic or server fallback on `NOT_AVAILABLE` and
-   `AICORE_INCOMPATIBLE`**:
-   Devices without Gemini Nano support or clients configured with
-   `ModelReleaseStage.PREVIEW` fail with `ErrorCode.NOT_AVAILABLE` or
-   `ErrorCode.AICORE_INCOMPATIBLE`. Degrade gracefully to local rule heuristics
-   or cloud endpoints.
+   `AICORE_INCOMPATIBLE`** : Devices without Gemini Nano support or clients configured with `ModelReleaseStage.PREVIEW` fail with `ErrorCode.NOT_AVAILABLE` or `ErrorCode.AICORE_INCOMPATIBLE`. Degrade gracefully to local rule heuristics or cloud endpoints.
 
 ## `GenAiException.ErrorCode` recovery matrix
 
 | `GenAiException.ErrorCode` | Cause | Required recovery action |
-| --- | --- | --- |
+|---|---|---|
 | `BUSY` (`9`) | Per-app rate limit, concurrent inference contention, or device-wide battery quota restrictions surfaced as `ErrorCode.BUSY` | Delay by `e.retryDelay` (or bounded exponential backoff starting at `500ms` if `Duration.ZERO`) and retry up to a bounded limit. |
 | `REQUEST_TOO_LARGE` (`12`) | Combined `Content` + `Question` text/images exceed context window | Truncate `TextPart` state (for example, head + tail excerpt) and retry once. |
 | `NOT_AVAILABLE` (`8`) | Device lacks Gemini Nano or Decisions API support, config not yet synced, or `ModelReleaseStage.PREVIEW` used | Do not retry in a tight loop; fall back to deterministic heuristics or cloud API. |
@@ -66,7 +37,7 @@ lowercase `i` in `GenAi`, never `GenAIException`).
 
 ## Resilient Kotlin wrapper pattern
 
-```
+```kotlin
 import com.google.mlkit.genai.common.GenAiException
 import com.google.mlkit.genai.decision.BooleanQuestion
 import com.google.mlkit.genai.decision.DecisionMaker

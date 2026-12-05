@@ -24,7 +24,7 @@ Every time a live window is updated, registered `Player.Listener` instances will
 receive an `onTimelineChanged` event. You can retrieve details about the current
 live playback by querying various `Player` and `Timeline.Window` methods, as
 listed later and shown in the following figure.
-![Live window query API](https://developer.android.com/static/guide/topics/media/exoplayer/images/live-window.png) **Figure 1.** Live window.
+![Live window query API](https://developer.android.com/static/media/media3/exoplayer/images/live-window.png) **Figure 1.** Live window.
 
 - `Player.isCurrentMediaItemLive` indicates whether the currently playing media item is a livestream. This value is still true even if the livestream has ended.
 - `Player.isCurrentMediaItemDynamic` indicates whether the currently playing media item is still being updated. This is usually true for livestreams that are not yet ended. Note that this flag is also true for non-live streams in some cases.

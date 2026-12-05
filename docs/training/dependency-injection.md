@@ -4,6 +4,8 @@ url: https://developer.android.com/training/dependency-injection
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
+
 Dependency injection (DI) is a technique widely used in programming and well
 suited to Android development. By following the principles of DI, you lay the
 groundwork for good app architecture.
@@ -39,11 +41,9 @@ instance obtain them itself.
 Here's an example. Without dependency injection, representing a `Car` that
 creates its own `Engine` dependency in code looks like this:
 
-### Kotlin
 
 ```kotlin
 class Car {
-
     private val engine = Engine()
 
     fun start() {
@@ -51,32 +51,14 @@ class Car {
     }
 }
 
-fun main(args: Array) {
+fun main(args: Array<String>) {
     val car = Car()
     car.start()
 }
 ```
 
-### Java
+<br />
 
-```java
-class Car {
-
-    private Engine engine = new Engine();
-
-    public void start() {
-        engine.start();
-    }
-}
-
-
-class MyApp {
-    public static void main(String[] args) {
-        Car car = new Car();
-        car.start();
-    }
-}
-```
 ![Car class without dependency injection](https://developer.android.com/static/images/training/dependency-injection/1-car-engine-no-di.png)
 
 This is not an example of dependency injection because the `Car` class is
@@ -96,7 +78,6 @@ What does the code look like with dependency injection? Instead of each instance
 of `Car` constructing its own `Engine` object on initialization, it receives an
 `Engine` object as a parameter in its constructor:
 
-### Kotlin
 
 ```kotlin
 class Car(private val engine: Engine) {
@@ -105,38 +86,15 @@ class Car(private val engine: Engine) {
     }
 }
 
-fun main(args: Array) {
+fun main(args: Array<String>) {
     val engine = Engine()
     val car = Car(engine)
     car.start()
 }
 ```
 
-### Java
+<br />
 
-```java
-class Car {
-
-    private final Engine engine;
-
-    public Car(Engine engine) {
-        this.engine = engine;
-    }
-
-    public void start() {
-        engine.start();
-    }
-}
-
-
-class MyApp {
-    public static void main(String[] args) {
-        Engine engine = new Engine();
-        Car car = new Car(engine);
-        car.start();
-    }
-}
-```
 ![Car class using dependency injection](https://developer.android.com/static/images/training/dependency-injection/1-car-engine-di.png)
 
 The `main` function uses `Car`. Because `Car` depends on `Engine`, the app creates an
@@ -163,7 +121,6 @@ There are two major ways to do dependency injection in Android:
   injection is not possible. With field injection, dependencies are instantiated
   after the class is created. The code would look like this:
 
-### Kotlin
 
 ```kotlin
 class Car {
@@ -174,37 +131,14 @@ class Car {
     }
 }
 
-fun main(args: Array) {
+fun main(args: Array<String>) {
     val car = Car()
     car.engine = Engine()
     car.start()
 }
 ```
 
-### Java
-
-```java
-class Car {
-
-    private Engine engine;
-
-    public void setEngine(Engine engine) {
-        this.engine = engine;
-    }
-
-    public void start() {
-        engine.start();
-    }
-}
-
-class MyApp {
-    public static void main(String[] args) {
-        Car car = new Car();
-        car.setEngine(new Engine());
-        car.start();
-    }
-}
-```
+<br />
 
 > [!NOTE]
 > **Note:** Dependency injection is based on the [Inversion of Control](https://en.wikipedia.org/wiki/Inversion_of_control) principle in which generic code controls the execution of specific code.
@@ -253,7 +187,6 @@ improves decoupling of classes from concrete dependencies. You create a class
 known as the *service locator* that creates and stores dependencies and then
 provides those dependencies on demand.
 
-### Kotlin
 
 ```kotlin
 object ServiceLocator {
@@ -268,51 +201,13 @@ class Car {
     }
 }
 
-fun main(args: Array) {
+fun main(args: Array<String>) {
     val car = Car()
     car.start()
 }
 ```
 
-### Java
-
-```java
-class ServiceLocator {
-
-    private static ServiceLocator instance = null;
-
-    private ServiceLocator() {}
-
-    public static ServiceLocator getInstance() {
-        if (instance == null) {
-            synchronized(ServiceLocator.class) {
-                instance = new ServiceLocator();
-            }
-        }
-        return instance;
-    }
-
-    public Engine getEngine() {
-        return new Engine();
-    }
-}
-
-class Car {
-
-    private Engine engine = ServiceLocator.getInstance().getEngine();
-
-    public void start() {
-        engine.start();
-    }
-}
-
-class MyApp {
-    public static void main(String[] args) {
-        Car car = new Car();
-        car.start();
-    }
-}
-```
+<br />
 
 The service locator pattern is different from dependency injection in the way
 the elements are consumed. With the service locator pattern, classes have
@@ -335,18 +230,18 @@ Compared to dependency injection:
 
 ## Use Hilt in your Android app
 
-[Hilt](https://developer.android.com/training/dependency-injection/hilt-android) is Jetpack's recommended
+[Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt) is Jetpack's recommended
 library for dependency injection in Android. Hilt defines a standard way to do
 DI in your application by providing containers for every Android class in your
 project and managing their lifecycles automatically for you.
 
 Hilt is built on top of the popular DI library
-[Dagger](https://developer.android.com/training/dependency-injection/dagger-basics) to benefit from the
+[Dagger](https://developer.android.com/training/dependency-injection/dagger-basics.md.txt) to benefit from the
 compile time correctness, runtime performance, scalability, and Android Studio
 support that Dagger provides.
 
 To learn more about Hilt see
-[Dependency Injection with Hilt](https://developer.android.com/training/dependency-injection/hilt-android).
+[Dependency Injection with Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt).
 
 ## Conclusion
 
@@ -366,7 +261,7 @@ Dependency injection provides your app with the following advantages:
   your different cases.
 
 To fully understand the benefits of dependency injection, you should try it
-manually in your app as shown in [Manual dependency injection](https://developer.android.com/training/dependency-injection/manual).
+manually in your app as shown in [Manual dependency injection](https://developer.android.com/training/dependency-injection/manual.md.txt).
 
 ## Additional resources
 

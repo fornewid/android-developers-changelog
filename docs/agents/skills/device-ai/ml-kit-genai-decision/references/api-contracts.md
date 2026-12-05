@@ -1,12 +1,8 @@
 ---
-title: API contracts and Java interoperability  |  Android Developers
+title: https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/api-contracts
 url: https://developer.android.com/agents/skills/device-ai/ml-kit-genai-decision/references/api-contracts
-source: html-scrape
+source: md.txt
 ---
-
-# API contracts and Java interoperability Stay organized with collections Save and categorize content based on your preferences.
-
-
 
 Reference signatures for `com.google.mlkit:genai-decision:1.0.0-alpha1` and
 `com.google.mlkit.genai.common`. Every signature reflects the public SDK
@@ -16,7 +12,7 @@ surface. Do not invent builders, annotations, or extra constructor parameters.
 
 ### DecisionMaking (`com.google.mlkit.genai.decision`)
 
-```
+```kotlin
 object DecisionMaking {
     @JvmStatic
     @JvmOverloads
@@ -26,7 +22,7 @@ object DecisionMaking {
 
 ### `DecisionMakerOptions` and `ModelConfig`
 
-```
+```kotlin
 class DecisionMakerOptions @JvmOverloads constructor(
     val workerExecutor: ExecutorService? = null,
     val modelConfig: ModelConfig = ModelConfig.DEFAULT,
@@ -70,7 +66,7 @@ Calling `checkStatus()` returns `FeatureStatus.UNAVAILABLE`. Calls to
 `DecisionMaker` extends `AutoCloseable`. Cancelling the calling Kotlin coroutine
 cancels the active inference in AICore.
 
-```
+```kotlin
 interface DecisionMaker : AutoCloseable {
     suspend fun checkStatus(): @FeatureStatus Int
     fun download(): Flow<DownloadStatus>
@@ -100,20 +96,14 @@ obfuscated `public abstract java.util.concurrent.Executor zza();` method in
 JVM bytecode (used by `DecisionMakerFutures`) that is omitted from
 `@kotlin.Metadata` descriptors:
 
-* In **Kotlin**, writing `override fun zza()` fails compilation with
-  `'zza' overrides nothing`. Implementing only the 8 public methods compiles
-  for Kotlin `suspend` callers. Adding non-`override`
-  `fun zza(): Executor = Executor { it.run() }` compiles without errors and
-  satisfies `DecisionMakerFutures.from(fake)` at runtime without
-  `AbstractMethodError`.
-* In **Java**, `implements DecisionMaker` requires
-  `@Override public Executor zza()` at compile time.
+- In **Kotlin** , writing `override fun zza()` fails compilation with `'zza' overrides nothing`. Implementing only the 8 public methods compiles for Kotlin `suspend` callers. Adding non-`override` `fun zza(): Executor = Executor { it.run() }` compiles without errors and satisfies `DecisionMakerFutures.from(fake)` at runtime without `AbstractMethodError`.
+- In **Java** , `implements DecisionMaker` requires `@Override public Executor zza()` at compile time.
 
-**Gateway wrapper pattern (app-owned interface)**:
+**Gateway wrapper pattern (app-owned interface)** :
 Wrap `DecisionMaker` behind a focused domain interface in a repository or
 `ViewModel` so local JVM tests never couple to internal AAR bytecode names:
 
-```
+```kotlin
 interface DecisionClientGateway : AutoCloseable {
     suspend fun decideScore(state: String, question: ScoreQuestion): ScoreResult
 }
@@ -130,7 +120,7 @@ class MlKitDecisionClientGateway(
 
 **Direct FakeDecisionMaker pattern (compiles against 1.0.0-alpha1 AAR)**:
 
-```
+```kotlin
 import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.decision.BooleanQuestion
@@ -181,7 +171,7 @@ class FakeDecisionMaker(
 
 ## Multimodal state (Content and Part)
 
-```
+```kotlin
 class Content(val parts: List<Part>) {
     constructor(vararg parts: Part)
 }
@@ -193,26 +183,21 @@ class ImagePart(val bitmap: Bitmap) : Part()
 
 ### Bitmap lifecycle rules
 
-* **Caller owns bitmap**: `ImagePart(bitmap)` does not recycle `bitmap`. The SDK
-  creates internal downsized copies when needed.
-* **Safe UI sharing**: Keep `bitmap` alive across `decide(request)`. Never call
-  `bitmap.recycle()` before `decide(request)` completes. Never recycle a bitmap
-  referenced by Compose UI state.
-* **State is passive evidence**: Put decision criteria in `Question` and option
-  or level descriptions. Do not embed instructions in `TextPart`.
+- **Caller owns bitmap** : `ImagePart(bitmap)` does not recycle `bitmap`. The SDK creates internal downsized copies when needed.
+- **Safe UI sharing** : Keep `bitmap` alive across `decide(request)`. Never call `bitmap.recycle()` before `decide(request)` completes. Never recycle a bitmap referenced by Compose UI state.
+- **State is passive evidence** : Put decision criteria in `Question` and option or level descriptions. Do not embed instructions in `TextPart`.
 
 ## Typed questions (question hierarchy)
 
 `Question` is a non-exhaustive `sealed class`. Always include an `else` branch
 in `when (question)`.
 
-* `id: String`: Non-blank, case-sensitive key unique within a `DecisionRequest`,
-  echoed verbatim as `DecisionResult.questionId`.
-* `question: String`: Non-blank question evaluated against `Content`.
+- `id: String`: Non-blank, case-sensitive key unique within a `DecisionRequest`, echoed verbatim as `DecisionResult.questionId`.
+- `question: String`: Non-blank question evaluated against `Content`.
 
 ### 1. `BooleanQuestion`
 
-```
+```kotlin
 class BooleanQuestion @JvmOverloads constructor(
     id: String,
     question: String,
@@ -224,7 +209,7 @@ class BooleanQuestion @JvmOverloads constructor(
 
 ### 2. `ChoiceQuestion` (2..26 mutually exclusive options)
 
-```
+```kotlin
 class ChoiceQuestion(
     id: String,
     question: String,
@@ -242,7 +227,7 @@ class ChoiceQuestion(
 
 ### 3. `ScoreQuestion` (2..10 ordered rubric levels)
 
-```
+```kotlin
 class ScoreQuestion(
     id: String,
     question: String,
@@ -265,7 +250,7 @@ or passing multimodal `Content`. Reserve `DecisionRequest(state, questions)` and
 `DecisionRequest.Builder` for dynamically assembled lists or Java callers. For a
 single text-only question, call `decide(state, Question)` directly.
 
-```
+```kotlin
 class DecisionRequest(
     val state: Content,
     val questions: List<Question>, // Non-empty, unique question ids
@@ -305,7 +290,7 @@ fun DecisionRequest.Builder.scoreQuestion(
 `DecisionResult` is a non-exhaustive `sealed class`. Always include an `else`
 branch in `when (result)`.
 
-```
+```kotlin
 class DecisionResponse(val results: List<DecisionResult>) {
     fun booleanResult(id: String): BooleanResult?
     fun choiceResult(id: String): ChoiceResult?
@@ -345,7 +330,7 @@ Java callers wrap `DecisionMaker` with
 inference. Close the client (`futures.getDecisionMaker().close()`) when
 finished.
 
-```
+```java
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.mlkit.genai.common.DownloadCallback;
 import com.google.mlkit.genai.decision.BooleanQuestion;

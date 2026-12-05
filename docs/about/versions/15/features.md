@@ -133,7 +133,7 @@ Android 11 devices that receive Google Play system updates.
 ## Developer productivity and tools
 
 While most of our work to improve your productivity centers around tools like
-[Android Studio](https://developer.android.com/studio.md.txt), [Jetpack Compose](https://developer.android.com/jetpack/compose), and the [Android Jetpack](https://developer.android.com/jetpack.md.txt)
+[Android Studio](https://developer.android.com/studio), [Jetpack Compose](https://developer.android.com/jetpack/compose), and the [Android Jetpack](https://developer.android.com/jetpack)
 libraries, we always look for ways in the platform to help you more easily
 realize your vision.
 

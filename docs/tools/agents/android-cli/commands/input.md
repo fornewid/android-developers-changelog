@@ -36,11 +36,11 @@ android input [-h] [--device=PARAM]
 ## Description
 
 `android input` performs user interactions and hardware inputs on a connected
-Android-powered device or emulator.
+Android device or emulator.
 
 AI agents and test scripts can use `android input` in combination with
-[`android layout`](https://developer.android.com/tools/agents/android-cli/commands/layout.md.txt) or [`android screen`](https://developer.android.com/tools/agents/android-cli/commands/screen.md.txt) to discover UI elements
-and interact with them using gestures or keystrokes.
+\[`android layout`\]\[layout\] or \[`android screen`\]\[screen\] to discover UI elements
+and interact with them via gestures or keystrokes.
 
 ### UI element selectors
 
@@ -65,6 +65,7 @@ Selectors match against the app's live accessibility node hierarchy:
   - `longclickable` (synonym: `longclick`): Whether the element supports long clicks.
 - **State properties** : Matched as boolean values (`true` or `false`).
   - `checked`: Whether the element is currently checked.
+  - `enabled`: Whether the element is currently enabled.
   - `focused`: Whether the element currently has focus.
   - `selected`: Whether the element is currently selected.
 
@@ -75,13 +76,22 @@ When a selector matches more than one element on the screen:
 - `--match=single` (default): Fails with an error and lists all matching elements, ensuring interactions do not trigger the wrong UI component.
 - `--match=first`: Interacts with the first matching element encountered in the UI hierarchy.
 
+### Idle wait (`--idle-interval`, `--idle-timeout`)
+
+Before `tap`, `scroll`, `text`, and `swipe` act on the target element, they wait
+until its properties stay the same for `--idle-interval` milliseconds (the
+default value is `200`), for at most `--idle-timeout` milliseconds (the default
+value is `1000`). If the element still changes after `--idle-timeout`, the
+command fails. Pass `--idle-interval=0` to act at once, for example when the
+screen is not animating.
+
 ### Available gestures and commands
 
 - **`tap <target>`**: Clicks the center of the targeted element.
 - **`text <string> <target>`** : Clears existing text and types `<string>` into the targeted element. Pass `--submit` to send an Enter/OK key event after typing.
 - **`scroll <target>`** : Scrolls a container element in a specified direction (`--dir=up|down|left|right`). Use `--until=<selector>` to keep scrolling until a matching element appears.
 - **`swipe <target>`** : Performs a swipe gesture starting from `<target>` in a direction (`--dir=up|down|left|right`), with optional `--distance` (fraction of screen) and `--speed` (pixels per second).
-- **`key <key>`** : Sends a hardware button or key event (such as `back`, `home`, `recents`, `power`, `volume-up`, `volume-down`, `enter`, `tab`, `esc`, or an integer Android keycode). Supports modifier flags `--shift`, `--alt`, and `--ctrl`.
+- **`key <key>`** : Sends a hardware button, navigation key, or integer Android keycode (for example, `back`, `home`, `enter`, `assist`). Supports modifier flags `--shift`, `--alt`, and `--ctrl`.
 
 ### Specify a target device (`--device`)
 
@@ -90,10 +100,12 @@ If multiple devices or emulators are connected, pass `--device=<serial-number>`
 
 ### Examples
 
-Tap a button by its visible text:
+Tap a button by its visible text. Add `--idle-interval=0` to tap it without
+waiting for it to be idle:
 
 ```bash
 android input tap 'text=Submit'
+android input tap --idle-interval=0 'text=Submit'
 ```
 
 Tap an element matching multiple properties:

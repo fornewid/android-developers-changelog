@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/playback/controls
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/playback/llms.txt
+
 Video playback is one of the most important features on TV. It's important
 that video players in apps across Android TV behave the same. Here are the
 recommendations on how video player controls should work on Android TV.
@@ -20,7 +22,7 @@ recommendations on how video player controls should work on Android TV.
 | Up or down | Peek information---progress, name, etc. |
 
 > [!NOTE]
-> **Important:** Refer to the [TV App quality requiments](https://developer.android.com/docs/quality-guidelines/tv-app-quality) for Media Playback before publishing.
+> **Important:** Refer to the [TV App quality requirements](https://developer.android.com/docs/quality-guidelines/tv-app-quality.md.txt) for Media Playback before publishing.
 
 ## Play or pause
 

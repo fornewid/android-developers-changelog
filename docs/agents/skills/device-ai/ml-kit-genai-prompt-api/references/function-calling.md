@@ -1,12 +1,8 @@
 ---
-title: Call tools with Prompt API  |  Android Developers
+title: https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/function-calling
 url: https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/function-calling
-source: html-scrape
+source: md.txt
 ---
-
-# Call tools with Prompt API Stay organized with collections Save and categorize content based on your preferences.
-
-
 
 Use direct function calling in the Prompt API when the app manages tool dispatch
 and follow-up turns manually. For automated multi-turn agent loops, use the ML
@@ -17,12 +13,11 @@ For full API details, see the [`AppFunctionTools` reference](https://developers.
 
 ## Prerequisites
 
-* Set `minSdk` to `26` or higher.
-* Add `com.google.mlkit:genai-prompt:1.0.0` and
-  `com.google.mlkit:genai-schema:1.0.0`.
-* Check feature support before sending tool-enabled requests:
+- Set `minSdk` to `26` or higher.
+- Add `com.google.mlkit:genai-prompt:1.0.0` and `com.google.mlkit:genai-schema:1.0.0`.
+- Check feature support before sending tool-enabled requests:
 
-```
+```kotlin
 import com.google.mlkit.genai.prompt.Feature
 
 val supportsTools =
@@ -35,7 +30,7 @@ val supportsTools =
 `@ExperimentalGenAiApi`. It discovers `@AppFunctionDeclaration` functions in
 the host package (or specified packages) and executes predicted calls:
 
-```
+```kotlin
 import com.google.mlkit.genai.prompt.AppFunctionTools
 import com.google.mlkit.genai.prompt.Content
 import com.google.mlkit.genai.prompt.FunctionCallPart
@@ -84,13 +79,8 @@ if (candidate?.functionCalls?.isNotEmpty() == true) {
 }
 ```
 
-* `AppFunctionTools.getClient()` uses `MlKitContext` and defaults
-  `filteredPackageNames` to the calling app's package name. Pass
-  `getClient(context, filteredPackageNames)` to scope custom packages or pass
-  `null` to query across all packages.
-* Calling `appFunctions.isAppFunction(call.name)` before
-  `executeAppFunction(call)` guards against unrecognized tool names emitted by
-  unconstrained decoding.
+- `AppFunctionTools.getClient()` uses `MlKitContext` and defaults `filteredPackageNames` to the calling app's package name. Pass `getClient(context, filteredPackageNames)` to scope custom packages or pass `null` to query across all packages.
+- Calling `appFunctions.isAppFunction(call.name)` before `executeAppFunction(call)` guards against unrecognized tool names emitted by unconstrained decoding.
 
 ## Define programmatic runtime tools
 
@@ -99,7 +89,7 @@ annotations, construct `FunctionDeclaration` objects with `FunctionSchema` and
 `FunctionType`, pass them to `setTools(...)`, and inspect
 `candidate.functionCalls` using `FunctionArgValue`:
 
-```
+```kotlin
 import com.google.mlkit.genai.common.FunctionArgValue
 import com.google.mlkit.genai.schema.tools.FunctionDeclaration
 import com.google.mlkit.genai.schema.tools.FunctionSchema
@@ -121,8 +111,5 @@ val turnOnLightTool = FunctionDeclaration(
 )
 ```
 
-* Return a `FunctionResponsePart` error payload naming available tools when a
-  predicted `call.name` doesn't match any declared tool so the model can recover
-  on the next turn.
-* `responseSchema` cannot be combined with `setTools(...)` in the same
-  `GenerateContentRequest`.
+- Return a `FunctionResponsePart` error payload naming available tools when a predicted `call.name` doesn't match any declared tool so the model can recover on the next turn.
+- `responseSchema` cannot be combined with `setTools(...)` in the same `GenerateContentRequest`.

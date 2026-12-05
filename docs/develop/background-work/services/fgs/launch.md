@@ -27,7 +27,7 @@ when an app can launch a foreground service.
   appropriate
   permissions for the foreground service type. When the app attempts to
   promote a service to the foreground, the system checks for the appropriate
-  permissions and throws throws [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException.md.txt) if
+  permissions and throws [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException.md.txt) if
   the app is missing any. For example, if you try to launch a foreground
   service of type `location`, the system checks to make sure your app already
   has either the `ACCESS_COARSE_LOCATION` or `ACCESS_FINE_LOCATION`

@@ -5,7 +5,7 @@ source: md.txt
 ---
 
 # LiveData overview
-Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 [`LiveData`](https://developer.android.com/reference/androidx/lifecycle/LiveData.md.txt) is an observable
 data holder class. Unlike a regular observable, LiveData is lifecycle-aware,
@@ -764,7 +764,7 @@ them.
 
 There are a dozen different specific transformation that may be useful in your
 app, but they aren't provided by default. To implement your own transformation
-you can you use the [`MediatorLiveData`](https://developer.android.com/reference/androidx/lifecycle/MediatorLiveData.md.txt)
+you can use the [`MediatorLiveData`](https://developer.android.com/reference/androidx/lifecycle/MediatorLiveData.md.txt)
 class, which listens to other
 [`LiveData`](https://developer.android.com/reference/androidx/lifecycle/LiveData.md.txt) objects and
 processes events emitted by them. `MediatorLiveData` correctly propagates its

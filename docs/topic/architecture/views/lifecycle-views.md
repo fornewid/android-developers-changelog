@@ -495,7 +495,7 @@ the [`ON_STOP`](https://developer.android.com/reference/androidx/lifecycle/Lifec
 [`Fragment`'s](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt) [`onSaveInstanceState()`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity.md.txt#onSaveInstanceState(android.os.Bundle)) is called.
 
 When a [`Fragment`](https://developer.android.com/reference/androidx/fragment/app/Fragment.md.txt) or [`AppCompatActivity`'s](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity.md.txt) state is saved using
-[`onSaveInstanceState`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity.md.txt#onSaveInstanceState(android.os.Bundle)), it's UI is considered immutable until
+[`onSaveInstanceState`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity.md.txt#onSaveInstanceState(android.os.Bundle)), its UI is considered immutable until
 [`ON_START`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.Event.md.txt#ON_START) is called. Trying to modify the UI after the state is saved is
 likely to cause inconsistencies in the navigation state of your application
 which is why [`FragmentManager`](https://developer.android.com/reference/androidx/fragment/app/FragmentManager.md.txt) throws an exception if the app runs a

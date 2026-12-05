@@ -34,11 +34,14 @@ drain, and apps being killed. While we anticipate minimal impact on the vast
 majority of app sessions, we recommend the [following memory best
 practices](https://developer.android.com/topic/performance/memory), including establishing a baseline for memory.
 
-You can determine if your app session was impacted by calling
-[`getDescription`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#getDescription%28%29) in [`ApplicationExitInfo`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt); if your app was
-affected, the exit reason will be [`REASON_OTHER`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#REASON_OTHER) and
-the description will contain the string `"MemoryLimiter:AnonSwap"` along with
-other information. You can also use [trigger-based profiling](https://developer.android.com/topic/performance/tracing/profiling-manager/trigger-based-capture.md.txt) with
+You can check whether your app session was affected by inspecting
+[`ApplicationExitInfo`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt). Starting in Android 17 QPR2 (API level 37.2),
+call [`getReason()`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#getReason()) and match [`REASON_MEMORY_LIMITER`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#REASON_MEMORY_LIMITER) (`17`)
+directly without requiring `"MemoryLimiter:AnonSwap"` in
+[`getDescription()`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#getDescription%28%29). On Android 17.0 (API level 37.0) and Android 17
+QPR1 (API level 37.1), `getReason()` returns [`REASON_OTHER`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#REASON_OTHER) and
+`getDescription()` contains `"MemoryLimiter:AnonSwap"` along with other
+information. You can also use [trigger-based profiling](https://developer.android.com/topic/performance/tracing/profiling-manager/trigger-based-capture.md.txt) with
 [`TRIGGER_TYPE_ANOMALY`](https://developer.android.com/about/versions/17/features.md.txt#anomaly-profiling-trigger) to get heap dumps that are collected when the
 memory limit is hit.
 

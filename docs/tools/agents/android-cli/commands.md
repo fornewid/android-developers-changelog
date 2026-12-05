@@ -36,5 +36,5 @@ with Android Studio.
 | [`sdk`](https://developer.android.com/tools/agents/android-cli/commands/sdk.md.txt) | Manages the Android SDK installation. Includes commands to install, update, remove, and list available and installed SDK packages. |
 | [`signals`](https://developer.android.com/tools/agents/android-cli/commands/signals.md.txt) | Queries app stability and field telemetry from Crashlytics. |
 | [`skills`](https://developer.android.com/tools/agents/android-cli/commands/skills.md.txt) | Manages Android CLI skills. Includes commands to install, remove, list, and search for skills by keyword. |
-| [`studio`](https://developer.android.com/tools/agents/android-cli/commands/studio.md.txt) | Connects Android CLI to a running Android Studio instance to analyze files, find declarations and usages, render Compose previews, and look up library versions. |
+| [`studio`](https://developer.android.com/tools/agents/android-cli/commands/studio.md.txt) | Connects Android CLI to a running Android Studio instance to analyze files, find declarations and usages, and look up library versions. |
 | [`update`](https://developer.android.com/tools/agents/android-cli/commands/update.md.txt) | Updates Android CLI to the latest version. |

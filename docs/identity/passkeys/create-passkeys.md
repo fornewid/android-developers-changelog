@@ -41,8 +41,8 @@ server](https://developer.android.com/identity/credential-manager#authentication
 7. [**Notify the user**](https://developer.android.com/identity/passkeys/create-passkeys.md.txt#notify): Notify the user that their passkey has been created.
 
 > [!TIP]
-> **Tip:** To enhance the user experience during sign up, add functionality to [restore credentials](https://developer.android.com/identity/sign-in/restore-credentials.md.txt) on a new device to let users seamlessly set up their existing accounts on new Android devices, and [suppressing autofill dialogs on
-> credential fields](https://developer.android.com/identity/passkeys/create-passkeys#suppress-autofill).
+> **Tip:** To enhance the user experience during sign-up, add support for [Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials.md.txt) on new Android devices and [suppress autofill save
+> dialogs on credential fields](https://developer.android.com/identity/passkeys/create-passkeys#suppress-autofill).
 
 ## Add dependencies to your app
 
@@ -309,9 +309,9 @@ email.
 
 ## Enhance the user experience
 
-To enhance the user experience while implementing sign up with Credential
-Manager, consider adding functionality for restore credentials and suppress
-autofill dialogs.
+To enhance the user experience while implementing sign-up with Credential
+Manager, consider adding support for Restore Credentials and suppressing
+autofill save dialogs.
 
 ### Add functionality to restore credentials on a new device
 
@@ -320,24 +320,21 @@ the [Restore Credentials](https://developer.android.com/identity/sign-in/restore
 `BackupAgent` logs users in when they open your restored app on a new device,
 letting them use your app right away.
 
-### Suppress autofill on credential fields (optional)
+### Suppress autofill save dialogs (optional)
 
-For app screens where users are expected to use Credential Manager's bottom
-sheet UI for authentication, add the `isCredential` attribute to the username
-and password fields. This suppresses autofill dialogs (`FillDialog` and
-`SaveDialog`) from overlapping with Credential Manager's bottom sheet UI.
+If your sign-up flow also saves passwords with Credential Manager using a
+[`CreatePasswordRequest`](https://developer.android.com/reference/androidx/credentials/CreatePasswordRequest.md.txt) object and the `createCredential` method, Autofill
+with Google can prompt to save the password when the user navigates away,
+causing duplicate save dialogs.
 
-The `isCredential` attribute is supported on Android 14 and higher.
+To suppress the Autofill with Google credential save dialog on Android 8.0
+(API level 26) and higher, combine the case-sensitive
+`saveSuppressionCredential` autofill hint with your existing credential autofill
+hints. For details and Compose and Views examples, see
+[Configure autofill on credential fields](https://developer.android.com/identity/passwords.md.txt#autofill).
 
-The following example demonstrates how you can add the `isCredential` attribute
-to the relevant username and password fields in the relevant views for your app:
-
-```xml
-<TextView
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-android:isCredential="true" /\>
-```
+> [!NOTE]
+> **Note:** The [`android:isCredential`](https://developer.android.com/reference/android/view/View.md.txt#attr_android:isCredential) attribute is deprecated and no longer needed. Use the `saveSuppressionCredential` autofill hint instead.
 
 ## Next steps
 

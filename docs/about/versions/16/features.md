@@ -137,7 +137,7 @@ differences between device capabilities.
 ## Developer productivity and tools
 
 While most of our work to improve your productivity centers around tools like
-[Android Studio](https://developer.android.com/studio.md.txt), [Jetpack Compose](https://developer.android.com/jetpack/compose), and the [Android
+[Android Studio](https://developer.android.com/studio), [Jetpack Compose](https://developer.android.com/jetpack/compose), and the [Android
 Jetpack](https://developer.android.com/jetpack) libraries, we always look for ways in the platform to help
 you realize your vision.
 

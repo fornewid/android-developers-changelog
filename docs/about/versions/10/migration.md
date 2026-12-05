@@ -78,7 +78,7 @@ your `targetSdkVersion`.
 ### Get the SDK
 
 To get the SDK packages to build your app with Android 10, first make sure
-you're using the latest version of [Android Studio](https://developer.android.com/studio.md.txt). To learn more, read
+you're using the latest version of [Android Studio](https://developer.android.com/studio). To learn more, read
 [Set up the SDK](https://developer.android.com/about/versions/10/setup-sdk.md.txt).
 
 ### Perform testing

@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/training/wearables/llms.txt
 
-Data backup on Wear OS 4 is similar to [data backup](https://developer.android.com/guide/topics/data/backup) for mobile apps, and it
+Data backup on Wear OS 4 is similar to [data backup](https://developer.android.com/identity/data/backup.md.txt) for mobile apps, and it
 follows [similar rules for automatically backing up user data](https://developer.android.com/training/wearables/data/cloud-backup-restore.md.txt#automatic-backup). This document
 explains how you can add support for backup and restore in your Wear OS app.
 
@@ -23,22 +23,22 @@ example, users can [perform backup and restore on Google Pixel Watch](https://su
 To test the backup and restore flow using simulated cloud storage, complete
 these steps:
 
-1. In your app, [enable backup](https://developer.android.com/guide/topics/data/autobackup#EnablingAutoBackup) and follow the steps outlined
-   at [Control backup on Android 12 or higher](https://developer.android.com/guide/topics/data/autobackup#include-exclude-android-12). For Wear OS, you don't need to
-   specify the [additional set of backup rules](https://developer.android.com/guide/topics/data/autobackup#include-exclude-android-11) to support devices that target
+1. In your app, [enable backup](https://developer.android.com/identity/data/autobackup.md.txt#EnablingAutoBackup) and follow the steps outlined
+   at [Control backup on Android 12 or higher](https://developer.android.com/identity/data/autobackup.md.txt#include-exclude-android-12). For Wear OS, you don't need to
+   specify the [additional set of backup rules](https://developer.android.com/identity/data/autobackup.md.txt#include-exclude-android-11) to support devices that target
    API level 29 or lower.
 
    > [!NOTE]
-   > **Note:** If you implement a custom [`BackupAgent`](https://developer.android.com/guide/topics/data/autobackup#ImplementingBackupAgent), you should avoid calling the [Data Layer](https://developer.android.com/training/wearables/data/data-layer) inside your backup agent's methods because it may not work correctly if called there.
+   > **Note:** If you implement a custom [`BackupAgent`](https://developer.android.com/identity/data/autobackup.md.txt#ImplementingBackupAgent), you should avoid calling the [Data Layer](https://developer.android.com/training/wearables/data/overview.md.txt) inside your backup agent's methods because it may not work correctly if called there.
 
 2. Connect your device that's running Wear OS 4 or higher to your development
    machine using a [Wi-Fi connection](https://developer.android.com/training/wearables/get-started/debugging.md.txt#connect-wifi).
 
-3. Follow the steps in the guide to [test cloud backup and restore](https://developer.android.com/guide/topics/data/testingbackup#TestingBackup).
+3. Follow the steps in the guide to [test cloud backup and restore](https://developer.android.com/identity/data/testingbackup.md.txt#TestingBackup).
 
 ## Automatic backup rules
 
-On Wear OS, the conditions required to [back up data automatically](https://developer.android.com/guide/topics/data/autobackup) differ
+On Wear OS, the conditions required to [back up data automatically](https://developer.android.com/identity/data/autobackup.md.txt) differ
 slightly from those on mobile devices. In order for a Wear OS device to
 automatically back up data, each of the following conditions must be true:
 
@@ -51,7 +51,7 @@ Unlike other devices, wearables running Wear OS aren't required to be idle
 before backups occur automatically.
 
 In addition, the system automatically backs up any [tiles](https://developer.android.com/training/wearables/tiles.md.txt),
-[complications](https://developer.android.com/training/wearables/tiles/complications), and [watch faces](https://developer.android.com/training/wearables/watch-faces) associated with your Wear OS app.
+[complications](https://developer.android.com/training/wearables/complications.md.txt), and [watch faces](https://developer.android.com/training/wearables/watch-faces) associated with your Wear OS app.
 
 While the system restores watch face complication assignments, your app must
 back up and restore configuration data for configurable complications on
@@ -61,7 +61,7 @@ complication configuration](https://developer.android.com/training/wearables/com
 ## Backup storage and size limit
 
 Similar to mobile backup and restore, backup data is [stored in a private
-folder](https://developer.android.com/guide/topics/data/autobackup#BackupLocation) in the user's Google Drive account, limited to 25 MB per app.
+folder](https://developer.android.com/identity/data/autobackup#BackupLocation) in the user's Google Drive account, limited to 25 MB per app.
 If you have both a mobile app and a Wear OS app, the backups are stored
 separately, and the two apps don't contribute to each other's size limit.
 

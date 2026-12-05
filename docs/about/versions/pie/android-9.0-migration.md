@@ -36,8 +36,8 @@ You can also download the Android 9 system image for the Android Emulator. It's 
 **Android API 28** as **Google APIs Intel x86 Atom System Image**.
 
 **Note:** The Android 9 emulator system image is available for download in
-[Android Studio 3.1](https://developer.android.com/studio/preview.md.txt) and higher;
-[Android Studio 3.2](https://developer.android.com/studio/preview.md.txt) provides maximum compatibility.
+[Android Studio 3.1](https://developer.android.com/studio/preview) and higher;
+[Android Studio 3.2](https://developer.android.com/studio/preview) provides maximum compatibility.
 For more information, see [Get the Android 9 SDK](https://developer.android.com/about/versions/pie/android-9.0-migration.md.txt#ptb).
 
 ## Ensure compatibility with Android 9
@@ -91,10 +91,10 @@ to targeting your app to Android 9, so be sure to complete those steps first.
 ### Get the Android 9 SDK
 
 You can get the SDK packages to build your app with Android 9
-using [Android Studio 3.1](https://developer.android.com/studio/preview.md.txt) or higher.
+using [Android Studio 3.1](https://developer.android.com/studio/preview) or higher.
 If you don't need the new features in Android 9 yet, and only want to compile against that
-version of the platform, you can use [Android Studio 3.1](https://developer.android.com/studio/preview.md.txt).
-[Android Studio 3.2](https://developer.android.com/studio/preview.md.txt) provides complete support for
+version of the platform, you can use [Android Studio 3.1](https://developer.android.com/studio/preview).
+[Android Studio 3.2](https://developer.android.com/studio/preview) provides complete support for
 Android 9 features.
 
 ### Test your Android 9 app

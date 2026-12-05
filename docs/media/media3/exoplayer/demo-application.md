@@ -26,7 +26,7 @@ git clone https://github.com/androidx/media.git
 
 Next, open the project in Android Studio. You should see the following in the
 Android Project view (the relevant folders of the demo app have been expanded):
-![The project in Android Studio](https://developer.android.com/static/guide/topics/media/exoplayer/images/demo-app-project.png) **Figure 1.** The project in Android Studio.
+![The project in Android Studio](https://developer.android.com/static/media/media3/exoplayer/images/demo-app-project.png) **Figure 1.** The project in Android Studio.
 
 ## Compiling and running
 
@@ -35,7 +35,7 @@ Android Studio. The demo app will install and run on a connected Android-powered
 device. We recommend using a physical device if possible. If you want to use an
 emulator instead, read the emulators section of [Supported devices](https://developer.android.com/guide/topics/media/exoplayer/supported-devices) and ensure
 that your Virtual Device uses a system image with an API level of at least 23.
-![SampleChooserActivity and PlayerActivity in the ExoPlayer demo app](https://developer.android.com/static/guide/topics/media/exoplayer/images/demo-app-screenshots.png) **Figure 2.** SampleChooserActivity and PlayerActivity.
+![SampleChooserActivity and PlayerActivity in the ExoPlayer demo app](https://developer.android.com/static/media/media3/exoplayer/images/demo-app-screenshots.png) **Figure 2.** SampleChooserActivity and PlayerActivity.
 
 The demo app presents of a list of samples (`SampleChooserActivity`). Selecting
 a sample will open a second activity (`PlayerActivity`) for playback. The demo
@@ -59,7 +59,7 @@ can be built to include and use these extensions as follows:
    module to `withDecoderExtensionsDebug` or `withDecoderExtensionsRelease` as
    shown in the following image.
 
-   ![Selecting the demo `withDecoderExtensionsDebug` build variant](https://developer.android.com/static/guide/topics/media/exoplayer/images/demo-app-build-variants.png)
+   ![Selecting the demo `withDecoderExtensionsDebug` build variant](https://developer.android.com/static/media/media3/exoplayer/images/demo-app-build-variants.png)
 3. Compile, install and run the `demo` configuration as normal.
 
 By default an extension decoder will be used only if a suitable platform decoder

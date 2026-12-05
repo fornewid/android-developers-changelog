@@ -156,7 +156,8 @@ Additionally, some devices running Android versions 7, 8, or 9 (API levels 25,
 dramatically decreases contrast. To ensure your shortcut looks as intended,
 provide an adaptive bitmap by using [`IconCompat.createWithAdaptiveBitmap()`](https://developer.android.com/reference/androidx/core/graphics/drawable/IconCompat.md.txt#createWithAdaptiveBitmap(android.graphics.Bitmap)).
 
-Make sure adaptive bitmaps follow the same [guidelines and dimensions set for adaptive icons](https://developer.android.com/guide/practices/ui_guidelines/icon_design_adaptive).
+Make sure adaptive bitmaps follow the same [guidelines and dimensions set for
+adaptive icons](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive).
 The most common way to accomplish this is to scale the intended square bitmap to
 72x72 dp and center that within a 108x108 dp transparent canvas. If your icon
 includes transparent regions, you need to include a background color; otherwise,
@@ -173,12 +174,12 @@ circles for you.
 
 ## Declare a share target
 
-Share targets must be declared in the app's resource file, similar to [static shortcuts definitions](https://developer.android.com/guide/topics/ui/shortcuts/creating-shortcuts). Add share
-target definitions inside the `<shortcuts>` root element in the resource file,
-along with other static shortcut definitions. Each `<share-targets>` element
-contains information about the shared data type, matching categories, and the
-target class that will handle the share intent. The XML code looks something
-like this:
+Share targets must be declared in the app's resource file, similar to [static
+shortcuts definitions](https://developer.android.com/develop/ui/compose/system/shortcuts/creating-shortcuts). Add share target definitions inside
+the `<shortcuts>` root element in the resource file, along with other static
+shortcut definitions. Each `<share-targets>` element contains information about
+the shared data type, matching categories, and the target class that will handle
+the share intent. The XML code looks something like this:
 
 ```xml
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">

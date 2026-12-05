@@ -160,7 +160,7 @@ class MyMessagingScreen(carContext: CarContext) : Screen(carContext) {
 <br />
 
 Each `ConversationItem` automatically displays actions for playing a message
-and marking it as read as and for replying. Those actions are handled by the
+and marking it as read and for replying. Those actions are handled by the
 [`ConversationCallbackDelegate`](https://developer.android.com/reference/androidx/car/app/messaging/model/ConversationCallbackDelegate.md.txt) you supply when
 building the `ConversationItem`.
 

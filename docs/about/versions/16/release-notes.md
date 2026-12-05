@@ -142,7 +142,7 @@ See [Get Android 16](https://developer.android.com/about/versions/16/get.md.txt)
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
-Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt).
+Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview).
 
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:
@@ -297,7 +297,7 @@ If you're already running a Developer Preview or Beta build, you will automatica
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
-Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt).
+Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview).
 
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:

@@ -13,7 +13,7 @@ Users might want to edit multiple media assets together such that more than one
 media item appears at the same time in the final video. This includes arranging
 items in layouts such as picture-in-picture, side-by-side, or a grid. Here are
 some examples of such projects:
-![Video with picture-in-picture layout](https://developer.android.com/static/guide/topics/media/transformer/images/pip.gif) Media items arranged in a picture-in-picture layout. ![Video with grid layout](https://developer.android.com/static/guide/topics/media/transformer/images/grid.gif) Media items arranged in a 2x2 grid layout.
+![Video with picture-in-picture layout](https://developer.android.com/static/media/media3/transformer/images/pip.gif) Media items arranged in a picture-in-picture layout. ![Video with grid layout](https://developer.android.com/static/media/media3/transformer/images/grid.gif) Media items arranged in a 2x2 grid layout.
 
 You can explore an implementation of these layouts in the
 [Composition demo app](https://github.com/androidx/media/tree/release/demos/composition).

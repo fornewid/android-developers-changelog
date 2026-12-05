@@ -4,6 +4,8 @@ url: https://developer.android.com/training/cars/platforms/automotive-os/android
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/platforms/automotive-os/llms.txt
+
 Through Android intents, you can launch navigation in Google Maps for
 Android Automotive.
 
@@ -15,18 +17,18 @@ Android Automotive.
 This page describes the intents you can use with Google Maps for Android
 Automotive. For detailed Android developer documentation, see the following:
 
-- [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters)
-- [Intents common to the Android platform](https://developer.android.com/guide/components/intents-common)
+- [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters.md.txt)
+- [Intents common to the Android platform](https://developer.android.com/guide/components/intents-common.md.txt)
 
 ## Intent requests
 
 To launch Google Maps for Android Automotive with an intent, you must first
-create an [`Intent`](https://developer.android.com/reference/android/content/Intent) object, specifying its action, URI, and package.
+create an [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) object, specifying its action, URI, and package.
 
 - **Action.** All Google Maps intents are called as a View action,
   `ACTION_VIEW`.
 
-- **URI.** Google Maps intents use [URI encoded strings](https://developer.android.com/training/cars/platforms/automotive-os/android-intents-automotive#urlencoding) that specify a
+- **URI.** Google Maps intents use [URI encoded strings](https://developer.android.com/training/cars/platforms/automotive-os/android-intents-automotive.md.txt#urlencoding) that specify a
   chosen action, along with some data with which to perform the action.
 
 - **Package.** Calling `setPackage("com.google.android.apps.maps")` ensures
@@ -36,42 +38,48 @@ create an [`Intent`](https://developer.android.com/reference/android/content/Int
 
 After creating the Intent, you can request that the system launch the related
 app in a number of ways. A common method is to pass the Intent to the
-[`startActivity()`](https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent)) method. The system will launch the necessary app, in this
-case, Google Maps, and start the corresponding [`Activity`](https://developer.android.com/reference/android/app/Activity).
+[`startActivity()`](https://developer.android.com/reference/android/content/Context.md.txt#startActivity(android.content.Intent)) method. The system will launch the necessary app, in this
+case, Google Maps, and start the corresponding [`Activity`](https://developer.android.com/reference/android/app/Activity.md.txt).
 
-    // Create a Uri from an intent string. Use the result to create an Intent.
-    Uri mapIntentUri =
-    Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia");
-    // Create an Intent from mapIntentUri. Set the action to ACTION_VIEW
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    // Make the Intent explicit by setting the Google Maps package
-    mapIntent.setPackage("com.google.android.apps.maps");
-    // Attempt to start an activity that can handle the Intent
-    startActivity(mapIntent);
+```java
+// Create a Uri from an intent string. Use the result to create an Intent.
+Uri mapIntentUri =
+Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia");
+// Create an Intent from mapIntentUri. Set the action to ACTION_VIEW
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+// Make the Intent explicit by setting the Google Maps package
+mapIntent.setPackage("com.google.android.apps.maps");
+// Attempt to start an activity that can handle the Intent
+startActivity(mapIntent);
+```
 
 If the system can't identify an app that can respond to the Intent, your app
 may crash. For this reason, first verify that a receiving application is
 installed before you present one of these intents to a user.
 
 To verify that an app is available to receive the intent, call
-[`resolveActivity()`](https://developer.android.com/reference/android/content/Intent#resolveActivity(android.content.pm.PackageManager)) on your [`Intent`](https://developer.android.com/reference/android/content/Intent) object. If the result is
+[`resolveActivity()`](https://developer.android.com/reference/android/content/Intent.md.txt#resolveActivity(android.content.pm.PackageManager)) on your [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) object. If the result is
 non-null, there is at least one app that can handle the intent and it's safe to
-call [`startActivity()`](https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent)). If the result is null, you shouldn't use the intent
+call [`startActivity()`](https://developer.android.com/reference/android/content/Context.md.txt#startActivity(android.content.Intent)). If the result is null, you shouldn't use the intent
 and, if possible, disable the feature that invokes the intent.
 
-    if (mapIntent.resolveActivity(getPackageManager()) != null) {
-    ...
-    }
+```java
+if (mapIntent.resolveActivity(getPackageManager()) != null) {
+...
+}
+```
 
 For example, to launch turn-by-turn navigation to Taronga Zoo in Sydney,
 you can use the following code:
 
-    Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    if (mapIntent.resolveActivity(getPackageManager()) != null) {
-    startActivity(mapIntent);
-    }
+```java
+Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+if (mapIntent.resolveActivity(getPackageManager()) != null) {
+startActivity(mapIntent);
+}
+```
 
 ## URI encoded query strings
 
@@ -83,7 +91,9 @@ Spaces in the string can be encoded with `%20` or replaced with the plus sign
 You can use the `android.net.Uri encode()` method to encode your strings. For
 example:
 
-    Uri mapIntentUri = Uri.parse("google.navigation:q=" + Uri.encode("1st & Pike, Seattle"));
+```java
+Uri mapIntentUri = Uri.parse("google.navigation:q=" + Uri.encode("1st & Pike, Seattle"));
+```
 
 ## Display a map
 
@@ -102,11 +112,13 @@ For example:
 
 ### Example
 
-    // Creates an intent that will load a map of San Francisco
-    Uri gmmIntentUri = Uri.parse("geo:37.7749,-122.4194");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+// Creates an intent that will load a map of San Francisco
+Uri gmmIntentUri = Uri.parse("geo:37.7749,-122.4194");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 ## Search for a location
 
@@ -117,7 +129,7 @@ Use this intent to display search queries within a specified viewport:
 
 ### Parameters
 
-In addition to the parameters used to display a map, Search supports the
+In addition to the parameters used to display a map, Search supports
 this parameter:
 
 - `q` defines the places to highlight on the map. The `q` parameter is required for all Search requests. It accepts a location as either a place name or address. The string should be URL-escaped, so an address such as "City Hall, New York, NY" should be converted to `City+Hall%2CNew+York%2CNY`.
@@ -133,20 +145,24 @@ the exact address or the query is ambiguous, you can attempt to bias the
 results of the search by specifying a coordinate. For example, performing an
 address search for "Main Street" might return too many results:
 
-    // Searching for "101 Main Street" with no lat/long might return too many results
-    Uri gmmIntentUri = Uri.parse("geo:0,0?q=101+main+street");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+// Searching for "101 Main Street" with no lat/long might return too many results
+Uri gmmIntentUri = Uri.parse("geo:0,0?q=101+main+street");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 Adding a latitude and longitude to the intent URI biases the results toward a
 particular area:
 
-    // Searches for "101 Main Street" near San Francisco
-    Uri gmmIntentUri = Uri.parse("geo:37.7749,-122.4194?q=101+main+street");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+// Searches for "101 Main Street" near San Francisco
+Uri gmmIntentUri = Uri.parse("geo:37.7749,-122.4194?q=101+main+street");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 ### Search along route
 
@@ -172,11 +188,13 @@ Use `c=<pre-defined category>` regardless of the user's locale settings.
 Google Maps displays relevant results in the appropriate locale for this
 category. For example:
 
-    // Search for gas stations nearby
-    Uri gmmIntentUri = Uri.parse("geo:0,0?c=gas_station");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+// Search for gas stations nearby
+Uri gmmIntentUri = Uri.parse("geo:0,0?c=gas_station");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 ### Other categorical search
 
@@ -187,20 +205,24 @@ provided in the `geo:` intent, the search is centered around that location. If
 no location is specified (e.g., `geo:0,0`), Google Maps tries to find nearby
 business listings. For example:
 
-    // Search for restaurants nearby
-    Uri gmmIntentUri = Uri.parse("geo:0,0?q=restaurants");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+// Search for restaurants nearby
+Uri gmmIntentUri = Uri.parse("geo:0,0?q=restaurants");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 You can further bias the search results by specifying a zoom parameter along
 with the query string. In the following example, adding a zoom of `10` tries to
 find restaurants at a city level instead of nearby:
 
-    Uri gmmIntentUri = Uri.parse("geo:37.7749,-122.4194?z=10&q=restaurants");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri gmmIntentUri = Uri.parse("geo:37.7749,-122.4194?z=10&q=restaurants");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 ## Launch turn-by-turn navigation
 
@@ -251,25 +273,31 @@ trip plan to Google Maps](https://developer.android.com/training/cars/platforms/
 This Intent will request turn-by-turn navigation to Taronga Zoo, in
 Sydney, Australia:
 
-    Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 If you prefer not to pay tolls or ride a ferry, you can request routing that
 tries to avoid these situations:
 
-    Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia&avoid=tf");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia&avoid=tf");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 Or if you'd rather navigate to your home, use:
 
-    Uri mapIntentUri = Uri.parse("google.navigation:place=home");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri = Uri.parse("google.navigation:place=home");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 To launch turn-by-turn navigation to the following three addresses in order,
 pass Taronga Zoo as the final destination `q`, and Google Sydney and Sydney
@@ -281,26 +309,30 @@ Opera House as the waypoints:
 
 3. Taronga Zoo, Sydney Australia
 
-    Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia&waypoints=Google+Sydney%7CSydney+Opera+House");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia&waypoints=Google+Sydney%7CSydney+Opera+House");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 Similar to `q`, you can represent any of the waypoints by a comma-separated
 latitude and longitude instead of an address. For example, to launch the
 same navigation while passing latitude longitude for Sydney Opera House instead
 of the address:
 
-    Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia&waypoints=Google+Sydney%7C-33.856159,151.215256");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri = Uri.parse("google.navigation:q=Taronga+Zoo,+Sydney+Australia&waypoints=Google+Sydney%7C-33.856159,151.215256");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 ## Send an electric vehicle trip plan to Google Maps
 
 Use this multi-destination navigation intent to specify some destinations as
 electric vehicle (EV) charging stops. This intent, which extends the
-[multi-waypoint intent](https://developer.android.com/training/cars/platforms/automotive-os/android-intents-automotive#tbt-param), helps drivers maintain sufficient electric
+[multi-waypoint intent](https://developer.android.com/training/cars/platforms/automotive-os/android-intents-automotive.md.txt#tbt-param), helps drivers maintain sufficient electric
 vehicle battery charge to reach their destinations by syncing charging stop
 information between EV trip planning apps and Google Maps.
 
@@ -402,16 +434,18 @@ Destinations in order:
 
 3. Port Macquarie NSW
 
-    Uri mapIntentUri =
-        Uri.parse(
-            "google.navigation:q=Port+Macquarie+NSW"
-                + "&waypoints=-32.9599188%2C151.6240806%7C-31.9432539%2C152.4699808"
-                + "&waypoint_types=1%7C1"
-                + "&waypoint_names=ChargePoint+Charging+Station%7CEvie+Charging+Station"
-                + "&waypoint_power_outputs_kw=6.6%7C350");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri =
+    Uri.parse(
+        "google.navigation:q=Port+Macquarie+NSW"
+            + "&waypoints=-32.9599188%2C151.6240806%7C-31.9432539%2C152.4699808"
+            + "&waypoint_types=1%7C1"
+            + "&waypoint_names=ChargePoint+Charging+Station%7CEvie+Charging+Station"
+            + "&waypoint_power_outputs_kw=6.6%7C350");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 #### Unknown power output
 
@@ -426,15 +460,17 @@ Destinations in order:
 
 2. Port Macquarie NSW
 
-    Uri mapIntentUri =
-        Uri.parse(
-            "google.navigation:q=Port+Macquarie+NSW"
-                + "&waypoints=-32.9599188%2C151.6240806"
-                + "&waypoint_types=1"
-                + "&waypoint_names=ChargePoint+Charging+Station");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri =
+    Uri.parse(
+        "google.navigation:q=Port+Macquarie+NSW"
+            + "&waypoints=-32.9599188%2C151.6240806"
+            + "&waypoint_types=1"
+            + "&waypoint_names=ChargePoint+Charging+Station");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 #### Mark final destination as a charging station
 
@@ -449,16 +485,18 @@ Destinations in order:
 
 3. Evie Charging Station (location: -31.9432539,152.4699808, power output: 350kw)
 
-    Uri mapIntentUri =
-        Uri.parse(
-            "google.navigation:q=-31.9432539,152.4699808&q_type=1&q_name=Evie+Charging+Station&q_power_output_kw=350"
-                + "&waypoints=Taronga+Zoo%2C+Sydney+Australia%7C-32.9599188%2C151.6240806"
-                + "&waypoint_types=0%7C1"
-                + "&waypoint_names=%7CChargePoint+Charging+Station"
-                + "&waypoint_power_outputs_kw=%7C");
-    Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
-    mapIntent.setPackage("com.google.android.apps.maps");
-    startActivity(mapIntent);
+```java
+Uri mapIntentUri =
+    Uri.parse(
+        "google.navigation:q=-31.9432539,152.4699808&q_type=1&q_name=Evie+Charging+Station&q_power_output_kw=350"
+            + "&waypoints=Taronga+Zoo%2C+Sydney+Australia%7C-32.9599188%2C151.6240806"
+            + "&waypoint_types=0%7C1"
+            + "&waypoint_names=%7CChargePoint+Charging+Station"
+            + "&waypoint_power_outputs_kw=%7C");
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, mapIntentUri);
+mapIntent.setPackage("com.google.android.apps.maps");
+startActivity(mapIntent);
+```
 
 ## Action intents
 

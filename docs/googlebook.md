@@ -55,15 +55,15 @@ Support side-by-side multitasking by allowing users to launch multiple instances
 
 ### [Drag and drop](http://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md.txt)
 
-Implement intuitive interactions that allow users to move text, images, and files between windows or apps with ease. [Learn more](http://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md.txt) [![](http://developer.android.com/static/googlebook/images/widgets.png)](http://developer.android.com/design/ui/widget.md.txt)
+Implement intuitive interactions that allow users to move text, images, and files between windows or apps with ease. [Learn more](http://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md.txt) [![](http://developer.android.com/static/googlebook/images/widgets.png)](http://developer.android.com/design/ui/widget)
 
-### [Widgets](http://developer.android.com/design/ui/widget.md.txt)
+### [Widgets](http://developer.android.com/design/ui/widget)
 
-Display a clear and actionable view of an app's content or actions on desktop. [Learn more](http://developer.android.com/design/ui/widget.md.txt)
+Display a clear and actionable view of an app's content or actions on desktop. [Learn more](http://developer.android.com/design/ui/widget)
 
 ## Get inspired
 
-Discover how to transform your app's interface into a premium laptop experience. Explore design patterns and layouts across a variety of categories tailored for large-screen devices. [Explore the gallery](http://developer.android.com/design/ui/gallery.md.txt?keywords=form_desktop) ![](http://developer.android.com/static/googlebook/images/get-inspired.png)
+Discover how to transform your app's interface into a premium laptop experience. Explore design patterns and layouts across a variety of categories tailored for large-screen devices. [Explore the gallery](http://developer.android.com/design/ui/gallery?keywords=form_desktop) ![](http://developer.android.com/static/googlebook/images/get-inspired.png)
 
 ## Start developing
 

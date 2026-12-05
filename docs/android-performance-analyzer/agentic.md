@@ -25,8 +25,7 @@ To open the agent panel, do one of the following:
 
 - Click the ![](https://developer.android.com/static/studio/images/agent-icon.png) **Agent** button from the sidebar.
 - Select **View \> Tool Windows \> Agent** from the menu bar.
-- Click the ![](https://developer.android.com/static/images/picto-icons/gemini.svg) **Ask
-  AI** button from your trace view.
+- Click the ![](https://developer.android.com/static/images/logos/gemini.svg) **Ask AI** button from your trace view.
 
 The agent panel works the same as the [agent panel in Android Studio](https://developer.android.com/studio/gemini/agent-mode.md.txt).
 

@@ -73,7 +73,7 @@ platform for release, but there are still a few new things to cover.
 
 ### Testing developer verification
 
-[Android developer verification](https://developer.android.com/developer-verification.md.txt)
+[Android developer verification](https://developer.android.com/developer-verification)
 is a
 [new requirement](https://android-developers.googleblog.com/2025/08/elevating-android-security.html)
 designed to link real-world entities (individuals and organizations) with their
@@ -195,7 +195,7 @@ started.
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
-Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt).
+Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview).
 
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:

@@ -62,7 +62,7 @@ from the standard `com.android.library` plugin in several key aspects:
 The Android-KMP plugin provides the following benefits for KMP projects:
 
 - **Improved build performance and stability:** It's engineered for optimized
-  build speeds and enhanced stability within KMP projects. It's focus on KMP
+  build speeds and enhanced stability within KMP projects. Its focus on KMP
   workflows contribute to a more efficient and reliable build process.
 
 - **Enhanced IDE integration:** It provides better code completion,

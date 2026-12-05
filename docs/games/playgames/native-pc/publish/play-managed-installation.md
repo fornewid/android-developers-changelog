@@ -13,7 +13,7 @@ With Play Managed Installation, Google Play manages the installation, update, an
 ## Before you begin
 
 Integrate the [Google Play Games SDK](https://developer.android.com/games/playgames/native-pc/setup.md.txt) into your game. To start onboarding,
-email[google-play-games-pc@google.com](mailto:google-play-games-pc@google.com) for assistance with
+email [google-play-games-pc@google.com](mailto:google-play-games-pc@google.com) for assistance with
 the next steps.
 
 If your Play Managed Publishing bundle includes a third-party launcher, it must

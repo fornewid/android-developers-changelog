@@ -16,7 +16,7 @@ sequence (defined by an [`EditedMediaItemSequence`](https://developer.android.co
 media items (defined as [`EditedMediaItem`](https://developer.android.com/reference/kotlin/androidx/media3/transformer/EditedMediaItem.md.txt) instances).
 [Transformations and effects](https://developer.android.com/media/media3/transformer/transformations.md.txt) can be applied to an individual
 `EditedMediaItem`, or to an entire `Composition`.
-![The structure of a Composition object](https://developer.android.com/static/guide/topics/media/transformer/images/composition-structure.png) The structure of a Composition object
+![The structure of a Composition object](https://developer.android.com/static/media/media3/transformer/images/composition-structure.png) The structure of a Composition object
 
 A `Composition` is your entry point for a variety of use cases with Media3
 Transformer, such as:

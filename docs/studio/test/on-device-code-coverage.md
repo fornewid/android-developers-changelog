@@ -115,4 +115,4 @@ run.
 
 - **Aggregated reports:** If your project also collects coverage from host tests, such as unit tests, the aggregated coverage report that the `testAllSuites` and `testAllSuitesWithDependencies` tasks create combines Java bytecode counts from those tests with DEX bytecode counts from the agent. Because of the [differences between the two](https://developer.android.com/studio/test/on-device-code-coverage.md.txt#differences), the aggregated instruction and branch numbers can differ from the numbers in build-time code coverage reports.
 
-Report any other feedback and issues through the [issue tracker](https://issuetracker.google.com/issues/new?component=192708&template=840533).
+Report any other feedback and issues through the [issue tracker](https://issuetracker.google.com/issues/new?component=2362633&template=2470725).

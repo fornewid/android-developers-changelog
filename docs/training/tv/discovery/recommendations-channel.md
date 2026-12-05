@@ -294,7 +294,7 @@ Next channel](https://developer.android.com/training/tv/discovery/watch-next-add
 ### Updating a program
 
 You can change a program's information. For example, you may want to update the
-rental price for a the movie, or update a progress bar showing how much of a
+rental price for the movie, or update a progress bar showing how much of a
 program the user has watched.
 
 Use a `PreviewProgram.Builder` to set the attributes you need to change, then

@@ -660,6 +660,8 @@ If your app currently uses
 [`createConfirmDeviceCredentialIntent()`](https://developer.android.com/reference/android/app/KeyguardManager.md.txt#createConfirmDeviceCredentialIntent(java.lang.CharSequence,%20java.lang.CharSequence))
 or [`setDeviceCredentialAllowed()`](https://developer.android.com/reference/androidx/biometric/BiometricPrompt.PromptInfo.Builder.md.txt#setDeviceCredentialAllowed(boolean))
 to provide this capability, switch to using `setAllowedAuthenticators()`.
+`createConfirmDeviceCredentialIntent()` is deprecated in API level 29, and
+`setDeviceCredentialAllowed()` is deprecated in Biometric 1.1.0.
 
 > [!CAUTION]
 > **Caution:** You can't pass `DEVICE_CREDENTIAL` into `setAllowedAuthenticators()` and call `setNegativeButtonText()` for the same instance of `BiometricPrompt`.

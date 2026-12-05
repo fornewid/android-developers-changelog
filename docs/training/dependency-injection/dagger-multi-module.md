@@ -59,7 +59,7 @@ module in the following cases:
 
 - You need to scope objects, as with `LoginComponent`.
 
-If neither of these casses apply and you need to tell Dagger how to provide
+If neither of these cases apply and you need to tell Dagger how to provide
 objects from that module, create and expose a Dagger module with `@Provides` or
 `@Binds` methods if construction injection is not possible for those classes.
 

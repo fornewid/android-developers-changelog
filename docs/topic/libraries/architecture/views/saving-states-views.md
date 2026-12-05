@@ -389,7 +389,7 @@ get the UI back into its current state.
 When it is time for the user to return to the activity, there are two possible
 scenarios for recreating the activity:
 
-- The activity is recreated after having been stopped by the system. The system has the query saved in an saved instance state bundle, and the UI should pass the query to the `ViewModel` if `SavedStateHandle` is not used. The `ViewModel` sees that it has no search results cached and delegates loading the search results using the given search query.
+- The activity is recreated after having been stopped by the system. The system has the query saved in a saved instance state bundle, and the UI should pass the query to the `ViewModel` if `SavedStateHandle` is not used. The `ViewModel` sees that it has no search results cached and delegates loading the search results using the given search query.
 - The activity is recreated after a configuration change. Since the `ViewModel` instance hasn't been destroyed, the `ViewModel` has all the information cached in memory and it doesn't need to re-query the database.
 
 > [!NOTE]

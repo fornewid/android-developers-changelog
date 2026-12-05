@@ -11,7 +11,7 @@ basic support for external input devices, enabling users to complete critical
 task flows on any device.
 
 ![Depiction of the three quality tiers as layers stacked vertically with the bottom tier highlighted.](https://developer.android.com/static/images/docs/quality-guidelines/tier-3/tier_3_header.png)
-Adaptive ready apps must first fulfill the [core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt) requirements---in particular, the [User experience](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt#user_experience) requirements. Tier 3 (Adaptive ready) defines the baseline quality standard for apps on foldables and large screens on Google Play.
+Adaptive ready apps must first fulfill the [core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt) requirements---in particular, the [User experience](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt#user_experience) requirements.
 
 ## Guidelines
 

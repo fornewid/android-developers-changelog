@@ -10,24 +10,25 @@ Kit GenAI Prompt API in Android apps.
 ## Prerequisites
 
 - Android API level must be 26 or higher. If `minSdk` is below 26, update it to 26.
-- If `com.google.mlkit:genai-schema-compiler` dependency is used and KSP plugin version is below 2.3.6, update it to 2.3.6.
+- Add the ML Kit GenAI Prompt API dependency (`com.google.mlkit:genai-prompt`) to the app-level `build.gradle` file, with version at least `1.0.0`.
+- If `com.google.mlkit:genai-schema-compiler` is used, update its version to at least `1.0.0` (with KSP plugin `2.3.6` or higher).
+- If function calling is used, add `com.google.mlkit:genai-schema:1.0.0`.
 - Inform the developer that the [ML Kit GenAI API Additional Terms of Service](https://developers.google.com/ml-kit/genai-terms) apply to using the ML Kit GenAI Prompt API. Developers are solely responsible for the safety of their API client and app user experience.
-- Add the ML Kit GenAI Prompt API dependency (`com.google.mlkit:genai-prompt`) to the app-level `build.gradle` file, with version at least `1.0.0-beta4`.
 
 ## Detailed steps
 
 ### 1. Prompt optimization
 
 To optimize prompts for use with the ML Kit Prompt API, follow the
-[prompt optimization guide](https://developer.android.com/agents/skills/device-ai/prompt-api/references/prompt-optimization).
+[prompt optimization guide](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/prompt-optimization.md.txt).
 
 ### 2. Prefix caching optimization
 
-If the prompt is more than 200 words, implement the [prefix caching API](https://developer.android.com/agents/skills/device-ai/prompt-api/references/prefix-caching).
+If the prompt is more than 200 words, implement the [prefix caching API](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/prefix-caching.md.txt).
 
 ### 3. Lifecycle and best practices
 
-- The model must be fully downloaded and available before calling the first inference. Follow the guide on [implementing a generative model](https://developer.android.com/agents/skills/device-ai/prompt-api/references/get-started) to check that the `FeatureStatus` of a model is `AVAILABLE` before making an inference.
+- The model must be fully downloaded and available before calling the first inference. Follow the guide on [implementing a generative model](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started.md.txt) to check that the `FeatureStatus` of a model is `AVAILABLE` before making an inference.
 - Release ML Kit instances by calling `close()` when an `Activity`,
   `Fragment`, or `ViewModel` is destroyed. Example:
 
@@ -47,7 +48,7 @@ If the prompt is more than 200 words, implement the [prefix caching API](https:/
 When implementing or refactoring a prompt to use structured output, follow
 these rules:
 
-1. **Check for API availability:** Verify Structured Output feature is available on the device with `isStructuredOutputFeatureAvailable()` before using it. Refer to the [Structured Output API guide](https://developer.android.com/agents/skills/device-ai/prompt-api/references/structured-output) for full instructions.
+1. **Check for API availability:** Verify the Structured Output feature is available on the device with `generativeModel.getAvailableFeatures().contains(Feature.STRUCTURED_OUTPUT)` before using it. Refer to the [Structured Output API guide](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/structured-output.md.txt) for full instructions.
 2. **Return type:** Return the `@Generable` typed object from the function
    signature instead of a `String` or JSON string.
 
@@ -59,7 +60,7 @@ these rules:
    }
    ```
 
-   should be refactored to:
+   Refactor to:
 
    ```kotlin
    fun parseEmail(email: String): ParsedEmail? {
@@ -111,3 +112,13 @@ these rules:
    ```
 
    <br />
+
+### 5. Function calling
+
+Verify function calling availability with
+`generativeModel.getAvailableFeatures().contains(Feature.FUNCTION_CALLING)`.
+Use `AppFunctionTools` (`com.google.mlkit.genai.prompt.AppFunctionTools`,
+marked `@ExperimentalGenAiApi`) to discover and execute Android
+`@AppFunctionDeclaration` tools, or construct runtime `FunctionDeclaration`
+schemas. Consult the [function calling guide](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/function-calling.md.txt) for single-turn and
+multi-turn execution recipes.

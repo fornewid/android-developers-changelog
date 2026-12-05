@@ -256,7 +256,7 @@ handoff so the recreated activity on the receiving device can restore
 appropriate state. Implement the
 [`onHandoffActivityDataRequested()`](https://developer.android.com/reference/android/app/Activity.md.txt#onHandoffActivityDataRequested(android.app.HandoffActivityDataRequestInfo))
 callback to return a
-[`HandoffActivityData`](https://developer.android.com/reference/android/app/HandoffActivityData) object which
+[`HandoffActivityData`](https://developer.android.com/reference/android/app/HandoffActivityData.md.txt) object which
 contains details that specify how Handoff should handle and recreate the
 activity on the receiving device.
 

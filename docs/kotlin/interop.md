@@ -40,7 +40,7 @@ Every non-primitive parameter, return, and field type in a public API should
 have a nullability annotation. Non-annotated types are interpreted as
 ["platform" types](https://kotlinlang.org/docs/reference/java-interop.html#null-safety-and-platform-types), which have ambiguous nullability.
 
-By default, the Kotlin compiler flags honors JSR 305 annotations but flags them
+By default, the Kotlin compiler honors JSR 305 annotations but flags them
 with warnings. You can also set a flag to have the compiler treat the
 annotations as errors.
 

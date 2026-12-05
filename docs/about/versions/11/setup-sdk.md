@@ -24,7 +24,7 @@ The Android 11 SDK includes changes that are not compatible with
 some lower versions of Android Studio. For the best development experience with
 the Android 11 SDK, use Android Studio 4.2 or higher.
 
-[Get Android Studio](https://developer.android.com/studio.md.txt)
+[Get Android Studio](https://developer.android.com/studio)
 
 You can compile and test Android 11 apps using Android Studio
 3.3 and higher, but some users of the Android 11 SDK may

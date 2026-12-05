@@ -28,20 +28,24 @@ improved, optimized versions.
 
 Unoptimized prompt:
 
-    Process this customer email and return the order ID, what was bought, the phone
-    number, and what they want. Format it as JSON so my app can read it.
+```text
+Process this customer email and return the order ID, what was bought, the phone
+number, and what they want. Format it as JSON so my app can read it.
+```
 
 Optimized prompt:
 
-    ## Task
+```text
+## Task
 
-    Extract key details from the customer email below.
+Extract key details from the customer email below.
 
-    ## Customer Email
+## Customer Email
 
-    <email>
-    [email_content]
-    </email>
+<email>
+[email_content]
+</email>
+```
 
 Explanation: Because the information that the user wants to extract using the
 prompt is well suited for the Structured Output API, the optimized prompt
@@ -55,26 +59,30 @@ designed for use with the Structured Output API. Also, mention that the
 
 Unoptimized prompt:
 
-    Given this itinerary for a trip: [Flight to Paris (CDG), Check-in: Hotel Le
-    Meurice, Visit to the Louvre, Dinner at Le Jules Verne, Eiffel Tower Visit,
-    Versailles Palace Tour, Montmartre Walk, Seine River Cruise, Pastry and Macaron
-    Tasting, Flight Out], generate the following: overall vibe, tips on how to
-    prepare for this trip, and common short phrases to learn for the trip.
+```text
+Given this itinerary for a trip: [Flight to Paris (CDG), Check-in: Hotel Le
+Meurice, Visit to the Louvre, Dinner at Le Jules Verne, Eiffel Tower Visit,
+Versailles Palace Tour, Montmartre Walk, Seine River Cruise, Pastry and Macaron
+Tasting, Flight Out], generate the following: overall vibe, tips on how to
+prepare for this trip, and common short phrases to learn for the trip.
+```
 
 Optimized prompt:
 
-    ## Task
+```text
+## Task
 
-    Analyze the trip itinerary below and extract details to build a concise travel
-    guide.
+Analyze the trip itinerary below and extract details to build a concise travel
+guide.
 
-    ## Rules
-    - Overall vibe: Limit to 1 short sentence (under 15 words).
-    - Preparation tips: Provide exactly 3 short tips (maximum 10 words per tip).
-    - Useful phrases: Provide exactly 3 phrases (under 15 words each).
+## Rules
+- Overall vibe: Limit to 1 short sentence (under 15 words).
+- Preparation tips: Provide exactly 3 short tips (maximum 10 words per tip).
+- Useful phrases: Provide exactly 3 phrases (under 15 words each).
 
-    ## Itinerary
+## Itinerary
 
-    <itinerary>
-    [itinerary_content]
-    </itinerary>
+<itinerary>
+[itinerary_content]
+</itinerary>
+```

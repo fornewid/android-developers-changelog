@@ -121,7 +121,7 @@ In your manifest file, notice the following metadata elements:
 - `android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"`: Specifies how often the system should check for updates to the data.
 
 
-When your complication data data source is active,
+When your complication data source is active,
 `UPDATE_PERIOD_SECONDS` specifies how often you want the
 system to check for updates to the data. If the information shown in the
 complication doesn't need to update on a regular schedule, such as when

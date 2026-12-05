@@ -77,8 +77,8 @@ WorkManager, make sure to call the method
 `getWorkManagerConfiguration` method to discover its `Configuration`. You don't
 need to call `WorkManager.initialize` yourself.
 
-> [!NOTE]
-> **Note:** If you call the deprecated no-parameter `WorkManager.getInstance()` method before WorkManager has been initialized, the method throws an exception. You should always use the `WorkManager.getInstance(Context)` method, even if you're not customizing WorkManager.
+> [!WARNING]
+> **The no-parameter [`WorkManager.getInstance()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#getInstance()) method is deprecated in WorkManager 2.1.0.** Use [`WorkManager.getInstance(Context)`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#getInstance(android.content.Context)) instead. Do this even if you're not customizing WorkManager. If you call `WorkManager.getInstance()` before WorkManager has been initialized, the method throws an exception.
 
 Here's an example of a custom `getWorkManagerConfiguration()` implementation:
 
