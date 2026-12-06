@@ -1,5 +1,106 @@
 [
   {
+    "date": "2026-12-06T15:10:29Z",
+    "commit_hash": "054fd9a1",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/gsi-release-notes\" target=\"_blank\">Android 18 GSI binaries and release notes</a>",
+        "path": "about/versions/18/gsi-release-notes.md",
+        "summary": "The Android 18 GSI release notes documentation has been updated to include the Early Access Google Mobile Services and Android 18 GSI License Agreement terms and conditions. This addition outlines the legal terms, permissions, restrictions, and liabilities for developers downloading and using the Android 18 GSI and GMS packages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_gsi-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/animation/advanced\" target=\"_blank\">Advanced animation example: Gestures</a>",
+        "path": "develop/ui/compose/animation/advanced.md",
+        "summary": "Updated the `swipeToDismiss` modifier code example in the advanced animation documentation. The `offsetX` Animatable instance is now hoisted as a parameter rather than being created internally with `composed`, and the pointer input handling has been restructured for improved clarity and performance best practices in Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_advanced.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/bom\" target=\"_blank\">Use a Bill of Materials</a>",
+        "path": "develop/ui/compose/bom.md",
+        "summary": "Updated the recommended Jetpack Compose Bill of Materials (BOM) version from 2026.11.01 to 2026.12.00 across all Kotlin and Groovy code snippet examples in the documentation. This ensures developers copy-paste the latest stable and preview BOM versions into their projects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_bom.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/quick-guides/content/create-snackbar-notification\" target=\"_blank\">Create a notification with a snackbar</a>",
+        "path": "develop/ui/compose/quick-guides/content/create-snackbar-notification.md",
+        "summary": "The embedded code snippets and interactive frames within the snackbar documentation were updated. This ensures developers viewing the guide see the latest up-to-date code examples and interactive previews for implementing Compose snackbars and their dependencies.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_create-snackbar-notification.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/resources\" target=\"_blank\">Resources in Compose</a>",
+        "path": "develop/ui/compose/resources.md",
+        "summary": "Updated the Compose BOM version from 2026.11.01 to 2026.12.00 in the material icons extended code example. This ensures the documentation references the latest stable library versions and dependencies.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_resources.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler\" target=\"_blank\">Set up the Compose Compiler Gradle plugin</a>",
+        "path": "develop/ui/compose/setup-compose-dependencies-and-compiler.md",
+        "summary": "Updated the recommended Compose Bill of Materials (BOM) version from 2026.11.01 to 2026.12.00 across the documentation and code snippets. This ensures developers use the latest stable release of Compose libraries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_setup-compose-dependencies-and-compiler.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/setup\" target=\"_blank\">Quick start</a>",
+        "path": "develop/ui/compose/setup.md",
+        "summary": "Updated the Android Studio download link in the Compose setup documentation to point directly to the standard web URL instead of a local markdown text reference, ensuring users are directed to the correct download page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_setup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/state\" target=\"_blank\">State and Jetpack Compose</a>",
+        "path": "develop/ui/compose/state.md",
+        "summary": "Updated the recommended dependency versions for Jetpack Compose runtime integrations (runtime-livedata, runtime-rxjava2, and runtime-rxjava3) from version 1.13.0 to 1.13.1. This ensures developers use the latest stable bug fixes and improvements when integrating observable state holders into Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_state.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/tooling/animation-preview\" target=\"_blank\">Animation Preview</a>",
+        "path": "develop/ui/compose/tooling/animation-preview.md",
+        "summary": "Updated the minimum required version of `compose.animation` from 1.13.0 to 1.3.1 for use with Animation Preview in Android Studio Rabbit 2, ensuring developers use a version that includes the latest bug fixes and feature compatibility.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_animation-preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/tooling/tracing\" target=\"_blank\">Composition tracing</a>",
+        "path": "develop/ui/compose/tooling/tracing.md",
+        "summary": "Updated the version recommendations in the Compose tracing documentation. The Compose Runtime Tracing dependency was bumped to version 1.3.1, and the Compose BOM version was updated to 2026.12.00 to ensure developers use the latest stable releases with bug fixes and improved tooling support.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_tracing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/camera/camera2\" target=\"_blank\">Camera2 overview</a>",
+        "path": "media/camera/camera2.md",
+        "summary": "Added a documentation index link pointing to the llms.txt file for the Camera2 documentation. This provides AI tools and developers with a structured index of the documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/054fd9a1_camera2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/app-memory-budgets\" target=\"_blank\">Set app memory budgets  |  App quality  |  Android Developers</a>",
+        "path": "topic/performance/app-memory-budgets.md",
+        "summary": "This new documentation page explains how Android 17 QPR2 introduces app memory budgets, allowing applications to declare soft memory limits per process state to optimize their resident working set without being terminated.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      }
+    ]
+  },
+  {
     "date": "2026-12-05T15:09:21Z",
     "commit_hash": "8ccac5cd",
     "entries": [

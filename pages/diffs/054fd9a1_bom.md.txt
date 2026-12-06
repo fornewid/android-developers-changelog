@@ -1,0 +1,62 @@
+diff --git a/docs/develop/ui/compose/bom.md b/docs/develop/ui/compose/bom.md
+index 990febc3..7f6fedf7 100644
+--- a/docs/develop/ui/compose/bom.md
++++ b/docs/develop/ui/compose/bom.md
+@@ -19,7 +19,7 @@ new versions.
+ ```kotlin
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
++    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
+     implementation(composeBom)
+     testImplementation(composeBom)
+     androidTestImplementation(composeBom)
+@@ -38,7 +38,7 @@ dependencies {
+ ```groovy
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    Dependency composeBom = platform('androidx.compose:compose-bom:2026.11.01')
++    Dependency composeBom = platform('androidx.compose:compose-bom:2026.12.00')
+     implementation composeBom
+     testImplementation composeBom
+     androidTestImplementation composeBom
+@@ -83,7 +83,7 @@ of the animation library, no matter what version is designated in the BOM:
+ ```kotlin
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
++    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
+     implementation(composeBom)
+ 
+     // Override the BOM version when needed
+@@ -98,7 +98,7 @@ dependencies {
+ ```groovy
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    Dependency composeBom = platform("androidx.compose:compose-bom:2026.11.01")
++    Dependency composeBom = platform("androidx.compose:compose-bom:2026.12.00")
+     implementation composeBom
+ 
+     // Override the BOM version when needed
+@@ -192,8 +192,8 @@ The Alpha and Beta versions of the BOM are specified by adding `-alpha` and
+ ```kotlin
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    val composeBom = platform("androidx.compose:compose-bom-alpha:2026.11.01")
+-    //            or platform("androidx.compose:compose-bom-beta:2026.11.01")
++    val composeBom = platform("androidx.compose:compose-bom-alpha:2026.12.00")
++    //            or platform("androidx.compose:compose-bom-beta:2026.12.00")
+     implementation(composeBom)
+     // ..
+ }
+@@ -204,8 +204,8 @@ dependencies {
+ ```groovy
+ dependencies {
+     // Specify the Compose BOM with a version definition
+-    Dependency composeBom = platform('androidx.compose:compose-bom-alpha:2026.11.01')
+-    //                   or platform('androidx.compose:compose-bom-beta:2026.11.01')
++    Dependency composeBom = platform('androidx.compose:compose-bom-alpha:2026.12.00')
++    //                   or platform('androidx.compose:compose-bom-beta:2026.12.00')
+     implementation composeBom
+     // ..
+ }

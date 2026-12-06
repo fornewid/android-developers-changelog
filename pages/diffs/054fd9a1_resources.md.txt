@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/compose/resources.md b/docs/develop/ui/compose/resources.md
+index cef77267..f1cce314 100644
+--- a/docs/develop/ui/compose/resources.md
++++ b/docs/develop/ui/compose/resources.md
+@@ -209,7 +209,7 @@ add the `material-icons-extended` dependency to the `build.gradle` file.
+ 
+ ```groovy
+ dependencies {
+-  def composeBom = platform('androidx.compose:compose-bom:2026.11.01')
++  def composeBom = platform('androidx.compose:compose-bom:2026.12.00')
+   implementation composeBom
+ 
+   implementation 'androidx.compose.material:material-icons-extended'
