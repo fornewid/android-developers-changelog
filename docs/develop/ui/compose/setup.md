@@ -10,7 +10,7 @@ For the best experience developing with Compose, download and install [Android
 Studio](https://developer.android.com/studio). It includes many [smart editor features](https://developer.android.com/develop/ui/compose/tooling.md.txt), such as new project
 templates and the ability to immediately preview your Compose UI and animations.
 
-[Get Android Studio](https://developer.android.com/studio.md.txt)
+[Get Android Studio](https://developer.android.com/studio)
 
 Follow these instructions to create a new Compose app project, set up
 Compose for an existing app project, or import a sample app written in Compose.

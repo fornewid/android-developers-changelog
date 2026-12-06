@@ -38,7 +38,7 @@ Building with Kotlin and Android Studio? You'll feel right at home with the **Je
 
 ### Creating with Jetpack XR SDK
 
-The Jetpack XR SDK includes new [Jetpack](https://developer.android.com/jetpack) libraries purpose-built for XR. The highlights include:
+The Jetpack XR SDK includes new [Jetpack](https://developer.android.com/jetpack.md.txt) libraries purpose-built for XR. The highlights include:
 
 - [**Jetpack Compose for XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/develop-ui) - enables you to declaratively create spatial UI layouts and spatialize your existing 2D UI built with Compose or Views
 - [**Material Design for XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/material-design.md.txt) - includes components and layouts that automatically adapt for XR

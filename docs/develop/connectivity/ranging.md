@@ -17,7 +17,7 @@ The Ranging module supports the following technologies:
 - Bluetooth channel sounding
 - [Wi-Fi NAN RTT](https://developer.android.com/develop/connectivity/wifi/wifi-rtt.md.txt)
 - Bluetooth RSSI ranging
-- [Wi-Fi Proximity Detection](https://developer.android.com/reference/android/ranging/wifi/pd/package-summary) on Android 17 (API level 37) and higher
+- [Wi-Fi Proximity Detection](https://developer.android.com/reference/android/ranging/wifi/pd/package-summary.md.txt) on Android 17 (API level 37) and higher
 
 ## Ranging capabilities and availability
 

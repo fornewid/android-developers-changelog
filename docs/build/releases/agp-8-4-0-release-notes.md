@@ -64,7 +64,7 @@ tokens to unauthorized parties.
 **The fix:** Jetbrains has
 [resolved the issue in IntelliJ platform products](https://blog.jetbrains.com/security/2024/06/updates-for-security-issue-affecting-intellij-based-ides-2023-1-and-github-plugin/),
 and the fix is now available in
-[Android Studio Jellyfish \| 2023.3.1 Patch 2 (2023.3.1.20)](https://developer.android.com/studio.md.txt).
+[Android Studio Jellyfish \| 2023.3.1 Patch 2 (2023.3.1.20)](https://developer.android.com/studio).
 
 <br />
 
@@ -74,7 +74,7 @@ If you already have an Android Studio build on the
 [stable channel](https://developer.android.com/studio/intro/update.md.txt#channels), you can
 get the update by clicking **Help \> Check for Updates** (or **Android
 Studio \> Check for Updates** on macOS). Otherwise,
-[download the latest stable build](https://developer.android.com/studio.md.txt).
+[download the latest stable build](https://developer.android.com/studio).
 
 <br />
 

@@ -214,7 +214,7 @@ dependencies {
 ```kotlin
 dependencies {
       ...
-      implementation("androidx.compose.runtime:runtime-livedata:1.13.0")
+      implementation("androidx.compose.runtime:runtime-livedata:1.13.1")
 }
 ```
 
@@ -223,7 +223,7 @@ dependencies {
 ```groovy
 dependencies {
       ...
-      implementation "androidx.compose.runtime:runtime-livedata:1.13.0"
+      implementation "androidx.compose.runtime:runtime-livedata:1.13.1"
 }
 ```
 
@@ -240,7 +240,7 @@ dependencies {
 ```kotlin
 dependencies {
       ...
-      implementation("androidx.compose.runtime:runtime-rxjava2:1.13.0")
+      implementation("androidx.compose.runtime:runtime-rxjava2:1.13.1")
 }
 ```
 
@@ -249,7 +249,7 @@ dependencies {
 ```groovy
 dependencies {
       ...
-      implementation "androidx.compose.runtime:runtime-rxjava2:1.13.0"
+      implementation "androidx.compose.runtime:runtime-rxjava2:1.13.1"
 }
 ```
 
@@ -266,7 +266,7 @@ dependencies {
 ```kotlin
 dependencies {
       ...
-      implementation("androidx.compose.runtime:runtime-rxjava3:1.13.0")
+      implementation("androidx.compose.runtime:runtime-rxjava3:1.13.1")
 }
 ```
 
@@ -275,7 +275,7 @@ dependencies {
 ```groovy
 dependencies {
       ...
-      implementation "androidx.compose.runtime:runtime-rxjava3:1.13.0"
+      implementation "androidx.compose.runtime:runtime-rxjava3:1.13.1"
 }
 ```
 

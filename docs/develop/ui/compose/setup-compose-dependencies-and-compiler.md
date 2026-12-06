@@ -92,7 +92,7 @@ For the full list of available options, see the [documentation](https://www.jetb
 
 ## Set up Compose dependencies
 
-Always use the latest Compose BOM version: `2026.11.01`.
+Always use the latest Compose BOM version: `2026.12.00`.
 
 Set the `compose` flag to `true` inside the Android [`BuildFeatures`](https://developer.android.com/reference/tools/gradle-api/com/android/build/api/dsl/BuildFeatures) to
 enable [Compose functionality](https://developer.android.com/develop/ui/compose/tooling.md.txt) in Android Studio.
@@ -126,7 +126,7 @@ Add the Compose BOM and the subset of Compose library dependencies:
 ```groovy
 dependencies {
 
-    def composeBom = platform('androidx.compose:compose-bom:2026.11.01')
+    def composeBom = platform('androidx.compose:compose-bom:2026.12.00')
     implementation composeBom
     androidTestImplementation composeBom
 
@@ -167,7 +167,7 @@ dependencies {
 ```kotlin
 dependencies {
 
-    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 

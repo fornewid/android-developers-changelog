@@ -37,7 +37,7 @@ higher.
 
 
 ```kotlin
-  implementation(platform("androidx.compose:compose-bom:2026.11.01"))
+  implementation(platform("androidx.compose:compose-bom:2026.12.00"))
 ```
 
 <br />
@@ -46,7 +46,7 @@ higher.
 
 
 ```groovy
-  implementation platform('androidx.compose:compose-bom:2026.11.01')
+  implementation platform('androidx.compose:compose-bom:2026.12.00')
 ```
 
 <br />

@@ -52,16 +52,16 @@ Jetpack Compose simplifies and accelerates UI development on Android. Write less
 ### [Kotlin:
 A modern, concise, powerful language](http://developer.android.com/kotlin)
 
-More than 95% of the the top 1,000 Android apps use Kotlin to boost productivity, developer satisfaction, and code safety. [Learn more](http://developer.android.com/kotlin) [![](http://developer.android.com/static/images/spot-icons/jetpack.svg)](http://developer.android.com/jetpack)
+More than 95% of the the top 1,000 Android apps use Kotlin to boost productivity, developer satisfaction, and code safety. [Learn more](http://developer.android.com/kotlin) [![](http://developer.android.com/static/images/spot-icons/jetpack.svg)](http://developer.android.com/jetpack.md.txt)
 
 ### [Jetpack:
 Libraries for easier app development](http://developer.android.com/jetpack)
 
-Check out the Android suite of libraries, which implement our best practices and reduce boilerplate code. [Get started](http://developer.android.com/jetpack) [![](http://developer.android.com/static/images/logos/android-studio-round.svg)](http://developer.android.com/studio.md.txt)
+Check out the Android suite of libraries, which implement our best practices and reduce boilerplate code. [Get started](http://developer.android.com/jetpack.md.txt) [![](http://developer.android.com/static/images/logos/android-studio-round.svg)](http://developer.android.com/studio)
 
-### [Use Android Studio for development](http://developer.android.com/studio.md.txt)
+### [Use Android Studio for development](http://developer.android.com/studio)
 
-Android Studio is the official IDE for Android app development, featuring Compose design tools, flexible build system, and Android Emulator. [Android Studio](http://developer.android.com/studio.md.txt) [![](http://developer.android.com/static/images/picto-icons/machine-learning.svg)](http://developer.android.com/tools/agents.md.txt)
+Android Studio is the official IDE for Android app development, featuring Compose design tools, flexible build system, and Android Emulator. [Android Studio](http://developer.android.com/studio) [![](http://developer.android.com/static/images/picto-icons/machine-learning.svg)](http://developer.android.com/tools/agents.md.txt)
 
 ### [Build with AI agents](http://developer.android.com/tools/agents.md.txt)
 

@@ -96,7 +96,7 @@ To download a font programmatically from within your app, follow these steps:
    ```groovy
    dependencies {
        ...
-       implementation "androidx.compose.ui:ui-text-google-fonts:1.13.0"
+       implementation "androidx.compose.ui:ui-text-google-fonts:1.13.1"
    }
    ```
 
@@ -105,7 +105,7 @@ To download a font programmatically from within your app, follow these steps:
    ```kotlin
    dependencies {
        ...
-       implementation("androidx.compose.ui:ui-text-google-fonts:1.13.0")
+       implementation("androidx.compose.ui:ui-text-google-fonts:1.13.1")
    }
    ```
 2. Initialize the [`GoogleFont.Provider`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/googlefonts/GoogleFont.Provider.md.txt) with the credentials for Google Fonts:

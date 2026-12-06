@@ -48,7 +48,7 @@ Animation Preview supports the
 [`rememberInfiniteTransition`](https://developer.android.com/develop/ui/compose/animation#rememberinfinitetransition),
 and [`AnimatedContent`](https://developer.android.com/develop/ui/compose/animation#animatedcontent)
 APIs. To access the latest features, use Animation Preview with
-Android Studio Rabbit 2 and `compose.animation` 1.13.0 and higher.
+Android Studio Rabbit 2 and `compose.animation` 1.13.1 and higher.
 
 ## Recommended for you
 

@@ -32,7 +32,7 @@ higher.
 
 ### Dependencies
 
-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/lazily-load-list_71aaddab41e3b3778b40b7c6c8ae6ee40c7e4f989f32ed449c6e8f225dd24943.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/lazily-load-list_a563b6fd9844b00ce2e84aa6dfaed7822d5ebc455c16a453ec659be24f8c2878.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
 
 ## Display paged content
 
