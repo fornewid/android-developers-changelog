@@ -1,0 +1,66 @@
+diff --git a/docs/identity/data/autobackup.md b/docs/identity/data/autobackup.md
+index 0c94f57e..5e10a362 100644
+--- a/docs/identity/data/autobackup.md
++++ b/docs/identity/data/autobackup.md
+@@ -82,11 +82,11 @@ In practice, these conditions occur roughly every night, but a device might
+ never back up (for example, if it never connects to a network). To conserve
+ network bandwidth, the upload takes place only if the app data has changed.
+ 
+-During Auto Backup, the system shuts down the app to make sure it is no longer
+-writing to the file system. By default, the backup system ignores apps that are
+-running in the foreground to avoid a poor user experience. You can override the
+-default behavior by setting the [`android:backupInForeground`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#backupInForeground) attribute to
+-true.
++During Auto Backup in [restricted backup mode](https://developer.android.com/identity/data/autobackup.md.txt#ImplementingBackupAgent), the system shuts down the
++app to make sure it is no longer writing to the file system. By default, the
++backup system ignores apps that are running in the foreground to avoid a poor
++user experience. You can override the default behavior by setting the
++[`android:backupInForeground`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#backupInForeground) attribute to true.
+ 
+ To simplify testing, Android includes tools that let you manually initiate a
+ backup of your app. For more information, see [Test backup and restore](https://developer.android.com/guide/topics/data/testingbackup).
+@@ -553,16 +553,36 @@ perform [key-value backup and restore](https://developer.android.com/guide/topic
+ instead, set the [`android:fullBackupOnly`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#fullBackupOnly) attribute to `true` in your
+ app's manifest.
+ 
+-During auto backup and restore operations, the system launches the app in a
+-restricted mode to both prevent the app from accessing files that might cause
+-conflicts and let the app execute callback methods in its `BackupAgent`. In this
+-restricted mode, the app's main activity is not automatically launched, its
+-[content providers](https://developer.android.com/guide/topics/providers/content-providers.md.txt) are not initialized, and the base-class
+-[`Application`](https://developer.android.com/reference/android/app/Application.md.txt) is instantiated instead of any subclass declared in the
+-app's [manifest](https://developer.android.com/guide/topics/manifest/application-element.md.txt#nm).
++During Auto Backup and restore operations, Android runs apps in *restricted
++backup mode* to reduce file-access conflicts while executing `BackupAgent`
++callbacks. In restricted mode, your app's main activity isn't automatically
++launched, its [content providers](https://developer.android.com/guide/topics/providers/content-providers.md.txt) aren't initialized, and broadcasts aren't
++received. Additionally, the system instantiates the base-class
++[`Application`](https://developer.android.com/reference/android/app/Application.md.txt) instead of any subclass declared in your app's
++[manifest](https://developer.android.com/guide/topics/manifest/application-element.md.txt#nm).
++
++On Android 15 (API level 35) and lower, Auto Backup always uses restricted
++mode. Starting in Android 16 (API level 36), you can opt out by setting
++[`PackageManager.PROPERTY_USE_RESTRICTED_BACKUP_MODE`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#PROPERTY_USE_RESTRICTED_BACKUP_MODE) to `false` inside
++`<application>` in `AndroidManifest.xml`.
++
++If you omit this property on Android 16 and higher, apps targeting Android 15
++or lower default to restricted mode. For apps targeting Android 16 or higher,
++the system and backup transport decide dynamically. Set
++`PROPERTY_USE_RESTRICTED_BACKUP_MODE` to `false` explicitly if you want your
++app to opt out on Android 16 and higher.
++
++We recommend setting `PROPERTY_USE_RESTRICTED_BACKUP_MODE` to `false` for Auto
++Backup apps---with or without a custom `BackupAgent`---when dependency injection or
++startup logic requires your custom `Application` subclass. On Android 16 and
++higher, opting out instantiates your declared `Application` subclass,
++initializes content providers, and allows broadcasts and background work during
++backup and restore. Verify that your `Application.onCreate()` logic and
++background tasks don't modify files being backed up or fail on partially
++restored state.
+ 
+ > [!CAUTION]
+-> **Caution:** To avoid errors, make sure that the parts of your app that execute in the restricted mode (mostly your [`BackupAgent`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt)) don't access content providers in the same app or attempt to cast the [`Application`](https://developer.android.com/reference/android/app/Application.md.txt) object. If you can't avoid those patterns, then consider implementing [key-value backup](https://developer.android.com/guide/topics/data/keyvaluebackup) or disabling backup entirely.
++> **Caution:** On Android 15 and lower, Auto Backup still runs your app in restricted mode even when `PROPERTY_USE_RESTRICTED_BACKUP_MODE` is `false`. On those API levels, check the instance type before casting `applicationContext` to your custom `Application` subclass, and avoid accessing same-app content providers inside `BackupAgent`. If you can't avoid those patterns on Android 15 and lower, consider implementing [key-value backup](https://developer.android.com/guide/topics/data/keyvaluebackup) or disabling backup.
+ 
+ Your `BackupAgent` must implement the abstract methods [`onBackup()`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt#onBackup(android.os.ParcelFileDescriptor,%20android.app.backup.BackupDataOutput,%20android.os.ParcelFileDescriptor)) and
+ [`onRestore()`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt#onRestore(android.app.backup.BackupDataInput,%20int,%20android.os.ParcelFileDescriptor)), which are used for key-value backup. If you don't want to

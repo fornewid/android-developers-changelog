@@ -1,5 +1,106 @@
 [
   {
+    "date": "2026-12-07T15:09:51Z",
+    "commit_hash": "c12b8aaa",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/identity/restore-credentials/skill\" target=\"_blank\">Restore Credentials</a>",
+        "path": "agents/skills/identity/restore-credentials/skill.md",
+        "summary": "Updated the Restore Credentials documentation to clarify that the feature does not require Digital Asset Links files, permits using application contexts for silent background operations, and added new guidance for integrating with third-party auth providers like Firebase and cross-platform frameworks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/block-store\" target=\"_blank\">Block Store</a>",
+        "path": "identity/block-store.md",
+        "summary": "Updated the deprecation notice to recommend using Credential Manager's new 'Restore Credentials' feature instead of Block Store for new sign-in restoration integrations. This change points developers toward system-managed cryptographic restore keys supporting device-to-device transfers and end-to-end encrypted cloud backups, while providing references to implementation steps and Play Console eligibility rules.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_block-store.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/data/autobackup\" target=\"_blank\">Back up user data with Auto Backup</a>",
+        "path": "identity/data/autobackup.md",
+        "summary": "Updated documentation to introduce support for opting out of restricted backup mode starting in Android 16 (API level 36) using the `PROPERTY_USE_RESTRICTED_BACKUP_MODE` property. This change matters because it allows developers whose apps rely on custom `Application` subclasses, content providers, or background tasks during backup and restore to configure their apps accordingly, while noting that Android 15 and lower will still enforce restricted mode.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_autobackup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/passkeys/create-passkeys\" target=\"_blank\">Create a passkey</a>",
+        "path": "identity/passkeys/create-passkeys.md",
+        "summary": "Updated the guidance on restoring credentials on new devices. It now explains that passkeys require interactive user verification (`uv = true`) on new devices and cannot silently sign users back in. To achieve seamless session restoration, developers should pair passkeys with Restore Credentials (which use silent verification, `uv = false`), and optionally use `BackupAgent` to handle this in the background during device setup.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_create-passkeys.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/credential-manager-siwg\" target=\"_blank\">About Sign in with Google</a>",
+        "path": "identity/sign-in/credential-manager-siwg.md",
+        "summary": "Updated the Sign in with Google documentation to clarify that automatic sign-in does not restore sessions during new-device setup, and recommended pairing with Restore Credentials for zero-tap restoration. Additionally, moved the security considerations regarding trust signals for security-focused industries into a dedicated subsection.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_credential-manager-siwg.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/credential-manager-troubleshooting-guide\" target=\"_blank\">Troubleshoot common Credential Manager errors</a>",
+        "path": "identity/sign-in/credential-manager-troubleshooting-guide.md",
+        "summary": "The Credential Manager troubleshooting guide has been updated to include documentation for Restore Credentials and end-to-end encryption (E2EE) exceptions. New error handling details were added for `E2eeUnavailableException`, `CreateRestoreCredentialDomException`, `IllegalArgumentException`, type-checking nuances for `RestoreCredential`, and specific conditions causing `NoCredentialException` during credential restoration. Additionally, internal issue tracker links and documentation references were updated.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_credential-manager-troubleshooting-guide.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/restore-credentials-implementation-common\" target=\"_blank\">Android Developers</a>",
+        "path": "identity/sign-in/restore-credentials-implementation-common.md",
+        "summary": "Updated documentation for Restore Credentials implementation to clarify context usage for `CredentialManager` instantiation, outline legal/regulatory exceptions for cloud backup settings, explain persistence and fallback behavior when getting restore keys, and add guidance for multi-device session handling, third-party auth providers (such as Firebase Authentication), cross-platform frameworks, and troubleshooting resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_restore-credentials-implementation-common.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/restore-credentials-implementation\" target=\"_blank\">Implement Restore Credentials with Credential Manager</a>",
+        "path": "identity/sign-in/restore-credentials-implementation.md",
+        "summary": "The Restore Credentials implementation guide has been updated to clarify that initialization can use a general application Context instead of an Activity, detail cloud backup usage policies and Digital Asset Links exceptions, and explain session management behavior during device migrations. Additionally, new sections were added for integrating with third-party authentication providers and cross-platform frameworks, alongside expanded troubleshooting references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_restore-credentials-implementation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/restore-credentials\" target=\"_blank\">About Restore Credentials</a>",
+        "path": "identity/sign-in/restore-credentials.md",
+        "summary": "The Restore Credentials documentation was updated to include important guidance regarding multi-account handling, security disclosures, and backup behavior. Key additions clarify how to manage personal versus enterprise accounts, explain user privacy and stolen-device protections, detail legal/regulatory options for disabling cloud backups, and link to a new troubleshooting guide.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_restore-credentials.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/test-restore-credentials\" target=\"_blank\">Test Restore Credentials</a>",
+        "path": "identity/sign-in/test-restore-credentials.md",
+        "summary": "Expanded the Restore Credentials testing guide to include a comparative summary table of testing methods (Android Studio, adb shell bmgr, and JUnit 5), clarified Google Play system image prerequisites, and added a comprehensive verification checklist covering cloud/D2D restores, fallback exception handling, background/foreground restore tiers, and remote revocation scenarios.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_test-restore-credentials.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/camera/camerax/compose\" target=\"_blank\">Use CameraX with Jetpack Compose</a>",
+        "path": "media/camera/camerax/compose.md",
+        "summary": "Introduces the CameraXViewfinder composable as the recommended way to display CameraX previews in Jetpack Compose, providing built-in support for scaling, gestures, and stream states.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/camera/camerax/preview\" target=\"_blank\">Implement a preview</a>",
+        "path": "media/camera/camerax/preview.md",
+        "summary": "Updated the CameraX Preview documentation to reflect CameraX 1.6.0+ features, incorporating SessionConfig, preview stabilization, HDR previews, mirror modes, and improved Jetpack Compose vs. Android Views integration guidance.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/c12b8aaa_preview.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-06T15:10:29Z",
     "commit_hash": "054fd9a1",
     "entries": [

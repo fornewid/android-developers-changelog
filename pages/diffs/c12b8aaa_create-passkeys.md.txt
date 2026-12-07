@@ -1,0 +1,28 @@
+diff --git a/docs/identity/passkeys/create-passkeys.md b/docs/identity/passkeys/create-passkeys.md
+index f76afd0d..ebe7bd7a 100644
+--- a/docs/identity/passkeys/create-passkeys.md
++++ b/docs/identity/passkeys/create-passkeys.md
+@@ -315,10 +315,19 @@ autofill save dialogs.
+ 
+ ### Add functionality to restore credentials on a new device
+ 
+-To allow users to seamlessly log into their accounts on a new device, implement
+-the [Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials.md.txt) functionality. Adding restore credentials with
+-`BackupAgent` logs users in when they open your restored app on a new device,
+-letting them use your app right away.
++User-created passkeys require interactive user verification (`uv = true`) when
++signing in on a new device, so supporting passkeys alone doesn't silently sign
++users back in after a device transfer. To automatically restore active sessions
++when users upgrade to a new device, pair passkeys with
++[Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials.md.txt). Because Restore Credentials uses the same WebAuthn
++public-key format with silent verification (`uv = false`), your passkey relying
++party server can validate restore keys alongside user-created passkeys.
++
++We recommend pairing Restore Credentials with [`BackupAgent`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt) when
++`android:allowBackup="true"` so your app restores sign-in silently in the
++background during device setup, before users open your app. Using `BackupAgent`
++isn't required. If your app sets `android:allowBackup="false"`, it can still
++restore sessions on first launch.
+ 
+ ### Suppress autofill save dialogs (optional)
+ 
