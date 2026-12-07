@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/identity/block-store/llms.txt
 
 > [!IMPORTANT]
-> **Important:** For an updated user experience and other improvements, consider using [Passkeys with Credential Manager](https://developer.android.com/identity/sign-in/credential-manager) instead.
+> **Important:** For new sign-in restoration integrations, use [Restore Credentials with Credential Manager](https://developer.android.com/identity/sign-in/restore-credentials.md.txt) instead of Block Store. Restore Credentials transfers a system-managed cryptographic restore key across device-to-device transfers and end-to-end encrypted cloud backups through Jetpack Credential Manager. For implementation steps, see [Implement Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt). For Google Play's legacy Block Store eligibility rules, see [Play Console technical quality requirements](https://support.google.com/googleplay/android-developer/answer/17492799#zero-tap_sign-in_restoration).
 
 Many users still manage their own credentials when setting up a new
 Android-powered device. This manual process can become challenging and often

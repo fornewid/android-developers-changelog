@@ -20,6 +20,13 @@ to or appear in Google Password Manager or third-party credential providers.
 > **Note:** Restore Credentials is especially straightforward to adopt if your server already supports passkeys, because both features share the WebAuthn public-key cryptographic format and can be validated using similar code. To jump straight to the code, see [Implement Restore Credentials](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt) and [Test Restore
 > Credentials](https://developer.android.com/identity/sign-in/test-restore-credentials).
 
+Keep these key points in mind before you start:
+
+- **Works alongside---not replaced by---your sign-in methods** : Offering [Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg.md.txt), [passkeys](https://developer.android.com/identity/passkeys.md.txt), [passwords](https://developer.android.com/identity/passwords.md.txt), or one-time codes doesn't automatically restore active sessions during new-device setup, because those flows still require user interaction on the new device. Restore Credentials works alongside any existing sign-in method and doesn't require adding Sign in with Google or changing your sign-in UI.
+- **Key transfer doesn't require `android:allowBackup="true"`, but enabling
+  cloud backup is recommended** : Google Play services transfers restore keys through its own encrypted credential store regardless of your `android:allowBackup` manifest setting. However, we strongly recommend keeping `isCloudBackupEnabled = true` (the default) so cloud restores work. Fall back to `false` only on `E2eeUnavailableException` or when cloud backup is prohibited. We also recommend keeping `android:allowBackup="true"` unless security or compliance policies prohibit app data backup. This setting lets your app run background restoration in `BackupAgent.onRestoreFinished` and restore non-credential app data.
+- **Scoped to new-device migration**: Uninstalling an app deletes its local restore key on that device. Restore Credentials restores sessions when users migrate to a new device, not across same-device uninstalls and reinstalls.
+
 This guide assumes you're familiar with the following concepts:
 
 - [Credential Manager](https://developer.android.com/identity/credential-manager.md.txt)
@@ -65,7 +72,10 @@ must:
 If these conditions aren't met, calling `createCredential` with
 `isCloudBackupEnabled = true` throws [`E2eeUnavailableException`](https://developer.android.com/reference/androidx/credentials/exceptions/restorecredential/E2eeUnavailableException.md.txt). In this
 case, your app falls back to `isCloudBackupEnabled = false` so direct
-device-to-device transfer remains available.
+device-to-device transfer remains available. Apps subject to legal or
+regulatory policies that prohibit cloud backup of sign-in keys can also set
+`isCloudBackupEnabled = false` intentionally to restrict transfers strictly to
+local device-to-device setup.
 
 > [!NOTE]
 > **Note:** Generating a restore key is silent and requires no user interaction. Restore keys reside in a dedicated Google Play services storage namespace and don't count toward your app's 16-key or 4 KB per-key [Block Store API](https://developer.android.com/identity/block-store.md.txt) limits, so your app can use both APIs together.
@@ -95,6 +105,7 @@ protections across local storage, cloud backup, and direct device transfers:
 - **On-device encryption at rest** : Because restore keys migrate across devices during upgrades, the ECDSA P-256 private key isn't marked hardware non-exportable. Instead, Google Play services encrypts the key payload at rest using authenticated encryption (AES-GCM) wrapped by a hardware-backed `AndroidKeyStore` wrapping key inside Play services' isolated storage. Client apps never access raw private key material and receive only signed WebAuthn assertions (`AuthenticatorAssertionResponse`). Removing the device screen lock later leaves local storage protected by `AndroidKeyStore` and Android UID isolation, while pausing end-to-end encrypted cloud sync until a knowledge-factor screen lock is re-enabled.
 - **End-to-end encrypted cloud backup** : When `isCloudBackupEnabled` is `true`, the user's lock screen knowledge factor (PIN, pattern, or password) serves as the cryptographic root of trust, protected by hardware security modules (HSMs) in Google Cloud Key Vault with hardware-enforced brute-force rate limiting. Google Play services encrypts the restore key locally with AES-GCM before upload so Google servers store only ciphertext. Recovering the key from cloud backup during new-device setup requires entering the previous device's PIN, pattern, or password.
 - **Device-to-device (D2D) transfer security** : Direct D2D transfer protects against unauthorized copying by requiring physical proximity of both devices, an actively unlocked source device, explicit mutual pairing consent during setup (such as verification code confirmation or USB authorization), a locally encrypted peer-to-peer channel (USB cable or encrypted Wi-Fi Direct), and fresh WebAuthn `SHA256withECDSA` challenge-response signing verified by your server on the new device.
+- **User control, stolen-device protection, and data disclosures** : Automatic restoration runs only when the user opts in to device transfer or encrypted cloud backup during Android setup; users who skip data transfer or turn off Android Backup start fresh. Because cloud-backed keys are encrypted under the previous device's screen lock, a compromised Google Account password alone can't decrypt them. On lost or stolen devices, deactivating the credential ID (`credId`) on your backend prevents reuse, and your app can check `KeyguardManager.isDeviceSecure()` before displaying sensitive data. Review [Google Play's Data safety guidance](https://developer.android.com/privacy-and-security/declare-data-use.md.txt) when updating your app's privacy disclosures and account-deletion flows.
 
 ## Pair Restore Credentials with app data backup
 
@@ -125,9 +136,12 @@ selects during setup.
 
 Some apps let users switch between multiple active accounts on a single device
 (for example, a personal and a work account within the same app). Restore
-Credentials supports one restore key per app package on a single device. If a
-user is signed in to multiple accounts simultaneously, create the restore key
-for the primary or most recently active account.
+Credentials supports one restore key per app package on a single device. Keep
+these behaviors in mind when supporting multiple accounts or sign-in providers:
+
+- **Single active restore key**: If a user is signed in to multiple accounts simultaneously, create the restore key for the primary or most recently active account.
+- **Personal and enterprise accounts**: If your app serves both personal accounts and managed enterprise accounts, inspect the authenticated account type and create restore keys only for personal accounts while skipping corporate accounts that require IT re-authentication. If the user switches to an enterprise-only session or signs out of the personal account, clear the restore key.
+- **Independent of email address or provider** : Restore Credentials is decoupled from the user's in-app email address and primary sign-in provider, so it works even if the user signed in with a non-Google email, a secondary email, or a one-time code. On the new device, check whether your app already has an active local session before calling `getCredential` so a restored key doesn't overwrite a newly signed-in account.
 
 ### Devices with multiple system profiles
 
@@ -150,4 +164,5 @@ isn't supported; see [Authenticate across form factors](https://developer.androi
 
 - [**Implement Restore Credentials**](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt): Create, retrieve, and clear restore keys in your Android app using Credential Manager.
 - [**Test Restore Credentials**](https://developer.android.com/identity/sign-in/test-restore-credentials.md.txt): Verify cloud and device-to-device restore flows in Android Studio or with automated JUnit 5 backup tests.
+- [**Troubleshoot common Credential Manager errors**](https://developer.android.com/identity/sign-in/credential-manager-troubleshooting-guide.md.txt): Diagnose common Credential Manager and Restore Credentials exceptions.
 - [**Restore Credentials Android skill**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt): Use the Android CLI skill to guide coding agents through a two-tier Restore Credentials integration.

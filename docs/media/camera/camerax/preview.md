@@ -6,245 +6,290 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/media/camera/camerax/llms.txt
 
-When adding a preview to your app, use
-[`PreviewView`](https://developer.android.com/reference/kotlin/androidx/camera/view/PreviewView.md.txt), which is a
-`View` that can be cropped, scaled, and rotated for proper display.
+The [`Preview`](https://developer.android.com/reference/androidx/camera/core/Preview.md.txt) use case displays a live camera feed on screen.
+You can render `Preview` frames with Jetpack Compose or Android Views.
 
-The image preview streams to a surface inside the `PreviewView` when the
-camera becomes active.
+> [!TIP]
+> **Tip:** If your app uses Jetpack Compose, [`CameraXViewfinder`](https://developer.android.com/reference/kotlin/androidx/camera/compose/CameraXViewfinder.composable.md.txt) from `camera-compose` replaces [`PreviewView`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt). For more information about Compose integration, built-in gestures, and screen flash support, see [CameraX with Jetpack Compose](https://developer.android.com/media/camera/camerax/compose.md.txt). The options in [Configure the Preview use case](https://developer.android.com/media/camera/camerax/preview.md.txt#configure-preview) apply to both UI toolkits.
 
-## Use the PreviewView
+Before you bind `Preview`,
+[declare the CameraX dependencies](https://developer.android.com/media/camera/camerax/architecture.md.txt#dependencies) and request the
+`CAMERA` permission. For more information about camera permissions, see
+[Permissions](https://developer.android.com/media/camera/camerax/architecture.md.txt#permissions). The samples on this page use
+[`SessionConfig`](https://developer.android.com/reference/kotlin/androidx/camera/core/SessionConfig.md.txt), which is stable in CameraX 1.6.0 and later.
 
-Implementing a preview for CameraX using `PreviewView` involves the following
-steps, which are covered in later sections:
+## Configure the Preview use case
 
-1. Optionally configure a [`CameraXConfig.Provider`](https://developer.android.com/reference/kotlin/androidx/camera/core/CameraXConfig.Provider.md.txt).
-2. Add a `PreviewView` to your layout.
-3. Request a [`ProcessCameraProvider`](https://developer.android.com/reference/kotlin/androidx/camera/lifecycle/ProcessCameraProvider.md.txt).
-4. On `View` creation, check for the `ProcessCameraProvider`.
-5. Select a camera and bind the lifecycle and use cases.
+Before connecting `Preview` to a Compose or View surface, configure stream
+properties on [`Preview.Builder`](https://developer.android.com/reference/androidx/camera/core/Preview.Builder.md.txt):
 
-Using `PreviewView` has some limitations. When using `PreviewView`, you can't
-do any of the following things:
+- **Resolution and aspect ratio** : Call [`setResolutionSelector`](https://developer.android.com/reference/androidx/camera/core/Preview.Builder.md.txt#setResolutionSelector(androidx.camera.core.resolutionselector.ResolutionSelector)) to prioritize resolution or aspect ratio while letting CameraX choose the best hardware-supported size. For more information about choosing sizes, see [Camera resolution](https://developer.android.com/media/camera/camerax/configuration.md.txt#resolution).
+- **Preview stabilization** : Check [`Preview.getPreviewCapabilities`](https://developer.android.com/reference/androidx/camera/core/Preview.md.txt#getPreviewCapabilities(androidx.camera.core.CameraInfo)) and [`isStabilizationSupported`](https://developer.android.com/reference/androidx/camera/core/PreviewCapabilities.md.txt#isStabilizationSupported()) on the target camera, then call [`setPreviewStabilizationEnabled(true)`](https://developer.android.com/reference/androidx/camera/core/Preview.Builder.md.txt#setPreviewStabilizationEnabled(boolean)) for steadier viewfinder frames. If you also bind [`VideoCapture`](https://developer.android.com/reference/androidx/camera/video/VideoCapture.md.txt), don't explicitly disable video stabilization on it, because doing so also turns preview stabilization off. Enabling preview stabilization also stabilizes `VideoCapture` output.
+- **HDR preview** : Check which [`DynamicRange`](https://developer.android.com/reference/androidx/camera/core/DynamicRange.md.txt) values the camera supports with [`CameraInfo.querySupportedDynamicRanges`](https://developer.android.com/reference/androidx/camera/core/CameraInfo.md.txt#querySupportedDynamicRanges(java.util.Set%3Candroidx.camera.core.DynamicRange%3E)), then call [`setDynamicRange`](https://developer.android.com/reference/androidx/camera/core/Preview.Builder.md.txt#setDynamicRange(androidx.camera.core.DynamicRange)) to configure 10-bit HDR preview such as [`DynamicRange.HDR_UNSPECIFIED_10_BIT`](https://developer.android.com/reference/androidx/camera/core/DynamicRange.md.txt#HDR_UNSPECIFIED_10_BIT()). When binding `Preview` with another use case such as `VideoCapture`, keep [`DynamicRange.UNSPECIFIED`](https://developer.android.com/reference/androidx/camera/core/DynamicRange.md.txt#UNSPECIFIED()) (the default) so CameraX selects a dynamic range supported by all bound use cases.
+- **Mirror mode** : On Android 13 (API level 33) and higher, control horizontal mirroring with [`setMirrorMode`](https://developer.android.com/reference/androidx/camera/core/Preview.Builder.md.txt#setMirrorMode(int)) on `Preview.Builder`, or dynamically in CameraX 1.7.0 and later with [`Preview.setMirrorMode`](https://developer.android.com/reference/androidx/camera/core/Preview.md.txt#setMirrorMode(int)) on a bound `Preview`. Choose [`MirrorMode.MIRROR_MODE_ON_FRONT_ONLY`](https://developer.android.com/reference/androidx/camera/core/MirrorMode.md.txt#MIRROR_MODE_ON_FRONT_ONLY()) (default), [`MirrorMode.MIRROR_MODE_ON`](https://developer.android.com/reference/androidx/camera/core/MirrorMode.md.txt#MIRROR_MODE_ON()), or [`MirrorMode.MIRROR_MODE_OFF`](https://developer.android.com/reference/androidx/camera/core/MirrorMode.md.txt#MIRROR_MODE_OFF()). On Android 12L (API level 32) and lower, these calls have no effect.
+- **Target frame rate** : Call [`setTargetFrameRate`](https://developer.android.com/reference/androidx/camera/core/Preview.Builder.md.txt#setTargetFrameRate(android.util.Range%3Cjava.lang.Integer%3E)) to request a frame rate range. This hint is best-effort and can lower selected resolutions. To configure a single frame rate range for the whole session, use the `SessionConfig` frame rate range instead.
 
-- Create a `SurfaceTexture` to set on `TextureView` and [`Preview.SurfaceProvider`](https://developer.android.com/reference/androidx/camera/core/Preview.SurfaceProvider.md.txt).
-- Retrieve the `SurfaceTexture` from `TextureView` and set it on `Preview.SurfaceProvider`.
-- Get the `Surface` from `SurfaceView` and set it on `Preview.SurfaceProvider`.
+A device can support preview stabilization and HDR separately but not
+together. To configure only one feature, check its capability and set it on
+`Preview.Builder`. To enable both on a best-effort basis, set
+[`preferredFeatureGroup`](https://developer.android.com/reference/kotlin/androidx/camera/core/SessionConfig.md.txt#preferredFeatureGroup()) on `SessionConfig`
+instead of calling `setDynamicRange` and `setPreviewStabilizationEnabled`.
+Don't combine the two approaches, because `SessionConfig` then throws
+`IllegalArgumentException`.
 
-If any of these happen, then the `Preview` stops streaming frames to the
-`PreviewView`.
+The following sample builds a `SessionConfig` that requests
+[`GroupableFeature.HDR_HLG10`](https://developer.android.com/reference/kotlin/androidx/camera/core/featuregroup/GroupableFeature.md.txt#HDR_HLG10()) and
+[`GroupableFeature.PREVIEW_STABILIZATION`](https://developer.android.com/reference/kotlin/androidx/camera/core/featuregroup/GroupableFeature.md.txt#PREVIEW_STABILIZATION()) in priority
+order:
 
-### Add a PreviewView to your layout
-
-The following sample shows a `PreviewView` in a layout:
-
-```xml
-<FrameLayout
-    android:id="@+id/container">
-        <androidx.camera.view.PreviewView
-            android:id="@+id/previewView" />
-</FrameLayout>
-```
-
-### Request a CameraProvider
-
-The following code shows how to request a `CameraProvider`:
-
+### Kotlin
 
 ```kotlin
-// import androidx.camera.lifecycle.ProcessCameraProvider
-// import com.google.common.util.concurrent.ListenableFuture
+val preview = Preview.Builder().build()
 
-class MainActivity : ComponentActivity() {
-    private lateinit var cameraProviderFuture: ListenableFuture<ProcessCameraProvider>
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        cameraProviderFuture = ProcessCameraProvider.getInstance(this)
-    }
-}
-```
-
-<br />
-
-### Check for CameraProvider availability
-
-After requesting a `CameraProvider`, verify that its initialization succeeded
-when the view is created. The following code shows how to do this:
-
-
-```kotlin
-cameraProviderFuture.addListener(
-    Runnable {
-        val cameraProvider = cameraProviderFuture.get()
-        bindPreview(cameraProvider)
-    },
-    ContextCompat.getMainExecutor(this)
+// Order features by priority so CameraX drops preview stabilization
+// if the device can't combine HDR and preview stabilization.
+val sessionConfig = SessionConfig(
+    useCases = listOf(preview),
+    preferredFeatureGroup = listOf(
+        GroupableFeature.HDR_HLG10,
+        GroupableFeature.PREVIEW_STABILIZATION,
+    ),
 )
 ```
 
-<br />
+### Java
 
-For an example of the `bindPreview` function used in this sample, see the code
-provided in the next section.
+```java
+Preview preview = new Preview.Builder().build();
 
-### Select a camera and bind the lifecycle and use cases
+// Order features by priority so CameraX drops preview stabilization
+// if the device can't combine HDR and preview stabilization.
+SessionConfig sessionConfig = new SessionConfig.Builder(preview)
+        .setPreferredFeatureGroup(
+                GroupableFeature.HDR_HLG10,
+                GroupableFeature.PREVIEW_STABILIZATION)
+        .build();
+```
 
-Once you have created and confirmed the `CameraProvider`, do the following:
+## Display a preview with PreviewView
 
-1. Create a `Preview`.
-2. Specify the desired camera `LensFacing` option.
-3. Bind the selected camera and any use cases to the lifecycle.
-4. Connect the `Preview` to the `PreviewView`.
+For View-based UIs, use `PreviewView`, a `View` that handles surface lifecycle,
+cropping, scaling, and rotation automatically.
 
-The following code shows an example:
+Implementing a preview with `PreviewView` involves these steps:
 
+1. Add a `PreviewView` to your XML layout.
+2. Retrieve a [`ProcessCameraProvider`](https://developer.android.com/reference/androidx/camera/lifecycle/ProcessCameraProvider.md.txt).
+3. Build `Preview`, connect `Preview` to [`PreviewView.getSurfaceProvider`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt#getSurfaceProvider()), and bind the use case with a `SessionConfig`.
+
+Use `PreviewView` unless your app needs direct [`Surface`](https://developer.android.com/reference/android/view/Surface.md.txt) or
+[`SurfaceTexture`](https://developer.android.com/reference/android/graphics/SurfaceTexture.md.txt) access (for example, to render into a
+custom OpenGL surface). For direct surface access, implement
+[`Preview.SurfaceProvider`](https://developer.android.com/reference/androidx/camera/core/Preview.SurfaceProvider.md.txt)
+([`onSurfaceRequested`](https://developer.android.com/reference/androidx/camera/core/Preview.SurfaceProvider.md.txt#onSurfaceRequested(androidx.camera.core.SurfaceRequest))) instead of using `PreviewView`.
+To process or annotate frames, use a [`CameraEffect`](https://developer.android.com/reference/androidx/camera/core/CameraEffect.md.txt) instead.
+
+### Add a PreviewView to your layout
+
+The following sample adds a `PreviewView` to a layout:
+
+```xml
+<FrameLayout
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>
+```
+
+### Bind Preview and connect PreviewView
+
+Obtain `ProcessCameraProvider`, connect `PreviewView.getSurfaceProvider` to
+the `Preview` use case, and bind a `SessionConfig` to your
+[`LifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/LifecycleOwner.md.txt).
+[`bindToLifecycle`](https://developer.android.com/reference/androidx/camera/lifecycle/ProcessCameraProvider.md.txt#bindToLifecycle(androidx.lifecycle.LifecycleOwner,androidx.camera.core.CameraSelector,androidx.camera.core.SessionConfig)) returns a [`Camera`](https://developer.android.com/reference/androidx/camera/core/Camera.md.txt)
+instance. For more information about zoom, torch, and tap-to-focus controls, see
+[Control camera output](https://developer.android.com/media/camera/camerax/configuration.md.txt#camera-output).
+
+### Kotlin
 
 ```kotlin
-fun bindPreview(cameraProvider: ProcessCameraProvider) {
-    var preview: Preview = Preview.Builder()
-        .build()
+suspend fun startPreview(
+    context: Context,
+    lifecycleOwner: LifecycleOwner,
+    previewView: PreviewView,
+) {
+    val cameraProvider = ProcessCameraProvider.awaitInstance(context)
 
-    var cameraSelector: CameraSelector = CameraSelector.Builder()
-        .requireLensFacing(CameraSelector.LENS_FACING_BACK)
-        .build()
+    val preview = Preview.Builder().build()
+    // PreviewView manages Surface creation, rotation, and scaling
+    // internally, so connect its built-in SurfaceProvider directly.
+    preview.setSurfaceProvider(previewView.surfaceProvider)
 
-    preview.setSurfaceProvider(previewView.getSurfaceProvider())
-
-    var camera = cameraProvider.bindToLifecycle(this as LifecycleOwner, cameraSelector, preview)
+    // Binding a new SessionConfig on the same LifecycleOwner replaces
+    // any previous config, so an explicit unbind call isn't needed.
+    val sessionConfig = SessionConfig(preview)
+    cameraProvider.bindToLifecycle(
+        lifecycleOwner,
+        CameraSelector.DEFAULT_BACK_CAMERA,
+        sessionConfig,
+    )
 }
 ```
 
-<br />
+### Java
 
-Note that [`bindToLifecycle()`](https://developer.android.com/reference/androidx/camera/lifecycle/ProcessCameraProvider.md.txt#bindToLifecycle(androidx.lifecycle.LifecycleOwner,%20androidx.camera.core.CameraSelector,%20androidx.camera.core.UseCase...)) returns a [`Camera`](https://developer.android.com/reference/androidx/camera/core/Camera.md.txt)
-object. For more information about controlling camera output, such as zoom and
-exposure, see [Camera output](https://developer.android.com/training/camerax/configuration#camera-output).
+```java
+void startPreview(Context context, LifecycleOwner lifecycleOwner,
+        PreviewView previewView) {
+    ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+            ProcessCameraProvider.getInstance(context);
 
-You are now done implementing the camera preview. Build your app and confirm
-that your preview appears in your app and functions as you intend it to.
+    // Wait on the main executor because LifecycleOwner binding and
+    // PreviewView updates must run on the main thread.
+    cameraProviderFuture.addListener(() -> {
+        try {
+            ProcessCameraProvider cameraProvider =
+                    cameraProviderFuture.get();
+            bindPreview(cameraProvider, lifecycleOwner, previewView);
+        } catch (InterruptedException e) {
+            // Restore the interrupt flag so cancellation isn't lost.
+            Thread.currentThread().interrupt();
+            Log.e(TAG, "Camera provider retrieval interrupted", e);
+        } catch (ExecutionException e) {
+            Log.e(TAG, "Failed to get the camera provider", e);
+        }
+    }, ContextCompat.getMainExecutor(context));
+}
 
-## Additional controls for PreviewView
+void bindPreview(ProcessCameraProvider cameraProvider,
+        LifecycleOwner lifecycleOwner, PreviewView previewView) {
+    Preview preview = new Preview.Builder().build();
+    // PreviewView manages Surface creation, rotation, and scaling
+    // internally, so connect its built-in SurfaceProvider directly.
+    preview.setSurfaceProvider(previewView.getSurfaceProvider());
 
-CameraX `PreviewView` provides some additional APIs to configure properties such
-as:
+    // Binding a new SessionConfig on the same LifecycleOwner replaces
+    // any previous config, so an explicit unbind call isn't needed.
+    SessionConfig sessionConfig = new SessionConfig(preview);
+    cameraProvider.bindToLifecycle(
+            lifecycleOwner,
+            CameraSelector.DEFAULT_BACK_CAMERA,
+            sessionConfig);
+}
+```
 
-- The [implementation mode](https://developer.android.com/reference/androidx/camera/view/PreviewView.ImplementationMode.md.txt) for rendering preview streams.
-- The preview image [scale type](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt).
+## Configure PreviewView
+
+`PreviewView` exposes controls for rendering implementation mode, scale type,
+and preview stream state.
 
 ### Implementation mode
 
-`PreviewView` can use one of the following modes to render a preview stream onto
-the target `View`:
+`PreviewView` renders frames using one of two
+[`ImplementationMode`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ImplementationMode.md.txt) values:
 
-- [`PERFORMANCE`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ImplementationMode.md.txt#PERFORMANCE)
-  is the default mode. `PreviewView` uses a
-  [`SurfaceView`](https://developer.android.com/reference/android/view/SurfaceView.md.txt) to display the video
-  stream, but falls back to a [`TextureView`](https://developer.android.com/reference/android/view/TextureView.md.txt)
-  in [certain cases](https://developer.android.com/reference/androidx/camera/view/PreviewView.ImplementationMode.md.txt#PERFORMANCE). `SurfaceView` has a dedicated drawing surface, which has a better chance of
-  being implemented with a hardware overlay by the [internal hardware compositor](https://source.android.com/devices/graphics/hwc), especially when there are no other UI elements
-  (like buttons) on top of the preview video. By rendering with a hardware
-  overlay, video frames avoid a GPU path, which can reduce platform power
-  consumption and latency.
+- [`PERFORMANCE`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ImplementationMode.md.txt#PERFORMANCE) (default): Uses a [`SurfaceView`](https://developer.android.com/reference/android/view/SurfaceView.md.txt) to display the video stream and falls back to a [`TextureView`](https://developer.android.com/reference/android/view/TextureView.md.txt) on devices with known compatibility constraints. `SurfaceView` uses a dedicated drawing surface for lower power consumption and latency.
+- [`COMPATIBLE`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ImplementationMode.md.txt#COMPATIBLE): Uses a `TextureView`, which blends into the view hierarchy and supports unrestricted `View` rotations, scaling, and animations.
 
-- [`COMPATIBLE`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ImplementationMode.md.txt#COMPATIBLE)
-  mode. In this mode, `PreviewView` uses a `TextureView` which, unlike
-  `SurfaceView`, does not have a dedicated drawing surface. As a result, video
-  renders with blending so that it can be displayed. During this extra step, the
-  application can perform additional processing, such as scaling and rotating
-  videos without restriction.
+Use [`setImplementationMode`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt#setImplementationMode(androidx.camera.view.PreviewView.ImplementationMode)) only when the default
+`PERFORMANCE` behavior doesn't meet your layout requirements:
 
-Use [`PreviewView.setImplementationMode()`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt#setImplementationMode(androidx.camera.view.PreviewView.ImplementationMode))
-to select the implementation mode suitable for your application. If the default
-`PERFORMANCE` mode isn't suitable for your application, the following code
-sample shows how to set `COMPATIBLE` mode:
-
+### Kotlin
 
 ```kotlin
-// viewFinder is a PreviewView instance.
-viewFinder.implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+// View animations and transforms need the preview blended into the View
+// hierarchy, so switch to TextureView-based COMPATIBLE mode.
+previewView.implementationMode =
+    PreviewView.ImplementationMode.COMPATIBLE
 ```
 
-<br />
+### Java
+
+```java
+// View animations and transforms need the preview blended into the View
+// hierarchy, so switch to TextureView-based COMPATIBLE mode.
+previewView.setImplementationMode(
+        PreviewView.ImplementationMode.COMPATIBLE);
+```
 
 ### Scale type
 
-When the preview video resolution differs from the dimensions of your target
-`PreviewView`, video content needs to be fit to the view either by cropping or
-letterboxing (maintaining the original aspect ratio). `PreviewView` provides the
-following [`ScaleTypes`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt)
-for this purpose:
+When the preview resolution differs from your `PreviewView` bounds,
+[`PreviewView.ScaleType`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt) fits frames to the view using
+letterboxing or cropping:
 
-- [`FIT_CENTER`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FIT_CENTER),
-  [`FIT_START`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FIT_START),
-  and [`FIT_END`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FIT_END)
-  for letterboxing. The full video content is scaled (either up or down) to the
-  maximum possible size that can be displayed in the target `PreviewView`.
-  However, although the full video frame is visible, some portion of the screen
-  might be blank. Depending on which of these three scale types you choose, the
-  video frame aligns to the center, start, or end of the target View.
+- [`FIT_CENTER`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FIT_CENTER), [`FIT_START`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FIT_START), and [`FIT_END`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FIT_END) letterbox the stream. The full video content scales to fit inside `PreviewView`. Blank margins appear when aspect ratios differ.
+- [`FILL_CENTER`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FILL_CENTER) (default), [`FILL_START`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FILL_START), and [`FILL_END`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FILL_END) crop the stream so the video fills the entire `PreviewView` bounds.
 
-- [`FILL_CENTER`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FILL_CENTER),
-  [`FILL_START`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FILL_START),
-  [`FILL_END`](https://developer.android.com/reference/androidx/camera/view/PreviewView.ScaleType.md.txt#FILL_END) for
-  cropping. If a video doesn't match the `PreviewView` aspect ratio, only a
-  portion of the content is visible, but the video fills the entire `PreviewView`.
+Use [`setScaleType`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt#setScaleType(androidx.camera.view.PreviewView.ScaleType)) to change the scale type:
 
-The default scale type CameraX uses is `FILL_CENTER`. Use [`PreviewView.setScaleType()`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt#setScaleType(androidx.camera.view.PreviewView.ScaleType))
-to set the scale type most appropriate for your application. The following code
-sample sets the `FIT_CENTER` scale type:
-
+### Kotlin
 
 ```kotlin
-// viewFinder is a PreviewView instance.
-viewFinder.scaleType = PreviewView.ScaleType.FIT_CENTER
+// The default FILL_CENTER crops the stream. FIT_CENTER letterboxes
+// instead, so the entire frame stays visible.
+previewView.scaleType = PreviewView.ScaleType.FIT_CENTER
 ```
 
-<br />
+### Java
 
-The process for displaying a video consists of the following steps:
+```java
+// The default FILL_CENTER crops the stream. FIT_CENTER letterboxes
+// instead, so the entire frame stays visible.
+previewView.setScaleType(PreviewView.ScaleType.FIT_CENTER);
+```
 
-1. Scale the video:
-   - For `FIT_*` scale types, scale the video with `min(dst.width/src.width, dst.height/src.height)`.
-   - For `FILL_*` scale types, scale the video with `max(dst.width/src.width, dst.height/src.height)`.
-2. Align the scaled video with the destination `PreviewView`:
-   - For `FIT_CENTER/FILL_CENTER`, center align the scaled video and the destination `PreviewView`.
-   - For `FIT_START/FILL_START`, align the scaled video and the destination `PreviewView` with respect to the top-left corner of each.
-   - For `FIT_END/FILL_END`, align the scaled video and the destination `PreviewView` with respect to the bottom-right corner of each.
+`PreviewView` scales and aligns the video in two steps:
 
-For example, here is a 640x480 source video and a 1920x1080 destination
-`PreviewView`:
+1. **Scale** : For `FIT_*` types, `PreviewView` scales the frame to fit completely inside `PreviewView`. For `FILL_*` types, `PreviewView` scales the frame to cover the entire `PreviewView` bounds.
+2. **Align** : `FIT_CENTER` and `FILL_CENTER` center the scaled frame. `FIT_START` and `FILL_START` align to the start corner (top-left in left-to-right layouts, top-right in right-to-left layouts). `FIT_END` and `FILL_END` align to the end corner (bottom-right in left-to-right layouts, bottom-left in right-to-left layouts).
 
-![Image showing a 640x480 video compared to a 1920x1080 preview](https://developer.android.com/static/images/training/camera/camerax/camera-preview/camera_preview_view_scale_type_default.png)
+For example, consider a 640x480 source stream and a 1920x1080 `PreviewView`:
+![Comparison between a 640x480 camera video source frame and a wider
+1920x1080 PreviewView display area.](https://developer.android.com/static/images/training/camera/camerax/camera-preview/camera_preview_view_scale_type_default.png) **Figure 1.** Source frame compared to `PreviewView` bounds
 
-The following image shows the `FIT_START` / `FIT_CENTER` / `FIT_END`
+The following figure shows the `FIT_START`, `FIT_CENTER`, and `FIT_END` scaling
+process:
+![Letterboxed 1440x1080 video frame positioned using FIT_CENTER,
+FIT_START, and FIT_END inside a 1920x1080 PreviewView.](https://developer.android.com/static/images/training/camera/camerax/camera-preview/camera_preview_view_scale_type_fit.png) **Figure 2.** Behavior of `FIT_CENTER`, `FIT_START`, and `FIT_END` scaling
+
+1. `PreviewView` scales the frame to 1440x1080 so it fits inside the 1920x1080 bounds.
+2. `PreviewView` aligns the 1440x1080 frame inside the 1920x1080 window:
+   - `FIT_CENTER` centers the frame and leaves 240 blank pixel columns on both sides.
+   - `FIT_START` aligns to the start edge (left edge in left-to-right layouts, right edge in right-to-left layouts) and leaves 480 blank pixel columns at the end.
+   - `FIT_END` aligns to the end edge (right edge in left-to-right layouts, left edge in right-to-left layouts) and leaves 480 blank pixel columns at the start.
+
+The following figure shows the `FILL_START`, `FILL_CENTER`, and `FILL_END`
 scaling process:
+![Scaled 1920x1440 video frame cropped using FILL_CENTER, FILL_START,
+and FILL_END to cover a 1920x1080 PreviewView.](https://developer.android.com/static/images/training/camera/camerax/camera-preview/camera_preview_view_scale_type_fill.png) **Figure 3.** Behavior of `FILL_CENTER`, `FILL_START`, and `FILL_END` scaling
 
-![Image showing the FIT_START, FIT_CENTER, and FIT_END scaling process](https://developer.android.com/static/images/training/camera/camerax/camera-preview/camera_preview_view_scale_type_fit.png)
+1. `PreviewView` scales the frame to 1920x1440 so it covers the entire 1920x1080 bounds.
+2. `PreviewView` crops the 1920x1440 frame to fit the 1920x1080 window:
+   - `FILL_CENTER` crops 180 lines from both the top and bottom edges.
+   - `FILL_START` keeps the top portion and crops 360 lines from the bottom.
+   - `FILL_END` keeps the bottom portion and crops 360 lines from the top.
 
-The process works like this:
+### Monitor preview stream state
 
-1. Scale the video frame (maintaining the original aspect ratio) with `min(1920/640, 1080/480) = 2.25` to get an intermediate video frame of 1440x1080.
-2. Align the 1440x1080 video frame with the 1920x1080 `PreviewView`.
-   - For `FIT_CENTER`, align the video frame with the **center** of the `PreviewView` window. The starting and ending 240 pixel columns of the `PreviewView` are blank.
-   - For `FIT_START`, align the video frame with the **start** (top-left corner) of the `PreviewView` window. The ending 480 pixel columns of the `PreviewView` are blank.
-   - For `FIT_END`, align the video frame with the **end** (bottom-right corner) of the `PreviewView` window. The starting 480 pixel columns of the `PreviewView` are blank.
-
-The following image shows the `FILL_START` / `FILL_CENTER` / `FILL_END`
-scaling process:
-
-![Image showing the FILL_START, FILL_CENTER, and FILL_END scaling process](https://developer.android.com/static/images/training/camera/camerax/camera-preview/camera_preview_view_scale_type_fill.png)
-
-The process works like this:
-
-1. Scale the video frame with `max(1920/640, 1080/480) = 3` to get an intermediate video frame of 1920x1440 (which is larger than the size of the `PreviewView`).
-2. Crop the 1920x1440 video frame to fit the 1920x1080 `PreviewView` window.
-   - For `FILL_CENTER`, crop 1920x1080 from the **center** of the 1920x1440 scaled video. The top and bottom 180 lines of video are not visible.
-   - For `FILL_START`, crop 1920x1080 from the **start** of the 1920x1440 scaled video. The bottom 360 lines of video are not visible.
-   - For `FILL_END`, crop 1920x1080 from the **end** of the 1920x1440 scaled video. The top 360 lines of video are not visible.
+Observe [`getPreviewStreamState`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt#getPreviewStreamState()) to track whether
+`PreviewView` is rendering frames
+([`StreamState.STREAMING`](https://developer.android.com/reference/androidx/camera/view/PreviewView.StreamState.md.txt#STREAMING) or
+[`StreamState.IDLE`](https://developer.android.com/reference/androidx/camera/view/PreviewView.StreamState.md.txt#IDLE)). Use this state to hide a placeholder
+thumbnail when live frames appear or to trigger
+[`previewView.getBitmap`](https://developer.android.com/reference/androidx/camera/view/PreviewView.md.txt#getBitmap()) only while streaming. In
+`PERFORMANCE` mode, the preview can become visible slightly after
+`STREAMING`. If you need a precise signal, use `COMPATIBLE` mode.
 
 ## Additional resources
 
-To learn more about CameraX, see the following additional resources.
+For more information about CameraX, see the following resources.
 
 ### Codelab
 
@@ -255,3 +300,9 @@ To learn more about CameraX, see the following additional resources.
 
 - 
 - [CameraX sample apps](https://github.com/android/camera-samples/)
+
+### Related guides
+
+  - [CameraX with Jetpack Compose](https://developer.android.com/media/camera/camerax/compose.md.txt)
+  - [Control camera output](https://developer.android.com/media/camera/camerax/configuration.md.txt#camera-output)
+  - [Transform output](https://developer.android.com/media/camera/camerax/transform-output.md.txt)
