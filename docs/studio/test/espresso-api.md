@@ -45,9 +45,13 @@ To set up your project so it supports the Espresso Device API, do the following:
 2. Enable the `enableEmulatorControl` experimental flag in the
    `gradle.properties` file:
 
+
    ```xml
      android.experimental.androidTest.enableEmulatorControl=true
    ```
+
+   <br />
+
 3. Enable the `emulatorControl` option in the module-level build script:
 
    ### Kotlin
@@ -109,12 +113,13 @@ rotates:
    class to set the device to a consistent starting state (like portrait
    mode):
 
+
    ```kotlin
    import androidx.compose.ui.test.assertIsDisplayed
-   import androidx.compose.ui.test.assertDoesNotExist
-   import androidx.compose.ui.test.junit4.createComposeRule
+   import androidx.compose.ui.test.junit4.v2.createComposeRule
    import androidx.compose.ui.test.onNodeWithTag
-   import androidx.test.espresso.device.EspressoDevice.onDevice
+   import androidx.test.espresso.device.DeviceInteraction.Companion.setScreenOrientation
+   import androidx.test.espresso.device.EspressoDevice.Companion.onDevice
    import androidx.test.espresso.device.action.ScreenOrientation
    import androidx.test.espresso.device.rules.ScreenOrientationRule
    import org.junit.Rule
@@ -131,6 +136,8 @@ rotates:
        val screenOrientationRule = ScreenOrientationRule(ScreenOrientation.PORTRAIT)
    }
    ```
+
+   <br />
 
    If your test targets Android 17 (API level 37) or higher, the
    Espresso Device API requires the `ACCESS_LOCAL_NETWORK` permission. You must
@@ -156,31 +163,41 @@ rotates:
            .around(screenOrientationRule)
    }
    ```
+
+   <br />
+
 2. Create a test that sets the device to landscape orientation during test
    execution:
 
-   ```kotlin
-   @Test
-   fun myRotationTest() {
-     ...
-     // Sets the device to landscape orientation during test execution.
-     onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
-     ...
-   }
-   ```
-3. After the screen rotates, use `composeTestRule` to check that your
-   composables adapt to the new state as expected.
 
    ```kotlin
    @Test
    fun myRotationTest() {
-     ...
-     // Sets the device to landscape orientation during test execution.
-     onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
-     composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
-     composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
+       // ...
+       // Sets the device to landscape orientation during test execution.
+       onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
+       // ...
    }
    ```
+
+   <br />
+
+3. After the screen rotates, use `composeTestRule` to check that your
+   composables adapt to the new state as expected.
+
+
+   ```kotlin
+   @Test
+   fun myRotationTest() {
+       // ...
+       // Sets the device to landscape orientation during test execution.
+       onDevice().setScreenOrientation(ScreenOrientation.LANDSCAPE)
+       composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
+       composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
+   }
+   ```
+
+   <br />
 
 ### Test against screen unfolding
 
@@ -191,29 +208,36 @@ device and the screen unfolds:
    `onDevice().setClosedMode()`. Make sure that your composables adapt to the
    compact screen width.
 
-   ```kotlin
-   @Test
-   fun myUnfoldedTest() {
-     onDevice().setClosedMode()
-     composeTestRule.onNodeWithTag("BottomBar").assertIsDisplayed()
-     composeTestRule.onNodeWithTag("NavRail").assertDoesNotExist()
-     ...
-   }
-   ```
-2. To transition to a fully unfolded state, call
-   `onDevice().setFlatMode()`. Check that the composables adapt to the
-   expanded size class.
 
    ```kotlin
    @Test
    fun myUnfoldedTest() {
-     onDevice().setClosedMode()
-     ...
-     onDevice().setFlatMode()
-     composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
-     composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
+       onDevice().setClosedMode()
+       composeTestRule.onNodeWithTag("BottomBar").assertIsDisplayed()
+       composeTestRule.onNodeWithTag("NavRail").assertDoesNotExist()
+       // ...
    }
    ```
+
+   <br />
+
+2. To transition to a fully unfolded state, call
+   `onDevice().setFlatMode()`. Check that the composables adapt to the
+   expanded size class.
+
+
+   ```kotlin
+   @Test
+   fun myUnfoldedTest() {
+       onDevice().setClosedMode()
+       // ...
+       onDevice().setFlatMode()
+       composeTestRule.onNodeWithTag("NavRail").assertIsDisplayed()
+       composeTestRule.onNodeWithTag("BottomBar").assertDoesNotExist()
+   }
+   ```
+
+   <br />
 
 ## Specify what devices your tests need
 
@@ -228,10 +252,13 @@ For example, to specify that a test should only be run on devices that support
 unfolding to a flat configuration, add the following `@RequiresDeviceMode` code
 to your test:
 
+
 ```kotlin
 @Test
 @RequiresDeviceMode(mode = FLAT)
 fun myUnfoldedTest() {
-  ...
+    // ...
 }
 ```
+
+<br />

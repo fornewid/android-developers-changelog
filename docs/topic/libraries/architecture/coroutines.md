@@ -112,7 +112,7 @@ For more information on `LaunchedEffect`, see [Side-effects in Compose](https://
 ## Lifecycle-aware flow collection
 
 To safely collect flows in Jetpack Compose, use the
-[`collectAsStateWithLifecycle`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary.md.txt#extension-functions) API. This single function converts a `Flow`
+[`collectAsStateWithLifecycle`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/collectAsStateWithLifecycle.composable.md.txt) API. This single function converts a `Flow`
 into a Compose `State` object and automatically manages the lifecycle
 subscription for you. By default, collection begins when the lifecycle is
 `STARTED` and stops when the lifecycle is `STOPPED`. To override this default

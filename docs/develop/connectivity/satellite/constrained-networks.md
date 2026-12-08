@@ -123,7 +123,7 @@ cm.registerBestMatchingNetworkCallback(request, callback, handler)
 <br />
 
 > [!NOTE]
-> **Note:** There are no specific SDK dependencies for accessing constrained satellite networks. You can hardcode the integer values for `NET_CAPABILITY_NOT_BANDWIDTH_CONSTRAINED` and `TRANSPORT_SATELLITE` on lower versions of Android, but on Android 16 and above apps need to use the net network capabilities as demonstrated, handling any exceptions thrown by `ConnectivityManager`.
+> **Note:** There are no specific SDK dependencies for accessing constrained satellite networks. You can hardcode the integer values for `NET_CAPABILITY_NOT_BANDWIDTH_CONSTRAINED` and `TRANSPORT_SATELLITE` on lower versions of Android, but on Android 16 and higher, apps need to use the network capabilities as demonstrated, handling any exceptions thrown by `ConnectivityManager`.
 
 ## Receive FCM messages on constrained networks
 

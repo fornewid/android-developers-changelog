@@ -1599,6 +1599,16 @@ To display your custom data, provide a `contacts.xml` file containing a
 section [`<ContactsDataKind> element`](https://developer.android.com/identity/providers/contacts-provider.md.txt#SocialStreamDataKind).
 
 
+**Note** : To expose contact reachability and communication
+capabilities on Android 17 QPR2 (API level 37.2) and higher, use
+[People Directory](https://developer.android.com/identity/providers/people-directory.md.txt)
+instead of custom data rows. If you're building a Voice over IP (VoIP),
+calling, or messaging app, see
+[Expose
+contacts as a People Directory](https://developer.android.com/identity/providers/people-directory/expose-contacts) to get started with
+`PeopleContract`.
+
+
 To learn more about custom MIME types, read the
 [Create a Content Provider](https://developer.android.com/guide/topics/providers/content-provider-creating.md.txt) guide.
 
@@ -2024,6 +2034,16 @@ of `<ContactsAccountType>`.
     for a raw contact.
 
 #### \<ContactsDataKind\> element
+
+
+**Note** : To expose contact reachability and communication
+capabilities on Android 17 QPR2 (API level 37.2) and higher, use
+[People Directory](https://developer.android.com/identity/providers/people-directory.md.txt)
+instead of `<ContactsDataKind>`. If you're building a
+VoIP, calling, or messaging app, see
+[Expose
+contacts as a People Directory](https://developer.android.com/identity/providers/people-directory/expose-contacts) to get started with
+`PeopleContract`.
 
 
 The `<ContactsDataKind>` element controls the display of your application's

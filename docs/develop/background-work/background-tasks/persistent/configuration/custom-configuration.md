@@ -65,7 +65,7 @@ While using a version of WorkManager older than 2.6, remove
 ```
 
 To learn more about using merge rules in your manifest, see the documentation on
-[merging multiple manifest files](https://developer.android.com/studio/build/manage-manifests#merge-manifests).
+[merging multiple manifest files](https://developer.android.com/build/manage-manifests.md.txt#merge-manifests).
 
 ### Implement Configuration.Provider
 
@@ -92,14 +92,14 @@ class MyApplication() : Application(), Configuration.Provider {
 ```
 
 > [!NOTE]
-> **Note:** You must [remove the default initializer](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration#remove-default) for a custom `getWorkManagerConfiguration()` implementation to take effect.
+> **Note:** You must [remove the default initializer](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration.md.txt#remove-default) for a custom `getWorkManagerConfiguration()` implementation to take effect.
 
 ## Custom initialization before WorkManager 2.1.0
 
 For versions of WorkManager before version 2.1.0, there are two initialization
-options. In most cases, the [default initialization](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration#default) is all you need. For
+options. In most cases, the [default initialization](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration.md.txt#default) is all you need. For
 more precise control of WorkManager, you can
-[specify your own configuration](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration#custom).
+[specify your own configuration](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration.md.txt#custom).
 
 ### Default initialization
 
@@ -107,12 +107,12 @@ WorkManager uses a custom `ContentProvider` to initialize itself when your app
 starts. This code lives in the internal class
 `androidx.work.impl.WorkManagerInitializer` and uses the default
 [`Configuration`](https://developer.android.com/reference/androidx/work/Configuration.md.txt). The default initializer is automatically used unless you
-[explicitly disable it](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration#remove-default). The default initializer is suitable for most apps.
+[explicitly disable it](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration.md.txt#remove-default). The default initializer is suitable for most apps.
 
 ### Custom initialization
 
 If you want to control the initialization process, you must [disable the default
-initializer](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration#remove-default), and then define your own custom configuration.
+initializer](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration#remove-default), and then define your own custom configuration.
 
 Once the default initializer is removed, you can manually initialize
 WorkManager:

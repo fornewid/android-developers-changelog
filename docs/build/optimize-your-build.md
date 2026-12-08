@@ -225,7 +225,7 @@ profile shows that a relatively long portion of the build time is spent in the *
 Projects** phase, review your `build.gradle` scripts and look for
 code to include in a custom Gradle task. By moving some build logic
 into a task, you help ensure that the task runs only when required, results can be cached for
-subsequent builds, and that build logic becomes eligible to run in parallel if you enable [parallel project execution](https://docs.gradle.org/current/userguide/performance.html#sec:enable_parallel_execution). To learn more about taks for custom build
+subsequent builds, and that build logic becomes eligible to run in parallel if you enable [parallel project execution](https://docs.gradle.org/current/userguide/performance.html#sec:enable_parallel_execution). To learn more about tasks for custom build
 logic, read the [official Gradle documentation](https://docs.gradle.org/current/userguide/more_about_tasks.html).
 
 
@@ -245,7 +245,7 @@ format that provides lossy compression (like JPEG) as well as transparency
 Reducing image file sizes without having to perform build-time compression
 can speed up your builds, especially if your app uses a lot of image
 resources. However, you may notice a small increase in device CPU usage while
-decompressing WebP images. Use Android Studio to easily
+decompressing WebP images. Use Android Studio to
 [convert your images
 to WebP](https://developer.android.com/studio/write/convert-webp#convert_images_to_webp).
 
@@ -454,7 +454,7 @@ The following are treated as cache inputs in AGP 8.1:
 
 If you use these APIs or a plugin that uses these APIs,
 you might experience a regression in your build time, because some build logic using these APIs
-can trigger additional cache invalidation. Please see
+can trigger additional cache invalidation. See
 [Improvements in the build configuration input tracking](https://blog.gradle.org/improvements-in-the-build-configuration-input-tracking)
 for a discussion of these patterns and how to fix the build logic, or temporarily disable the
 file API tracking.

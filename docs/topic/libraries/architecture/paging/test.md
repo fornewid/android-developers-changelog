@@ -369,7 +369,7 @@ requires a [`Context`](https://developer.android.com/reference/kotlin/android/co
 place this `RemoteMediator` test in the `androidTest` directory and execute it
 with the AndroidJUnit4 test runner so that it has access to a test application
 context. For more information about instrumented tests, see [Build instrumented
-unit tests](https://developer.android.com/training/testing/unit-testing/instrumented-unit-tests).
+unit tests](https://developer.android.com/training/testing/instrumented-tests).
 
 Define tear-down functions to ensure that state does not leak between test
 functions. This ensures consistent results between test runs.

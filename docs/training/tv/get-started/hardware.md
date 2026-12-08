@@ -148,7 +148,7 @@ devices or appearing in the Android TV home screen launcher.
 
 Some [`uses-permission`](https://developer.android.com/guide/topics/manifest/uses-permission-element.md.txt)
 manifest declarations *imply hardware features*. This behavior means that requesting some
-permissions in your app manifest can exclude your app from from being installed and used on TV
+permissions in your app manifest can exclude your app from being installed and used on TV
 devices. The following commonly requested permissions create an implicit hardware feature
 requirement:
 

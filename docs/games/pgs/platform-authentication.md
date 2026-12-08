@@ -124,6 +124,9 @@ Consider triggering the profile prompt during these recommended moments:
 For more information, see [Prevent auto-triggered profile creation (Java)](https://developer.android.com/games/pgs/android/android-signin.md.txt#prevent-auto-profile)
 and [Prevent auto-triggered profile creation (Unity)](https://developer.android.com/games/pgs/unity/unity-start.md.txt#prevent-auto-profile).
 
+> [!CAUTION]
+> **Caution:** Setting `com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION` to `"true"` prevents players without an existing Play Games Services profile from being signed in automatically at launch. To maintain broad Play Games Services sign-in coverage for [Google Play Games Level Up](https://developer.android.com/games/guidelines.md.txt#play-games-identity) (`LU-PA-GAA`) and dependent features (Achievements, Game Stats, Sidekick, and Rewards), always initialize the Play Games Services v2 SDK on cold start in production---never gate initialization behind a **Settings** menu---and prompt unauthenticated players using `GamesSignInClient.signIn` (or `PlayGamesPlatform.Instance.ManuallyAuthenticate` in Unity) at an early natural moment, such as after a tutorial or first gameplay session.
+
 ### In-game authentication
 
 Once platform authentication has been successfully executed, developers should
@@ -140,10 +143,9 @@ depending on the current game state:
 Play Games Services relies on the
 [OAuth system](https://developers.google.com/identity/protocols/oauth2)
 to allow players to give your game access to their account. Play Games Services
-has a unique scope for games (`games-lite`) and relies on another scope
-(`drive.appdata`) if your game uses the saved games feature. The saved games
-feature gives access to the user's Google Drive account, which is where the game
-data is stored.
+uses the `games_lite` (and `games`) OAuth scopes by default, including for
+Saved Games. You don't need to request or configure the legacy `drive.appdata`
+scope for Play Games Services v2 or Saved Games.
 
 When using the Play Games Services v2 SDK, you can request extra
 [OAuth scopes](https://developers.google.com/identity/protocols/oauth2/scopes).

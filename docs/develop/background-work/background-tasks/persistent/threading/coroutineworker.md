@@ -54,7 +54,7 @@ class CoroutineDownloadWorker(
 
 `CoroutineWorker` handles stoppages automatically by cancelling the coroutine
 and propagating the cancellation signals. You don't need to do anything special
-to handle [work stoppages](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/managing-work#cancelling).
+to handle [work stoppages](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#cancelling).
 
 ## Running a CoroutineWorker in a different process
 

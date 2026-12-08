@@ -12,7 +12,7 @@ Vulkan or GLES without clearly developer-accessible signals. Unfortunately,
 there are situations where relying on `logcat` to verify whether a game is
 running on Vulkan or has silently fallen back to OpenGL ES can be unreliable.
 
-This guide shows you how to use the [Android Performance Analyzer](https://developer.android.com/android-performance-analyzer) (APA) and
+This guide shows you how to use the [Android Performance Analyzer](https://developer.android.com/android-performance-analyzer.md.txt) (APA) and
 custom Perfetto SQL queries to definitively identify a game's active rendering
 API.
 

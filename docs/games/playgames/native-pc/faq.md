@@ -148,13 +148,45 @@ This document answers common questions about SDKs and publishing for Google Play
     a way to dismiss the waiting state in your UI, and handle any purchase that
     still completes (via the callback before the timeout, or by calling
     `QueryPurchases` on startup and when the game returns to the foreground).
-14. Does a user need to sign in separately for each game to make a purchase?
+14. Why does the in-game purchase overlay stay behind the game window or fall
+    back to an external web browser?
+
+    `LaunchPurchaseFlow` (C++) and `LaunchPurchaseFlowAsync` (C#) display an
+    in-game WebView overlay above the game window. If Windows prevents the
+    overlay from appearing above the game window in Z-order---for example, when an
+    exclusive fullscreen app is active or when Google Desktop Services logs exit
+    code `1615986697` (`0x60520009`) with `Overlay process exited due to failing
+    to set foreground window`---Google Play Games on PC falls back to opening
+    checkout in the system browser, which adds friction and increases
+    cancellations and timeouts.
+
+    This fallback typically happens for three Windows windowing reasons:
+    - **Exclusive fullscreen mode:** Running the game in exclusive fullscreen mode bypasses Windows Desktop Window Manager (DWM) composition and prevents the overlay window from appearing above the game.
+    - **Privilege elevation mismatch:** Running the game or launcher with administrator privileges prevents the standard-privilege (medium-integrity) purchase overlay from taking foreground focus under User Account Control (UAC) and User Interface Privilege Isolation (UIPI).
+    - **Topmost window styles and focus loops:** Keeping `WS_EX_TOPMOST` or `HWND_TOPMOST` active on the game window, or calling `SetForegroundWindow` on the game window in a loop while checkout is active, forces the game above the overlay.
+
+    To keep checkout in the in-game overlay, apply the fixes for your engine or
+    packaging setup.
+
+    **Unreal Engine**:
+    - Use borderless windowed mode (`EWindowMode::WindowedFullscreen`) instead of exclusive fullscreen mode (`EWindowMode::Fullscreen`).
+    - Set `FullscreenMode=1` in the `DefaultGameUserSettings.ini` file (`0` sets exclusive fullscreen and `1` sets `WindowedFullscreen`).
+    - Release viewport mouse lock (`LockMouseToViewport`) before calling `LaunchPurchaseFlow`, and don't reclaim window focus while checkout is active.
+
+    **Unity**:
+    - Set **Player Settings \> Resolution and Presentation \> Fullscreen Mode** to **FullScreenWindow** (avoid `ExclusiveFullScreen`), or set `Screen.fullScreenMode = FullScreenMode.FullScreenWindow;` at runtime.
+    - Unlock and show the cursor before calling `LaunchPurchaseFlowAsync` (`Cursor.lockState = CursorLockMode.None; Cursor.visible = true;`).
+
+    **Win32, custom engines, and WAB packaging**:
+    - Avoid running your game or launcher with administrator privileges. Keep `requestedExecutionLevel` set to `asInvoker` in your application manifest, and set `<launcher requiresElevation="false">` in the `play_publishing_config.xml` file when using [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt).
+    - Don't keep `WS_EX_TOPMOST` or `HWND_TOPMOST` active or call `SetForegroundWindow` on the game window in a loop during `LaunchPurchaseFlow`.
+15. Does a user need to sign in separately for each game to make a purchase?
 
     The foreground account in Google Play Games is used for each game session,
     so you don't need to sign in again. The account that you use in Google Play
     Games when the game session starts is the account that API calls are issued
     as. The purchase flow will use this account automatically.
-15. Can a game support both the PC SDK and legacy payment systems at the
+16. Can a game support both the PC SDK and legacy payment systems at the
     same time?
 
     The payment system operates under a dual-flow model depending on the game

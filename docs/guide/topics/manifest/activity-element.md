@@ -83,19 +83,19 @@ syntax:
     ```
 
 contained in:
-:   `https://developer.android.com/guide/topics/manifest/application-element`
+:   `<application>`
 
 can contain:
-:   `https://developer.android.com/guide/topics/manifest/intent-filter-element`
+:   `<intent-filter>`
 
-    `https://developer.android.com/guide/topics/manifest/meta-data-element`
+    `<meta-data>`
 
-    `https://developer.android.com/guide/topics/manifest/layout-element`
+    `<layout>`
 
-    `https://developer.android.com/guide/topics/manifest/property-element`
+    `<property>`
 
 description:
-:   Declares an activity (an `https://developer.android.com/reference/android/app/Activity` subclass) that
+:   Declares an activity (an `Activity` subclass) that
     implements part of the application's visual user interface. All activities
     must be represented by `<activity>`
     elements in the manifest file. Any that aren't declared there aren't seen
@@ -123,8 +123,8 @@ attributes:
 
 
         If this attribute isn't set, the value set by the corresponding
-        `https://developer.android.com/guide/topics/manifest/application-element#reparent`
-        attribute of the `https://developer.android.com/guide/topics/manifest/application-element` element
+        `allowTaskReparenting`
+        attribute of the `<application>` element
         applies to the activity. The default value is `"false"`.
 
 
@@ -145,13 +145,13 @@ attributes:
 
 
         The affinity of an activity is defined by the
-        `https://developer.android.com/guide/topics/manifest/activity-element#aff` attribute. The affinity
+        `taskAffinity` attribute. The affinity
         of a task is determined by reading the affinity of its root activity.
         Therefore, by definition, a root activity is always in a task with the
         same affinity. Since activities with `"singleTask"` or
         `"singleInstance"` launch modes can only be at the root of a task,
         re-parenting is limited to the `"standard"` and `"singleTop"`
-        modes. (See also the `https://developer.android.com/guide/topics/manifest/activity-element#lmode`
+        modes. (See also the `launchMode`
         attribute.)
 
     `android:alwaysRetainTaskState`
@@ -179,20 +179,20 @@ attributes:
         [Recents screen](https://developer.android.com/guide/components/recents) until the last activity in the
         task completes. If `true`, the task is
         automatically removed from the Recents screen. This overrides the caller's use of
-        `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_RETAIN_IN_RECENTS`. It must be a boolean value, either
+        `FLAG_ACTIVITY_RETAIN_IN_RECENTS`. It must be a boolean value, either
         `"true"` or `"false"`.
 
     `android:banner`
-    :   A [drawable resource](https://developer.android.com/guide/topics/resources/drawable-resource)
+    :   A [drawable resource](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt)
         providing an extended graphical banner for its associated item. Use with the
         `<activity>` tag to supply a default banner for a specific activity or with the
-        [`<application>`](https://developer.android.com/guide/topics/manifest/application-element)
+        [`<application>`](https://developer.android.com/guide/topics/manifest/application-element.md.txt)
         tag to supply a banner for all application activities.
 
         The system uses the banner to represent an app in
         the Android TV home screen. Since the banner displays only in the home screen, it
         is only specified by applications with an activity that handles the
-        `https://developer.android.com/reference/android/content/Intent#CATEGORY_LEANBACK_LAUNCHER` intent.
+        `CATEGORY_LEANBACK_LAUNCHER` intent.
 
 
         This attribute is set as a reference to a drawable resource containing
@@ -223,7 +223,7 @@ attributes:
         the task and regardless of whether they used the Back or Home button to
         leave it. When the value is `"false"`, the task can be cleared of activities in
         some situations, but not always. For more information, see the
-        `https://developer.android.com/guide/topics/manifest/activity-element#always` attribute.
+        `alwaysRetainTaskState` attribute.
 
 
         Suppose the user launches activity P from the home screen,
@@ -234,12 +234,12 @@ attributes:
         activity P from the home screen. So, the user sees only P when returning to the task.
 
 
-        If this attribute and `https://developer.android.com/guide/topics/manifest/activity-element#reparent`
+        If this attribute and `allowTaskReparenting`
         are both `"true"`, any activities that can be re-parented are moved to
         the task they share an affinity with. The remaining activities are then dropped.
 
 
-        This attribute is ignored if `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_RESET_TASK_IF_NEEDED` isn't set.
+        This attribute is ignored if `FLAG_ACTIVITY_RESET_TASK_IF_NEEDED` isn't set.
 
     `android:colorMode`
 
@@ -250,23 +250,23 @@ attributes:
         device supports it.
 
         > [!NOTE]
-        > **Note:** For performance reasons, we do not recommend turning on HDR in the manifest. Instead, if your app is displaying HDR images, you should call [`setColorMode()`](https://developer.android.com/reference/android/view/Window#setColorMode(int)) to dynamically switch the activity to HDR mode at run time. For more information, see [Display Ultra HDR images](https://developer.android.com/media/grow/ultra-hdr-display).
+        > **Note:** For performance reasons, we do not recommend turning on HDR in the manifest. Instead, if your app is displaying HDR images, you should call [`setColorMode()`](https://developer.android.com/reference/android/view/Window.md.txt#setColorMode(int)) to dynamically switch the activity to HDR mode at run time. For more information, see [Display Ultra HDR images](https://developer.android.com/media/grow/ultra-hdr-display).
 
         If `wideColorGamut`, requests that the activity be displayed in wide color gamut mode
         on compatible devices. In wide color gamut mode, a window can render outside of the
-        `https://developer.android.com/reference/android/graphics/ColorSpace.Named#SRGB` gamut to
+        `SRGB` gamut to
         display more vibrant colors. If the device doesn't support wide color gamut rendering, this
         attribute has no effect. For more information about rendering in wide color mode, see
-        [Enhance graphics with wide color content](https://developer.android.com/training/wide-color-gamut).
+        [Enhance graphics with wide color content](https://developer.android.com/training/wide-color-gamut.md.txt).
 
     `android:configChanges`
     :   Lists configuration changes that the activity handles itself. When a configuration
         change occurs at runtime, the activity shuts down and restarts by default, but declaring a
         configuration with this attribute prevents the activity from restarting. Instead, the
-        activity remains running and its `https://developer.android.com/reference/android/app/Activity#onConfigurationChanged(android.content.res.Configuration)` method is called.
+        activity remains running and its `onConfigurationChanged()` method is called.
 
         **Note:** Use this attribute only in special cases to improve application
-        performance and responsiveness. For more information, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes).
+        performance and responsiveness. For more information, see [Handle configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt).
 
 
         The following strings are valid values for this attribute. Multiple values are
@@ -279,25 +279,25 @@ attributes:
         | `"density"` | A change to the display density, such as when the user specifies a different display scale or a different display is now active. *Added in API level 24*. |
         | `"fontScale"` | A change to the font scaling factor, such as when the user selects a new global font size. |
         | `"fontWeightAdjustment"` | The amount of the font weight increase has changed. |
-        | `"grammaticalGender"` | The grammatical gender of the language has changed. See [`GrammaticalInflectionManager`](https://developer.android.com/reference/kotlin/android/app/GrammaticalInflectionManager). *Added in API level 34*. |
+        | `"grammaticalGender"` | The grammatical gender of the language has changed. See [`GrammaticalInflectionManager`](https://developer.android.com/reference/kotlin/android/app/GrammaticalInflectionManager.md.txt). *Added in API level 34*. |
         | `"keyboard"` | A change to the keyboard type, such as when the user plugs in an external keyboard. |
         | `"keyboardHidden"` | A change to the keyboard accessibility, such as when the user reveals the hardware keyboard. |
         | `"layoutDirection"` | A change to the layout direction, such as from left-to-right (LTR) to right-to-left (RTL). *Added in API level 17*. |
         | `"locale"` | A change to the locale, such as when the user selects a new language that text displays in. |
         | `"mcc"` | A change to the IMSI mobile country code (MCC) when a SIM is detected that updates the MCC. |
         | `"mnc"` | A change to the IMSI mobile network code (MNC) when a SIM is detected that updates the MNC. |
-        | `"navigation"` | TA change to the navigation type (trackball or D-pad). Normally, this does not happen. |
+        | `"navigation"` | A change to the navigation type (trackball or D-pad). Normally, this does not happen. |
         | `"orientation"` | A change to the screen orientation, such as when the user rotates the device. **Note:** If your application targets Android 3.2 (API level 13) or higher, also declare the `"screenLayout"` and `"screenSize"` configurations, because screen layout and screen size can change when a device switches between portrait and landscape orientations. |
         | `"screenLayout"` | A change to the screen layout, such as when a different display becomes active. |
         | `"screenSize"` | A change to the current available screen size. This represents a change in the currently available size, relative to the current aspect ratio, so it changes when the user switches between landscape and portrait. *Added in API level 13*. |
-        | `"smallestScreenSize"` | A change to the physical screen size. This represents a change in size regardless of orientation, so it only changes when the actual physical screen size changes, such as switching to an external display. A change to this configuration corresponds to a change in the [`smallestWidth` configuration](https://developer.android.com/guide/topics/resources/providing-resources#SmallestScreenWidthQualifier). *Added in API level 13*. |
+        | `"smallestScreenSize"` | A change to the physical screen size. This represents a change in size regardless of orientation, so it only changes when the actual physical screen size changes, such as switching to an external display. A change to this configuration corresponds to a change in the [`smallestWidth` configuration](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#SmallestScreenWidthQualifier). *Added in API level 13*. |
         | `"touchscreen"` | A change to touchscreen mode, such as when the user connects or disconnects an input peripheral or moves the app between different displays. |
-        | `"uiMode"` | A change to the user interface mode, such as when the user places the device into a desk or car dock, or the night mode changes. For more information about the different UI modes, see `https://developer.android.com/reference/android/app/UiModeManager`. *Added in API level 8*. |
+        | `"uiMode"` | A change to the user interface mode, such as when the user places the device into a desk or car dock, or the night mode changes. For more information about the different UI modes, see `UiModeManager`. *Added in API level 8*. |
 
 
         All these configuration changes can impact the resource values seen by the
         application. Therefore, when
-        `https://developer.android.com/reference/android/app/Activity#onConfigurationChanged(android.content.res.Configuration)`
+        `onConfigurationChanged()`
         is called, it is usually necessary to again
         retrieve all resources, including view layouts and drawables, to correctly handle the change.
 
@@ -327,10 +327,10 @@ attributes:
 
         | Value | Description |
         |---|---|
-        | `"intoExisting"` | The system searches for a task whose base intent's `ComponentName` and data URI match those of the launching intent. If the system finds such a task, the system clears the task and restarts, with the root activity receiving a call to `https://developer.android.com/reference/android/app/Activity#onNewIntent(android.content.Intent)`. If the system doesn't find such a task, the system creates a new task. |
-        | `"always"` | The activity creates a new task for the document, even if the document is already opened. This is the same as setting both the `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_DOCUMENT` and `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_MULTIPLE_TASK` flags. |
-        | `"none"` | The activity doesn't create a new task for the activity. This is the default value, which creates a new task only when `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_TASK` is set. The Recents screen treats the activity as it does by default: it displays a single task for the app, which resumes from whatever activity the user last invoked. |
-        | `"never"` | The activity isn't launched into a new document even if the intent contains `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_DOCUMENT`. Setting this overrides the behavior of the `FLAG_ACTIVITY_NEW_DOCUMENT` and `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_MULTIPLE_TASK` flags, if either of these are set in the activity, and the Recents screen displays a single task for the app, which resumes from whatever activity the user last invoked. |
+        | `"intoExisting"` | The system searches for a task whose base intent's `ComponentName` and data URI match those of the launching intent. If the system finds such a task, the system clears the task and restarts, with the root activity receiving a call to `onNewIntent(android.content.Intent)`. If the system doesn't find such a task, the system creates a new task. |
+        | `"always"` | The activity creates a new task for the document, even if the document is already opened. This is the same as setting both the `FLAG_ACTIVITY_NEW_DOCUMENT` and `FLAG_ACTIVITY_MULTIPLE_TASK` flags. |
+        | `"none"` | The activity doesn't create a new task for the activity. This is the default value, which creates a new task only when `FLAG_ACTIVITY_NEW_TASK` is set. The Recents screen treats the activity as it does by default: it displays a single task for the app, which resumes from whatever activity the user last invoked. |
+        | `"never"` | The activity isn't launched into a new document even if the intent contains `FLAG_ACTIVITY_NEW_DOCUMENT`. Setting this overrides the behavior of the `FLAG_ACTIVITY_NEW_DOCUMENT` and `FLAG_ACTIVITY_MULTIPLE_TASK` flags, if either of these are set in the activity, and the Recents screen displays a single task for the app, which resumes from whatever activity the user last invoked. |
 
 
         **Note:** For values other than `"none"` and `"never"`, the
@@ -343,8 +343,8 @@ attributes:
         is `"true"`.
 
 
-        The `https://developer.android.com/guide/topics/manifest/application-element`
-        element has its own `https://developer.android.com/guide/topics/manifest/application-element#enabled`
+        The `<application>`
+        element has its own `enabled`
         attribute that applies to all application components, including activities. The
         `<application>`
         and `<activity>` attributes must both be `"true"`, as they both
@@ -378,18 +378,18 @@ attributes:
         If an activity in your app includes intent filters, set this element to
         `"true"` to let other apps start it.
         For example, if the activity is the main activity
-        of the app and includes the `https://developer.android.com/guide/topics/manifest/category-element`
-        `https://developer.android.com/reference/android/content/Intent#CATEGORY_LAUNCHER`.
+        of the app and includes the `category`
+        `android.intent.category.LAUNCHER`.
 
 
         If this element is set to `"false"` and an app tries to start the activity, the system throws an
-        `https://developer.android.com/reference/android/content/ActivityNotFoundException`.
+        `ActivityNotFoundException`.
 
 
         This attribute isn't the only way to limit an activity's exposure to other
         applications. Permissions are also used to limit the external entities that
         can invoke the activity. See the
-        `https://developer.android.com/guide/topics/manifest/activity-element#prmsn`
+        `permission`
         attribute.
 
     `android:finishOnTaskLaunch`
@@ -400,12 +400,12 @@ attributes:
 
 
         If this attribute and
-        `https://developer.android.com/guide/topics/manifest/activity-element#reparent`
+        `allowTaskReparenting`
         are both `"true"`, this attribute trumps the other. The affinity of the
         activity is ignored. The activity isn't re-parented, but destroyed.
 
 
-        This attribute is ignored if `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_RESET_TASK_IF_NEEDED` isn't set.
+        This attribute is ignored if `FLAG_ACTIVITY_RESET_TASK_IF_NEEDED` isn't set.
 
     `android:forceQueryable`
 
@@ -415,7 +415,7 @@ attributes:
         The default value is `"false"`.
 
         For more information, see the guide on
-        [automatic package visibility filtering](https://developer.android.com/training/package-visibility/automatic).
+        [automatic package visibility filtering](https://developer.android.com/training/package-visibility/automatic.md.txt).
 
     `android:hardwareAccelerated`
     :   Whether hardware-accelerated rendering is enabled for this
@@ -444,26 +444,26 @@ attributes:
     :   An icon representing the activity. The icon is displayed to users when
         a representation of the activity is required on-screen. For example, icons
         for activities that initiate tasks are displayed in the launcher window.
-        The icon is often accompanied by a label; for information about the label, see the [`android:label`](https://developer.android.com/guide/topics/manifest/activity-element#label) attribute.
+        The icon is often accompanied by a label; for information about the label, see the [`android:label`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#label) attribute.
 
 
         This attribute is set as a reference to a drawable resource containing
         the image definition. If it isn't set, the icon specified for the application
         as a whole is used instead. For more information, see the
-        `https://developer.android.com/guide/topics/manifest/application-element`
-        element's `https://developer.android.com/guide/topics/manifest/application-element#icon` attribute.
+        `<application>`
+        element's `icon` attribute.
 
 
         The activity's icon, whether set here or by the
         `<application>`
         element, is also the default icon for all the activity's intent filters. For more information, see the
-        `https://developer.android.com/guide/topics/manifest/intent-filter-element` element's
-        `https://developer.android.com/guide/topics/manifest/intent-filter-element#icon` attribute.
+        `<intent-filter>` element's
+        `icon` attribute.
 
     `android:immersive`
-    :   Sets the immersive mode setting for the current activity. If it's `"true"`, the `https://developer.android.com/reference/android/content/pm/ActivityInfo#flags` member always has its
-        `https://developer.android.com/reference/android/content/pm/ActivityInfo#FLAG_IMMERSIVE` bit set, even if the
-        immersive mode changes at runtime using the `https://developer.android.com/reference/android/app/Activity#setImmersive(boolean)` method.
+    :   Sets the immersive mode setting for the current activity. If it's `"true"`, the `ActivityInfo.flags` member always has its
+        `FLAG_IMMERSIVE` bit set, even if the
+        immersive mode changes at runtime using the `setImmersive()` method.
 
     `android:intentMatchingFlags`
 
@@ -485,7 +485,7 @@ attributes:
         | `allowNullAction` | Relaxes the matching rules to allow intents without an action to match. This flag is used in conjunction with `enforceIntentFilter` to achieve the following behavior: - Explicit intents must match the target component's intent filter. - Intents without an action are allowed to match any intent filter. |
 
         For more information, see the
-        [Safer Intents](https://developer.android.com/about/versions/16/behavior-changes-16#safer-intents)
+        [Safer Intents](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#safer-intents)
         section in the Android 16 (API level 36) behavior changes.
 
     `android:label`
@@ -493,15 +493,15 @@ attributes:
     :   A user-readable label for the activity. The label displays on-screen
         when the activity is represented to the user. It's often displayed along
         with the activity icon. If this attribute isn't set, the label set for the application as a whole is
-        used instead. see the `https://developer.android.com/guide/topics/manifest/application-element` element's
-        `https://developer.android.com/guide/topics/manifest/application-element#label` attribute.
+        used instead. see the `<application>` element's
+        `label` attribute.
 
 
         The activity's label, whether set here or by the
         `<application>` element, is also the
         default label for all the activity's intent filters. For more information, see the
-        `https://developer.android.com/guide/topics/manifest/intent-filter-element` element's
-        `https://developer.android.com/guide/topics/manifest/intent-filter-element#label` attribute.
+        `<intent-filter>` element's
+        `label` attribute.
 
 
         The label is set as a reference to a string resource so that
@@ -513,7 +513,7 @@ attributes:
 
     :   An instruction for how the activity launches. There are five modes,
         which work in conjunction with activity flags (`FLAG_ACTIVITY_*` constants)
-        in `https://developer.android.com/reference/android/content/Intent` objects to determine what happens when
+        in `Intent` objects to determine what happens when
         the activity is called upon to handle an intent:
 
         `"standard"`
@@ -540,10 +540,10 @@ attributes:
         The instances can belong to any task
         and can be located anywhere in the activity task. Typically, they're
         launched into the task that called
-        `https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent)`, unless the `Intent` object contains a
-        `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_TASK`
+        `startActivity()`, unless the `Intent` object contains a
+        `FLAG_ACTIVITY_NEW_TASK`
         instruction, in which case a different task is chosen. For more information, see the
-        [`taskAffinity`](https://developer.android.com/guide/topics/manifest/activity-element#aff) attribute.
+        [`taskAffinity`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#aff) attribute.
 
 
         In contrast, `"singleTask"`, `"singleInstance"`, and
@@ -553,9 +553,9 @@ attributes:
         `"singleInstance"` activity at a time, while the
         `"singleInstancePerTask` activity can be instantiated multiple times
         in different tasks when
-        `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_MULTIPLE_TASK`
+        `FLAG_ACTIVITY_MULTIPLE_TASK`
         or
-        `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_DOCUMENT`
+        `FLAG_ACTIVITY_NEW_DOCUMENT`
         is set.
 
         An activity with the `"singleTask"` launch mode combines the
@@ -576,7 +576,7 @@ attributes:
         However, if the target task already has an
         existing instance of the activity at the top of its stack, that instance
         receives the new intent, in an
-        `https://developer.android.com/reference/android/app/Activity#onNewIntent(android.content.Intent)` call.
+        `onNewIntent()` call.
         A new instance isn't created.
         Otherwise---if an existing instance of the
         `"singleTop"` activity is in the target task but not at the top of
@@ -586,11 +586,11 @@ attributes:
         Similarly, if the user
         [navigates
         up](https://developer.android.com/training/implementing-navigation/ancestral) to an activity on the current stack, the behavior is determined by the
-        parent activity's launch mode. If the parent activity has launch mode `singleTop` (or the `up` intent contains `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_CLEAR_TOP`), the parent is brought to the
+        parent activity's launch mode. If the parent activity has launch mode `singleTop` (or the `up` intent contains `FLAG_ACTIVITY_CLEAR_TOP`), the parent is brought to the
         top of the stack, and its state is preserved.
 
         The navigation intent is received
-        by the parent activity's `https://developer.android.com/reference/android/app/Activity#onNewIntent(android.content.Intent)`
+        by the parent activity's `onNewIntent()`
         method. If the parent activity has launch mode `standard`, and the
         `up` intent doesn't contain `FLAG_ACTIVITY_CLEAR_TOP`, the current activity and its
         parent both pop off the stack, and a new instance of the parent activity is created to receive the navigation intent.
@@ -611,8 +611,8 @@ attributes:
         | Use cases | Launch mode | Multiple instances? | Comments |
         |---|---|---|---|
         | Normal launches for most activities | `"standard"` | Yes | Default. The system always creates a new instance of the activity in the target task and routes the intent to it. |
-        | Normal launches for most activities | `"singleTop"` | Conditionally | If an instance of the activity already exists at the top of the target task, the system routes the intent to that instance through a call to its `https://developer.android.com/reference/android/app/Activity#onNewIntent(android.content.Intent)` method, rather than creating a new instance of the activity. |
-        | Specialized launches *(not recommended for general use)* | `"singleTask"` | Conditionally | The system creates the activity at the root of a new task or locates the activity on an existing task with the same affinity. If an instance of the activity already exists and is at the root of the task, the system routes the intent to existing instance through a call to its `https://developer.android.com/reference/android/app/Activity#onNewIntent(android.content.Intent)` method, rather than creating a new one. |
+        | Normal launches for most activities | `"singleTop"` | Conditionally | If an instance of the activity already exists at the top of the target task, the system routes the intent to that instance through a call to its `onNewIntent()` method, rather than creating a new instance of the activity. |
+        | Specialized launches *(not recommended for general use)* | `"singleTask"` | Conditionally | The system creates the activity at the root of a new task or locates the activity on an existing task with the same affinity. If an instance of the activity already exists and is at the root of the task, the system routes the intent to existing instance through a call to its `onNewIntent()` method, rather than creating a new one. |
         | Specialized launches *(not recommended for general use)* | `"singleInstance"` | No | Same as `"singleTask"`, except that the system doesn't launch any other activities into the task holding the instance. The activity is always the single and only member of its task. |
         | Specialized launches *(not recommended for general use)* | `"singleInstancePerTask"` | Conditionally | The activity can only run as the root activity of the task, the first activity that created the task, and therefore there is only one instance of this activity in a task. However, the activity can be instantiated multiple times in different tasks. |
 
@@ -634,7 +634,7 @@ attributes:
 
     `android:lockTaskMode`
     :   Determines how the system presents this activity when the device is running in
-        [lock task mode](https://developer.android.com/work/dpc/dedicated-devices/lock-task-mode).
+        [lock task mode](https://developer.android.com/work/dpc/dedicated-devices/lock-task-mode.md.txt).
 
         Android can run tasks in an immersive, kiosk-like fashion called lock task mode. When the system
         runs in lock task mode, device users typically can't see notifications, access non-allowlisted apps,
@@ -647,15 +647,15 @@ attributes:
 
 
         The value can be any one of the following
-        [`R.attr.lockTaskMode`](https://developer.android.com/reference/android/R.attr#lockTaskMode) string values:
+        [`R.attr.lockTaskMode`](https://developer.android.com/reference/android/R.attr.md.txt#lockTaskMode) string values:
 
 
         | Value | Description |
         |---|---|
-        | `"normal"` | **Default value.** This is the default value. Tasks don't launch into lock task mode but can be placed there by calling [`startLockTask()`](https://developer.android.com/reference/android/app/Activity#startLockTask()). |
+        | `"normal"` | **Default value.** This is the default value. Tasks don't launch into lock task mode but can be placed there by calling [`startLockTask()`](https://developer.android.com/reference/android/app/Activity.md.txt#startLockTask()). |
         | `"never"` | Tasks don't launch into `lockTask` mode, and the device user can't pin these tasks from the Recents screen. **Note:** This mode is only available to system and privileged applications. Non-privileged apps with this value are treated as `normal`. |
-        | `"if_whitelisted"` | If the DPC authorizes this package using [`DevicePolicyManager.setLockTaskPackages()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setLockTaskPackages(android.content.ComponentName,%20java.lang.String[])), then this mode is identical to `always`, except that the activity needs to call [`stopLockTask()`](https://developer.android.com/reference/android/app/Activity#stopLockTask()) before being able to finish if it is the last locked task. If the DPC doesn't authorize this package then this mode is identical to `normal`. |
-        | `"always"` | Tasks rooted at this activity always launch into lock task mode. If the system is already in lock task mode when this task is launched, then the new task is launched on top of the current task. Tasks launched in this mode can exit lock task mode by calling [`finish()`](https://developer.android.com/reference/android/app/Activity#finish()). **Note:** This mode is only available to system and privileged applications. Non-privileged apps with this value are treated as `normal`. |
+        | `"if_whitelisted"` | If the DPC authorizes this package using [`DevicePolicyManager.setLockTaskPackages()`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager.md.txt#setLockTaskPackages(android.content.ComponentName,%20java.lang.String[])), then this mode is identical to `always`, except that the activity needs to call [`stopLockTask()`](https://developer.android.com/reference/android/app/Activity.md.txt#stopLockTask()) before being able to finish if it is the last locked task. If the DPC doesn't authorize this package then this mode is identical to `normal`. |
+        | `"always"` | Tasks rooted at this activity always launch into lock task mode. If the system is already in lock task mode when this task is launched, then the new task is launched on top of the current task. Tasks launched in this mode can exit lock task mode by calling [`finish()`](https://developer.android.com/reference/android/app/Activity.md.txt#finish()). **Note:** This mode is only available to system and privileged applications. Non-privileged apps with this value are treated as `normal`. |
 
 
         This attribute was introduced in API level 23.
@@ -670,7 +670,7 @@ attributes:
     :   The maximum aspect ratio the activity supports.
 
         > [!WARNING]
-        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode#android_16).
+        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#android_16).
 
         If the app runs on a device with a wider aspect ratio, the system automatically letterboxes the app,
         leaving portions of the screen unused so the app can run at its specified maximum aspect ratio.
@@ -686,23 +686,23 @@ attributes:
         > [!NOTE]
         > **Note:**
         >
-        > - This attribute is ignored if the activity has [`resizeableActivity`](https://developer.android.com/reference/android/R.attr#resizeableActivity) set to true, since that means your activity supports any aspect ratio.
+        > - This attribute is ignored if the activity has [`resizeableActivity`](https://developer.android.com/reference/android/R.attr.md.txt#resizeableActivity) set to true, since that means your activity supports any aspect ratio.
         > - Device manufacturers can override this attribute to improve the layout of apps.
         > - On devices with Android 16 (API level 36) or higher installed, virtual device owners (select trusted and privileged apps) can configure devices they manage to override (ignore) this attribute to improve app layout. See also [Companion app
         >   streaming](https://source.android.com/docs/core/permissions/app-streaming).
         >
-        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode).
+        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt).
 
 
         For more information about this attribute, see
-        [R.attr.maxAspectRatio](https://developer.android.com/reference/android/R.attr#maxAspectRatio).
+        [R.attr.maxAspectRatio](https://developer.android.com/reference/android/R.attr.md.txt#maxAspectRatio).
 
     `android:minAspectRatio`
 
     :   The minimum aspect ratio the activity supports.
 
         > [!WARNING]
-        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode#android_16).
+        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#android_16).
 
         If the app runs on a device with a narrower aspect ratio, the system automatically letterboxes the app, leaving
         portions of the screen unused so the app can run at its specified minimum aspect ratio.
@@ -715,15 +715,15 @@ attributes:
         > [!NOTE]
         > **Note:**
         >
-        > - This attribute is ignored if the activity has [`resizeableActivity`](https://developer.android.com/reference/android/R.attr#resizeableActivity) set to true, since that means your activity supports any aspect ratio.
+        > - This attribute is ignored if the activity has [`resizeableActivity`](https://developer.android.com/reference/android/R.attr.md.txt#resizeableActivity) set to true, since that means your activity supports any aspect ratio.
         > - Device manufacturers can override this attribute to improve the layout of apps.
         > - On devices with Android 16 (API level 36) or higher installed, virtual device owners (select trusted and privileged apps) can configure devices they manage to override (ignore) this attribute to improve app layout. See also [Companion app
         >   streaming](https://source.android.com/docs/core/permissions/app-streaming).
         >
-        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode).
+        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt).
 
         For more information about this attribute, see
-        [R.attr.minAspectRatio](https://developer.android.com/reference/android/R.attr#minAspectRatio).
+        [R.attr.minAspectRatio](https://developer.android.com/reference/android/R.attr.md.txt#minAspectRatio).
 
     `android:multiprocess`
     :   Whether an instance of the activity can be launched into the process of the component
@@ -740,7 +740,7 @@ attributes:
 
     `android:name`
     :   The name of the class that implements the activity, a subclass of
-        `https://developer.android.com/reference/android/app/Activity`. The attribute value is
+        `Activity`. The attribute value is
         normally a fully qualified
         class name, such as, `"com.example.project.ExtracurricularActivity"`.
         However, as a shorthand, if the first character of the name is a period,
@@ -749,11 +749,11 @@ attributes:
         `build.gradle` file.
 
         Once you publish your application, [don't
-        change this name](http://android-developers.blogspot.com/2011/06/things-that-cannot-change.html), unless you set `https://developer.android.com/guide/topics/manifest/activity-element#exported="false"`. There is no default. The name must be specified.
+        change this name](http://android-developers.blogspot.com/2011/06/things-that-cannot-change.html), unless you set `android:exported="false"`. There is no default. The name must be specified.
 
     `android:noHistory`
     :   Whether the activity is removed from the activity stack and
-        finished, by calling its `https://developer.android.com/reference/android/app/Activity#finish()`
+        finished, by calling its `finish()`
         method, when the user navigates away from it and it's no longer
         visible on screen. It's`"true"` if it is finished, and
         `"false"` if not. The default value is `"false"`.
@@ -762,7 +762,7 @@ attributes:
         A value of `"true"` means that the activity doesn't leave a
         historical trace. It doesn't remain in the activity stack for the task,
         so the user isn't able to return to it. In this case,
-        `https://developer.android.com/reference/android/app/Activity#onActivityResult(int, int, android.content.Intent)` is never called if you
+        `onActivityResult()` is never called if you
         start another activity for a result from this activity.
 
 
@@ -771,11 +771,11 @@ attributes:
     `android:parentActivityName`
     :   The class name of the logical parent of the activity. The name here must match the class
         name given to the corresponding `<activity>` element's
-        [`android:name`](https://developer.android.com/guide/topics/manifest/activity-element#nm) attribute.
+        [`android:name`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#nm) attribute.
 
         The system reads this attribute to determine which activity to start when
         the user taps the Up button in the action bar. The system can also use this information to
-        synthesize a back stack of activities with `https://developer.android.com/reference/android/app/TaskStackBuilder`.
+        synthesize a back stack of activities with `TaskStackBuilder`.
 
 
         To support API levels 4 - 16, you can also declare the parent activity with a `<meta-data>` element that specifies a value for `"android.support.PARENT_ACTIVITY"`:
@@ -808,7 +808,7 @@ attributes:
         If the root activity of a task sets this attribute's value to
         `persistRootOnly`, then only the root activity is preserved.
         Otherwise, the activities that are higher up the task's
-        [back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack)
+        [back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack.md.txt)
         are examined; any of these activities that set this attribute's value to
         `persistAcrossReboots` are preserved.
 
@@ -817,8 +817,8 @@ attributes:
 
         | Value | Description |
         |---|---|
-        | `persistRootOnly` | **Default value.**When the system restarts, the activity task is preserved, but only the root activity's launching intent is used. When your app's launching intent loads your app's root activity, the activity doesn't receive a `https://developer.android.com/reference/android/os/PersistableBundle` object. Therefore, don't use `https://developer.android.com/reference/android/app/Activity#onSaveInstanceState(android.os.Bundle, android.os.PersistableBundle)` to preserve the state of your app's root activity across a device restart. **Note:**This attribute value affects your app's behavior only if it's set on your app's root activity. |
-        | `persistAcrossReboots` | This activity's state is preserved, along with the state of each activity higher up the [back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack) that has its own `persistableMode` attribute set to `persistAcrossReboots`. If an activity doesn't have a `persistableMode` attribute that is set to `persistAcrossReboots`, or if it's launched using the `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_DOCUMENT` flag, then that activity, along with all activities higher up the back stack, aren't preserved. When an intent loads an activity whose `persistableMode` attribute is set to `persistAcrossReboots` in your app, the activity receives a `https://developer.android.com/reference/android/os/PersistableBundle` object in its `https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle, android.os.PersistableBundle)` method. Therefore, you can use `https://developer.android.com/reference/android/app/Activity#onSaveInstanceState(android.os.Bundle, android.os.PersistableBundle)` to preserve the state of an activity across a device restart as long as its `persistableMode` attribute is set to `persistAcrossReboots`. **Note:**This attribute value affects your app's behavior even if it's set on an activity other than your app's root activity. |
+        | `persistRootOnly` | **Default value.**When the system restarts, the activity task is preserved, but only the root activity's launching intent is used. When your app's launching intent loads your app's root activity, the activity doesn't receive a `PersistableBundle` object. Therefore, don't use `onSaveInstanceState()` to preserve the state of your app's root activity across a device restart. **Note:**This attribute value affects your app's behavior only if it's set on your app's root activity. |
+        | `persistAcrossReboots` | This activity's state is preserved, along with the state of each activity higher up the [back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack.md.txt) that has its own `persistableMode` attribute set to `persistAcrossReboots`. If an activity doesn't have a `persistableMode` attribute that is set to `persistAcrossReboots`, or if it's launched using the `Intent.FLAG_ACTIVITY_NEW_DOCUMENT` flag, then that activity, along with all activities higher up the back stack, aren't preserved. When an intent loads an activity whose `persistableMode` attribute is set to `persistAcrossReboots` in your app, the activity receives a `PersistableBundle` object in its `onCreate()` method. Therefore, you can use `onSaveInstanceState()` to preserve the state of an activity across a device restart as long as its `persistableMode` attribute is set to `persistAcrossReboots`. **Note:**This attribute value affects your app's behavior even if it's set on an activity other than your app's root activity. |
         | `persistNever` | The activity's state isn't preserved. **Note:**This attribute value affects your app's behavior only if it's set on your app's root activity. |
 
         This attribute was introduced in API level 21.
@@ -826,21 +826,21 @@ attributes:
     `android:permission`
     :   The name of a permission that clients must have to launch the activity
         or otherwise get it to respond to an intent. If a caller of
-        `https://developer.android.com/reference/android/content/Context#startActivity(android.content.Intent)` or
-        `https://developer.android.com/reference/android/app/Activity#startActivityForResult(android.content.Intent, int)`
+        `startActivity()` or
+        `startActivityForResult()`
         isn't granted the specified permission, its intent isn't delivered to the activity.
 
 
         If this attribute isn't set, the permission set by the
-        `https://developer.android.com/guide/topics/manifest/application-element`
+        `<application>`
         element's
-        `https://developer.android.com/guide/topics/manifest/application-element#prmsn`
+        `permission`
         attribute applies to the activity. If neither attribute is set, the activity isn't protected by a
         permission.
 
 
         For more information on permissions, see the
-        [Permissions](https://developer.android.com/guide/topics/manifest/manifest-intro#perms)
+        [Permissions](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#perms)
         section of the App manifest overview and
         [Security tips](https://developer.android.com/guide/topics/security/security).
 
@@ -854,7 +854,7 @@ attributes:
         The default value is `"false"`.
 
         For more information, see the guide on
-        [requesting and checking for low latency support](https://developer.android.com/about/versions/11/features#low_latency).
+        [requesting and checking for low latency support](https://developer.android.com/about/versions/11/features.md.txt#low_latency).
 
     `android:process`
 
@@ -875,8 +875,8 @@ attributes:
         This lets components in different applications share a process, reducing
         resource usage.
 
-        The `https://developer.android.com/guide/topics/manifest/application-element` element's
-        `https://developer.android.com/guide/topics/manifest/application-element#proc`
+        The `<application>` element's
+        `process`
         attribute can set a different default process name for all components.
 
     `android:recreateOnConfigChanges`
@@ -887,7 +887,7 @@ attributes:
         change occurs.
 
         For more information, see the guide on
-        [recreating an activity on configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes#android_17).
+        [recreating an activity on configuration changes](https://developer.android.com/guide/topics/resources/runtime-changes.md.txt#android_17).
 
     `android:relinquishTaskIdentity`
 
@@ -901,7 +901,7 @@ attributes:
         to `"false"`. The default value is `"false"`.
 
         This attribute set to `"true"` also permits the activity's use of the
-        `https://developer.android.com/reference/android/app/ActivityManager.TaskDescription` to change labels, colors,
+        `ActivityManager.TaskDescription` to change labels, colors,
         and icons in the [Recents screen](https://developer.android.com/guide/components/recents).
 
     `android:requireContentUriPermissionFromCaller`
@@ -911,14 +911,14 @@ attributes:
         permissions are required. Setting this attribute restricts activity
         invocation based on the invoker's permissions. If the invoker doesn't have
         the required permissions, the activity start will be denied via a `
-        https://developer.android.com/reference/java/lang/SecurityException
+        SecurityException
         `.
 
         Note that the enforcement works for content URIs inside
-        [`Intent.getData()`](https://developer.android.com/reference/android/content/Intent#getData()),
-        [`Intent.EXTRA_STREAM`](https://developer.android.com/reference/android/content/Intent#EXTRA_STREAM),
+        [`Intent.getData()`](https://developer.android.com/reference/android/content/Intent.md.txt#getData()),
+        [`Intent.EXTRA_STREAM`](https://developer.android.com/reference/android/content/Intent.md.txt#EXTRA_STREAM),
         and
-        [`Intent.getClipData()`](https://developer.android.com/reference/android/content/Intent#getClipData()).
+        [`Intent.getClipData()`](https://developer.android.com/reference/android/content/Intent.md.txt#getClipData()).
 
         May be a string value, using '\\\\;' to escape characters such as '\\\\n' or
         '\\\\uxxxx' for a unicode character;
@@ -939,11 +939,11 @@ attributes:
         Specifies whether the app supports [multi-window mode](https://developer.android.com/guide/topics/ui/multi-window).
 
         > [!WARNING]
-        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode#android_16).
+        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#android_16).
 
 
         You can set this attribute in either the `<activity>` or
-        [`<application>`](https://developer.android.com/guide/topics/manifest/application-element)
+        [`<application>`](https://developer.android.com/guide/topics/manifest/application-element.md.txt)
         element.
 
 
@@ -976,7 +976,7 @@ attributes:
         > - On devices with Android 16 (API level 36) or higher installed, virtual device owners (select trusted and privileged apps) can configure devices they manage to override (ignore) this attribute to improve app layout. See also [Companion app
         >   streaming](https://source.android.com/docs/core/permissions/app-streaming).
         >
-        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode).
+        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt).
 
 
         A task's root activity value is applied to all additional activities launched in the task. That is, if the root
@@ -1007,7 +1007,7 @@ attributes:
         > - `userLandscape`
         >
         > Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See
-        > [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode#android_16).
+        > [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#android_16).
 
         > [!NOTE]
         > **Note:**
@@ -1016,7 +1016,7 @@ attributes:
         > - On devices with Android 16 (API level 36) or higher installed, virtual device owners (select trusted and privileged apps) can configure devices they manage to override (ignore) this attribute to improve app layout. See also [Companion app
         >   streaming](https://source.android.com/docs/core/permissions/app-streaming).
         >
-        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode).
+        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt).
 
         When an activity fills the entire screen, the requested orientation acts as a suggestion to
         change the orientation on that screen to match the requested value. This can result in an
@@ -1031,7 +1031,7 @@ attributes:
 
         In multi-window mode, the requested orientation does not act as a suggestion for the overall
         orientation. If the activity is
-        [letterboxed](https://developer.android.com/guide/practices/device-compatibility-mode#letterboxing), the requested
+        [letterboxed](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#letterboxing), the requested
         orientation impacts the letterboxing applied to the activity.
 
         The value can be any one of the following strings:
@@ -1063,7 +1063,7 @@ attributes:
         landscape orientation.
 
         Also explicitly declare that
-        your application requires either portrait or landscape orientation with the [`<uses-feature>`](https://developer.android.com/guide/topics/manifest/uses-feature-element)
+        your application requires either portrait or landscape orientation with the [`<uses-feature>`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt)
         Element, such as `<uses-feature
         android:name="android.hardware.screen.portrait"/>`. This is a filtering behavior
         provided by Google Play and other services that support it, and the platform itself doesn't
@@ -1087,10 +1087,10 @@ attributes:
 
 
         Normally, before an activity is temporarily shut down to save resources, its
-        `https://developer.android.com/reference/android/app/Activity#onSaveInstanceState(android.os.Bundle)`
+        `onSaveInstanceState()`
         method is called. This method stores the current state of the activity in a
-        `https://developer.android.com/reference/android/os/Bundle` object, which is then passed to
-        `https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle)` when the activity
+        `Bundle` object, which is then passed to
+        `onCreate()` when the activity
         is restarted. If this attribute is set to `"true"`,
         `onSaveInstanceState()` might not be called, and `onCreate()` is passed
         `null` instead of the `Bundle`, as it is when the
@@ -1116,9 +1116,9 @@ attributes:
 
 
         The affinity determines two things: the task that the activity is re-parented
-        to (see the `https://developer.android.com/guide/topics/manifest/activity-element#reparent`
+        to (see the `allowTaskReparenting`
         attribute) and the task that houses the activity when it launches
-        with the `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_TASK`
+        with the `FLAG_ACTIVITY_NEW_TASK`
         flag.
 
 
@@ -1131,9 +1131,9 @@ attributes:
 
         If this attribute isn't set, the activity inherits the affinity set
         for the application. See the
-        `https://developer.android.com/guide/topics/manifest/application-element`
+        `<application>`
         element's
-        `https://developer.android.com/guide/topics/manifest/application-element#aff`
+        `taskAffinity`
         attribute. The name of the default affinity for an application is
         the [namespace](https://developer.android.com/studio/build/configure-app-module#set-namespace) set in the
         `build.gradle` file.
@@ -1141,16 +1141,16 @@ attributes:
     `android:theme`
     :   A reference to a style resource defining an overall theme for the activity.
         This automatically sets the activity's context to use this
-        `https://developer.android.com/reference/android/content/Context#setTheme(int)` and might also
+        `theme` and might also
         cause "starting" animations prior to the activity being launched, to better
         match what the activity actually looks like.
 
 
         If this attribute isn't set, the activity inherits the theme set for the
         application as a whole, from the
-        `https://developer.android.com/guide/topics/manifest/application-element`
+        `<application>`
         element's
-        `https://developer.android.com/guide/topics/manifest/application-element#theme`
+        `theme`
         attribute. If that attribute is also not set, the default system theme is used. For more
         information, see [Styles and themes](https://developer.android.com/guide/topics/ui/themes).
 
@@ -1210,11 +1210,11 @@ attributes:
 
 introduced in:
 :   API level 1 for all attributes except
-    `https://developer.android.com/guide/topics/manifest/activity-element#nohist` and
-    `https://developer.android.com/guide/topics/manifest/activity-element#wsoft`, which were added in API
+    `noHistory` and
+    `windowSoftInputMode`, which were added in API
     level 3.
 
 see also:
-:   `https://developer.android.com/guide/topics/manifest/application-element`
+:   `<application>`
 
-    `https://developer.android.com/guide/topics/manifest/activity-alias-element`
+    `<activity-alias>`

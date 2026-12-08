@@ -8,7 +8,7 @@ source: md.txt
 
 This page lists the new features introduced in Android Studio preview releases.
 The preview builds provide early access to the latest features and improvements
-in Android Studio. [You can download these preview versions](https://developer.android.com/studio/preview.md.txt).
+in Android Studio. [You can download these preview versions](https://developer.android.com/studio/preview).
 If you encounter any problems using a preview version of Android Studio, [let us
 know](https://developer.android.com/studio/report-bugs). Your bug reports help to make Android Studio better.
 
@@ -32,9 +32,8 @@ respective channels.
 
 | Version | Channel |
 |---|---|
-| Android Studio Rabbit 2 | Stable |
+| Android Studio Rabbit 3 | Stable |
 | Android Gradle plugin 9.5.0 | Stable |
-| Android Studio Rabbit 3 | RC |
 | Android Studio Stingray 1 | Canary |
 
 <br />
@@ -55,60 +54,6 @@ the corresponding version of AGP.
 For a detailed log of Android Gradle plugin API deprecations and removals, see
 the [Android Gradle plugin API
 updates](https://developer.android.com/build/releases/gradle-plugin-api-updates).
-
-## Android Studio Rabbit 3
-
-The following are new features in Android Studio Rabbit 3.
-
-To see what's been fixed in this version of Android Studio, see the [closed
-issues](https://developer.android.com/studio/releases/fixed-bugs/studio/2026.2.3).
-
-### Migrate Views to Jetpack Compose
-
-![](https://developer.android.com/static/studio/releases/assistant/images/migrate-compose.png)
-
-You can now migrate existing View-based UI to Jetpack Compose using automated
-migration tooling in Android Studio. Right-click any XML layout and choose
-**AI \> Migrate to Compose**, or run it across your whole project from the action
-palette. The agent scopes the work with you, drafts a plan, and converts your
-layouts, view binding code, and UI logic into idiomatic Compose. The integrated
-Progress UI provides end-to-end visibility across planning, code transformation,
-and build verification, producing migrated screens ready for review and testing.
-
-### Progress UI for long-running agent tasks
-
-![](https://developer.android.com/static/studio/releases/assistant/images/progress-ui.png)
-
-The agent tool window now includes a Progress UI for long-running tasks. A
-status bar and expandable timeline show the phases and steps of the task the
-agent is working on, which step is currently running, how long each step took,
-and what remains to be done. Progress UI appears automatically for migrations,
-for planning mode, and whenever the agent takes on a complex multi-step task.
-Progress is saved with the conversation, so you can step away, come back, and
-pick up where the agent left off.
-
-### Explore UI design options before changing your code
-
-![](https://developer.android.com/static/studio/releases/assistant/images/ui-sandbox.png)
-
-The agent in Android Studio can now prototype UI in a sandbox, rendering Jetpack
-Compose previews without creating or modifying any file in your project. Ask for
-a design change, a new screen, or several variations of a component, and the
-agent compiles its proposals in memory against your module (using your real
-composables, theme, and resources) and shows them as a gallery in the agent tool
-window for you to compare. You can keep iterating on the proposals, and nothing
-is written to your source code until you accept a design. When you do, the agent
-applies the change to your project.
-
-### Agentic Journeys
-
-Journeys let you describe end-to-end user flows in natural language and run them
-directly with the AI agent on a connected device or emulator. The agent steps
-through the flow, verifies expected outcomes, and generates a pass or fail
-report with screenshots. Ask the agent in the **Agent** window to create, edit,
-or run a journey, or open a journey file and click **Run** in the toolbar.
-
-To learn more, see [Journeys for Android Studio](https://developer.android.com/studio/gemini/journeys.md.txt).
 
 ## Android Studio Stingray 1
 
@@ -180,3 +125,13 @@ Sampling** , and **Java/Kotlin Method Recording** is now **Method Trace**.
 
 To learn more, see [Profile your app performance](https://developer.android.com/studio/profile.md.txt). If you have
 feedback or encounter issues, [report a bug](https://developer.android.com/studio/report-bugs.md.txt).
+
+### Faster project opening with Phased Sync
+
+Starting with Android Studio Stingray 1, Phased Sync incrementally sets up
+modules, source roots, and dependencies when you open a project. Instead of
+waiting for Gradle sync to finish, Android Studio receives project information
+as it becomes available. You can start navigating code, using code completion,
+and working on your project while the remaining sync phases run in the
+background. This approach reduces wait times, especially for large multi-module
+projects.

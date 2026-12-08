@@ -875,7 +875,7 @@ To learn more about publishing your app to Google Play, read [Publish Your App](
 ### Sign your app
 
 
-Although Android Studio provides a straighforward way to [configure signing for release
+Although Android Studio provides a straightforward way to [configure signing for release
 builds](https://developer.android.com/studio/publish/app-signing#release-mode) from the UI, you can manually configure the `
 signingConfigs` block in your module's `build.gradle`
 file:

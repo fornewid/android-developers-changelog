@@ -6,16 +6,17 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/media/media3/exoplayer/llms.txt
 
-Getting started with `ExoPlayer` consists of implementing the following steps:
+Getting started with [`ExoPlayer`](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.md.txt) consists of implementing the following
+steps:
 
 1. Add ExoPlayer as a dependency to your project.
 2. Create an `ExoPlayer` instance.
 3. Attach the player to a view (for video output and user input).
-4. Prepare the player with a `MediaItem` to play.
+4. Prepare the player with a [`MediaItem`](https://developer.android.com/reference/androidx/media3/common/MediaItem.md.txt) to play.
 5. Release the player when done.
 
 These steps are described in more detail later. For a complete example, refer to
-`PlayerActivity` in the [main demo app](https://github.com/androidx/media/tree/release/demos/main/).
+[`PlayerActivity`](https://github.com/androidx/media/tree/release/demos/main/src/main/java/androidx/media3/demo/main/PlayerActivity.java) in the [main demo app](https://github.com/androidx/media/tree/release/demos/main/).
 
 ## Add ExoPlayer as a dependency
 
@@ -52,13 +53,13 @@ implementation "androidx.media3:media3-ui-compose-material3:1.11.1"
 ```
 
 where 1.11.1 is your preferred version (the latest version can be
-found by consulting the [release notes](https://github.com/androidx/media/tree/release/RELEASENOTES.md)). All modules must be of the same
-version.
+found by consulting the [release notes](https://github.com/androidx/media/tree/release/RELEASENOTES.md)). All modules must be of
+the same version.
 
 AndroidX Media3 has library modules that depend on external libraries to provide
 additional functionality. Some are available from the Maven repository, whereas
-others must be built manually. Browse the [libraries directory](https://github.com/androidx/media/tree/main/libraries) and see
-individual READMEs for details.
+others must be built manually. Browse the [libraries directory](https://github.com/androidx/media/tree/main/libraries)
+and see individual READMEs for details.
 
 More information on the library modules that are available can be found on the
 [Google Maven AndroidX Media page](https://maven.google.com/web/index.html#androidx.media3).
@@ -77,9 +78,9 @@ compileOptions {
 
 ## Create the player
 
-You can create an `ExoPlayer` instance using `ExoPlayer.Builder`, which provides
-a range of customization options. The following code is the simplest example of
-creating an instance.
+You can create an `ExoPlayer` instance using [`ExoPlayer.Builder`](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.Builder.md.txt), which
+provides a range of customization options. The following code is the simplest
+example of creating an instance.
 
 
 ### Kotlin
@@ -104,26 +105,26 @@ application's main thread is a requirement when using ExoPlayer's UI components
 or the IMA extension.
 
 The thread on which an ExoPlayer instance must be accessed can be explicitly
-specified by passing a `Looper` when creating the player. If no `Looper` is
+specified by passing a [`Looper`](https://developer.android.com/reference/android/os/Looper.md.txt) when creating the player. If no `Looper` is
 specified, then the `Looper` of the thread that the player is created on is
 used, or if that thread does not have a `Looper`, the `Looper` of the
 application's main thread is used. In all cases, the `Looper` of the thread from
 which the player must be accessed can be queried using
-`Player.getApplicationLooper`.
+[`Player.getApplicationLooper`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#getApplicationLooper()).
 
 > [!NOTE]
-> **Note:** If you see `IllegalStateException` being thrown with the message "Player is accessed on the wrong thread", then some code in your app is accessing an `ExoPlayer` instance on the wrong thread (the exception's stack trace shows you where).
+> **Note:** If you see [`IllegalStateException`](https://developer.android.com/reference/java/lang/IllegalStateException.md.txt) being thrown with the message "Player is accessed on the wrong thread", then some code in your app is accessing an `ExoPlayer` instance on the wrong thread (the exception's stack trace shows you where).
 
-For more information about ExoPlayer's threading model, see the ["Threading
-model" section of the ExoPlayer Javadoc](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer).
+For more information about ExoPlayer's threading model, see the
+[Threading model](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.md.txt#threading-model) section of the ExoPlayer Javadoc.
 
 ## Attach the player to a view
 
 The `media3-ui` library provides a range of prebuilt UI components for media
-playback. These include `PlayerView`, which encapsulates a `PlayerControlView`,
-a `SubtitleView`, and a `Surface` onto which video is rendered. A `PlayerView`
-can be included in your application's layout xml. For example, to bind the
-player to the view:
+playback. These include [`PlayerView`](https://developer.android.com/reference/androidx/media3/ui/PlayerView.md.txt), which encapsulates a
+[`PlayerControlView`](https://developer.android.com/reference/androidx/media3/ui/PlayerControlView.md.txt), a [`SubtitleView`](https://developer.android.com/reference/androidx/media3/ui/SubtitleView.md.txt), and a [`Surface`](https://developer.android.com/reference/android/view/Surface.md.txt) onto which
+video is rendered. A `PlayerView` can be included in your application's layout
+xml. For example, to bind the player to the view:
 
 
 ### Kotlin
@@ -143,14 +144,15 @@ playerView.setPlayer(player);
 <br />
 
 Use of Media3's prebuilt UI components is optional. For video apps that
-implement their own UI, the target `SurfaceView`, `TextureView`, `SurfaceHolder`
-or `Surface` can be set using Player's `setVideoSurfaceView`,
-`setVideoTextureView`, `setVideoSurfaceHolder`, and `setVideoSurface` methods
-respectively. The `Listener.onCues` callback can be used to receive captions
-that should be rendered during playback and `setImageOutput` can be used to
-receive decoded images.
+implement their own UI, the target [`SurfaceView`](https://developer.android.com/reference/android/view/SurfaceView.md.txt), [`TextureView`](https://developer.android.com/reference/android/view/TextureView.md.txt),
+[`SurfaceHolder`](https://developer.android.com/reference/android/view/SurfaceHolder.md.txt) or `Surface` can be set using Player's
+[`setVideoSurfaceView`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#setVideoSurfaceView(android.view.SurfaceView)), [`setVideoTextureView`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#setVideoTextureView(android.view.TextureView)),
+[`setVideoSurfaceHolder`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#setVideoSurfaceHolder(android.view.SurfaceHolder)), and [`setVideoSurface`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#setVideoSurface(android.view.Surface)) methods respectively.
+The [`Listener.onCues`](https://developer.android.com/reference/androidx/media3/common/Player.Listener.md.txt#onCues(androidx.media3.common.text.CueGroup)) callback can be used to receive captions that should
+be rendered during playback and [`setImageOutput`](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.md.txt#setImageOutput(androidx.media3.exoplayer.image.ImageOutput)) can be used to receive
+decoded images.
 
-For a more comfortable user experience, consider adding the `keepScreenOn`
+For a more comfortable user experience, consider adding the [`keepScreenOn`](https://developer.android.com/reference/android/view/View.md.txt#attr_android:keepScreenOn)
 attribute. You can investigate other actions that keep the device awake in the
 [background work pages](https://developer.android.com/develop/background-work/background-tasks/awake.md.txt).
 
@@ -179,14 +181,15 @@ Player(
 
 <br />
 
-Read more about using Media3 UI components and their customization on the
-[UI page](https://developer.android.com/media/media3/ui/overview.md.txt) and the [Material3 Compose](https://developer.android.com/media/media3/ui/compose-material3.md.txt) guide.
+Read more about using Media3 UI components and their customization in the
+[Getting started guide for Media3 UI modules](https://developer.android.com/media/media3/ui/overview.md.txt), and the
+[Material3 Composables guide](https://developer.android.com/media/media3/ui/compose-material3.md.txt).
 
 ## Populate the playlist and preparing the player
 
 In ExoPlayer, every piece of media is represented by a `MediaItem`. To play a
 piece of media, you need to build a corresponding `MediaItem`, add it to the
-player, prepare the player, and call `play` to start the playback:
+player, prepare the player, and call [`play`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#play()) to start the playback:
 
 
 ### Kotlin
@@ -260,20 +263,20 @@ building media items, such as clipping and attaching subtitle files, on the
 [Media items page](https://developer.android.com/guide/topics/media/exoplayer/media-items).
 
 > [!NOTE]
-> **Note:** Media3 ExoPlayer converts media items to `MediaSource` instances that it needs internally. Read more about this process and how it can be customized on the [Media sources page](https://developer.android.com/guide/topics/media/exoplayer/media-sources). You can provide a `MediaSource` directly to the player using `ExoPlayer.setMediaSource(s)` and `ExoPlayer.addMediaSource(s)`.
+> **Note:** Media3 ExoPlayer converts media items to [`MediaSource`](https://developer.android.com/reference/androidx/media3/exoplayer/source/MediaSource.md.txt) instances that it needs internally. Read more about this process and how it can be customized on the [Media sources page](https://developer.android.com/guide/topics/media/exoplayer/media-sources). You can provide a `MediaSource` directly to the player using [`ExoPlayer.setMediaSource(s)`](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.md.txt#setMediaSource(androidx.media3.exoplayer.source.MediaSource)) and [`ExoPlayer.addMediaSource(s)`](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.md.txt#addMediaSource(androidx.media3.exoplayer.source.MediaSource)).
 
 ## Control the player
 
 Once the player has been prepared, playback can be controlled by calling methods
 on the player. Here are some of the most commonly used methods:
 
-- `play` and `pause` start and pause playback.
-- `seekTo` allows seeking within the media.
-- `hasPreviousMediaItem`, `hasNextMediaItem`, `seekToPrevious`, and `seekToNext` allow navigating through the playlist.
-- `setRepeatMode` controls if and how media is looped.
-- `setShuffleModeEnabled` controls playlist shuffling.
-- `setPlaybackParameters` adjusts playback speed and audio pitch.
-- `setScrubbingModeEnabled` optimizes the player for frequent seeks while a user drags a scrubber bar. For details, see [Scrubbing mode](https://developer.android.com/media/media3/exoplayer/scrubbing.md.txt).
+- `play` and [`pause`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#pause()) start and pause playback.
+- [`seekTo`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#seekTo(long)) allows seeking within the media.
+- [`hasPreviousMediaItem`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#hasPreviousMediaItem()), [`hasNextMediaItem`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#hasNextMediaItem()), [`seekToPrevious`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#seekToPrevious()), and [`seekToNext`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#seekToNext()) allow navigating through the playlist.
+- [`setRepeatMode`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#setRepeatMode(int)) controls if and how media is looped.
+- [`setShuffleModeEnabled`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#setShuffleModeEnabled(boolean)) controls playlist shuffling.
+- [`setPlaybackParameters`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#setPlaybackParameters(androidx.media3.common.PlaybackParameters)) adjusts playback speed and audio pitch.
+- [`setScrubbingModeEnabled`](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.md.txt#setScrubbingModeEnabled(boolean)) optimizes the player for frequent seeks while a user drags a scrubber bar. For details, see [Scrubbing mode](https://developer.android.com/media/media3/exoplayer/scrubbing.md.txt).
 
 If the player is bound to a `PlayerView`, `PlayerControlView`, or Compose UI
 components from `media3-ui-compose-material3`, user interaction with these
@@ -281,6 +284,5 @@ components invokes the corresponding methods on the player.
 
 ## Release the player
 
-It's important to release the player when it's no longer needed, so as to free
-up limited resources such as video decoders for use by other applications. This
-can be done by calling `ExoPlayer.release`.
+Call [`ExoPlayer.release`](https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.md.txt#release()) when you no longer need the player to free up
+limited resources, such as video decoders, for other apps.

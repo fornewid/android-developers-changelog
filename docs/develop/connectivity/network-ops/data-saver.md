@@ -135,7 +135,7 @@ Apps that register to receive this broadcast in their manifest won't receive the
 ## Test with Android Debug Bridge commands
 
 
-The [Android Debug Bridge (ADB)](https://developer.android.com/tools/help/adb)
+The [Android Debug Bridge (ADB)](https://developer.android.com/tools/adb.md.txt)
 provides a few commands that you can use to test your app in Data Saver
 conditions. You can check and configure network
 permissions or set wireless networks as metered to test your app on unmetered

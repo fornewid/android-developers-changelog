@@ -31,7 +31,7 @@ concurrency.
 
 ## Examples overview
 
-Based on the [Guide to app architecture](https://developer.android.com/jetpack/docs/guide), the examples
+Based on the [Guide to app architecture](https://developer.android.com/topic/architecture.md.txt), the examples
 in this topic make a network request and return the result to the main
 thread, where the app can then display the result to the user.
 

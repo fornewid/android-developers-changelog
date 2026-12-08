@@ -16,7 +16,7 @@ This page describes some best practices for localizing Android apps.
 
 You need to have a working knowledge of either Kotlin or the Java programming
 language and be familiar with [Android resource loading](https://developer.android.com/guide/topics/resources/providing-resources.md.txt),
-[declaring user interface elements in XML](https://developer.android.com/guide/topics/ui/declaring-layout), development considerations
+[declaring user interface elements in XML](https://developer.android.com/develop/ui/views/layout/declaring-layout.md.txt), development considerations
 such as the [activity lifecycle](https://developer.android.com/guide/components/activities/activity-lifecycle.md.txt),
 and general principles of internationalization and localization.
 

@@ -4,10 +4,11 @@ url: https://developer.android.com/cli
 source: md.txt
 ---
 
-## Bring Android CLI to your
+# Bring Android CLI to your
 terminal and coding agent
 
-Download Android CLI and start building in about two minutes. It connects your terminal directly to Android Studio's code intelligence and platform tools. Use it yourself or hand the same commands to the coding agent you already work with. Download options for all platforms
+Download Android CLI and start building in about two minutes. It connects your terminal directly to Android Studio's code intelligence and platform tools. Use it yourself or hand the same commands to the coding agent you already work with.
+Download options for all platforms
 
 ## Linux
 

@@ -140,7 +140,7 @@ AndroidManifest.xml
 ```
 
 > [!NOTE]
-> **Note:** The [manifest merger tool](https://developer.android.com/studio/build/manage-manifests#merge-manifests) combines the `<service>` element declaration from the preceding code snippet and the declaration that WorkManager's `SystemForegroundService` defines in its own manifest.
+> **Note:** The [manifest merger tool](https://developer.android.com/build/manage-manifests.md.txt#merge-manifests) combines the `<service>` element declaration from the preceding code snippet and the declaration that WorkManager's `SystemForegroundService` defines in its own manifest.
 
 ### Specify foreground service types at runtime
 

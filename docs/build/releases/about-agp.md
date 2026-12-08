@@ -196,6 +196,7 @@ Android Studio.
 
 | Android Studio version | Required AGP version |
 |---|---|
+| Rabbit 3 \| 2026.2.3 | 7.1-9.5 |
 | Rabbit 2 \| 2026.2.2 | 7.1-9.5 |
 | Rabbit 1 \| 2026.2.1 | 7.1-9.4 |
 | Quail 4 \| 2026.1.4 | 7.1-9.4 |

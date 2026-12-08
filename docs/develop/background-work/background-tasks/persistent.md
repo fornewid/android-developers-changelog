@@ -32,7 +32,7 @@ Similarly, the following table outlines the various types of work.
 | Deferrable | One time or periodic | `PeriodicWorkRequest` and `Worker`. |
 
 For more information regarding how to set up WorkManager, see the [Defining your
-WorkRequests](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#work-constraints) guide.
+WorkRequests](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work#work-constraints) guide.
 
 ## WorkManager Features
 
@@ -42,12 +42,12 @@ number of other key benefits:
 ### Work constraints
 
 Declaratively define the optimal conditions for your work to run using [work
-constraints](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#work-constraints). For example, run only when the device is on an unmetered
+constraints](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work#work-constraints). For example, run only when the device is on an unmetered
 network, when the device is idle, or when it has sufficient battery.
 
 ### Robust scheduling
 
-WorkManager allows you to [schedule work](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work) to run [one-time](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest.md.txt) or
+WorkManager allows you to [schedule work](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work.md.txt) to run [one-time](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest.md.txt) or
 [repeatedly](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt) using flexible scheduling windows. Work can be tagged and named
 as well, allowing you to schedule unique, replaceable work and monitor or cancel
 groups of work together.
@@ -62,17 +62,17 @@ like [Doze mode](https://developer.android.com/training/monitoring-device-state/
 ### Expedited work
 
 You can use WorkManager to schedule immediate work for execution in the
-background. You should use [Expedited work](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#expedited) for tasks that are important to
+background. You should use [Expedited work](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work.md.txt#expedited) for tasks that are important to
 the user and which complete within a few minutes.
 
 ### Flexible retry policy
 
-Sometimes work fails. WorkManager offers [flexible retry policies](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#retries_backoff), including
+Sometimes work fails. WorkManager offers [flexible retry policies](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work.md.txt#retries_backoff), including
 a configurable [exponential backoff policy](https://developer.android.com/reference/androidx/work/BackoffPolicy.md.txt).
 
 ### Work chaining
 
-For complex related work, [chain individual work tasks together](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/chain-work) using an
+For complex related work, [chain individual work tasks together](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/chain-work.md.txt) using an
 intuitive interface that allows you to control which pieces run sequentially and
 which run in parallel.
 
@@ -97,14 +97,14 @@ val continuation = WorkManager.getInstance(context)
 
 <br />
 
-For each work task, you can [define input and output data](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#input_output) for that work.
+For each work task, you can [define input and output data](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work.md.txt#input_output) for that work.
 When chaining work together, WorkManager automatically passes output data from
 one work task to the next.
 
 ### Built-In threading interoperability
 
-WorkManager [integrates seamlessly](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/threading) with [Coroutines](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/coroutineworker) and [RxJava](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/rxworker)
-and provides the flexibility to [plug in your own asynchronous APIs](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/listenableworker).
+WorkManager [integrates seamlessly](https://developer.android.com/develop/background-work/background-tasks/persistent/threading.md.txt) with [Coroutines](https://developer.android.com/develop/background-work/background-tasks/persistent/threading/coroutineworker.md.txt) and [RxJava](https://developer.android.com/develop/background-work/background-tasks/persistent/threading/rxworker.md.txt)
+and provides the flexibility to [plug in your own asynchronous APIs](https://developer.android.com/develop/background-work/background-tasks/persistent/threading/listenableworker.md.txt).
 
 > [!NOTE]
 > **Note:** While Coroutines and WorkManager are recommended for different use cases, they are not mutually exclusive. You may use coroutines within work scheduled through WorkManager.
@@ -121,7 +121,7 @@ example:
 WorkManager is not intended for in-process background work that can safely be
 terminated if the app process goes away. It is also not a general solution for
 all work that requires immediate execution. Please review the [background
-processing guide](https://developer.android.com/guide/background) to see which solution meets your needs.
+processing guide](https://developer.android.com/develop/background-work/background-tasks) to see which solution meets your needs.
 
 ## Relationship to other APIs
 
@@ -136,11 +136,11 @@ help you choose the right API for your app's requirements.
 ## Replace deprecated APIs
 
 The WorkManager API is the recommended replacement for previous Android
-background scheduling APIs, including [`FirebaseJobDispatcher`](https://developer.android.com/topic/libraries/architecture/workmanager/migrating-fb) and
-[`GcmNetworkManager`](https://developer.android.com/topic/libraries/architecture/workmanager/migrating-gcm).
+background scheduling APIs, including [`FirebaseJobDispatcher`](https://developer.android.com/develop/background-work/background-tasks/persistent/migrate-from-legacy/firebase.md.txt) and
+[`GcmNetworkManager`](https://developer.android.com/develop/background-work/background-tasks/persistent/migrate-from-legacy/gcm.md.txt).
 
 > [!NOTE]
-> **Note:** Your `FirebaseJobDispatcher` and `GcmNetworkManager` API calls no longer work on devices running Android Marshmallow (6.0) and above. Follow the migration guides for [`FirebaseJobDispatcher`](https://developer.android.com/topic/libraries/architecture/workmanager/migrating-fb) and [`GcmNetworkManager`](https://developer.android.com/topic/libraries/architecture/workmanager/migrating-gcm) for guidance on migrating.
+> **Note:** Your `FirebaseJobDispatcher` and `GcmNetworkManager` API calls no longer work on devices running Android Marshmallow (6.0) and above. Follow the migration guides for [`FirebaseJobDispatcher`](https://developer.android.com/develop/background-work/background-tasks/persistent/migrate-from-legacy/firebase.md.txt) and [`GcmNetworkManager`](https://developer.android.com/develop/background-work/background-tasks/persistent/migrate-from-legacy/gcm.md.txt) for guidance on migrating.
 
 ## Get started
 

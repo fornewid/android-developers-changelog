@@ -7,9 +7,9 @@ source: md.txt
 > Documentation index: https://developer.android.com/topic/libraries/architecture/viewmodel/llms.txt
 
 # Saved State module for ViewModel
-Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+Part of [Android Jetpack](https://developer.android.com/jetpack).
 
-As mentioned in [Saving UI States](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#use_onsaveinstancestate_as_backup_to_handle_system-initiated_process_death), [`ViewModel`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModel.md.txt) objects can handle
+As mentioned in [Saving UI States](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#onsaveinstancestate), [`ViewModel`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModel.md.txt) objects can handle
 configuration changes, so you don't need to worry about state in rotations
 or other cases. However, if you need to handle system-initiated process
 death, you might want to use the `SavedStateHandle` API as backup.
@@ -102,7 +102,7 @@ Additionally, you can retrieve values from `SavedStateHandle` using an
 observable data holder. The list of supported types includes the following:
 
 - [`StateFlow`](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow.md.txt).
-- [Compose's State APIs](https://developer.android.com/jetpack/compose/state).
+- [Compose's State APIs](https://developer.android.com/develop/ui/compose/state.md.txt).
 
 > [!WARNING]
 > **Warning:** These integrations with observable data holders make it more convenient to display UI with state persisted by [saved instance state](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#onsaveinstancestate). However, these integrations are also saved and restored using the same mechanisms as the basic `get()` and `set()` methods. In Compose, state is captured only when the application transitions to the background. This means that while you can continue to update observable data holders from a `SavedStateHandle` while the app is in the background, all state updates might be lost if the app process is killed before becoming foregrounded again.
@@ -198,11 +198,11 @@ class FilterViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
 ### Compose State support
 
-If your state relies on Compose's [`Saver`](https://developer.android.com/jetpack/compose/state#restore-ui-state) APIs instead of on KotlinX
+If your state relies on Compose's [`Saver`](https://developer.android.com/develop/ui/compose/state.md.txt#restore-ui-state) APIs instead of on KotlinX
 Serialization, the `lifecycle-viewmodel-compose` artifact provides the
 [`saveable`](https://developer.android.com/reference/kotlin/androidx/lifecycle/viewmodel/compose/package-summary.md.txt#(androidx.lifecycle.SavedStateHandle).saveable(kotlin.String,androidx.compose.runtime.saveable.Saver,kotlin.Function0)) delegate. This allows interoperability between
-`SavedStateHandle` and Compose's [`Saver`](https://developer.android.com/jetpack/compose/state#restore-ui-state) so that any `State` that you can
-save using [`rememberSaveable`](https://developer.android.com/jetpack/compose/state#restore-ui-state) with a custom `Saver` can also be saved with
+`SavedStateHandle` and Compose's [`Saver`](https://developer.android.com/develop/ui/compose/state.md.txt#restore-ui-state) so that any `State` that you can
+save using [`rememberSaveable`](https://developer.android.com/develop/ui/compose/state.md.txt#restore-ui-state) with a custom `Saver` can also be saved with
 `SavedStateHandle`.
 
 
@@ -264,7 +264,7 @@ class CatalogViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 ```
 
 If you need to pass a nested [`SavedStateContainer`](https://developer.android.com/reference/kotlin/androidx/savedstate/SavedStateContainer.md.txt) directly to APIs such
-as [`TransformScope.launchTransform`](https://developer.android.com/reference/kotlin/androidx/appstate/transform/TransformScope.md.txt#launchTransform(kotlin.Any,kotlin.Function1)) or Compose's `SaveableStateRegistry`,
+as [`TransformScope.launchTransform`](https://developer.android.com/reference/kotlin/androidx/appstate/transform/TransformScope.md.txt#launchTransform(kotlin.Any,androidx.savedstate.SavedStateContainer,kotlin.Function1)) or Compose's `SaveableStateRegistry`,
 call [`getOrCreateContainer(key)`](https://developer.android.com/reference/kotlin/androidx/lifecycle/SavedStateHandle.md.txt#getOrCreateContainer(kotlin.String)) on the `SavedStateHandle`. For more
 details, see
 [Coordinate state saving and restoration with SavedStateContainer](https://developer.android.com/topic/libraries/architecture/saved-state-container.md.txt).
@@ -319,7 +319,7 @@ you want to save. When `SavedStateHandle` is ready to save its state, it calls
 the `Bundle` for the associated key.
 
 Consider an example of an app that requests an image from the camera app using
-the [`ACTION_IMAGE_CAPTURE`](https://developer.android.com/reference/kotlin/android/provider/MediaStore.md.txt#action_image_capture) intent, passing in a temporary file for where
+the [`ACTION_IMAGE_CAPTURE`](https://developer.android.com/reference/kotlin/android/provider/MediaStore.md.txt#ACTION_IMAGE_CAPTURE:kotlin.String) intent, passing in a temporary file for where
 the camera should store the image. The `TempFileViewModel` encapsulates the
 logic for creating that temporary file.
 

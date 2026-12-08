@@ -154,3 +154,18 @@ platform requirements for launching background processes.
 
 **Note:** You can't use a `BroadcastReceiver` as the target
 of the notification action.
+
+## AI notification summaries
+
+
+Some devices that run Wear OS 7.1 or higher support AI-generated
+notification summaries when paired with a phone that supports
+[AI notification summaries](https://support.google.com/pixelphone/answer/16691280).
+Summaries are generated on the phone and bridged to the watch.
+
+
+Keep the following considerations in mind for your app's notifications:
+
+- **Notification style** : AI summaries are only generated for notifications that use `NotificationCompat.MessagingStyle`.
+- **Bridged and local notifications** : AI summaries work automatically for notifications that are bridged from a paired phone. If your watch app [disables bridging](https://developer.android.com/training/wearables/notifications/bridger.md.txt#disable-bridging) and posts local notifications, the system still bridges the AI summary from the phone when your phone app posts an equivalent notification. Keep the notification content---such as sender names and message text---consistent between your phone and watch apps so the system can match them.
+- **Opting out**: Because summaries are generated on the paired phone, opting out of summaries on the phone also stops summaries from being bridged to the watch. When summaries are turned off on the phone, any existing summaries on the watch are removed.

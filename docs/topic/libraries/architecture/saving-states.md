@@ -68,7 +68,7 @@ learn more about device configurations, see
 
 > [!NOTE]
 > **Note:** It's possible, though not recommended, to override the default behavior for configuration changes. For more information, see [Handling the
-> configuration change](https://developer.android.com/guide/topics/resources/runtime-changes#HandlingTheChange).
+> configuration change](https://developer.android.com/guide/topics/resources/runtime-changes#restrict-activity).
 
 A user also expects your app's UI state to remain the same if they
 temporarily switch to a different app and then come back to your app later. For
@@ -235,10 +235,10 @@ class SearchManager : SavedStateRegistry.SavedStateProvider {
 
 <br />
 
-To register a `SavedStateProvider`, call [`registerSavedStateProvider`](https://developer.android.com/reference/androidx/savedstate/SavedStateRegistry.md.txt#registerSavedStateProvider(java.lang.String,%20androidx.savedstate.SavedStateRegistry.SavedStateProvider)) on
+To register a `SavedStateProvider`, call [`registerSavedStateProvider`](https://developer.android.com/reference/kotlin/androidx/savedstate/SavedStateRegistry.md.txt#registerSavedStateProvider(kotlin.String,androidx.savedstate.SavedStateRegistry.SavedStateProvider)) on
 the `SavedStateRegistry`, passing a key to associate with the provider's data as
 well as the provider. The previously saved data for the provider can be
-retrieved from the saved state by calling [`consumeRestoredStateForKey`](https://developer.android.com/reference/androidx/savedstate/SavedStateRegistry.md.txt#consumeRestoredStateForKey(java.lang.String))
+retrieved from the saved state by calling [`consumeRestoredStateForKey`](https://developer.android.com/reference/kotlin/androidx/savedstate/SavedStateRegistry.md.txt#consumeRestoredStateForKey(kotlin.String))
 on the `SavedStateRegistry`, passing in the key associated with the provider's
 data.
 
@@ -320,7 +320,7 @@ Neither ViewModel nor state saved using `rememberSerializable`,
 `rememberSaveable`, or `SavedStateHandle` are long-term storage solutions and
 thus are not replacements for local storage, such as a database. Instead you
 should use these mechanisms for temporarily storing transient UI state only and
-use persistent storage for other app data. See [Guide to App Architecture](https://developer.android.com/topic/libraries/architecture/guide)
+use persistent storage for other app data. See [Guide to App Architecture](https://developer.android.com/topic/architecture.md.txt)
 for more details about how to leverage local storage to persist your app model
 data long term (e.g. across restarts of the device).
 
@@ -375,7 +375,7 @@ To learn more about saving UI states, see the following resources.
 
 - [UI layer documentation](https://developer.android.com/topic/architecture/ui-layer.md.txt)
 - [Saving UI State in Compose](https://developer.android.com/develop/ui/compose/state-saving.md.txt)
-- [State and Jetpack Compose documentation](https://developer.android.com/jetpack/compose/state)
+- [State and Jetpack Compose documentation](https://developer.android.com/develop/ui/compose/state.md.txt)
 
 ### Codelabs
 

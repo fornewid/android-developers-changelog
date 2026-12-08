@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/views/layout/webapps/overview-of-a
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/views/layout/webapps/llms.txt
+
 Custom Tabs are a feature in Android browsers that gives app developers
 a way to add a customized browser experience directly within their app.
 
@@ -31,12 +33,12 @@ are accustomed to already.
 
 Quite a bit! Custom Tabs give you fine grained control over a lot of the browser
 chrome and user experience. Within your app, you launch a Custom Tab using an
-[Intent](https://developer.android.com/guide/components/intents-filters). When this Intent is called, you can add a number of attributes to
-the [CustomTabIntent](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent) to get the exact experience you want. Some
+[Intent](https://developer.android.com/guide/components/intents-filters.md.txt). When this Intent is called, you can add a number of attributes to
+the [CustomTabIntent](https://developer.android.com/reference/androidx/browser/customtabs/CustomTabsIntent.md.txt) to get the exact experience you want. Some
 customizations that you can add are listed here:
 
 - Custom entrance and exit animations to match the rest of your app
-- Modifing the toolbar color to match your app's branding
+- Modifying the toolbar color to match your app's branding
 - Color consistency that can stay with your app, even if they switch between light and dark themes
 - Custom actions and entries to the browser's toolbar, and menus
 - Control the launch height of the Custom Tab, enabling things like streaming your videos while interacting with your web store
@@ -77,7 +79,7 @@ better choice. Other strengths of Custom Tabs include:
 
 ## Custom Tabs versus Trusted Web Activity
 
-[Trusted Web Activities](https://developer.android.com/develop/ui/views/layout/webapps/trusted-web-activities) extend the Custom Tabs protocol and shares most of
+[Trusted Web Activities](https://developer.android.com/develop/ui/views/layout/webapps/trusted-web-activities.md.txt) extend the Custom Tabs protocol and shares most of
 its benefits. But, instead of providing a customized UI, it allows developers to
 open a browser tab without any UI at all. It is recommended for developers who
 want to open their own [Progressive Web App](https://web.dev/progressive-web-apps/), in full screen, inside their

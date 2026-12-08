@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/topic/libraries/architecture/viewmodel/llms.txt
 
 # Create ViewModels with dependencies
-Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 Following [dependency injection's](https://developer.android.com/dependency-injection) best practices, ViewModels can
 take dependencies as parameters in their constructor. These are mostly of types
@@ -18,7 +18,7 @@ of this interface can instantiate ViewModels in the right scope**.
 
 > [!NOTE]
 > **Note:** If the `ViewModel` takes no dependencies or just the [SavedStateHandle
-> type as a dependency](https://developer.android.com/topic/libraries/architecture/viewmodel-savedstate), you don't need to provide a factory for the framework to instantiate instances of that `ViewModel` type.
+> type as a dependency](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate), you don't need to provide a factory for the framework to instantiate instances of that `ViewModel` type.
 
 > [!NOTE]
 > **Note:** When [injecting ViewModels using Hilt](https://developer.android.com/training/dependency-injection/hilt-jetpack.md.txt#viewmodels) as a dependency injection solution, you don't have to define a `ViewModel` factory manually. Hilt generates a factory that knows how to create all ViewModels annotated with `@HiltViewModel` for you at compile time. Classes annotated with `@AndroidEntryPoint` can directly access the Hilt generated factory when calling the regular `ViewModel` APIs.
@@ -41,8 +41,8 @@ instantiate a ViewModel. Here's a list of keys that can be accessed from extras:
 | [`SavedStateHandleSupport.SAVED_STATE_REGISTRY_OWNER_KEY`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#SAVED_STATE_REGISTRY_OWNER_KEY()) | Provides access to the `SavedStateRegistryOwner` that is being used to construct the `ViewModel`. |
 | [`SavedStateHandleSupport.VIEW_MODEL_STORE_OWNER_KEY`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#VIEW_MODEL_STORE_OWNER_KEY()) | Provides access to the `ViewModelStoreOwner` that is being used to construct the `ViewModel`. |
 
-To create a new instance of [`SavedStateHandle`](https://developer.android.com/topic/libraries/architecture/viewmodel-savedstate), use the
-[`CreationExtras.createSavedStateHandle()`](https://developer.android.com/reference/androidx/lifecycle/SavedStateHandleSupport#(androidx.lifecycle.viewmodel.CreationExtras)
+To create a new instance of [`SavedStateHandle`](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate.md.txt), use the
+[`CreationExtras.createSavedStateHandle()`](https://developer.android.com/reference/androidx/lifecycle/SavedStateHandleSupport.md.txt#(androidx.lifecycle.viewmodel.CreationExtras).createSavedStateHandle())
 function and pass it to the ViewModel.
 
 ### CreationExtras with APPLICATION_KEY

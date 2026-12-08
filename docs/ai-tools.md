@@ -24,9 +24,9 @@ Equip your favorite tools---including Claude Code, Cursor, and custom scripts---
 
 ### [Automate end to end](https://antigravity.google/docs/build-with-google/#android-cli)
 
-Orchestrate autonomous, multi-turn development workflows using Google Antigravity 2.0, with integrated Android CLI and skills for expert Android app development. [![](http://developer.android.com/static/images/ai-tools/spotlight-idea-to-production.png)](http://developer.android.com/ai-in-android)
+Orchestrate autonomous, multi-turn development workflows using Google Antigravity 2.0, with integrated Android CLI and skills for expert Android app development. [![](http://developer.android.com/static/images/ai-tools/spotlight-idea-to-production.png)](http://developer.android.com/ai-in-android.md.txt)
 
-### [From idea to production](http://developer.android.com/ai-in-android)
+### [From idea to production](http://developer.android.com/ai-in-android.md.txt)
 
 Easily open apps you build with Android CLI in Android Studio, where visual editors, live Compose previews, integrated emulator tests, and AI assistance help you scale to production.
 
@@ -74,9 +74,9 @@ Configure your coding agents with modular capability packages containing verifie
 
 Help AI agents generate more reliable Android code by connecting them to authoritative Android documentation, APIs, sample code, and platform guidance. Reduce guesswork and keep development grounded in up-to-date Android best practices. ![](https://developer.android.com/static/images/ai-tools/grounding-trusted-knowledge.png) [Learn more](http://developer.android.com/studio/gemini/access-helpful-resources.md.txt#android-knowledge-base) Feature
 
-### [Measure AI performance on Android](http://developer.android.com/bench)
+### [Measure AI performance on Android](http://developer.android.com/bench.md.txt)
 
-Explore Android Bench to see how models perform on real Android development tasks. Compare task completion rates, efficiency, and accuracy across different model capabilities. ![](https://developer.android.com/static/images/ai-tools/grounding-android-bench.png) [Learn more](http://developer.android.com/bench) Feature
+Explore Android Bench to see how models perform on real Android development tasks. Compare task completion rates, efficiency, and accuracy across different model capabilities. ![](https://developer.android.com/static/images/ai-tools/grounding-android-bench.png) [Learn more](http://developer.android.com/bench.md.txt) Feature
 
 ### Orchestrate parallel agents with Git worktrees
 

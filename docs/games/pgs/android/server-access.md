@@ -24,7 +24,7 @@ For additional guidance on adding authentication in your games, see
 The following steps are required for offline access:
 
 1. In the Google Play Console: Create a credential for your game server. The OAuth client type of the credential will be "web".
-2. In the Android app: As part of platform authentication, request a server auth code for your server's credential, and pass that to your server. The `GamesSignInClient` can request three OAuth 2.0 scopes when requesting server-side access to Play Games Services web APIs. The optional scopes are `EMAIL`, `PROFILE`, and `OPEN_ID`. The two default scopes are `DRIVE_APPFOLDER` and `GAMES_LITE`.
+2. In the Android app: As part of platform authentication, request a server auth code for your server's credential, and pass that to your server. The `GamesSignInClient` can request three OAuth 2.0 scopes when requesting server-side access to Play Games Services web APIs. The optional scopes are `EMAIL`, `PROFILE`, and `OPEN_ID`. The default scope is `GAMES_LITE`.
 3. On your game server: Exchange the server auth code for an OAuth access token using Google auth services, and then use this to call the Play Games Services [REST APIs](https://developer.android.com/games/services/web/api/rest.md.txt).
 
 ## Before you begin
@@ -67,8 +67,7 @@ backend server:
    single consent screen for additional scopes.
    Upon accepting the consent, you set the `scopes` parameter with
    `EMAIL`, `PROFILE`, and `OPEN_ID` OAuth scopes. If users decline the
-   consent, only the two default scopes `DRIVE_APPFOLDER` and `GAMES_LITE` are
-   sent to the backend.
+   consent, only the default `GAMES_LITE` scope is sent to the backend.
 
    <br />
 

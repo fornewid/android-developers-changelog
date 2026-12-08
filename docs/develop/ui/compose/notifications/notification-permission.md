@@ -260,6 +260,10 @@ likely to grant the notification permission to your app.
 Before your app sends a notification, confirm whether the user has enabled
 notifications for your app. To do so, call [`areNotificationsEnabled()`](https://developer.android.com/reference/android/app/NotificationManager.md.txt#areNotificationsEnabled()).
 
+For Live Update notifications on Android 16 (API level 36) and higher, also
+check whether your app can post promoted notifications. For more information,
+see [Check promotion permission](https://developer.android.com/develop/ui/compose/notifications/live-update.md.txt#check-promotion-permission).
+
 ### Use the permission responsibly
 
 After you receive approval to send notifications, remember to use the permission

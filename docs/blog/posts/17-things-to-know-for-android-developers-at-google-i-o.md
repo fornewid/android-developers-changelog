@@ -89,7 +89,7 @@ Pointer remotes, which enable motion-controlled input, will be a future way for 
 
 #### 15: Performance: the foundation of a great app experience
 
-To help developers navigate memory limits in Android 17, we've launched a suite of optimization tools. The [R8 Configuration Analyzer](https://developer.android.com/r8-analyzer) identifies keep rules that are bloating your binary, while[ProfilingManager](https://developer.android.com/topic/performance/tracing/profiling-manager/how-to-capture.md.txt) and the integrated LeakCanary in Android Studio streamline memory leak detection. Furthermore, the new [Android Performance Analyzer](https://developer.android.com/android-performance-analyzer) offers advanced AI integration for complex trace analysis and automated SQL query generation to pinpoint performance bottlenecks.
+To help developers navigate memory limits in Android 17, we've launched a suite of optimization tools. The [R8 Configuration Analyzer](https://developer.android.com/r8-analyzer) identifies keep rules that are bloating your binary, while[ProfilingManager](https://developer.android.com/topic/performance/tracing/profiling-manager/how-to-capture.md.txt) and the integrated LeakCanary in Android Studio streamline memory leak detection. Furthermore, the new [Android Performance Analyzer](https://developer.android.com/android-performance-analyzer.md.txt) offers advanced AI integration for complex trace analysis and automated SQL query generation to pinpoint performance bottlenecks.
 
 ## And the Latest on Driving Business Growth
 

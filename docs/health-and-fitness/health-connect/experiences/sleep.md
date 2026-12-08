@@ -70,9 +70,9 @@ Apps may write multiple data types associated with a session.
 Common data types recorded during a sleep session include:
 
 - [`SleepSessionRecord`](https://developer.android.com/health-and-fitness/health-connect/features/sleep-sessions.md.txt): Records sleep duration and stages including deep, light, REM, and awake sleep.
-- [`HeartRateRecord`](https://developer.android.com/health-and-fitness/health-connect/data-types/vitals#heart-rate): Records heart rate during sleep.
-- [`OxygenSaturationRecord`](https://developer.android.com/health-and-fitness/health-connect/data-types/vitals#oxygen-saturation): Records oxygen saturation (SpO2) during sleep.
-- [`RespiratoryRateRecord`](https://developer.android.com/health-and-fitness/health-connect/data-types/vitals#respiratory-rate): Records respiratory rate during sleep.
+- [`HeartRateRecord`](https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/HeartRateRecord.md.txt): Records heart rate during sleep.
+- [`OxygenSaturationRecord`](https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/OxygenSaturationRecord.md.txt): Records oxygen saturation (SpO2) during sleep.
+- [`RespiratoryRateRecord`](https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/RespiratoryRateRecord.md.txt): Records respiratory rate during sleep.
 
 Each data type is stored as an individual record.
 

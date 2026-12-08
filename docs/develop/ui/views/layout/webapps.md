@@ -31,7 +31,7 @@ There are several benefits to embedding web content in your app:
 
 ## When to use web content?
 
-There are three primary uses cases for using the Web in your Android app:
+There are three primary use cases for using the Web in your Android app:
 
 **1. [Embedding web content into your app as primary or supporting content](https://developer.android.com/develop/ui/views/layout/webapps/embed-web-content-in-app.md.txt):
 Use `WebView`**

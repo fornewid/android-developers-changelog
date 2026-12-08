@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/training/dependency-injection/llms.txt
 
-[Android's recommended app architecture](https://developer.android.com/jetpack/docs/guide#recommended-app-arch) encourages dividing your code into
+[Android's recommended app architecture](https://developer.android.com/topic/architecture.md.txt#recommended-app-arch) encourages dividing your code into
 classes to benefit from separation of concerns, a principle where each class of
 the hierarchy has a single defined responsibility. This leads to more, smaller
 classes that need to be connected to fulfill each other's dependencies.

@@ -65,7 +65,7 @@ class CallbackWorker(
 
 <br />
 
-What happens if your work is [stopped](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/managing-work#cancelling)? A `ListenableWorker`'s
+What happens if your work is [stopped](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#cancelling)? A `ListenableWorker`'s
 `ListenableFuture` is always canceled when the work is expected to stop. Using
 a `CallbackToFutureAdapter`, add a cancellation listener, as follows:
 

@@ -61,7 +61,7 @@ have occurred on the device.
 
 ### Webview Flags
 
-Similarly, the testing apps contain a series of [flags](https://developer.android.com/guide/webapps/debugging#Testing) you may use to
+Similarly, the testing apps contain a series of [flags](https://developer.android.com/develop/ui/views/layout/webapps/debug-webview-devtools-app.md.txt#flag-ui) you may use to
 enable/disable experimental features.
 
 ## Using WebView on older versions of Android
@@ -104,6 +104,6 @@ The following are additional resource for developers.
 
 ### Documentation
 
-- [Web-based content](https://developer.android.com/guide/webapps)
+- [Web-based content](https://developer.android.com/develop/ui/views/layout/webapps.md.txt)
 - [Espresso Web](https://developer.android.com/training/testing/espresso/web.md.txt)
 - [Bug template for reporting issues](https://issues.chromium.org/issues/new?component=1456456&template=1923373)

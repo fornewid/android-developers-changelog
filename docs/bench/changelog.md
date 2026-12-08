@@ -12,7 +12,7 @@ Track the latest AI model benchmarks, newly introduced agent architectures, and 
 
 - New model results • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results now available antigravity-cli
 - New model results • Dec 2nd ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.2 Astra, GPT 6.2 Sol results now available codex
-- Archived models • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results archived antigravity-sdk
+- Archived model(s) • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results archived antigravity-sdk
 **November 25th, 2026**
 
 - New model results • Nov 25th :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results now available antigravity-sdk
@@ -37,14 +37,14 @@ Track the latest AI model benchmarks, newly introduced agent architectures, and 
 - New model results • Oct 26th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5 5 results now available claude-code
 - New model results • Oct 26th :gemini: Gemini 4 Argon results now available antigravity-sdk
 - New model results • Oct 26th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.1 Sol results now available codex
-- Archived models • Oct 26th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5 results archived claude-code
-- Archived models • Oct 26th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Sol results archived codex
+- Archived model(s) • Oct 26th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5 results archived claude-code
+- Archived model(s) • Oct 26th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Sol results archived codex
 **October 6th, 2026**
 
 - New model results • Oct 6th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5.5 results now available claude-code
 - New model results • Oct 6th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Luna, GPT 6 Sol results now available codex
-- Archived models • Oct 6th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5 results archived claude-code
-- Archived models • Oct 6th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.6 Luna, GPT 5.6 Sol, GPT 5.6 Terra results archived codex
+- Archived model(s) • Oct 6th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5 results archived claude-code
+- Archived model(s) • Oct 6th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.6 Luna, GPT 5.6 Sol, GPT 5.6 Terra results archived codex
 **September 17th, 2026**
 
 - [New updates • Sep 17th ![](https://developer.android.com/static/images/bench/icons/news.png) Launched long-horizon tasks](https://developer.android.com/bench/methodology/2.md.txt#benchmark-design)
@@ -59,7 +59,7 @@ Track the latest AI model benchmarks, newly introduced agent architectures, and 
 - New models • Aug 11th ![](https://developer.android.com/static/images/bench/icons/kimi.png) Kimi K3
 - New models • Aug 11th ![](https://developer.android.com/static/images/bench/icons/qwen.png) Qwen3.8 Max
 - New models • Aug 11th :gemini: Gemini 3.6 Flash, Gemini 3.5 Flash Lite
-- Archived models • Aug 11th ![](https://developer.android.com/static/images/bench/icons/google.png) Gemma 4 26B A4B IT
+- Archived model(s) • Aug 11th ![](https://developer.android.com/static/images/bench/icons/google.png) Gemma 4 26B A4B IT
 **July 13th, 2026**
 
 - [New updates • Jul 13th ![](https://developer.android.com/static/images/bench/icons/github.png) Share results on the community repository](https://github.com/android-bench/community-results)
@@ -72,18 +72,18 @@ Track the latest AI model benchmarks, newly introduced agent architectures, and 
 - New models • Jul 8th ![](https://developer.android.com/static/images/bench/icons/z-ai.png) GLM 5.2
 - New models • Jul 8th ![](https://developer.android.com/static/images/bench/icons/kimi.png) Kimi K2.7 Code
 - New models • Jul 8th ![](https://developer.android.com/static/images/bench/icons/minimax.png) MiniMax M3
-- Archived models • Jul 8th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 4.6, Claude Sonnet 4.5
-- Archived models • Jul 8th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT OSS 120B, GPT OSS 20B
-- Archived models • Jul 8th ![](https://developer.android.com/static/images/bench/icons/qwen.png) Qwen 3.5 9B, Qwen 3.6 Max Preview
+- Archived model(s) • Jul 8th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 4.6, Claude Sonnet 4.5
+- Archived model(s) • Jul 8th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT OSS 120B, GPT OSS 20B
+- Archived model(s) • Jul 8th ![](https://developer.android.com/static/images/bench/icons/qwen.png) Qwen 3.5 9B, Qwen 3.6 Max Preview
 - [New updates • Jul 8th ![](https://developer.android.com/static/images/bench/icons/move_group.png) We have migrated our benchmark framework to Harbor](http://android-developers.googleblog.com/2026/07/android-bench-llm-measurement.html)
 - [New updates • Jul 8th ![](https://developer.android.com/static/images/bench/icons/news.png) We've updated Android Bench](https://developer.android.com/bench/methodology/1.md.txt)
 **June 9th, 2026**
 
 - New models • Jun 9th :gemini: Gemini 3.5 Flash
-- Archived models • Jun 9th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 4.6, Claude Opus 4.5
-- Archived models • Jun 9th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.3 Codex, GPT 5.2 Codex
-- Archived models • Jun 9th :gemini: Gemini 3 Pro Preview, Gemini 2.5 Pro, Gemini 2.5 Flash
-- [New updates • Jun 9th ![](https://developer.android.com/static/images/bench/icons/news.png) See our new Archive page](https://developer.android.com/bench/archive.md.txt)
+- Archived model(s) • Jun 9th ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 4.6, Claude Opus 4.5
+- Archived model(s) • Jun 9th ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.3 Codex, GPT 5.2 Codex
+- Archived model(s) • Jun 9th :gemini: Gemini 3 Pro Preview, Gemini 2.5 Pro, Gemini 2.5 Flash
+- [New updates • Jun 9th ![](https://developer.android.com/static/images/bench/icons/news.png) See our new Archive page](https://developer.android.com/bench/archive)
 **May 18th, 2026**
 
 - [New updates • May 18th ![](https://developer.android.com/static/images/bench/icons/news.png) New leaderboard dimensions: latency, tokens, and cost](https://developer.android.com/bench/methodology/1.md.txt#new-leaderboard-dimensions)

@@ -8,7 +8,7 @@ source: md.txt
 
 A `ListenableFuture` represents the result of an asynchronous computation: a
 computation that may or may not have finished producing a result yet. It's a
-type of `Future`
+type of [`Future`](https://developer.android.com/reference/java/util/concurrent/Future.md.txt)
 that allows you to register callbacks to be executed once the computation is
 complete, or if the computation is already complete, immediately.
 
@@ -17,7 +17,7 @@ by [Guava](https://github.com/google/guava). For more information about the
 implementation of this class, see [ListenableFuture explained](https://github.com/google/guava/wiki/ListenableFutureExplained).
 
 Many existing Jetpack libraries such as [CameraX](https://developer.android.com/jetpack/androidx/releases/camera.md.txt)
-or [Health Services](https://developer.android.com/training/wearables/health-services) have asynchronous methods
+or [Health Services](https://developer.android.com/health-and-fitness/health-services.md.txt) have asynchronous methods
 where the return type is a `ListenableFuture` which represents the status of
 the execution. In some cases you may need to implement a method that returns a
 `ListenableFuture`, such as to satisfy the requirements of [`TileService`](https://developer.android.com/reference/androidx/wear/tiles/TileService.md.txt).

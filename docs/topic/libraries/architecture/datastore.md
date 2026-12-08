@@ -5,7 +5,7 @@ source: md.txt
 ---
 
 # DataStore
-Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 
 Try with Kotlin Multiplatform Kotlin Multiplatform allows sharing the data layer with other platforms. Learn how to set up and work with DataStore in KMP [Set up DataStore for KMP →](https://developer.android.com/kotlin/multiplatform/datastore.md.txt) ![](https://developer.android.com/static/images/android-kmp-logo.png)
@@ -495,7 +495,7 @@ fun counterFlow(): Flow<Int> = context.dataStore.data.map { settings -> settings
 
 <br />
 
-Use [`collectAsStateWithLifecycle`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary.md.txt#extension-functions) to consume the `Flow` produced by
+Use [`collectAsStateWithLifecycle`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/collectAsStateWithLifecycle.composable.md.txt) to consume the `Flow` produced by
 a ViewModel in a composable.
 This safely converts the DataStore Flow into Compose State that triggers
 recomposition.

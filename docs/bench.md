@@ -1075,7 +1075,7 @@ All categories App conversion App creation Migration New feature **Number of tas
 
 **Latest results as of
 December 2nd.**   
-View [**archived leaderboards**](https://developer.android.com/bench/archive.md.txt) and check back periodically for updates.
+View [**archived leaderboards**](https://developer.android.com/bench/archive) and check back periodically for updates.
 
 ### 1.0 task results
 
@@ -1118,14 +1118,14 @@ All models Open weights models Closed weights models
 
 **Latest results as of
 August 11th.**   
-View [**archived leaderboards**](https://developer.android.com/bench/archive.md.txt) and check back periodically for updates.
+View [**archived leaderboards**](https://developer.android.com/bench/archive) and check back periodically for updates.
 
 ### [Latest Updates](http://developer.android.com/bench/changelog.md.txt)
 
 Track the latest AI model benchmarks, newly introduced agent architectures, and continuous performance evaluations on the platform. Stay updated with our routine methodology updates and release logs. [View all updates](http://developer.android.com/bench/changelog.md.txt)
 - New model results • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results now available antigravity-cli
 - New model results • Dec 2nd ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6.2 Astra, GPT 6.2 Sol results now available codex
-- Archived models • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results archived antigravity-sdk
+- Archived model(s) • Dec 2nd :gemini: Gemini 4 Hydrogen, Gemini 4 Neon results archived antigravity-sdk
 
 <!-- -->
 

@@ -28,10 +28,9 @@ Term conventions followed by this guide:
 
 ## Configure Play Console permissions
 
-To call the [`externaltransactions`](https://developers.google.com/android-publisher/api-ref/rest/v3/externaltransactions) API to report or refund external
-transactions, grant your service account the **Manage orders and
-subscriptions** permission in Google Play Console. You can grant
-this permission at the account level or for specific apps.
+To call the [`externaltransactions`](https://developers.google.com/android-publisher/api-ref/rest/v3/externaltransactions) API, grant your service account the
+**Manage orders and subscriptions** permission in Google Play Console. You can
+grant this permission at the account level or for specific apps.
 
 For instructions on creating a service account and granting permissions in Play
 Console, see [Use a service account](https://developers.google.com/android-publisher/getting_started#service-account). For more information about Play
@@ -43,11 +42,12 @@ permissions](https://support.google.com/googleplay/android-developer/answer/9844
 Integrate with the [`externaltransactions`](https://developers.google.com/android-publisher/api-ref/rest/v3/externaltransactions) API to *report
 transactions happening outside Google Play's billing system in supported
 countries, including $0 transactions* resulting from free trial purchases and
-app installs. You should only start and report transactions on billing and link
-programs for eligible user countries as permitted under the
-[alternative billing](https://support.google.com/googleplay/android-developer/topic/16471708) and [external content](https://support.google.com/googleplay/android-developer/topic/16470499) programs; otherwise, the API
-call is rejected. This applies to all transactions, including new purchases,
-renewals, top-ups, upgrades, downgrades, and app downloads.
+app installs. All transactions should be reported within 24 hours of purchase
+completion. You should only start and report transactions on billing and link
+programs for eligible user countries as permitted under the specific billing
+program; otherwise, the API call is rejected. This applies to all transactions,
+including new purchases, renewals, top-ups, upgrades, downgrades, and app
+downloads.
 
 ### External transaction reporting
 
