@@ -1,0 +1,19 @@
+diff --git a/docs/blog/topics/performance.md b/docs/blog/topics/performance.md
+index 09c78878..5d2ff159 100644
+--- a/docs/blog/topics/performance.md
++++ b/docs/blog/topics/performance.md
+@@ -8,6 +8,14 @@ source: md.txt
+ 
+ # #Performance
+ 
++- 3 Authors 07 Dec 2026 07 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Cover_01_9f0bb59a7b_1WLhDU.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
++
++  ## [How Porter cut user-perceived ANRs by 56% and memory use by 35% with ProfilingManager](https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager.md.txt) Before ProfilingManager, identifying subtle memory leaks caused by third-party frameworks or edge-case lifecycle behaviors often required weeks of manual trial and error.
++  [Alice Yuan](https://developer.android.com/blog/authors/alice-yuan.md.txt), [Todd Burner](https://developer.android.com/blog/authors/todd-burner.md.txt), [Shaique Khan](https://developer.android.com/blog/authors/shaique-khan.md.txt) • 7 min read
++  - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
++  - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [![View Blair Harmon's profile](https://developer.android.com/static/blog/assets/unnamed_16_ca18834db7_27tpBh.webp)](https://developer.android.com/blog/authors/blair-harmon.md.txt) 19 Aug 2026 19 Aug 2026 ![](https://developer.android.com/static/blog/assets/ABL_116_Preparing_your_app_for_expanded_memory_limits_strapi_0aac62fa12_1o8xIO.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Preparing your app for broader memory limits](https://developer.android.com/blog/posts/preparing-your-app-for-broader-memory-limits.md.txt)

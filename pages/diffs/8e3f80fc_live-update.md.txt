@@ -1,0 +1,43 @@
+diff --git a/docs/develop/ui/views/notifications/live-update.md b/docs/develop/ui/views/notifications/live-update.md
+index 2b99146f..11fb04b1 100644
+--- a/docs/develop/ui/views/notifications/live-update.md
++++ b/docs/develop/ui/views/notifications/live-update.md
+@@ -35,16 +35,31 @@ update:
+ 
+ ## Promotion characteristics
+ 
+-The following APIs help you determine whether the system will promote your
+-notification:
++On Android 16 (API level 36) and higher, the following APIs help you determine
++whether the system promotes your notification:
+ 
+-- `Notification.FLAG_PROMOTED_ONGOING` indicates whether the notification is promoted.
+-- `Notification.hasPromotableCharacteristics()` validates whether the system can promote the notification. This method does not consider whether the user disabled Live Updates for the app in settings.
+-- `NotificationManager.canPostPromotedNotifications()` checks whether your app can post a promoted notification, for example, if the user enabled or disabled it in settings.
+-- `Settings.ACTION_MANAGE_APP_PROMOTED_NOTIFICATIONS` is the intent action that allows apps to send users to Settings to enable this feature.
++- [`Notification.FLAG_PROMOTED_ONGOING`](https://developer.android.com/reference/android/app/Notification.md.txt#FLAG_PROMOTED_ONGOING) indicates whether the system promoted the notification.
++- [`Notification.hasPromotableCharacteristics`](https://developer.android.com/reference/android/app/Notification.md.txt#hasPromotableCharacteristics()) checks whether a notification meets the structural requirements for promotion. This method doesn't check whether the user disabled Live Updates for your app in system settings.
++- [`NotificationManager.canPostPromotedNotifications`](https://developer.android.com/reference/android/app/NotificationManager.md.txt#canPostPromotedNotifications()) checks whether your app has the `POST_PROMOTED_NOTIFICATIONS` permission and is allowed by the user to post promoted notifications.
++- [`Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS`](https://developer.android.com/reference/android/provider/Settings.md.txt#ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS) is the intent action that opens the system settings screen where users can allow your app to post promoted notifications.
+ 
+ > [!NOTE]
+-> **Note:** Original Equipment Manufacturers (OEMs) can enforce additional criteria for Live update eligibility. Check their respective documentation for details.
++> **Note:** Original Equipment Manufacturers (OEMs) can enforce additional criteria for Live Update eligibility. Check their respective documentation for details.
++
++### Check promotion permission
++
++Before relying on Live Update promotion, call
++`NotificationManager.canPostPromotedNotifications` to confirm that your app has
++permission to post promoted notifications. If the method returns `false`---for
++example, because the user turned off Live Updates for your app in system
++settings---you can direct the user to the settings screen using
++`Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS` with
++[`Settings.EXTRA_APP_PACKAGE`](https://developer.android.com/reference/android/provider/Settings.md.txt#EXTRA_APP_PACKAGE).
++
++Because not all devices include a matching settings activity, handle
++[`ActivityNotFoundException`](https://developer.android.com/reference/android/content/ActivityNotFoundException.md.txt) when starting the intent. If you use the
++AndroidX Core library (`androidx.core:core` 1.17.0 or higher), you can also call
++[`NotificationManagerCompat.canPostPromotedNotifications`](https://developer.android.com/reference/androidx/core/app/NotificationManagerCompat.md.txt#canPostPromotedNotifications()).
+ 
+ ## Usage criteria
+ 

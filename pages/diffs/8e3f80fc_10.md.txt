@@ -1,0 +1,56 @@
+diff --git a/docs/blog/latest/10.md b/docs/blog/latest/10.md
+index a225bbb0..2af66315 100644
+--- a/docs/blog/latest/10.md
++++ b/docs/blog/latest/10.md
+@@ -9,6 +9,12 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/tas_Fall25_36a55155b3_Z1cbTru.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [New agentic experiences for Android Studio, new AI APIs, the first Android XR device and more, in our Fall episode of The Android Show](https://developer.android.com/blog/posts/new-agentic-experiences-for-android-studio-new-ai-ap-is-the-first-android-xr-device-and-more-in-our-fall-episode-of-the-android-show.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/new-agentic-experiences-for-android-studio-new-ai-ap-is-the-first-android-xr-device-and-more-in-our-fall-episode-of-the-android-show.md.txt) We're in an important moment where AI changes everything, from how we work to the expectations that users have for your apps, and our goal on Android is to transform this AI evolution into opportunities for you and your users.
++  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 5 min read
+ - [![View Paul Feng's profile](https://developer.android.com/static/blog/assets/paul_feng_759ac95845_ZnD5Di.webp)](https://developer.android.com/blog/authors/paul-feng.md.txt) 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/platime_53a39a9cc7_2otWkD.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+ 
+   ## [New tools and programs to accelerate your success on Google Play](https://developer.android.com/blog/posts/new-tools-and-programs-to-accelerate-your-success-on-google-play.md.txt)
+@@ -132,13 +138,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   This release builds on the strong foundation of adaptability in WindowManager, making it even easier to create polished, adaptive UIs that look great on all screen sizes.
+   [Francesco Romano](https://developer.android.com/blog/authors/francesco-romano.md.txt) • 2 min read
+-- [![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)](https://developer.android.com/blog/authors/paris-hsu.md.txt) 09 Oct 2025 09 Oct 2025 ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Android Studio Narwhal 4 Feature Drop: watch face support and improved stability](https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt) Android Studio Narwhal 4 Feature Drop is now stable and ready for you to use!
+-  [Paris Hsu](https://developer.android.com/blog/authors/paris-hsu.md.txt) • 5 min read
+-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+ [arrow_back](https://developer.android.com/blog/latest/9.md.txt)
+ 
+ #### Page 10
+@@ -154,8 +153,8 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
+ - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
+ - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
+-- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
++- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+ - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
+ - [#Intelligent Apps](https://developer.android.com/blog/topics/intelligent-apps.md.txt)
+@@ -166,13 +165,13 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#R8](https://developer.android.com/blog/topics/r8.md.txt)
+ - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
+ - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
++- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#Mobile App Development](https://developer.android.com/blog/topics/mobile-app-development.md.txt)
+ - [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
+ - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)
+ - [#beta](https://developer.android.com/blog/topics/beta.md.txt)
+ - [#AppFunctions](https://developer.android.com/blog/topics/app-functions.md.txt)
+ - [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
+-- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#Android Skills](https://developer.android.com/blog/topics/android-skills.md.txt)
+ - [#Jetpack](https://developer.android.com/blog/topics/jetpack.md.txt)
+ - [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)

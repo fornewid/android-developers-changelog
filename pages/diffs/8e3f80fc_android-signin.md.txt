@@ -1,0 +1,26 @@
+diff --git a/docs/games/pgs/android/android-signin.md b/docs/games/pgs/android/android-signin.md
+index c24f214e..8a81ff72 100644
+--- a/docs/games/pgs/android/android-signin.md
++++ b/docs/games/pgs/android/android-signin.md
+@@ -115,8 +115,8 @@ gamesSignInClient.isAuthenticated().addOnCompleteListener(isAuthenticatedTask ->
+   if (isAuthenticated) {
+     // Continue with Play Games Services
+   } else {
+-    // Show a sign-in button to ask players to authenticate. Clicking it should
+-    // call GamesSignInClient.signIn().
++    // Optional: prompt players to sign in at an appropriate moment by calling
++    // GamesSignInClient.signIn().
+   }
+ });
+ ```
+@@ -207,4 +207,7 @@ following steps:
+ 
+ 3. After you add the suppression tag, use the `logcat` window to verify the
+    addition. The `logcat` output contains a message similar to the following:
+-   "Game opted out of automatic profile creation prompt (using manifest)".
+\ No newline at end of file
++   "Game opted out of automatic profile creation prompt (using manifest)".
++
++> [!CAUTION]
++> **Caution:** Suppressing automatic profile creation prevents players without an existing Play Games Services profile from signing in automatically at launch. To maintain broad Play Games Services sign-in coverage for [Google Play Games Level Up](https://developer.android.com/games/guidelines.md.txt#play-games-identity) (`LU-PA-GAA`) and dependent features (Achievements, Game Stats, Sidekick, and Rewards), always initialize the Play Games Services v2 SDK on cold start in production---never gate initialization behind a **Settings** menu---and prompt unauthenticated players using `GamesSignInClient.signIn` at an early natural moment, such as after a tutorial or first gameplay session.
+\ No newline at end of file

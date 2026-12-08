@@ -1,0 +1,43 @@
+diff --git a/docs/blog/latest/11.md b/docs/blog/latest/11.md
+index 00e69550..83c9b570 100644
+--- a/docs/blog/latest/11.md
++++ b/docs/blog/latest/11.md
+@@ -9,6 +9,13 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)](https://developer.android.com/blog/authors/paris-hsu.md.txt) 09 Oct 2025 09 Oct 2025 ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Android Studio Narwhal 4 Feature Drop: watch face support and improved stability](https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt) Android Studio Narwhal 4 Feature Drop is now stable and ready for you to use!
++  [Paris Hsu](https://developer.android.com/blog/authors/paris-hsu.md.txt) • 5 min read
++  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+ - [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) 09 Oct 2025 09 Oct 2025 ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+ 
+   ## [#WeArePlay: Meet the people building apps and games that are making finance simple for everyone, everywhere](https://developer.android.com/blog/posts/we-are-play-building-apps-and-games-that-are-making-finance-simple.md.txt)
+@@ -139,8 +146,8 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
+ - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
+ - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
+-- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
++- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+ - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
+ - [#Intelligent Apps](https://developer.android.com/blog/topics/intelligent-apps.md.txt)
+@@ -151,13 +158,13 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#R8](https://developer.android.com/blog/topics/r8.md.txt)
+ - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
+ - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
++- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#Mobile App Development](https://developer.android.com/blog/topics/mobile-app-development.md.txt)
+ - [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
+ - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)
+ - [#beta](https://developer.android.com/blog/topics/beta.md.txt)
+ - [#AppFunctions](https://developer.android.com/blog/topics/app-functions.md.txt)
+ - [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
+-- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#Android Skills](https://developer.android.com/blog/topics/android-skills.md.txt)
+ - [#Jetpack](https://developer.android.com/blog/topics/jetpack.md.txt)
+ - [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)

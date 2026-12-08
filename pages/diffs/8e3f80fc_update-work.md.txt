@@ -1,0 +1,30 @@
+diff --git a/docs/develop/background-work/background-tasks/persistent/how-to/update-work.md b/docs/develop/background-work/background-tasks/persistent/how-to/update-work.md
+index 8e21479b..c3eec901 100644
+--- a/docs/develop/background-work/background-tasks/persistent/how-to/update-work.md
++++ b/docs/develop/background-work/background-tasks/persistent/how-to/update-work.md
+@@ -60,7 +60,7 @@ The `updateWork()` method provides a simple means of updating an existing
+ 
+ To use update enqueued work follow these steps:
+ 
+-1. **Get the existing ID for enqueued work** : Get the ID of the WorkRequest you would like to update. You can retrieve this ID with any of the [`getWorkInfo`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#getWorkInfosByTag(java.lang.String)) APIs, or by manually persisting the ID from the initial WorkRequest for later retrieval with the public property [`WorkRequest.id`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#id()), before enqueuing it.
++1. **Get the existing ID for enqueued work** : Get the ID of the WorkRequest you would like to update. You can retrieve this ID with any of the [`getWorkInfo`](https://developer.android.com/reference/kotlin/androidx/work/WorkManager.md.txt#getWorkInfosByTag(kotlin.String)) APIs, or by manually persisting the ID from the initial WorkRequest for later retrieval with the public property [`WorkRequest.id`](https://developer.android.com/reference/kotlin/androidx/work/WorkRequest.md.txt#id()), before enqueuing it.
+ 2. **Create new WorkRequest** : Create a new `WorkRequest` and use `WorkRequest.Builder.setId()` to set its ID to match that of the existing `WorkRequest`.
+ 3. **Set constraints** : Use `WorkRequest.Builder.setConstraints()` to pass the WorkManager new constraints.
+ 4. **Call updateWork** : Pass the new WorkRequest to `updateWork()`.
+@@ -158,7 +158,7 @@ Previously, the recommended solution to updating periodic work was to enqueue a
+ If there was a pending `PeriodicWorkRequest` with the same unique `id`, the new
+ work request would cancel and delete it.
+ 
+-Instead, when using [`enqueueUniquePeriodicWork`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(java.lang.String,androidx.work.ExistingPeriodicWorkPolicy,androidx.work.PeriodicWorkRequest)) with a
++Instead, when using [`enqueueUniquePeriodicWork`](https://developer.android.com/reference/kotlin/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(kotlin.String,androidx.work.ExistingPeriodicWorkPolicy,androidx.work.PeriodicWorkRequest)) with a
+ `PeriodicWorkRequest`, initialize the new `PeriodicWorkRequest` with the
+ `ExistingPeriodicWorkPolicy.UPDATE` policy. If there is a pending
+ `PeriodicWorkRequest` with the same unique name, WorkManager updates it to the
+@@ -166,4 +166,4 @@ new specification. Following this workflow, it is not necessary to use
+ `updateWork()`.
+ 
+ > [!NOTE]
+-> **Note:** A similar update policy doesn't exist for `OneTimeWorkRequest`. This is because you can use the [`enqueueUniqueWork`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniqueWork(java.lang.String,androidx.work.ExistingWorkPolicy,androidx.work.OneTimeWorkRequest)) method with the [`APPEND`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#APPEND) or [`APPEND_OR_REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#APPEND_OR_REPLACE) policies. Doing so creates a chain of workers with the same name. As such, WorkManager can't effectively support an `UPDATE` policy for them, as it isn't possible to decide which workers in the chain it should update.
+\ No newline at end of file
++> **Note:** A similar update policy doesn't exist for `OneTimeWorkRequest`. This is because you can use the [`enqueueUniqueWork`](https://developer.android.com/reference/kotlin/androidx/work/WorkManager.md.txt#enqueueUniqueWork(kotlin.String,androidx.work.ExistingWorkPolicy,androidx.work.OneTimeWorkRequest)) method with the [`APPEND`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#APPEND) or [`APPEND_OR_REPLACE`](https://developer.android.com/reference/androidx/work/ExistingWorkPolicy.md.txt#APPEND_OR_REPLACE) policies. Doing so creates a chain of workers with the same name. As such, WorkManager can't effectively support an `UPDATE` policy for them, as it isn't possible to decide which workers in the chain it should update.
+\ No newline at end of file

@@ -1,0 +1,22 @@
+diff --git a/docs/training/wearables/widgets/get_started.md b/docs/training/wearables/widgets/get_started.md
+index 5f49c485..b50a26b1 100644
+--- a/docs/training/wearables/widgets/get_started.md
++++ b/docs/training/wearables/widgets/get_started.md
+@@ -165,7 +165,7 @@ class HelloWidget : GlanceWearWidget() {
+ <br />
+ 
+ > [!WARNING]
+-> **Warning:** Always supply your widget's background brush directly to `WearWidgetDocument(background = ...)` so the host system can paint and mask the background to the native OEM container shape. Setting a transparent or black canvas and drawing a custom rounded container inside the layout can cause floating box and letterboxing defects on some devices.
++> **Warning:** Always supply your widget's background composable directly to `WearWidgetDocument(background = ...)` so the host system can paint and mask the background to the native OEM container shape. Setting a transparent or black canvas and drawing a custom rounded container inside the layout can cause floating box and letterboxing defects on some devices.
+ 
+ ### Define the Content
+ 
+@@ -230,7 +230,7 @@ fun HelloWidgetPreview(
+ <br />
+ 
+ > [!TIP]
+-> **Tip:** You can also preview `@RemoteComposable` layouts directly without instantiating the widget class by passing a content lambda and background brush to [`WearWidgetPreview`](https://developer.android.com/reference/kotlin/androidx/glance/wear/tooling/preview/WearWidgetPreview.composable.md.txt).
++> **Tip:** You can also preview `@RemoteComposable` layouts directly without instantiating the widget class by passing a content lambda and background composable to [`WearWidgetPreview`](https://developer.android.com/reference/kotlin/androidx/glance/wear/tooling/preview/WearWidgetPreview.composable.md.txt).
+ 
+ ### Create the Widget Configuration XML
+ 

@@ -1,0 +1,61 @@
+diff --git a/docs/blog/authors/16.md b/docs/blog/authors/16.md
+index 2d4b7823..ca152f1d 100644
+--- a/docs/blog/authors/16.md
++++ b/docs/blog/authors/16.md
+@@ -8,6 +8,15 @@ source: md.txt
+ 
+ # Authors
+ 
++-
++
++  ## [Thomas Weathers](https://developer.android.com/blog/authors/thomas-weathers.md.txt)
++
++  ###### Developer Relations Engineer, Android for Cars
++
++  [read_more
++  1 post](https://developer.android.com/blog/authors/thomas-weathers) [read_more
++  1 post](https://developer.android.com/blog/authors/thomas-weathers) ![View Thomas Weathers's profile](https://developer.android.com/static/blog/assets/DSC_0714_1_d2ffa1fb8f_Z1ktX8N.webp) ![View Thomas Weathers's profile](https://developer.android.com/static/blog/assets/DSC_0714_1_d2ffa1fb8f_Z1ktX8N.webp)
+ -
+ 
+   ## [Tibian Elsheikh](https://developer.android.com/blog/authors/tibian-elsheikh.md.txt)
+@@ -19,6 +28,15 @@ source: md.txt
+   1 post](https://developer.android.com/blog/authors/tibian-elsheikh) ![View Tibian Elsheikh's profile](https://developer.android.com/static/blog/assets/unnamed_7_643878a583_1HAjtj.webp) ![View Tibian Elsheikh's profile](https://developer.android.com/static/blog/assets/unnamed_7_643878a583_1HAjtj.webp)
+ -
+ 
++  ## [Todd Burner](https://developer.android.com/blog/authors/todd-burner.md.txt)
++
++  ###### Senior Developer Relations Engineer
++
++  [read_more
++  1 post](https://developer.android.com/blog/authors/todd-burner) [read_more
++  1 post](https://developer.android.com/blog/authors/todd-burner) ![View Todd Burner's profile](https://developer.android.com/static/blog/assets/unnamed_33_b9a3b4bb69_Z2jRgu1.webp) ![View Todd Burner's profile](https://developer.android.com/static/blog/assets/unnamed_33_b9a3b4bb69_Z2jRgu1.webp)
++-
++
+   ## [Toni Heidenreich](https://developer.android.com/blog/authors/toni-heidenreich.md.txt)
+ 
+   ###### Software Engineer
+@@ -71,24 +89,6 @@ source: md.txt
+   [read_more
+   1 post](https://developer.android.com/blog/authors/vijaya-kaza) [read_more
+   1 post](https://developer.android.com/blog/authors/vijaya-kaza) ![View Vijaya Kaza's profile](https://developer.android.com/static/blog/assets/Vijaya_Kaza_38a0089092_2tkw6z.webp) ![View Vijaya Kaza's profile](https://developer.android.com/static/blog/assets/Vijaya_Kaza_38a0089092_2tkw6z.webp)
+--
+-
+-  ## [Vinisha Athwani](https://developer.android.com/blog/authors/vinisha-athwani.md.txt)
+-
+-  ###### Technical Writer
+-
+-  [read_more
+-  1 post](https://developer.android.com/blog/authors/vinisha-athwani) [read_more
+-  1 post](https://developer.android.com/blog/authors/vinisha-athwani) ![View Vinisha Athwani's profile](https://developer.android.com/static/blog/assets/Vinisha_Athwani_e54ba64bd3_ZMd6UB.webp) ![View Vinisha Athwani's profile](https://developer.android.com/static/blog/assets/Vinisha_Athwani_e54ba64bd3_ZMd6UB.webp)
+--
+-
+-  ## [Vinny DaSilva](https://developer.android.com/blog/authors/vinny-da-silva.md.txt)
+-
+-  ###### Developer Relations Engineer
+-
+-  [read_more
+-  2 posts](https://developer.android.com/blog/authors/vinny-da-silva) [read_more
+-  2 posts](https://developer.android.com/blog/authors/vinny-da-silva) ![View Vinny DaSilva's profile](https://developer.android.com/static/blog/assets/unnamed_5_cdab7ecfba_Z1iwWr5.webp) ![View Vinny DaSilva's profile](https://developer.android.com/static/blog/assets/unnamed_5_cdab7ecfba_Z1iwWr5.webp)
+ [arrow_back](https://developer.android.com/blog/authors/15.md.txt)
+ 
+ #### Page 16

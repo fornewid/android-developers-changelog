@@ -1,0 +1,28 @@
+diff --git a/docs/tools/releases/platform-tools.md b/docs/tools/releases/platform-tools.md
+index 07ba2247..3897db35 100644
+--- a/docs/tools/releases/platform-tools.md
++++ b/docs/tools/releases/platform-tools.md
+@@ -45,6 +45,23 @@ of the tools.
+ 
+ ## Revisions
+ 
++#### 37.0.4
++
++**Canary: December 2026**
++
++##### adb
++
++- Fix wireless debugging auto-reconnect after transient TCP drops when the device stays at the same IP and port. `adb` now retries reconnection while the device's mDNS service remains advertised ([issue #572886525](https://issuetracker.google.com/572886525)).
++- Display a wireless debugging troubleshooting link below the terminal QR code in `adb pair --qr` while waiting for the device to scan.
++- Add `adb mdns enable-code` to enable wireless debugging pairing codes on a connected device from a trusted host.
++- **Linux:**
++
++  - Fix USB disconnects during large transfers by automatically splitting writes into smaller chunks.
++- **macOS:**
++
++  - Give `adb` its own [Local Network permission](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) on macOS 27.2+ so mDNS discovery keeps working after the app that started the `adb` server shuts down (fixes `EHOSTUNREACH`). This behavior can be disabled by setting `ADB_MACOS_DISCLAIM=0`.
++  - Fix periodic mDNS restart on macOS caused by noisy routing events (such as route misses, ARP updates, and Wi-Fi scans) repeatedly restarting mDNS discovery and dropping discovered Wi-Fi devices. `adb` now restarts mDNS discovery only when usable network interface addresses change.
++
+ #### 37.0.3 (November 2026)
+ 
+ **adb**

@@ -1,0 +1,23 @@
+diff --git a/docs/studio/preview/backup-restore-testing-release-notes.md b/docs/studio/preview/backup-restore-testing-release-notes.md
+index 14b09b0a..fc872b13 100644
+--- a/docs/studio/preview/backup-restore-testing-release-notes.md
++++ b/docs/studio/preview/backup-restore-testing-release-notes.md
+@@ -12,6 +12,18 @@ source: md.txt
+ For the complete list of changes in each library version, see the
+ [`androidx.test.backup` release notes](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt).
+ 
++### 1.0.0-alpha06
++
++December 3, 2026
++
++- Added the `reinstallApp` method to `BackupRestoreController` and the `AppResetMode` class with `CLEAR_DATA` and `REINSTALL` values. With the `AppResetMode.REINSTALL` value, the `runBackupRestoreFlow` method reinstalls the app before restoring instead of clearing its data. You can't use `AppResetMode.REINSTALL` with the `BackupTransportMode.LOCAL` mode. For more information, see [Test Restore Credentials](https://developer.android.com/studio/preview/backup-restore-testing.md.txt#restore-credentials).
++- Updated the `StorageDomain.CustomData` class to take the `populateArgs` and `verifyArgs` parameters instead of `args`; pass both or neither. Updated the `resolveParameter` and `supportsParameter` methods on `BackupRestoreExtension` to take non-null parameters. For more information, see [Write device actions](https://developer.android.com/studio/preview/backup-restore-testing.md.txt#custom-actions).
++- Updated backups in the `BackupTransportMode.CLOUD_UNENCRYPTED` mode to exclude authentication data, such as restore credentials.
++- Updated the `performBackup` and `performRestore` methods to succeed when a backup contains only authentication data, such as a restore credential. This applies to device-to-device backups of apps with `android:allowBackup="false"` and restores whose app data Google Play services skips. The `runBackupRestoreFlow` method still fails unless all its storage domains are `CustomData` or `ExcludedData`. For more information, see [Troubleshoot failed restores](https://developer.android.com/studio/preview/backup-restore-testing.md.txt#troubleshoot-restores).
++
++To use this version, set the `backupTestLibraryVersion` property to
++`"1.0.0-alpha06"` in your test suite.
++
+ ### 1.0.0-alpha05
+ 
+ December 2, 2026

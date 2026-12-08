@@ -1,0 +1,36 @@
+diff --git a/docs/blog/authors/15.md b/docs/blog/authors/15.md
+index 5733d1c0..695f94c7 100644
+--- a/docs/blog/authors/15.md
++++ b/docs/blog/authors/15.md
+@@ -8,6 +8,15 @@ source: md.txt
+ 
+ # Authors
+ 
++-
++
++  ## [Sherif Eid](https://developer.android.com/blog/authors/sherif-eid.md.txt)
++
++  ###### Senior Software Engineer
++
++  [read_more
++  1 post](https://developer.android.com/blog/authors/sherif-eid) [read_more
++  1 post](https://developer.android.com/blog/authors/sherif-eid) ![View Sherif Eid's profile](https://developer.android.com/static/blog/assets/unnamed_21_15c8771770_1MKUKC.webp) ![View Sherif Eid's profile](https://developer.android.com/static/blog/assets/unnamed_21_15c8771770_1MKUKC.webp)
+ -
+ 
+   ## [Simon Cooke](https://developer.android.com/blog/authors/simon-cooke.md.txt)
+@@ -80,15 +89,6 @@ source: md.txt
+   [read_more
+   7 posts](https://developer.android.com/blog/authors/thomas-ezan) [read_more
+   7 posts](https://developer.android.com/blog/authors/thomas-ezan) ![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp) ![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp)
+--
+-
+-  ## [Thomas Weathers](https://developer.android.com/blog/authors/thomas-weathers.md.txt)
+-
+-  ###### Developer Relations Engineer, Android for Cars
+-
+-  [read_more
+-  1 post](https://developer.android.com/blog/authors/thomas-weathers) [read_more
+-  1 post](https://developer.android.com/blog/authors/thomas-weathers) ![View Thomas Weathers's profile](https://developer.android.com/static/blog/assets/DSC_0714_1_d2ffa1fb8f_Z1ktX8N.webp) ![View Thomas Weathers's profile](https://developer.android.com/static/blog/assets/DSC_0714_1_d2ffa1fb8f_Z1ktX8N.webp)
+ [arrow_back](https://developer.android.com/blog/authors/14.md.txt)
+ 
+ #### Page 15

@@ -1,0 +1,17 @@
+diff --git a/docs/games/playgames/native-pc/billing.md b/docs/games/playgames/native-pc/billing.md
+index 75b5dfd6..c44d48f4 100644
+--- a/docs/games/playgames/native-pc/billing.md
++++ b/docs/games/playgames/native-pc/billing.md
+@@ -131,6 +131,12 @@ to launch the purchase flow.
+ The purchase flow is completed in-game using a seamless, WebView-based overlay:
+ ![In-game seamless purchase checkout interface](https://developer.android.com/games/playgames/images/billing_seamless.png) In-game seamless purchase checkout flow
+ 
++To prevent the in-game overlay from falling back to an external browser due to
++Windows Z-order restrictions, run your game in borderless windowed mode, avoid
++running the game or launcher with administrator privileges, and release mouse
++locks and `HWND_TOPMOST` focus loops during checkout. For Unreal Engine, Unity,
++and Win32 configuration details, see the [Monetization FAQ](https://developer.android.com/games/playgames/native-pc/faq.md.txt#Monetization).
++
+ 1. Start by calling [`BillingClient::LaunchPurchaseFlow()`](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client.md.txt#launchpurchaseflow). Pass in [`LaunchPurchaseFlowParams`](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/launch-purchase-flow-params.md.txt) with the [`offer_token`](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/product-offer.md.txt#offer_token) obtained when querying the product details. To support fraud and abuse detection and link purchases to in-game accounts on your backend, you can optionally set `obfuscated_account_id` to a stable, non-PII hashed in-game account ID (up to 64 characters).
+ 2. Once the purchase has been completed the continuation function will be called with the result.
+ 3. If successful, the continuation contains a [`ProductPurchaseDetails`](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/product-purchase-details.md.txt). Continue by [processing the purchase](https://developer.android.com/games/playgames/native-pc/billing.md.txt#process-purchase).

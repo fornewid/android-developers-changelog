@@ -1,5 +1,645 @@
 [
   {
+    "date": "2026-12-08T15:10:21Z",
+    "commit_hash": "8e3f80fc",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt.md",
+        "summary": "Updated the AlertDialog sample code to replace deprecated gesture threshold parameters with the new `gestureEnabled` boolean flag. This reflects recent API changes in Wear Compose Material 3 for controlling dialog gestures.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_AlertDialogSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/references/remote-compose-layouts\" target=\"_blank\">Remote Compose layouts, adaptive sizing, and backgrounds</a>",
+        "path": "agents/skills/wear/wear-widgets/references/remote-compose-layouts.md",
+        "summary": "Updated instructions for handling background artwork in Wear widgets to use `WearWidgetDocument`'s dedicated `background` parameter instead of the content lambda. This ensures proper edge-to-edge scaling across different aspect ratios while avoiding unwanted padding. Additionally, a new guideline was added advising developers to downscale background bitmaps to keep the payload under 300 KB and prevent `WearWidgetContentTooLargeException` errors.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_remote-compose-layouts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/references/state-and-actions\" target=\"_blank\">Remote Compose state, click actions, and background updates</a>",
+        "path": "agents/skills/wear/wear-widgets/references/state-and-actions.md",
+        "summary": "Updated the Wear OS widgets documentation to reflect API renamings and additions, specifically changing `rememberMutableRemoteInt` to `MutableRemoteInt` with `remember`, `valueChange` to `valueChangeAction`, and `pendingIntentAction` to `rememberPendingIntentAction`. It also clarifies usage rules for `toRemoteString` member and extension functions, updates `RemoteAction` naming, and adds robust error-handling guidelines for `BroadcastReceiver` background refreshes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_state-and-actions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/references/widget-service-and-manifest\" target=\"_blank\">Widget service, manifest, and legacy TileService migration</a>",
+        "path": "agents/skills/wear/wear-widgets/references/widget-service-and-manifest.md",
+        "summary": "Updated the Glance Wear widget migration guide to outline distinct strategies: dual-service coexistence for backward compatibility, single-service in-place replacement, and widget-only replacement. This matters because it provides developers with precise instructions for handling manifest declarations, permissions, metadata schemas, and preview assets across different Wear OS versions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_widget-service-and-manifest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/skill\" target=\"_blank\">Build Wear OS widgets with Glance and Remote Compose</a>",
+        "path": "agents/skills/wear/wear-widgets/skill.md",
+        "summary": "Updated Wear OS widgets documentation to reflect API changes, including the migration to `WearWidgetDocument` background slots, `MutableRemoteInt` state handling, and `rememberPendingIntentAction`. It also adds guidance on AGP 9.1.0 compatibility requirements, handling payload size limits (`WearWidgetContentTooLargeException`), and running Android Lint checks during verification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai-in-android\" target=\"_blank\">AI in Android Studio - Android Developers</a>",
+        "path": "ai-in-android.md",
+        "summary": "Updated the Android Studio download links, version numbers, and file references across the documentation from 'Rabbit 2 | 2026.2.2 Patch 3' to 'Rabbit 3 | 2026.2.3' to reflect the latest release version.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_ai-in-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/android-performance-analyzer\" target=\"_blank\">Android Performance Analyzer (APA)</a>",
+        "path": "android-performance-analyzer.md",
+        "summary": "Added a reference link to the download archive at the end of the Android Performance Analyzer documentation. This update matters because it provides developers with easy access to older versions of the tool.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_android-performance-analyzer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/android-performance-analyzer/archive\" target=\"_blank\">Android Performance Analyzer download archive</a>",
+        "path": "android-performance-analyzer/archive.md",
+        "summary": "Added a new archive documentation page for the Android Performance Analyzer, listing installers, package sizes, and SHA-256 checksums for historical stable and recent canary releases across multiple platforms.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android Developers' Blog</a>",
+        "path": "blog.md",
+        "summary": "Added a new blog post entry highlighting a case study on how Porter used ProfilingManager to reduce ANRs and memory usage, while removing an older post entry regarding the Jetpack Compose November '26 release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors.md",
+        "summary": "Updated the post count for author Alice Yuan from 5 to 6 posts in the Android blog authors documentation to reflect her latest contributions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_authors.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/14\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/14.md",
+        "summary": "Updated author listings on page 14 of the Android developer blog by replacing Sherif Eid with Sheenam Mittal and adding Shaique Khan as a Mobile Engineer. This ensures accurate author attributions and profile links in the developer documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_14.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/15\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/15.md",
+        "summary": "The authors list has been updated to include Sherif Eid as a Senior Software Engineer while removing Thomas Weathers. This matters as it keeps the Android developer blog author directory accurate and up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_15.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/16\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/16.md",
+        "summary": "Updated the Android blog authors directory on page 16 by adding new author profiles such as Thomas Weathers and Todd Burner, while removing others like Vinisha Athwani and Vinny DaSilva. This keeps the contributors list accurate and up-to-date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/alice-yuan\" target=\"_blank\">Alice Yuan</a>",
+        "path": "blog/authors/alice-yuan.md",
+        "summary": "Added a new blog post authored by Alice Yuan titled 'How Porter cut user-perceived ANRs by 56% and memory use by 35% with ProfilingManager' to the author profile page, updating the total post count from 5 to 6.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_alice-yuan.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/shaique-khan\" target=\"_blank\">Shaique Khan</a>",
+        "path": "blog/authors/shaique-khan.md",
+        "summary": "Added a new author profile page for Shaique Khan, documenting their blog posts and case studies related to Android performance optimization using ProfilingManager.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/todd-burner\" target=\"_blank\">Todd Burner</a>",
+        "path": "blog/authors/todd-burner.md",
+        "summary": "Added a new author profile page for Todd Burner, Senior Developer Relations Engineer for Android, highlighting his recent case study on using ProfilingManager to reduce ANRs and memory usage.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/case-studies\" target=\"_blank\">Case Studies</a>",
+        "path": "blog/categories/case-studies.md",
+        "summary": "The case studies documentation was updated to include a new success story detailing how Porter reduced user-perceived ANRs by 56% and memory usage by 35% using ProfilingManager. Additionally, an older article regarding R8 and Kotlin coroutines was removed, and the total pagination count was updated to reflect these additions and reorganization.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_case-studies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/case-studies/2\" target=\"_blank\">Case Studies</a>",
+        "path": "blog/categories/case-studies/2.md",
+        "summary": "Added a new case study about optimizing Kotlin coroutines with R8, updated the total page count to 5, and removed a TikTok case study entry from the page list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/case-studies/3\" target=\"_blank\">Case Studies</a>",
+        "path": "blog/categories/case-studies/3.md",
+        "summary": "Added a new case study featuring TikTok's success with Jetpack Compose, removed an older Reddit case study, and updated the total page count to 5 to reflect the new documentation structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/case-studies/4\" target=\"_blank\">Case Studies</a>",
+        "path": "blog/categories/case-studies/4.md",
+        "summary": "Added a new case study featuring Reddit's use of the R8 optimizer to the case studies list, and updated pagination to reflect an expansion to 5 pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/case-studies/5\" target=\"_blank\">Case Studies</a>",
+        "path": "blog/categories/case-studies/5.md",
+        "summary": "This new case studies documentation page highlights real-world success stories, specifically detailing how X improved its login success rate by 2x through the adoption of passkeys.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest.md",
+        "summary": "The Android blog updates page was refreshed to include a new case study detailing how Porter utilized ProfilingManager to reduce ANRs and memory usage, while removing an older case study from Grab. Additionally, minor reorderings were made to the topics filter list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_latest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "Updated the latest blog listings to include an announcement for the Fall episode of The Android Show (detailing new agentic experiences for Android Studio, AI APIs, and Android XR) while removing an older post about Android Studio Narwhal 4. Additionally, minor reordering of tag lists was performed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "Added a new blog post entry for the 'Android Studio Narwhal 4 Feature Drop' highlighting watch face support and stability improvements, and slightly reordered topic tags on the latest updates page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/2\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/2.md",
+        "summary": "Updated the Android blog index page to include a new case study detailing how Grab reduced ANRs and improved startup times using R8 and profile-guided optimization, while removing an older post about memory limits and adjusting tag ordering.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "Added a new blog post entry regarding \"Preparing your app for broader memory limits\" by Blair Harmon, featuring topics like Android Vitals, multi-process architecture, and Android 17. An older post about \"Eclipsa Video: HDR That Looks Right on Every Screen\" was removed, and sidebar topics were slightly reordered.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "The latest Android blog updates page has been refreshed to feature a new post on \"Eclipsa Video: HDR That Looks Right on Every Screen\" by Tibian Elsheikh and Jeffrey Jose, while removing an older post regarding Google TV app discovery. Additionally, minor reorderings were made to the topic tags section.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "Added a new blog post entry about increasing app discovery and engagement on Google TV by author Paul Lammertsma, and removed an older post regarding Android Studio supporting Gemma 4 to keep the latest announcements feed current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "Updated the Android blog index page (6.md) to include a new post regarding Android Studio support for Gemma 4 for agentic coding, removed an older post about Android Bench, and slightly reordered topic tags. This keeps the latest announcements and resource links current for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "Updated the Android blog's latest updates page by adding a new post on 'Android Bench' to improve AI-assisted Android development, removing an older case study regarding Ultrahuman, and reordering some topic tags for better categorization.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "Updated the latest Android blog posts listing by adding a new case study about Ultrahuman launching features faster using Gemini in Android Studio, while removing an older entry for Performance Spotlight Week. Minor reordering of topic tags was also performed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/9\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/9.md",
+        "summary": "Updated the Android blog's latest page (9.md) by adding a new post wrapping up 'Performance Spotlight Week' by Ben Weiss and Sara Hamilton, removing an older post about 'The Android Show', and slightly reordering the topic tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/17-things-to-know-for-android-developers-at-google-i-o\" target=\"_blank\">17 Things to know for Android developers at Google I/O!</a>",
+        "path": "blog/posts/17-things-to-know-for-android-developers-at-google-i-o.md",
+        "summary": "Updated a documentation link for the Android Performance Analyzer within the performance section to point to its correct `.md.txt` path format, ensuring developers can successfully access the resource.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_17-things-to-know-for-android-developers-at-google-i-o.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android\" target=\"_blank\">Gemma 4: The new standard for local agentic intelligence on Android</a>",
+        "path": "blog/posts/gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md",
+        "summary": "Updated internal reference links within the Gemma 4 documentation to point to the correct '.md.txt' extensions for Android Bench and Android Studio blog topics, ensuring proper navigation within the developer site structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_gemma-4-the-new-standard-for-local-agentic-intelligence-on-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/gratitude-saw-25-higher-retention-for-widget-users\" target=\"_blank\">Gratitude saw 25% higher retention for widget users</a>",
+        "path": "blog/posts/gratitude-saw-25-higher-retention-for-widget-users.md",
+        "summary": "Updated the \"Continue reading\" section of the blog post to replace an older case study about Grab with a new case study detailing how Porter reduced ANRs and memory usage using ProfilingManager. This ensures readers are directed to the most relevant and recent Android performance optimization content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_gratitude-saw-25-higher-retention-for-widget-users.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/how-fot-mob-leveraged-cross-device-discovery-to-score-record-wear-os-adoption\" target=\"_blank\">How FotMob leveraged cross-device discovery to score record Wear OS adoption</a>",
+        "path": "blog/posts/how-fot-mob-leveraged-cross-device-discovery-to-score-record-wear-os-adoption.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a new case study regarding Porter's use of ProfilingManager and to remove an older case study about Instagram Direct's use of Jetpack Compose. This keeps the recommended reading list fresh and relevant for developers exploring performance optimization tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_how-fot-mob-leveraged-cross-device-discovery-to-score-record-wear-os-adoption.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/how-reddit-used-the-r8-optimizer-for-high-impact-performance-improvements\" target=\"_blank\">How Reddit used the R8 optimizer for high impact performance improvements</a>",
+        "path": "blog/posts/how-reddit-used-the-r8-optimizer-for-high-impact-performance-improvements.md",
+        "summary": "Updated the 'Continue reading' section at the end of the post by replacing a related case study link about Grab with a new case study regarding Porter's use of ProfilingManager to cut ANRs and memory usage. This keeps the recommended developer resources current and relevant.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_how-reddit-used-the-r8-optimizer-for-high-impact-performance-improvements.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android\" target=\"_blank\">Introducing Android Performance Analyzer - The Next Evolution in Profiling for Android</a>",
+        "path": "blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md",
+        "summary": "Updated the download and reference URLs for the standalone Android Performance Analyzer desktop app to point directly to the '.md.txt' resource file, ensuring users access the correct documentation link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager\" target=\"_blank\">How Porter cut user-perceived ANRs by 56% and memory use by 35% with ProfilingManager</a>",
+        "path": "blog/posts/porter-cut-anrs-memory-use-profiling-manager.md",
+        "summary": "This new case study details how Porter utilized Android's ProfilingManager to collect field-based heap dumps and system traces, resulting in a 56% reduction in ANRs and a 35% decrease in P99 memory usage.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/smileid-camerax-android-identity-verification\" target=\"_blank\">How SmileID Scaled Identity Verification to 18,000+ Android Device Types with CameraX</a>",
+        "path": "blog/posts/smileid-camerax-android-identity-verification.md",
+        "summary": "Updated the 'Continue reading' section of the blog post by adding a new related case study about Porter using ProfilingManager to reduce ANRs and memory usage, while removing an older case study about WhatsApp using passkeys. This keeps the recommended reading list fresh and relevant for developers browsing the Android developer blog.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_smileid-camerax-android-identity-verification.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ultrahuman-launches-features-faster-with-gemini-in-android-studio\" target=\"_blank\">Ultrahuman launches features 15% faster with Gemini in Android Studio</a>",
+        "path": "blog/posts/ultrahuman-launches-features-faster-with-gemini-in-android-studio.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the end of the post to replace an older case study regarding Grab with a newer case study about how Porter optimized ANRs and memory usage using ProfilingManager.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_ultrahuman-launches-features-faster-with-gemini-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/memory\" target=\"_blank\">#Memory</a>",
+        "path": "blog/topics/memory.md",
+        "summary": "Added a new case study detailing how Porter utilized the ProfilingManager API to reduce user-perceived ANRs by 56% and memory usage by 35%. This update matters because it highlights real-world applications of Android profiling tools in diagnosing complex memory leaks and optimizing performance.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_memory.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/performance\" target=\"_blank\">#Performance</a>",
+        "path": "blog/topics/performance.md",
+        "summary": "Added a new case study detailing how Porter utilized the ProfilingManager API to reduce user-perceived ANRs by 56% and decrease memory usage by 35%. This addition highlights practical applications of modern Android profiling tools for diagnosing complex memory leaks and performance bottlenecks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_performance.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/about-agp\" target=\"_blank\">About Android Gradle plugin</a>",
+        "path": "build/releases/about-agp.md",
+        "summary": "Updated the Android Studio and Android Gradle Plugin (AGP) compatibility table to include the new Rabbit 3 | 2026.2.3 release, specifying its required AGP version range (7.1-9.5). This matters for developers planning upgrades to ensure proper version alignment between their IDE and build tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_about-agp.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/background-tasks/persistent\" target=\"_blank\">Task scheduling</a>",
+        "path": "develop/background-work/background-tasks/persistent.md",
+        "summary": "Updated internal documentation links throughout the WorkManager persistent tasks guide to point to the new URL structure and paths within the developer documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_persistent.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/update-work\" target=\"_blank\">Update work that is already enqueued</a>",
+        "path": "develop/background-work/background-tasks/persistent/how-to/update-work.md",
+        "summary": "Updated documentation links to point to Kotlin reference documentation instead of Java references for various WorkManager APIs, ensuring developers are directed to the correct language-specific documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_update-work.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/background-tasks/persistent/threading/coroutineworker\" target=\"_blank\">Threading in CoroutineWorker</a>",
+        "path": "develop/background-work/background-tasks/persistent/threading/coroutineworker.md",
+        "summary": "Updated the link pointing to the work stoppages documentation to reflect the new URL structure, ensuring developers are directed to the correct resource when learning how to handle work cancellations in CoroutineWorker.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_coroutineworker.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/notifications/live-update\" target=\"_blank\">Create live update notifications</a>",
+        "path": "develop/ui/compose/notifications/live-update.md",
+        "summary": "The documentation for Live Updates has been updated for Android 16 (API level 36) to include new and revised APIs for checking notification promotion eligibility and permissions. It now specifically details how to use `NotificationManager.canPostPromotedNotifications` and the updated `Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS` intent action, including best practices for handling `ActivityNotFoundException` and using AndroidX Core libraries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_live-update.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/notifications/notification-permission\" target=\"_blank\">Notification runtime permission</a>",
+        "path": "develop/ui/compose/notifications/notification-permission.md",
+        "summary": "Added documentation for checking promotion permissions required for Live Update notifications on Android 16 (API level 36) and higher, ensuring apps properly verify capabilities before posting specific notification types.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_notification-permission.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/tooling/animation-preview\" target=\"_blank\">Animation Preview</a>",
+        "path": "develop/ui/compose/tooling/animation-preview.md",
+        "summary": "Updated the minimum required Android Studio version from Rabbit 2 to Rabbit 3 in the Animation Preview documentation to ensure users are aware of the latest tooling requirements for accessing new features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_animation-preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/notifications/live-update\" target=\"_blank\">Create live update notifications</a>",
+        "path": "develop/ui/views/notifications/live-update.md",
+        "summary": "Updated the Live Update documentation for Android 16 (API level 36) to clarify the APIs used for checking notification promotion characteristics and permissions. It details the transition to ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS, adds implementation guidance for checking permissions with NotificationManagerCompat, and highlights the need to handle ActivityNotFoundException when launching settings intents.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_live-update.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/unreal/setup\" target=\"_blank\">Unreal Engine project setup</a>",
+        "path": "develop/xr/unreal/setup.md",
+        "summary": "Updated the Android Studio requirements in the Unreal XR setup documentation to specify Rabbit 3 (version 2026.2.3 or higher) and corrected the download link URL. This ensures developers install the correct, up-to-date toolchain version required for compatibility.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_setup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/android-signin\" target=\"_blank\">Platform authentication for Android games</a>",
+        "path": "games/pgs/android/android-signin.md",
+        "summary": "Updated the Play Games Services sign-in documentation to refine guidance on handling unauthenticated players and added a strong caution regarding the suppression of automatic profile creation. This change matters because it ensures developers properly initialize the SDK on cold start and use manual sign-in prompts at natural moments to maintain broad sign-in coverage for dependent features like achievements and rewards.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_android-signin.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/server-access\" target=\"_blank\">Server-side access to Google Play Games Services</a>",
+        "path": "games/pgs/android/server-access.md",
+        "summary": "Updated the Play Games Services documentation to reflect that `DRIVE_APPFOLDER` is no longer a default OAuth scope for server-side access, leaving `GAMES_LITE` as the sole default scope. This matters for developers configuring server authentication and handling user consent flows, as fewer default permissions are requested automatically.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_server-access.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/console/setup\" target=\"_blank\">Set up Google Play Games Services</a>",
+        "path": "games/pgs/console/setup.md",
+        "summary": "Updated Google Play Games Services setup documentation to remove the legacy `drive.appdata` scope requirement for Saved Games, clarify proper SHA-1 fingerprint configuration when using Google Play App Signing to prevent `SIGN_IN_REQUIRED` or `DEVELOPER_ERROR` issues, add guidance on using the correct Web application OAuth client ID for server-side access, and include recommendations for managing OAuth token grant rate quotas before launch.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_setup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/cpp/server-access\" target=\"_blank\">Server-side access to Google Play Games Services</a>",
+        "path": "games/pgs/cpp/server-access.md",
+        "summary": "Updated the Play Games Services C++ documentation to remove `DRIVE_APPFOLDER` from the list of default OAuth scopes, leaving only `GAMES_LITE` as the default scope. This matters for developers configuring server-side access and offline authentication, as it reflects changes in the default permissions requested by `PgsGamesSignInClient`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_server-access.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/platform-authentication\" target=\"_blank\">Platform authentication</a>",
+        "path": "games/pgs/platform-authentication.md",
+        "summary": "Updated documentation to add a caution callout regarding the impact of suppressing game profile creation on Play Games Services v2 sign-in coverage, and clarified that the legacy `drive.appdata` OAuth scope is no longer required as Saved Games now uses `games_lite` and `games` scopes by default.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_platform-authentication.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/unity/unity-start\" target=\"_blank\">Set up Google Play Games for Unity and authenticate</a>",
+        "path": "games/pgs/unity/unity-start.md",
+        "summary": "Added a caution notice regarding the suppression of automatic profile creation in the Unity Play Games Services setup guide. This addition is crucial for developers as it highlights that suppressing automatic sign-in prevents seamless player authentication at launch, impacting Play Games Services coverage and dependent features like Achievements and Rewards, and outlines the correct implementation practices for production.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_unity-start.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/billing\" target=\"_blank\">Integrate the Google Play for Native PC Billing Library into your app</a>",
+        "path": "games/playgames/native-pc/billing.md",
+        "summary": "Added troubleshooting guidance to prevent the in-game billing overlay from falling back to an external browser on Windows. Developers are now instructed to use borderless windowed mode, avoid administrator privileges, and release mouse locks and top-most window focus loops during checkout.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_billing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/checklist\" target=\"_blank\">Launch checklist</a>",
+        "path": "games/playgames/native-pc/checklist.md",
+        "summary": "Added a new checklist item regarding how to prevent purchase overlay Z-order conflicts for Google Play Games on native PC. This addition matters because running games in borderless windowed mode, avoiding administrator privileges, and releasing mouse locks and topmost focus loops ensure that the purchase checkout renders correctly within the in-game overlay rather than unexpectedly falling back to an external browser.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_checklist.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/faq\" target=\"_blank\">Frequently asked questions</a>",
+        "path": "games/playgames/native-pc/faq.md",
+        "summary": "Added a new FAQ entry explaining why the in-game purchase overlay may fall back to an external web browser or stay behind the game window on Windows. It details common causes—such as exclusive fullscreen mode, privilege elevation mismatches, and topmost window focus loops—and provides engine-specific troubleshooting steps for Unreal Engine, Unity, and custom Win32/WAB packaging.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_faq.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/health-and-fitness/health-connect/experiences/sleep\" target=\"_blank\">Develop Sleep Experiences with Health Connect</a>",
+        "path": "health-and-fitness/health-connect/experiences/sleep.md",
+        "summary": "Updated documentation links for sleep session data types (HeartRateRecord, OxygenSaturationRecord, and RespiratoryRateRecord) to point directly to the Android developer reference documentation, ensuring developers have accurate and up-to-date API references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_sleep.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/providers/contacts-provider\" target=\"_blank\">Contacts Provider</a>",
+        "path": "identity/providers/contacts-provider.md",
+        "summary": "Added deprecation notes across the contacts provider documentation to guide developers toward using the new People Directory and PeopleContract API for exposing contact reachability and communication capabilities on Android 17 QPR2 (API level 37.2) and higher, replacing legacy custom data rows and ContactsDataKind elements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_contacts-provider.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/latest-updates\" target=\"_blank\">Android latest updates</a>",
+        "path": "latest-updates.md",
+        "summary": "Updated the latest release information in the documentation, shifting the release version from Rabbit 2 (2026.2.2 Patch 3) to Rabbit 3 (2026.2.3) and adjusting the release dates for both Android Studio and Android Gradle Plugin 9.5.0 to December 7, 2026.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_latest-updates.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer\" target=\"_blank\">Media3 ExoPlayer</a>",
+        "path": "media/media3/exoplayer.md",
+        "summary": "The ExoPlayer documentation was updated to include a link to the documentation index for LLMs and to add direct reference links to key Android and Media3 classes (`Player`, `ExoPlayer`, `MediaPlayer`, and related guides) to improve developer navigation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_exoplayer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer/hello-world\" target=\"_blank\">Getting started</a>",
+        "path": "media/media3/exoplayer/hello-world.md",
+        "summary": "Added numerous reference links to Android developer documentation for classes, methods, and UI components throughout the ExoPlayer hello-world guide. These links improve readability and provide direct access to the official API references for Media3, ExoPlayer, and Android framework components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_hello-world.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio\" target=\"_blank\">Download Android Studio</a>",
+        "path": "studio.md",
+        "summary": "Updated the Android Studio downloads documentation to feature Android Studio Rabbit 3 (version 2026.2.3), replacing Rabbit 2 Patch 3. This update updates all platform-specific package filenames, file sizes, SHA-256 checksums, and download URLs to reflect the latest release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference version Stingray 1 | 2026.3.1 Nightly 2026-12-08, updating the download links and file references across Windows, macOS, and Linux platforms.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_nightly.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/backup-restore-testing-release-notes\" target=\"_blank\">Backup and restore testing release notes</a>",
+        "path": "studio/preview/backup-restore-testing-release-notes.md",
+        "summary": "Added release notes for version 1.0.0-alpha06 of the backup and restore testing library. This update introduces the `reinstallApp` method and `AppResetMode` class for reinstalling apps during testing, updates `StorageDomain.CustomData` and extension methods for parameter handling, excludes authentication data in cloud unencrypted backups, and updates `performBackup` and `performRestore` to handle backups containing only authentication data.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_backup-restore-testing-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/backup-restore-testing\" target=\"_blank\">Automated backup and restore testing</a>",
+        "path": "studio/preview/backup-restore-testing.md",
+        "summary": "Updated the `androidx.test.backup` library version to `1.0.0-alpha06`, introduced the `AppResetMode.REINSTALL` option for app resets, split custom storage arguments into separate `populateArgs` and `verifyArgs`, clarified backup transport behaviors regarding restore keys, and added notes on handling app data and restore credentials.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_backup-restore-testing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/features\" target=\"_blank\">Release notes for Android Studio preview</a>",
+        "path": "studio/preview/features.md",
+        "summary": "The Android Studio preview documentation has been updated to reflect the transition of Android Studio Rabbit 3 to the Stable channel and the removal of its feature highlights from the preview page. Additionally, a new feature for Android Studio Stingray 1 was added: Phased Sync, which speeds up project opening by incrementally setting up modules and dependencies in the background.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_features.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/past-releases/as-rabbit-2-release-notes\" target=\"_blank\">Android Studio Rabbit 2 (October 2026)  |  Android Developers</a>",
+        "path": "studio/releases/past-releases/as-rabbit-2-release-notes.md",
+        "summary": "Android Studio Rabbit 2 introduces Bring Your Own Agent (BYOA) for custom AI coding agent integration, LeakCanary AI diagnostics, enhanced Android XR emulators for smart glasses, and UI layout workflow improvements.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/write/app-link-indexing\" target=\"_blank\">Add Android App Links</a>",
+        "path": "studio/write/app-link-indexing.md",
+        "summary": "Updated the minimum supported version for Android Studio's App Links Assistant Web Checks feature from Panda 2 to Panda 3. This change is important for developers tracking system requirements to ensure compatibility with Cloud services.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_app-link-indexing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/releases/platform-tools\" target=\"_blank\">SDK Platform Tools release notes</a>",
+        "path": "tools/releases/platform-tools.md",
+        "summary": "Platform-Tools revision 37.0.4 (Canary) introduces important fixes and enhancements for `adb`. Key updates include fixing wireless debugging auto-reconnect logic and Linux USB disconnects during large transfers, adding the `adb mdns enable-code` command for pairing, and resolving macOS-specific Local Network permission and mDNS restart issues.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_platform-tools.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/architecture/views/resources/localization-views\" target=\"_blank\">Localize your app (Views)</a>",
+        "path": "topic/architecture/views/resources/localization-views.md",
+        "summary": "Updated the documentation link for declaring user interface elements in XML to point to the new URL structure (`/develop/ui/views/layout/declaring-layout.md.txt`), ensuring users are directed to the correct, up-to-date developer resource.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_localization-views.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/architecture/coroutines\" target=\"_blank\">Use Kotlin coroutines with lifecycle-aware components</a>",
+        "path": "topic/libraries/architecture/coroutines.md",
+        "summary": "Updated the reference link for the `collectAsStateWithLifecycle` API in the coroutines documentation to point directly to its specific documentation page rather than the package summary. This ensures developers have a more direct and accurate link when learning how to safely collect flows in Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_coroutines.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/media/configure-manifest\" target=\"_blank\">Configure manifest files</a>",
+        "path": "training/cars/media/configure-manifest.md",
+        "summary": "Updated documentation formatting by converting code blocks to standard markdown fence blocks, appending '.md.txt' to internal documentation links, and adding a documentation index reference at the top. These changes improve markdown parsing and link resolution for LLMs and documentation tooling without altering the underlying technical instructions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_configure-manifest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/testing/aaos-on-pixel\" target=\"_blank\">Test using Android Automotive OS on Pixel Tablet</a>",
+        "path": "training/cars/testing/aaos-on-pixel.md",
+        "summary": "Updated the documentation links for the Android Flash Tool and the instructions to return a Pixel to a public build, pointing them to the new location under the 'test' setup path instead of 'build'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_aaos-on-pixel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/notifications\" target=\"_blank\">Notifications on Wear OS</a>",
+        "path": "training/wearables/notifications.md",
+        "summary": "Added documentation for AI notification summaries on Wear OS 7.1 and higher. This update details how notifications using `NotificationCompat.MessagingStyle` can be automatically summarized by AI when paired with a compatible phone, outlines requirements for bridging and local notifications, and explains opt-out behavior.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_notifications.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/widgets/get_started\" target=\"_blank\">Get started with widgets</a>",
+        "path": "training/wearables/widgets/get_started.md",
+        "summary": "Updated terminology in the wearable widgets documentation, changing references from 'background brush' to 'background composable' in the warning and tip sections. This ensures accurate API usage guidance for Wearable Glance widgets and prevents visual defects like letterboxing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8e3f80fc_get_started.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-07T15:09:51Z",
     "commit_hash": "c12b8aaa",
     "entries": [

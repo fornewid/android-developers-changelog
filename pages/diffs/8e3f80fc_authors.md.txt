@@ -1,0 +1,15 @@
+diff --git a/docs/blog/authors.md b/docs/blog/authors.md
+index 4278870c..6deefec2 100644
+--- a/docs/blog/authors.md
++++ b/docs/blog/authors.md
+@@ -42,8 +42,8 @@ source: md.txt
+   ###### Developer Relations Engineer
+ 
+   [read_more
+-  5 posts](https://developer.android.com/blog/authors/alice-yuan) [read_more
+-  5 posts](https://developer.android.com/blog/authors/alice-yuan) ![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp) ![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp)
++  6 posts](https://developer.android.com/blog/authors/alice-yuan) [read_more
++  6 posts](https://developer.android.com/blog/authors/alice-yuan) ![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp) ![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp)
+ -
+ 
+   ## [Alon Hetzroni](https://developer.android.com/blog/authors/alon-hetzroni.md.txt)

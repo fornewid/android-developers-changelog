@@ -1,0 +1,73 @@
+diff --git a/docs/games/pgs/console/setup.md b/docs/games/pgs/console/setup.md
+index e7c83d79..0303bf6b 100644
+--- a/docs/games/pgs/console/setup.md
++++ b/docs/games/pgs/console/setup.md
+@@ -131,11 +131,11 @@ link to the Google Cloud.
+ ![Prompt to configure your OAuth consent screen.](https://developer.android.com/static/images/games/pgs/pgs-configure-oauth-instructions.png) **Figure 2.**: Instructions to configure your OAuth consent screen.
+ 
+ Make sure that the consent screen is available to everyone that the game is
+-available to. The final list of scopes needs to include `games`, `games_lite`,
+-and `drive.appdata`; none of these scopes will require app verification. We
+-recommend publishing the consent screen immediately. If that is not possible,
+-you can make the consent screen available to testers to allow them to
+-authenticate to the game.
++available to. The final list of scopes must include `games` and `games_lite`;
++neither scope requires app verification. The legacy `drive.appdata` scope is no
++longer required for Saved Games. We recommend publishing the consent screen
++immediately. If that isn't possible, you can make the consent screen available
++to testers to allow them to authenticate to the game.
+ 
+ If you have completed the setup of the OAuth consent screen, click **Done**.
+ Google Play Console refreshes automatically, and if configuration was successful
+@@ -334,13 +334,19 @@ when setting up your game to use Google Play Games Services.
+     of your game.
+ 
+ 3. Sign your APK with the correct certificate
++
+ :   When linking your Android app to your game in the Play Console,
+-    you must use exactly the same package name and certificate fingerprint that
+-    you used to publish your app. If there is a mismatch, calls to
+-    Google Play Games Services will fail. You should create two client IDs, one with
+-    the release certificate fingerprint and another with the debug certificate
+-    fingerprint, and use the same package name for both. To learn more about how
+-    to specify the signing certificate in the Play Console, see
++    use the exact package name and SHA-1 certificate fingerprint used to sign
++    the build players run. If you distribute through Google Play with Play App
++    Signing, copy the **App signing key certificate (SHA-1)** from
++    **Test and release \> Setup \> App signing** rather than registering
++    only your local debug or upload keystore SHA-1; otherwise, sign-in succeeds
++    locally but fails on Play Store builds with `SIGN_IN_REQUIRED`
++    (code `4`) or `DEVELOPER_ERROR` (code `10`).
++
++    Create separate Android OAuth client IDs for your Play App Signing
++    certificate and your debug or upload certificate using the same package
++    name. For details, see
+     [Signing Your Applications](https://developer.android.com/studio/publish/app-signing.md.txt).
+ 
+ 4. When developing for Android, include the Play Games SDK as a
+@@ -374,6 +380,25 @@ first before you publish your game
+     to publish your changes, see
+     [Publishing your game changes](https://developer.android.com/games/pgs/console/publish.md.txt#publish_game_changes).
+ 
++8. Use the Web application OAuth client ID for server-side access
++:   When calling `requestServerSideAccess` from your game client,
++    pass the **Web application** OAuth 2.0 client ID created for your
++    **Game server** credential---never the Android OAuth client ID. Passing an
++    Android client ID or an unlinked client ID causes the call to fail with
++    `DEVELOPER_ERROR` (code `10`). For setup details, see
++    [Get the server auth
++    code](https://developer.android.com/games/pgs/android/server-access#get-auth-code).
++
++9. Check your OAuth token grant rate quota before launch
++:   Google Cloud projects have a default daily OAuth token grant rate quota
++    for new-user authorizations. Before launching a high-traffic title, running
++    a large promotional campaign, or rolling out Play Games Services v2 to an
++    existing player base, follow
++    [Adjust API
++    usage quotas](https://developer.android.com/games/pgs/console/cloud-platform#adjust-api-quotas) to check your project's OAuth rate limits and submit an
++    [OAuth quota increase request](https://support.google.com/code/contact/oauth_quota_increase) ahead of time to avoid
++    sign-in disruptions during traffic spikes.
++
+ For additional tips, see the
+ [Android troubleshooting guide](https://developer.android.com/games/pgs/android/troubleshooting.md.txt).
+ 

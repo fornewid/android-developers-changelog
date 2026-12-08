@@ -1,0 +1,23 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt.md
+index dd9b0b89..1d48c546 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt.md
+@@ -130,7 +130,7 @@ fun AlertDialogWithConfirmAndDismissGestureDisabledSample() {
+                     // Perform confirm action here
+                     showDialog = false
+                 },
+-                gestureVisibilityThreshold = AlertDialogDefaults.GestureDisabled,
++                gestureEnabled = false,
+             )
+         },
+         dismissButton = {
+@@ -324,8 +324,7 @@ fun AlertDialogWithEdgeButtonOneHandedGestureSample() {
+                     // Perform confirm action here
+                     showDialog = false
+                 },
+-                gestureVisibilityThreshold =
+-                    AlertDialogDefaults.EdgeButtonGestureVisibilityThreshold,
++                gestureEnabled = true,
+             )
+         },
+     )

@@ -1,0 +1,21 @@
+diff --git a/docs/training/cars/testing/aaos-on-pixel.md b/docs/training/cars/testing/aaos-on-pixel.md
+index b666394c..fb097e95 100644
+--- a/docs/training/cars/testing/aaos-on-pixel.md
++++ b/docs/training/cars/testing/aaos-on-pixel.md
+@@ -41,14 +41,14 @@ The following targets have builds available on the
+ ## Flash your device
+ 
+ To flash your device, follow the steps detailed in [Flash with Android Flash
+-Tool](https://source.android.com/docs/setup/build/flash). Make sure you're signed in to the tool using the Google
++Tool](https://source.android.com/docs/setup/test/flash). Make sure you're signed in to the tool using the Google
+ Account that's enrolled in the program, or you won't see the builds. When asked
+ to select a build, select one from [System images](https://developer.android.com/training/cars/testing/aaos-on-pixel.md.txt#system-images) that fits your needs.
+ 
+ ### Return to public build
+ 
+ If you would like to revert your device's software, you can follow the
+-instructions in [Return Pixel to public build](https://source.android.com/docs/setup/build/flash#latest-public-build).
++instructions in [Return Pixel to public build](https://source.android.com/docs/setup/test/flash#latest-public-build).
+ 
+ ## Use the device as an Android Auto receiver
+ 
