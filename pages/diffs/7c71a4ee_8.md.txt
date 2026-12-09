@@ -1,0 +1,46 @@
+diff --git a/docs/blog/latest/8.md b/docs/blog/latest/8.md
+index 4e429162..63946747 100644
+--- a/docs/blog/latest/8.md
++++ b/docs/blog/latest/8.md
+@@ -9,6 +9,12 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Sandhya Mohan's profile](https://developer.android.com/static/blog/assets/Sandhya_Mohan_30435468a9_1PwJsP.webp)](https://developer.android.com/blog/authors/sandhya-mohan.md.txt)[![View Charles Munger's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) 15 Jan 2026 15 Jan 2026 ![](https://developer.android.com/static/blog/assets/as_Otter3feb_2dc12a1b18_ZUOMxT.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [LLM flexibility, Agent Mode improvements, and new agentic experiences in Android Studio Otter 3 Feature Drop](https://developer.android.com/blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md.txt) We are excited to announce that Android Studio Otter 3 Feature Drop is now stable! This feature-packed release brings a huge update to your agentic workflows in Android Studio, and offers you more flexibility and control for how you use AI to help you build Android apps.
++  [Sandhya Mohan](https://developer.android.com/blog/authors/sandhya-mohan.md.txt), [Trevor Johns](https://developer.android.com/blog/authors/trevor-johns.md.txt) • 9 min read
+ - [![View Amrit Sanjeev's profile](https://developer.android.com/static/blog/assets/Amrit_Sanjeev_5215e0d7cc_1hSg6a.webp)](https://developer.android.com/blog/authors/amrit-sanjeev.md.txt)[![View Charles Munger's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) 08 Jan 2026 08 Jan 2026 ![](https://developer.android.com/static/blog/assets/Ultrahumanx_Gi_AS_Banner_1612731319_1Eiopn.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+ 
+   ## [Ultrahuman launches features 15% faster with Gemini in Android Studio](https://developer.android.com/blog/posts/ultrahuman-launches-features-faster-with-gemini-in-android-studio.md.txt)
+@@ -128,12 +134,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/learn-about-our-newest-jetpack-navigation-library-with-the-nav3-spotlight-week.md.txt) Jetpack Navigation 3 is now stable, and using it can help you reduce tech debt, provide better separation of concerns, speed up feature development time, and support new form factors.
+   [Don Turner](https://developer.android.com/blog/authors/don-turner.md.txt) • 1 min read
+-- [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) 25 Nov 2025 25 Nov 2025 ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+-
+-  ## [#WeArePlay: Solving the dinner dilemma - how DELISH KITCHEN empowers 13 million home cooks](https://developer.android.com/blog/posts/we-are-play-solving-the-dinner-dilemma-how-delish-kitchen-empowers-13-million-home-cooks.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/we-are-play-solving-the-dinner-dilemma-how-delish-kitchen-empowers-13-million-home-cooks.md.txt) In our latest #WeArePlay film, which celebrates the people behind apps and games on Google Play, we meet Chiharu - a co-founder of DELISH KITCHEN.
+-  [Robbie McLachlan](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) • 2 min read
+ [arrow_back](https://developer.android.com/blog/latest/7.md.txt)
+ 
+ #### Page 8
+@@ -174,6 +174,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
+ - [#Android Auto](https://developer.android.com/blog/topics/android-auto.md.txt)
+ - [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
++- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)
+ - [#Idling Resources](https://developer.android.com/blog/topics/idling-resources.md.txt)
+ - [#identity](https://developer.android.com/blog/topics/identity.md.txt)
+@@ -219,7 +220,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Android Bench](https://developer.android.com/blog/topics/android-bench.md.txt)
+ - [#Android MCP](https://developer.android.com/blog/topics/android-mcp.md.txt)
+ - [#Gemini Nano](https://developer.android.com/blog/topics/gemini-nano.md.txt)
+-- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
+ - [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
+ - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)

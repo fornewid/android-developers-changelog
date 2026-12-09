@@ -1,0 +1,41 @@
+diff --git a/docs/blog/categories/product-news/18.md b/docs/blog/categories/product-news/18.md
+index 9b2b2fac..6073ad7d 100644
+--- a/docs/blog/categories/product-news/18.md
++++ b/docs/blog/categories/product-news/18.md
+@@ -11,6 +11,17 @@ source: md.txt
+ # Product News
+ 
+ Stay in the loop with the latest updates, feature releases, and behind-the-scenes looks at how we're evolving.
++- [![View Fahd Imtiaz's profile](https://developer.android.com/static/blog/assets/Fahd_Imtiaz_259fcb7c47_Z2vO4ST.webp)](https://developer.android.com/blog/authors/fahd-imtiaz.md.txt) 19 Dec 2025 19 Dec 2025 ![](https://developer.android.com/static/blog/assets/Android_adaptives_festivity_01_blog_f70d48134f_Z103sxP.webp)
++
++  ## [Goodbye Mobile Only, Hello Adaptive: Three essential updates from 2025 for building adaptive apps](https://developer.android.com/blog/posts/goodbye-mobile-only-hello-adaptive.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/goodbye-mobile-only-hello-adaptive.md.txt) In 2025 the Android ecosystem has grown far beyond the phone. Today, developers have the opportunity to reach over 500 million active devices, including foldables, tablets, XR, Chromebooks, and compatible cars.
++  [Fahd Imtiaz](https://developer.android.com/blog/authors/fahd-imtiaz.md.txt) • 2 min read
++  - [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
++  - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
++  - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
++  - [#Android 16](https://developer.android.com/blog/topics/android-16.md.txt)
++  - +2 ↩
+ - [![View Garan Jenkin's profile](https://developer.android.com/static/blog/assets/Garan_Jenkin_0529dbfef9_1KFeue.webp)](https://developer.android.com/blog/authors/garan-jenkin.md.txt) 18 Dec 2025 18 Dec 2025 ![](https://developer.android.com/static/blog/assets/Androidify_Watch_e91b9acf51_Z20RUfq.webp)
+ 
+   ## [Bringing Androidify to Wear OS with Watch Face Push](https://developer.android.com/blog/posts/bringing-androidify-to-wear-os-with-watch-face-push.md.txt)
+@@ -41,17 +52,11 @@ Stay in the loop with the latest updates, feature releases, and behind-the-scene
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/faster-compiles.md.txt) The Android Runtime (ART) team has reduced compile time by 18% without compromising the compiled code or any peak memory regressions. This improvement was part of our 2025 initiative to improve compile time without sacrificing memory usage or the quality of the compiled code.
+   [Santiago Aboy Solanes](https://developer.android.com/blog/authors/santiago-solanes.md.txt), [Vladimír Marko](https://developer.android.com/blog/authors/vladimir-marko.md.txt) • 8 min read
+-- [![View Bennet Manuel's profile](https://developer.android.com/static/blog/assets/Bennet_Manuel_4be9960838_1rYOvj.webp)](https://developer.android.com/blog/authors/bennet-manuel.md.txt)[![View Robert Clifford's profile](https://developer.android.com/static/blog/assets/robert_clifford_a139ee8d05_Z2wbL3d.webp)](https://developer.android.com/blog/authors/robert-clifford.md.txt) 11 Dec 2025 11 Dec 2025 ![](https://developer.android.com/static/blog/assets/a11y_rev_37216d57dc_Z1j9hnk.webp)
+-
+-  ## [Enhancing Android security: Stop malware from snooping on your app data](https://developer.android.com/blog/posts/enhancing-android-security-stop-malware-from-snooping-on-your-app-data.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/enhancing-android-security-stop-malware-from-snooping-on-your-app-data.md.txt) Security is foundational to Android. We partner with you to keep the platform safe and protect user data by offering powerful security tools and features, like Credential Manager and FLAG_SECURE.
+-  [Bennet Manuel](https://developer.android.com/blog/authors/bennet-manuel.md.txt), [Robert Clifford](https://developer.android.com/blog/authors/robert-clifford.md.txt) • 2 min read
+ [arrow_back](https://developer.android.com/blog/categories/product-news/17.md.txt)
+ 
+ #### Page 18
+ 
+-###### of 23
++###### of 24
+ 
+ [arrow_forward](https://developer.android.com/blog/categories/product-news/19.md.txt) Stay in the loop
+ 

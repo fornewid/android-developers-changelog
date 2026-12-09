@@ -1,0 +1,33 @@
+diff --git a/docs/ai/gemini-nano/mlkit-agent-api.md b/docs/ai/gemini-nano/mlkit-agent-api.md
+index 7e5c4827..930a080f 100644
+--- a/docs/ai/gemini-nano/mlkit-agent-api.md
++++ b/docs/ai/gemini-nano/mlkit-agent-api.md
+@@ -60,7 +60,7 @@ requirements before integrating the Agent API.
+ - **Android version** : Android 14 (API level 34) or higher enrolled in the [AICore Developer Preview program](https://developers.google.com/ml-kit/genai/aicore-dev-preview).
+ - **Supported devices** : For a list of supported devices and their Gemini Nano model versions, see [Custom generation and agent device support](https://developers.google.com/ml-kit/genai#prompt-device).
+ - **Minimum SDK** : `minSdk 26` or higher.
+-- **Kotlin**: Kotlin 2.3 or higher.
++- **Kotlin**: Kotlin 2.1.20 or higher.
+ 
+ ### Gradle configuration
+ 
+@@ -69,7 +69,7 @@ Add the `genai-agent` dependency to your module's `build.gradle.kts` file:
+ ```kotlin
+ dependencies {
+     // Gemini Nano agentic workflows
+-    implementation("com.google.mlkit:genai-agent:1.0.0-alpha1")
++    implementation("com.google.mlkit:genai-agent:1.0.0-alpha2")
+ 
+     // Optional: Only required when defining tools using Android AppFunctions
+     implementation("androidx.appfunctions:appfunctions:1.0.0-rc01")
+@@ -79,7 +79,9 @@ dependencies {
+ 
+ While `genai-agent` itself does not require an annotation processor or compiler
+ plugin, defining tools with `androidx.appfunctions` requires the
+-`appfunctions-compiler` KSP plugin.
++`appfunctions-compiler` KSP plugin. Projects that use AppFunctions must also
++meet its [version requirements](https://developer.android.com/ai/appfunctions/add-appfunctions.md.txt#version-compatibility), such as the minimum `compileSdk` and
++Android Gradle Plugin versions.
+ 
+ > [!NOTE]
+ > **Note:** The `AgentRunner.runSingleTurnAsync()` and `AgentSession.runAsync()` methods are main-safe by contract. Heavy tensor computations on the NPU or GPU run on background threads internally, so you can safely collect response flows directly in a ViewModel or Compose UI without manual `flowOn(Dispatchers.IO)`.

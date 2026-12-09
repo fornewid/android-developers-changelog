@@ -1,0 +1,33 @@
+diff --git a/docs/blog/posts/beyond-the-app-google-play-buyer-reach.md b/docs/blog/posts/beyond-the-app-google-play-buyer-reach.md
+index 10d71aea..3c6ce8e5 100644
+--- a/docs/blog/posts/beyond-the-app-google-play-buyer-reach.md
++++ b/docs/blog/posts/beyond-the-app-google-play-buyer-reach.md
+@@ -122,6 +122,13 @@ Continue reading
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md.txt) Today, we're announcing a suite of upgrades to the Google Play Console and beyond, giving you greater visibility into your financial performance and specific, data-backed steps to improve it.
+   [Phalene Gowling](https://developer.android.com/blog/authors/phalene-gowling.md.txt) • 2 min read
++- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
++  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
++  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 04 Dec 2026 04 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_178_The_First_Beta_of_Android_18_DESIGN_Header_and_metadata_6c20f654c2_13fsc9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [The first beta of Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt)
+@@ -132,14 +139,6 @@ Continue reading
+   - [#beta](https://developer.android.com/blog/topics/beta.md.txt)
+   - [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
+   - +1 ↩
+-- [![View Daniel Galpin's profile](https://developer.android.com/static/blog/assets/dgalpin_30033d2d42_16cSIX.webp)](https://developer.android.com/blog/authors/daniel-galpin.md.txt) 03 Dec 2026 03 Dec 2026 ![](https://developer.android.com/static/blog/assets/Strapi_Hero_White_e4dbee04d8_j_D3_SM_0baf8c8115_ZgOTyt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Android 17 QPR2 is live in AOSP](https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp.md.txt) Transparent access to platform code empowers developers, device makers, and the broader Android community to inspect how the OS works, debug edge cases with confidence, and build innovative experiences across an open ecosystem.
+-  [Daniel Galpin](https://developer.android.com/blog/authors/daniel-galpin.md.txt) • 12 min read
+-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+-  - [#aosp](https://developer.android.com/blog/topics/aosp.md.txt)
+ Stay in the loop
+ 
+ 

@@ -1,0 +1,86 @@
+diff --git a/docs/games/pgs/play-games-sidekick-sdk.md b/docs/games/pgs/play-games-sidekick-sdk.md
+index 771c2c85..49078367 100644
+--- a/docs/games/pgs/play-games-sidekick-sdk.md
++++ b/docs/games/pgs/play-games-sidekick-sdk.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/play-games-sidekick-sdk
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/llms.txt
++
+ > [!NOTE]
+ > **Note:** You must complete the [Sidekick SDK registration form](https://forms.gle/HbSayip7NBrTsmL49) to publish APKs on Google Play using the Sidekick SDK.
+ 
+@@ -16,7 +18,8 @@ To add Sidekick SDK, add the `com.google.android.play:sidekick`
+ to your dependencies. Make sure that you include Google's Maven repository
+ ([`maven.google.com`](https://maven.google.com)) as one of your listed repositories.
+ 
+-For example, in your module's `build.gradle.kts` file, add the following:
++For example, in your project's `settings.gradle.kts` file, add Google's Maven
++repository:
+ 
+ ```
+ dependencyResolutionManagement {
+@@ -29,6 +32,9 @@ dependencyResolutionManagement {
+ 
+ <br />
+ 
++Then, in your module's `build.gradle.kts` file, add the
++Sidekick SDK dependency:
++
+ ```
+ dependencies {
+   // Other dependencies
+@@ -36,19 +42,24 @@ dependencies {
+ }
+ ```
+ 
++<br />
++
+ ### Implementation requirements
+ 
+-- **Minimum SDK level:** Sidekick latest version requires a `minSdkVersion` of 23.
+-- **Testing workflow:** Tests can be conducted only through [internal or
+-  closed testing](https://support.google.com/googleplay/android-developer/answer/9845334) tracks using the Google Play Console.
++- **Minimum SDK and runtime requirements:** Compiling with the Sidekick SDK requires a `minSdkVersion` of 23 or higher. At runtime, the Sidekick overlay appears on supported Android devices running Android 13 (API level 33) or higher with 3 GB of RAM or higher when installed from Google Play. For details, see [Software and
++  hardware requirements](https://developer.android.com/games/pgs/play-games-sidekick#software-hardware).
++- **Testing workflow:** Test pre-release builds using [internal or closed
++  testing](https://support.google.com/googleplay/android-developer/answer/9845334) tracks in Google Play Console and [turn on Play Games
++  Sidekick in Play Store developer options](https://developer.android.com/games/pgs/play-games-sidekick#switch-sidekick) on your test device. Before a full production launch, validate metrics with the [5%
++  staged rollout playbook](https://developer.android.com/games/pgs/play-games-sidekick#staged-rollout-playbook).
+ - **Feature disabling:** If you need to disable the feature, you must either deploy your application again after removing the SDK or contact [support](https://play.google.com/console/help-and-support) to request remote disablement.
+ 
+ ### Games using multiple processes
+ 
+-If your game activities run in a separate process (use the `android:process`
+-attribute in your `AndroidManifest.xml`'s `<application>` tags), you must update
+-the manifest by adding the following content providers. No other code changes
+-are needed.
++If your game activities run in a separate process (using the `android:process`
++attribute on `<activity>` elements in your `AndroidManifest.xml`), you must
++update the manifest by adding the following content providers. No other code
++changes are needed.
+ 
+ ```xml
+ <application>
+@@ -72,10 +83,14 @@ are needed.
+ ### Publish on Google Play
+ 
+ - To publish releases on Google Play using the Sidekick SDK, complete the [Sidekick SDK registration form](https://forms.gle/HbSayip7NBrTsmL49). Your game will be approved within 1-2 weeks, after which you can upload releases that have integrated the Sidekick SDK as normal.
+-- Even after completing Sidekick SDK integration, it is necessary to enable the setting in the Play Console. Kindly ensure that **Add Play Games Sidekick to app bundles you upload** is selected. The console will verify the bundle's SDK status without duplicating it.
++- Even after integrating the Sidekick SDK into your APK or app bundle, you must enable Sidekick in Play Console. For first-time setup, go to **Test and release \> Advanced settings \> Play Games
++  Sidekick** and select **Automatically make Sidekick default on for new app
++  bundles you upload** . When creating a release for an app enrolled in Play App Signing with Sidekick enabled at the app level, make sure **Sidekick is
++  on by default** is selected. For legacy APK apps without Play App Signing where Sidekick isn't enabled at the app level, select **Add Play Games
++  Sidekick to app bundles you upload** on the release page. Play Console verifies the release's SDK status without duplicating it.
+ 
+-[![The Add Play Games Sidekick to app bundles you upload checkbox in the Play Console.](https://developer.android.com/static/images/games/pgs/closed_testing.png)](https://developer.android.com/static/images/games/pgs/closed_testing.png) The **Add Play Games Sidekick to app bundles you upload** checkbox (click to enlarge).
++[![The Sidekick is on by default setting in Play Console.](https://developer.android.com/static/images/games/pgs/sidekickon.png)](https://developer.android.com/static/images/games/pgs/sidekickon.png) Select **Sidekick is on by default** in Play Console (click to enlarge).
+ 
+-- If you use the Sidekick SDK to enable Sidekick, you might see a "Play Games Sidekick is off" warning when you upload your bundle. This is expected because the Play Console doesn't inject any code into your bundle.
++- If you use the Sidekick SDK to enable Sidekick, you might see a "Play Games Sidekick is off" status message when you upload your app bundle. This is expected because Play Console doesn't inject code into app bundles that bundle the SDK directly.
+ 
+-[![The Play Games Sidekick is off warning in the Play Console.](https://developer.android.com/static/images/games/pgs/sidekick_warning.png)](https://developer.android.com/static/images/games/pgs/sidekick_warning.png) The **Play Games Sidekick is off warning** checkbox (click to enlarge).
+\ No newline at end of file
++[![The Play Games Sidekick is off status message in Play Console.](https://developer.android.com/static/images/games/pgs/sidekick_warning.png)](https://developer.android.com/static/images/games/pgs/sidekick_warning.png) The **Play Games Sidekick is off** status message in Play Console (click to enlarge).
+\ No newline at end of file

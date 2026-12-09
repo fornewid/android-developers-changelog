@@ -1,0 +1,39 @@
+diff --git a/docs/blog/categories/product-news/23.md b/docs/blog/categories/product-news/23.md
+index 0ab9e04d..32a49e66 100644
+--- a/docs/blog/categories/product-news/23.md
++++ b/docs/blog/categories/product-news/23.md
+@@ -11,6 +11,12 @@ source: md.txt
+ # Product News
+ 
+ Stay in the loop with the latest updates, feature releases, and behind-the-scenes looks at how we're evolving.
++- [![View Mayuri Khinvasara Khabya's profile](https://developer.android.com/static/blog/assets/Mayuri_Khinvasara_Khabya_92848b1e1b_L1YXj.webp)](https://developer.android.com/blog/authors/mayuri-khabya.md.txt) 22 Sep 2025 22 Sep 2025 ![](https://developer.android.com/static/blog/assets/elevating_Media2_20563cb635_5IIEj.webp)
++
++  ## [Elevating media playback: A deep dive into Media3's PreloadManager - Part 2](https://developer.android.com/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md.txt) Welcome to the second installment of our three-part series on media preloading with Media3. This series is designed to guide you through the process of building highly responsive, low-latency media experiences in your Android apps.
++  [Mayuri Khinvasara Khabya](https://developer.android.com/blog/authors/mayuri-khabya.md.txt) • 9 min read
+ - [![View Mayuri Khinvasara Khabya's profile](https://developer.android.com/static/blog/assets/Mayuri_Khinvasara_Khabya_92848b1e1b_L1YXj.webp)](https://developer.android.com/blog/authors/mayuri-khabya.md.txt) 05 Sep 2025 05 Sep 2025 ![](https://developer.android.com/static/blog/assets/elevating_Media_Playback_16bfc9b0d6_Z1RUWJn.webp)
+ 
+   ## [Elevating media playback: Introducing preloading with Media3 - Part 1](https://developer.android.com/blog/posts/elevating-media-playback-introducing-preloading-with-media3-part-1.md.txt)
+@@ -42,19 +48,13 @@ Stay in the loop with the latest updates, feature releases, and behind-the-scene
+   [arrow_forward](https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-2.md.txt) Since launching the Android XR SDK Developer Preview alongside Samsung, Qualcomm, and Unity last year, we've been blown away by all of the excitement we've been hearing from the broader Android community.
+   [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 4 min read
+   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+-- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 12 Dec 2024 12 Dec 2024 ![](https://developer.android.com/static/blog/assets/Android_XR_Unlocked_2a393b1726_OqFlk.webp)
+-
+-  ## [Introducing Android XR SDK Developer Preview](https://developer.android.com/blog/posts/introducing-android-xr-sdk-developer-preview.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/introducing-android-xr-sdk-developer-preview.md.txt) Today, we're launching the developer preview of the Android XR SDK - a comprehensive development kit for Android XR. It's the newest platform in the Android family built for extended reality (XR) headsets (and glasses in the future!).
+-  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 5 min read
+ [arrow_back](https://developer.android.com/blog/categories/product-news/22.md.txt)
+ 
+ #### Page 23
+ 
+-###### of 23
++###### of 24
+ 
+-<button class="adb--button adb--standard adb--filled adb--disabled adb--global-hover-button astro-vnzlvqnm" disabled=""> arrow_forward </button> Stay in the loop
++[arrow_forward](https://developer.android.com/blog/categories/product-news/24.md.txt) Stay in the loop
+ 
+ 
+ Get the latest Android development insights delivered to your inbox

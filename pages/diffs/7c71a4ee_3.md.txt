@@ -1,0 +1,49 @@
+diff --git a/docs/blog/latest/3.md b/docs/blog/latest/3.md
+index a9367e01..f597bd3a 100644
+--- a/docs/blog/latest/3.md
++++ b/docs/blog/latest/3.md
+@@ -9,6 +9,14 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- 3 Authors 24 Aug 2026 24 Aug 2026 ![](https://developer.android.com/static/blog/assets/Android_1_Strapi_6f49d09922_1I8TFC.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [AAOS SDV - Secure by Design](https://developer.android.com/blog/posts/aaos-sdv-secure-by-design.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/aaos-sdv-secure-by-design.md.txt) At Google, we believe our products should be secure by design, which is why we built the Android Automotive Operating System for Software Defined Vehicle (AAOS SDV) on existing, market-proven platforms, leveraging virtualization technologies like Cuttlefish.
++  [Markus Vill](https://developer.android.com/blog/authors/markus-vill.md.txt), [Sean Keys](https://developer.android.com/blog/authors/sean-keys.md.txt), [István Nádor](https://developer.android.com/blog/authors/istvan-nador.md.txt) • 5 min read
++  - [#Android Auto](https://developer.android.com/blog/topics/android-auto.md.txt)
++  - [#Security](https://developer.android.com/blog/topics/security.md.txt)
+ - [![View Blair Harmon's profile](https://developer.android.com/static/blog/assets/unnamed_16_ca18834db7_27tpBh.webp)](https://developer.android.com/blog/authors/blair-harmon.md.txt) 19 Aug 2026 19 Aug 2026 ![](https://developer.android.com/static/blog/assets/ABL_116_Preparing_your_app_for_expanded_memory_limits_strapi_0aac62fa12_1o8xIO.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Preparing your app for broader memory limits](https://developer.android.com/blog/posts/preparing-your-app-for-broader-memory-limits.md.txt)
+@@ -166,13 +174,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+   [arrow_forward](https://developer.android.com/blog/posts/evolving-how-ll-ms-are-measured-for-android-the-next-era-of-android-bench.md.txt) Back in March, we introduced Android Bench---our LLM leaderboard for real-world Android development tasks. Since then, we have enhanced the benchmark based on your feedback, including evaluating open-weight models and adding cost and efficiency dimensions to the leaderboard.
+   [Zoe Lopez-Latorre](https://developer.android.com/blog/authors/zoe-lopez-latorre.md.txt) • 3 min read
+   - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
+-- [![View Steph Pio's profile](https://developer.android.com/static/blog/assets/security_pass_photo_b9ab37d5bf_Z18YGsT.webp)](https://developer.android.com/blog/authors/steph-pio.md.txt) 06 Jul 2026 06 Jul 2026 ![](https://developer.android.com/static/blog/assets/IG_Fund26_Strapi_Header_716b75cbab_RbcqR.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+-
+-  ## [Google Play launches the first Indie Games Fund in Africa](https://developer.android.com/blog/posts/google-play-launches-the-first-indie-games-fund-in-africa.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/google-play-launches-the-first-indie-games-fund-in-africa.md.txt) Google Play is launching the first Indie Games Fund in Africa, investing $1 million to empower 10 indie game studios across Sub-Saharan Africa.
+-  [Steph Pio](https://developer.android.com/blog/authors/steph-pio.md.txt) • 1 min read
+-  - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
+ [arrow_back](https://developer.android.com/blog/latest/2.md.txt)
+ 
+ #### Page 3
+@@ -213,6 +214,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
+ - [#Android Auto](https://developer.android.com/blog/topics/android-auto.md.txt)
+ - [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
++- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)
+ - [#Idling Resources](https://developer.android.com/blog/topics/idling-resources.md.txt)
+ - [#identity](https://developer.android.com/blog/topics/identity.md.txt)
+@@ -258,7 +260,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Android Bench](https://developer.android.com/blog/topics/android-bench.md.txt)
+ - [#Android MCP](https://developer.android.com/blog/topics/android-mcp.md.txt)
+ - [#Gemini Nano](https://developer.android.com/blog/topics/gemini-nano.md.txt)
+-- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
+ - [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
+ - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)

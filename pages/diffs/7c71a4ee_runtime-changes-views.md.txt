@@ -1,0 +1,40 @@
+diff --git a/docs/topic/architecture/views/resources/runtime-changes-views.md b/docs/topic/architecture/views/resources/runtime-changes-views.md
+index 7302046d..73f20312 100644
+--- a/docs/topic/architecture/views/resources/runtime-changes-views.md
++++ b/docs/topic/architecture/views/resources/runtime-changes-views.md
+@@ -28,7 +28,7 @@ language, or preferred theme changes their respective values in the
+ [`Configuration`](https://developer.android.com/reference/android/content/res/Configuration.md.txt) object.
+ 
+ > [!NOTE]
+-> **Note:** Connecting or disconnecting external peripherals and multi-tasking are more common on [large screen devices](https://developer.android.com/large-screens) such as tablets, foldables, or ChromeOS. Configuration changes can occur more often in those devices due to their flexibility.
++> **Note:** Connecting or disconnecting external peripherals and multi-tasking are more common on [large screen devices](https://developer.android.com/adaptive-apps) such as tablets, foldables, or ChromeOS. Configuration changes can occur more often in those devices due to their flexibility.
+ 
+ These parameters usually require large enough changes to your application's UI
+ that the Android platform has a purpose-built mechanism for when they change.
+@@ -63,7 +63,7 @@ remaining references to it or its contained objects are stale. They can cause
+ bugs, memory leaks, and crashes.
+ 
+ > [!NOTE]
+-> **Note:** `Activity` recreation due to configuration changes is only one of the cases in which the system might destroy an `Activity` and recreate it later. For more information, read about the [`Activity` lifecycle](https://developer.android.com/guide/components/activities/intro-activities.md.txt#mtal).
++> **Note:** `Activity` recreation due to configuration changes is only one of the cases in which the system might destroy an `Activity` and recreate it later. For more information, read about the [`Activity` lifecycle](https://developer.android.com/guide/components/activities/intro-activities.md.txt#managing-activity).
+ 
+ ## User expectations
+ 
+@@ -90,7 +90,7 @@ and while it is in the background. These actions include:
+ - Connecting or disconnecting a dock
+ 
+ > [!NOTE]
+-> **Note:** Historically, you could prevent some of these configuration changes by restricting supported aspect ratios and orientations or disabling resizing. In Android 12L (API level 32) and higher, an app that has added these restrictions enters a [compatibility mode](https://developer.android.com/guide/practices/enhanced-letterboxing) if it does not directly support the current device state. If an app has added these restrictions to avoid `Activity` recreation, make sure that the app functions correctly and that it does not lose state when unlocking those restrictions to make full use of the screen on all devices.
++> **Note:** Historically, you could prevent some of these configuration changes by restricting supported aspect ratios and orientations or disabling resizing. In Android 12L (API level 32) and higher, an app that has added these restrictions enters a [compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt) if it does not directly support the current device state. If an app has added these restrictions to avoid `Activity` recreation, make sure that the app functions correctly and that it does not lose state when unlocking those restrictions to make full use of the screen on all devices.
+ 
+ There are three primary approaches you can take to preserve relevant state
+ through `Activity` recreation. Which to use depends on the type of state you
+@@ -182,7 +182,7 @@ To provide a good user experience, observe the following best practices:
+ ## Handle size-based config changes
+ 
+ Size-based configuration changes can happen at any time and are more likely
+-when your app runs on a [large screen](https://developer.android.com/guide/topics/large-screens/get-started-with-large-screens) device where users can enter
++when your app runs on a [large screen](https://developer.android.com/guide/topics/large-screens) device where users can enter
+ [multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt#config). They expect your app to work well in that
+ environment.
+ 

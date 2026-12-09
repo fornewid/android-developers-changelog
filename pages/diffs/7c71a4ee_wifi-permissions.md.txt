@@ -1,0 +1,22 @@
+diff --git a/docs/develop/connectivity/wifi/wifi-permissions.md b/docs/develop/connectivity/wifi/wifi-permissions.md
+index 97065f36..a643e143 100644
+--- a/docs/develop/connectivity/wifi/wifi-permissions.md
++++ b/docs/develop/connectivity/wifi/wifi-permissions.md
+@@ -33,7 +33,7 @@ ever derives location information from Wi-Fi APIs; if not, you should strongly
+ assert that. To make this assertion, set the `usesPermissionFlags` attribute to
+ `neverForLocation` in your app's manifest file, as shown in the following code
+ snippet. This process is similar to how you [assert that Bluetooth device
+-information is never used for location](https://developer.android.com/guide/topics/connectivity/bluetooth/permissions#assert-never-for-location):
++information is never used for location](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions#assert-never-for-location):
+ 
+ ```xml
+ <manifest ...>
+@@ -58,7 +58,7 @@ Also, because the `NEARBY_WIFI_DEVICES` permission is available only on
+ Android 13 and higher, you should keep any declarations for
+ [`ACCESS_FINE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission.md.txt#ACCESS_FINE_LOCATION) to provide backward compatibility in your app.
+ However, as long as your app doesn't otherwise rely on [precise location
+-information](https://developer.android.com/training/location/permissions#accuracy), you can set the maximum SDK version of this permission to `32`,
++information](https://developer.android.com/develop/sensors-and-location/location/permissions#accuracy), you can set the maximum SDK version of this permission to `32`,
+ as shown in the following code snippet:
+ 
+ ```xml

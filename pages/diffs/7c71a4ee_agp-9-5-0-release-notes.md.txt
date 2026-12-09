@@ -1,0 +1,13 @@
+diff --git a/docs/build/releases/agp-9-5-0-release-notes.md b/docs/build/releases/agp-9-5-0-release-notes.md
+index 47c72b22..2949d1c7 100644
+--- a/docs/build/releases/agp-9-5-0-release-notes.md
++++ b/docs/build/releases/agp-9-5-0-release-notes.md
+@@ -52,7 +52,7 @@ notes](https://developer.android.com/studio/preview/backup-restore-testing-relea
+ 
+ ### Android Gradle plugin 9.5.2
+ 
+-Fixed Issues **Android Gradle Plugin** [Issue #581925548](https://issuetracker.google.com/issues/581925548) Fat aars with multiple nested jars fail to merge Java resources starting in 9.5 [Issue #582417470](https://issuetracker.google.com/issues/582417470) Android app will soon fail under Isolated Projects with \`implementation(project(...))\`
++Fixed Issues **Android Gradle Plugin** [Issue #581925548](https://issuetracker.google.com/issues/581925548) Fat aars with multiple nested jars fail to merge Java resources starting in 9.5 [Issue #582417470](https://issuetracker.google.com/issues/582417470) Android app will soon fail under Isolated Projects with \`implementation(project(...))\` [Issue #572377862](https://issuetracker.google.com/issues/572377862) AGP 9.5.0-alpha09: generate\<Variant\>ComposePreviewRunfiles throws at configuration for Compose apps with default unit test settings, breaking tasks --all
+ 
+ ### Android Gradle plugin 9.5.1
+ 

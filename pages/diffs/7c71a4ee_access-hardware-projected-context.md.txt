@@ -1,0 +1,170 @@
+diff --git a/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md b/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md
+index 510cdd3c..3f4c5b46 100644
+--- a/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md
++++ b/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md
+@@ -224,13 +224,6 @@ First, monitor device connectivity and initialize
+ @SuppressLint("RestrictedApi")
+ fun setUpGlassesCamera(activity: ComponentActivity) {
+     monitorProjectedDeviceConnectivity(activity) { projectedContext ->
+-        val cameraManager = projectedContext.getSystemService(CameraManager::class.java)
+-            ?: run {
+-                Log.e(TAG, "CameraManager not available on projected context")
+-                return@monitorProjectedDeviceConnectivity null
+-            }
+-
+-        // `setRepeatingStreamForced()` is currently internal but will be public soon.
+         val cameraConfig = CameraXConfig.Builder
+             .fromConfig(Camera2Config.defaultConfig())
+             .setRepeatingStreamForced(false)
+@@ -245,14 +238,12 @@ fun setUpGlassesCamera(activity: ComponentActivity) {
+             return@monitorProjectedDeviceConnectivity null
+         }
+ 
+-        // Set up the listener to react to camera availability changes asynchronously.
+-        val availabilityCallback = registerAvailabilityListener(
+-            cameraManager = cameraManager,
++        // Listen for camera additions/removals.
++        val presenceListener = registerPresenceListener(
+             cameraProvider = cameraProvider,
+             executor = ContextCompat.getMainExecutor(activity),
+-            onCameraAvailable = { cameraId ->
+-                // Delegate camera selection, resolution querying, and use-case binding.
+-                bindGlassesImageCapture(cameraProvider, cameraId, activity)
++            onCameraAdded = { cameraIdentifier ->
++                bindGlassesImageCapture(cameraProvider, cameraIdentifier, activity)
+             }
+         )
+ 
+@@ -261,7 +252,7 @@ fun setUpGlassesCamera(activity: ComponentActivity) {
+         return@monitorProjectedDeviceConnectivity {
+             Log.i(TAG, "Projected camera setup scope ended. Tearing down resources...")
+             try {
+-                cameraManager.unregisterAvailabilityCallback(availabilityCallback)
++                cameraProvider.removeCameraPresenceListener(presenceListener)
+             } finally {
+                 cameraProvider.unbindAll()
+             }
+@@ -279,31 +270,29 @@ removed:
+ 
+ ```kotlin
+ @OptIn(ExperimentalCameraProviderConfiguration::class)
+-fun registerAvailabilityListener(
+-    cameraManager: CameraManager,
++fun registerPresenceListener(
+     cameraProvider: LifecycleCameraProvider,
+     executor: Executor,
+-    onCameraAvailable: (cameraId: String) -> Unit
+-): CameraManager.AvailabilityCallback {
+-    val callback = object : CameraManager.AvailabilityCallback() {
+-        override fun onCameraAvailable(cameraId: String) {
+-            super.onCameraAvailable(cameraId)
+-            Log.i(TAG, "Glasses camera available (ID: $cameraId). Binding use case...")
+-            // Fires only after the OS finishes re-registering the glasses' camera.
+-            // Pass the fresh cameraId directly---never cache it, as it may change when recreated.
+-            onCameraAvailable(cameraId)
++    onCameraAdded: (cameraIdentifier: CameraIdentifier) -> Unit
++): CameraPresenceListener {
++    val listener = object : CameraPresenceListener {
++        override fun onCamerasAdded(cameraIdentifiers: Set<CameraIdentifier>) {
++            // CameraProvider.availableCameraInfos is already updated when this fires,
++            // so the onCameraAdded callback can look up and bind the camera immediately.
++            val cameraIdentifier = cameraIdentifiers.firstOrNull() ?: return
++            Log.i(TAG, "Glasses camera added ($cameraIdentifier). Binding use case...")
++            onCameraAdded(cameraIdentifier)
+         }
+ 
+-        override fun onCameraUnavailable(cameraId: String) {
+-            super.onCameraUnavailable(cameraId)
+-            Log.i(TAG, "Glasses camera unavailable (ID: $cameraId). Releasing resources...")
+-            // Gracefully release the pipeline when the projected camera becomes unavailable.
++        override fun onCamerasRemoved(cameraIdentifiers: Set<CameraIdentifier>) {
++            Log.i(TAG, "Glasses camera removed ($cameraIdentifiers). Releasing resources...")
++            // Tracks camera presence rather than in-use state, so this only fires on removal.
+             cameraProvider.unbindAll()
+         }
+     }
+ 
+-    cameraManager.registerAvailabilityCallback(executor, callback)
+-    return callback
++    cameraProvider.addCameraPresenceListener(executor, listener)
++    return listener
+ }
+ ```
+ 
+@@ -315,34 +304,33 @@ Next, select the glasses' camera from [`availableCameraInfos`](https://developer
+ 
+ ```kotlin
+ /**
+- * Selects the projected camera matching dynamic [cameraId] from
++ * Selects the projected camera matching [cameraIdentifier] from
+  * [LifecycleCameraProvider.availableCameraInfos], verifies availability, and binds an
+- * [ImageCapture] use case targeting a 16:9 resolution to [lifecycleOwner].
++ * [ImageCapture] use case targeting an example 16:9 resolution to [lifecycleOwner].
+  *
+  * Note: Depending on your application's needs, [ImageCapture] can be swapped out for other
+  * standard CameraX use cases:
+- * - Use [ImageAnalysis] for real-time streaming workloads (e.g., OCR, AI vision, or VPS).
+- * - Use [VideoCapture] for video recording pipelines.
++ * - Use [ImageAnalysis](https://developer.android.com/reference/androidx/camera/core/ImageAnalysis) for real-time streaming workloads (e.g., OCR, AI vision, or VPS).
++ * - Use [`VideoCapture`](https://developer.android.com/reference/androidx/camera/video/VideoCapture) for video recording pipelines.
+  */
+-@OptIn(ExperimentalCamera2Interop::class, ExperimentalCameraProviderConfiguration::class)
++@OptIn(ExperimentalCameraProviderConfiguration::class)
+ fun bindGlassesImageCapture(
+     cameraProvider: LifecycleCameraProvider,
+-    cameraId: String,
++    cameraIdentifier: CameraIdentifier,
+     lifecycleOwner: LifecycleOwner,
+     preferredResolution: Size = Size(1920, 1080)
+ ): ImageCapture? {
+     return try {
+-        // Discover available cameras dynamically via `availableCameraInfos`
+-        // Narrow it down by the dynamic `cameraId` because the projected camera's ID may
+-        // change when recreated
++        // Discover available cameras dynamically via `availableCameraInfos` and match by
++        // CameraIdentifier because the projected camera's ID may change when recreated.
+         val cameraInfo = cameraProvider.availableCameraInfos.firstOrNull { info ->
+-            Camera2CameraInfo.from(info).cameraId == cameraId
++            cameraIdentifier.isOf(info)
+         }
+ 
+         // Pre-binding check: Verify the selected camera is registered and available on the device.
+         // The projected camera may be unavailable (for example, if the user took off the glasses).
+         if (cameraInfo == null) {
+-            Log.w(TAG, "Glasses camera (ID: $cameraId) is not currently available.")
++            Log.w(TAG, "Glasses camera ($cameraIdentifier) is not currently available.")
+             return null
+         }
+         val cameraSelector = cameraInfo.cameraSelector
+@@ -364,26 +352,13 @@ fun bindGlassesImageCapture(
+ 
+         // Unbind any previously bound use cases before rebinding to the lifecycle owner.
+         cameraProvider.unbindAll()
+-
+-        // Bind the configured use case. You can swap `imageCapture` out for an `ImageAnalysis`
+-        // (e.g., from `setupCameraStreamingFps`) or `VideoCapture` instance here to match your use case.
+-        // `bindToLifecycle()` can throw IllegalArgumentException if use cases
+-        // are incompatible, or IllegalStateException if the LifecycleOwner is destroyed.
+-        cameraProvider.bindToLifecycle(
+-            lifecycleOwner,
+-            cameraSelector,
+-            imageCapture
+-        )
+-        Log.i(TAG, "ImageCapture successfully bound for camera ID $cameraId")
++        cameraProvider.bindToLifecycle(lifecycleOwner, cameraSelector, imageCapture)
+         imageCapture
+-    } catch (exc: CameraInfoUnavailableException) {
+-        Log.e(TAG, "Unable to access camera info for ID $cameraId", exc)
+-        null
+-    } catch (exc: IllegalArgumentException) {
+-        Log.e(TAG, "Invalid camera configuration or use case combination for ID $cameraId", exc)
++    } catch (e: CameraInfoUnavailableException) {
++        Log.e(TAG, "Unable to query camera availability", e)
+         null
+-    } catch (exc: IllegalStateException) {
+-        Log.e(TAG, "Camera is already bound to another lifecycle or closed", exc)
++    } catch (e: IllegalArgumentException) {
++        Log.e(TAG, "Failed to bind ImageCapture use case to lifecycle", e)
+         null
+     }
+ }

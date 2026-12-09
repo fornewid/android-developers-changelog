@@ -1,0 +1,13 @@
+diff --git a/docs/kotlin/flow.md b/docs/kotlin/flow.md
+index e5a03246..176d12df 100644
+--- a/docs/kotlin/flow.md
++++ b/docs/kotlin/flow.md
+@@ -37,7 +37,7 @@ intermediaries, and producer](https://developer.android.com/static/images/kotlin
+ 
+ <br />
+ 
+-In Android, a *[repository](https://developer.android.com/jetpack/guide/data-layer#architecture)* typically streams UI data from
++In Android, a *[repository](https://developer.android.com/topic/architecture/data-layer.md.txt#architecture)* typically streams UI data from
+ local databases (Room) or cloud backends (like [Firebase](https://firebase.google.com/products-build#store-and-sync-app-data-at-global-scale-without-managing-servers)) with the UI
+ acting as the consumer of the data. Conversely, the UI can produce user input
+ events for other layers to consume. Intermediate layers (such as instances of

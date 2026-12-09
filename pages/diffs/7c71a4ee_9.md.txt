@@ -1,0 +1,46 @@
+diff --git a/docs/blog/latest/9.md b/docs/blog/latest/9.md
+index e4218ec9..77edab8d 100644
+--- a/docs/blog/latest/9.md
++++ b/docs/blog/latest/9.md
+@@ -9,6 +9,12 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) 25 Nov 2025 25 Nov 2025 ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
++
++  ## [#WeArePlay: Solving the dinner dilemma - how DELISH KITCHEN empowers 13 million home cooks](https://developer.android.com/blog/posts/we-are-play-solving-the-dinner-dilemma-how-delish-kitchen-empowers-13-million-home-cooks.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/we-are-play-solving-the-dinner-dilemma-how-delish-kitchen-empowers-13-million-home-cooks.md.txt) In our latest #WeArePlay film, which celebrates the people behind apps and games on Google Play, we meet Chiharu - a co-founder of DELISH KITCHEN.
++  [Robbie McLachlan](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) • 2 min read
+ - [![View Ben Weiss's profile](https://developer.android.com/static/blog/assets/1_1_U4_K_Lr4r_A_Kx_Pq0_Crp_L3vr_Q_a4d1920594_2fRTbq.webp)](https://developer.android.com/blog/authors/ben-weiss.md.txt)[![View Charles Munger's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/sara-hamilton.md.txt) 21 Nov 2025 21 Nov 2025 ![](https://developer.android.com/static/blog/assets/performance_Week12_b8eed5b989_RfccU.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
+ 
+   ## [Fully Optimized: Wrapping up Performance Spotlight Week](https://developer.android.com/blog/posts/fully-optimized-wrapping-up-performance-spotlight-week.md.txt)
+@@ -127,12 +133,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/red-bus-uses-gemini-flash-via-firebase-ai-logic-to-boost-the-length-of-customer-reviews-by-57.md.txt) As the world's largest online bus ticketing platform, redBus serves millions of travelers across India, Southeast Asia, and Latin America.
+   [Thomas Ezan](https://developer.android.com/blog/authors/thomas-ezan.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) • 3 min read
+-- [![View Stevan Silva's profile](https://developer.android.com/static/blog/assets/Stevan_Silva_7661118077_ZaY4rR.webp)](https://developer.android.com/blog/authors/stevan-silva.md.txt) 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/how_Calm_edf30223a8_Z7VLxu.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+-
+-  ## [How Calm Reimagined Mindfulness for Android XR](https://developer.android.com/blog/posts/how-calm-reimagined-mindfulness-for-android-xr.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/how-calm-reimagined-mindfulness-for-android-xr.md.txt) Calm is a leading mental health and wellness company with over 180 million downloads. When they started their development for Android XR, their core engineering team was able to build their first functional XR orbiter menus on Day 1 and a core experience in just two weeks.
+-  [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 4 min read
+ [arrow_back](https://developer.android.com/blog/latest/8.md.txt)
+ 
+ #### Page 9
+@@ -173,6 +173,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
+ - [#Android Auto](https://developer.android.com/blog/topics/android-auto.md.txt)
+ - [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
++- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)
+ - [#Idling Resources](https://developer.android.com/blog/topics/idling-resources.md.txt)
+ - [#identity](https://developer.android.com/blog/topics/identity.md.txt)
+@@ -218,7 +219,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Android Bench](https://developer.android.com/blog/topics/android-bench.md.txt)
+ - [#Android MCP](https://developer.android.com/blog/topics/android-mcp.md.txt)
+ - [#Gemini Nano](https://developer.android.com/blog/topics/gemini-nano.md.txt)
+-- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
+ - [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
+ - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)

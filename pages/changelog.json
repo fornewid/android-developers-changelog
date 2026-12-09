@@ -1,5 +1,779 @@
 [
   {
+    "date": "2026-12-09T15:11:13Z",
+    "commit_hash": "7c71a4ee",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/play/play-billing-library-version-upgrade/references/migration-logic\" target=\"_blank\">Play Billing</a>",
+        "path": "agents/skills/play/play-billing-library-version-upgrade/references/migration-logic.md",
+        "summary": "Updated the Play Billing Library migration documentation to include v9.2+ changes. This adds details on item-level purchase products deprecations and replacements (handling nullable `Boolean` for `isAutoRenewing()`), as well as new v9.2 features like In-App Subscription Management, Cross-Sell support, and Subscription Plan Transitions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_migration-logic.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/play/play-billing-library-version-upgrade/references/version-checklist\" target=\"_blank\">Play Billing</a>",
+        "path": "agents/skills/play/play-billing-library-version-upgrade/references/version-checklist.md",
+        "summary": "Added a new checklist item for Play Billing Library version 9.2.1+ covering item-level purchase products. It instructs developers to replace deprecated `Purchase` methods (like `getProducts()`, `getQuantity()`, and `isAutoRenewing()`) with the new `Purchase.getProductsList()` and `Purchase.Product` getters, while properly handling the nullable `Boolean` return type of `Purchase.Product.isAutoRenewing()` for one-time versus auto-renewing products.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_version-checklist.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/AnimatedTextSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/AnimatedTextSample.kt.md",
+        "summary": "Changed the lambda definition to a standard function declaration for the animation trigger in the AnimatedTextSample code snippet, improving code readability and adhering better to Kotlin conventions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_AnimatedTextSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai/gemini-nano/mlkit-agent-api\" target=\"_blank\">Build agentic workflows with Gemini Nano</a>",
+        "path": "ai/gemini-nano/mlkit-agent-api.md",
+        "summary": "Updated the ML Kit Agent API documentation to reflect the new `genai-agent:1.0.0-alpha2` release and lowered the Kotlin requirement from version 2.3 to 2.1.20 or higher. Additionally, added important version compatibility requirements for projects utilizing the `appfunctions-compiler` KSP plugin.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_mlkit-agent-api.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android Developers' Blog</a>",
+        "path": "blog.md",
+        "summary": "Updated the blog documentation to include a new post about the ML Kit Decisions API (Alpha) powered by Gemini Nano 4 and Android AICore, while removing an older post regarding Google Play's large screen and foldables quality standards for games.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/david-chou\" target=\"_blank\">David Chou</a>",
+        "path": "blog/authors/david-chou.md",
+        "summary": "Updated the author profile for David Chou to include a second post announcing the new ML Kit Decisions API (Alpha), built on Gemini Nano 4 and Android AICore. This addition keeps the developer documentation current with the latest on-device machine learning releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_david-chou.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/stevan-silva\" target=\"_blank\">Stevan Silva</a>",
+        "path": "blog/authors/stevan-silva.md",
+        "summary": "Updated the Stevan Silva author profile documentation page to convert relative HTML and internal links into absolute Markdown-compatible paths with `.md.txt` extensions, improving cross-referencing and indexing for LLM documentation scrapers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_stevan-silva.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news.md",
+        "summary": "The product news documentation was updated to include the new ML Kit Decisions API (Alpha) blog post by David Chou, powered by Gemini Nano and Android AICore. Additionally, an older post regarding the Jetpack Compose November '26 release was removed, and the total page count for the product news section was incremented from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_product-news.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/10\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/10.md",
+        "summary": "Updated the Product News category page to introduce the new Android Performance Analyzer (APA) post, removed an older post regarding building native Android apps in Google AI Studio, and updated the total page count to 24. This change ensures developers stay informed about the latest profiling tools and ecosystem updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/11\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/11.md",
+        "summary": "Updated the Product News category page to include a new blog post about building native Android apps in Google AI Studio using Kotlin and Jetpack Compose, removed an older post regarding experimental hybrid inference, and adjusted the total page count to reflect 24 pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/12\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/12.md",
+        "summary": "The product news documentation was updated to include a new blog post entry regarding experimental hybrid inference and new Gemini models for Android by Thomas Ezan, and the total page count was adjusted from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_12.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/13\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/13.md",
+        "summary": "The product news documentation was updated to include the announcement of Gemma 4 in the AICore Developer Preview by authors Caren Chang and David Chou, while removing an older post regarding Android 17 location privacy tools. Additionally, the total page count for the product news category was incremented from 23 to 24 pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_13.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/14\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/14.md",
+        "summary": "Updated the Product News category page to include a new post about location privacy improvements in Android 17 by Robert Clifford, removed an older post regarding AutoFDO kernel performance by Yabin Cui, and updated the total page count from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_14.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/15\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/15.md",
+        "summary": "The product news blog index was updated to include a new post about bringing Automatic Feedback-Directed Optimization (AutoFDO) to the Android kernel by Yabin Cui, while removing an older post regarding the Android 17 Beta 2 release. Additionally, the total page count for the product news category was incremented from 23 to 24 pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_15.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/16\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/16.md",
+        "summary": "The product news documentation was updated to include the announcement for the Second Beta of Android 17, highlighting ongoing improvements in privacy, security, and performance. Additionally, an older post regarding ML Kit's GenAI Prompt API was removed, and the total page count was updated from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/17\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/17.md",
+        "summary": "The product news blog index was updated to include a new post about Automated Prompt Optimization (APO) for ML Kit's GenAI Prompt API, removed an older post regarding adaptive apps from December 2025, and updated the total page count pagination metadata from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/18\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/18.md",
+        "summary": "Updated the product news listing page (page 18) to include a new blog post about adaptive apps (\"Goodbye Mobile Only, Hello Adaptive\") by Fahd Imtiaz, removed an older security post, and updated the total page count from 23 to 24. This matters as it keeps the developer blog index synchronized with the latest published articles and pagination metrics.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_18.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/19\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/19.md",
+        "summary": "Added a new blog post entry titled 'Enhancing Android security: Stop malware from snooping on your app data' authored by Bennet Manuel and Robert Clifford, and updated the total page count metadata from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_19.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/2\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/2.md",
+        "summary": "Added a new blog post entry for the Jetpack Compose November '26 release by Meghan Mehta, updated the total page count from 23 to 24, and removed an older post regarding Android Studio AI agents integration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/20\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/20.md",
+        "summary": "The product news blog index was updated to include a new post regarding updates to the Play Integrity API (\"Stronger threat detection, simpler integration: Protect your growth with the Play Integrity API\"), removed an older post about Health Connect Jetpack v1.1.0, and updated the total page count from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_20.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/21\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/21.md",
+        "summary": "Updated the product news blog listing on page 21 by adding the announcement for Health Connect Jetpack v1.1.0, removing an older post about Dynamic App Links, and adjusting the total page count to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_21.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/22\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/22.md",
+        "summary": "Updated the Product News blog category page by adding a new post about 'Dynamic App Links: Elevating your Android deep linking' by Ran Mor, removing an older post about Media3's PreloadManager, and updating the total page count from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_22.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/23\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/23.md",
+        "summary": "Added a new blog post entry for 'Elevating media playback: A deep dive into Media3's PreloadManager - Part 2' by Mayuri Khinvasara Khabya, removed an older Android XR SDK Developer Preview post, and updated the total page count for the product news category to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_23.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/24\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/24.md",
+        "summary": "This new product news page introduces the developer preview of the Android XR SDK for extended reality headsets and glasses. It matters because it marks the official entry of Android into the XR development ecosystem.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/3\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/3.md",
+        "summary": "Updated the Product News category page by adding a new blog post entry regarding the stable release of Android Studio Rabbit 2 with AI agent integrations, removing an older post about Google Play subscriptions, and updating the total page count from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/4\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/4.md",
+        "summary": "Updated the Product News blog category page by adding a new post about Google Play subscriptions by Sheenam Mittal, removing an older post regarding ADB Wi-Fi 2.0, and updating the total page count to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/5\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/5.md",
+        "summary": "Updated the product news blog listing by adding a post on ADB Wi-Fi 2.0 wireless debugging improvements, removing an older Jetpack XR SDK beta post, and updating the total page count to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/6\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/6.md",
+        "summary": "The product news blog index was updated to include the announcement that Jetpack XR SDK core libraries have reached beta. Additionally, an older post regarding Samsung Galaxy device optimization was removed from this page, and the total pagination count was incremented from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/7\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/7.md",
+        "summary": "Added a new blog post entry regarding app optimization for the latest Samsung Galaxy foldable and wearable devices announced at Galaxy Unpacked, removed an older post about building a mixed-reality tour guide, and updated the total page count from 23 to 24 in the Product News category documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/8\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/8.md",
+        "summary": "The product news blog category page was updated to include a new post about building mixed-reality tour guides using Android XR, the Geospatial API, and Gemini, while removing an older post about Android Studio I/O Edition. Additionally, the total page count indicator was adjusted from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/9\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/9.md",
+        "summary": "Updated the product news blog listing on page 9 to include a new post regarding Android Studio I/O Edition features for the agentic era, removed an older post about the Android Performance Analyzer, and updated the total page count from 23 to 24.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest.md",
+        "summary": "The Android developer blog index was updated to feature the new ML Kit Decisions API (Alpha) announcement by David Chou, powered by Gemini Nano 4 and Android AICore. Additionally, older posts like the contacts permissions update were removed from the immediate view, and topic filters were adjusted.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_latest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "Updated the latest Android blog documentation by adding a new case study about Calm reimagining mindfulness for Android XR, removing an older post regarding Jetpack WindowManager 1.5 stable release, and adjusting the positioning of the ML Kit topic tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "Added a new blog post announcement for the stable release of Jetpack WindowManager 1.5 to the latest updates page, along with minor adjustments to the topic tags list (including repositioning the ML Kit tag).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/2\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/2.md",
+        "summary": "The latest Android blog documentation updates include a new product news post detailing changes to contact management (highlighting that apps targeting the upcoming Android release will no longer directly write to contacts using the WRITE_CONTACTS permission), the removal of an older post regarding AAOS SDV security, and minor topic tag adjustments such as the relocation of the ML Kit tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "The latest blog updates page was updated to include a new post regarding Android Automotive OS (AAOS) Software Defined Vehicles (SDV) and its security-by-design architecture. Additionally, an older post about the Indie Games Fund in Africa was removed, and topic tags such as ML Kit were reorganized.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "Updated the latest blog listings to include an announcement about Google Play launching its first Indie Games Fund in Africa, removed an older post regarding adaptive development for the expanding Android ecosystem, and adjusted topic tag placements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "The latest documentation updates add a new blog post regarding adaptive development for the expanding Android ecosystem in connection with Android 17, remove an older post about testing multi-device interactions with the Android Emulator, and update the topic tags list by reordering the ML Kit tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "Updated the latest Android blog post listings by adding a new article on testing multi-device interactions with the Android Emulator by Steven Jenkins, removing an older post regarding Media3 PreloadManager usage by Instagram and Facebook, and adjusting topic tags like ML Kit.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "The latest Android blog documentation page has been updated to include a new case study on how Instagram and Facebook leverage the Media3 PreloadManager for instant video playback. Additionally, older entries were pruned, and topic tags such as ML Kit were reorganized.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "Updated the latest blog listings to include the Android Studio Otter 3 Feature Drop announcement focusing on LLM flexibility and agentic workflows, while removing an older #WeArePlay community post and adjusting topic tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/9\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/9.md",
+        "summary": "Updated the blog index page (Page 9) by adding a new #WeArePlay feature about DELISH KITCHEN, removing an older post entry regarding Calm and Android XR, and adjusting the topic tag order to include #ML Kit.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/a-new-era-for-choice-and-openness\" target=\"_blank\">A new era for choice and openness</a>",
+        "path": "blog/posts/a-new-era-for-choice-and-openness.md",
+        "summary": "Updated the 'Continue reading' blog recommendations section by adding a new post entry for the ML Kit Decisions API (Alpha) and removing an older entry regarding Android developer verification. This keeps the related articles list fresh and relevant for developers browsing the documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_a-new-era-for-choice-and-openness.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations\" target=\"_blank\">Accelerating your insights with faster, smarter monetization data and recommendations</a>",
+        "path": "blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a new recommendation for the ML Kit Decisions API (Alpha) article by David Chou, and removed the older entry for Android 17 QPR2. This keeps the related reading list fresh and relevant for developers exploring the latest Android and machine learning features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-intelligence-system-in-app-agents-ads\" target=\"_blank\">What's new in intelligent apps at the Android Developer Summit</a>",
+        "path": "blog/posts/android-intelligence-system-in-app-agents-ads.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to replace an older post reference with a new article about the ML Kit Decisions API (Alpha) built on Gemini Nano 4 and Android AICore, helping developers keep track of the latest on-device machine learning tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_android-intelligence-system-in-app-agents-ads.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-studio-otter-2-feature-drop-is-stable\" target=\"_blank\">Android Studio Otter 2 Feature Drop is stable!</a>",
+        "path": "blog/posts/android-studio-otter-2-feature-drop-is-stable.md",
+        "summary": "The 'Continue reading' section of the Android Studio Otter 2 Feature Drop stable blog post was updated to replace a related article card about the Android 18 Beta with a new article announcement regarding the ML Kit Decisions API powered by Gemini Nano 4 and Android AICore. This keeps the recommended reading list aligned with the latest relevant developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_android-studio-otter-2-feature-drop-is-stable.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview\" target=\"_blank\">Announcing Gemma 4 in the AICore Developer Preview</a>",
+        "path": "blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md",
+        "summary": "Updated the \"Continue reading\" section of the Gemma 4 documentation to include a new related article about the ML Kit Decisions API (Alpha) powered by Gemini Nano 4 and Android AICore, while removing an older reference to the Android 18 beta.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_announcing-gemma-4-in-the-ai-core-developer-preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/beyond-the-app-google-play-buyer-reach\" target=\"_blank\">Beyond the app: Expanding buyer reach across new surfaces with Google Play</a>",
+        "path": "blog/posts/beyond-the-app-google-play-buyer-reach.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a new recommendation for the ML Kit Decisions API post and remove an older reference to the Android 17 QPR2 release, keeping the suggested reading list current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_beyond-the-app-google-play-buyer-reach.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha\" target=\"_blank\">Bring Native Visibility to Your VoIP App Experience with Telecom's Latest Alpha</a>",
+        "path": "blog/posts/bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha.md",
+        "summary": "Updated the 'Continue reading' sidebar section of the blog post to remove an older post about Android developer verification and add a new entry for the ML Kit Decisions API (Alpha) built on Gemini Nano and AICore.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_bring-native-visibility-to-your-vo-ip-app-experience-with-telecom-s-latest-alpha.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-smarter-apps-with-gemini-3-flash\" target=\"_blank\">Build smarter apps with Gemini 3 Flash</a>",
+        "path": "blog/posts/build-smarter-apps-with-gemini-3-flash.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the bottom of the Gemini 3 Flash blog post. It replaced a recommendation for 'The first beta of Android 18' by Matthew McCullough with a new post about the 'ML Kit Decisions API' by David Chou, keeping the suggested reading materials fresh and relevant for developers exploring on-device AI tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_build-smarter-apps-with-gemini-3-flash.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini\" target=\"_blank\">Building a Mixed-Reality Tour Guide with Android XR, the Geospatial API, and Gemini</a>",
+        "path": "blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md",
+        "summary": "The git diff shows updates to the 'Continue reading' recommendation section at the bottom of the blog post. It added a new promotional card for the ML Kit Decisions API while removing an older entry regarding Android developer verification, ensuring readers see the most current Android development news and related articles.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/dynamic-app-links-elevating-your-android-deep-linking\" target=\"_blank\">Dynamic App Links: Elevating your Android deep linking</a>",
+        "path": "blog/posts/dynamic-app-links-elevating-your-android-deep-linking.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to feature the new ML Kit Decisions API article while removing an older entry about Android developer verification. This keeps the recommended reading list current and relevant for developers exploring modern Android APIs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_dynamic-app-links-elevating-your-android-deep-linking.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content\" target=\"_blank\">Ensuring Safety in the Generative AI Ecosystem: Protecting Users from Non-Consensual Intimate Content</a>",
+        "path": "blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md",
+        "summary": "Updated the 'Continue reading' blog recommendations section by adding a post about the new ML Kit Decisions API (Alpha) and removing an older post regarding Android 17 QPR2 in AOSP. This keeps the related reading list current with recent Android developer content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/experimental-hybrid-inference-and-new-gemini-models-for-android\" target=\"_blank\">Experimental hybrid inference and new Gemini models for Android</a>",
+        "path": "blog/posts/experimental-hybrid-inference-and-new-gemini-models-for-android.md",
+        "summary": "Updated the 'Continue reading' section at the end of the blog post to replace a featured article about the Android 18 beta with a new post highlighting the launch of the ML Kit Decisions API (Alpha), powered by Gemini Nano 4 and Android AICore. This change keeps the recommended reading list current with recent machine learning developments on Android.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_experimental-hybrid-inference-and-new-gemini-models-for-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api\" target=\"_blank\">Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API</a>",
+        "path": "blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md",
+        "summary": "Introduces the alpha release of the ML Kit Decisions API, powered by Gemini Nano 4 and Android AICore, which enables fast, low-latency, and energy-efficient on-device decision making (such as booleans, scores, and categories) with calibrated probabilities.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/get-inspired-and-take-your-apps-to-desktop\" target=\"_blank\">Get inspired and take your apps to desktop</a>",
+        "path": "blog/posts/get-inspired-and-take-your-apps-to-desktop.md",
+        "summary": "The documentation's 'Continue reading' section was updated to include a new blog post announcement for the ML Kit Decisions API (Alpha) by David Chou while removing an older post entry regarding Android developer verification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_get-inspired-and-take-your-apps-to-desktop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/how-automated-prompt-optimization-unlocks-quality-gains-for-ml-kit-s-gen-ai-prompt-api\" target=\"_blank\">How Automated Prompt Optimization Unlocks Quality Gains for ML Kit's GenAI Prompt API</a>",
+        "path": "blog/posts/how-automated-prompt-optimization-unlocks-quality-gains-for-ml-kit-s-gen-ai-prompt-api.md",
+        "summary": "Updated the \"Continue reading\" related posts section at the bottom of the blog post, replacing an older reference to Android 18 Beta with a new announcement for the ML Kit Decisions API. This ensures readers are directed to the most relevant and up-to-date ML Kit content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_how-automated-prompt-optimization-unlocks-quality-gains-for-ml-kit-s-gen-ai-prompt-api.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop\" target=\"_blank\">LLM flexibility, Agent Mode improvements, and new agentic experiences in Android Studio Otter 3 Feature Drop</a>",
+        "path": "blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md",
+        "summary": "The 'Continue reading' section of the blog post was updated to replace a recommended article about the Android 18 beta with a new post highlighting the ML Kit Decisions API, ensuring readers are directed to the most relevant and current developer content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/media3-whats-new\" target=\"_blank\">Media3 1.9.0 - What's new</a>",
+        "path": "blog/posts/media3-whats-new.md",
+        "summary": "The Media3 what's new documentation was updated to include a recent blog post announcement about the new ML Kit Decisions API (Alpha) built on Gemini Nano and Android AICore, while removing an older entry regarding Android developer verification expansions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_media3-whats-new.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences\" target=\"_blank\">ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences</a>",
+        "path": "blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md",
+        "summary": "Updated the \"Continue reading\" related articles section at the bottom of the blog post, replacing a reference to the Android 18 beta announcement with a new post about the ML Kit Decisions API.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025\" target=\"_blank\">Notes from Google Play: A look back at the tools that powered your growth in 2025</a>",
+        "path": "blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md",
+        "summary": "Updated the 'Continue reading' section of the Google Play 2025 growth review blog post by replacing an older post about Android developer verification with a new entry introducing the ML Kit Decisions API (Alpha), powered by Gemini Nano and Android AICore.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/the-fourth-beta-of-android-17\" target=\"_blank\">The Fourth Beta of Android 17</a>",
+        "path": "blog/posts/the-fourth-beta-of-android-17.md",
+        "summary": "Fixed broken feedback link URLs by removing incorrect '.md.txt' extensions, and updated the \"Continue reading\" section by adding a new post about the ML Kit Decisions API while removing an older post on Android developer verification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_the-fourth-beta-of-android-17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/top-3-updates-for-android-developer-productivity\" target=\"_blank\">Top 3 updates for Android developer productivity</a>",
+        "path": "blog/posts/top-3-updates-for-android-developer-productivity.md",
+        "summary": "Updated links to point to clean documentation URLs (removing `.md.txt` suffixes) and updated the \"Continue reading\" section at the end of the post to replace an Android 18 beta reference with a new article about the ML Kit Decisions API.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_top-3-updates-for-android-developer-productivity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/whats-new-in-the-jetpack-compose-april-26-release\" target=\"_blank\">What's new in the Jetpack Compose April '26 release</a>",
+        "path": "blog/posts/whats-new-in-the-jetpack-compose-april-26-release.md",
+        "summary": "The Jetpack Compose documentation was updated to refresh the \"Continue reading\" recommendations section at the bottom of the page. This change adds a blog post announcement for the new ML Kit Decisions API (Alpha) powered by Gemini Nano 4 and Android AICore, while removing an older post regarding the Android 17 QPR2 AOSP release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_whats-new-in-the-jetpack-compose-april-26-release.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/ml-kit\" target=\"_blank\">#ML Kit</a>",
+        "path": "blog/topics/ml-kit.md",
+        "summary": "Added a new blog post entry for the launch of the ML Kit Decisions API (Alpha) built on Gemini Nano and Android AICore, providing developers with information on fast, calibrated on-device decision-making capabilities.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_ml-kit.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/agp-9-5-0-release-notes\" target=\"_blank\">Android Gradle plugin 9.5.0 (October 2026)</a>",
+        "path": "build/releases/agp-9-5-0-release-notes.md",
+        "summary": "The Android Gradle Plugin 9.5.0 release notes were updated to include a fix for Issue #572377862, which caused `generate<Variant>ComposePreviewRunfiles` to throw an error at configuration time for Compose apps with default unit test settings.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_agp-9-5-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/services\" target=\"_blank\">Services overview</a>",
+        "path": "develop/background-work/services.md",
+        "summary": "Updated internal documentation links throughout the services guide to point to the new URL structure and paths within the Android developer documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_services.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/bluetooth/ble-audio/audio-manager\" target=\"_blank\">Audio Manager self-managed call guide</a>",
+        "path": "develop/connectivity/bluetooth/ble-audio/audio-manager.md",
+        "summary": "Updated the BLE Audio documentation to include `AudioManager#setBluetoothScoOn` alongside `AudioManager#startBluetoothSco` as APIs that must be migrated away from starting in Android 13 (API level 33). This addition ensures developers are fully aware of deprecated SCO routing methods when transitioning to `setCommunicationDevice` for BLE audio and HFP support.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_audio-manager.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/bluetooth/ble-audio/overview\" target=\"_blank\">Bluetooth Low Energy Audio</a>",
+        "path": "develop/connectivity/bluetooth/ble-audio/overview.md",
+        "summary": "The BLE Audio documentation has been updated to include `setBluetoothScoOn` alongside other deprecated APIs replaced by `setCommunicationDevice()`, and introduces the new `addOnCommunicationDeviceChangedListener` API as a modern replacement for legacy audio state broadcasts. This matters because it ensures developers have complete, up-to-date guidance on migrating away from deprecated SCO and speakerphone methods when implementing BLE Audio.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/network-ops\" target=\"_blank\">Perform network operations overview</a>",
+        "path": "develop/connectivity/network-ops.md",
+        "summary": "Updated the relative link for the \"Web-based content\" guide to point to the new location under the UI views layout documentation (`/docs/develop/ui/views/layout/webapps.md.txt`), ensuring users are directed to the correct path after documentation restructuring.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_network-ops.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/wifi/wifi-permissions\" target=\"_blank\">Request permission to access nearby Wi-Fi devices</a>",
+        "path": "develop/connectivity/wifi/wifi-permissions.md",
+        "summary": "Updated documentation links to point to the new URL structure for Bluetooth permissions and location permissions guides.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_wifi-permissions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures\" target=\"_blank\">Understand gestures</a>",
+        "path": "develop/ui/compose/touch-input/pointer-input/understand-gestures.md",
+        "summary": "Updated the code snippets in the gesture understanding documentation to demonstrate proper use of `awaitFirstDown` and termination conditions (`while (event.changes.any { it.pressed })`) instead of infinite `while (true)` loops. This matters because it provides developers with more accurate and idiomatic patterns for handling pointer input and consumption in Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_understand-gestures.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context\" target=\"_blank\">Use a projected context to access hardware on audio glasses and display glasses</a>",
+        "path": "develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md",
+        "summary": "Updated the Jetpack XR SDK documentation for accessing hardware in a projected context, specifically replacing the legacy Android CameraManager availability callbacks with CameraX's native `CameraPresenceListener` and `CameraIdentifier` APIs. This simplifies camera discovery, connection handling, and resource teardown when working with connected glasses cameras.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_access-hardware-projected-context.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/guidelines\" target=\"_blank\">Google Play Games</a>",
+        "path": "games/guidelines.md",
+        "summary": "The game guidelines documentation has been updated to fix broken markdown links (removing trailing '.md.txt' extensions), correct guideline identifier tags (such as changing LU-PF-GAA to LU-PR-EAA and LU-GPGC-GAA to LU-PC-GAA), and update phrasing regarding Android 17 memory requirements from future tense to past tense alongside fixing a markdown link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_guidelines.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/play-games-sidekick-sdk\" target=\"_blank\">Sidekick SDK</a>",
+        "path": "games/pgs/play-games-sidekick-sdk.md",
+        "summary": "Updated documentation for the Play Games Sidekick SDK to include clearer repository setup instructions, explicit runtime requirements (Android 13+ with 3GB+ RAM), refined multi-process manifest guidelines, and detailed instructions for enabling Sidekick within the Play Console UI.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_play-games-sidekick-sdk.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/publish/pre-registration\" target=\"_blank\">Set up pre-registration for Google Play Games on PC  |  Play for Native PC  |  Android Developers</a>",
+        "path": "games/playgames/native-pc/publish/pre-registration.md",
+        "summary": "This new documentation page provides a comprehensive guide on how to set up, test, and launch pre-registration for Google Play Games on PC by linking a Windows app bundle (.wab) in the Google Play Console.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/backend\" target=\"_blank\">Integrate Google Play with your server backend</a>",
+        "path": "google/play/billing/backend.md",
+        "summary": "The Google Play Billing backend documentation was updated to include guidance on handling cross-sell transactions. It clarifies how RTDNs and Developer API calls use the owning app's package name for cross-sells, mandates that purchase verification and acknowledgment must be done on the backend rather than the hosting app, and notes where cross-sell revenue is reported. Additionally, several internal documentation links were updated to target `.md.txt` files and a reference link to the LLMs index was added.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_backend.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/cross-sell\" target=\"_blank\">Sell products across apps with cross-sell</a>",
+        "path": "google/play/billing/cross-sell.md",
+        "summary": "Introduces Google Play Billing cross-sell support, enabling an authorized hosting app to query, display, and sell products defined in a sibling owning app using Play Billing Library 9.2.1+. This allows developers to build multi-app subscription ecosystems and manage purchases securely through server-side verification and real-time developer notifications.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/getting-ready\" target=\"_blank\">Getting ready</a>",
+        "path": "google/play/billing/getting-ready.md",
+        "summary": "Updated the Google Play Billing Library dependency version from 9.1.0 to 9.2.1 across both Groovy and Kotlin code snippets. This ensures developers use the latest stable version containing bug fixes and performance improvements when setting up Google Play Billing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_getting-ready.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/integrate\" target=\"_blank\">Integrate the Google Play Billing Library into your app</a>",
+        "path": "google/play/billing/integrate.md",
+        "summary": "Updated Google Play Billing Library dependencies to version 9.2.1 and added comprehensive documentation and notes regarding cross-sell features, allowing hosting apps to query products, process purchases via backend servers, and use obfuscated account IDs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_integrate.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/lifecycle/subscriptions\" target=\"_blank\">Subscription lifecycle</a>",
+        "path": "google/play/billing/lifecycle/subscriptions.md",
+        "summary": "The Google Play Billing subscription lifecycle documentation has been updated to include new features such as subscription plan transitions (supporting automatic fallbacks for plans like student discounts) and in-app subscription management actions for cancellations and restorations. Additionally, documentation regarding South Korean price step-up consent and relevant management action links has been clarified.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_subscriptions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/migrate-gpblv9\" target=\"_blank\">Migrate to Google Play Billing Library 9 from versions 7 or 8</a>",
+        "path": "google/play/billing/migrate-gpblv9.md",
+        "summary": "Updated the Google Play Billing Library version from \"9.1.0\" to \"9.2.1\" in the code dependency examples. This ensures developers adopt the latest stable release containing bug fixes and improvements when migrating.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_migrate-gpblv9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/play-developer-apis-release-notes\" target=\"_blank\">Google Play Developer API release notes</a>",
+        "path": "google/play/billing/play-developer-apis-release-notes.md",
+        "summary": "The Play Developer APIs release notes were updated to include new features for subscription plan transitions on December 8, 2026. Developers can now configure transition targets using the `transitionTargetConfig` field on a `BasePlan`, schedule and cancel plan transitions via new `purchases.subscriptionsv2` API methods (`schedulePlanTransition` and `cancelPlanTransition`), and track transition details through the `SubscriptionPurchaseV2` resource. This matters because it allows automated handling of promotional or eligibility-based subscription changes, such as moving a user from a student discount to a standard plan.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_play-developer-apis-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/release-notes\" target=\"_blank\">Google Play Billing Library release notes</a>",
+        "path": "google/play/billing/release-notes.md",
+        "summary": "Added release notes for Google Play Billing Library version 9.2.1. This update introduces cross-sell APIs, subscription plan transition details, in-app subscription management action flows, item-level product details and auto-renewal status tracking, and new layout support for Billing Choice.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/rtdn-reference\" target=\"_blank\">Real-time developer notifications reference guide</a>",
+        "path": "google/play/billing/rtdn-reference.md",
+        "summary": "Updated the Real-Time Developer Notifications (RTDN) reference documentation to include new contexts for when subscription notifications are triggered. Specifically, it clarifies that 'SUBSCRIPTION_RESTARTED' (type 7) can now be sent when a user restores a subscription from within the app in addition to Google Play, and greatly expands the description for 'SUBSCRIPTION_PLAN_TRANSITION_UPDATED' (type 21) to detail scheduled transitions, in-progress windows, cancellations, and interactions with renewal notifications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_rtdn-reference.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/subscription-management-actions\" target=\"_blank\">Subscription management by users</a>",
+        "path": "google/play/billing/subscription-management-actions.md",
+        "summary": "Added documentation for managing Google Play subscriptions directly within an app using the Google Play Billing Library, allowing users to perform actions like canceling, restoring, or consenting to a price step-up.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/subscription-transition-plans\" target=\"_blank\">Subscription transition plans</a>",
+        "path": "google/play/billing/subscription-transition-plans.md",
+        "summary": "This new documentation page introduces subscription transition plans, allowing developers to seamlessly move subscribers (such as verified students) to a different base plan when their eligibility expires without requiring them to cancel or repurchase. It details the division of responsibilities, catalog configuration, client-side Play Billing Library integration, and backend API management.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test\" target=\"_blank\">Test your Google Play Billing Library integration</a>",
+        "path": "google/play/billing/test.md",
+        "summary": "Added comprehensive testing documentation for subscription management actions, test transition plans with shortened billing intervals and timelines, and guidelines for testing cross-sell purchases using license testers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_test.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/practices/page-sizes\" target=\"_blank\">Support 16 KB page sizes</a>",
+        "path": "guide/practices/page-sizes.md",
+        "summary": "The page-sizes documentation has been updated to clarify NDK version behaviors regarding the `PAGE_SIZE` macro (noting default undefinition in NDK r28+ for 64-bit ABIs and conditional requirements for NDK r27), added a helpful path/platform note for running shared object analysis commands on Linux, and corrected minor grammatical phrasing in the backcompat mode section.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_page-sizes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/health-and-fitness/health-connect/device-data-sources\" target=\"_blank\">Device data sources</a>",
+        "path": "health-and-fitness/health-connect/device-data-sources.md",
+        "summary": "Introduces Device Data Sources for Health Connect, enabling apps to identify, attribute, and filter physical hardware data using Synthetic Package Names (SPNs) starting with the May 2026 release.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/kotlin/flow\" target=\"_blank\">Kotlin flows on Android</a>",
+        "path": "kotlin/flow.md",
+        "summary": "Updated the repository link in the Kotlin Flow documentation to point to the correct architecture guide path (`topic/architecture/data-layer.md.txt#architecture`), ensuring readers are directed to the appropriate up-to-date documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_flow.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/camera/camerax/take-photo/options\" target=\"_blank\">Configure image capture for optimization, flash, and file format</a>",
+        "path": "media/camera/camerax/take-photo/options.md",
+        "summary": "Expanded the CameraX ImageCapture options documentation to provide comprehensive details on configuring flash modes (including screen flash for front cameras), output file formats (such as Ultra HDR and RAW formats added in CameraX 1.5.0), and capability checks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_options.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/architecture/views/resources/providing-resources-views\" target=\"_blank\">App resources overview (Views)</a>",
+        "path": "topic/architecture/views/resources/providing-resources-views.md",
+        "summary": "Updated multiple documentation links across the tables to reference newer paths (e.g., transitioning from legacy guide paths to the current developer UI structure for animations, fonts, and responsive design docs).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_providing-resources-views.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/architecture/views/resources/runtime-changes-views\" target=\"_blank\">Handle configuration changes (views)</a>",
+        "path": "topic/architecture/views/resources/runtime-changes-views.md",
+        "summary": "Updated multiple documentation links across the runtime changes guide for views to point to current URLs, including links for large screen devices, activity lifecycle management, compatibility mode, and large screen get-started guides. These link maintenance updates ensure developers access the most accurate and up-to-date reference materials.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_runtime-changes-views.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/architecture/paging/v3-network-db\" target=\"_blank\">Page from network and database</a>",
+        "path": "topic/libraries/architecture/paging/v3-network-db.md",
+        "summary": "Updated multiple documentation links in the Paging network-DB guide. Links pointing to the Room persistence library and the architecture data layer guide were updated to use their current, correct URLs, ensuring developers are directed to the right resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_v3-network-db.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/app-optimization/jni-keep-rules\" target=\"_blank\">Keep rules for the Java Native Interface (JNI)  |  App quality  |  Android Developers</a>",
+        "path": "topic/performance/app-optimization/jni-keep-rules.md",
+        "summary": "This new documentation page explains how to write R8 keep rules and use annotations for Java Native Interface (JNI) upcalls and downcalls to prevent code removal or renaming that would cause runtime crashes.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/parked/automotive-os\" target=\"_blank\">Add support for Android Automotive OS to your parked app</a>",
+        "path": "training/cars/parked/automotive-os.md",
+        "summary": "Fixed a grammatical error in the Android Automotive OS testing documentation by removing an extraneous word ('supports') from the MediaSession verification steps. This ensures clearer instructions for developers testing media playback restrictions while driving.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7c71a4ee_automotive-os.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-08T15:10:21Z",
     "commit_hash": "8e3f80fc",
     "entries": [
