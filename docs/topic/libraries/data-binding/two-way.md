@@ -30,8 +30,8 @@ The `@={}` notation, which importantly includes the "=" sign, receives data
 changes to the property and listen to user updates at the same time.
 
 In order to react to changes in the backing data, you can make your layout
-variable an implementation of `Observable`, usually [`BaseObservable`](https://developer.android.com/reference/androidx/databinding/BaseObservable), and
-use a [`@Bindable`](https://developer.android.com/reference/androidx/databinding/Bindable) annotation, as shown in the following code snippet:
+variable an implementation of `Observable`, usually [`BaseObservable`](https://developer.android.com/reference/android/databinding/BaseObservable.md.txt), and
+use a [`@Bindable`](https://developer.android.com/reference/android/databinding/Bindable.md.txt) annotation, as shown in the following code snippet:
 
 ### Kotlin
 
@@ -97,7 +97,7 @@ observable data objects](https://developer.android.com/topic/libraries/data-bind
 The platform provides two-way data binding implementations for [the most common
 two-way attributes](https://developer.android.com/topic/libraries/data-binding/two-way#two-way-attributes) and change listeners, which you can use as part of your
 app. If you want to use two-way data binding with custom attributes, you need to
-work with the [`@InverseBindingAdapter`](https://developer.android.com/reference/androidx/databinding/InverseBindingAdapter) and [`@InverseBindingMethod`](https://developer.android.com/reference/androidx/databinding/InverseBindingMethod)
+work with the [`@InverseBindingAdapter`](https://developer.android.com/reference/android/databinding/InverseBindingAdapter.md.txt) and [`@InverseBindingMethod`](https://developer.android.com/reference/android/databinding/InverseBindingMethod.md.txt)
 annotations.
 
 For example, if you want to enable two-way data binding on a `"time"` attribute
@@ -151,8 +151,8 @@ in a custom view called `MyView`, complete the following steps:
    ```
 
 At this point, data binding knows what to do when the data changes (it calls the
-method annotated with [`@BindingAdapter`](https://developer.android.com/reference/androidx/databinding/BindingAdapter)) and what to call when the view
-attribute changes (it calls the [`InverseBindingListener`](https://developer.android.com/reference/androidx/databinding/InverseBindingListener)). However, it
+method annotated with [`@BindingAdapter`](https://developer.android.com/reference/android/databinding/BindingAdapter.md.txt)) and what to call when the view
+attribute changes (it calls the [`InverseBindingListener`](https://developer.android.com/reference/android/databinding/InverseBindingListener.md.txt)). However, it
 doesn't know when or how the attribute changes.
 
 For that, you need to set a listener on the view. It can be a custom listener
@@ -215,7 +215,7 @@ to be formatted by using a converter.
 Because a two-way expression is being used, there also needs to be an *inverse
 converter* to let the library know how to convert the user-provided string back
 to the backing data type, in this case `Long`. To do this, add the
-[`@InverseMethod`](https://developer.android.com/reference/androidx/databinding/InverseMethod) annotation to one of the converters and have this
+[`@InverseMethod`](https://developer.android.com/reference/android/databinding/InverseMethod.md.txt) annotation to one of the converters and have this
 annotation reference the inverse converter. An example of this configuration
 appears in the following code snippet:
 

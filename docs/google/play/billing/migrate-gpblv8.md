@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/migrate-gpblv8
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 This document describes how to migrate from Google Play Billing Library (PBL) 6
 or 7 to PBL 8 and how to integrate with the new optional subscription
 capabilities.
@@ -18,7 +20,7 @@ notes](https://developer.android.com/google/play/billing/release-notes).
 
 ### Upgrade Play Billing Library
 
-Use the Play Billing Library [Android skill](https://developer.android.com/tools/agents/android-skills) to automate your upgrade to the latest version. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use the Play Billing Library [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to automate your upgrade to the latest version. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add play-billing-library-version-upgrade
 
@@ -37,7 +39,7 @@ APIs for one-time products.
 ## Backward-compatibility for PBL upgrade
 
 To migrate to PBL 8, you need to update or remove some of your existing API
-references from your app, as described in the [release notes](https://developer.android.com/google/play/billing/release-notes) and later
+references from your app, as described in the [release notes](https://developer.android.com/google/play/billing/release-notes.md.txt) and later
 in this migration guide.
 
 ## Upgrade from PBL 6 or 7 to PBL 8
@@ -60,17 +62,17 @@ To upgrade from PBL 6 or 7 to PBL 8, do the following steps:
 
    | Previously deprecated API removed in PBL 8 | Alternate API to use |
    |---|---|
-   | setOldSkuPurchaseToken | [setOldPurchaseToken](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder#setOldPurchaseToken) |
-   | setReplaceProrationMode | [setSubscriptionReplacementMode](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder#setSubscriptionReplacementMode) |
-   | setReplaceSkusProrationMode | [setSubscriptionReplacementMode](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder#setSubscriptionReplacementMode) |
+   | setOldSkuPurchaseToken | [setOldPurchaseToken](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder.md.txt#setOldPurchaseToken) |
+   | setReplaceProrationMode | [setSubscriptionReplacementMode](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder.md.txt#setSubscriptionReplacementMode) |
+   | setReplaceSkusProrationMode | [setSubscriptionReplacementMode](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder.md.txt#setSubscriptionReplacementMode) |
 
-3. Update the implementation of the [`queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync) method.
+3. Update the implementation of the [`queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync) method.
 
    There is a change in the signature of the
-   [`ProductDetailsResponseListener.onProductDetailsResponse`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetailsResponseListener#onProductDetailsResponse(com.android.billingclient.api.BillingResult,java.util.List%3Ccom.android.billingclient.api.ProductDetails%3E)) method, which
-   requires changes in your app for the [`queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync)
+   [`ProductDetailsResponseListener.onProductDetailsResponse`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetailsResponseListener.md.txt#onProductDetailsResponse(com.android.billingclient.api.BillingResult,java.util.List%3Ccom.android.billingclient.api.ProductDetails%3E)) method, which
+   requires changes in your app for the [`queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync)
    implementation. For more information, see
-   [Show products available to buy](https://developer.android.com/google/play/billing/integrate#show-products).
+   [Show products available to buy](https://developer.android.com/google/play/billing/integrate.md.txt#show-products).
 4. Handle the removed APIs.
 
    ### Upgrade from
@@ -82,13 +84,13 @@ To upgrade from PBL 6 or 7 to PBL 8, do the following steps:
 
    | Previously deprecated API removed in PBL 8 | Alternate API to use |
    |---|---|
-   | queryPurchaseHistoryAsync APIs | See [Query Purchase History](https://developer.android.com/google/play/billing/query-purchase-history) |
-   | querySkuDetailsAsync | [queryProductDetailsAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) |
-   | enablePendingPurchases() (API without parameters) | [enablePendingPurchases(PendingPurchaseParams params)](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#enablePendingPurchases(com.android.billingclient.api.PendingPurchaseParams)) Note that the deprecated enablePendingPurchases() is functionally equivalent to `enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())`. |
-   | queryPurchasesAsync(String skuType, PurchasesResponseListener listener) | [queryPurchasesAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,com.android.billingclient.api.PurchasesResponseListener)) |
-   | BillingClient.Builder.enableAlternativeBilling | [BillingClient.Builder.enableUserChoiceBilling](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.Builder#enableUserChoiceBilling(com.android.billingclient.api.UserChoiceBillingListener)) |
-   | AlternativeBillingListener | [UserChoiceBillingListener](https://developer.android.com/reference/com/android/billingclient/api/UserChoiceBillingListener) |
-   | AlternativeChoiceDetails | [UserChoiceDetails](https://developer.android.com/reference/com/android/billingclient/api/UserChoiceDetails) |
+   | queryPurchaseHistoryAsync APIs | See [Query Purchase History](https://developer.android.com/google/play/billing/query-purchase-history.md.txt) |
+   | querySkuDetailsAsync | [queryProductDetailsAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) |
+   | enablePendingPurchases() (API without parameters) | [enablePendingPurchases(PendingPurchaseParams params)](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#enablePendingPurchases(com.android.billingclient.api.PendingPurchaseParams)) Note that the deprecated enablePendingPurchases() is functionally equivalent to `enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())`. |
+   | queryPurchasesAsync(String skuType, PurchasesResponseListener listener) | [queryPurchasesAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,com.android.billingclient.api.PurchasesResponseListener)) |
+   | BillingClient.Builder.enableAlternativeBilling | [BillingClient.Builder.enableUserChoiceBilling](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.Builder.md.txt#enableUserChoiceBilling(com.android.billingclient.api.UserChoiceBillingListener)) |
+   | AlternativeBillingListener | [UserChoiceBillingListener](https://developer.android.com/reference/com/android/billingclient/api/UserChoiceBillingListener.md.txt) |
+   | AlternativeChoiceDetails | [UserChoiceDetails](https://developer.android.com/reference/com/android/billingclient/api/UserChoiceDetails.md.txt) |
 
    <br />
 
@@ -100,10 +102,10 @@ To upgrade from PBL 6 or 7 to PBL 8, do the following steps:
 
    | Previously deprecated API removed in PBL 8 | Alternate API to use |
    |---|---|
-   | queryPurchaseHistoryAsync APIs | See [Query Purchase History](https://developer.android.com/google/play/billing/query-purchase-history) |
-   | querySkuDetailsAsync | [queryProductDetailsAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) |
-   | enablePendingPurchases() (API without parameters) | [enablePendingPurchases(PendingPurchaseParams params)](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#enablePendingPurchases(com.android.billingclient.api.PendingPurchaseParams)) Note that the deprecated enablePendingPurchases() is functionally equivalent to `enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())`. |
-   | queryPurchasesAsync(String skuType, PurchasesResponseListener listener) | [queryPurchasesAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,com.android.billingclient.api.PurchasesResponseListener)) |
+   | queryPurchaseHistoryAsync APIs | See [Query Purchase History](https://developer.android.com/google/play/billing/query-purchase-history.md.txt) |
+   | querySkuDetailsAsync | [queryProductDetailsAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) |
+   | enablePendingPurchases() (API without parameters) | [enablePendingPurchases(PendingPurchaseParams params)](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#enablePendingPurchases(com.android.billingclient.api.PendingPurchaseParams)) Note that the deprecated enablePendingPurchases() is functionally equivalent to `enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())`. |
+   | queryPurchasesAsync(String skuType, PurchasesResponseListener listener) | [queryPurchasesAsync](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,com.android.billingclient.api.PurchasesResponseListener)) |
 
    <br />
 
@@ -112,11 +114,11 @@ To upgrade from PBL 6 or 7 to PBL 8, do the following steps:
    The Play Billing Library can attempt to automatically re-establish the
    service connection if an API call is made while the service is
    disconnected. For more information,
-   see [Enable automatic service reconnection](https://developer.android.com/google/play/billing/integrate#automatic-service-reconnection).
+   see [Enable automatic service reconnection](https://developer.android.com/google/play/billing/integrate.md.txt#automatic-service-reconnection).
 6. Optional changes.
 
    - Support pending purchases for prepaid plans. For more information, see
-     [Handle Subscriptions and Pending Transactions](https://developer.android.com/google/play/billing/subscriptions#pending).
+     [Handle Subscriptions and Pending Transactions](https://developer.android.com/google/play/billing/subscriptions.md.txt#pending).
 
    - Virtual installment subscriptions. For more information, see
-     [Installment Subscriptions Integration](https://developer.android.com/google/play/billing/subscriptions#installments).
+     [Installment Subscriptions Integration](https://developer.android.com/google/play/billing/subscriptions.md.txt#installments).

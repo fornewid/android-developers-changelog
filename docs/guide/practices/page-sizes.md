@@ -156,7 +156,7 @@ tools directly:
    contents of the `lib` directory for shared object (`.so`) files. These are
    the same shared object files that you would've seen while [identifying
    native libraries using APK Analyzer](https://developer.android.com/guide/practices/page-sizes#identify-native-code). Run the following command on each
-   shared object file:
+   shared object file (on Linux, replace `darwin-x86_64` with `linux-x86_64`):
 
    ### Linux or macOS
 
@@ -517,8 +517,12 @@ In some cases, if your app uses `PAGE_SIZE` as a convenient value that isn't
 tied to the underlying page size, then this won't cause your app to break when
 used in 16 KB mode. However, if this value is passed to the kernel with
 `mmap` without `MAP_FIXED`, the kernel still uses an entire page, which wastes
-some memory. For these reasons, `PAGE_SIZE` is undefined when 16 KB mode is
-enabled on NDK r27 and higher.
+some memory. For these reasons, `PAGE_SIZE` is undefined on 64-bit ABIs
+(`arm64-v8a` and `x86_64`) by default on NDK r28 and higher. On NDK r27,
+`PAGE_SIZE` is undefined on 64-bit ABIs only when `__BIONIC_NO_PAGE_SIZE_MACRO`
+is defined (directly or by enabling `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES` in
+CMake or `APP_SUPPORT_FLEXIBLE_PAGE_SIZES` in ndk-build). Passing linker flags
+alone doesn't undefine `PAGE_SIZE`.
 
 If your app uses `PAGE_SIZE` in this way and never directly passes this value to
 the kernel, then instead of using `PAGE_SIZE`, create a new variable with a new
@@ -712,7 +716,7 @@ This developer option is available on the following devices:
 
 ## 16 KB backcompat mode
 
-![Warning in page size compat mod](https://developer.android.com/static/images/guide/practices/appcompat-dialog-16kb.png)
+![Warning in page size compat mode](https://developer.android.com/static/images/guide/practices/appcompat-dialog-16kb.png)
 
 Warning in page size compat mode
 
@@ -732,7 +736,7 @@ but for best reliability and stability, apps should still be 16 KB aligned.
 
 On the app info page, under **Advanced** , toggle the setting **Run app with
 page size compat mode** to enable or disable the 16 KB backcompat mode
-for specific app. This setting is visible only when the device is running with
+for a specific app. This setting is visible only when the device is running with
 16 KB page size.
 
 ![Page size compat mode setting](https://developer.android.com/static/images/guide/practices/appcompat-setting-16kb.png)

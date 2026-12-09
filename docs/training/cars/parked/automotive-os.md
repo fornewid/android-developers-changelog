@@ -170,7 +170,7 @@ following procedure:
 2. With the launcher app grid open, [simulate driving](https://developer.android.com/training/cars/testing/emulator.md.txt#simulate-driving) and verify that your app cannot be opened.
 3. Stop simulating driving and open your app to a playback screen and begin playback.
 4. Simulate driving again and verify that playback pauses.
-   1. If your app supports integrates with `MediaSession`, use `adb shell cmd media_session dispatch play` and verify that playback doesn't resume.
+   1. If your app integrates with `MediaSession`, use `adb shell cmd media_session dispatch play` and verify that playback doesn't resume.
 
 > [!CAUTION]
 > **Caution:** To verify that your app pauses playback on all devices and not just those that support compatibility mode, make sure to test on a device that **doesn't** include the compatibility mode. See [Test using the Android

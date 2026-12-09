@@ -50,7 +50,7 @@ To upgrade from PBL 7 or 8 to PBL 9, do the following steps:
 
    ```groovy
    dependencies {
-     def billing_version = "9.1.0"
+     def billing_version = "9.2.1"
      implementation "com.android.billingclient:billing:$billing_version"
    }
    ```
@@ -63,7 +63,7 @@ To upgrade from PBL 7 or 8 to PBL 9, do the following steps:
 
    ```kotlin
    dependencies {
-     val billing_version = "9.1.0"
+     val billing_version = "9.2.1"
      implementation("com.android.billingclient:billing-ktx:$billing_version")
    }
    ```

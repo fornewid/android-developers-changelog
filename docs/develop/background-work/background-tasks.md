@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/llms.txt
+
 Apps frequently need to do more than one thing at a time. The Android APIs
 provide a lot of different ways to let you do this. Choosing the right option is
 very important; an option might be right for one situation but very wrong for
@@ -21,7 +23,7 @@ Some important terms related to background tasks might be used in multiple,
 contradictory ways. For this reason, it's important to define our terms.
 
 > [!IMPORTANT]
-> **Key Term:** An app is *running in the background* if none of its activities are visible to the user, and the app isn't running any [foreground services](https://developer.android.com/develop/background-work/services/fgs).
+> **Key Term:** An app is *running in the background* if none of its activities are visible to the user, and the app isn't running any [foreground services](https://developer.android.com/develop/background-work/services/fgs.md.txt).
 
 If an app is running in the background, the system puts a number of restrictions
 on it. (For example, in most cases, [an app in the background can't launch
@@ -30,16 +32,16 @@ foreground services](https://developer.android.com/develop/background-work/servi
 For the purposes of this document, we'll use the term "task" to mean an
 operation an app is doing outside its main workflow. To ensure alignment in
 understanding, we've put this into three main categories of types of tasks:
-[asynchronous work](https://developer.android.com/develop/background-work/background-tasks#asynchronous-work), the
-[task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks#background-work),
-and [foreground services](https://developer.android.com/develop/background-work/background-tasks#foreground-services).
+[asynchronous work](https://developer.android.com/develop/background-work/background-tasks.md.txt#asynchronous-work), the
+[task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks.md.txt#background-work),
+and [foreground services](https://developer.android.com/develop/background-work/background-tasks.md.txt#foreground-services).
 
 ## Choose the right option
 
 In most scenarios, you can figure out the right APIs to use for your task by
-figuring out the category ([asynchronous work](https://developer.android.com/develop/background-work/background-tasks#asynchronous-work), the
-[task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks#background-work), or
-[foreground services](https://developer.android.com/develop/background-work/background-tasks#foreground-services)) the
+figuring out the category ([asynchronous work](https://developer.android.com/develop/background-work/background-tasks.md.txt#asynchronous-work), the
+[task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks.md.txt#background-work), or
+[foreground services](https://developer.android.com/develop/background-work/background-tasks.md.txt#foreground-services)) the
 task falls under.
 
 If you're still unsure, you can use the flow charts we provide which add more
@@ -51,7 +53,7 @@ in this document.
 
 There are two main scenarios to consider for background tasks:
 
-- [The task initiated by the user while the app is visible](https://developer.android.com/develop/background-work/background-tasks#user-initiated)
+- [The task initiated by the user while the app is visible](https://developer.android.com/develop/background-work/background-tasks.md.txt#user-initiated)
 - [The task is initiated in response to an event, either internal or
   external](https://developer.android.com/develop/background-work/background-tasks#event-driven)
 
@@ -81,7 +83,7 @@ that need to
 continue even if the user leaves the app. In most cases, the best option for
 running background tasks is to use [WorkManager](https://developer.android.com/guide/background/persistent),
 though in some cases it may be appropriate to use the platform
-[`JobScheduler`](https://developer.android.com/reference/android/app/job/JobScheduler) API.
+[`JobScheduler`](https://developer.android.com/reference/android/app/job/JobScheduler.md.txt) API.
 
 WorkManager is a powerful library that lets you set up simple or complicated
 jobs as you need. You can use WorkManager to schedule tasks to run at specific
@@ -102,7 +104,7 @@ Some of the most common scenarios for background tasks include:
 > work](https://developer.android.com/guide/background/persistent/getting-started/define-work#expedited).
 
 > [!TIP]
-> **Tip:** To preserve battery life, instead of polling for changes, you can use a push-delivery service like [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) to notify your device only when updates exist. You can then schedule WorkManager jobs on demand to process and sync the data. For more information, see [Use FCM to interact with your app while the device is idle](https://developer.android.com/training/monitoring-device-state/doze-standby#using_fcm).
+> **Tip:** To preserve battery life, instead of polling for changes, you can use a push-delivery service like [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) to notify your device only when updates exist. You can then schedule WorkManager jobs on demand to process and sync the data. For more information, see [Use FCM to interact with your app while the device is idle](https://developer.android.com/training/monitoring-device-state/doze-standby.md.txt#using_fcm).
 
 ## Foreground services
 
@@ -116,9 +118,9 @@ apps are in the background. For more information, see the [foreground services
 documentation](https://developer.android.com/develop/background-work/services/fgs).
 
 There are two methods for creating a foreground service. You can declare your
-own [`Service`](https://developer.android.com/reference/android/app/Service) and specify that the service is
+own [`Service`](https://developer.android.com/reference/android/app/Service.md.txt) and specify that the service is
 a foreground service by calling
-[`Service.startForeground()`](https://developer.android.com/reference/android/app/Service#startForeground(int,%20android.app.Notification,%20int)). Alternatively, you can
+[`Service.startForeground()`](https://developer.android.com/reference/android/app/Service.md.txt#startForeground(int,%20android.app.Notification,%20int)). Alternatively, you can
 use WorkManager to create a foreground service, as discussed in [support for
 long-running workers](https://developer.android.com/guide/background/persistent/how-to/long-running).
 However, it's important to know that a foreground service created by WorkManager
@@ -131,7 +133,7 @@ foreground service.
 The system offers alternative APIs which are designed to perform better for more
 specific use cases. If an alternative API exists for your use case, we recommend
 using that API instead of a foreground service as it should help your app
-perform better. The [foreground service types](https://developer.android.com/develop/background-work/services/fgs/service-types) documentation notes
+perform better. The [foreground service types](https://developer.android.com/develop/background-work/services/fgs/service-types.md.txt) documentation notes
 when there's a good alternative API to use instead of a particular foreground
 service type.
 
@@ -141,7 +143,7 @@ Some of the most common scenarios for using alternative APIs are:
   transfers](https://developer.android.com/develop/background-work/background-tasks/uidt) to do large downloads or uploads, instead of creating a data sync foreground service
 - Using the [companion device
   manager](https://developer.android.com/develop/connectivity/bluetooth/companion-device-pairing) for Bluetooth pairing and data transfer, instead of using a connected device foreground service
-- Using [picture-in-picture mode](https://developer.android.com/develop/ui/views/picture-in-picture) to play video, instead of creating a media-playback foreground service
+- Using [picture-in-picture mode](https://developer.android.com/develop/ui/views/picture-in-picture.md.txt) to play video, instead of creating a media-playback foreground service
 
 ## Tasks initiated by the user
 
@@ -155,7 +157,7 @@ approach.
 ### Does the task need to continue running while the app is in the background?
 
 If the task does not need to continue running while the app is in the
-background, you should use [asynchronous work](https://developer.android.com/develop/background-work/background-tasks#asynchronous-work). There are a
+background, you should use [asynchronous work](https://developer.android.com/develop/background-work/background-tasks.md.txt#asynchronous-work). There are a
 number of options for doing asynchronous work. The important thing to understand
 is that these options all stop operating if the app goes into the background.
 (They also stop if the app is shut down.) For example, a social media app might
@@ -168,16 +170,16 @@ It's important to consider whether the user experience would be harmed if a task
 is postponed or canceled. For example, if an app needs to update its assets, the
 user might not notice whether the operation happens right away, or in the middle
 of the night while the device is recharging. In cases like this, you should use
-the [background work](https://developer.android.com/develop/background-work/background-tasks#background-work) options.
+the [background work](https://developer.android.com/develop/background-work/background-tasks.md.txt#background-work) options.
 
 > [!NOTE]
-> **Note:** If a background work task takes longer than 10 minutes to complete, it's highly likely to be interrupted. You should try to find ways to break tasks like that into smaller sub-tasks. If you need to create a long-running task and you can't break it into subtasks, and you don't want the task to be interrupted, a [foreground service](https://developer.android.com/develop/background-work/background-tasks#foreground-services) may be the best option.
+> **Note:** If a background work task takes longer than 10 minutes to complete, it's highly likely to be interrupted. You should try to find ways to break tasks like that into smaller sub-tasks. If you need to create a long-running task and you can't break it into subtasks, and you don't want the task to be interrupted, a [foreground service](https://developer.android.com/develop/background-work/background-tasks.md.txt#foreground-services) may be the best option.
 
 ### Is it a short, critical task?
 
 If the task cannot be delayed and it will complete quickly, you can use a
-[foreground service](https://developer.android.com/develop/background-work/background-tasks#foreground-services) with the type
-[`shortService`](https://developer.android.com/develop/background-work/services/fgs/service-types#short-service). These
+[foreground service](https://developer.android.com/develop/background-work/background-tasks.md.txt#foreground-services) with the type
+[`shortService`](https://developer.android.com/develop/background-work/services/fgs/service-types.md.txt#short-service). These
 services are easier to create than other foreground services, and don't require
 as many permissions. However, short services must complete within three minutes.
 
@@ -187,7 +189,7 @@ as many permissions. However, short services must complete within three minutes.
 ### Is there an alternative API just for this purpose?
 
 If the task is not invisible to the user, the correct solution may be to use a
-[foreground service](https://developer.android.com/develop/background-work/background-tasks#foreground-services). These services run continuously once
+[foreground service](https://developer.android.com/develop/background-work/background-tasks.md.txt#foreground-services). These services run continuously once
 started, so they're a good choice when interrupting the task would have a bad
 user experience. For example, a workout-tracking app might use location sensors
 to let users record their jogging route on a map. You wouldn't want to do this
@@ -198,7 +200,7 @@ most sense.
 However, because foreground services can potentially use a lot of device
 resources, the system puts a lot of restrictions on when and how they can be
 used. In many cases, instead of using a foreground service, you can use an
-[alternative API](https://developer.android.com/develop/background-work/background-tasks#alternative-apis) that handles the job for you with less
+[alternative API](https://developer.android.com/develop/background-work/background-tasks.md.txt#alternative-apis) that handles the job for you with less
 trouble. For example, if your app needs to take an action when the user arrives
 at a certain location, your best option is to use the [geofence
 API](https://developer.android.com/develop/sensors-and-location/location/geofencing) instead of tracking the
@@ -216,7 +218,7 @@ Sometimes an app needs to do background work in response to a trigger, such as:
 - [Alarms](https://developer.android.com/training/scheduling) set by the app
 
 This might be an external trigger (like an FCM message), or it might be in
-response to an alarm set by the app itself. For example, a game might receive a
+response to an alarm set by the app itself. For example, a game might receive an
 FCM message telling it to update some assets.
 
 If you can be sure that the task will finish in a few seconds, use [asynchronous
@@ -232,4 +234,4 @@ app receives a high-priority FCM message, the app is permitted to start a
 foreground service even if the app is in the background.
 
 If the task will take longer than a few seconds, use the
-[task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks#background-work).
+[task scheduling APIs](https://developer.android.com/develop/background-work/background-tasks.md.txt#background-work).

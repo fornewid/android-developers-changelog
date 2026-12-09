@@ -818,11 +818,11 @@ NdefMessage msg = new NdefMessage(
 
 ## App allowlist for NFC tag scanning
 
-Starting Android 16, users are notified when an app receives it's first NFC intent to scan NFC tags.
+Starting Android 16, users are notified when an app receives its first NFC intent to scan NFC tags.
 The user is provided with the option to disallow the app from scanning for NFC tags anymore in the notification.
 
 - Apps can check if the user has allowed the app to scan NFC tags by using `NfcAdapter.isTagIntentAllowed()`.
 - Apps can prompt the user to allow NFC tag scanning again by sending the intent `ACTION_CHANGE_TAG_INTENT_PREFERENCE`.
 
 **Note:** The NFC tag scan app allow list is accessible under `Settings > Apps > Special app access > Launch via NFC`.
-This mechansim was added to address concerns raised by users where some apps that had registered intent filters for NFC tag intents were repeatedly brought to foreground when they place the phone next to a NFC tag (credit card, another phone/watch, etc).
+This mechanism was added to address concerns raised by users where some apps that had registered intent filters for NFC tag intents were repeatedly brought to foreground when they place the phone next to an NFC tag (credit card, another phone/watch, etc).

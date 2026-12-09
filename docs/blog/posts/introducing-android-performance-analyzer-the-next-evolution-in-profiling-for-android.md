@@ -34,7 +34,7 @@ We're also working across the Android ecosystem with our esteemed industry partn
 
 APA ships in two different forms, and you can download whichever one suits your needs best
 
-- As a [lightweight standalone desktop app](https://developer.android.com/android-performance-analyzer.md.txt).
+- As a [lightweight standalone desktop app](https://developer.android.com/android-performance-analyzer).
 - And also integrated directly into Android Studio as the updated System Trace viewer (available in [Panda 4 canary builds](https://developer.android.com/studio/preview) and later).
 
 The standalone desktop app is intended to be used without an Android Studio project or Gradle build - and provides deep customization of recording configuration, built-in Vulkan layers for graphics analysis, deep inspection of GPU counters and much more.
@@ -127,7 +127,7 @@ You can read [our exploration of Filament here](https://developer.android.com/an
 
 The Android Performance Analyzer is available for you to try out and use today:
 
-- **Standalone profiler:** [https://developer.android.com/android-performance-analyzer](https://developer.android.com/android-performance-analyzer.md.txt)
+- **Standalone profiler:** [https://developer.android.com/android-performance-analyzer](https://developer.android.com/android-performance-analyzer)
 - **Android Studio Canary Build (Panda 4 canary builds and later):** [https://developer.android.com/studio/preview](https://developer.android.com/studio/preview)
 
 This is beta software, which means that you might run into an occasional bug -- please report it to us if you find any (**Help Menu \> Submit a bug report**).
@@ -154,6 +154,13 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/simon-cooke) ![View Simon Cooke's profile](https://developer.android.com/static/blog/assets/unnamed_3_3e22f4965c_1EPpUS.webp) ![View Simon Cooke's profile](https://developer.android.com/static/blog/assets/unnamed_3_3e22f4965c_1EPpUS.webp)
 Continue reading
+- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
+  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
+  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 - [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 04 Dec 2026 04 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_178_The_First_Beta_of_Android_18_DESIGN_Header_and_metadata_6c20f654c2_13fsc9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [The first beta of Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt)
@@ -172,13 +179,6 @@ Continue reading
   [Daniel Galpin](https://developer.android.com/blog/authors/daniel-galpin.md.txt) • 12 min read
   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
   - [#aosp](https://developer.android.com/blog/topics/aosp.md.txt)
-- [![View Matthew Forsythe's profile](https://developer.android.com/static/blog/assets/matthew_9c798f0c1d_1FlQLe.webp)](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) 19 Nov 2026 19 Nov 2026 ![](https://developer.android.com/static/blog/assets/ABL_139_Android_developer_verification_Going_global_together_Strapi_01_png_12aa1e5aae_ZkNaef.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Expanding Android developer verification in 2027](https://developer.android.com/blog/posts/android-developer-verification-2027.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/android-developer-verification-2027.md.txt) After over a year of joint preparation with industry leaders, regional partners, app distributors, and Android communities, our user protections successfully went live on September 30 for participating stores across Brazil, Indonesia, Singapore, and Thailand.
-  [Matthew Forsythe](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) • 2 min read
-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
 Stay in the loop
 
 

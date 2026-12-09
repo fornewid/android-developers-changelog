@@ -13,7 +13,7 @@ customize generated binding classes.
 The generated binding class links the layout variables with the views within the
 layout. You can [customize](https://developer.android.com/topic/libraries/data-binding/generated-binding.md.txt#custom_binding_class_names) the name and package of
 the binding. All generated binding classes inherit from the
-[`ViewDataBinding`](https://developer.android.com/reference/androidx/databinding/ViewDataBinding) class.
+[`ViewDataBinding`](https://developer.android.com/reference/android/databinding/ViewDataBinding.md.txt) class.
 
 A binding class is generated for each layout file. By default, the name of the
 class is the name of the layout file converted to Pascal case with the *Binding*
@@ -89,7 +89,7 @@ MyLayoutBinding binding = MyLayoutBinding.bind(viewRoot);
 
 Sometimes you don't know the binding type in advance. In such cases, you can
 create the binding using the
-[`DataBindingUtil`](https://developer.android.com/reference/androidx/databinding/DataBindingUtil) class,
+[`DataBindingUtil`](https://developer.android.com/reference/android/databinding/DataBindingUtil.md.txt) class,
 as demonstrated in the following code snippet:
 
 ### Kotlin
@@ -111,9 +111,9 @@ If you are using data binding items inside a
 [`ListView`](https://developer.android.com/reference/android/widget/ListView.md.txt), or
 [`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt)
 adapter, you might prefer to use the
-[`inflate()`](https://developer.android.com/reference/androidx/databinding/DataBindingUtil#inflate(android.view.LayoutInflater,%20int,%20android.view.ViewGroup,%20boolean,%20android.databinding.DataBindingComponent))
+[`inflate()`](https://developer.android.com/reference/android/databinding/DataBindingUtil.md.txt#inflate(android.view.LayoutInflater,%20int,%20android.view.ViewGroup,%20boolean,%20android.databinding.DataBindingComponent))
 methods of the bindings classes or the
-[`DataBindingUtil`](https://developer.android.com/reference/androidx/databinding/DataBindingUtil) class, as
+[`DataBindingUtil`](https://developer.android.com/reference/android/databinding/DataBindingUtil.md.txt) class, as
 shown in the following code example:
 
 ### Kotlin
@@ -192,7 +192,7 @@ they replace themselves in the layout by inflating another layout.
 Because the `ViewStub` disappears from the view hierarchy, the view in the
 binding object must also disappear to let it be claimed by garbage collection.
 Because the views are final, a
-[`ViewStubProxy`](https://developer.android.com/reference/androidx/databinding/ViewStubProxy) object
+[`ViewStubProxy`](https://developer.android.com/reference/android/databinding/ViewStubProxy.md.txt) object
 takes the place of the `ViewStub` in the generated binding class, giving you
 access to the `ViewStub` when it exists and access to the inflated view
 hierarchy when the `ViewStub` is inflated.
@@ -224,7 +224,7 @@ method.
 In the following example, all layouts that the `RecyclerView` binds to have an
 `item` variable. The `BindingHolder` object has a `getBinding()` method
 returning the
-[`ViewDataBinding`](https://developer.android.com/reference/androidx/databinding/ViewDataBinding) base
+[`ViewDataBinding`](https://developer.android.com/reference/android/databinding/ViewDataBinding.md.txt) base
 class.
 
 ### Kotlin

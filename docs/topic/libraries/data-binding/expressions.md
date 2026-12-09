@@ -177,9 +177,9 @@ If you are using data binding items inside a
 [`ListView`](https://developer.android.com/reference/android/widget/ListView.md.txt), or
 [`RecyclerView`](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.md.txt)
 adapter, you might prefer to use the
-[`inflate()`](https://developer.android.com/reference/androidx/databinding/DataBindingUtil#inflate(android.view.LayoutInflater,%20int,%20android.view.ViewGroup,%20boolean,%20android.databinding.DataBindingComponent))
+[`inflate()`](https://developer.android.com/reference/android/databinding/DataBindingUtil.md.txt#inflate(android.view.LayoutInflater,%20int,%20android.view.ViewGroup,%20boolean,%20android.databinding.DataBindingComponent))
 methods of the bindings classes or the
-[`DataBindingUtil`](https://developer.android.com/reference/androidx/databinding/DataBindingUtil) class, as
+[`DataBindingUtil`](https://developer.android.com/reference/android/databinding/DataBindingUtil.md.txt) class, as
 shown in the following code example:
 
 ### Kotlin
@@ -258,7 +258,7 @@ android:text="@{user.displayName != null ? user.displayName : user.lastName}"
 
 An expression can reference a property in a class by using the following format,
 which is the same for fields, getters, and
-[`ObservableField`](https://developer.android.com/reference/androidx/databinding/ObservableField)
+[`ObservableField`](https://developer.android.com/reference/android/databinding/ObservableField.md.txt)
 objects:
 
 ```xml
@@ -738,8 +738,7 @@ the `user`, `image`, and `note` variables:
 ```
 
 The variable types are inspected at compile time, so if a variable implements
-[`Observable`](https://developer.android.com/reference/androidx/databinding/Observable) or is an
-[observable collection](https://developer.android.com/topic/libraries/data-binding/observability.md.txt#observable_Collections),
+[`Observable`](https://developer.android.com/reference/android/databinding/Observable.md.txt) or is an [observable collection](https://developer.android.com/topic/libraries/data-binding/observability.md.txt#observable_collections),
 that must be reflected in the type. If the variable is a base class or interface
 that doesn't implement the `Observable` interface, the variables *aren't*
 observed.

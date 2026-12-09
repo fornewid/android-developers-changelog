@@ -29,7 +29,7 @@ sensor in combination with the accelerometer to determine a device's position
 relative to the magnetic north pole. You can also use these sensors to
 determine a device's orientation in your application's frame of reference.
 Position sensors are not typically used to monitor device movement or motion,
-such as shake, tilt, or thrust (for more information, see [Motion sensors](https://developer.android.com/guide/topics/sensors/sensors_motion)).
+such as shake, tilt, or thrust (for more information, see [Motion sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt)).
 
 
 The geomagnetic field sensor and accelerometer return multi-dimensional arrays
@@ -38,7 +38,7 @@ the geomagnetic field sensor provides geomagnetic field strength values for
 each of the three coordinate axes during a single sensor event. Likewise, the
 accelerometer sensor measures the acceleration applied to the device during a
 sensor event. For more information about the coordinate systems that are used
-by sensors, see [Sensor coordinate systems](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-coords). The proximity sensor provides a single value
+by sensors, see [Sensor coordinate systems](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt#sensors-coords). The proximity sensor provides a single value
 for each sensor event. Table 1 summarizes the position sensors that are
 supported on the Android platform.
 
@@ -81,7 +81,7 @@ representing near and far.
 
 The game rotation vector sensor is identical to the
 [Rotation
-vector sensor](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-rotate), except it does not use the geomagnetic field. Therefore the Y axis does not
+vector sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-rotate), except it does not use the geomagnetic field. Therefore the Y axis does not
 point north but instead to some other reference. That reference is allowed to drift by the
 same order of magnitude as the gyroscope drifts around the Z axis.
 
@@ -116,7 +116,7 @@ sensor = sensorManager.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
 ## Use the geomagnetic rotation vector sensor
 
 The geomagnetic rotation vector sensor is similar to the
-[rotation vector sensor](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-rotate), but
+[rotation vector sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt#sensors-motion-rotate), but
 it doesn't use the gyroscope. The accuracy of this sensor is lower than the normal rotation vector
 sensor, but the power consumption is reduced. Use this sensor only if you want to collect rotation
 information in the background without using too much battery. This sensor is most useful when used
@@ -335,7 +335,7 @@ sensor = sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
 
 **Note:** If your app targets Android 12 (API level 31) or
 higher, this sensor is
-[rate-limited](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-rate-limiting).
+[rate-limited](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt#sensors-rate-limiting).
 
 This sensor provides raw field strength data (in μT) for each of the three coordinate axes.
 Usually, you do not need to use this sensor directly. Instead, you can use the rotation vector
@@ -473,7 +473,6 @@ from sensor to sensor. You can determine a sensor's maximum range by using the `
 
 ### You should also read
 
-- [Sensors](https://developer.android.com/guide/topics/sensors)
-- [Sensors Overview](https://developer.android.com/guide/topics/sensors/sensors_overview)
-- [Motion Sensors](https://developer.android.com/guide/topics/sensors/sensors_motion)
-- [Environment Sensors](https://developer.android.com/guide/topics/sensors/sensors_environment)
+- [Sensors Overview](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt)
+- [Motion Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt)
+- [Environment Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment.md.txt)

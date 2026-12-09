@@ -154,7 +154,7 @@ Play. The following code example shows how to include this manifest declaration:
 
 
 **Caution:** In your app manifest, you must declare that a touchscreen is not required,
-as shown this example code. Otherwise, your app doesn't appear in Google Play on TV
+as shown in this example code. Otherwise, your app doesn't appear in Google Play on TV
 devices.
 
 ### Provide a home screen icon and banner
@@ -180,7 +180,7 @@ To add these to your app, describe the icon and banner in the manifest as follow
 
 
 Android TV apps, like all Android apps, must provide a home screen icon. For best practices on
-desiging a great launch point for your app and detailed asset requirements, see the
+designing a great launch point for your app and detailed asset requirements, see the
 [Android TV app icon and banner
 guidelines](https://developer.android.com/design/ui/tv/guides/system/tv-app-icon-guidelines).
 

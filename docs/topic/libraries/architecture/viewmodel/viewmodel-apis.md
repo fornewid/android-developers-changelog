@@ -48,7 +48,7 @@ fun MyScreen(
 <br />
 
 > [!NOTE]
-> **Note:** If you're using Hilt and Jetpack Compose, replace the `viewModel()` calls with `hiltViewModel()` as explained in the [Compose + Hilt documentation](https://developer.android.com/jetpack/compose/libraries#hilt).
+> **Note:** If you're using Hilt and Jetpack Compose, replace the `viewModel()` calls with `hiltViewModel()` as explained in the [Compose + Hilt documentation](https://developer.android.com/develop/ui/compose/libraries.md.txt#hilt).
 
 ## ViewModels scoped to any ViewModelStoreOwner
 
@@ -75,7 +75,7 @@ fun MyScreen(
 <br />
 
 > [!NOTE]
-> **Note:** If you're using Hilt and Jetpack Compose, replace the `viewModel()` calls with `hiltViewModel()` as explained in the [Compose + Hilt documentation](https://developer.android.com/jetpack/compose/libraries#hilt).
+> **Note:** If you're using Hilt and Jetpack Compose, replace the `viewModel()` calls with `hiltViewModel()` as explained in the [Compose + Hilt documentation](https://developer.android.com/develop/ui/compose/libraries.md.txt#hilt).
 
 ## ViewModels scoped to a composable
 
@@ -140,7 +140,7 @@ fun RememberViewModelStoreProviderSample() {
 ## ViewModels scoped to the Navigation graph
 
 Navigation graphs are also ViewModel store owners. If you're using
-[Navigation Compose](https://developer.android.com/jetpack/compose/navigation), you can get an instance of a
+[Navigation Compose](https://developer.android.com/guide/navigation.md.txt), you can get an instance of a
 ViewModel scoped to a Navigation graph with the
 [`getBackStackEntry()`](https://developer.android.com/reference/kotlin/androidx/navigation/NavController.md.txt#getBackStackEntry(kotlin.String)) function.
 

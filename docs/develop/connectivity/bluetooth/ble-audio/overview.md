@@ -74,8 +74,9 @@ The following APIs and methods are required to support BLE Audio hearables:
 
 ### AudioManager
 
-- [`setCommunicationDevice()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setCommunicationDevice(android.media.AudioDeviceInfo)) selects the audio device that should be used for communication use cases, for instance voice or video calls. This method can be used by voice or video chat applications to select a different audio device other than the one selected by default by the platform. This API replaces the following deprecated APIs: [`startBluetoothSco()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#startBluetoothSco()), [`stopBluetoothSco()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#stopBluetoothSco()), and [`setSpeakerphoneOn()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setSpeakerphoneOn(boolean)).
+- [`setCommunicationDevice()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setCommunicationDevice(android.media.AudioDeviceInfo)) selects the audio device that should be used for communication use cases, for instance voice or video calls. This method can be used by voice or video chat applications to select a different audio device other than the one selected by default by the platform. This API replaces the following deprecated APIs: [`startBluetoothSco()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#startBluetoothSco()), [`stopBluetoothSco()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#stopBluetoothSco()), [`setSpeakerphoneOn()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setSpeakerphoneOn(boolean)), and [`setBluetoothScoOn`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setBluetoothScoOn(boolean)).
 - [`clearCommunicationDevice()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#clearCommunicationDevice()) is called after your app finishes a call or session to help ensure the user has a great experience when moving between different applications.
+- [`addOnCommunicationDeviceChangedListener`](https://developer.android.com/reference/android/media/AudioManager.md.txt#addOnCommunicationDeviceChangedListener(java.util.concurrent.Executor,%20android.media.AudioManager.OnCommunicationDeviceChangedListener)) notifies your app when the active communication device changes. This API replaces the [`ACTION_SPEAKERPHONE_STATE_CHANGED`](https://developer.android.com/reference/android/media/AudioManager.md.txt#ACTION_SPEAKERPHONE_STATE_CHANGED) broadcast, along with the [`ACTION_SCO_AUDIO_STATE_UPDATED`](https://developer.android.com/reference/android/media/AudioManager.md.txt#ACTION_SCO_AUDIO_STATE_UPDATED) broadcast and its `EXTRA_SCO_AUDIO_*` and `SCO_AUDIO_STATE_*` constants.
 
 ### BluetoothProfile
 
@@ -117,9 +118,9 @@ device state by self managing their state or by using the Telecom API which does
 the audio routing and state logic for you.
 
 - Self-Managed: For applications that use [`startBluetoothSco()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#startBluetoothSco()),
-  [`stopBluetoothSco()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#stopBluetoothSco()), and [`setSpeakerphoneOn()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setSpeakerphoneOn(boolean)) or want to
-  self-manage the audio routing state, follow the
-  [Audio Manager self-managed call guide](https://developer.android.com/develop/connectivity/bluetooth/ble-audio/audio-manager.md.txt).
+  [`stopBluetoothSco()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#stopBluetoothSco()), [`setSpeakerphoneOn()`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setSpeakerphoneOn(boolean)), and
+  [`setBluetoothScoOn`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setBluetoothScoOn(boolean)) or want to self-manage the audio routing state,
+  follow the [Audio Manager self-managed call guide](https://developer.android.com/develop/connectivity/bluetooth/ble-audio/audio-manager.md.txt).
 
 - Managed: Use the [Telecom Jetpack library](https://developer.android.com/develop/connectivity/telecom/voip-app/telecom.md.txt) or [Telecom platform APIs](https://developer.android.com/develop/connectivity/bluetooth/ble-audio/overview.md.txt#telecom-incallservice)
   to create an audio or video calling application.

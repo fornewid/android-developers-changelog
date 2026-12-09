@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/subscription-with-addons
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 Subscription with add-ons lets you bundle multiple subscription products
 together that can be purchased, billed and managed together. Your existing
 product catalog subscriptions can be seamlessly offered as add-ons without any
@@ -30,8 +32,8 @@ Consider the following points when using the subscription with add-ons feature:
 This section describes how to integrate the subscription with add-ons
 feature with the Play Billing Library (PBL). It assumes that you are
 familiar with the initial PBL integration steps such as,
-[adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate#dependency), initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate#initialize),
-and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate#connect-to-play). This section focuses on the PBL integration
+[adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate.md.txt#dependency), initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate.md.txt#initialize),
+and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate.md.txt#connect-to-play). This section focuses on the PBL integration
 aspects that are specific to subscription with add-ons.
 
 ### Launch a purchase flow
@@ -40,24 +42,24 @@ To launch a purchase flow for a subscription with add-ons, do the
 following steps:
 
 1. Fetch all your subscription items by using the
-   [`BillingClient.queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) method.
+   [`BillingClient.queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) method.
 
-2. Set the [`ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams#newBuilder()) object for each item.
+2. Set the [`ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams.md.txt#newBuilder()) object for each item.
 
-   The item represented by the [`ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams#newBuilder()) object, specifies
-   both the [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails) indicating the subscription item, and an
-   [`offerToken`](https://developer.android.com/google/play/billing/subscriptions) selecting a specific subscription [`base plan`](https://developer.android.com/google/play/billing/subscriptions) or
-   [`offer`](https://developer.android.com/google/play/billing/subscriptions).
+   The item represented by the [`ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams.md.txt#newBuilder()) object, specifies
+   both the [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt) indicating the subscription item, and an
+   [`offerToken`](https://developer.android.com/google/play/billing/subscriptions.md.txt) selecting a specific subscription [`base plan`](https://developer.android.com/google/play/billing/subscriptions.md.txt) or
+   [`offer`](https://developer.android.com/google/play/billing/subscriptions.md.txt).
 
    > [!NOTE]
    > **Note:** All items in the `ProductDetails` must be from the same app.
 
 3. Specify the item details in the
-   [`BillingFlowParams.Builder.setProductDetailsParamsList`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setProductDetailsParamsList(java.util.List%3Ccom.android.billingclient.api.BillingFlowParams.ProductDetailsParams%3E)) method. The
-   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) class specifies the details of a purchase flow.
+   [`BillingFlowParams.Builder.setProductDetailsParamsList`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt#setProductDetailsParamsList(java.util.List%3Ccom.android.billingclient.api.BillingFlowParams.ProductDetailsParams%3E)) method. The
+   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) class specifies the details of a purchase flow.
 
    > [!NOTE]
-   > **Note:** The first item in the list is referred to as the base item, and the remaining items are referred to as add-ons. And every item in this list must be unique. In other words, you can't set two [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails) with the same [`productId`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails#getProductId()) in the list.
+   > **Note:** The first item in the list is referred to as the base item, and the remaining items are referred to as add-ons. And every item in this list must be unique. In other words, you can't set two [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt) with the same [`productId`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt#getProductId()) in the list.
 
    The following sample shows how to launch the billing flow for a subscription
    purchase with multiple items:
@@ -82,7 +84,7 @@ following steps:
    ```
 
    > [!NOTE]
-   > **Note:** An in-app purchase will still be represented by the [`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase) object. And the [`getProducts()`](https://developer.android.com/reference/com/android/billingclient/api/Purchase#getProducts()) method returns entitlements for all the items the user has from this purchase.
+   > **Note:** An in-app purchase will still be represented by the [`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt) object. And the [`getProductsList`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt#getProductsList()) method returns entitlements for all the items the user has from this purchase.
 
 #### Rules applicable for items in the purchase
 
@@ -93,35 +95,35 @@ following steps:
 
 Processing subscription with add-ons is the same as processing of
 a single subscription purchase as described in
-[Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate#launch). The only
+[Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate.md.txt#launch). The only
 difference is that the user can receive multiple
 entitlements with a single purchase. A purchase of subscription with add-ons
-returns multiple items which can be retrieved using
-[`Purchase.getProducts()`](https://developer.android.com/reference/com/android/billingclient/api/Purchase#getProducts) in the Google
+returns multiple items that you can retrieve using
+[`Purchase.getProductsList`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt#getProductsList()) in the Google
 Play Billing Library, and then the `lineItems` list in
 [`purchases.subscriptionsv2.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2) of the [Google Play Developer API](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2).
 
 > [!NOTE]
-> **Note:** For each call of the [`launchBillingFlow`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#launchBillingFlow(android.app.Activity,com.android.billingclient.api.BillingFlowParams)) API, there is a limit of 50 items (active items + new items). If the cart contains more than 50 items, Google Play blocks the purchase flow.
+> **Note:** For each call of the [`launchBillingFlow`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchBillingFlow(android.app.Activity,com.android.billingclient.api.BillingFlowParams)) API, there is a limit of 50 items (active items + new items). If the cart contains more than 50 items, Google Play blocks the purchase flow.
 
 ## Modify subscriptions with add-ons
 
 Any changes to your subscription with add-ons, results in an upgrade or a
 downgrade. For more information, see
-[upgrade or downgrade subscriptions](https://developer.android.com/google/play/billing/subscriptions#allow-users-change).
+[upgrade or downgrade subscriptions](https://developer.android.com/google/play/billing/subscriptions.md.txt#allow-users-change).
 
 To change or restore an existing purchase of subscription with add-ons in your
-app, you must call the [`launchBillingFlow`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#launchBillingFlow(android.app.Activity,com.android.billingclient.api.BillingFlowParams)) API with additional
+app, you must call the [`launchBillingFlow`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchBillingFlow(android.app.Activity,com.android.billingclient.api.BillingFlowParams)) API with additional
 parameters, and ensure the following:
 
 - Always call `setOldPurchaseToken` with the purchase token of the current subscription purchase.
 - To upgrade, downgrade, or crossgrade an item, call `SubscriptionProductReplacementParams.setReplacementMode` to specify how the plan change should be handled between the old and the new purchase item. Otherwise, there is no need to set `SubscriptionProductReplacementParams`.
-- When the base item isn't changed, you can still call `SubscriptionProductReplacementParams.setSubscriptionReplacementMode` to apply a specific replacement behavior. For the applicable rules in this case, see [Resubscribe or switch plans within the same subscription](https://developer.android.com/google/play/billing/subscriptions#resubscribe_or_switch_plans_within_the_same_subscription).
+- When the base item isn't changed, you can still call `SubscriptionProductReplacementParams.setSubscriptionReplacementMode` to apply a specific replacement behavior. For the applicable rules in this case, see [Resubscribe or switch plans within the same subscription](https://developer.android.com/google/play/billing/subscriptions.md.txt#resubscribe_or_switch_plans_within_the_same_subscription).
 - New add-ons will apply immediately with a prorated charge to align the next renewal date with the base item in the subscription.
 - Removed add-ons will expire at the end of their current billing periods.
 - When launching the billing flow, you will need to specify all active items in the subscription with add-ons excluding those to be removed, along with any new add-ons.
 
-The following sample shows how to call the [`launchBillingFlow`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#launchBillingFlow(android.app.Activity,com.android.billingclient.api.BillingFlowParams)) API when
+The following sample shows how to call the [`launchBillingFlow`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchBillingFlow(android.app.Activity,com.android.billingclient.api.BillingFlowParams)) API when
 changing an existing purchase of subscription with add-ons:
 
 #### Java
@@ -182,15 +184,15 @@ with add-ons, and the corresponding behaviour.
 | A | A (base item), B | No | - Item B is added immediately with a prorated charge. - Item A's behaviour depends on the [Base plan and offer changes](https://support.google.com/googleplay/android-developer/answer/12154973) setting of the base plan. - The pricing for item A is updated to the latest price and users may lose any introductory payments they got during signup based on offer eligibility criteria. |
 | A (base item), B | A (base item), C | No | - B is scheduled for deferred removal. - C is added immediately with a prorated charge. - Item A's behaviour depends on the [Base plan and offer changes](https://support.google.com/googleplay/android-developer/answer/12154973) setting of the base plan. |
 | A (base item), B | B (base item) | No | A is scheduled for a deferred removal. |
-| A (base item), B | C (base item) | Yes | - The replacement for A -\> C depends on `https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder#setSubscriptionReplacementMode(int)` (deprecated in PBL 8.1). - B is scheduled for deferred removal. |
-| A (base item), B | C (base item), B | Yes | The replacement for A -\> C depends on `https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder#setSubscriptionReplacementMode(int)` (deprecated in PBL 8.1). |
-| A (base item), B | C (base item), D | Yes | - The replacement for A -\> C depends on `https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.Builder#setSubscriptionReplacementMode(int)` (deprecated in PBL 8.1). - B is scheduled for deferred removal. - D is added immediately with a prorated charge. |
+| A (base item), B | C (base item) | Yes | - The replacement for A -\> C depends on `setSubscriptionReplacementMode` (deprecated in PBL 8.1). - B is scheduled for deferred removal. |
+| A (base item), B | C (base item), B | Yes | The replacement for A -\> C depends on `setSubscriptionReplacementMode` (deprecated in PBL 8.1). |
+| A (base item), B | C (base item), D | Yes | - The replacement for A -\> C depends on `setSubscriptionReplacementMode` (deprecated in PBL 8.1). - B is scheduled for deferred removal. - D is added immediately with a prorated charge. |
 
 ## Real-time developer notifications
 
-The `subscriptionId` field isn't provided in [RTDN](https://developer.android.com/google/play/billing/rtdn-reference) for purchases
+The `subscriptionId` field isn't provided in [RTDN](https://developer.android.com/google/play/billing/rtdn-reference.md.txt) for purchases
 of subscription with add-ons, which contain multiple item entitlements.
-Instead, your can use the Play Developer APIs to get the purchase and
+Instead, you can use the Play Developer APIs to get the purchase and
 see the associated item entitlements.
 
 ## Price changes for existing subscribers
@@ -198,12 +200,12 @@ see the associated item entitlements.
 Changing subscription prices for existing subscribers of a subscription
 with add-ons purchase is similar to
 changing the prices of single subscription as described
-in [Change subscription prices](https://developer.android.com/google/play/billing/price-changes). However, there are some
+in [Change subscription prices](https://developer.android.com/google/play/billing/price-changes.md.txt). However, there are some
 limitations and functional differences as described in this section.
 
 ### End a legacy price cohort
 
-[Ending a legacy cohort](https://developer.android.com/google/play/billing/price-changes#end-legacy) also impacts subscription with add-on purchases.
+[Ending a legacy cohort](https://developer.android.com/google/play/billing/price-changes.md.txt#end-legacy) also impacts subscription with add-on purchases.
 The following rules apply:
 
 - All outstanding opt-in price increases should have the same renewal time
@@ -260,7 +262,7 @@ subscriptions:
 - Call [`purchases.subscriptionsv2.revoke`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke) to immediately revoke access
   to all subscription items. With this API, you can:
 
-  - Revoke access to all the items and provide a [prorated](https://developer.android.com/google/play/billing/manage-purchases#prorate_refunds) refund.
+  - Revoke access to all the items and provide a [prorated](https://developer.android.com/google/play/billing/manage-purchases.md.txt#prorate_refunds) refund.
 
   - When revoking a subscription with add-ons using prorated refunds, a refund
     will be issued for the latest order of each item with a prorated
@@ -268,7 +270,7 @@ subscriptions:
 
   - Revoke access for all the items and provide a [FullRefund](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke#revocationcontext).
 
-  - [Revoke individual item's](https://developer.android.com/google/play/billing/subscription-with-addons#revoke-item) access with full refund on
+  - [Revoke individual item's](https://developer.android.com/google/play/billing/subscription-with-addons.md.txt#revoke-item) access with full refund on
     the item.
 
 ### Revoke individual item in a subscription with add-ons

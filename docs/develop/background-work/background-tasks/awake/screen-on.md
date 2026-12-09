@@ -65,7 +65,7 @@ class MainActivity : Activity() {
 <br />
 
 Another way to keep the screen on is by setting the
-the [`android:keepScreenOn`](https://developer.android.com/reference/android/R.attr.md.txt#keepScreenOn) attribute
+[`android:keepScreenOn`](https://developer.android.com/reference/android/R.attr.md.txt#keepScreenOn) attribute
 in your application's layout XML file:
 
 ```xml
@@ -87,7 +87,7 @@ off.
 If an app with the `FLAG_KEEP_SCREEN_ON` flag goes into the background, the
 system allows the screen to turn off normally. You don't need to explicitly
 clear the flag in this case. If your app no longer needs to keep the screen on,
-you should clear the flag. by calling
+you should clear the flag by calling
 [`clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)`](https://developer.android.com/reference/android/view/Window.md.txt#clearFlags(int)).
 
 ### Ambient Mode for TV

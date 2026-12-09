@@ -63,9 +63,9 @@ attributes, respectively:
 
 Some attributes have setters that don't match by name. In these situations, an
 attribute can be associated with the setter using the
-[`BindingMethods`](https://developer.android.com/reference/androidx/databinding/BindingMethods)
+[`BindingMethods`](https://developer.android.com/reference/android/databinding/BindingMethods.md.txt)
 annotation. The annotation is used with a class and can contain multiple
-[`BindingMethod`](https://developer.android.com/reference/androidx/databinding/BindingMethod)
+[`BindingMethod`](https://developer.android.com/reference/android/databinding/BindingMethod.md.txt)
 annotations, one for each renamed method. Binding methods are annotations that
 you can add to any class in your app.
 
@@ -102,7 +102,7 @@ find matching methods.
 Some attributes need custom binding logic. For example, there is no associated
 setter for the `android:paddingLeft` attribute. Instead, the `setPadding(left,
 top, right, bottom)` method is provided. A static binding adapter method with
-the [`BindingAdapter`](https://developer.android.com/reference/androidx/databinding/BindingAdapter)
+the [`BindingAdapter`](https://developer.android.com/reference/android/databinding/BindingAdapter.md.txt)
 annotation lets you customize how a setter for an attribute is called.
 
 The attributes of the Android framework classes already have `BindingAdapter`
@@ -177,7 +177,7 @@ The adapter is called if `imageUrl` and `error` are used for an
 string, and `error` is a
 [`Drawable`](https://developer.android.com/reference/android/graphics/drawable/Drawable.md.txt). If you want
 the adapter to be called when any of the attributes are set, set the optional
-[`requireAll`](https://developer.android.com/reference/androidx/databinding/BindingAdapter#requireAll())
+[`requireAll`](https://developer.android.com/reference/android/databinding/BindingAdapter.md.txt#requireAll())
 flag of the adapter to `false`, as shown in the following example:
 
 ### Kotlin
@@ -424,7 +424,7 @@ When an [`Object`](https://developer.android.com/reference/java/lang/Object.md.t
 expression, the library selects the method used to set the value of the
 property. The `Object` is cast to a parameter type of the chosen method. This
 behavior is convenient in apps using the
-[`ObservableMap`](https://developer.android.com/reference/androidx/databinding/ObservableMap) class to
+[`ObservableMap`](https://developer.android.com/reference/android/databinding/ObservableMap.md.txt) class to
 store data, as shown in the following example:
 
 ```xml
@@ -459,7 +459,7 @@ attribute that expects a `Drawable`, but an integer is provided instead:
 Whenever a `Drawable` is expected and an integer is returned, convert the `int`
 to a [`ColorDrawable`](https://developer.android.com/reference/android/graphics/drawable/ColorDrawable.md.txt).
 To perform the conversion, use a static method with a
-[`BindingConversion`](https://developer.android.com/reference/androidx/databinding/BindingConversion)
+[`BindingConversion`](https://developer.android.com/reference/android/databinding/BindingConversion.md.txt)
 annotation, as follows:
 
 ### Kotlin

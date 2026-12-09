@@ -300,7 +300,7 @@ public void onPause() {
 To start searching for nearby devices with Wi-Fi P2P, call `discoverPeers()`. This method takes the
 following arguments:
 
-- The `WifiP2pManager.Channel` you received back when you initialized the peer-to-peer mManager
+- The `WifiP2pManager.Channel` you received back when you initialized the peer-to-peer manager
 - An implementation of `WifiP2pManager.ActionListener` with methods the system invokes for successful and unsuccessful discovery.
 
 ### Kotlin

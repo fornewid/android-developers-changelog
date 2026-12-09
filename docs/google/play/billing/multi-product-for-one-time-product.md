@@ -4,13 +4,15 @@ url: https://developer.android.com/google/play/billing/multi-product-for-one-tim
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 This document describes how you can integrate your app with the
 multi-product feature of Play Billing Library (PBL).
 
 The multi-product for one-time product (OTP) feature lets you combine
 several one-time products into a single unit. These bundled products can then
 be purchased, billed, and managed collectively. You can also create
-[discount offers](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers#discount-offers) for these bundled OTPs to incentivize product purchases.
+[discount offers](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers.md.txt#discount-offers) for these bundled OTPs to incentivize product purchases.
 
 ## Considerations
 
@@ -19,14 +21,14 @@ When you create one-time product bundles, note the following considerations:
 - You can't have subscriptions in a one-time product bundle.
 - You can't have a combination of digital content and service in the same one-time product bundle.
 - The bundled one-time products must be available for immediate download. For example, a one-time product bundle can't have a pre-order purchase because it's not available for immediate download.
-- The multi-product for one-time products doesn't support the [rent purchase option](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers#rent-option).
+- The multi-product for one-time products doesn't support the [rent purchase option](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers.md.txt#rent-option).
 
 ## Integrate with Play Billing Library
 
 This section assumes that you are
 familiar with the initial PBL integration steps such as,
-[adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate#dependency), initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate#initialize),
-and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate#connect-to-play). This section focuses on the PBL integration
+[adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate.md.txt#dependency), initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate.md.txt#initialize),
+and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate.md.txt#connect-to-play). This section focuses on the PBL integration
 aspects that are specific to the multi-product OTP purchases.
 
 ### Launch a purchase flow
@@ -35,10 +37,10 @@ To launch a purchase flow for multi-product one-time products, do the
 following steps:
 
 1. Create a product list having all the one-time products by using
-   the [QueryProductDetailsParams.Builder.setProductList](https://developer.android.com/reference/com/android/billingclient/api/QueryProductDetailsParams.Builder#setProductList(java.util.List%3Ccom.android.billingclient.api.QueryProductDetailsParams.Product%3E)) method.
+   the [QueryProductDetailsParams.Builder.setProductList](https://developer.android.com/reference/com/android/billingclient/api/QueryProductDetailsParams.Builder.md.txt#setProductList(java.util.List%3Ccom.android.billingclient.api.QueryProductDetailsParams.Product%3E)) method.
 
 2. Fetch all your one-time products by using the
-   [`BillingClient.queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) method.
+   [`BillingClient.queryProductDetailsAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,com.android.billingclient.api.ProductDetailsResponseListener)) method.
 
    The following sample shows how to fetch all your one-time products:
 
@@ -63,14 +65,14 @@ following steps:
      }
    });
    ```
-3. Set the [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams.Builder#setProductDetails(com.android.billingclient.api.ProductDetails)) object for each one-time product.
+3. Set the [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams.Builder.md.txt#setProductDetails(com.android.billingclient.api.ProductDetails)) object for each one-time product.
 
    > [!NOTE]
    > **Note:** All one-time products in the `ProductDetails` must be from the same app.
 
 4. Specify the one-time product details in the
-   [`BillingFlowParams.Builder.setProductDetailsParamsList`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setProductDetailsParamsList(java.util.List%3Ccom.android.billingclient.api.BillingFlowParams.ProductDetailsParams%3E)) method. The
-   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) class specifies the details of a purchase flow.
+   [`BillingFlowParams.Builder.setProductDetailsParamsList`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt#setProductDetailsParamsList(java.util.List%3Ccom.android.billingclient.api.BillingFlowParams.ProductDetailsParams%3E)) method. The
+   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) class specifies the details of a purchase flow.
 
    The following sample shows how to launch the billing flow for
    a multi-product OTP purchase:
@@ -96,24 +98,24 @@ following steps:
    ```
 
    > [!NOTE]
-   > **Note:** An in-app purchase will still be represented by the [`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase) object, but this object will also be associated with all the products acquired in the transaction.
+   > **Note:** An in-app purchase will still be represented by the [`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt) object, but this object will also be associated with all the products acquired in the transaction.
 
 ## Process purchases
 
 Processing multi-product OTP purchases is the same as for existing
 single-item purchases as described in
-[Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate#launch).
+[Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate.md.txt#launch).
 The only difference is that you need to grant entitlement for all
 products instead of only one for multi-product OTP purchases so that the
 user can receive multiple entitlements with a single purchase.
-A multi-product OTP purchase returns multiple items which can be retrieved
-by using [`Purchase.getProducts()`](https://developer.android.com/reference/com/android/billingclient/api/Purchase#getProducts()) in the Google
+A multi-product OTP purchase returns multiple items that you can retrieve
+by using [`Purchase.getProductsList`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt#getProductsList()) in the Google
 Play Billing Library, and then the `lineItems` list in
 [`purchases.products.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2) of the [Google Play Developer API](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2).
 
 ## Real-time developer notifications
 
-The `sku` field isn't provided in [RTDN](https://developer.android.com/google/play/billing/rtdn-reference) for multi-product OTP purchases.
+The `sku` field isn't provided in [RTDN](https://developer.android.com/google/play/billing/rtdn-reference.md.txt) for multi-product OTP purchases.
 The multi-product OTP purchases represent more than one product. Therefore, you
 can use the Play Developer APIs to get the purchase data,
 and see all the items in it.

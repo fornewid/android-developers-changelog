@@ -24,7 +24,7 @@ representing that dependency.
 
 Dependency injection helps make these connections and lets you swap out
 implementations for testing. For example, when testing a `ViewModel` that
-depends on a repository, you can pass different implementations ofRepository
+depends on a repository, you can pass different implementations of Repository
 with either fakes or mocks to test the different cases.
 
 > [!NOTE]

@@ -141,8 +141,8 @@ The wake lock is released once the FCM broadcast
 
 #### Wake lock names
 
-When a FCM message is received on the device, a brief wake lock is held with the
-name `GOOGLE_C2DM`, on Android 16+ the wake lock name is `GCM_MESSAGE`.
+When an FCM message is received on the device, a brief wake lock is held with
+the name `GOOGLE_C2DM`, on Android 16+ the wake lock name is `GCM_MESSAGE`.
 
 #### Recommendation
 

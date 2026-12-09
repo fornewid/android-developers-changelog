@@ -27,6 +27,13 @@ Tools and resources to help you build faster and easier.
 
 ## The Latest
 
+- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
+
+  Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
+  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
+  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 - 3 Authors 07 Dec 2026 07 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Cover_01_9f0bb59a7b_1WLhDU.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 
   ## [How Porter cut user-perceived ANRs by 56% and memory use by 35% with ProfilingManager](https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager.md.txt)
@@ -66,18 +73,6 @@ Tools and resources to help you build faster and easier.
   - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
   - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
   - +1 ↩
-- [![View Aurash Mahbod's profile](https://developer.android.com/static/blog/assets/image3_98854eb3dd_Z2kItkm.webp)](https://developer.android.com/blog/authors/aurash-mahbod.md.txt) 18 Nov 2026 18 Nov 2026 ![](https://developer.android.com/static/blog/assets/ABL_162_2000x1000_1_ce7dba8d2a_72W03.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Elevating games: New large screens and foldables quality standards on Google Play](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play.md.txt)
-
-  To give these experiences to players and ensure your games shine across every screen size, Google Play is introducing new large screen quality requirements for games
-  [Aurash Mahbod](https://developer.android.com/blog/authors/aurash-mahbod.md.txt) • 4 min read
-  - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
-  - [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)
-  - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
-  - [#Large Screens](https://developer.android.com/blog/topics/large-screens.md.txt)
-  - +3 ↩
 [arrow_forward
 See all latest posts](https://developer.android.com/blog/latest) ![](https://developer.android.com/static/blog/assets/product_news_droid_599a11ad69_d4ee764ece_1Ad42c.webp)
 

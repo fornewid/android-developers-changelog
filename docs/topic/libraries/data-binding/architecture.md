@@ -22,10 +22,10 @@ You can use [`LiveData`](https://developer.android.com/reference/androidx/lifecy
 notify the UI about changes in the data. For more information about this
 Architecture Component, see the [LiveData overview](https://developer.android.com/topic/libraries/architecture/livedata.md.txt).
 
-Unlike objects that implement [`Observable`](https://developer.android.com/reference/androidx/databinding/Observable)---such as
+Unlike objects that implement [`Observable`](https://developer.android.com/reference/android/databinding/Observable.md.txt)---such as
 [observable fields](https://developer.android.com/topic/libraries/data-binding/observability.md.txt#observable_fields)---`LiveData` objects know about the lifecycle of the
 observers subscribed to the data changes. This knowledge enables many benefits,
-which are explained in [The advantages of using LiveData](https://developer.android.com/topic/libraries/architecture/livedata.md.txt#the-advantages-of-using-livedata). In Android Studio
+which are explained in [The advantages of using LiveData](https://developer.android.com/topic/libraries/architecture/livedata.md.txt#the_advantages_of_using_livedata). In Android Studio
 version 3.1 and higher, you can replace observable fields with `LiveData`
 objects in your data binding code.
 
@@ -159,7 +159,7 @@ example:
 
 ## Use an Observable ViewModel for more control over binding adapters
 
-You can use a [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) component that implements the [`Observable`](https://developer.android.com/reference/androidx/databinding/Observable)
+You can use a [`ViewModel`](https://developer.android.com/reference/androidx/lifecycle/ViewModel.md.txt) component that implements the [`Observable`](https://developer.android.com/reference/android/databinding/Observable.md.txt)
 interface to notify other app components about changes in the data, similar to
 how you would use a [`LiveData`](https://developer.android.com/reference/androidx/lifecycle/LiveData.md.txt) object.
 
@@ -175,10 +175,10 @@ value of an attribute in two-way data binding.
 To implement an observable `ViewModel` component, you must create a class that
 inherits from the `ViewModel` class and implements the `Observable`
 interface. You can provide custom logic when an observer subscribes or
-unsubscribes to notifications using the [`addOnPropertyChangedCallback()`](https://developer.android.com/reference/androidx/databinding/Observable#addOnPropertyChangedCallback(android.databinding.Observable.OnPropertyChangedCallback))
-and [`removeOnPropertyChangedCallback()`](https://developer.android.com/reference/androidx/databinding/Observable#removeOnPropertyChangedCallback(android.databinding.Observable.OnPropertyChangedCallback)) methods. You can also provide
+unsubscribes to notifications using the [`addOnPropertyChangedCallback()`](https://developer.android.com/reference/android/databinding/Observable.md.txt#addOnPropertyChangedCallback(android.databinding.Observable.OnPropertyChangedCallback))
+and [`removeOnPropertyChangedCallback()`](https://developer.android.com/reference/android/databinding/Observable.md.txt#removeOnPropertyChangedCallback(android.databinding.Observable.OnPropertyChangedCallback)) methods. You can also provide
 custom logic that runs when properties change in the
-[`notifyPropertyChanged()`](https://developer.android.com/reference/androidx/databinding/BaseObservable#notifyPropertyChanged(int)) method. The following code example shows how to
+[`notifyPropertyChanged()`](https://developer.android.com/reference/android/databinding/BaseObservable.md.txt#notifyPropertyChanged(int)) method. The following code example shows how to
 implement an observable `ViewModel`:
 
 ### Kotlin

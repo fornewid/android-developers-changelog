@@ -10,7 +10,7 @@ This guide covers communication applications, such as Voice over Internet
 Protocol (VoIP), that want to self-manage their audio and hearable device state.
 
 > [!NOTE]
-> **Note:** Starting in Android 13 (API level 33), applications must migrate from [`AudioManager#startBluetoothSco`](https://developer.android.com/reference/android/media/AudioManager.md.txt#startBluetoothSco()) to [`AudioManager#setCommunicationDevice`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setCommunicationDevice(android.media.AudioDeviceInfo)) to support BLE audio headsets. This change is backward-compatible with Hands-Free Profile (HFP) devices.
+> **Note:** Starting in Android 13 (API level 33), applications must migrate from [`AudioManager#startBluetoothSco`](https://developer.android.com/reference/android/media/AudioManager.md.txt#startBluetoothSco()) and [`AudioManager#setBluetoothScoOn`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setBluetoothScoOn(boolean)) to [`AudioManager#setCommunicationDevice`](https://developer.android.com/reference/android/media/AudioManager.md.txt#setCommunicationDevice(android.media.AudioDeviceInfo)) to support BLE audio headsets. This change is backward-compatible with Hands-Free Profile (HFP) devices.
 
 ## Register audio callback
 

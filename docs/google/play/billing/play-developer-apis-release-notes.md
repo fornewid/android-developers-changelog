@@ -8,6 +8,18 @@ source: md.txt
 
 This document contains release notes for the Google Play Developer APIs.
 
+## December 8, 2026
+
+### New features
+
+- **Subscription plan transitions** : You can now configure
+  [subscription plan transitions](https://developer.android.com/google/play/billing/subscription-transition-plans.md.txt), such as a discounted student plan that
+  moves subscribers to a standard base plan when their eligibility ends.
+
+  - **Transition target configuration** : To set the subscription and base plan that subscribers move to, set the `transitionTargetConfig` field on an auto-renewing [`BasePlan`](https://developers.google.com/android-publisher/api-ref/rest/v3/monetization.subscriptions#BasePlan).
+  - **Schedule and cancel plan transitions** : To schedule a plan transition for an existing subscription, call the [`purchases.subscriptionsv2.schedulePlanTransition`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/scheduleplantransition) method. To cancel a scheduled plan transition, call the [`purchases.subscriptionsv2.cancelPlanTransition`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/cancelplantransition) method.
+  - **Plan transition details** : The [SubscriptionPurchaseV2](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2) resource reports the state of a scheduled plan transition in the `planTransitionDetails` object in `autoRenewingPlan`.
+
 ## November 19, 2026
 
 ### New features

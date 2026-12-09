@@ -418,10 +418,8 @@ backend. The subscription resource looks similar to the following example:
 
 ### Cancellations
 
-A user can voluntarily cancel a subscription from the Play subscriptions center
-or have their subscription automatically canceled if they don't recover after
-being in [account hold](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#account-hold). Developers can also trigger a
-cancellation with
+A user can voluntarily cancel a subscription from the Google Play subscriptions center, from within your app using [subscription management actions](https://developer.android.com/google/play/billing/subscription-management-actions.md.txt), or have their subscription automatically canceled if they don't recover after
+being in [account hold](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#account-hold). Developers can also trigger a cancellation with
 [`purchases.subscriptionsv2.cancel`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/cancel)
 When a subscription is canceled, the user retains access to the content until
 the end of the current billing cycle. When the billing cycle ends, access should
@@ -697,6 +695,8 @@ should automatically handle restorations because the `queryPurchasesAsync()`
 method continues to return canceled purchases before their expiration dates. A
 restored subscription continues to renew as if it were not canceled.
 
+Users can restore a canceled subscription from the Google Play subscriptions center, or from within your app using [subscription management actions](https://developer.android.com/google/play/billing/subscription-management-actions.md.txt).
+
 If your app synchronizes subscription state with a backend, you should listen
 for a [`SubscriptionNotification`](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#sub)
 message with the type `SUBSCRIPTION_RESTARTED`. After you receive this RTDN,
@@ -805,6 +805,39 @@ The subscription resource looks similar to the following example:
 }
 ```
 
+### Subscription plan transitions
+
+When an auto-renewing base plan has a transition plan configured (such as for
+[discounted student subscription plans](https://developer.android.com/google/play/billing/subscription-transition-plans.md.txt)), the subscription can automatically
+transition to a fallback base plan when eligibility lapses.
+
+Your backend can schedule a transition by calling the
+`purchases.subscriptionsv2.schedulePlanTransition` API.
+
+The transition moves through the following lifecycle states, reported in
+`planTransitionDetails.transitionInfo.transitionState`:
+
+- `SCHEDULED`: The transition is scheduled for a future renewal date.
+- `IN_PROGRESS`: The advance notification period has begun and Google Play has notified the user.
+- `COMPLETED`: The transition has taken effect on the renewal date, and the user now renews onto the target base plan.
+- `CANCELED`: The transition was canceled (for example, if the user successfully re-verified student status).
+
+Google Play sends a [`SubscriptionNotification`](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#sub) message with type
+`SUBSCRIPTION_PLAN_TRANSITION_UPDATED` (notification type 21) when a transition
+enters the `SCHEDULED`, `IN_PROGRESS`, or `CANCELED` state. When you receive
+this notification, call [`purchases.subscriptionsv2.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) to fetch the
+updated `planTransitionDetails`.
+
+When the transition takes effect at renewal and enters the `COMPLETED` state,
+Google Play doesn't send notification type 21. Instead, Google Play sends a
+`SUBSCRIPTION_RENEWED` RTDN (notification type 2). Google Play preserves the
+existing `purchaseToken` through the transition and doesn't set
+`linkedPurchaseToken`, so continue to use the existing purchase token to
+identify the subscription.
+
+For full integration details, see the
+[Subscription transition plans guide](https://developer.android.com/google/play/billing/subscription-transition-plans.md.txt).
+
 ### Price changes
 
 See the [price change best practices guide](https://developer.android.com/google/play/billing/price-changes.md.txt)
@@ -847,19 +880,18 @@ with type `SUBSCRIPTION_CANCELED`. Handle this event as described in
 Users can also cancel their subscriptions for an opt-out price increase
 following the same mechanism.
 
-### Price step-up consent (applicable only for KR region)
+### Price step-up consent (applicable only for South Korea region)
 
-Due to new South Korean (KR) regulations, subscription users in the KR region
+Due to new South Korean regulations, subscription users in the South Korea region
 must consent to any price step-ups that will occur after their free trial
 or introductory period ends.
 
-To help you comply with the regulation, Play will notify users in the KR region
+To help you comply with the regulation, Play will notify users in the South Korea region
 about the consent requirement and will also store the consent response
 from the users. Subscriptions are automatically canceled for users
 who don't provide consent before the higher price takes effect. In addition
 to the notifications sent from Play, you can also send your custom
-price step-up notifications to your users, and can provide [link to
-specific management page](https://developer.android.com/google/play/billing/subscriptions#link-specific) in your notifications.
+price step-up notifications to your users, and can provide the [subscription management action flow](https://developer.android.com/google/play/billing/subscription-management-actions.md.txt) or a [link to the specific management page](https://developer.android.com/google/play/billing/subscriptions.md.txt#link-specific) in your notifications.
 
 When the consent period has begun or the user has provided
 consent, you will receive a [SubscriptionNotification](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#sub) message with type
@@ -895,7 +927,7 @@ duration. For example, developers have 1.5 days to acknowledge purchase of a
 three-day prepaid plan.
 
 > [!WARNING]
-> **Warning:** If a user on a prepaid plan purchases a top-up and you do not acknowledge the purchase within the corresponding timeframe, the top-up purchase is revoked, the remaining subscription is revoked and canceled, and the user is issued a refund.
+> **Warning:** If a user on a prepaid plan purchases a top-up and you don't acknowledge the purchase within the corresponding timeframe, the top-up purchase is revoked, the remaining subscription is revoked and canceled, and the user is issued a refund.
 
 ![](https://developer.android.com/static/images/google/play/billing/lifecycle/prepaid-states.svg) **Figure 8.** Lifecycle states and transition events for subscription purchases.
 

@@ -17,7 +17,7 @@ music, perform file I/O, or interact with a content provider, all from the backg
 **Caution:** A service runs in the main thread of its hosting
 process; the service does **not** create its own thread and does **not**
 run in a separate process unless you specify otherwise. You should run any blocking operations on
-a [separate thread](https://developer.android.com/training/multiple-threads) within the service to avoid Application
+a [separate thread](https://developer.android.com/guide/components/processes-and-threads.md.txt#WorkerThreads) within the service to avoid Application
 Not Responding (ANR) errors.
 
 ## Types of Services
@@ -42,9 +42,9 @@ Foreground
     app.
 
 
-    **Note:** The [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager) API offers a flexible way of scheduling tasks, and is
+    **Note:** The [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt) API offers a flexible way of scheduling tasks, and is
     able to [run
-    these jobs as foreground services](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/long-running) if needed. In many cases, using
+    these jobs as foreground services](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/long-running) if needed. In many cases, using
     WorkManager is preferable to using foreground services directly.
 
 Background
@@ -54,9 +54,9 @@ Background
     services](https://developer.android.com/about/versions/oreo/background) when the app itself isn't in the foreground. In most
     situations, for example, you shouldn't
     [access location information from the
-    background](https://developer.android.com/training/location/background). Instead,
+    background](https://developer.android.com/develop/sensors-and-location/location/background). Instead,
     [schedule tasks using
-    WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager).
+    WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent).
 
 Bound
 :   A service is *bound* when an application component binds to it by calling `bindService()`. A bound service offers a client-server
@@ -91,7 +91,7 @@ and stop it in `onStop()`.
 Also consider using thread pools and executors from the `java.util.concurrent` package
 or [Kotlin coroutines](https://developer.android.com/kotlin/coroutines.md.txt) instead of the traditional
 `Thread` class. See the
-[Threading on Android](https://developer.android.com/training/multiple-threads) document for more information about
+[Threading on Android](https://developer.android.com/develop/background-work/background-tasks/asynchronous.md.txt) document for more information about
 moving execution to background threads.
 
 Remember that if you do use a service, it still runs in your application's main thread by
@@ -252,7 +252,7 @@ You can use [JobIntentService](https://developer.android.com/reference/androidx/
 replacement for `IntentService` that is compatible with newer versions of Android.
 
 The following sections describe how you can implement your own custom service, however you should
-strongly consider using WorkManager instead for most use cases. Consult the [guide to background processing on Android](https://developer.android.com/guide/background)
+strongly consider using WorkManager instead for most use cases. Consult the [guide to background processing on Android](https://developer.android.com/develop/background-work/background-tasks.md.txt)
 to see if there is a solution that fits your needs.
 
 ### Extending the Service class
@@ -449,11 +449,11 @@ When there are no clients bound to the service, the system destroys the service.
 
 There are multiple ways to implement a bound service, and the implementation is more
 complicated than a started service. For these reasons, the bound service discussion appears in a
-separate document about [Bound Services](https://developer.android.com/guide/components/bound-services).
+separate document about [Bound Services](https://developer.android.com/develop/background-work/services/bound-services.md.txt).
 
 ## Sending notifications to the user
 
-When a service is running, it can notify the user of events using [snackbar notifications](https://developer.android.com/develop/ui/views/notifications/snackbar.md.txt) or [status bar notifications](https://developer.android.com/develop/ui/views/notifications/build-notification).
+When a service is running, it can notify the user of events using [snackbar notifications](https://developer.android.com/develop/ui/views/notifications/snackbar.md.txt) or [status bar notifications](https://developer.android.com/develop/ui/compose/notifications/create-notification.md.txt).
 
 A snackbar notification is a message that appears on the surface of the current window for only a
 moment before disappearing. A status bar notification provides an icon in the status bar with a
@@ -565,7 +565,7 @@ either `stopSelf()` or `stopService()`, there isn't a respective callback for th
 service (there's no `onStop()` callback). Unless the service is bound to a client,
 the system destroys it when the service is stopped---`onDestroy()` is the only callback received.
 
-For more information about creating a service that provides binding, see the [Bound Services](https://developer.android.com/guide/components/bound-services) document,
+For more information about creating a service that provides binding, see the [Bound Services](https://developer.android.com/develop/background-work/services/bound-services.md.txt) document,
 which includes more information about the `onRebind()`
 callback method in the section about [Managing the lifecycle of
-a bound service](https://developer.android.com/guide/components/bound-services#Lifecycle).
+a bound service](https://developer.android.com/develop/background-work/services/bound-services#Lifecycle).

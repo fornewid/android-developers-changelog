@@ -4,10 +4,12 @@ url: https://developer.android.com/topic/libraries/architecture/views/viewmodel/
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/libraries/architecture/views/viewmodel/llms.txt
+
 # ViewModel APIs cheat sheet (Views)
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-cheatsheet)
+[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-cheatsheet.md.txt)
 
 This cheat sheet lets you quickly see the different ViewModel APIs available
 in Jetpack including the artifact where they can be found, the scope of the

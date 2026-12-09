@@ -140,7 +140,7 @@ calls if it does each of the following:
 
 You can evaluate how the notification permission affects your app when it's
 first used on a device that runs Android 13 or higher. The
-following sets of [Android Debug Bridge (ADB)](https://developer.android.com/studio/command-line/adb) commands allow you to
+following sets of [Android Debug Bridge (ADB)](https://developer.android.com/tools/adb.md.txt) commands allow you to
 simulate the most common sequences of user choices and device upgrades without
 needing to reset your test device:
 
@@ -198,7 +198,7 @@ good time to show the notification permission prompt:
 - The user submits an order for food delivery.
 
 Figure 1 shows a recommended workflow for requesting the notification
-permission. Unless [`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#shouldShowRequestPermissionRationale(android.app.Activity,%20java.lang.String)) returns
+permission. Unless [`shouldShowRequestPermissionRationale()`](https://developer.android.com/reference/androidx/core/app/ActivityCompat.md.txt#shouldShowRequestPermissionRationale(android.app.Activity,java.lang.String)) returns
 `true`, your app doesn't need to display the middle screen---the one that has the
 title text "Get notified!". In Compose, you can find the current `Activity` by
 accessing [`LocalContext.current`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/package-summary.md.txt#LocalContext()) and casting it to an `Activity`.

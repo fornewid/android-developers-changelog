@@ -17,7 +17,7 @@ With AndroidX Activity 1.8.0-alpha01 or higher, you can use the Predictive Back
 Progress APIs to develop custom animations for the predictive back gesture in
 your app. Progress APIs are helpful in animating views but have limitations when
 animating transitions between fragments. Within [`OnBackPressedCallback`](https://developer.android.com/reference/kotlin/androidx/activity/OnBackPressedCallback.md.txt)
-we've introduced the [`handleOnBackProgressed`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackPressed()), [`handleOnBackCancelled`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackCancelled())
+we've introduced the [`handleOnBackProgressed`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackProgressed(androidx.activity.BackEventCompat)), [`handleOnBackCancelled`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackCancelled())
 and [`handleOnBackStarted`](https://developer.android.com/reference/androidx/activity/OnBackPressedCallback.md.txt#handleOnBackStarted(androidx.activity.BackEventCompat)) methods to animate objects while the user swipes
 back. Use these methods if you need to customize more than the default
 animations provided by the system, or the Material Component animations.

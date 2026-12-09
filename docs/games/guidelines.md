@@ -170,7 +170,7 @@ The following exemptions apply to this guideline:
 |---|---|
 | `LU-GS-EAA` | **[Games that primarily target players aged under 13](https://support.google.com/googleplay/android-developer/answer/9867159)** Game Stats is not enabled for players under 13 years of age. |
 | `LU-GS-EAB` | **Games are exempt from providing player states only** if they lack clear progression mechanisms. If your game includes features such as lifetime high scores, levels, XP, completion percentages, or primary item collection, it does not qualify for this exemption as these can be used as a progression mechanism. |
-| `LU-GS-EAC` | Titles on [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc.md.txt), given our SDK does not support this feature yet. (Note: This only applies to the Native PC version of your title). |
+| `LU-GS-EAC` | Titles on [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc), given our SDK does not support this feature yet. (Note: This only applies to the Native PC version of your title). |
 
 #### Additional resources
 
@@ -300,7 +300,7 @@ exemptions apply to this guideline:
 #### Additional resources
 
 For more information on distributing to PC with Google Play, see
-[Google Play Games on PC](https://developer.android.com/games/playgames/overview.md.txt).
+[Google Play Games on PC](https://developer.android.com/games/playgames/overview).
 
 ### Precision input controls
 
@@ -713,7 +713,7 @@ here for more details.
 
 - **Performance**
 
-  - Guidelines updated: [`LU-PF-GAA`](https://developer.android.com/games/guidelines.md.txt#LU-PF-GAA)
+  - Exemption updated: [`LU-PR-EAA`](https://developer.android.com/games/guidelines.md.txt#LU-PR-EAA)
   - Previous text:
 
     Games that **do not support 60 FPS** on other platforms.
@@ -739,12 +739,12 @@ here for more details.
     - Games displayed in portrait must render full screen without letterboxing or pillarboxing on reference devices and anchor ratios of 3:4, 10:16, and 9:21.Portrait-only games are not required to support a landscape layout, but must cleanly letterbox or pillarbox themselves on landscape displays. Out-of-anchor ratios may also be letterboxed or pillarboxed.
 - **Google Play Games on PC**
 
-  - Guidelines updated: [`LU-GPGC-GAA`](https://developer.android.com/games/guidelines.md.txt#LU-GPGC-GAA)
+  - Guidelines updated: [`LU-PC-GAA`](https://developer.android.com/games/guidelines.md.txt#LU-PC-GAA)
   - Previous text:
 
     Your game **must be distributed on [Google Play Games on PC](https://play.google.com/googleplaygames)** . There are two ways to meet this distribution requirement: Your mobile game meets the **[playability requirements](https://developer.android.com/games/playgames/start.md.txt#playability-requirements)** when played on the Android emulator [Google Play Games for PC](https://play.google.com/googleplaygames).
     - Ensure all [unsupported Android features and permissions](https://developer.android.com/games/playgames/pc-compatibility.md.txt#unsupported-android-features) are not marked as required to ensure proper distribution.
-    - **OR,** Your game is part of the [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc.md.txt).
+    - **OR,** Your game is part of the [Native PC Early Access Program (EAP)](https://developer.android.com/games/playgames/native-pc).
   - New text:
 
     Your game **must be distributed on [Google Play Games on PC](https://play.google.com/googleplaygames)** . There are two ways to meet this distribution requirement: Your mobile game meets the **[playability requirements](https://developer.android.com/games/playgames/start.md.txt#playability-requirements)** when played on the Android emulator [Google Play Games for PC](https://play.google.com/googleplaygames).
@@ -802,7 +802,7 @@ here for more details.
   - Guidelines updated: [`LU-MM-GAA`](https://developer.android.com/games/guidelines.md.txt#LU-MM-GAA)
   - Previous text:
 
-    To deliver a premium experience, [Android 17](https://android-developers.googleblog.com/2026/06/Android-17.html) is introducing optimized memory handling and stricter platform requirements later this year--accompanied by new, actionable memory telemetry in the Play Console. Because **meeting these standard memory limits will be required for Level Up,** we strongly encourage \[implementing these memory optimization strategies\]\[bbb\] early to ensure app stability and a great user experience. More detailed compliance criteria to maintain your program status will be shared in the coming months.
+    To deliver a premium experience, [Android 17](https://android-developers.googleblog.com/2026/06/Android-17.html) is introducing optimized memory handling and stricter platform requirements later this year--accompanied by new, actionable memory telemetry in the Play Console. Because **meeting these standard memory limits will be required for Level Up,** we strongly encourage [implementing these memory optimization strategies](https://android-developers.googleblog.com/2026/06/prioritizing-memory-efficiency-steps-for-android-17.html) early to ensure app stability and a great user experience. More detailed compliance criteria to maintain your program status will be shared in the coming months.
   - New text:
 
     To deliver a premium experience, [Android 17](https://android-developers.googleblog.com/2026/06/Android-17.html) introduced optimized memory handling and stricter platform requirements, which is accompanied by new, actionable memory telemetry in the Play Console.

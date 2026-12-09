@@ -95,8 +95,8 @@ AIDs of payment networks such as Visa and MasterCard).
 If you want to deploy new reader infrastructure for your own application, you
 must register your own AIDs. The registration procedure for AIDs is defined in
 the ISO/IEC 7816-5 specification. We recommend registering an AID as per 7816-5
-if you are deploying a HCE application for Android, because it avoids collisions
-with other applications.
+if you are deploying an HCE application for Android, because it avoids
+collisions with other applications.
 
 ### AID groups
 
@@ -178,7 +178,7 @@ class MyHostApduService : HostApduService() {
 `HostApduService` declares two abstract methods that you must override and
 implement. One of those,
 [`processCommandApdu()`](https://developer.android.com/reference/android/nfc/cardemulation/HostApduService.md.txt#processCommandApdu(byte%5B%5D,%20android.os.Bundle)),
-is called whenever a NFC reader sends an Application Protocol Data Unit (APDU)
+is called whenever an NFC reader sends an Application Protocol Data Unit (APDU)
 to your service. APDUs are defined in the ISO/IEC 7816-4 specification. APDUs
 are the application-level packets being exchanged between the NFC reader and
 your HCE service. That application-level protocol is half-duplex: the NFC reader
@@ -228,7 +228,7 @@ exchanged within 300 ms.
 You must declare your service in the manifest as usual, but you must add some
 additional pieces to the service declaration as well:
 
-1. To tell the platform that it is a HCE service implementing a
+1. To tell the platform that it is an HCE service implementing a
    `HostApduService` interface, add an intent filter for the
    [`SERVICE_INTERFACE`](https://developer.android.com/reference/android/nfc/cardemulation/HostApduService.md.txt#SERVICE_INTERFACE)
    action to your service declaration.
@@ -299,7 +299,7 @@ the same AID can be registered by more than one service. Android determines
 which service to invoke using the following steps:
 
 1. If the user's selected [default wallet app](https://developer.android.com/develop/connectivity/nfc/hce.md.txt#check-if-default) has registered the AID, then that app is invoked.
-2. If the default wallet app hasn't registed the AID, then the service that has registered the AID is invoked.
+2. If the default wallet app hasn't registered the AID, then the service that has registered the AID is invoked.
 3. If more than one service has registered the AID, then Android asks the user which service to invoke.
 
 ### Foreground service preference
@@ -640,7 +640,7 @@ requirements for the ATS response, so NFC readers can count on these parameters
 being set in accordance with NFC Forum requirements for any HCE device.
 
 The section below provides more details on the individual bytes of the ATS
-response provided by the NFC controller on a HCE device:
+response provided by the NFC controller on an HCE device:
 
 - TL: length of the ATS response. Must not indicate a length greater than 20 bytes.
 - T0: bits 5, 6 and 7 must be set on all HCE devices, indicating TA(1), TB(1) and TC(1) are included in the ATS response. Bits 1 to 4 indicate the FSCI, coding the maximum frame size. On HCE devices the value of FSCI must be between 0h and 8h.
@@ -661,4 +661,4 @@ Communication Protocol" specification. In particular:
 
 As noted earlier, HCE implementations support only a single logical channel.
 Attempting to select applications on different logical channels doesn't work on
-a HCE device.
+an HCE device.

@@ -13,7 +13,7 @@ are viewing it simultaneously.
 ## Display
 
 
-The two main things to keep in mind when developing games for the TV screen are designing your
+The two main things to keep in mind when developing games for the TV screen are designing
 your game for a landscape orientation and providing support for low latency.
 
 ### Support landscape display

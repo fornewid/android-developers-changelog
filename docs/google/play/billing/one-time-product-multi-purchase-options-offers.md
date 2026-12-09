@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/one-time-product-multi-pu
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 This document details the integration of your one-time products (OTPs) with the
 Play Billing Library. It further explains how to integrate various purchase
 options and offers related to your one-time products.
@@ -15,21 +17,21 @@ offer for the same one-time product.
 ## Prerequisites
 
 To configure multiple offers for one-time products, you must use the
-[`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)) API. The deprecated `querySkuDetailsAsync()`
+[`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)) API. The deprecated `querySkuDetailsAsync()`
 API isn't supported. For information on how to use
-[`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)) and the version of [`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#launchBillingFlow(android.app.Activity,%20com.android.billingclient.api.BillingFlowParams))
-that takes [`ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams) as input, see [migration steps](https://developer.android.com/google/play/billing/migrate-gpblv6#steps).
+[`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)) and the version of [`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchBillingFlow(android.app.Activity,%20com.android.billingclient.api.BillingFlowParams))
+that takes [`ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams.md.txt) as input, see [migration steps](https://developer.android.com/google/play/billing/migrate-gpblv6.md.txt#steps).
 
 ## Query the product details
 
 If you have configured multiple offers or purchase options for your one-time
-product, the [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails) object returned by the
-[`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)) method can have more than one available buy
+product, the [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt) object returned by the
+[`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)) method can have more than one available buy
 and (or) rent purchase option per one-time product. To get the list of all the
-eligible offers for each [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails) object, use the
+eligible offers for each [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt) object, use the
 `getOneTimePurchaseOfferDetailsList()` method. Only offers and purchase options
 for which the user is eligible will be returned as part of this list. Your code
-in the [`onProductDetailsResponse()`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetailsResponseListener#onProductDetailsResponse(com.android.billingclient.api.ProdctDetails.ProductDetailsResult)) method should handle the returned
+in the [`onProductDetailsResponse()`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetailsResponseListener.md.txt#onProductDetailsResponse(com.android.billingclient.api.ProdctDetails.ProductDetailsResult)) method should handle the returned
 offers.
 
 > [!NOTE]
@@ -37,13 +39,13 @@ offers.
 
 ## Launch the billing flow
 
-To start a purchase request from your app, call the [`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#launchbillingflow)
+To start a purchase request from your app, call the [`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchbillingflow)
 method from your app's main thread. This method takes a reference to a
-[`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object that contains the relevant [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails)
-object obtained from calling [`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)). To create a
-[`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object, use the [`BillingFlowParams.Builder`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder)
+[`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object that contains the relevant [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt)
+object obtained from calling [`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)). To create a
+[`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object, use the [`BillingFlowParams.Builder`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt)
 class. Note that you must set the offer token corresponding to the offer
-selected by the user when creating the [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object.
+selected by the user when creating the [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object.
 
 The following sample shows how to launch the purchase flow for a one-time
 product with multiple offers:
@@ -113,7 +115,7 @@ least one buy purchase option should be marked as legacy compatible.
 
 The steps for integrating both the buy and the rent purchase options with PBL
 are the same. To understand how to integrate the buy purchase option with PBL,
-see [Integrate rent purchase option with PBL](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers#integrate-pbl).
+see [Integrate rent purchase option with PBL](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers.md.txt#integrate-pbl).
 
 ### Rent purchase option
 
@@ -123,21 +125,21 @@ document describes the steps to integrate the rent purchase option with the Play
 Billing Library (PBL).
 
 > [!NOTE]
-> **Note:** You must grant user entitlement for your one-time products available on rent. For more information, see [Grant entitlement to the user](https://developer.android.com/google/play/billing/integrate#granting-entitlement).
+> **Note:** You must grant user entitlement for your one-time products available on rent. For more information, see [Grant entitlement to the user](https://developer.android.com/google/play/billing/integrate.md.txt#granting-entitlement).
 
 #### Integrate rent purchase option with PBL
 
 This section describes how to integrate the rent purchase option with the Play
 Billing Library (PBL). It assumes that you are familiar with the initial PBL
-integration steps such as, [adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate#dependency),
-initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate#initialize), and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate#connect_to_google_play). This
+integration steps such as, [adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate.md.txt#dependency),
+initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate.md.txt#initialize), and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate.md.txt#connect_to_google_play). This
 section focuses on the PBL integration aspects that are specific to the rent
 purchase option.
 
 To configure products available for rent, you will need to use the new
 `monetization.onetimeproducts` service of the Play Developer API or the Play
 Developer Console UI. To use the service, you can call the REST API directly, or
-use the [Java client library](https://developer.android.com/reference/com/android/billingclient/api/BillingClient).
+use the [Java client library](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt).
 
 #### Launch a purchase flow for the rent option
 
@@ -188,15 +190,15 @@ To launch a purchase flow for a rental offer, do the following steps:
 2. Launch the billing flow.
 
    To start a purchase request from your app, call the
-   [`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#launchbillingflow) method from your app's main thread. This method
-   takes a reference to a [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object that contains the
-   relevant [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails) object obtained from calling
-   [`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)). To create a [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams)
+   [`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchbillingflow) method from your app's main thread. This method
+   takes a reference to a [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object that contains the
+   relevant [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt) object obtained from calling
+   [`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)). To create a [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt)
    object, use the `BillingFlowParams.Builder` class. Note that you must set
    the offer token corresponding to the offer selected by the user when
-   creating the [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object. If a user is eligible for the
+   creating the [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object. If a user is eligible for the
    rent purchase option, they will receive an offer with RentalDetails and
-   offerId in [`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)).
+   offerId in [`queryProductDetailsAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryProductDetailsAsync(com.android.billingclient.api.QueryProductDetailsParams,%20com.android.billingclient.api.ProductDetailsResponseListener)).
 
    The following sample shows how to launch the billing flow:
 
@@ -284,8 +286,8 @@ the Play Billing Library (PBL).
 
 This section describes how to integrate the pre-order offer with the Play
 Billing Library (PBL). It assumes that you are familiar with the initial PBL
-integration steps such as, [adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate#dependency),
-initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate#initialize), and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate#connect_to_google_play). This
+integration steps such as, [adding the PBL dependency to your app](https://developer.android.com/google/play/billing/integrate.md.txt#dependency),
+initializing the [BillingClient](https://developer.android.com/google/play/billing/integrate.md.txt#initialize), and [connecting to Google Play](https://developer.android.com/google/play/billing/integrate.md.txt#connect_to_google_play). This
 section focuses on the PBL integration aspects that are specific to the
 pre-order offer.
 
@@ -339,12 +341,12 @@ To launch a purchase flow for a pre-order offer, do the following steps:
 
    To start a purchase request from your app, call the `launchBillingFlow()`
    method from your app's main thread. This method takes a reference to a
-   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object that contains the relevant
-   [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails) object obtained from calling
-   queryProductDetailsAsync(). To create a [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object, use
+   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object that contains the relevant
+   [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt) object obtained from calling
+   queryProductDetailsAsync(). To create a [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object, use
    the `BillingFlowParams.Builder class`. Note that you must set the offer
    token corresponding to the offer selected by the user when creating the
-   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams) object. If a user is eligible for the pre-order
+   [`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.md.txt) object. If a user is eligible for the pre-order
    offer, they will receive an offer with PreorderDetails and offerId in the
    `queryProductDetailsAsync()` method.
 

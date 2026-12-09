@@ -66,6 +66,7 @@ This API callback occurs prior to any system imposed enforcements. For
 example, it can help developers collect debug data before the app is
 terminated by the system for exceeding memory limits.
 
+
 ```kotlin
 fun registerAnomalyTrigger(context: Context) {
     val profilingManager =
@@ -87,6 +88,8 @@ fun registerAnomalyTrigger(context: Context) {
     profilingManager.addProfilingTriggers(triggers)
 }
 ```
+
+<br />
 
 ### JobDebugInfo APIs
 
@@ -281,26 +284,29 @@ The following classes support semantic coloring:
 
 The following example shows how to apply semantic styles to text in a notification:
 
-```kotlin
-  val ssb = SpannableStringBuilder()
-        .append("Colors: ")
-        .append("NONE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_UNSPECIFIED), 0)
-        .append(", ")
-        .append("INFO", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_INFO), 0)
-        .append(", ")
-        .append("SAFE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_SAFE), 0)
-        .append(", ")
-        .append("CAUTION", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_CAUTION), 0)
-        .append(", ")
-        .append("DANGER", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_DANGER), 0)
 
-    Notification.Builder(context, channelId)
-          .setSmallIcon(R.drawable.ic_icon)
-          .setContentTitle("Hello World!")
-          .setContentText(ssb)
-          .setOngoing(true)
-              .setRequestPromotedOngoing(true)
+```kotlin
+val ssb = SpannableStringBuilder()
+    .append("Colors: ")
+    .append("NONE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_UNSPECIFIED), 0)
+    .append(", ")
+    .append("INFO", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_INFO), 0)
+    .append(", ")
+    .append("SAFE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_SAFE), 0)
+    .append(", ")
+    .append("CAUTION", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_CAUTION), 0)
+    .append(", ")
+    .append("DANGER", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_DANGER), 0)
+
+Notification.Builder(context, channelId)
+    .setSmallIcon(R.drawable.ic_icon)
+    .setContentTitle("Hello World!")
+    .setContentText(ssb)
+    .setOngoing(true)
+    .setRequestPromotedOngoing(true)
 ```
+
+<br />
 
 ### UWB Downlink-TDoA API for Android 17
 

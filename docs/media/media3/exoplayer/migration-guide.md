@@ -279,7 +279,7 @@ The `MediaLibraryService` is backward compatible with the
 `MediaControllerCompat`, continues to work without code changes when connecting
 to a `MediaLibraryService`. For a client, it is transparent whether your app is
 using a `MediaLibraryService` or a legacy `MediaBrowserServiceCompat`.
-![App component diagram with service, activity and external apps.](https://developer.android.com/static/media/images/overview.png) **Figure 1**: Media app component overview
+![App component diagram with service, activity and external apps.](https://developer.android.com/static/media/images/overview.svg) **Figure 1**: Media app component overview
 
 1. For backwards compatibility to work, you need to **register both service
    interfaces** with your service in the `AndroidManifest.xml`. This way a

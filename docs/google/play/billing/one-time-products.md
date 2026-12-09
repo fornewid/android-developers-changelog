@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/one-time-products
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 A one-time product (previously referred as in-app product) refers to a
 digital item or content that a user can purchase with a single charge to
 their payment method. Unlike subscriptions, which involve recurring payments,
@@ -25,5 +27,6 @@ One-time products are categorized into two main types:
 
 ## What's next
 
-- [One-time product purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time)
-- [Multiple purchase options and offers for one-time products](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers)
+- [One-time product purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time.md.txt)
+- [Multiple purchase options and offers for one-time products](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers.md.txt)
+- [Sell products across apps with cross-sell](https://developer.android.com/google/play/billing/cross-sell.md.txt)

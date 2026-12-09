@@ -299,6 +299,71 @@ period for testing is as follows:
 | First notification | 3 minutes |
 | Second (final) notification | 1 minute |
 
+### Subscription management actions
+
+Use [license testers](https://developer.android.com/google/play/billing/test.md.txt#license-testers) to test [subscription management actions](https://developer.android.com/google/play/billing/subscription-management-actions.md.txt). License
+testers can sideload debug builds of your app and use test payment methods, so
+you can buy a test subscription without being charged. Test subscriptions also
+[renew faster](https://developer.android.com/google/play/billing/test.md.txt#renewals) than production subscriptions, so a canceled test
+subscription expires within minutes.
+
+For each scenario in the following table, start from the state described, launch
+the flow from your app, and verify the results.
+
+| Scenario | Starting state | Expected result |
+|---|---|---|
+| Cancel a subscription | An active, auto-renewing subscription that includes `CANCEL` in its available actions. | - Your listener receives `BillingResponseCode.OK`. - Your `PurchasesUpdatedListener` receives the updated `Purchase` with the same purchase token. - `isAutoRenewing()` returns `false`. - The available actions can include `RESTORE`. - The user keeps access until the end of the billing period. |
+| Restore a subscription | A canceled subscription that hasn't expired yet and includes `RESTORE` in its available actions. | - Your listener receives `BillingResponseCode.OK`. - Your `PurchasesUpdatedListener` receives the updated `Purchase` with the same purchase token. - `isAutoRenewing()` returns `true`. |
+| Consent to a price step-up | A subscription in South Korea with a pending price step-up that includes `CONFIRM_PRICE_STEP_UP` in its available actions. For more information, see [Price step-up consent](https://developer.android.com/google/play/billing/test.md.txt#price-step-up-consent). | - Your listener receives `BillingResponseCode.OK`. - Your `PurchasesUpdatedListener` receives the updated `Purchase`, and the available actions reflect the new state. |
+| User backs out of the dialog | Any subscription with at least one available action. Launch the flow, and then dismiss the dialog without completing the action. | - Your listener receives `BillingResponseCode.USER_CANCELED`. - The subscription doesn't change. - Your app doesn't show an error. |
+| Stale purchase state | An active subscription. Cancel it from the Google Play subscriptions center, and then launch the `CANCEL` action from your app before your app refreshes its purchases. | - Google Play shows a dialog that says the action isn't available. - Your listener receives `BillingResponseCode.USER_CANCELED`. - Your `PurchasesUpdatedListener` receives the latest available actions, and your UI updates to match. |
+| Expired subscription | A canceled test subscription that has reached the end of its billing period. | - Your app doesn't show in-app action buttons for the subscription. - To resubscribe, the user starts a new purchase. |
+| No available actions | A purchase whose available actions are empty, such as a prepaid plan. | - Your app shows the [subscriptions center deep link](https://developer.android.com/google/play/billing/subscriptions.md.txt#link-specific) instead of in-app action buttons. |
+
+For every scenario that changes the subscription, also verify the following:
+
+- Your app doesn't grant entitlement or acknowledge the purchase again.
+- Your backend receives an RTDN, and `purchases.subscriptionsv2.get` returns the new subscription state.
+
+### Test transition plans
+
+You can test transition plans using Google Play license testers. For test
+accounts, billing and notification intervals are shortened to allow rapid
+verification:
+
+| Actual base plan billing period | Test billing period | Test notification period |
+|---|---|---|
+| 1 week | 5 minutes | 5 minutes |
+| 1 month | 5 minutes | 5 minutes |
+| 3 months | 10 minutes | 3 minutes |
+| 6 months | 15 minutes | 2 minutes |
+| 1 year | 30 minutes | 3 minutes |
+
+#### Transition plan test requirements
+
+- When calling `schedulePlanTransition` for a license tester, the `earliestTransitionEffectiveTime` must be at least **10 minutes** in the future.
+- Initial transition notifications are sent at the start of the test notification window, and final confirmation emails are sent 1 minute before the transition takes effect.
+- The cancellation window for tentative transitions is also shortened. For license testers, you can call `cancelPlanTransition` up to **1 minute** before the `expectedTransitionTime`.
+
+#### Transitions with short test billing periods
+
+For base plans with a 1-week or 1-month billing period, the test billing period is 5 minutes, but the `earliestTransitionEffectiveTime` must be at least 10 minutes in the future. Google Play sets the `expectedTransitionTime` to the first billing renewal that falls on or after the
+`earliestTransitionEffectiveTime`, so the test subscription renews at least once at its original price before the transition takes effect. This behavior is expected and doesn't mean that `schedulePlanTransition` failed.
+
+The following table shows the timeline for a 1-month base plan when a license
+tester purchases the subscription at 12:00 pm and you immediately schedule a
+transition with an `earliestTransitionEffectiveTime` of 12:10 pm:
+
+| Time | System event | Expected testing outcome |
+|---|---|---|
+| 12:00 pm | Subscription starts. You call `schedulePlanTransition` with an `earliestTransitionEffectiveTime` of 12:10 pm. | Google Play sends a [`SUBSCRIPTION_PLAN_TRANSITION_UPDATED`](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#sub) (type 21) RTDN. `purchases.subscriptionsv2.get` returns `transitionInfo` with a `transitionState` of `SCHEDULED` and an `expectedTransitionTime` of 12:10 pm. |
+| 12:05 pm | Subscription renews and the 5-minute notification window starts. | The renewal is charged at the **original** price, not the transition target price. `transitionState` changes to `IN_PROGRESS`, and Google Play sends a [`SUBSCRIPTION_PLAN_TRANSITION_UPDATED`](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#sub) (type 21) RTDN and the initial transition notification. |
+| 12:09 pm | Final confirmation email is sent. | The tester receives the confirmation email 1 minute before the transition. |
+| 12:10 pm | Subscription renews and the transition takes effect. | The renewal is charged at the transition target plan's price, `transitionState` changes to `COMPLETED`, and Google Play sends a [`SUBSCRIPTION_RENEWED`](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#sub) (type 2) RTDN. |
+
+> [!NOTE]
+> **Note:** If you schedule the transition later in the billing period, the `earliestTransitionEffectiveTime` can fall after the next renewal, which pushes the `expectedTransitionTime` to a subsequent renewal. For example, if you schedule the transition at 12:04 pm with an `earliestTransitionEffectiveTime` of 12:14 pm, the subscription renews at the original price at 12:05 pm and 12:10 pm, and transitions at 12:15 pm.
+
 ### Retention offers
 
 Google Play shows only active [retention offers](https://developer.android.com/google/play/billing/retention-offers.md.txt) in the cancellation flow,
@@ -524,6 +589,17 @@ possible. Perform the following tests at a minimum:
 
 For each test, make sure that the item is correctly detected and that the user
 is notified.
+
+## Test cross-sell purchases
+
+Test [cross-sell](https://developer.android.com/google/play/billing/cross-sell.md.txt) purchases with [license testers](https://developer.android.com/google/play/billing/test.md.txt#license-testers) the same way that
+you test other Google Play's billing system purchases, keeping the following in
+mind:
+
+- **License testers:** License testers that you configure for your developer account apply to all apps in that account, including both the owning app and the hosting app.
+- **Testing tracks:** Upload both the owning app and the hosting app to at least an internal testing track in your developer account. Google Play requires this to verify that cross-sell is authorized between the two apps.
+- **Test payment methods:** License testers can use test payment methods for cross-sell purchases, the same as for other purchases.
+- **Owning app installation:** The owning app doesn't need to be installed on the test device for you to test checkout in the hosting app.
 
 ## Test the purchase experience in different regions
 

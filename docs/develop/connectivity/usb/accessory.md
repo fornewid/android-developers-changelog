@@ -182,7 +182,7 @@ The following example shows a sample manifest and its corresponding resource fil
 In this case, the following resource file should be saved in
 `res/xml/accessory_filter.xml` and specifies that any accessory that has the
 corresponding model, manufacturer, and version should be filtered. The accessory sends these
-attributes the Android-powered device:
+attributes to the Android-powered device:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -273,11 +273,11 @@ UsbAccessory accessory = (UsbAccessory)intent.getParcelableExtra(UsbManager.EXTR
 
 #### Enumerate accessories
 
-You can have your application enumerate accesories that have identified themselves while your
+You can have your application enumerate accessories that have identified themselves while your
 application is running.
 
 Use the `getAccessoryList()` method
-to get an array all the USB accessories that are connected:
+to get an array of all the USB accessories that are connected:
 
 ### Kotlin
 

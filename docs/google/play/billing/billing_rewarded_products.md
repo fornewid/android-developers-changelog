@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/billing_rewarded_products
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 > [!WARNING]
 > **Warning:** Rewarded products are no longer supported.
 
@@ -13,17 +15,17 @@ advertisement. By providing rewarded products, you allow users to obtain in-app
 rewards and benefits without them having to make direct purchases.
 
 This document explains how to implement functionality specific to rewarded
-products. The [workflow diagram](https://developer.android.com/google/play/billing/billing_rewarded_products#workflow-diagram) section of this page illustrates the
+products. The [workflow diagram](https://developer.android.com/google/play/billing/billing_rewarded_products.md.txt#workflow-diagram) section of this page illustrates the
 process.
 
 ## Identify your app's rewarded products
 
-Rewarded products have a [`SkuType`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.SkuType) of [`INAPP`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.SkuType#INAPP()). To ensure users are
+Rewarded products have a [`SkuType`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.SkuType.md.txt) of [`INAPP`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.SkuType.md.txt#INAPP()). To ensure users are
 able to watch multiple ads and get multiple rewards, the products need to be
 consumed.
 
 Before you can offer a rewarded product to a user, you must obtain the
-[`SkuDetails`](https://developer.android.com/reference/com/android/billingclient/api/SkuDetails) for the product. To do this, call `querySkuDetailsAsync()`
+[`SkuDetails`](https://developer.android.com/reference/com/android/billingclient/api/SkuDetails.md.txt) for the product. To do this, call `querySkuDetailsAsync()`
 with `SkuType.INAPP` as the product type.
 
 ## Declare age-appropriate ads
@@ -153,7 +155,7 @@ with a rewarded product---that is, if the `RewardResponseListener` receives a
 > **Caution:** Don't start the billing flow if the `responseCode` isn't `BillingResponse.OK`, which happens if the video ad isn't available. That way, you don't show extra error dialogs, which maintains a good user experience.
 
 You start playing ads for a rewarded product by calling
-[`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient#launchbillingflow), as you do for [all other types of in-app
+[`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchbillingflow), as you do for [all other types of in-app
 products](https://developer.android.com/google/play/billing/integrate#launch). Even though the user isn't making a direct purchase to receive a
 rewarded product, you still need to enable the billing flow so that the user is
 able to obtain and use the product.
@@ -161,8 +163,8 @@ able to obtain and use the product.
 ## Consume the purchase
 
 To notify your billing client that a user has received and consumed a rewarded
-product, [handle the purchase](https://developer.android.com/google/play/billing/integrate#process) in your billing client listener's
-[`onPurchasesUpdated()`](https://developer.android.com/reference/com/android/billingclient/api/PurchasesUpdatedListener#onpurchasesupdated) method. Note that rewarded purchases [need to be
+product, [handle the purchase](https://developer.android.com/google/play/billing/integrate.md.txt#process) in your billing client listener's
+[`onPurchasesUpdated()`](https://developer.android.com/reference/com/android/billingclient/api/PurchasesUpdatedListener.md.txt#onpurchasesupdated) method. Note that rewarded purchases [need to be
 consumed](https://developer.android.com/google/play/billing/integrate#notifying-google).
 
 ## Test your rewarded products

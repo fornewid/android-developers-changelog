@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/studio/run/llms.txt
 
 > [!NOTE]
-> **Note:** Android Device Streaming is only available in the latest stable channel version of Android Studio and major versions (including their patches) released in the previous 10 months. Currently, the oldest supported version is **Panda 2** . If you are using an older version of Android Studio, you will need to update to access Cloud services. For more information, see [Android Studio and Cloud services compatibility](https://developer.android.com/studio/releases.md.txt#service-compat).
+> **Note:** Android Device Streaming is only available in the latest stable channel version of Android Studio and major versions (including their patches) released in the previous 10 months. Currently, the oldest supported version is **Panda 3** . If you are using an older version of Android Studio, you will need to update to access Cloud services. For more information, see [Android Studio and Cloud services compatibility](https://developer.android.com/studio/releases.md.txt#service-compat).
 
 Android Device Streaming, powered by Firebase, lets you securely connect to
 remote physical Android devices hosted in Google's secure data centers and
@@ -48,7 +48,7 @@ The following devices are now available from Android Device Streaming:
 
 To get started, follow these steps:
 
-1. If you haven't already done so, download and install the latest version of [Android Studio](https://developer.android.com/studio.md.txt). If you'd like early access to unreleased features, download and install the [latest Canary release](https://developer.android.com/studio/preview.md.txt).
+1. If you haven't already done so, download and install the latest version of [Android Studio](https://developer.android.com/studio.md.txt). If you'd like early access to unreleased features, download and install the [latest Canary release](https://developer.android.com/studio/preview).
 2. Open an Android Studio project.
 3. Navigate to **View \> Tool Windows \> Device Manager** and click the Firebase button near the top of the window.
 4. If you're not already signed in to your developer account, click **Log in to
@@ -80,7 +80,7 @@ at no cost in the [Firebase Console](https://console.firebase.google.com), or
 ask someone on your team who does to follow these steps:
 
 1. Navigate to the IAM section of the [Google Cloud Console](https://console.cloud.google.com/iam-admin).
-2. Click **View by principles \> Grant access**.
+2. Click **View by principals \> Grant access**.
 3. Add the user IDs for each user you want to be able to access device streaming.
 4. Using the **Select a role** drop-down, select the **Firebase Test Lab Direct
    Access Admin** role.
@@ -104,7 +104,7 @@ When you're done using a device, remember to click **Return and Erase Device**
 either from the overflow menu for the device in the Device Manager or from the
 notification that appears after closing the device tab in the Running Devices
 window. This ensures that you don't spend device minutes unnecessarily, and your
-device is immediately wiped and factory reset after before it is made available
+device is immediately wiped and factory reset before it is made available
 to another developer. Any unused minutes from your session are returned to your
 project.
 
@@ -146,11 +146,11 @@ Here's how to enable a partner lab:
 
 ## Android CLI
 
-[Download the Android CLI](https://developer.android.com/tools/agents)
+[Download the Android CLI](https://developer.android.com/tools/agents.md.txt)
 
 ### Try Android CLI to connect to remote physical devices
 
-Try [Android CLI](https://developer.android.com/tools/agents) if you're not using Android Studio or prefer to do things from the command line.  
+Try [Android CLI](https://developer.android.com/tools/agents.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
 
 For example, use the [`android device remote`](https://developer.android.com/tools/agents/android-cli/commands/device_remote.md.txt) command when you need to reserve and connect to remote physical devices.
 

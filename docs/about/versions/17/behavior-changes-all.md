@@ -159,7 +159,6 @@ relevant URI permissions instead of relying on the system to grant them.
 To detect the usage of these intents in your app, use [`StrictMode`](https://developer.android.com/reference/android/os/StrictMode.md.txt) with
 [`detectImplicitUriPermissionGrant()`](https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder.md.txt#detectImplicitUriPermissionGrant()) to trigger a violation:
 
-### Kotlin
 
 ```kotlin
 val policy = StrictMode.VmPolicy.Builder()
@@ -169,15 +168,7 @@ val policy = StrictMode.VmPolicy.Builder()
 StrictMode.setVmPolicy(policy)
 ```
 
-### Java
-
-```java
-StrictMode.VmPolicy policy = new StrictMode.VmPolicy.Builder()
-    .detectImplicitUriPermissionGrant()
-    .penaltyLog()
-    .build();
-StrictMode.setVmPolicy(policy);
-```
+<br />
 
 Alternatively, you can monitor for logged exceptions containing the message
 `Please set the grant explicitly in the app` that appears when system implicitly
@@ -192,33 +183,23 @@ To explicitly grant the necessary permissions, add the
 [`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_READ_URI_PERMISSION) flag to [`ACTION_SEND`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_SEND) and
 [`ACTION_SEND_MULTIPLE`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_SEND_MULTIPLE) intents:
 
-### Kotlin
 
 ```kotlin
 intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 ```
 
-### Java
-
-```java
-intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-```
+<br />
 
 Include both [`FLAG_GRANT_READ_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_READ_URI_PERMISSION) and
 [`FLAG_GRANT_WRITE_URI_PERMISSION`](https://developer.android.com/reference/android/content/Intent.md.txt#FLAG_GRANT_WRITE_URI_PERMISSION) flags for
 [`ACTION_IMAGE_CAPTURE`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#ACTION_IMAGE_CAPTURE) intents:
 
-### Kotlin
 
 ```kotlin
 intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
 ```
 
-### Java
-
-```java
-intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-```
+<br />
 
 ### Per-app keystore limits
 

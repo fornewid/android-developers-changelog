@@ -19,7 +19,7 @@ To learn more about this topic, see the following related guides:
 
 - [Reduce network battery drain: Overview](https://developer.android.com/develop/connectivity/preserving-battery.md.txt)
 - [Minimize the effect of regular updates](https://developer.android.com/develop/connectivity/minimize-effect-regular-updates.md.txt)
-- [Web-based content](https://developer.android.com/guide/webapps)
+- [Web-based content](https://developer.android.com/develop/ui/views/layout/webapps.md.txt)
 
 ## Guides
 

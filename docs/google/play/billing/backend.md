@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/backend
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 Your secure server backend plays a key role in your app's management of in-app
 purchases through Google Play. Google Play's billing system provides a way to
 manage the most important aspects of your digital product business, from setting
@@ -46,12 +48,20 @@ notifications](https://developer.android.com/google/play/billing/rtdn-reference)
 purchase, and your backend should be ready to import these messages and make the
 necessary changes. To learn how to leverage an RTDN client and the
 Google Play Developer API to manage your purchase lifecycle, see the
-[purchase lifecycle guide](https://developer.android.com/google/play/billing/lifecycle).
+[purchase lifecycle guide](https://developer.android.com/google/play/billing/lifecycle.md.txt).
 
 To optimize your API quota usage and avoid redundant backend processing, we
 recommend implementing an algorithm that checks the uniqueness of the
 `messageId` field from RTDNs and avoids re-executing API calls for duplicate
 IDs.
+
+If your app sells products owned by another app using [cross-sell](https://developer.android.com/google/play/billing/cross-sell.md.txt), RTDN
+notifications and Google Play Developer API calls use the **owning app's**
+`packageName`. Because `queryPurchasesAsync()` in the hosting app doesn't return
+cross-sell purchases, you must verify and acknowledge or consume cross-sell
+purchases on your backend server using the Google Play Developer API.
+Don't call `acknowledgePurchase()` or `consumeAsync()` from the hosting app,
+because the purchase belongs to the owning app.
 
 ## Fraud and abuse prevention
 
@@ -70,10 +80,13 @@ You can leverage [Google Cloud Storage APIs](https://cloud.google.com/storage/)
 to download the information available to you on the Play Console to address any
 use cases related to this information.
 
+For [cross-sell transactions](https://developer.android.com/google/play/billing/cross-sell.md.txt#reporting),
+revenue and payouts are recorded in the owning app's Earnings report.
+
 ## External transaction management
 
 If you are integrating with the
-[alternative billing](https://developer.android.com/google/play/billing/alternative) or
-[external offers](https://developer.android.com/google/play/billing/external) APIs, use
-the [`Externaltransactions APIs`](https://developer.android.com/google/play/billing/outside-gpb-backend)
+[alternative billing](https://developer.android.com/google/play/billing/alternative.md.txt) or
+[external offers](https://developer.android.com/google/play/billing/external.md.txt) APIs, use
+the [`Externaltransactions APIs`](https://developer.android.com/google/play/billing/outside-gpb-backend.md.txt)
 to report and manage completed transactions.

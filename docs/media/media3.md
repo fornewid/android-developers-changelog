@@ -25,7 +25,7 @@ The following diagram demonstrates how these components come together in a
 typical app.
 ![The different components of a media app that uses Media3 connect
 together in several simple ways owing to their sharing of interfaces
-and classes.](https://developer.android.com/static/media/images/overview.png) **Figure 1**: Media app components
+and classes.](https://developer.android.com/static/media/images/overview.svg) **Figure 1**: Media app components
 
 > [!IMPORTANT]
 > **Important:** One of the primary characteristics that distinguishes Media3 from previous media APIs is that there is no longer a need for connectors between components. The new `MediaSession` class takes any class that implements the `Player` interface, as can the UI. Both `ExoPlayer` and `MediaController` are classes which implement that interface. This facilitates much simpler interaction between the components.

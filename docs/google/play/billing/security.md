@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/security
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
 Google Play is dedicated to ensuring safety for both users and developers. We
 understand that building a thriving app business relies on a trusted
 platform---one that secures your return on investment by proactively defending
@@ -16,9 +18,9 @@ integration and decrease the impact of abuse in your app.
 
 The following APIs and tools can mitigate risks in your app:
 
-- [**Voided Purchases API**](https://developer.android.com/google/play/billing/security#voided): Revoke access to voided orders.
-- [**Obfuscated Account ID**](https://developer.android.com/google/play/billing/security#fraud): Help detect when multiple devices make purchases on the same account in a short period.
-- [**Backend consumption**](https://developer.android.com/google/play/billing/security#verify): Tools like Purchases.products:consume shift business logic to your secure backends, preventing client-side tampering. In addition to using these platform APIs, adopt the following best practices to further secure your integrations against unauthorized access.
+- [**Voided Purchases API**](https://developer.android.com/google/play/billing/security.md.txt#voided): Revoke access to voided orders.
+- [**Obfuscated Account ID**](https://developer.android.com/google/play/billing/security.md.txt#fraud): Help detect when multiple devices make purchases on the same account in a short period.
+- [**Backend consumption**](https://developer.android.com/google/play/billing/security.md.txt#verify): Tools like Purchases.products:consume shift business logic to your secure backends, preventing client-side tampering. In addition to using these platform APIs, adopt the following best practices to further secure your integrations against unauthorized access.
 
 ## Prevent location spoofing
 
@@ -50,7 +52,7 @@ you should do the following:
 - Verify that the purchaseToken value for the current purchase does not match any previous purchaseToken values. purchaseToken is globally unique, so you can safely use this value as a primary key in your database.
 - Use the [Purchases.products:get](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.products/get) or [Purchases.subscriptionsv2:get](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) endpoints in the Google Play Developer API to verify with Google that the purchase is legitimate.
 - If you believe the purchase is legitimate, has not been used or processed in the past, and the user passes all your eligibility and fraud checks, you can then safely grant entitlement to the in-app item or subscription.
-  - **Eligibility and abuse checks:** Verify that the user is still eligible for the item. If you configured the billing flow with [obfuscatedAccountId](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setObfuscatedAccountId(java.lang.String)) or [obfuscatedProfileId](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid), check that the purchase mapping matches the expected user account in your system. Perform any additional abuse, risk, or security checks required by your backend.
+  - **Eligibility and abuse checks:** Verify that the user is still eligible for the item. If you configured the billing flow with [obfuscatedAccountId](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt#setObfuscatedAccountId(java.lang.String)) or [obfuscatedProfileId](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt#setobfuscatedprofileid), check that the purchase mapping matches the expected user account in your system. Perform any additional abuse, risk, or security checks required by your backend.
   - **Explicit refunds for illegitimate purchases:** If the purchase fails your validation or abuse checks, don't grant entitlement and don't acknowledge or consume the purchase. Instead of letting the purchase auto-refund due to lack of acknowledgment (which is ambiguous since it can also result from a processing timeout), explicitly revoke and refund the purchase using the [`purchases.subscriptionsv2:revoke`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke) endpoint (with `"fullRefund": {}`) for subscriptions or the [`Orders:refund`](https://developers.google.com/android-publisher/api-ref/rest/v3/orders/refund) endpoint with the `revoke` parameter set to `true` for one-time products. Revoking the purchase ensures that the user no longer has entitlement to the purchase, and gives Google Play a clear signal that the purchase was rejected by the developer.
 - For subscriptions, when [linkedPurchaseToken](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2) is set in Purchases.subscriptionsv2:get, you should also remove the linkedPurchaseToken from your database and revoke the entitlement that is granted to the linkedPurchaseToken to ensure that multiple users are not entitled for the same purchase.
 - You should grant entitlement only when the purchase state is PURCHASED and make sure to handle the PENDING purchases correctly. If there is a spike of CANCELED purchases, you may be granting entitlements when the purchase is still in PENDING state. You can find more information at [Handling pending
@@ -79,7 +81,7 @@ you should do the following:
   server that the purchase is valid.
 
 For more information about purchase acknowledgment and consumption, see
-[Processing purchases](https://developer.android.com/google/play/billing/integrate#process).
+[Processing purchases](https://developer.android.com/google/play/billing/integrate.md.txt#process).
 
 > [!NOTE]
 > **Note:** Don't grant entitlement when the purchase state is PENDING.
@@ -146,9 +148,9 @@ reasons, including the following:
 Some types of fraud are related to malicious users who create multiple Google
 and in-app accounts to hide their activity.
 
-Use the [`setObfuscatedAccountId`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setObfuscatedAccountId(java.lang.String)) and
-[`setObfuscatedProfileId`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder#setobfuscatedprofileid) methods in the builder for
-[`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder) to help Google map Google Accounts to
+Use the [`setObfuscatedAccountId`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt#setObfuscatedAccountId(java.lang.String)) and
+[`setObfuscatedProfileId`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt#setobfuscatedprofileid) methods in the builder for
+[`BillingFlowParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.Builder.md.txt) to help Google map Google Accounts to
 in-app accounts.
 
 Google uses this data to detect suspicious behavior and block some types of

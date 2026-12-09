@@ -9,6 +9,13 @@ source: md.txt
 # The Latest
 
 Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
+- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
+  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
+  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 - 3 Authors 07 Dec 2026 07 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Cover_01_9f0bb59a7b_1WLhDU.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 
   ## [How Porter cut user-perceived ANRs by 56% and memory use by 35% with ProfilingManager](https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager.md.txt)
@@ -157,13 +164,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
   [arrow_forward](https://developer.android.com/blog/posts/ai-agents-android-studio-integration.md.txt) Android Studio Rabbit 2 is now stable and ready for you to use in production. This release includes key features to improve your development such as Bring Your Own Agent, new XR Emulator features, a LeakCanary update, a new agent skills manager tool, AI code review, and more.
   [Matthew Warner](https://developer.android.com/blog/authors/matthew-warner.md.txt) • 3 min read
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
-- [![View Roxanna Aliabadi Walker's profile](https://developer.android.com/static/blog/assets/roxana_02dc1d3afc_1Q1ceg.webp)](https://developer.android.com/blog/authors/roxanna-walker.md.txt) 21 Oct 2026 21 Oct 2026 ![](https://developer.android.com/static/blog/assets/1009_ABL_142_A_more_reliable_way_to_add_and_edit_contacts_on_Android_Strapi_b510ec4fc0_ZXfljU.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [A more reliable way to add and edit contacts on Android](https://developer.android.com/blog/posts/reliable-way-to-add-and-edit-contacts-android.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/reliable-way-to-add-and-edit-contacts-android.md.txt) Apps that target the upcoming Android release will no longer be able to directly write to contacts with the WRITE_CONTACTS permission.
-  [Roxanna Aliabadi Walker](https://developer.android.com/blog/authors/roxanna-walker.md.txt) • 6 min read
-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
 <button class="adb--button adb--standard adb--outlined adb--disabled adb--global-hover-button astro-vnzlvqnm" disabled=""> arrow_back </button>
 
 #### Page 1
@@ -204,6 +204,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
 - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
 - [#Android Auto](https://developer.android.com/blog/topics/android-auto.md.txt)
 - [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
+- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 - [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)
 - [#Idling Resources](https://developer.android.com/blog/topics/idling-resources.md.txt)
 - [#identity](https://developer.android.com/blog/topics/identity.md.txt)
@@ -249,7 +250,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
 - [#Android Bench](https://developer.android.com/blog/topics/android-bench.md.txt)
 - [#Android MCP](https://developer.android.com/blog/topics/android-mcp.md.txt)
 - [#Gemini Nano](https://developer.android.com/blog/topics/gemini-nano.md.txt)
-- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 - [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
 - [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
 - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)

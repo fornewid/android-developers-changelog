@@ -27,19 +27,27 @@ for users who have never subscribed to your app. Similarly, you can create an
 upgrade offer for users who are already subscribed.
 
 For a detailed overview of subscription products, base plans, and offers, see
-the documentation in the [Play Console Help
-Center](https://support.google.com/googleplay/android-developer/answer/12154973).
+the documentation in the [Play Console Help Center](https://support.google.com/googleplay/android-developer/answer/12154973).
 
 The Play Billing Library supports the following subscription types:
 
-- Subscription - In this type, one item corresponding to one
-  entitlement. For example, subscription to a music streaming service.
+- Subscription - In this type, one item corresponding to one entitlement. For
+  example, subscription to a music streaming service.
 
 - Subscription with add-ons - In this type, one purchase can have several
   distinct entitlements bundled in a single purchase. For example,
   subscription to both music streaming service, and a video subscription. For
   information specific to subscription with add-ons, see [Subscriptions with
   add-ons](https://developer.android.com/google/play/billing/subscription-with-addons).
+
+- Subscription transition plans - In this type, an auto-renewing base plan
+  specifies a fallback transition base plan that users move to if their
+  eligibility lapses. For example, discounted student subscription plans with
+  periodic re-verification. For more information, see [Subscription transition
+  plans](https://developer.android.com/google/play/billing/subscription-transition-plans).
+
+To sell subscriptions across multiple apps without duplicating product catalogs,
+see [Sell products across apps with cross-sell](https://developer.android.com/google/play/billing/cross-sell.md.txt).
 
 ## Prepaid plans integration
 
@@ -55,9 +63,8 @@ you don't need to set this mode explicitly. The user is immediately charged for
 a full billing period, and their entitlement is extended by the duration
 specified in the top-up.
 
-After a top-up, the following fields in the
-[`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt) result object
-are updated to reflect the most recent top-up purchase:
+After a top-up, the following fields in the [`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt) result object are
+updated to reflect the most recent top-up purchase:
 
 - Order ID
 - Purchase time
@@ -77,8 +84,7 @@ original purchase:
 
 Similar to auto-renewing subscriptions, you must acknowledge prepaid plans after
 purchase. Both the initial purchase and any top-ups need to be acknowledged. For
-more information, see [Processing
-purchases](https://developer.android.com/google/play/billing/integrate#process).
+more information, see [Processing purchases](https://developer.android.com/google/play/billing/integrate.md.txt#process).
 
 Due to the potential for short prepaid plan durations, it is important to
 acknowledge the purchase as soon as possible.
@@ -91,7 +97,7 @@ half the plan duration. For example, developers have 1.5 days to acknowledge a
 three-day prepaid plan.
 
 > [!WARNING]
-> **Warning:** If a user on a prepaid plan purchases a top-up, and you do not acknowledge the purchase within the corresponding period, the top-up purchase is revoked, the remaining subscription is revoked and canceled, and the user is issued a refund.
+> **Warning:** If a user on a prepaid plan purchases a top-up, and you don't acknowledge the purchase within the corresponding period, the top-up purchase is revoked, the remaining subscription is revoked and canceled, and the user is issued a refund.
 
 ## Installment subscriptions integration
 
@@ -106,7 +112,7 @@ Additional considerations for installment subscriptions:
 - **Commitment period**: The total duration of the initial subscription commitment, during which monthly payments are required. For example, if a base plan has a 15-month commitment period, the user will make 15 monthly payments over this period.
 - **Renewals**: In the context of installment subscriptions, "renewal" signifies the conclusion of a commitment period, either initial commitment period or subsequent commitment period. Following the initial sign up, the first renewal occurs upon completion of the entire initial commitment period. Subsequent renewals occur after each subsequent commitment period is fulfilled. The renewal types for installment subscriptions can be "auto-renews monthly" or "auto-renews for the same duration". For "auto-renews monthly", there is no subsequent commitment and the plan behaves like a monthly subscription where each monthly subscription charge constitutes a renewal.
 - **Billing period**: In the context of installment subscriptions, this refers to the recurring interval at which individual payments are made, as specified in the base plan.
-- **Plan change vs. price change behaviors**: For price changes and cancellations, the commitment is firm. This means that if a user wants to cancel or a developer wants to change the price, the change takes effect at the end of a commitment period. For plan changes, the commitment is not firm. This means that the plan change does not have to wait until the end of a commitment period, it takes effect either immediately or on the next payment date based on the set replacement mode.
+- **Plan change versus price change behaviors**: For price changes and cancellations, the commitment is firm. This means that if a user wants to cancel or a developer wants to change the price, the change takes effect at the end of a commitment period. For plan changes, the commitment is not firm. This means that the plan change does not have to wait until the end of a commitment period, it takes effect either immediately or on the next payment date based on the set replacement mode.
 - **Same-subscription plan change**: Plan change from an installments base plan to a non-installments base plan of the same subscription product is not allowed.
 - **Real-time developer notifications (RTDNs)** : A
   `SUBSCRIPTION_CANCELLATION_SCHEDULED` RTDN is sent immediately upon
@@ -123,11 +129,11 @@ Additional considerations for installment subscriptions:
 
 - **Missed payment collections**: If a user fails to make any installment
   subscription payments, neither Google nor Developer will attempt to collect
-  any such missed or outstanding payments from the user, except that Google may
-  periodically retry the payment during any applicable Grace Period or Account
-  Hold period in accordance with its normal payment retry practices. Google
-  won't be responsible to the Developer for any remaining unpaid installment
-  payments.
+  any such missed or outstanding payments from the user, except that Google
+  may periodically retry the payment during any applicable Grace Period or
+  Account Hold period in accordance with its normal payment retry practices.
+  Google won't be responsible to the Developer for any remaining unpaid
+  installment payments.
 
 - **Play Billing Library availability** : The `installmentDetails` field is
   only available for PBL 7 or later. For PBL 5 and later, the installment
@@ -165,7 +171,7 @@ from the Play Store subscriptions center.
 
 ### Link to a specific subscription management page (recommended)
 
-To directly link to the management page for a non-expired subscription, indicate
+If a device does not support [subscription management actions](https://developer.android.com/google/play/billing/subscription-management-actions.md.txt), you can direct users to the Google Play subscriptions center to manage their subscriptions. To directly link to the management page for a non-expired subscription, indicate
 the package name and `productId` associated with the purchased subscription. To
 programmatically determine the `productId` for an existing subscription, query
 your app's backend or call [`BillingClient.queryPurchasesAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,%20com.android.billingclient.api.PurchasesResponseListener)) for a list
@@ -269,10 +275,9 @@ subscription---or if you want to override the default replacement mode for any
 reason, you specify the proration rate *at runtime* as part of the purchase flow
 parameters.
 
-To correctly provide
-[`ReplacementMode`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.md.txt)
-in `SubscriptionProductReplacementParams` or `SubscriptionUpdateParams` as part
-of your runtime purchase flow configuration, note the following restrictions:
+To correctly provide [`ReplacementMode`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.md.txt) in
+`SubscriptionProductReplacementParams` or `SubscriptionUpdateParams` as part of
+your runtime purchase flow configuration, note the following restrictions:
 
 - When upgrading, downgrading, or initiating doing a same-subscription switch **to** a prepaid plan **from** either a prepaid plan, auto-renewing plan, or installment plan, the only allowed replacement mode is `CHARGE_FULL_PRICE`. If you specify any other replacement mode, the purchase fails and an error is shown to the user.
 - When switching plans within the same subscription **to** an auto-renewing plan **from** either a prepaid plan or an auto-renewing plan, valid proration modes are `CHARGE_FULL_PRICE` and `WITHOUT_PRORATION`. If you specify any other proration mode, the purchase fails and an error is shown to the user.
@@ -392,28 +397,27 @@ downgraded) subscription, and the replacement mode to use.
 The following example shows how to update a subscription by using
 `SubscriptionProductReplacementParams`.
 
-- The [`BillingFlowParams.ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams.md.txt) object now
-  has a `setSubscriptionProductReplacementParams()` method to specify
-  product level replacement information.
+- The [`BillingFlowParams.ProductDetailsParams`](https://developer.android.com/reference/com/android/billingclient/api/BillingFlowParams.ProductDetailsParams.md.txt) object now has a
+  `setSubscriptionProductReplacementParams()` method to specify product level
+  replacement information.
 
 - `SubscriptionProductReplacementParams` has two setter methods:
 
   - `setOldProductId:`This is the old product to be replaced by the product in current `ProductDetails.`
   - `setReplacementMode:`This is the item level replacement mode. The modes are essentially the same as `SubscriptionUpdateParams`, but the value mapping has been updated.
 - The existing purchase level update params
-  `BillingFlowParams.setSubscriptionUpdateParams()` should be constructed
-  with `setOldPurchaseToken()`.
+  `BillingFlowParams.setSubscriptionUpdateParams()` should be constructed with
+  `setOldPurchaseToken()`.
 
-- Once `setSubscriptionProductReplacementParams()` is called for any
-  of the `ProductDetailsParams`,
-  `SubscriptionUpdateParams.setSubscriptionReplacementMode()`
-  will have no effect.
+- Once `setSubscriptionProductReplacementParams()` is called for any of the
+  `ProductDetailsParams`,
+  `SubscriptionUpdateParams.setSubscriptionReplacementMode()` will have no
+  effect.
 
-The following code sample demonstrates how to change a subscription plan
-from (`old_product_1`, `old_product_2`) to (`product_1`, `product_2`,
-`product_3`). In this scenario, `product_1` replaces `old_product_1`,
-`product_2` replaces `old_product_2`, and `product_3` is added to
-the subscription immediately.
+The following code sample demonstrates how to change a subscription plan from
+(`old_product_1`, `old_product_2`) to (`product_1`, `product_2`, `product_3`).
+In this scenario, `product_1` replaces `old_product_1`, `product_2` replaces
+`old_product_2`, and `product_3` is added to the subscription immediately.
 
 ### Kotlin
 
@@ -607,15 +611,15 @@ outcome of the new purchase in your [`PurchasesUpdatedListener`](https://develop
 new purchase is available in [`queryPurchasesAsync`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,%20com.android.billingclient.api.PurchasesResponseListener)).
 
 The Google Play Developer API returns a `linkedPurchaseToken` in the
-[subscription resource](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2) when a purchase replaces an existing
-one. You can check `itemReplacement` under `SubscriptionPurchaseLineItem` in
-the new purchase to understand the item level replacement details.
-Additionally, you can use the `offerPhase` field to identify the current offer
-phase (such as a proration period or free trial) for the new subscription in order to provide customized user experiences. Be
-sure to invalidate the token provided in the `linkedPurchaseToken` to
-ensure that the old token is not used to gain access to your services. See
-[Upgrades, downgrades, and resignups](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#upgrades-downgrades) for information on handling upgrade
-and downgrade purchases.
+[subscription resource](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2) when a purchase replaces an existing one.
+You can check `itemReplacement` under `SubscriptionPurchaseLineItem` in the new
+purchase to understand the item level replacement details. Additionally, you can
+use the `offerPhase` field to identify the current offer phase (such as a
+proration period or free trial) for the new subscription in order to provide
+customized user experiences. Be sure to invalidate the token provided in the
+`linkedPurchaseToken` to ensure that the old token is not used to gain access to
+your services. See [Upgrades, downgrades, and resignups](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#upgrades-downgrades) for information on
+handling upgrade and downgrade purchases.
 
 When you receive the new purchase token, follow the same verification process as
 with [verifying a new purchase token](https://developer.android.com/google/play/billing/integrate.md.txt#process). Make sure to acknowledge these
@@ -641,7 +645,7 @@ differs:
 |---|---|---|
 | Time | ProrationMode.DEFERRED (deprecated) | ReplacementMode.DEFERRED |
 | Right after the purchase flow succeeds (app) | [`PurchasesUpdatedListener`](https://developer.android.com/reference/com/android/billingclient/api/PurchasesUpdatedListener.md.txt) is invoked after purchase with a status of whether the upgrade or downgrade was successful. Entitlement to the old plan continues until the next renewal date. To ensure that the app gives the right entitlement, [`queryPurchasesAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,%20com.android.billingclient.api.PurchasesResponseListener)) returns a Purchase object with the **original** purchase token and the **original** entitlement until replacement occurs. The new purchase token is not surfaced, so it can't be processed at this point. | [`PurchasesUpdatedListener`](https://developer.android.com/reference/com/android/billingclient/api/PurchasesUpdatedListener.md.txt) gets invoked after purchase with a status of whether the upgrade or downgrade was successful. [`queryPurchasesAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,%20com.android.billingclient.api.PurchasesResponseListener)) returns purchase with the **new** purchase token right away, and the **original entitlement** associated with it. The new purchase token is surfaced, so it should be [processed](https://developer.android.com/google/play/billing/integrate.md.txt#process) at this point taking into account when the replacement is to take place. |
-| Right after the purchase flow succeeds (backend) | SUBSCRIPTION_PURCHASED RTDN is **not** sent after the purchase flow. The backend is not made aware of the new purchase yet. | SUBSCRIPTION_PURCHASED RTDN with the old product_id is sent immediately after the purchase flow for the new purchase token. Calling the [purchases.subscriptionsv2.get](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) method with the new purchase token returns a purchase having a 'startTime' indicating the purchase time with **two line items**: - One representing the **old** entitlement and has an 'expiryTime' in the future. The old entitlement will not be renewed and has a [DeferredItemReplacement](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2#DeferredItemReplacement) containing the product of the **new** entitlement. This indicates a pending replacement of the old entitlement upon its expiration. - One representing the **newly purchased** entitlement. It has no value set for 'expiryTime'. SUBSCRIPTION_EXPIRED sent for the **old** purchase token. When calling the [purchases.subscriptionsv2.get](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) method with the **old** purchase token, it appears as expired (the entitlement for the old plan is transferred to the new purchase for the remaining time). |
+| Right after the purchase flow succeeds (backend) | SUBSCRIPTION_PURCHASED RTDN is **not** sent after the purchase flow. The backend is not made aware of the new purchase yet. | SUBSCRIPTION_PURCHASED RTDN with the old product_id is sent immediately after the purchase flow for the new purchase token. Calling the [purchases.subscriptionsv2.get](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) method with the new purchase token returns a purchase having a 'startTime' indicating the purchase time with **two line items**: - One representing the **old** entitlement and has an 'expiryTime' in the future. The old entitlement won't be renewed and has a [DeferredItemReplacement](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2#DeferredItemReplacement) containing the product of the **new** entitlement. This indicates a pending replacement of the old entitlement upon its expiration. - One representing the **newly purchased** entitlement. It has no value set for 'expiryTime'. SUBSCRIPTION_EXPIRED sent for the **old** purchase token. When calling the [purchases.subscriptionsv2.get](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) method with the **old** purchase token, it appears as expired (the entitlement for the old plan is transferred to the new purchase for the remaining time). |
 | On replacement - first renewal after the purchase flow (app) | [`queryPurchasesAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,%20com.android.billingclient.api.PurchasesResponseListener)) returns a new Purchase object with the **new** purchase token and entitlement. The new purchase token is now surfaced, so it should be [processed](https://developer.android.com/google/play/billing/integrate.md.txt#process). | [`queryPurchasesAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,%20com.android.billingclient.api.PurchasesResponseListener)) returns purchase with the **new** purchase token right away, and the **new entitlement** associated with it. The new purchase should have been processed already when the purchase flow succeeded, so the app shouldn't take any special action apart from making sure the right entitlement is granted. |
 | On replacement - first renewal after the purchase flow (backend) | The new purchase can now be processed and acknowledged when the first SUBSCRIPTION_RENEWED RTDN is sent. The `linkedPurchaseToken` in the subscription resource can be used to determine which user in your subscription backend, if applicable, should be updated with the new entitlement. | New purchase was processed and acknowledged when the SUBSCRIPTION_PURCHASED RTDN was sent for the new purchase token and recorded as the 'startTime'. With ReplacementMode.DEFERRED, first renewals follow the standard behavior of any other renewal and you don't need to handle special logic for replacements when this event happens. When calling the [purchases.subscriptionsv2.get](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) method with the new purchase token returns a purchase with **two line items**: - One representing the **old** entitlement, with an \`expiryTime\` in the past and no set value for [DeferredItemReplacement](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2#DeferredItemReplacement). - One representing the **new** entitlement, with an \`expiryTime\` in the future and the auto_renewing_enabled flag turned on. |
 
@@ -700,15 +704,14 @@ winback discount---you can instead offer a different SKU to the user:
 - Initiate an [upgrade or downgrade](https://developer.android.com/google/play/billing/subscriptions.md.txt#allow-users-change) with the different SKU using the replacement mode `WITHOUT_PRORATION`.
 - The new subscription replaces the old one and renews on the same expiration date. The user is charged the price of the new SKU, including any introductory prices, on the original expiration date. If the old subscription was created using an obfuscated account ID, that same ID should be passed to the `BillingFlowParams` for upgrades and downgrades.
 - As an example, Achilles has a subscription to Example Music App, and the subscription is due to expire on August 1. On July 10, he resubscribes to an annual subscription with an introductory price. The new subscription is immediately active, and the user is charged the introductory price on August 1.
-- If you decide to include a free trial or intro price in your winback SKU, ensure that the user is eligible by unchecking the **Allow one free trial per app** box in the Google Play Console, which restricts the user to getting one free trial per app.
+- If you decide to include a free trial or intro price in your winback SKU, ensure that the user is eligible by unchecking the **Allow one free trial
+  per app** box in the Google Play Console, which restricts the user to getting one free trial per app.
 
-When you receive the purchase token, [process the
-purchase](https://developer.android.com/google/play/billing/integrate#process) just as you would with a new
-subscription. Additionally, the Google Play Developer API
-returns a `linkedPurchaseToken` in the subscription resource. Be sure to
-[invalidate the token](https://developer.android.com/google/play/billing/subs#upgrade-downgrade) provided in
-the `linkedPurchaseToken` to ensure that the old token is not used to gain
-access to your services.
+When you receive the purchase token, [process the purchase](https://developer.android.com/google/play/billing/integrate.md.txt#process) just as you would
+with a new subscription. Additionally, the Google Play Developer API returns
+a `linkedPurchaseToken` in the subscription resource. Be sure to [invalidate the
+token](https://developer.android.com/google/play/billing/subs#upgrade-downgrade) provided in the `linkedPurchaseToken` to ensure that the old token is
+not used to gain access to your services.
 
 ### Before subscription expiration - in Play Store
 
@@ -722,7 +725,8 @@ purchase token.
 ![subscriptions section in the google play store app showing a
 cancelled subscription with a resubscribe button](https://developer.android.com/static/images/google/play/billing/resubscribe.jpg) **Figure 8.** *Account \> Subscriptions* section in the Google Play Store app showing a cancelled subscription with a **Resubscribe** button.
 
-For more information on restoring subscriptions, see [Restorations](https://developer.android.com/google/play/billing/subscriptions.md.txt#restore).
+For more information on restoring subscriptions, see [Restore prior to
+expiration](https://developer.android.com/google/play/billing/lifecycle/subscriptions#restore).
 
 ### After subscription expiration - in-app
 
@@ -731,13 +735,13 @@ same in-app product purchase flow as for new subscribers. Note the following:
 
 - To offer users a discount, you might want to offer a product ID with special pricing for your subscription, also called a *winback SKU*. You can provide the offer in your app, or you can notify the user of the offer outside of the app, such as in email.
 - To start a winback subscription, launch the purchase flow in your Android app using the Google Play Billing Library. This is the same process as with a new subscription, but you can determine the SKU that is available to the user.
-- If you decide to include a free trial or intro price in your winback SKU, ensure that the user is eligible by unchecking the **Allow one free trial per app** box in the Google Play Console, which restricts the user to getting one free trial per app.
+- If you decide to include a free trial or intro price in your winback SKU, ensure that the user is eligible by unchecking the **Allow one free trial
+  per app** box in the Google Play Console, which restricts the user to getting one free trial per app.
 - If the user resubscribes to the same SKU, they are no longer eligible for free trials or introductory price. Ensure that your UI reflects this.
 
-When you receive the purchase token, [process the
-purchase](https://developer.android.com/google/play/billing/integrate#process) just as you would with a new
-subscription. You won't receive a `linkedPurchaseToken` in the subscription
-resource.
+When you receive the purchase token, [process the purchase](https://developer.android.com/google/play/billing/integrate.md.txt#process) just as you would
+with a new subscription. You won't receive a `linkedPurchaseToken` in the
+subscription resource.
 
 ### After subscription expiration - in Play Store
 
@@ -755,14 +759,12 @@ cancelled and expired subscription with resubscribe and remove
 buttons](https://developer.android.com/static/images/google/play/billing/resubscribe-remove.jpg) **Figure 9.** *Account \> Subscriptions* section in the Google Play Store app showing a cancelled and expired subscription with **Resubscribe** and **Remove** buttons.
 
 Re-subscribing is considered an out-of-app purchase, so be sure to follow best
-practices for [properly acknowledging them from your
-backend](https://developer.android.com/google/play/billing/lifecycle/subscriptions#resubscribe_after_expiration).
+practices for [properly acknowledging them from your backend](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#resubscribe_after_expiration).
 
 ## Promote your subscription
 
 You can create promotion codes to give selected users an extended free trial to
-an existing subscription. To learn more, see [Promo
-codes](https://developer.android.com/google/play/billing/promo).
+an existing subscription. To learn more, see [Promo codes](https://developer.android.com/google/play/billing/promo.md.txt).
 
 For free trials, Google Play verifies that the user has a valid payment method
 before starting the free trial. Some users may see this verification as a hold
@@ -778,10 +780,15 @@ when the free trial period ends.
 
 ## Defer billing for a subscriber
 
-You can extend the entitlement period for a subscription by
-using the [`subscriptionsv2.defer`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/defer) method. When you defer a subscription with add-ons, all items in the subscription are deferred by the same duration. During the deferral period, the user is subscribed to your content with full access but is not charged. The subscription renewal date is updated to reflect the new date.
+You can extend the entitlement period for a subscription by using the
+[`subscriptionsv2.defer`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/defer) method. When you defer a subscription with
+add-ons, all items in the subscription are deferred by the same duration. During
+the deferral period, the user is subscribed to your content with full access but
+is not charged. The subscription renewal date is updated to reflect the new
+date.
 
-For prepaid plans, you can use the defer billing API to defer the expiration time.
+For prepaid plans, you can use the defer billing API to defer the expiration
+time.
 
 Deferred billing lets you do the following:
 
@@ -811,15 +818,13 @@ This recovery period can consists of a grace period, followed by an account hold
 period. During this time, Google sends the user emails and notifications
 prompting them to update their payment method.
 
-Upon payment decline, the subscription enters a [grace
-period](https://developer.android.com/google/play/billing/lifecycle/subscriptions#grace-period) if one is
+Upon payment decline, the subscription enters a [grace period](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#grace-period) if one is
 configured. During the grace period, you should ensure the user still has access
 to the subscription entitlements.
 
-After any grace period has ended, the subscription enters an [account
-hold](https://developer.android.com/google/play/billing/lifecycle/subscriptions#account-hold) period. During
-account hold, you should ensure the user does not have access to the
-subscription entitlements.
+After any grace period has ended, the subscription enters an [account hold](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#account-hold)
+period. During account hold, you should ensure the user does not have access to
+the subscription entitlements.
 
 You can specify the length of each auto-renewing base plan's grace period and
 account hold in the Google Play Console. Specifying lengths less than the
@@ -829,18 +834,16 @@ declines.
 To maximize the likelihood of subscription recovery during a payment decline,
 you can inform your user of a payment issue and ask them to fix it.
 
-You can either do this yourself, as described in the [grace
-period](https://developer.android.com/google/play/billing/lifecycle/subscriptions#grace-period) and [account
-hold](https://developer.android.com/google/play/billing/lifecycle/subscriptions#account-hold) sections, or
-you can implement the in-app messaging API, where Google shows a message to
-users in your app.
+You can either do this yourself, as described in the [grace period](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#grace-period) and
+[account hold](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#account-hold) sections, or you can implement the in-app messaging API,
+where Google shows a message to users in your app.
 
 When there is a payment issue, Google Play can display a notification to your
-users. To facilitate this, you can use the in-app messaging feature to
-inform them about any pending payments. If you have enabled in-app messaging,
-message for payment issues is shown during grace period and account hold
-once per day. This provides users an opportunity to fix their payment without
-leaving the app. For more information, see [in-app messaging](https://developer.android.com/google/play/billing/subscriptions.md.txt#in-app-messaging).
+users. To facilitate this, you can use the in-app messaging feature to inform
+them about any pending payments. If you have enabled in-app messaging, message
+for payment issues is shown during grace period and account hold once per day.
+This provides users an opportunity to fix their payment without leaving the app.
+For more information, see [in-app messaging](https://developer.android.com/google/play/billing/subscriptions.md.txt#in-app-messaging).
 
 > [!NOTE]
 > **Note:** You can use [Play Billing Lab Subscription State Transition](https://developer.android.com/google/play/billing/test.md.txt#subscription-state-transition) feature to test payment decline scenarios.
@@ -848,9 +851,12 @@ leaving the app. For more information, see [in-app messaging](https://developer.
 ## In-app messaging
 
 If you've enabled in-app messaging with
-[`InAppMessageCategoryId.TRANSACTIONAL`](https://developer.android.com/reference/com/android/billingclient/api/InAppMessageParams.InAppMessageCategoryId.md.txt#TRANSACTIONAL),
-Google Play will show a message to users when there is a payment issue or an
-outstanding opt-in price increase.
+[`InAppMessageCategoryId.TRANSACTIONAL`](https://developer.android.com/reference/com/android/billingclient/api/InAppMessageParams.InAppMessageCategoryId.md.txt#TRANSACTIONAL), Google Play will show a message to
+users when there is a payment issue or an outstanding opt-in price increase.
+
+> [!NOTE]
+> **Note:** In-app messaging is driven by Google Play. If you want to build your own UI to allow users to manage their subscriptions, use [subscription management actions](https://developer.android.com/google/play/billing/subscription-management-actions.md.txt).
+
 ![Snackbar notifying the user to fix their payment](https://developer.android.com/static/images/google/play/billing/subscriptions-in-app-messaging-snackbar.png) **Figure 20.** Snackbar notifying the user to fix their payment.
 
 We recommend that you call this API whenever the user opens the app to determine
@@ -858,14 +864,13 @@ whether the message should be shown.
 
 If the user successfully recovered their subscription or confirmed the price
 increase, you will receive a response code of
-[`SUBSCRIPTION_STATUS_UPDATED`](https://developer.android.com/reference/com/android/billingclient/api/InAppMessageResult.InAppMessageResponseCode.md.txt#SUBSCRIPTION_STATUS_UPDATED)
-along with a purchase token. You should then use this purchase token to call the
-Google Play Developer API and refresh the subscription status in your app.
+[`SUBSCRIPTION_STATUS_UPDATED`](https://developer.android.com/reference/com/android/billingclient/api/InAppMessageResult.InAppMessageResponseCode.md.txt#SUBSCRIPTION_STATUS_UPDATED) along with a purchase token. You should then
+use this purchase token to call the Google Play Developer API and refresh the
+subscription status in your app.
 
 ### Integrate in-app messaging
 
-To show in-app messaging to user, use
-[`BillingClient.showInAppMessages()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#showInAppMessages).
+To show in-app messaging to user, use [`BillingClient.showInAppMessages()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#showInAppMessages).
 
 Here is an example of triggering the in-app messaging flow:
 
@@ -936,31 +941,24 @@ billingClient.showInAppMessages(activity,
 
 ## Handle cancellations and pending states
 
-This section explains how to handle subscriptions that are cancelled or
-revoked, as well as how to manage subscriptions that enter a pending
-state during the purchase process.
+This section explains how to handle subscriptions that are cancelled or revoked,
+as well as how to manage subscriptions that enter a pending state during the
+purchase process.
 
 ### Cancel or revoke
 
-You can use the
-[Google Play Developer API](https://developers.google.com/android-publisher/api-ref/purchases/subscriptions)
-to
-[cancel](https://developers.google.com/android-publisher/api-ref/purchases/subscriptions/cancel)
-or
-[revoke](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke)
-a subscription. This functionality is also available in the [Google Play Console](https://support.google.com/googleplay/android-developer/answer/2741495).
+You can use the [Google Play Developer API](https://developers.google.com/android-publisher/api-ref/purchases/subscriptions) to [cancel](https://developers.google.com/android-publisher/api-ref/purchases/subscriptions/cancel) or
+[revoke](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke) a subscription. This functionality is also available in the [Google Play Console](https://support.google.com/googleplay/android-developer/answer/2741495).
 
 - **Cancel** : Users can cancel a subscription on Google Play. You can also
   provide an option for users to cancel in your app or on your website. Your
-  app should handle these cancellations as described in
-  [Cancellations](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#cancel).
+  app should handle these cancellations as described in [Cancellations](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#cancel).
 
 - **Revoke** : When you revoke, the user immediately loses access to the
   subscription. This can be used if, for example, there was a technical error
   that prevented the user from accessing your product, and the user does not
   want to continue using the product. Your app should handle these
-  cancellations as described in
-  [Revocations](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#revoke).
+  cancellations as described in [Revocations](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt#revoke).
 
 > [!NOTE]
 > **Note:** The [`purchases.subscriptionsv2.cancel`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/cancel) and [`purchases.subscriptionsv2.revoke`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke) methods support an optional `etag` field in `CancellationContext` and `RevocationContext`. Use the `etag` field to prevent conflicts when multiple requests modify the same subscription at the same time. Get the `etag` value from the top-level `etag` field returned by your most recent [`purchases.subscriptionsv2.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get) call.

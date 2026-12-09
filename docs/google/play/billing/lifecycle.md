@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/billing/lifecycle
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/billing/lifecycle/llms.txt
+
 When you sell digital products through your app, you must consider the entire
 user experience. In-app integration lets you launch purchase flows and
 manage the user experience, but it's crucial to keep your backend up-to-date on
@@ -65,7 +67,7 @@ entitlement state in real time and respond to them promptly.
 ### RTDN publisher
 
 Google Play's backend acts as the publisher for RTDNs. To set up RTDN for you
-app, follow the instructions in the [Setup](https://developer.android.com/google/play/billing/getting-ready)
+app, follow the instructions in the [Setup](https://developer.android.com/google/play/billing/getting-ready.md.txt)
 guide. These steps allow Google Play's billing system to act as the publisher for
 your app's RTDNs. To complete this setup, you should familiarize yourself with
 the Google Cloud Platform Console to set up a basic Pub/Sub configuration.
@@ -100,9 +102,9 @@ need to build logic to confirm state transitions. All you need to do is define
 what happens when your backend receives each type of notification.
 
 > [!NOTE]
-> **Note:** For [pre-orders](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers#pre-order), RTDN follows the same lifecycle as the one-time purchase.
+> **Note:** For [pre-orders](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers.md.txt#pre-order), RTDN follows the same lifecycle as the one-time purchase.
 
 See the following guides to learn more about these scenarios:
 
-- [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time)
-- [Subscription purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/subscriptions)
+- [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time.md.txt)
+- [Subscription purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt)
