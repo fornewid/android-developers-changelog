@@ -758,9 +758,9 @@ Ask a question on Stack Overflow [![](http://developer.android.com/static/images
 
 ### [Games articles on Android Developers Blog](https://android-developers.googleblog.com/search/label/Games)
 
-Read about Android game development [![](http://developer.android.com/static/images/games/mobile-games-newsletter.svg)](https://developer.android.com/newsletter.md.txt#games-quarterly)
+Read about Android game development [![](http://developer.android.com/static/images/games/mobile-games-newsletter.svg)](https://developer.android.com/newsletter#games-quarterly)
 
-### [Mobile games quarterly newsletter](https://developer.android.com/newsletter.md.txt#games-quarterly)
+### [Mobile games quarterly newsletter](https://developer.android.com/newsletter#games-quarterly)
 
 Get the latest game development news [![](http://developer.android.com/static/images/logos/medium.svg)](https://medium.com/googleplaydev/tagged/game-development)
 

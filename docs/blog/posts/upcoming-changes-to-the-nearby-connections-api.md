@@ -37,6 +37,13 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/wei-wang) ![View Wei Wang's profile](https://developer.android.com/static/blog/assets/weiwa_web_6a7b6f6114_ZCJJeG.webp) ![View Wei Wang's profile](https://developer.android.com/static/blog/assets/weiwa_web_6a7b6f6114_ZCJJeG.webp)
 Continue reading
+- [![View Aurimas Liutikas's profile](https://developer.android.com/static/blog/assets/DSC_0986_3a2188d130_1xTHBJ.webp)](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_176_Opinionated_Build_Guidance_for_Large_Projects_02_63ea297b64_xLsNM.webp) [Documentation](https://developer.android.com/blog/categories/documentation.md.txt)
+
+  ## [Opinionated Build Guidance for Large Projects](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt) Over the years, we have heard from many development teams that one of their biggest challenges as their app grows in size and complexity, is around build performance and speed. To add to the difficulty, our Android documentation didn't provide many specifics around how to tackle these challenges.
+  [Aurimas Liutikas](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) • 1 min read
+  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
 - [![View Rob Orgiu's profile](https://developer.android.com/static/blog/assets/Rob_Orgiu_f45ebe80ce_Z2l461S.webp)](https://developer.android.com/blog/authors/rob-orgiu.md.txt) 31 Aug 2026 31 Aug 2026 ![](https://developer.android.com/static/blog/assets/ABL_123_Streamline_adaptive_testing_with_emulator_commands_Strapi_0d1336f9a2_1recRz.webp) [Documentation](https://developer.android.com/blog/categories/documentation.md.txt)
 
   ## [Emulator control for adaptive app development](https://developer.android.com/blog/posts/emulator-control-for-adaptive-app-development.md.txt)
@@ -45,21 +52,14 @@ Continue reading
   [Rob Orgiu](https://developer.android.com/blog/authors/rob-orgiu.md.txt) • 2 min read
   - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
   - [#Adaptive development](https://developer.android.com/blog/topics/adaptive-development.md.txt)
-- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
-  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
+  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
-  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
-  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
-- 3 Authors 07 Dec 2026 07 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Cover_01_9f0bb59a7b_1WLhDU.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
-
-  ## [How Porter cut user-perceived ANRs by 56% and memory use by 35% with ProfilingManager](https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager.md.txt) Before ProfilingManager, identifying subtle memory leaks caused by third-party frameworks or edge-case lifecycle behaviors often required weeks of manual trial and error.
-  [Alice Yuan](https://developer.android.com/blog/authors/alice-yuan.md.txt), [Todd Burner](https://developer.android.com/blog/authors/todd-burner.md.txt), [Shaique Khan](https://developer.android.com/blog/authors/shaique-khan.md.txt) • 7 min read
-  - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
-  - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
+  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
+  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
 Stay in the loop
 
 

@@ -9,6 +9,21 @@ source: md.txt
 # The Latest
 
 Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
+- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
+  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
+  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+- [![View Aurimas Liutikas's profile](https://developer.android.com/static/blog/assets/DSC_0986_3a2188d130_1xTHBJ.webp)](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_176_Opinionated_Build_Guidance_for_Large_Projects_02_63ea297b64_xLsNM.webp) [Documentation](https://developer.android.com/blog/categories/documentation.md.txt)
+
+  ## [Opinionated Build Guidance for Large Projects](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt) Over the years, we have heard from many development teams that one of their biggest challenges as their app grows in size and complexity, is around build performance and speed. To add to the difficulty, our Android documentation didn't provide many specifics around how to tackle these challenges.
+  [Aurimas Liutikas](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) • 1 min read
+  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
 - [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
@@ -150,25 +165,11 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
   [arrow_forward](https://developer.android.com/blog/posts/build-it-your-way-a-next-era-of-android-development.md.txt) Today, at the Android Dev Summit, we are announcing the broad availability of many tools and APIs designed to remove everyday friction and give you more flexibility to build great Android apps.
   [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 4 min read
   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
-- [![View Adarsh Fernando's profile](https://developer.android.com/static/blog/assets/Adarsh_profile_picture_8e88f2831a_Z1Axs64.webp)](https://developer.android.com/blog/authors/adarsh-fernando.md.txt) 28 Oct 2026 28 Oct 2026 ![](https://developer.android.com/static/blog/assets/ABL_146_ADS_Spotlight_Tools_and_Performance_47f52bd6b1_Zi3DUW.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
-
-  ## [What's new in Android developer tools and performance at Android Dev Summit](https://developer.android.com/blog/posts/android-dev-summit-26-developer-tools-performance.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/android-dev-summit-26-developer-tools-performance.md.txt) This year at Android Dev Summit we shared how Android's developer tools are evolving to help you be more productive alongside your agents.
-  [Adarsh Fernando](https://developer.android.com/blog/authors/adarsh-fernando.md.txt) • 10 min read
-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
-- [![View Matthew Warner's profile](https://developer.android.com/static/blog/assets/matthew_warner_67a99317e4_ZNF3fo.webp)](https://developer.android.com/blog/authors/matthew-warner.md.txt) 28 Oct 2026 28 Oct 2026 ![](https://developer.android.com/static/blog/assets/Rabbit2_Strapi_27563aeaf4_1BAzRM.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Your favorite agents are now integrated in Android Studio](https://developer.android.com/blog/posts/ai-agents-android-studio-integration.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/ai-agents-android-studio-integration.md.txt) Android Studio Rabbit 2 is now stable and ready for you to use in production. This release includes key features to improve your development such as Bring Your Own Agent, new XR Emulator features, a LeakCanary update, a new agent skills manager tool, AI code review, and more.
-  [Matthew Warner](https://developer.android.com/blog/authors/matthew-warner.md.txt) • 3 min read
-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
 <button class="adb--button adb--standard adb--outlined adb--disabled adb--global-hover-button astro-vnzlvqnm" disabled=""> arrow_back </button>
 
 #### Page 1
 
-###### of 11
+###### of 12
 
 [arrow_forward](https://developer.android.com/blog/latest/2.md.txt)
 
@@ -180,8 +181,8 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
 - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
 - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
 - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
-- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
 - [#Intelligent Apps](https://developer.android.com/blog/topics/intelligent-apps.md.txt)
 - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)

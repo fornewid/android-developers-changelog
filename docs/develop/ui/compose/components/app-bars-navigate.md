@@ -72,6 +72,8 @@ To do so, pass `TopBarNavigationExample` a call to
 [`NavController.popBackStack()`](https://developer.android.com/guide/navigation/backstack.md.txt). You do this where you [build your
 navigation](https://developer.android.com/guide/navigation/design#compose) graph. For example:
 
+<br />
+
 ```kotlin
 NavHost(navController, startDestination = "home") {
     composable("topBarNavigationExample") {

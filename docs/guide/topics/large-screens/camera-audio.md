@@ -1,28 +1,21 @@
 ---
-title: Camera • audio  |  Large screens  |  Android Developers
+title: https://developer.android.com/guide/topics/large-screens/camera-audio
 url: https://developer.android.com/guide/topics/large-screens/camera-audio
-source: html-scrape
+source: md.txt
 ---
 
-* [Android Developers](https://developer.android.com/)
-* [Develop](https://developer.android.com/develop)
-* [Devices](https://developer.android.com/develop/devices)
-* [Large screens](https://developer.android.com/guide/topics/large-screens)
-* [Guides](https://developer.android.com/guide/topics/large-screens/tier-3-overview)
+> Documentation index: https://developer.android.com/guide/topics/large-screens/llms.txt
 
-# Camera • audio Stay organized with collections Save and categorize content based on your preferences.
+![Tier 1 adaptive differentiated icon](https://developer.android.com/static/images/docs/quality-guidelines/tier-1/tier_1_icon.png)
 
+TIER 1 --- Adaptive differentiated
 
-
-![Tier 1 adaptive differentiated icon](/static/images/docs/quality-guidelines/tier-1/tier_1_icon.png)
-
-TIER 1 — Adaptive differentiated
-
-**Objective:** Make your app [adaptive differentiated](/docs/quality-guidelines/adaptive-app-quality/tier-1) by meeting the following camera and audio requirements of the [Adaptive app quality guidelines](/docs/quality-guidelines/adaptive-app-quality):
-
-* [Camera\_Switcher](/docs/quality-guidelines/adaptive-app-quality/experiences/camera-audio#Camera_Switcher)
-* [Audio\_Switcher](/docs/quality-guidelines/adaptive-app-quality/experiences/camera-audio#Audio_Switcher)
-* [Audio\_Background\_Playback](/docs/quality-guidelines/adaptive-app-quality/experiences/camera-audio#Audio_Background_Playback)
+> [!NOTE]
+> **Objective:** Make your app [adaptive differentiated](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-1.md.txt) by meeting the following camera and audio requirements of the [Adaptive app quality guidelines](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt):
+>
+> - [Camera_Switcher](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/experiences/camera-audio.md.txt#Camera_Switcher)
+> - [Audio_Switcher](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/experiences/camera-audio.md.txt#Audio_Switcher)
+> - [Audio_Background_Playback](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/experiences/camera-audio.md.txt#Audio_Background_Playback)
 
 Large screen devices are often used for media creation and communication.
 Support for external hardware ensures high-fidelity input and output.
@@ -46,6 +39,6 @@ app.
 To learn how to support external cameras and audio devices and how to manage
 audio background playback, see:
 
-* [CameraX overview](/training/camerax)
-* [Audio and video overview](/guide/topics/media-apps)
-* [Play media in the background](/media/platform/mediaplayer/background)
+- [CameraX overview](https://developer.android.com/media/camera/camerax.md.txt)
+- [Audio and video overview](https://developer.android.com/media/audio-and-video.md.txt)
+- [Play media in the background](https://developer.android.com/media/platform/mediaplayer/background.md.txt)

@@ -128,7 +128,6 @@ Where,
 
 ### You should also read
 
-- [Sensors](https://developer.android.com/guide/topics/sensors)
-- [Sensors Overview](https://developer.android.com/guide/topics/sensors/sensors_overview)
-- [Position Sensors](https://developer.android.com/guide/topics/sensors/sensors_position)
-- [Motion Sensors](https://developer.android.com/guide/topics/sensors/sensors_motion)
+- [Sensors Overview](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt)
+- [Position Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position.md.txt)
+- [Motion Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt)

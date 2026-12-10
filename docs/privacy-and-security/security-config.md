@@ -87,7 +87,7 @@ of the other CAs.
 
 
 The configuration to limit the set of trusted CAs is similar to
-[trusting a custom CA](https://developer.android.com/privacy-and-security/security-config#ConfigCustom) for a specific domain except that multiple
+[trusting a custom CA](https://developer.android.com/privacy-and-security/security-config.md.txt#ConfigCustom) for a specific domain except that multiple
 CAs are provided in the resource. The following code excerpt demonstrates how to limit your
 app's set of trusted CAs in `res/xml/network_security_config.xml`:
 
@@ -108,7 +108,7 @@ app's set of trusted CAs in `res/xml/network_security_config.xml`:
 Add the trusted CAs, in PEM or DER format, to `res/raw/trusted_roots`. Note that if
 you use PEM format, the file must contain *only* PEM data and no extra text. You can
 also provide multiple
-[`<certificates>`](https://developer.android.com/privacy-and-security/security-config#certificates)
+[`<certificates>`](https://developer.android.com/privacy-and-security/security-config.md.txt#certificates)
 elements instead of one.
 
 ### Trust additional CAs
@@ -138,7 +138,7 @@ When debugging an app that connects over HTTPS, you may want to connect to a loc
 server that does not have the SSL certificate for your production server. To support this
 without any modification to your app's code, you can specify debug-only CAs, which are trusted
 *only* when
-[android:debuggable](https://developer.android.com/guide/topics/manifest/application-element#debug) is
+[android:debuggable](https://developer.android.com/guide/topics/manifest/application-element.md.txt#debug) is
 `true`, by using `debug-overrides`. Normally, IDEs and build tools set
 this flag automatically for non-release builds.
 
@@ -180,12 +180,12 @@ malicious actors to forge certificates or for CAs to mistakenly issue them. This
 users from man-in-the-middle attacks and other security threats. For more information, see the
 explanation on [transparency.dev](https://certificate.transparency.dev/). For more
 information about CT compliance on Android, see
-[Android's CT policy](https://developer.android.com/privacy-and-security/certificate-transparency-policy).
+[Android's CT policy](https://developer.android.com/privacy-and-security/certificate-transparency-policy.md.txt).
 
 The default behavior of certificate transparency depends on the API level:
 
-- Starting with Android 17 (API level 37), certificate transparency is enabled by default. Apps can [opt out of the feature](https://developer.android.com/privacy-and-security/security-config#certificateTransparencyOptOut) either [globally](https://developer.android.com/privacy-and-security/security-config#base-config) or on a [per-domain basis](https://developer.android.com/privacy-and-security/security-config#domain-config).
-- On Android 16 (API level 36), certificate transparency is disabled by default. Apps can [opt in to the feature](https://developer.android.com/privacy-and-security/security-config#certificateTransparency) either [globally](https://developer.android.com/privacy-and-security/security-config#base-config) or on a [per-domain basis](https://developer.android.com/privacy-and-security/security-config#domain-config).
+- Starting with Android 17 (API level 37), certificate transparency is enabled by default. Apps can [opt out of the feature](https://developer.android.com/privacy-and-security/security-config.md.txt#certificateTransparencyOptOut) either [globally](https://developer.android.com/privacy-and-security/security-config.md.txt#base-config) or on a [per-domain basis](https://developer.android.com/privacy-and-security/security-config.md.txt#domain-config).
+- On Android 16 (API level 36), certificate transparency is disabled by default. Apps can [opt in to the feature](https://developer.android.com/privacy-and-security/security-config.md.txt#certificateTransparency) either [globally](https://developer.android.com/privacy-and-security/security-config.md.txt#base-config) or on a [per-domain basis](https://developer.android.com/privacy-and-security/security-config.md.txt#domain-config).
 - On Android 15 (API level 35) and lower, certificate transparency is not available.
 
 ### Opt out of certificate transparency
@@ -216,9 +216,11 @@ without requiring certificate transparency.
 ## Encrypted Client Hello
 
 
-**Note:**Encrypted Client Hello support is only available from Android 17 (API level
-37) and requires the app's networking library to support ECH. The configuration specified
-here will only take effect if the networking library has adopted ECH.
+**Note:** Encrypted Client Hello support is only available from Android 17 (API level
+37) and requires the app's networking library to support ECH. ECH is only used if the
+networking library has adopted ECH. If you [require ECH](https://developer.android.com/privacy-and-security/security-config.md.txt#echRequire),
+connections from networking libraries that haven't adopted ECH might fail or might not use
+ECH, depending on the library.
 
 
 Encrypted Client Hello (ECH, RFC
@@ -234,7 +236,7 @@ privacy leak present in standard TLS handshakes.
 
 The default behavior of Encrypted Client Hello depends on the API level:
 
-- Starting with Android 17 (API level 37), ECH is used in "enabled" mode by default. Apps can [opt out of the feature](https://developer.android.com/privacy-and-security/security-config#echOptOut) or modify its behavior either [globally](https://developer.android.com/privacy-and-security/security-config#base-config) or on a [per-domain basis](https://developer.android.com/privacy-and-security/security-config#domain-config).
+- Starting with Android 17 (API level 37), ECH is used in "enabled" mode by default. Apps can [opt out of the feature](https://developer.android.com/privacy-and-security/security-config.md.txt#echOptOut) or modify its behavior either [globally](https://developer.android.com/privacy-and-security/security-config.md.txt#base-config) or on a [per-domain basis](https://developer.android.com/privacy-and-security/security-config.md.txt#domain-config). Starting with Android 17 QPR2 (API level 37.2), apps can also [require ECH](https://developer.android.com/privacy-and-security/security-config.md.txt#echRequire).
 - On Android 16 (API level 36) and lower, ECH is not available.
 
 ### Opt out of Encrypted Client Hello
@@ -257,18 +259,60 @@ all other domains, you can use the following configuration:
 </network-security-config>
 ```
 
+### Require Encrypted Client Hello
+
+
+Starting with Android 17 QPR2 (API level 37.2), you can require ECH by setting the
+`domainEncryption` mode to `required`. In this mode, connections fail
+if ECH can't be used, instead of falling back to ECH GREASE or to a connection without ECH.
+
+How `required` mode is enforced depends on your app's networking library:
+
+- **Platform TLS implementation:** For libraries that use the default platform TLS implementation, such as through `SSLSocketFactory`, the connection fails if the library doesn't provide an ECH configuration when establishing the TLS handshake. As a result, connections from libraries that haven't adopted ECH, such as `HttpURLConnection` or OkHttp without ECH support enabled, always fail.
+- **Bundled TLS implementation:** Libraries that use their own TLS implementation enforce `required` mode only if they support it. Libraries that haven't adopted ECH, such as WebView versions lower than M161, connect without ECH, which exposes the destination hostname to network observers.
+
+
+To check whether your networking library supports ECH, see
+[Adopting Encrypted
+Client Hello](https://developer.android.com/privacy-and-security/encrypted-client-hello#for-app-developers).
+
+
+**Caution:**When ECH is required, connections fail if the server doesn't support ECH, or
+if the DNS response doesn't include an ECH configuration (for example, because the DNS server
+or a network intermediary blocks HTTPS records). Only require ECH for domains whose servers
+support it, and only if every networking library that your app uses to connect to those
+domains supports ECH. Requiring ECH works best with encrypted DNS, which helps prevent HTTPS
+records from being blocked or removed in transit.
+
+
+For example, to require ECH when making connections to `strict.example.com`, but
+keep the default ECH behavior for all other domains, use the following configuration:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config>
+        <domainEncryption mode="enabled"/>
+    </base-config>
+    <domain-config>
+        <domain includeSubdomains="true">strict.example.com</domain>
+        <domainEncryption mode="required"/>
+    </domain-config>
+</network-security-config>
+```
+
 ## Cleartext traffic
 
 
 Developers can opt in or out of cleartext traffic (using the unencrypted HTTP protocol instead
 of HTTPS) for their applications. See
-`https://developer.android.com/reference/android/security/NetworkSecurityPolicy#isCleartextTrafficPermitted()`
+`NetworkSecurityPolicy.isCleartextTrafficPermitted()`
 for more details.
 
 The default behavior of cleartext traffic depends on the API level:
 
-- Up to Android 8.1 (API level 27), cleartext support is enabled by default. Applications can [opt out of cleartext traffic](https://developer.android.com/privacy-and-security/security-config#CleartextTrafficOptOut) for additional security.
-- Starting with Android 9 (API level 28), cleartext support is disabled by default. Applications that require cleartext traffic can [opt in to cleartext traffic](https://developer.android.com/privacy-and-security/security-config#CleartextTrafficOptIn).
+- Up to Android 8.1 (API level 27), cleartext support is enabled by default. Applications can [opt out of cleartext traffic](https://developer.android.com/privacy-and-security/security-config.md.txt#CleartextTrafficOptOut) for additional security.
+- Starting with Android 9 (API level 28), cleartext support is disabled by default. Applications that require cleartext traffic can [opt in to cleartext traffic](https://developer.android.com/privacy-and-security/security-config.md.txt#CleartextTrafficOptIn).
 
 ### Opt out of cleartext traffic
 
@@ -477,11 +521,11 @@ The following sections describe the syntax and other details of the file format.
 
 can contain:
 :
-    0 or 1 of `https://developer.android.com/privacy-and-security/security-config#base-config`  
+    0 or 1 of `<base-config>`  
 
-    Any number of `https://developer.android.com/privacy-and-security/security-config#domain-config`  
+    Any number of `<domain-config>`  
 
-    0 or 1 of `https://developer.android.com/privacy-and-security/security-config#debug-overrides`
+    0 or 1 of `<debug-overrides>`
 
 ### \<base-config\>
 
@@ -495,14 +539,14 @@ syntax:
 
 can contain:
 :
-    `https://developer.android.com/privacy-and-security/security-config#trust-anchors`
-    `https://developer.android.com/privacy-and-security/security-config#certificateTransparency`
-    `https://developer.android.com/privacy-and-security/security-config#domainEncryption`
+    `<trust-anchors>`
+    `<certificateTransparency>`
+    `<domainEncryption>`
 
 description:
 :
     The default configuration used by all connections whose destination is not covered by a
-    [`domain-config`](https://developer.android.com/privacy-and-security/security-config#domain-config).
+    [`domain-config`](https://developer.android.com/privacy-and-security/security-config.md.txt#domain-config).
 
     Any values that are not set use the platform default values.
 
@@ -559,15 +603,15 @@ syntax:
 
 can contain:
 :
-    1 or more `https://developer.android.com/privacy-and-security/security-config#domain`   
+    1 or more `<domain>`   
     0 or 1
-    `https://developer.android.com/privacy-and-security/security-config#certificateTransparency`   
+    `<certificateTransparency>`   
     0
-    or 1 `https://developer.android.com/privacy-and-security/security-config#trust-anchors`   
+    or 1 `<trust-anchors>`   
     0 or 1
-    `https://developer.android.com/privacy-and-security/security-config#pin-set`   
+    `<pin-set>`   
     0 or 1
-    `https://developer.android.com/privacy-and-security/security-config#domainEncryption`   
+    `<domainEncryption>`   
 
     Any number of nested
     `<domain-config>`
@@ -616,11 +660,11 @@ description:
     By default, the verification is disabled for these cases. It is still possible to force the
     verification using `<certificateTransparency enabled="true"/>` in the
     domain configuration. For each
-    `https://developer.android.com/privacy-and-security/security-config#domain-config`, the evaluation follows this order:
+    `<domain-config>`, the evaluation follows this order:
 
     1. If `certificateTransparency` is enabled, enable the verification.
-    2. If any `https://developer.android.com/privacy-and-security/security-config#trust-anchors` is `"user"` or inline (i.e., `"@raw/cert.pem"`), disable the verification.
-    3. Otherwise, rely on the [inherited configuration](https://developer.android.com/privacy-and-security/security-config#ConfigInheritance).
+    2. If any `<trust-anchors>` is `"user"` or inline (i.e., `"@raw/cert.pem"`), disable the verification.
+    3. Otherwise, rely on the [inherited configuration](https://developer.android.com/privacy-and-security/security-config.md.txt#ConfigInheritance).
 
 ### \<domainEncryption\>
 
@@ -628,26 +672,28 @@ syntax:
 :
 
     ```xml
-    <domainEncryption mode=["enabled" | "disabled"]/>
+    <domainEncryption mode=["enabled" | "disabled" | "required"]/>
     ```
 
 description:
 :
-    Controls [Encrypted Client Hello](https://developer.android.com/privacy-and-security/security-config#EncryptedClientHelloSummary) (ECH)
+    Controls [Encrypted Client Hello](https://developer.android.com/privacy-and-security/security-config.md.txt#EncryptedClientHelloSummary) (ECH)
     behavior for connections to the specified domains.
 
 
     **Note:** The `domainEncryption` element depends on the app's
-    networking library supporting ECH. The specified behavior only takes effect
-    if the networking library has adopted ECH. Apps are not expected to handle
-    ECH configurations themselves and should instead rely on their networking
-    libraries to do so when establishing the TLS handshake.
+    networking library supporting ECH. ECH is only used if the networking library has
+    adopted ECH. In `required` mode, connections from networking libraries that
+    haven't adopted ECH might fail or might not use ECH, depending on the library. Apps are
+    not expected to handle ECH configurations themselves and should instead rely on their
+    networking libraries to do so when establishing the TLS handshake.
 
 
     The `mode` attribute can be one of the following:
 
     - `enabled`: Enforce ECH on a connection when the ECH configuration is provided when establishing the TLS handshake, and enable ECH GREASE otherwise.
     - `disabled`: Don't attempt to use ECH or ECH GREASE on any connections.
+    - `required`: Require ECH on all connections. If the ECH configuration isn't available when establishing the TLS handshake, the connection fails instead of falling back to ECH GREASE or a connection without ECH. This mode is available on Android 17 QPR2 (API level 37.2) and higher. For more information, see [Require Encrypted Client Hello](https://developer.android.com/privacy-and-security/security-config.md.txt#echRequire).
 
 
     If not specified, the default `mode` is `"enabled"` for apps
@@ -666,17 +712,17 @@ syntax:
 
 can contain:
 :
-    0 or 1 `https://developer.android.com/privacy-and-security/security-config#trust-anchors`
+    0 or 1 `<trust-anchors>`
 
 description:
 :
     Overrides to be applied when
-    [android:debuggable](https://developer.android.com/guide/topics/manifest/application-element#debug) is
+    [android:debuggable](https://developer.android.com/guide/topics/manifest/application-element.md.txt#debug) is
     `"true"`, which is normally the case for non-release builds generated by IDEs and
     build tools. Trust anchors specified in `debug-overrides` are added to all other
     configurations, and certificate pinning is not performed when the server's certificate chain
     uses one of these debug-only trust anchors. If
-    [android:debuggable](https://developer.android.com/guide/topics/manifest/application-element#debug) is
+    [android:debuggable](https://developer.android.com/guide/topics/manifest/application-element.md.txt#debug) is
     `"false"`, then this section is completely ignored.
 
 ### \<trust-anchors\>
@@ -692,7 +738,7 @@ syntax:
 
 can contain:
 :
-    Any number of `https://developer.android.com/privacy-and-security/security-config#certificates`
+    Any number of `<certificates>`
 
 description:
 :   Set of trust anchors for secure connections.
@@ -747,13 +793,13 @@ syntax:
 
 can contain:
 :
-    Any number of `https://developer.android.com/privacy-and-security/security-config#pin`
+    Any number of `<pin>`
 
 description:
 :
     A set of public key pins. For a secure connection to be trusted, one of the public keys in
     the chain of trust must be in the set of pins. See
-    `https://developer.android.com/privacy-and-security/security-config#pin` for the format of pins.
+    `<pin>` for the format of pins.
 
 attributes:
 :

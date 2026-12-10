@@ -391,29 +391,39 @@ as in the following example:
 
 
 ```kotlin
-var contextMenuPhotoId by rememberSaveable { mutableStateOf<Int?>(null) }
-val haptics = LocalHapticFeedback.current
-LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 128.dp)) {
-    items(photos, { it.id }) { photo ->
-        ImageItem(
-            photo,
-            Modifier
-                .combinedClickable(
-                    onClick = { activePhotoId = photo.id },
-                    onLongClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        contextMenuPhotoId = photo.id
-                    },
-                    onLongClickLabel = stringResource(R.string.open_context_menu)
-                )
+@Composable
+private fun ImageGridContextMenu(photos: List<Photo>) {
+    var activePhotoId by rememberSaveable { mutableStateOf<Int?>(null) }
+    var contextMenuPhotoId by rememberSaveable { mutableStateOf<Int?>(null) }
+    val haptics = LocalHapticFeedback.current
+    LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 128.dp)) {
+        items(photos, { it.id }) { photo ->
+            ImageItem(
+                photo,
+                Modifier
+                    .combinedClickable(
+                        onClick = { activePhotoId = photo.id },
+                        onLongClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            contextMenuPhotoId = photo.id
+                        },
+                        onLongClickLabel = stringResource(R.string.open_context_menu)
+                    )
+            )
+        }
+    }
+    if (contextMenuPhotoId != null) {
+        PhotoActionsSheet(
+            photo = photos.first { it.id == contextMenuPhotoId },
+            onDismissSheet = { contextMenuPhotoId = null }
         )
     }
-}
-if (contextMenuPhotoId != null) {
-    PhotoActionsSheet(
-        photo = photos.first { it.id == contextMenuPhotoId },
-        onDismissSheet = { contextMenuPhotoId = null }
-    )
+    if (activePhotoId != null) {
+        FullScreenImage(
+            photo = photos.first { it.id == activePhotoId },
+            onDismiss = { activePhotoId = null }
+        )
+    }
 }
 ```
 

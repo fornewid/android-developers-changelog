@@ -382,6 +382,35 @@ This document answers common questions about SDKs and publishing for Google Play
    Testers accept the opt-in web link and install the build using
    `googleplaygames://deeplink/details?id=PACKAGE_NAME`.
 
+## Pre-registration
+
+1. Does Google Play Games on PC support pre-registration?
+
+   Yes. You can enable Google Play Games on PC pre-registration in
+   Google Play Console under **Test and release \> Pre-registration** on the
+   **Supported devices** tab by adding a Windows app bundle (`.wab`) from your
+   app's library, either alongside Android pre-registration or with only a
+   Windows `.wab`. Target countries or regions, rewards, and the 90-day
+   campaign window are shared with Android, and adding a Windows bundle to an
+   active pre-registration campaign doesn't require a separate review.
+   **Pre-registration testing** isn't supported for Windows; instead, use the
+   Windows **Internal testing** track, which serves the internal `.wab` to
+   opted-in testers even in pre-registration countries (use a non-tester
+   account to verify the pre-registration listing). For step-by-step
+   instructions, see [Set up pre-registration](https://developer.android.com/games/playgames/native-pc/publish/pre-registration.md.txt).
+2. Does submitting my Windows production build for review stop
+   pre-registration?
+
+   No. Submitting a Windows `.wab` release for review on the **Production**
+   track doesn't affect or end an active pre-registration campaign.
+   Pre-registration ends and converts to production together for Android and
+   Windows when you add your pre-registration countries to the default
+   (Android) **Production** track (for multiplatform games) or the Windows
+   **Production** track (for Windows-only games) and publish your release;
+   updating only the Windows **Production** track on a multiplatform game
+   doesn't end pre-registration. For more details, see
+   [Set up pre-registration](https://developer.android.com/games/playgames/native-pc/publish/pre-registration.md.txt).
+
 ## Miscellaneous
 
 1. Can I use a VPN?

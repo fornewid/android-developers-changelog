@@ -15,7 +15,7 @@ only the APIs that establish the test environment have been updated.
 The v1 APIs are deprecated, and it's strongly recommended to migrate to the new
 APIs. Migrating verifies your tests align with standard coroutine behavior and
 avoids future compatibility issues. For a list of the deprecated v1 APIs, see
-[API mappings](https://developer.android.com/develop/ui/compose/testing/migrate-v2.md.txt#api-mappings).
+[API mappings](https://developer.android.com/develop/ui/compose/testing/migrate-v2.md.txt#migrate-v2-apis).
 
 While the v1 APIs relied on the `UnconfinedTestDispatcher`, the v2 APIs use the
 `StandardTestDispatcher` by default for the running composition. This change
@@ -154,14 +154,14 @@ Use the following table to map deprecated v1 APIs to their v2 replacements:
 
 | **Deprecated (v1)** | **Replacement (v2)** |
 |---|---|
-| `androidx.compose.ui.test.junit4.createComposeRule` | [`androidx.compose.ui.test.junit4.v2.createComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createComposeRule(kotlin.coroutines.CoroutineContext)) |
-| `androidx.compose.ui.test.junit4.createAndroidComposeRule` | [`androidx.compose.ui.test.junit4.v2.createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createAndroidComposeRule(kotlin.coroutines.CoroutineContext)) |
-| `androidx.compose.ui.test.junit4.createEmptyComposeRule` | [`androidx.compose.ui.test.junit4.v2.createEmptyComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createEmptyComposeRule(kotlin.coroutines.CoroutineContext)) |
-| `androidx.compose.ui.test.junit4.AndroidComposeTestRule` | [`androidx.compose.ui.test.junit4.v2.AndroidComposeTestRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#AndroidComposeTestRule(org.junit.rules.TestRule,kotlin.coroutines.CoroutineContext,kotlin.Function1)) |
-| `androidx.compose.ui.test.runComposeUiTest` | [`androidx.compose.ui.test.v2.runComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runComposeUiTest(kotlin.coroutines.CoroutineContext,kotlin.coroutines.CoroutineContext,kotlin.time.Duration,kotlin.coroutines.SuspendFunction1)) |
-| `androidx.compose.ui.test.runAndroidComposeUiTest` | [`androidx.compose.ui.test.v2.runAndroidComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runAndroidComposeUiTest(kotlin.coroutines.CoroutineContext,kotlin.coroutines.CoroutineContext,kotlin.time.Duration,kotlin.coroutines.SuspendFunction1)) |
+| `androidx.compose.ui.test.junit4.createComposeRule` | [`androidx.compose.ui.test.junit4.v2.createComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createComposeRule(androidx.compose.ui.test.ComposeUiTestConfig)) |
+| `androidx.compose.ui.test.junit4.createAndroidComposeRule` | [`androidx.compose.ui.test.junit4.v2.createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createAndroidComposeRule(androidx.compose.ui.test.ComposeUiTestConfig)) |
+| `androidx.compose.ui.test.junit4.createEmptyComposeRule` | [`androidx.compose.ui.test.junit4.v2.createEmptyComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createEmptyComposeRule(androidx.compose.ui.test.ComposeUiTestConfig)) |
+| `androidx.compose.ui.test.junit4.AndroidComposeTestRule` | [`androidx.compose.ui.test.junit4.v2.AndroidComposeTestRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#AndroidComposeTestRule(org.junit.rules.TestRule,androidx.compose.ui.test.ComposeUiTestConfig,kotlin.Function1)) |
+| `androidx.compose.ui.test.runComposeUiTest` | [`androidx.compose.ui.test.v2.runComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runComposeUiTest(androidx.compose.ui.test.ComposeUiTestConfig,kotlin.coroutines.SuspendFunction1)) |
+| `androidx.compose.ui.test.runAndroidComposeUiTest` | [`androidx.compose.ui.test.v2.runAndroidComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runAndroidComposeUiTest(androidx.compose.ui.test.ComposeUiTestConfig,kotlin.coroutines.SuspendFunction1)) |
 | `androidx.compose.ui.test.runEmptyComposeUiTest` | [`androidx.compose.ui.test.v2.runEmptyComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runEmptyComposeUiTest(kotlin.Function1)) |
-| `androidx.compose.ui.test.AndroidComposeUiTestEnvironment` | [`androidx.compose.ui.test.v2.AndroidComposeUiTestEnvironment`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#AndroidComposeUiTestEnvironment(kotlin.coroutines.CoroutineContext,kotlin.coroutines.CoroutineContext,kotlin.time.Duration,kotlin.Function0)) |
+| `androidx.compose.ui.test.AndroidComposeUiTestEnvironment` | [`androidx.compose.ui.test.v2.AndroidComposeUiTestEnvironment`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#AndroidComposeUiTestEnvironment(androidx.compose.ui.test.ComposeUiTestConfig,kotlin.Function0)) |
 
 ### Backward compatibility and exceptions
 
@@ -269,7 +269,7 @@ synchronize the test clock.
 ### Migrate to `runComposeUiTest`
 
 If you're using Compose test APIs alongside the Kotlin `runTest` API,
-it's strongly recommended to switch to [`runComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runComposeUiTest%28kotlin.coroutines.CoroutineContext,kotlin.coroutines.CoroutineContext,kotlin.time.Duration,kotlin.coroutines.SuspendFunction1%29).
+it's strongly recommended to switch to [`runComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runComposeUiTest(androidx.compose.ui.test.ComposeUiTestConfig,kotlin.coroutines.SuspendFunction1)).
 
 #### Previous approach
 

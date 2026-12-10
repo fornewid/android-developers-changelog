@@ -55,7 +55,6 @@ BillingClient billing_client(params);
 In SDK versions prior to `26.3.312.0`, the [BillingClient](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client.md.txt#classgoogle_1_1play_1_1billing_1_1_billing_client_1ab37ad67715270323b393019d8c60573a)
 only supports instantiation using the default constructor. Advanced
 configuration options are not available in these versions.
-.
 
 ```c++
 BillingClient billing_client;

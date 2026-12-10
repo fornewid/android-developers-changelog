@@ -82,7 +82,7 @@ spend much less time interacting with their watch than their phone or tablet.
 For more information about the general advantages of a declarative UI framework,
 see [Why Compose](https://developer.android.com/jetpack/compose/why-adopt). If you are unfamiliar with using the Jetpack Compose
 toolkit, see the [Compose pathway](https://developer.android.com/courses/jetpack-compose/course). To learn more about Compose for Wear OS,
-see the [Compose for Wear OS Pathway](https://developer.android.com/courses/pathways/wear-compose.md.txt) and the
+see the [Compose for Wear OS Pathway](https://developer.android.com/courses/pathways/wear-compose) and the
 [Wear OS samples repository](https://github.com/android/wear-os-samples#readme) on GitHub.
 
 ## Wear OS media toolkit

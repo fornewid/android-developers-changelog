@@ -18,12 +18,11 @@ bearing.
 
 Refer to the following related resources:
 
-- [Sensors](https://developer.android.com/guide/topics/sensors)
-- [Motion Sensors](https://developer.android.com/guide/topics/sensors/sensors_motion)
+- [Motion Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt)
 - [Position
-  Sensors](https://developer.android.com/guide/topics/sensors/sensors_position)
+  Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position)
 - [Environment
-  Sensors](https://developer.android.com/guide/topics/sensors/sensors_environment)
+  Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment)
 - [API Demos (OS - RotationVectorDemo)](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos/src/com/example/android/apis/os/RotationVectorDemo.java)
 
 The Android platform supports three broad categories of sensors:
@@ -544,14 +543,14 @@ have negative Z values. This coordinate system is used by the following sensors:
 API.
 
 - [Acceleration
-  sensor](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-accel)
+  sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-accel)
 - [Gravity
-  sensor](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-grav)
-- [Gyroscope](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-gyro)
+  sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-grav)
+- [Gyroscope](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt#sensors-motion-gyro)
 - [Linear acceleration
-  sensor](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-linear)
+  sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-linear)
 - [Geomagnetic field
-  sensor](https://developer.android.com/guide/topics/sensors/sensors_position#sensors-pos-mag)
+  sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position#sensors-pos-mag)
 
 The most important point to understand about this coordinate system is that the axes are not
 swapped when the device's screen orientation changes---that is, the sensor's coordinate system
@@ -572,8 +571,8 @@ portrait-only display.
 relative to the world's frame of reference (as opposed to the device's frame of reference). These
 sensors and methods return data that represent device motion or device position relative to the
 earth. For more information, see the `getOrientation()` method, the `getRotationMatrix()` method, [Orientation
-Sensor](https://developer.android.com/guide/topics/sensors/sensors_position#sensors-pos-orient), and [Rotation Vector
-Sensor](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-rotate).
+Sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position#sensors-pos-orient), and [Rotation Vector
+Sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion#sensors-motion-rotate).
 
 ## Sensor Rate-Limiting
 
@@ -581,10 +580,9 @@ To protect potentially sensitive information about users, if your app targets
 Android 12 (API level 31) or higher, the system places a limit on the refresh
 rate of data from certain motion sensors and position sensors. This data
 includes values recorded by the device's
-[accelerometer](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-accel),
-[gyroscope](https://developer.android.com/guide/topics/sensors/sensors_motion#sensors-motion-gyro), and
-[geomagnetic field
-sensor](https://developer.android.com/guide/topics/sensors/sensors_position#sensors-pos-mag).
+[accelerometer](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt#sensors-motion-accel),
+[gyroscope](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion.md.txt#sensors-motion-gyro), and
+[geomagnetic field sensor](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position.md.txt#sensors-pos-mag).
 
 The refresh rate limit depends on how you access sensor data:
 
@@ -624,12 +622,12 @@ framework to access sensors and acquire sensor data.
 On devices running Android 9 (API level 28) or higher, apps running in the
 background have the following restrictions:
 
-- Sensors that use the [continuous](https://source.android.com/devices/sensors/report-modes#continuous) reporting mode, such as accelerometers and gyroscopes, don't receive events.
-- Sensors that use the [on-change](https://source.android.com/devices/sensors/report-modes#on-change) or [one-shot](https://source.android.com/devices/sensors/report-modes#one-shot) reporting modes don't receive events.
+- Sensors that use the [continuous](https://source.android.com/docs/core/interaction/sensors/report-modes#continuous) reporting mode, such as accelerometers and gyroscopes, don't receive events.
+- Sensors that use the [on-change](https://source.android.com/docs/core/interaction/sensors/report-modes#on-change) or [one-shot](https://source.android.com/docs/core/interaction/sensors/report-modes#one-shot) reporting modes don't receive events.
 
 Given these restrictions, it's best to detect sensor events either when your
 app is in the foreground or as part of a
-[foreground service](https://developer.android.com/guide/components/services#Foreground).
+[foreground service](https://developer.android.com/develop/background-work/services/fgs.md.txt).
 
 #### Unregister sensor listeners
 
@@ -693,7 +691,7 @@ To transfer data between your device and the emulator, follow these
 steps:
 
 1. Check that [USB
-   debugging is enabled](https://developer.android.com/studio/run/device#developer-device-options) on your device.
+   debugging is enabled](https://developer.android.com/studio/run/device#setting-up) on your device.
 2. Connect your device to your development machine using a USB cable.
 3. Start the *SdkControllerSensor* app on your device.
 4. In the app, select the sensors that you want to emulate.

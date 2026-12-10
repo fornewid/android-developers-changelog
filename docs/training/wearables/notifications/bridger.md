@@ -132,6 +132,14 @@ val notification = NotificationCompat.Builder(context, channelId)
 > [!NOTE]
 > **Note:** Dismissal IDs work if a watch is paired to an Android phone, but not if a watch is paired to an iPhone.
 
+When designing and using dismissal IDs, keep the following behaviors in mind:
+
+- **Generate a distinct ID for each unread notification** rather than reusing a static ID for an entire conversation. The system retains recent dismissed IDs for several days. If your app reuses a dismissed ID, the system suppresses or cancels matching notifications on both the watch and the phone. For messaging apps, derive the same deterministic ID on both devices from the conversation ID and the most recent message ID.
+- When updating a notification in place, **keep phone and watch notification
+  versions aligned**. The companion app caches only the most recent dismissal ID for a given notification key. If an in-place update changes the phone's ID before the watch updates, the IDs don't match. As a result, dismissing on the phone doesn't clear the watch notification.
+- **Treat dismissal IDs as notification removal** rather than read-state synchronization. Most phone notification removals, including user swipes, programmatic `NotificationManager.cancel` calls, snoozing, and timeouts, cancel the matching local watch notification. Removals caused by app suspension aren't synced. Continue using your app's sync channel to update unread state across devices.
+- **Account for offline watches and power-saving batching.** Dismissal IDs require an active connection to the paired phone, so they don't sync while a standalone watch is disconnected. Power-saving batching modes on the watch might also defer delivery.
+
 ## Local-only notifications
 
 To prevent duplicate notifications, you can also use [`setLocalOnly()`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setLocalOnly(boolean)) to

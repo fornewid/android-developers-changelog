@@ -6,7 +6,7 @@ source: md.txt
 
 Every app project must have an `AndroidManifest.xml` file, with precisely that
 name,
-at the root of the [project source set](https://developer.android.com/studio/build#sourcesets).
+at the root of the [project source set](https://developer.android.com/build.md.txt#sourcesets).
 The manifest file describes essential information about your app to the Android build tools, the Android operating system, and Google Play.
 
 Among many other things, the manifest file is required to declare the following:
@@ -68,7 +68,8 @@ property, is prefixed to the name. For example, if the namespace is
 </manifest>
 ```
 
-For more information about setting the package name or namespace, see [Set the namespace](https://developer.android.com/studio/build/configure-app-module#set-namespace).
+For more information about setting the package name or namespace, see
+[Set the namespace](https://developer.android.com/build/configure-app-module.md.txt#set-namespace).
 
 If you have app components that reside in sub-packages, such as in
 `com.example.myapp.purchases`, the `name` value must add the missing
@@ -95,7 +96,9 @@ An app component can have any number of intent filters (defined with the
 element), each one describing a different capability of that component.
 
 
-For more information, see the [Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters.md.txt) document.
+For more information, see the
+[Intents and Intent Filters](https://developer.android.com/guide/components/intents-filters.md.txt)
+document.
 
 #### Icons and labels
 
@@ -186,7 +189,7 @@ If you want to make your app available on Chromebooks, there are some
 important hardware and software feature limitations
 to consider. For more information, see
 [App manifest compatibility for
-Chromebooks](https://developer.android.com/topic/arc/manifest).
+Chromebooks](https://developer.android.com/develop/devices/chromeos/learn/manifest).
 
 #### \<uses-sdk\>
 
@@ -198,7 +201,7 @@ attribute.
 
 However, be aware that attributes in the `<uses-sdk>` element
 are overridden by corresponding properties
-in the [`build.gradle`](https://developer.android.com/studio/build#build-files) file.
+in the [`build.gradle`](https://developer.android.com/build.md.txt#build-files) file.
 So, if you're using Android Studio, specify the `minSdkVersion` and
 `targetSdkVersion` values there instead:
 
@@ -236,7 +239,7 @@ android {
 }
 ```
 
-For more information about the `build.gradle` file, read about [how to configure your build](https://developer.android.com/studio/build).
+For more information about the `build.gradle` file, read about [how to configure your build](https://developer.android.com/build.md.txt).
 
 To learn more about how to declare your app's support for different devices,
 see the [Device compatibility
@@ -332,7 +335,8 @@ elements and attributes in the manifest file.
     For more information about how to add resources to your project, read
     [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources.md.txt).
 
-    To instead apply a value that's defined in a [theme](https://developer.android.com/guide/topics/ui/look-and-feel/themes), the first character
+
+    To instead apply a value that's defined in a [theme](https://developer.android.com/develop/ui/views/theming/themes.md.txt), the first character
     must be `?` instead of `@`:
 
 

@@ -56,12 +56,10 @@ manages the connection to the `EmbeddedPhotoPicker` service, handles user
 interactions, and communicates selected media URIs to the calling application
 with few parameters to work:
 
+
 ```kotlin
 val coroutineScope = rememberCoroutineScope()
-val pickerState = rememberEmbeddedPhotoPickerState()
-
-EmbeddedPhotoPicker(
-    state = pickerState,
+val pickerState = rememberEmbeddedPhotoPickerState(
     onUriPermissionGranted = { uris ->
         _attachments.value += uris
     },
@@ -70,11 +68,16 @@ EmbeddedPhotoPicker(
     },
     onSelectionComplete = {
         // Hide the embedded photo picker as the user is done with the
-        // photo/video selection
+        // photo/video selection.
     },
 )
 
+EmbeddedPhotoPicker(
+    state = pickerState,
+)
 ```
+
+<br />
 
 ## Continuous selection
 
@@ -91,14 +94,17 @@ from the app's UI. Updating your own app UI state manually is necessary, as
 calling these methods won't notify your app of any newly-revoked URIs through
 the `onUriPermissionRevoked` callback.
 
+
 ```kotlin
 coroutineScope.launch {
-    // Signal unselected media to the picker
+    // Signal unselected media to the picker.
     pickerState.deselectUris(uris)
-    // Remove them from the list of selected media to be reflected in the app's UI
+    // Remove them from the list of selected media to be reflected in the app's UI.
     _attachments.value -= uris
 }
 ```
+
+<br />
 
 ## Personalize the photo picker
 
@@ -115,14 +121,17 @@ the photo picker. All other colors will be set based on Android material
 guidelines. To personalise the accent color of the picker, define the
 `EmbeddedPhotoPickerFeatureInfo` option:
 
+
 ```kotlin
 val info = EmbeddedPhotoPickerFeatureInfo.Builder().setAccentColor(0xFF0000).build()
 
 EmbeddedPhotoPicker(
     embeddedPhotoPickerFeatureInfo = info,
-    ...
+    // ...
 )
 ```
+
+<br />
 
 | Without setting accent color | With accent color (peak) | With accent color (expanded) |
 |---|---|---|
@@ -137,12 +146,15 @@ are permitted.
 By default, the size of the embedded picker isn't limited but you can specify a
 modifier to limit it:
 
+
 ```kotlin
 EmbeddedPhotoPicker(
     modifier = Modifier.height(500.dp),
-    ...
+    // ...
 )
 ```
+
+<br />
 
 | Without limit (expanded) | With 500 dp limit (expanded) |
 |---|---|

@@ -49,7 +49,7 @@ following:
 1. Have your service implement the new `Service.onTimeout(int, int)` method. When your app receives the callback, make sure to call `stopSelf()` within a few seconds. (If you don't stop the app right away, the system generates a failure.)
 2. Make sure your app's `dataSync` and `mediaProcessing` services don't run for more than a total of 6 hours in any 24-hour period (unless the user interacts with the app, resetting the timer).
 3. Only start `dataSync` or `mediaProcessing` foreground services as a result of direct user interaction; since your app is in the foreground when the service starts, your service has the full six hours after the app goes to the background.
-4. Instead of using these foreground services, use an use an [alternative
+4. Instead of using these foreground services, use an [alternative
    API](https://developer.android.com/develop/background-work/background-tasks#alternative-apis), like WorkManager. In particular, instead of using a `dataSync` foreground service, consider using an [alternative API](https://developer.android.com/develop/background-work/background-tasks/data-transfer-options.md.txt).
 
 If your app's `dataSync` foreground services have run for 6 hours in the last

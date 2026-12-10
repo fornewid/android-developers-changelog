@@ -14,9 +14,9 @@ devices meet the application's feature requirements, rather than presenting it
 to all users.
 
 For important information about how
-Google Play uses features as the basis for filtering, see the [Google Play and feature-based filtering](https://developer.android.com/guide/topics/manifest/uses-feature-element#market-feature-filtering) section.
+Google Play uses features as the basis for filtering, see the [Google Play and feature-based filtering](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#market-feature-filtering) section.
 
-For information about declaring features in your apps, see [Increase app availability across device types](https://developer.android.com/develop/ui/compose/layouts/adaptive/increase-app-availability).
+For information about declaring features in your apps, see [Increase app availability across device types](https://developer.android.com/develop/ui/compose/layouts/adaptive/increase-app-availability.md.txt).
 
 syntax:
 :
@@ -29,7 +29,7 @@ syntax:
     ```
 
 contained in:
-:   `https://developer.android.com/guide/topics/manifest/manifest-element`
+:   `<manifest>`
 
 description:
 
@@ -48,8 +48,8 @@ description:
     application describe the device-variable features that it uses.
 
     The set of available features that your application declares corresponds to
-    the set of feature constants made available by the Android `https://developer.android.com/reference/android/content/pm/PackageManager`. Feature constants are listed in the
-    [Features reference](https://developer.android.com/guide/topics/manifest/uses-feature-element#features-reference) section in
+    the set of feature constants made available by the Android `PackageManager`. Feature constants are listed in the
+    [Features reference](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#features-reference) section in
     this document.
 
     You must specify each feature in a separate `<uses-feature>`
@@ -79,19 +79,19 @@ description:
 
     For some features, there might be a specific attribute that lets you define
     a version of the feature, such as the version of Open GL used (declared with
-    [`glEsVersion`](https://developer.android.com/guide/topics/manifest/uses-feature-element#glEsVersion)). Other features that either do or don't
+    [`glEsVersion`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#glEsVersion)). Other features that either do or don't
     exist for a device, such as a camera, are declared using the
-    [`name`](https://developer.android.com/guide/topics/manifest/uses-feature-element#name) attribute.
+    [`name`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#name) attribute.
 
     Although the `<uses-feature>` element is only activated for
     devices running API Level 4 or higher, include these elements for all
-    applications, even if the [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#min)
+    applications, even if the [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#min)
     is 3 or lower. Devices running older versions of the platform ignore
     the element.
 
     **Note:** When declaring a feature, remember
     that you must also request permissions as appropriate. For example, you need to
-    request the `https://developer.android.com/reference/android/Manifest.permission#CAMERA`
+    request the `CAMERA`
     permission before your application can access the camera API. Requesting the
     permission grants your application access to the appropriate hardware and
     software. Declaring the features used by your application helps ensure proper
@@ -104,7 +104,7 @@ attributes:
     `android:name`
     :
         Specifies a single hardware or software feature used by the application as
-        a descriptor string. Valid attribute values are listed in the [Hardware features](https://developer.android.com/guide/topics/manifest/uses-feature-element#hw-features) and [Software
+        a descriptor string. Valid attribute values are listed in the [Hardware features](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#hw-features) and [Software
         features](https://developer.android.com/guide/topics/manifest/uses-feature-element#sw-features) sections. These attribute values are case-sensitive.
 
 
@@ -124,7 +124,10 @@ attributes:
 
     `android:glEsVersion`
 
-    :   The OpenGL ES version required by the application. The higher 16 bits represent the major number and the lower 16 bits represent the minor number. For example, to specify OpenGL ES version 2.0, you set the value as "0x00020000", or to specify OpenGL ES 3.2, you set the value as "0x00030002".<br />
+    :   The OpenGL ES version required by the application. The higher 16 bits
+        represent the major number and the lower 16 bits represent the minor number. For
+        example, to specify OpenGL ES version 2.0, you set the value as
+        "0x00020000", or to specify OpenGL ES 3.2, you set the value as "0x00030002".
 
         An application specifies at most one `android:glEsVersion`
         attribute in its manifest. If it specifies more than one, the
@@ -153,11 +156,11 @@ introduced in:
 
 see also:
 :
-    - `https://developer.android.com/reference/android/content/pm/PackageManager`
-    - `https://developer.android.com/reference/android/content/pm/FeatureInfo`
-    - `https://developer.android.com/reference/android/content/pm/ConfigurationInfo`
-    - [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element)
-    - [Filters on Google Play](https://developer.android.com/google/play/filters)
+    - `PackageManager`
+    - `FeatureInfo`
+    - `ConfigurationInfo`
+    - [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element.md.txt)
+    - [Filters on Google Play](https://developer.android.com/google/play/filters.md.txt)
 
 ## Google Play and feature-based filtering
 
@@ -175,13 +178,13 @@ device, Google Play compares:
 To accurately compare features, the Android Package Manager
 provides a shared set of feature constants that both applications and devices
 use to declare feature requirements and support. The available feature constants
-are listed in the [Features reference](https://developer.android.com/guide/topics/manifest/uses-feature-element#features-reference) section
+are listed in the [Features reference](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#features-reference) section
 in this document and in the class documentation for
-`https://developer.android.com/reference/android/content/pm/PackageManager`.
+`PackageManager`.
 
 When the user launches Google Play, the application queries the
 package manager for the list of features available on the device by calling
-`https://developer.android.com/reference/android/content/pm/PackageManager#getSystemAvailableFeatures()`. The
+`getSystemAvailableFeatures()`. The
 Store application then passes the features list up to Google Play
 when establishing the session for the user.
 
@@ -298,7 +301,7 @@ declare the following features:
 **Caution:** Permissions that you request in
 `<uses-permission>` elements can directly affect how Google
 Play filters your application. The
-[Permissions that imply feature requirements](https://developer.android.com/guide/topics/manifest/uses-feature-element#permissions) section lists the
+[Permissions that imply feature requirements](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#permissions) section lists the
 full set of permissions that imply feature requirements and therefore trigger
 filtering.
 
@@ -401,7 +404,7 @@ To use the tool, follow these steps:
 
    **Note:** You must use the version of
    `aapt2` that is provided for the latest Build-Tools component available. If
-   you don't have the latest Build-Tools component, download it using the [Android SDK Manager](https://developer.android.com/studio/intro/update#sdk-manager).
+   you don't have the latest Build-Tools component, download it using the [Android SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager).
 3. Run `aapt2` using this syntax:
 
 ```
@@ -539,7 +542,7 @@ must‑have.
     `android.hardware.camera.any` if your app can use any camera,
     regardless of the direction the camera faces.
     **Note:** The
-    [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA)
+    [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission.md.txt#CAMERA)
     permission implies that a back camera is a required feature. To help ensure
     proper filtering on Google Play when your app manifest includes the
     `CAMERA` permission, explicitly specify that your app uses
@@ -584,11 +587,11 @@ must‑have.
 :   The app uses the autofocus feature supported by the device's camera.
 
     **Note:** The
-    [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission#CAMERA)
+    [`CAMERA`](https://developer.android.com/reference/android/Manifest.permission.md.txt#CAMERA)
     permission implies that autofocus is a required feature. To help ensure proper
     filtering on Google Play when your app manifest includes the
     `CAMERA` permission, explicitly specify that your app uses the
-    autofocus feature and indicate whether it is required or not,
+    `autofocus` feature and indicate whether it is required or not,
     such as:  
 
     `<uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />`.
@@ -644,7 +647,7 @@ must‑have.
     by at least one of the device's cameras. `FULL` support includes
     burst-capture capabilities, per frame control, and manual post-processing
     control. See
-    [`INFO_SUPPORTED_HARDWARE_LEVEL_FULL`](https://developer.android.com/reference/android/hardware/camera2/CameraMetadata#INFO_SUPPORTED_HARDWARE_LEVEL_FULL).
+    [`INFO_SUPPORTED_HARDWARE_LEVEL_FULL`](https://developer.android.com/reference/android/hardware/camera2/CameraMetadata.md.txt#INFO_SUPPORTED_HARDWARE_LEVEL_FULL).
 
 #### Device UI hardware features
 
@@ -659,14 +662,14 @@ must‑have.
 
 
     **Note:** See
-    [Distribute to cars](https://developer.android.com/training/cars/distribute#declare_the_automotive_hardware_feature_in_your_apps_manifest)
+    [Distribute to cars](https://developer.android.com/training/cars/distribute.md.txt#automotive-manifest)
     for more information on this feature's usage and guidance for building apps for cars.
 
 
 `android.hardware.type.television`
 
 :
-    (Deprecated; use [`android.software.leanback`](https://developer.android.com/guide/topics/manifest/uses-feature-element#media-sw-features) instead.)
+    (Deprecated; use [`android.software.leanback`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#media-sw-features) instead.)
 
 
     The app is designed to show its UI on a television. This feature defines
@@ -887,7 +890,7 @@ must‑have.
     Both orientations are assumed to not be required by default, so your app can
     install on devices that support one or both orientations. However, if
     any of your activities request that they run in a specific orientation,
-    using the [`android:screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element#screen) attribute, then this declaration implies
+    using the [`android:screenOrientation`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#screen) attribute, then this declaration implies
     that your app requires that orientation.
 
     For example, if you declare
@@ -1130,7 +1133,8 @@ must‑have.
         android:required="true" />
     ```
 
-    For more details about the feature version, see `https://developer.android.com/reference/android/content/pm/PackageManager#FEATURE_VULKAN_HARDWARE_COMPUTE`.
+    For more details about the feature version, see `
+    FEATURE_VULKAN_HARDWARE_COMPUTE`.
 
 
 `android.hardware.vulkan.level`
@@ -1147,7 +1151,8 @@ must‑have.
         android:required="true" />
     ```
 
-    For more information about the feature version, see `https://developer.android.com/reference/android/content/pm/PackageManager#FEATURE_VULKAN_HARDWARE_LEVEL`.
+    For more information about the feature version, see `
+    FEATURE_VULKAN_HARDWARE_LEVEL`.
 
 
 `android.hardware.vulkan.version`
@@ -1164,7 +1169,8 @@ must‑have.
         android:required="true" />
     ```
 
-    For more details about the feature version, see `https://developer.android.com/reference/android/content/pm/PackageManager#FEATURE_VULKAN_HARDWARE_VERSION`.
+    For more details about the feature version, see `
+    FEATURE_VULKAN_HARDWARE_VERSION`.
 
 #### Wi-Fi hardware features
 
@@ -1220,7 +1226,7 @@ Each time you declare a software feature, use a separate
 
 `android.software.input_methods`
 :
-    The app uses a new input method, which the developer defines in an [`InputMethodService`](https://developer.android.com/reference/android/inputmethodservice/InputMethodService).
+    The app uses a new input method, which the developer defines in an [`InputMethodService`](https://developer.android.com/reference/android/inputmethodservice/InputMethodService.md.txt).
 
 #### Device management software features
 
@@ -1345,7 +1351,7 @@ or `android.hardware.location.gps` hardware features.
 
 | Category | Permission | Implied feature requirement |
 |---|---|---|
-| Bluetooth | `BLUETOOTH` | `android.hardware.bluetooth` See [Special handling for Bluetooth feature](https://developer.android.com/guide/topics/manifest/uses-feature-element#bt-permission-handling) for details. |
+| Bluetooth | `BLUETOOTH` | `android.hardware.bluetooth` See [Special handling for Bluetooth feature](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#bt-permission-handling) for details. |
 | Bluetooth | `BLUETOOTH_ADMIN` | `android.hardware.bluetooth` |
 | Camera | `CAMERA` | `android.hardware.camera` `android.hardware.camera.autofocus` |
 | Location | `ACCESS_MOCK_LOCATION` | `android.hardware.location` |

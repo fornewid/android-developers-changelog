@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/playcore/engage/workflow
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/playcore/engage/llms.txt
+
 This guide presents a step-by-step workflow for integrating the Engage SDK
 into your app.
 
@@ -13,12 +15,12 @@ The following resources are available to assist with integration:
 
 ### Verification app
 
-A [verification app](https://developer.android.com/guide/playcore/engage/workflow#lightbox-trigger) used
+A [verification app](https://developer.android.com/guide/playcore/engage/workflow.md.txt#lightbox-trigger) used
 to verify content publishing in the UI.
 
 ### Content publishing guidelines
 
-[Documentation](https://developer.android.com/guide/playcore/engage/publish) providing guidelines on how to effectively publish content
+[Documentation](https://developer.android.com/guide/playcore/engage/publish.md.txt) providing guidelines on how to effectively publish content
 using the APIs.
 
 > [!NOTE]
@@ -29,11 +31,13 @@ using the APIs.
 Add the Engage SDK in the `build.gradle` file and follow the appropriate
 vertical-specific integration guide to complete your integration.
 
-    dependencies {
-        // Make sure you also include the repository in your project's
-        // build.gradle file.
-        implementation 'com.google.android.engage:engage-core:1.6.0'
-    }
+```groovy
+dependencies {
+    // Make sure you also include the repository in your project's
+    // build.gradle file.
+    implementation 'com.google.android.engage:engage-core:1.6.0'
+}
+```
 
 ## Step 2: Install the verification app
 
@@ -68,7 +72,7 @@ The verification app should display each cluster as a separate row.
 ## Step 4: Verify the broadcast intent flow
 
 > [!NOTE]
-> **Note:** The verification app doesn't support testing broadcast intent with permission. You must remove permissions while testing and add them back before proceeding to [Step 6](https://developer.android.com/guide/playcore/engage/workflow#switch-to-prod).
+> **Note:** The verification app doesn't support testing broadcast intent with permission. You must remove permissions while testing and add them back before proceeding to [Step 6](https://developer.android.com/guide/playcore/engage/workflow.md.txt#switch-to-prod).
 
 To verify the broadcast intent, click the button at the top of the UI to
 trigger the logic for sending broadcasts.
@@ -115,12 +119,14 @@ testing.
 
 After debugging is complete, you must update the metadata in your manifest file:
 
-    <application>
-      ...
-      <meta-data
-            android:name="com.google.android.engage.service.ENV"
-            android:value="PRODUCTION"></meta-data>
-    </application>
+```xml
+<application>
+  ...
+  <meta-data
+        android:name="com.google.android.engage.service.ENV"
+        android:value="PRODUCTION"></meta-data>
+</application>
+```
 
 > [!WARNING]
 > **Warning:** Make sure the metadata is updated before releasing the app to the **Play Store**.

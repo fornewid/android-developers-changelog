@@ -277,16 +277,16 @@ val myUploadWork = PeriodicWorkRequestBuilder<SaveImageToFileWorker>(
 <br />
 
 The repeat interval must be greater than or equal to
-[`PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt#MIN_PERIODIC_INTERVAL_MILLIS) and the flex
+[`PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt#MIN_PERIODIC_INTERVAL_MILLIS()) and the flex
 interval must be greater than or equal to
-[PeriodicWorkRequest.MIN_PERIODIC_FLEX_MILLIS\`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt#MIN_PERIODIC_FLEX_MILLIS).
+[PeriodicWorkRequest.MIN_PERIODIC_FLEX_MILLIS\`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt#MIN_PERIODIC_FLEX_MILLIS()).
 
 ### Effect of Constraints on Periodic Work
 
 You can apply [constraints](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work.md.txt#work-constraints) to periodic work. For example, you could add a
 constraint to your work request such that the work only runs when the user's
 device is charging. In this case, even if the defined repeat interval passes,
-the `PeriodicWorkRequest` will not run until this condition is met. This could
+the `PeriodicWorkRequest` won't run until this condition is met. This could
 cause a particular run of your work to be delayed, or even skipped if the
 conditions are not met within the run interval.
 
@@ -297,7 +297,7 @@ met. The following constraints are available to WorkManager:
 
 |---|---|
 | **NetworkType** | Constrains the [type of network](https://developer.android.com/reference/androidx/work/NetworkType.md.txt) required for your work to run. For example, Wi-Fi (`UNMETERED`). |
-| **BatteryNotLow** | When set to true, your work will not run if the device is in low battery mode. |
+| **BatteryNotLow** | When set to true, your work won't run if the device is in low battery mode. |
 | **RequiresCharging** | When set to true, your work will only run when the device is charging. |
 | **DeviceIdle** | When set to true, this requires the user's device to be idle before the work will run. This can be useful for running batched operations that might otherwise have a negative performance impact on other apps running actively on the user's device. |
 | **StorageNotLow** | When set to true, your work won't run if the user's storage space on the device is too low. |
@@ -335,7 +335,7 @@ constraints are met.
 
 In the event that your work has no constraints or that all the constraints are
 met when your work is enqueued, the system may choose to run the work
-immediately. If you do not want the work to be run immediately, you can specify
+immediately. If you don't want the work to be run immediately, you can specify
 your work to start after a minimum initial delay.
 
 Here is an example of how to set your work to run at least 10 minutes after it
@@ -362,11 +362,11 @@ would be delayed.
 
 If you require that WorkManager retry your work, you can return
 [`Result.retry()`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result.md.txt#retry()) from your worker. Your work is then
-rescheduled according to a [backoff delay](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#DEFAULT_BACKOFF_DELAY_MILLIS) and [backoff policy](https://developer.android.com/reference/androidx/work/BackoffPolicy.md.txt).
+rescheduled according to a [backoff delay](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#DEFAULT_BACKOFF_DELAY_MILLIS()) and [backoff policy](https://developer.android.com/reference/androidx/work/BackoffPolicy.md.txt).
 
 - *Backoff delay* specifies the minimum amount of time to wait before retrying
   your work after the first attempt. This value can be no less than 10 seconds
-  (or [MIN_BACKOFF_MILLIS](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#MIN_BACKOFF_MILLIS)).
+  (or [`MIN_BACKOFF_MILLIS`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#MIN_BACKOFF_MILLIS())).
 
 - *Backoff policy* defines how the backoff delay should increase over time for
   subsequent retry attempts. WorkManager supports 2 backoff policies,
@@ -396,9 +396,10 @@ In this example, the minimum backoff delay is set to the minimum allowed value,
 10 seconds. Since the policy is `LINEAR` the retry interval will increase by
 approximately 10 seconds with each new attempt. For example, the first run
 finishing with `Result.retry()` will be attempted again after 10 seconds,
-followed by 20, 30, 40, and so on, if the work continues to return
-`Result.retry()` after subsequent attempts. If the backoff policy were set to
-`EXPONENTIAL`, the retry duration sequence would be closer to 20, 40, and 80.
+followed by intervals such as 20, 30, and 40 seconds if the work continues to
+return `Result.retry()` after subsequent attempts. If the backoff policy were
+set to `EXPONENTIAL`, the retry duration sequence would be closer to 20, 40,
+and 80.
 
 > [!NOTE]
 > **Note:** Backoff delays are inexact and could vary by several seconds between retries but will never be less than the initial backoff delay specified in your configuration.
@@ -406,13 +407,13 @@ followed by 20, 30, 40, and so on, if the work continues to return
 ## Tag work
 
 Every work request has a [unique identifier](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#getId()), which can be used to identify
-that work later in order to [cancel](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/managing-work#cancelling) the work or [observe its progress](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/states-and-observation#observing).
+that work later in order to [cancel](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#cancelling) the work or [observe its progress](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#observing).
 
 If you have a group of logically related work, you may also find it helpful to
 tag those work items. Tagging lets you operate with a group of work
 requests together.
 
-For example, [`WorkManager.cancelAllWorkByTag(String)`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#cancelAllWorkByTag(java.lang.String)) cancels
+For example, [`WorkManager.cancelAllWorkByTag(String)`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#cancelAllWorkByTag(kotlin.String)) cancels
 all work requests with a particular tag, and
 [`WorkManager.getWorkInfosByTag(String)`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#getWorkInfosByTag(kotlin.String)) returns a list of the
 WorkInfo objects which can be used to determine the current work state.
@@ -480,5 +481,5 @@ Similarly, you can use the `Data` class to output a return value.
 
 ## Next Steps
 
-In the [States and observation](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/states-and-observation) page, you'll learn more about work states
+In the [States and observation](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/states.md.txt) page, you'll learn more about work states
 and how to monitor the progress of your work.

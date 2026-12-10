@@ -17,7 +17,7 @@ API, which allows it to persist intermediate progress. This API allows
 developers to set intermediate progress that can be observed by the UI.
 Progress is represented by the [`Data`](https://developer.android.com/reference/androidx/work/Data.md.txt) type,
 which is a serializable container of properties (similar to [`input` and
-`output`](https://developer.android.com/topic/libraries/architecture/workmanager/advanced#params),
+`output`](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work#input_output),
 and subject to the same restrictions).
 
 Progress information can only be observed and updated while the

@@ -40,7 +40,7 @@ attaching it to a parent, etc.). To create a composable function, just add the
 #### Add a text element
 
 
-To begin, download the most recent version of [Android Studio](https://developer.android.com/studio.md.txt), and create an app by selecting **New Project** , and under the
+To begin, download the most recent version of [Android Studio](https://developer.android.com/studio), and create an app by selecting **New Project** , and under the
 **Phone and Tablet** category, select **Empty Activity** .
 Name your app **ComposeTutorial** and click **Finish**. The default
 template already contains some Compose elements, but in this tutorial you will build it up step
