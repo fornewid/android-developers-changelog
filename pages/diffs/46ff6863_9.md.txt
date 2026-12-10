@@ -1,0 +1,58 @@
+diff --git a/docs/blog/latest/9.md b/docs/blog/latest/9.md
+index 77edab8d..3331e3d3 100644
+--- a/docs/blog/latest/9.md
++++ b/docs/blog/latest/9.md
+@@ -9,6 +9,18 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp)](https://developer.android.com/blog/authors/thomas-ezan.md.txt)[![View Ivy Knight's profile](https://developer.android.com/static/blog/assets/Ivy_Knight_3071ce592d_1s13kN.webp)](https://developer.android.com/blog/authors/ivy-knight.md.txt) 02 Dec 2025 02 Dec 2025 ![](https://developer.android.com/static/blog/assets/sample_readme_bazel_9348d9f325_Z1WTT09.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
++
++  ## [Explore AI on Android with Our Sample Catalog App](https://developer.android.com/blog/posts/explore-ai-on-android-with-our-sample-catalog-app.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/explore-ai-on-android-with-our-sample-catalog-app.md.txt) We wanted to provide you with examples of AI-enabled features using both on-device and Cloud models and inspire you to create delightful experiences for your users.
++  [Thomas Ezan](https://developer.android.com/blog/authors/thomas-ezan.md.txt), [Ivy Knight](https://developer.android.com/blog/authors/ivy-knight.md.txt) • 2 min read
++- [![View Don Turner's profile](https://developer.android.com/static/blog/assets/don_bccb8c3f75_Z1p9Cc7.webp)](https://developer.android.com/blog/authors/don-turner.md.txt) 01 Dec 2025 01 Dec 2025 ![](https://developer.android.com/static/blog/assets/Spotlightweek_Blog_banner_2_77cf3dc16b_Z9Ky13.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
++
++  ## [Learn about our newest Jetpack Navigation library with the Nav3 Spotlight Week](https://developer.android.com/blog/posts/learn-about-our-newest-jetpack-navigation-library-with-the-nav3-spotlight-week.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/learn-about-our-newest-jetpack-navigation-library-with-the-nav3-spotlight-week.md.txt) Jetpack Navigation 3 is now stable, and using it can help you reduce tech debt, provide better separation of concerns, speed up feature development time, and support new form factors.
++  [Don Turner](https://developer.android.com/blog/authors/don-turner.md.txt) • 1 min read
+ - [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) 25 Nov 2025 25 Nov 2025 ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+ 
+   ## [#WeArePlay: Solving the dinner dilemma - how DELISH KITCHEN empowers 13 million home cooks](https://developer.android.com/blog/posts/we-are-play-solving-the-dinner-dilemma-how-delish-kitchen-empowers-13-million-home-cooks.md.txt)
+@@ -121,23 +133,11 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/health-connect-jetpack-v1-1-0-is-now-available.md.txt) Health Connect is Android's on-device platform designed to simplify connectivity between health and fitness apps, allowing developers to build richer experiences with secure, centralized data.
+   [Brenda Shaw](https://developer.android.com/blog/authors/brenda-shaw.md.txt) • 2 min read
+-- 3 Authors 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/kakao_Mobility_fa49c20743_ciMAI.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+-
+-  ## [Kakao Mobility uses Gemini Nano on-device to reduce costs and boost call conversion by 45%](https://developer.android.com/blog/posts/kakao-mobility-uses-gemini-nano-on-device-to-reduce-costs-and-boost-call-conversion-by-45.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/kakao-mobility-uses-gemini-nano-on-device-to-reduce-costs-and-boost-call-conversion-by-45.md.txt) Kakao Mobility is South Korea's leading mobility business, offering a range of transportation and delivery services, including taxi-hailing, navigation, bike and scooter-sharing, parking, and parcel delivery, through its Kakao T app.
+-  [Sa-ryong Kang](https://developer.android.com/blog/authors/sa-ryong-kang.md.txt), [Caren Chang](https://developer.android.com/blog/authors/caren-chang.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) • 3 min read
+-- [![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp)](https://developer.android.com/blog/authors/thomas-ezan.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/thomas_bc2cd0efa0_1fqCJy.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+-
+-  ## [redBus uses Gemini Flash via Firebase AI Logic to boost the length of customer reviews by 57%](https://developer.android.com/blog/posts/red-bus-uses-gemini-flash-via-firebase-ai-logic-to-boost-the-length-of-customer-reviews-by-57.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/red-bus-uses-gemini-flash-via-firebase-ai-logic-to-boost-the-length-of-customer-reviews-by-57.md.txt) As the world's largest online bus ticketing platform, redBus serves millions of travelers across India, Southeast Asia, and Latin America.
+-  [Thomas Ezan](https://developer.android.com/blog/authors/thomas-ezan.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) • 3 min read
+ [arrow_back](https://developer.android.com/blog/latest/8.md.txt)
+ 
+ #### Page 9
+ 
+-###### of 11
++###### of 12
+ 
+ [arrow_forward](https://developer.android.com/blog/latest/10.md.txt)
+ 
+@@ -149,8 +149,8 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
+ - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
+ - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
+-- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
++- [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
+ - [#Intelligent Apps](https://developer.android.com/blog/topics/intelligent-apps.md.txt)
+ - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)

@@ -1,0 +1,18 @@
+diff --git a/docs/blog/categories/documentation.md b/docs/blog/categories/documentation.md
+index dae48069..aa902a9d 100644
+--- a/docs/blog/categories/documentation.md
++++ b/docs/blog/categories/documentation.md
+@@ -11,6 +11,13 @@ source: md.txt
+ # Documentation
+ 
+ Access detailed manuals, API references, and technical specifications to help you build and integrate with confidence.
++- [![View Aurimas Liutikas's profile](https://developer.android.com/static/blog/assets/DSC_0986_3a2188d130_1xTHBJ.webp)](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_176_Opinionated_Build_Guidance_for_Large_Projects_02_63ea297b64_xLsNM.webp)
++
++  ## [Opinionated Build Guidance for Large Projects](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt) Over the years, we have heard from many development teams that one of their biggest challenges as their app grows in size and complexity, is around build performance and speed. To add to the difficulty, our Android documentation didn't provide many specifics around how to tackle these challenges.
++  [Aurimas Liutikas](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) • 1 min read
++  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+ - [![View Rob Orgiu's profile](https://developer.android.com/static/blog/assets/Rob_Orgiu_f45ebe80ce_Z2l461S.webp)](https://developer.android.com/blog/authors/rob-orgiu.md.txt) 31 Aug 2026 31 Aug 2026 ![](https://developer.android.com/static/blog/assets/ABL_123_Streamline_adaptive_testing_with_emulator_commands_Strapi_0d1336f9a2_1recRz.webp)
+ 
+   ## [Emulator control for adaptive app development](https://developer.android.com/blog/posts/emulator-control-for-adaptive-app-development.md.txt)

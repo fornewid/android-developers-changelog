@@ -1,0 +1,55 @@
+diff --git a/docs/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md b/docs/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md
+index ff7affb3..ba8add46 100644
+--- a/docs/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md
++++ b/docs/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md
+@@ -10,7 +10,7 @@ source: md.txt
+ 
+ # Android Studio Narwhal 4 Feature Drop: watch face support and improved stability
+ 
+-5 min read ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) 09 Oct 2025 [![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)](https://developer.android.com/blog/authors/paris-hsu.md.txt) [Paris Hsu](https://developer.android.com/blog/authors/paris-hsu.md.txt) Product Manager, Android Studio [Android Studio Narwhal 4 Feature Drop](https://developer.android.com/studio.md.txt) is now stable and ready for you to use! This release brings targeted support for declarative Wear OS watch faces, a new customization option for your Project view, and continues our focus on quality by fixing 550+ numbers of bugs to improve stability and performance. You told us Agent Mode has been really helpful for your productivity, and we've now graduated it from being in preview to being stable.
++5 min read ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) 09 Oct 2025 [![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)](https://developer.android.com/blog/authors/paris-hsu.md.txt) [Paris Hsu](https://developer.android.com/blog/authors/paris-hsu.md.txt) Product Manager, Android Studio [Android Studio Narwhal 4 Feature Drop](https://developer.android.com/studio) is now stable and ready for you to use! This release brings targeted support for declarative Wear OS watch faces, a new customization option for your Project view, and continues our focus on quality by fixing 550+ numbers of bugs to improve stability and performance. You told us Agent Mode has been really helpful for your productivity, and we've now graduated it from being in preview to being stable.
+ 
+ This is also the final feature drop for the Android Studio Narwhal releases. With the [new monthly release cadence](https://android-developers.googleblog.com/2025/08/accelerating-development-with-monthly-releases-android-studio-2x-more-than-before.html), we've been delivering new features and bug fixes every month. The last three Narwhal releases have been packed with features, including the launch of Agent Mode and Compose previews. We'd like to not only share what's new in this release, but also recap some key features from the Narwhal releases.
+ 
+@@ -107,9 +107,9 @@ To recap, the entire Android Studio Narwhal release series, including this Narwh
+ 
+ ## Get started
+ 
+-Ready to accelerate your development? [**Download**](https://developer.android.com/studio.md.txt)**Android Studio Narwhal 4 Feature Drop from the stable channel today!**
++Ready to accelerate your development? [**Download**](https://developer.android.com/studio)**Android Studio Narwhal 4 Feature Drop from the stable channel today!**
+ 
+-Your feedback is essential. Please continue to share your thoughts by [reporting bugs](https://developer.android.com/studio/report-bugs.md.txt) or [suggesting features](https://developer.android.com/studio/report-bugs.md.txt). For early access to the latest features, download Android Studio from the [Canary channel](https://developer.android.com/studio/preview.md.txt).
++Your feedback is essential. Please continue to share your thoughts by [reporting bugs](https://developer.android.com/studio/report-bugs.md.txt) or [suggesting features](https://developer.android.com/studio/report-bugs.md.txt). For early access to the latest features, download Android Studio from the [Canary channel](https://developer.android.com/studio/preview).
+ 
+ Join our vibrant Android developer community on[LinkedIn](https://www.google.com/search?q=https://www.linkedin.com/company/android-developers/),[Medium](https://android-developers.googleblog.com/),[YouTube](https://www.youtube.com/user/androiddevelopers), or[X](https://x.com/AndroidDev). We can't wait to see what you build!
+ - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+@@ -124,6 +124,14 @@ Written by:
+   [read_more
+   View profile](https://developer.android.com/blog/authors/paris-hsu) ![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp) ![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)
+ Continue reading
++- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
++  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
++  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
++  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+ - [![View Matthew Warner's profile](https://developer.android.com/static/blog/assets/matthew_warner_67a99317e4_ZNF3fo.webp)](https://developer.android.com/blog/authors/matthew-warner.md.txt) 28 Oct 2026 28 Oct 2026 ![](https://developer.android.com/static/blog/assets/Rabbit2_Strapi_27563aeaf4_1BAzRM.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Your favorite agents are now integrated in Android Studio](https://developer.android.com/blog/posts/ai-agents-android-studio-integration.md.txt)
+@@ -141,14 +149,6 @@ Continue reading
+   - [#ADB Wi-Fi 2.0](https://developer.android.com/blog/topics/adb-wi-fi-2-0.md.txt)
+   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+   - +1 ↩
+-- [![View Amman Asfaw's profile](https://developer.android.com/static/blog/assets/unnamed_11_a00df7e0e8_Z1CHwnO.webp)](https://developer.android.com/blog/authors/amman-asfaw.md.txt) 01 Sep 2026 01 Sep 2026 ![](https://developer.android.com/static/blog/assets/Quail_Blog_Strapi_c8d4ba2105_ZqnmK9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Leverage Android skills and Gemma 4 in Android Studio Quail 4](https://developer.android.com/blog/posts/leverage-android-skills-and-gemma-4-in-android-studio-quail-4.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/leverage-android-skills-and-gemma-4-in-android-studio-quail-4.md.txt) This is the final stable release for Android Studio Quail. The new features in Android Studio enable you to build premium apps with AI efficiently and effectively.
+-  [Amman Asfaw](https://developer.android.com/blog/authors/amman-asfaw.md.txt) • 5 min read
+-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+-  - [#Android Skills](https://developer.android.com/blog/topics/android-skills.md.txt)
+ Stay in the loop
+ 
+ 

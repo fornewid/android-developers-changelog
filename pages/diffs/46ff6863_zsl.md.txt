@@ -1,0 +1,86 @@
+diff --git a/docs/media/camera/camerax/take-photo/zsl.md b/docs/media/camera/camerax/take-photo/zsl.md
+index 875acaed..e046b42a 100644
+--- a/docs/media/camera/camerax/take-photo/zsl.md
++++ b/docs/media/camera/camerax/take-photo/zsl.md
+@@ -4,44 +4,52 @@ url: https://developer.android.com/media/camera/camerax/take-photo/zsl
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/media/camera/camerax/take-photo/llms.txt
++
+ > [!NOTE]
+ > **Note:** Zero-Shutter Lag is an experimental feature. To leave feedback on Zero-Shutter Lag, join the [Android CameraX Discussion Group](https://groups.google.com/a/android.com/g/camerax-developers).
+ 
+-Starting in [CameraX 1.2](https://developer.android.com/jetpack/androidx/releases/camera.md.txt), Zero-Shutter Lag is available as a capture mode.
+-Enable Zero-Shutter Lag to significantly reduce latency compared to the
+-[default capture mode](https://developer.android.com/reference/androidx/camera/core/ImageCapture.md.txt#CAPTURE_MODE_MINIMIZE_LATENCY()), so you never miss the shot.
++If your app captures images with the CameraX [`ImageCapture`](https://developer.android.com/reference/androidx/camera/core/ImageCapture.md.txt) use case, you
++can enable the Zero-Shutter Lag capture mode to reduce capture latency. Compared
++with the [default capture mode](https://developer.android.com/reference/androidx/camera/core/ImageCapture.md.txt#CAPTURE_MODE_MINIMIZE_LATENCY()), Zero-Shutter Lag reduces the time between
++when the user taps the shutter button and when the picture is taken. This page
++shows how to check device support and enable Zero-Shutter Lag, and lists the
++conditions that turn it off.
+ 
+-## Enable Zero-Shutter Lag
++## Prerequisites
+ 
+-To enable Zero-Shutter Lag, pass [`CAPTURE_MODE_ZERO_SHOT_LAG`](https://developer.android.com/reference/androidx/camera/core/ImageCapture.md.txt#CAPTURE_MODE_ZERO_SHUTTER_LAG()) to
+-[`ImageCapture.Builder.setCaptureMode()`](https://developer.android.com/reference/androidx/camera/core/ImageCapture.Builder.md.txt#setCaptureMode(int)). If unsuccessful,
+-`setCaptureMode()` falls back to `CAPTURE_MODE_MINIMIZE_LATENCY`.
++Before you enable Zero-Shutter Lag, check that your app meets the following
++requirements:
+ 
+-For more on capture modes, see the [Image capture guide](https://developer.android.com/media/camera/camerax/take-photo.md.txt#set-capture-mode).
++- Uses [CameraX 1.2](https://developer.android.com/jetpack/androidx/releases/camera.md.txt) or later.
++- Captures images with the `ImageCapture` use case. For setup instructions, see [Capture an image](https://developer.android.com/media/camera/camerax/take-photo.md.txt).
++- Opts in to the experimental API. Annotate code that calls the Zero-Shutter Lag APIs with [`@OptIn`](https://developer.android.com/reference/androidx/annotation/OptIn.md.txt), and pass [`ExperimentalZeroShutterLag`](https://developer.android.com/reference/androidx/camera/core/ExperimentalZeroShutterLag.md.txt) as the marker class.
+ 
+-## How it works
++To check whether a device supports Zero-Shutter Lag, call
++[`CameraInfo.isZslSupported`](https://developer.android.com/reference/androidx/camera/core/CameraInfo.md.txt#isZslSupported()). The method returns `true` if the device
++meets both of the following requirements:
+ 
+-Zero-Shutter Lag uses a ring buffer that stores the three most recent capture
+-frames. When a user presses the capture button, CameraX invokes
+-[`takePicture()`](https://developer.android.com/reference/android/hardware/Camera.md.txt#takePicture(android.hardware.Camera.ShutterCallback,%20android.hardware.Camera.PictureCallback,%20android.hardware.Camera.PictureCallback,%20android.hardware.Camera.PictureCallback)), and the ring buffer retrieves the captured frame with the
+-timestamp that is closest to that of the button press. CameraX then
+-[reprocesses](https://developer.android.com/reference/android/hardware/camera2/CameraDevice.md.txt#reprocessing) the capture session to generate an image from that frame, which
+-saves to disk in JPEG format.
++- Runs Android 6.0 (API level 23) or higher.
++- Supports [`PRIVATE` reprocessing](https://developer.android.com/reference/android/hardware/camera2/CameraMetadata.md.txt#REQUEST_AVAILABLE_CAPABILITIES_PRIVATE_REPROCESSING).
+ 
+-## Prerequisites
++On devices that don't meet these requirements, CameraX falls back to
++`CAPTURE_MODE_MINIMIZE_LATENCY`.
+ 
+-Before you enable Zero-Shutter Lag, use [`isZslSupported()`](https://developer.android.com/reference/androidx/camera/core/CameraInfo.md.txt#isZslSupported()) to determine if
+-your device meets the following requirements:
++## Enable Zero-Shutter Lag
+ 
+-- Targets Android 6.0+ (API level 23 and higher).
+-- Supports [`PRIVATE` reprocessing](https://developer.android.com/reference/android/hardware/camera2/CameraMetadata.md.txt#REQUEST_AVAILABLE_CAPABILITIES_PRIVATE_REPROCESSING).
++To enable Zero-Shutter Lag, pass [`CAPTURE_MODE_ZERO_SHUTTER_LAG`](https://developer.android.com/reference/androidx/camera/core/ImageCapture.md.txt#CAPTURE_MODE_ZERO_SHUTTER_LAG()) to
++[`ImageCapture.Builder.setCaptureMode`](https://developer.android.com/reference/androidx/camera/core/ImageCapture.Builder.md.txt#setCaptureMode(int)). For more information about
++capture modes, see [Set capture mode](https://developer.android.com/media/camera/camerax/take-photo/options.md.txt#set-capture-mode).
+ 
+-For devices that don't meet the minimum requirements, CameraX falls back to
+-`CAPTURE_MODE_MINIMIZE_LATENCY`.
++CameraX automatically turns off Zero-Shutter Lag in any of the following cases:
++
++- Your app binds a `VideoCapture` use case for [video capture](https://developer.android.com/media/camera/camerax/video-capture.md.txt).
++- Your app sets the [flash mode](https://developer.android.com/media/camera/camerax/take-photo/options.md.txt#set-flash-mode) to a value other than `FLASH_MODE_OFF`.
++- Your app uses a [camera extension](https://developer.android.com/media/camera/camera-extensions.md.txt).
+ 
+-Zero-Shutter Lag is only available for [Image capture](https://developer.android.com/training/camerax/take-photo). You cannot enable it
+-for [Video capture](https://developer.android.com/training/camerax/video-capture) or with [Camera extensions](https://developer.android.com/training/camera/camera-extensions).
++## How it works
+ 
+-Finally, because using flash results in greater latency, Zero-Shutter Lag does
+-not work when flash is ON or in AUTO mode. For more information about setting
+-the flash mode, see [`setFlashMode()`](https://developer.android.com/media/camera/camerax/take-photo.md.txt#set-flash-mode).
+\ No newline at end of file
++Zero-Shutter Lag uses a ring buffer that stores recent capture frames. When
++your app calls [`takePicture`](https://developer.android.com/reference/androidx/camera/core/ImageCapture.md.txt#takePicture(androidx.camera.core.ImageCapture.OutputFileOptions,%20java.util.concurrent.Executor,%20androidx.camera.core.ImageCapture.OnImageSavedCallback)), CameraX retrieves the buffered frame with
++the timestamp that is closest to the time of the call. CameraX then reprocesses
++that frame to generate the image.
+\ No newline at end of file

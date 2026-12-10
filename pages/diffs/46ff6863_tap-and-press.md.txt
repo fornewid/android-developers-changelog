@@ -1,0 +1,162 @@
+diff --git a/docs/develop/ui/compose/touch-input/pointer-input/tap-and-press.md b/docs/develop/ui/compose/touch-input/pointer-input/tap-and-press.md
+index bb6558b1..268a5db1 100644
+--- a/docs/develop/ui/compose/touch-input/pointer-input/tap-and-press.md
++++ b/docs/develop/ui/compose/touch-input/pointer-input/tap-and-press.md
+@@ -33,7 +33,7 @@ table lists these types of gestures:
+ 
+ ## Respond to tap or click
+ 
+-[`clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,kotlin.Function0)) is a commonly used modifier that makes a composable react to
++[`clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function0)) is a commonly used modifier that makes a composable react to
+ taps or clicks. This modifier also adds additional features, such as support for
+ focus, mouse and stylus hovering, and a customizable visual indication when
+ pressed. The modifier responds to "clicks" in the widest sense of the word-- not
+@@ -78,37 +78,47 @@ The `clickable` modifier also adds additional behavior:
+ - Supports keyboard or joystick interaction by allowing focus and pressing `Enter` or the center of the d-pad to interact.
+ - Make the element hoverable, so it responds to the mouse or stylus hovering over it.
+ 
+-## Long-press to show a contextual context menu
++## Long-press to show a context menu
+ 
+-[`combinedClickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#(androidx.compose.ui.Modifier).combinedClickable(androidx.compose.foundation.interaction.MutableInteractionSource,androidx.compose.foundation.Indication,kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,kotlin.String,kotlin.Function0,kotlin.Function0,kotlin.Function0)) lets you add double tap or long-press behavior in
++[`combinedClickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/combinedClickable.modifier.md.txt#(androidx.compose.ui.Modifier).combinedClickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,kotlin.String,kotlin.Function0,kotlin.Function0,kotlin.Boolean,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function0)) lets you add double tap or long-press behavior in
+ addition to normal click behavior. You can use `combinedClickable` to show a
+ context menu when a user touches and holds a grid image:
+ 
+ 
+ ```kotlin
+-var contextMenuPhotoId by rememberSaveable { mutableStateOf<Int?>(null) }
+-val haptics = LocalHapticFeedback.current
+-LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 128.dp)) {
+-    items(photos, { it.id }) { photo ->
+-        ImageItem(
+-            photo,
+-            Modifier
+-                .combinedClickable(
+-                    onClick = { activePhotoId = photo.id },
+-                    onLongClick = {
+-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+-                        contextMenuPhotoId = photo.id
+-                    },
+-                    onLongClickLabel = stringResource(R.string.open_context_menu)
+-                )
++@Composable
++private fun ImageGridContextMenu(photos: List<Photo>) {
++    var activePhotoId by rememberSaveable { mutableStateOf<Int?>(null) }
++    var contextMenuPhotoId by rememberSaveable { mutableStateOf<Int?>(null) }
++    val haptics = LocalHapticFeedback.current
++    LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 128.dp)) {
++        items(photos, { it.id }) { photo ->
++            ImageItem(
++                photo,
++                Modifier
++                    .combinedClickable(
++                        onClick = { activePhotoId = photo.id },
++                        onLongClick = {
++                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
++                            contextMenuPhotoId = photo.id
++                        },
++                        onLongClickLabel = stringResource(R.string.open_context_menu)
++                    )
++            )
++        }
++    }
++    if (contextMenuPhotoId != null) {
++        PhotoActionsSheet(
++            photo = photos.first { it.id == contextMenuPhotoId },
++            onDismissSheet = { contextMenuPhotoId = null }
++        )
++    }
++    if (activePhotoId != null) {
++        FullScreenImage(
++            photo = photos.first { it.id == activePhotoId },
++            onDismiss = { activePhotoId = null }
+         )
+     }
+-}
+-if (contextMenuPhotoId != null) {
+-    PhotoActionsSheet(
+-        photo = photos.first { it.id == contextMenuPhotoId },
+-        onDismissSheet = { contextMenuPhotoId = null }
+-    )
+ }
+ ```
+ 
+@@ -184,35 +194,44 @@ Let's look at the image detail screen again. A best practice is to make it
+ possible to zoom in on the image by double tapping:
+ 
+ As you can see in the video, zooming in occurs around the position of the tap
+-event. The result is different when we zoom in on the left part of the image
+-versus the right part. We can use the `pointerInput` modifier in combination
+-with the `detectTapGestures` to incorporate the tap position into our
++event. The result is different when you zoom in on the left part of the image
++versus the right part. You can use the `pointerInput` modifier in combination
++with `detectTapGestures` to incorporate the tap position into your
+ calculation:
+ 
+ 
+ ```kotlin
+-var zoomed by remember { mutableStateOf(false) }
+-var zoomOffset by remember { mutableStateOf(Offset.Zero) }
+-Image(
+-    painter = rememberAsyncImagePainter(model = photo.highResUrl),
+-    contentDescription = null,
+-    modifier = modifier
+-        .pointerInput(Unit) {
+-            detectTapGestures(
+-                onDoubleTap = { tapOffset ->
+-                    zoomOffset = if (zoomed) Offset.Zero else
+-                        calculateOffset(tapOffset, size)
+-                    zoomed = !zoomed
+-                }
+-            )
+-        }
+-        .graphicsLayer {
+-            scaleX = if (zoomed) 2f else 1f
+-            scaleY = if (zoomed) 2f else 1f
+-            translationX = zoomOffset.x
+-            translationY = zoomOffset.y
+-        }
+-)
++@Composable
++private fun ImageWithZoom(photo: Photo, modifier: Modifier = Modifier) {
++    var zoomed by remember { mutableStateOf(false) }
++    var zoomOffset by remember { mutableStateOf(Offset.Zero) }
++    Image(
++        painter = rememberAsyncImagePainter(model = photo.highResUrl),
++        contentDescription = null,
++        modifier = modifier
++            .pointerInput(Unit) {
++                detectTapGestures(
++                    onDoubleTap = { tapOffset ->
++                        zoomOffset = if (zoomed) Offset.Zero else
++                            calculateOffset(tapOffset, size)
++                        zoomed = !zoomed
++                    }
++                )
++            }
++            .graphicsLayer {
++                scaleX = if (zoomed) 2f else 1f
++                scaleY = if (zoomed) 2f else 1f
++                translationX = zoomOffset.x
++                translationY = zoomOffset.y
++            }
++    )
++}
++
++private fun calculateOffset(tapOffset: Offset, size: IntSize): Offset {
++    val offsetX = (-(tapOffset.x - (size.width / 2f)) * 2f)
++        .coerceIn(-size.width / 2f, size.width / 2f)
++    return Offset(offsetX, 0f)
++}
+ ```
+ 
+ <br />
+@@ -221,5 +240,5 @@ Image(
+ 
+ - Note: link text is displayed when JavaScript is off
+ - [Understand gestures](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures.md.txt)
+-- [Material Design 2 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material.md.txt)
++- [Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3.md.txt)
+ - [Kotlin for Jetpack Compose](https://developer.android.com/develop/ui/compose/kotlin.md.txt)
+\ No newline at end of file

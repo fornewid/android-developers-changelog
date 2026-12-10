@@ -1,0 +1,103 @@
+diff --git a/docs/develop/sensors-and-location/sensors/sensors_motion.md b/docs/develop/sensors-and-location/sensors/sensors_motion.md
+index 8203bd04..fe6d0980 100644
+--- a/docs/develop/sensors-and-location/sensors/sensors_motion.md
++++ b/docs/develop/sensors-and-location/sensors/sensors_motion.md
+@@ -28,7 +28,7 @@ your car). In the first case, you are monitoring motion relative to the device's
+ or your application's frame of reference; in the second case you are monitoring motion relative to
+ the world's frame of reference. Motion sensors by themselves are not typically used to monitor
+ device position, but they can be used with other sensors, such as the geomagnetic field sensor, to
+-determine a device's position relative to the world's frame of reference (see [Position Sensors](https://developer.android.com/guide/topics/sensors/sensors_position) for more
++determine a device's position relative to the world's frame of reference (see [Position Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position.md.txt) for more
+ information).
+ 
+ All of the motion sensors return multi-dimensional arrays of sensor values for each `SensorEvent`. For example, during a single sensor event the accelerometer returns
+@@ -94,7 +94,7 @@ performance. If you want to try these sensors, you can identify them by using th
+ version number is necessary because the Android system considers these three sensors to be secondary
+ sensors. For example, if a device manufacturer provides their own gravity sensor, then the AOSP
+ gravity sensor shows up as a secondary gravity sensor. All three of these sensors rely on a
+-gyroscope: if a device does not have a gyroscope, these sensors do not show up and are not
++gyroscope: if a device does not have a gyroscope, these sensors don't show up and are not
+ available for use.
+ 
+ ## Use the gravity sensor
+@@ -145,7 +145,7 @@ offset from the acceleration sensor's direct readings to get the actual linear
+ acceleration.
+ 
+ The sensor [coordinate
+-system](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-coords) is the same as the one used by the acceleration sensor, as are the units of measure
++system](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview#sensors-coords) is the same as the one used by the acceleration sensor, as are the units of measure
+ (m/s^2^).
+ 
+ ## Use the rotation vector sensor
+@@ -160,7 +160,7 @@ val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR
+ ```
+ 
+ The three elements of the rotation vector are expressed as follows:
+-![x*sin(θ/2), y*sin(θ/2), z*sin(θ/2)](https://developer.android.com/static/images/guide/topics/sensors/rotational_vec.png)
++![Rotation vector elements: x times sine of theta over 2, y times sine of theta over 2, and z times sine of theta over 2](https://developer.android.com/static/images/guide/topics/sensors/rotational_vec.png) Three elements of the rotation vector.
+ 
+ Where the magnitude of the rotation vector is equal to sin(θ/2), and the direction of the
+ rotation vector is equal to the direction of the axis of rotation.
+@@ -267,16 +267,16 @@ val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+ 
+ **Note:** If your app targets Android 12 (API level 31) or
+ higher, this sensor is
+-[rate-limited](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-rate-limiting).
++[rate-limited](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt#sensors-rate-limiting).
+ 
+ Conceptually, an acceleration sensor determines the acceleration that is applied
+ to a device (A~d~) by measuring the forces that are applied to the sensor
+ itself (F~s~) using the following relationship:
+-![A_D=-(1/mass)∑F_S](https://developer.android.com/static/images/guide/topics/sensors/acceleration.png)
++![A_D=-(1/mass)∑F_S](https://developer.android.com/static/images/guide/topics/sensors/acceleration.png) Relationship between device acceleration and applied forces.
+ 
+ However, the force of gravity is always influencing the measured acceleration according to
+ the following relationship:
+-![A_D=-g-(1/mass)∑F_S](https://developer.android.com/static/images/guide/topics/sensors/acceleration_with_grav.png)
++![A_D=-g-(1/mass)∑F_S](https://developer.android.com/static/images/guide/topics/sensors/acceleration_with_grav.png) Relationship between device acceleration, gravity, and applied forces.
+ 
+ For this reason, when the device is sitting on a table (and not accelerating), the
+ accelerometer reads a magnitude of g = 9.81 m/s^2^. Similarly, when the device is in
+@@ -315,7 +315,7 @@ uses an alpha value of 0.8 for demonstration purposes. If you use this filtering
+ to choose a different alpha value.
+ 
+ Accelerometers use the standard sensor [coordinate
+-system](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-coords). In practice, this means that the following conditions apply when a device is laying
++system](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview#sensors-coords). In practice, this means that the following conditions apply when a device is laying
+ flat on a table in its natural orientation:
+ 
+ - If you push the device on the left side (so it moves to the right), the x acceleration value is positive.
+@@ -340,9 +340,9 @@ val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
+ 
+ **Note:** If your app targets Android 12 (API level 31) or
+ higher, this sensor is
+-[rate-limited](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-rate-limiting).
++[rate-limited](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt#sensors-rate-limiting).
+ 
+-The sensor's [coordinate system](https://developer.android.com/guide/topics/sensors/sensors_overview#sensors-coords)
++The sensor's [coordinate system](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt#sensors-coords)
+ is the same as the one used for the acceleration sensor. Rotation is positive in the
+ counter-clockwise direction; that is, an observer looking
+ from some positive location on the x, y or z axis at a device positioned on the origin would report
+@@ -433,15 +433,8 @@ val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+ val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE_UNCALIBRATED)
+ ```
+ 
+-## Additional code samples
++## You should also read
+ 
+-The
+-[BatchStepSensor](https://github.com/android/sensors-samples/tree/main/BatchStepSensor/) sample further demonstrates
+-the use of the APIs covered on this page.
+-
+-### You should also read
+-
+-- [Sensors](https://developer.android.com/guide/topics/sensors)
+-- [Sensors Overview](https://developer.android.com/guide/topics/sensors/sensors_overview)
+-- [Position Sensors](https://developer.android.com/guide/topics/sensors/sensors_position)
+-- [Environment Sensors](https://developer.android.com/guide/topics/sensors/sensors_environment)
+\ No newline at end of file
++- [Sensors Overview](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt)
++- [Position Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_position.md.txt)
++- [Environment Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment.md.txt)
+\ No newline at end of file

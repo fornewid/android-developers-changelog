@@ -1,0 +1,33 @@
+diff --git a/docs/develop/ui/compose/designsystems/material.md b/docs/develop/ui/compose/designsystems/material.md
+index baed8aba..fe49f8ed 100644
+--- a/docs/develop/ui/compose/designsystems/material.md
++++ b/docs/develop/ui/compose/designsystems/material.md
+@@ -52,7 +52,7 @@ val Blue = Color(red = 0f, green = 0f, blue = 1f)
+ While you can organize these however you like (as top-level constants, within a
+ singleton, or defined inline), we **strongly** recommend specifying colors in
+ your theme and retrieving the colors from there. This approach makes it possible
+-to support [dark theme](https://developer.android.com/guide/topics/ui/look-and-feel/darktheme) and nested themes.
++to support [dark theme](https://developer.android.com/develop/ui/views/theming/darktheme.md.txt) and nested themes.
+ ![Example of theme's color palette](https://developer.android.com/static/develop/ui/compose/images/theme-colors.png) **Figure 2.** The Material color system.
+ 
+ Compose provides the [`Colors`](https://developer.android.com/reference/kotlin/androidx/compose/material/Colors.md.txt) class to model the [Material color
+@@ -437,7 +437,7 @@ Surface(
+ 
+ ## Default styles
+ 
+-There is no equivalent concept in Compose of [default styles](https://developer.android.com/guide/topics/ui/look-and-feel/themes#Widgets) from Android
++There is no equivalent concept in Compose of [default styles](https://developer.android.com/develop/ui/views/theming/themes.md.txt#Widgets) from Android
+ Views. You can provide similar functionality by creating your own `overload`
+ composable functions that wrap Material components. For example, to create a
+ style of button, wrap a button in your own composable function, directly setting
+@@ -549,8 +549,8 @@ you're using `MaterialTheme` in your hierarchy, a `Ripple` is used as the
+ default [`Indication`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/Indication.md.txt) inside modifiers such as [`clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function0)) and
+ [`indication`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/indication.modifier.md.txt#(androidx.compose.ui.Modifier).indication(androidx.compose.foundation.interaction.InteractionSource,androidx.compose.foundation.Indication)).
+ 
+-> [!CAUTION]
+-> **Caution:** `RippleTheme` and `LocalRippleTheme` are deprecated. Use [`RippleConfiguration`](https://developer.android.com/reference/kotlin/androidx/compose/material/RippleConfiguration.md.txt) and [`LocalRippleConfiguration`](https://developer.android.com/reference/kotlin/androidx/compose/material/package-summary.md.txt#LocalRippleConfiguration()) instead. For migration instructions, see [Migrate from `RippleTheme`](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/migrate-indication-ripple.md.txt#migrate-ripple-theme).
++> [!WARNING]
++> **[`RippleTheme`](https://developer.android.com/reference/kotlin/androidx/compose/material/ripple/RippleTheme.md.txt) and [`LocalRippleTheme`](https://developer.android.com/reference/kotlin/androidx/compose/material/ripple/package-summary.md.txt#LocalRippleTheme()) are deprecated in Compose Material 1.7.0.** Use [`RippleConfiguration`](https://developer.android.com/reference/kotlin/androidx/compose/material/RippleConfiguration.md.txt) and [`LocalRippleConfiguration`](https://developer.android.com/reference/kotlin/androidx/compose/material/package-summary.md.txt#LocalRippleConfiguration()) instead. For migration instructions, see [Migrate from `RippleTheme`](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/migrate-indication-ripple.md.txt#migrate-ripple-theme).
+ 
+ In most cases you can rely on the default `Ripple`. If you need to
+ configure their appearance, you can use [`RippleTheme`](https://developer.android.com/reference/kotlin/androidx/compose/material/RippleConfiguration.md.txt) to change properties

@@ -1,0 +1,27 @@
+diff --git a/docs/develop/ui/compose/touch-input/pointer-input/multi-touch.md b/docs/develop/ui/compose/touch-input/pointer-input/multi-touch.md
+index 61ae408d..5d2898ca 100644
+--- a/docs/develop/ui/compose/touch-input/pointer-input/multi-touch.md
++++ b/docs/develop/ui/compose/touch-input/pointer-input/multi-touch.md
+@@ -25,8 +25,10 @@ private fun TransformableSample() {
+     }
+     Box(
+         Modifier
+-            // apply other transformations like rotation and zoom
+-            // on the pizza slice emoji
++            // add transformable to listen to multitouch transformation events
++            // before applying graphicsLayer transformations
++            .transformable(state = state)
++            // apply transformations like scale, rotation, and translation
+             .graphicsLayer(
+                 scaleX = scale,
+                 scaleY = scale,
+@@ -34,9 +36,6 @@ private fun TransformableSample() {
+                 translationX = offset.x,
+                 translationY = offset.y
+             )
+-            // add transformable to listen to multitouch transformation events
+-            // after offset
+-            .transformable(state = state)
+             .background(Color.Blue)
+             .fillMaxSize()
+     )

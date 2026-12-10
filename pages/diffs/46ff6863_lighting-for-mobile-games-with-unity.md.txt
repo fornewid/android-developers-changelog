@@ -1,0 +1,38 @@
+diff --git a/docs/games/optimize/lighting-for-mobile-games-with-unity.md b/docs/games/optimize/lighting-for-mobile-games-with-unity.md
+index 2a5d4d74..308b8a36 100644
+--- a/docs/games/optimize/lighting-for-mobile-games-with-unity.md
++++ b/docs/games/optimize/lighting-for-mobile-games-with-unity.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/games/optimize/lighting-for-mobile-games-with
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/optimize/llms.txt
++
+ Lighting is one of the most important aspects of a game. It can set the mood,
+ lead the player, identify threats or objectives, and more. Lighting can make or
+ break the visuals of a game. For example, good lighting can make a bad model
+@@ -40,7 +42,12 @@ many devices as possible.
+ 
+ ## Universal Render Pipeline
+ 
+-Unity has developed the [Universal Render Pipeline (URP)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@11.0/manual/).
++Unity has developed the
++[Universal Render Pipeline (URP)](https://docs.unity3d.com/Manual/urp/urp-introduction.html) to improve a game's
++performance. Earlier versions of the URP were known as the Lightweight Render
++Pipeline (LWRP). URP is a pre-built Scriptable Render Pipeline that is tuned
++for performance. You can read more about the features URP has to offer on the
++[Unity feature table](https://docs.unity3d.com/Manual/render-pipelines-feature-comparison.html).
+ We highly recommend that you use URP for your mobile games.
+ 
+ ## Light modes
+@@ -327,8 +334,8 @@ turned off because the Scene is baked and there are no real-time shadows.
+ > [!IMPORTANT]
+ > **Important:** Due to their cost, we recommend against dynamic lights in all mobile games.
+ 
+-We recommend handling your light with [baked lighting](https://developer.android.com/games/optimize/lighting-for-mobile-games-with-unity#lightmap-baking),
+-[Light Probes](https://developer.android.com/games/optimize/lighting-for-mobile-games-with-unity#light-probes), and fake-lighting techniques such as painted
++We recommend handling your light with [baked lighting](https://developer.android.com/games/optimize/lighting-for-mobile-games-with-unity.md.txt#lightmap-baking),
++[Light Probes](https://developer.android.com/games/optimize/lighting-for-mobile-games-with-unity.md.txt#light-probes), and fake-lighting techniques such as painted
+ lighting textures or shader material effects. However, if you need real-time
+ light, you must consider the light type to use.
+ 

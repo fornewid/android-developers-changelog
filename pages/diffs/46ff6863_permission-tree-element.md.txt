@@ -1,0 +1,42 @@
+diff --git a/docs/guide/topics/manifest/permission-tree-element.md b/docs/guide/topics/manifest/permission-tree-element.md
+index e1285038..3eca679c 100644
+--- a/docs/guide/topics/manifest/permission-tree-element.md
++++ b/docs/guide/topics/manifest/permission-tree-element.md
+@@ -14,12 +14,12 @@ syntax:
+     ```
+ 
+ contained in:
+-:   `https://developer.android.com/guide/topics/manifest/manifest-element`
++:   `<manifest>`
+ 
+ description:
+ :   Declares the base name for a tree of permissions. The application takes
+     ownership of all names within the tree. It can dynamically add new permissions
+-    to the tree by calling `https://developer.android.com/reference/android/content/pm/PackageManager#addPermission(android.content.pm.PermissionInfo)`.
++    to the tree by calling `PackageManager.addPermission()`.
+     Names within the tree are separated by
+     periods ('`.`'). For example, if the base name is
+     `com.example.project.taxes`, permissions like the following might be
+@@ -34,7 +34,7 @@ description:
+ 
+     This element doesn't declare a permission itself, only a
+     namespace in which permissions can be placed. For more information about declaring permissions, see the
+-    `https://developer.android.com/guide/topics/manifest/permission-element`
++    `<permission>`
+     element.
+ 
+ attributes:
+@@ -63,8 +63,8 @@ introduced in:
+ :   API level 1
+ 
+ see also:
+-:   `https://developer.android.com/guide/topics/manifest/permission-element`
++:   `<permission>`
+ 
+-    `https://developer.android.com/guide/topics/manifest/permission-group-element`
++    `<permission-group>`
+ 
+-    `https://developer.android.com/guide/topics/manifest/uses-permission-element`
+\ No newline at end of file
++    `<uses-permission>`
+\ No newline at end of file

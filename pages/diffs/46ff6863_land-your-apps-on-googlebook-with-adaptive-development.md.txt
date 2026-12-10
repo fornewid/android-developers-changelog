@@ -1,0 +1,33 @@
+diff --git a/docs/blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md b/docs/blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md
+index 479d3586..a7df4520 100644
+--- a/docs/blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md
++++ b/docs/blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md
+@@ -53,7 +53,7 @@ Developers are already bringing these patterns to life across the ecosystem. Whe
+ 
+ Testing and optimizing your app for Googlebook fits naturally into your existing development workflow.
+ 
+-With the desktop emulator in Android Studio, you can run a virtual desktop environment directly on your workstation to test free-form window resizing, verify multi-instance interactions, and debug mouse, trackpad, and keyboard interactions. Download [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) to set up your virtual device today.
++With the desktop emulator in Android Studio, you can run a virtual desktop environment directly on your workstation to test free-form window resizing, verify multi-instance interactions, and debug mouse, trackpad, and keyboard interactions. Download [Android Studio Canary](https://developer.android.com/studio/preview) to set up your virtual device today.
+ 
+ Help speed up your layout modernization with AI-assisted development. The [adaptive skill](https://github.com/android/skills/tree/main/jetpack-compose/adaptive) gives your AI agents the necessary context to help refactor mobile layouts into responsive Compose containers automatically. Install the skill directly through the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) to streamline your implementation.
+ 
+@@ -108,13 +108,14 @@ Continue reading
+   - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
+   - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
+   - +1 ↩
+-- [![View Cyrus Stoller's profile](https://developer.android.com/static/blog/assets/unnamed_26_f996d1f7cf_2bofD0.webp)](https://developer.android.com/blog/authors/cyrus-stoller.md.txt) 12 Oct 2026 12 Oct 2026 ![](https://developer.android.com/static/blog/assets/1006_ABL_141_Strapi_1_540d64279e_Z1veewf.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+-  ## [Introducing the Googlebook Linux Terminal Preview: A VM-Backed Environment for AI and Development](https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm.md.txt)
++  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+ 
+-  [arrow_forward](https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm.md.txt) With Googlebook, we're excited to help users express themselves and gain access to these tools.
+-  [Cyrus Stoller](https://developer.android.com/blog/authors/cyrus-stoller.md.txt) • 2 min read
+-  - [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
++  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
++  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
++  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
++  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+ Stay in the loop
+ 
+ 

@@ -1,0 +1,31 @@
+diff --git a/docs/develop/ui/compose/animation/value-based.md b/docs/develop/ui/compose/animation/value-based.md
+index 9179c451..743b1f02 100644
+--- a/docs/develop/ui/compose/animation/value-based.md
++++ b/docs/develop/ui/compose/animation/value-based.md
+@@ -460,16 +460,23 @@ val anim = remember {
+         targetValue = 1000f
+     )
+ }
+-var playTime by remember { mutableLongStateOf(0L) }
++var animationValue by remember { mutableFloatStateOf(anim.initialValue) }
+ 
+ LaunchedEffect(anim) {
+     val startTime = withFrameNanos { it }
+ 
+     do {
+-        playTime = withFrameNanos { it } - startTime
+-        val animationValue = anim.getValueFromNanos(playTime)
++        val playTime = withFrameNanos { it } - startTime
++        animationValue = anim.getValueFromNanos(playTime)
+     } while (someCustomCondition())
+ }
++
++Box(
++    Modifier
++        .size(100.dp)
++        .graphicsLayer { translationX = animationValue }
++        .background(Color.Blue)
++)
+ ```
+ 
+ <br />

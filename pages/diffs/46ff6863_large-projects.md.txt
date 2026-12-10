@@ -1,0 +1,17 @@
+diff --git a/docs/build/large-projects.md b/docs/build/large-projects.md
+index d7fbf48a..47362616 100644
+--- a/docs/build/large-projects.md
++++ b/docs/build/large-projects.md
+@@ -1016,9 +1016,10 @@ configurationCache {
+ }
+ 
+ // Allows tracking of configuration time when there is a configuration cache miss
+-noConfigurationCache {
++configurationCacheMiss {
+   tasks = [":app:assembleDebug"]
+-  gradle-args = ["--dry-run", "--no-configuration-cache"]
++  gradle-args = ["--dry-run"]
++  clear-configuration-cache-state-before = BUILD
+ }
+ ```
+ 

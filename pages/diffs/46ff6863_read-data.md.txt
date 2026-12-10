@@ -1,0 +1,13 @@
+diff --git a/docs/health-and-fitness/health-connect/read-data.md b/docs/health-and-fitness/health-connect/read-data.md
+index e1f360b8..2a7c4b47 100644
+--- a/docs/health-and-fitness/health-connect/read-data.md
++++ b/docs/health-and-fitness/health-connect/read-data.md
+@@ -369,7 +369,7 @@ try {
+         val records = readResponse.records
+         // Do something with records
+         pageToken = readResponse.pageToken
+-    } while (pageToken != null)
++    } while (!pageToken.isNullOrEmpty())
+ } catch (quotaError: IllegalStateException) {
+     // Backoff
+ }

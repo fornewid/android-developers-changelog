@@ -1,0 +1,129 @@
+diff --git a/docs/guide/topics/manifest/supports-screens-element.md b/docs/guide/topics/manifest/supports-screens-element.md
+index 2f6a80b5..02cf2bf3 100644
+--- a/docs/guide/topics/manifest/supports-screens-element.md
++++ b/docs/guide/topics/manifest/supports-screens-element.md
+@@ -20,7 +20,7 @@ syntax:
+     ```
+ 
+ contained in:
+-:   `https://developer.android.com/guide/topics/manifest/manifest-element`
++:   `<manifest>`
+ 
+ description:
+ 
+@@ -31,7 +31,7 @@ description:
+     **Note:** Screen compatibility mode **isn't** a mode
+     you want your application to run in. It causes pixelation and blurring in your UI
+     due to zooming. The proper way to make your application work well on large screens is to follow the
+-    [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support) and
++    [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt) and
+     provide alternative layouts for different screen sizes.
+ 
+     An application "supports" a given screen size if it resizes properly to fill the entire screen.
+@@ -46,7 +46,7 @@ description:
+     However, if your application doesn't work well when resized to fit different screen sizes, you
+     can use the attributes of the `<supports-screens>` element to control whether your
+     application is distributed only to smaller screens or has its UI scaled up, or "zoomed," to fit
+-    larger screens using the system's [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element#compat-mode).
++    larger screens using the system's [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element.md.txt#compat-mode).
+ 
+     If you
+     don't design for larger screen sizes and the normal resizing doesn't achieve the appropriate
+@@ -78,19 +78,16 @@ description:
+ 
+     For more information about how to properly support different screen sizes so that you can avoid
+     using screen compatibility mode with your application, read
+-    [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support).
++    [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt).
+ 
+ attributes:
+ :
+ 
+     `android:resizeable`
+     :   Indicates whether the application is resizeable for different screen sizes. This attribute is
+-        `"true"` by default. If set to `"false"`, the system runs your application in [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element#compat-mode) on large
++        `"true"` by default. If set to `"false"`, the system runs your application in [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element.md.txt#compat-mode) on large
+         screens.
+ 
+-        <br />
+-
+-
+         **This attribute is deprecated**. It was introduced to help applications
+         transition from Android 1.5 to 1.6, when support for multiple screens was first introduced.
+         Don't use it.
+@@ -131,7 +128,7 @@ attributes:
+     :   Indicates whether the application includes resources to accommodate any screen density. For applications that support Android 1.6 (API level 4) and higher, this is `"true"`
+         by default. *Don't* set it to `"false"` unless you're absolutely certain that
+         it's necessary for your application to work. The only time it might be necessary to disable this
+-        is if your app directly manipulates bitmaps. For more information, see the [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support#DensityConsiderations).
++        is if your app directly manipulates bitmaps. For more information, see the [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt#DensityConsiderations).
+ 
+     `android:requiresSmallestWidthDp`
+     :   Specifies the minimum `smallestWidth` required for the app. The `smallestWidth`
+@@ -139,14 +136,12 @@ attributes:
+         the screen space, in `dp` units, that must be available to your application UI. That is,
+         it is the shortest of the available screen's two dimensions.
+ 
+-        <br />
+-
+-
+         For a device to be considered
+         compatible with your application, the device's `smallestWidth` must be equal to or greater than this
+         value. Usually, the value you supply for this is the "smallest width" that your layout supports,
+         regardless of the screen's current orientation.
+ 
++
+         For example, a typical handset screen has a `smallestWidth` of 320dp, a 7-inch tablet has a
+         `smallestWidth` of 600dp, and a 10-inch tablet has a `smallestWidth` of 720dp. These values are generally
+         the `smallestWidth` because they are the shortest dimension of the screen's available space.
+@@ -161,7 +156,7 @@ attributes:
+         If your application properly resizes for smaller screen sizes, down to the
+         "small" size or a minimum width of 320dp, you don't need to use this attribute. Otherwise,
+         use a value for this attribute that
+-        matches the smallest value used by your application for the [smallest screen width qualifier](https://developer.android.com/guide/topics/resources/providing-resources#SmallestScreenWidthQualifier) (`sw<N>dp`).
++        matches the smallest value used by your application for the [smallest screen width qualifier](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#SmallestScreenWidthQualifier) (`sw<N>dp`).
+ 
+ 
+         **Caution:** The Android system doesn't pay attention to this
+@@ -175,14 +170,11 @@ attributes:
+         This attribute was introduced in API level 13.
+ 
+     `android:compatibleWidthLimitDp`
+-    :   This attribute lets you enable [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element#compat-mode) as a
++    :   This attribute lets you enable [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element.md.txt#compat-mode) as a
+         user-optional feature by specifying the maximum "smallest screen width" for which your application
+         is designed. If the smallest side of a device's available screen is greater than your value here,
+         users can still install your application but are offered to run it in screen compatibility mode.
+ 
+-        <br />
+-
+-
+         By
+         default, screen compatibility mode is disabled, and your layout resizes to fit the screen as
+         usual. A button is available in the system bar that lets the user toggle screen
+@@ -198,13 +190,13 @@ attributes:
+         This attribute was introduced in API level 13.
+ 
+     `android:largestWidthLimitDp`
+-    :   This attribute lets you force-enable [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element#compat-mode) by specifying
++    :   This attribute lets you force-enable [screen compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element.md.txt#compat-mode) by specifying
+         the maximum "smallest screen width" for which your application is designed. If the smallest side of
+         a device's available screen is greater than your value here, the application runs in screen
+         compatibility mode, with no way for the user to disable it.
+ 
+         If your application is compatible with all screen sizes and its layout properly resizes, you don't
+-        need to use this attribute. Otherwise, first consider using the [`android:compatibleWidthLimitDp`](https://developer.android.com/guide/topics/manifest/supports-screens-element#compatibleWidth) attribute. Use the
++        need to use this attribute. Otherwise, first consider using the [`android:compatibleWidthLimitDp`](https://developer.android.com/guide/topics/manifest/supports-screens-element.md.txt#compatibleWidth) attribute. Use the
+         `android:largestWidthLimitDp` attribute only when your application is functionally broken when
+         resized for larger screens, and screen compatibility mode is the only way that your application can be used.
+ 
+@@ -219,5 +211,5 @@ introduced in:
+ 
+ see also:
+ :
+-    - [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support)
+-    - `https://developer.android.com/reference/android/util/DisplayMetrics`
+\ No newline at end of file
++    - [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt)
++    - `DisplayMetrics`
+\ No newline at end of file

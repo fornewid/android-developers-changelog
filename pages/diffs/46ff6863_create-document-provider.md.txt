@@ -1,0 +1,696 @@
+diff --git a/docs/guide/topics/providers/create-document-provider.md b/docs/guide/topics/providers/create-document-provider.md
+index 5aa0236f..64ff43a4 100644
+--- a/docs/guide/topics/providers/create-document-provider.md
++++ b/docs/guide/topics/providers/create-document-provider.md
+@@ -118,43 +118,27 @@ own:
+ For example, here are the columns you might return in a cursor when
+ your document provider is queried for documents or the root:
+ 
+-### Kotlin
+-
+ ```kotlin
+ private val DEFAULT_ROOT_PROJECTION: Array<String> = arrayOf(
+-        DocumentsContract.Root.COLUMN_ROOT_ID,
+-        DocumentsContract.Root.COLUMN_MIME_TYPES,
+-        DocumentsContract.Root.COLUMN_FLAGS,
+-        DocumentsContract.Root.COLUMN_ICON,
+-        DocumentsContract.Root.COLUMN_TITLE,
+-        DocumentsContract.Root.COLUMN_SUMMARY,
+-        DocumentsContract.Root.COLUMN_DOCUMENT_ID,
+-        DocumentsContract.Root.COLUMN_AVAILABLE_BYTES
++    DocumentsContract.Root.COLUMN_ROOT_ID,
++    DocumentsContract.Root.COLUMN_MIME_TYPES,
++    DocumentsContract.Root.COLUMN_FLAGS,
++    DocumentsContract.Root.COLUMN_ICON,
++    DocumentsContract.Root.COLUMN_TITLE,
++    DocumentsContract.Root.COLUMN_SUMMARY,
++    DocumentsContract.Root.COLUMN_DOCUMENT_ID,
++    DocumentsContract.Root.COLUMN_AVAILABLE_BYTES
+ )
+ private val DEFAULT_DOCUMENT_PROJECTION: Array<String> = arrayOf(
+-        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+-        DocumentsContract.Document.COLUMN_MIME_TYPE,
+-        DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+-        DocumentsContract.Document.COLUMN_LAST_MODIFIED,
+-        DocumentsContract.Document.COLUMN_FLAGS,
+-        DocumentsContract.Document.COLUMN_SIZE
++    DocumentsContract.Document.COLUMN_DOCUMENT_ID,
++    DocumentsContract.Document.COLUMN_MIME_TYPE,
++    DocumentsContract.Document.COLUMN_DISPLAY_NAME,
++    DocumentsContract.Document.COLUMN_LAST_MODIFIED,
++    DocumentsContract.Document.COLUMN_FLAGS,
++    DocumentsContract.Document.COLUMN_SIZE
+ )
+ ```
+ 
+-### Java
+-
+-```java
+-private static final String[] DEFAULT_ROOT_PROJECTION =
+-        new String[]{Root.COLUMN_ROOT_ID, Root.COLUMN_MIME_TYPES,
+-        Root.COLUMN_FLAGS, Root.COLUMN_ICON, Root.COLUMN_TITLE,
+-        Root.COLUMN_SUMMARY, Root.COLUMN_DOCUMENT_ID,
+-        Root.COLUMN_AVAILABLE_BYTES,};
+-private static final String[] DEFAULT_DOCUMENT_PROJECTION = new
+-        String[]{Document.COLUMN_DOCUMENT_ID, Document.COLUMN_MIME_TYPE,
+-        Document.COLUMN_DISPLAY_NAME, Document.COLUMN_LAST_MODIFIED,
+-        Document.COLUMN_FLAGS, Document.COLUMN_SIZE,};
+-```
+-
+ 
+ Your cursor for the root needs to include certain required columns.
+ These columns are:
+@@ -203,8 +187,6 @@ Downloads or Images. Most providers only have one root. You might have more than
+ for example, in the case of multiple user accounts. In that case, just add a
+ second row to the cursor.
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun queryRoots(projection: Array<out String>?): Cursor {
+     // Use a MatrixCursor to build a cursor
+@@ -226,7 +208,7 @@ override fun queryRoots(projection: Array<out String>?): Cursor {
+         // You can provide an optional summary, which helps distinguish roots
+         // with the same title. You can also use this field for displaying an
+         // user account name.
+-        add(DocumentsContract.Root.COLUMN_SUMMARY, context.getString(R.string.root_summary))
++        add(DocumentsContract.Root.COLUMN_SUMMARY, requireContext().getString(R.string.root_summary))
+ 
+         // FLAG_SUPPORTS_CREATE means at least one directory under the root supports
+         // creating documents. FLAG_SUPPORTS_RECENTS means your application's most
+@@ -241,7 +223,7 @@ override fun queryRoots(projection: Array<out String>?): Cursor {
+         )
+ 
+         // COLUMN_TITLE is the root title (e.g. Gallery, Drive).
+-        add(DocumentsContract.Root.COLUMN_TITLE, context.getString(R.string.title))
++        add(DocumentsContract.Root.COLUMN_TITLE, requireContext().getString(R.string.title))
+ 
+         // This document id cannot change after it's shared.
+         add(DocumentsContract.Root.COLUMN_DOCUMENT_ID, getDocIdForFile(baseDir))
+@@ -250,86 +232,24 @@ override fun queryRoots(projection: Array<out String>?): Cursor {
+         // user those roots that contain the desired type somewhere in their file hierarchy.
+         add(DocumentsContract.Root.COLUMN_MIME_TYPES, getChildMimeTypes(baseDir))
+         add(DocumentsContract.Root.COLUMN_AVAILABLE_BYTES, baseDir.freeSpace)
+-        add(DocumentsContract.Root.COLUMN_ICON, R.drawable.ic_launcher)
++        add(DocumentsContract.Root.COLUMN_ICON, R.drawable.ic_cloud)
+     }
+ 
+     return result
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-public Cursor queryRoots(String[] projection) throws FileNotFoundException {
+-
+-    // Use a MatrixCursor to build a cursor
+-    // with either the requested fields, or the default
+-    // projection if "projection" is null.
+-    final MatrixCursor result =
+-            new MatrixCursor(resolveRootProjection(projection));
+-
+-    // If user is not logged in, return an empty root cursor.  This removes our
+-    // provider from the list entirely.
+-    if (!isUserLoggedIn()) {
+-        return result;
+-    }
+-
+-    // It's possible to have multiple roots (e.g. for multiple accounts in the
+-    // same app) -- just add multiple cursor rows.
+-    final MatrixCursor.RowBuilder row = result.newRow();
+-    row.add(Root.COLUMN_ROOT_ID, ROOT);
+-
+-    // You can provide an optional summary, which helps distinguish roots
+-    // with the same title. You can also use this field for displaying an
+-    // user account name.
+-    row.add(Root.COLUMN_SUMMARY, getContext().getString(R.string.root_summary));
+-
+-    // FLAG_SUPPORTS_CREATE means at least one directory under the root supports
+-    // creating documents. FLAG_SUPPORTS_RECENTS means your application's most
+-    // recently used documents will show up in the "Recents" category.
+-    // FLAG_SUPPORTS_SEARCH allows users to search all documents the application
+-    // shares.
+-    row.add(Root.COLUMN_FLAGS, Root.FLAG_SUPPORTS_CREATE |
+-            Root.FLAG_SUPPORTS_RECENTS |
+-            Root.FLAG_SUPPORTS_SEARCH);
+-
+-    // COLUMN_TITLE is the root title (e.g. Gallery, Drive).
+-    row.add(Root.COLUMN_TITLE, getContext().getString(R.string.title));
+-
+-    // This document id cannot change after it's shared.
+-    row.add(Root.COLUMN_DOCUMENT_ID, getDocIdForFile(baseDir));
+-
+-    // The child MIME types are used to filter the roots and only present to the
+-    // user those roots that contain the desired type somewhere in their file hierarchy.
+-    row.add(Root.COLUMN_MIME_TYPES, getChildMimeTypes(baseDir));
+-    row.add(Root.COLUMN_AVAILABLE_BYTES, baseDir.getFreeSpace());
+-    row.add(Root.COLUMN_ICON, R.drawable.ic_launcher);
+-
+-    return result;
+-}
+-```
+-
+ 
+ If your document provider connects to a dynamic set of roots---for example, to a USB
+ device that might be disconnected or an account that the user can sign out from---you
+ can update the document UI to stay in sync with those changes using the
+ `ContentResolver.notifyChange()` method, as shown in the following code snippet.
+ 
+-### Kotlin
+-
+ ```kotlin
+ val rootsUri: Uri = DocumentsContract.buildRootsUri(BuildConfig.DOCUMENTS_AUTHORITY)
+ context.contentResolver.notifyChange(rootsUri, null)
+ ```
+ 
+-### Java
+-
+-```java
+-Uri rootsUri = DocumentsContract.buildRootsUri(BuildConfig.DOCUMENTS_AUTHORITY);
+-context.getContentResolver().notifyChange(rootsUri, null);
+-```
+-
+ ### List documents in the provider
+ 
+ Your implementation of
+@@ -350,39 +270,19 @@ This snippet makes a new cursor with the requested columns, then adds
+ information about every immediate child in the parent directory to the cursor.
+ A child can be an image, another directory---any file:
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun queryChildDocuments(
+-        parentDocumentId: String?,
+-        projection: Array<out String>?,
+-        sortOrder: String?
++    parentDocumentId: String?,
++    projection: Array<out String>?,
++    sortOrder: String?
+ ): Cursor {
+     return MatrixCursor(resolveDocumentProjection(projection)).apply {
+         val parent: File = getFileForDocId(parentDocumentId)
+         parent.listFiles()
+-                .forEach { file ->
+-                    includeFile(this, null, file)
+-                }
+-    }
+-}
+-```
+-
+-### Java
+-
+-```java
+-@Override
+-public Cursor queryChildDocuments(String parentDocumentId, String[] projection,
+-                              String sortOrder) throws FileNotFoundException {
+-
+-    final MatrixCursor result = new
+-            MatrixCursor(resolveDocumentProjection(projection));
+-    final File parent = getFileForDocId(parentDocumentId);
+-    for (File file : parent.listFiles()) {
+-        // Adds the file's display name, MIME type, size, and so on.
+-        includeFile(result, null, file);
++            .forEach { file ->
++                includeFile(this, null, file)
++            }
+     }
+-    return result;
+ }
+ ```
+ 
+@@ -398,8 +298,6 @@ method returns the same information that was passed in
+ `queryChildDocuments()`,
+ but for a specific file:
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun queryDocument(documentId: String?, projection: Array<out String>?): Cursor {
+     // Create a cursor with the requested projection, or the default projection.
+@@ -409,21 +307,6 @@ override fun queryDocument(documentId: String?, projection: Array<out String>?):
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-public Cursor queryDocument(String documentId, String[] projection) throws
+-        FileNotFoundException {
+-
+-    // Create a cursor with the requested projection, or the default projection.
+-    final MatrixCursor result = new
+-            MatrixCursor(resolveDocumentProjection(projection));
+-    includeFile(result, documentId, null);
+-    return result;
+-}
+-```
+-
+ 
+ Your document provider can also provide thumbnails for a document by
+ overriding the
+@@ -433,13 +316,11 @@ flag to the supported files.
+ The following code snippet provides an example of how to implement the
+ `DocumentsProvider.openDocumentThumbnail()`.
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun openDocumentThumbnail(
+-        documentId: String?,
+-        sizeHint: Point?,
+-        signal: CancellationSignal?
++    documentId: String?,
++    sizeHint: Point?,
++    signal: CancellationSignal?
+ ): AssetFileDescriptor {
+     val file = getThumbnailFileForDocId(documentId)
+     val pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+@@ -447,21 +328,6 @@ override fun openDocumentThumbnail(
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-public AssetFileDescriptor openDocumentThumbnail(String documentId, Point sizeHint,
+-                                                     CancellationSignal signal)
+-        throws FileNotFoundException {
+-
+-    final File file = getThumbnailFileForDocId(documentId);
+-    final ParcelFileDescriptor pfd =
+-        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+-    return new AssetFileDescriptor(pfd, 0, AssetFileDescriptor.UNKNOWN_LENGTH);
+-}
+-```
+-
+ **Caution** :
+ A document provider should not return thumbnail images more than double
+ the size specified by the `sizeHint` parameter.
+@@ -475,13 +341,11 @@ and the client app requests access to it by calling
+ `openFileDescriptor()`.
+ For example:
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun openDocument(
+-        documentId: String,
+-        mode: String,
+-        signal: CancellationSignal
++    documentId: String,
++    mode: String,
++    signal: CancellationSignal?
+ ): ParcelFileDescriptor {
+     Log.v(TAG, "openDocument, mode: $mode")
+     // It's OK to do network operations in this method to download the document,
+@@ -494,7 +358,7 @@ override fun openDocument(
+ 
+     val isWrite: Boolean = mode.contains("w")
+     return if (isWrite) {
+-        val handler = Handler(context.mainLooper)
++        val handler = Handler(requireContext().mainLooper)
+         // Attach a close listener if the document is opened in write mode.
+         try {
+             ParcelFileDescriptor.open(file, accessMode, handler) {
+@@ -503,7 +367,7 @@ override fun openDocument(
+             }
+         } catch (e: IOException) {
+             throw FileNotFoundException(
+-                    "Failed to open document with id $documentId and mode $mode"
++                "Failed to open document with id $documentId and mode $mode"
+             )
+         }
+     } else {
+@@ -512,51 +376,6 @@ override fun openDocument(
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-public ParcelFileDescriptor openDocument(final String documentId,
+-                                         final String mode,
+-                                         CancellationSignal signal) throws
+-        FileNotFoundException {
+-    Log.v(TAG, "openDocument, mode: " + mode);
+-    // It's OK to do network operations in this method to download the document,
+-    // as long as you periodically check the CancellationSignal. If you have an
+-    // extremely large file to transfer from the network, a better solution may
+-    // be pipes or sockets (see ParcelFileDescriptor for helper methods).
+-
+-    final File file = getFileForDocId(documentId);
+-    final int accessMode = ParcelFileDescriptor.parseMode(mode);
+-
+-    final boolean isWrite = (mode.indexOf('w') != -1);
+-    if(isWrite) {
+-        // Attach a close listener if the document is opened in write mode.
+-        try {
+-            Handler handler = new Handler(getContext().getMainLooper());
+-            return ParcelFileDescriptor.open(file, accessMode, handler,
+-                        new ParcelFileDescriptor.OnCloseListener() {
+-                @Override
+-                public void onClose(IOException e) {
+-
+-                    // Update the file with the cloud server. The client is done
+-                    // writing.
+-                    Log.i(TAG, "A file with id " +
+-                    documentId + " has been closed! Time to " +
+-                    "update the server.");
+-                }
+-
+-            });
+-        } catch (IOException e) {
+-            throw new FileNotFoundException("Failed to open document with id"
+-            + documentId + " and mode " + mode);
+-        }
+-    } else {
+-        return ParcelFileDescriptor.open(file, accessMode);
+-    }
+-}
+-```
+-
+ 
+ If your document provider streams files or handles complicated
+ data structures, consider implementing the
+@@ -580,8 +399,6 @@ document provider by overriding the
+ The following code snippet shows an example of how to implement the
+ `queryRecentDocuments()` methods.
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun queryRecentDocuments(rootId: String?, projection: Array<out String>?): Cursor {
+     // This example implementation walks a
+@@ -598,10 +415,10 @@ override fun queryRecentDocuments(rootId: String?, projection: Array<out String>
+     // Create a queue to store the most recent documents,
+     // which orders by last modified.
+     val lastModifiedFiles = PriorityQueue(
+-            5,
+-            Comparator<File> { i, j ->
+-                Long.compare(i.lastModified(), j.lastModified())
+-            }
++        5,
++        Comparator<File> { i, j ->
++            i.lastModified().compareTo(j.lastModified())
++        }
+     )
+ 
+     // Iterate through all files and directories
+@@ -609,17 +426,17 @@ override fun queryRecentDocuments(rootId: String?, projection: Array<out String>
+     // the file is more recent than the least
+     // recently modified, add it to the queue,
+     // limiting the number of results.
+-    val pending : MutableList<File> = mutableListOf()
++    val pending: MutableList<File> = mutableListOf()
+ 
+-    // Start by adding the parent to the list of files to be processed
++    // Start by adding the parent to the list of files to be processed.
+     pending.add(parent)
+ 
+-    // Do while we still have unexamined files
++    // Do while we still have unexamined files.
+     while (pending.isNotEmpty()) {
+-        // Take a file from the list of unprocessed files
++        // Take a file from the list of unprocessed files.
+         val file: File = pending.removeAt(0)
+         if (file.isDirectory) {
+-            // If it's a directory, add all its children to the unprocessed list
++            // If it's a directory, add all its children to the unprocessed list.
+             pending += file.listFiles()
+         } else {
+             // If it's a file, add it to the ordered queue.
+@@ -637,68 +454,6 @@ override fun queryRecentDocuments(rootId: String?, projection: Array<out String>
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-public Cursor queryRecentDocuments(String rootId, String[] projection)
+-        throws FileNotFoundException {
+-
+-    // This example implementation walks a
+-    // local file structure to find the most recently
+-    // modified files.  Other implementations might
+-    // include making a network call to query a
+-    // server.
+-
+-    // Create a cursor with the requested projection, or the default projection.
+-    final MatrixCursor result =
+-        new MatrixCursor(resolveDocumentProjection(projection));
+-
+-    final File parent = getFileForDocId(rootId);
+-
+-    // Create a queue to store the most recent documents,
+-    // which orders by last modified.
+-    PriorityQueue lastModifiedFiles =
+-        new PriorityQueue(5, new Comparator() {
+-
+-        public int compare(File i, File j) {
+-            return Long.compare(i.lastModified(), j.lastModified());
+-        }
+-    });
+-
+-    // Iterate through all files and directories
+-    // in the file structure under the root.  If
+-    // the file is more recent than the least
+-    // recently modified, add it to the queue,
+-    // limiting the number of results.
+-    final LinkedList pending = new LinkedList();
+-
+-    // Start by adding the parent to the list of files to be processed
+-    pending.add(parent);
+-
+-    // Do while we still have unexamined files
+-    while (!pending.isEmpty()) {
+-        // Take a file from the list of unprocessed files
+-        final File file = pending.removeFirst();
+-        if (file.isDirectory()) {
+-            // If it's a directory, add all its children to the unprocessed list
+-            Collections.addAll(pending, file.listFiles());
+-        } else {
+-            // If it's a file, add it to the ordered queue.
+-            lastModifiedFiles.add(file);
+-        }
+-    }
+-
+-    // Add the most recent files to the cursor,
+-    // not exceeding the max number of results.
+-    for (int i = 0; i < Math.min(MAX_LAST_MODIFIED + 1, lastModifiedFiles.size()); i++) {
+-        final File file = lastModifiedFiles.remove();
+-        includeFile(result, null, file);
+-    }
+-    return result;
+-}
+-```
+-
+ 
+ You can get the complete code for the snippet above by downloading the
+ [StorageProvider](https://github.com/android/storage-samples/tree/main/StorageProvider)
+@@ -734,8 +489,6 @@ and, ultimately, call
+ The following code snippet demonstrates how to create a new file within
+ a document provider.
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun createDocument(documentId: String?, mimeType: String?, displayName: String?): String {
+     val parent: File = getFileForDocId(documentId)
+@@ -747,7 +500,7 @@ override fun createDocument(documentId: String?, mimeType: String?, displayName:
+         }
+     } catch (e: IOException) {
+         throw FileNotFoundException(
+-                "Failed to create document with name $displayName and documentId $documentId"
++            "Failed to create document with name $displayName and documentId $documentId"
+         )
+     }
+ 
+@@ -755,27 +508,6 @@ override fun createDocument(documentId: String?, mimeType: String?, displayName:
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-public String createDocument(String documentId, String mimeType, String displayName)
+-        throws FileNotFoundException {
+-
+-    File parent = getFileForDocId(documentId);
+-    File file = new File(parent.getPath(), displayName);
+-    try {
+-        file.createNewFile();
+-        file.setWritable(true);
+-        file.setReadable(true);
+-    } catch (IOException e) {
+-        throw new FileNotFoundException("Failed to create document with name " +
+-                displayName +" and documentId " + documentId);
+-    }
+-    return getDocIdForFile(file);
+-}
+-```
+-
+ 
+ You can get the complete code for the snippet above by downloading the
+ [StorageProvider](https://github.com/android/storage-samples/tree/main/StorageProvider)
+@@ -868,25 +600,23 @@ and
+ `openTypedDocument()`
+ methods.
+ 
+-### Kotlin
+-
+ ```kotlin
+-var SUPPORTED_MIME_TYPES : Array<String> = arrayOf("image/png", "image/jpg")
++var SUPPORTED_MIME_TYPES: Array<String> = arrayOf("image/png", "image/jpg")
+ override fun openTypedDocument(
+-        documentId: String?,
+-        mimeTypeFilter: String,
+-        opts: Bundle?,
+-        signal: CancellationSignal?
++    documentId: String?,
++    mimeTypeFilter: String,
++    opts: Bundle?,
++    signal: CancellationSignal?
+ ): AssetFileDescriptor? {
+     return try {
+         // Determine which supported MIME type the client app requested.
+-        when(mimeTypeFilter) {
++        when (mimeTypeFilter) {
+             "image/jpg" -> openJpgDocument(documentId)
+             "image/png", "image/*", "*/*" -> openPngDocument(documentId)
+             else -> throw IllegalArgumentException("Invalid mimeTypeFilter $mimeTypeFilter")
+         }
+     } catch (ex: Exception) {
+-        Log.e(TAG, ex.message)
++        Log.e(TAG, ex.message.orEmpty())
+         null
+     }
+ }
+@@ -906,62 +636,6 @@ override fun getDocumentStreamTypes(documentId: String, mimeTypeFilter: String):
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-public static String[] SUPPORTED_MIME_TYPES = {"image/png", "image/jpg"};
+-
+-@Override
+-public AssetFileDescriptor openTypedDocument(String documentId,
+-    String mimeTypeFilter,
+-    Bundle opts,
+-    CancellationSignal signal) {
+-
+-    try {
+-
+-        // Determine which supported MIME type the client app requested.
+-        if ("image/png".equals(mimeTypeFilter) ||
+-            "image/*".equals(mimeTypeFilter) ||
+-            "*/*".equals(mimeTypeFilter)) {
+-
+-            // Return the file in the specified format.
+-            return openPngDocument(documentId);
+-
+-        } else if ("image/jpg".equals(mimeTypeFilter)) {
+-            return openJpgDocument(documentId);
+-        } else {
+-            throw new IllegalArgumentException("Invalid mimeTypeFilter " + mimeTypeFilter);
+-        }
+-
+-    } catch (Exception ex) {
+-        Log.e(TAG, ex.getMessage());
+-    } finally {
+-        return null;
+-    }
+-}
+-
+-@Override
+-public String[] getDocumentStreamTypes(String documentId, String mimeTypeFilter) {
+-
+-    // Return all supported MIME tyupes if the client app
+-    // passes in '*/*' or 'image/*'.
+-    if ("*/*".equals(mimeTypeFilter) ||
+-        "image/*".equals(mimeTypeFilter)) {
+-        return SUPPORTED_MIME_TYPES;
+-    }
+-
+-    ArrayList requestedMimeTypes = new ArrayList&lt;&gt;();
+-
+-    // Iterate over the list of supported mime types to find a match.
+-    for (int i=0; i &lt; SUPPORTED_MIME_TYPES.length; i++) {
+-        if (SUPPORTED_MIME_TYPES[i].equals(mimeTypeFilter)) {
+-            requestedMimeTypes.add(SUPPORTED_MIME_TYPES[i]);
+-        }
+-    }
+-    return (String[])requestedMimeTypes.toArray();
+-}
+-```
+-
+ ## Security
+ 
+ Suppose your document provider is a password-protected cloud storage service
+@@ -969,11 +643,9 @@ and you want to make sure that users are logged in before you start sharing thei
+ What should your app do if the user is not logged in? The solution is to return
+ zero roots in your implementation of `queryRoots()`. That is, an empty root cursor:
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun queryRoots(projection: Array<out String>): Cursor {
+-...
++    // ...
+     // If user is not logged in, return an empty root cursor.  This removes our
+     // provider from the list entirely.
+     if (!isUserLoggedIn()) {
+@@ -981,18 +653,6 @@ override fun queryRoots(projection: Array<out String>): Cursor {
+     }
+ ```
+ 
+-### Java
+-
+-```java
+-public Cursor queryRoots(String[] projection) throws FileNotFoundException {
+-...
+-    // If user is not logged in, return an empty root cursor.  This removes our
+-    // provider from the list entirely.
+-    if (!isUserLoggedIn()) {
+-        return result;
+-}
+-```
+-
+ The other step is to call `getContentResolver().notifyChange()`.
+ Remember the `DocumentsContract`? We're using it to make
+ this URI. The following snippet tells the system to query the roots of your
+@@ -1001,8 +661,6 @@ logged in, a call to `queryRoots()` returns an
+ empty cursor, as shown above. This ensures that a provider's documents are only
+ available if the user is logged into the provider.
+ 
+-### Kotlin
+-
+ ```kotlin
+ private fun onLoginButtonClick() {
+     loginOrLogout()
+@@ -1013,16 +671,6 @@ private fun onLoginButtonClick() {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-private void onLoginButtonClick() {
+-    loginOrLogout();
+-    getContentResolver().notifyChange(DocumentsContract
+-            .buildRootsUri(AUTHORITY), null);
+-}
+-```
+-
+ For sample code related to this page, refer to:
+ 
+ - [StorageProvider](https://github.com/android/storage-samples/tree/main/StorageProvider)
