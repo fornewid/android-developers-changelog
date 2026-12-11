@@ -23,12 +23,12 @@ Android has replaced the traditional "Developer Preview" with a **continuous Can
 ### **The Android 17 schedule**
 
 We're going to be moving quickly from this Beta to our Platform Stability milestone, targeted for March. At this milestone, we'll deliver final SDK/NDK APIs and largely final app-facing behaviors. From that time you'll have several months before the final release to complete your testing.
-![timeline1.png](https://developer.android.com/static/blog/assets/timeline1_c4ad756745_Z1QARYy.webp)
+![](https://developer.android.com/static/blog/assets/timeline1_c4ad756745_Z1QARYy.webp)
 
 **A year of releases**
 
 We plan for Android 17 to continue to get updates in a series of quarterly releases. The upcoming release in Q2 is the only one where we introduce planned app breaking behavior changes. We plan to have a minor SDK release in Q4 with additional APIs and features.
-![timeline2.png](https://developer.android.com/static/blog/assets/timeline2_8a877c6add_Z27Yn0Q.webp)
+![](https://developer.android.com/static/blog/assets/timeline2_8a877c6add_Z27Yn0Q.webp)
 
 ### **Orientation and resizability restrictions**
 
@@ -164,11 +164,11 @@ If you are currently in the Android Beta program, you will be offered an over-th
 
 If you have Android 26Q1 Beta and would like to take the final stable release of 26Q1 and exit Beta, you need to ignore the over-the-air update to 26Q2 Beta 1 and wait for the release of 26Q1.
 
-We're looking for your feedback so please [report issues and submit feature requests](https://developer.android.com/about/versions/17/feedback.md.txt) on the [feedback page](https://developer.android.com/about/versions/16/feedback). The earlier we get your feedback, the more we can include in our work on the final release.
+We're looking for your feedback so please [report issues and submit feature requests](https://developer.android.com/about/versions/17/feedback) on the [feedback page](https://developer.android.com/about/versions/16/feedback). The earlier we get your feedback, the more we can include in our work on the final release.
 
 For the best development experience with Android 17, we recommend that you use the latest preview of [Android Studio (Panda)](https://developer.android.com/studio/preview). Once you're set up, here are some of the things you should do:
 
-- Compile against the new SDK, test in CI environments, and report any issues in our tracker on the [feedback page](https://developer.android.com/about/versions/17/feedback.md.txt).
+- Compile against the new SDK, test in CI environments, and report any issues in our tracker on the [feedback page](https://developer.android.com/about/versions/17/feedback).
 - Test your current app for compatibility, learn whether your app is affected by changes in Android 17, and install your app onto a device or emulator running Android 17 and extensively test it.
 
 We'll update the [preview/beta system images](https://developer.android.com/about/versions/17/download.md.txt) and SDK regularly throughout the Android 17 release cycle. Once you've installed a beta build, you'll automatically get future updates over-the-air for all later previews and Betas.

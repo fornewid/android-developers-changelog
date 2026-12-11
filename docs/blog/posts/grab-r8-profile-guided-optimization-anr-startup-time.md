@@ -17,7 +17,7 @@ source: md.txt
 Prior to optimizing its build process, Grab faced cold start delays and App Not Responding (ANR) spikes immediately following new updates, primarily driven by the overhead of reading many DEX files during app initialization.
 
 While [Google Play's Cloud Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt#cloud-profiles) provided optimization for standard flows across the overall user base, they don't optimize all the initialization paths required for Grab's critical user journeys---such as initializing Dagger dependency graphs during app launch. For code paths not covered in the initial distribution, devices relied on [JIT compilation](https://developer.android.com/about/versions/nougat/android-7.0.md.txt#jit_aot) and local background optimization over subsequent days. Implementing a custom[Baseline Profile](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt) resolved this by providing these critical user journeys directly into Google Play's Cloud Profiles, expanding their optimization coverage so that these key paths were compiled to machine code immediately at installation
-![ANDDM_Grab_Inline_Quote_ALT.png](https://developer.android.com/static/blog/assets/ANDDM_Grab_Inline_Quote_ALT_c3acc32799_Z1obrOp.webp)
+![](https://developer.android.com/static/blog/assets/ANDDM_Grab_Inline_Quote_ALT_c3acc32799_Z1obrOp.webp)
 
 "We consistently experienced ANR rate spikes with every weekly app release," explains Nguyen Van Minh, Lead Software Engineer on Grab's Passenger App Core team.
 
@@ -79,7 +79,7 @@ Enabling the R8 optimizer across Grab's decade-old codebase introduced key techn
 ## **Long-Term Code Impact with R8**
 
 Beyond immediate performance gains, enabling the R8 optimizer yielded a permanent structural advantage for Grab's massive codebase. At Grab, the team used the open-source tool [app-sizer](https://github.com/grab/app-sizer) to measure the impact of R8 and observed that R8 permanently lowered how much every line of code in the app costs in download size.
-![ANDDM_Grab_Inline_Metric.png](https://developer.android.com/static/blog/assets/ANDDM_Grab_Inline_Metric_62758be722_2nf419.webp)
+![](https://developer.android.com/static/blog/assets/ANDDM_Grab_Inline_Metric_62758be722_2nf419.webp)
 
 In the era of AI-assisted development, where code volume expands rapidly, this optimization is even more important. Without R8, code expansion proportionally increases the download size. R8 ensures that the same rate of code expansion maintains a drastically reduced memory footprint.
 
@@ -88,7 +88,7 @@ Note: Methodology: app-sizer's Kotlin/Java contribution to app download size (re
 ## **Keep Rule Management and Guardrails**
 
 To prevent rule degradation and maintain R8 optimizations over time, Grab is planning to integrate automated pre-merge guardrails directly into their CI pipeline. Under this policy, new keep rules are strictly restricted with any additional rules requiring explicit justification and review. The team at Grab tracks R8 optimization scores in CI. Building on this, the team is planning to use these metrics as a continuous feedback loop, so regressions are caught before merge and optimization gains are preserved across every release cycle.
-![R8-rules-score (1).png](https://developer.android.com/static/blog/assets/R8_rules_score_1_e7079d63a0_Hm8c2.webp)
+![](https://developer.android.com/static/blog/assets/R8_rules_score_1_e7079d63a0_Hm8c2.webp)
 
 *Figure 1: CI dashboard tracking R8 shrinking, optimization, and obfuscation scores over time in Grab builds to proactively spot and prevent regressions across releases.*
 
@@ -139,7 +139,7 @@ Continue reading
   ## [How WhatsApp Upgraded to Secure, Seamless Sign-In for 1 Billion Users with Passkeys](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt)
 
   [arrow_forward](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt) WhatsApp is the world's largest messaging platform, serving billions of users globally. It is the default communication tool for people across diverse regions, connecting users through private, reliable, and secure messaging.
-  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Jain](https://developer.android.com/blog/authors/blog-author.md.txt) • 8 min read
+  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Manuja](https://developer.android.com/blog/authors/mayank-manuja.md.txt) • 8 min read
   - [#Passkeys](https://developer.android.com/blog/topics/passkeys.md.txt)
 - [![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp)](https://developer.android.com/blog/authors/thomas-ezan.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) 04 May 2026 04 May 2026 ![](https://developer.android.com/static/blog/assets/AANDDM_KARROT_Strapi_eed79b0e1b_276PBK.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 

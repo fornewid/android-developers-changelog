@@ -19,13 +19,17 @@ UI test on any screen size. For example, you can use a small phone form factor
 to run all your UI tests, including UI tests for big phones, foldables, and
 tablets.
 
+
 ```kotlin
-   DeviceConfigurationOverride(
-        DeviceConfigurationOverride.ForcedSize(DpSize(1280.dp, 800.dp))
-    ) {
-        MyScreen() // Will be rendered in the space for 1280dp by 800dp without clipping.
-    }
+DeviceConfigurationOverride(
+    DeviceConfigurationOverride.ForcedSize(DpSize(1280.dp, 800.dp))
+) {
+    MyScreen() // Will be rendered in the space for 1280dp by 800dp without clipping.
+}
 ```
+
+<br />
+
 ![](https://developer.android.com/static/images/training/testing/different-screens/nia_DeviceConfigurationOverride.png) **Figure 1.** Using DeviceConfigurationOverride to fit a tablet layout inside a smaller form factor device, as in \\\*Now in Android\*.
 
 Additionally, you can use this composable to set font scale, themes, and other
@@ -40,23 +44,31 @@ Robolectric to use specific screen sizes, among other useful properties.
 In the following [example](https://github.com/android/nowinandroid/blob/main/app/src/testDemo/kotlin/com/google/samples/apps/nowinandroid/ui/NiaAppScreenSizesScreenshotTests.kt) from *Now in Android*, Robolectric is configured
 to emulate a screen size of 1000x1000 dp with a resolution of 480 dpi:
 
+
 ```kotlin
 @RunWith(RobolectricTestRunner::class)
 // Configure Robolectric to use a very large screen size that can fit all of the test sizes.
 // This allows enough room to render the content under test without clipping or scaling.
 @Config(qualifiers = "w1000dp-h1000dp-480dpi")
-class NiaAppScreenSizesScreenshotTests { ... }
+class NiaAppScreenSizesScreenshotTests {
+    // ...
+}
 ```
+
+<br />
 
 You can also set the qualifiers from the test body as done in this snippet from
 the [*Now in Android*](https://github.com/android/nowinandroid/blob/main/core/testing/src/main/kotlin/com/google/samples/apps/nowinandroid/core/testing/util/ScreenshotHelper.kt#L61) example:
 
+
 ```kotlin
-val (width, height, dpi) = ...
+val (width, height, dpi) = Triple(1000, 1000, 480)
 
 // Set qualifiers from specs.
 RuntimeEnvironment.setQualifiers("w${width}dp-h${height}dp-${dpi}dpi")
 ```
+
+<br />
 
 Note that `RuntimeEnvironment.setQualifiers()` updates the system and
 application resources with the new configuration but does not trigger any action
@@ -125,12 +137,16 @@ tests.
 
 For example, you can create different annotations:
 
+
 ```kotlin
 annotation class TestExpandedWidth
 annotation class TestCompactWidth
 ```
 
+<br />
+
 And use them on different tests:
+
 
 ```kotlin
 class MyTestClass {
@@ -138,17 +154,18 @@ class MyTestClass {
     @Test
     @TestExpandedWidth
     fun myExample_worksOnTablet() {
-        ...
+        // ...
     }
 
     @Test
     @TestCompactWidth
     fun myExample_worksOnPortraitPhone() {
-        ...
+        // ...
     }
-
 }
 ```
+
+<br />
 
 You can then use the `android.testInstrumentationRunnerArguments.annotation`
 property when running the tests to filter specific ones. For example, if you're
@@ -174,13 +191,14 @@ or postures. For example, you can control a foldable emulator and set it to
 tabletop mode. Espresso Device also contains JUnit rules and annotations to
 require certain features:
 
+
 ```kotlin
 @RunWith(AndroidJUnit4::class)
 class OnDeviceTest {
 
-    @get:Rule(order=1) val activityScenarioRule = activityScenarioRule<MainActivity>()
+    @get:Rule(order = 1) val activityScenarioRule = activityScenarioRule<MainActivity>()
 
-    @get:Rule(order=2) val screenOrientationRule: ScreenOrientationRule =
+    @get:Rule(order = 2) val screenOrientationRule: ScreenOrientationRule =
         ScreenOrientationRule(ScreenOrientation.PORTRAIT)
 
     @Test
@@ -191,6 +209,8 @@ class OnDeviceTest {
     }
 }
 ```
+
+<br />
 
 Note that [Espresso Device](https://developer.android.com/reference/androidx/test/espresso/device/package-summary.md.txt) is still in alpha stage and has the following
 requirements:
@@ -211,9 +231,10 @@ The [`RequiresDeviceMode`](https://developer.android.com/reference/androidx/test
 a test that will run only if *all* the [`DeviceMode`](https://developer.android.com/reference/androidx/test/espresso/device/controller/DeviceMode.md.txt) values are supported
 on the device.
 
+
 ```kotlin
 class OnDeviceTest {
-    ...
+    // ...
     @Test
     @RequiresDeviceMode(TABLETOP)
     @RequiresDeviceMode(BOOK)
@@ -225,22 +246,27 @@ class OnDeviceTest {
 }
 ```
 
+<br />
+
 #### RequiresDisplay annotation
 
 The [`RequiresDisplay`](https://developer.android.com/reference/androidx/test/espresso/device/filter/RequiresDisplay.md.txt) annotation lets you specify the width and height of
 the device screen using [size classes](https://developer.android.com/reference/androidx/test/espresso/device/sizeclass/package-summary.md.txt), which define dimension buckets
 following the official [window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/window-size-classes).
 
+
 ```kotlin
 class OnDeviceTest {
-    ...
+    // ...
     @Test
     @RequiresDisplay(EXPANDED, COMPACT)
     fun myScreen_expandedWidthCompactHeight() {
-        ...
+        // ...
     }
 }
 ```
+
+<br />
 
 ### Resize displays
 
@@ -249,28 +275,34 @@ at runtime. Use the method in conjunction with the [`DisplaySizeRule`](https://d
 class, which makes sure that any changes made during tests are undone before the
 next test.
 
-    @RunWith(AndroidJUnit4::class)
-    class ResizeDisplayTest {
 
-        @get:Rule(order = 1) val activityScenarioRule = activityScenarioRule<MainActivity>()
+```kotlin
+@RunWith(AndroidJUnit4::class)
+class ResizeDisplayTest {
 
-        // Test rule for restoring device to its starting display size when a test case finishes.
-        @get:Rule(order = 2) val displaySizeRule: DisplaySizeRule = DisplaySizeRule()
+    @get:Rule(order = 1) val activityScenarioRule = activityScenarioRule<MainActivity>()
 
-        @Test
-        fun resizeWindow_compact() {
-            onDevice().setDisplaySize(
-                widthSizeClass = WidthSizeClass.COMPACT,
-                heightSizeClass = HeightSizeClass.COMPACT
-            )
-            // Verify visual attributes or state restoration.
-        }
+    // Test rule for restoring device to its starting display size when a test case finishes.
+    @get:Rule(order = 2) val displaySizeRule: DisplaySizeRule = DisplaySizeRule()
+
+    @Test
+    fun resizeWindow_compact() {
+        onDevice().setDisplaySize(
+            widthSizeClass = WidthSizeClass.COMPACT,
+            heightSizeClass = HeightSizeClass.COMPACT
+        )
+        // Verify visual attributes or state restoration.
     }
+}
+```
+
+<br />
 
 When you resize a display with `setDisplaySize()`, you don't affect the density
 of the device, so if a dimension doesn't fit in the target device, the test
 fails with an [`UnsupportedDeviceOperationException`](https://developer.android.com/reference/java/lang/UnsupportedOperationException.md.txt). To prevent tests from
 being run in this case, use the `RequiresDisplay` annotation to filter them out:
+
 
 ```kotlin
 @RunWith(AndroidJUnit4::class)
@@ -300,12 +332,15 @@ class ResizeDisplayTest {
 }
 ```
 
+<br />
+
 ## StateRestorationTester
 
 The [`StateRestorationTester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/StateRestorationTester.md.txt) class is used to test the state restoration
 for composable components without recreating activities. This makes tests faster
 and more reliable, as activity recreation is a complex process with multiple
 synchronization mechanisms:
+
 
 ```kotlin
 @Test
@@ -322,6 +357,8 @@ fun compactDevice_selectedEmailEmailRetained_afterConfigChange() {
 }
 ```
 
+<br />
+
 ## Window Testing library
 
 The Window Testing library contains utilities to help you write tests that rely
@@ -335,6 +372,7 @@ use the [`createFoldingFeature()`](https://developer.android.com/reference/andro
 
 In a Compose preview, you might implement `FoldingFeature` in the following way:
 
+
 ```kotlin
 @Preview(showBackground = true, widthDp = 480, heightDp = 480)
 @Composable private fun FoldablePreview() =
@@ -342,8 +380,10 @@ In a Compose preview, you might implement `FoldingFeature` in the following way:
         ExampleScreen(
             displayFeatures = listOf(FoldingFeature(Rect(0, 240, 480, 240)))
         )
- }
+    }
 ```
+
+<br />
 
 Also, you can emulate display features in UI tests using the
 [`TestWindowLayoutInfo()`](https://developer.android.com/reference/kotlin/androidx/window/testing/layout/package-summary.md.txt#TestWindowLayoutInfo(kotlin.collections.List)) function.
@@ -354,20 +394,21 @@ layout is the one expected:
 
 ### Compose
 
+
 ```kotlin
-import androidx.window.layout.FoldingFeature.Orientation.Companion.VERTICAL
-import androidx.window.layout.FoldingFeature.State.Companion.HALF_OPENED
-import androidx.window.testing.layout.FoldingFeature
-import androidx.window.testing.layout.TestWindowLayoutInfo
-import androidx.window.testing.layout.WindowLayoutInfoPublisherRule
+// import androidx.window.layout.FoldingFeature.Orientation.Companion.VERTICAL
+// import androidx.window.layout.FoldingFeature.State.Companion.HALF_OPENED
+// import androidx.window.testing.layout.FoldingFeature
+// import androidx.window.testing.layout.TestWindowLayoutInfo
+// import androidx.window.testing.layout.WindowLayoutInfoPublisherRule
 
 @RunWith(AndroidJUnit4::class)
 class MediaControlsFoldingFeatureTest {
 
-    @get:Rule(order=1)
+    @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<ComponentActivity>()
 
-    @get:Rule(order=2)
+    @get:Rule(order = 2)
     val windowLayoutInfoPublisherRule = WindowLayoutInfoPublisherRule()
 
     @Test
@@ -394,22 +435,25 @@ class MediaControlsFoldingFeatureTest {
 }
 ```
 
+<br />
+
 ### Views
 
+
 ```kotlin
-import androidx.window.layout.FoldingFeature.Orientation
-import androidx.window.layout.FoldingFeature.State
-import androidx.window.testing.layout.FoldingFeature
-import androidx.window.testing.layout.TestWindowLayoutInfo
-import androidx.window.testing.layout.WindowLayoutInfoPublisherRule
+// import androidx.window.layout.FoldingFeature.Orientation
+// import androidx.window.layout.FoldingFeature.State
+// import androidx.window.testing.layout.FoldingFeature
+// import androidx.window.testing.layout.TestWindowLayoutInfo
+// import androidx.window.testing.layout.WindowLayoutInfoPublisherRule
 
 @RunWith(AndroidJUnit4::class)
 class MediaControlsFoldingFeatureTest {
 
-    @get:Rule(order=1)
+    @get:Rule(order = 1)
     val activityRule = ActivityScenarioRule(MediaPlayerActivity::class.java)
 
-    @get:Rule(order=2)
+    @get:Rule(order = 2)
     val windowLayoutInfoPublisherRule = WindowLayoutInfoPublisherRule()
 
     @Test
@@ -418,7 +462,8 @@ class MediaControlsFoldingFeatureTest {
             val feature = FoldingFeature(
                 activity = activity,
                 state = State.HALF_OPENED,
-                orientation = Orientation.VERTICAL)
+                orientation = Orientation.VERTICAL
+            )
             val expected = TestWindowLayoutInfo(listOf(feature))
             windowLayoutInfoPublisherRule.overrideWindowLayoutInfo(expected)
         }
@@ -428,6 +473,8 @@ class MediaControlsFoldingFeatureTest {
     }
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** This test must run on a display large enough to lay out the elements on screen as expected.

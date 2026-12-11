@@ -15,7 +15,7 @@ source: md.txt
 #### Introducing the location button: simplified access for one time use
 
 For many common tasks, like finding a nearby shop or tagging a social post, your app doesn't need permanent or background access to a user's precise location.With Android 17, we are introducing the location button, a new UI element designed to provide a well-lit path for responsible one time precise location access. Industry partners have requested this new feature as a way to bring a simpler, and more private location flow to their users.
-![local-cafe.gif](https://developer.android.com/static/blog/assets/local_cafe_c248e0055c_1303xe.webp)
+![](https://developer.android.com/static/blog/assets/local_cafe_c248e0055c_1303xe.webp)
 
 #### Users get better privacy protection
 
@@ -30,7 +30,7 @@ The location button provides extensive customization options to ensure integrati
 - Size and shape
 
 Additionally, you can select the appropriate text label from a predefined list of options. To ensure security and trust, the location icon itself remains mandatory and non-customizable, while the font size is system-managed to respect user accessibility settings.
-![location-buttons-examples.png](https://developer.android.com/static/blog/assets/location_buttons_examples_9fda058cb6_ZgIaLv.webp)
+![](https://developer.android.com/static/blog/assets/location_buttons_examples_9fda058cb6_ZgIaLv.webp)
 
 #### Simplified Integration with Jetpack and automatic backwards compatibility
 
@@ -41,7 +41,7 @@ The Android location button is available for testing as of Android 17 Beta 3.
 #### Location access transparency
 
 Users often struggle to understand the tools they can use to monitor and control access to their location data. In Android 17, we are aligning location permission transparency with the high standards already set for the Microphone and Camera.
-![Location-access-transparency.png](https://developer.android.com/static/blog/assets/Location_access_transparency_67f8904e53_Z1S9YEM.webp)
+![](https://developer.android.com/static/blog/assets/Location_access_transparency_67f8904e53_Z1S9YEM.webp)
 
 - Updated Location Indicator: A persistent indicator will now appear to inform a user whenever a non-system app accesses their location
 - Attribution \& Control: Users can tap the indicator to see exactly which apps have recently accessed their location and manage those permissions immediately through a "Recent app use" dialog.
@@ -53,13 +53,13 @@ Android 17 is also improving the algorithm for approximate (coarse) locations to
 #### Improved runtime permission dialog
 
 The runtime permission dialog for location is one of the more complex flows for users to navigate, with users being asked to decide on the granularity and length of permission access they are willing to grant to each app. In an effort to help users to make the most informed privacy decisions with less friction, we've redesigned the dialog to make "**Precise** " and "**Approximate**" choices more visually distinct, encouraging users to select the level of access which best suits their needs.
-![location-grant-dialog.gif](https://developer.android.com/static/blog/assets/location_grant_dialog_e2870b657c_1OgP1I.webp)
+![](https://developer.android.com/static/blog/assets/location_grant_dialog_e2870b657c_1OgP1I.webp)
 
 #### Start building for Android 17
 
 The new location privacy tools are available now in Beta 3. We're looking for your feedback to help refine these features before the general release.
 
-- Feedback: Report issues on the [\[Official Tracker\]](https://developer.android.com/about/versions/17/feedback.md.txt).
+- Feedback: Report issues on the [\[Official Tracker\]](https://developer.android.com/about/versions/17/feedback).
 
 Build a smoother, more private experience today.
 - [#Android 17](https://developer.android.com/blog/topics/android-17.md.txt)

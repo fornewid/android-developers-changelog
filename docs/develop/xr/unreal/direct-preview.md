@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unreal/direct-preview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unreal/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -26,7 +28,7 @@ Before beginning, ensure your development environment meets the following
 requirements:
 
 - **Unreal Engine version** : [Unreal Engine 5.6.x or 5.8.x](https://www.unrealengine.com/download).
-- **Project setup** : Complete all steps in the [Unreal Engine project setup](https://developer.android.com/develop/xr/unreal/setup) guide.
+- **Project setup** : Complete all steps in the [Unreal Engine project setup](https://developer.android.com/develop/xr/unreal/setup.md.txt) guide.
 
 <!-- -->
 
@@ -101,10 +103,10 @@ Start Direct Preview to stream directly from Unreal Engine:
    USB-C cable.
 
    > [!NOTE]
-   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options#enable) and [debugging](https://developer.android.com/studio/debug/dev-options#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
+   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable) and [debugging](https://developer.android.com/studio/debug/dev-options.md.txt#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
 
 2. If you've never used this device with Direct Preview before,
-   [connect and configure the device for Direct Preview](https://developer.android.com/develop/xr/engine-hub/direct-preview#connect-configure)
+   [connect and configure the device for Direct Preview](https://developer.android.com/develop/xr/engine-hub/direct-preview.md.txt#connect-configure)
    in the Android XR Engine Hub before you start
    Direct Preview through your game engine.
 

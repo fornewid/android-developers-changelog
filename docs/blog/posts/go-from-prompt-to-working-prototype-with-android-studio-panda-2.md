@@ -33,14 +33,14 @@ To use the agent to set up a project, do the following:
 3. Select **Create with AI**.
 4. Type your prompt into the text entry field and click **Next** . For best results we recommend using a paid [Gemini API key](https://developer.android.com/studio/gemini/add-api-key.md.txt) or third-party [remote model](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt).
 
-![img1-what_do_you_want_to_build.png](https://developer.android.com/static/blog/assets/img1_what_do_you_want_to_build_8b609005c6_1pGtyM.webp)
+![](https://developer.android.com/static/blog/assets/img1_what_do_you_want_to_build_8b609005c6_1pGtyM.webp)
 
 *Create a New Project with AI in Android Studio*
 
 5. Name your app and click **Finish** to start the generation process.
 
 6. Validate the finished app using the project plan and by running your app in the Android Emulator or on an Android device.
-![newprojectFlow.png](https://developer.android.com/static/blog/assets/newproject_Flow_86d8c2c331_Z1yBuwi.webp)
+![](https://developer.android.com/static/blog/assets/newproject_Flow_86d8c2c331_Z1yBuwi.webp)
 
 *AI-powered New Project flow*
 
@@ -63,12 +63,12 @@ Keeping your project dependencies up to date is time-consuming and often causes 
 The Version Upgrade Assistant in Android Studio just made that a problem of the past. You can now let AI do the heavy lifting of managing dependencies and boilerplate so you can focus on creating unique experiences for your users.
 
 To use this feature, simply right-click in your version catalog, select **AI** , and then **Update Dependencies**.
-![versions.png](https://developer.android.com/static/blog/assets/versions_823cdf76df_Z1hpzmH.webp)
+![](https://developer.android.com/static/blog/assets/versions_823cdf76df_Z1hpzmH.webp)
 
 *Version Upgrade Assistant accessed from Version Catalog*
 
 You can also access the Version Upgrade Assistant from the **Refactor** menu---just choose **Update all libraries with AI**.
-![versions2.png](https://developer.android.com/static/blog/assets/versions2_12062592c2_20zkOq.webp)
+![](https://developer.android.com/static/blog/assets/versions2_12062592c2_20zkOq.webp)
 
 *Version Upgrade Assistant accessed from the Refactor menu*
 
@@ -77,7 +77,7 @@ The agent runs multiple automated rounds---attempting builds, reading error mess
 ### **Gemini 3.1 Pro is available in Android Studio**
 
 We released Gemini 3.1 Pro preview, and it is even better than Gemini 3 Pro for reasoning and intelligence. You can access it in Android Studio by plugging in your Gemini API key. Put the new model to work on your toughest bugs, code completion, and UI logic. Let us know what you think of the new model.
-![geminipro2.png](https://developer.android.com/static/blog/assets/geminipro2_f3626b4f5d_YwXkl.webp)
+![](https://developer.android.com/static/blog/assets/geminipro2_f3626b4f5d_YwXkl.webp)
 
 * Gemini 3.1 Pro Now Available in Android Studio*
 
@@ -110,14 +110,13 @@ Continue reading
   [arrow_forward](https://developer.android.com/blog/posts/increase-guidance-and-control-over-agent-mode-with-android-studio-panda-3.md.txt) Android Studio Panda 3 is now stable and ready for you to use in production. This release gives you even more control and customization over your AI-powered workflows, making it easier than ever to build high-quality Android apps.
   [Matt Dyor](https://developer.android.com/blog/authors/matt-dyor.md.txt) • 3 min read
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
-- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
-  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
-  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 Stay in the loop
 
 

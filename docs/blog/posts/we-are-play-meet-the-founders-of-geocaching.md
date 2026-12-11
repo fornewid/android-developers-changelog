@@ -20,7 +20,7 @@ source: md.txt
 **Jeremy**: I also found this early online game called the "Great American GPS stash hunt". I came back to the office completely hooked and told the guys we could build a website to make it easier for everyone to play. We all recognized the potential in that idea.
 
 **Bryan**: We decided to combine our different skills in web development, IT infrastructure, and my business background to support what was then just a tiny hobby.
-![05_USA_GEOCACHING_FOUNDERS__BRYAN ROTH_JEREMY IRISH_ELIAS ALVORD.jpg](https://developer.android.com/static/blog/assets/05_USA_GEOCACHING_FOUNDERS_BRYAN_ROTH_JEREMY_IRISH_ELIAS_ALVORD_7b60a72993_ZeqsCQ.webp)
+![](https://developer.android.com/static/blog/assets/05_USA_GEOCACHING_FOUNDERS_BRYAN_ROTH_JEREMY_IRISH_ELIAS_ALVORD_7b60a72993_ZeqsCQ.webp)
 
 *Jeremy, Elias and Bryan when they first started Geocaching*
 
@@ -33,19 +33,19 @@ source: md.txt
 **Bryan, we heard Geocaching has had a huge personal impact on your own life. Can you tell us about that?**
 
 Back in 2001, I went to my first-ever Geocaching event. It was a simple potluck in a park, but that's where I met my wife, Heidi, who was there with her son Dylan. Our first date was even a hike to find a special, hard-to-find geocache! Now, almost 25 years later, we're a geocaching family through and through. It's amazing because my story isn't unique; we hear all the time from people who have found lifelong friends, partners, and a whole community through this game.
-![12_USA_GEOCACHING_APP..jpg](https://developer.android.com/static/blog/assets/12_USA_GEOCACHING_APP_a971caa085_eqfpc.webp)
+![](https://developer.android.com/static/blog/assets/12_USA_GEOCACHING_APP_a971caa085_eqfpc.webp)
 
 **Geocaching started before smartphones. How has technology, and Google Play specifically, changed the game?**
 
 **Bryan**: In the early days, you had to buy a dedicated GPS device that could cost hundreds of dollars. As a bootstrapped business, having our app on Google Play was legitimately game-changing for us. It put a powerful GPS device into everyone's pocket and gave us access to a global audience. It has really enabled the growth of this game worldwide. From a developer standpoint, we build our app on Google's technology; Google Maps is the foundation of the entire experience.
-![07_USA_GEOCACHING_FOUNDERS_BRYAN ROTH_ELIAS ALVORD_edited.png](https://developer.android.com/static/blog/assets/07_USA_GEOCACHING_FOUNDERS_BRYAN_ROTH_ELIAS_ALVORD_edited_8f95bfb951_1aJ5Ks.webp)
+![](https://developer.android.com/static/blog/assets/07_USA_GEOCACHING_FOUNDERS_BRYAN_ROTH_ELIAS_ALVORD_edited_8f95bfb951_1aJ5Ks.webp)
 
 **What's next for Geocaching?**
 
 **Bryan**: We're celebrating our 25th anniversary with community events all over the world and by releasing Treasures, a brand-new feature in the app. Looking ahead, our mission remains the same: to inspire outdoor adventure, exploration, and community. We want to continue using technology to get more people outside, away from their couches, and having real-world experiences.
 
 Discover other inspiring app and game founders featured in [#WeArePlay](https://play.google.com/console/about/weareplay/).
-![lockup_ic_Google_Play_H_260x53px_clr.png](https://developer.android.com/static/blog/assets/lockup_ic_Google_Play_H_260x53px_clr_6e86b40e60_Z18niTe.webp) Written by:
+![](https://developer.android.com/static/blog/assets/lockup_ic_Google_Play_H_260x53px_clr_6e86b40e60_Z18niTe.webp) Written by:
 
 -
 

@@ -32,7 +32,7 @@ Check out [what's changed](https://developer.android.com/training/wearables/vers
 
 ### Wear OS Widgets
 
-![Widgets (1).png](https://developer.android.com/static/blog/assets/Widgets_1_9385fff276_1VAoD9.webp)
+![](https://developer.android.com/static/blog/assets/Widgets_1_9385fff276_1VAoD9.webp)
 
 Full-screen Tiles have been a go-to surface on Wear OS, providing users with instant, glanceable access to their essential updates. As the Android ecosystem moves toward a unified vision for widgets, we're bringing the watch closer to the rest of the Android family with the goal of minimizing efforts for developers.
 
@@ -41,13 +41,13 @@ Today, we're excited to introduce the next step in the evolution of Tiles: flexi
 Powered by [Jetpack Glance](https://developer.android.com/jetpack/androidx/releases/glance-wear.md.txt) and the new [RemoteCompose](https://developer.android.com/jetpack/androidx/releases/compose-remote.md.txt) framework, Wear Widgets offer greater expressiveness and consistency with Compose than the Tiles ProtoLayout libraries. Wear Widgets support two new card layouts---small and large, that align perfectly with the 2x1 and 2x2 formats on mobile, ensuring your designs feel cohesive across devices, while still allowing you to [optimize your designs for the wrist](https://developer.android.com/design/ui/wear/guides/get-started/design-for-wearables/principles.md.txt#optimize-for-wrist).
 
 It's easy to adapt the UI from the mainSlot of your full-screen tile to a 2x2 Widget. Take a look!
-![widgets code (1).png](https://developer.android.com/static/blog/assets/widgets_code_1_92a293da4f_Z104hdQ.webp)
+![](https://developer.android.com/static/blog/assets/widgets_code_1_92a293da4f_Z104hdQ.webp)
 
 Check out the Widgets I/O Talk later this week for full details on the new features, and try out our Widgets Getting Started Guide to add a Widget to your Wear OS experience.
 
 ### Live Updates
 
-![Live Updates Blog post (1).png](https://developer.android.com/static/blog/assets/Live_Updates_Blog_post_1_9cbb36aa43_ZISoCw.webp)
+![](https://developer.android.com/static/blog/assets/Live_Updates_Blog_post_1_9cbb36aa43_ZISoCw.webp)
 
 Wear OS 7 brings [Live Updates](https://developer.android.com/develop/ui/views/notifications/live-update.md.txt) to watches!
 
@@ -67,7 +67,7 @@ We'll announce these on our developer blog when they're ready, and provide an al
 
 #### **AppFunctions**
 
-![Watch_IO26_Samsung_App_Functions (1).gif](https://developer.android.com/static/blog/assets/Watch_IO_26_Samsung_App_Functions_1_bfa1da8f03_17gj3j.webp)
+![](https://developer.android.com/static/blog/assets/Watch_IO_26_Samsung_App_Functions_1_bfa1da8f03_17gj3j.webp)
 
 The [AppFunctions API](http://d.android.com/ai/appfunctions) allows developers to integrate their apps with agents and assistants, like Google Gemini, enabling users to complete tasks using voice, often replacing the need for step-by-step, manual navigation with your UI.
 
@@ -77,7 +77,7 @@ We're currently running an Early Access Program for any developers who are inter
 
 #### **Task automation**
 
-![Watch_IO26_RemoteBonobo_Doordash_onBG_a22_GIF (1).gif](https://developer.android.com/static/blog/assets/Watch_IO_26_Remote_Bonobo_Doordash_on_BG_a22_GIF_1_577472e37a_ZUEmdy.webp)
+![](https://developer.android.com/static/blog/assets/Watch_IO_26_Remote_Bonobo_Doordash_on_BG_a22_GIF_1_577472e37a_ZUEmdy.webp)
 
 Also coming soon, without any development effort at all, users will be able to invoke and track [automated app tasks](https://developer.android.com/ai/computer-control.md.txt), for selected phone apps, directly from their watch, like placing an order with DoorDash!
 
@@ -85,7 +85,7 @@ Keep an eye out for these flexible options on how to prepare and connect your ap
 
 ### Wear Workout Tracker
 
-![Watch_IO26_SystemFitnessTracker_onBG_a05 (1).gif](https://developer.android.com/static/blog/assets/Watch_IO_26_System_Fitness_Tracker_on_BG_a05_1_e25471e0b7_1MSLqj.webp)
+![](https://developer.android.com/static/blog/assets/Watch_IO_26_System_Fitness_Tracker_on_BG_a05_1_e25471e0b7_1MSLqj.webp)
 
 We know that building a full-featured, high-quality fitness tracking experience on Wear OS from scratch is resource-intensive, so we built the all new Wear Workout Tracker experience for exercise apps. It will be included in Wear OS later in the year.
 
@@ -99,7 +99,7 @@ Wear OS 7 enhances the System Media Controls, giving users more control and seam
 
 #### Per-App media auto-launch controls
 
-![Watch_IO26_AutoLaunch_Media_onBG_a05 (1).gif](https://developer.android.com/static/blog/assets/Watch_IO_26_Auto_Launch_Media_on_BG_a05_1_03bf6ae666_xqeyF.webp)
+![](https://developer.android.com/static/blog/assets/Watch_IO_26_Auto_Launch_Media_on_BG_a05_1_03bf6ae666_xqeyF.webp)
 
 Users can now personalize their media auto-launch experience per-app directly from the System Media Controls on the watch.
 
@@ -109,7 +109,7 @@ Developers with an existing implementation of [media apps that extend on the wat
 
 #### Seamless audio routing with the Remote Output Switcher
 
-![Remote Output Switcher (1).png](https://developer.android.com/static/blog/assets/Remote_Output_Switcher_1_1590390663_5sDKF.webp)
+![](https://developer.android.com/static/blog/assets/Remote_Output_Switcher_1_1590390663_5sDKF.webp)
 
 Managing audio output is now easier than ever with the new Remote Output Switcher integrated into the System Media Controls.
 

@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/console/publish
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 To ensure that Google Play Games Services are functioning correctly in your application, you
 should test your Play Games Services before publishing your game changes on Google
 Play.
@@ -13,7 +15,7 @@ Play.
 If your game is in an unpublished state, you must allowlist the user accounts
 that you want to grant access for testing. Otherwise, your testers will
 encounter OAuth and 404 errors when attempting to access the Play Games Services
-endpoints such as [platform authentication](https://developer.android.com/games/pgs/platform-authentication).
+endpoints such as [platform authentication](https://developer.android.com/games/pgs/platform-authentication.md.txt).
 
 > [!WARNING]
 > **Warning:** Remember to add **yourself** as a tester, or the Play Games SDK won't work for your user account.
@@ -86,7 +88,7 @@ To publish your Play Games Services changes:
 
 The data for listed testers for the game is not automatically deleted when you
 publish the game changes. To delete data for testers, use the
-[Play Games Services Management APIs](https://developer.android.com/games/pgs/management/management).
+[Play Games Services Management APIs](https://developer.android.com/games/pgs/management/management.md.txt).
 
 > [!NOTE]
 > **Note:** If you are using leaderboards and achievements in your game, these game features may not be immediately reflected under your game's listing in the Google Play Store until your users start earning achievements and posting scores.

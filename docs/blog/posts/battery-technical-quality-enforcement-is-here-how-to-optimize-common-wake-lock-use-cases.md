@@ -11,7 +11,7 @@ source: md.txt
 # Battery Technical Quality Enforcement is Here: How to Optimize Common Wake Lock Use Cases
 
 8 min read ![](https://developer.android.com/static/blog/assets/battery_Performance_08d6713f94_1XPiXj.webp) 04 Mar 2026 [![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp)](https://developer.android.com/blog/authors/alice-yuan.md.txt) [Alice Yuan](https://developer.android.com/blog/authors/alice-yuan.md.txt) Developer Relations Engineer, Android In recognition that excessive battery drain is top of mind for Android users, Google has been taking significant steps to help developers build more power-efficient apps. On **March 1st, 2026** , Google Play Store began rolling out the [wake lock technical quality treatments](https://android-developers.googleblog.com/2025/11/raising-bar-on-battery-performance.html) to improve battery drain. This treatment will roll out gradually to impacted apps over the following weeks. Apps that consistently exceed the "Excessive Partial Wake Lock" threshold in Android vitals may see tangible impacts on their store presence, including **warnings on their store listing** and exclusion from discovery surfaces such as recommendations.
-![appDetails.png](https://developer.android.com/static/blog/assets/app_Details_281748ed83_2vYf7g.webp)
+![](https://developer.android.com/static/blog/assets/app_Details_281748ed83_2vYf7g.webp)
 
 *Users may see a warning on your store listing if your app exceeds the bad behavior threshold. *
 

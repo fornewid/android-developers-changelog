@@ -82,7 +82,7 @@ fun ExpandableHorizontalFloatingToolbarSample() {
     }
 }
 ```
-![A scrollable list of items with an expanded horizontal floating toolbar near the bottom containing edit, favorite, add, and share icon buttons.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_expandablehorizontalfloatingtoolbar.png)
+![A scrollable list of items with a horizontal floating toolbar near the bottom collapsing and expanding as the list scrolls.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_expandablehorizontalfloatingtoolbar.png)
 
 <br />
 
@@ -132,7 +132,7 @@ fun ExpandableVerticalFloatingToolbarSample() {
     }
 }
 ```
-![A scrollable list of items with an expanded vertical floating toolbar along the right edge containing edit, favorite, add, and share icon buttons.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_expandableverticalfloatingtoolbar.png)
+![A scrollable list of items with a vertical floating toolbar along the right edge collapsing and expanding as the list scrolls.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_expandableverticalfloatingtoolbar.png)
 
 <br />
 
@@ -186,6 +186,6 @@ fun ScrollableHorizontalFloatingToolbarSample() {
     }
 }
 ```
-![A scrollable list of items with a horizontal floating toolbar near the bottom containing edit, favorite, add, and share icon buttons.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_scrollablehorizontalfloatingtoolbar.png)
+![A scrollable list of items with a horizontal floating toolbar near the bottom sliding off and back on screen as the list scrolls.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_scrollablehorizontalfloatingtoolbar.png)
 
 <br />

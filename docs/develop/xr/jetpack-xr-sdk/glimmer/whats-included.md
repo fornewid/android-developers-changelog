@@ -4,23 +4,26 @@ url: https://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer/whats-inclu
 source: md.txt
 ---
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Display Glasses [](https://developer.android.com/develop/xr/devices#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+> Documentation index: https://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer/llms.txt
+
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Display Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
 Jetpack Compose Glimmer is built on [Jetpack Compose](https://developer.android.com/compose) and includes
-composables, components, behaviors, and a theme that are [designed for AI
-glasses with a display](https://developer.android.com/design/ui/ai-glasses/guides/foundations/design-principles). With Glimmer, you can build native UI for display
-glasses using Compose, bringing your app experiences to life with less code,
-powerful tools, and intuitive Kotlin APIs.
+composables, components, behaviors, and a theme that are [designed for
+intelligent eyewear with a display](https://developer.android.com/design/ui/ai-glasses/guides/foundations/made-for-glasses), which are also called *display glasses*.
+With Glimmer, you can build native UI for display glasses using Compose,
+bringing your app experiences to life with less code, powerful tools, and
+intuitive Kotlin APIs.
 
 > [!TIP]
 > **Tip:** We released an agent skill to help you work with Jetpack Compose Glimmer. Try out the skill from the [Android skills repository](https://github.com/android/skills).
 
 ## Jetpack Compose Glimmer composables
 
-Jetpack Compose Glimmer provides [`@Composable`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/Composable) functions tailored for AI
-glasses displays, such as [`Text`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Text.composable), [`Button`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Button.composable), and [`ListItem`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/ListItem.composable). Here
+Jetpack Compose Glimmer provides [`@Composable`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/Composable.md.txt) functions tailored for
+display glasses, such as [`Text`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Text.composable.md.txt), [`Button`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Button.composable.md.txt), and [`ListItem`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/ListItem.composable.md.txt). Here
 are some unique characteristics of Jetpack Compose Glimmer composables:
 
 - **Simplified styling** : The `Surface` components, for example, default to black or transparent backgrounds for optical display optimization.
@@ -61,7 +64,7 @@ To learn more about using a specific component, see the following guides:
 - [Voice input indicator](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/voice-input-indicator)
 
 If one of these high-level components doesn't work for your use case, you can
-use a [`surface`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/surface.composable) to build a custom component. Surfaces are the most-basic
+use a [`surface`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/surface.composable.md.txt) to build a custom component. Surfaces are the most-basic
 building block in Jetpack Compose Glimmer---a blank canvas for any specific,
 custom designs or interactions that you want to build.
 
@@ -79,9 +82,9 @@ Jetpack Compose Glimmer's theme implements a simplified and optimized palette of
 colors, typography, and shapes. This promotes maximum visibility and conciseness
 for display glasses. All Jetpack Compose Glimmer components are designed for
 automatic integration with glasses-specific input methods. Jetpack Compose
-Glimmer's theme is exposed using the [`GlimmerTheme`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/GlimmerTheme) class.
+Glimmer's theme is exposed using the [`GlimmerTheme`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/GlimmerTheme.md.txt) class.
 
-Like other [themes in Jetpack Compose](https://developer.android.com/develop/ui/compose/designsystems/anatomy), `GlimmerTheme` includes several
+Like other [themes in Jetpack Compose](https://developer.android.com/develop/ui/compose/designsystems/anatomy.md.txt), `GlimmerTheme` includes several
 subsystems which are briefly outlined in the following sections along with their
 customizable attributes:
 
@@ -96,7 +99,7 @@ customizable attributes:
 
 Jetpack Compose Glimmer's [color system](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/colors) is designed for additive displays
 and real environments. Unlike standard Android themes, the `GlimmerTheme`
-[`Colors`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Colors) prioritize dark backgrounds with semi-transparency and vibrant
+[`Colors`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Colors.md.txt) prioritize dark backgrounds with semi-transparency and vibrant
 accents to ensure content is legible against unpredictable real-world lighting.
 
 The system uses a three-part palette with primary, secondary, and neutral
@@ -111,12 +114,12 @@ Jetpack Compose Glimmer's typography system includes various typography styles
 for legibility and conciseness on display glasses. These styles are designed to
 maximize contrast and improve text readability through bolder weights, wider
 letter spacing, and appropriate line heights. These styles are exposed through
-[`GlimmerTheme.typography`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Typography).
+[`GlimmerTheme.typography`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Typography.md.txt).
 ![](https://developer.android.com/static/images/design/ui/glasses/guides/glasses_styles_type_scale.png) **Figure 5.** An example of Jetpack Compose Glimmer's six typography styles.
 
 > [!TIP]
 > **Tip:** You can use [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex?query=google+sans), which is optimized for display glasses. For more information, see the section in the [text component
-> documentation](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/text#google-sans-flex). For custom fonts, see our [design guidance](https://developer.android.com/design/ui/ai-glasses/guides/styles/type#customize_fonts).
+> documentation](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/text#google-sans-flex). For custom fonts, see our [design guidance](https://developer.android.com/design/ui/ai-glasses/guides/styles/type.md.txt#customize_fonts).
 
 ### Component spacing values
 
@@ -130,7 +133,7 @@ the default sizing of most components.
 Jetpack Compose Glimmer's shape system defines a set of standard corner
 treatments and geometric forms for components, designed to create a consistent
 and minimalist visual language on display glasses UIs, with all shapes exposed
-through [`GlimmerTheme.shapes`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Shapes).
+through [`GlimmerTheme.shapes`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/Shapes.md.txt).
 ![](https://developer.android.com/static/images/design/ui/glasses/guides/glasses_style_shapes.webp) **Figure 6.** An example of large, medium, and small shapes in Jetpack Compose Glimmer.
 
 ### Depth effect levels
@@ -142,7 +145,7 @@ shadows. For most high-level components, such as list items, depth is
 automatically applied based on focus state. When a component is focused, it
 gains depth; when it loses focus, it returns to its normal state. However for
 working with custom components, you can use the `depthEffect` parameter on
-[`Modifier.surface`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/surface.composable#(androidx.compose.ui.Modifier).surface(kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.xr.glimmer.SurfaceDepthEffect,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.interaction.MutableInteractionSource)), or [`depthEffect`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/depthEffect.modifier).
+[`Modifier.surface`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/surface.composable.md.txt#(androidx.compose.ui.Modifier).surface(kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.xr.glimmer.SurfaceDepthEffect,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.interaction.MutableInteractionSource)), or [`depthEffect`](https://developer.android.com/reference/kotlin/androidx/xr/glimmer/depthEffect.modifier.md.txt).
 
 ### Icon sizes
 

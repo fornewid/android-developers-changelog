@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/openxr/spatial-containers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/openxr/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -43,7 +45,7 @@ apps:
 
 - **Moving and repositioning**: Users can grab a spatial container's system handle using hand gestures (such as pinching) or motion controllers to reposition it in 3D space.
 - **Minimizing and closing**: System window controls let users minimize or close individual spatial containers. When a user closes a container, the system notifies your app so it can clean up resources.
-- **Locking to the floor with scene understanding** : When your app declares and requests the [`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse) permission, the system automatically enables surface snapping so users can place and lock a spatial container to the physical floor without additional app configuration, as shown by the orange terrain container in Figure 1.
+- **Locking to the floor with scene understanding** : When your app declares and requests the [`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse) permission, the system automatically enables surface snapping so users can place and lock a spatial container to the physical floor without additional app configuration, as shown by the orange terrain container in Figure 1.
 - **Direct 3D interaction**: When a container is focused and interactive, users can interact directly with the 3D content inside the volume using hand tracking, eye gaze, or 6DoF controllers.
 
 ![A user interacting with a 3D duck inside a bounded blue spatial container using hand tracking.](https://developer.android.com/static/images/develop/xr/openxr/spatial-containers/fsm2.jpg) **Figure 2.** A user interacting with 3D content inside a bounded spatial container using hand tracking.
@@ -120,21 +122,23 @@ volumes, window controls, and spatial placement in Full Space Mode, and must set
 `android.window.PROPERTY_XR_ACTIVITY_START_MODE` to
 `XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED`:
 
-    <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-        <application ...>
-            <!-- Spatial Containers require Full Space Managed mode -->
-            <property
-                android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
-                android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED" />
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application ...>
+        <!-- Spatial Containers require Full Space Managed mode -->
+        <property
+            android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
+            android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED" />
 
-            <activity android:name=".MainActivity" ...>
-                <!-- Optional hint declaring which bounds modes the activity uses -->
-                <property
-                    android:name="org.khronos.openxr.PROPERTY_ACTIVITY_HINT_XR_SPATIAL_CONTAINER_USED_BOUNDS_MODES"
-                    android:value="XR_SPATIAL_CONTAINER_BOUNDS_MODE_BOUNDED_EXT|XR_SPATIAL_CONTAINER_BOUNDS_MODE_IMMERSIVE_EXT" />
-            </activity>
-        </application>
-    </manifest>
+        <activity android:name=".MainActivity" ...>
+            <!-- Optional hint declaring which bounds modes the activity uses -->
+            <property
+                android:name="org.khronos.openxr.PROPERTY_ACTIVITY_HINT_XR_SPATIAL_CONTAINER_USED_BOUNDS_MODES"
+                android:value="XR_SPATIAL_CONTAINER_BOUNDS_MODE_BOUNDED_EXT|XR_SPATIAL_CONTAINER_BOUNDS_MODE_IMMERSIVE_EXT" />
+        </activity>
+    </application>
+</manifest>
+```
 
 ### Declare and request feature-specific permissions
 
@@ -142,13 +146,15 @@ Creating and rendering a basic spatial container does not require dangerous
 runtime permissions. However, specific features require declaring and requesting
 the corresponding Android XR permissions:
 
-- To lock and anchor a spatial container to the physical floor using scene understanding, declare and request the dangerous [`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse) permission at runtime.
+- To lock and anchor a spatial container to the physical floor using scene understanding, declare and request the dangerous [`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse) permission at runtime.
 - To track the user's head pose in OpenXR, declare and request `android.permission.HEAD_TRACKING`.
 
-    <uses-permission android:name="android.permission.HEAD_TRACKING" />
-    <uses-permission android:name="android.permission.SCENE_UNDERSTANDING_COARSE" />
+```xml
+<uses-permission android:name="android.permission.HEAD_TRACKING" />
+<uses-permission android:name="android.permission.SCENE_UNDERSTANDING_COARSE" />
+```
 
-See [Understand permissions for XR](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse) for details on declaring and requesting
+See [Understand permissions for XR](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse) for details on declaring and requesting
 dangerous XR permissions at runtime.
 
 ## Enable Spatial Containers in your project
@@ -162,7 +168,7 @@ example for your preferred environment:
 **Prerequisites**
 
 - **Unity version** : Unity 6 [version 6000.0.58f2](https://unity.com/releases/editor/whats-new/6000.0.58f2) or higher.
-- **Project setup** : Complete all steps in the [Unity project setup](https://developer.android.com/develop/xr/unity/setup) guide.
+- **Project setup** : Complete all steps in the [Unity project setup](https://developer.android.com/develop/xr/unity/setup.md.txt) guide.
 - **Unity packages** : Install version 1.5.0 or higher of the [Android XR
   Extensions for Unity](https://github.com/android/android-xr-unity-package/releases) package.
 
@@ -174,27 +180,29 @@ example for your preferred environment:
    XR**.
 3. In the **OpenXR Feature Groups** list, enable **Spatial Container**.
 
-Use [`XRSpatialContainerFeature`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRSpatialContainerFeature) in C# to query bounds, respond to
+Use [`XRSpatialContainerFeature`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRSpatialContainerFeature.md.txt) in C# to query bounds, respond to
 container events, and switch between bounded and immersive modes:
 
-    void OnEnable()
-    {
-        XRSpatialContainerFeature.OnSpatialContainerBoundsChanged += OnBoundsChanged;
-    }
+```c#
+void OnEnable()
+{
+    XRSpatialContainerFeature.OnSpatialContainerBoundsChanged += OnBoundsChanged;
+}
 
-    private void OnBoundsChanged(Vector3 bounds, bool infiniteBounds)
-    {
-        float minScale = Mathf.Min(bounds.x, bounds.y, bounds.z);
-        transform.localScale = infiniteBounds ? Vector3.one : Vector3.one * minScale;
-    }
+private void OnBoundsChanged(Vector3 bounds, bool infiniteBounds)
+{
+    float minScale = Mathf.Min(bounds.x, bounds.y, bounds.z);
+    transform.localScale = infiniteBounds ? Vector3.one : Vector3.one * minScale;
+}
 
-    public void SetImmersiveMode(bool immersive)
-    {
-        XRSpatialContainerFeature.TryRequestBoundsMode(immersive);
-    }
+public void SetImmersiveMode(bool immersive)
+{
+    XRSpatialContainerFeature.TryRequestBoundsMode(immersive);
+}
+```
 
 For complete project setup steps, manifest configuration, and permission
-handling, see [Use Spatial Containers in Unity](https://developer.android.com/develop/xr/unity/spatial-containers).
+handling, see [Use Spatial Containers in Unity](https://developer.android.com/develop/xr/unity/spatial-containers.md.txt).
 
 ### Godot
 
@@ -216,69 +224,73 @@ handling, see [Use Spatial Containers in Unity](https://developer.android.com/de
 Use the `OpenXRSpatialContainerExtension` singleton in GDScript to respond
 to container bounds and mode changes:
 
-    func _ready() -> void:
-        if OpenXRSpatialContainerExtension.is_enabled():
-            OpenXRSpatialContainerExtension.spatial_container_bounds_changed.connect(
-                _on_bounds_changed
-            )
-
-    func _on_bounds_changed(_rid: RID, bounds: Vector3) -> void:
-        scale = Vector3.ONE * min(bounds.x, bounds.y, bounds.z)
-
-    func set_immersive_mode() -> void:
-        OpenXRSpatialContainerExtension.request_main_spatial_container_bounds_mode(
-            OpenXRSpatialContainerState.IMMERSIVE
+```gdscript
+func _ready() -> void:
+    if OpenXRSpatialContainerExtension.is_enabled():
+        OpenXRSpatialContainerExtension.spatial_container_bounds_changed.connect(
+            _on_bounds_changed
         )
 
+func _on_bounds_changed(_rid: RID, bounds: Vector3) -> void:
+    scale = Vector3.ONE * min(bounds.x, bounds.y, bounds.z)
+
+func set_immersive_mode() -> void:
+    OpenXRSpatialContainerExtension.request_main_spatial_container_bounds_mode(
+        OpenXRSpatialContainerState.IMMERSIVE
+    )
+```
+
 For complete project settings, export permissions, and GDScript examples,
-see [Use Spatial Containers in Godot](https://developer.android.com/develop/xr/godot/spatial-containers).
+see [Use Spatial Containers in Godot](https://developer.android.com/develop/xr/godot/spatial-containers.md.txt).
 
 ### OpenXR
 
 **Prerequisites**
 
 - **OpenXR version** : OpenXR 1.1 headers with [`XR_EXT_spatial_container`](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_spatial_container) and [`XR_EXT_spatial_container_self_rendering`](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_spatial_container_self_rendering).
-- **Manifest setup** : Configure your app manifest as described in [Get started with OpenXR for Android XR](https://developer.android.com/develop/xr/openxr/get-started), using `XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED`.
+- **Manifest setup** : Configure your app manifest as described in [Get started with OpenXR for Android XR](https://developer.android.com/develop/xr/openxr/get-started.md.txt), using `XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED`.
 
 Enable `XR_EXT_spatial_container` and
 `XR_EXT_spatial_container_self_rendering` when creating your `XrInstance`,
 then create and render your spatial container:
 
-    // 1. Enable the Spatial Container extensions during xrCreateInstance
-    const char* enabledExtensions[] = {
-        XR_EXT_SPATIAL_CONTAINER_EXTENSION_NAME,
-        XR_EXT_SPATIAL_CONTAINER_SELF_RENDERING_EXTENSION_NAME,
-    };
+```c++
+// 1. Enable the Spatial Container extensions during xrCreateInstance
+const char* enabledExtensions[] = {
+    XR_EXT_SPATIAL_CONTAINER_EXTENSION_NAME,
+    XR_EXT_SPATIAL_CONTAINER_SELF_RENDERING_EXTENSION_NAME,
+};
 
-    // 2. Configure and create a self-rendering spatial container
-    XrSpatialContainerConfigurationSelfRenderingEXT selfRenderingConfig{
-        .type = XR_TYPE_SPATIAL_CONTAINER_CONFIGURATION_SELF_RENDERING_EXT,
-        .next = nullptr,
-        .viewConfigurationType = XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO,
-        .suggestedBounds = {1.5f, 1.5f, 1.5f}, // Width, height, depth in meters
-    };
+// 2. Configure and create a self-rendering spatial container
+XrSpatialContainerConfigurationSelfRenderingEXT selfRenderingConfig{
+    .type = XR_TYPE_SPATIAL_CONTAINER_CONFIGURATION_SELF_RENDERING_EXT,
+    .next = nullptr,
+    .viewConfigurationType = XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO,
+    .suggestedBounds = {1.5f, 1.5f, 1.5f}, // Width, height, depth in meters
+};
 
-    XrSpatialContainerCreateInfoEXT createInfo{
-        .type = XR_TYPE_SPATIAL_CONTAINER_CREATE_INFO_EXT,
-        .next = &selfRenderingConfig,
-        .spatialContainerConfig =
-            reinterpret_cast<const XrSpatialContainerConfigurationBaseHeaderEXT*>(
-                &selfRenderingConfig),
-    };
+XrSpatialContainerCreateInfoEXT createInfo{
+    .type = XR_TYPE_SPATIAL_CONTAINER_CREATE_INFO_EXT,
+    .next = &selfRenderingConfig,
+    .spatialContainerConfig =
+        reinterpret_cast<const XrSpatialContainerConfigurationBaseHeaderEXT*>(
+            &selfRenderingConfig),
+};
 
-    XrSpatialContainerEXT spatialContainer = XR_NULL_HANDLE;
-    xrCreateSpatialContainerEXT(session, &createInfo, &spatialContainer);
+XrSpatialContainerEXT spatialContainer = XR_NULL_HANDLE;
+xrCreateSpatialContainerEXT(session, &createInfo, &spatialContainer);
 
-    // 3. Request bounded mode and make the container visible
-    xrRequestSpatialContainerBoundsModeEXT(
-        spatialContainer, XR_SPATIAL_CONTAINER_BOUNDS_MODE_BOUNDED_EXT);
-    xrRequestSpatialContainerVisibilityEXT(spatialContainer, XR_TRUE);
+// 3. Request bounded mode and make the container visible
+xrRequestSpatialContainerBoundsModeEXT(
+    spatialContainer, XR_SPATIAL_CONTAINER_BOUNDS_MODE_BOUNDED_EXT);
+xrRequestSpatialContainerVisibilityEXT(spatialContainer, XR_TRUE);
+```
 
 ## See also
 
-- [Use Spatial Containers in Unity](https://developer.android.com/develop/xr/unity/spatial-containers)
-- [Use Spatial Containers in Godot](https://developer.android.com/develop/xr/godot/spatial-containers)
-- [Understand permissions for XR](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse)
+- [Use Spatial Containers in Unity](https://developer.android.com/develop/xr/unity/spatial-containers.md.txt)
+- [Use Spatial Containers in Godot](https://developer.android.com/develop/xr/godot/spatial-containers.md.txt)
+- [Understand permissions for XR](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse)
 
 *** ** * ** ***
 

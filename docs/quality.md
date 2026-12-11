@@ -75,7 +75,11 @@ Quality guidelines for Google Play Games on PC. [View guidelines](http://develop
 
 ### [Wear OS](http://developer.android.com/docs/quality-guidelines/wear-app-quality.md.txt)
 
-Quality guidelines for Wear apps and watch faces. [View guidelines](http://developer.android.com/docs/quality-guidelines/wear-app-quality.md.txt) [![](http://developer.android.com/static/images/quality/icons/tv.svg)](http://developer.android.com/docs/quality-guidelines/tv-app-quality.md.txt)
+Quality guidelines for Wear apps and watch faces. [View guidelines](http://developer.android.com/docs/quality-guidelines/wear-app-quality.md.txt) [![](http://developer.android.com/static/images/picto-icons/xr-2.svg)](http://developer.android.com/docs/quality-guidelines/android-xr.md.txt)
+
+### [Android XR](http://developer.android.com/docs/quality-guidelines/android-xr.md.txt)
+
+Quality guidelines for immersive and augmented app experiences on Android XR. [View guidelines](http://developer.android.com/docs/quality-guidelines/android-xr.md.txt) [![](http://developer.android.com/static/images/quality/icons/tv.svg)](http://developer.android.com/docs/quality-guidelines/tv-app-quality.md.txt)
 
 ### [Android TV](http://developer.android.com/docs/quality-guidelines/tv-app-quality.md.txt)
 

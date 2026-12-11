@@ -44,19 +44,19 @@ The beauty of this API lies in its simplicity for the end user. Instead of hunti
 ### **Use case 1. Sign up**
 
 Accelerate onboarding by fetching a verified email the moment the user taps "Sign up". We strongly recommend you pair the verified email retrieval with passkey creation, also part of the Credential Manager API:
-![UseCase1.png](https://developer.android.com/static/blog/assets/Use_Case1_01f7f551f9_2tddfP.webp)
+![](https://developer.android.com/static/blog/assets/Use_Case1_01f7f551f9_2tddfP.webp)
 
 *Note: You can also fetch other unverified fields such as a user's given name, family name, name, profile picture and the hosted domain connected with the verified email.*
 
 ### **Use case 2. Account recovery**
 
 Eliminate the frustration of users hunting for recovery codes in their spam folders by allowing them to recover their account using the verified email securely stored on their device:
-![UseCase2.png](https://developer.android.com/static/blog/assets/Use_Case2_65aec97666_1ejNY4.webp)
+![](https://developer.android.com/static/blog/assets/Use_Case2_65aec97666_1ejNY4.webp)
 
 ### **Use case 3. Re-authentication for sensitive actions**
 
 Protect sensitive user actions, such as changing settings or updating profile details, by requiring a quick re-authentication step. Instead of an OTP, you can provide a low-friction verification using the device's verified email:
-![UseCase3.png](https://developer.android.com/static/blog/assets/Use_Case3_ea0ca9b117_Wt18Y.webp)
+![](https://developer.android.com/static/blog/assets/Use_Case3_ea0ca9b117_Wt18Y.webp)
 
 ### **Important Considerations**
 

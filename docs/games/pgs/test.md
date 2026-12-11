@@ -4,13 +4,15 @@ url: https://developer.android.com/games/pgs/test
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 To check that Google Play Games Services (PGS) are functioning correctly in your application,
 test your Google Play Games Services before publishing your game changes on Google Play.
 
 If your game is in an unpublished state, you must allowlist the user accounts
 that you want to grant access for testing. Otherwise, your testers
 encounter OAuth and 404 errors when attempting to access the Google Play Games Services
-endpoints such as [sign-in](https://developer.android.com/games/pgs/android/android-signin).
+endpoints such as [sign-in](https://developer.android.com/games/pgs/android/android-signin.md.txt).
 
 > [!WARNING]
 > **Warning:** Remember to add **yourself** as a tester so that the Play Games SDK works for your user account, too.

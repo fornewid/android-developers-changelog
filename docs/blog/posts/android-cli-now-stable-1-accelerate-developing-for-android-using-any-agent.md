@@ -22,16 +22,16 @@ If you're already using Android CLI and want to jump into using all the new feat
 [Google Antigravity](https://antigravity.google/) now includes an optional bundle of Android resources---including the Android CLI and skills---that you can install. You can either install the bundle during onboarding after installation, or later from the **Settings \> Customizations \> Build With Google Plugins** menu.
 
 This provides Antigravity with all the powerful tools and knowledge of Android CLI, enabling it to perform the core tasks necessary for Android app development more easily and efficiently---from creating projects to deploying your app on a new Android virtual device.
-![agy-android-cli.png](https://developer.android.com/static/blog/assets/agy_android_cli_668b5f6f18_ZsUT82.webp)
+![](https://developer.android.com/static/blog/assets/agy_android_cli_668b5f6f18_ZsUT82.webp)
 
 ### Unlocking Android Studio capabilities for any agent
 
 Android CLI provides a lightweight interface for AI Agents to perform tasks and retrieve knowledge about Android development. However, there's benefits to specialization --- Android Studio contains over a decade of Android expertise, built to handle even the most complex Android projects. This includes Android Studio's powerful static analysis engine, refactoring tools, dependency management, UI design and rendering libraries, and more. AI Agents can now tap into Android Studio's tools to gain many of these same capabilities.
-![agy-android-studio.png](https://developer.android.com/static/blog/assets/agy_android_studio_a1414d1291_1fqoBh.webp)
+![](https://developer.android.com/static/blog/assets/agy_android_studio_a1414d1291_1fqoBh.webp)
 
 The latest version of Android CLI introduces the new `android studio` command. This enables the agent of your choice to leverage the deep, contextual capabilities of Android Studio to better understand and perform actions on an open Android project. By running Android Studio alongside your preferred agent with Android CLI, your agent's tasks can more efficiently navigate the codebase to produce more precise code changes. And, when you use Android CLI to create and iterate on your project, transitioning to Android Studio is much easier, so that you can use the purpose built tools---such as, performance profilers, Compose Previews, and Android Device Streaming---to get that production-grade polish.
 
-When you have a project open in the latest [preview version](https://developer.android.com/studio/preview.md.txt) of Android Studio Quail, you (or your agent) can run the following command to check whether Android CLI has a connection established with your open project:
+When you have a project open in the latest [preview version](https://developer.android.com/studio/preview) of Android Studio Quail, you (or your agent) can run the following command to check whether Android CLI has a connection established with your open project:
 
 ```
 $ android studio check
@@ -72,10 +72,10 @@ We've also updated the installation to a user-local directory, by default. You c
 
 ### Support for Journeys
 
-![android-cli-write-journey.png](https://developer.android.com/static/blog/assets/android_cli_write_journey_3dd0275369_ZCwIlW.webp)
+![](https://developer.android.com/static/blog/assets/android_cli_write_journey_3dd0275369_ZCwIlW.webp)
 
 We are also introducing support for [Journeys](https://developer.android.com/tools/agents/android-cli/journeys.md.txt). With Journeys tools and skills included with Android CLI, any agent of your choice can now create and run Journeys---which are natural language descriptions of user journeys for your app that are saved directly to your project.
-![android-cli-journey-run.gif](https://developer.android.com/static/blog/assets/android_cli_journey_run_ff5ebd47bc_ZeWFfc.webp)
+![](https://developer.android.com/static/blog/assets/android_cli_journey_run_ff5ebd47bc_ZeWFfc.webp)
 
 Agents can run these journeys using the Android CLI to navigate your app exactly like a user would. This unlocks entirely new ways to test, validate, or collect data across the critical experiences of your app, all driven by natural language and executed by your agent.
 
@@ -105,7 +105,7 @@ Once you've found the right skill, install it to your environment by running:
 
 ### Get started today
 
-To download the stable 1.0 release of the Android CLI, explore the new tools, and browse the complete documentation, head over to [d.android.com/tools/agents](https://developer.android.com/tools/agents.md.txt) today! Also, make sure you update to the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt) to unlock the latest features that Android CLI offers. We can't wait to see what you build with Android CLI 1.0 and how these new features supercharge your daily workflows. Join our vibrant community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [Medium](https://medium.com/androiddevelopers), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), or [X](https://twitter.com/androidstudio) and share your feedback.
+To download the stable 1.0 release of the Android CLI, explore the new tools, and browse the complete documentation, head over to [d.android.com/tools/agents](https://developer.android.com/tools/agents.md.txt) today! Also, make sure you update to the [latest preview version of Android Studio](https://developer.android.com/studio/preview) to unlock the latest features that Android CLI offers. We can't wait to see what you build with Android CLI 1.0 and how these new features supercharge your daily workflows. Join our vibrant community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [Medium](https://medium.com/androiddevelopers), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), or [X](https://twitter.com/androidstudio) and share your feedback.
 
 Explore this announcement and all Google I/O 2026 updates on [io.google.](https://io.google/2026/?utm_source=blogpost&utm_medium=pr&utm_campaign=devblogs&utm_content)
 - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)

@@ -34,7 +34,7 @@ Zoho, like many organizations, aimed to improve authentication security and user
 Passkeys were implemented in Zoho's apps to address authentication challenges by offering a password-less approach that significantly improves security and user experience. This solution leverages phishing-resistant authentication, cloud-synchronized credentials for effortless cross-device access, and biometrics (such as a fingerprint or facial recognition), PIN, or pattern for secure logins, thereby reducing the vulnerabilities and inconveniences associated with traditional passwords.
 
 By adopting passkeys with Credential Manager, Zoho cut login times by **up to 6x** , slashed password-related support costs, and saw **strong** user adoption -- **doubling** passkey sign-ins in 4 months with **31% MoM growth** . Zoho users now enjoy **faster, easier logins and phishing-resistant security**.
-![ANDDM_Zoho_Quote_fabrice.png](https://developer.android.com/static/blog/assets/ANDDM_Zoho_Quote_fabrice_356f884394_ZDaFLt.webp)
+![](https://developer.android.com/static/blog/assets/ANDDM_Zoho_Quote_fabrice_356f884394_ZDaFLt.webp)
 
 ## Implementation with Credential Manager on Android
 
@@ -46,7 +46,7 @@ Implementing passkeys at Zoho required both client-side and server-side adjustme
 
 ### Passkey creation
 
-![passkey.png](https://developer.android.com/static/blog/assets/passkey_45c3050ce8_1uLcnq.webp)
+![](https://developer.android.com/static/blog/assets/passkey_45c3050ce8_1uLcnq.webp)
 
 To [create a passkey](https://developer.android.com/identity/sign-in/credential-manager#registration-flows), the app first retrieves configuration details from Zoho's server. This process includes a unique verification, such as a fingerprint or facial recognition. This verification data, formatted as a `requestJson` string), is used by the app to build a `CreatePublicKeyCredentialRequest`. The app then calls the `credentialManager.createCredential` method, which prompts the user to authenticate using their device screen lock (biometrics, fingerprint, PIN, etc.).
 
@@ -268,7 +268,7 @@ Continue reading
   ## [How WhatsApp Upgraded to Secure, Seamless Sign-In for 1 Billion Users with Passkeys](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt)
 
   [arrow_forward](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt) WhatsApp is the world's largest messaging platform, serving billions of users globally. It is the default communication tool for people across diverse regions, connecting users through private, reliable, and secure messaging.
-  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Jain](https://developer.android.com/blog/authors/blog-author.md.txt) • 8 min read
+  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Manuja](https://developer.android.com/blog/authors/mayank-manuja.md.txt) • 8 min read
   - [#Passkeys](https://developer.android.com/blog/topics/passkeys.md.txt)
 - [![View Niharika Arora's profile](https://developer.android.com/static/blog/assets/niharika_2910f6d612_Z1FQFmj.webp)](https://developer.android.com/blog/authors/niharika-arora.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) 18 Nov 2025 18 Nov 2025 ![](https://developer.android.com/static/blog/assets/uber_Credentials_12e7f1f5c4_Z2c5PaI.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 

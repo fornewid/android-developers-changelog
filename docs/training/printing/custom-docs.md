@@ -28,37 +28,15 @@ of the `PrintManager` class. This class allows you to initialize a print job
 and begin the printing lifecycle. The following code example shows how to get the print manager
 and start the printing process.
 
-### Kotlin
-
 ```kotlin
 private fun doPrint() {
-    activity?.also { context ->
-        // Get a PrintManager instance
-        val printManager = context.getSystemService(Context.PRINT_SERVICE) as PrintManager
-        // Set job name, which will be displayed in the print queue
-        val jobName = "${context.getString(R.string.app_name)} Document"
-        // Start a print job, passing in a PrintDocumentAdapter implementation
-        // to handle the generation of a print document
-        printManager.print(jobName, MyPrintDocumentAdapter(context), null)
-    }
-}
-```
-
-### Java
-
-```java
-private void doPrint() {
-    // Get a PrintManager instance
-    PrintManager printManager = (PrintManager) getActivity()
-            .getSystemService(Context.PRINT_SERVICE);
-
-    // Set job name, which will be displayed in the print queue
-    String jobName = getActivity().getString(R.string.app_name) + " Document";
-
+    // Get a PrintManager instance.
+    val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
+    // Set job name, which will be displayed in the print queue.
+    val jobName = "${getString(R.string.app_name)} Document"
     // Start a print job, passing in a PrintDocumentAdapter implementation
-    // to handle the generation of a print document
-    printManager.print(jobName, new MyPrintDocumentAdapter(getActivity()),
-            null); //
+    // to handle the generation of a print document.
+    printManager.print(jobName, MyPrintDocumentAdapter(this), null)
 }
 ```
 
@@ -113,78 +91,39 @@ the adapter makes these calculations and provides information about the expected
 print job in a `PrintDocumentInfo` class, including the number of pages and
 content type. The following code example shows a basic implementation of the `onLayout()` method for a `PrintDocumentAdapter`:
 
-### Kotlin
-
 ```kotlin
 override fun onLayout(
-        oldAttributes: PrintAttributes?,
-        newAttributes: PrintAttributes,
-        cancellationSignal: CancellationSignal?,
-        callback: LayoutResultCallback,
-        extras: Bundle?
+    oldAttributes: PrintAttributes?,
+    newAttributes: PrintAttributes,
+    cancellationSignal: CancellationSignal?,
+    callback: LayoutResultCallback,
+    extras: Bundle?
 ) {
-    // Create a new PdfDocument with the requested page attributes
-    pdfDocument = PrintedPdfDocument(activity, newAttributes)
+    // Create a new PdfDocument with the requested page attributes.
+    pdfDocument = PrintedPdfDocument(context, newAttributes)
 
-    // Respond to cancellation request
+    // Respond to cancellation request.
     if (cancellationSignal?.isCanceled == true) {
         callback.onLayoutCancelled()
         return
     }
 
-    // Compute the expected number of printed pages
+    // Compute the expected number of printed pages.
     val pages = computePageCount(newAttributes)
 
     if (pages > 0) {
-        // Return print information to print framework
+        // Return print information to print framework.
         PrintDocumentInfo.Builder("print_output.pdf")
-                .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                .setPageCount(pages)
-                .build()
-                .also { info ->
-                    // Content layout reflow is complete
-                    callback.onLayoutFinished(info, true)
-                }
+            .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+            .setPageCount(pages)
+            .build()
+            .also { info ->
+                // Content layout reflow is complete.
+                callback.onLayoutFinished(info, true)
+            }
     } else {
-        // Otherwise report an error to the print framework
+        // Otherwise report an error to the print framework.
         callback.onLayoutFailed("Page count calculation failed.")
-    }
-}
-```
-
-### Java
-
-```java
-@Override
-public void onLayout(PrintAttributes oldAttributes,
-                     PrintAttributes newAttributes,
-                     CancellationSignal cancellationSignal,
-                     LayoutResultCallback callback,
-                     Bundle metadata) {
-    // Create a new PdfDocument with the requested page attributes
-    pdfDocument = new PrintedPdfDocument(getActivity(), newAttributes);
-
-    // Respond to cancellation request
-    if (cancellationSignal.isCanceled() ) {
-        callback.onLayoutCancelled();
-        return;
-    }
-
-    // Compute the expected number of printed pages
-    int pages = computePageCount(newAttributes);
-
-    if (pages > 0) {
-        // Return print information to print framework
-        PrintDocumentInfo info = new PrintDocumentInfo
-                .Builder("print_output.pdf")
-                .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                .setPageCount(pages)
-                .build();
-        // Content layout reflow is complete
-        callback.onLayoutFinished(info, true);
-    } else {
-        // Otherwise report an error to the print framework
-        callback.onLayoutFailed("Page count calculation failed.");
     }
 }
 ```
@@ -207,41 +146,20 @@ How you calculate this number is highly dependent on how your application lays o
 printing. The following code example shows an implementation where the number of pages is
 determined by the print orientation:
 
-### Kotlin
-
 ```kotlin
 private fun computePageCount(printAttributes: PrintAttributes): Int {
-    var itemsPerPage = 4 // default item count for portrait mode
+    var itemsPerPage = 4 // default item count for portrait mode.
 
     val pageSize = printAttributes.mediaSize
-    if (!pageSize.isPortrait) {
-        // Six items per page in landscape orientation
+    if (pageSize?.isPortrait == false) {
+        // Six items per page in landscape orientation.
         itemsPerPage = 6
     }
 
-    // Determine number of print items
+    // Determine number of print items.
     val printItemCount: Int = getPrintItemCount()
 
     return Math.ceil((printItemCount / itemsPerPage.toDouble())).toInt()
-}
-```
-
-### Java
-
-```java
-private int computePageCount(PrintAttributes printAttributes) {
-    int itemsPerPage = 4; // default item count for portrait mode
-
-    MediaSize pageSize = printAttributes.getMediaSize();
-    if (!pageSize.isPortrait()) {
-        // Six items per page in landscape orientation
-        itemsPerPage = 6;
-    }
-
-    // Determine number of print items
-    int printItemCount = getPrintItemCount();
-
-    return (int) Math.ceil(printItemCount / itemsPerPage);
 }
 ```
 
@@ -268,14 +186,12 @@ essentially caching the previously written print document and improving performa
 
 The following sample demonstrates the basic mechanics of this process using the `PrintedPdfDocument` class to create a PDF file:
 
-### Kotlin
-
 ```kotlin
 override fun onWrite(
-        pageRanges: Array<out PageRange>,
-        destination: ParcelFileDescriptor,
-        cancellationSignal: CancellationSignal?,
-        callback: WriteResultCallback
+    pageRanges: Array<out PageRange>,
+    destination: ParcelFileDescriptor,
+    cancellationSignal: CancellationSignal?,
+    callback: WriteResultCallback
 ) {
     // Iterate over each page of the document,
     // check if it's in the output range.
@@ -287,7 +203,7 @@ override fun onWrite(
             writtenPagesArray.append(writtenPagesArray.size(), i)
             pdfDocument?.startPage(i)?.also { page ->
 
-                // check for cancellation
+                // check for cancellation.
                 if (cancellationSignal?.isCanceled == true) {
                     callback.onWriteCancelled()
                     pdfDocument?.close()
@@ -295,7 +211,7 @@ override fun onWrite(
                     return
                 }
 
-                // Draw page content for printing
+                // Draw page content for printing.
                 drawPage(page)
 
                 // Rendering is complete, so page can be finalized.
@@ -304,7 +220,7 @@ override fun onWrite(
         }
     }
 
-    // Write PDF document to file
+    // Write PDF document to file.
     try {
         pdfDocument?.writeTo(FileOutputStream(destination.fileDescriptor))
     } catch (e: IOException) {
@@ -315,63 +231,10 @@ override fun onWrite(
         pdfDocument = null
     }
     val writtenPages = computeWrittenPages()
-    // Signal the print framework the document is complete
+    // Signal the print framework the document is complete.
     callback.onWriteFinished(writtenPages)
 
-    ...
-}
-```
-
-### Java
-
-```java
-@Override
-public void onWrite(final PageRange[] pageRanges,
-                    final ParcelFileDescriptor destination,
-                    final CancellationSignal cancellationSignal,
-                    final WriteResultCallback callback) {
-    // Iterate over each page of the document,
-    // check if it's in the output range.
-    for (int i = 0; i < totalPages; i++) {
-        // Check to see if this page is in the output range.
-        if (containsPage(pageRanges, i)) {
-            // If so, add it to writtenPagesArray. writtenPagesArray.size()
-            // is used to compute the next output page index.
-            writtenPagesArray.append(writtenPagesArray.size(), i);
-            PdfDocument.Page page = pdfDocument.startPage(i);
-
-            // check for cancellation
-            if (cancellationSignal.isCanceled()) {
-                callback.onWriteCancelled();
-                pdfDocument.close();
-                pdfDocument = null;
-                return;
-            }
-
-            // Draw page content for printing
-            drawPage(page);
-
-            // Rendering is complete, so page can be finalized.
-            pdfDocument.finishPage(page);
-        }
-    }
-
-    // Write PDF document to file
-    try {
-        pdfDocument.writeTo(new FileOutputStream(
-                destination.getFileDescriptor()));
-    } catch (IOException e) {
-        callback.onWriteFailed(e.toString());
-        return;
-    } finally {
-        pdfDocument.close();
-        pdfDocument = null;
-    }
-    PageRange[] writtenPages = computeWrittenPages();
-    // Signal the print framework the document is complete
-    callback.onWriteFinished(writtenPages);
-
-    ...
+    // ...
 }
 ```
 
@@ -405,13 +268,11 @@ elements on the printed page using the `Canvas` draw methods. The following
 example code demonstrates how to draw some simple elements on a PDF document page using these
 methods:
 
-### Kotlin
-
 ```kotlin
 private fun drawPage(page: PdfDocument.Page) {
     page.canvas.apply {
 
-        // units are in points (1/72 of an inch)
+        // units are in points (1/72 of an inch).
         val titleBaseLine = 72f
         val leftMargin = 54f
 
@@ -426,29 +287,6 @@ private fun drawPage(page: PdfDocument.Page) {
         paint.color = Color.BLUE
         drawRect(100f, 100f, 172f, 172f, paint)
     }
-}
-```
-
-### Java
-
-```java
-private void drawPage(PdfDocument.Page page) {
-    Canvas canvas = page.getCanvas();
-
-    // units are in points (1/72 of an inch)
-    int titleBaseLine = 72;
-    int leftMargin = 54;
-
-    Paint paint = new Paint();
-    paint.setColor(Color.BLACK);
-    paint.setTextSize(36);
-    canvas.drawText("Test Title", leftMargin, titleBaseLine, paint);
-
-    paint.setTextSize(11);
-    canvas.drawText("Test paragraph", leftMargin, titleBaseLine + 25, paint);
-
-    paint.setColor(Color.BLUE);
-    canvas.drawRect(100, 100, 172, 172, paint);
 }
 ```
 

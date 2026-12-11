@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/integrate-gamestats
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This document explains how to integrate Game Stats into your game using the
 Google Play Console. It covers the essential CSV and ZIP files formats, and
 describes how to create, import, and manage them.
@@ -13,8 +15,8 @@ describes how to create, import, and manage them.
 There are two ways to add events for the first time using the
 Google Play Console:
 
-- [Create an event](https://developer.android.com/games/pgs/integrate-gamestats#create-events): Add one event at a time.
-- [Import events](https://developer.android.com/games/pgs/integrate-gamestats#import-events): Import multiple events.
+- [Create an event](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#create-events): Add one event at a time.
+- [Import events](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#import-events): Import multiple events.
 
 ### Create an event
 
@@ -29,19 +31,19 @@ To create an event for a game, complete these steps:
 
 To add multiple events to your game at once, use the following steps:
 
-1. Create the events CSV file [PlayerGameEvent.csv](https://developer.android.com/games/pgs/integrate-gamestats#player-game-event-format).
+1. Create the events CSV file [PlayerGameEvent.csv](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#player-game-event-format).
 2. In the [Google Play Console](https://play.google.com/console), select a game.
 3. In the **Play Games Services - Game Stats** page (**Grow users \> Play Games Services \> Setup and management \> Game Stats** ), select **Add an event \> Import via CSV**.
 4. In the **Events configuration** page, drop the CSV file to upload.
-5. After you create an event, [set up stats](https://developer.android.com/games/pgs/integrate-gamestats#set-up-stats).
+5. After you create an event, [set up stats](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#set-up-stats).
 
 ## Create or import stats
 
 There are two ways to add stats for the first time using the
 Google Play Console:
 
-- [Create a stat](https://developer.android.com/games/pgs/integrate-gamestats#create-stats): Add one stat at a time.
-- [Import stats](https://developer.android.com/games/pgs/integrate-gamestats#import-stats): Import multiple stats.
+- [Create a stat](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#create-stats): Add one stat at a time.
+- [Import stats](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#import-stats): Import multiple stats.
 
 ### Create a stat
 
@@ -57,7 +59,7 @@ To create a stat for a game, complete these steps:
 
 To import stats, follow these steps:
 
-1. Create the ZIP file containing stats, localizations, and icon files according to the [ZIP file guidelines for stats](https://developer.android.com/games/pgs/integrate-gamestats#zip-file-stats-config).
+1. Create the ZIP file containing stats, localizations, and icon files according to the [ZIP file guidelines for stats](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#zip-file-stats-config).
 2. In the [Google Play Console](https://play.google.com/console), select a game.
 3. In the **Play Games Services - Game Stats** page (**Grow users \> Play Games Services \> Setup and management \> Game Stats** ), select **Add a stat \> Import via ZIP**.
 4. In the **Game Stats configuration** page, drop the ZIP file to upload.
@@ -75,7 +77,7 @@ To verify that the Game Stats work as intended, follow the steps to test them:
 
 To verify that the Game Stats work as designed, turn on logs in your device:
 
-1. [Enable adb debugging on your device](https://developer.android.com/tools/adb#Enabling) and run the
+1. [Enable adb debugging on your device](https://developer.android.com/tools/adb.md.txt#Enabling) and run the
    following commands in a terminal:
 
    ```bash
@@ -196,10 +198,10 @@ table for the precise filenames to use in your ZIP file:
 | Filename | Required or Optional | Accepted values |
 | Filename | Required or Optional | Accepted values |
 |---|---|---|
-| [`RepetitiveStatsConfig.csv`](https://developer.android.com/games/pgs/integrate-gamestats#repetitive-stats-config-format) | Required | A repetitive stat represents regularly occurring in-game actions performed by players. |
-| [`ProgressionStatConfig.csv`](https://developer.android.com/games/pgs/integrate-gamestats#progression-stat-config-format) | Required | A progression stat represents a player's progress in a game. |
-| [`StatLocalizations.csv`](https://developer.android.com/games/pgs/integrate-gamestats#statlocalizations-csv-format) | Optional | Provides translations for Game Stats names and descriptions. |
-| [Icon files](https://developer.android.com/games/pgs/integrate-gamestats#icon-files) | Required | Icons in 512 x 512 PNG, JPEG, or JPG format. |
+| [`RepetitiveStatsConfig.csv`](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#repetitive-stats-config-format) | Required | A repetitive stat represents regularly occurring in-game actions performed by players. |
+| [`ProgressionStatConfig.csv`](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#progression-stat-config-format) | Required | A progression stat represents a player's progress in a game. |
+| [`StatLocalizations.csv`](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#statlocalizations-csv-format) | Optional | Provides translations for Game Stats names and descriptions. |
+| [Icon files](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#icon-files) | Required | Icons in 512 x 512 PNG, JPEG, or JPG format. |
 
 The ZIP file must meet the following requirements:
 
@@ -225,12 +227,12 @@ These fields are described in the following table:
 | CSV column headers | Required or Optional | Accepted values |
 |---|---|---|
 | Stat Id | Required | Maximum of 100 characters Must consist only of letters, numbers, and underscores. Must be unique across all stats in the game. |
-| Event Name | Required | Maximum of 50 characters Must reference the Event Name defined in the [PlayerGameEvent.csv format](https://developer.android.com/games/pgs/integrate-gamestats#player-game-event-format). |
+| Event Name | Required | Maximum of 50 characters Must reference the Event Name defined in the [PlayerGameEvent.csv format](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#player-game-event-format). |
 | Event Property Name | Required | Maximum of 50 characters |
 | Stat Display Name | Required | Maximum of 50 characters Default display name for the stat (default locale). Must be unique across stats. |
 | Stat Description | Required | Maximum of 500 characters Default description for the stat. |
 | Aggregation Type | Required | Maximum of 50 characters SUM, MAX, MIN, COUNT. |
-| Filter Property | Optional | Maximum of 50 characters Must be a Property Name defined in the [PlayerGameEvent.csv](https://developer.android.com/games/pgs/integrate-gamestats#player-game-event-format). |
+| Filter Property | Optional | Maximum of 50 characters Must be a Property Name defined in the [PlayerGameEvent.csv](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#player-game-event-format). |
 | Filter Operator | Optional | `=, !=, >, <, >=, <=` Filter comparison operators. |
 | Filter Value | Optional | Compared with the Filter Property. Filter value must be `INT64, DOUBLE, BOOL, STRING`. |
 | Is Competitive | Required | `true, false` |
@@ -267,7 +269,7 @@ These fields are described in the following table:
 | CSV column headers | Required or Optional | Accepted values |
 |---|---|---|
 | Stat Id | Required | Maximum of 100 characters Must consist only of letters, numbers, and underscores. Must be unique across all stats in the game. |
-| Event Property Name | Required | Maximum of 50 characters Must be a Property Name defined in the [PlayerGameEvent.csv](https://developer.android.com/games/pgs/integrate-gamestats#player-game-event-format). |
+| Event Property Name | Required | Maximum of 50 characters Must be a Property Name defined in the [PlayerGameEvent.csv](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#player-game-event-format). |
 | Stat Display Name | Required | Must be a unique name. |
 | Stat Description | Required | Maximum of 50 characters Default description for the stat. |
 | Icon File Name | Required | Filename of the icon image included in the root of the ZIP file. Can't conflict with icon file names used in repetitive stats. |
@@ -294,7 +296,7 @@ These fields are described in the following table:
 |---|---|---|
 | Stat Id | Required | Maximum of 100 characters Must consist only of letters, numbers, and underscores. Must be unique across all stats in the game. |
 | Stat Display Name | Required | Must be a unique name. |
-| Locale | Required | The locale code such as en-US. [Add translations](https://developer.android.com/games/pgs/console/enable-features#add_translations) for your game before specifying a locale. Note that you can't specify the default locale. Supported locale codes can be found in the list of [supported languages](https://support.google.com/googleplay/android-developer/table/4419860). |
+| Locale | Required | The locale code such as en-US. [Add translations](https://developer.android.com/games/pgs/console/enable-features.md.txt#add_translations) for your game before specifying a locale. Note that you can't specify the default locale. Supported locale codes can be found in the list of [supported languages](https://support.google.com/googleplay/android-developer/table/4419860). |
 | Localized Stat Display Name | Optional | Maximum 50 characters. Translated stat display name for the given locale. |
 | Localized Stat Description | Optional | Maximum 500 characters. Translated stat description for the given locale. |
 

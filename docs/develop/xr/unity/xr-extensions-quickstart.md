@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unity/xr-extensions-quickstart
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -18,7 +20,7 @@ for Unity package and then configuring the face tracking sample.
 ## Prerequisites
 
 Before completing these steps, make sure you've completed the steps described in
-[Unity project setup](https://developer.android.com/develop/xr/unity/setup).
+[Unity project setup](https://developer.android.com/develop/xr/unity/setup.md.txt).
 
 ## Import packages
 
@@ -32,8 +34,9 @@ To load a Unity Package Manager package from a Git URL:
    ![Example of the Install package from git URL button in the UI](https://developer.android.com/static/images/develop/xr/unity/xr-extensions-quickstart/add-menu.png)
 5. Enter the following URL:
 
-       https://github.com/android/android-xr-unity-package.git
-
+   ```text
+   https://github.com/android/android-xr-unity-package.git
+   ```
 6. Select **Install**.
 
 ## Configure the face tracking sample

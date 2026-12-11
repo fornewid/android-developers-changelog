@@ -4,11 +4,13 @@ url: https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/geospatial
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/geospatial/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
-Display Glasses [](https://developer.android.com/develop/xr/devices#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
+Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -30,7 +32,7 @@ accuracy. This level of precision is significantly more accurate than what is
 possible with standard GPS alone. Your app can use this precise positioning on
 supported devices to create experiences that are tied to the real world.
 
-[Get started with the Geospatial API](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/geospatial/setup)
+[Get started with the Geospatial API](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/geospatial/setup.md.txt)
 
 > [!NOTE]
 > **Note:** The Geospatial API is not available in all regions. The [troubleshooting

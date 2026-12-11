@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/godot/direct-preview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/godot/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -27,7 +29,7 @@ requirements:
 
 - **Godot version** : [Godot
   4.6.2](https://godotengine.org/download/windows/) or higher.
-- **Project setup** : Complete all steps in the [Godot Engine project setup](https://developer.android.com/develop/xr/godot/setup)
+- **Project setup** : Complete all steps in the [Godot Engine project setup](https://developer.android.com/develop/xr/godot/setup.md.txt)
   guide.
 
   Completing these steps also provides you with the required version of the
@@ -69,10 +71,10 @@ Start Direct Preview to stream directly from Godot:
    USB-C cable.
 
    > [!NOTE]
-   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options#enable) and [debugging](https://developer.android.com/studio/debug/dev-options#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
+   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable) and [debugging](https://developer.android.com/studio/debug/dev-options.md.txt#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
 
 2. If you've never used this device with Direct Preview before,
-   [connect and configure the device for Direct Preview](https://developer.android.com/develop/xr/engine-hub/direct-preview#connect-configure)
+   [connect and configure the device for Direct Preview](https://developer.android.com/develop/xr/engine-hub/direct-preview.md.txt#connect-configure)
    in the Android XR Engine Hub before you start
    Direct Preview through your game engine.
 

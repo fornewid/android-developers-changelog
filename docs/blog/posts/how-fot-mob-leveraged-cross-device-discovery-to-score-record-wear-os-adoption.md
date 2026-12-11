@@ -13,7 +13,7 @@ source: md.txt
 3 min read ![](https://developer.android.com/static/blog/assets/cross_device_discovery_to_score_record_Wear_OS_adoption_Strapi_2f9244f1db_M7BrJ.webp) 15 May 2026 [![View Garan Jenkin's profile](https://developer.android.com/static/blog/assets/Garan_Jenkin_0529dbfef9_1KFeue.webp)](https://developer.android.com/blog/authors/garan-jenkin.md.txt) [Garan Jenkin](https://developer.android.com/blog/authors/garan-jenkin.md.txt) Developer Relations Engineer FotMob recently experienced its largest single-day increase on Wear OS among its installed audience in 5 years, at 2-3x the daily average. The secret? A simple cross-device installation flow that helps users discover their Wear OS app directly from their phone.
 
 [FotMob](https://www.fotmob.com/) is one of the world's most popular football (some call it soccer!) platforms, known for its [mobile app](https://play.google.com/store/apps/details?id=com.mobilefootie.wc2010) that provides real-time scores, statistical analysis, and news.
-![fotmob-side-by-side.png](https://developer.android.com/static/blog/assets/fotmob_side_by_side_c1332b8f37_Z1PB4qD.webp)
+![](https://developer.android.com/static/blog/assets/fotmob_side_by_side_c1332b8f37_Z1PB4qD.webp)
 
 In addition to the mobile app, FotMob is available on Wear OS, allowing users to keep on top of the latest scores and results directly from their wrist.
 
@@ -49,7 +49,7 @@ By looking for only nodes *without* the capability, the team ensured the FotMob 
 ### Initiating the install flow
 
 The FotMob team designed an educational half-page prompt that quickly makes the user aware of the opportunity, allowing them either to kick off the install flow, or dismiss it. This featured a prominent screenshot of the Wear OS experience, allowing the user to immediately see how the app might look on their watch.
-![fotmob_wear_wrist.png](https://developer.android.com/static/blog/assets/fotmob_wear_wrist_41bc498b9b_Z17qu1g.webp)
+![](https://developer.android.com/static/blog/assets/fotmob_wear_wrist_41bc498b9b_Z17qu1g.webp)
 
 To start the installation, the app uses the `RemoteActivityHelper` API, to launch the Play Store on the watch:
 

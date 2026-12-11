@@ -62,10 +62,10 @@ Game creators everywhere are already seeing huge wins by making Vulkan their def
 
 ## **Square Enix Dragon Quest Walk**
 
-![Dragon Quest logo.png](https://developer.android.com/static/blog/assets/Dragon_Quest_logo_10487f1201_1w3w5a.webp)
+![](https://developer.android.com/static/blog/assets/Dragon_Quest_logo_10487f1201_1w3w5a.webp)
 
 Square Enix successfully upgraded Dragon Quest Walk from OpenGL ES 3 to Vulkan after eight years of live operation. The transition leveraged Unity's modern [Vulkan support](https://developer.android.com/games/develop/vulkan/game-engine-support.md.txt) alongside [Google's vkQuality plugin](https://developer.android.com/games/engines/unity/unity-vkquality.md.txt). This strategic API migration delivered immediate, high-impact results for players of the location-based RPG. Battery consumption decreased by 12%---saving heavy users nearly 9% daily---and frame drop rates plummeted from 59% down to just 4%. By eliminating severe GPU bottlenecks and long-standing visual artifacts, the transition dramatically improved player engagement while unlocking significant headroom for future visual enhancements.
-![Dragon Quest fig2.png](https://developer.android.com/static/blog/assets/Dragon_Quest_fig2_f5c39d97d1_Z1jwSN.webp) ![Dragon Quest fig1.png](https://developer.android.com/static/blog/assets/Dragon_Quest_fig1_e5d865e2a9_Z2aBT1Q.webp) Resolving facial Z-fighting (flickering) visual artifacts with Vulkan.
+![](https://developer.android.com/static/blog/assets/Dragon_Quest_fig2_f5c39d97d1_Z1jwSN.webp) ![](https://developer.android.com/static/blog/assets/Dragon_Quest_fig1_e5d865e2a9_Z2aBT1Q.webp) Resolving facial Z-fighting (flickering) visual artifacts with Vulkan.
 
 **Key Impacts of the Vulkan Migration:**
 
@@ -74,16 +74,16 @@ Square Enix successfully upgraded Dragon Quest Walk from OpenGL ES 3 to Vulkan a
 - **Long-Standing Visual Artifacts Eliminated:** The enhanced depth precision of Vulkan completely resolved Z-fighting (flickering) on character faces during elaborate weapon skill animations, delivering the high-quality visuals the creators intended.
 - **Dynamic, Update-Free Fallback System:** By integrating [Google's vkQuality](https://developer.android.com/games/engines/unity/unity-vkquality.md.txt) with their Asset Bundle delivery, the team engineered a robust safety net. If a specific device experiences Vulkan rendering issues, Square Enix can instantly route that device back to OpenGL ES 3 via a dynamic deny-list---without waiting for app store update approvals.
 
-![Dragon Quest slide.png](https://developer.android.com/static/blog/assets/Dragon_Quest_slide_a22d212906_ppfO8.webp)
+![](https://developer.android.com/static/blog/assets/Dragon_Quest_slide_a22d212906_ppfO8.webp)
 
 This successful API transition not only drastically improved the daily experience for millions of players but also freed up significant GPU overhead, paving the way for even richer visual effects in the game's future.
 
 ## **VERTIGO GAMES Critical Strike CS: Online FPS**
 
-![Crictical Strike gameplay.png](https://developer.android.com/static/blog/assets/Crictical_Strike_gameplay_7b6ccc0316_1yH6J4.webp)
+![](https://developer.android.com/static/blog/assets/Crictical_Strike_gameplay_7b6ccc0316_1yH6J4.webp)
 
 Vertigo Games successfully adopted Vulkan as the default graphics API for their hit multiplayer mobile shooter, Critical Strike CS. By leveraging Vulkan's explicit control over pipeline states and memory alongside [Unity's Universal Render Pipeline (URP)](https://docs.unity3d.com/Manual/urp/urp-introduction.html), the team addressed severe CPU bottlenecks on mid-range devices. Most notably, they engineered a Custom Weapon Pass that renders the crucial first-person weapon without needing a costly second camera, drastically reducing memory bandwidth and eliminating frustrating mid-fight hitches.
-![Crictical Strike sh.png](https://developer.android.com/static/blog/assets/Crictical_Strike_sh_6aa0e3a066_Zo3yC8.webp) Frame breakdown from the Editor: the world pass, the Custom Weapon Pass on its own, the pixels it writes, and the final frame from a single camera.
+![](https://developer.android.com/static/blog/assets/Crictical_Strike_sh_6aa0e3a066_Zo3yC8.webp) Frame breakdown from the Editor: the world pass, the Custom Weapon Pass on its own, the pixels it writes, and the final frame from a single camera.
 
 **Key Impacts of the Vulkan Migration:**
 
@@ -92,7 +92,7 @@ Vertigo Games successfully adopted Vulkan as the default graphics API for their 
 - **Custom Weapon Pass Efficiency**: Rendering the weapon on Vulkan without an extra camera cut the weapon pass cost to just 0.6 ms (down from 1.9 ms on OpenGL ES 3) and reduced overall GPU memory traffic by 18%.
 - **Improved Player Retention and Engagement:** The smoother gameplay directly impacted player behavior. Android players on Vulkan now play **6% longer per session** , day-1 retention rose by 1.2 percentage points, and **Play Store reviews mentioning lag or stutter fell by about 40%**.
 
-![Crictical Strike slide.png](https://developer.android.com/static/blog/assets/Crictical_Strike_slide_76274943b3_je5hW.webp)
+![](https://developer.android.com/static/blog/assets/Crictical_Strike_slide_76274943b3_je5hW.webp)
 
 ## **Leveling Up Every Game with Vulkan**
 

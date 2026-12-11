@@ -21,12 +21,12 @@ In this blog post, we'll tell you about our own journey as we brought the whimsy
 **A tour through Androidify**
 
 Androidify is an open source app that lets you create Android bots, using some of the latest technologies like Gemini, CameraX, Navigation 3, and of course, Jetpack Compose. Androidify was initially designed to look great on phones, foldables, and tablets by creating [adaptive layouts](https://developer.android.com/adaptive-apps).
-![customize.png](https://developer.android.com/static/blog/assets/customize_f193e77d06_1dyn49.webp)
+![](https://developer.android.com/static/blog/assets/customize_f193e77d06_1dyn49.webp)
 
 *Androidify looks great across multiple form factors*
 
 A key pillar of adaptive layouts is reusable composables. Jetpack Compose helps you create bite-sized UI components that can be laid out in different ways to create intuitive user experiences, no matter what type of device the user is on. In fact, Androidify is compatible with Android XR with zero modifications to the app!
-![customize_2.png](https://developer.android.com/static/blog/assets/customize_2_d96b6262eb_ZGn0xc.webp)
+![](https://developer.android.com/static/blog/assets/customize_2_d96b6262eb_ZGn0xc.webp)
 
 *Androidify adapts to XR using its large-screen-responsive layout with no code changes*
 
@@ -35,7 +35,7 @@ Apps that have no special handling for Android XR can be multi-tasked in an appr
 **Orienting yourself in XR**
 
 Let's go over key basic concepts for Android XR, starting with the two modes apps can be run in: Home Space and Full Space.
-![homespace.png](https://developer.android.com/static/blog/assets/homespace_cd0f028f26_1NyvfB.webp) Apps in Home Space ![homespace2.png](https://developer.android.com/static/blog/assets/homespace2_0ff1119102_ZCQWl.webp) App in Full Space
+![](https://developer.android.com/static/blog/assets/homespace_cd0f028f26_1NyvfB.webp) Apps in Home Space ![](https://developer.android.com/static/blog/assets/homespace2_0ff1119102_ZCQWl.webp) App in Full Space
 
 In *Home Space*, multiple apps can be run side-by-side so users can multitask across different windows. In that sense, it's a lot like desktop windowing on a large screen Android device, but in virtual space!
 
@@ -58,7 +58,7 @@ We also considered possible hardware features and how the user would interact wi
 **Designing for the bigger shift to Full Space**
 
 [Full Space](https://developer.android.com/design/ui/xr/guides/foundations.md.txt#full-space) was the biggest shift, but gave us the most creative room to adapt our design.
-![tablet_to_xr.webp](https://developer.android.com/static/blog/assets/tablet_to_xr_2c9197db81_24Eekg.webp) From tablet to XR
+![](https://developer.android.com/static/blog/assets/tablet_to_xr_2c9197db81_24Eekg.webp) From tablet to XR
 
 Androidify uses visual containment, or panes, to group features with a background and outline, like the "Take or choose a photo" pane. We also used components like the [top app bar](https://developer.android.com/develop/xr/jetpack-xr-sdk/material-design.md.txt#top-app-bars) to create natural containment by framing the other panes. Finally, intrinsic containment is suggested by the proximity of certain elements to others, such as the "Start transformation" bottom button, which is near the "Choose my bot color" pane.
 
@@ -78,7 +78,7 @@ For more about XR UI design patterns, check out [Design for Android XR on Androi
 **Spatial UI basics**
 
 Now that we've covered Ivy's experience adapting her mindset while designing Androidify for XR, let's talk about developing spatial UI. Developing a spatial UI with the [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt) should seem familiar if you're used to working with modern Android tools and libraries. You'll find concepts you're already familiar with, like creating layouts with Compose. In fact, spatial layouts are really similar to 2D layouts using rows, columns, and spacers:
-![spatialrows.png](https://developer.android.com/static/blog/assets/spatialrows_e2bbf24319_Z1Xvels.webp)
+![](https://developer.android.com/static/blog/assets/spatialrows_e2bbf24319_Z1Xvels.webp)
 
 *These elements are arranged in *`*SpatialRows*`* and *`*SpatialColumns*`
 
@@ -99,7 +99,7 @@ Subspace {
 A SpatialPanel is a *subspace composable*. Subspace composables must be contained within a Subspace, and are modified by `SubspaceModifier` objects. Subspaces can be placed anywhere within your app's UI hierarchy, and can only contain Subspace composables. [SubspaceModifier objects](https://developer.android.com/develop/xr/jetpack-xr-sdk/subspacemodifiers) are also really similar to Modifier objects: they control parameters like sizing and positioning.
 
 An `Orbiter`* *can be attached to a `SpatialPanel` and move along with the content it's attached to. They're often used to provide contextual controls about the content they're attached to, giving the content the primary focus. They can be placed at any of the four sides of the content, at a configurable distance.
-![orbiter.png](https://developer.android.com/static/blog/assets/orbiter_511f360873_Zgda2p.webp) An Orbiter is attached to the bottom of a SpatialPanel
+![](https://developer.android.com/static/blog/assets/orbiter_511f360873_Zgda2p.webp) An Orbiter is attached to the bottom of a SpatialPanel
 
 There are [many more spatial UI elements](https://developer.android.com/develop/xr/jetpack-xr-sdk/develop-ui), but these are the main ones we used to create spatial layouts for Androidify.
 
@@ -170,7 +170,7 @@ fun HomeScreenContents(layoutType: HomeScreenLayoutType) {
 **Implementing the design for the Home Screen**
 
 Let's go back to the spatial design for the Home Screen in Full Space to understand how it was implemented.
-![customize_3.png](https://developer.android.com/static/blog/assets/customize_3_b59e9428e8_ZfiRet.webp)
+![](https://developer.android.com/static/blog/assets/customize_3_b59e9428e8_ZfiRet.webp)
 
 We identified two SpatialPanel elements here: one panel that the video card is in on the right, and one that contains the main UI. Finally, there's an Orbiter attached to the top. Let's start with the video player panel:
 
@@ -191,7 +191,7 @@ fun HomeScreenContentsSpatial(...) {
 ```
 
 We simply reused the 2D VideoPlayer component from the regular layouts into a `SpatialPanel` with no additional changes! Here's what it looks like standalone:
-![bluetiel.png](https://developer.android.com/static/blog/assets/bluetiel_2a543900ff_ZmVHeu.webp)
+![](https://developer.android.com/static/blog/assets/bluetiel_2a543900ff_ZmVHeu.webp)
 
 The main content panel followed the same story: we reused medium panel content in a `SpatialPanel`.
 
@@ -210,7 +210,7 @@ SpatialPanel(SubspaceModifier.fillMaxSize(),
 ```
 
 We gave this panel a ResizePolicy, which gives the panel some handles near the edges that let the user resize the panel. It also has a MovePolicy, which lets the user drag it around.
-![customize_4.png](https://developer.android.com/static/blog/assets/customize_4_c9dbdcece9_2xuef.webp)
+![](https://developer.android.com/static/blog/assets/customize_4_c9dbdcece9_2xuef.webp)
 
 Placing them in the same Subspace makes them independent of each other, so we made the VideoPlayer panel a child of the main content panel. This makes the VideoPlayer panel move when the main content panel is dragged through a parent-child relationship.
 
@@ -238,10 +238,10 @@ That's how we did the first screen!
 **Moving on to the other screens**
 
 I'll go over some of the other screens briefly too, highlighting specific considerations made for each one.
-![fullspace.png](https://developer.android.com/static/blog/assets/fullspace_385f4fedd1_VLDYP.webp) The creation screen in Full Space
+![](https://developer.android.com/static/blog/assets/fullspace_385f4fedd1_VLDYP.webp) The creation screen in Full Space
 
 Here, we used SpatialRow and SpatialColumn composables to create a layout that fits the recommended viewing space, again reusing components from the Medium layout.
-![fullspace_2.png](https://developer.android.com/static/blog/assets/fullspace_2_08248eb67e_Z2qDb40.webp)
+![](https://developer.android.com/static/blog/assets/fullspace_2_08248eb67e_Z2qDb40.webp)
 
 Results Screen in Full Space: *A bot generated with a prompt: red baseball cap, aviator sunglasses, a light blue t-shirt, red and white checkered shorts, green flip flops, and is holding a tennis racket.*
 
@@ -260,7 +260,7 @@ Now that the app is ready for XR with the spatial layouts, we went on to release
 ```
 
 This lets the Play Store know that this app has XR-differentiated features, showing a badge that lets users know that the app was made with XR in mind:
-![androidify2.png](https://developer.android.com/static/blog/assets/androidify2_e1a4f46a6c_Z10Fh2V.webp) Androidify as shown in the Google Play Store on Android XR
+![](https://developer.android.com/static/blog/assets/androidify2_e1a4f46a6c_Z10Fh2V.webp) Androidify as shown in the Google Play Store on Android XR
 
 <br />
 

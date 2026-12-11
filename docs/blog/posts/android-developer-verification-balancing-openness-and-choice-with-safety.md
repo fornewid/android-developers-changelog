@@ -11,12 +11,12 @@ source: md.txt
 # Android developer verification: Balancing openness and choice with safety
 
 2 min read ![](https://developer.android.com/static/blog/assets/android_Verification2_b4044e9b89_ZkItcl.webp) 19 Mar 2026 [![View Matthew Forsythe's profile](https://developer.android.com/static/blog/assets/matthew_9c798f0c1d_1FlQLe.webp)](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) [Matthew Forsythe](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) Director, Product Management, Android App Safety Android proves you don't have to choose between an open ecosystem and a secure one. Since [announcing](https://android-developers.googleblog.com/2025/08/elevating-android-security.html) updated verification requirements, we've [worked with the community](https://android-developers.googleblog.com/2025/11/android-developer-verification-early.html) to ensure these protections are robust yet respectful of platform freedom. We've heard from power users that they want to take educated risks to install software from unverified developers. Today, we're sharing details on a new advanced flow that provides this option.
-![large_slide_v3.png](https://developer.android.com/static/blog/assets/large_slide_v3_3465838df6_1t9i1B.webp)
+![](https://developer.android.com/static/blog/assets/large_slide_v3_3465838df6_1t9i1B.webp)
 
 #### Advanced flow safeguards against coercion
 
 Android is built on choice. That is why we've developed the advanced flow -- an approach that allows power users to maintain the ability to sideload apps from unverified developers.
-![large_260318_ADVflow_chart_v5.png](https://developer.android.com/static/blog/assets/large_260318_AD_Vflow_chart_v5_9eb2ccef47_2lxHTt.webp)
+![](https://developer.android.com/static/blog/assets/large_260318_AD_Vflow_chart_v5_9eb2ccef47_2lxHTt.webp)
 
 This flow is **a one-time** process for power users -- but it was designed carefully to prevent those in the midst of a scam attempt from being coerced by high pressure tactics to install malicious software. In these scenarios, scammers exploit fear -- using threats of financial ruin, legal trouble, or harm to a loved one -- to create a sense of extreme urgency. They stay on the phone with victims, coaching them to bypass security warnings and disable security settings before the victim has a chance to think or seek help. According to a 2025 [report](https://gasa.org/knowledge-base/blog/global-scams-on-the-rise-over-half-of-adults-worldwide-report-scam-encounters) from the [Global Anti-Scam Alliance](https://gasa.org/) (GASA), 57% of surveyed adults experienced a scam in the past year, resulting in a global consumer loss of $442 billion. Because the consequences of these scams that use sophisticated social engineering tactics are so severe, we have carefully engineered the advanced flow to provide the critical time and space needed to break the cycle of coercion.
 
@@ -28,7 +28,7 @@ This flow is **a one-time** process for power users -- but it was designed caref
 - **Come back after the protective waiting period and verify:**There is a one-time, one-day wait and then you can confirm that this is really you who's making this change with our biometric authentication (fingerprint or face unlock) or device PIN. Scammers rely on manufactured urgency, so this breaks their spell and gives you time to think.
 - **Install apps:** Once you confirm you understand the risks, you're all set to install apps from unverified developers, with the option of enabling for 7 days or indefinitely. For safety, you'll still see a warning that the app is from an unverified developer, but you can just tap "Install Anyway."
 
-![large_Blog Post_Static_v2b.png](https://developer.android.com/static/blog/assets/large_Blog_Post_Static_v2b_8a8990d00d_ZrePNo.webp)
+![](https://developer.android.com/static/blog/assets/large_Blog_Post_Static_v2b_8a8990d00d_ZrePNo.webp)
 
 #### A secure Android for every developer
 

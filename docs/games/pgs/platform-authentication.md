@@ -125,7 +125,7 @@ For more information, see [Prevent auto-triggered profile creation (Java)](https
 and [Prevent auto-triggered profile creation (Unity)](https://developer.android.com/games/pgs/unity/unity-start.md.txt#prevent-auto-profile).
 
 > [!CAUTION]
-> **Caution:** Setting `com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION` to `"true"` prevents players without an existing Play Games Services profile from being signed in automatically at launch. To maintain broad Play Games Services sign-in coverage for [Google Play Games Level Up](https://developer.android.com/games/guidelines.md.txt#play-games-identity) (`LU-PA-GAA`) and dependent features (Achievements, Game Stats, Sidekick, and Rewards), always initialize the Play Games Services v2 SDK on cold start in production---never gate initialization behind a **Settings** menu---and prompt unauthenticated players using `GamesSignInClient.signIn` (or `PlayGamesPlatform.Instance.ManuallyAuthenticate` in Unity) at an early natural moment, such as after a tutorial or first gameplay session.
+> **Caution:** Setting `com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION` to `"true"` prevents players without an existing Play Games Services profile from being signed in automatically at launch. To maintain broad Play Games Services sign-in coverage for dependent features (such as Achievements, Game Stats, Sidekick, and Rewards), always initialize the Play Games Services v2 SDK on cold start in production---never gate initialization behind a **Settings** menu---and prompt unauthenticated players using `GamesSignInClient.signIn` (or `PlayGamesPlatform.Instance.ManuallyAuthenticate` in Unity) at an early natural moment, such as after a tutorial or first gameplay session.
 
 ### In-game authentication
 

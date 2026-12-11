@@ -41,6 +41,11 @@ see [Automated backup and restore testing](https://developer.android.com/studio/
 [backup and restore testing release
 notes](https://developer.android.com/studio/preview/backup-restore-testing-release-notes).
 
+## Support for App memory budgets
+
+AGP 9.5.0 adds support for declaring per-process
+[App memory budgets](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt).
+
 ## Fixed issues
 
 
@@ -60,66 +65,8 @@ Fixed Issues **Android Gradle Plugin** [Issue #581925548](https://issuetracker.g
 |---|---|
 | No public issues were marked as fixed in AGP 9.5.1 ||
 
-### Android Gradle plugin 9.5.0-rc02
-
-| Fixed Issues ||
-|---|---|
-| No public issues were marked as fixed in AGP 9.5.0-rc02 ||
-
-### Android Gradle plugin 9.5.0-rc01
-
-| Fixed Issues ||
-|---|---|
-| No public issues were marked as fixed in AGP 9.5.0-rc01 ||
-
-### Android Gradle plugin 9.5.0-alpha10
-
-Fixed Issues **Android Gradle Plugin** [Issue #532206373](https://issuetracker.google.com/issues/532206373) l8DexDesugarLib destroys the obfuscation mapping: reads the full \~366 MB mapping.txt and rewrites it as a 25-byte "# L8 Desugaring Mapping" stub
-
-### Android Gradle plugin 9.5.0-alpha09
-
-Fixed Issues **Android Gradle Plugin** [Issue #565740572](https://issuetracker.google.com/issues/565740572) Gradle 9.8.0 reports Configuration.setVisible() deprecations with AGP 9.4.1
-
-### Android Gradle plugin 9.5.0-alpha08
-
-Fixed Issues **Android Gradle Plugin** [Issue #553121473](https://issuetracker.google.com/issues/553121473) Warning in generateReleaseRFile task when using JDK 25 [Issue #555796808](https://issuetracker.google.com/issues/555796808) AGP 8.11+ / 9.0 blocks build due to ANDROID_PREFS_ROOT even after removal
-
-### Android Gradle plugin 9.5.0-alpha07
-
-| Fixed Issues ||
-|---|---|
-| No public issues were marked as fixed in AGP 9.5.0-alpha07 ||
-
-### Android Gradle plugin 9.5.0-alpha06
-
-Fixed Issues **Android Gradle Plugin** [Issue #549072996](https://issuetracker.google.com/issues/549072996) KMP AndroidX sources are not downloaded without a separate non-KMP module [Issue #560282299](https://issuetracker.google.com/issues/560282299) The Configuration.setVisible(boolean) method has been deprecated [Issue #556343682](https://issuetracker.google.com/issues/556343682) AGP 9.3.0's new optimization { enable = true } DSL does not set isMinifyEnabled in the ApplicationVariant object
-
-### Android Gradle plugin 9.5.0-alpha05
-
-| Fixed Issues ||
-|---|---|
-| No public issues were marked as fixed in AGP 9.5.0-alpha05 ||
-
-### Android Gradle plugin 9.5.0-alpha04
-
-Fixed Issues **Android Gradle Plugin** [Issue #549199023](https://issuetracker.google.com/issues/549199023) BouncyCastle dependency should use BOM
-
-### Android Gradle plugin 9.5.0-alpha03
-
-Fixed Issues **Android Gradle Plugin** [Issue #550220873](https://issuetracker.google.com/issues/550220873) AGP 9.2.0 regression: \`LibraryExtension.getSourceSets()\` is typed on an interface the source-set implementation no longer implements, causing ClassCastException [Issue #548314106](https://issuetracker.google.com/issues/548314106) CommonExtension.resourcePrefix has incomplete docs
-
-### Android Gradle plugin 9.5.0-alpha02
-
-Fixed Issues **Lint** [Issue #546124524](https://issuetracker.google.com/issues/546124524) AGP's SarifReporter generates invalid JSON when LintFix has an ending alternative that produces no edits
-
-### Android Gradle plugin 9.5.0-alpha01
-
-Fixed Issues **Android Gradle Plugin** [Issue #533547933](https://issuetracker.google.com/issues/533547933) Add a test that validate relocation does not affect task execution
-
 ### Android Gradle plugin 9.5.0
 
-| Fixed Issues ||
-|---|---|
-| No public issues were marked as fixed in AGP 9.5.0 ||
+Fixed Issues **Android Gradle Plugin** [Issue #533547933](https://issuetracker.google.com/issues/533547933) Add a test that validate relocation does not affect task execution [Issue #550220873](https://issuetracker.google.com/issues/550220873) AGP 9.2.0 regression: \`LibraryExtension.getSourceSets()\` is typed on an interface the source-set implementation no longer implements, causing ClassCastException [Issue #548314106](https://issuetracker.google.com/issues/548314106) CommonExtension.resourcePrefix has incomplete docs [Issue #549199023](https://issuetracker.google.com/issues/549199023) BouncyCastle dependency should use BOM [Issue #549072996](https://issuetracker.google.com/issues/549072996) KMP AndroidX sources are not downloaded without a separate non-KMP module [Issue #560282299](https://issuetracker.google.com/issues/560282299) The Configuration.setVisible(boolean) method has been deprecated [Issue #556343682](https://issuetracker.google.com/issues/556343682) AGP 9.3.0's new optimization { enable = true } DSL does not set isMinifyEnabled in the ApplicationVariant object [Issue #553121473](https://issuetracker.google.com/issues/553121473) Warning in generateReleaseRFile task when using JDK 25 [Issue #555796808](https://issuetracker.google.com/issues/555796808) AGP 8.11+ / 9.0 blocks build due to ANDROID_PREFS_ROOT even after removal [Issue #565740572](https://issuetracker.google.com/issues/565740572) Gradle 9.8.0 reports Configuration.setVisible() deprecations with AGP 9.4.1 [Issue #532206373](https://issuetracker.google.com/issues/532206373) l8DexDesugarLib destroys the obfuscation mapping: reads the full \~366 MB mapping.txt and rewrites it as a 25-byte "# L8 Desugaring Mapping" stub **Lint** [Issue #546124524](https://issuetracker.google.com/issues/546124524) AGP's SarifReporter generates invalid JSON when LintFix has an ending alternative that produces no edits
 
 <br />

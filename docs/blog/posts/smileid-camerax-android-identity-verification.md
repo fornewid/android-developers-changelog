@@ -13,7 +13,7 @@ source: md.txt
 4 min read ![](https://developer.android.com/static/blog/assets/1007_ABL_134_How_Smile_ID_Scaled_Identity_Verification_with_Camera_X_Strapi_788bf73f23_1N5Hb5.webp) 11 Nov 2026 [![View Donovan McMurray's profile](https://developer.android.com/static/blog/assets/Donovan_Mc_Murray_9413499dd8_1V0INl.webp)](https://developer.android.com/blog/authors/donovan-mcmurray.md.txt) [Donovan McMurray](https://developer.android.com/blog/authors/donovan-mcmurray.md.txt) Developer Relations Engineer Identity verification apps for banking and SIM registration require clear, high-resolution face captures to detect spoofing and deepfakes. Capturing frames sharp enough for liveness and anti-spoofing checks, without crashing low-memory devices, is a common challenge for Android camera developers.
 
 For [SmileID](https://usesmileid.com/), a leading identity verification SDK in Africa, this challenge is doubled by a diverse hardware ecosystem. Android represents **85% of SmileID's target devices market share**, including entry-level smartphones with highly constrained processors, obscure regional models, and ruggedized custom Point of Sale (POS) terminals.
-![harun_quote_card_green.png](https://developer.android.com/static/blog/assets/harun_quote_card_green_57e4940f8b_1aEyED.webp)
+![](https://developer.android.com/static/blog/assets/harun_quote_card_green_57e4940f8b_1aEyED.webp)
 
 Before adopting [CameraX](https://developer.android.com/training/camerax), SmileID faced standard but daunting camera engineering hurdles:**stretched preview feeds,** **rotated sensor orientations** , **out-of-memory (OOM) crashes** , and **custom original equipment manufacturer (OEM) bugs**. By migrating their core Android SDKs to CameraX, SmileID transformed these challenges into a major business advantage.
 
@@ -49,7 +49,7 @@ Using CameraX's core use cases (specifically `Preview` and `ImageAnalysis`) Smil
 - [ImageAnalysis](https://developer.android.com/media/camera/camerax/analyze.md.txt): Continuously processes frames locally in real-time to execute automated liveness and face-in-frame detection and extract the verified selfie frame.
 
 To capture ultra-sharp details for deepfake detection without causing OOM crashes, SmileID added CameraX's modern [ResolutionSelector](https://developer.android.com/reference/androidx/camera/core/resolutionselector/ResolutionSelector.md.txt) API directly to their `ImageAnalysis` configuration. It lets developers request a target resolution and choose a fallback rule when a device does not support that exact size. For example, the following diagram and sample configuration illustrate how ResolutionSelector evaluates candidate sizes around a 1200x900 target:
-![resolution_selector_diagram_vertical.png](https://developer.android.com/static/blog/assets/resolution_selector_diagram_vertical_374522856f_Z2n3DVI.webp)
+![](https://developer.android.com/static/blog/assets/resolution_selector_diagram_vertical_374522856f_Z2n3DVI.webp)
 
 Here is the corresponding sample code showing how you can pair ResolutionSelector with `STRATEGY_KEEP_ONLY_LATEST` in your own app (use `FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER` to prioritize sharpness, or `FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER` to cap memory usage):
 
@@ -127,7 +127,7 @@ Different Android devices have different physical limitations. Some might fail t
 By migrating to CameraX, SmileID simplified SDK integration for external app developers.
 
 Eliminating aspect ratio distortions, laggy previews, and sudden OOM crashes drove a **20% increase in verification pass rates** for services using their SDKs. For financial institutions and mobile money apps across Africa, a 20% increase in pass rates means hundreds of thousands of legitimate users successfully onboarding instead of churning.
-![juma_quote_card_blue.png](https://developer.android.com/static/blog/assets/juma_quote_card_blue_2f96951498_1vt0dY.webp)
+![](https://developer.android.com/static/blog/assets/juma_quote_card_blue_2f96951498_1vt0dY.webp)
 
 Developers took notice. The ease of integrating the CameraX-based SDK triggered a **15x adoption surge in the first year** , climbing to **20x adoption by the second year** . To date, SmileID has successfully processed over **160 million identity verifications** using CameraX.
 

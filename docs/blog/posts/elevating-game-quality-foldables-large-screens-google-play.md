@@ -42,7 +42,7 @@ Play Console allows you to upload dedicated foldable screenshots, showcasing bot
 
 - **Standard phones:** Games must continue to provide screenshots of their primary supported orientation, for an aspect ratio of 16:9 (landscape) or 9:16 (portrait). Devices in this category include [Samsung Galaxy S26](https://www.samsung.com/us/smartphones/galaxy-s26/), [Google Pixel 11 Pro](https://store.google.com/product/pixel_11_pro).
 
-![Blog_Foldables_StandardPhones_TrivialKart_Alignedtext.png](https://developer.android.com/static/blog/assets/Blog_Foldables_Standard_Phones_Trivial_Kart_Alignedtext_7b374dc0e5_hN6kv.webp)
+![](https://developer.android.com/static/blog/assets/Blog_Foldables_Standard_Phones_Trivial_Kart_Alignedtext_7b374dc0e5_hN6kv.webp)
 
 - **Foldable devices with 1:1 inner display:** At least one screenshot for an inner display with an aspect ratio of 1:1. Given the folded outer screen has the same aspect ratio as standard phones, no dedicated screenshot is required for the outer screen. Devices in this category include the [Samsung Galaxy Z Fold8 Ultra](https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/) and [Google Pixel 11 Pro Fold](https://store.google.com/product/pixel_11_pro_fold).
 

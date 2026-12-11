@@ -172,7 +172,7 @@ consumed](https://developer.android.com/google/play/billing/integrate#notifying-
 To test how your app loads video ads and provides users with rewarded products,
 make use of *licensed testers* , who by default get test ads instead of real
 ones. To learn how to set up accounts for these testers, see [User-test a Google
-Play Billing app](https://developer.android.com/google/play/billing/test#license-testers).
+Play Billing app](https://developer.android.com/google/play/billing/test/setup#license-testers).
 
 Another method of testing is for you to use the `android.test.reward` product
 ID. This specific product is a reserved name in Google Play Billing, so you

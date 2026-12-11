@@ -28,7 +28,7 @@ implementation(platform("androidx.compose:compose-bom:2026.08.00"))
 ### **Mesh Gradients**
 
 Compose 1.12 introduces [`MeshGradientPainter`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/MeshGradientPainter.md.txt) to help you create multi-point, organic color gradients.
-![meshGradient.gif](https://developer.android.com/static/blog/assets/mesh_Gradient_29b3ff9c73_Z1svvJS.webp)
+![](https://developer.android.com/static/blog/assets/mesh_Gradient_29b3ff9c73_Z1svvJS.webp)
 
 ```kotlin
 val rows = 1
@@ -118,7 +118,7 @@ transition.DeferredAnimatedContent(
 ```
 
 Below are two demos of use cases where a gesture-driven animation is handed off to a triggered animation:
-![colorCards.gif](https://developer.android.com/static/blog/assets/color_Cards_adbc3d38c4_Hye5b.webp)
+![](https://developer.android.com/static/blog/assets/color_Cards_adbc3d38c4_Hye5b.webp)
 
 ## **Text, Input \& Platform Integrations**
 
@@ -228,7 +228,7 @@ For more information, see the [documentation](https://developer.android.com/deve
 ## **Performance**
 
 As with every release, we continue to invest in Compose's performance to ensure that the framework helps you to build beautiful, performant apps. In this release we've focused on improving startup performance and are now seeing Time to Initial Display (the time it takes for an app to produce its first frame) that is comparable to Views in our [benchmarks](https://developer.android.com/develop/ui/compose/performance/herobenchmark.md.txt).
-![timetoinitialdisplay@2x _v2.png](https://developer.android.com/static/blog/assets/timetoinitialdisplay_2x_v2_26db919929_MrKwC.webp)
+![](https://developer.android.com/static/blog/assets/timetoinitialdisplay_2x_v2_26db919929_MrKwC.webp)
 
 ## **Testing \& Tooling Upgrades**
 

@@ -387,7 +387,7 @@ fun testTwoPlusThreeEqualsFive() {
 
 ## Run UI Automator tests on a device or emulator
 
-You can run UI Automator tests from [Android Studio](https://developer.android.com/studio.md.txt) or from the
+You can run UI Automator tests from [Android Studio](https://developer.android.com/studio) or from the
 command-line. Make sure to specify `AndroidJUnitRunner` as the default
 instrumentation runner in your project.
 

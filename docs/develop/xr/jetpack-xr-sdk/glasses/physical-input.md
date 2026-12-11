@@ -9,15 +9,17 @@ source: md.txt
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
-Display Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
+Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
-To capture and process user input that is delivered to your app's [projected
-activity](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#activity-lifecycle), or to implement custom touchpad behaviors, [use indirect pointer
-inputs](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/indirect-pointer). To handle other types of events (such as the camera action), see the
-following sections in this guide.
+To handle common types of events such as the camera action, generic motion
+events, and the system Back gesture, see the following sections in this guide.
+
+> [!NOTE]
+> **Note:** If you're prototyping and testing with display glasses, [use indirect
+> pointer inputs](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/indirect-pointer) to capture and process user input that is delivered to your app's projected activity.
 
 ## Handle the camera action
 
@@ -81,13 +83,18 @@ class CameraActionInputSnippetActivity : ComponentActivity() {
 
 Use [`dispatchGenericMotionEvent`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#dispatchgenericmotionevent) to inspect generic motion events delivered
 to your app's projected activity. Generic motion events are delivered at the
-activity boundary and don't require a focused Jetpack Compose Glimmer component.
+activity boundary and don't require a focused Jetpack Compose Glimmer component
+like [use indirect pointer inputs](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/indirect-pointer) do on display glasses.
 
 A `MotionEvent` can include:
 
 - A masked action, such as [`ACTION_DOWN`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_down), [`ACTION_MOVE`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_move), or [`ACTION_UP`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_up).
 - Pointer coordinates, such as [`AXIS_X`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_x), [`AXIS_Y`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_y), or [`AXIS_Z`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_z).
 - Device and source information, such as the [device ID](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getdeviceid) and [source](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getsource).
+
+On glasses with no display, your app can ignore [`AXIS_Y`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_y) and
+[`AXIS_Z`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_z), as the system delivers emulated motion events using only
+[`AXIS_X`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_x).
 
 Not every value is meaningful for every action. Inspect the action and source
 before treating a raw event as a completed gesture.
@@ -127,13 +134,14 @@ When a screen needs custom back behavior, your app should handle the glasses
 Back gesture using the same Android APIs that you use for other activities, such
 as [`OnBackPressedDispatcher`](https://developer.android.com/guide/navigation/navigation-custom-back.md.txt) and [`OnBackPressedCallback`](https://developer.android.com/reference/kotlin/androidx/activity/OnBackPressedCallback.md.txt).
 
-The user gesture depends on the glasses type:
+The user gesture depends on the capabilities of the glasses:
 
+- On glasses with no display, swiping back on the touchpad performs the system Back gesture.
 - On display glasses, swiping down on the touchpad performs the system Back gesture.
-- On audio glasses, swiping back on the touchpad performs the system Back gesture.
 
-Register a back callback when the current screen needs to intercept Back, such
-as closing an overlay or showing an exit confirmation.
+Register a back callback when the active experience needs to intercept Back,
+such interrupting an readout, closing an overlay, or showing an exit
+confirmation.
 
 
 ```kotlin
@@ -160,17 +168,17 @@ class BackGestureInputSnippetActivity : ComponentActivity() {
 
 <br />
 
-The callback should only be enabled when the active screen should intercept
-Back. Disable or remove the callback when default system or navigation behavior
-should handle Back.
+The callback should only be enabled when the active experience needs to
+intercept Back. Disable or remove the callback when default system or navigation
+behavior should handle Back.
 
 ## Next steps
 
 After implementing input handling for these events, you can learn more about
 handling other types of input events in the following topics:
 
-- For more information about UI input, see [Focus in Jetpack Compose
-  Glimmer](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/focus) and [Handle indirect pointer inputs](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/indirect-pointer).
 - For projected input events, see [`ProjectedActivityCompat`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedActivityCompat.md.txt), [`ProjectedInputEvent`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedInputEvent.md.txt), and [`ProjectedInputEvent.ProjectedInputAction`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedInputEvent.ProjectedInputAction.md.txt).
 - For platform input and navigation, see [`MotionEvent`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt) and [Provide
   custom back navigation](https://developer.android.com/guide/navigation/navigation-custom-back).
+- For more information about UI input on display glasses, see [Focus in
+  Jetpack Compose Glimmer](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/focus) and [Handle indirect pointer inputs](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/indirect-pointer).

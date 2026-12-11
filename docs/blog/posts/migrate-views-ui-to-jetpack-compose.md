@@ -15,7 +15,7 @@ source: md.txt
 For new screens, [getting started with Compose](https://developer.android.com/develop/ui/compose/setup.md.txt) is straightforward. The harder part is the screens you already have: the login screens, detail views, and flows that have worked for years in XML. Because they still work, migrating them manually is hard to justify when you're balancing new feature development; and moving from an imperative toolkit to a declarative one changes how state flows through your UI, adding to the complexity.  
 
 Views to Compose migration, now available in [Android Studio Rabbit 3](http://d.android.com/studio), can help take much of that work off your plate. We showed you a [preview at Android Dev Summit](https://www.youtube.com/watch?v=8Lmv7LGgL4E&t=1229s), and the feature is now ready for you to use on your own apps. It runs on the AI coding agent you choose in Android Studio, whether that's Antigravity, Claude, Codex, or another agent you've added. That agent converts your XML layouts and the code around them into idiomatic Compose, and then checks its own work: the agent takes screenshots of your UI before and after the migration and compares them, so the Compose screen you get back can look like the one your users already know.
-![2-headliner.png](https://developer.android.com/static/blog/assets/2_headliner_d1af682889_1dKDmk.webp) Views to Compose migration in Android Studio.
+![](https://developer.android.com/static/blog/assets/2_headliner_d1af682889_1dKDmk.webp) Views to Compose migration in Android Studio.
 
 ## **Turn an XML layout into a Compose screen**
 
@@ -24,7 +24,7 @@ You can start a migration from two places:
 - **A single layout:** Right-click a layout XML file and choose **Migrate to Compose** . You'll also find it under **AI** in the editor's context menu, and as a gutter icon at the top of the layout file.
 - **Your project:** Choose **Code \> Migrate Project to Compose** , or search for **Migrate Project to Compose** in Find Action. The agent surveys your layouts, builds a prioritized roadmap, and recommends where to start.
 
-![3-entrypoint.png](https://developer.android.com/static/blog/assets/3_entrypoint_bccff5d41c_1zt2hh.webp) Migrating an XML layout to Compose in Android Studio.
+![](https://developer.android.com/static/blog/assets/3_entrypoint_bccff5d41c_1zt2hh.webp) Migrating an XML layout to Compose in Android Studio.
 
 A migration covers more than the layout file:
 
@@ -36,7 +36,7 @@ A migration covers more than the layout file:
 ## **Verified against the UI you already ship**
 
 A migrated screen should look and behave like the one it replaces, so the agent checks both. It starts with how the screen looks, by comparing screenshots from before and after the migration:
-![4-visual-verification-loop-v2.png](https://developer.android.com/static/blog/assets/4_visual_verification_loop_v2_9ceaf66bcd_Z1ipJ0M.webp) How the agent checks a migrated screen against the original.
+![](https://developer.android.com/static/blog/assets/4_visual_verification_loop_v2_9ceaf66bcd_Z1ipJ0M.webp) How the agent checks a migrated screen against the original.
 
 The screenshots come from your UI and screenshot tests where you have them, and from a test the agent writes where you don't. Android Studio records the comparison in a visual audit report, and if the screens still don't match, the agent is designed to tell you what differs instead of reporting the migration as done.
 
@@ -47,7 +47,7 @@ You decide what gets migrated and how it goes live:
 - **Plan first:** The agent analyzes the layout and the code behind it, including state, interactions, custom drawing, and animations, and writes a migration plan. You can comment on the plan to tell the agent what to adjust, and the agent is designed to wait for your approval before it changes your code.
 - **Your rollout, your choice:** You decide how the Compose screen goes live. Put it behind a feature flag, using your project's own flag framework when the agent finds one, and your XML layout stays in place as a fallback. Or replace the layout directly, and the agent cleans up the old XML and its references at the end.
 
-![5-impl-plan.png](https://developer.android.com/static/blog/assets/5_impl_plan_696a3e1409_wPUSj.webp) A migration plan ready for review and and approval.
+![](https://developer.android.com/static/blog/assets/5_impl_plan_696a3e1409_wPUSj.webp) A migration plan ready for review and and approval.
 
 ## **Follow every step**
 

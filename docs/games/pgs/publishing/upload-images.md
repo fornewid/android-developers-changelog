@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/publishing/upload-images
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 > [!WARNING]
 > **Deprecated:** This API is deprecated and is being removed, so you shouldn't use it. Attempting to use this API causes errors.
 
@@ -25,14 +27,14 @@ are specified on the reference page for any method that supports media uploads:
 You can make upload requests in any of the following ways. Specify the method
 you are using with the uploadType request parameter.
 
-- [Simple upload](https://developer.android.com/games/pgs/publishing/upload-images#simple-upload): `uploadType=media`. For quick transfer of
+- [Simple upload](https://developer.android.com/games/pgs/publishing/upload-images.md.txt#simple-upload): `uploadType=media`. For quick transfer of
   smaller files, for example, 5 MB or less.
 
-- [Multipart upload](https://developer.android.com/games/pgs/publishing/upload-images#multipart-upload): `uploadType=multipart`. For quick
+- [Multipart upload](https://developer.android.com/games/pgs/publishing/upload-images.md.txt#multipart-upload): `uploadType=multipart`. For quick
   transfer of smaller files and metadata; transfers the file along with metadata
   that describes it, all in a single request.
 
-- [Resumable upload](https://developer.android.com/games/pgs/publishing/upload-images#resumable-upload): `uploadType=resumable`. For reliable
+- [Resumable upload](https://developer.android.com/games/pgs/publishing/upload-images.md.txt#resumable-upload): `uploadType=resumable`. For reliable
   transfer, especially important with larger files. With this method, you use a
   session initiating request, which optionally can include metadata. This is a
   good strategy to use for most applications, since it also works for smaller
@@ -82,26 +84,30 @@ The HTTP headers to use when making a simple upload request include:
 The following example shows the use of a simple upload request for the Play
 Games Services Publishing API.
 
-    POST /upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=media HTTP/1.1
-    Host: www.googleapis.com
-    Content-Type: image/png
-    Content-Length: number_of_bytes_in_file
-    Authorization: Bearer your_auth_token
+```json
+POST /upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=media HTTP/1.1
+Host: www.googleapis.com
+Content-Type: image/png
+Content-Length: number_of_bytes_in_file
+Authorization: Bearer your_auth_token
 
-    PNG data
+PNG data
+```
 
 If the request succeeds, the server returns the HTTP `200 OK` status code along
 with any metadata. For example:
 
-    HTTP/1.1 200
-    Content-Type: application/json
+```json
+HTTP/1.1 200
+Content-Type: application/json
 
-    {
-      "kind": "gamesConfiguration#imageConfiguration",
-      "url": string,
-      "resourceId": string,
-      "imageType": string
-    }
+{
+  "kind": "gamesConfiguration#imageConfiguration",
+  "url": string,
+  "resourceId": string,
+  "imageType": string
+}
+```
 
 ### Multipart upload
 
@@ -143,39 +149,43 @@ Publishing API [reference](https://developers.google.com/games/services/publishi
 
 The example below shows a multipart upload request for the Play Games Services Publishing API.
 
-    POST /upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=multipart HTTP/1.1
-    Host: www.googleapis.com
-    Authorization: Bearer your_auth_token
-    Content-Type: multipart/related; boundary=foo_bar_baz
-    Content-Length: number_of_bytes_in_entire_request_body
+```json
+POST /upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=multipart HTTP/1.1
+Host: www.googleapis.com
+Authorization: Bearer your_auth_token
+Content-Type: multipart/related; boundary=foo_bar_baz
+Content-Length: number_of_bytes_in_entire_request_body
 
-    --foo_bar_baz
-    Content-Type: application/json; charset=UTF-8
+--foo_bar_baz
+Content-Type: application/json; charset=UTF-8
 
-    {
-      "kind": "gamesConfiguration#imageConfiguration",
-      "url": string,
-      "resourceId": string,
-      "imageType": string
-    }
+{
+  "kind": "gamesConfiguration#imageConfiguration",
+  "url": string,
+  "resourceId": string,
+  "imageType": string
+}
 
-    --foo_bar_baz
-    Content-Type: image/png
+--foo_bar_baz
+Content-Type: image/png
 
-    PNG data
-    --foo_bar_baz--
+PNG data
+--foo_bar_baz--
+```
 
 If the request succeeds, the server returns the HTTP `200 OK` status code along with any metadata:
 
-    HTTP/1.1 200
-    Content-Type: application/json
+```json
+HTTP/1.1 200
+Content-Type: application/json
 
-    {
-      "kind": "gamesConfiguration#imageConfiguration",
-      "url": string,
-      "resourceId": string,
-      "imageType": string
-    }
+{
+  "kind": "gamesConfiguration#imageConfiguration",
+  "url": string,
+  "resourceId": string,
+  "imageType": string
+}
+```
 
 ### Resumable upload
 
@@ -242,20 +252,22 @@ files.
 The following example shows how to initiate a resumable session for the Play
 Games Services Publishing API.
 
-    POST /upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=resumable HTTP/1.1
-    Host: www.googleapis.com
-    Authorization: Bearer your_auth_token
-    Content-Length: 38
-    Content-Type: application/json; charset=UTF-8
-    X-Upload-Content-Type: image/png
-    X-Upload-Content-Length: 2000000
+```json
+POST /upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=resumable HTTP/1.1
+Host: www.googleapis.com
+Authorization: Bearer your_auth_token
+Content-Length: 38
+Content-Type: application/json; charset=UTF-8
+X-Upload-Content-Type: image/png
+X-Upload-Content-Length: 2000000
 
-    {
-      "kind": "gamesConfiguration#imageConfiguration",
-      "url": string,
-      "resourceId": string,
-      "imageType": string
-    }
+{
+  "kind": "gamesConfiguration#imageConfiguration",
+  "url": string,
+  "resourceId": string,
+  "imageType": string
+}
+```
 
 > [!NOTE]
 > **Note:** For an initial resumable update request without metadata, leave the body of the request empty, and set the `Content-Length` header to `0`.
@@ -274,9 +286,11 @@ unique upload ID to use for this session.
 
 Here is the response to the request in Step 1:
 
-    HTTP/1.1 200 OK
-    Location: https://www.googleapis.com/upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=resumable&upload_id=xa298sd_sdlkj2
-    Content-Length: 0
+```json
+HTTP/1.1 200 OK
+Location: https://www.googleapis.com/upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=resumable&upload_id=xa298sd_sdlkj2
+Content-Length: 0
+```
 
 The value of the `Location` header, as shown in the above example response, is
 the session URI you'll use as the HTTP endpoint for doing the actual file upload
@@ -299,11 +313,13 @@ request, which is generally the upload file size.
 
 Here is a resumable request to upload the entire 2,000,000 byte PNG file for the current example.
 
-    PUT https://www.googleapis.com/upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=resumable&upload_id=xa298sd_sdlkj2 HTTP/1.1
-    Content-Length: 2000000
-    Content-Type: image/png
+```json
+PUT https://www.googleapis.com/upload/games/v1configuration/images/resourceId/imageType/imageType?uploadType=resumable&upload_id=xa298sd_sdlkj2 HTTP/1.1
+Content-Length: 2000000
+Content-Type: image/png
 
-    bytes 0-1999999
+bytes 0-1999999
+```
 
 If the request succeeds, the server responds with an `HTTP 201 Created`, along
 with any metadata associated with this resource. If the initial request of the
@@ -314,7 +330,7 @@ resource.
 If the upload request is interrupted or if you receive an
 `HTTP 503 Service Unavailable` or any other `5xx` response from the server,
 follow the procedure outlined in
-[resume an interrupted upload](https://developer.android.com/games/pgs/publishing/upload-images#resume-upload).
+[resume an interrupted upload](https://developer.android.com/games/pgs/publishing/upload-images.md.txt#resume-upload).
 
 ##### Upload the file in chunks
 
@@ -378,7 +394,7 @@ file until the entire file has been uploaded.
 If any chunk's `PUT` request is interrupted or if you receive an
 HTTP `503 Service Unavailable` or any other `5xx`
 response from the server, follow the procedure outlined in
-[resume an interrupted upload](https://developer.android.com/games/pgs/publishing/upload-images#resume-upload), but instead of
+[resume an interrupted upload](https://developer.android.com/games/pgs/publishing/upload-images.md.txt#resume-upload), but instead of
 uploading the rest of the file, continue uploading chunks from that
 point.
 
@@ -427,18 +443,21 @@ following:
    header to indicate that the current position in the 2,000,000 byte file is
    unknown.
 
-       PUT {session_uri} HTTP/1.1
-       Content-Length: 0
-       Content-Range: bytes */2000000
-
+   ```json
+   PUT {session_uri} HTTP/1.1
+   Content-Length: 0
+   Content-Range: bytes */2000000
+   ```
 2. Extract the number of bytes uploaded so far from the response. The server's
    response uses the `Range` header to indicate that it has received the first
    43 bytes of the file so far. Use the upper value of the Range header to
    determine where to start the resumed upload.
 
-       HTTP/1.1 308 Resume Incomplete
-       Content-Length: 0
-       Range: 0-42
+   ```json
+   HTTP/1.1 308 Resume Incomplete
+   Content-Length: 0
+   Range: 0-42
+   ```
 
    > [!NOTE]
    > **Note:** It is possible that the status response could be `201`Created or `200 OK` if the upload is complete. This could happen if the connection broke after all bytes were uploaded but before the client received a response from the server.
@@ -447,11 +466,13 @@ following:
    resumes the upload by sending the remaining bytes of the file, starting at
    byte 43.
 
-       PUT {session_uri} HTTP/1.1
-       Content-Length: 1999957
-       Content-Range: bytes 43-1999999/2000000
+   ```json
+   PUT {session_uri} HTTP/1.1
+   Content-Length: 1999957
+   Content-Range: bytes 43-1999999/2000000
 
-       bytes 43-1999999
+   bytes 43-1999999
+   ```
 
 ## Error handling
 
@@ -465,7 +486,7 @@ to error handling.
   - `503 Service Unavailable`
   - `504 Gateway Timeout`
 - Use an
-  [exponential backoff](https://developer.android.com/games/pgs/publishing/upload-images#exp-backoff)
+  [exponential backoff](https://developer.android.com/games/pgs/publishing/upload-images.md.txt#exp-backoff)
   strategy if any `5xx` server error is returned when resuming or retrying upload
   requests. These errors can occur if a server is getting overloaded. Exponential
   backoff can help alleviate these kinds of problems during periods of high volume

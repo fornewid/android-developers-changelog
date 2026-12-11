@@ -27,7 +27,7 @@ You can also change which models the agent uses from chat to chat based on the r
 
 [Video](https://www.youtube.com/watch?v=U6T67Lbar-w)
 
-![image.png](https://developer.android.com/static/blog/assets/image_baf6beb0a8_12Rb9j.webp) Use the History icon to navigate between active tasks.
+![](https://developer.android.com/static/blog/assets/image_baf6beb0a8_12Rb9j.webp) Use the History icon to navigate between active tasks.
 
 ### **Memory leak detection with LeakCanary**
 
@@ -43,7 +43,7 @@ Once a leak is detected during a profiling session:
 - You can click **Go to declaration** on any leaking object in the trace to instantly jump to that exact line of code in your editor.
 - You can click **Fix with Agent** to have the Gemini agent ingest the trace, explain the root cause of the retained reference, and write the exact code change (such as unbinding a listener or clearing a static reference) to plug the leak.
 
-![LeakCanaryLg.png](https://developer.android.com/static/blog/assets/Leak_Canary_Lg_a2b012e26e_RTJr8.webp) Review memory leaks identified via LeakCanary through the Fix with Agent button.
+![](https://developer.android.com/static/blog/assets/Leak_Canary_Lg_a2b012e26e_RTJr8.webp) Review memory leaks identified via LeakCanary through the Fix with Agent button.
 
 ### **App Quality Insights agent integration**
 

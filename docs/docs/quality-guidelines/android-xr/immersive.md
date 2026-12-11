@@ -4,20 +4,22 @@ url: https://developer.android.com/docs/quality-guidelines/android-xr/immersive
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/docs/quality-guidelines/android-xr/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
 The app quality guidelines for immersive experiences extend the foundational
-[core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) mobile standards.
+[core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt) mobile standards.
 
 These app quality guidelines and policies focus on spatial interactions and
 capabilities that are unique to the Android XR platform on XR headsets and wired
-XR glasses, as outlined in the [compatibility tier definitions](https://developer.android.com/docs/quality-guidelines/android-xr/immersive#compatibility-tier), the
-[checklists](https://developer.android.com/docs/quality-guidelines/android-xr/immersive#android-xr-compatibility-checklist), and the [Android XR App Policies](https://developer.android.com/docs/quality-guidelines/android-xr/immersive#app-policies). Review these sections to
+XR glasses, as outlined in the [compatibility tier definitions](https://developer.android.com/docs/quality-guidelines/android-xr/immersive.md.txt#compatibility-tier), the
+[checklists](https://developer.android.com/docs/quality-guidelines/android-xr/immersive.md.txt#android-xr-compatibility-checklist), and the [Android XR App Policies](https://developer.android.com/docs/quality-guidelines/android-xr/immersive.md.txt#app-policies). Review these sections to
 verify that your app provides a great user experience on XR headsets and wired
 XR glasses.
 
@@ -32,9 +34,9 @@ wired XR glasses.
 An Android XR compatible mobile app represents an existing [mobile](https://developer.android.com/design/ui/mobile) app that
 has not been modified to adapt to a large screen or any other form factor. This
 type of app is automatically compatible with Android XR as long as it doesn't
-[require any features](https://developer.android.com/guide/topics/manifest/uses-feature-element) that are unsupported, such as [telephony](https://developer.android.com/guide/topics/manifest/uses-feature-element#telephony-hw-features). Users
+[require any features](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt) that are unsupported, such as [telephony](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt#telephony-hw-features). Users
 can complete critical task flows but with a less optimal user experience than an
-[Android XR differentiated app](https://developer.android.com/docs/quality-guidelines/android-xr/immersive#android-xr-differentiated).
+[Android XR differentiated app](https://developer.android.com/docs/quality-guidelines/android-xr/immersive.md.txt#android-xr-differentiated).
 
 This type of app runs full screen on a panel in the user's environment, but its
 layout might not be ideal at larger sizes. Apps that specify compact sizes in
@@ -46,7 +48,7 @@ trackpad, and game controllers. It may or may not be capable of resizing.
 
 Android XR compatible mobile apps are automatically opted in and available on
 the Google Play Store. An app that is not compatible because of unsupported
-[feature requirements](https://developer.android.com/guide/topics/manifest/uses-feature-element) is not installable through the Play Store.
+[feature requirements](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt) is not installable through the Play Store.
 
 ### Android XR compatible adaptive app
 
@@ -54,7 +56,7 @@ An Android XR compatible adaptive app represents an app that has implemented
 layout optimizations for all screen sizes and device configurations (for
 example, large screens in addition to mobile), along with enhanced support for
 external input devices and multitasking. An app fulfills these requirements if
-it is either [Tier 2 adaptive optimized](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality#tier2) or [Tier 1 adaptive
+it is either [Tier 2 adaptive optimized](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt#tier2) or [Tier 1 adaptive
 differentiated](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality#tier1) for desktop, tablets, or foldables.
 
 Android XR compatible adaptive apps are automatically opted in and available on
@@ -104,10 +106,10 @@ for most types of Android apps.
 
 ### Android XR compatible mobile app
 
-Your app must fulfill the [core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) requirements.
+Your app must fulfill the [core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt) requirements.
 
 > [!NOTE]
-> **Note:** [UI and Graphics](https://developer.android.com/docs/quality-guidelines/core-app-quality#ui_and_graphics) requirements covering folding and unfolding behaviors are not applicable to XR apps.
+> **Note:** [UI and Graphics](https://developer.android.com/docs/quality-guidelines/core-app-quality.md.txt#ui_and_graphics) requirements covering folding and unfolding behaviors are not applicable to XR apps.
 
 Your app should also adhere to all applicable [accessibility guidelines](https://developer.android.com/guide/topics/ui/accessibility) for
 other form factors such as phones and tablets (for example, [color
@@ -115,7 +117,7 @@ contrast](https://support.google.com/accessibility/android/answer/7158390)).
 
 ### Android XR compatible adaptive app
 
-Any app that is either [Tier 2 adaptive optimized](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality#tier2) or [Tier 1 adaptive
+Any app that is either [Tier 2 adaptive optimized](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt#tier2) or [Tier 1 adaptive
 differentiated](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality#tier1) for desktop, tablets, or foldables is also considered an
 Android XR compatible adaptive app. The [adaptive app quality guidelines](https://developer.android.com/docs/quality-guidelines/large-screen-app-quality)
 offer a structured approach to ensuring a great experience on Android XR, but
@@ -127,10 +129,10 @@ required.
 Because Android XR-differentiated apps are highly differentiated, some of the
 listed capabilities are applicable only to specific types of apps. Choose the
 capabilities that are appropriate for your app. Android apps must also comply
-with [adaptive app quality guidelines](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality). See the requirements that are
+with [adaptive app quality guidelines](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt). See the requirements that are
 appropriate for your app.
 
-You should also follow the [guidance on designing XR-differentiated apps](https://developer.android.com/design/ui/xr/guides/get-started)
+You should also follow the [guidance on designing XR-differentiated apps](https://developer.android.com/design/ui/xr/guides/get-started.md.txt)
 for the best possible user experience.
 
 | **Type of app \& use case** | **Category** | **Area** | **Guidance** |
@@ -144,9 +146,9 @@ for the best possible user experience.
 | **General Baseline Requirement** (Android \& OpenXR) | **XR Technical Functionality** | Boundary | If your app is primarily focused on the real-world (`currentPassthroughOpacity` is set to a value greater than 0.5), users may actively walk around their real-world environment. Keep the central field of view clear of dense, opaque elements to prevent tripping hazards or situational unawareness. If your app is primarily focused in a virtual world (`currentPassthroughOpacity` is set to a value less than 0.5) and it's not a stationary experience, you should consider declaring a large boundary in the manifest using `PROPERTY_XR_BOUNDARY_TYPE_RECOMMENDED = XR_BOUNDARY_TYPE_LARGE`. If your app uses `XR_BOUNDARY_TYPE_LARGE`, it is fully playable without the boundary showing (within a 2.0 m radius; note, boundary passthrough begins to fade in at 1.5m radius). XR Glasses: There is no boundary on XR glasses devices. |
 | **General Baseline Requirement** (Android \& OpenXR) | **Performance** | Rendering | Your app renders each frame between \<11.1ms (90Hz), and \< 13.8ms (72 Hz). |
 | **General Baseline Requirement** (Android \& OpenXR) | **Performance** | Resolution | OpenXR \& Engines: Query `XR_ANDROID_recommended_resolution` to get the ideal rendering target---just as standard game engines do. |
-| **General Baseline Requirement** (Android \& OpenXR) | **Performance** | App startup time | Users want to be able to interact with your app or game as quickly as possible. The definition of a good start-up or loading time varies by category, but as a general principle we recommend minimizing the time between launch and first interaction. See target durations below: - Mean cold start: Less than 2 seconds - Mean warm start: Less than 1 second For more details, see [App startup time](https://developer.android.com/topic/performance/issues/launch-time). |
+| **General Baseline Requirement** (Android \& OpenXR) | **Performance** | App startup time | Users want to be able to interact with your app or game as quickly as possible. The definition of a good start-up or loading time varies by category, but as a general principle we recommend minimizing the time between launch and first interaction. See target durations below: - Mean cold start: Less than 2 seconds - Mean warm start: Less than 1 second For more details, see [App startup time](https://developer.android.com/topic/performance/issues/launch-time.md.txt). |
 | **General Baseline Requirement** (Android \& OpenXR) | **Performance** | ANRs | Your app does not crash or block the UI thread causing ANR ("Android Not Responding") errors. Your app has \<1 ANR in 99.5% of daily sessions. Your app uses Google Play's pre-launch [report](https://google.play/business/pre-launchreports/) to identify potential stability issues. After deployment, pay attention to the Android Vitals page in the Google Play console. |
-| **General Baseline Requirement** (Android \& OpenXR) | **Performance** | Crash rate | Do not consume excessive system resources impacting the rest of the system and other apps, keeping a \~1% [crash rate](https://developer.android.com/topic/performance/issues/crash). |
+| **General Baseline Requirement** (Android \& OpenXR) | **Performance** | Crash rate | Do not consume excessive system resources impacting the rest of the system and other apps, keeping a \~1% [crash rate](https://developer.android.com/topic/performance/issues/crash.md.txt). |
 | **Android App Baseline** (XR-differentiated) | **Visual \& User Experience** | Basic XR | Your app implements at least one XR-specific feature or piece of XR-specific content to enhance the user experience. This can include an orbiter, one or more spatial panels, environments, or 3D objects. |
 | **Android App Baseline** (XR-differentiated) | **Visual \& User Experience** | Spatial panels | - Place menus, assets, and controls in a dedicated panel or orbiter. Do not include these components in the main editing panel. - When multitasking (that is, completing two or more tasks at once) with panels, create separate spatial panels. For example, you would create separate spatial panels for chat windows and lists. |
 | **Android App Baseline** (XR-differentiated) | **Visual \& User Experience** | Environments | When showing a virtual environment, brightness can be distracting and fatiguing. Your app presents a safe tonal range with no spikes in brightness that conflict with UI or might cause user fatigue. UI is legible in all directions especially within the middle horizontal band of the user's gaze. (Detailed guidelines to be linked in the future) |

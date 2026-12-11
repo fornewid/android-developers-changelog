@@ -90,7 +90,7 @@ period. Users who have already been authorized at the higher price won't be
 immediately charged the lower price; they will renew at the lower price on their
 subsequent renewal.
 
-[License testers](https://developer.android.com/google/play/billing/test.md.txt) also receive email notifications for price decreases.
+[License testers](https://developer.android.com/google/play/billing/test/setup.md.txt#license-testers) also receive email notifications for price decreases.
 
 ## Price increases
 
@@ -268,7 +268,7 @@ testing purposes.
 You can use the [Play Billing Lab app](https://play.google.com/store/apps/details?id=com.google.android.apps.play.billingtestcompanion) and license testers to test subscription
 price changes without affecting other active subscribers.
 
-See the [testing guide](https://developer.android.com/google/play/billing/test.md.txt#price-changes) to learn more about testing price changes.
+See the [testing guide](https://developer.android.com/google/play/billing/test/subscriptions.md.txt#price-changes) to learn more about testing price changes.
 
 ## Examples
 

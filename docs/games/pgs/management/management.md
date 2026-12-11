@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/management/management
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 The Management API allows you to issue REST calls to programmatically control
 the metadata underlying the Google Play Games Services features. This API simplifies
 your testing of Play Games Services features and gives you flexibility when

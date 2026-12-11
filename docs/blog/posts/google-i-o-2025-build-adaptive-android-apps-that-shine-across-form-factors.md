@@ -29,7 +29,7 @@ For example, entertainment apps (including Prime Video, Netflix, and Hulu) users
 Adaptive Android development offers the strategic solution, enabling apps to perform effectively across an expanding array of devices and contexts through intelligent design choices that emphasize code reuse and scalability. With Android's continuous growth into new form factors and upcoming enhancements such as desktop windowing and connected displays in Android 16, an app's ability to seamlessly adapt to different screen sizes is becoming increasingly crucial for retaining users and staying competitive.
 
 Beyond direct user benefits, designing adaptively also translates to increased visibility. The Google Play Store actively helps promote developers whose apps excel on different form factors. If your application delivers a great experience on tablets or is excellent on ChromeOS, users on those devices will have an easier time discovering your app. This creates a win-win situation: better quality apps for users and a broader audience for you.
-![android-adaptive-google-io.png](https://developer.android.com/static/blog/assets/android_adaptive_google_io_c3dae35526_Z24c4yX.webp)
+![](https://developer.android.com/static/blog/assets/android_adaptive_google_io_c3dae35526_Z24c4yX.webp)
 
 ## Latest in adaptive Android development from Google I/O
 
@@ -42,7 +42,7 @@ Your mobile apps can now reach users beyond phones on over **500 million** activ
 ### The mindset shift to Adaptive
 
 With the expanding Android device ecosystem, adaptive app development is a fundamental strategy. It's about how the same mobile app runs well across phones, foldables, tablets, Chromebooks, connected displays, XR, and cars, laying a strong foundation for future devices and differentiating for specific form factors. You don't need to rebuild your app for each form factor; but rather make small, iterative changes, as needed, when needed. Embracing this adaptive mindset today isn't just about keeping pace; it's about leading the charge in delivering exceptional user experiences across the entire Android ecosystem.
-![adaptive-collage-google-io.png](https://developer.android.com/static/blog/assets/adaptive_collage_google_io_c5c1dfcb7e_7J85i.webp)
+![](https://developer.android.com/static/blog/assets/adaptive_collage_google_io_c5c1dfcb7e_7J85i.webp)
 
 ### Leverage powerful tools and libraries to build adaptive apps:
 
@@ -68,7 +68,7 @@ Remember to [handle various input methods](https://developer.android.com/develop
 ### Adaptive considerations for games
 
 [Games need to be adaptive too](https://developer.android.com/games/develop/multiplatform/overview) and Unity 6 will add enhanced support for configuration handling, including APIs for screenshots, aspect ratio, and density. Success stories like Asphalt Legends Unite show significant user retention increases on foldables after implementing adaptive features.
-![adaptive-android-examples-form-factors-banner.png](https://developer.android.com/static/blog/assets/adaptive_android_examples_form_factors_banner_7b4f2212ac_Z1aroy.webp)
+![](https://developer.android.com/static/blog/assets/adaptive_android_examples_form_factors_banner_7b4f2212ac_Z1aroy.webp)
 
 ## Start building adaptive today
 

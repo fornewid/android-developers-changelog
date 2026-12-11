@@ -4,6 +4,8 @@ url: https://developer.android.com/games/guides/basics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/guides/llms.txt
+
 There are three basic components of your development environment that you
 must decide on before you start developing an Android game.
 These include:
@@ -50,7 +52,7 @@ Here are some existing game engines that support Android development:
 - **Unreal**: commercial; uses the Blueprint visual scripting system and C++. (Specializes in high-end 3D graphics)
 
 For information about setting up and working with these engines, see
-[Using a game engine on Android](https://developer.android.com/games/engines/engines-overview).
+[Using a game engine on Android](https://developer.android.com/games/engines/engines-overview.md.txt).
 
 ## Develop with IDEs
 
@@ -84,7 +86,7 @@ you can:
 - Edit C/C++ code using the [Android NDK](https://developer.android.com/ndk).
 - Configure app packages and Google Play settings.
 
-For more information, see [Android Studio](https://developer.android.com/studio).
+For more information, see [Android Studio](https://developer.android.com/studio.md.txt).
 
 ### Visual Studio
 
@@ -107,7 +109,7 @@ cross-platform gameplay across multiple devices, you can use Google Play Games S
 You can set up and manage Play Games Services in the Google Play Console. You
 can then add features using the Play Games Services APIs for Android, C, and
 Unity.
-For more information, see [Play Games Services overview](https://developer.android.com/games/pgs/overview).
+For more information, see [Play Games Services overview](https://developer.android.com/games/pgs/overview.md.txt).
 
 ## Develop with Graphics APIs
 

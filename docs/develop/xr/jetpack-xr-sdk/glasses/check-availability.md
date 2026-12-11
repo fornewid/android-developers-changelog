@@ -9,19 +9,19 @@ source: md.txt
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
-Display Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
+Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
-As a user goes through their day, their audio glasses or display glasses might
-lose their connection to the host device (such as the user's phone) or their
-glasses might be temporarily unavailable if they take their glasses off. To
-account for these kinds of changes in device availability, your app can use the
-XR Device Availability API, which consolidates device availability signals into
-the standard Android [`Lifecycle.State`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.State.md.txt) values. Use this API to help manage
-audio routing, hotword activation, and to know when to expect user input based
-on when the glasses are available.
+As a user goes through their day, their glasses might lose their connection to
+the host device (such as the user's phone) or their glasses might be temporarily
+unavailable if they take their glasses off. To account for these kinds of
+changes in device availability, your app can use the XR Device Availability API,
+which consolidates device availability signals into the standard Android
+[`Lifecycle.State`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.State.md.txt) values. Use this API to help manage audio routing,
+hotword activation, and to know when to expect user input based on when the
+glasses are available.
 
 ## Understand lifecycle states
 

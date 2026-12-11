@@ -25,13 +25,13 @@ To help you test the experiences on Android Automotive OS, we'll be launching up
 ## Unlocking developer creativity with Car App Library 1.9.0 alpha
 
 With the [1.9.0-alpha01](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#version_19_2) release of the Car App Library, we're bringing features to help you build more differentiated, expressive experiences across Android Auto and cars with Google built-in.
-![MediaHero1.gif](https://developer.android.com/static/blog/assets/Media_Hero1_a40e272f55_ZnIfBd.webp)
+![](https://developer.android.com/static/blog/assets/Media_Hero1_a40e272f55_ZnIfBd.webp)
 
 We're increasing the modularity of existing templates to give developers more flexibility and options for laying out content. These improvements include expanded headers for better visual emphasis, such as on detail pages, spotlight sections that can be placed in scrollable areas to highlight specific content, and grid item variations to support different content types and states.
-![NewComponents.png](https://developer.android.com/static/blog/assets/New_Components_9ada36cd00_Z1y7poV.webp)
+![](https://developer.android.com/static/blog/assets/New_Components_9ada36cd00_Z1y7poV.webp)
 
 We're introducing new [components](https://developer.android.com/design/ui/cars/guides/components/overview.md.txt) and template capabilities to help developers build even more engaging experiences. For media apps, we're introducing an adaptive mini-player, so users can browse while still easily managing playback. Finally, we're adding more component types including [Chip](https://developer.android.com/reference/kotlin/androidx/car/app/model/Chip.md.txt) and [CondensedItem](https://developer.android.com/reference/kotlin/androidx/car/app/model/CondensedItem.md.txt) to increase the ways that content can be displayed and interacted with.
-![HomePage.png](https://developer.android.com/static/blog/assets/Home_Page_4a3eacd161_Zy07rq.webp)
+![](https://developer.android.com/static/blog/assets/Home_Page_4a3eacd161_Zy07rq.webp)
 
 App developers, including those shown below, have already begun building upgraded media experiences using these new Car App Library features. You can join these developers and prepare to distribute your own media apps built with the Car App Library templates by applying to participate in our [early-access beta program](https://goo.gle/Media-Comms-EAP).
 

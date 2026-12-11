@@ -46,7 +46,7 @@ We have also expanded our [memory limits documentation](https://developer.androi
 A highly effective way to reduce your app's memory footprint is to enable the R8 optimizer. By shrinking classes, methods, and fields into shorter names and stripping out unused code and resources, R8 significantly reduces your app's memory footprint by minimizing the amount of resident code required during execution.
 
 R8 minimizes resident code, shrinking the memory footprint and lowering LMK termination risk. This results in more frequent warm starts over slow cold starts. Additionally, streamlined bytecode reduces main-thread CPU overhead, directly cutting ANR rates for a more fluid user experience. For example, the digital bank [Monzo](https://developer.android.com/blog/posts/monzo-boosts-performance-metrics-by-up-to-35-with-a-simple-r8-update.md.txt) enabled full R8 optimization and saw a 35% reduction in their ANR rate, a 30% improvement in cold start rate, and a 9% reduction in overall app size.
-![pic1-IO26_113_TSV-monzo-casestudy.jpg](https://developer.android.com/static/blog/assets/pic1_IO_26_113_TSV_monzo_casestudy_dd704820ee_59H0d.webp) The digital bank [Monzo](https://developer.android.com/blog/posts/monzo-boosts-performance-metrics-by-up-to-35-with-a-simple-r8-update.md.txt) enabled full R8 optimization and boosted performance metrics by up to 35%.
+![](https://developer.android.com/static/blog/assets/pic1_IO_26_113_TSV_monzo_casestudy_dd704820ee_59H0d.webp) The digital bank [Monzo](https://developer.android.com/blog/posts/monzo-boosts-performance-metrics-by-up-to-35-with-a-simple-r8-update.md.txt) enabled full R8 optimization and boosted performance metrics by up to 35%.
 
 To properly configure R8 in your `build.gradle` file:
 
@@ -73,7 +73,7 @@ If you are a library developer, strictly place the rules your consumers need int
 To audit your R8 optimization, use the [**Configuration Analyzer**](http://developer.android.com/r8-analyzer).Configuration analyzer shows the current state of optimization withObfuscation, Optimization, and Shrinking scores. With configuration analyzer, you can also understand how many classes, methods or fields are prevented from optimization by each keep rule. Refine these broad package wide keep rules to unlock the maximum optimization.
 
 Using configuration analyzer, you can also identify keep rules that are subsuming other keep rules, redundant keep rules and unused keep rules.
-![pic2-r8-config-analyzer.png](https://developer.android.com/static/blog/assets/pic2_r8_config_analyzer_87a3feafc8_Z1HJBC7.webp) The Configuration Analyzer shows the current state of optimization with Obfuscation, Optimization, and Shrinking scores.
+![](https://developer.android.com/static/blog/assets/pic2_r8_config_analyzer_87a3feafc8_Z1HJBC7.webp) The Configuration Analyzer shows the current state of optimization with Obfuscation, Optimization, and Shrinking scores.
 
 ### R8 Agent Skill
 
@@ -105,7 +105,7 @@ You can also eliminate redundant bitmaps using Android Studio Narwhal 4. Here is
 4. Click on any flagged entry to open the **Bitmap Preview** pane, allowing you to see exactly which image is the repeat offender.
 5. Use that visual confirmation to track down the redundant loading logic in your code and implement a better caching strategy.
 
-![pic3-IO26_113_TSV -dup-bitmaps-cropped.jpg](https://developer.android.com/static/blog/assets/pic3_IO_26_113_TSV_dup_bitmaps_cropped_0b5bed0efb_129GCj.webp) Look for the yellow warning triangle ⚠️ in heap dumps when using the Android Studio Profiler.
+![](https://developer.android.com/static/blog/assets/pic3_IO_26_113_TSV_dup_bitmaps_cropped_0b5bed0efb_129GCj.webp) Look for the yellow warning triangle ⚠️ in heap dumps when using the Android Studio Profiler.
 
 ## Detect and fix memory leaks with Android Studio
 
@@ -114,7 +114,7 @@ Memory leaks in Android occur when your code holds onto an object's reference lo
 Android Studio Panda 3 features a dedicated [LeakCanary](https://square.github.io/leakcanary/) profiler task, allowing developers to analyze real-time memory leaks and map traces directly within the IDE.
 
 The LeakCanary profiler task in Android Studio actively moves the memory leak analysis from your device to your development machine, resulting in a significant performance boost during the leak analysis phase as compared to on-device leak analysis.
-![pic4-android-studio-leaks.png](https://developer.android.com/static/blog/assets/pic4_android_studio_leaks_b312cc5ab6_1B5tap.webp) LeakCanary memory leak analysis contextualized with Go to declaration for debugging
+![](https://developer.android.com/static/blog/assets/pic4_android_studio_leaks_b312cc5ab6_1B5tap.webp) LeakCanary memory leak analysis contextualized with Go to declaration for debugging
 
 Additionally, the leak analysis is now contextualized within the IDE and fully integrated with your source code, providing features like go to declaration and other helpful code connections that drastically reduce the friction and time required to investigate and fix memory leaks.
 
@@ -206,7 +206,7 @@ applicationContext.getSystemService(ProfilingManager::class.java)
 ```
 
 Once you've collected the heap dump, you can download the profile from the server, or locally via adb pull and drag and drop the file into the [Perfetto UI](http://ui.perfetto.dev/). To streamline your memory debugging workflow, use the [Heap Dump Explorer](https://perfetto.dev/docs/visualization/heap-dump-explorer), this is the new default view for heap dumps in Perfetto UI. This tool provides an intuitive interface for inspecting Java heap dumps, allowing you to visualize object allocation hierarchies, compute retained memory sizes, and identify the shortest path from garbage collection root. By leveraging the Heap Dump Explorer, you can rapidly pinpoint memory leaks, bloated retained objects such as excessive bitmap allocations, and analyze heap object allocations all in one place.
-![pic5-perfettoheapdump-analyzer.png](https://developer.android.com/static/blog/assets/pic5_perfettoheapdump_analyzer_6e0de76fa1_Z1klwSN.webp) Use the [Heap Dump Explorer](https://perfetto.dev/docs/visualization/heap-dump-explorer)'s embedded flamegraph to visually inspect and navigate through objects with the highest heap allocations.
+![](https://developer.android.com/static/blog/assets/pic5_perfettoheapdump_analyzer_6e0de76fa1_Z1klwSN.webp) Use the [Heap Dump Explorer](https://perfetto.dev/docs/visualization/heap-dump-explorer)'s embedded flamegraph to visually inspect and navigate through objects with the highest heap allocations.
 
 ## Conclusion
 

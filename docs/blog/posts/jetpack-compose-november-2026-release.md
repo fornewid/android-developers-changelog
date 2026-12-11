@@ -42,7 +42,7 @@ Modifier.blur {
     )
 }
 ```
-![image5_size.png](https://developer.android.com/static/blog/assets/image5_size_b0ac4184d7_Z1pAe7O.webp) Linear gradient applied to the bottom 75% of the photo.
+![](https://developer.android.com/static/blog/assets/image5_size_b0ac4184d7_Z1pAe7O.webp) Linear gradient applied to the bottom 75% of the photo.
 
 ### **Polygon shapes and morphing**
 
@@ -119,7 +119,7 @@ To learn more about how to [migrate to state-based text fields](https://develope
 ### **Per-line line height**
 
 When displaying multilingual text or mixed font sizes within a single paragraph, uniform line spacing can cause tall scripts (such as Burmese, Khmer, or Thai) to collide with adjacent lines. Compose 1.13 introduces `LineHeightStyle.Mode.PerLine`, which calculates line height independently for each line. This allows lines with taller glyphs or larger spans to dynamically expand to fit their natural bounds without clipping or disrupting the rest of the paragraph.
-![image10.png](https://developer.android.com/static/blog/assets/image10_72df2b2519_Z1FMwHJ.webp) Comparison of Mode.Fixed (default, left) vs. Mode.PerLine (right) preventing text collisions in multilingual layouts.
+![](https://developer.android.com/static/blog/assets/image10_72df2b2519_Z1FMwHJ.webp) Comparison of Mode.Fixed (default, left) vs. Mode.PerLine (right) preventing text collisions in multilingual layouts.
 
 ### **Mergeable FontVariation.Settings**
 
@@ -157,7 +157,7 @@ Note that recording additional data for recomposition tracing adds overhead, so 
 ### **Hero benchmarks**
 
 Compose 1.13 matches Compose 1.12.1 across **all our baseline startup and scrolling benchmarks with a 0% jank rate** on Pixel 6. On cold startups, Compose 1.13 still achieves a faster Time to Initial Display (147.65 ms) than Views (152.87 ms)
-![image4_size.png](https://developer.android.com/static/blog/assets/image4_size_f52c6c759d_U6FmV.webp)
+![](https://developer.android.com/static/blog/assets/image4_size_f52c6c759d_U6FmV.webp)
 
 Views remain faster on Time to Full Display (180.32 ms versus 202.79 ms for Compose) due to differences in data flow starts and GPU shader work. Scrolling frame duration (P50) sits at 3.51 ms for Compose compared to 3.06 ms for Views, with overall performance remaining stable and consistent across valid test runs. We continue to invest heavily in improving performance across all performance metrics, with a focus on startup metrics. For the full results, check out the [documentation](https://developer.android.com/develop/ui/compose/performance/herobenchmark.md.txt).
 

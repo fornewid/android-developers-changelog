@@ -4,6 +4,8 @@ url: https://developer.android.com/games/test-rewards
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Play Billing Lab is a companion app that helps you test integrations with the
 Google Play billing system. You can use Play Billing Lab's out-of-app purchase
 (OOAP) testing feature to validate that your app and backend are properly
@@ -39,7 +41,7 @@ You can download and install the [Play Billing Lab app](https://play.google.com/
 
 The following steps detail how to integrate and test Play Games Rewards using
 Play Billing Lab. For general information on testing out-of-app purchases, see
-[Test out-of-app purchases](https://developer.android.com/google/play/billing/test.md.txt#out-of-app).
+[Test out-of-app purchases](https://developer.android.com/google/play/billing/test/out-of-app.md.txt).
 
 ### Step 1: Launch Play Billing Lab and sign in
 

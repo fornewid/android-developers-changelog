@@ -403,12 +403,9 @@ fun EnterAlwaysTopAppBar() {
     )
 }
 ```
-![A top app bar with a back arrow, the title 'TopAppBar', the subtitle 'Subtitle', and a favorite icon, above a list of items.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_alwaysentertopappbar.png)
+![A top app bar with a back arrow, the title 'TopAppBar', the subtitle 'Subtitle', and a favorite icon collapsing and expanding as the list below scrolls.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_alwaysentertopappbar.png) A top app bar with enter-always scroll behavior that collapses as the user scrolls down and expands as the user scrolls up.
 
 <br />
-
-The following video shows the result of the preceding snippet:
-**Figure 7.** A top app bar with enter-always scroll behavior that collapses as the user scrolls down and expands as the user scrolls up.
 
 ### Exit until collapsed
 
@@ -459,12 +456,9 @@ fun ExitUntilCollapsedCenterAlignedMediumFlexibleTopAppBar() {
     )
 }
 ```
-![A medium flexible top app bar with a back arrow, a favorite icon, and the centered title 'Medium TopAppBar' and subtitle 'Subtitle' below them, above a list of items.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_exituntilcollapsedtopappbar.png)
+![A medium flexible top app bar with a back arrow, a favorite icon, and the centered title 'Medium TopAppBar' and subtitle 'Subtitle' collapsing and expanding as the list below scrolls.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_exituntilcollapsedtopappbar.png) A medium-sized, center-aligned top app bar that collapses as the user scrolls down.
 
 <br />
-
-The following video shows the result of the preceding snippet:
-**Figure 8.** A medium-sized, center-aligned top app bar that collapses as the user scrolls down.
 
 **Large flexible**
 
@@ -506,12 +500,9 @@ fun ExitUntilCollapsedCenterAlignedLargeFlexibleTopAppBar() {
     )
 }
 ```
-![A large flexible top app bar with a back arrow, a favorite icon, and the centered title 'Large TopAppBar' and subtitle 'Subtitle' below them, above a list of items.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_exituntilcollapsedlargetopappbar.png)
+![A large flexible top app bar with a back arrow, a favorite icon, and the centered title 'Large TopAppBar' and subtitle 'Subtitle' collapsing and expanding as the list below scrolls.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_exituntilcollapsedlargetopappbar.png) A large, center-aligned top app bar that collapses as the user scrolls down.
 
 <br />
-
-The following video shows the result of the preceding snippet:
-**Figure 9.** A large, center-aligned top app bar that collapses as the user scrolls down.
 
 ## Bottom app bar
 
@@ -575,7 +566,7 @@ fun BottomAppBarExample() {
 <br />
 
 This implementation appears as follows:
-![A scaffold with the text 'Example of a scaffold with a bottom app bar.' and a bottom app bar with check, edit, microphone and image icon buttons and a floating action button with an 'add' icon.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_components_bottomappbar.png) **Figure 10.** An example implementation of a bottom app bar.
+![A scaffold with the text 'Example of a scaffold with a bottom app bar.' and a bottom app bar with check, edit, microphone and image icon buttons and a floating action button with an 'add' icon.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_components_bottomappbar.png) **Figure 7.** An example implementation of a bottom app bar.
 
 > [!NOTE]
 > **Note:** You can also use `BottomAppBar` without passing a value for `actions` and `floatingActionButton`. In that case, you can create a custom bottom app bar by filling `BottomAppBar` with content as you would other containers.

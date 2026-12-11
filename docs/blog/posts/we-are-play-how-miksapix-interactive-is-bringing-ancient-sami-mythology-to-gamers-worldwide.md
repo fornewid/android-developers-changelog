@@ -16,7 +16,7 @@ source: md.txt
 **You went from a career in broadcasting to becoming a founder in the games industry. What inspired that leap?**
 
 I've had an interest in games for a long time and always found the medium interesting. While I was working for a broadcast corporation in Karasjok, I was thinking, "Why aren't there any Sámi games or games with Sámi content?". Sámi culture is quite rich in lore and mythology. I wanted to bring that to a global stage. That's how Miksapix Interactive was born.
-![05_NORWAY_MIKSAPIX INTERACTIVE_MIKKELSARA.png](https://developer.android.com/static/blog/assets/05_NORWAY_MIKSAPIX_INTERACTIVE_MIKKELSARA_c275412d5a_1ufN1i.webp)
+![](https://developer.android.com/static/blog/assets/05_NORWAY_MIKSAPIX_INTERACTIVE_MIKKELSARA_c275412d5a_1ufN1i.webp)
 
 **Your game,** ***Raanaa - The Shaman Girl*****, is deeply rooted in Sámi culture. What is the significance of telling these specific stories?**
 
@@ -25,7 +25,7 @@ Because these are *our* stories to tell! Our mission is to tell them to a global
 **How did growing up with rich storytelling affect your games?**
 
 I was raised in a reindeer herders family, which means we spent a lot of time in nature and the fields with the reindeers. Storytelling was a big part of the family. We would eat supper in the Lavvu tent sitting around a bonfire with relatives and parents telling stories. With Miksapix Interactive, I am taking my love for storytelling and bringing it to the world, using my first hand experience of the Sámi culture.
-![06_NORWAY_MIKSAPIX INTERACTIVE_MIKKELSARA.png](https://developer.android.com/static/blog/assets/06_NORWAY_MIKSAPIX_INTERACTIVE_MIKKELSARA_4b193d6814_kuddQ.webp)
+![](https://developer.android.com/static/blog/assets/06_NORWAY_MIKSAPIX_INTERACTIVE_MIKKELSARA_4b193d6814_kuddQ.webp)
 
 **How has Google Play helped you achieve global reach from your base in the Arctic?**
 

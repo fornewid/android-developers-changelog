@@ -44,7 +44,7 @@ fun LoadingIndicatorSample() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) { LoadingIndicator() }
 }
 ```
-![A default uncontained loading indicator showing a dark polygon shape.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_loadingindicator.png)
+![A default uncontained loading indicator morphing continuously between polygon shapes.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_loadingindicator.png)
 
 <br />
 
@@ -61,7 +61,7 @@ fun ContainedLoadingIndicatorSample() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) { ContainedLoadingIndicator() }
 }
 ```
-![A contained loading indicator showing a dark polygon shape inside a light gray circular container.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_containedloadingindicator.png)
+![A contained loading indicator morphing continuously between polygon shapes inside a light gray circular container.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_containedloadingindicator.png)
 
 <br />
 
@@ -100,6 +100,6 @@ fun DeterminateLoadingIndicatorSample() {
     }
 }
 ```
-![A determinate loading indicator shape above the label 'Set loading progress:' and a horizontal slider.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_determinateloadingindicator.png)
+![A determinate loading indicator morphing its polygon shape as the horizontal 'Set loading progress:' slider moves back and forth.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_determinateloadingindicator.png)
 
 <br />

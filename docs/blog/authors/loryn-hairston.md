@@ -6,11 +6,18 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/blog/authors/llms.txt
 
-3 posts ![](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)
+4 posts ![](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)
 
 # Loryn Hairston
 
 Product Marketing Manager
+- 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - 22 Sep 2026 22 Sep 2026 ![](https://developer.android.com/static/blog/assets/Googlebook_Blog_Strapi_4a4a7d3291_Z1ReCnu.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Land your apps on Googlebook with adaptive development](https://developer.android.com/blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md.txt)

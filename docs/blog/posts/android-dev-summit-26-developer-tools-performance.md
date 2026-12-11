@@ -25,7 +25,7 @@ Android Studio has always been the best place for professional Android developer
 ### Bring Your Own Agent (BYOA) in Android Studio
 
 You told us you want the flexibility to use the agents and models best suited for the task at hand, including the AI tools your team already relies on. That's why Android Studio now supports over 40 ACP-compatible coding agents directly inside Android Studio through Bring Your Own Agent and the open Agent Client Protocol (ACP). BYOA is now stable in [today's release of Android Studio Rabbit 2](https://developer.android.com/blog/posts/ai-agents-android-studio-integration.md.txt).
-![BYOA_Claude_no_rounding.png](https://developer.android.com/static/blog/assets/BYOA_Claude_no_rounding_64d9b82578_Z2b5Xun.webp) Running Claude Agent in Android Studio
+![](https://developer.android.com/static/blog/assets/BYOA_Claude_no_rounding_64d9b82578_Z2b5Xun.webp) Running Claude Agent in Android Studio
 
 Just open **Settings \> Tools \> AI \> Agents** to browse and install agents from the marketplace. You can install more than one and switch between them as you work. You get new agent features as soon as they ship, while your agent also gets access to everything that makes Android Studio great: a deep understanding of your project structure and build, symbol resolution, Compose Preview rendering, the Emulator, Logcat, and more.
 
@@ -34,23 +34,23 @@ Bring Your Own Agent also gives you the best of Google Antigravity directly in A
 ### Get expert Android feedback on your changes with Change Review
 
 You've told us how hard it is to review large changes your agents made and understand exactly what the AI has done. Android Studio now includes a new agentic code review experience to help. Start a review session from pending agent changes or the Git changes window, and Android Studio generates a report of potential issues. You can also invoke the change review flow by calling the `/review` command from the agent tool window, ask for an AI-guided walkthrough to understand longer changes, and have your agent fix the issues it finds.
-![change-review.png](https://developer.android.com/static/blog/assets/change_review_177f39b007_2qhMik.webp) Change Review in Android Studio
+![](https://developer.android.com/static/blog/assets/change_review_177f39b007_2qhMik.webp) Change Review in Android Studio
 
 ### Choose the right model with Android Bench
 
-With so many models and agents to choose from, how do you know which one is right for your project? We built [Android Bench](https://developer.android.com/bench.md.txt) to give you more transparency into how LLMs can help you build for Android. Android Bench 2.0 is an LLM leaderboard which evaluates how models and agent harnesses perform on long-running, real-world Android development tasks, such as migrating an app's UI or building a new app from mocks. The tasks are designed to be ones that take an Android engineer days to complete. Each solution is graded on whether it actually works, not just whether it compiles as well as measured for cost and time. Check out the [latest results](https://developer.android.com/bench.md.txt) to see how the models stack up.
+With so many models and agents to choose from, how do you know which one is right for your project? We built [Android Bench](https://developer.android.com/bench) to give you more transparency into how LLMs can help you build for Android. Android Bench 2.0 is an LLM leaderboard which evaluates how models and agent harnesses perform on long-running, real-world Android development tasks, such as migrating an app's UI or building a new app from mocks. The tasks are designed to be ones that take an Android engineer days to complete. Each solution is graded on whether it actually works, not just whether it compiles as well as measured for cost and time. Check out the [latest results](https://developer.android.com/bench) to see how the models stack up.
 
 ### Build for Android XR with Emulators
 
 Emulators for XR glasses, audio glasses, and display glasses are now stable, and you can create them from Android Studio. The updated Emulator now lets you customize the environment with your own 360-degree photos or a feed from a connected camera so you can test real physical locations from anywhere. We've also introduced new hardware LED indicators for microphone and camera state and improvements to the Pairing Wizard so you can pair a virtual phone with virtual glasses faster and more reliably. With new and updated features, you can build, iterate, and test XR experiences right from your preferred work environment. To get started, launch your desired Android XR Emulators from Device Manager in the latest version of Android Studio.
-![emulator environment.png](https://developer.android.com/static/blog/assets/emulator_environment_86a016acf3_ZrhT3l.webp) Customizable environments for Intelligent Eyewear in the Android XR Emulator
+![](https://developer.android.com/static/blog/assets/emulator_environment_86a016acf3_ZrhT3l.webp) Customizable environments for Intelligent Eyewear in the Android XR Emulator
 
 ### Migrate from XML Views to Compose
 
 Migrating UI from XML Views to Compose has traditionally been a large, manual effort. Android Studio now includes the Migration Assistant which takes the majority of the Views to Compose work off your plate. Right-click any XML layout and choose AI \> Migrate to Compose, or run it across the project from the action palette. The agent scopes the work with you, drafts a plan, and converts your layouts, view-binding code and logic into idiomatic Compose, using the built-in agent or any agent you've added through Bring Your Own Agent.
 
 A progress timeline in the agent window shows which step is running, and where to resume if the agent stops, and it's saved with the conversation so you can step away and come back. This feature is available in the latest version of Android Studio Canary.
-![views-to-compose.png](https://developer.android.com/static/blog/assets/views_to_compose_0ae4c582e3_BqpJm.webp) XML Views to Compose migration
+![](https://developer.android.com/static/blog/assets/views_to_compose_0ae4c582e3_BqpJm.webp) XML Views to Compose migration
 
 ## Build and deploy from anywhere with Android CLI
 
@@ -61,7 +61,7 @@ Earlier this year, we launched [Android CLI](https://developer.android.com/cli) 
 Emulators are great, but often you need real hardware for testing. The latest version of Android CLI brings support for physical device streaming, directly from your agent or CI pipeline. Run `android device remote` to provision a real physical device from a secure Google device lab and connect to it, and then install and test your app just like you would with a local device connected over `adb`.
 
 To see and interact with your devices, run android device hub. Device Hub gives you a lightweight way to view and interact with all your local and remote devices and emulators, without needing to open an IDE.
-![adh_screenshot.png](https://developer.android.com/static/blog/assets/adh_screenshot_b80681b058_1WOQTR.webp) Use Android CLI to deploy to real devices and interact with them with Android Device Streaming and Android Device Hub.
+![](https://developer.android.com/static/blog/assets/adh_screenshot_b80681b058_1WOQTR.webp) Use Android CLI to deploy to real devices and interact with them with Android Device Streaming and Android Device Hub.
 
 ### Render Compose Previews from the terminal
 
@@ -114,13 +114,13 @@ Building fast is only half the story. Your users expect apps that are fast and s
 Memory leaks can quietly degrade performance until they turn into Out-of-Memory (OOM) crashes. [LeakCanary](https://square.github.io/leakcanary/) is a great open source library to find memory leaks in Android apps.
 
 LeakCanary is now integrated directly into Android CLI with a new subcommand: `android profiler leakcanary`**.** This analyzes heap dumps on your computer instead of on the device so it doesn't slow your app down \& improves the agent's efficiency drastically. With Android CLI's LeakCanary tool, the most capable models ran this process almost 2x faster while using up to 25% lesser tokens as compared to without using Android CLI.
-![LeakCanary_with_Android_CLI_and_without.png](https://developer.android.com/static/blog/assets/Leak_Canary_with_Android_CLI_and_without_db9752527d_11k207.webp) Finding and fixing memory leaks with Claude Opus 5.5 with and without Android CLI.
+![](https://developer.android.com/static/blog/assets/Leak_Canary_with_Android_CLI_and_without_db9752527d_11k207.webp) Finding and fixing memory leaks with Claude Opus 5.5 with and without Android CLI.
 
 In the Android Dev Summit keynote, we gave Claude Code a list of critical user journeys and a single prompt**:** find and fix memory leaks in this app**.** Claude ran each journey on a separate device running in parallel, used "android profiler leakcanary"subcommand and found leaks in many of the journeys, followed each reference chain to fix the underlying code, and then re-ran every journey to confirm the leaks were fixed.
-![cc-demo 2x half-frames 720p.gif](https://developer.android.com/static/blog/assets/cc_demo_2x_half_frames_720p_1277663323_Z1FOu5N.webp) Finding \& fixing memory leaks using "android profiler memory leak" subcommand in Claude Code. Video is sped up.
+![](https://developer.android.com/static/blog/assets/cc_demo_2x_half_frames_720p_1277663323_Z1FOu5N.webp) Finding \& fixing memory leaks using "android profiler memory leak" subcommand in Claude Code. Video is sped up.
 
 In Android Studio, LeakCanary is also built right into the Profiler, and you can use**'** Fix with AI'to have the agent review a leak, generate an insight, and suggest a fix.
-![LeakCanary - AI Fix Zoomed in.png](https://developer.android.com/static/blog/assets/Leak_Canary_AI_Fix_Zoomed_in_b219dedb82_2tSPWQ.webp) Leverage AI to fix memory leaks from the Android Studio Profiler.
+![](https://developer.android.com/static/blog/assets/Leak_Canary_AI_Fix_Zoomed_in_b219dedb82_2tSPWQ.webp) Leverage AI to fix memory leaks from the Android Studio Profiler.
 
 Fix with AI for memory leaks is available in the Android Studio canary build, and the memory leak subcommand is coming soon to Android CLI.
 
@@ -158,7 +158,7 @@ Jetpack Compose 1.13 introduces [recomposition tracing](https://developer.androi
 Lightbuild is our early preview of a declarative, agent-ready build experience. Your build configuration becomes data, not code: a strict YAML schema that both you and your agent can read and edit with confidence. Lightbuild projects open and sync quickly in Android Studio Canary, include schema validation and autocomplete, and use pre-resolved dependencies for reproducible builds across your machine, your team, and CI. Use the [Lightbuild CLI](https://goo.gle/lightbuild-cli) to build your project and give your agent insight into its structure with its built-in `query` command. The new `android build` command also supports Lightbuild projects.
 
 Lightbuild is still early, so we recommend trying it with new or experimental projects while continuing to use Gradle and AGP for production apps. [Try Lightbuild](https://goo.gle/lightbuild) and let us know what you think.
-![Lightbuild_Logo_3.png](https://developer.android.com/static/blog/assets/Lightbuild_Logo_3_2f9a5e840d_1vCmIt.webp) Lightbuild logo
+![](https://developer.android.com/static/blog/assets/Lightbuild_Logo_3_2f9a5e840d_1vCmIt.webp) Lightbuild logo
 
 ### Keep any agent up to date with Android skills
 
@@ -174,12 +174,12 @@ Getting rejected from review is a frustrating way to slow down a launch. The `pl
 
 Ready to dive in? Here's how to get started:
 
-- Download [the latest stable version of Android Studio](https://developer.android.com/studio.md.txt) to try Bring Your Own Agent, Change Review, and the XR Emulators.
-- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) to try Lightbuild.
+- Download [the latest stable version of Android Studio](https://developer.android.com/studio) to try Bring Your Own Agent, Change Review, and the XR Emulators.
+- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview) to try Lightbuild.
 - [Install Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) and run `android init` to set up your agent.
 - Install the Android plugin in Google Antigravity App.
 - Browse and install [Android skills](https://developer.android.com/tools/agents/android-skills/browse.md.txt).
-- See how models stack up on [Android Bench](https://developer.android.com/bench.md.txt).
+- See how models stack up on [Android Bench](https://developer.android.com/bench).
 
 To go deeper, watch the Tools \& Performance sessions from [Android Dev Summit](https://developer.android.com/events/dev-summit.md.txt). As always, your feedback helps shape the future of our tools. [Report a bug or share your ideas](https://developer.android.com/studio/report-bugs.md.txt), and connect with us on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), and [X](https://x.com/AndroidDev). Happy coding!
 - [#Android](https://developer.android.com/blog/topics/android.md.txt)

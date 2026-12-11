@@ -17,14 +17,14 @@ source: md.txt
 You've also seen us share a first look at other upcoming devices that work with Android XR like Project Aura from [XREAL](http://www.xreal.com/aura) and [stylish glasses](https://blog.google/products/android/android-xr-gemini-glasses-headsets/) from Gentle Monster and Warby Parker.
 
 To support the expanding selection of XR devices, we are announcing **Android XR SDK Developer Preview 3!**
-![image.png](https://developer.android.com/static/blog/assets/image_8c8c9dea97_Z6lO1L.webp)
+![](https://developer.android.com/static/blog/assets/image_8c8c9dea97_Z6lO1L.webp)
 
-With Android XR SDK Developer Preview 3, on top of building [**immersive experiences**](https://developer.android.com/develop/xr/explore/immersive) for devices such as Galaxy XR, you can also now build [**augmented experiences**](https://developer.android.com/develop/xr/explore/augmented) for upcoming AI Glasses with Android XR.
+With Android XR SDK Developer Preview 3, on top of building [**immersive experiences**](https://developer.android.com/develop/xr/explore/immersive) for devices such as Galaxy XR, you can also now build [**augmented experiences**](https://developer.android.com/develop/xr/explore/augmented.md.txt) for upcoming AI Glasses with Android XR.
 
 ### New tools and libraries for augmented experiences
 
 With developer preview 3, we are unlocking the tools and libraries you need to build intelligent and hands-free augmented experiences for AI Glasses. AI Glasses are lightweight and portable for all day wear. You can extend your existing mobile app to take advantage of the built-in speakers, camera, and microphone to provide new, thoughtful and helpful user interactions. With the addition of a small display on display AI Glasses, you can privately present information to users. AI Glasses are perfect for experiences that can help enhance a user's focus and presence in the real world.
-![image.png](https://developer.android.com/static/blog/assets/image_4dc96f367c_2gIHOE.webp)
+![](https://developer.android.com/static/blog/assets/image_4dc96f367c_2gIHOE.webp)
 
 To power augmented experiences on AI Glasses, we are introducing two new, purpose-built libraries to the Jetpack XR SDK:
 
@@ -32,13 +32,13 @@ To power augmented experiences on AI Glasses, we are introducing two new, purpos
 - **Jetpack Compose Glimmer** - new design language and [UI components](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/whats-included#components) for crafting and styling your augmented experiences on display AI Glasses
 
 Jetpack Compose Glimmer is a demonstration of design best practices for beautiful, optical see-through augmented experiences. With UI components optimized for the input modality and styling requirements of display AI Glasses, Jetpack Compose Glimmer is designed for clarity, legibility, and minimal distraction.
-![image.png](https://developer.android.com/static/blog/assets/image_266f9f13a9_Z1DPD9W.webp)
+![](https://developer.android.com/static/blog/assets/image_266f9f13a9_Z1DPD9W.webp)
 
 To help visualize and test your Jetpack Compose Glimmer UI we are introducing the AI Glasses emulator in [Android Studio](https://developer.android.com/studio/preview). The new AI Glasses emulator can simulate glasses-specific interactions such as touchpad and voice input.
-![AI Glasses Emulator.gif](https://developer.android.com/static/blog/assets/AI_Glasses_Emulator_301e46b50c_Zx1MYJ.webp)
+![](https://developer.android.com/static/blog/assets/AI_Glasses_Emulator_301e46b50c_Zx1MYJ.webp)
 
 Beyond the new Jetpack Projected and Jetpack Compose Glimmer libraries, we are also expanding **ARCore for Jetpack XR** to support AI Glasses. We are starting off with [motion tracking](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/device-pose.md.txt) and [geospatial capabilities](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/geospatial.md.txt) for augmented experiences - the exact features that enable you to create helpful navigation experiences perfect for all-day-wear devices like AI Glasses.
-![navigation.webp](https://developer.android.com/static/blog/assets/navigation_961934fb0b_1tEp1M.webp)
+![](https://developer.android.com/static/blog/assets/navigation_961934fb0b_1tEp1M.webp)
 
 ### Expanding support for immersive experiences
 
@@ -55,7 +55,7 @@ In **Material Design for XR** , new components automatically adapt spatially via
 And in **ARCore for Jetpack XR** , new perception capabilities have been added, including [face tracking](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/face.md.txt) with 68 blendshape values unlocking a world of facial gestures. You can also use [eye tracking](https://developer.android.com/reference/kotlin/androidx/xr/arcore/Eye.md.txt) to power virtual avatars, and [depth maps](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/depth.md.txt) to enable more-realistic interactions with a user's environment.
 
 For devices like Project Aura from XREAL, we are introducing the [XR Glasses emulator](https://developer.android.com/studio/releases/emulator.md.txt) in Android Studio. This essential tool is designed to give you accurate content visualization, while matching real device specifications for Field of View (FoV), Resolution, and DPI to accelerate your development.
-![xrglasses-emulator-haxr-cropped.webp](https://developer.android.com/static/blog/assets/xrglasses_emulator_haxr_cropped_b46d37d949_1flLCG.webp)
+![](https://developer.android.com/static/blog/assets/xrglasses_emulator_haxr_cropped_b46d37d949_1flLCG.webp)
 
 If you build immersive experiences with [Unity](https://unity.com/), we're also expanding your perception capabilities in the **Android XR SDK for Unity**. In addition to lots of bug fixes and other improvements, we are expanding tracking capabilities to include: QR and ArUco codes, planar images, and body tracking (experimental). We are also introducing a much-requested feature: scene meshing. It enables you to have much deeper interactions with your user's environment - your digital content can now bounce off of walls and climb up couches!
 
@@ -63,7 +63,7 @@ And that's just the tip of the iceberg! Be sure to check out our [immersive expe
 
 ### Get Started Today!
 
-The **Android XR SDK Developer Preview 3 is available today** ! Download the latest [Android Studio Canary](https://developer.android.com/studio/preview) (Otter 3, Canary 4 or later) and upgrade to the latest emulator version (36.4.3 Canary or later) and then visit [developer.android.com/xr](http://developer.android.com/xr) to get started with the latest libraries and [samples](https://developer.android.com/develop/xr/samples) you need to build for the growing selection of Android XR devices. We're building Android XR together with you! Don't forget to share your [feedback, suggestions, and ideas](https://developer.android.com/develop/xr/support.md.txt) with our team as you progress on your journey in Android XR.
+The **Android XR SDK Developer Preview 3 is available today** ! Download the latest [Android Studio Canary](https://developer.android.com/studio/preview) (Otter 3, Canary 4 or later) and upgrade to the latest emulator version (36.4.3 Canary or later) and then visit [developer.android.com/xr](http://developer.android.com/xr.md.txt) to get started with the latest libraries and [samples](https://developer.android.com/develop/xr/samples.md.txt) you need to build for the growing selection of Android XR devices. We're building Android XR together with you! Don't forget to share your [feedback, suggestions, and ideas](https://developer.android.com/develop/xr/support.md.txt) with our team as you progress on your journey in Android XR.
 Written by:
 
 -

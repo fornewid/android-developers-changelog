@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-hea
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/jetpack-xr-sdk/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -21,7 +23,7 @@ Android XR devices](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/
 > **Important:** Check that you're [using the latest Canary build of Android Studio](https://developer.android.com/studio/preview) and that you've [configured
 > Studio for XR development](https://developer.android.com/develop/xr/jetpack-xr-sdk/get-studio) with the latest versions of all the required tools.
 
-[![](https://developer.android.com/static/images/picto-icons/plus.svg) See also If this your first time using an emulator with Android Studio, review the Android Emulator documentation.](https://developer.android.com/studio/run/emulator)
+[![](https://developer.android.com/static/images/picto-icons/plus.svg) See also If this your first time using an emulator with Android Studio, review the Android Emulator documentation.](https://developer.android.com/studio/run/emulator.md.txt)
 
 ## Run your app on the emulator
 
@@ -38,7 +40,7 @@ Android XR devices](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/
    ![Android Studio run app configurtion](https://developer.android.com/static/images/develop/xr/jetpack-xr-sdk/run/xr-device-avd-run-app.png)
 
 > [!CAUTION]
-> **Caution:** In rare cases for Windows users, using the Android XR Emulator with either an XR headset or XR glasses AVD might result in system freezes or crashes on some Windows configurations. Save all your data before running the emulator. As a workaround, [enable WHPX](https://developer.android.com/studio/run/emulator-acceleration#vm-windows-whpx). See [release notes](https://developer.android.com/studio/preview/features) for more known issues.
+> **Caution:** In rare cases for Windows users, using the Android XR Emulator with either an XR headset or XR glasses AVD might result in system freezes or crashes on some Windows configurations. Save all your data before running the emulator. As a workaround, [enable WHPX](https://developer.android.com/studio/run/emulator-acceleration.md.txt#vm-windows-whpx). See [release notes](https://developer.android.com/studio/preview/features.md.txt) for more known issues.
 
 ## Use emulator controls for XR headsets and XR glasses
 
@@ -103,7 +105,7 @@ mode to test apps in mixed reality.
 
 ### Adjust the environment dimming levels on XR glasses
 
-[XR Glasses](https://developer.android.com/design/ui/xr/guides/get-started#xr-glasses-wired) utilize additive displays on semi-transparent lenses and can
+[XR Glasses](https://developer.android.com/design/ui/xr/guides/get-started.md.txt#xr-glasses-wired) utilize additive displays on semi-transparent lenses and can
 also include dimming technology. By darkening the physical background, these
 lenses ensure that digital content remains crisp and legible, even in bright
 physical environments.

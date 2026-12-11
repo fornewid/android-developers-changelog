@@ -34,7 +34,7 @@ To get started, link your project, instruct your agent to list available remote 
 To bridge the gap between LLMs' default knowledge and platform-specific standards and updates, we keep growing our **Android skills repository**.
 
 Android skills are structured instructions (`SKILL.md` files) that ground AI agents with our official guidance from [developer.android.com](http://developer.android.com/). Instead of relying on a model's training cutoff, skills provide more precise and fresher data, API references and samples, and architectural patterns directly into your agent's context.
-![Android skills rolodex.gif](https://developer.android.com/static/blog/assets/Android_skills_rolodex_5a873557a7_1vpi1E.webp) Android Skills
+![](https://developer.android.com/static/blog/assets/Android_skills_rolodex_5a873557a7_1vpi1E.webp) Android Skills
 
 With [over 20 skills available](https://developer.android.com/tools/agents/android-skills/browse.md.txt), you can now equip your AI agents to handle more complex and specialized development tasks such as:
 
@@ -62,7 +62,7 @@ Managing skills across projects and individual agent directories is pretty strai
 7. `android skills update wear-compose-m3` (for an individual skills)
 
 Skills are designed to be **environment-agnostic**. From writing code in Android Studio and Antigravity, to pairing with third-party agents like Claude and Codex, our Android skills work across your entire setup.
-![coding agents (1).gif](https://developer.android.com/static/blog/assets/coding_agents_1_92e34fcef5_Z2j9b4q.webp) Android skills work across your entire setup
+![](https://developer.android.com/static/blog/assets/coding_agents_1_92e34fcef5_Z2j9b4q.webp) Android skills work across your entire setup
 
 ## Skill spotlight: Wear Compose Material 3
 
@@ -81,7 +81,7 @@ The result? The changes compiled successfully and were verified on the emulator 
 The skill caught mistakes that the underlying model missed, such as forgetting to forward `ScreenScaffold`'s `contentPadding` into the list, and using theme typography over hardcoded sp.
 
 *"One skill, one afternoon, eight lists migrated and a pile of custom rotary code gone!" - Roy Solberg, Android Tech Lead at FotMob.*
-![TransformingLazyColumn (1).gif](https://developer.android.com/static/blog/assets/Transforming_Lazy_Column_1_4e63d5b97f_Zdb6OI.webp) A Wear OS app built with the skill
+![](https://developer.android.com/static/blog/assets/Transforming_Lazy_Column_1_4e63d5b97f_Zdb6OI.webp) A Wear OS app built with the skill
 
 ## Get started today
 

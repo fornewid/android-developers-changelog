@@ -13,21 +13,21 @@ source: md.txt
 2 min read ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) 06 Nov 2025 [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) [Robbie McLachlan](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) Brand Marketing Manager , Developer Marketing In our latest [#WeArePlay](https://play.google.com/console/about/weareplay/) stories, we meet the founders building apps and games that are making health and wellness fun and easy for everyone on Google Play. From getting heavy sleepers jumping into their mornings, to turning mental wellness into an immersive adventure game.
 
 Here are a few of our favorites:
-![01_KR_ALARMY_FOUNDER_Jay Shin_edited.png](https://developer.android.com/static/blog/assets/01_KR_ALARMY_FOUNDER_Jay_Shin_edited_770d223e77_ZTkIfM.webp)
+![](https://developer.android.com/static/blog/assets/01_KR_ALARMY_FOUNDER_Jay_Shin_edited_770d223e77_ZTkIfM.webp)
 
 *Jay, founder of Delightroom \| Seoul, South Korea *
 
 **With over 90 million downloads, Jay's app Alarmy helps heavy sleepers to get moving with smart, challenge-based alarms.**
 
 While studying computer science, Jay's biggest challenge wasn't debugging code, it was waking up for his morning classes. This struggle sparked an idea: what if there were an app that could help anyone get out of bed? Jay built a basic version and showcased it at a tech event, where it quickly drew attention. That prototype evolved into [Alarmy](https://play.google.com/store/apps/details?id=droom.sleepIfUCan&gl=kr), an app that uses creative missions, like solving math problems, doing squats, or snapping a photo, to get people moving so they fully wake up. Now available in over 30 languages and 170+ countries, Jay and his team are expanding beyond alarms, adding sleep tracking and wellness features to help even more people start their day right.
-![ellie.png](https://developer.android.com/static/blog/assets/ellie_4780213ccb_dXvLi.webp)
+![](https://developer.android.com/static/blog/assets/ellie_4780213ccb_dXvLi.webp)
 
 *Ellie and Hazel, co-founders of Mind Monsters Games \| Cambridge, UK*
 
 **Ellie and Hazel's game, Betwixt, makes mental wellness more fun by using an interactive story to reduce anxiety.**
 
 While working in London's tech scene and later writing about psychology, Ellie noticed a pattern: many people turned to video games to ease stress but struggled to engage with traditional meditation. That's when she came up with the idea to combine the two. While curating a book on mental health, she met Hazel---a therapist, former world champion boxer, and game lover and together they created [Betwixt](https://play.google.com/store/apps/details?id=betwixt.web.app&gl=gb), an interactive fantasy adventure that guides players on a journey of self-discovery. By blending storytelling with evidence-based techniques, the game helps reduce anxiety and promote well-being. Now, with three new projects in development, Ellie and Hazel strive to turn play into a mental health tool.
-![mapmyfitness.png](https://developer.android.com/static/blog/assets/mapmyfitness_fe5a6ac782_7w3Ln.webp)
+![](https://developer.android.com/static/blog/assets/mapmyfitness_fe5a6ac782_7w3Ln.webp)
 
 *Kevin and Robin, co-founders of MapMyFitness \| Boulder (CO), U.S. *
 

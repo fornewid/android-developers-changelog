@@ -227,6 +227,8 @@ and pass a reference to it when constructing your `LicenseChecker`. See
 [Instantiate LicenseChecker and LicenseCheckerCallback](https://developer.android.com/google/play/licensing/client-side-verification.md.txt#lc-lcc)
 for more information.
 
+## Implementing an Obfuscator
+
 A typical `Policy` implementation needs to save the license response data for
 an application to a persistent store, so that it is accessible across
 application invocations and device power cycles. For example, a `Policy` would

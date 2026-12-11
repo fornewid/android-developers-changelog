@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unity/direct-preview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -26,7 +28,7 @@ Before beginning, ensure your development environment meets the following
 requirements:
 
 - **Unity version** : Unity 6 [version 6000.3.5f2](https://unity.com/releases/editor/whats-new/6000.0.58f2) or higher.
-- **Project setup** : Complete all steps in the [Unity project setup](https://developer.android.com/develop/xr/unity/setup) guide.
+- **Project setup** : Complete all steps in the [Unity project setup](https://developer.android.com/develop/xr/unity/setup.md.txt) guide.
 - **Unity packages** : Complete all steps in the [Android XR Extensions for
   Unity quickstart](https://developer.android.com/develop/xr/unity/xr-extensions-quickstart) guide. When importing packages, use version 1.2.0 or higher of the Android XR Extensions for Unity. This is provided as a tar file in [each release](https://github.com/android/android-xr-unity-package/releases).
 
@@ -115,10 +117,10 @@ Start Direct Preview to stream directly from Unity:
    USB-C cable.
 
    > [!NOTE]
-   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options#enable) and [debugging](https://developer.android.com/studio/debug/dev-options#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
+   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable) and [debugging](https://developer.android.com/studio/debug/dev-options.md.txt#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
 
 2. If you've never used this device with Direct Preview before,
-   [connect and configure the device for Direct Preview](https://developer.android.com/develop/xr/engine-hub/direct-preview#connect-configure)
+   [connect and configure the device for Direct Preview](https://developer.android.com/develop/xr/engine-hub/direct-preview.md.txt#connect-configure)
    in the Android XR Engine Hub before you start
    Direct Preview through your game engine.
 

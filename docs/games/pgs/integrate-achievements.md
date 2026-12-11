@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/integrate-achievements
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This document explains how to integrate achievements into your game using the
 Google Play Console or API calls. It covers
 the essential elements and states of achievements, and describes how to create,
@@ -11,9 +13,9 @@ import, and manage them.
 
 ## Before you begin
 
-- Review the [design high quality achievements](https://developer.android.com/games/pgs/achievements#design-achievements) guidelines.
+- Review the [design high quality achievements](https://developer.android.com/games/pgs/achievements.md.txt#design-achievements) guidelines.
 
-- Review the terminology in [achievements basics](https://developer.android.com/games/pgs/achievements#achievements-basics).
+- Review the terminology in [achievements basics](https://developer.android.com/games/pgs/achievements.md.txt#achievements-basics).
 
 ### Create or import new achievements
 
@@ -26,13 +28,13 @@ To implement achievements from scratch, follow these steps:
 There are two ways to create achievements for the first time using the
 Google Play Console:
 
-- [Create an achievement](https://developer.android.com/games/pgs/integrate-achievements#create-achievement): Add definitions and metadata for each achievement one at a time.
-- [Import achievements](https://developer.android.com/games/pgs/integrate-achievements#import-achievements): Import definitions and other metadata for multiple achievements together in a single step.
+- [Create an achievement](https://developer.android.com/games/pgs/integrate-achievements.md.txt#create-achievement): Add definitions and metadata for each achievement one at a time.
+- [Import achievements](https://developer.android.com/games/pgs/integrate-achievements.md.txt#import-achievements): Import definitions and other metadata for multiple achievements together in a single step.
 
 <br />
 
 > [!NOTE]
-> **Note:** Use APIs to [unlock achievements](https://developer.android.com/games/pgs/android/achievements#unlock_achievements) for the signed in player. This will reveal any hidden achievements to the player.
+> **Note:** Use APIs to [unlock achievements](https://developer.android.com/games/pgs/android/achievements.md.txt#unlock_achievements) for the signed in player. This will reveal any hidden achievements to the player.
 
 ##### Create an achievement
 
@@ -43,7 +45,7 @@ steps:
 2. In the **Play Games Services - Achievements** page (**Grow users \> Play Games Services \> Setup and management \> Achievements** ), select **Create achievement**.
 3. In the **Add achievements** page, complete the form.
 4. Click **Save as draft**.
-5. After you have created an achievement, you need to [publish your achievements](https://developer.android.com/games/pgs/integrate-achievements#publish-achievements).
+5. After you have created an achievement, you need to [publish your achievements](https://developer.android.com/games/pgs/integrate-achievements.md.txt#publish-achievements).
 
 ##### Import achievements
 
@@ -53,7 +55,7 @@ To add multiple achievements to your game at once, use the following steps:
 2. Upload the file.
 
 For more information about the zip file, see
-[Zip file guidelines](https://developer.android.com/games/pgs/integrate-achievements#zip-file).
+[Zip file guidelines](https://developer.android.com/games/pgs/integrate-achievements.md.txt#zip-file).
 
 To import achievements:
 
@@ -62,7 +64,7 @@ To import achievements:
 3. In the **Import achievements** page, click **Upload**.
 4. Select the zip file to upload.
 5. Click **Save as draft**.
-6. After you have imported achievements, you need to [publish your game](https://developer.android.com/games/pgs/integrate-achievements#publish-achievements).
+6. After you have imported achievements, you need to [publish your game](https://developer.android.com/games/pgs/integrate-achievements.md.txt#publish-achievements).
 
 #### Zip file guidelines
 
@@ -73,10 +75,10 @@ table for the precise filenames to use in your zip file:
 | Filename | Required or Optional | Accepted values |
 | Filename | Required or Optional | Accepted values |
 |---|---|---|
-| [`AchievementsMetadata.csv`](https://developer.android.com/games/pgs/integrate-achievements#achievementsmetadatacsv-format) | Required | Metadata for each achievement. See [Attributes](https://developer.android.com/games/pgs/integrate-achievements#attributes). |
-| [`AchievementsLocalizations.csv`](https://developer.android.com/games/pgs/integrate-achievements#achievementslocalizationcsv-format) | Optional | Provides translations for achievement names and descriptions. |
-| [`AchievementsIconsMappings.csv`](https://developer.android.com/games/pgs/integrate-achievements#achievementsiconsmappingscsv-format) | Optional | Maps achievements to their icon files. |
-| [Icon files](https://developer.android.com/games/pgs/integrate-achievements#icon-files) | Optional | Icons in PNG, JPEG, or JPG format. |
+| [`AchievementsMetadata.csv`](https://developer.android.com/games/pgs/integrate-achievements.md.txt#achievementsmetadatacsv-format) | Required | Metadata for each achievement. See [Attributes](https://developer.android.com/games/pgs/integrate-achievements.md.txt#attributes). |
+| [`AchievementsLocalizations.csv`](https://developer.android.com/games/pgs/integrate-achievements.md.txt#achievementslocalizationcsv-format) | Optional | Provides translations for achievement names and descriptions. |
+| [`AchievementsIconsMappings.csv`](https://developer.android.com/games/pgs/integrate-achievements.md.txt#achievementsiconsmappingscsv-format) | Optional | Maps achievements to their icon files. |
+| [Icon files](https://developer.android.com/games/pgs/integrate-achievements.md.txt#icon-files) | Optional | Icons in PNG, JPEG, or JPG format. |
 
 Zip file requirements:
 
@@ -150,7 +152,7 @@ These fields are described in the following table:
 | Name | Required | Must match the `Name` column from `AchievementsMetadata.csv`. | Maximum of 100 characters |
 | Localized name | Required | The localized name for the achievement. | Maximum of 100 characters |
 | Localized description | Optional | The localized description for the achievement in the specified locale. | Maximum of 500 characters |
-| Locale | Required | The locale code such as `en-US`. | [Add translations](https://developer.android.com/games/pgs/console/enable-features#add_translations) for your game before specifying a locale. Note that you cannot specify the default locale. Supported locale codes can be found in the list of [supported languages](https://support.google.com/googleplay/android-developer/table/4419860). |
+| Locale | Required | The locale code such as `en-US`. | [Add translations](https://developer.android.com/games/pgs/console/enable-features.md.txt#add_translations) for your game before specifying a locale. Note that you cannot specify the default locale. Supported locale codes can be found in the list of [supported languages](https://support.google.com/googleplay/android-developer/table/4419860). |
 
 `AchievementsLocalizations.csv` file requirements:
 
@@ -275,7 +277,7 @@ You can only reset player progress data for your draft achievements.
 
 1. In the **Play Games Services - Achievements** page, select an achievement.
 2. To reset achievements, click **Reset progress**.
-3. To reset achievement data programmatically, call the [Management API `Achievements` methods](https://developer.android.com/games/services/management/api/achievements).
+3. To reset achievement data programmatically, call the [Management API `Achievements` methods](https://developer.android.com/games/services/management/api/achievements.md.txt).
 
 <br />
 
@@ -283,11 +285,11 @@ You can only reset player progress data for your draft achievements.
 
 You can specify your own translations for achievements that are associated with
 your game. Before you do so, first make sure to complete the steps described in
-[Adding translations for your game](https://developer.android.com/games/pgs/console/enable-features#add_translations).
+[Adding translations for your game](https://developer.android.com/games/pgs/console/enable-features.md.txt#add_translations).
 
 There are two ways in which you can add translations for your game:
 
-- You can use the [import achievements](https://developer.android.com/games/pgs/integrate-achievements#import-achievements) option to upload
+- You can use the [import achievements](https://developer.android.com/games/pgs/integrate-achievements.md.txt#import-achievements) option to upload
   translations for many new achievements at once. You cannot use this option to
   upload translations for already existing achievements.
 
@@ -304,9 +306,9 @@ There are two ways in which you can add translations for your game:
 To learn how to implement achievements for your platform, see the following
 resources:
 
-- [Android](https://developer.android.com/games/pgs/android/achievements)
-- [Unity](https://developer.android.com/games/pgs/unity/achievements)
-- [Web](https://developer.android.com/games/services/web/api/rest#achievements)
+- [Android](https://developer.android.com/games/pgs/android/achievements.md.txt)
+- [Unity](https://developer.android.com/games/pgs/unity/achievements.md.txt)
+- [Web](https://developer.android.com/games/services/web/api/rest.md.txt#achievements)
 
 ## Testing achievements
 
@@ -316,7 +318,7 @@ resources:
 To verify that the achievements work as intended, follow the steps to test them:
 
 - Set up an [internal test track](https://support.google.com/googleplay/android-developer/answer/9845334).
-- [Add test accounts](https://developer.android.com/games/pgs/console/publish) to your game project for testers.
+- [Add test accounts](https://developer.android.com/games/pgs/console/publish.md.txt) to your game project for testers.
 - Create Play Games Services profile for one of the test account using Play Games App.
 - Open the game using the same test account for which you created the Play Games Services profile.
 - Verify that Play Games Services "Welcome toast" is shown on the screen as a confirmation of successful automatic authentication on game launch.
@@ -367,7 +369,7 @@ in a game. They emphasize the importance of:
   **Grow users \> Play Games Services \> Setup and management \> Achievements**.
 
   - Before publishing, verify that achievements configured in the Play Console are not in "Draft" state.
-  - Don't add achievement ID values from the Play Console to the game code. Use the [client implementations](https://developer.android.com/games/pgs/integrate-achievements#client-implementations) instead.
+  - Don't add achievement ID values from the Play Console to the game code. Use the [client implementations](https://developer.android.com/games/pgs/integrate-achievements.md.txt#client-implementations) instead.
 - Make sure you have also implemented the unlock logic on your client.
 
   - Players cannot skip the trigger step where the unlock API is called. For example, completing the tutorial is an achievement, but players can skip the tutorial itself.

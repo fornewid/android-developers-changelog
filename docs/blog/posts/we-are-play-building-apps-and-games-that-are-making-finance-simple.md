@@ -13,21 +13,21 @@ source: md.txt
 1 min read ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) 09 Oct 2025 [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) [Robbie McLachlan](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) Brand Marketing Manager , Developer Marketing In our latest [#WeArePlay](https://play.google.com/console/about/weareplay/) stories, we meet the founders building apps and games that are making finance simple for everyone, everywhere. From providing first-time loans in Myanmar to digitizing piggy banks for young savers in Nigeria, these founders are breaking down traditional financial barriers.
 
 Here are a few of our favorites:
-![Yuyuto.png](https://developer.android.com/static/blog/assets/Yuyuto_b736c57a1f_kkmi5.webp)
+![](https://developer.android.com/static/blog/assets/Yuyuto_b736c57a1f_kkmi5.webp)
 
 *Yusuf E, Yağmur, Tolgahan and Yusuf D, co-founders of Yuyuto Games Technology Istanbul, Türkiye*
 
 #### Yağmur, Yusuf D, Yusuf E, and Tolgahan's game Ticarium Business Tycoon teaches real-world finance and entrepreneurial skills in a virtual world.
 
 University friends Yağmur, Yusuf D, Yusuf E, and Tolgahan turned a passion project for an old simulation game into [Ticarium Business Tycoon](https://play.google.com/store/apps/details?id=com.ticarium&gl=tr). The game lets players run companies, trade goods, and learn about finance in a fun, risk-free environment, encouraging entrepreneurial thinking. Now live in over 30 countries, the founders plan to scale globally and launch new titles to reach even more future entrepreneurs.
-![01_MM_MOTHER FINANCE_FOUNDER_THETA AYE_edited.png](https://developer.android.com/static/blog/assets/01_MM_MOTHER_FINANCE_FOUNDER_THETA_AYE_edited_5e7b9fdbe2_ZF4XLH.webp)
+![](https://developer.android.com/static/blog/assets/01_MM_MOTHER_FINANCE_FOUNDER_THETA_AYE_edited_5e7b9fdbe2_ZF4XLH.webp)
 
 *Theta, founder of Mother Finance Yagon, Myanmar*
 
 #### Theta's AI-powered app Mother Finance provides microloans and financial education to people in Myanmar.
 
 While working at a bank in Myanmar, Oxford and MIT graduate Theta saw that many citizens couldn't access credit without traditional collateral. She created [Mother Finance](https://play.google.com/store/apps/details?id=mm.com.motherfinance.borrower&gl=mm) to provide microloans, financial literacy content, and a localized digital credit score, supporting over 300,000 people so far. Looking ahead, the team is developing loan products for overseas Burmese workers with the goal of becoming Myanmar's leading digital lender.
-![Piggyvest.JPG](https://developer.android.com/static/blog/assets/Piggyvest_003306f99b_Z1Hj5jf.webp)
+![](https://developer.android.com/static/blog/assets/Piggyvest_003306f99b_Z1Hj5jf.webp)
 
 *Odunayo, Somtochukwu, and Joshua co-founders of Piggytech Global Lagos, Nigeria *
 
@@ -36,7 +36,7 @@ While working at a bank in Myanmar, Oxford and MIT graduate Theta saw that many 
 University friends Odunayo, Somtochukwu, and Joshua knew that high banking fees in Nigeria kept young people from saving. Inspired by a social media post, they decided to digitize the traditional piggy bank. They launched [PiggyVest](https://play.google.com/store/apps/details?id=com.piggybankng.piggy&gl=ng), a micro-savings and investment app that lets anyone get started with as little as 100 Naira, helping many build better financial habits. Now, the team is aiming for 10 million downloads to make finance more accessible for the next generation.
 
 Discover other inspiring app and game founders featured in [#WeArePlay](https://play.google.com/console/about/weareplay/).
-![lockup_ic_Google_Play_H_260x53px_clr.png](https://developer.android.com/static/blog/assets/lockup_ic_Google_Play_H_260x53px_clr_6e86b40e60_Z18niTe.webp) Written by:
+![](https://developer.android.com/static/blog/assets/lockup_ic_Google_Play_H_260x53px_clr_6e86b40e60_Z18niTe.webp) Written by:
 
 -
 

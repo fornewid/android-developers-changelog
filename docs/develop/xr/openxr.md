@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/openxr
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/openxr/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -34,8 +36,8 @@ Spatial Entity framework
     sessions.
 
 Spatial containers
-:   A cross-platform spatial windowing API ([`XR_EXT_spatial_container`](https://developer.android.com/develop/xr/openxr/spatial-containers) and
-    [`XR_EXT_spatial_container_self_rendering`](https://developer.android.com/develop/xr/openxr/spatial-containers)) that enables applications
+:   A cross-platform spatial windowing API ([`XR_EXT_spatial_container`](https://developer.android.com/develop/xr/openxr/spatial-containers.md.txt) and
+    [`XR_EXT_spatial_container_self_rendering`](https://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)) that enables applications
     to create and render displayable 3D spatial containers (both bounded and
     immersive) using OpenXR swapchains and composition layers, allowing users to
     experience multiple spatial containers simultaneously.
@@ -175,7 +177,7 @@ Performance metrics
     frametime, GPU frame time, GPU utilization, CPU frequency, frames per second
     and [more](https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_performance_metrics).
 
-See the [OpenXR Feature Overview](https://developer.android.com/develop/xr/openxr/extensions) for a full list of supported features and
+See the [OpenXR Feature Overview](https://developer.android.com/develop/xr/openxr/extensions.md.txt) for a full list of supported features and
 extensions.
 
 ## Supported engines
@@ -186,22 +188,22 @@ The following engines are supported for OpenXR development with Android XR.
 
 Android XR's Unity support, built on top of OpenXR, lets developers create
 experiences using Unity 6. Learn more about building XR apps with Unity in the
-[Unity overview](https://developer.android.com/develop/xr/unity).
+[Unity overview](https://developer.android.com/develop/xr/unity.md.txt).
 
 ### Unreal Engine
 
 Unreal Engine supports Android XR through the OpenXR standard, letting you use
 the standard tools and workflows in Unreal Engine 5. Learn more about building
-XR apps with Unreal Engine in the [Unreal Engine overview](https://developer.android.com/develop/xr/unreal).
+XR apps with Unreal Engine in the [Unreal Engine overview](https://developer.android.com/develop/xr/unreal.md.txt).
 
 ### Godot
 
 Godot supports Android XR through its OpenXR integration, letting you build and
 export XR apps for Android using the standard Godot workflow. Learn more about
-building XR apps with Godot in the [Godot overview](https://developer.android.com/develop/xr/godot).
+building XR apps with Godot in the [Godot overview](https://developer.android.com/develop/xr/godot.md.txt).
 
 > [!NOTE]
-> **Note:** The [Android XR emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-headsets-glasses) is not supported for Unity or OpenXR apps.
+> **Note:** The [Android XR emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-headsets-glasses.md.txt) is not supported for Unity or OpenXR apps.
 
 *** ** * ** ***
 

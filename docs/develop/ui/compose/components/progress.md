@@ -105,7 +105,7 @@ fun LinearWavyProgressIndicatorSample() {
     }
 }
 ```
-![A determinate linear wavy progress indicator above the label 'Set progress:' and a horizontal slider.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_determinatelinearwavyindicator.png)
+![A determinate linear wavy progress indicator animating its wave and fill as the horizontal 'Set progress:' slider moves back and forth.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_determinatelinearwavyindicator.png)
 
 <br />
 
@@ -122,7 +122,7 @@ fun IndeterminateLinearWavyProgressIndicatorSample() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) { LinearWavyProgressIndicator() }
 }
 ```
-![An indeterminate linear wavy progress indicator showing a wavy active track.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatelinearwavyindicator.png)
+![An indeterminate linear wavy progress indicator animating continuously across its track.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatelinearwavyindicator.png)
 
 <br />
 
@@ -156,7 +156,7 @@ fun CircularWavyProgressIndicatorSample() {
     }
 }
 ```
-![A determinate circular wavy progress indicator above the label 'Set progress:' and a horizontal slider.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_determinatecircularwavyindicator.png)
+![A determinate circular wavy progress indicator animating its wave and arc as the horizontal 'Set progress:' slider moves back and forth.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_determinatecircularwavyindicator.png)
 
 <br />
 
@@ -173,7 +173,7 @@ fun IndeterminateCircularWavyProgressIndicatorSample() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) { CircularWavyProgressIndicator() }
 }
 ```
-![An indeterminate circular wavy progress indicator.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatecircularwavyindicator.png)
+![An indeterminate circular wavy progress indicator rotating continuously.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatecircularwavyindicator.png)
 
 <br />
 
@@ -294,16 +294,9 @@ suspend fun loadProgress(updateProgress: (Float) -> Unit) {
     }
 }
 ```
-![A linear progress indicator about half filled, shown in place of the 'Start loading' button after it's pressed.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_components_determinateindicator.png)
+![A linear progress indicator about half filled, shown in place of the 'Start loading' button after it's pressed.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_components_determinateindicator.png) A linear determinate progress indicator.
 
 <br />
-
-When loading is partially complete, the linear indicator in the preceding
-example appears as follows:
-**Figure 4.** A linear determinate progress indicator.
-
-Likewise, the circular indicator appears as follows:
-**Figure 5.** A circular determinate progress indicator.
 
 #### Indeterminate indicators
 
@@ -323,7 +316,7 @@ fun IndeterminateLinearProgressIndicatorSample() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) { LinearProgressIndicator() }
 }
 ```
-![An indeterminate linear progress indicator showing animated track segments.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatelinearindicator.png)
+![An indeterminate linear progress indicator animating continuously across its track.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatelinearindicator.png)
 
 <br />
 
@@ -337,7 +330,7 @@ fun IndeterminateCircularProgressIndicatorSample() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) { CircularProgressIndicator() }
 }
 ```
-![An indeterminate circular progress indicator.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatecircularindicator.png)
+![An indeterminate circular progress indicator rotating continuously.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_expressive_components_indeterminatecircularindicator.png)
 
 <br />
 
@@ -365,16 +358,9 @@ fun IndeterminateCircularIndicator() {
     }
 }
 ```
-![A circular progress indicator, shown in place of the 'Start loading' button after it's pressed.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_components_indeterminateindicator.png)
+![A circular progress indicator, shown in place of the 'Start loading' button after it's pressed.](https://developer.android.com/static/develop/ui/compose/images/components/previews/android_compose_components_indeterminateindicator.png) A circular indeterminate progress indicator.
 
 <br />
-
-The following is an example of this implementation when the indicator is active:
-**Figure 6.** A circular indeterminate progress indicator.
-
-The following is an example of the same implementation, but with
-`LinearProgressIndicator` instead of `CircularProgressIndicator`:
-**Figure 7.** A linear indeterminate progress indicator.
 
 ## Additional resources
 

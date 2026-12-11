@@ -22,12 +22,12 @@ This is now generally available on supported devices\* to users who can connect 
 When a supported Android phone or foldable is connected to an external display, a new desktop session starts on the connected display.
 
 The experience on the connected display is similar to the experience on a desktop, including a taskbar that shows active apps and lets users pin apps for quick access. Users are able to run multiple apps side by side simultaneously in freely resizable windows on the connected display.
-![materialDisplay.gif](https://developer.android.com/static/blog/assets/material_Display_6b57bc3b79_29dwIa.webp)
+![](https://developer.android.com/static/blog/assets/material_Display_6b57bc3b79_29dwIa.webp)
 
 *Phone connected to an external display with a desktop session on the display while the phone maintains its own state.*
 
 When a device that supports desktop windowing (such as a tablet like the Samsung Galaxy Tab S11) is connected to an external display, the desktop session is extended across both displays, unlocking an even more expansive workspace. The two displays then function as one continuous system, allowing app windows, content, and the cursor to move freely between the displays.
-![materialDisplay2.gif](https://developer.android.com/static/blog/assets/material_Display2_2c36188b82_Z16eqK1.webp)
+![](https://developer.android.com/static/blog/assets/material_Display2_2c36188b82_Z16eqK1.webp)
 
 *Tablet connected to an external display, extending the desktop session across both displays.*
 
@@ -60,7 +60,7 @@ Here are the new width breakpoints:
 - Large: For widths between 1200dp and 1600dp
 - Extra-large: For widths ≥1600dp
 
-![windowClasses.png](https://developer.android.com/static/blog/assets/window_Classes_b75579f205_Z29B8N7.webp)
+![](https://developer.android.com/static/blog/assets/window_Classes_b75579f205_Z29B8N7.webp)
 
 *The different window size classes based on display width.*
 
@@ -167,7 +167,7 @@ NavDisplay(...,
 If there isn't enough space to display three or two panes---both our custom scene strategies return `null`. In this case, `NavDisplay` falls back to displaying the last entry in the back stack in a single pane using `SinglePaneScene`.   
 
 By using scenes and strategies, you can add one, two, and three pane layouts to your app!
-![adaptivepane.gif](https://developer.android.com/static/blog/assets/adaptivepane_c2f34f0b31_1jnm6N.webp)
+![](https://developer.android.com/static/blog/assets/adaptivepane_c2f34f0b31_1jnm6N.webp)
 
 *An adaptive app showing three-pane navigation on wide screens.*
 
@@ -217,6 +217,13 @@ Continue reading
 
   This release builds on the strong foundation of adaptability in WindowManager, making it even easier to create polished, adaptive UIs that look great on all screen sizes.
   [Francesco Romano](https://developer.android.com/blog/authors/francesco-romano.md.txt) • 2 min read
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
@@ -225,13 +232,6 @@ Continue reading
   [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
   - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
-- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
-  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
-  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 Stay in the loop
 
 

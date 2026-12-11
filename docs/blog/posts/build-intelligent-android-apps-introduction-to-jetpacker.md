@@ -29,7 +29,7 @@ Today we are publishing a series of**technical blog posts** diving deep into eac
 
 ## [On-device intelligence](http://android-developers.googleblog.com/2026/07/android-on-device-inference.html)
 
-![Screenshot 2026-07-02 at 12.57.08 PM.png](https://developer.android.com/static/blog/assets/Screenshot_2026_07_02_at_12_57_08_PM_808698b355_Z1NjPd8.webp) On-device features in Jetpacker: Summarizing trip itineraries, managing expenses, and voice notes.
+![](https://developer.android.com/static/blog/assets/Screenshot_2026_07_02_at_12_57_08_PM_808698b355_Z1NjPd8.webp) On-device features in Jetpacker: Summarizing trip itineraries, managing expenses, and voice notes.
 
 Using an on-device model comes with **no additional cloud inference** costs, means you don't have to worry about **internet connectivity** , and lets users be confident that private information will be **processed locally**, on the device, without any of their data being sent to the cloud.
 
@@ -41,7 +41,7 @@ In Jetpacker, we chose on-device inference for three of our features:
 
 ## [Cloud \& hybrid inference](http://android-developers.googleblog.com/2026/07/build-intelligent-android-apps-cloud-hybrid-inference.html)
 
-![features.png](https://developer.android.com/static/blog/assets/features_954606d688_ZMQ1d5.webp) Cloud and hybrid features in Jetpacker: Museum assistant with web grounding, hybrid restaurant review drafting, and hotel support chat featuring custom-routed live translation.
+![](https://developer.android.com/static/blog/assets/features_954606d688_ZMQ1d5.webp) Cloud and hybrid features in Jetpacker: Museum assistant with web grounding, hybrid restaurant review drafting, and hotel support chat featuring custom-routed live translation.
 
 Sometimes your use-case requires AI models with **greater world knowledge** or a much **larger context window** and with greater ability in **handling complex tasks**. In that case, we can switch from running an on-device model to using a cloud model instead.
 
@@ -61,7 +61,7 @@ While not a feature you see in the app itself, the Android system integration op
 
 ## In-app agentic workflows (coming soon!)
 
-![agentic-feature-booking-assistant.png](https://developer.android.com/static/blog/assets/agentic_feature_booking_assistant_e9f4481776_1i9h8b.webp) The booking assistant shows several in-progress flight bookings, asking the user for input before making a final booking.
+![](https://developer.android.com/static/blog/assets/agentic_feature_booking_assistant_e9f4481776_1i9h8b.webp) The booking assistant shows several in-progress flight bookings, asking the user for input before making a final booking.
 
 Agenticness introduces a higher level of**autonomy** , enabling models to act as agents. Instead of a single inference call, an agent works towards a specific goal via an orchestration loop that allows it to **reason** , use **tools** , and **adapt**its path. Depending on your requirements, these intelligent agents can run either in the cloud, directly on-device, or in a hybrid setup.
 

@@ -25,7 +25,7 @@ But this post has the most in-depth information, so read on!
 ## [**Android 16 QPR2 Beta 1 is here ✨**](http://android-developers.googleblog.com/2025/08/android-16-qpr2-beta-1-is-here.html)
 
 The first beta of Android 16 QPR2 is now available, the inaugural Android release with an Android minor SDK version. Minor SDK versions can include new APIs that extend platform features but cannot introduce `targetSdkVersion` gated behavior changes, minimizing the amount you need to test your apps against it.
-![sdk-release-graph.webp](https://developer.android.com/static/blog/assets/sdk_release_graph_ca4f9433af_Z10wS04.webp)
+![](https://developer.android.com/static/blog/assets/sdk_release_graph_ca4f9433af_Z10wS04.webp)
 
 You can call new APIs by checking [`SDK_INT_FULL`](https://developer.android.com/reference/android/os/Build.VERSION.md.txt#SDK_INT_FULL) against the [`VERSION_CODES_FULL`](https://developer.android.com/reference/android/os/Build.VERSION_CODES_FULL.md.txt) enumeration:
 
@@ -85,7 +85,7 @@ You can enroll any supported Pixel device to receive Beta updates over-the-air o
 
 ## [**Android Studio Narwhal Feature Drop is stable --- start using Agent Mode 🐳**](http://android-developers.googleblog.com/2025/07/android-studio-narwhal-feature-drop-stable-agent-mode.html)
 
-![narwhal.webp](https://developer.android.com/static/blog/assets/narwhal_563c249dd3_2aTkV0.webp)
+![](https://developer.android.com/static/blog/assets/narwhal_563c249dd3_2aTkV0.webp)
 
 Android Studio Narwhal Feature Drop is now stable, new features and enhancements include:
 
@@ -100,19 +100,19 @@ Android Studio Narwhal Feature Drop is now stable, new features and enhancements
 
 ## [**Android Device Streaming, powered by Firebase**](https://developer.android.com/studio/run/android-device-streaming.md.txt)
 
-![device-streaming.webp](https://developer.android.com/static/blog/assets/device_streaming_7c15cea8ba_Z1agfdN.webp)
+![](https://developer.android.com/static/blog/assets/device_streaming_7c15cea8ba_Z1agfdN.webp)
 
 Android Device Streaming, powered by Firebase, has introduced stable support for Android Partner Device Labs, allowing you to remotely connect to physical Android devices hosted by OEM partners, including Samsung, Xiaomi, OPPO, OnePlus, and vivo.
 
 ## [**Accelerating development with monthly releases for Android Studio --- releasing 2X more often than before**](https://android-developers.googleblog.com/2025/08/accelerating-development-with-monthly-releases-android-studio-2x-more-than-before.html)
 
-![accelarating-releases.webp](https://developer.android.com/static/blog/assets/accelarating_releases_838f00cb86_AjY6r.webp)
+![](https://developer.android.com/static/blog/assets/accelarating_releases_838f00cb86_AjY6r.webp)
 
 Android Studio is transitioning to a monthly stable release cadence to speed up getting you new features and critical bug fixes. While the Android Studio IDE will update monthly, new IntelliJ platform versions will be introduced every few months, with Feature Drops filling the interim stable releases. The Android Emulator and Android Gradle Plugin will continue to update separately every two months. This accelerated release schedule is supported by long-term investments in testing infrastructure.
 
 ## [**What's new in the Jetpack Compose August '25 release 🚀**](http://android-developers.googleblog.com/2025/08/whats-new-in-jetpack-compose-august-25-release.html)
 
-![jetpack-compose.webp](https://developer.android.com/static/blog/assets/jetpack_compose_d464ba7360_Z7QevY.webp)
+![](https://developer.android.com/static/blog/assets/jetpack_compose_d464ba7360_Z7QevY.webp)
 
 The Jetpack Compose August '25 release (version 1.9) is now stable. This release introduces [`Modifier.dropShadow`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).dropShadow(androidx.compose.ui.graphics.Shape,kotlin.Function1)) and [`Modifier.innerShadow`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).innerShadow(androidx.compose.ui.graphics.Shape,kotlin.Function1)) for rendering box-shadow effects. New [`onVisibilityChanged`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).onVisibilityChanged(kotlin.Long,kotlin.Float,androidx.compose.ui.layout.LayoutBoundsHolder,kotlin.Function1)) and [`onFirstVisible`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).onFirstVisible(kotlin.Long,kotlin.Float,androidx.compose.ui.layout.LayoutBoundsHolder,kotlin.Function0)) modifiers let you track element visibility for UI updates or impression logging. You can apply rich styling within [`OutputTransformation`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/OutputTransformation.md.txt) using [`TextFieldBuffer.addStyle`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/TextFieldBuffer.md.txt#addStyle(androidx.compose.ui.text.ParagraphStyle,kotlin.Int,kotlin.Int)) for text transformations.
 
@@ -120,7 +120,7 @@ The [`LazyLayout`](https://developer.android.com/reference/kotlin/androidx/compo
 
 ## [**Media3 1.8.0 --- What's new? 🚀**](http://android-developers.googleblog.com/2025/08/media3-180-whats-new.html)
 
-![media3.webp](https://developer.android.com/static/blog/assets/media3_9fe9c8b32e_qCHxq.webp)
+![](https://developer.android.com/static/blog/assets/media3_9fe9c8b32e_qCHxq.webp)
 
 Media3 1.8.0 is now available, introducing several new features and improvements. ExoPlayer gains a scrubbing mode for frequent, user-driven seeks, which you can enable via [`ExoPlayer.setScrubbingModeEnabled`](https://developer.android.com/reference/kotlin/androidx/media3/exoplayer/ExoPlayer.md.txt#setScrubbingModeEnabled(boolean)). [`HlsInterstitialsAdsLoader`](https://developer.android.com/media/media3/exoplayer/hls.md.txt#interstitials)` `now supports live streams for server-guided ad insertion.
 
@@ -132,13 +132,13 @@ Additional updates include partial download support in [`Downloader`](https://de
 
 ## [**#WeArePlay: Meet the people coding a more sustainable world**](https://android-developers.googleblog.com/2025/08/weareplay-meet-people-coding-sustainable-world.html)
 
-![weareplay.webp](https://developer.android.com/static/blog/assets/weareplay_876ac415c7_ZHOaJd.webp)
+![](https://developer.android.com/static/blog/assets/weareplay_876ac415c7_ZHOaJd.webp)
 
 The [**#WeArePlay**](https://play.google.com/console/about/weareplay/) initiative highlights [**Android apps and games that address environmental challenges**](https://android-developers.googleblog.com/2025/08/weareplay-meet-people-coding-sustainable-world.html). The game BoRa --- Iguaçu National Park, developed by Mayla, Flávia, Andréia, and Ariane, provides gamified and accessible interactive experiences for nature education during park visits. Louis and Justin's app, CyberTracker, allows non-literate indigenous trackers to record biodiversity data through an icon-based interface, supporting conservation efforts. Lastly, Earth5R, co-founded by Bharati and Saurabh, offers environmental education and connects users with internships and projects to develop skills for the green economy.
 
 ## [**What is HDR?**](https://android-developers.googleblog.com/2025/08/what-is-hdr.html)**🌟**
 
-![hdr.webp](https://developer.android.com/static/blog/assets/hdr_e3904dfe4c_Z1LDvNw.webp)
+![](https://developer.android.com/static/blog/assets/hdr_e3904dfe4c_Z1LDvNw.webp)
 
 [**High Dynamic Range (HDR)**](https://android-developers.googleblog.com/2025/08/what-is-hdr.html) enables increased peak brightness beyond Standard Dynamic Range (SDR) for Android developers, offering enhanced visual fidelity. Android supports HDR for video and images, including technologies like UltraHDR for backward compatibility.
 

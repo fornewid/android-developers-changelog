@@ -117,8 +117,6 @@ For a detailed explanation of the workflow, see [the description on the
 
 The following code shows an example of the `onFillRequest()` method:
 
-### Kotlin
-
 ```kotlin
 override fun onFillRequest(
     request: FillRequest,
@@ -166,58 +164,10 @@ data class ParsedStructure(var usernameId: AutofillId, var passwordId: AutofillI
 data class UserData(var username: String, var password: String)
 ```
 
-### Java
-
-```java
-@Override
-public void onFillRequest(FillRequest request, CancellationSignal cancellationSignal, FillCallback callback) {
-    // Get the structure from the request
-    List<FillContext> context = request.getFillContexts();
-    AssistStructure structure = context.get(context.size() - 1).getStructure();
-
-    // Traverse the structure looking for nodes to fill out
-    ParsedStructure parsedStructure = parseStructure(structure);
-
-    // Fetch user data that matches the fields
-    UserData userData = fetchUserData(parsedStructure);
-
-    // Build the presentation of the datasets
-    RemoteViews usernamePresentation = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-    usernamePresentation.setTextViewText(android.R.id.text1, "my_username");
-    RemoteViews passwordPresentation = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-    passwordPresentation.setTextViewText(android.R.id.text1, "Password for my_username");
-
-    // Add a dataset to the response
-    FillResponse fillResponse = new FillResponse.Builder()
-            .addDataset(new Dataset.Builder()
-                    .setValue(parsedStructure.usernameId,
-                            AutofillValue.forText(userData.username), usernamePresentation)
-                    .setValue(parsedStructure.passwordId,
-                            AutofillValue.forText(userData.password), passwordPresentation)
-                    .build())
-            .build();
-
-    // If there are no errors, call onSuccess() and pass the response
-    callback.onSuccess(fillResponse);
-}
-
-class ParsedStructure {
-    AutofillId usernameId;
-    AutofillId passwordId;
-}
-
-class UserData {
-    String username;
-    String password;
-}
-```
-
 A service can have more than one dataset that satisfies the request. In this
 case, the Android system shows multiple options---one for each
 dataset---in the autofill UI. The following code example shows how to
 provide multiple datasets in a response:
-
-### Kotlin
 
 ```kotlin
 // Add multiple datasets to the response
@@ -235,26 +185,6 @@ val fillResponse: FillResponse = FillResponse.Builder()
                         AutofillValue.forText(user2Data.password), password2Presentation)
                 .build())
         .build()
-```
-
-### Java
-
-```java
-// Add multiple datasets to the response
-FillResponse fillResponse = new FillResponse.Builder()
-        .addDataset(new Dataset.Builder()
-                .setValue(parsedStructure.usernameId,
-                        AutofillValue.forText(user1Data.username), username1Presentation)
-                .setValue(parsedStructure.passwordId,
-                        AutofillValue.forText(user1Data.password), password1Presentation)
-                .build())
-        .addDataset(new Dataset.Builder()
-                .setValue(parsedStructure.usernameId,
-                        AutofillValue.forText(user2Data.username), username2Presentation)
-                .setValue(parsedStructure.passwordId,
-                        AutofillValue.forText(user2Data.password), password2Presentation)
-                .build())
-        .build();
 ```
 
 Autofill services can navigate the [`ViewNode`](https://developer.android.com/reference/android/app/assist/AssistStructure.ViewNode.md.txt) objects in the
@@ -277,14 +207,13 @@ hints for autofill](https://developer.android.com/guide/topics/text/autofill-opt
 The following example shows how to traverse the `AssistStructure` and retrieve
 autofill data from a `ViewNode` object:
 
-### Kotlin
 
 ```kotlin
 fun traverseStructure(structure: AssistStructure) {
     val windowNodes: List<AssistStructure.WindowNode> =
-            structure.run {
-                (0 until windowNodeCount).map { getWindowNodeAt(it) }
-            }
+        structure.run {
+            (0 until windowNodeCount).map { getWindowNodeAt(it) }
+        }
 
     windowNodes.forEach { windowNode: AssistStructure.WindowNode ->
         val viewNode: ViewNode? = windowNode.rootViewNode
@@ -302,9 +231,9 @@ fun traverseNode(viewNode: ViewNode?) {
     }
 
     val children: List<ViewNode>? =
-            viewNode?.run {
-                (0 until childCount).map { getChildAt(it) }
-            }
+        viewNode?.run {
+            (0 until childCount).map { getChildAt(it) }
+        }
 
     children?.forEach { childNode: ViewNode ->
         traverseNode(childNode)
@@ -312,34 +241,7 @@ fun traverseNode(viewNode: ViewNode?) {
 }
 ```
 
-### Java
-
-```java
-public void traverseStructure(AssistStructure structure) {
-    int nodes = structure.getWindowNodeCount();
-
-    for (int i = 0; i < nodes; i++) {
-        WindowNode windowNode = structure.getWindowNodeAt(i);
-        ViewNode viewNode = windowNode.getRootViewNode();
-        traverseNode(viewNode);
-    }
-}
-
-public void traverseNode(ViewNode viewNode) {
-    if(viewNode.getAutofillHints() != null && viewNode.getAutofillHints().length > 0) {
-        // If the client app provides autofill hints, you can obtain them using
-        // viewNode.getAutofillHints();
-    } else {
-        // Or use your own heuristics to describe the contents of a view
-        // using methods such as getText() or getHint()
-    }
-
-    for(int i = 0; i < viewNode.getChildCount(); i++) {
-        ViewNode childNode = viewNode.getChildAt(i);
-        traverseNode(childNode);
-    }
-}
-```
+<br />
 
 > [!NOTE]
 > **Note:** Most views provide `autofillHints` attributes that comply with the list of `AUTOFILL_HINT` values included in the [`View`](https://developer.android.com/reference/android/view/View.md.txt) class. However, views such as [`HtmlInfo`](https://developer.android.com/reference/android/view/ViewStructure.HtmlInfo.md.txt) are more likely to be compliant with the attributes listed on the [W3C autocomplete attribute](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls%3A-the-autocomplete-attribute) page.
@@ -363,8 +265,6 @@ includes a [`SaveInfo`](https://developer.android.com/reference/android/service/
 
 A `SaveInfo` object is associated with a `FillResponse` object, as shown in the
 following code example:
-
-### Kotlin
 
 ```kotlin
 override fun onFillRequest(
@@ -394,43 +294,19 @@ override fun onFillRequest(
 }
 ```
 
-### Java
-
-```java
-@Override
-public void onFillRequest(FillRequest request, CancellationSignal cancellationSignal, FillCallback callback) {
-    // ...
-    // Builder object requires a non-null presentation
-    RemoteViews notUsed = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-
-    FillResponse fillResponse = new FillResponse.Builder()
-            .addDataset(new Dataset.Builder()
-                    .setValue(parsedStructure.usernameId, null, notUsed)
-                    .setValue(parsedStructure.passwordId, null, notUsed)
-                    .build())
-            .setSaveInfo(new SaveInfo.Builder(
-                    SaveInfo.SAVE_DATA_TYPE_USERNAME | SaveInfo.SAVE_DATA_TYPE_PASSWORD,
-                    new AutofillId[] {parsedStructure.usernameId, parsedStructure.passwordId})
-                    .build())
-            .build();
-    // ...
-}
-```
-
 The autofill service can implement logic to persist the user data in the
 `onSaveRequest()` method, which is usually called after the client activity
 finishes or when the client app calls [`commit()`](https://developer.android.com/reference/android/view/autofill/AutofillManager.md.txt#commit()). The following code shows
 an example of the `onSaveRequest()` method:
 
-### Kotlin
 
 ```kotlin
 override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {
-    // Get the structure from the request
+    // Get the structure from the request.
     val context: List<FillContext> = request.fillContexts
     val structure: AssistStructure = context[context.size - 1].structure
 
-    // Traverse the structure looking for data to save
+    // Traverse the structure looking for data to save.
     traverseStructure(structure)
 
     // Persist the data - if there are no errors, call onSuccess()
@@ -438,22 +314,7 @@ override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {
 }
 ```
 
-### Java
-
-```java
-@Override
-public void onSaveRequest(SaveRequest request, SaveCallback callback) {
-    // Get the structure from the request
-    List<FillContext> context = request.getFillContexts();
-    AssistStructure structure = context.get(context.size() - 1).getStructure();
-
-    // Traverse the structure looking for data to save
-    traverseStructure(structure);
-
-    // Persist the data - if there are no errors, call onSuccess()
-    callback.onSuccess();
-}
-```
+<br />
 
 Autofill services must encrypt sensitive data before persisting it. However,
 user data can include labels or data that isn't sensitive. For example, a user
@@ -495,8 +356,6 @@ to the intent. Your authentication activity can then return the data to the
 The following code example shows how to specify that the request requires
 authentication:
 
-### Kotlin
-
 ```kotlin
 val authPresentation = RemoteViews(packageName, android.R.layout.simple_list_item_1).apply {
     setTextViewText(android.R.id.text1, "requires authentication")
@@ -519,35 +378,11 @@ val fillResponse: FillResponse = FillResponse.Builder()
         .build()
 ```
 
-### Java
-
-```java
-RemoteViews authPresentation = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-authPresentation.setTextViewText(android.R.id.text1, "requires authentication");
-Intent authIntent = new Intent(this, AuthActivity.class);
-
-// Send any additional data required to complete the request
-authIntent.putExtra(MY_EXTRA_DATASET_NAME, "my_dataset");
-IntentSender intentSender = PendingIntent.getActivity(
-                this,
-                1001,
-                authIntent,
-                PendingIntent.FLAG_CANCEL_CURRENT
-        ).getIntentSender();
-
-// Build a FillResponse object that requires authentication
-FillResponse fillResponse = new FillResponse.Builder()
-        .setAuthentication(autofillIds, intentSender, authPresentation)
-        .build();
-```
-
 Once the activity completes the authentication flow, it must call the
 [`setResult()`](https://developer.android.com/reference/android/app/Activity.md.txt#setResult(int)) method, passing a `RESULT_OK` value, and set the
 [`EXTRA_AUTHENTICATION_RESULT`](https://developer.android.com/reference/android/view/autofill/AutofillManager.md.txt#EXTRA_AUTHENTICATION_RESULT) extra to the `FillResponse` object that
 includes the populated dataset. The following code shows an example of how to
 return the result once the authentication flow completes:
-
-### Kotlin
 
 ```kotlin
 // The data sent by the service and the structure are included in the intent
@@ -591,50 +426,12 @@ val replyIntent = Intent().apply {
 setResult(Activity.RESULT_OK, replyIntent)
 ```
 
-### Java
-
-```java
-Intent intent = getIntent();
-
-// The data sent by the service and the structure are included in the intent
-String datasetName = intent.getStringExtra(MY_EXTRA_DATASET_NAME);
-AssistStructure structure = intent.getParcelableExtra(EXTRA_ASSIST_STRUCTURE);
-ParsedStructure parsedStructure = parseStructure(structure);
-UserData userData = fetchUserData(parsedStructure);
-
-// Build the presentation of the datasets
-RemoteViews usernamePresentation = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-usernamePresentation.setTextViewText(android.R.id.text1, "my_username");
-RemoteViews passwordPresentation = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-passwordPresentation.setTextViewText(android.R.id.text1, "Password for my_username");
-
-// Add the dataset to the response
-FillResponse fillResponse = new FillResponse.Builder()
-        .addDataset(new Dataset.Builder()
-                .setValue(parsedStructure.usernameId,
-                        AutofillValue.forText(userData.username), usernamePresentation)
-                .setValue(parsedStructure.passwordId,
-                        AutofillValue.forText(userData.password), passwordPresentation)
-                .build())
-        .build();
-
-Intent replyIntent = new Intent();
-
-// Send the data back to the service
-replyIntent.putExtra(MY_EXTRA_DATASET_NAME, datasetName);
-replyIntent.putExtra(EXTRA_AUTHENTICATION_RESULT, fillResponse);
-
-setResult(RESULT_OK, replyIntent);
-```
-
 In the scenario where a credit card dataset needs to be unlocked, the service
 can display a UI asking for the CVC. You can hide the data until the dataset is
 unlocked by presenting boilerplate data, such as the name of the bank and the
 last four digits of the credit card number. The following example shows how to
 require authentication for a dataset and hide the data until the user provides
 the CVC:
-
-### Kotlin
 
 ```kotlin
 // Parse the structure and fetch payment data
@@ -671,49 +468,12 @@ val fillResponse: FillResponse = FillResponse.Builder()
         ).build()
 ```
 
-### Java
-
-```java
-// Parse the structure and fetch payment data
-ParsedStructure parsedStructure = parseStructure(structure);
-Payment paymentData = fetchPaymentData(parsedStructure);
-
-// Build the presentation that shows the bank and the last four digits of the
-// credit card number, such as 'Bank-1234'
-String maskedPresentation = paymentData.bank + "-" +
-    paymentData.creditCardNumber.subString(paymentData.creditCardNumber.length - 4);
-RemoteViews authPresentation = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-authPresentation.setTextViewText(android.R.id.text1, maskedPresentation);
-
-// Prepare an intent that displays the UI that asks for the CVC
-Intent cvcIntent = new Intent(this, CvcActivity.class);
-IntentSender cvcIntentSender = PendingIntent.getActivity(
-        this,
-        1001,
-        cvcIntent,
-        PendingIntent.FLAG_CANCEL_CURRENT
-).getIntentSender();
-
-// Build a FillResponse object that includes a Dataset that requires authentication
-FillResponse fillResponse = new FillResponse.Builder()
-        .addDataset(new Dataset.Builder()
-                // The values in the dataset are replaced by the actual
-                // data once the user provides the CVC
-                .setValue(parsedStructure.creditCardId, null, authPresentation)
-                .setValue(parsedStructure.expDateId, null, authPresentation)
-                .setAuthentication(cvcIntentSender)
-                .build())
-        .build();
-```
-
 Once the activity validates the CVC, it should call the `setResult()` method,
 passing a `RESULT_OK` value, and set the `EXTRA_AUTHENTICATION_RESULT` extra to
 a `Dataset` object that contains the credit card number and expiration date. The
 new dataset replaces the dataset that requires authentication, and the views are
 filled out immediately. The following code shows an example of how to return the
 dataset once the user provides the CVC:
-
-### Kotlin
 
 ```kotlin
 // Parse the structure and fetch payment data.
@@ -742,30 +502,6 @@ val responseDataset: Dataset = Dataset.Builder()
 val replyIntent = Intent().apply {
     putExtra(EXTRA_AUTHENTICATION_RESULT, responseDataset)
 }
-```
-
-### Java
-
-```java
-// Parse the structure and fetch payment data.
-ParsedStructure parsedStructure = parseStructure(structure);
-Payment paymentData = fetchPaymentData(parsedStructure);
-
-// Build a non-null RemoteViews object to use as the presentation when
-// creating the Dataset object. This presentation isn't actually used, but the
-// Builder object requires a non-null presentation.
-RemoteViews notUsed = new RemoteViews(getPackageName(), android.R.layout.simple_list_item_1);
-
-// Create a dataset with the credit card number and expiration date.
-Dataset responseDataset = new Dataset.Builder()
-        .setValue(parsedStructure.creditCardId,
-                AutofillValue.forText(paymentData.creditCardNumber), notUsed)
-        .setValue(parsedStructure.expDateId,
-                AutofillValue.forText(paymentData.expirationDate), notUsed)
-        .build();
-
-Intent replyIntent = new Intent();
-replyIntent.putExtra(EXTRA_AUTHENTICATION_RESULT, responseDataset);
 ```
 
 ## Organize the data in logical groups
@@ -902,7 +638,6 @@ read settings from:
 Then, use Android's [`ContentResolver`](https://developer.android.com/reference/android/content/ContentResolver.md.txt) to request that information by
 building the content URI:
 
-### Kotlin
 
 ```kotlin
 val CHROME_CHANNEL_PACKAGE = "com.android.chrome" // Chrome Stable.
@@ -921,70 +656,34 @@ val cursor = contentResolver.query(
     arrayOf(THIRD_PARTY_MODE_COLUMN), // projection
     null, // selection
     null, // selectionArgs
-    null  // sortOrder
+    null // sortOrder
 )
 
 if (cursor == null) {
-  // Terminate now! Chromium versions older than this don't provide this information.
+    // Terminate now! Chromium versions older than this don't provide this information.
 }
 
 cursor?.use { // Use the safe call operator and the use function for auto-closing
     if (it.moveToFirst()) { // Check if the cursor has any rows
         val index = it.getColumnIndex(THIRD_PARTY_MODE_COLUMN)
         if (index != -1) { // Check if the column exists
-          val value = it.getInt(index)
-          if (0 == value) {
-              // 0 means that the third party mode is turned off. Chrome uses its built-in
-              // password manager. This is the default for new users.
-          } else {
-              // 1 means that the third party mode is turned on. Chrome forwards all
-              // autofill requests to Android Autofill. Users have to opt-in for this.
-          }
+            val value = it.getInt(index)
+            if (0 == value) {
+                // 0 means that the third party mode is turned off. Chrome uses its built-in
+                // password manager. This is the default for new users.
+            } else {
+                // 1 means that the third party mode is turned on. Chrome forwards all
+                // autofill requests to Android Autofill. Users have to opt-in for this.
+            }
         } else {
-          // Handle the case where the column doesn't exist.  Log a warning, perhaps.
-          Log.w("Autofill", "Column $THIRD_PARTY_MODE_COLUMN not found in cursor")
+            // Handle the case where the column doesn't exist.  Log a warning, perhaps.
+            Log.w("Autofill", "Column $THIRD_PARTY_MODE_COLUMN not found in cursor")
         }
     }
 } // The cursor is automatically closed here
 ```
 
-### Java
-
-```java
-final String CHROME_CHANNEL_PACKAGE = "com.android.chrome";  // Chrome Stable.
-final String CONTENT_PROVIDER_NAME = ".AutofillThirdPartyModeContentProvider";
-final String THIRD_PARTY_MODE_COLUMN = "autofill_third_party_state";
-final String THIRD_PARTY_MODE_ACTIONS_URI_PATH = "autofill_third_party_mode";
-
-final Uri uri = new Uri.Builder()
-                  .scheme(ContentResolver.SCHEME_CONTENT)
-                  .authority(CHROME_CHANNEL_PACKAGE + CONTENT_PROVIDER_NAME)
-                  .path(THIRD_PARTY_MODE_ACTIONS_URI_PATH)
-                  .build();
-
-final Cursor cursor = getContentResolver().query(
-                  uri,
-                  /*projection=*/new String[] {THIRD_PARTY_MODE_COLUMN},
-                  /*selection=*/ null,
-                  /*selectionArgs=*/ null,
-                  /*sortOrder=*/ null);
-
-if (cursor == null) {
-  // Terminate now! Chromium versions older than this don't provide this information.
-}
-
-cursor.moveToFirst(); // Retrieve the result;
-
-int index = cursor.getColumnIndex(THIRD_PARTY_MODE_COLUMN);
-
-if (0 == cursor.getInt(index)) {
-  // 0 means that the third party mode is turned off. Chrome uses its built-in
-  // password manager. This is the default for new users.
-} else {
-  // 1 means that the third party mode is turned on. Chrome forwards all
-  // autofill requests to Android Autofill. Users have to opt-in for this.
-}
-```
+<br />
 
 ### Deep link to Chrome settings
 
@@ -992,7 +691,6 @@ To deep link to the Chrome settings page where users can enable third-party
 autofill services, use an Android [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt). Be sure to configure the
 action and categories as shown in this example:
 
-### Kotlin
 
 ```kotlin
 val autofillSettingsIntent = Intent(Intent.ACTION_APPLICATION_PREFERENCES)
@@ -1016,25 +714,7 @@ specificChromeIntent.setPackage("com.android.chrome") // Set the package on the 
 startActivity(specificChromeIntent) // Start the *new* intent
 ```
 
-### Java
-
-```java
-Intent autofillSettingsIntent = new Intent(Intent.ACTION_APPLICATION_PREFERENCES);
-autofillSettingsIntent.addCategory(Intent.CATEGORY_DEFAULT);
-autofillSettingsIntent.addCategory(Intent.CATEGORY_APP_BROWSER);
-autofillSettingsIntent.addCategory(Intent.CATEGORY_PREFERENCE);
-
-// Invoking the intent with a chooser allows users to select the channel they
-// want to configure. If only one browser reacts to the intent, the chooser is
-// skipped.
-Intent chooser = Intent.createChooser(autofillSettingsIntent, "Pick Chrome Channel");
-startActivity(chooser);
-
-// If the caller knows which Chrome channel they want to configure,
-// they can instead add a package hint to the intent, e.g.
-autofillSettingsIntent.setPackage("com.android.chrome");
-startActivity(autofillSettingsIntent);
-```
+<br />
 
 ## Advanced autofill scenarios
 

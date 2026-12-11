@@ -31,7 +31,7 @@ Android Studio comes preloaded with [23 curated skills](https://developer.androi
 - **Adapting your app UI to different Android devices?** You have the [Adaptive](https://github.com/android/skills/tree/main/jetpack-compose/adaptive) skill.
 
 We also encourage you to [create your own custom skills](https://developer.android.com/studio/gemini/skills.md.txt) to extend Agent Mode with specialized experience and custom workflows for your team. And if you want to use Android skills with other command line interface (CLI) AIs outside of Android Studio, install Android CLI and run android skills add --all to quickly get started. If you ever want to disable bundled skills entirely, you can easily opt out via an IDE-wide toggle in Settings.
-![as-agent-skill1.gif](https://developer.android.com/static/blog/assets/as_agent_skill1_94460a47aa_1zVKgI.webp) Android Studio comes preloaded with 23 curated Android skills.
+![](https://developer.android.com/static/blog/assets/as_agent_skill1_94460a47aa_1zVKgI.webp) Android Studio comes preloaded with 23 curated Android skills.
 
 ### **Gemma 4 local model integration (private, secure, and offline AI coding)**
 
@@ -42,7 +42,7 @@ Many developers enjoy having access to local models, and Android Studio now nati
 - **Bundled inference engine:** We have bundled a lightweight inference engine to run Gemma 4 models directly in the IDE.
 - **On-device AI agent:** Because Gemma 4 features native agentic tool-calling capabilities, you can run complex, multi-file refactoring plans with the agent completely offline. Your source code never leaves your local machine and you never hit token quota limits.
 
-![as-agent-gemma2.gif](https://developer.android.com/static/blog/assets/as_agent_gemma2_89c9104c58_Z1RTFwP.webp) Choose the Gemma model you'd like to download and use.
+![](https://developer.android.com/static/blog/assets/as_agent_gemma2_89c9104c58_Z1RTFwP.webp) Choose the Gemma model you'd like to download and use.
 
 ### **Parallel Agents UX notifications and other enhancements**
 
@@ -53,7 +53,7 @@ In Android Studio Quail 2 we brought you [agentic multitasking with parallel cha
 - **Unified Summary of Changes:** After the agent completes a multi-step coding task, the separate **Task** and **Walkthrough** artifacts are now consolidated into a clean, dedicated **Summary of Changes** tab, giving you a clear diff and review experience before applying modifications.
 - **Collapsible thought process rendering:** For reasoning models, the agent's step-by-step thinking process is neatly organized into collapsible blocks, keeping your chat conversation easy to scan while allowing you to inspect the underlying logic on demand.
 
-![Qual4InlineAsset_Canavs.png](https://developer.android.com/static/blog/assets/Qual4_Inline_Asset_Canavs_367ae7672f_Z2dwB4I.webp) You can now monitor the progress of parallel chats in real time in the Recent Chats panel
+![](https://developer.android.com/static/blog/assets/Qual4_Inline_Asset_Canavs_367ae7672f_Z2dwB4I.webp) You can now monitor the progress of parallel chats in real time in the Recent Chats panel
 
 ### **Upgrade for premium AI capabilities**
 

@@ -107,7 +107,7 @@ app. For this step, [create your app](https://support.google.com/googleplay/andr
 including the [internal test track](https://support.google.com/googleplay/android-developer/answer/3131213).
 
 > [!NOTE]
-> **Note:** Purchases made in apps published to the internal test track or in the draft stage are subject to [spend limits](https://developer.android.com/google/play/billing/test.md.txt#spend-limits).
+> **Note:** Purchases made in apps published to the internal test track or in the draft stage are subject to [spend limits](https://developer.android.com/google/play/billing/test/setup.md.txt#spend-limits).
 
 ## Create and configure your products
 

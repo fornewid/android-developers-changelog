@@ -9,13 +9,13 @@ source: md.txt
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
-Display Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
+Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
-Before you can start building, you need to set up the Jetpack XR SDK. Follow
-the steps in each section to set up your development environment with the SDK.
+Before you can start building, you need to set up the Jetpack XR SDK. Follow the
+steps in each section to set up your development environment with the SDK.
 
 ## Check Android SDK compatibility
 
@@ -40,7 +40,6 @@ and compatibility issues for each of the required libraries:
 - [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt)
 
 Then, add the necessary dependencies to your app's `build.gradle.kts` file:
-
 
 ### Groovy
 
@@ -94,17 +93,18 @@ dependencies {
 ```
 
 > [!CAUTION]
-> **Caution:** You must use `compileOnly` for this dependency. Using `implementation` or `api` will cause your app to break at runtime.
+> **Caution:** You must use `compileOnly` for this dependency. Using `implementation` or `api` causes your app to break at runtime.
 
-### Add library dependencies for augmented experiences (audio and display glasses)
+### Add library dependencies for augmented experiences (intelligent eyewear)
 
 First, see the following reference guides to understand necessary dependencies
 and compatibility issues for each of the required libraries:
 
 - [XR Runtime](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt)
-- [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt)
-- [Jetpack Compose Glimmer](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt)
 - [Jetpack Projected](https://developer.android.com/jetpack/androidx/releases/xr-projected.md.txt)
+- [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt)
+- [Jetpack Compose Glimmer](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt) (for [additional dependencies for display
+  glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/set-up-sdk#display-glasses) if you're trying out glanceable UI)
 
 Then, add the necessary dependencies to your app's `build.gradle.kts` file:
 
@@ -113,8 +113,6 @@ Then, add the necessary dependencies to your app's `build.gradle.kts` file:
 ```groovy
 dependencies {
     implementation "androidx.xr.runtime:runtime:1.1.0-alpha03"
-    implementation "androidx.xr.glimmer:glimmer:1.0.0-alpha22"
-    implementation "androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha22"
     implementation "androidx.xr.projected:projected:1.0.0-alpha14"
     implementation "androidx.xr.arcore:arcore:1.0.0"
 }
@@ -125,12 +123,36 @@ dependencies {
 ```kotlin
 dependencies {
     implementation("androidx.xr.runtime:runtime:1.1.0-alpha03")
-    implementation("androidx.xr.glimmer:glimmer:1.0.0-alpha22")
-    implementation("androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha22")
     implementation("androidx.xr.projected:projected:1.0.0-alpha14")
     implementation("androidx.xr.arcore:arcore:1.0.0")
 }
 ```
 
-> [!NOTE]
-> **Note:** While developing for audio and display glasses, use these stated library versions even if newer versions of these Jetpack libraries have already been released.
+> [!CAUTION]
+> **Caution:** Some of these Jetpack libraries might undergo rapid changes. To promote stability while developing for intelligent eyewear, use these stated library versions even if newer versions of these Jetpack libraries have already been released, especially if you are already publishing your app to users.
+
+#### Add additional dependencies for display glasses ( Preview)
+
+If you're [trying out glanceable UI](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/display.md.txt) for your app on display glasses, you
+also need to add the following dependencies:
+
+### Groovy
+
+```groovy
+dependencies {
+    implementation "androidx.xr.glimmer:glimmer:1.0.0-alpha22"
+    implementation "androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha22"
+}
+```
+
+### Kotlin
+
+```kotlin
+dependencies {
+    implementation("androidx.xr.glimmer:glimmer:1.0.0-alpha22")
+    implementation("androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha22")
+}
+```
+
+> [!IMPORTANT]
+> **Important:** If you're already publishing your app to users on intelligent eyewear devices, declare these dependencies for a separate build variant or create a small, separate project to use for testing display glasses. This way, you won't add unnecessary dependencies to your published app.

@@ -846,7 +846,7 @@ This provides users an opportunity to fix their payment without leaving the app.
 For more information, see [in-app messaging](https://developer.android.com/google/play/billing/subscriptions.md.txt#in-app-messaging).
 
 > [!NOTE]
-> **Note:** You can use [Play Billing Lab Subscription State Transition](https://developer.android.com/google/play/billing/test.md.txt#subscription-state-transition) feature to test payment decline scenarios.
+> **Note:** You can use [Play Billing Lab Subscription State Transition](https://developer.android.com/google/play/billing/test/subscriptions.md.txt#subscription-state-transition) feature to test payment decline scenarios.
 
 ## In-app messaging
 
@@ -1009,3 +1009,6 @@ user's access to the content. If the transaction expires or is canceled, a
 `SubscriptionNotification` message with type
 `SUBSCRIPTION_PENDING_PURCHASE_CANCELED` is sent to your RTDN client. In such
 cases, the user should still have access to the content of the old subscription.
+
+To verify how your app handles delayed payments for prepaid plans, see
+[Test pending transactions for prepaid plans](https://developer.android.com/google/play/billing/test/subscriptions.md.txt#pending-transactions).

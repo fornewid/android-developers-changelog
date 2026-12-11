@@ -22,7 +22,7 @@ The Android device universe is now a multi device reality. Users are buying into
 - **Capture high-value segments:** Large-screen users (tablets, foldables, and Chromebooks) typically spend roughly **5x more** than phone-only users.
 
 To help amplify your reach with these users, we've rolled out a new badge in Google Play. Apps meeting adaptive quality standards now earn an "Optimized for large screens" badge, making it easier for users to discover high quality experiences.
-![image5.png](https://developer.android.com/static/blog/assets/image5_506f2d57fd_Z29Xknq.webp)
+![](https://developer.android.com/static/blog/assets/image5_506f2d57fd_Z29Xknq.webp)
 
 ### Latest in adaptive Android development from Google I/O
 
@@ -31,7 +31,7 @@ Android 17, new Jetpack updates and advanced tools help you build apps that feel
 **Adaptive by default: Android 17 updates**
 
 In Android 16, we [introduced significant changes](https://android-developers.googleblog.com/2025/01/orientation-and-resizability-changes-in-android-16.html) to orientation and resizability APIs to facilitate adaptive behavior, while providing a temporary opt-out to help you make the transition. Android 17 (API level 37) sets a new quality baseline by removing that developer opt-out for orientation and resizability restrictions on large screen devices (sw \> 600 dp). When you target API level 37, your app must be capable of adapting to a variety of display sizes. This helps your app deliver an experience that matches the users' expectations.
-![image1.png](https://developer.android.com/static/blog/assets/image1_f0544ba938_Z9ElPy.webp)
+![](https://developer.android.com/static/blog/assets/image1_f0544ba938_Z9ElPy.webp)
 
 **Your app on even more surfaces**
 
@@ -40,7 +40,7 @@ In addition to your mobile app running on large screens devices including foldab
 - **Connected Displays:** Now in stable as of Android 16 QPR3, Connected Displays support enables supported Pixel and Samsung mobile devices to transform into a desktop environment via external display support.
 - **Automotive \& TV:** With the [Car Ready Mobile Apps program](https://developer.android.com/training/cars/car-ready-mobile-apps.md.txt) and enhanced [pointer support for Android TV](http://android-developers.googleblog.com/2026/05/increase-google-tv-app-discovery.html), your adaptive app can now benefit from engagement on the infotainment system and the living room with ease.
 
-![image4.png](https://developer.android.com/static/blog/assets/image4_87419e4a30_Z1pP5AX.webp)
+![](https://developer.android.com/static/blog/assets/image4_87419e4a30_Z1pP5AX.webp)
 
 **Googlebook: Evolving desktop computing**
 
@@ -51,7 +51,7 @@ Building with adaptive principles today helps ensure your app is ready for this 
 To help you prepare for this new generation of devices, we've released comprehensive new documentation including comprehensive [design guidance](https://developer.android.com/design/ui/desktop) and [developer guidelines](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/experiences/desktop.md.txt). Built on the principles of adaptive, these guidelines offer a playbook for transitioning your mobile apps to offer a premium desktop class experience.
 
 Try out the new Desktop Emulator, available now in the Android Studio Canary to get started today.
-![google_aluminium_hype_film_hp_sh18019_main_design_v04_00068 (1).png](https://developer.android.com/static/blog/assets/google_aluminium_hype_film_hp_sh18019_main_design_v04_00068_1_5add00913d_Z2onKfk.webp)
+![](https://developer.android.com/static/blog/assets/google_aluminium_hype_film_hp_sh18019_main_design_v04_00068_1_5add00913d_Z2onKfk.webp)
 
 **Beyond layouts: non-touch input**
 
@@ -69,7 +69,7 @@ We are now [Compose first](https://goo.gle/Compose_IO26) and Jetpack Compose is 
 - **MediaQuery API:** The new experimental [MediaQuery API](https://developer.android.com/reference/kotlin/androidx/compose/ui/mediaQuery.composable.md.txt) provides observable device UI capabilities, such as window size and pointer precision, that allow you to adapt and optimize your app's UI for the current device configuration.
 - **Styles API:** Dynamically evolve the visual properties of your app using the new state-based experimental [Styles API](https://developer.android.com/develop/ui/compose/styles).
 
-![morph-to-tablet.gif](https://developer.android.com/static/blog/assets/morph_to_tablet_bce353ffb9_2mBTrF.webp)
+![](https://developer.android.com/static/blog/assets/morph_to_tablet_bce353ffb9_2mBTrF.webp)
 
 <br />
 
@@ -80,7 +80,7 @@ Android Studio and [Android CLI](https://developer.android.com/tools/agents/andr
 - **Android Skills:** These modular AI instructions are designed to assist any LLM through complex architectural tasks, including helping you with View-to-Compose migrations, implementing adaptive layouts, Navigation 2 to Navigation 3 transformation, and migrating off of legacy camera libraries to CameraX. Get started with these latest skills on the Android Skills [Github repo](https://github.com/android/skills) and [via Android CLI.](https://developer.android.com/tools/agents/android-cli.md.txt#skills-add)
 - **New Project Agent:** Available in Android Studio Panda 2, this agent initializes new projects with adaptive best practices by default.
 
-![O26_315_PKLS_Adaptive development for the expanding Android ecosystem.png](https://developer.android.com/static/blog/assets/O26_315_PKLS_Adaptive_development_for_the_expanding_Android_ecosystem_081c6533be_ZBxPEl.webp)
+![](https://developer.android.com/static/blog/assets/O26_315_PKLS_Adaptive_development_for_the_expanding_Android_ecosystem_081c6533be_ZBxPEl.webp)
 
 For developers working with cross-platform frameworks, we continue to provide full support for Web, Qt, and Unity. Whether you are building from scratch or modernizing a legacy codebase, these tools are designed to meet your users exactly where they are.
 

@@ -35,7 +35,7 @@ Our goal is to make it easier for Android developers to build great experiences.
 To reflect the challenges of Android development, the benchmark is composed of real-world problems sourced from public GitHub Android repositories. Each evaluation attempts to have an LLM recreate a pull request, which are then verified using human authored tests. This allows us to measure a model's ability to navigate complex codebases, understand dependencies, and solve the kind of problems you encounter every day.
 
 We're finalizing the task set we'll be testing against LLMs, and will be sharing the results publicly in the coming months. We're looking forward to seeing how this shapes AI assisted Android development, and the additional flexibility and choice it gives you to build on Android.
-![benchmark.gif](https://developer.android.com/static/blog/assets/benchmark_858a86999b_1MwwJl.webp)
+![](https://developer.android.com/static/blog/assets/benchmark_858a86999b_1MwwJl.webp)
 
 ## The first Android XR device: Samsung Galaxy XR
 

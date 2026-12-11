@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/support
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 There are several ways to get help with your app, depending on the issue. This
 page provides information on the support options and resources available.
 
@@ -32,7 +34,7 @@ When reporting bugs ensure you include the following information in your bug des
 - Steps to reproduce the behavior
 - A clear and concise description of what you expected to happen
 - A clear and concise description of what you observed
-- [Capture](https://developer.android.com/studio/debug/bug-report) a bug report and share the Google Drive link. If the bug report contains sensitive information, then make it private and only give access to requests from @google.com accounts.
+- [Capture](https://developer.android.com/studio/debug/bug-report.md.txt) a bug report and share the Google Drive link. If the bug report contains sensitive information, then make it private and only give access to requests from @google.com accounts.
 - Add screenshots to help explain your problem if applicable
 - To learn how to use the Android logging system see [Reading
   and Writing Logs](https://developer.android.com/tools/debugging/debugging-log)

@@ -4,6 +4,8 @@ url: https://developer.android.com/games/support
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 If you need assistance or have questions regarding the Google Play Games Level Up
 guidelines, exemptions, compliance, or service fees you
 can reach out to the Google Play support team.

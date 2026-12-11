@@ -98,4 +98,4 @@ the Google Play Store prompts the user to update or download your app.
 
 ## Testing promo codes
 
-To test your promo code implementation, see [Test promo codes](https://developer.android.com/google/play/billing/test.md.txt#promo).
+To test your promo code implementation, see [Test promo codes](https://developer.android.com/google/play/billing/test/regions-and-promos.md.txt#promo).

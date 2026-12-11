@@ -16,7 +16,7 @@ To maintain user continuity, Uber's engineers turned to the [Restore Credentials
 
 ### **Eliminating login friction with Restore Credentials**
 
-![restore-credentials.gif](https://developer.android.com/static/blog/assets/restore_credentials_e5878fb6dd_1lyO74.webp)
+![](https://developer.android.com/static/blog/assets/restore_credentials_e5878fb6dd_1lyO74.webp)
 
 There were past attempts at account restoration on new devices using solutions like regular data [backup](https://developer.android.com/identity/data/backup.md.txt) and [BlockStore](https://www.google.com/search?q=blockstore&oq=blockstore&gs_lcrp=EgZjaHJvbWUyCQgAEEUYORiABDIHCAEQABiABDIHCAIQABiABDIGCAMQABgeMgYIBBAAGB4yBggFEEUYQDIGCAYQRRhAMgYIBxBFGEDSAQgyMzY3ajBqN6gCALACAA&sourceid=chrome&ie=UTF-8), though both solutions required sharing authentication tokens directly, from source device to destination device. Since token information is highly sensitive, these solutions are only used to some extent, to pre-fill login fields on the destination device and reduce some friction during the sign-in flows. Passkeys are also used to provide a secure and fast login method, but their user-initiated nature limits their impact on seamless device transitions.
 
@@ -27,7 +27,7 @@ With [Restore Credentials](https://developer.android.com/identity/sign-in/restor
 **Note:** Restore keys and passkeys use the same underlying server implementation. However, when you save them in your database, you must differentiate between them. This distinction is crucial because user-created passkeys can be managed directly by the user, while restore keys are system-managed and hidden from the user interface.
 
 "With the adoption of Restore Credentials on Uber's rider app, we started seeing consistent usage," Thomás said. "An average of **10,000 unique daily users** have signed in with Restore Credentials in the current rollout stage, and they've enjoyed a seamless experience when opening the app for the first time on a new device. We expect that number to **double** once we expand the rollout to our whole user base."
-![image_thomas2.png](https://developer.android.com/static/blog/assets/image_thomas2_540836154e_rnWm0.webp)
+![](https://developer.android.com/static/blog/assets/image_thomas2_540836154e_rnWm0.webp)
 
 ### **Implementation Considerations**
 
@@ -69,10 +69,10 @@ By eliminating manual logins on new devices, Uber retained users who might have 
 - 0.614% rise in devices with completed trips.
 
 Today, Restore Credentials is well on its way to becoming a **standard** part of Uber's rider app, with over **95% of users** in the trial group registered.
-![uber-devices.png](https://developer.android.com/static/blog/assets/uber_devices_66c9180609_MLCyd.webp)
+![](https://developer.android.com/static/blog/assets/uber_devices_66c9180609_MLCyd.webp)
 
 During new device setup, users can restore app data and credentials from a backup. After selecting Uber for restoration and the background process finishes, the app will automatically sign the user in on the new device's first launch.
-![image_thomas.png](https://developer.android.com/static/blog/assets/image_thomas_cfa94e0c4f_Z1YLs2i.webp)
+![](https://developer.android.com/static/blog/assets/image_thomas_cfa94e0c4f_Z1YLs2i.webp)
 
 ### **The invisible yet massive impact of Restore Credentials**
 
@@ -109,7 +109,7 @@ Continue reading
   ## [How WhatsApp Upgraded to Secure, Seamless Sign-In for 1 Billion Users with Passkeys](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt)
 
   [arrow_forward](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt) WhatsApp is the world's largest messaging platform, serving billions of users globally. It is the default communication tool for people across diverse regions, connecting users through private, reliable, and secure messaging.
-  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Jain](https://developer.android.com/blog/authors/blog-author.md.txt) • 8 min read
+  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Manuja](https://developer.android.com/blog/authors/mayank-manuja.md.txt) • 8 min read
   - [#Passkeys](https://developer.android.com/blog/topics/passkeys.md.txt)
 - [![View Niharika Arora's profile](https://developer.android.com/static/blog/assets/niharika_2910f6d612_Z1FQFmj.webp)](https://developer.android.com/blog/authors/niharika-arora.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) 21 Nov 2024 21 Nov 2024 ![](https://developer.android.com/static/blog/assets/x_Passkeys_45bf854440_ZkMOm6.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 

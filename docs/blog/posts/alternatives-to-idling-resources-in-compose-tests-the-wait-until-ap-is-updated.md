@@ -21,12 +21,12 @@ source: md.txt
 One way to categorize tests is by their scope. Small tests, or unit tests, focus on small pieces of your app while big tests, or end-to-end, cover a large portion of your app. You can read about this and other types of tests in the newly updated [testing documentation](https://developer.android.com/training/testing/fundamentals.md.txt).
 
 Press enter or click to view image in full size
-![large_0_9n_Nqkt_HHUTOQ_In_AI_b113b43bcf.png](https://developer.android.com/static/blog/assets/large_0_9n_Nqkt_HHUTOQ_In_AI_b113b43bcf_b38a7b69b9_ZRL8qX.webp) Different test scopes in an app
+![](https://developer.android.com/static/blog/assets/large_0_9n_Nqkt_HHUTOQ_In_AI_b113b43bcf_b38a7b69b9_ZRL8qX.webp) Different test scopes in an app
 
 **Synchronization** is the mechanism that lets the test know when to run the next operation. The bigger the chunk of code you choose to verify, the harder it is to synchronize with the test. In unit tests it's easy to have full control of the execution of the code to verify. However, as we grow the scope to include more classes, modules and layers, it gets tricky for the test framework to know if the app is in the middle of an operation or not.
 
 Press enter or click to view image in full size
-![large_correct_b1a355f41b.webp](https://developer.android.com/static/blog/assets/large_correct_b1a355f41b_2af63f11d2_Z1YKQqF.webp) Correct synchronization between test and app
+![](https://developer.android.com/static/blog/assets/large_correct_b1a355f41b_2af63f11d2_Z1YKQqF.webp) Correct synchronization between test and app
 
 `androidx.test` and, by extension, [Compose Test](https://developer.android.com/jetpack/compose/testing), use some tricks under the hood so that you don't have to worry too much about this. For example, if the main thread is busy, the test pauses until it can execute the next line.
 
@@ -58,12 +58,12 @@ Loading data is usually fast, especially when using fake data, so why waste time
 This test will either **run slower than needed or fail**. When you have hundreds or thousands of UI tests, you want tests to be as fast as possible.
 
 Also, sometimes emulators or devices misbehave and jank, making that operation take a bit longer than those 2000ms, breaking your build. When you have hundreds of tests this becomes a huge issue.
-![0_DOCdjq-JpPDGV5OB.png](https://developer.android.com/static/blog/assets/0_DO_Cdjq_Jp_PDGV_5_OB_66574ebe4f_Z1bswdl.webp)
+![](https://developer.android.com/static/blog/assets/0_DO_Cdjq_Jp_PDGV_5_OB_66574ebe4f_Z1bswdl.webp)
 
 ## **Option 3: Waiting for things the right way!**
 
 If you don't want to modify your code under test to expose when it's busy, another option is to wait until a certain condition is met, instead of waiting for an arbitrary amount of time.
-![1_jIYFxE4qlHXMi2SwW6JemA.png](https://developer.android.com/static/blog/assets/1_j_IY_Fx_E4ql_HX_Mi2_Sw_W6_Jem_A_63f8b87010_21D66u.webp)
+![](https://developer.android.com/static/blog/assets/1_j_IY_Fx_E4ql_HX_Mi2_Sw_W6_Jem_A_63f8b87010_21D66u.webp)
 
 In Compose, you can leverage the [waitUntil](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule.md.txt#waitUntil(kotlin.Long,kotlin.Function0)) function, which takes another function that produces a boolean.
 <iframe src="https://android.devsite.google/frame/blog/posts/alternatives-to-idling-resources-in-compose-tests-the-wait-until-ap-is-updated/index_222b0225e82515be85f29ddf15b41c1651a1addb2c1a415f5c37e2c79ee861b0.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>

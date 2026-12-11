@@ -19,7 +19,7 @@ From new, actionable recommendations to more granular sales reporting, here's ho
 *Launch Status: Rolling out today*
 
 The**Monetize with Play** overview page is designed to be your ultimate command center. Today, we are upgrading it with a new dynamic insights section designed to **give you a clearer view of your revenue drivers.**
-![VOP+Recos (1).gif](https://developer.android.com/static/blog/assets/VOP_Recos_1_bd2692dea8_ZQCUd8.webp)
+![](https://developer.android.com/static/blog/assets/VOP_Recos_1_bd2692dea8_ZQCUd8.webp)
 
 This new insights carousel highlights the visible and invisible value Google Play delivers to your bottom line -- including recovered revenue. Alongside these insights, you can now track these critical signals alongside your core performance metrics:
 
@@ -29,7 +29,7 @@ This new insights carousel highlights the visible and invisible value Google Pla
 - **Increase buyer reach:** Analyze how much of your engaged audience convert to buyers.
 
 **But we aren't just showing you the data -- we're helping you act on it** . Starting today, Play Console will surface customized, **actionable recommendations** . If there are relevant opportunities -- for example, a high churn rate -- we will suggest specific, high-impact steps to help you reach your next monetization goal. Recommendations include effort levels and estimated ROI (where available), helping you prioritize your roadmap based on actual business value. [Learn more](https://support.google.com/googleplay/android-developer/answer/16770947).
-![Recos.png](https://developer.android.com/static/blog/assets/Recos_6dfb8fc9ad_ZizgHu.webp)
+![](https://developer.android.com/static/blog/assets/Recos_6dfb8fc9ad_ZizgHu.webp)
 
 ### **Granular visibility: Sales Channel reporting** * *
 
@@ -38,14 +38,14 @@ This new insights carousel highlights the visible and invisible value Google Pla
 We recently rolled out new **Sales Channel data** in your financial reporting. This allows you to attribute revenue to specific surfaces - including your app, the Play Store, and platforms like Google Play Games on PC.
 
 For native-PC game developers and media \& entertainment subscription businesses alike, this granularity allows you to calculate the precise ROI of your cross-platform investments and understand exactly which channels are driving your growth. [Learn more](https://support.google.com/googleplay/android-developer/answer/6135870#zippy=%2Cestimated-sales).
-![20_download.webp](https://developer.android.com/static/blog/assets/20_download_db73ac8ea3_DBTK2.webp)
+![](https://developer.android.com/static/blog/assets/20_download_db73ac8ea3_DBTK2.webp)
 
 ### **Operational efficiency: The Orders API**
 
 *Launch Status: Available now*
 
 The [**Orders API**](https://developers.google.com/android-publisher/api-ref/rest/v3/orders) provides programmatic access to one-time and recurring order transaction details. If you haven't integrated it yet, this API allows you to ingest real-time data directly into your internal dashboards for faster reconciliation and improved customer support.
-![orders.png](https://developer.android.com/static/blog/assets/orders_5f9d1f0786_zBszS.webp)
+![](https://developer.android.com/static/blog/assets/orders_5f9d1f0786_zBszS.webp)
 
 Feedback so far has been overwhelmingly positive:
 
@@ -74,6 +74,13 @@ Continue reading
   [arrow_forward](https://developer.android.com/blog/posts/beyond-the-app-google-play-buyer-reach.md.txt) Discover how Google Play's channel expansion tools in Play Console expand buyer reach across store, web, and external surfaces while protecting margins.
   [Phalene Gowling](https://developer.android.com/blog/authors/phalene-gowling.md.txt), [Rejane França](https://developer.android.com/blog/authors/rejane-franca.md.txt) • 4 min read
   - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
@@ -82,13 +89,6 @@ Continue reading
   [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
   - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
-- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
-  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
-  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 Stay in the loop
 
 

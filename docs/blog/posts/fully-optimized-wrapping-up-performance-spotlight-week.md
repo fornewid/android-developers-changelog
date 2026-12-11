@@ -23,10 +23,10 @@ Our newly [updated and expanded documentation](http://d.android.com/r8) on the R
 **Reddit** observed a **40% faster cold startup** and **30% fewer ANR errors** after enabling R8 full mode.
 
 You can read the [full case study on our blog](https://android-developers.googleblog.com/2025/11/how-reddit-used-r8-optimizer-for-high.html).
-![image.png](https://developer.android.com/static/blog/assets/image_6786830a66_Z1NRfRX.webp)
+![](https://developer.android.com/static/blog/assets/image_6786830a66_Z1NRfRX.webp)
 
 Engineers at **Disney+** invest in app performance and are optimizing the app's user experience. Sometimes even seemingly small changes can make a huge impact. While inspecting their R8 configuration, the team found that the `-dontoptimize` flag was being used. After enabling optimizations by removing this flag, the Disney+ team saw significant improvements in their app's performance.
-![image.png](https://developer.android.com/static/blog/assets/image_50bd3a4d41_Z1cAlDJ.webp)
+![](https://developer.android.com/static/blog/assets/image_50bd3a4d41_Z1cAlDJ.webp)
 
 So next time someone asks you what you could do to improve app performance, just link them to this post.
 
@@ -66,7 +66,7 @@ Starting in Android Studio Narwhal, stack traces can automatically be de-obfusca
 On Tuesday we demystified the Keep Rules needed to fix runtime crashes, emphasizing writing specific, member-level rules over overly-broad wildcards. And because it's an important topic, we made you a video as well.
 
 And with the new lint check for wide Keep Rules, the Android Studio Otter 3 Feature Drop has you covered here as well.
-![image.png](https://developer.android.com/static/blog/assets/image_eff7d19348_ZBlcEK.webp)
+![](https://developer.android.com/static/blog/assets/image_eff7d19348_ZBlcEK.webp)
 
 We also released new guidance on [testing](https://developer.android.com/topic/performance/app-optimization/test-the-optimization.md.txt) and [troubleshooting](https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization.md.txt) your R8 configuration to help you get the configuration right with confidence.
 [Video](https://www.youtube.com/watch?v=A0I6pNSM14o)

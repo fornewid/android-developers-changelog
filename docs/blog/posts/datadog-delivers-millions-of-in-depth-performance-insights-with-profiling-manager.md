@@ -19,14 +19,14 @@ By leveraging this system-level API, Datadog now processes millions of productio
 ## The impact of ProfilingManager
 
 ProfilingManager is a system service introduced in Android 15 that enables apps to programmatically collect performance data such as call stack samples, field traces and memory heap dumps directly from production environments. This capability shifts the engineering paradigm from reactive manual reproduction to proactive field analysis.
-![AANDDM_DataDog_Quote_01.png](https://developer.android.com/static/blog/assets/AANDDM_Data_Dog_Quote_01_06bf636466_ZYo3aJ.webp)
+![](https://developer.android.com/static/blog/assets/AANDDM_Data_Dog_Quote_01_06bf636466_ZYo3aJ.webp)
 
 For example, a Google communications app used field traces to investigate why its cold start times were slower on newer, more powerful hardware. By diving into the field-collected traces and comparing traces across different device types, the engineer discovered a hidden scheduling issue: a background text-to-speech service was unnecessarily being prewarmed during app startup. The traces revealed that this background process was monopolizing the device's highest-performing big CPU core, forcing the app's main thread to sleep while the prewarm occurred.
 
 ## Solving the Android code-level visibility challenge
 
 Prior to the implementation of ProfilingManager, Datadog's Real User Monitoring (RUM) focused on high-level application health and session-level telemetry to assess the user journey. Engineering teams could monitor Android performance signals like time to initial display, ANR rates, CPU load, and frozen frames. These insights extended to granular interactions, such as network latency, touch events, and main thread hangs. However, while this data effectively highlighted which performance bottlenecks were surfacing in the field, it provided no clear path to identifying the root cause of these failures.
-![AANDDM_DataDog_Quote_02.png](https://developer.android.com/static/blog/assets/AANDDM_Data_Dog_Quote_02_769d993429_1UtpNS.webp)
+![](https://developer.android.com/static/blog/assets/AANDDM_Data_Dog_Quote_02_769d993429_1UtpNS.webp)
 
 To address this, Datadog needed a profiling engine capable of capturing Android traces directly from devices in production with minimal performance impact. After evaluating alternative approaches, such as writing their own trace processor using Android Debug APIs, the team selected ProfilingManager because it is the most performant solution of the profiling options they evaluated and offloads the sampling decisions overhead to the OS.
 
@@ -43,7 +43,7 @@ By centralizing high-fidelity telemetry within a unified observability API, Prof
 
 ## Processing millions of weekly profiles to optimize real-world apps
 
-![datadog-profiling-blogpost-final.png](https://developer.android.com/static/blog/assets/datadog_profiling_blogpost_final_971624974a_17osWc.webp) An example of Datadog's time to initial display measurement with stack sampling powered by ProfilingManager
+![](https://developer.android.com/static/blog/assets/datadog_profiling_blogpost_final_971624974a_17osWc.webp) An example of Datadog's time to initial display measurement with stack sampling powered by ProfilingManager
 
 Integrating a system-level profiling API into a global monitoring SDK required solving infrastructure challenges. Because ProfilingManager generates highly detailed performance traces, the Datadog engineering team had to build a pipeline capable of parsing and analyzing these profiles on the server side at scale. Beyond profile collection, Datadog also emphasizes the importance of balancing sampling frequency with collecting enough data to generate meaningful insights about your application. Datadog relies on ProfilingManager's built-in rate limiting as a critical stability safeguard, preventing excessive telemetry requests from overburdening user devices.
 

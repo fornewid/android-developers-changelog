@@ -4,6 +4,8 @@ url: https://developer.android.com/training/testing/instrumented-tests/stability
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/testing/instrumented-tests/llms.txt
+
 The asynchronous nature of mobile applications and frameworks oftentimes makes
 it challenging to write reliable and repeatable tests. When a user event is
 injected, the testing framework must wait for the app to finish reacting to it,
@@ -22,9 +24,9 @@ animations.
 ![flow diagram showing a loop that checks if the app is idle before making a test pass](https://developer.android.com/static/training/testing/instrumented-tests/sync.png) **Figure 1**: Test synchronization.
 
 To increase the reliability of your test suite, you can install a way to track
-background operations, such as [Espresso Idling Resources](https://developer.android.com/training/testing/espresso/idling-resource). Also, you can
+background operations, such as [Espresso Idling Resources](https://developer.android.com/training/testing/espresso/idling-resource.md.txt). Also, you can
 replace modules for testing versions that you can query for idleness or that
-improve synchronization, such as [TestDispatcher](https://developer.android.com/kotlin/coroutines/coroutines-best-practices#test-coroutine-dispatcher) for coroutines or
+improve synchronization, such as [TestDispatcher](https://developer.android.com/kotlin/coroutines/coroutines-best-practices.md.txt#test-coroutine-dispatcher) for coroutines or
 [RxIdler](https://github.com/square/RxIdler) for RxJava.
 
 > [!WARNING]
@@ -45,8 +47,8 @@ The primary measures you can take to reduce flakiness are the following:
 - Prevent synchronization issues
 - Implement retries
 
-To create big tests using [Compose](https://developer.android.com/develop/ui/compose/testing) or
-[Espresso](https://developer.android.com/training/testing/espresso), you typically start one of your
+To create big tests using [Compose](https://developer.android.com/develop/ui/compose/testing.md.txt) or
+[Espresso](https://developer.android.com/training/testing/espresso.md.txt), you typically start one of your
 activities and navigate as a user would, verifying that the UI behaves correctly
 using assertions or screenshot tests.
 
@@ -76,27 +78,32 @@ If you manage emulators yourself you can use [Gradle-managed
 devices](https://developer.android.com/studio/test/gradle-managed-devices) to define what devices to use to
 run your tests:
 
-    android {
-      testOptions {
-        managedDevices {
-          localDevices {
-            create("pixel2api30") {
-              // Use device profiles you typically see in Android Studio.
-              device = "Pixel 2"
-              // Use only API levels 27 and higher.
-              apiLevel = 30
-              // To include Google services, use "google".
-              systemImageSource = "aosp"
-            }
-          }
+```kotlin
+android {
+  testOptions {
+    managedDevices {
+      localDevices {
+        create("pixel2api30") {
+          // Use device profiles you typically see in Android Studio.
+          device = "Pixel 2"
+          // Use only API levels 27 and higher.
+          apiLevel = 30
+          // To include Google services, use "google".
+          systemImageSource = "aosp"
         }
       }
     }
+  }
+}
+
+```
 
 With this configuration, the following command will create an emulator image,
 start an instance, run the tests and shut it down.
 
-    ./gradlew pixel2api30DebugAndroidTest
+```bash
+./gradlew pixel2api30DebugAndroidTest
+```
 
 Gradle-managed devices contain mechanisms to retry in the event of device
 disconnections and other improvements.
@@ -128,24 +135,34 @@ until a specific text or component is shown in the UI.
 met before continuing.](https://developer.android.com/static/training/testing/instrumented-tests/waitfor.png) **Figure 3.** Waiting for conditions to be met reduces flakiness.
 
 Compose has a collection of testing APIs as part of the
-[`ComposeTestRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule#waitUntil(kotlin.Long,kotlin.Function0))
+[`ComposeTestRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule.md.txt#waitUntil(kotlin.Long,kotlin.Function0))
 to wait for different matchers:
 
-    fun waitUntilAtLeastOneExists(matcher: SemanticsMatcher, timeout: Long = 1000L)
+```kotlin
+fun waitUntilAtLeastOneExists(matcher: SemanticsMatcher, timeout: Long = 1000L)
 
-    fun waitUntilDoesNotExist(matcher: SemanticsMatcher, timeout: Long = 1000L)
+fun waitUntilDoesNotExist(matcher: SemanticsMatcher, timeout: Long = 1000L)
 
-    fun waitUntilExactlyOneExists(matcher: SemanticsMatcher,  timeout: Long = 1000L)
+fun waitUntilExactlyOneExists(matcher: SemanticsMatcher,  timeout: Long = 1000L)
 
-    fun waitUntilNodeCount(matcher: SemanticsMatcher, count: Int, timeout: Long = 1000L)
+fun waitUntilNodeCount(matcher: SemanticsMatcher, count: Int, timeout: Long = 1000L)
+
+```
 
 And a generic API that takes any function that returns a boolean:
 
-    fun waitUntil(timeoutMillis: Long, condition: () -> Boolean): Unit
+```kotlin
+fun waitUntil(timeoutMillis: Long, condition: () -> Boolean): Unit
+```
 
 Example usage:
 
-    composeTestRule.waitUntilExactlyOneExists(hasText("Continue")</code>)</p></td>
+
+```kotlin
+composeTestRule.waitUntilExactlyOneExists(hasText("Continue"))
+```
+
+<br />
 
 > [!IMPORTANT]
 > **Key Point:** Use Idling Resources if needed in small UI tests, and wait-until APIs in bigger UI tests.

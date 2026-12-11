@@ -35,7 +35,7 @@ You will see that **Claude Fable 5** is at the top of the leaderboard with a sco
 When just comparing Open-weight models, **GLM 5.2** is at the top with 72.2, followed by **Kimi K2.7 Code** with a score of 70.4.
 
 You can check out model performance and efficiency metrics on the updated leaderboard to see how these new and previous models navigate Android-specific challenges like Jetpack Compose migrations, wearable networking, and platform API updates.
-![image1.png](https://developer.android.com/static/blog/assets/image1_cdb67f52de_Z25H0Yt.webp)
+![](https://developer.android.com/static/blog/assets/image1_cdb67f52de_Z25H0Yt.webp)
 
 ### **Opening Android Bench to community contributions**
 

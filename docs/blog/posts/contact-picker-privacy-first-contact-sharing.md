@@ -17,7 +17,7 @@ source: md.txt
 Historically, applications requiring access to a specific user's contacts relied on the broad `READ_CONTACTS` permission. While functional, this approach often granted apps more data than necessary. The new Android Contact Picker, introduced in Android 17, changes this dynamic by providing a standardized, secure, and searchable interface for contact selection.  
 
 This feature allows users to grant apps access only to the specific contacts they choose, aligning with Android's commitment to data transparency and minimized permission footprints.
-![picker.png](https://developer.android.com/static/blog/assets/picker_204b45fd1e_25er74.webp) ![selection.png](https://developer.android.com/static/blog/assets/selection_a612ca8b4b_ZRyIcg.webp)
+![](https://developer.android.com/static/blog/assets/picker_204b45fd1e_25er74.webp) ![](https://developer.android.com/static/blog/assets/selection_a612ca8b4b_ZRyIcg.webp)
 
 ### How It Works
 
@@ -150,14 +150,13 @@ Continue reading
 
   [arrow_forward](https://developer.android.com/blog/posts/the-embedded-photo-picker.md.txt) The Embedded Photo Picker: A more seamless way to privately request photos and videos in your app.
   [Roxanna Aliabadi Walker](https://developer.android.com/blog/authors/roxanna-walker.md.txt), [Yacine Rezgui](https://developer.android.com/blog/authors/yacine-rezgui.md.txt) • 8 min read
-- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
-  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
-  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 Stay in the loop
 
 

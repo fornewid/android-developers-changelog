@@ -10,7 +10,7 @@ source: md.txt
 
 # Android developer verification: Building a safer ecosystem together
 
-2 min read ![](https://developer.android.com/static/blog/assets/Strapi_2x_325a484212_KDejo.webp) 18 Jun 2026 [![View Matthew Forsythe's profile](https://developer.android.com/static/blog/assets/matthew_9c798f0c1d_1FlQLe.webp)](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) [Matthew Forsythe](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) Director, Product Management, Android App Safety Last year, we introduced [Android developer verification](https://developer.android.com/developer-verification.md.txt) to strengthen ecosystem security and stop malicious actors from hiding behind anonymity to release harmful apps. Millions of apps have been registered since the verification launched in March, covering nearly all installs on Google Play and a large majority of installs from outside of Google Play. We appreciate the feedback and partnership from industry leaders, developers, and Android communities that helped us design this experience and drive strong adoption.
+2 min read ![](https://developer.android.com/static/blog/assets/Strapi_2x_325a484212_KDejo.webp) 18 Jun 2026 [![View Matthew Forsythe's profile](https://developer.android.com/static/blog/assets/matthew_9c798f0c1d_1FlQLe.webp)](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) [Matthew Forsythe](https://developer.android.com/blog/authors/matthew-forsythe.md.txt) Director, Product Management, Android App Safety Last year, we introduced [Android developer verification](https://developer.android.com/developer-verification) to strengthen ecosystem security and stop malicious actors from hiding behind anonymity to release harmful apps. Millions of apps have been registered since the verification launched in March, covering nearly all installs on Google Play and a large majority of installs from outside of Google Play. We appreciate the feedback and partnership from industry leaders, developers, and Android communities that helped us design this experience and drive strong adoption.
 
 ### **Initial launch across seven stores and four countries**
 
@@ -42,7 +42,7 @@ We'll launch these APIs over the next few months.
 - **September 30, 2026:** App registration becomes required for **participating stores in Brazil, Indonesia, Singapore, and Thailand**. Unregistered apps can be sideloaded with Android Debug Bridge (adb) or advanced flow.
 - **2027 and beyond:**After incorporating the feedback from our partners, users, and developer community, we'll expand the Android verification requirement globally.
 
-![260604_Blog in line asset - “ADV June”.png](https://developer.android.com/static/blog/assets/260604_Blog_in_line_asset_ADV_June_d63356d9c8_ZiIE77.webp)
+![](https://developer.android.com/static/blog/assets/260604_Blog_in_line_asset_ADV_June_d63356d9c8_ZiIE77.webp)
 
 ### **Get started with Android developer verification**
 

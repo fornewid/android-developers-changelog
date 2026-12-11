@@ -138,6 +138,7 @@ November 18, 2026
 
 **API Changes**
 
+- Added `androidx.core.os.MemorySnapshot` (`MemorySnapshot.capture()` and `MemorySnapshot.capture(pid)`) to provide low-overhead, point-in-time process and UID cgroup memory statistics for processes belonging to the calling application. ([I30d44](https://android-review.googlesource.com/#/q/I30d44fb8a03c46e803d977ebab18409ca82d3e78), [If5781](https://android-review.googlesource.com/#/q/If578142754948d081f9092e13217d2251e819f54))
 - Added `ViewCompat.getSupplementalDescription` and `ViewCompat.setSupplementalDescription` to specify supplemental descriptions for `View` instances that complement existing text or content descriptions, and to work around a platform issue on API 36 and 37 where `View.setSupplementalDescription` was not propagated to `AccessibilityNodeInfo`. ([Iae481](https://android-review.googlesource.com/#/q/Iae481cf0e05cfd1e30e4d8e19160d9137fab57cb))
 - Added `CallAttributesCompat.contactUri` and `CallAttributesCompat.isGroupCall` to allow specifying a Contacts Provider or `VoIP` contact directory URI and indicating whether a call is a group call. ([Iddc59](https://android-review.googlesource.com/#/q/Iddc59d31efc92fc347b9db923e9bf0354e013b4e))
 - Added preview `AccessibilityNodeInfoCompat.PublicationInfoCompat` for describing digital publication elements, such as chapters, footnotes, and glossary entries, to accessibility services. ([I39c87](https://android-review.googlesource.com/#/q/I39c87080a4dbb21a0a43cc3d1a6571fb82f50bfb))

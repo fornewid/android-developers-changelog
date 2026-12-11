@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/engine-hub/performance-tracing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -50,7 +52,7 @@ device and review the analysis:
    Android XR Engine Hub.
 
    > [!NOTE]
-   > **Note:** Make sure that you've enabled [developer options](https://developer.android.com/studio/debug/dev-options#enable) and [USB debugging](https://developer.android.com/studio/debug/dev-options#Enable-debugging) on your Android XR device.
+   > **Note:** Make sure that you've enabled [developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable) and [USB debugging](https://developer.android.com/studio/debug/dev-options.md.txt#Enable-debugging) on your Android XR device.
 
 2. Launch the XR app or scene that you want to profile on your device.
 

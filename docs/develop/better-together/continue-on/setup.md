@@ -4,48 +4,58 @@ url: https://developer.android.com/develop/better-together/continue-on/setup
 source: md.txt
 ---
 
-Because the Continue On feature and APIs are only available on Android 17 (API
-level 37) which is currently in beta, you need to set up your devices and
-development environment with the appropriate Android versions and SDK tools to
-get started.
+> Documentation index: https://developer.android.com/develop/better-together/continue-on/llms.txt
+
+Because the Continue On feature and APIs are available on Android 17 (API level
+37) and higher, you need to set up your devices and development environment with
+the appropriate Android versions and SDK tools to get started.
 
 ## Device setup
 
-To test Continue On, obtain two Pixel devices (one mobile, one tablet) that are
-[eligible](https://www.google.com/android/beta#faq) for the Android Beta, and do the following setup on both devices:
+To test Continue On, obtain a phone running Android 17 or higher and either a
+tablet running Android 17 or higher or a Googlebook. Before turning on
+cross-device services, make sure both devices meet these requirements:
 
-- Enroll the devices in the [Android Beta for Pixel program](https://www.google.com/android/beta). Learn more about [Android Beta for developers](https://developer.android.com/about/versions/16/qpr2/overview).
-- Setup both devices with the same Google user account to use [cross-device
-  services](https://support.google.com/android/answer/14997291).
-- Enroll in the Cross-Device Services [public beta](https://play.google.com/apps/testing/com.google.ambient.streaming) in Play and install the latest version.
-- Enroll in the Google system services [public beta](https://play.google.com/apps/testing/com.google.android.gms) in Play and install the latest version. Learn more about the [Google system services public beta
-  program](https://developers.google.com/android/guides/beta-program).
-- Network requirements
-  - Bluetooth is on
-  - Both devices are on the same Wi-Fi network
-- Set up cross-device services:
-  - Open the Settings app.
-  - Go to **Connected devices \> Connection preferences \> Cross-device
-    services \> Continue activity**
-  - Click **Set up** and allow requested permissions.
-  - Enable **Tasks**.
+- Your devices are up to date with Android 17 or higher. For supported devices and update instructions, see [Get Android 17](https://developer.android.com/about/versions/17/get.md.txt).
+- Both devices are signed in to the same Google user account to use [cross-device services](https://support.google.com/android/answer/14997291).
+- Bluetooth is turned on for both devices.
+- Both devices are connected to the same Wi-Fi network. Host-isolated networks, such as some corporate or public Wi-Fi networks, can prevent devices from connecting.
+
+To set up cross-device services on both devices, complete the following steps:
+
+1. Open the **Settings** app.
+2. Go to **Cross-device services**:
+
+   - On Pixel devices and Googlebooks, select **Connected devices \>
+     Connection preferences \> Cross-device services** . For
+     Googlebook-specific details, see [Use cross-device services on your
+     Googlebook](https://support.google.com/googlebook/answer/16945063).
+
+   - On other phones and tablets, select **Google \> All services \>
+     Cross-device services**.
+
+3. Select **Continue activity**.
+
+4. If prompted, select **Set up** and allow the requested permissions.
+
+5. On the sending phone, turn on **Tasks** . The receiving tablet or Googlebook
+   doesn't have a **Tasks** setting.
 
 ## Development setup
 
-- Use the SDK Manager in Android Studio to download:
-  - SDK and tools for the Beta release
-  - (Optional) Emulator system images for mobile devices
-- Implement and customize the Continue On feature for at least one activity in your app with the provided APIs
-- Install this version of the app to both Pixel devices (See [Device
-  setup](https://developer.android.com/develop/better-together/continue-on/setup#device).).
+To prepare your app for testing, complete the following steps:
+
+1. Use the SDK Manager in Android Studio to download the Android 17 SDK and build tools. For instructions, see [Set up the Android 17 SDK](https://developer.android.com/about/versions/17/setup-sdk.md.txt).
+2. Implement and customize the Continue On feature for at least one activity in your app. For details, see [Enable and customize cross-device handoff](https://developer.android.com/develop/better-together/continue-on/enable-support.md.txt).
+3. Install your updated app on both devices from [Device setup](https://developer.android.com/develop/better-together/continue-on/setup.md.txt#device). If you're testing web fallback or direct-to-web handoff with [`setAllowHandoffWithoutPackageInstalled(true)`](https://developer.android.com/reference/kotlin/android/app/HandoffActivityParams.Builder.md.txt#setAllowHandoffWithoutPackageInstalled(kotlin.Boolean)), install your app only on the phone and leave it uninstalled on the receiving device. For instructions on connecting a Googlebook to Android Studio or `adb`, see [ADB
+   debugging on Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/adb-debugging).
 
 ## Test
 
-With your two Pixel devices (phone and tablet) properly set up, install your app
-on both devices (or just the phone if you want to test the web handoff
-functionality with [`setAllowHandoffWithoutPackageInstalled(true)`](https://developer.android.com/reference/kotlin/android/app/HandoffActivityParams.Builder#setAllowHandoffWithoutPackageInstalled(kotlin.Boolean))).
+After you configure both devices and install your app, verify the handoff flow
+between your phone and your tablet or Googlebook:
 
-1. On the tablet, access [desktop windowing mode](https://support.google.com/android/answer/16928875).
-2. On the phone, launch your app and navigate to the activity that has enabled the Continue On feature.
-3. Back on the tablet device, you should see in the bottom taskbar in the right-most spot, your app icon shows up with the Continue On suggestion badging treatment. Tap on it.
-4. Your app should launch to the activity you requested handoff to in your implementation.
+1. If you're testing on a tablet, enter [desktop windowing mode](https://support.google.com/android/answer/16928875). If you're testing on a Googlebook, the device uses desktop windowing by default.
+2. On the phone, launch your app and navigate to the activity that has Continue On enabled.
+3. On the tablet or Googlebook, find your app icon with the Continue On suggestion badge in the taskbar, and then select it.
+4. Verify that your app launches to the target activity you specified in your implementation, or that your fallback or web handoff URL opens in the default browser.

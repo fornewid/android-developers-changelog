@@ -4,20 +4,22 @@ url: https://developer.android.com/games/pgs/console/enable-features
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This page describes how to enable Google Play Games Services features for your
 game in Google Play Console.
 
 ## Before you begin
 
-- [Set up Play Games Services](https://developer.android.com/games/pgs/console/setup).
+- [Set up Play Games Services](https://developer.android.com/games/pgs/console/setup.md.txt).
 
 - Integrate Play Games Services [platform authentication]() in your game project.
 
   - For Java games, see
-    [Platform authentication for Android games](https://developer.android.com/games/pgs/android/android-signin).
+    [Platform authentication for Android games](https://developer.android.com/games/pgs/android/android-signin.md.txt).
 
   - For Unity games, see
-    [Platform authentication for Unity](https://developer.android.com/games/pgs/unity/unity-start#signin).
+    [Platform authentication for Unity](https://developer.android.com/games/pgs/unity/unity-start.md.txt#signin).
 
   - The C API V2 for Play Games Services is coming soon.
 
@@ -26,11 +28,11 @@ game in Google Play Console.
 You can create, edit, and delete achievements, leaderboards, and events in
 Google Play Console. For more information, see the following guides:
 
-- [Achievements](https://developer.android.com/games/pgs/achievements)
+- [Achievements](https://developer.android.com/games/pgs/achievements.md.txt)
 
-- [Leaderboards](https://developer.android.com/games/pgs/leaderboards)
+- [Leaderboards](https://developer.android.com/games/pgs/leaderboards.md.txt)
 
-- [Events](https://developer.android.com/games/pgs/events)
+- [Events](https://developer.android.com/games/pgs/events.md.txt)
 
 ## Enable Saved Games
 
@@ -54,7 +56,7 @@ To clear the cached data on Android, open
 click **Clear All Data**.
 
 For more information about the Saved Games service, see the
-[Saved Games game guide](https://developer.android.com/games/pgs/savedgames).
+[Saved Games game guide](https://developer.android.com/games/pgs/savedgames.md.txt).
 
 ## Add translations
 
@@ -76,8 +78,8 @@ To add your own translations for game details:
 7. Click **Save changes** to store your translated game details.
 
 For more information on adding translations for achievements and leaderboards,
-see the [achievements](https://developer.android.com/games/pgs/achievements) and
-[leaderboards](https://developer.android.com/games/pgs/leaderboards) guides.
+see the [achievements](https://developer.android.com/games/pgs/achievements.md.txt) and
+[leaderboards](https://developer.android.com/games/pgs/leaderboards.md.txt) guides.
 
 When displaying game detail, leaderboard, and achievement strings,
 Play Games Services uses the game-supported language that is closest to the

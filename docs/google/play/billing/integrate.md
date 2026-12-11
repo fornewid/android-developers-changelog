@@ -939,7 +939,7 @@ always use the Google Play Developer API to check the current state of a
 purchase.
 
 > [!NOTE]
-> **Note:** Pending transactions can be tested with application licensing. In addition to two test credit cards, license testers have access to two test instruments for delayed forms of payment where the payment automatically completes or cancels after a couple of minutes. You can find detailed steps on how to test this scenario at [Test pending transactions](https://developer.android.com/google/play/billing/test.md.txt#pending-purchases).
+> **Note:** Pending transactions can be tested with application licensing. In addition to two test credit cards, license testers have access to two test instruments for delayed forms of payment where the payment automatically completes or cancels after a couple of minutes. You can find detailed steps on how to test this scenario at [Test pending transactions](https://developer.android.com/google/play/billing/test/one-time.md.txt#pending-purchases).
 
 ## Handle multi-quantity purchases
 

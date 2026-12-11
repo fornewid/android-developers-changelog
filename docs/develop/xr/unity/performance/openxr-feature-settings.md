@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unity/performance/openxr-feature-s
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/performance/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -21,7 +23,7 @@ rendering.
 Before following this guidance, make sure you've verified and completed the
 following prerequisites:
 
-- Complete all the steps for [setting up your project in Unity](https://developer.android.com/develop/xr/unity/setup).
+- Complete all the steps for [setting up your project in Unity](https://developer.android.com/develop/xr/unity/setup.md.txt).
 
 ## Access OpenXR feature settings
 
@@ -45,7 +47,7 @@ XR runtime and to receive performance notifications.
 
 ### Enable this feature
 
-In the **OpenXR Feature Groups** section that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/openxr-feature-settings#access-feature-settings),
+In the **OpenXR Feature Groups** section that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/openxr-feature-settings.md.txt#access-feature-settings),
 enable
 **XR Performance Settings**.
 
@@ -65,7 +67,7 @@ workload while maintaining visual quality where it matters most.
 
 ### Enable this feature
 
-1. In the **OpenXR Feature Groups** section that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/openxr-feature-settings#access-feature-settings), enable **Foveated Rendering**.
+1. In the **OpenXR Feature Groups** section that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/openxr-feature-settings.md.txt#access-feature-settings), enable **Foveated Rendering**.
 2. Set **Foveated Rendering API** to **SRP Foveation**.
 
    ![Unity settings for foveated rendering](https://developer.android.com/static/images/develop/xr/unity/performance/srp-foveation.png)
@@ -81,25 +83,27 @@ workload while maintaining visual quality where it matters most.
 5. Turn on the feature at runtime and set the foveated render level for your
    app:
 
-       using System.Collections.Generic;
-       using UnityEngine;
-       using UnityEngine.XR;
+   ```c#
+   using System.Collections.Generic;
+   using UnityEngine;
+   using UnityEngine.XR;
 
-       public class FoveationStarter : MonoBehaviour
+   public class FoveationStarter : MonoBehaviour
+   {
+     List<XRDisplaySubsystem> xrDisplays = new List<XRDisplaySubsystem>();
+
+     void Start()
+     {
+       SubsystemManager.GetSubsystems(xrDisplays);
+       if (xrDisplays.Count == 1)
        {
-         List<XRDisplaySubsystem> xrDisplays = new List<XRDisplaySubsystem>();
-
-         void Start()
-         {
-           SubsystemManager.GetSubsystems(xrDisplays);
-           if (xrDisplays.Count == 1)
-           {
-             xrDisplays[0].foveatedRenderingLevel = 1.0f; // Full strength
-             xrDisplays[0].foveatedRenderingFlags
-                 = XRDisplaySubsystem.FoveatedRenderingFlags.GazeAllowed;
-           }
-         }
+         xrDisplays[0].foveatedRenderingLevel = 1.0f; // Full strength
+         xrDisplays[0].foveatedRenderingFlags
+             = XRDisplaySubsystem.FoveatedRenderingFlags.GazeAllowed;
        }
+     }
+   }
+   ```
 
 For more information, see Unity's [documentation about foveated
 rendering](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/manual/features/foveatedrendering.html).

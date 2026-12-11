@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/leaderboards
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Leaderboards can be a fun way to drive competition among your players, both for
 your most hardcore fans (who will be fighting for the top spot in a public
 leaderboard) and for your more casual players (who will be interested in
@@ -86,7 +88,7 @@ These basic elements are associated with every leaderboard:
 - **Icon** is a square icon that will be associated with your leaderboard. For best practices when creating your leaderboard icons, see [Icon
   Guidelines](https://developer.android.com/games/pgs/leaderboards#icon-guidelines).
 - **List order** is the order in which the leaderboard will appear when a player views the leaderboards associated with your game.
-- **Limits** are optional values that define the lower and upper limits of scores that are allowed in the leaderboard. This can help you discard score submissions that are clearly fraudulent. You can also use [`Players.hide`](https://developer.android.com/games/services/management/api/players/hide) to hide players that you believe have submitted fraudulent scores from all leaderboards in your app.
+- **Limits** are optional values that define the lower and upper limits of scores that are allowed in the leaderboard. This can help you discard score submissions that are clearly fraudulent. You can also use [`Players.hide`](https://developer.android.com/games/services/management/api/players/hide.md.txt) to hide players that you believe have submitted fraudulent scores from all leaderboards in your app.
 
 ### Order leaderboards
 
@@ -133,13 +135,13 @@ API](https://developer.android.com/games/services/web/api/rest/v1/scores/list) l
 to specify a locale-based language as well. Play Games Services returns
 formatted leaderboard scores appropriate for that language and locale. These
 formatted scores will appear whether or not you have added
-[translations](https://developer.android.com/games/pgs/console/enable-features#add_translations) for your
+[translations](https://developer.android.com/games/pgs/console/enable-features.md.txt#add_translations) for your
 leaderboard.
 
 For **Numeric** leaderboards, the number format is displayed differently per
 language. (For example, `12,345.78` in the US, and `12 345,78` in France.) If
 you are using custom units and have added
-[translations](https://developer.android.com/games/pgs/console/enable-features#add_translations) to your
+[translations](https://developer.android.com/games/pgs/console/enable-features.md.txt#add_translations) to your
 game, you must supply translated units for every language you have added. The
 service then displays these translated units where appropriate.
 
@@ -235,7 +237,7 @@ You can delete leaderboards that are in the "Draft" state or that have been
 published. To delete a leaderboard in Google Play Console, go to the form
 for the leaderboard, and click **Delete leaderboard** at the top of the form.
 
-Alternatively, you can call [`Players.hide`](https://developer.android.com/games/services/management/api/players/hide) to
+Alternatively, you can call [`Players.hide`](https://developer.android.com/games/services/management/api/players/hide.md.txt) to
 hide a player's leaderboard in the app.
 
 ### Reset a leaderboard
@@ -291,7 +293,7 @@ across these platforms).
 To learn how to implement leaderboards for your platform, see the following
 resources:
 
-- [Android](https://developer.android.com/games/pgs/android/leaderboards)
-- [Web](https://developer.android.com/games/services/web/api/rest/v1/leaderboards)
-- [C++ API](https://developer.android.com/games/pgs/cpp/cpp-start)
-- [Best practices for implementing leaderboards](https://developer.android.com/games/pgs/quality#leaderboards)
+- [Android](https://developer.android.com/games/pgs/android/leaderboards.md.txt)
+- [Web](https://developer.android.com/games/services/web/api/rest/v1/leaderboards.md.txt)
+- [C++ API](https://developer.android.com/games/pgs/cpp/cpp-start.md.txt)
+- [Best practices for implementing leaderboards](https://developer.android.com/games/pgs/quality.md.txt#leaderboards)

@@ -15,7 +15,7 @@ source: md.txt
 These models are the foundation for the next generation of Gemini Nano, so code you write today for Gemma 4 will automatically work on Gemini Nano 4-enabled devices that will be available later this year. With Gemini Nano 4, you'll benefit from our additional performance optimizations so you can ship to production across the Android ecosystem with the most efficient on-device inference.
 
 You can get early access to this model today through the [AICore Developer Preview](https://developers.google.com/ml-kit/genai/aicore-dev-preview).
-![large_Inline-imagery.gif](https://developer.android.com/static/blog/assets/large_Inline_imagery_207c4ae833_Z15D3I5.webp)
+![](https://developer.android.com/static/blog/assets/large_Inline_imagery_207c4ae833_Z15D3I5.webp)
 
 *Select the Gemini Nano 4 Fast model in the Developer Preview UI to see its blazing fast inference speed in action before you write any code*
 

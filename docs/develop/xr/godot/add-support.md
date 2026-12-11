@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/godot/add-support
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/godot/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -99,9 +101,10 @@ well as handling input from the Hand Tracking Aim extension:
    For example, the function connected to the signal on **HandTrackingLeft**
    could look like:
 
-       func _on_hand_tracking_left_hand_tracking_changed(tracking):
-           $XROrigin3D/XRController3D_left.visible = not tracking
-
+   ```gdscript
+   func _on_hand_tracking_left_hand_tracking_changed(tracking):
+       $XROrigin3D/XRController3D_left.visible = not tracking
+   ```
 3. Enable the **Show When Tracked** property on the hand tracking controller
    nodes.
 
@@ -140,7 +143,7 @@ app handles user input with hand tracking](https://developer.android.com/develop
 Lastly, you can implement a menu gesture for Android XR. This shows an icon when
 the player's left hand is in the correct position to perform the menu gesture,
 as well as showing or hiding the menu when the user performs the gesture. You'll
-use the **HandTrackingAimLeft** node that [you added earlier](https://developer.android.com/develop/xr/godot/add-support#hand-tracking-add-configure-nodes) to handle this.
+use the **HandTrackingAimLeft** node that [you added earlier](https://developer.android.com/develop/xr/godot/add-support.md.txt#hand-tracking-add-configure-nodes) to handle this.
 
 1. Add a billboarded quad to the left hand tracking node displaying an icon
    that you've chosen (see the **MenuIcon** node in the following image from
@@ -151,18 +154,20 @@ use the **HandTrackingAimLeft** node that [you added earlier](https://developer.
 2. Connect to the `button_pressed` and `button_released` signals on
    **HandTrackingAimLeft** to functions like this one:
 
-       @onready var menu_icon: MeshInstance3D = $XROrigin3D/HandTrackingLeft/MenuIcon
+   ```gdscript
+   @onready var menu_icon: MeshInstance3D = $XROrigin3D/HandTrackingLeft/MenuIcon
 
-       func _on_hand_tracking_aim_left_button_pressed(p_name):
-         if p_name == "menu_pressed":
-       toggle_menu()
-         elif p_name == "menu_gesture":
-           if OS.has_feature("androidxr"):
-             menu_icon.visible = true
+   func _on_hand_tracking_aim_left_button_pressed(p_name):
+     if p_name == "menu_pressed":
+   toggle_menu()
+     elif p_name == "menu_gesture":
+       if OS.has_feature("androidxr"):
+         menu_icon.visible = true
 
-       func _on_hand_tracking_aim_left_button_released(p_name):
-         if p_name == "menu_gesture":
-           menu_icon.visible = false
+   func _on_hand_tracking_aim_left_button_released(p_name):
+     if p_name == "menu_gesture":
+       menu_icon.visible = false
+   ```
 
 ## Optional steps for certain features
 
@@ -173,31 +178,33 @@ features, see the following sections.
 
 ### Register pinches as button presses
 
-In Android XR, [pinching is used for many foundational system actions](https://developer.android.com/design/ui/xr/guides/foundations#understanding-system), such
+In Android XR, [pinching is used for many foundational system actions](https://developer.android.com/design/ui/xr/guides/foundations.md.txt#understanding-system), such
 as selecting items, scrolling, moving or resizing windows, and moving UI
 elements or objects in 2D and 3D space. To align with these patterns and promote
 a consistent user experience, your app should register pinches similarly to
 button presses on a controller when using hand tracking.
 
 To configure your app this way, use the float values that are provided by the
-[Hand Interaction profile that you created](https://developer.android.com/develop/xr/godot/add-support#hand-tracking-hand-interaction-profile) to create a virtual action:
+[Hand Interaction profile that you created](https://developer.android.com/develop/xr/godot/add-support.md.txt#hand-tracking-hand-interaction-profile) to create a virtual action:
 
-    const PRESSED_THRESHOLD := 0.8
-    const RELEASED_THRESHOLD := 0.6
+```gdscript
+const PRESSED_THRESHOLD := 0.8
+const RELEASED_THRESHOLD := 0.6
 
-    @onready var left_controller: XRController3D = $XROrigin/XRController3D_left
+@onready var left_controller: XRController3D = $XROrigin/XRController3D_left
 
-    func _on_xr_controller_3d_left_input_float_changed(p_name: String, value: float):
-        if p_name == "pinch":
-            var xr_tracker = XRServer.get_tracker(left_controller.tracker)
-            if _left_hand_pinching:
-                if value < RELEASED_THRESHOLD:
-                    _left_hand_pinching = false
-                    xr_tracker.set_input("pinch_pressed", false)
-            else:
-                if value > PRESSED_THRESHOLD:
-                    _left_hand_pinching = true
-                    xr_tracker.set_input("pinch_pressed", true)
+func _on_xr_controller_3d_left_input_float_changed(p_name: String, value: float):
+    if p_name == "pinch":
+        var xr_tracker = XRServer.get_tracker(left_controller.tracker)
+        if _left_hand_pinching:
+            if value < RELEASED_THRESHOLD:
+                _left_hand_pinching = false
+                xr_tracker.set_input("pinch_pressed", false)
+        else:
+            if value > PRESSED_THRESHOLD:
+                _left_hand_pinching = true
+                xr_tracker.set_input("pinch_pressed", true)
+```
 
 #### Key points about the code
 
@@ -218,16 +225,18 @@ For example, when using `FunctionPointer` for menu interactions, update the
 nodes were **HandTrackingLeft** and **HandTrackingRight** in the preceding [hand
 tracking setup steps](https://developer.android.com/develop/xr/godot/add-support#hand-tracking-add-configure-nodes)).
 
-    const TRIGGER_POINTER_ACTION = "trigger_click"
-    const PINCH_POINTER_ACTION = "pinch_pressed"
+```gdscript
+const TRIGGER_POINTER_ACTION = "trigger_click"
+const PINCH_POINTER_ACTION = "pinch_pressed"
 
-    @onready var func_point_left: XRToolsFunctionPointer = %FunctionPointerLeft
+@onready var func_point_left: XRToolsFunctionPointer = %FunctionPointerLeft
 
-    func _on_hand_tracking_left_tracking_changed(tracking: bool) -> void:
-        if tracking:
-            func_point_left.active_button_action = PINCH_POINTER_ACTION
-    else:
-    func_point_left.active_button_action = TRIGGER_POINTER_ACTION
+func _on_hand_tracking_left_tracking_changed(tracking: bool) -> void:
+    if tracking:
+        func_point_left.active_button_action = PINCH_POINTER_ACTION
+else:
+func_point_left.active_button_action = TRIGGER_POINTER_ACTION
+```
 
 #### Key points about the code
 
@@ -291,40 +300,42 @@ conditions. You can enable this extension in your project's settings.
 
 The following code enables or disables passthrough and light estimation:
 
-    @onready var world_environment = $WorldEnvironment
-    @onready var directional_light = $DirectionalLight3D
-    @onready var directional_light_orig_transform: Transform3D = directional_light.transform
+```gdscript
+@onready var world_environment = $WorldEnvironment
+@onready var directional_light = $DirectionalLight3D
+@onready var directional_light_orig_transform: Transform3D = directional_light.transform
 
-    func set_passthrough_enabled(p_enabled: bool) -> void:
-        var xr_interface = XRServer.find_interface("OpenXR")
-        if xr_interface == null:
-            return
+func set_passthrough_enabled(p_enabled: bool) -> void:
+    var xr_interface = XRServer.find_interface("OpenXR")
+    if xr_interface == null:
+        return
 
-        var supported_blend_modes = xr_interface.get_supported_environment_blend_modes()
-        if not supported_blend_modes.has(XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND):
-            return
+    var supported_blend_modes = xr_interface.get_supported_environment_blend_modes()
+    if not supported_blend_modes.has(XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND):
+        return
 
-        # Passthrough
-        if p_enabled:
-            xr_interface.set_play_area_mode(XRInterface.XR_PLAY_AREA_STAGE)
-            xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND
-            world_environment.environment.background_mode = Environment.BG_COLOR
-            world_environment.environment.background_color = Color(0.0, 0.0, 0.0, 0.0)
-            get_viewport().transparent_bg = true
-        else:
-            xr_interface.set_play_area_mode(XRInterface.XR_PLAY_AREA_ROOMSCALE)
-            xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_OPAQUE
-            world_environment.environment.background_mode = Environment.BG_SKY
-            get_viewport().transparent_bg = false
+    # Passthrough
+    if p_enabled:
+        xr_interface.set_play_area_mode(XRInterface.XR_PLAY_AREA_STAGE)
+        xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND
+        world_environment.environment.background_mode = Environment.BG_COLOR
+        world_environment.environment.background_color = Color(0.0, 0.0, 0.0, 0.0)
+        get_viewport().transparent_bg = true
+    else:
+        xr_interface.set_play_area_mode(XRInterface.XR_PLAY_AREA_ROOMSCALE)
+        xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_OPAQUE
+        world_environment.environment.background_mode = Environment.BG_SKY
+        get_viewport().transparent_bg = false
 
-        # Light Estimation
-        if OS.has_feature("androidxr"):
-            var light_estimation = Engine.get_singleton("OpenXRAndroidLightEstimationExtension")
-            if p_enabled and light_estimation.is_light_estimation_supported():
-                light_estimation.start_light_estimation()
-            elif light_estimation.is_light_estimation_started():
-                light_estimation.stop_light_estimation()
-                directional_light.transform = directional_light_orig_transform
+    # Light Estimation
+    if OS.has_feature("androidxr"):
+        var light_estimation = Engine.get_singleton("OpenXRAndroidLightEstimationExtension")
+        if p_enabled and light_estimation.is_light_estimation_supported():
+            light_estimation.start_light_estimation()
+        elif light_estimation.is_light_estimation_started():
+            light_estimation.stop_light_estimation()
+            directional_light.transform = directional_light_orig_transform
+```
 
 ##### Key points about the code
 

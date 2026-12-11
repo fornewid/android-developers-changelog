@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/seamless-restore
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Seamless restore is the mechanism by which a returning player is immediately
 reconnected to their progress upon installing the game on a new device or
 reinstalling the game, removing the friction of a login screen.
@@ -30,7 +32,7 @@ Refer to the following guidelines about how to use seamless restore:
 ## Conflict Resolution:
 
 If your game implements the [user experience guideline for ideal authentication
-flow](https://developer.android.com/games/pgs/platform-authentication#ux-auth-guidelines) and follows the seamless restore [implementation guidelines](https://developer.android.com/games/pgs/seamless-restore#implementation-guidelines), the
+flow](https://developer.android.com/games/pgs/platform-authentication#ux-auth-guidelines) and follows the seamless restore [implementation guidelines](https://developer.android.com/games/pgs/seamless-restore.md.txt#implementation-guidelines), the
 game won't encounter any conflict resolution. However, if the game encounters a
 situation where a player has a local `Guest` account with significant progress,
 but also has a cloud backup of the last played IGA linked to PGS, the game
@@ -47,7 +49,7 @@ association between the latest IGA played by the player and their authenticated
 PGS Player ID. You may do this by any of the following methods:
 
 1. **Own Backend**: You may maintain the association of Player ID with your in-game identifier in your backend, additionally mapping the last played state with an in-game identifier so that you can retrieve the last played IGA for a player as soon as you get the Player ID after platform authentication.
-2. **Recall API (Recommended)** : The [Recall API](https://developer.android.com/games/pgs/recall) is the recommended
+2. **Recall API (Recommended)** : The [Recall API](https://developer.android.com/games/pgs/recall.md.txt) is the recommended
    method for implementing seamless restore if you don't have your own robust
    identity backend. It allows Google to store the link between a user's
    Player ID and your internal In-Game Account ID (Persona).

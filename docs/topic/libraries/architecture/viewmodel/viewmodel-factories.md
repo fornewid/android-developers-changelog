@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/topic/libraries/architecture/viewmodel/llms.txt
 
 # Create ViewModels with dependencies
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
 
 Following [dependency injection's](https://developer.android.com/dependency-injection) best practices, ViewModels can
 take dependencies as parameters in their constructor. These are mostly of types

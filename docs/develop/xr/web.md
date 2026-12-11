@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/web
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -73,33 +75,35 @@ may need to update your WebXR code to properly support stereo depth frames.
 
 The following example renders depth information stereoscopically:
 
-    // Called every time a XRSession requests that a new frame be drawn.
-    function onXRFrame(t, frame) {
-      const session = frame.session;
-      session.requestAnimationFrame(onXRFrame);
-      const baseLayer = session.renderState.baseLayer;
-      const pose = frame.getViewerPose(xrRefSpace);
+```javascript
+// Called every time a XRSession requests that a new frame be drawn.
+function onXRFrame(t, frame) {
+  const session = frame.session;
+  session.requestAnimationFrame(onXRFrame);
+  const baseLayer = session.renderState.baseLayer;
+  const pose = frame.getViewerPose(xrRefSpace);
 
-      if (pose) {
-        gl.bindFramebuffer(gl.FRAMEBUFFER, session.renderState.baseLayer.framebuffer);
+  if (pose) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, session.renderState.baseLayer.framebuffer);
 
-        // Clears the framebuffer.
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // Clears the framebuffer.
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-        // Note: Two views will be returned from pose.views.
-        for (const view of pose.views) {
-          const viewport = baseLayer.getViewport(view);
-          gl.viewport(viewport.x, viewport.y, viewport.width, viewport.height);
+    // Note: Two views will be returned from pose.views.
+    for (const view of pose.views) {
+      const viewport = baseLayer.getViewport(view);
+      gl.viewport(viewport.x, viewport.y, viewport.width, viewport.height);
 
-          const depthData = frame.getDepthInformation(view);
-          if (depthData) {
-            renderDepthInformationGPU(depthData, view, viewport);
-          }
-        }
-      } else {
-        console.error('Pose unavailable in the current frame!');  }
+      const depthData = frame.getDepthInformation(view);
+      if (depthData) {
+        renderDepthInformationGPU(depthData, view, viewport);
+      }
     }
+  } else {
+    console.error('Pose unavailable in the current frame!');  }
+}
+```
 
 **Key points about the code**
 

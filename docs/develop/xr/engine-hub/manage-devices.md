@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/engine-hub/manage-devices
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -19,7 +21,7 @@ and adjust device configuration toggles without switching to a terminal.
 Before using the **Device Manager** tools:
 
 1. Connect your Android XR device to your workstation with a USB-C cable.
-2. Make sure that you've enabled [developer options](https://developer.android.com/studio/debug/dev-options#enable) and [USB
+2. Make sure that you've enabled [developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable) and [USB
    debugging](https://developer.android.com/studio/debug/dev-options#Enable-debugging) on your device.
 3. Select your device from the drop-down menu at the top of the Android XR Engine Hub.
 
@@ -77,11 +79,11 @@ time for any installed package:
 
    - **Batch actions** : Click **Grant All** or **Revoke All** to grant or revoke all requested permissions for the selected app at once.
    - **Capability toggle**: Use the toggle switch on a capability row to grant or revoke all permissions in that capability group.
-   - **Granular permissions** : Click the expand arrow on a capability row (for example, **Scene Understanding** or **Eye Tracking** ) to inspect and toggle individual Android permission strings such as [`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse) or [`android.permission.SCENE_UNDERSTANDING_FINE`](https://developer.android.com/develop/xr/permissions#scene_understanding_fine).
+   - **Granular permissions** : Click the expand arrow on a capability row (for example, **Scene Understanding** or **Eye Tracking** ) to inspect and toggle individual Android permission strings such as [`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse) or [`android.permission.SCENE_UNDERSTANDING_FINE`](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_fine).
    - **Search** : Enter a capability name or permission string in the **Search
      capabilities or permissions...** field to filter the list.
 
-See [Understand permissions for XR](https://developer.android.com/develop/xr/permissions) for more details on Android
+See [Understand permissions for XR](https://developer.android.com/develop/xr/permissions.md.txt) for more details on Android
 XR runtime permissions.
 
 ## Run ADB commands and save shortcuts

@@ -28,13 +28,13 @@ Developed in collaboration with Samsung Austin Research Center (SARC) and LunarG
 Devices running Android 12+ will provide the best experience for capturing system-wide performance and GPU counters and render stages.
 
 We're also working across the Android ecosystem with our esteemed industry partners to bring more profiling \& optimization related data into APA.
-![01-apa-hero.png](https://developer.android.com/static/blog/assets/01_apa_hero_c03f05cb0d_ZdySK1.webp)
+![](https://developer.android.com/static/blog/assets/01_apa_hero_c03f05cb0d_ZdySK1.webp)
 
 ### How to get Android Performance Analyzer
 
 APA ships in two different forms, and you can download whichever one suits your needs best
 
-- As a [lightweight standalone desktop app](https://developer.android.com/android-performance-analyzer.md.txt).
+- As a [lightweight standalone desktop app](https://developer.android.com/android-performance-analyzer).
 - And also integrated directly into Android Studio as the updated System Trace viewer (available in [Panda 4 canary builds](https://developer.android.com/studio/preview) and later).
 
 The standalone desktop app is intended to be used without an Android Studio project or Gradle build - and provides deep customization of recording configuration, built-in Vulkan layers for graphics analysis, deep inspection of GPU counters and much more.
@@ -62,13 +62,13 @@ You can open existing Perfetto traces, zoom through the timeline for precise det
 ### Workflow features
 
 **Tabbed interface and split windows**: You can open multiple traces in side-by-side tabs or split a single trace into two windows to compare different regions of the same trace simultaneously.
-![02-apa-side-by-side-tabs.png](https://developer.android.com/static/blog/assets/02_apa_side_by_side_tabs_8d692be1db_6wJB8.webp)
+![](https://developer.android.com/static/blog/assets/02_apa_side_by_side_tabs_8d692be1db_6wJB8.webp)
 
 **Project-based workflow:** APA uses a project model that allows you to keep track of multiple traces from the project sidebar. This is especially useful for gathering the results of A/B testing and longitudinal tests, and keeping all of your results together for comparison \& quick access purposes.
-![03-apa-workspace-management.png](https://developer.android.com/static/blog/assets/03_apa_workspace_management_c755c4a790_hHSMK.webp)
+![](https://developer.android.com/static/blog/assets/03_apa_workspace_management_c755c4a790_hHSMK.webp)
 
 **Navigate visually using screenshots**: APA lets you capture screenshots during a trace (without any noticeable performance overhead) to home in on areas where you saw something affect performance by scrubbing through the timeline. Or even just to get your bearings.
-![04-apa-netmarble-.gif](https://developer.android.com/static/blog/assets/04_apa_netmarble_62ea3ae1c6_1G3axs.webp)
+![](https://developer.android.com/static/blog/assets/04_apa_netmarble_62ea3ae1c6_1G3axs.webp)
 
 **Persistent view customizations:** When you pin or vertically resize tracks, we save those customizations so that they persist the next time you open the trace.
 
@@ -77,16 +77,16 @@ You can open existing Perfetto traces, zoom through the timeline for precise det
 **Vulkan debug trace markers for render passes:** We support Vulkan debug annotations for render passes - which allow you to view Render Pass names you set from your codebase directly in the tracks and slices shown in APA.
 
 This immensely helps you to make logical connections between the workloads you see in the profiler to where they are originating from in your codebase.
-![05-vulkan-debug-markers.png](https://developer.android.com/static/blog/assets/05_vulkan_debug_markers_7032b9b1f2_ZkdF6H.webp)
+![](https://developer.android.com/static/blog/assets/05_vulkan_debug_markers_7032b9b1f2_ZkdF6H.webp)
 
 **Use AI to build SQL queries for custom analysis work**: APA supports trace analysis via SQL queries and ships with a new Perfetto SQL skill for use with your favorite AI agents. This makes it easier to build queries without needing to remember Perfetto SQL schemas or the SQL syntax.
-![06-apa-sql-queries.png](https://developer.android.com/static/blog/assets/06_apa_sql_queries_708d5e839f_NUel2.webp)
+![](https://developer.android.com/static/blog/assets/06_apa_sql_queries_708d5e839f_NUel2.webp)
 
 **Ask Gemini to analyze traces for you:**We've also added another Perfetto Analysis skill to answer high-level questions for you - like "Why is my app startup slow?" - helping you to find starting points when analyzing complex traces, using your favorite AI agent to pinpoint the answers.
-![07-apa-sql-analysis.png](https://developer.android.com/static/blog/assets/07_apa_sql_analysis_3d7b6c6536_1rfJVK.webp)
+![](https://developer.android.com/static/blog/assets/07_apa_sql_analysis_3d7b6c6536_1rfJVK.webp)
 
 **FPS and Frame Duration times :** You can review the FPS and Frame duration time at a glance in the tracks to correlate it with other activity happening in your trace.
-![08-apa-fps-track.png](https://developer.android.com/static/blog/assets/08_apa_fps_track_1e661cbe2c_Z1T45ms.webp)
+![](https://developer.android.com/static/blog/assets/08_apa_fps_track_1e661cbe2c_Z1T45ms.webp)
 
 ## Speed \& robustness improvements
 
@@ -103,7 +103,7 @@ We've worked with our early access partners to create detailed case studies show
 You can read the full [case study from The Forge here](https://developer.android.com/android-performance-analyzer/case-study/the-forge.md.txt).
 
 **Note:** This case study demonstrates how to use custom SQL queries in the profiler to generate a total rendering cost metric.
-![09-apa-the-forge.png](https://developer.android.com/static/blog/assets/09_apa_the_forge_fe64ec5d23_2uRtRu.webp)
+![](https://developer.android.com/static/blog/assets/09_apa_the_forge_fe64ec5d23_2uRtRu.webp)
 
 ## NetMarble -- Seven Deadly Sins: Origin
 
@@ -112,7 +112,7 @@ You can read the full [case study from The Forge here](https://developer.android
 This allowed them to reduce the GPU cost of rendering some scenes by up to 90%.
 
 Read the full [NetMarble case study here](https://developer.android.com/android-performance-analyzer/case-study/netmarble-perf-analyzer.md.txt).
-![10-apa-netmarble.png](https://developer.android.com/static/blog/assets/10_apa_netmarble_00c3912087_Z1oOFI2.webp)
+![](https://developer.android.com/static/blog/assets/10_apa_netmarble_00c3912087_Z1oOFI2.webp)
 
 ## Profiling model complexity in Google's Filament engine
 
@@ -121,13 +121,13 @@ Google has been improving the [Filament](https://github.com/google/filament) glT
 We spent some time digging into the viewer with a variety of scenes, and showed how to use Android Performance Analyzer to identify scenes that are too complex for the GPU, and how to trim them down to hit a target 60FPS, by improving texture compression and optimizing geometry. Memory consumption was also reduced in this process.
 
 You can read [our exploration of Filament here](https://developer.android.com/android-performance-analyzer/case-study/filament.md.txt).
-![11-apa-filament-02.png](https://developer.android.com/static/blog/assets/11_apa_filament_02_2c8ffaff8c_1Nulxw.webp)
+![](https://developer.android.com/static/blog/assets/11_apa_filament_02_2c8ffaff8c_1Nulxw.webp)
 
 ### Try out the Android Performance Analyzer Beta today!
 
 The Android Performance Analyzer is available for you to try out and use today:
 
-- **Standalone profiler:** [https://developer.android.com/android-performance-analyzer](https://developer.android.com/android-performance-analyzer.md.txt)
+- **Standalone profiler:** [https://developer.android.com/android-performance-analyzer](https://developer.android.com/android-performance-analyzer)
 - **Android Studio Canary Build (Panda 4 canary builds and later):** [https://developer.android.com/studio/preview](https://developer.android.com/studio/preview)
 
 This is beta software, which means that you might run into an occasional bug -- please report it to us if you find any (**Help Menu \> Submit a bug report**).
@@ -154,6 +154,13 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/simon-cooke) ![View Simon Cooke's profile](https://developer.android.com/static/blog/assets/unnamed_3_3e22f4965c_1EPpUS.webp) ![View Simon Cooke's profile](https://developer.android.com/static/blog/assets/unnamed_3_3e22f4965c_1EPpUS.webp)
 Continue reading
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
@@ -169,16 +176,6 @@ Continue reading
   [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
   [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
   - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
-- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 04 Dec 2026 04 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_178_The_First_Beta_of_Android_18_DESIGN_Header_and_metadata_6c20f654c2_13fsc9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [The first beta of Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt) Today we're releasing the first beta of Android 18, continuing our work to build a platform that prioritizes privacy, security, and refined performance. This build kicks off our biweekly Android 18 Beta release cycle, running in parallel with the conclusion of the Android 17 QPR3 Beta program.
-  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 13 min read
-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
-  - [#beta](https://developer.android.com/blog/topics/beta.md.txt)
-  - [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
-  - +1 ↩
 Stay in the loop
 
 

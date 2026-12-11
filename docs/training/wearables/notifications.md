@@ -48,7 +48,7 @@ tray for a short, glanceable experience. If the user taps it, the notification e
 revealing an immersive, scrollable experience of additional content and actions.
 
 
-You can [Create an expandable notification](https://developer.android.com/training/notify-user/expanded)
+You can [Create an expandable notification](https://developer.android.com/develop/ui/compose/notifications/expanded.md.txt)
 the same way you would on mobile, using any of the `NotificationCompat.Style`
 subclasses. For example, a standard notification using
 `NotificationCompat.MessagingStyle`
@@ -57,7 +57,7 @@ looks like this:
 
 
 You can see the notification has multiple
-[actions](https://developer.android.com/develop/ui/views/notifications/build-notification#Actions) stacked at the bottom of the
+[actions](https://developer.android.com/develop/ui/compose/notifications/create-notification.md.txt#Actions) stacked at the bottom of the
 expanded state.
 
 
@@ -66,7 +66,7 @@ app, you can enhance the behavior of the notification. For example, you can enab
 replies directly from the wearable or predefined text responses with
 `setChoices()`.
 For more information, read
-[Add the reply button](https://developer.android.com/training/notify-user/build-notification#add-reply-action).
+[Add the reply button](https://developer.android.com/develop/ui/compose/notifications/create-notification.md.txt#add-reply-action).
 
 ## Avoid duplicate Notifications
 

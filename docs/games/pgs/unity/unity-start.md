@@ -313,7 +313,7 @@ To use this feature, ensure the following conditions are met:
    "Game opted out of automatic profile creation prompt (using manifest)".
 
 > [!CAUTION]
-> **Caution:** Suppressing automatic profile creation prevents players without an existing Play Games Services profile from signing in automatically at launch. To maintain broad Play Games Services sign-in coverage for [Google Play Games Level Up](https://developer.android.com/games/guidelines.md.txt#play-games-identity) (`LU-PA-GAA`) and dependent features (Achievements, Game Stats, Sidekick, and Rewards), always initialize the Play Games Services v2 SDK on cold start in production---never gate initialization behind a **Settings** menu---and prompt unauthenticated players using `PlayGamesPlatform.Instance.ManuallyAuthenticate` at an early natural moment, such as after a tutorial or first gameplay session.
+> **Caution:** Suppressing automatic profile creation prevents players without an existing Play Games Services profile from signing in automatically at launch. To maintain broad Play Games Services sign-in coverage for dependent features (such as Achievements, Game Stats, Sidekick, and Rewards), always initialize the Play Games Services v2 SDK on cold start in production---never gate initialization behind a **Settings** menu---and prompt unauthenticated players using `PlayGamesPlatform.Instance.ManuallyAuthenticate` at an early natural moment, such as after a tutorial or first gameplay session.
 
 ## Use Play App Signing
 

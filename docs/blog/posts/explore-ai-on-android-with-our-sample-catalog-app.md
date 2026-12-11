@@ -23,8 +23,8 @@ The Android AI Sample Catalog is designed as a one-stop destination to explore t
 Here are some of the samples you can find in the catalog:
 
 |---|---|
-| ![imagen1.png](https://developer.android.com/static/blog/assets/imagen1_d77d50cefb_Z1pePWm.webp) **Image generation with Imagen** Uses Imagen to generate images of landscapes, objects and people in various artistic styles. | ![gemini2.png](https://developer.android.com/static/blog/assets/gemini2_327b13f202_ZVaKOI.webp) **On-device summarization with Gemini Nano** Lets you summarize text on-device using Gemini Nano via the GenAI Summarization API. |
-| ![banana3.png](https://developer.android.com/static/blog/assets/banana3_e8d35f7ef1_v51c4.webp) **Chat with Nano Banana** A chatbot app using the Gemini 3 Pro Image model (a.k.a. "Nano Banana Pro") letting you edit images via a conversation with the model. | ![gemini4.png](https://developer.android.com/static/blog/assets/gemini4_fddfda5828_FieBL.webp) **On-device image description with Gemini Nano** Lets you generate image descriptions using Gemini Nano via the GenAI Image Description API. |
+| ![](https://developer.android.com/static/blog/assets/imagen1_d77d50cefb_Z1pePWm.webp) **Image generation with Imagen** Uses Imagen to generate images of landscapes, objects and people in various artistic styles. | ![](https://developer.android.com/static/blog/assets/gemini2_327b13f202_ZVaKOI.webp) **On-device summarization with Gemini Nano** Lets you summarize text on-device using Gemini Nano via the GenAI Summarization API. |
+| ![](https://developer.android.com/static/blog/assets/banana3_e8d35f7ef1_v51c4.webp) **Chat with Nano Banana** A chatbot app using the Gemini 3 Pro Image model (a.k.a. "Nano Banana Pro") letting you edit images via a conversation with the model. | ![](https://developer.android.com/static/blog/assets/gemini4_fddfda5828_FieBL.webp) **On-device image description with Gemini Nano** Lets you generate image descriptions using Gemini Nano via the GenAI Image Description API. |
 
 Other samples include: image editing via Imagen mask-editing capabilities, a to-do list app controlled via the voice using the Gemini Live API, on-device rewrite assistance powered by Gemini Nano, and more!   
 
@@ -35,15 +35,15 @@ The samples using cloud inference are built using the [Firebase AI Logic SDK](ht
 We believe the best way to learn is by doing. That's why the AI Sample Catalog is not only fully open-source but it's been architectured so the code relevant to the AI features is self-contained and easy to copy and paste, so you can quickly experiment with these code samples in your own project.   
 
 When you're exploring a sample in the app and want to see how it's built, you can simply click the **\<\> SOURCE** button to jump directly to the code on GitHub.
-![imagechat.png](https://developer.android.com/static/blog/assets/imagechat_bafbc9583f_1R2m43.webp)
+![](https://developer.android.com/static/blog/assets/imagechat_bafbc9583f_1R2m43.webp)
 
 To help you get started quickly, each sample includes a README file that highlights the APIs used, along with key code snippets.
-![sample_readme_bazel.png](https://developer.android.com/static/blog/assets/sample_readme_bazel_83083d983e_DbsY1.webp)
+![](https://developer.android.com/static/blog/assets/sample_readme_bazel_83083d983e_DbsY1.webp)
 
 Note: To run the samples using the Firebase AI Logic SDK, you'll need to [set up a Firebase AI project](https://github.com/android/ai-samples#how-to-run). Also, the samples using [ML Kit Gen AI APIs](https://developers.google.com/ml-kit/genai) powered by Gemini Nano are only supported on [certain devices](https://developers.google.com/ml-kit/genai#device-support).
 
 We also put extra thought into the app's user interface to make your learning experience more engaging and intuitive. We've refreshed the app with a bold new brand that infuses the Android look with an expressive AI design language. Most notably, the app now features a vibrant, textured backdrop for the new [Material 3 expressive components](http://material.io/), giving you a modern and enjoyable environment to explore the samples and dive into the code. The systematic illustrations, inspired by generated image composition, further enhance this polished, expressive experience.
-![androidsamples.png](https://developer.android.com/static/blog/assets/androidsamples_7fe22ea166_ZH1jeU.webp)
+![](https://developer.android.com/static/blog/assets/androidsamples_7fe22ea166_ZH1jeU.webp)
 
 Check out the Android AI Sample Catalog today, test the features, and dive into the code on [GitHub](https://github.com/android/ai-samples/) to start bringing your own AI-powered ideas to life!
 Written by:

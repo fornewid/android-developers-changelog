@@ -239,9 +239,10 @@ KotlinX Serialization delegate, the `saveable` Compose State delegate,
 saves or restores state across process death, all nested child handles are
 automatically saved and restored with it.
 
+
 ```kotlin
 class FilterStateHolder(private val savedStateHandle: SavedStateHandle) {
-    // Uses the key "selectedCategory" inside its own scoped SavedStateHandle
+    // Uses the key "selectedCategory" inside its own scoped SavedStateHandle.
     private val _selectedCategory =
         savedStateHandle.getMutableStateFlow("selectedCategory", "All")
     val selectedCategory: StateFlow<String> = _selectedCategory.asStateFlow()
@@ -262,6 +263,8 @@ class CatalogViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
     )
 }
 ```
+
+<br />
 
 If you need to pass a nested [`SavedStateContainer`](https://developer.android.com/reference/kotlin/androidx/savedstate/SavedStateContainer.md.txt) directly to APIs such
 as [`TransformScope.launchTransform`](https://developer.android.com/reference/kotlin/androidx/appstate/transform/TransformScope.md.txt#launchTransform(kotlin.Any,androidx.savedstate.SavedStateContainer,kotlin.Function1)) or Compose's `SaveableStateRegistry`,

@@ -20,7 +20,7 @@ With the number of new models and agents increasing every day, we've heard that 
 ### **Bring Your Own Agent**
 
 [Android Studio Rabbit 2](https://developer.android.com/blog/posts/ai-agents-android-studio-integration.md.txt) is stable today, letting you choose your preferred coding agent, such as Claude Agent, Codex, Antigravity, or any of over 40 ACP-compliant agents, directly in Android Studio to harness its full suite of developer tools.
-![ADS - BYOA_All 4 agents.png](https://developer.android.com/static/blog/assets/ADS_BYOA_All_4_agents_3aff9e48fd_Z25SEqX.webp)
+![](https://developer.android.com/static/blog/assets/ADS_BYOA_All_4_agents_3aff9e48fd_Z25SEqX.webp)
 
 ### What's new in Android CLI
 
@@ -61,7 +61,7 @@ And finally the skill now also includes foldable posture optimizations, such as 
 
 ## **Build for an expanding lineup of Android XR devices**
 
-![ManinOffice_V2.jpg](https://developer.android.com/static/blog/assets/Manin_Office_V2_1188022de5_15IwcL.webp)
+![](https://developer.android.com/static/blog/assets/Manin_Office_V2_1188022de5_15IwcL.webp)
 
 Today, together with XREAL, we launched [XREAL AURA](http://xreal.com/aura), the world's first wired XR glasses powered by Android XR, along with the graduation of several core libraries and tools to stable.
 

@@ -137,10 +137,10 @@ OutlinedIconButton(
     }
 }
 ```
-![sample-app.gif](https://developer.android.com/static/blog/assets/sample_app_38a9b816fe_Z19Xrov.webp) Sample app showing gesture hint for media controls
+![](https://developer.android.com/static/blog/assets/sample_app_38a9b816fe_Z19Xrov.webp) Sample app showing gesture hint for media controls
 
 We are already seeing early adoption of these APIs from partners like Spotify, who are using one-handed gestures to make music control more seamless on the go. By adopting the Modifier.oneHandedGesture into their Wear OS app, Spotify allows users to play or pause their music with the primary gesture action, which on Pixel Watch devices is the double-pinch gesture. This action triggers the same behavior as the physical play/pause button, and the user doesn't need to touch the screen.
-![spotify.gif](https://developer.android.com/static/blog/assets/spotify_97253c677a_Z2bVYtz.webp) Spotify app with gesture integration
+![](https://developer.android.com/static/blog/assets/spotify_97253c677a_Z2bVYtz.webp) Spotify app with gesture integration
 
 ### Bring one-handed gestures to your app
 

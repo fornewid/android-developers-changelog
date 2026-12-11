@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/engine-hub/direct-preview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -63,7 +65,7 @@ Direct Preview:
    USB-C cable.
 
    > [!NOTE]
-   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options#enable) and [debugging](https://developer.android.com/studio/debug/dev-options#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
+   > **Note:** You must enable [developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable) and [debugging](https://developer.android.com/studio/debug/dev-options.md.txt#Enable-debugging) on the Android XR device so that your host machine can send ADB (Android Debug Bridge) commands.
 
 4. From the device drop-down menu at the top of the interface, select your
    connected Android XR device.
@@ -82,15 +84,15 @@ Finally, configure and start Direct Preview in your game engine:
 
 1. Complete the first-time setup and configuration steps for your game engine:
 
-   - [Unity](https://developer.android.com/develop/xr/unity/direct-preview)
-   - [Godot](https://developer.android.com/develop/xr/godot/direct-preview)
-   - [Unreal Engine](https://developer.android.com/develop/xr/unreal/direct-preview)
+   - [Unity](https://developer.android.com/develop/xr/unity/direct-preview.md.txt)
+   - [Godot](https://developer.android.com/develop/xr/godot/direct-preview.md.txt)
+   - [Unreal Engine](https://developer.android.com/develop/xr/unreal/direct-preview.md.txt)
 2. Follow the steps in the "Start Direct Preview" section for
    your game engine each time you want to start Direct Preview:
 
-   - [Unity](https://developer.android.com/develop/xr/unity/direct-preview#start)
-   - [Godot](https://developer.android.com/develop/xr/godot/direct-preview#start)
-   - [Unreal Engine](https://developer.android.com/develop/xr/unreal/direct-preview#start)
+   - [Unity](https://developer.android.com/develop/xr/unity/direct-preview.md.txt#start)
+   - [Godot](https://developer.android.com/develop/xr/godot/direct-preview.md.txt#start)
+   - [Unreal Engine](https://developer.android.com/develop/xr/unreal/direct-preview.md.txt#start)
 
    > [!IMPORTANT]
-   > **Important:** If you get a new Android XR device that you want to use with Direct Preview, follow the preceding steps in the Android XR Engine hub to [connect and configure that device](https://developer.android.com/develop/xr/engine-hub/direct-preview#connect-configure) for Direct Preview before you start Direct Preview through your game engine.
+   > **Important:** If you get a new Android XR device that you want to use with Direct Preview, follow the preceding steps in the Android XR Engine hub to [connect and configure that device](https://developer.android.com/develop/xr/engine-hub/direct-preview.md.txt#connect-configure) for Direct Preview before you start Direct Preview through your game engine.

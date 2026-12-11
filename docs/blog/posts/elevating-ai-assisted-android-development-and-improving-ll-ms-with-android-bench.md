@@ -30,7 +30,7 @@ We validated this methodology with several LLM makers, including JetBrains.
 For this initial release, we wanted to purely measure model performance and not focus on agentic or tool use. The models were able to successfully complete 16-72% of the tasks. This is a wide range that demonstrates some LLMs already have a strong baseline for Android knowledge, while others have more room for improvement. Regardless of where the models are at now, we're anticipating continued improvement as we encourage LLM makers to enhance their models for Android development.
 
 The LLM with the highest average score for this first release is Gemini 3.1 Pro, followed closely by Claude Opus 4.6. You can try all of the models we evaluated for AI assistance for your Android projects by using API keys in the latest stable version of [Android Studio](http://d.android.com/studio).
-![androidBench2.png](https://developer.android.com/static/blog/assets/android_Bench2_dd8df6c7df_25gyNh.webp)
+![](https://developer.android.com/static/blog/assets/android_Bench2_dd8df6c7df_25gyNh.webp)
 
 #### **Providing developers and LLM makers with transparency**
 

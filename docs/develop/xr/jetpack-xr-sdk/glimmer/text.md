@@ -66,7 +66,7 @@ for users between your app and the system, use Google Sans Flex for all text
 displayed on display glasses.
 
 To use Google Sans Flex, [add the `glimmer-google-fonts` library to your app's
-dependencies](https://developer.android.com/develop/xr/jetpack-xr-sdk/set-up-sdk#augmented), then apply the font globally to the `GlimmerTheme`:
+dependencies](https://developer.android.com/develop/xr/jetpack-xr-sdk/set-up-sdk#display-glasses), then apply the font globally to the `GlimmerTheme`:
 
 ```kotlin
 @Composable

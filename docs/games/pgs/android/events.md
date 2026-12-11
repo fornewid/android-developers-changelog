@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/android/events
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This guide shows you how to collect player gameplay data for game analytics
 using the events APIs provided by Google Play Games Services. The APIs can be found in the
 [`com.google.android.gms.games.event`](https://developers.google.com/android/reference/com/google/android/gms/games/event/package-summary)
@@ -20,7 +22,7 @@ Before you start to code using the events APIs:
 - Define the events for your game in the
   [Google Play Console](https://play.google.com/apps/publish/).
 
-- Follow the [sign-in checklist recommendations](https://developer.android.com/games/pgs/quality#sign-in).
+- Follow the [sign-in checklist recommendations](https://developer.android.com/games/pgs/quality.md.txt#sign-in).
 
 ## Get the events client
 

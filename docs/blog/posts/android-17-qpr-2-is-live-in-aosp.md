@@ -226,10 +226,10 @@ setPictureInPictureParams(pipBuilder.build())
 Android 17 QPR2 (API level 37.2) introduces new APIs to implement backdrop blurring and other effects, such as frosted glass. With [`setBackdropRenderEffect()`](https://developer.android.com/reference/android/graphics/RenderNode.md.txt#setBackdropRenderEffect(android.graphics.RenderEffect)), a [`RenderNode`](https://developer.android.com/reference/android/graphics/RenderNode.md.txt) can now automatically sample and blur whatever content sits underneath it, making it straightforward to add these effects to your app UI.
 
 [At the Android Dev Summit](https://www.youtube.com/watch?v=TirZPDPV8Dw&list=PLYC2SN8iM_Do&index=5), we showed how you can chain blur, saturation, and shaders in Jetpack Compose to turn a "Jump to bottom" chat button into a magnifying glass, a kaleidoscope, or a morphing Android mascot.
-![New Compose Graphics Features Video Thumbnail.png](https://developer.android.com/static/blog/assets/New_Compose_Graphics_Features_Video_Thumbnail_6b931d75de_oF4WR.webp)
+![](https://developer.android.com/static/blog/assets/New_Compose_Graphics_Features_Video_Thumbnail_6b931d75de_oF4WR.webp)
 
 Since media apps usually render video using a `SurfaceView`, Android 17 QPR2 introduces [`SurfaceView.setBlurRegions()`](https://developer.android.com/reference/android/view/SurfaceView.md.txt#setBlurRegions(java.util.Collection%3Candroid.view.BlurRegion%3E)). This allows you to do things like blur areas behind video player controls when they show and hide.
-![Blur regions demo in compose.png](https://developer.android.com/static/blog/assets/Blur_regions_demo_in_compose_81d716cbe1_Z1aLNNp.webp)
+![](https://developer.android.com/static/blog/assets/Blur_regions_demo_in_compose_81d716cbe1_Z1aLNNp.webp)
 
 Several graphics, media, and UI improvements take effect automatically or require only a single API call:
 

@@ -17,19 +17,19 @@ source: md.txt
 Image generation models can be used to create custom user profile avatars or to integrate personalized visual assets directly into key screen flows.
 
 For example, Imagen offers new editing features (in developer preview). You can now draw a mask and utilize inpainting to generate pixels within the masked area. Additionally, outpainting is available to generate pixels outside the mask.
-![Imagen inpainting.png](https://developer.android.com/static/blog/assets/Imagen_inpainting_d99f009550_1zs2gh.webp)
+![](https://developer.android.com/static/blog/assets/Imagen_inpainting_d99f009550_1zs2gh.webp)
 
 *Imagen supports inpainting, letting generate only a part of an image. *
 
 Alternatively, Gemini 2.5 Flash Image (a.k.a Nano Banana), can use extended world knowledge and the reasoning capabilities of the Gemini models to generate contextually relevant images, which is ideal for creating dynamic illustrations that align with a user's current in-app experience.
 
-![In-context nano banana illustration.png](https://developer.android.com/static/blog/assets/In_context_nano_banana_illustration_af21b7247f_1GXGPt.webp)
+![](https://developer.android.com/static/blog/assets/In_context_nano_banana_illustration_af21b7247f_1GXGPt.webp)
 
 *Use Gemini 2.5 Flash Image to create dynamic illustrations contextually relevant to your app.*
 
 Finally, the ability to conversationally and iteratively edit images allow users to edit a photo using natural language.
 
-![photo edit natural language.png](https://developer.android.com/static/blog/assets/photo_edit_natural_language_52f7a73044_Z1XbRi9.webp)
+![](https://developer.android.com/static/blog/assets/photo_edit_natural_language_52f7a73044_Z1XbRi9.webp)
 
 *Use Gemini 2.5 Flash Image to edit a picture using natural language.*
 
@@ -52,7 +52,7 @@ Let's see how to use them in your app.
 A few months ago, we released new editing features for Imagen. Although Imagen is now ready for production for image generation, editing features are still in *developer preview*.
 
 Imagen editing features include *inpainting* and *outpainting*, mask-based image editing features. This new capability allows users to modify specific areas of an image without regenerating the entire picture. This means you can preserve the best parts of your image and only alter what you wish to change.
-![Imagen inpainting dog.png](https://developer.android.com/static/blog/assets/Imagen_inpainting_dog_f415940aad_Z2hQmiR.webp)
+![](https://developer.android.com/static/blog/assets/Imagen_inpainting_dog_f415940aad_Z2hQmiR.webp)
 
 *Use Imagen editing features to make precise targeted changes in an image and guaranteeing the rest of the image integrity*
 
@@ -194,14 +194,13 @@ Continue reading
 
   [arrow_forward](https://developer.android.com/blog/posts/build-smarter-apps-with-gemini-3-flash.md.txt) Today, we're expanding the Gemini 3 model family with the release of Gemini 3 Flash, frontier intelligence built for speed at a fraction of the cost.
   [Thomas Ezan](https://developer.android.com/blog/authors/thomas-ezan.md.txt) • 2 min read
-- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
-  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
-  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 Stay in the loop
 
 

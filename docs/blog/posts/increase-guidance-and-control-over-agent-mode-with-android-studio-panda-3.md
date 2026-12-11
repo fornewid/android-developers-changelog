@@ -25,7 +25,7 @@ Create a more helpful AI agent by using agent skills in Android Studio. Agent sk
 You and members of your team can create skills that tell the agent exactly how you want to handle specific tasks in your codebase. For example, you could create a custom "code review" skill tailored to your organization's coding standards, or custom skill to provide the agent with more information on using an in-house library.
 
 Once you have created a skill, the agent will be able to use it automatically, or you can manually trigger it by typing @ followed by the skill name. Check out the [documentation](http://d.android.com/studio/gemini/skills) to learn more about how to create skills for your codebase, or better yet---ask your agent to help you build a new skill and it will guide you through the details!
-![large_CROPPED-1-3-skill-used-REV.png](https://developer.android.com/static/blog/assets/large_CROPPED_1_3_skill_used_REV_c50fa79b7a_2k6vKY.webp) Manually Trigger Agent Skill in Android Studio
+![](https://developer.android.com/static/blog/assets/large_CROPPED_1_3_skill_used_REV_c50fa79b7a_2k6vKY.webp) Manually Trigger Agent Skill in Android Studio
 
 #### Getting Started
 
@@ -36,19 +36,19 @@ To build a skill for your project, do the following:
 - Add a name and description to the file to define your custom workflow, and your skill is ready.
 - Optionally include scripts, assets, and references to provide even more guidance to your agent.
 
-![large_CROPPED-1-2-skill-md-REV.png](https://developer.android.com/static/blog/assets/large_CROPPED_1_2_skill_md_REV_cfae04a78f_oEr2M.webp) Agent skills in Android Studio
+![](https://developer.android.com/static/blog/assets/large_CROPPED_1_2_skill_md_REV_cfae04a78f_oEr2M.webp) Agent skills in Android Studio
 
 ## Manage permissions for Agent Mode
 
 You control your codebase, and you can now be more deliberate with which data and capabilities you choose to share with AI agents. The new granular agent permissions in Android Studio let you decide exactly what agents can do for you.
 
 When Agent Mode needs to read files, run shell commands, or access the web, it explicitly asks for your permission. We know that 'approval fatigue' is a real risk in AI workflows---when a tool asks for permission too often, it's easy to start clicking 'Allow' without fully reviewing the action. By offering granular 'Always Allow' rules for trusted operations and an optional sandbox for experimental ones, Android Studio helps you stay focused on the high-stakes decisions that actually require your manual sign-off.
-![large_2-2-alt-permission-request-REV (1).png](https://developer.android.com/static/blog/assets/large_2_2_alt_permission_request_REV_1_e8252696bb_Z2cucI9.webp) Agent Permissions
+![](https://developer.android.com/static/blog/assets/large_2_2_alt_permission_request_REV_1_e8252696bb_Z2cucI9.webp) Agent Permissions
 
 Agent permissions are intuitive to set up and use. For example, granting high-level permissions automatically authorizes related sub-tools, while commands you have previously approved will run automatically without interrupting your flow. Rest assured, accessing sensitive files like SSH keys will always require your explicit sign-off.
 
 For even more security, you can also use an optional sandbox to enforce strict, isolated control over the agent.
-![large_2-3-sandbox-REV.png](https://developer.android.com/static/blog/assets/large_2_3_sandbox_REV_8390abb783_1mWVmP.webp) Agent Shell Sandbox
+![](https://developer.android.com/static/blog/assets/large_2_3_sandbox_REV_8390abb783_1mWVmP.webp) Agent Shell Sandbox
 
 ## Empty Car App Library App template
 
@@ -64,7 +64,7 @@ To use the new template:
 - Search for or select the **Empty Car App Library App** template.
 - Name your app and click **Finish** to generate your driving-optimized app.
 
-![large_3-1-empty-car-app-library-app-template-REV.png](https://developer.android.com/static/blog/assets/large_3_1_empty_car_app_library_app_template_REV_76dd6fd360_IvFzC.webp) Empty Car App Library App template
+![](https://developer.android.com/static/blog/assets/large_3_1_empty_car_app_library_app_template_REV_76dd6fd360_IvFzC.webp) Empty Car App Library App template
 
 ## Android Studio Panda releases
 

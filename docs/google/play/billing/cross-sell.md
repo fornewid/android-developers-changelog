@@ -314,7 +314,7 @@ made in the owning app.
 ## Test your cross-sell integration
 
 To learn how to set up license testers, testing tracks, and test payment
-methods for cross-sell purchases, see [Test cross-sell purchases](https://developer.android.com/google/play/billing/test.md.txt#cross-sell).
+methods for cross-sell purchases, see [Test cross-sell purchases](https://developer.android.com/google/play/billing/test/out-of-app.md.txt#cross-sell).
 
 ## Financial reporting and order management
 

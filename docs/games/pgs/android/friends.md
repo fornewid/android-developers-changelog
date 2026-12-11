@@ -4,7 +4,9 @@ url: https://developer.android.com/games/pgs/android/friends
 source: md.txt
 ---
 
-This guide describes how to use the [Friends](https://developer.android.com/games/pgs/friends) APIs in
+> Documentation index: https://developer.android.com/games/llms.txt
+
+This guide describes how to use the [Friends](https://developer.android.com/games/pgs/friends.md.txt) APIs in
 Android Studio projects.
 
 ## Load friends
@@ -35,52 +37,56 @@ task. To load the friends list, follow these steps:
 
 The following code shows how to load the friends list:
 
-    // Attempt loading friends.
-    // Register a success listener to handle the successfully loaded friends list.
-    // Register a failure listener to handle asking for permission to access the list.
-    PlayGames.getPlayersClient(this)
-        .loadFriends(PAGE_SIZE, /* forceReload= */ false)
-        .addOnSuccessListener(
-            new OnSuccessListener<AnnotatedData<PlayerBuffer>>() {
-                @Override
-                public void onSuccess(AnnotatedData<PlayerBuffer>  data) {
-              PlayerBuffer playerBuffer = data.get();
-              // ...
-            })
+```java
+// Attempt loading friends.
+// Register a success listener to handle the successfully loaded friends list.
+// Register a failure listener to handle asking for permission to access the list.
+PlayGames.getPlayersClient(this)
+    .loadFriends(PAGE_SIZE, /* forceReload= */ false)
+    .addOnSuccessListener(
+        new OnSuccessListener<AnnotatedData<PlayerBuffer>>() {
+            @Override
+            public void onSuccess(AnnotatedData<PlayerBuffer>  data) {
+          PlayerBuffer playerBuffer = data.get();
+          // ...
+        })
 
-        .addOnFailureListener(
-            exception -> {
-          if (exception instanceof FriendsResolutionRequiredException) {
-            PendingIntent pendingIntent =
-                ((FriendsResolutionRequiredException) task.getException())
-                .getResolution();
-            parentActivity.startIntentSenderForResult(
-                pendingIntent.getIntentSender(),
-                /* requestCode */ SHOW_SHARING_FRIENDS_CONSENT,
-                /* fillInIntent */ null,
-                /* flagsMask */ 0,
-                /* flagsValues */ 0,
-                /* extraFlags */ 0,
-                /* options */ null);
-         }
-       });
-     return;
-    }
+    .addOnFailureListener(
+        exception -> {
+      if (exception instanceof FriendsResolutionRequiredException) {
+        PendingIntent pendingIntent =
+            ((FriendsResolutionRequiredException) task.getException())
+            .getResolution();
+        parentActivity.startIntentSenderForResult(
+            pendingIntent.getIntentSender(),
+            /* requestCode */ SHOW_SHARING_FRIENDS_CONSENT,
+            /* fillInIntent */ null,
+            /* flagsMask */ 0,
+            /* flagsValues */ 0,
+            /* extraFlags */ 0,
+            /* options */ null);
+     }
+   });
+ return;
+}
+```
 
 The following code shows how to handle the result from the request for consent:
 
-    /** Handle the activity result from the request for consent. */
-    @Override
-    public void onActivityResult(int requestCode, int result, Intent data) {
-      if (requestCode == SHOW_SHARING_FRIENDS_CONSENT) {
-        if (result == Activity.RESULT_OK) {
-          // We got consent from the user to access their friends. Retry loading the friends
-          callLoadFriends();
-        } else {
-          // User did not grant consent.
-        }
-      }
+```java
+/** Handle the activity result from the request for consent. */
+@Override
+public void onActivityResult(int requestCode, int result, Intent data) {
+  if (requestCode == SHOW_SHARING_FRIENDS_CONSENT) {
+    if (result == Activity.RESULT_OK) {
+      // We got consent from the user to access their friends. Retry loading the friends
+      callLoadFriends();
+    } else {
+      // User did not grant consent.
     }
+  }
+}
+```
 
 ## View another player's profile
 
@@ -97,15 +103,17 @@ To show another player's profile, follow these steps:
 2. If the call is successful, Google Play Games Services returns an Intent that will display a screen where the user can compare themselves against another player's profile.
 3. Use the `Intent` from the previous step to start an activity.
 
-    // Retrieve and launch an Intent to show a player profile within the game.
-    PlayGames.getPlayersClient(this)
-        .getCompareProfileIntent(otherPlayerId)
-        .addOnSuccessListener(new OnSuccessListener<Intent>() {
-            @Override
-            public void onSuccess(Intent  intent) {
-              startActivityForResult(intent, RC_SHOW_PROFILE);
-              // ...
-            }});
+```java
+// Retrieve and launch an Intent to show a player profile within the game.
+PlayGames.getPlayersClient(this)
+    .getCompareProfileIntent(otherPlayerId)
+    .addOnSuccessListener(new OnSuccessListener<Intent>() {
+        @Override
+        public void onSuccess(Intent  intent) {
+          startActivityForResult(intent, RC_SHOW_PROFILE);
+          // ...
+        }});
+```
 
 If the game has its own name for players, these can be added to the API call.
 This enables Play Games to set the nickname of players who send friend
@@ -113,18 +121,20 @@ invitations from within your game to "\<game-specific-name\> from
 \<your-game-name\>" Play Games automatically appends "from
 \<your-game-name\>"):
 
-    // Show a player profile within the game, with additional hints containing the
-    // game-specific names for both players.
-    // - otherPlayerId is the Play Games playerId of the player to view.
-    // - otherPlayerInGameName is the game-specific name of the player being viewed.
-    // - currentPlayerInGameName is the game-specific name of the player who is authenticated.
-    //   Hence if the player sends an invitation to the profile they are viewing,
-    //   their game-specific name can be included.
-    PlayGames.PlayersClient(this)
-        .getCompareProfileIntentWithAlternativeNameHints(otherPlayerId, otherPlayerInGameName, currentPlayerInGameName)
-        .addOnSuccessListener(new OnSuccessListener<Intent>() {
-            @Override
-            public void onSuccess(Intent  intent) {
-              startActivityForResult(intent, RC_SHOW_PROFILE);
-              // ...
-            }});
+```java
+// Show a player profile within the game, with additional hints containing the
+// game-specific names for both players.
+// - otherPlayerId is the Play Games playerId of the player to view.
+// - otherPlayerInGameName is the game-specific name of the player being viewed.
+// - currentPlayerInGameName is the game-specific name of the player who is authenticated.
+//   Hence if the player sends an invitation to the profile they are viewing,
+//   their game-specific name can be included.
+PlayGames.PlayersClient(this)
+    .getCompareProfileIntentWithAlternativeNameHints(otherPlayerId, otherPlayerInGameName, currentPlayerInGameName)
+    .addOnSuccessListener(new OnSuccessListener<Intent>() {
+        @Override
+        public void onSuccess(Intent  intent) {
+          startActivityForResult(intent, RC_SHOW_PROFILE);
+          // ...
+        }});
+```

@@ -27,7 +27,7 @@ We are beginning to roll out limited Gemini 3 access (with a 1 million token siz
 While the training of large language models provides deep knowledge that is excellent for common tasks---like creating Compose UIs---training concludes on a fixed date, resulting in gaps for new libraries and updated best practices. They are also less effective with niche APIs because the necessary training data is scarce. To fix this, Android Studio's Agent Mode is now equipped with the [Android Knowledge Base](https://developer.android.com/r/studio-ui/gemini/android-knowledge-base), a new feature designed to significantly improve accuracy and reduce hallucinations by grounding responses with authoritative documentation. This means that instead of just relying on its training data, the agent can actively consult fresh documentation from official sources like the Android developer docs, Firebase, Google Developers, and Kotlin docs before it answers you.
 
 The information in the Android Knowledge Base is stored in Android Studio and its content is automatically updated in the background on a periodic basis, so this feature is available regardless of which LLM you're using for AI assistance.
-![agent.png](https://developer.android.com/static/blog/assets/agent_9f9eebd143_Z774HG.webp)
+![](https://developer.android.com/static/blog/assets/agent_9f9eebd143_Z774HG.webp)
 
 *Gemini searching documentation before it answers you*
 
@@ -38,7 +38,7 @@ This feature will be invoked automatically when Agent Mode detects a need for ad
 **Backup and Sync**
 
 [Backup and Sync](https://developer.android.com/studio/intro/studio-config.md.txt#ExportImportSettings) is a new way to keep your personalized Android Studio environment consistent across all your installations. You can now back up your settings---including your preferred keymaps, Code Editor settings, system settings, and more---to cloud storage using your Google Account, giving you a seamless experience wherever you code. We also support Backup and Sync using JetBrains accounts for developers using both IntelliJ and Android Studio installs simultaneously.
-![settings.png](https://developer.android.com/static/blog/assets/settings_d1b7687b5e_201GUl.webp)
+![](https://developer.android.com/static/blog/assets/settings_d1b7687b5e_201GUl.webp)
 
 *Backup and Sync*
 
@@ -49,7 +49,7 @@ Getting started is simple. Just sign into your Google Account by clicking the av
 You can now opt in to receive communications directly from the Android Studio team. This enables you to get emails and notifications about important product updates, new features, and new libraries as soon as they're available.
 
 You'll see this option when you sign in, and you can change your preference at any time by going to **Settings \> Tools \> Google Accounts \> Communications**.
-![astudio.png](https://developer.android.com/static/blog/assets/astudio_2cdbfad21c_Z2uWYzq.webp)
+![](https://developer.android.com/static/blog/assets/astudio_2cdbfad21c_Z2uWYzq.webp)
 
 *Your option to receive emails and notifications*
 
@@ -94,14 +94,13 @@ Continue reading
 
   [arrow_forward](https://developer.android.com/blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md.txt) In January we announced Android Studio Otter 3 Feature Drop in stable, including Agent Mode enhancements and many other updates to provide more control and flexibility over using AI to help you build high quality Android apps.
   [Trevor Johns](https://developer.android.com/blog/authors/trevor-johns.md.txt) • 4 min read
-- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
-  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
-  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 Stay in the loop
 
 

@@ -17,19 +17,23 @@ your app's `build.gradle` file.
 
 ```groovy
 dependencies {
-    // Use to implement support for wear tiles
+    // Use to implement support for Wear OS tiles
     implementation "androidx.wear.tiles:tiles:1.6.2"
 
-    // Use to utilize standard components and layouts in your tiles
+    // Use to include standard components and layouts in your tiles
     implementation "androidx.wear.protolayout:protolayout:1.4.2"
 
-    // Use to utilize components and layouts with Material Design in your tiles
-    implementation "androidx.wear.protolayout:protolayout-material:1.4.2"
+    // Use to include Material 3 components and layouts in your tiles
+    implementation "androidx.wear.protolayout:protolayout-material3:1.4.2"
 
     // Use to include dynamic expressions in your tiles
     implementation "androidx.wear.protolayout:protolayout-expression:1.4.2"
 
-    // Use to preview wear tiles in your own app
+    // Use to preview Wear OS tiles in Android Studio
+    implementation "androidx.wear.tiles:tiles-tooling-preview:1.6.2"
+    debugImplementation "androidx.wear.tiles:tiles-tooling:1.6.2"
+
+    // Use to preview Wear OS tiles in your own app
     debugImplementation "androidx.wear.tiles:tiles-renderer:1.6.2"
 
     // Use to fetch tiles from a tile provider in your tests
@@ -41,19 +45,23 @@ dependencies {
 
 ```kotlin
 dependencies {
-    // Use to implement support for wear tiles
+    // Use to implement support for Wear OS tiles
     implementation("androidx.wear.tiles:tiles:1.6.2")
 
-    // Use to utilize standard components and layouts in your tiles
+    // Use to include standard components and layouts in your tiles
     implementation("androidx.wear.protolayout:protolayout:1.4.2")
 
-    // Use to utilize components and layouts with Material Design in your tiles
-    implementation("androidx.wear.protolayout:protolayout-material:1.4.2")
+    // Use to include Material 3 components and layouts in your tiles
+    implementation("androidx.wear.protolayout:protolayout-material3:1.4.2")
 
     // Use to include dynamic expressions in your tiles
     implementation("androidx.wear.protolayout:protolayout-expression:1.4.2")
 
-    // Use to preview wear tiles in your own app
+    // Use to preview Wear OS tiles in Android Studio
+    implementation("androidx.wear.tiles:tiles-tooling-preview:1.6.2")
+    debugImplementation("androidx.wear.tiles:tiles-tooling:1.6.2")
+
+    // Use to preview Wear OS tiles in your own app
     debugImplementation("androidx.wear.tiles:tiles-renderer:1.6.2")
 
     // Use to fetch tiles from a tile provider in your tests
@@ -198,49 +206,40 @@ powered by Kotlin's [type-safe builder pattern](https://kotlinlang.org/docs/type
 For guidance on the design principles behind creating effective and responsive
 tile layouts, see [Common layouts for tiles](https://developer.android.com/design/ui/wear/guides/foundations/common-layouts/tiles.md.txt).
 
-To create your layout, do the following:
+Material 3 layout and component functions, such as [`primaryLayout()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#(androidx.wear.protolayout.material3.MaterialScope).primaryLayout(kotlin.Function1,kotlin.Function1,kotlin.Function1,kotlin.Function1,androidx.wear.protolayout.ModifiersBuilders.Clickable,androidx.wear.protolayout.material3.PrimaryLayoutMargins)) and
+[`textEdgeButton()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#(androidx.wear.protolayout.material3.MaterialScope).textEdgeButton(androidx.wear.protolayout.ModifiersBuilders.Clickable,androidx.wear.protolayout.modifiers.LayoutModifier,androidx.wear.protolayout.material3.ButtonColors,kotlin.Function1)), are extension functions on [`MaterialScope`](https://developer.android.com/reference/androidx/wear/protolayout/material3/MaterialScope.md.txt) and
+must be called within a single top-level `MaterialScope`:
 
-1. **Initiate a Material Design scope:** Call the [`materialScope()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#materialScope(android.content.Context,androidx.wear.protolayout.DeviceParametersBuilders.DeviceParameters,kotlin.Boolean,androidx.wear.protolayout.material3.ColorScheme,kotlin.Function1))
-   function, providing the required `context` and `deviceConfiguration`. You
-   can include optional parameters, such as `allowDynamicTheme` and
-   `defaultColorScheme`. The `allowDynamicTheme` is `true` by default, and the
-   `defaultColorScheme` represents the [`ColorScheme`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/ColorScheme.md.txt) used when dynamic
-   colors are
-   not available---such as when the user has turned the feature off---or
-   when it's not supported by the device, or `allowDynamicTheme` is `false`).
-   When using `ImageResource` APIs such as [`backgroundImage()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#(androidx.wear.protolayout.material3.MaterialScope).backgroundImage(androidx.wear.protolayout.ResourceBuilders.ImageResource,kotlin.String,androidx.wear.protolayout.modifiers.LayoutModifier,androidx.wear.protolayout.DimensionBuilders.ImageDimension,androidx.wear.protolayout.DimensionBuilders.ImageDimension,androidx.wear.protolayout.types.LayoutColor,kotlin.Int)) in a
-   custom `TileService`, call [`materialScopeWithResources()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#materialScopeWithResources(android.content.Context,androidx.wear.protolayout.ProtoLayoutScope,androidx.wear.protolayout.DeviceParametersBuilders.DeviceParameters,kotlin.Boolean,androidx.wear.protolayout.material3.ColorScheme,kotlin.Function1)) instead.
-
-2. **Build your UI within the scope:** All UI components for a given Tile
-   layout must be defined within the lambda of a single top-level
-   [materialScope()](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#materialScope(android.content.Context,androidx.wear.protolayout.DeviceParametersBuilders.DeviceParameters,kotlin.Boolean,androidx.wear.protolayout.material3.ColorScheme,kotlin.Function1))
-   call. These component functions, such as `primaryLayout()` and
-   `textEdgeButton()`, are extension functions on `MaterialScope` and are only
-   available when called on this receiver scope.
+- **When extending [`Material3TileService`](https://developer.android.com/reference/kotlin/androidx/wear/tiles/Material3TileService.md.txt) (recommended):** `tileResponse()` already runs with `MaterialScope` as its receiver, so call `primaryLayout()` directly without wrapping it in `materialScope()`. Pass optional theming parameters---`allowDynamicTheme` (`true` by default) and `defaultColorScheme`---to the `Material3TileService` constructor. The `defaultColorScheme` defines the fallback [`ColorScheme`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/ColorScheme.md.txt) used when dynamic colors are unavailable, such as when the user turns dynamic theming off, the device doesn't support it, or `allowDynamicTheme` is `false`.
+- **When extending base [`TileService`](https://developer.android.com/reference/androidx/wear/tiles/TileService.md.txt):** Call [`materialScope()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#materialScope(android.content.Context,androidx.wear.protolayout.DeviceParametersBuilders.DeviceParameters,kotlin.Boolean,androidx.wear.protolayout.material3.ColorScheme,kotlin.Function1))
+  explicitly with the required `context` and `deviceConfiguration` (plus
+  optional `allowDynamicTheme` and `defaultColorScheme` parameters)---or
+  [`materialScopeWithResources()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#materialScopeWithResources(android.content.Context,androidx.wear.protolayout.ProtoLayoutScope,androidx.wear.protolayout.DeviceParametersBuilders.DeviceParameters,kotlin.Boolean,androidx.wear.protolayout.material3.ColorScheme,kotlin.Function1)) when using `ImageResource` APIs such
+  as [`backgroundImage()`](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#(androidx.wear.protolayout.material3.MaterialScope).backgroundImage(androidx.wear.protolayout.ResourceBuilders.ImageResource,kotlin.String,androidx.wear.protolayout.modifiers.LayoutModifier,androidx.wear.protolayout.DimensionBuilders.ImageDimension,androidx.wear.protolayout.DimensionBuilders.ImageDimension,androidx.wear.protolayout.types.LayoutColor,kotlin.Int))---and build your tile UI inside its lambda:
 
 
-   ```kotlin
-   materialScope(
-       context = context,
-       deviceConfiguration =
-       requestParams.deviceConfiguration, // requestParams is passed to onTileRequest
-       defaultColorScheme = myFallbackColorScheme
-   ) {
-       // inside the MaterialScope, you can call functions like primaryLayout()
-       primaryLayout(
-           titleSlot = { text(text = "Title".layoutString) },
-           mainSlot = { text(text = "Main Content".layoutString) },
-           bottomSlot = {
-               textEdgeButton(
-                   labelContent = { text("Action".layoutString) },
-                   onClick = clickable()
-               )
-           }
-       )
-   }
-   ```
+  ```kotlin
+  materialScope(
+      context = context,
+      deviceConfiguration =
+      requestParams.deviceConfiguration, // requestParams is passed to onTileRequest
+      defaultColorScheme = myFallbackColorScheme
+  ) {
+      // inside the MaterialScope, you can call functions like primaryLayout()
+      primaryLayout(
+          titleSlot = { text(text = "Title".layoutString) },
+          mainSlot = { text(text = "Main Content".layoutString) },
+          bottomSlot = {
+              textEdgeButton(
+                  labelContent = { text("Action".layoutString) },
+                  onClick = clickable()
+              )
+          }
+      )
+  }
+  ```
 
-   <br />
+  <br />
 
 ### Slots
 

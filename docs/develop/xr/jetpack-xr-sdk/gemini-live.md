@@ -9,8 +9,8 @@ source: md.txt
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
-Display Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
+Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -19,16 +19,16 @@ for your app. On Android XR, you integrate with the Gemini Live API through
 [Firebase AI Logic](https://firebase.google.com/products/firebase-ai-logic). Unlike combining [Text to Speech (TTS)](https://developer.android.com/develop/xr/jetpack-xr-sdk/tts.md.txt)
 with [Automatic Speech Recognition (ASR)](https://developer.android.com/develop/xr/jetpack-xr-sdk/asr.md.txt), the Gemini Live API handles both
 audio input and output over a single bidirectional connection. The API requires
-a persistent internet connection, incurs usage cost, and supports a
-[limited number of concurrent connections per project](https://firebase.google.com/docs/ai-logic/live-api/limits-and-specs). Because
-audio glasses have no display, provide immediate audio feedback on launch and
-use local TTS when a connection stalls or fails.
+a persistent internet connection, incurs usage cost, and supports a [limited
+number of concurrent connections per project](https://firebase.google.com/docs/ai-logic/live-api/limits-and-specs). Because some
+devices don't have a display, provide immediate audio feedback on launch and use
+local TTS when a connection stalls or fails.
 
 In addition to supporting audio interfaces, you can also use the Gemini Live API
 to build agentic experiences.
 
-To get started with the Gemini Live API, follow the steps in the
-[Gemini Live API guide](https://developer.android.com/ai/gemini/live.md.txt). It walks you through instantiating and configuring a
+To get started with the Gemini Live API, follow the steps in the [Gemini Live
+API guide](https://developer.android.com/ai/gemini/live). It walks you through instantiating and configuring a
 [`LiveGenerativeModel`](https://firebase.google.com/docs/reference/kotlin/com/google/firebase/ai/LiveGenerativeModel), establishing a
 [`LiveSession`](https://firebase.google.com/docs/reference/kotlin/com/google/firebase/ai/type/LiveSession), and creating custom
 [`FunctionDeclaration`](https://firebase.google.com/docs/ai-logic/live-api?api=dev#function-calling) instances that let your app process
@@ -43,10 +43,10 @@ receive only a brief OS grace period to start an active audio, microphone, or
 camera stream and establish [user awareness](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md.txt#system-timing-safeguards) before the system stops and
 backgrounds them.
 
-To confirm launch right away on audio glasses and display glasses:
+To confirm launch right away:
 
 - **Play an earcon or greeting immediately** : Play the generic [`app_open.ogg`](https://developer.android.com/design/ui/ai-glasses/guides/sound/earcons.md.txt#generic-earcons) earcon with [`SoundPool`](https://developer.android.com/reference/kotlin/android/media/SoundPool.md.txt) (or speak a short greeting for conversational apps) as soon as your projected activity resumes. Trigger this cue before starting asynchronous initialization, such as reading API keys, initializing TTS, binding the camera, or calling `connect`.
-- **Adapt to displayless hardware** : Inspect [`ProjectedDeviceController.capabilities`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedDeviceController.md.txt) for [`CAPABILITY_VISUAL_UI`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedDeviceController.Capability.md.txt#CAPABILITY_VISUAL_UI()). When that capability is missing on audio glasses, skip visual UI work and never rely on on-screen status cues. On display glasses, monitor [display state changes](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/check-capabilities.md.txt#display-changes) because the display can turn off mid-conversation.
+- **Adapt to displayless hardware** : Inspect [`ProjectedDeviceController.capabilities`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedDeviceController.md.txt) for [`CAPABILITY_VISUAL_UI`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedDeviceController.Capability.md.txt#CAPABILITY_VISUAL_UI()). When that capability is missing on the device, skip visual UI work and never rely on on-screen status cues. On display glasses, monitor [display state changes](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/check-capabilities.md.txt#display-changes) because the display can turn off mid-conversation.
 - **Follow sound design conventions** : Use earcons for app open and loading states. Don't play exit earcons. Instead, end with an optional spoken wrap-up if needed, as described in [Earcons](https://developer.android.com/design/ui/ai-glasses/guides/sound/earcons.md.txt#generic-earcons).
 
 Preload short earcons in `onCreate` with [`SoundPool`](https://developer.android.com/reference/kotlin/android/media/SoundPool.md.txt) and play the launch
@@ -112,9 +112,10 @@ setup, and call `release` in `onDestroy`.
 
 ## Mask latency longer than 1.7 seconds
 
-After about 1.7 seconds of silence on audio glasses, users start to wonder
-whether the app stalled. Mask noticeable delays during `connect`, session
-resumption, and slow [function calls](https://firebase.google.com/docs/ai-logic/live-api?api=dev#function-calling):
+User research shows that after about 1.7 seconds of silence during audio
+experiences, users start to wonder whether an app has stalled. Mask noticeable
+delays during `connect`, session resumption, and slow [function
+calls](https://firebase.google.com/docs/ai-logic/live-api?api=dev#function-calling):
 
 1. **Arm a coroutine timer** : Start the timer when launching `connect`, reconnecting, or running a slow tool call.
 2. **Delay the first loading cue** : Wait `1,700 ms` before playing the generic [`app_loading.ogg`](https://developer.android.com/design/ui/ai-glasses/guides/sound/earcons.md.txt#generic-earcons) earcon so fast responses stay quiet.
@@ -173,17 +174,16 @@ responds sooner:
 ## Handle errors and offline states with local TTS
 
 Because the Gemini Live API requires an active internet connection and enforces
-concurrent session limits, audio glasses apps must never fail silently. Play the
-generic [`announcement_alert.ogg`](https://developer.android.com/design/ui/ai-glasses/guides/sound/earcons.md.txt#generic-earcons) earcon followed by a short local
-[`TextToSpeech`](https://developer.android.com/develop/xr/jetpack-xr-sdk/tts.md.txt) message (following [voice alert guidelines](https://developer.android.com/design/ui/ai-glasses/guides/sound/voice-alerts.md.txt#voice-alert-best-practices)) when the
-device is offline, when `connect` fails, or when the server sends a
+concurrent session limits, your app's audio experiences must never fail
+silently. Play the generic [`announcement_alert.ogg`](https://developer.android.com/design/ui/ai-glasses/guides/sound/earcons.md.txt#generic-earcons) earcon followed by a
+short local [`TextToSpeech`](https://developer.android.com/develop/xr/jetpack-xr-sdk/tts.md.txt) message (following [voice alert guidelines](https://developer.android.com/design/ui/ai-glasses/guides/sound/voice-alerts.md.txt#voice-alert-best-practices))
+when the device is offline, when `connect` fails, or when the server sends a
 `LiveServerGoAway` disconnect notice.
 
 ## Related guides
 
-- [Build audio interactions for audio glasses and display glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/audio-interactions.md.txt)
-- [Handle audio output for audio glasses and display glasses using Text to
-  Speech](https://developer.android.com/develop/xr/jetpack-xr-sdk/tts)
-- [Understand physical input routing for audio glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md.txt)
+- [Build audio interactions for intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/audio-interactions.md.txt)
+- [Handle audio output for intelligent eyewear using Text to Speech](https://developer.android.com/develop/xr/jetpack-xr-sdk/tts.md.txt)
+- [Understand physical input routing for intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md.txt)
 - [Earcons](https://developer.android.com/design/ui/ai-glasses/guides/sound/earcons.md.txt#generic-earcons)
 - [Voice alerts](https://developer.android.com/design/ui/ai-glasses/guides/sound/voice-alerts.md.txt)

@@ -13,11 +13,11 @@ source: md.txt
 3 min read ![](https://developer.android.com/static/blog/assets/BYOA_Backup_Strapi_1_5c3f94f766_Z1WI1Mt.webp) 24 Sep 2026 [![View Matthew Warner's profile](https://developer.android.com/static/blog/assets/matthew_warner_67a99317e4_ZNF3fo.webp)](https://developer.android.com/blog/authors/matthew-warner.md.txt) [Matthew Warner](https://developer.android.com/blog/authors/matthew-warner.md.txt) Product Manager, Android Developer Experience AI-powered developer tools have become an essential multiplier for engineering productivity, with teams adopting specialized AI coding agents, custom enterprise harnesses, and autonomous tools. It's important for you to be able to build Android apps in the way that works best for you and your team, and agentic Android development is more open and flexible than ever before.
 
 Last year, Android Studio opened up to [any AI model](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt). Today, we're taking the next step by introducing support for your choice of coding agents. With our new **Bring Your Own Agent (BYOA)** feature, you can seamlessly integrate your preferred coding agent into Android Studio---featuring Anthropic's Claude Agent, Open AI's Codex, and Google's Antigravity---and supercharge it with Android Studio's AI-optimized infrastructure and tool support.
-![BYOALarger.gif](https://developer.android.com/static/blog/assets/BYOA_Larger_a7e6190537_2hT1RN.webp) Claude Agent in Android Studio
+![](https://developer.android.com/static/blog/assets/BYOA_Larger_a7e6190537_2hT1RN.webp) Claude Agent in Android Studio
 
 ## Your agents, your AI plan
 
-BYOA pairs your favorite agent with IDE-native intelligence, making it faster, more accurate, and more cost-effective. BYOA is available in the latest [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) with benefits including:
+BYOA pairs your favorite agent with IDE-native intelligence, making it faster, more accurate, and more cost-effective. BYOA is available in the latest [Android Studio Canary](https://developer.android.com/studio/preview) with benefits including:
 
 - **Codebase awareness and token efficiency:** Android Studio provides the full project graph, build setup, and platform details directly into your agent using [Agent Client Protocol (ACP)](https://agentclientprotocol.com/get-started/introduction) . The agent can then filter to relevant files or details for efficient token usage, lower latency, and sharper answers.
 - **Seamless workflow continuity:** Transition smoothly between multiple conversational agent prompts and Android Studio's purpose-built tools, keeping your flow state intact as you effortlessly jump between tasks.
@@ -38,18 +38,18 @@ Agents running in Android Studio also benefit from Android skills and the Androi
 ## Using Gemini with Google Antigravity
 
 Many developers have been using Gemini directly in Android Studio through the built-in agent, and we will continue to offer this experience in Android Studio. However, for the best experience with Gemini, we recommend selecting the Google Antigravity agent for access to the latest Gemini models such as Gemini Flash 3.8, along with increased AI usage quota. You can also login to the Google Antigravity agent with your [Google AI Pro or Ultra plan](https://one.google.com/intl/en_us/about/google-ai-plans/#code) to take advantage of your benefits in Android Studio, or pay per token rates with a Gemini API key.
-![Antigravity_AgentSelector.png](https://developer.android.com/static/blog/assets/Antigravity_Agent_Selector_4a00f63d05_7KWCV.webp) Selecting the Google Antigravity agent
+![](https://developer.android.com/static/blog/assets/Antigravity_Agent_Selector_4a00f63d05_7KWCV.webp) Selecting the Google Antigravity agent
 
 ## Selecting the Google Antigravity agent
 
-If your organization is using [Gemini Enterprise](https://developer.android.com/ai-in-android.md.txt#why-enterprise-developers-choose-ai-in-android-studio), you can continue to use the built-in agent or the Antigravity agent. In either case, your organization continues to benefit from the added security and privacy of Google Cloud.
-![Antigravity_Agent_Registry.png](https://developer.android.com/static/blog/assets/Antigravity_Agent_Registry_8df46674a8_1gxDWk.webp) Log in to the Antigravity Agent using a Google account, Gemini Enterprise license, Enterprise Agent platform or Gemini API key
+If your organization is using [Gemini Enterprise](https://developer.android.com/ai-in-android#why-enterprise-developers-choose-ai-in-android-studio), you can continue to use the built-in agent or the Antigravity agent. In either case, your organization continues to benefit from the added security and privacy of Google Cloud.
+![](https://developer.android.com/static/blog/assets/Antigravity_Agent_Registry_8df46674a8_1gxDWk.webp) Log in to the Antigravity Agent using a Google account, Gemini Enterprise license, Enterprise Agent platform or Gemini API key
 
 ## Get started
 
-BYOA support is rolling out in preview starting with the [canary release of Android Studio Rabbit 2](https://developer.android.com/studio/preview.md.txt) featuring commonly used agents like Google Antigravity, Claude Agent, and Codex. Both enterprise and consumer AI plans are supported - subject to the agent provider. To connect an agent, follow these steps:
+BYOA support is rolling out in preview starting with the [canary release of Android Studio Rabbit 2](https://developer.android.com/studio/preview) featuring commonly used agents like Google Antigravity, Claude Agent, and Codex. Both enterprise and consumer AI plans are supported - subject to the agent provider. To connect an agent, follow these steps:
 
-1. **Update Android Studio:** Ensure you are running the latest from the [canary release channel](https://developer.android.com/studio/preview.md.txt).
+1. **Update Android Studio:** Ensure you are running the latest from the [canary release channel](https://developer.android.com/studio/preview).
 2. **Connect your agent(s):** In the agent window, select one of the agents (Claude Agent, Codex, or Antigravity) and sign-in or provide an API key. Additional agents can be found in the registry Settings \> Tools \> AI \> Agents
 3. **Explore the docs:** Check out our [preview release note](http://d.android.com/studio/preview/features#bring-your-own-agent) here.
 

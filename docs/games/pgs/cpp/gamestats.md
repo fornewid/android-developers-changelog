@@ -4,36 +4,38 @@ url: https://developer.android.com/games/pgs/cpp/gamestats
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This document describes how to use Google Play Games Services Game Stats in C++ games. This
 document assumes you have set up your project as described in [Set Up
 Google Play Games Services](https://developer.android.com/games/pgs/console/setup). You can find the Game Stats API in the
-[`PgsGameStatsClient`](https://developer.android.com/games/services/cpp/v2/api/group/game-stats).
+[`PgsGameStatsClient`](https://developer.android.com/games/services/cpp/v2/api/group/game-stats.md.txt).
 
 ## Before you begin
 
 If you haven't already done so, you might find it helpful to review the
-[Game Stats game concepts](https://developer.android.com/games/pgs/gamestats).
+[Game Stats game concepts](https://developer.android.com/games/pgs/gamestats.md.txt).
 
 Before you start to code using the Game Stats API:
 
 - Follow the instructions for installing and setting up your app to use
   Play Games Services in the
-  [Set Up Google Play Games Services](https://developer.android.com/games/pgs/console/setup) guide.
+  [Set Up Google Play Games Services](https://developer.android.com/games/pgs/console/setup.md.txt) guide.
 
 - Define the Game Stats that you want your game, by
-  following the instructions in the [Google Play Console guide](https://developer.android.com/games/pgs/integrate-gamestats).
+  following the instructions in the [Google Play Console guide](https://developer.android.com/games/pgs/integrate-gamestats.md.txt).
 
 ## Get Game Stats client
 
 To start using the achievements API, your game must first obtain an
-[`PgsGameStatsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games#pgsgamestatsclient)
+[`PgsGameStatsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games.md.txt#pgsgamestatsclient)
 object. You can do this by calling the
-[`PgsPlayerGameEvent_create`](https://developer.android.com/games/services/cpp/v2/api/group/player-game-event#pgsplayergameevent_create)
+[`PgsPlayerGameEvent_create`](https://developer.android.com/games/services/cpp/v2/api/group/player-game-event.md.txt#pgsplayergameevent_create)
 method and passing in the activity.
 
 ## Client side integration
 
-The client side integration for [`PlayerGameEvent`](https://developer.android.com/games/services/cpp/v2/api/group/player-game-event) would involve you building the
+The client side integration for [`PlayerGameEvent`](https://developer.android.com/games/services/cpp/v2/api/group/player-game-event.md.txt) would involve you building the
 event object in C++ SDK, at the trigger points and
 sending them using the upload functions provided by the SDK.
 

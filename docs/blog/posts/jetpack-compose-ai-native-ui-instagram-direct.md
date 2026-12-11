@@ -23,7 +23,7 @@ AI has rapidly become a daily companion for engineers in the industry, and apply
 The Instagram Direct team chose Jetpack Compose as a key component for building an AI-native UI architecture. Its declarative nature ensures code is concise, predictable, and structurally easier for AI models to reason about, with fewer side effects, less implicit state, and clearer component boundaries.
 
 The migration to Jetpack Compose required careful planning. Hundreds of millions of people send messages on Instagram every day, so the migration had to be gradual, smooth, with zero disruption to the experience while the team re-architected the foundation underneath it. To illustrate the scale of the challenge: Individual UI components can render in **over 160 distinct state permutations** , and a single conversation screen alone handles **more than 200 distinct message types**.
-![Product Design 1.png](https://developer.android.com/static/blog/assets/Product_Design_1_918f61a91b_ZUSy3F.webp)
+![](https://developer.android.com/static/blog/assets/Product_Design_1_918f61a91b_ZUSy3F.webp)
 
 When migrating a codebase of this size to Compose, it's tempting to take the easy way out and embed Compose UI components inside the existing View hierarchy. As an incremental step during a gradual migration, that's perfectly valid. Over the long run, though, integrating Compose inside a View-based codebase poses a challenge. AI tools often take the path of least resistance. If you mix declarative and imperative UI code, AI is likely to blend them incorrectly, introducing subtle bugs, tech debt and performance regressions.
 
@@ -142,7 +142,7 @@ Multiple engineers ran their own AI agents against a shared knowledge base of re
 Splitting the work into two stages per screen lets one engineer move quickly through the entire surface, settling the architecture and the tricky edge cases up front. With that groundwork in place, others can focus on getting the UI production-ready without stopping to make those technical decisions themselves, keeping the overall migration fast.
 
 The results of the migration validated the approach. For migrated Instagram Direct surfaces, Jetpack Compose allowed the team to **reduce the total amount of UI code by 50%**. Less code for AI to generate is associated with higher-quality output and lower token cost per task.
-![Quote-Pavlo-New.jpg](https://developer.android.com/static/blog/assets/Quote_Pavlo_New_2c09049407_1B5C42.webp)
+![](https://developer.android.com/static/blog/assets/Quote_Pavlo_New_2c09049407_1B5C42.webp)
 
 An internal data analysis of the Android codebase for Instagram Direct compared AI agent sessions working on Compose UI against the same tasks using Android Views. The efficiency gains were clear across two dimensions:
 
@@ -179,14 +179,14 @@ A common way to approach a migration like this is to start small, moving over a 
 The result is that small migrations, while useful, don't always reflect the full impact of Compose.**The more of a surface is migrated end-to-end without bridging interruptions, the clearer and better the picture becomes performance-wise.**
 
 The core screens in Instagram Direct are built around long lists of varied item types, originally implemented with `RecyclerView`. The architecture relies on custom abstractions for scalability, but it remains bound to the lifecycle of the View-based system.
-![Diagram 1.png](https://developer.android.com/static/blog/assets/Diagram_1_e63ae5110e_1dDwj7.webp)
+![](https://developer.android.com/static/blog/assets/Diagram_1_e63ae5110e_1dDwj7.webp)
 
 The team's primary undertaking was a gradual migration of several hundred individual list items to Compose within the existing `RecyclerView`-based architecture, rolling them out in production in small independent groups under A/B tests --- all of it without visible changes to the user's messaging experience.
 
 The biggest downside of such a setup is a significant dependency on the legacy View system through a core `RecyclerView` architecture, even after the full migration of every list item to Compose. As a natural next step, the team decided to invest in replacing the `RecyclerView`-based core architecture with the Compose-native alternative --- `LazyColumn`.
 
 This means Compose UI components should be abstracted away from the framework they are enclosed in while still being compatible with both `RecyclerView` and `LazyColumn` at the same time. Equally important is the ability to switch between the two at runtime via feature flags, to enable A/B testing.
-![Diagram 2.png](https://developer.android.com/static/blog/assets/Diagram_2_a9c5775b7c_qwken.webp)
+![](https://developer.android.com/static/blog/assets/Diagram_2_a9c5775b7c_qwken.webp)
 
 While the new Compose items are natively compatible with `LazyColumn` and can be plugged into an uninterrupted composition tree, an interop API was created to slot them into a `RecyclerView` as well. This made it possible to roll out the `LazyColumn` setup under an A/B test side-by-side with `RecyclerView` --- reusing the same Compose items and polishing performance, without disrupting the rest of the team building and refining features.
 
@@ -195,7 +195,7 @@ The scale, complexity and sensitivity of Instagram to even the smallest regressi
 ## Pausable composition with LazyLayoutCacheWindows
 
 Pausable composition (enabled by default in [Compose 1.10](https://android-developers.googleblog.com/2025/12/whats-new-in-jetpack-compose-december.html)) allows expensive lazy-list items to be composed incrementally across frames to prevent jank. When paired with [**LazyLayoutCacheWindow**](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/layout/LazyLayoutCacheWindow.md.txt) (added in [Compose 1.9](https://developer.android.com/blog/posts/whats-new-in-the-jetpack-compose-december-release.md.txt)), the combination significantly improves scroll smoothness. In recent internal testing at Meta, combining Pausable composition with a one-viewport `LazyLayoutCacheWindow` reduced large frame drops per minute (LFDs/m) by about 13% compared with vanilla Compose. Cache Window on its own reduced it by about 8% against the same baseline. LFDs/m is an internal metric Meta uses to track noticeable stutters while scrolling.
-![Quote-Fabio.jpg](https://developer.android.com/static/blog/assets/Quote_Fabio_a38b8669d9_12HbdB.webp)
+![](https://developer.android.com/static/blog/assets/Quote_Fabio_a38b8669d9_12HbdB.webp)
 
 <br />
 

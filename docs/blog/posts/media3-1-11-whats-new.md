@@ -32,7 +32,7 @@ Player(
 ```
 
 The `Player` Composable also integrates `FocusRequester` support, enabling seamless D-pad and keyboard navigation on Android TV, foldables, and desktop environments.
-![player_video.png](https://developer.android.com/static/blog/assets/player_video_98aaa49b87_Zy2iwt.webp) Example for a Composable Player with customized controls
+![](https://developer.android.com/static/blog/assets/player_video_98aaa49b87_Zy2iwt.webp) Example for a Composable Player with customized controls
 
 ### Gestures and playback speed control
 
@@ -47,7 +47,7 @@ The new `ShortFormPlayerScreen` in `demo-compose` shows this in action, a vertic
 ### MiniController
 
 A new `MiniController` Composable in `media3-ui-compose-material3` provides a compact playback bar displaying the current item's title, artist, artwork, and progress alongside play/pause controls. As all our default Composables in `media3-ui-compose-material3`, the `MiniController` supports Material3 Dynamic Color integration, allowing it to automatically adapt to the user's wallpaper theme.This is ideal for persistent bottom-sheet or mini-player affordances, for example while the user browses content or during active Cast sessions.
-![mini_player.png](https://developer.android.com/static/blog/assets/mini_player_642c57d3da_24a76l.webp) The Media3 MiniController showing album art, media metadata and basic controls
+![](https://developer.android.com/static/blog/assets/mini_player_642c57d3da_24a76l.webp) The Media3 MiniController showing album art, media metadata and basic controls
 
 ### Expanded state holders for metadata and errors
 
@@ -91,7 +91,7 @@ fun TopAppBarWithCast() {
   }
 }
 ```
-![cast_button_2.png](https://developer.android.com/static/blog/assets/cast_button_2_196135917f_Z1r52Rb.webp) Media3 media route button in an app launching the default output switcher dialog
+![](https://developer.android.com/static/blog/assets/cast_button_2_196135917f_Z1r52Rb.webp) Media3 media route button in an app launching the default output switcher dialog
 
 ## Core playback and session enhancements
 
@@ -100,7 +100,7 @@ fun TopAppBarWithCast() {
 [Eclipsa Video](https://developer.android.com/blog/posts/eclipsa-video-hdr-that-looks-right-on-every-screen.md.txt) promises a more consistent HDR experience across devices, with a consistent baseline HDR white, adaptive headroom depending on the screen and the surroundings, ensuring the creative intent is preserved on all devices.
 
 ExoPlayer now supports playback of the necessary HAGC (ST 2094-50) timed metadata for progressive media (MP4, Matroska). The player automatically merges HAGC metadata tracks with the associated video track and delivers the metadata out-of-band to the decoder on API 37+ devices. On older devices, ExoPlayer seamlessly falls back to providing a standard HDR playback experience without the adjustments.
-![eclipsa.png](https://developer.android.com/static/blog/assets/eclipsa_90a4444436_Z12VbAb.webp) Illustration to show benefits of Eclipsa Video HDR, like more consistent color contract
+![](https://developer.android.com/static/blog/assets/eclipsa_90a4444436_Z12VbAb.webp) Illustration to show benefits of Eclipsa Video HDR, like more consistent color contract
 
 ### New Ktor HTTP client extension
 

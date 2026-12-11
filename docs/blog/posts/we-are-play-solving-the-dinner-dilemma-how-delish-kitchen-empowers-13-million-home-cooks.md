@@ -16,12 +16,12 @@ source: md.txt
 **You went from making websites in middle school to creating one of Japan's leading recipe apps. What inspired that leap and sparked the idea for DELISH KITCHEN?**
 
 I've loved the internet since I was a kid and always dreamed of creating my own online service. After working on mobile games, I discovered the huge potential for video content on mobile. That's when the spark for [DELISH KITCHEN](https://play.google.com/store/apps/details?id=tv.every.delishkitchen&gl=jp) happened. I was working on new services related to food and saw that people were really struggling with deciding what to make every day. I felt this myself when I used to bake as it was difficult to understand recipes from only text and pictures. I wanted to solve that daily problem for people, and I knew video was the way to do it and make their lives happier.
-![delish1.png](https://developer.android.com/static/blog/assets/delish1_10286f0353_1QwFat.webp)
+![](https://developer.android.com/static/blog/assets/delish1_10286f0353_1QwFat.webp)
 
 **What is the core mission behind DELISH KITCHEN and how does it make life easier for your users?**
 
 The biggest struggle for people who cook every day is deciding what to make. My mission is to solve that problem and make people happier every day. For beginners, we show them that cooking is easier than they thought. For experienced cooks, we make it easy to find what to make today. We have 55,000 recipes, and we also suggest the entire meal, or "KONDATE," so they don't have to think about pairing a main dish with a side.
-![delish2.png](https://developer.android.com/static/blog/assets/delish2_728873c7b4_1c2Xew.webp)
+![](https://developer.android.com/static/blog/assets/delish2_728873c7b4_1c2Xew.webp)
 
 **How has Google Play helped you reach and grow with such a large audience?**
 

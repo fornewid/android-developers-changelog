@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/performance/memory/guide/webview-memory
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/performance/memory/guide/llms.txt
+
 WebView is a powerful component that allows you to display web content within
 your Android application. However, because it's essentially a full-featured
 browser engine (Chromium), it has a significant memory footprint and a complex
@@ -18,7 +20,11 @@ across different processes:
 1. **Browser process (the app process)** : This is your application's main process. It contains the Java `WebView` object and the "browser" part of the Chromium engine. This process manages the UI, network requests, and GPU rendering (integrated directly with the Android HWUI rendering pipeline). Unlike Chrome, WebView does not have a separate GPU process.
 2. **Renderer process**: This process is responsible for parsing HTML, executing JavaScript, and layout. It is isolated from the rest of the system for security. Currently, apps just get one renderer process for all WebViews (except for a few rare special cases), unlike Chrome which often uses separate renderer processes for different sites.
 
-![WebView Architecture](https://developer.android.com/static/topic/performance/memory/guide/images/webview-memory/architecture.png)
+![WebView multi-process architecture showing the app's browser process
+containing the WebView Java object, native library, and Compositor / Skia
+connected in-process, communicating using Mojo IPC and shared-memory display
+lists with the sandboxed renderer process containing the Blink and V8
+engines.](https://developer.android.com/static/topic/performance/memory/guide/images/webview-memory/architecture.svg)
 
 ### Why this matters for memory
 
@@ -41,10 +47,11 @@ renderer process) is Chrome DevTools.
 
 1. Enable WebView debugging in your app:
 
-       // NOTE: In production, this should be gated behind a developer setting
-       // or only enabled for debuggable builds to prevent reverse engineering.
-       WebView.setWebContentsDebuggingEnabled(true);
-
+   ```java
+   // NOTE: In production, this should be gated behind a developer setting
+   // or only enabled for debuggable builds to prevent reverse engineering.
+   WebView.setWebContentsDebuggingEnabled(true);
+   ```
 2. Connect your device via USB.
 
 3. Open Chrome on your host machine and navigate to
@@ -70,15 +77,18 @@ To identify the correct renderer PID when multiple WebViews are active:
 
 1. **Use `dumpsys activity`**:
 
-       adb shell dumpsys activity processes <your_package_name>
+   ```bash
+   adb shell dumpsys activity processes <your_package_name>
+   ```
 
    Look for the `mConnections` section. You will see a `ConnectionRecord`
    linking your app to a `SandboxedProcessService`. The PID of that process is
    your renderer. *Example:*
 
-       mConnections:
-         - ConnectionRecord{... com.android.memorylab/org.chromium.content.app.SandboxedProcessService0:0 ...}
-
+   ```text
+   mConnections:
+     - ConnectionRecord{... com.android.memorylab/org.chromium.content.app.SandboxedProcessService0:0 ...}
+   ```
 2. **Check Process Names** : Renderer processes are usually named
    `com.google.android.webview:sandboxed_processX` or similar. If only one app
    is using a WebView, there will likely be only one.
@@ -107,39 +117,46 @@ as it will be cleaned up when the Activity itself is garbage collected.
 
 > > [!NOTE]
 > > **Note:** The example measurements below were collected on a **Google Pixel 10
-> > Pro Fold** (rango). Memory numbers and process names may vary slightly across different devices, Android versions, or even subsequent runs on the same device.
+> > Pro Fold**. Memory numbers and process names may vary slightly across different devices, Android versions, or even subsequent runs on the same device.
 >
 ### Exercise 1: observing the multi-process footprint
 
 1. Launch **MemoryLab** and take a baseline measurement of your app's memory:
 
-       adb shell dumpsys meminfo com.android.memorylab
+   ```bash
+   adb shell dumpsys meminfo com.android.memorylab
+   ```
 
-   *Sample baseline (rango):* `TOTAL PSS: 18915 KB`
+   *Sample baseline (Pixel 10 Pro Fold):* `TOTAL PSS: 18915 KB`
 2. Tap **Launch WebView (Normal)**.
 
 3. In the WebView, tap **Allocate JS Memory (1000 DIVs)** several times.
 
 4. Check the app's memory again:
 
-       adb shell dumpsys meminfo com.android.memorylab
-
+   ```bash
+   adb shell dumpsys meminfo com.android.memorylab
+   ```
 5. Observe that the memory in your app process doesn't increase significantly
    compared to the baseline! This is because the DOM elements are in the
    **Renderer Process**.
 
 6. Find the renderer process:
 
-       adb shell ps -A | grep webview | grep sandboxed
+   ```bash
+   adb shell ps -A | grep webview | grep sandboxed
+   ```
 
    *Example output:*
 
-       u0_i9002     14227  1087    1632732 135880 do_epoll_wait       0 S com.google.android.webview:sandboxed_process0
-
+   ```text
+   u0_i9002     14227  1087    1632732 135880 do_epoll_wait       0 S com.google.android.webview:sandboxed_process0
+   ```
 7. Check the memory of the renderer process (using its PID):
 
-       adb shell dumpsys meminfo 14227
-
+   ```bash
+   adb shell dumpsys meminfo 14227
+   ```
 8. Observe the high **TOTAL** PSS of the renderer process. In our sample run,
    it jumped to **\~55MB** after a few allocations. Note that JavaScript
    allocations (handled by the V8 engine) typically contribute to the **Private
@@ -160,30 +177,34 @@ leaking it is very costly.
 3. Tap the button 4 times.
 4. Check the number of `WebView` instances in your app:
 
-       adb shell dumpsys meminfo com.android.memorylab
+   ```bash
+   adb shell dumpsys meminfo com.android.memorylab
+   ```
 
    Look for the **Objects** section at the bottom. You will see the count for
    `WebViews` has increased to 4.
 
-   *Sample output (4 leaked instances) on rango:*
+   *Sample output (4 leaked instances) on Pixel 10 Pro Fold:*
 
-        Objects
-                  Views:       51         ViewRootImpl:        5
-            AppContexts:       14           Activities:        5
-                 Assets:       38        AssetManagers:        0
-          Local Binders:       55        Proxy Binders:       77
-          Parcel memory:       41         Parcel count:       68
-       Death Recipients:        3             WebViews:        4
-
+   ```text
+    Objects
+              Views:       51         ViewRootImpl:        5
+        AppContexts:       14           Activities:        5
+             Assets:       38        AssetManagers:        0
+      Local Binders:       55        Proxy Binders:       77
+      Parcel memory:       41         Parcel count:       68
+   Death Recipients:        3             WebViews:        4
+   ```
 5. Capture a heap dump and use **AHAT** to find the leak. If you don't have
    `ahat` in your path, you can build it from the Android tree:
 
-       # Dump heap from device
-       adb shell am dumpheap com.android.memorylab /data/local/tmp/heap.hprof
-       adb pull /data/local/tmp/heap.hprof
-       # Run ahat using the built JAR (found in out/host/linux-x86/framework/)
-       java -jar out/host/linux-x86/framework/ahat.jar -p 8888 heap.hprof
-
+   ```bash
+   # Dump heap from device
+   adb shell am dumpheap com.android.memorylab /data/local/tmp/heap.hprof
+   adb pull /data/local/tmp/heap.hprof
+   # Run ahat using the built JAR (found in out/host/linux-x86/framework/)
+   java -jar out/host/linux-x86/framework/ahat.jar -p 8888 heap.hprof
+   ```
 6. In the AHAT web interface (`localhost:8888`), click on the **allocations**
    link (or **sites**) in the top menu to see the overall memory usage.
 
@@ -201,4 +222,4 @@ leaking it is very costly.
 
 *** ** * ** ***
 
-**[← Native](https://developer.android.com/topic/performance/memory/guide/native-memory) \| [↑ Up](https://developer.android.com/topic/performance/memory/guide) \| [App code →](https://developer.android.com/topic/performance/memory/guide/app-code)**
+**[← Native](https://developer.android.com/topic/performance/memory/guide/native-memory.md.txt) \| [↑ Up](https://developer.android.com/topic/performance/memory/guide.md.txt) \| [App code →](https://developer.android.com/topic/performance/memory/guide/app-code.md.txt)**

@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer/preview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Display Glasses [](https://developer.android.com/develop/xr/devices#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Display Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -17,7 +19,7 @@ previews give you a live, interactive rendering of your Jetpack Compose Glimmer
 UI components directly within Android Studio. These previews eliminate the need
 to continuously build and run your app on an emulator or physical device for
 every small UI change, dramatically accelerating your development cycle.
-[![](https://developer.android.com/static/images/picto-icons/plus.svg) See also If you are new to composable previews in Android development, see the general Compose documentation.](https://developer.android.com/develop/ui/compose/tooling/previews)
+[![](https://developer.android.com/static/images/picto-icons/plus.svg) See also If you are new to composable previews in Android development, see the general Compose documentation.](https://developer.android.com/develop/ui/compose/tooling/previews.md.txt)
 
 ## Preview Jetpack Compose Glimmer UI components
 

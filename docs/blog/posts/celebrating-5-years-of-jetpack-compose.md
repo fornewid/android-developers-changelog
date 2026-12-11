@@ -18,17 +18,17 @@ When we officially announced the 1.0 release, we promised a simpler, faster, and
 ## History
 
 Over the last five years, Compose has grown steadily. In the [early days](https://www.youtube.com/watch?v=VsStyq4Lzxo), we explored showing you how to build layouts with the basic Box, Row, and Column. Today, we've expanded Compose to work not just on mobile devices, but to other form factors such as [Compose for TV](https://developer.android.com/training/tv/playback/compose.md.txt), [WearOS](https://developer.android.com/training/wearables/compose.md.txt?version=3), [Glance for Widgets](https://developer.android.com/develop/ui/compose/glance.md.txt), and even display glasses with [Jetpack Compose Glimmer](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer).
-![jetpack_compose_everywhere.png](https://developer.android.com/static/blog/assets/jetpack_compose_everywhere_644011c17b_ZJ50HN.webp)
+![](https://developer.android.com/static/blog/assets/jetpack_compose_everywhere_644011c17b_ZJ50HN.webp)
 
 We recorded an Android Developers Backstage episode with [Clara Bayarri](https://uk.linkedin.com/in/clara-bayarri-815b7333), Engineering Lead for Jetpack, and two former leads of the team, [Romain Guy](https://www.romainguy.dev/) and [Chet Haase](https://www.chethaase.com/), along with [Tor Norbye](https://www.linkedin.com/in/tor-norbye), Senior Engineering Director. In this episode, they discuss the history of Compose and the early days of development.
-[Video](https://www.youtube.com/watch?v=HEqXwUm6vd0) ![timeline.png](https://developer.android.com/static/blog/assets/timeline_abf1093a92_Z1fhHJr.webp) Compose highlights over the years
+[Video](https://www.youtube.com/watch?v=HEqXwUm6vd0) ![](https://developer.android.com/static/blog/assets/timeline_abf1093a92_Z1fhHJr.webp) Compose highlights over the years
 
 ## Looking back
 
 The beginnings of Compose were very different from what you know today. Two projects were happening in parallel inside the Android team.
 
 At the time, the Views toolkit team was thinking of unbundling the UI Toolkit into a library to help with development speed, and make it easier for developers to adopt and control updates. Meanwhile, a team was working on a novel idea to build declarative layouts by embedding XML inside Kotlin, which looked something like this:
-![jetpack_compose_early_code.png](https://developer.android.com/static/blog/assets/jetpack_compose_early_code_cf4e4e9b15_19TN5F.webp)
+![](https://developer.android.com/static/blog/assets/jetpack_compose_early_code_cf4e4e9b15_19TN5F.webp)
 
 Those two efforts merged to produce what you know today - a fully declarative UI Toolkit that utilizes the power of a compiler plugin, runtime, and Kotlin:
 
@@ -60,7 +60,7 @@ One of our favorite memories is the Android Dev Challenge. We challenged the com
 [Video](https://www.youtube.com/watch?v=9AAmOcgdA2s)
 
 Compose has continued to evolve, from launching with a set of Material 2 components to now supporting [Material 3 Expressive](https://m3.material.io/blog/building-with-m3-expressive).
-![material2.png](https://developer.android.com/static/blog/assets/material2_dea8334b65_13EEm4.webp) Material 2 in Compose
+![](https://developer.android.com/static/blog/assets/material2_dea8334b65_13EEm4.webp) Material 2 in Compose
 
 ## Looking ahead
 
@@ -75,12 +75,12 @@ Over the years, you've inspired us with creative examples of how you've used Com
 We've really enjoyed following our most beloved newsletters from [JetpackCompose.app's Dispatch](https://www.jetpackcompose.app/newsletter), [AndroidWeekly](https://androidweekly.net/), to [jetc](https://jetc.dev/) - helping Android Developers stay up-to-date with the latest in the world of Compose and Android.
 
 Another standout contributor is [sinasamaki](https://www.sinasamaki.com/). They've created many delightful experiences using Compose, such as this fun ribbon modifier and the glitchy effect:
-![ribbon_modifier_sinasamaki.gif](https://developer.android.com/static/blog/assets/ribbon_modifier_sinasamaki_78f5da0296_1Ef1AY.webp)
+![](https://developer.android.com/static/blog/assets/ribbon_modifier_sinasamaki_78f5da0296_1Ef1AY.webp)
 
 [Saket Narayan](https://github.com/saket) has also always been an inspiration when it comes to creating useful tools for Compose, such as [telephoto](https://github.com/saket/telephoto), a library featuring support for pan and zoom gestures and automatic sub-sampling of large images, or the latest library, [Touch Robot](https://github.com/saket/touch-robot), which allows you to easily test interaction animations:
 
 |---|---|
-| ```kotlin paparazzi.gif(end = 3_000) { DebitCard( Modifier.testTag("card") ) val touchRobot = rememberTouchRobot() LaunchedEffect(Unit) { touchRobot.onNode(hasTestTag("card")).performGesture { draw( path = createAndroidHeadPath(), duration = 3.seconds, ) } } } /** A path drawing the Android head. */ fun createAndroidHeadPath(bounds: Rect): Path = TODO() ``` | ![saket_touch_robot.gif](https://developer.android.com/static/blog/assets/saket_touch_robot_2618c77371_1L9CMp.webp) |
+| ```kotlin paparazzi.gif(end = 3_000) { DebitCard( Modifier.testTag("card") ) val touchRobot = rememberTouchRobot() LaunchedEffect(Unit) { touchRobot.onNode(hasTestTag("card")).performGesture { draw( path = createAndroidHeadPath(), duration = 3.seconds, ) } } } /** A path drawing the Android head. */ fun createAndroidHeadPath(bounds: Rect): Path = TODO() ``` | ![](https://developer.android.com/static/blog/assets/saket_touch_robot_2618c77371_1L9CMp.webp) |
 
 [Jake Wharton](https://jakewharton.com/), who has used Compose in innovative ways (like [molecule](https://github.com/cashapp/molecule), and even building UI with Compose for the terminal with [mosaic](https://github.com/JakeWharton/mosaic)). Chris Banes, who has built many Compose libraries over the years, with our most recent favourite - [Haze](https://github.com/chrisbanes/haze) for background blurring, and many of the [Android Google Developer Experts](https://developers.google.com/community/experts) like [Akshay Chordiya](https://github.com/AkshayChordiya), [Huyen Tue Dao](https://www.randomlytyping.com/), and [Katie Barnett](https://katiebarnett.dev/), who've contributed to the success of Compose. But this is not about selecting individuals - there have been so many great contributors to the Compose codebase, and many of you continue to inspire us with your fun examples, libraries, and in-depth talks. Without the community, Jetpack Compose wouldn't be as successful as it is today.
 
@@ -118,6 +118,13 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/loryn-hairston) ![View Loryn Hairston's profile](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp) ![View Loryn Hairston's profile](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)
 Continue reading
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [![View Fahd Imtiaz's profile](https://developer.android.com/static/blog/assets/Fahd_Imtiaz_259fcb7c47_Z2vO4ST.webp)](https://developer.android.com/blog/authors/fahd-imtiaz.md.txt)[![View Loryn Hairston's profile](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)](https://developer.android.com/blog/authors/loryn-hairston.md.txt) 22 Sep 2026 22 Sep 2026 ![](https://developer.android.com/static/blog/assets/Googlebook_Blog_Strapi_4a4a7d3291_Z1ReCnu.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Land your apps on Googlebook with adaptive development](https://developer.android.com/blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md.txt)
@@ -135,20 +142,6 @@ Continue reading
   [arrow_forward](https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-august-26-release.md.txt) Today, the Jetpack Compose August '26 release is stable!
   [Nick Butcher](https://developer.android.com/blog/authors/nick-butcher.md.txt) • 5 min read
   - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-- 3 Authors 11 Aug 2026 11 Aug 2026 ![](https://developer.android.com/static/blog/assets/Strapi_2ca09e764b_1JLHid.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Enhance your app for the new Pixel lineup: Unveiled at Made by Google](https://developer.android.com/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md.txt) With the introduction of the Pixel 11 Pro Fold, Pixel Watch 5, and the entire Pixel family, users are moving seamlessly across diverse screen sizes, unique postures, and intelligent experiences.
-  [Fahd Imtiaz](https://developer.android.com/blog/authors/fahd-imtiaz.md.txt), [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) • 4 min read
-  - [#Wear OS 7](https://developer.android.com/blog/topics/wear-os-7.md.txt)
-  - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
-  - [#Adaptive development](https://developer.android.com/blog/topics/adaptive-development.md.txt)
-  - [#Gemini Nano 4](https://developer.android.com/blog/topics/gemini-nano-4.md.txt)
-  - [#ML Kit Prompt API](https://developer.android.com/blog/topics/ml-kit-prompt-api.md.txt)
-  - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-  - +5 ↩
 Stay in the loop
 
 

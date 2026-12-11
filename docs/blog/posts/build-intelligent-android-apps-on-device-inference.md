@@ -21,12 +21,12 @@ Building intelligent on-device features refers to the ability to process prompts
 - No additional cloud inference **cost**, since everything runs on the user's hardware
 
 With the benefits of on-device in mind, we identified three features to add in Jetpacker that can improve the user experience: summarizing trip itineraries, managing expenses, and capturing voice notes.
-![Screenshot 2026-07-02 at 12.57.08 PM.png](https://developer.android.com/static/blog/assets/Screenshot_2026_07_02_at_12_57_08_PM_808698b355_Z1NjPd8.webp) On-device features in Jetpacker: Summarizing trip itineraries, managing expenses, and voice notes.
+![](https://developer.android.com/static/blog/assets/Screenshot_2026_07_02_at_12_57_08_PM_808698b355_Z1NjPd8.webp) On-device features in Jetpacker: Summarizing trip itineraries, managing expenses, and voice notes.
 
 ### High quality tailored summarization of short texts
 
 The itinerary screen gives users a quick overview of all activities for a given trip. Since this screen contains a lot of information, it can quickly become overwhelming. To help users prepare without feeling overwhelmed, we can add a **'Get ready for your trip'** section at the top.
-![Screenshot_20260702_111934.png](https://developer.android.com/static/blog/assets/Screenshot_20260702_111934_b931d91d9d_ZMduAm.webp) The romantic Paris trip is summarized as a classic Parisian adventure blending art, sights, and delicious food. A tip and some useful phrases are also added.
+![](https://developer.android.com/static/blog/assets/Screenshot_20260702_111934_b931d91d9d_ZMduAm.webp) The romantic Paris trip is summarized as a classic Parisian adventure blending art, sights, and delicious food. A tip and some useful phrases are also added.
 
 By inputting a trip itinerary and asking an LLM to summarize it, we can generate a quick summary of the trip along with packing tips and useful local phrases. This is a great use case for an on-device model for several reasons:
 
@@ -39,7 +39,7 @@ To build with on-device, we use **Gemini Nano** , Google's most efficient model 
 Using ML Kit's**Prompt API**, we can take advantage of Gemini Nano 4's new model capabilities to prototype our on-device features. We'll create a prompt that includes the itinerary of a trip and ask the model to generate a summary along with any preparation tips.
 
 Finding the optimal prompt usually requires some iteration, and the AICore app is perfect for this step in the process. After opting into the [developer preview option for AICore](https://developers.google.com/ml-kit/genai/aicore-dev-preview), we can download preview models such as Gemini Nano 4 to test prompts and see the model's expected outputs. With a few iterations on the prompt, we were able to improve the speed of the response from 13 seconds to under 2 seconds! Check out the final code implementation and prompt here.
-![Screen Recording 2026-07-02 at 12.28.51 PM (1) (1)_compressed.gif](https://developer.android.com/static/blog/assets/Screen_Recording_2026_07_02_at_12_28_51_PM_1_1_compressed_dfe3f28d2a_2so6gH.webp) The first iteration of our prompt generated way too many tokens, and optimizing it helped keep responses quick and to the point.
+![](https://developer.android.com/static/blog/assets/Screen_Recording_2026_07_02_at_12_28_51_PM_1_1_compressed_dfe3f28d2a_2so6gH.webp) The first iteration of our prompt generated way too many tokens, and optimizing it helped keep responses quick and to the point.
 
 ### Local processing for sensitive user input
 
@@ -91,7 +91,7 @@ val parsedReceipt: ParsedReceipt? = response.candidates.firstOrNull()?.response
 ### Multimodal input
 
 Lastly, to help users record audio memos during the trip, let's build a fully on-device voice notes feature. Using [ML Kit's Speech Recognition API](https://developers.google.com/ml-kit/genai/speech-recognition/android), we'll enable users to record short voice notes that are automatically transcribed to text. With the transcribed text, we'll use ML Kit's Prompt API to identify which trip activity is associated with the recorded voice note, letting users easily recap their trip as they scroll through the trip's itinerary.
-![Screenshot_20260702_115529.png](https://developer.android.com/static/blog/assets/Screenshot_20260702_115529_506ad03837_Z25D1iW.webp) The Roman holiday itinerary shows voice note extracts.
+![](https://developer.android.com/static/blog/assets/Screenshot_20260702_115529_506ad03837_Z25D1iW.webp) The Roman holiday itinerary shows voice note extracts.
 
 The [**ML Kit GenAI Speech Recognition API**](https://developers.google.com/ml-kit/genai/speech-recognition/android) allows you to transcribe audio content to text fully on-device using two distinct modes. **Basic mode** uses a traditional on-device speech recognition model and is available on most Android devices with API level 31 and higher. **Advanced mode** uses Gemini Nano to offer broader language coverage and better quality, and is currently supported on Pixel 10 devices.
 

@@ -23,7 +23,7 @@ Here are the new features:
 - **Improved discoverability in Android Studio:** Previously, Wi-Fi pairing was difficult to find. Now, you simply enable wireless debugging on your phone and it will show in Android Studio's Device Manager.
 
 With ADB Wi-Fi 2.0, auto-connection success rates improved by 32% and connection speeds increased by 66% for 90% of connections.
-![adb-metric.png](https://developer.android.com/static/blog/assets/adb_metric_28f66239c0_15N6xk.webp)
+![](https://developer.android.com/static/blog/assets/adb_metric_28f66239c0_15N6xk.webp)
 
 ## Getting Started
 

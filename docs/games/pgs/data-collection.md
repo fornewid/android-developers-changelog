@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/data-collection
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 In May 2021, Google Play
 [announced the new Data safety section](https://android-developers.googleblog.com/2021/05/new-safety-section-in-google-play-will.html),
 which is a developer-provided disclosure for an app's data collection, sharing,
@@ -23,7 +25,7 @@ sharing, and security practices.
 ## How to use the information on this page
 
 This page lists the end-user data collected by only the latest version of the
-[Play Games Services SDKs](https://developer.android.com/games/pgs/downloads).
+[Play Games Services SDKs](https://developer.android.com/games/pgs/downloads.md.txt).
 
 We provide information about data collected automatically and data collected
 depending on your usage. Automatic collection means that the SDK collects

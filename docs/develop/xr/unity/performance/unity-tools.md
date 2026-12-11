@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unity/performance/unity-tools
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/performance/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -32,18 +34,20 @@ API](https://docs.unity3d.com/Packages/com.unity.xr.androidxr-openxr@1.0/manual/
 To get the best results, actively monitor these metrics while working on your
 app and tuning the performance:
 
-    AndroidXRPerformanceMetrics androidXRPerformanceMetrics = OpenXRSettings.Instance.GetFeature<AndroidXRPerformanceMetrics>();
+```c#
+AndroidXRPerformanceMetrics androidXRPerformanceMetrics = OpenXRSettings.Instance.GetFeature<AndroidXRPerformanceMetrics>();
 
-    string values = "";
+string values = "";
 
-    if (m_Display != null && androidXRPerformanceMetrics != null && androidXRPerformanceMetrics.supportedMetricPaths != null)
-      foreach (var metric in androidXRPerformanceMetrics.supportedMetricPaths)
-      {
-        float stat;
-        XRStats.TryGetStat(m_Display, metric, out stat);
+if (m_Display != null && androidXRPerformanceMetrics != null && androidXRPerformanceMetrics.supportedMetricPaths != null)
+  foreach (var metric in androidXRPerformanceMetrics.supportedMetricPaths)
+  {
+    float stat;
+    XRStats.TryGetStat(m_Display, metric, out stat);
 
-        values += string.Format("{0}: {1:F2}\n", metric, stat);
-      }
+    values += string.Format("{0}: {1:F2}\n", metric, stat);
+  }
+```
 
 ## Specify a Display Refresh Rate
 
@@ -74,8 +78,8 @@ calls and lets you step through them to understand rendering behavior.
 ### Benefits
 
 - Identify rendering bottlenecks and unexpected draw calls.
-- Verify that the [SRP Batcher](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings#enable-srp-batcher) is working correctly (look for "RenderLoopNewBatcher" entries).
-- Check [GPU Resident Drawer](https://developer.android.com/develop/xr/unity/performance/gpu-rendering#gpu-resident-drawer) batching (look for "Hybrid Batch Group" entries).
+- Verify that the [SRP Batcher](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings.md.txt#enable-srp-batcher) is working correctly (look for "RenderLoopNewBatcher" entries).
+- Check [GPU Resident Drawer](https://developer.android.com/develop/xr/unity/performance/gpu-rendering.md.txt#gpu-resident-drawer) batching (look for "Hybrid Batch Group" entries).
 - Understand the order of rendering operations.
 
 ### Enable this feature

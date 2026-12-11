@@ -50,10 +50,10 @@ The core vitals include user-perceived crash rate, ANR rate, excessive battery u
 ## User-Perceived ANR Rate
 
 You can use the [Android Vitals ANR dashboard](https://play.google.com/console/developers/app/vitals/metrics/details?metric=USER_PERCEIVED_ANRS&days=28), to see stack traces of issues that occur in the field and get insights and recommendations on how to fix the issue.
-![crashesAnrs.png](https://developer.android.com/static/blog/assets/crashes_Anrs_3436f1007a_Z1uwSFl.webp)
+![](https://developer.android.com/static/blog/assets/crashes_Anrs_3436f1007a_Z1uwSFl.webp)
 
 You can drill down into a specific ANR that occurred, to see the stack trace as well as insights on what might be causing the issue.
-![insights.png](https://developer.android.com/static/blog/assets/insights_d96436488b_2jEfjI.webp)
+![](https://developer.android.com/static/blog/assets/insights_d96436488b_2jEfjI.webp)
 
 Also, check out our [ANR guidance](http://goo.gle/fix-anr) to help you diagnose and fix the common scenarios where ANRs might occur.
 

@@ -83,8 +83,6 @@ intent extra.
 The following code snippet shows how to create and invoke the intent for
 creating a file:
 
-### Kotlin
-
 ```kotlin
 // Request code for creating a PDF document.
 const val CREATE_FILE = 1
@@ -100,26 +98,6 @@ private fun createFile(pickerInitialUri: Uri) {
         putExtra(DocumentsContract.EXTRA_INITIAL_URI, pickerInitialUri)
     }
     startActivityForResult(intent, CREATE_FILE)
-}
-```
-
-### Java
-
-```java
-// Request code for creating a PDF document.
-private static final int CREATE_FILE = 1;
-
-private void createFile(Uri pickerInitialUri) {
-    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-    intent.addCategory(Intent.CATEGORY_OPENABLE);
-    intent.setType("application/pdf");
-    intent.putExtra(Intent.EXTRA_TITLE, "invoice.pdf");
-
-    // Optionally, specify a URI for the directory that should be opened in
-    // the system file picker when your app creates the document.
-    intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, pickerInitialUri);
-
-    startActivityForResult(intent, CREATE_FILE);
 }
 ```
 
@@ -142,8 +120,6 @@ intent extra.
 The following code snippet shows how to create and invoke the intent for opening
 a PDF document:
 
-### Kotlin
-
 ```kotlin
 // Request code for selecting a PDF document.
 const val PICK_PDF_FILE = 2
@@ -159,25 +135,6 @@ fun openFile(pickerInitialUri: Uri) {
     }
 
     startActivityForResult(intent, PICK_PDF_FILE)
-}
-```
-
-### Java
-
-```java
-// Request code for selecting a PDF document.
-private static final int PICK_PDF_FILE = 2;
-
-private void openFile(Uri pickerInitialUri) {
-    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-    intent.addCategory(Intent.CATEGORY_OPENABLE);
-    intent.setType("application/pdf");
-
-    // Optionally, specify a URI for the file that should appear in the
-    // system file picker when it loads.
-    intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, pickerInitialUri);
-
-    startActivityForResult(intent, PICK_PDF_FILE);
 }
 ```
 
@@ -216,8 +173,6 @@ intent extra.
 The following code snippet shows how to create and invoke the intent for opening
 a directory:
 
-### Kotlin
-
 ```kotlin
 fun openDirectory(pickerInitialUri: Uri) {
     // Choose a directory using the system's file picker.
@@ -228,21 +183,6 @@ fun openDirectory(pickerInitialUri: Uri) {
     }
 
     startActivityForResult(intent, YOUR_REQUEST_CODE)
-}
-```
-
-### Java
-
-```java
-public void openDirectory(Uri uriToLoad) {
-    // Choose a directory using the system's file picker.
-    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-
-    // Optionally, specify a URI for the directory that should be opened in
-    // the system file picker when it loads.
-    intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, uriToLoad);
-
-    startActivityForResult(intent, YOUR_REQUEST_CODE);
 }
 ```
 
@@ -272,8 +212,6 @@ After the user has selected a file or directory using the system's file picker,
 you can retrieve the selected item's URI using the following code in
 [`onActivityResult()`](https://developer.android.com/reference/android/app/Activity.md.txt#onActivityResult(int,%20int,%20android.content.Intent)):
 
-### Kotlin
-
 ```kotlin
 override fun onActivityResult(
         requestCode: Int, resultCode: Int, resultData: Intent?) {
@@ -282,25 +220,6 @@ override fun onActivityResult(
         // The result data contains a URI for the document or directory that
         // the user selected.
         resultData?.data?.also { uri ->
-            // Perform operations on the document using its URI.
-        }
-    }
-}
-```
-
-### Java
-
-```java
-@Override
-public void onActivityResult(int requestCode, int resultCode,
-        Intent resultData) {
-    if (requestCode == YOUR_REQUEST_CODE
-            && resultCode == Activity.RESULT_OK) {
-        // The result data contains a URI for the document or directory that
-        // the user selected.
-        Uri uri = null;
-        if (resultData != null) {
-            uri = resultData.getData();
             // Perform operations on the document using its URI.
         }
     }
@@ -335,26 +254,17 @@ To preserve access to files across device restarts and create a better user
 experience, your app can "take" the persistable URI permission grant that the
 system offers, as shown in the following code snippet:
 
-### Kotlin
 
 ```kotlin
 val contentResolver = applicationContext.contentResolver
 
 val takeFlags: Int = Intent.FLAG_GRANT_READ_URI_PERMISSION or
-        Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
 // Check for the freshest data.
 contentResolver.takePersistableUriPermission(uri, takeFlags)
 ```
 
-### Java
-
-```java
-final int takeFlags = intent.getFlags()
-            & (Intent.FLAG_GRANT_READ_URI_PERMISSION
-            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-// Check for the freshest data.
-getContentResolver().takePersistableUriPermission(uri, takeFlags);
-```
+<br />
 
 > [!CAUTION]
 > **Caution:** Even after calling `takePersistableUriPermission()`, your app doesn't retain access to the URI if the associated document is moved or deleted. In those cases, you need to ask permission again to regain access to the URI.
@@ -364,7 +274,6 @@ getContentResolver().takePersistableUriPermission(uri, takeFlags);
 When you have the URI for a document, you gain access to its metadata. This
 snippet grabs the metadata for a document specified by the URI, and logs it:
 
-### Kotlin
 
 ```kotlin
 val contentResolver = applicationContext.contentResolver
@@ -375,7 +284,8 @@ fun dumpImageMetaData(uri: Uri) {
     // one row. There's no need to filter, sort, or select fields,
     // because we want all fields for one document.
     val cursor: Cursor? = contentResolver.query(
-            uri, null, null, null, null, null)
+        uri, null, null, null, null, null
+    )
 
     cursor?.use {
         // moveToFirst() returns false if the cursor has 0 rows. Very handy for
@@ -385,7 +295,7 @@ fun dumpImageMetaData(uri: Uri) {
             // Note it's called "Display Name". This is
             // provider-specific, and might not necessarily be the filename.
             val displayName: String =
-                    it.getString(it.getColumnIndex(OpenableColumns.DISPLAY_NAME))
+                it.getString(it.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME))
             Log.i(TAG, "Display Name: $displayName")
 
             val sizeIndex: Int = it.getColumnIndex(OpenableColumns.SIZE)
@@ -408,50 +318,7 @@ fun dumpImageMetaData(uri: Uri) {
 }
 ```
 
-### Java
-
-```java
-public void dumpImageMetaData(Uri uri) {
-
-    // The query, because it only applies to a single document, returns only
-    // one row. There's no need to filter, sort, or select fields,
-    // because we want all fields for one document.
-    Cursor cursor = getActivity().getContentResolver()
-            .query(uri, null, null, null, null, null);
-
-    try {
-        // moveToFirst() returns false if the cursor has 0 rows. Very handy for
-        // "if there's anything to look at, look at it" conditionals.
-        if (cursor != null && cursor.moveToFirst()) {
-
-            // Note it's called "Display Name". This is
-            // provider-specific, and might not necessarily be the filename.
-            String displayName = cursor.getString(
-                    cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
-            Log.i(TAG, "Display Name: " + displayName);
-
-            int sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE);
-            // If the size is unknown, the value stored is null. But because an
-            // int can't be null, the behavior is implementation-specific,
-            // and unpredictable. So as
-            // a rule, check if it's null before assigning to an int. This will
-            // happen often: The storage API allows for remote files, whose
-            // size might not be locally known.
-            String size = null;
-            if (!cursor.isNull(sizeIndex)) {
-                // Technically the column stores an int, but cursor.getString()
-                // will do the conversion automatically.
-                size = cursor.getString(sizeIndex);
-            } else {
-                size = "Unknown";
-            }
-            Log.i(TAG, "Size: " + size);
-        }
-    } finally {
-        cursor.close();
-    }
-}
-```
+<br />
 
 ### Open a document
 
@@ -464,7 +331,6 @@ stream.
 The following code snippet shows how to open a
 [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt) file given its URI:
 
-### Kotlin
 
 ```kotlin
 val contentResolver = applicationContext.contentResolver
@@ -472,7 +338,7 @@ val contentResolver = applicationContext.contentResolver
 @Throws(IOException::class)
 private fun getBitmapFromUri(uri: Uri): Bitmap {
     val parcelFileDescriptor: ParcelFileDescriptor =
-            contentResolver.openFileDescriptor(uri, "r")
+        contentResolver.openFileDescriptor(uri, "r") ?: throw FileNotFoundException()
     val fileDescriptor: FileDescriptor = parcelFileDescriptor.fileDescriptor
     val image: Bitmap = BitmapFactory.decodeFileDescriptor(fileDescriptor)
     parcelFileDescriptor.close()
@@ -480,18 +346,7 @@ private fun getBitmapFromUri(uri: Uri): Bitmap {
 }
 ```
 
-### Java
-
-```java
-private Bitmap getBitmapFromUri(Uri uri) throws IOException {
-    ParcelFileDescriptor parcelFileDescriptor =
-            getContentResolver().openFileDescriptor(uri, "r");
-    FileDescriptor fileDescriptor = parcelFileDescriptor.getFileDescriptor();
-    Bitmap image = BitmapFactory.decodeFileDescriptor(fileDescriptor);
-    parcelFileDescriptor.close();
-    return image;
-}
-```
+<br />
 
 > [!NOTE]
 > **Note:** You should complete this operation on a background thread, not the UI thread.
@@ -504,7 +359,6 @@ After you open the bitmap, you can display it in an
 The following code snippet shows how to open an InputStream object given its
 URI. In this snippet, the lines of the file are being read into a string:
 
-### Kotlin
 
 ```kotlin
 val contentResolver = applicationContext.contentResolver
@@ -525,23 +379,7 @@ private fun readTextFromUri(uri: Uri): String {
 }
 ```
 
-### Java
-
-```java
-private String readTextFromUri(Uri uri) throws IOException {
-    StringBuilder stringBuilder = new StringBuilder();
-    try (InputStream inputStream =
-            getContentResolver().openInputStream(uri);
-            BufferedReader reader = new BufferedReader(
-            new InputStreamReader(Objects.requireNonNull(inputStream)))) {
-        String line;
-        while ((line = reader.readLine()) != null) {
-            stringBuilder.append(line);
-        }
-    }
-    return stringBuilder.toString();
-}
-```
+<br />
 
 ### Edit a document
 
@@ -553,7 +391,6 @@ You can use the Storage Access Framework to edit a text document in place.
 The following code snippet overwrites the contents of the document represented
 by the given URI:
 
-### Kotlin
 
 ```kotlin
 val contentResolver = applicationContext.contentResolver
@@ -576,27 +413,7 @@ private fun alterDocument(uri: Uri) {
 }
 ```
 
-### Java
-
-```java
-private void alterDocument(Uri uri) {
-    try {
-        ParcelFileDescriptor pfd = getActivity().getContentResolver().
-                openFileDescriptor(uri, "w");
-        FileOutputStream fileOutputStream =
-                new FileOutputStream(pfd.getFileDescriptor());
-        fileOutputStream.write(("Overwritten at " + System.currentTimeMillis() +
-                "\n").getBytes());
-        // Let the document provider know you're done by closing the stream.
-        fileOutputStream.close();
-        pfd.close();
-    } catch (FileNotFoundException e) {
-        e.printStackTrace();
-    } catch (IOException e) {
-        e.printStackTrace();
-    }
-}
-```
+<br />
 
 ### Delete a document
 
@@ -606,17 +423,12 @@ contains
 [`SUPPORTS_DELETE`](https://developer.android.com/reference/android/provider/DocumentsContract.Document.md.txt#FLAG_SUPPORTS_DELETE),
 you can delete the document. For example:
 
-### Kotlin
 
 ```kotlin
 DocumentsContract.deleteDocument(applicationContext.contentResolver, uri)
 ```
 
-### Java
-
-```java
-DocumentsContract.deleteDocument(applicationContext.contentResolver, uri);
-```
+<br />
 
 ### Retrieve an equivalent media URI
 
@@ -654,7 +466,6 @@ provider.
 After the user makes a selection, use the URI in the results data to determine
 whether the file is virtual, as shown in the following code snippet:
 
-### Kotlin
 
 ```kotlin
 private fun isVirtualFile(uri: Uri): Boolean {
@@ -663,11 +474,11 @@ private fun isVirtualFile(uri: Uri): Boolean {
     }
 
     val cursor: Cursor? = contentResolver.query(
-            uri,
-            arrayOf(DocumentsContract.Document.COLUMN_FLAGS),
-            null,
-            null,
-            null
+        uri,
+        arrayOf(DocumentsContract.Document.COLUMN_FLAGS),
+        null,
+        null,
+        null
     )
 
     val flags: Int = cursor?.use {
@@ -682,74 +493,35 @@ private fun isVirtualFile(uri: Uri): Boolean {
 }
 ```
 
-### Java
-
-```java
-private boolean isVirtualFile(Uri uri) {
-    if (!DocumentsContract.isDocumentUri(this, uri)) {
-        return false;
-    }
-
-    Cursor cursor = getContentResolver().query(
-        uri,
-        new String[] { DocumentsContract.Document.COLUMN_FLAGS },
-        null, null, null);
-
-    int flags = 0;
-    if (cursor.moveToFirst()) {
-        flags = cursor.getInt(0);
-    }
-    cursor.close();
-
-    return (flags & DocumentsContract.Document.FLAG_VIRTUAL_DOCUMENT) != 0;
-}
-```
+<br />
 
 After you verify that the document is a virtual file, you can then coerce the
 file into an alternative MIME type, such as `"image/png"`. The following code
 snippet shows how to check whether a virtual file can be represented as an
 image, and if so, gets an input stream from the virtual file:
 
-### Kotlin
 
 ```kotlin
 @Throws(IOException::class)
 private fun getInputStreamForVirtualFile(
-        uri: Uri, mimeTypeFilter: String): InputStream {
+    uri: Uri,
+    mimeTypeFilter: String
+): InputStream {
 
     val openableMimeTypes: Array<String>? =
-            contentResolver.getStreamTypes(uri, mimeTypeFilter)
+        contentResolver.getStreamTypes(uri, mimeTypeFilter)
 
     return if (openableMimeTypes?.isNotEmpty() == true) {
         contentResolver
-                .openTypedAssetFileDescriptor(uri, openableMimeTypes[0], null)
-                .createInputStream()
+            .openTypedAssetFileDescriptor(uri, openableMimeTypes[0], null)
+            ?.createInputStream() ?: throw FileNotFoundException()
     } else {
         throw FileNotFoundException()
     }
 }
 ```
 
-### Java
-
-```java
-private InputStream getInputStreamForVirtualFile(Uri uri, String mimeTypeFilter)
-    throws IOException {
-
-    ContentResolver resolver = getContentResolver();
-
-    String[] openableMimeTypes = resolver.getStreamTypes(uri, mimeTypeFilter);
-
-    if (openableMimeTypes == null ||
-        openableMimeTypes.length < 1) {
-        throw new FileNotFoundException();
-    }
-
-    return resolver
-        .openTypedAssetFileDescriptor(uri, openableMimeTypes[0], null)
-        .createInputStream();
-}
-```
+<br />
 
 ## Additional resources
 

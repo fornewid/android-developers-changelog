@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/xr/devices
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 Android XR is a platform that supports a variety of XR devices. Each type of XR
 device has different capabilities that can support immersive and augmented
 experiences.
@@ -24,10 +26,10 @@ it to displays inside the headset.
 Android XR supports a variety of familiar tools and technologies to help you
 build immersive experiences for XR headsets:
 
-- [**Jetpack XR SDK**](https://developer.android.com/develop/xr/jetpack-xr-sdk): Use familiar Android APIs and frameworks. You can use Jetpack Compose for XR, Android Studio, the emulator, and your preferred 3D tools to create immersive experiences.
-- [**Unity**](https://developer.android.com/develop/xr/unity): Get full access to Unity's content production features, and bring apps from other platforms to Android XR. Promote smooth development with performance optimization tools, a large asset store, and a strong community.
-- [**OpenXR**](https://developer.android.com/develop/xr/openxr): Streamline development with OpenXR's royalty-free open standard. Build anywhere using a common set of APIs to develop XR apps that work across a range of devices.
-- [**WebXR**](https://developer.android.com/develop/xr/web): Use the power of web technologies to build XR experiences directly in a browser. WebXR makes extended reality available to anyone with a device and a supported web browser.
+- [**Jetpack XR SDK**](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt): Use familiar Android APIs and frameworks. You can use Jetpack Compose for XR, Android Studio, the emulator, and your preferred 3D tools to create immersive experiences.
+- [**Unity**](https://developer.android.com/develop/xr/unity.md.txt): Get full access to Unity's content production features, and bring apps from other platforms to Android XR. Promote smooth development with performance optimization tools, a large asset store, and a strong community.
+- [**OpenXR**](https://developer.android.com/develop/xr/openxr.md.txt): Streamline development with OpenXR's royalty-free open standard. Build anywhere using a common set of APIs to develop XR apps that work across a range of devices.
+- [**WebXR**](https://developer.android.com/develop/xr/web.md.txt): Use the power of web technologies to build XR experiences directly in a browser. WebXR makes extended reality available to anyone with a device and a supported web browser.
 
 ## Wired XR glasses
 
@@ -47,35 +49,40 @@ through the glass, with digital content overlaid on top.
 Android XR supports a variety of familiar tools and technologies to help you
 build immersive experiences for wired XR glasses:
 
-- [**Jetpack XR SDK**](https://developer.android.com/develop/xr/jetpack-xr-sdk): Use familiar Android APIs and frameworks. You can use Jetpack Compose for XR, Android Studio, the emulator, and your preferred 3D tools to create immersive experiences.
-- [**Unity**](https://developer.android.com/develop/xr/unity): Get full access to Unity's content production features, and bring apps from other platforms to Android XR. Promote smooth development with performance optimization tools, a large asset store, and a strong community.
-- [**OpenXR**](https://developer.android.com/develop/xr/openxr): Streamline development with OpenXR's royalty-free open standard. Build anywhere using a common set of APIs to develop XR apps that work across a range of devices.
-- [**WebXR**](https://developer.android.com/develop/xr/web): Use the power of web technologies to build XR experiences directly in a browser. WebXR makes extended reality available to anyone with a device and a supported web browser.
+- [**Jetpack XR SDK**](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt): Use familiar Android APIs and frameworks. You can use Jetpack Compose for XR, Android Studio, the emulator, and your preferred 3D tools to create immersive experiences.
+- [**Unity**](https://developer.android.com/develop/xr/unity.md.txt): Get full access to Unity's content production features, and bring apps from other platforms to Android XR. Promote smooth development with performance optimization tools, a large asset store, and a strong community.
+- [**OpenXR**](https://developer.android.com/develop/xr/openxr.md.txt): Streamline development with OpenXR's royalty-free open standard. Build anywhere using a common set of APIs to develop XR apps that work across a range of devices.
+- [**WebXR**](https://developer.android.com/develop/xr/web.md.txt): Use the power of web technologies to build XR experiences directly in a browser. WebXR makes extended reality available to anyone with a device and a supported web browser.
 
-## Audio glasses and display glasses
+## Intelligent eyewear
 
-![A stylized illustration of audio glasses or display glasses.](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg)
+![A stylized illustration of intelligent eyewear.](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg)
 
-Audio glasses and display glasses are types of intelligent eyewear that are
-lightweight and portable for all-day wear. With built-in speakers, a camera, and
-microphone; you can build intelligent and hands-free augmented experiences.
+Intelligent eyewear devices are lightweight and portable to support all-day
+wear. Experiences for these devices should help users in the right moments in
+their everyday life, whether they're on the go, at home, or at work. Intelligent
+eyewear has built-in speakers, a camera, and a microphone. Some intelligent
+eyewear devices also have a display, which are also referred to as *display
+glasses*.
 
-- **Additive color \& transparency**: Display glasses feature an additive display, where pure black renders as transparent. Darker colors are rendered by emitting less light, which effectively reduces their opacity.
-- **Mobility**: Both audio glasses and display glasses are lightweight and portable, letting the user wear them as they go about daily life.
-- **Inputs**: Primary inputs often include physical input such as a touchpad and voice input using the microphone array.
-- **AI first**: Audio glasses and display glasses provide a unique opportunity
-  for interaction design that combines a new, highly-contextual and personal
-  form factor with evolving AI patterns in a space that prioritizes both
-  comfort and user safety. Access the device's hardware and features,
+- **Mobility**: Intelligent eyewear is lightweight and portable, so the user can wear their glasses as they go about daily life.
+- **Inputs**: Primary inputs often include physical input such as a touchpad and voice input using the microphone.
+- **AI first**: Intelligent eyewear provides a unique opportunity for
+  interaction design that combines a new, highly-contextual and personal form
+  factor with evolving AI patterns. Access the device's hardware and features,
   including camera, microphone, and touchpad, to fully explore new interaction
   patterns between AI, your app, and the glasses.
 
-  Audio glasses and display glasses bring AI capabilities to the user's eyes
-  and ears. When [designing these experiences](https://developer.android.com/design/ui/ai-glasses), consider patterns that
-  recognize AI as an assistant with glanceable visuals.
+  Intelligent eyewear brings AI capabilities to users. When
+  [designing these experiences](https://developer.android.com/design/ui/ai-glasses), consider patterns that recognize AI as an
+  assistant with optional, glanceable visuals.
+- **Additive color \& transparency**: Display glasses feature an additive
+  display, where pure black renders as transparent. Darker colors are rendered
+  by emitting less light, which effectively reduces their opacity.
 
-### Supported tools and technologies for audio glasses and display glasses
+### Supported tools and technologies for intelligent eyewear
 
-The [**Jetpack XR SDK**](https://developer.android.com/develop/xr/jetpack-xr-sdk) includes all tools you need to build augmented
-experiences for audio glasses and display glasses. You can use [Jetpack Compose
-Glimmer](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer), Android Studio, [the emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/ai-glasses), and [ARCore for Jetpack XR](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore).
+The [**Jetpack XR SDK**](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt) includes all tools you need to build augmented
+experiences for intelligent eyewear. You can use Android Studio, [the
+emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/ai-glasses), [Jetpack Compose Glimmer](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer) for UI on display glasses, and
+[ARCore for Jetpack XR](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore.md.txt).

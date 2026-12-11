@@ -25,7 +25,7 @@ This page covers the following topics:
 
 - [How memory budgets work](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#over-budget-behavior): learn what happens when your app goes over its budget.
 - [Declare budgets in the Android manifest](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#declare-budgets-manifest): set steady-state budgets for each process state. This is the recommended approach.
-- [Runtime APIs](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#runtime-apis): query usage, tighten budgets at run time, and listen for memory pressure from Kotlin or Java.
+- [Runtime APIs](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#runtime-apis): query usage, tighten budgets at run time, and listen for memory pressure from Kotlin, Java, or C and C++.
 - [Calibrate, test, and release budgets](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#calibrate-test-release): find the right budget for your app, test it, and release it in stages.
 
 ## How memory budgets work
@@ -321,6 +321,9 @@ enclosing package budget. A process experiences memory pressure at runtime if it
 breaches either its process budget or the package budget, whichever threshold
 is reached first.
 
+> [!CAUTION]
+> **Caution:** If an existing app declares [`android:sharedUserId`](https://developer.android.com/guide/topics/manifest/manifest-element.md.txt#uid), declare per-process budgets inside `<processes>` and omit `<memory-budget>` elements directly under `<application>` in every package that shares the UID. To budget a package's default process, use a `<process>` element without the `android:process` attribute. If `<application>` sets a custom `android:process` name, specify that name on the `<process>` element instead. Package-level `<application>` budgets cap the shared UID as a whole, so one package's ceiling affects every other package sharing that UID.
+
 #### Isolate memory-intensive workflows
 
 Many apps combine frequent lightweight tasks with an occasional
@@ -443,12 +446,18 @@ app's primary scaling factor, and avoid combining both in the same clause.
 
 ### Specialize for device form factors
 
-When shipping an APK across phones, tablets, and Wear OS, use the
-`android:feature` attribute to adjust budgets for different hardware targets.
+When shipping an APK across multiple device categories, use the
+`android:feature` attribute to adjust budgets for different hardware targets:
 
-On Wear OS watches, RAM is constrained, and the app's UI and feature set is
-much simpler. You can declare a tighter budget specialized for the `watch`
-feature:
+- `watch`: Wear OS watches (`PackageManager.FEATURE_WATCH`).
+- `automotive`: Android Automotive OS vehicles (`PackageManager.FEATURE_AUTOMOTIVE`).
+- `leanback`: Android TV devices (`PackageManager.FEATURE_LEANBACK`).
+- `pc`: Desktop (PC) devices, including laptops, convertibles, and ChromeOS (`PackageManager.FEATURE_PC`, available starting in Android 18).
+- `xr`: Android XR headsets and wired XR glasses (`PackageManager.FEATURE_XR_API_SPATIAL` or `PackageManager.FEATURE_XR_API_OPENXR`, available starting in Android 18).
+
+For example, you can declare a tighter budget on Wear OS watches where RAM is
+constrained and the UI is simpler, while allowing a larger budget on desktop
+(PC) and Android XR devices that run multi-window or spatial workloads:
 
 ```xml
 <!-- General phone and tablet baseline -->
@@ -458,20 +467,71 @@ feature:
 <memory-budget
     android:maxMb="48"
     android:feature="watch" />
+
+<!-- Desktop (PC) and Android XR overrides (Android 18+) -->
+<memory-budget
+    android:maxMb="320"
+    android:feature="pc" />
+<memory-budget
+    android:maxMb="384"
+    android:feature="xr" />
 ```
+
+> [!NOTE]
+> **Note:** The `pc` and `xr` feature values are supported starting in Android 18. On Android 17 QPR2, clauses with unrecognized `android:feature` values are ignored and evaluation falls back to the preceding general budget clause.
+
+### Vary budgets by device RAM tier
+
+In Android 18 and higher, you can use the `android:maxDeviceRamMb` attribute to
+scale your app's memory budgets based on the device's total physical RAM. A
+clause with `android:maxDeviceRamMb` applies only on devices whose total system
+memory is less than or equal to the specified threshold in megabytes (MB).
+
+Because the [last applicable clause takes effect](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#resolution-rule), always
+declare your unconstrained baseline budget first, followed by RAM-tier overrides
+in descending order of `android:maxDeviceRamMb`:
+
+```xml
+<!-- Default foreground budget for devices with > 8 GB RAM -->
+<memory-budget android:maxMb="300" />
+
+<!-- Tighter foreground budget for devices with <= 8 GB RAM -->
+<memory-budget
+    android:maxMb="220"
+    android:maxDeviceRamMb="8192" />
+
+<!-- Most constrained foreground budget for devices with <= 4 GB RAM -->
+<memory-budget
+    android:maxMb="150"
+    android:maxDeviceRamMb="4096" />
+```
+
+On a 4 GB device, all three clauses are eligible because the device's total
+memory is within both `8192` and `4096`, so the last clause (`150` MB)
+takes effect. On an 8 GB device, the `4096` clause isn't eligible, so the
+`8192` clause (`220` MB) takes effect. On a 12 GB device, neither
+RAM-tier clause is eligible, so the unconstrained baseline (`300` MB)
+applies. If all declared clauses specify `android:maxDeviceRamMb` and none
+includes an unconstrained baseline, devices whose RAM exceeds every declared
+threshold remain unconstrained by a manifest budget.
+
+> [!NOTE]
+> **Note:** On devices running Android 17 QPR2 (API level 37.2), the manifest parser ignores `<memory-budget>` clauses that declare `android:maxDeviceRamMb` and falls back to your unconstrained baseline clauses.
 
 ### Resolution rule: last applicable clause takes effect
 
-When defining multiple `<memory-budget>` elements for an app or process, the
-system evaluates them in the order they appear in the manifest and enforces the
-*last applicable* budget clause.
+When defining multiple `<memory-budget>` elements for an application or
+process, a clause is eligible if its `android:state` is equal to or higher
+priority than the process's current state, its `android:feature` (if specified)
+matches the device, and its `android:maxDeviceRamMb` (if specified) is greater
+than or equal to the device's total system RAM.
 
-An omitted `android:state` defaults to `foreground`, which also cascades to
-`perceptible` and `background` unless overridden by a later clause for those
-states. Order clauses from `foreground` (or omitted `android:state`) to
-`perceptible` to `background`, and place `android:feature` overrides within the
-matching state group so a trailing omitted-state override doesn't shadow earlier
-`perceptible` or `background` clauses.
+The system evaluates eligible clauses in the order they are declared in the
+manifest, and the last applicable budget clause is the one that is enforced.
+Because the last applicable budget wins, ordering matters:
+
+- Place general baseline budgets before state-specific (`perceptible`, `background`) or form-factor (`android:feature`) overrides.
+- Within a given state or form factor, order `android:maxDeviceRamMb` clauses from largest RAM threshold to smallest (for example, unconstrained default first, then `8192`, then `4096`).
 
 ### XML attribute reference
 
@@ -485,12 +545,13 @@ memory from the Zygote).
 | `android:state` | Enum | `foreground` | The process state this budget applies to: `foreground`, `perceptible`, or `background`. If omitted, defaults to `foreground` and cascades to `perceptible` and `background` unless overridden by a later clause. |
 | `android:additionalMbPerDensity` | Integer (≥ 0) | `0` | Additional megabytes multiplied by the square of the [display density ratio](https://developer.android.com/guide/practices/screens_support.md.txt#density-independence) relative to `mdpi` (1.0x). |
 | `android:additionalBytesPerDisplayPixel` | Integer (≥ 0) | `0` | Additional bytes allocated per window pixel (`WindowMetrics.getBounds` width × height), useful for surface buffers and bitmaps. |
-| `android:feature` | String | Any | Restricts the clause to devices declaring specific hardware features: `watch`, `automotive`, or `leanback`. |
+| `android:feature` | String | Any | Restricts the clause to devices declaring specific hardware features: `watch`, `automotive`, `leanback`, `pc` (Android 18+), or `xr` (Android 18+). |
+| `android:maxDeviceRamMb` | Integer (≥ 0) | `0` (Any) | Restricts the clause to devices whose total system RAM is less than or equal to this value in MB. A value of `0` (or omitting the attribute) applies to any RAM capacity. Supported in Android 18 and higher. |
 
 ## Runtime APIs
 
-Alongside declarative `<memory-budget>` manifest clauses, Android provides a
-runtime SDK API for the following tasks:
+Alongside declarative `<memory-budget>` manifest clauses, Android provides
+runtime SDK and NDK APIs for the following tasks:
 
 - Validate candidate budgets behind remote configuration before committing them to `AndroidManifest.xml`, as described in [Release budgets in
   stages](https://developer.android.com/topic/performance/memory/app-memory-budgets#staged-rollout).
@@ -534,24 +595,26 @@ val packageBudgetBytes = budgetManager.packageBudgetBytes
 
 #### Dynamically set or clear budgets
 
-You can set a tighter budget at runtime to constrain memory during lightweight
-tasks, or clear it when the task finishes:
+Set a tighter budget at run time to constrain memory during lightweight tasks,
+or clear it when the task finishes:
 
 ```kotlin
-// Set a tighter dynamic budget on the current process (for example, 96 MB)
+// Set a tighter dynamic budget on the current process (for example, 96 MB).
 try {
     budgetManager.processBudgetBytes = 96L * 1024L * 1024L
 } catch (e: IllegalArgumentException) {
-    // Thrown if the budget is <= 0 or exceeds a manifest or system limit.
-    Log.e(TAG, "Requested budget exceeds manifest or system ceiling", e)
+    // Thrown if the budget is <= 0, or on Android 17 QPR2 (API level 37.2)
+    // if the budget exceeds a manifest or system memory limit.
+    Log.e(TAG, "Requested budget could not be applied", e)
 }
 
-// Clear the dynamic process budget to restore the manifest limit (or unconstrained baseline)
+// Clear the dynamic process budget to restore the manifest or system limit.
 budgetManager.clearProcessBudget()
 ```
 
 > [!NOTE]
-> **Note:** You can set runtime budgets without declaring a manifest budget, but declaring your app's steady-state budgets in the manifest is the recommended approach, as described in [Release budgets in stages](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#staged-rollout). If `<memory-budget>` clauses are declared in `AndroidManifest.xml`, a runtime budget can only tighten limits within the declared manifest ceilings, and in all cases a runtime budget can't exceed system memory limits. Passing zero, a negative value, or a budget that exceeds an applicable manifest or system limit throws an `IllegalArgumentException`.
+> **Note:** Declaring your app's steady-state budgets in the manifest is the recommended approach, as described in [Release budgets in
+> stages](https://developer.android.com/topic/performance/memory/app-memory-budgets#staged-rollout), though runtime budgets also work without a manifest budget. If `<memory-budget>` clauses are declared in `AndroidManifest.xml`, a runtime budget can only tighten memory limits within each state's manifest and system ceilings. In Android 18 (API level 38) and higher, setting a positive runtime budget higher than a state's manifest or system limit clamps to that state's ceiling, and setting a zero or negative budget throws `IllegalArgumentException`. In Android 17 QPR2 (API level 37.2), setting a runtime budget that exceeds an applicable manifest or system limit throws `IllegalArgumentException`, so catch `IllegalArgumentException` or gate calls on Android 18 and higher if your app supports Android 17 QPR2.
 
 Unlike `<memory-budget>` manifest clauses, which specify separate limits for
 `foreground`, `perceptible`, and `background` states, a dynamic budget set
@@ -575,13 +638,13 @@ characteristics in mind:
 
 Apps can register a listener to be notified when memory usage exceeds the
 budget threshold. The listener lets the app perform proactive cleanup, such as
-clearing in-memory bitmap caches, when the operating system reclaims memory to
-keep the process or package within its budget.
+clearing in-memory bitmap caches, when the budget constrains its active working
+set while keeping hot caches intact during routine cold-page reclamation.
 
 If the callback acquires locks, performs I/O, or collects process memory
 snapshots, don't register an over-budget listener on `Looper.getMainLooper` or
-pass `null` (which defaults to `Looper.getMainLooper`), because blocking the UI
-thread can cause Application Not Responding (ANR) errors:
+pass `null`. Passing `null` defaults to `Looper.getMainLooper`, and blocking
+the UI thread can cause Application Not Responding (ANR) errors:
 
 ```kotlin
 // Avoid: Passing null or Looper.getMainLooper() runs repeated callbacks on the
@@ -596,40 +659,240 @@ budgetManager.registerProcessOverBudgetListener(Looper.getMainLooper()) { _ ->
 ```
 
 Instead, dispatch over-budget callbacks on the `Looper` of a background
-[`HandlerThread`](https://developer.android.com/reference/android/os/HandlerThread.md.txt):
+[`HandlerThread`](https://developer.android.com/reference/android/os/HandlerThread.md.txt). In Android 18 (API level 38) and higher,
+override `OnOverBudgetListener.onOverBudget(OverBudgetEvent)` to receive an
+[`OverBudgetEvent`](https://developer.android.com/reference/android/app/MemoryBudgetManager.OverBudgetEvent) payload containing an actionable
+pressure classification, current anonymous and file-backed residency, and
+window deltas since the previous callback. Because `onOverBudget(long)` is the
+interface's abstract method, implement it as a no-op when targeting only
+Android 18 and higher, or use it for fallback cleanup on Android 17 QPR2:
 
 ```kotlin
 val cleanupThread = HandlerThread("MemoryBudgetCleanup").apply { start() }
 
-val listener = MemoryBudgetManager.OnOverBudgetListener { budgetBytes ->
-    Log.w(TAG, "Process exceeded memory budget of $budgetBytes bytes")
-    // Proactively evict thread-safe caches on the background Looper.
-    imageTileCache.evictAll()
+val listener = object : MemoryBudgetManager.OnOverBudgetListener {
+    override fun onOverBudget(event: MemoryBudgetManager.OverBudgetEvent) {
+        when (event.pressureLevel) {
+            MemoryBudgetManager.PRESSURE_LOW -> {
+                // Routine cold-page reclaim; keep hot caches intact
+            }
+            MemoryBudgetManager.PRESSURE_MODERATE -> {
+                // Working set is starting to feel the budget; stop prefetching
+                prefetchController.pauseLookahead()
+            }
+            MemoryBudgetManager.PRESSURE_HIGH -> {
+                // Active working set exceeds the budget; trim the dominant pool
+                if (event.refaultedAnonBytesDelta >= event.refaultedFileBytesDelta) {
+                    imageTileCache.trimToSize(imageTileCache.maxSize() / 2)
+                } else {
+                    mappedAssetPool.closeIdleMappings()
+                }
+            }
+            MemoryBudgetManager.PRESSURE_CRITICAL -> {
+                // Severe working-set thrashing; shed all non-essential memory
+                prefetchController.cancelAll()
+                imageTileCache.evictAll()
+                mappedAssetPool.closeAllNonVisible()
+            }
+        }
+    }
+
+    override fun onOverBudget(budgetBytes: Long) {
+        // Fallback invoked only on Android 17 QPR2 (API level 37.2)
+    }
 }
 
 // Register on a background Looper before tightening a dynamic budget.
 budgetManager.registerProcessOverBudgetListener(cleanupThread.looper, listener)
 
-// When done, such as in onStop, unregister the listener.
+// Unregister the listener when done (such as in onStop).
 budgetManager.unregisterProcessOverBudgetListener(listener)
 ```
 
 > [!NOTE]
 > **Note:** Over-budget callbacks only fire when an active budget is configured for the process or package (either declared using `<memory-budget>` in `AndroidManifest.xml` or set at runtime using `setProcessBudgetBytes` or `setPackageBudgetBytes`). If no manifest or runtime budget is active, `OnOverBudgetListener` won't be invoked.
 
+##### Graduated pressure levels
+
+`OverBudgetEvent.getPressureLevel` returns one of four monotonically ordered
+severity constants (`PRESSURE_LOW < PRESSURE_MODERATE < PRESSURE_HIGH <
+PRESSURE_CRITICAL`) based on reclaim and working-set refault dynamics:
+
+| Pressure level | Meaning | Recommended action |
+|---|---|---|
+| `PRESSURE_LOW` (`0`) | Usage exceeded the budget and the OS reclaimed cold, unused pages while the active working set fits comfortably within the budget. Common after startup or after transitioning from a foreground budget to a tighter background budget. | Keep active in-memory caches and rendering quality intact. Flushing warm caches during `PRESSURE_LOW` lowers hit rates and creates unnecessary CPU, disk, or network work. |
+| `PRESSURE_MODERATE` (`1`) | The budget is starting to constrain the active working set, and some recently reclaimed pages are being faulted back in. | Trim speculative and low-priority memory while keeping caches for the visible UI intact. Pause background prefetching, shrink off-screen lookahead buffers, and release idle object pools. |
+| `PRESSURE_HIGH` (`2`) | The active working set exceeds the budget. Needed pages are repeatedly reclaimed and reloaded, increasing CPU and I/O overhead and risking UI jank. | Downsize or evict active in-memory caches (for example, halve decoded bitmap caches, release cached network responses, and unmap idle files). Use the anonymous and file refault deltas to target the memory category driving the pressure. |
+| `PRESSURE_CRITICAL` (`3`) | Severe, sustained working-set thrashing. The active working set is substantially larger than the budget, risking visible stalls or hitting the hard system limit. | Immediately release all non-essential memory, cancel background work, and step down to lower-memory operating modes (such as lower-resolution assets or reduced concurrency). |
+
+##### Memory breakdown and window deltas
+
+Each `OverBudgetEvent` exposes both a point-in-time residency snapshot and
+lossless deltas accumulated since the previous delivered callback for that
+listener (or since listener registration for the first callback), including any
+activity that occurred across suppressed debounce intervals:
+
+- **Point-in-time residency** :
+  - `getBudgetBytes`: Effective memory budget in bytes (`LIMIT_IS_DISABLED` if no budget is active).
+  - `getTotalUsageBytes`: Current memory charged to the package or process in bytes.
+  - `getAnonUsageBytes`: Current anonymous memory residency (heap and anonymous native allocations) in bytes.
+  - `getFileUsageBytes`: Current file-backed page cache residency (mapped code, DEX, APK, and asset files) in bytes.
+- **Telescoping window deltas** :
+  - `getDurationMillis`: Elapsed monotonic time in milliseconds covered by the delta fields.
+  - `getOverBudgetCountDelta`: Number of over-budget reclaim events recorded during `getDurationMillis`.
+  - `getReclaimedBytesDelta`: Bytes reclaimed by the kernel from this scope during `getDurationMillis`.
+  - `getRefaultedAnonBytesDelta`: Recently swapped-out anonymous bytes that were faulted back into RAM during `getDurationMillis`. High values indicate heap or native allocation thrashing against zRAM.
+  - `getRefaultedFileBytesDelta`: Recently evicted file-backed bytes that were faulted back in from storage during `getDurationMillis`. High values indicate needed code or mapped asset pages are being evicted and immediately re-read.
+
+##### Callback recommendations
+
 Follow these recommendations for over-budget callbacks:
 
-- **Use a background `Looper`** : Pass the `Looper` of a background `HandlerThread` to `registerProcessOverBudgetListener` and `registerPackageOverBudgetListener`. Don't pass `null` (which defaults to `Looper.getMainLooper`) or `Looper.getMainLooper` itself unless your callback updates only lock-free, main-thread UI state. When a process exceeds its budget, operating system memory reclaim can pause background threads that hold locks in logging frameworks, dependency injection containers, or databases. Acquiring locks or performing disk or Binder I/O on the main thread inside `onOverBudget` can then block the UI thread and cause ANR errors.
+- **Use a background `Looper`** : Pass the `Looper` of a background `HandlerThread` to `registerProcessOverBudgetListener` and `registerPackageOverBudgetListener`. Don't pass `null`, which defaults to `Looper.getMainLooper`, or `Looper.getMainLooper` itself unless your callback updates only lock-free, main-thread UI state. When a process exceeds its budget, operating system memory reclaim can pause background threads that hold locks in logging frameworks, dependency injection containers, or databases. Acquiring locks or performing disk or Binder I/O on the main thread inside `onOverBudget` can then block the UI thread and cause ANR errors.
 - **Expect repeated callbacks** : Over-budget callbacks aren't one-shot notifications. When usage exceeds the budget, the operating system reclaims cold pages first, and if pressure continues, the system keeps reclaiming memory and invoking your listener at most once every second. Make your callback idempotent. If your app only needs a single notification or wants a longer cooldown between cleanup passes, call `unregisterProcessOverBudgetListener` (or `unregisterPackageOverBudgetListener`) inside the callback, or guard your cleanup with a cooldown timestamp or [`AtomicBoolean`](https://developer.android.com/reference/java/util/concurrent/atomic/AtomicBoolean.md.txt).
 - **Register before tightening a budget** : If current memory usage already exceeds a new budget when you call `setProcessBudgetBytes` or `setPackageBudgetBytes`, an over-budget event is triggered as soon as the new budget is applied. Register your listener before setting the budget so your app doesn't miss that initial over-budget notification.
-- **Keep callbacks lock-free and lightweight** : Callbacks must provide immediate relief. Don't acquire contended locks, perform disk or Binder I/O, or capture full-process `/proc` memory snapshots inside `onOverBudget`, because repeated callbacks run when the process is already under memory pressure.
+- **Keep callbacks lock-free and lightweight** : Callbacks must provide immediate relief. Don't acquire contended locks, perform disk or Binder I/O, or capture full-process `/proc` memory snapshots inside `onOverBudget`, because repeated callbacks run when the process is already under memory pressure. Inspect `OverBudgetEvent`, `processCurrentUsageBytes`, or `packageCurrentUsageBytes` instead when checking memory usage.
 - **Avoid allocations**: Don't allocate new objects or start new threads inside the callback, because doing so can trigger immediate operating system direct reclaim.
 - **Focus on high-yield targets**: Evicting large Bitmaps, render buffers, or closing memory-mapped files is much more effective than releasing many small objects.
 
-### Runtime API example
+### Native NDK API (`<android/memory_budget_manager.h>`)
 
-The following example demonstrates how to implement the runtime API using the
-Android SDK API in Kotlin:
+Native apps can use the C NDK API exposed by `libandroid.so`
+(`__INTRODUCED_IN(38)`).
+
+#### CMake configuration
+
+```cmake
+find_library(android-lib android)
+target_link_libraries(my_native_engine PRIVATE ${android-lib})
+```
+
+#### Include header and query usage
+
+```c
+#include <android/memory_budget_manager.h>
+
+// Query current memory usage
+int64_t process_usage = AMemoryBudgetManager_getProcessCurrentUsageBytes();
+int64_t package_usage = AMemoryBudgetManager_getPackageCurrentUsageBytes();
+
+// Query current budget
+uint64_t process_budget = 0;
+AMemoryBudgetResult result = AMemoryBudgetManager_getProcessBudgetBytes(&process_budget);
+if (result == AMEMORY_BUDGET_RESULT_SUCCESS) {
+    // Current budget available in process_budget
+} else if (result == AMEMORY_BUDGET_RESULT_LIMIT_IS_DISABLED) {
+    // No budget is currently active
+}
+```
+
+#### Dynamically configure native budget
+
+```c
+// Set a tighter process budget (for example, 160 MB).
+// Positive values that exceed a manifest or system limit clamp to that
+// state's ceiling.
+AMemoryBudgetResult result =
+    AMemoryBudgetManager_setProcessBudgetBytes(160ULL * 1024 * 1024);
+if (result != AMEMORY_BUDGET_RESULT_SUCCESS) {
+    const char* error_msg = AMemoryBudgetManager_resultToString(result);
+    // Handle error (for example, AMEMORY_BUDGET_RESULT_ERROR_INVALID_ARGUMENT).
+}
+
+// Clear the dynamic budget to resume manifest or system limits.
+AMemoryBudgetManager_clearProcessBudget();
+```
+
+> [!NOTE]
+> **Note:** Like their SDK counterparts, native budget operations are idempotent and make a cross-process call to the system service. They are designed for discrete lifecycle milestones rather than high-frequency game engine render loops or audio thread callbacks.
+
+#### Monitor memory pressure events
+
+The NDK provides three ways to monitor over-budget events:
+
+1. **Actionable Over-Budget Watcher
+   (`AMemoryBudgetWatcher_createWithOverBudgetCallback`)** : Monitors over-budget events on an `ALooper` with automatic debouncing (minimum 1000 ms), delivering an opaque `AMemoryBudgetOverBudgetEvent` handle whose accessors classify pressure severity (`AMemoryBudgetOverBudgetEvent_getPressureLevel`: `AMEMORY_BUDGET_PRESSURE_LOW`, `AMEMORY_BUDGET_PRESSURE_MODERATE`, `AMEMORY_BUDGET_PRESSURE_HIGH`, `AMEMORY_BUDGET_PRESSURE_CRITICAL`) and report current residency (`AMemoryBudgetOverBudgetEvent_getBudgetBytes`, `AMemoryBudgetOverBudgetEvent_getTotalUsageBytes`, `AMemoryBudgetOverBudgetEvent_getAnonUsageBytes`, `AMemoryBudgetOverBudgetEvent_getFileUsageBytes`), telescoping window deltas (`AMemoryBudgetOverBudgetEvent_getOverBudgetCountDelta`, `AMemoryBudgetOverBudgetEvent_getReclaimedBytesDelta`, `AMemoryBudgetOverBudgetEvent_getRefaultedAnonBytesDelta`, `AMemoryBudgetOverBudgetEvent_getRefaultedFileBytesDelta`, `AMemoryBudgetOverBudgetEvent_getDurationMillis`), and cumulative cgroup counters (`AMemoryBudgetOverBudgetEvent_getCumulativeEvents`).
+2. **Raw Counter Watcher (`AMemoryBudgetWatcher_create`)** : Monitors raw cumulative `AMemoryBudgetEvent` counters (`low`, `high`, `max`, `oom`, `oom_kill`, `oom_group_kill`) on an `ALooper`.
+3. **Low-Level File Descriptor (`AMemoryBudgetManager_getProcessMemoryEventsFd`
+   and `AMemoryBudgetManager_getPackageMemoryEventsFd`)** : Returns a native file descriptor that can be integrated directly into a custom `epoll` loop and parsed with `AMemoryBudgetEvent_parseEvents`.
+
+Because `AMemoryBudgetWatcher_onEventsCallback` and
+`AMemoryBudgetWatcher_onOverBudgetCallback` run synchronously on the supplied
+`ALooper` thread, bind the watcher to a background worker thread's `ALooper`
+rather than the main UI or render thread's `ALooper` unless your callback
+updates only lock-free, thread-local state:
+
+```c
+void onOverBudgetWithIo(
+    int32_t event_mask,
+    const AMemoryBudgetOverBudgetEvent* event,
+    void* userdata
+) {
+    log_warning_with_mutex("Over budget");
+    capture_proc_memory_snapshot();
+}
+
+// Avoid: Binding the watcher to the main UI or render thread's ALooper runs
+// callbacks synchronously on that thread. Background threads stalled in memory
+// reclaim might hold mutexes in logging backends, allocators, or storage
+// layers, causing priority inversion, dropped frames, and ANR errors. Avoid
+// blocking I/O or full-process /proc snapshots inside the callback.
+AMemoryBudgetWatcher* watcher =
+    AMemoryBudgetWatcher_createWithOverBudgetCallback(
+        ui_looper,
+        AMEMORY_BUDGET_MANAGER_EVENT_PROCESS,
+        1000 /* debounce_millis */,
+        &onOverBudgetWithIo,
+        NULL /* userdata */
+    );
+```
+
+Instead, dispatch watcher callbacks on a background worker thread's `ALooper`:
+
+```c
+void onOverBudget(
+    int32_t event_mask,
+    const AMemoryBudgetOverBudgetEvent* event,
+    void* userdata
+) {
+    AMemoryBudgetPressureLevel level =
+        AMemoryBudgetOverBudgetEvent_getPressureLevel(event);
+    if (level == AMEMORY_BUDGET_PRESSURE_LOW) {
+        // Routine cold-page reclaim, keep hot native caches intact
+        return;
+    }
+    if (level == AMEMORY_BUDGET_PRESSURE_MODERATE) {
+        pauseBackgroundAssetStreaming();
+        return;
+    }
+    // HIGH or CRITICAL pressure: evict native texture or geometry caches
+    purgeNativeTextureCaches(level == AMEMORY_BUDGET_PRESSURE_CRITICAL);
+}
+
+// Register watcher on a background worker ALooper with a 1000 ms debounce interval
+AMemoryBudgetWatcher* watcher = AMemoryBudgetWatcher_createWithOverBudgetCallback(
+    background_looper,
+    AMEMORY_BUDGET_MANAGER_EVENT_PROCESS,
+    1000 /* debounce_millis */,
+    &onOverBudget,
+    NULL /* userdata */
+);
+
+// When done:
+AMemoryBudgetWatcher_destroy(watcher);
+```
+
+Follow these recommendations for native memory pressure callbacks:
+
+- **Use a background `ALooper`** : Bind the watcher to a background worker thread's `ALooper` rather than the main UI or render thread's `ALooper` unless the callback updates only lock-free, thread-local state. When a process exceeds its budget, operating system memory reclaim can pause background threads that hold mutexes in logging backends, allocators, or storage layers. Because `AMemoryBudgetWatcher_onEventsCallback` and `AMemoryBudgetWatcher_onOverBudgetCallback` run synchronously on the `ALooper` thread, acquiring contended mutexes or performing blocking disk or IPC I/O inside the callback on the UI or render thread can block behind stalled background threads and cause priority inversion, dropped frames, and ANR errors.
+- **Keep callbacks fast, lock-free, and allocation-free** : Make your callback idempotent, avoid allocations or contended mutexes, and don't capture full-process `/proc` memory snapshots inside repeated callbacks. Read cgroup residency and reclaim or refault deltas from the `AMemoryBudgetOverBudgetEvent` accessors instead, or query usage with `AMemoryBudgetManager_getProcessCurrentUsageBytes` and `AMemoryBudgetManager_getPackageCurrentUsageBytes`.
+- **Register before tightening a budget** : Create the watcher before tightening a budget with `AMemoryBudgetManager_setProcessBudgetBytes` or `AMemoryBudgetManager_setPackageBudgetBytes` so your app doesn't miss the initial over-budget event.
+- **Expect repeated callbacks** : When the process or package remains over budget and the operating system continues reclaiming memory, the watcher invokes the callback repeatedly at most once per `debounce_millis` interval, clamped to a minimum of 1,000 ms for `AMemoryBudgetWatcher_createWithOverBudgetCallback`. Call `AMemoryBudgetWatcher_destroy`, which is safe to call from inside the callback, if your app needs only a single notification.
+
+### Runtime API examples
+
+The following examples demonstrate how to implement the runtime APIs using the
+Android SDK API (written in Kotlin) and the Native NDK API (written in C++).
 
 #### Android SDK example: Adaptive image editor
 
@@ -666,12 +929,13 @@ manifest declares a 256 MB ceiling to accommodate its multi-layer canvas:
 ```
 
 When the user is browsing the lightweight thumbnail gallery, the app uses the
-Android SDK API in Kotlin to dynamically tighten its process budget to 96MB.
-When the user opens the multi-layer editing canvas, the app clears the dynamic
-budget to restore the full 256MB manifest ceiling. It also registers an
-`OnOverBudgetListener` on a background [`HandlerThread`](https://developer.android.com/reference/android/os/HandlerThread.md.txt)
-`Looper` before applying the gallery budget to evict cached preview bitmaps
-under pressure without blocking the UI thread.
+Android SDK API in Kotlin to dynamically tighten its process budget to
+96 MB. When the user opens the multi-layer editing canvas, the app clears
+the dynamic budget to restore the full 256 MB manifest ceiling. It also
+registers an `OnOverBudgetListener` on a background
+[`HandlerThread`](https://developer.android.com/reference/android/os/HandlerThread.md.txt) `Looper` before applying the gallery
+budget to progressively trim or evict cached preview bitmaps based on
+`OverBudgetEvent.getPressureLevel` without blocking the UI thread:
 
 ```kotlin
 package com.example.imageeditor.ui
@@ -689,14 +953,37 @@ class ImageEditorActivity : Activity() {
     private lateinit var budgetManager: MemoryBudgetManager
     private lateinit var cleanupThread: HandlerThread
 
-    // Thread-safe in-memory cache for rendered preview tiles (32MB limit)
+    // Thread-safe in-memory cache for rendered preview tiles (32 MB limit)
     private val previewCache = object : LruCache<String, Bitmap>(32 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
     }
 
-    private val overBudgetListener = MemoryBudgetManager.OnOverBudgetListener { budgetBytes ->
-        Log.w(TAG, "Process memory pressure detected (budget: ${budgetBytes / 1048576}MB). Evicting preview cache.")
-        previewCache.evictAll()
+    private val overBudgetListener = object : MemoryBudgetManager.OnOverBudgetListener {
+        override fun onOverBudget(event: MemoryBudgetManager.OverBudgetEvent) {
+            when (event.pressureLevel) {
+                MemoryBudgetManager.PRESSURE_LOW -> {
+                    // Cold pages reclaimed without working-set refaults; keep cache warm
+                }
+                MemoryBudgetManager.PRESSURE_MODERATE -> {
+                    previewCache.trimToSize(16 * 1024 * 1024)
+                }
+                MemoryBudgetManager.PRESSURE_HIGH,
+                MemoryBudgetManager.PRESSURE_CRITICAL -> {
+                    Log.w(
+                        TAG,
+                        "High over-budget pressure (level=${event.pressureLevel}, " +
+                            "usage=${event.totalUsageBytes / 1048576} MB, " +
+                            "budget=${event.budgetBytes / 1048576} MB). Evicting preview cache."
+                    )
+                    previewCache.evictAll()
+                }
+            }
+        }
+
+        override fun onOverBudget(budgetBytes: Long) {
+            // Fallback for Android 17 QPR2 (API level 37.2)
+            previewCache.evictAll()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -727,12 +1014,12 @@ class ImageEditorActivity : Activity() {
 
     /**
      * Called when the user enters the high-resolution editing canvas.
-     * Clears the dynamic budget, restoring the full 256MB manifest ceiling.
+     * Clears the dynamic budget, restoring the full 256 MB manifest ceiling.
      */
     fun enterEditingCanvas() {
-        // Clear the tighter dynamic budget to restore the full manifest ceiling (256MB)
+        // Clear the tighter dynamic budget to restore the full manifest ceiling (256 MB)
         budgetManager.clearProcessBudget()
-        Log.i(TAG, "Restored manifest budget ceiling (256MB) for editing canvas")
+        Log.i(TAG, "Restored manifest budget ceiling (256 MB) for editing canvas")
     }
 
     /**
@@ -746,9 +1033,9 @@ class ImageEditorActivity : Activity() {
 
     private fun applyGalleryBudget() {
         try {
-            // Dynamically tighten budget to 96MB for the lightweight gallery view
+            // Dynamically tighten budget to 96 MB for the lightweight gallery view
             budgetManager.processBudgetBytes = 96L * 1024L * 1024L
-            Log.i(TAG, "Tighter dynamic budget applied for gallery: 96MB")
+            Log.i(TAG, "Tighter dynamic budget applied for gallery: 96 MB")
         } catch (e: IllegalArgumentException) {
             Log.e(TAG, "Could not apply dynamic budget", e)
         }
@@ -758,6 +1045,124 @@ class ImageEditorActivity : Activity() {
         private const val TAG = "ImageEditor"
     }
 }
+```
+
+#### NDK C++ example: Native 3D engine
+
+This example shows a native C++ game engine managing memory budgets based on the
+active graphics quality level, assuming the app's manifest declares a
+512 MB ceiling to accommodate high-quality graphics
+(`android:maxMb="512"`). The engine starts
+`AMemoryBudgetWatcher_createWithOverBudgetCallback` on a background worker
+thread's `ALooper` before tightening the budget for lower quality presets, and
+progressively unloads texture mipmaps when `AMemoryBudgetOverBudgetEvent`
+reports elevated working-set pressure:
+
+```c++
+#include <android/memory_budget_manager.h>
+#include <android/looper.h>
+#include <android/log.h>
+
+#define LOG_TAG "Native3DEngineMemory"
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+#define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
+
+class MemoryGovernor {
+public:
+    MemoryGovernor() : mWatcher(nullptr) {}
+
+    ~MemoryGovernor() {
+        stopMonitoring();
+    }
+
+    // Configures process budget based on user graphics quality settings
+    bool setQualityBudget(int qualityLevel) {
+        uint64_t targetBytes = 0;
+        switch (qualityLevel) {
+            case 0: // Low (budget: 128 MB)
+                targetBytes = 128ULL * 1024 * 1024;
+                break;
+            case 1: // Medium (budget: 256 MB)
+                targetBytes = 256ULL * 1024 * 1024;
+                break;
+            case 2: // High (budget: 512 MB)
+                targetBytes = 512ULL * 1024 * 1024;
+                break;
+            default:
+                // Clear dynamic override and restore manifest limit
+                AMemoryBudgetManager_clearProcessBudget();
+                return true;
+        }
+
+        AMemoryBudgetResult result = AMemoryBudgetManager_setProcessBudgetBytes(targetBytes);
+        if (result != AMEMORY_BUDGET_RESULT_SUCCESS) {
+            LOGW("Could not set quality budget: %s", AMemoryBudgetManager_resultToString(result));
+            return false;
+        }
+        return true;
+    }
+
+    // Call on a background worker ALooper before tightening the budget with setQualityBudget
+    bool startMonitoring(ALooper* backgroundLooper) {
+        if (!backgroundLooper) return false;
+
+        // Monitor actionable process over-budget events, debounced to at most once every 1000 ms
+        mWatcher = AMemoryBudgetWatcher_createWithOverBudgetCallback(
+            backgroundLooper,
+            AMEMORY_BUDGET_MANAGER_EVENT_PROCESS,
+            1000,
+            &MemoryGovernor::onOverBudgetEvent,
+            this
+        );
+        return mWatcher != nullptr;
+    }
+
+    void stopMonitoring() {
+        if (mWatcher) {
+            AMemoryBudgetWatcher_destroy(mWatcher);
+            mWatcher = nullptr;
+        }
+    }
+
+    void handleOverBudget(const AMemoryBudgetOverBudgetEvent* event) {
+        AMemoryBudgetPressureLevel level =
+            AMemoryBudgetOverBudgetEvent_getPressureLevel(event);
+        if (level == AMEMORY_BUDGET_PRESSURE_LOW) {
+            // Cold pages reclaimed without working-set refaults, keep textures warm
+            return;
+        }
+        LOGW(
+            "Over-budget pressure (level=%d, usage=%lld MB, reclaimed=%lld KB, "
+            "anon_refault=%lld KB, file_refault=%lld KB). Purging cached texture mipmaps...",
+            static_cast<int>(level),
+            static_cast<long long>(
+                AMemoryBudgetOverBudgetEvent_getTotalUsageBytes(event) / (1024 * 1024)
+            ),
+            static_cast<long long>(
+                AMemoryBudgetOverBudgetEvent_getReclaimedBytesDelta(event) / 1024
+            ),
+            static_cast<long long>(
+                AMemoryBudgetOverBudgetEvent_getRefaultedAnonBytesDelta(event) / 1024
+            ),
+            static_cast<long long>(
+                AMemoryBudgetOverBudgetEvent_getRefaultedFileBytesDelta(event) / 1024
+            )
+        );
+        // Fast, idempotent, high-yield eviction without allocating memory
+    }
+
+private:
+    static void onOverBudgetEvent(
+        int32_t event_mask,
+        const AMemoryBudgetOverBudgetEvent* event,
+        void* userdata
+    ) {
+        auto* governor = static_cast<MemoryGovernor*>(userdata);
+        governor->handleOverBudget(event);
+    }
+
+    AMemoryBudgetWatcher* mWatcher;
+};
 ```
 
 ## Calibrate, test, and release budgets
@@ -1020,17 +1425,19 @@ release new budgets in two phases:
    candidate budgets behind your server-side experiment or remote
    configuration flag, and apply the target state's budget across lifecycle
    transitions, such as through
-   [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt). Catch
-   `IllegalArgumentException`, which is thrown when an experiment's runtime
-   budget exceeds a static or window-scaled manifest ceiling or the system
-   memory limit on a low-RAM device. In the `catch` block, call
-   `clearProcessBudget` or `clearPackageBudget` so a tighter runtime budget
-   from a previous state doesn't stay active. Compare experiment arms by
-   device RAM tier on the metrics that budgets can move: frame timing, ANR
-   rate, startup and warm resume time, CPU time, and battery.
+   [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt). In Android 18 (API
+   level 38) and higher, a positive runtime budget that exceeds a manifest
+   ceiling or the system memory limit clamps to that state's ceiling. If your
+   app also supports Android 17 QPR2 (API level 37.2), where exceeding a
+   manifest or system limit throws `IllegalArgumentException`, catch
+   `IllegalArgumentException` and call `clearProcessBudget` or
+   `clearPackageBudget` in the `catch` block so a tighter runtime budget from
+   a previous state doesn't stay active.
 
-   Measure each candidate against a randomized control arm in the same release
-   channel instead of comparing beta or closed-test cohorts against
+   Compare experiment arms by device RAM tier on the metrics that budgets can
+   move: frame timing, ANR rate, startup and warm resume time, CPU time, and
+   battery. Measure each candidate against a randomized control arm in the same
+   release channel instead of comparing beta or closed-test cohorts against
    production, because early-access cohorts skew toward higher-RAM devices
    and larger user data. Test independent processes in separate experiment
    arms so a regression in a main UI process doesn't block shipping a clean

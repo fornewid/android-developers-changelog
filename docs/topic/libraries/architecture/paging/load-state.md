@@ -252,29 +252,32 @@ Similarly, you can use `distinctUntilChangedBy` on `loadState` to display an
 error `Snackbar` only when the `refresh` state transitions to
 `LoadState.Error`:
 
+
 ```kotlin
 val snackbarHostState = remember { SnackbarHostState() }
 
 // Key on pagingItems rather than loadState so state updates do not restart the
 // coroutine and reset distinctUntilChangedBy.
 LaunchedEffect(pagingItems) {
-  snapshotFlow { pagingItems.loadState }
-    // Ignore prepend and append updates so scrolling does not re-trigger the
-    // refresh error Snackbar.
-    .distinctUntilChangedBy { it.refresh }
-    .filter { it.refresh is LoadState.Error }
-    .collect { loadState ->
-      val error = (loadState.refresh as LoadState.Error).error
-      val result = snackbarHostState.showSnackbar(
-        message = "Data failed to load: ${error.localizedMessage ?: "Unknown error"}",
-        actionLabel = "Retry"
-      )
-      if (result == SnackbarResult.ActionPerformed) {
-        pagingItems.retry()
-      }
-    }
+    snapshotFlow { pagingItems.loadState }
+        // Ignore prepend and append updates so scrolling does not re-trigger the
+        // refresh error Snackbar.
+        .distinctUntilChangedBy { it.refresh }
+        .filter { it.refresh is LoadState.Error }
+        .collect { loadState ->
+            val error = (loadState.refresh as LoadState.Error).error
+            val result = snackbarHostState.showSnackbar(
+                message = "Data failed to load: ${error.localizedMessage ?: "Unknown error"}",
+                actionLabel = "Retry"
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                pagingItems.retry()
+            }
+        }
 }
 ```
+
+<br />
 
 ## Additional resources
 

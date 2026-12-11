@@ -27,7 +27,7 @@ We're launching new tools to remove friction from your tedious development tasks
 
 **Simplify deep link validation with a built-in emulator**   
 Troubleshooting deep links can be complex and time-consuming so we're excited to launch a new, streamlined experience that allows you to instantly [validate your deep links directly within Play Console](https://support.google.com/googleplay/android-developer/answer/12463044). This means you can use a built-in emulator to test a deep link and immediately see the expected user experience on the spot, just as if someone clicked the URL on a real device.
-![Built in emulator 2.jpg](https://developer.android.com/static/blog/assets/Built_in_emulator_2_b70f1ab3a8_Y6Cer.webp)
+![](https://developer.android.com/static/blog/assets/Built_in_emulator_2_b70f1ab3a8_Y6Cer.webp)
 
 *Instantly validate your deep links using the new built-in emulator*  
 
@@ -43,13 +43,13 @@ We're launching new ways to help you reach and retain users, Including AI-powere
 
 **Get faster insights with automated chart summaries**   
 To help you spend less time interpreting data and more time acting on key insights, a new Gemini-powered feature on the Statistics page automatically generates descriptions of your charts. These summaries help you quickly understand key trends and events that might be affecting your metrics. For developers who use a screen reader, this feature also provides access to reporting in a way you haven't had before.
-![Automated chart summaries.gif](https://developer.android.com/static/blog/assets/Automated_chart_summaries_8a5e9366b3_10uF9l.webp)
+![](https://developer.android.com/static/blog/assets/Automated_chart_summaries_8a5e9366b3_10uF9l.webp)
 
 *Get faster insights with new Gemini-powered chart summaries*
 
 **Access objective-related metrics and actionable advice for audience growth**   
 Earlier this year, we launched [objective-based overview pages](https://android-developers.googleblog.com/2025/04/play-console-insights.html) in Play Console to consolidate your key metrics, app performance, and actionable steps across essential workflows. With dedicated pages for Test \& Release, Monitor \& Improve, and Monetize with Play already live, we're excited to announce the full completion of this toolkit. The new Grow users overview page is now available, giving you a comprehensive, tailored view to help you acquire new users and expand your reach.
-![growusers.png](https://developer.android.com/static/blog/assets/growusers_138db0c4ba_1CzLQd.webp)
+![](https://developer.android.com/static/blog/assets/growusers_138db0c4ba_1CzLQd.webp)
 
 *Track your key audience growth metrics on the new "Grow users" overview page*
 
@@ -70,7 +70,7 @@ We're launching powerful new ways to configure your one-time products and track 
 
 **Simplify catalog management for one-time products**   
 Earlier this year, we introduced [more flexible ways to configure one-time purchases](https://android-developers.googleblog.com/2025/07/new-tools-to-help-drive-success-for-one-time-products.html). You can now offer your in-app products as limited-time rentals, and [sign up for our early access program](https://docs.google.com/forms/d/e/1FAIpQLSfBsxfQg4a8uC7Ct9O4ssn121KE6l8TC4qh3ZvA5tJpFLycqw/viewform) to get started with pre-orders. We've also launched a new taxonomy, building on our existing subscription model, to help you manage your catalog more efficiently. This new model unlocks significant flexibility to help you reach a wider audience and cater to different user preferences by letting you offer the same item in multiple ways. For example, you can sell an item in one country and rent it in another---helping Play better surface relevant offerings to users. Explore these new capabilities today [in Play Console](https://support.google.com/googleplay/android-developer/answer/16430488).
-![editonetime.png](https://developer.android.com/static/blog/assets/editonetime_25208f343c_Z2nuQG2.webp)
+![](https://developer.android.com/static/blog/assets/editonetime_25208f343c_Z2nuQG2.webp)
 
 *Manage your catalog more efficiently with new ways to configure one-time products*
 
@@ -78,9 +78,9 @@ Earlier this year, we introduced [more flexible ways to configure one-time purch
 
 **Understand the impact and performance of Play Points promotions**   
 With Play Points recently opened to all eligible titles, you can now better understand the impact of your promotions. The new Play Points page in Play Console lets you see the total revenue, buyers and acquisitions that all Play Points promotions have generated. This reporting covers both your developer-created offers, as well as new reporting for Google-funded Play Points promotions, which includes direct and post-promotion performance metrics.
-![playpoints.png](https://developer.android.com/static/blog/assets/playpoints_2ebcfe930a_ZxKVlp.webp)
+![](https://developer.android.com/static/blog/assets/playpoints_2ebcfe930a_ZxKVlp.webp)
 
-![playpoints2.png](https://developer.android.com/static/blog/assets/playpoints2_91e8d52d78_iP3X8.webp)
+![](https://developer.android.com/static/blog/assets/playpoints2_91e8d52d78_iP3X8.webp)
 
 *New reporting for Play Points promotions*
 

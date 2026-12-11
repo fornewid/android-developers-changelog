@@ -214,7 +214,7 @@ Ultrahuman launches features 15% faster with Gemini in Android Studio [Read more
 
 ## Boost your productivity with Android Studio's AI agent
 
-[Download Android Studio arrow_right_alt](http://developer.android.com/studio)
+[Download Android Studio arrow_right_alt](http://developer.android.com/studio.md.txt)
 
 ## Download Android Studio Rabbit 3 \| 2026.2.3
 

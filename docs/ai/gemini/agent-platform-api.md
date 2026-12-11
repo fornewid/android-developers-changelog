@@ -39,7 +39,7 @@ dependencies {
   // ... other androidx dependencies
 
   // Import the BoM for the Firebase platform
-  implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+  implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
   // Add the dependencies for the Firebase AI Logic and App Check libraries
   // When using the BoM, you don't specify versions in Firebase library dependencies
@@ -53,7 +53,7 @@ dependencies {
 ```groovy
 dependencies {
   // Import the BoM for the Firebase platform
-  implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+  implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
   // Add the dependencies for the Firebase AI Logic and App Check libraries
   // When using the BoM, you don't specify versions in Firebase library dependencies

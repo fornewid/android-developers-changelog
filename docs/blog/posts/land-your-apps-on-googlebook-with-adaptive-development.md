@@ -13,17 +13,17 @@ source: md.txt
 4 min read ![](https://developer.android.com/static/blog/assets/Googlebook_Blog_Strapi_4a4a7d3291_Z1ReCnu.webp) 22 Sep 2026 [![View Fahd Imtiaz's profile](https://developer.android.com/static/blog/assets/Fahd_Imtiaz_259fcb7c47_Z2vO4ST.webp)](https://developer.android.com/blog/authors/fahd-imtiaz.md.txt)[![View Loryn Hairston's profile](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)](https://developer.android.com/blog/authors/loryn-hairston.md.txt) [Fahd Imtiaz](https://developer.android.com/blog/authors/fahd-imtiaz.md.txt) \& [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt) [Googlebook](https://blog.google/products-and-platforms/devices/googlebook/pre-order-googlebook/) introduces a new category of laptops built on a shared Android foundation. High-performance hardware from partners such as HP, Dell, Lenovo, Acer, and Asus, combines mobile convenience with desktop power. Googlebook offers high-resolution OLED touchscreens, dedicated keyboards, and precision trackpads with all-day battery life and OS-level Gemini Intelligence. With Googlebook, users can transition fluidly from quick interactions on their phones to rich, immersive sessions on their laptop.
 
 Bringing your app to Googlebook opens up valuable opportunities for you across the Android ecosystem. Google Play highlights optimized titles with dedicated badging, enhanced search, and featured spots across curated store homepages. Delivering this level of quality also prepares your app for the [Apps Experience Program](https://developer.android.com/distribute/aep.md.txt), where you can enroll to unlock a new program rate card designed to drive business growth. Even better, when users set up their new Googlebook using their Android phone, optimized apps are prominently highlighted for easy transfer, giving your app day-one presence on their new device.
-![desktop optimized.png](https://developer.android.com/static/blog/assets/desktop_optimized_1b523627bf_3aG7R.webp) Optimized for desktop badging and dedicated collections on Google Play.
+![](https://developer.android.com/static/blog/assets/desktop_optimized_1b523627bf_3aG7R.webp) Optimized for desktop badging and dedicated collections on Google Play.
 
 The best part? You don't need to build a separate app from the ground up to take advantage of this reach. Adaptive development is how modern Android apps naturally scale across large displays, new device postures, and emerging form factors. If your app already embraces adaptive layouts, it is primed for Googlebooks. By building on your existing foundation of adaptive UI, window size classes, and multi-input support, you can deliver an optimized experience.
-![image5.png](https://developer.android.com/static/blog/assets/image5_ef6c1516ee_1Ke9rn.webp) Adaptive layouts reorganizing mobile views into a multi-pane experience.
+![](https://developer.android.com/static/blog/assets/image5_ef6c1516ee_1Ke9rn.webp) Adaptive layouts reorganizing mobile views into a multi-pane experience.
 
 ## Anchor your app in desktop fundamentals
 
 On a laptop, your app operates within a desktop environment where user expectations shift toward higher information density, precision input, and active multitasking. Following desktop development and design guidance provides the principles needed to make the most of this experience. Instead of simply stretching mobile interfaces across a wide screen, an adaptive layout reorganizes content into functional groupings.
 
 Adopt a multi-pane architecture to allow your UI to expand, reflow, or reveal richer detail as window boundaries change. With [Navigation 3](https://developer.android.com/guide/navigation/navigation-3.md.txt), you can implement adaptive scene strategies to coordinate multi-pane layouts directly from your back stack. Use [ListDetailSceneStrategy](https://developer.android.com/guide/navigation/navigation-3/recipes/scenes-listdetail.md.txt) and [SupportingPaneSceneStrategy](https://developer.android.com/guide/navigation/navigation-3/recipes/material-supportingpane.md.txt) to enable side-by-side layouts when expanded window space is available. [Scene decorators](https://developer.android.com/guide/navigation/navigation-3/scenes/scene-decorators.md.txt) let you wrap screens with persistent desktop navigation rails. Pair these patterns with layout primitives like [Grid](https://developer.android.com/develop/ui/compose/layouts/adaptive/grid.md.txt) and [FlexBox](https://developer.android.com/develop/ui/compose/layouts/adaptive/flexbox.md.txt), and soon alongside experimental [MediaQuery](https://developer.android.com/reference/kotlin/androidx/compose/ui/mediaQuery.composable.md.txt) and [Styles APIs](https://developer.android.com/develop/ui/compose/styles), to organize complex content and adjust visual styles dynamically for desktop displays.
-![image2.png](https://developer.android.com/static/blog/assets/image2_f4d96b41d6_Z2jqR5B.webp) Representations of width-based window size classes.
+![](https://developer.android.com/static/blog/assets/image2_f4d96b41d6_Z2jqR5B.webp) Representations of width-based window size classes.
 
 In free-form desktop windowing, app windows can be resized dynamically at any time. Your layout decisions should respond directly to the available window space using [window size classes](https://developer.android.com/develop/adaptive-apps/guides/get-started-with-adaptive-apps.md.txt) rather than the physical display dimensions.
 
@@ -32,12 +32,12 @@ Desktop design also accounts for ergonomic viewing distances and precise pointer
 ## Deliver differentiated experiences for Googlebooks
 
 Once your core layout is adaptive, you can enrich your app with differentiated features that take full advantage of a desktop environment. Everyday productivity in these setups relies on versatile input methods. Jetpack Compose natively supports physical keyboard navigation and pointer selection. Elevate your app's usability by integrating [contextual cursors](https://developer.android.com/guide/topics/large-screens/cursors) that provide visual feedback for text entry, pane resizing, and tool selection. Implement right click context menus and hover states; make your shortcuts discoverable through the [Keyboard Shortcuts Helper](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/keyboard-shortcuts-helper.md.txt).
-![image4.png](https://developer.android.com/static/blog/assets/image4_0077b8b280_Z1B6oan.webp) Task switcher displaying multiple open windows and app instances.
+![](https://developer.android.com/static/blog/assets/image4_0077b8b280_Z1B6oan.webp) Task switcher displaying multiple open windows and app instances.
 
 <br />
 
 On Googlebook, apps run in free-form windows where users can tackle multiple tasks simultaneously. Unlock side-by-side workflows by enabling [multi-instance support](https://developer.android.com/develop/adaptive-apps/guides/support-multi-window-mode.md.txt#multi-instance), giving users the ability to launch independent windows for comparing content or managing multiple documents. Pair this with [drag and drop](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md.txt) to let users move text, images, and files fluidly between windows or even drop items onto an empty workspace to spin up a new task.
-![image3.png](https://developer.android.com/static/blog/assets/image3_f7bffce877_ZsYLlU.webp) Multi-window multitasking with cross-window drag and drop.
+![](https://developer.android.com/static/blog/assets/image3_f7bffce877_ZsYLlU.webp) Multi-window multitasking with cross-window drag and drop.
 
 Go all in and customize your window frame. In desktop windowing, apps include a caption [header bar that you can style](https://developer.android.com/develop/ui/compose/components/app-bars.md.txt) with custom backgrounds, search bars, or tabs while respecting system window controls.
 
@@ -59,7 +59,7 @@ Help speed up your layout modernization with AI-assisted development. The [adapt
 
 ## Realize new possibilities on Googlebook
 
-![Untitled design (2).png](https://developer.android.com/static/blog/assets/Untitled_design_2_6db2a68557_Z1dE2EO.webp) The Googlebook family of laptops from ecosystem partners.
+![](https://developer.android.com/static/blog/assets/Untitled_design_2_6db2a68557_Z1dE2EO.webp) The Googlebook family of laptops from ecosystem partners.
 
 The Googlebook lineup marks an exciting new chapter for the Android ecosystem, giving your apps a premium platform to deliver richer, more capable experiences. By building adaptively, a single codebase ensures your app looks and performs optimally across phones, foldables, tablets, and Googlebooks while unlocking elevated visibility and badging across Google Play. Explore documentation at our [Googlebook developer hub](https://developer.android.com/adaptive-apps), review the [desktop design guide](https://developer.android.com/design/ui/desktop), and start building for Googlebook today!
 - [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
@@ -108,14 +108,13 @@ Continue reading
   - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
   - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
   - +1 ↩
-- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
-  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
-  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 Stay in the loop
 
 

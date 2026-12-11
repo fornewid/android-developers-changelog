@@ -4,17 +4,19 @@ url: https://developer.android.com/develop/xr/unity
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
 This guide provides an overview of developing with Unity for Android XR. Android
 XR works with the familiar tools and features you've come to expect from Unity,
 and since Unity's Android XR support is built on top of OpenXR, many of the
-features described in the [OpenXR Overview](https://developer.android.com/develop/xr/openxr) are also supported in Unity.
+features described in the [OpenXR Overview](https://developer.android.com/develop/xr/openxr.md.txt) are also supported in Unity.
 
 Follow this guide to learn about:
 
@@ -37,7 +39,7 @@ Plugin](https://docs.unity3d.com/Packages/com.unity.xr.openxr@latest), to help y
 Unity for Android XR, we recommend the Universal Render Pipeline (URP) as your
 render pipeline and Vulkan as your Graphics API. These features allow you to
 take advantage of some of the [graphics features](https://unity.com/srp/universal-render-pipeline) of Unity, which
-are only supported with Vulkan. Review the [project setup guide](https://developer.android.com/develop/xr/unity/setup) for more
+are only supported with Vulkan. Review the [project setup guide](https://developer.android.com/develop/xr/unity/setup.md.txt) for more
 information on how to configure these settings.
 
 ### Unity XR Basics
@@ -96,8 +98,8 @@ OpenXR Android XR package, and it includes additional features to help you build
 immersive experiences. It can be used alone or together with the Unity OpenXR
 Android XR package.
 
-To get started with this package, follow our [project setup guide](https://developer.android.com/develop/xr/unity/setup) or
-[quickstart for importing Android XR Extensions for Unity](https://developer.android.com/develop/xr/unity/xr-extensions-quickstart).
+To get started with this package, follow our [project setup guide](https://developer.android.com/develop/xr/unity/setup.md.txt) or
+[quickstart for importing Android XR Extensions for Unity](https://developer.android.com/develop/xr/unity/xr-extensions-quickstart.md.txt).
 
 #### Features and Compatibility Considerations
 
@@ -120,18 +122,18 @@ compatibility considerations.
 | Performance Metrics | Android XR Performance Metrics | N/A | Use this feature to access performance metrics for Android XR devices. |
 | [Composition Layers](https://docs.unity3d.com/Packages/com.unity.xr.compositionlayers@2.1/manual/usage-guide.html) | Composition Layer Support (OpenXR Plugin and XR Composition Layer are required) | Android XR: Passthrough Composition Layer - XR_ANDROID_composition_layer_passthrough_mesh | Use Unity's Composition Layer Support to create basic [composition layers](https://registry.khronos.org/OpenXR/specs/1.0-khr/html/xrspec.html#composition-layer-types) (e.g. quad, cylinder, projection). Android XR: Passthrough Composition Layer can be used to create a passthrough layer with a custom mesh, reading from Unity's [GameObject](https://docs.unity3d.com/6000.2/Documentation/Manual/class-GameObject.html). |
 | [Foveated Rendering](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/manual/features/foveatedrendering.html) | Foveated Rendering (OpenXR Plugin is required) - Supports eye-tracked foveated rendering: the higher resolution area is centered where the user is looking, making it less apparent to the user | Foveation (Legacy) | Foveated rendering allows for speeding up rendering by lowering the resolution of areas in the user's peripheral vision. Unity's [foveated rendering feature](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/manual/features/foveatedrendering.html) is only supported for apps using URP and Vulkan. The Foveation (Legacy) feature in the Android XR Extensions for Unity also supports Built-in Render Pipeline and OpenGL ES. We recommend using Unity's [foveated rendering feature](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/manual/features/foveatedrendering.html) when possible, and note that both URP and Vulkan are recommended when building for Android XR. |
-| [Unbounded Reference Space](https://docs.unity3d.com/ScriptReference/XR.TrackingOriginModeFlags.html) | N/A | [Android XR: Unbounded Reference Space](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRUnboundedRefSpaceFeature) | This feature sets the [XRInputSubsystem](https://docs.unity3d.com/ScriptReference/XR.XRInputSubsystem.html) tracking origin mode to [Unbounded](https://docs.unity3d.com/ScriptReference/XR.TrackingOriginModeFlags.Unbounded.html). Unbounded indicates that the XRInputSubsystem tracks all InputDevices in relation to a world anchor, which can change. |
+| [Unbounded Reference Space](https://docs.unity3d.com/ScriptReference/XR.TrackingOriginModeFlags.html) | N/A | [Android XR: Unbounded Reference Space](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRUnboundedRefSpaceFeature.md.txt) | This feature sets the [XRInputSubsystem](https://docs.unity3d.com/ScriptReference/XR.XRInputSubsystem.html) tracking origin mode to [Unbounded](https://docs.unity3d.com/ScriptReference/XR.TrackingOriginModeFlags.Unbounded.html). Unbounded indicates that the XRInputSubsystem tracks all InputDevices in relation to a world anchor, which can change. |
 | [Environment Blend Mode](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/api/UnityEngine.XR.OpenXR.NativeTypes.XrEnvironmentBlendMode.html) | N/A | Environment Blend Mode | This feature lets you set the [XR Environment Blend Mode](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/api/UnityEngine.XR.OpenXR.Features.OpenXRFeature.html#UnityEngine_XR_OpenXR_Features_OpenXRFeature_SetEnvironmentBlendMode_UnityEngine_XR_OpenXR_NativeTypes_XrEnvironmentBlendMode_), which controls how virtual imagery blends with the real-world environment when passthrough is enabled. |
-| [Geospatial (VPS)](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialFeature) | N/A | [Android XR: Geospatial](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialFeature) | Enables [`XRGeospatialManager`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialManager) to access Visual Positioning System (VPS) capabilities, check location availability, calculate geospatial poses, and configure plane tracking for surface and geospatial anchors. |
-| [Google Cloud Auth](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGoogleCloudFeature) | N/A | [Android XR: Google Cloud](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGoogleCloudFeature) | Provides session authentication configuration strategies (API Key, Keyless, and Authentication Token) for cloud-backed services. |
-| [Multimodal Face](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRMultimodalFaceFeature) | N/A | [Android XR (Extensions): Multimodal Face](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRMultimodalFaceFeature) | Extends Unity ARFace with configurable, multimodal face-tracking modalities (`XRFaceTrackerMode`). |
-| [Battery State Display](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRBatteryStateDisplayFeature) | N/A | [Battery State Display](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRBatteryStateDisplayFeature) | Allows querying runtime battery status and charge level of connected controllers and input paths using [`XRBatteryStateDisplayFeature`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRBatteryStateDisplayFeature). |
+| [Geospatial (VPS)](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialFeature.md.txt) | N/A | [Android XR: Geospatial](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialFeature.md.txt) | Enables [`XRGeospatialManager`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialManager.md.txt) to access Visual Positioning System (VPS) capabilities, check location availability, calculate geospatial poses, and configure plane tracking for surface and geospatial anchors. |
+| [Google Cloud Auth](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGoogleCloudFeature.md.txt) | N/A | [Android XR: Google Cloud](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGoogleCloudFeature.md.txt) | Provides session authentication configuration strategies (API Key, Keyless, and Authentication Token) for cloud-backed services. |
+| [Multimodal Face](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRMultimodalFaceFeature.md.txt) | N/A | [Android XR (Extensions): Multimodal Face](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRMultimodalFaceFeature.md.txt) | Extends Unity ARFace with configurable, multimodal face-tracking modalities (`XRFaceTrackerMode`). |
+| [Battery State Display](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRBatteryStateDisplayFeature.md.txt) | N/A | [Battery State Display](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRBatteryStateDisplayFeature.md.txt) | Allows querying runtime battery status and charge level of connected controllers and input paths using [`XRBatteryStateDisplayFeature`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRBatteryStateDisplayFeature.md.txt). |
 | [Global Passthrough Dimming](https://docs.unity3d.com/Packages/com.unity.xr.androidxr-openxr@1.3/api/UnityEngine.XR.OpenXR.Features.Android.ARCameraFeature.html#UnityEngine_XR_OpenXR_Features_Android_ARCameraFeature_TryGetGlobalDimmingLevel) | Android XR: AR Camera | N/A | Enables querying and setting real-world passthrough dimming levels using Unity's [ARCameraFeature](https://docs.unity3d.com/Packages/com.unity.xr.androidxr-openxr@1.3/api/UnityEngine.XR.OpenXR.Features.Android.ARCameraFeature.html#UnityEngine_XR_OpenXR_Features_Android_ARCameraFeature_TryGetGlobalDimmingLevel). |
-| [System Properties Enumeration](https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_enumerate_system_extension_properties) | N/A | [Android XR: System Properties](https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_enumerate_system_extension_properties) | Enumerates runtime extension properties and device capabilities using [`XR_ANDROID_enumerate_system_extension_properties`](https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_enumerate_system_extension_properties). |
-| [Recommended Settings](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRRecommendedSettingsFeature) | N/A | [Android XR: Recommended Settings](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRRecommendedSettingsFeature) | Allows querying runtime environment prelaunch states (including environment blend mode, passthrough opacity, and active input modalities) using [`XRRecommendedSettingsFeature.TryGetRecommendedSettings`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRRecommendedSettingsFeature#trygetrecommendedsettings). |
-| [Bounding Box Detection](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.6/manual/features/bounding-box-detection.html) | Android XR: AR Bounding Box | [Spatial Entities (Extensions): Bounding Box](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialBoundingBoxFeature) | Provides [bounding box detection](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.6/manual/features/bounding-box-detection.html) support for 3D objects in the physical environment using the OpenXR Spatial Entities framework ([`SpatialBoundingBoxSubsystem`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialBoundingBoxSubsystem)). |
-| [Shareable Anchors](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialShareableAnchorFeature) | N/A | [Spatial Entities (Extensions): Shareable Anchors](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialShareableAnchorFeature) | Extends [anchor capabilities](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.6/manual/features/anchors.html) using [`ARShareableAnchorManager`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/ARShareableAnchorManager) and [`XRShareableAnchorSubsystem`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/ARSubsystems/XRShareableAnchorSubsystem), including attaching geospatial anchors (`TryAttachGeospatialAnchor`) and surface anchors (`TryAttachSurfaceAnchorAsync`) when used with [Android XR: Geospatial](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialFeature). |
-| [Spatial Container](https://developer.android.com/develop/xr/unity/spatial-containers) | N/A | [Spatial Container](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRSpatialContainerFeature) | Allows application content to be rendered within a system-managed 3D volumetric container in Full Space Mode, with APIs and callback events on [`XRSpatialContainerFeature`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRSpatialContainerFeature) to query and request container state, bounds, and visibility. |
+| [System Properties Enumeration](https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_enumerate_system_extension_properties.md.txt) | N/A | [Android XR: System Properties](https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_enumerate_system_extension_properties.md.txt) | Enumerates runtime extension properties and device capabilities using [`XR_ANDROID_enumerate_system_extension_properties`](https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_enumerate_system_extension_properties.md.txt). |
+| [Recommended Settings](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRRecommendedSettingsFeature.md.txt) | N/A | [Android XR: Recommended Settings](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRRecommendedSettingsFeature.md.txt) | Allows querying runtime environment prelaunch states (including environment blend mode, passthrough opacity, and active input modalities) using [`XRRecommendedSettingsFeature.TryGetRecommendedSettings`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRRecommendedSettingsFeature.md.txt#trygetrecommendedsettings). |
+| [Bounding Box Detection](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.6/manual/features/bounding-box-detection.html) | Android XR: AR Bounding Box | [Spatial Entities (Extensions): Bounding Box](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialBoundingBoxFeature.md.txt) | Provides [bounding box detection](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.6/manual/features/bounding-box-detection.html) support for 3D objects in the physical environment using the OpenXR Spatial Entities framework ([`SpatialBoundingBoxSubsystem`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialBoundingBoxSubsystem.md.txt)). |
+| [Shareable Anchors](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialShareableAnchorFeature.md.txt) | N/A | [Spatial Entities (Extensions): Shareable Anchors](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/SpatialEntities/SpatialShareableAnchorFeature.md.txt) | Extends [anchor capabilities](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.6/manual/features/anchors.html) using [`ARShareableAnchorManager`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/ARShareableAnchorManager.md.txt) and [`XRShareableAnchorSubsystem`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/ARSubsystems/XRShareableAnchorSubsystem.md.txt), including attaching geospatial anchors (`TryAttachGeospatialAnchor`) and surface anchors (`TryAttachSurfaceAnchorAsync`) when used with [Android XR: Geospatial](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRGeospatialFeature.md.txt). |
+| [Spatial Container](https://developer.android.com/develop/xr/unity/spatial-containers.md.txt) | N/A | [Spatial Container](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRSpatialContainerFeature.md.txt) | Allows application content to be rendered within a system-managed 3D volumetric container in Full Space Mode, with APIs and callback events on [`XRSpatialContainerFeature`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRSpatialContainerFeature.md.txt) to query and request container state, bounds, and visibility. |
 
 ## Input and interaction
 
@@ -170,7 +172,7 @@ device layout in the [Unity Input System](https://docs.unity3d.com/Packages/com.
 Interaction Profile](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/manual/features/handinteractionprofile.html). Use this interaction profile for hand
 input supported by the four action poses defined by OpenXR: "pinch", "poke",
 "aim", and "grip". If you need additional hand interaction or hand tracking
-functionality, refer to [XR Hands](https://developer.android.com/develop/xr/unity#xr-hands) on this page.
+functionality, refer to [XR Hands](https://developer.android.com/develop/xr/unity.md.txt#xr-hands) on this page.
 
 > [!NOTE]
 > **Note:** Because this feature doesn't surface sensitive data, using the Hand Interaction profile doesn't require requesting any permissions.
@@ -183,7 +185,7 @@ pose data (position and rotation) that the extension returns. [Read more about
 eye gaze interaction in the OpenXR Input guide](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.15/manual/features/eyegazeinteraction.html).
 
 > [!NOTE]
-> **Note:** Using the Eye Gaze Interaction profile requires the [`android.permission.EYE_TRACKING_FINE`](https://developer.android.com/develop/xr/get-started#permissions-xr) permission.
+> **Note:** Using the Eye Gaze Interaction profile requires the [`android.permission.EYE_TRACKING_FINE`](https://developer.android.com/develop/xr/get-started.md.txt#permissions-xr) permission.
 
 ### Controller Interaction
 
@@ -224,7 +226,7 @@ For more details, see Unity's [documentation for setting up XR Hands in your
 project](https://docs.unity3d.com/Packages/com.unity.xr.hands@1.6/manual/project-setup/project-setup.html)
 
 > [!NOTE]
-> **Note:** Using the XR Hands package requires the [`android.permission.HAND_TRACKING` permission](https://developer.android.com/develop/xr/permissions).
+> **Note:** Using the XR Hands package requires the [`android.permission.HAND_TRACKING` permission](https://developer.android.com/develop/xr/permissions.md.txt).
 
 ### Face Tracking Confidence Regions
 
@@ -244,40 +246,42 @@ the left and right sides of the face.
 The following C# code snippet demonstrates how to access and use the confidence
 data in a Unity script:
 
-    using UnityEngine;
-    using Google.XR.Extensions;
+```c#
+using UnityEngine;
+using Google.XR.Extensions;
 
-    public class FaceTrackingConfidence : MonoBehaviour
+public class FaceTrackingConfidence : MonoBehaviour
+{
+    void Update()
     {
-        void Update()
-        {
-          if (!XRFaceTrackingFeature.IsFaceTrackingExtensionEnabled.HasValue)
-          {
-            DebugTextTopCenter.text = "XrInstance hasn't been initialized.";
-            return;
-          }
-          else if (!XRFaceTrackingFeature.IsFaceTrackingExtensionEnabled.Value)
-          {
-            DebugTextTopCenter.text = "XR_ANDROID_face_tracking is not enabled.";
-            return;
-          }
+      if (!XRFaceTrackingFeature.IsFaceTrackingExtensionEnabled.HasValue)
+      {
+        DebugTextTopCenter.text = "XrInstance hasn't been initialized.";
+        return;
+      }
+      else if (!XRFaceTrackingFeature.IsFaceTrackingExtensionEnabled.Value)
+      {
+        DebugTextTopCenter.text = "XR_ANDROID_face_tracking is not enabled.";
+        return;
+      }
 
-          for (int x = 0; x < _faceManager.Face.ConfidenceRegions.Length; x++)
-          {
-            switch (x)
-            {
-              case (int)XRFaceConfidenceRegion.Lower:
-                regionText = "Bottom";
-                break;
-              case (int)XRFaceConfidenceRegion.LeftUpper:
-                regionText = DebugTextConfidenceLeft;
-                break;
-              case (int)XRFaceConfidenceRegion.RightUpper:
-                regionText = DebugTextConfidenceRight;
-                break;
-            }
+      for (int x = 0; x < _faceManager.Face.ConfidenceRegions.Length; x++)
+      {
+        switch (x)
+        {
+          case (int)XRFaceConfidenceRegion.Lower:
+            regionText = "Bottom";
+            break;
+          case (int)XRFaceConfidenceRegion.LeftUpper:
+            regionText = DebugTextConfidenceLeft;
+            break;
+          case (int)XRFaceConfidenceRegion.RightUpper:
+            regionText = DebugTextConfidenceRight;
+            break;
         }
     }
+}
+```
 
 For more information, see the
 [Android XR Extensions for Unity documentation](https://github.com/android/android-xr-unity-package).
@@ -289,7 +293,7 @@ visualizer.
 
 #### Hand mesh
 
-The [Android XR Unity package](https://developer.android.com/develop/xr/unity#android-xr-extensions-unity) contains a Hand Mesh feature that provides
+The [Android XR Unity package](https://developer.android.com/develop/xr/unity.md.txt#android-xr-extensions-unity) contains a Hand Mesh feature that provides
 access to the [`XR_ANDROID_hand_mesh extension`](https://developer.android.com/develop/xr/unity/reference/class/Google/XR/Extensions/XRHandMeshFeature). The Hand Mesh
 feature provides meshes for the user's hands. The hand mesh contains vertices of
 triangles that represent the geometry of a hand. This feature is intended to be

@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unity/performance/urp-asset-settin
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/performance/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -32,7 +34,7 @@ minimal visual benefit compared to its performance cost.
 
 #### Disable this feature
 
-In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings#access-urp-asset-settings), disable **HDR**.
+In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings.md.txt#access-urp-asset-settings), disable **HDR**.
 
 ### Disable post processing
 
@@ -41,7 +43,7 @@ visual benefit compared to its performance cost.
 
 #### Disable this feature
 
-1. In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings#access-urp-asset-settings), find the **Renderer List**.
+1. In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings.md.txt#access-urp-asset-settings), find the **Renderer List**.
 2. In the **Renderer List** , right-click the **Universal Renderer** and select **Properties**.
 3. In the **Post-Processing** section, deselect **Enabled**.
 
@@ -64,7 +66,7 @@ Low-Resolution-Z (LRZ) or Hidden Surface Removal (HSR).
 
 #### Disable this feature
 
-1. In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings#access-urp-asset-settings), find the **Renderer List**.
+1. In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings.md.txt#access-urp-asset-settings), find the **Renderer List**.
 2. Right-click the **(Universal Renderer Data)** file and select **Properties**.
 3. Change the **Depth Priming Mode** to **Disabled**.
 
@@ -79,7 +81,7 @@ provides a good balance between visual quality and performance.
 
 #### Enable this feature
 
-In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings#access-urp-asset-settings), change **Anti
+In the URP Asset properties that you [navigated to earlier](https://developer.android.com/develop/xr/unity/performance/urp-asset-settings.md.txt#access-urp-asset-settings), change **Anti
 Aliasing (MSAA)** to **2x**.
 
 ## Use URP Debug mode settings and features

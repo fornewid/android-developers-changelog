@@ -32,14 +32,12 @@ specifically for printing purposes. The main steps for creating this custom prin
 
 The following code sample demonstrates how to create a simple `WebViewClient` and load an HTML document created on the fly:
 
-### Kotlin
-
 ```kotlin
 private var mWebView: WebView? = null
 
 private fun doWebViewPrint() {
-    // Create a WebView object specifically for printing
-    val webView = WebView(activity)
+    // Create a WebView object specifically for printing.
+    val webView = WebView(this)
     webView.webViewClient = object : WebViewClient() {
 
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = false
@@ -53,45 +51,12 @@ private fun doWebViewPrint() {
 
     // Generate an HTML document on the fly:
     val htmlDocument =
-            "<html><body><h1>Test Content</h1><p>Testing, testing, testing...</p></body></html>"
+        "<html><body><h1>Test Content</h1><p>Testing, testing, testing...</p></body></html>"
     webView.loadDataWithBaseURL(null, htmlDocument, "text/HTML", "UTF-8", null)
 
     // Keep a reference to WebView object until you pass the PrintDocumentAdapter
-    // to the PrintManager
+    // to the PrintManager.
     mWebView = webView
-}
-```
-
-### Java
-
-```java
-private WebView mWebView;
-
-private void doWebViewPrint() {
-    // Create a WebView object specifically for printing
-    WebView webView = new WebView(getActivity());
-    webView.setWebViewClient(new WebViewClient() {
-
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return false;
-            }
-
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                Log.i(TAG, "page finished loading " + url);
-                createWebPrintJob(view);
-                mWebView = null;
-            }
-    });
-
-    // Generate an HTML document on the fly:
-    String htmlDocument = "<html><body><h1>Test Content</h1><p>Testing, " +
-            "testing, testing...</p></body></html>";
-    webView.loadDataWithBaseURL(null, htmlDocument, "text/HTML", "UTF-8", null);
-
-    // Keep a reference to WebView object until you pass the PrintDocumentAdapter
-    // to the PrintManager
-    mWebView = webView;
 }
 ```
 
@@ -111,40 +76,22 @@ directory of your project and specify a base URL in the first parameter of the
 `loadDataWithBaseURL()` method, as shown in the
 following code example:
 
-### Kotlin
-
 ```kotlin
 webView.loadDataWithBaseURL(
-        "file:///android_asset/images/",
-        htmlBody,
-        "text/HTML",
-        "UTF-8",
-        null
+    "file:///android_asset/images/",
+    htmlBody,
+    "text/HTML",
+    "UTF-8",
+    null
 )
-```
-
-### Java
-
-```java
-webView.loadDataWithBaseURL("file:///android_asset/images/", htmlBody,
-        "text/HTML", "UTF-8", null);
 ```
 
 You can also load a web page for printing by replacing the
 `loadDataWithBaseURL()` method with
 `loadUrl()` as shown below.
 
-### Kotlin
-
 ```kotlin
 webView.loadUrl("https://developer.android.com/about/index.html")
-```
-
-### Java
-
-```java
-// Print an existing web page (remember to request INTERNET permission!):
-webView.loadUrl("https://developer.android.com/about/index.html");
 ```
 
 When using `WebView` for creating print documents, you should be aware of
@@ -171,53 +118,28 @@ application is almost done with its part of the printing process. The next steps
 the `PrintManager`, creating a print adapter, and finally, creating a print
 job. The following example illustrates how to perform these steps:
 
-### Kotlin
-
 ```kotlin
 private fun createWebPrintJob(webView: WebView) {
 
-    // Get a PrintManager instance
-    (activity?.getSystemService(Context.PRINT_SERVICE) as? PrintManager)?.let { printManager ->
+    // Get a PrintManager instance.
+    (getSystemService(Context.PRINT_SERVICE) as? PrintManager)?.let { printManager ->
 
         val jobName = "${getString(R.string.app_name)} Document"
 
-        // Get a print adapter instance
+        // Get a print adapter instance.
         val printAdapter = webView.createPrintDocumentAdapter(jobName)
 
-        // Create a print job with name and adapter instance
+        // Create a print job with name and adapter instance.
         printManager.print(
-                jobName,
-                printAdapter,
-                PrintAttributes.Builder().build()
+            jobName,
+            printAdapter,
+            PrintAttributes.Builder().build()
         ).also { printJob ->
 
-            // Save the job object for later status checking
+            // Save the job object for later status checking.
             printJobs += printJob
         }
     }
-}
-```
-
-### Java
-
-```java
-private void createWebPrintJob(WebView webView) {
-
-    // Get a PrintManager instance
-    PrintManager printManager = (PrintManager) getActivity()
-            .getSystemService(Context.PRINT_SERVICE);
-
-    String jobName = getString(R.string.app_name) + " Document";
-
-    // Get a print adapter instance
-    PrintDocumentAdapter printAdapter = webView.createPrintDocumentAdapter(jobName);
-
-    // Create a print job with name and adapter instance
-    PrintJob printJob = printManager.print(jobName, printAdapter,
-            new PrintAttributes.Builder().build());
-
-    // Save the job object for later status checking
-    printJobs.add(printJob);
 }
 ```
 

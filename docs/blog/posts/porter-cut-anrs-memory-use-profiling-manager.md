@@ -15,7 +15,7 @@ source: md.txt
 A prime example of this impact is [Porter](https://play.google.com/store/apps/details?id=com.theporter.android.driverapp), one of India's largest digital goods transport agencies serving over a million driver-partners every month across 50+ cities as of November 2026. Android powers 100% of Porter's driver-partner operations and 75% of customer bookings. With the majority of driver-partners relying on low-end devices for long, continuous shifts, maintaining peak memory performance is essential to a reliable driver-partner experience.
 
 We recently spoke with the Porter developer team to learn how integrating ProfilingManager streamlined their diagnostic workflows and helped them reduce ANRs, Out of Memory (OOM) crashes, and 99th percentile memory usage.
-![\[ABL_159\] Case Study- Porter uses ProfilingManager_Quote 01.png](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Quote_01_d0ab2c2520_ZLI7Ky.webp)
+![](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Quote_01_d0ab2c2520_ZLI7Ky.webp)
 
 For Porter, **improving memory health also improved overall application stability and responsiveness**. By leveraging ProfilingManager, they uncovered and resolved critical performance bottlenecks, leading to significant reductions in ANRs, Out of Memory (OOM) crashes, 99th percentile memory usage, frozen frames, and cold launch times.
 
@@ -29,7 +29,7 @@ For Porter, **improving memory health also improved overall application stabilit
 | **Slow Cold Starts** | **-36.0%** |
 
 Source: Porter, Android vitals captured data at the end of June vs beginning of September.
-![porter-memory-usage.png](https://developer.android.com/static/blog/assets/porter_memory_usage_03c378e257_Z2tv3Xr.webp) Source: Porter, Android vitals memory usage dashboard before and after the optimizations.
+![](https://developer.android.com/static/blog/assets/porter_memory_usage_03c378e257_Z2tv3Xr.webp) Source: Porter, Android vitals memory usage dashboard before and after the optimizations.
 
 ## **Why Porter considered ProfilingManager**
 
@@ -44,7 +44,7 @@ After discovering [ProfilingManager](https://goo.gle/profilingmanager-overview) 
 ### **Validating Performance Impact**
 
 When evaluating ProfilingManager, Porter's engineering leadership raised initial concerns regarding potential CPU overhead, battery drain, and excessive cellular data consumption on metered networks. ProfilingManager already provides built-in protections such as system-level rate limiting and platform management of capture overhead.
-![\[ABL_159\] Case Study- Porter uses ProfilingManager_Quote 02.png](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Quote_02_8777736bbf_ZJG86J.webp)
+![](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Quote_02_8777736bbf_ZJG86J.webp)
 
 To address these concerns and build team confidence, Porter engineered a multi-layered safeguard pipeline prior to full deployment:
 
@@ -57,7 +57,7 @@ To address these concerns and build team confidence, Porter engineered a multi-l
 ## **End-to-end ProfilingManager Implementation**
 
 Porter's client-side telemetry pipeline combines built-in system triggers with customized, app-driven capture mechanisms to achieve maximum diagnostic coverage.
-![porter-profiling-pipeline.png](https://developer.android.com/static/blog/assets/porter_profiling_pipeline_0f57a25db3_NUfUX.webp) Porter's profiling pipeline: From trigger to alert.
+![](https://developer.android.com/static/blog/assets/porter_profiling_pipeline_0f57a25db3_NUfUX.webp) Porter's profiling pipeline: From trigger to alert.
 
 ### **System Triggers**
 
@@ -111,7 +111,7 @@ For system traces, Porter utilized [Batch Trace Processor](https://developer.and
 Porter used manual heap dump analysis which revealed that 25 instances of MainActivity were alive simultaneously.
 
 Here's an example of what the heap dump flamegraph looks like in the Perfetto UI. We can see a large chunk of the dominator tree is taken up by the `CancellableContinuationImpl`.
-![perfetto-heap-graph-1.png](https://developer.android.com/static/blog/assets/perfetto_heap_graph_1_ea421de2fe_40sHC.webp) Example heap dump showing significant dominator size taken up by the CancellableContinuationImpl.
+![](https://developer.android.com/static/blog/assets/perfetto_heap_graph_1_ea421de2fe_40sHC.webp) Example heap dump showing significant dominator size taken up by the CancellableContinuationImpl.
 
 An agent is also able to identify this bottleneck when using the [Perfetto AI skill](https://perfetto.dev/docs/getting-started/using-ai) to conduct the analysis. Below is an example snippet of generated analysis, which was verified by Porter engineers:
 > Because these GMS Location `Tasks` never execute or complete, the suspended Kotlin Coroutines awaiting them never resume or release their captured references.
@@ -153,7 +153,7 @@ suspendCancellableCoroutine<Location?> { continuation ->
 Porter engineers identified a third-party SDK worker that occasionally failed to initialize on startup using the collected heap dumps. Its fallback logic re-enqueued the worker using WorkManager's `ExistingWorkPolicy.REPLACE` with a 0-second delay in an infinite loop. Over 10--12 hours, in some scenarios this generated millions of internal WorkManager objects, eventually causing fatal OOM crashes. The fix corrected initialization checks and explicitly cancelled failing workers.
 
 Bulk heap analysis revealed that some heap dumps contained over 625,000 objects created by two WorkManager workers, consuming nearly 65% of the Java heap.
-![perfetto-heap-graph-2.png](https://developer.android.com/static/blog/assets/perfetto_heap_graph_2_b8d00020ba_Z1Sro1x.webp) Heap dump showing large dominated object size for 2 WorkManager workers, consuming nearly 65% of the entire Java heap.
+![](https://developer.android.com/static/blog/assets/perfetto_heap_graph_2_b8d00020ba_Z1Sro1x.webp) Heap dump showing large dominated object size for 2 WorkManager workers, consuming nearly 65% of the entire Java heap.
 
 ### **Issue 3: Unoptimized 4.5 MB Looping GIF Asset in WebView**
 

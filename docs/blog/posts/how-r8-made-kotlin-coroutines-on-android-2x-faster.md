@@ -19,7 +19,7 @@ As the Compose team started to investigate performance, coroutines were discover
 ## **The cost of a coroutine**
 
 The easiest way to analyze a function's internal behavior on Android is to capture an Android Runtime (ART) method trace. An ART method trace is a tool that records the execution flow of an app, showing exactly which methods are called, their order, and how much time is spent in each, allowing developers to identify performance bottlenecks. For an empty `LaunchedEffect { }` call, it would look something like this:
-![pic01_enhanced.png](https://developer.android.com/static/blog/assets/pic01_enhanced_d0e96f6d9c_ZWlTqT.webp) LaunchedEffect method trace visualized in the Perfetto UI
+![](https://developer.android.com/static/blog/assets/pic01_enhanced_d0e96f6d9c_ZWlTqT.webp) LaunchedEffect method trace visualized in the Perfetto UI
 
 The method trace above can be separated into three parts:
 
@@ -30,7 +30,7 @@ The method trace above can be separated into three parts:
 Cancelling `LaunchedEffect `is similar to normal completion, except it also creates a `CancellationException`.
 
 From the profile above, one thing that is immediately suspicious is frequent calls into `java.util.concurrent.AtomicReferenceFieldUpdater` (purple or green boxes with j... labels). While each call is relatively fast, the frequency is concerning; any non-negligible overhead that is spread out across multiple invocations might add up to a noticeable regression. Zooming in on a call reveals that most of the time is spent on... reflection checks?
-![pic02-enhanced.png](https://developer.android.com/static/blog/assets/pic02_enhanced_a3ff3d0f67_V8s5s.webp) An up-close look at the method trace of AtomicReferenceFieldUpdater.get during LaunchedEffect initialization
+![](https://developer.android.com/static/blog/assets/pic02_enhanced_a3ff3d0f67_V8s5s.webp) An up-close look at the method trace of AtomicReferenceFieldUpdater.get during LaunchedEffect initialization
 
 Coroutines implement a lock-free tree structure for parent-child relationships that makes structured concurrency possible. Turns out, the `kotlinx.atomicfu` library implements lock-free atomic operations using a well-known JVM primitive, [AtomicReferenceFieldUpdater](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/AtomicReferenceFieldUpdater.html). The updater uses a class reference and a field name to perform atomic operations at runtime, and it has to run several reflective safety checks to make sure the field exists and is accessible. Each operation in coroutines (starting, suspending, cancelling, completing) calls at least one atomic operation, so if it is slow, coroutines will not perform well.
 
@@ -152,7 +152,7 @@ In the end, the simple updater example shown above looks like this after optimiz
 After these optimizations, `kotlinx.atomicfu` and most explicit uses of `AtomicInt/Long/ReferenceFieldUpdater` now match `AtomicReference` performance with R8 applied. In fact, it is even faster in some benchmarks; `kotlinx.atomicfu` has [a compiler plugin](https://github.com/Kotlin/kotlinx-atomicfu#atomicfu-compiler-plugin) that can inline `atomic` instances into fields, reducing allocations required to create an atomically updated field.
 
 Jetpack Compose was the main beneficiary of this work. Compose runtime has a number of microbenchmarks that track coroutine performance very closely to catch performance regressions early. When the benchmarks were updated to a new version of R8, we noticed a [2x improvement](https://androidx-perf.skia.org/m?begin=1774346923.115&domain=date&end=1774504110.752&shortcut=1c7e462efddcffab76890e38f3888b84) when launching and cancelling coroutines in `LaunchedEffect`!
-![pic03_enhanced.png](https://developer.android.com/static/blog/assets/pic03_enhanced_c6780d9684_ZMlIec.webp) Benchmark graph illustrating the time taken when starting and cancelling coroutines in LaunchedEffect (lower is better). The change in the graph corresponds to an R8 update, showcasing 2x improvement.
+![](https://developer.android.com/static/blog/assets/pic03_enhanced_c6780d9684_ZMlIec.webp) Benchmark graph illustrating the time taken when starting and cancelling coroutines in LaunchedEffect (lower is better). The change in the graph corresponds to an R8 update, showcasing 2x improvement.
 
 Aside from that, the ART team is implementing these optimizations natively at the VM level. If your app is targeting API 36 and is running on a recent version of Android, it is possible that your device is already optimizing coroutines in a similar way. The coroutine benchmarks above observed \~15% improvement in performance after JIT updates in the recent versions of ART.
 

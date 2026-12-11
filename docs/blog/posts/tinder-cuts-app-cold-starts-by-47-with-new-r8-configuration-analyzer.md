@@ -33,13 +33,13 @@ Use the analyzer to audit keep rules and their impacts:
 - **Find subsumed rules:** Clean up specific rules already covered by broader configurations.
 - **Identify problematic libraries:** Check the combined optimization impact of merged consumer keep rules from all libraries.
 
-![R8-Configuration-Analyzer-Screenshot.png](https://developer.android.com/static/blog/assets/R8_Configuration_Analyzer_Screenshot_f39649ce62_Z2d11P6.webp) R8 Configuration Analyzer report of a sample application
+![](https://developer.android.com/static/blog/assets/R8_Configuration_Analyzer_Screenshot_f39649ce62_Z2d11P6.webp) R8 Configuration Analyzer report of a sample application
 
 To assist you in using the R8 Configuration Analyzer with agentic tools, we have published an [R8 Analyzer skill](https://github.com/android/skills/blob/main/performance/r8-analyzer/SKILL.md). This skill optimizes automated development workflows by summarizing the R8 Configuration Analyzer report to display key metrics: optimization, obfuscation, and shrinking scores. It also highlights the five most impactful keep rules, giving you clear insight into what blocks code optimization.
 
 ## **Pinpointing hidden optimization blockers**
 
-![image.png](https://developer.android.com/static/blog/assets/image_5ab49108cf_Z2mgmLm.webp)
+![](https://developer.android.com/static/blog/assets/image_5ab49108cf_Z2mgmLm.webp)
 
 Prior to integrating the R8 Configuration Analyzer, Tinder's Android app suffered from significant technical debt due to a heavily unoptimized codebase. This lack of optimization directly degraded the user experience, leading to users experiencing slow cold starts
 
@@ -67,7 +67,7 @@ Beyond these technical performance enhancements, the increased application optim
 - **Regional Engagement:** Countries where Low RAM devices take a huge portion of the market, presented the largest increase in engagement, and decreasing the ANR rates was key to improving engagement in this vast market.
 - **Engagement Growth:** Engagement has increased 3% since the increase in app optimization.
 
-![image.png](https://developer.android.com/static/blog/assets/image_cae300b10c_1LwHQL.webp)
+![](https://developer.android.com/static/blog/assets/image_cae300b10c_1LwHQL.webp)
 
 ## **Safeguarding future performance with continuous integration**
 
@@ -140,7 +140,7 @@ Continue reading
   ## [How WhatsApp Upgraded to Secure, Seamless Sign-In for 1 Billion Users with Passkeys](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt)
 
   [arrow_forward](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt) WhatsApp is the world's largest messaging platform, serving billions of users globally. It is the default communication tool for people across diverse regions, connecting users through private, reliable, and secure messaging.
-  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Jain](https://developer.android.com/blog/authors/blog-author.md.txt) • 8 min read
+  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Manuja](https://developer.android.com/blog/authors/mayank-manuja.md.txt) • 8 min read
   - [#Passkeys](https://developer.android.com/blog/topics/passkeys.md.txt)
 - [![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp)](https://developer.android.com/blog/authors/thomas-ezan.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) 04 May 2026 04 May 2026 ![](https://developer.android.com/static/blog/assets/AANDDM_KARROT_Strapi_eed79b0e1b_276PBK.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 

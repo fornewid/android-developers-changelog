@@ -28,6 +28,9 @@ dependencies {
 }
 ```
 
+> [!NOTE]
+> **Note:** Use the latest published library versions by default. These instructions and code examples were verified against `androidx.glance.wear` `1.0.0-alpha24`, `androidx.compose.remote` `1.0.0-alpha25`, and `androidx.wear.compose.remote` `1.0.0-alpha17`. Because these libraries are pre-release, later versions can rename or remove APIs. If compiler errors contradict a documented example, follow compiler diagnostics and resolved library signatures instead. Fall back to the verified versions only if a breaking change blocks you and the developer confirms the downgrade.
+
 ## Codebase exploration
 
 1. Search the module for existing `TileService`, `Material3TileService`, or `GlanceWearWidget` implementations, `<service>` entries in `app/src/main/AndroidManifest.xml`, and `@drawable/` preview assets under `app/src/main/res/`.

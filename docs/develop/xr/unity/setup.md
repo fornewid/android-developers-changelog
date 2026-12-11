@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unity/setup
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -128,7 +130,7 @@ Follow these steps to ensure dialogs are rendered properly.
 ## See also
 
 - [Unity Android XR: OpenXR](https://docs.unity3d.com/Packages/com.unity.xr.androidxr-openxr@latest)
-- [Import Android XR Extensions for Unity](https://developer.android.com/develop/xr/unity/xr-extensions-quickstart)
+- [Import Android XR Extensions for Unity](https://developer.android.com/develop/xr/unity/xr-extensions-quickstart.md.txt)
 
 *** ** * ** ***
 

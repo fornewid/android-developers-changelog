@@ -416,7 +416,7 @@ is in the same product or a different product:
 
 ## What's next
 
-- [Test transition plans](https://developer.android.com/google/play/billing/test.md.txt#test-transition-plans)
+- [Test transition plans](https://developer.android.com/google/play/billing/test/subscriptions.md.txt#test-transition-plans)
 - [About subscriptions](https://developer.android.com/google/play/billing/subscriptions.md.txt)
 - [Subscription purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/subscriptions.md.txt)
 - [Real-time developer notifications reference](https://developer.android.com/google/play/billing/rtdn-reference.md.txt)

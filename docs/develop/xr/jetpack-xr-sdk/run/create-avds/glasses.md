@@ -4,11 +4,13 @@ url: https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/gla
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/jetpack-xr-sdk/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
-Display Glasses [](https://developer.android.com/develop/xr/devices#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
+Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -19,12 +21,12 @@ the familiar environment of Android Studio.
 Before you can run your app in the Android XR Emulator, you need to set it up.
 Create Android Virtual Devices (AVDs) for audio glasses and display glasses to
 use with the Android XR Emulator as you test and debug your app. The emulator
-for audio glasses and display glasses acts as a separate, virtual device that
+for intelligent eyewear acts as a separate, virtual device that
 you can pair with an emulator instance running a phone AVD.
 
 Follow the steps in the following sections to set up everything you need for
 these virtual devices.
-[![](https://developer.android.com/static/images/picto-icons/plus.svg) See also If this your first time using an emulator with Android Studio, review the Android Emulator documentation.](https://developer.android.com/studio/run/emulator)
+[![](https://developer.android.com/static/images/picto-icons/plus.svg) See also If this your first time using an emulator with Android Studio, review the Android Emulator documentation.](https://developer.android.com/studio/run/emulator.md.txt)
 
 ## Check system requirements
 
@@ -39,7 +41,7 @@ display glasses, review the following system requirements.
 - **System** : A computer with at least [the same specs as what's required for
   the Android Emulator](https://developer.android.com/studio/run/emulator#requirements), except ChromeOS isn't supported. Plan for extra disk space because audio glasses and display glasses AVDs also require a phone AVD to act as the host device for your app.
 
-## Create an Android Virtual Device for audio glasses or display glasses
+## Create an Android Virtual Device for intelligent eyewear
 
 Follow these steps to create an AVD for audio glasses or display glasses that
 you can use as you test and debug your app:
@@ -101,7 +103,7 @@ Finally, pair the devices:
    ![The Pair Glasses option in the Device Manager launches the Pairing Assistant.](https://developer.android.com/static/images/develop/xr/jetpack-xr-sdk/run/audio-display-glasses-avd-pair.png)
 
    > [!NOTE]
-   > **Note:** If you encounter issues while pairing the devices using the Pairing Assistant, you can also try to [pair manually](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/glasses-troubleshoot#pairing-assistant).
+   > **Note:** If you encounter issues while pairing the devices using the Pairing Assistant, you can also try to [pair manually](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/glasses-troubleshoot.md.txt#pairing-assistant).
 
 2. Select the phone AVD from the list of compatible devices.
 
@@ -118,12 +120,12 @@ Finally, pair the devices:
    ![The Pairing Assistant completes pairing after the association requests are accepted.](https://developer.android.com/static/images/develop/xr/jetpack-xr-sdk/run/pairing-assistant-complete.png)
 
 > [!NOTE]
-> **Note:** After you've completed pairing the first time, the emulators automatically reconnect the devices to each other whenever you launch them. If the emulators fail to reconnect the devices, see the [troubleshooting steps](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/glasses-troubleshoot#emulators-dont-reconnect).
+> **Note:** After you've completed pairing the first time, the emulators automatically reconnect the devices to each other whenever you launch them. If the emulators fail to reconnect the devices, see the [troubleshooting steps](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/glasses-troubleshoot.md.txt#emulators-dont-reconnect).
 
 ## Next steps
 
-After you've created your AVDs for audio glasses and display glasses, you can
-[run your app on the AVDs using the emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/glasses).
+After you've created your AVDs for intelligent eyewear, you can
+[run your app on the AVDs using the emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/glasses.md.txt).
 
 *** ** * ** ***
 

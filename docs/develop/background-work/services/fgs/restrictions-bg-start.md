@@ -30,7 +30,7 @@ In the following situations, your app can start foreground services even while
 your app runs in the background:
 
 - Your app transitions from a user-visible state, such as an [activity](https://developer.android.com/guide/components/activities/intro-activities.md.txt).
-- Your app can [start an activity from the background](https://developer.android.com/guide/components/activities/background-starts), except for the case where the app has an activity in the back stack of an existing task.
+- Your app can [start an activity from the background](https://developer.android.com/guide/components/activities/secure-bal.md.txt), except for the case where the app has an activity in the back stack of an existing task.
 - Your app receives a high priority message using [Firebase Cloud
   Messaging](https://firebase.google.com/docs/cloud-messaging).
 
@@ -38,22 +38,22 @@ your app runs in the background:
   > **Note:** The system can downgrade high-priority messages to normal priority if the app isn't using the high-priority messages for displaying time-sensitive content to the user. If the message's priority is downgraded, your app can't start a foreground service, and attempting to start one results in a [`ForegroundServiceStartNotAllowedException`](https://developer.android.com/reference/android/app/ForegroundServiceStartNotAllowedException.md.txt). We recommend checking the result of [`RemoteMessage.getPriority`](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/RemoteMessage#getPriority()) and confirming it's [`PRIORITY_HIGH`](https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/RemoteMessage#PRIORITY_HIGH()) before attempting to start a foreground service. For guidance on high-priority messages and when to use them, see [FCM's documentation](https://firebase.google.com/docs/cloud-messaging/android/message-priority).
 
 - The user performs an action on a UI element related to your app. For example,
-  they might interact with a [bubble](https://developer.android.com/guide/topics/ui/bubbles), [notification](https://developer.android.com/develop/ui/views/notifications.md.txt),
-  [widget](https://developer.android.com/guide/topics/appwidgets/overview), or activity.
+  they might interact with a [bubble](https://developer.android.com/develop/ui/compose/notifications/bubbles.md.txt), [notification](https://developer.android.com/develop/ui/views/notifications.md.txt),
+  [widget](https://developer.android.com/develop/ui/views/appwidgets/overview.md.txt), or activity.
 
-- Your app invokes an [exact alarm](https://developer.android.com/training/scheduling/alarms#exact) to complete an action that the
+- Your app invokes an [exact alarm](https://developer.android.com/develop/background-work/services/alarms.md.txt#exact) to complete an action that the
   user requests.
 
-- Your app is the device's current [input method](https://developer.android.com/guide/topics/text/creating-input-method).
+- Your app is the device's current [input method](https://developer.android.com/develop/ui/views/touch-and-input/creating-input-method.md.txt).
 
-- Your app receives an event that's related to [geofencing](https://developer.android.com/training/location/geofencing) or
-  [activity recognition transition](https://developer.android.com/guide/topics/location/transitions).
+- Your app receives an event that's related to [geofencing](https://developer.android.com/develop/sensors-and-location/location/geofencing.md.txt) or
+  [activity recognition transition](https://developer.android.com/develop/sensors-and-location/location/transitions.md.txt).
 
 - After the device reboots and receives the
   [`ACTION_BOOT_COMPLETED`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_BOOT_COMPLETED),
   [`ACTION_LOCKED_BOOT_COMPLETED`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_LOCKED_BOOT_COMPLETED), or
   [`ACTION_MY_PACKAGE_REPLACED`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_MY_PACKAGE_REPLACED) intent action in a
-  [broadcast receiver](https://developer.android.com/guide/components/broadcasts).
+  [broadcast receiver](https://developer.android.com/develop/background-work/background-tasks/broadcasts.md.txt).
 
   > [!NOTE]
   > **Note:** If your app targets Android 14 or higher, there are restrictions on launching certain foreground service types from a `BOOT_COMPLETED` receiver. For more information, see [Restrictions on
@@ -70,9 +70,9 @@ your app runs in the background:
   `NfcService`.
 
 - Apps with certain system roles or permission, such as [device
-  owners](https://source.android.com/devices/tech/admin/managed-profiles#device_owners) and [profile owners](https://source.android.com/devices/tech/admin/managed-profiles#profile_owners).
+  owners](https://source.android.com/docs/devices/admin#fully-managed) and [profile owners](https://source.android.com/docs/devices/admin/managed-profiles#profile_owners).
 
-- Your app uses the [Companion Device Manager](https://developer.android.com/guide/topics/connectivity/companion-device-pairing) and
+- Your app uses the [Companion Device Manager](https://developer.android.com/develop/connectivity/bluetooth/companion-device-pairing.md.txt) and
   declares the
   [`REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND`](https://developer.android.com/reference/android/Manifest.permission.md.txt#REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND)
   permission or the [`REQUEST_COMPANION_RUN_IN_BACKGROUND`](https://developer.android.com/reference/android/Manifest.permission.md.txt#REQUEST_COMPANION_RUN_IN_BACKGROUND)
@@ -133,7 +133,7 @@ your app has a visible activity, unless the service falls into one of the
 
 
 In some situations, even if a foreground service is started while the app [runs
-in the background](https://developer.android.com/guide/background#definition), it can still access location, camera, and
+in the background](https://developer.android.com/develop/background-work/background-tasks#terminology), it can still access location, camera, and
 microphone information while the app runs in the foreground ("while-in-use").
 
 In these same situations, if the service [declares a foreground service
@@ -145,7 +145,7 @@ the app runs in the background.
 The following list contains these situations:
 
 - A system component starts the service.
-- The service starts by interacting with [app widgets](https://developer.android.com/guide/topics/appwidgets/overview).
+- The service starts by interacting with [app widgets](https://developer.android.com/develop/ui/views/appwidgets/overview.md.txt).
 - The service starts by interacting with a notification.
 - The service starts as a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent.md.txt) that is sent from a different, visible app.
 - The service starts by an app that is a [device policy controller](https://developer.android.com/work/dpc/build-dpc.md.txt) that runs in device owner mode.

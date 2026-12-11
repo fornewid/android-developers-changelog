@@ -22,14 +22,14 @@ The R8 Optimizer is a foundational tool for performance optimization on Android.
 - **Identifier minification** changes the names of classes, fields, and methods to shorter, meaningless names. So instead of `MyDataModel` you might end up with a class called a.
 - **Resource shrinking**removes unused resources such as xml files and drawables to further reduce app size.
 
-![image.png](https://developer.android.com/static/blog/assets/image_b659849bba_1OWJ2T.webp)
+![](https://developer.android.com/static/blog/assets/image_b659849bba_1OWJ2T.webp)
 
 *Main stages of R8 Optimization*
 
 ## **From hard data to user satisfaction: Identifying success in production**
 
 Reddit saw improved performance results immediately after a new version of the app was rolled out to users. By using [**Android Vitals**](https://developer.android.com/topic/performance/vitals) and [**Crashlytics**](https://firebase.google.com/docs/crashlytics), Reddit was able to capture performance metrics on real devices with actual users, allowing them to compare the new release against previous versions.
-![image.png](https://developer.android.com/static/blog/assets/image_87410c5b2a_Z2uJe3O.webp)
+![](https://developer.android.com/static/blog/assets/image_87410c5b2a_Z2uJe3O.webp)
 
 *How R8 improved Reddit's app performance*
 
@@ -38,7 +38,7 @@ The team observed a **40% faster cold startup** , a **30% reduction in "Applicat
 These enhancements are crucial for user satisfaction. A faster startup means less waiting and quicker access to content. Fewer ANRs lead to a more stable and reliable app, reducing user frustration. Smoother frame rendering removes UI jank, making scrolling and animations feel fluid and responsive. This positive technical impact was also clearly visible in user sentiment.
 
 User satisfaction indicators of the optimization's success were directly visible on the Google Play Store. Following the rollout of the R8-optimized version, the team saw a dramatic and positive shift in user sentiment and engagement.
-![image.png](https://developer.android.com/static/blog/assets/image_e608c65b7f_ZYwBJt.webp)
+![](https://developer.android.com/static/blog/assets/image_e608c65b7f_ZYwBJt.webp)
 
 *Drew Heavner: "Enabling R8's full potential tool less than 2 weeks"*
 
@@ -75,7 +75,7 @@ uiAutomator {
 ```
 
 The benchmark data confirmed the field observations and provided deeper insights. The fully optimized app started **55% faster** and users could begin to browse **18% sooner** . The optimized app also showed a **two-thirds reduction in Just in Time (JIT) compilation occurrences** and a **one-third decrease in JIT compilation time** . Frame rendering improved, resulting in **19% more frames** being rendered over the benchmarked user journey. Finally, the app's size was reduced by over a third.
-![image.png](https://developer.android.com/static/blog/assets/image_ef7fbd0f3a_Z1D2Me3.webp)
+![](https://developer.android.com/static/blog/assets/image_ef7fbd0f3a_Z1D2Me3.webp)
 
 *Reddit's overall performance improvements*
 

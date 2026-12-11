@@ -18,7 +18,7 @@ step-by-step guide to applying the tools to create that structure.
 ## Get started with Android Studio
 
 The easiest way to get started with manually developing watch faces is to use
-[Android Studio](https://developer.android.com/studio.md.txt). Watch face support is available in the canary channel.
+[Android Studio](https://developer.android.com/studio). Watch face support is available in the canary channel.
 
 1. Click *File \> New Project*
 2. Under *Wear OS* , select *Basic watch face*

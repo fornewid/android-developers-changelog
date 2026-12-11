@@ -21,7 +21,7 @@ implementation(platform("androidx.compose:compose-bom:2025.12.00"))
 ## **Performance improvements**
 
 We know that the runtime performance of your app is hugely important to you and your users, so performance has been a major priority for the Compose team. This release brings a number of improvements---and you get them all by just upgrading to the latest version. Our internal scroll benchmarks show that Compose now matches the performance you would see if using Views:
-![janky.png](https://developer.android.com/static/blog/assets/janky_a31ad00e7e_CmwsW.webp)
+![](https://developer.android.com/static/blog/assets/janky_a31ad00e7e_CmwsW.webp)
 
 *Scroll performance benchmark comparing Views and Jetpack Compose across different versions of Compose*
 
@@ -30,7 +30,7 @@ We know that the runtime performance of your app is hugely important to you and 
 Pausable composition in lazy prefetch is now enabled by default. This is a fundamental change to how the Compose runtime schedules work, designed to significantly reduce jank during heavy UI workloads.
 
 Previously, once a composition started, it had to run to completion. If a composition was complex, this could block the main thread for longer than a single frame, causing the UI to freeze. With pausable composition, the runtime can now "pause" its work if it's running out of time and resume the work in the next frame. This is particularly effective when used with lazy layout prefetch to prepare frames ahead of time. The Lazy layout [CacheWindow](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#rememberLazyListState(androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow,kotlin.Int,kotlin.Int)) APIs introduced in Compose 1.9 are a great way to prefetch more content and benefit from pausable composition to produce much smoother UI performance.
-![pausable.gif](https://developer.android.com/static/blog/assets/pausable_b582aa09f6_Z1jmadD.webp)
+![](https://developer.android.com/static/blog/assets/pausable_b582aa09f6_Z1jmadD.webp)
 
 *Pausable composition combined with Lazy prefetch help reduce jank*
 
@@ -67,7 +67,7 @@ Version 1.4.0 of the `material3` library adds a number of new components and enh
 - [`TimePicker`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt?_gl=1*1h4dj5y*_up*MQ..*_ga*NDE1MzI0NzAwLjE3NjQ2MTM1MzU.*_ga_6HH9YJMN9M*czE3NjQ2MTM1MzQkbzEkZzAkdDE3NjQ2MTM1MzQkajYwJGwwJGgxODIyOTM4OTMy#TimePicker(androidx.compose.material3.TimePickerState,androidx.compose.ui.Modifier,androidx.compose.material3.TimePickerColors,androidx.compose.material3.TimePickerLayoutType)) now supports switching between the picker and input modes.
 - A [vertical drag handle](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#VerticalDragHandle(androidx.compose.ui.Modifier,androidx.compose.material3.DragHandleSizes,androidx.compose.material3.DragHandleColors,androidx.compose.material3.DragHandleShapes,androidx.compose.foundation.interaction.MutableInteractionSource)) helps users to change an adaptive pane's size and/or position.
 
-![centered-hero-carousel.webp](https://developer.android.com/static/blog/assets/centered_hero_carousel_9ef806cd6e_Z2maLTx.webp)
+![](https://developer.android.com/static/blog/assets/centered_hero_carousel_9ef806cd6e_Z2maLTx.webp)
 
 *Horizontal centered hero carousel*
 
@@ -146,14 +146,14 @@ Modifier.fillMaxSize()
 
     )
 ```
-![fling-shared.gif](https://developer.android.com/static/blog/assets/fling_shared_0611ccdf1b_Z1wXdey.webp)
+![](https://developer.android.com/static/blog/assets/fling_shared_0611ccdf1b_Z1wXdey.webp)
 
 *A shared element transition that starts with an initial velocity from a gesture*
 
 ### **Veiled transitions**
 
 [`EnterTransition`](https://developer.android.com/reference/kotlin/androidx/compose/animation/EnterTransition.md.txt) and [`ExitTransition`](https://developer.android.com/reference/kotlin/androidx/compose/animation/ExitTransition.md.txt?_gl=1*1m00og2*_up*MQ..*_ga*MjU3NDMyNzc5LjE3NjQ2MTE4NjM.*_ga_6HH9YJMN9M*czE3NjQ2MTE4NjMkbzEkZzAkdDE3NjQ2MTE4NjMkajYwJGwwJGgxMTk2NzM1MDk0) define how an [`AnimatedVisibility`](https://developer.android.com/reference/kotlin/androidx/compose/animation/package-summary.md.txt#AnimatedVisibility(kotlin.Boolean,androidx.compose.ui.Modifier,androidx.compose.animation.EnterTransition,androidx.compose.animation.ExitTransition,kotlin.String,kotlin.Function1))/[`AnimatedContent`](https://developer.android.com/reference/kotlin/androidx/compose/animation/package-summary.md.txt?_gl=1*18ofha4*_up*MQ..*_ga*MjU3NDMyNzc5LjE3NjQ2MTE4NjM.*_ga_6HH9YJMN9M*czE3NjQ2MTE4NjMkbzEkZzAkdDE3NjQ2MTIyMjEkajYwJGwwJGgxMTk2NzM1MDk0#AnimatedContent(kotlin.Any,androidx.compose.ui.Modifier,kotlin.Function1,androidx.compose.ui.Alignment,kotlin.String,kotlin.Function1,kotlin.Function2)) composable appears or disappears. A new experimental veil option allows you to specify a color to veil or scrim content; e.g., fading in/out a semi-opaque black layer over content:
-![veil_2.gif](https://developer.android.com/static/blog/assets/veil_2_a4f7244888_2ifunn.webp)
+![](https://developer.android.com/static/blog/assets/veil_2_a4f7244888_2ifunn.webp)
 
 *Veiled animated content -- note the semi-opaque veil (or scrim) over the grid content during the animation*
 

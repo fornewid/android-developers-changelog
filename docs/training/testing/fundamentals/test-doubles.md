@@ -4,6 +4,8 @@ url: https://developer.android.com/training/testing/fundamentals/test-doubles
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/testing/fundamentals/llms.txt
+
 When you test an element or system of elements you do it in *isolation*. For
 example, to test a ViewModel you don't need to start an emulator and launch a UI
 because it doesn't (or shouldn't) depend on the Android framework.
@@ -42,12 +44,17 @@ called `UserRepository` and exposes the name of the first user to a UI. You can
 create a fake test double by implementing the interface and returning known
 data.
 
-    object FakeUserRepository : UserRepository {
-        fun getUsers() = listOf(UserAlice, UserBob)
-    }
 
-    val const UserAlice = User("Alice")
-    val const UserBob = User("Bob")
+```kotlin
+object FakeUserRepository : UserRepository {
+    fun getUsers() = listOf(UserAlice, UserBob)
+}
+
+val UserAlice = User("Alice")
+val UserBob = User("Bob")
+```
+
+<br />
 
 This fake `UserRepository` does not need to depend on the local and remote data
 sources that the production version would use. The file lives in the test source
@@ -57,14 +64,19 @@ set and will not ship with the production app.
 The following test verifies that the ViewModel correctly exposes the first user
 name to the view.
 
-    @Test
-    fun viewModelA_loadsUsers_showsFirstUser() {
-        // Given a VM using fake data
-        val viewModel = ViewModelA(FakeUserRepository) // Kicks off data load on init
 
-        // Verify that the exposed data is correct
-        assertEquals(viewModel.firstUserName, UserAlice.name)
-    }
+```kotlin
+@Test
+fun viewModelA_loadsUsers_showsFirstUser() {
+    // Given a VM using fake data.
+    val viewModel = ViewModelA(FakeUserRepository) // Kicks off data load on init.
+
+    // Verify that the exposed data is correct.
+    assertEquals(viewModel.firstUserName, UserAlice.name)
+}
+```
+
+<br />
 
 Replacing the `UserRepository` with a fake is easy in a unit test, because the
 ViewModel is created by the tester. However, it can be challenging to replace
@@ -84,13 +96,13 @@ improves reliability and performance.
 ![](https://developer.android.com/static/training/testing/fundamentals/bigtest.png) **Figure 2**: A big test that covers most of the app and fakes remote data.
 
 You can design your app to achieve this flexibility manually, but we recommend
-using a [dependency injection](https://developer.android.com/training/dependency-injection) framework like [Hilt](https://developer.android.com/training/dependency-injection/hilt-android) to replace components
-in your app at test time. See the [Hilt testing guide.](https://developer.android.com/training/dependency-injection/hilt-testing)
+using a [dependency injection](https://developer.android.com/training/dependency-injection.md.txt) framework like [Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt) to replace components
+in your app at test time. See the [Hilt testing guide.](https://developer.android.com/training/dependency-injection/hilt-testing.md.txt)
 
 > [!NOTE]
-> **Note:** On Android, you can also use the [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric) framework, which provides a special type of test double, called shadows.
+> **Note:** On Android, you can also use the [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric.md.txt) framework, which provides a special type of test double, called shadows.
 
 ## Next steps
 
-The [Testing strategies](https://developer.android.com/training/testing/fundamentals/strategies) page shows how you can improve your productivity
+The [Testing strategies](https://developer.android.com/training/testing/fundamentals/strategies.md.txt) page shows how you can improve your productivity
 using different types of tests.

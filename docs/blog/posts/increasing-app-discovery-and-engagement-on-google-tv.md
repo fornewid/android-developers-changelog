@@ -21,7 +21,7 @@ Since launch, we've made [improvements](https://blog.google/products-and-platfor
 ### Declare support for pointing modality
 
 The TV experience that we once knew is changing. Gemini is changing the way we discover and stream content with voice, but how we use the remote is evolving, too.
-![GTV Pointer Remote Demo_SHELL (1).gif](https://developer.android.com/static/blog/assets/GTV_Pointer_Remote_Demo_SHELL_1_0c03db4156_Z1vUqfr.webp)
+![](https://developer.android.com/static/blog/assets/GTV_Pointer_Remote_Demo_SHELL_1_0c03db4156_Z1vUqfr.webp)
 
 Pointer remotes bring motion-controlled input to the big screen, unlocking faster user navigation across the Google TV Home page and within content-heavy apps. To ensure your app is ready for this shift and provides a great experience for all users, now is the time to start thinking about pointing input. Here's how to get started:
 

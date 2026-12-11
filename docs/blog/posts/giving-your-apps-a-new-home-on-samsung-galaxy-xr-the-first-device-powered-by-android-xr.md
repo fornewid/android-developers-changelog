@@ -10,7 +10,7 @@ source: md.txt
 
 # Giving your apps a new home on Samsung Galaxy XR, the first device powered by Android XR
 
-3 min read ![](https://developer.android.com/static/blog/assets/Galaxy_XR_BLOG_341f1e7643_ZX38cG.webp) 22 Oct 2025 [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) Vice President, Product Management, Android Developer The first device powered by [Android XR](https://developer.android.com/xr) is here: engineered by Samsung, [Galaxy XR, is available now](https://blog.google/products/android/samsung-galaxy-xr), putting the possibilities of immersive experiences directly into users' hands. With this launch, the [Android XR platform](https://android-developers.googleblog.com/2024/12/introducing-android-xr-sdk-developer-preview.html), built for the era of AI, leverages the helpfulness of Gemini to bring users new ways to use an AI assistant and experience apps and games.
+3 min read ![](https://developer.android.com/static/blog/assets/Galaxy_XR_BLOG_341f1e7643_ZX38cG.webp) 22 Oct 2025 [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) Vice President, Product Management, Android Developer The first device powered by [Android XR](https://developer.android.com/xr.md.txt) is here: engineered by Samsung, [Galaxy XR, is available now](https://blog.google/products/android/samsung-galaxy-xr), putting the possibilities of immersive experiences directly into users' hands. With this launch, the [Android XR platform](https://android-developers.googleblog.com/2024/12/introducing-android-xr-sdk-developer-preview.html), built for the era of AI, leverages the helpfulness of Gemini to bring users new ways to use an AI assistant and experience apps and games.
 
 [Video](https://www.youtube.com/watch?v=AGFm8-O9VD4)
 
@@ -21,14 +21,14 @@ During this week, we'll deep dive into what you need to know about bringing your
 **Android XR extends your apps into a new reality**
 
 Galaxy XR offers a new way of interacting with computing that is anchored by natural input like hands, eyes, and voice input. It moves beyond the constraints of a physical screen, unlocking new ways for users to watch, create, and explore.
-![image_Lens_2025Q4_25H109x001_02_F_Talent_Scene1_0246_R03a_w_KB_QC (2).jpg](https://developer.android.com/static/blog/assets/image_Lens_2025_Q4_25_H109x001_02_F_Talent_Scene1_0246_R03a_w_KB_QC_2_8f7989febf_7y9dU.webp)
+![](https://developer.android.com/static/blog/assets/image_Lens_2025_Q4_25_H109x001_02_F_Talent_Scene1_0246_R03a_w_KB_QC_2_8f7989febf_7y9dU.webp)
 
-[Android XR](https://developer.android.com/develop/xr)is an extension of the Android development foundation, offering a unified development target for the next generation of extended reality devices. This means you can efficiently scale your work, leveraging the established foundation of the Android ecosystem while utilizing familiar tools and APIs. The platform is built to simplify your transition to spatial development.
+[Android XR](https://developer.android.com/develop/xr.md.txt)is an extension of the Android development foundation, offering a unified development target for the next generation of extended reality devices. This means you can efficiently scale your work, leveraging the established foundation of the Android ecosystem while utilizing familiar tools and APIs. The platform is built to simplify your transition to spatial development.
 
-You can adapt your existing apps and build new experiences using the [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt), which integrates seamlessly with Android Studio and the Android APIs you already use, or utilize industry-standard tools like the [Unity engine and open frameworks such as OpenXR and WebXR.](https://developer.android.com/develop/xr#build-with)
+You can adapt your existing apps and build new experiences using the [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt), which integrates seamlessly with Android Studio and the Android APIs you already use, or utilize industry-standard tools like the [Unity engine and open frameworks such as OpenXR and WebXR.](https://developer.android.com/develop/xr.md.txt#build-with)
 
 Android XR is designed to lower the barrier to entry, allowing you to use your current expertise to create truly differentiated apps. The platform is ready for your innovation, offering both familiarity and powerful new capabilities.
-![hero_xr.webp](https://developer.android.com/static/blog/assets/hero_xr_ef3ea50c1f_2sVYjS.webp)
+![](https://developer.android.com/static/blog/assets/hero_xr_ef3ea50c1f_2sVYjS.webp)
 
 **Adapt your existing apps and build new immersive experiences**
 
@@ -37,18 +37,18 @@ Getting started on Android XR is a flexible process, allowing you to choose the 
 **Adapting existing apps:** In most cases, your mobile app will run great on Android XR with little to no additional development through [Google Play, now available on headsets](https://developer.android.com/develop/xr/package-and-distribute.md.txt). Apps that require a bit of effort should start by ensuring your current Android apps are optimized using the [adaptive app principles](https://developer.android.com/develop/ui/compose/build-adaptive-apps.md.txt). Many of the best practices you've already implemented for foldables and tablets will help your app shine on headsets.
 
 **Building new experiences:** The [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt) provides the tools you need to create entirely new spatial experiences that truly take advantage of the form factor. The SDK allows you to spatialize your UI, utilize [Jetpack Compose for XR](https://developer.android.com/develop/xr/jetpack-xr-sdk/develop-ui) to build declarative spatial layouts, and integrate 3D models and rich content using Jetpack SceneCore. And, with the addition of [ARCore for Jetpack XR](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore.md.txt), you can include perception capabilities to seamlessly blend digital content with the real world.
-![image 2.png](https://developer.android.com/static/blog/assets/image_2_e303629fb9_Z2uWHMy.webp)
+![](https://developer.android.com/static/blog/assets/image_2_e303629fb9_Z2uWHMy.webp)
 
 Now is the time to design for focused productivity, immersive entertainment, and next-generation discovery. And, developers are already building for the platform. The team at Calm successfully transformed their mobile app into an immersive spatial experience by leveraging their existing Android codebase. They were able to build their first functional XR menus on the first day and a core XR experience in just two weeks, proving that building for XR is a natural extension of existing Android work.
 
 **Port your Unity titles with ease with OpenXR:** Android XR supports the [OpenXR](https://developer.android.com/develop/xr/openxr.md.txt) standard, which ensures a common set of APIs and standards across devices. Early access partners have been impressed at how smooth it is to port existing XR titles, leveraging both OpenXR and the established [Android XR SDK for Unity](https://developer.android.com/develop/xr/unity.md.txt). Building on this solid foundation gives you access to a wide array of features, from hand and eye tracking to scene meshing and anchor persistence, making truly immersive apps possible. To get started, [download Unity 6](https://developer.android.com/develop/xr/unity/setup.md.txt) and bring your games and experiences to Android XR.
-![XR 1234 x 802 px.png](https://developer.android.com/static/blog/assets/XR_1234_x_802_px_c50e33adcf_ZJlE5x.webp)
+![](https://developer.android.com/static/blog/assets/XR_1234_x_802_px_c50e33adcf_ZJlE5x.webp)
 
 **Start Building for Android XR Today**
 
 The future of extended reality is here, and your current Android expertise is the catalyst for shaping what comes next. Get started building your next experience and adapting your current apps to meet users on this new form factor.
 
-Head over to [developer.android.com/xr](http://developer.android.com/xr) for documentation, guides, and resources to begin building for Android XR. And be sure to tune in to the [Android XR Spotlight week](https://android-developers.googleblog.com/2025/10/welcome-to-android-xr-spotlight-week.html)to get your questions answered and deep dive into the technical details
+Head over to [developer.android.com/xr](http://developer.android.com/xr.md.txt) for documentation, guides, and resources to begin building for Android XR. And be sure to tune in to the [Android XR Spotlight week](https://android-developers.googleblog.com/2025/10/welcome-to-android-xr-spotlight-week.html)to get your questions answered and deep dive into the technical details
 
 As we continue to refine the tooling, please [share your feedback](https://developer.android.com/develop/xr/support.md.txt), your input directly guides the evolution of the Android XR development experience.
 

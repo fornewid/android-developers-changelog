@@ -9,8 +9,8 @@ source: md.txt
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
-Display Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
+Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -18,6 +18,7 @@ You can use Automatic Speech Recognition (ASR) to recognize specific utterances
 from your user using [`SpeechRecognizer`](https://developer.android.com/reference/kotlin/android/speech/SpeechRecognizer.md.txt) and turn them into text.
 `SpeechRecognizer` is built into Android (requiring no additional libraries) and
 works even when offline.
+[![](https://developer.android.com/static/images/picto-icons/machine-learning.svg) Enhance with AI Try out the ML Kit GenAI Speech Recognition API, which uses a generative AI model to transcribe audio with broader language coverage and better overall quality than standard ASR.](https://developers.google.com/ml-kit/genai/speech-recognition/android)
 
 For `SpeechRecognizer` to convert your user's speech into text, the user needs
 to grant your app the [`RECORD_AUDIO`](https://developer.android.com/reference/kotlin/android/Manifest.permission.md.txt#record_audio) permission. To learn how to request
@@ -90,7 +91,7 @@ false negatives.
 Another approach could be to look through all of the matches regardless of
 confidence and find any match that fits the input you are looking for. In
 contrast, this kind of approach could lead to more false positives. The approach
-you should take is largely dependent on your usecase.
+you should take is largely dependent on your use case.
 
 ## Start listening
 

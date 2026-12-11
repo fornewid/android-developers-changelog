@@ -31,7 +31,7 @@ Previously, Meta used a combination of warmup (to get players ready) and prefetc
 ### **Integrating Media3 PreloadManager**
 
 To achieve truly instant playback, Meta's Media Foundation Client team integrated the Jetpack Media3 PreloadManager into Facebook and Instagram. They chose the DefaultPreloadManager to unify their preloading and playback systems. This integration required refactoring Meta's existing architecture to enable efficient resource sharing between the PreloadManager and ExoPlayer instances. This strategic shift provided a key architectural advantage: the ability to parallelize preloading tasks and manage many videos using a single player instance. This dramatically increased preloading capacity while eliminating the high memory complexities of their previous approach.
-![colinKho.png](https://developer.android.com/static/blog/assets/colin_Kho_fc40711178_2qsMsQ.webp)
+![](https://developer.android.com/static/blog/assets/colin_Kho_fc40711178_2qsMsQ.webp)
 
 ### **Optimization and Performance Tuning**
 
@@ -49,7 +49,7 @@ Meta applied different preloading strategies and tailored the behavior to match 
 Scaling a high-performance video stack across billions of devices requires more than just aggressive preloading; it requires intelligence. Meta faced initial challenges with memory pressure and scroll lag, particularly on mid-to-low-end hardware. To solve this, they built a *Device Stress Detection* system around the Media3 implementation. The apps now monitor I/O and CPU signals in real-time. If a device is under heavy load, preloading is paused to prioritize UI responsiveness.
 
 This device-aware optimization ensures that the benefit of instant playback doesn't come at the cost of system stability, allowing even users on older hardware to experience a smoother, uninterrupted feed.
-![mirabelHu.png](https://developer.android.com/static/blog/assets/mirabel_Hu_c2c154dbc2_1Esic7.webp)
+![](https://developer.android.com/static/blog/assets/mirabel_Hu_c2c154dbc2_1Esic7.webp)
 
 ### **Architectural wins and code health**
 
@@ -64,7 +64,7 @@ The proactive architecture delivered immediate and measurable improvements acros
 - Facebook experienced **faster playback starts, decreased playback stall rates and a reduction in bad sessions** (like rebuffering, delayed start time, lower quality,etc) which overall resulted in higher watch time.
 - Instagram saw **faster playback starts and an increase in total watch time. Eliminating join latency** (the interval from the user's action to the first frame display) directly increased engagement metrics. The **fewer interruptions** due to reduced buffering meant users watched more content, which showed through engagement metrics.
 
-![beforeAfterPreload.gif](https://developer.android.com/static/blog/assets/before_After_Preload_57acfe3175_Z1xKloP.webp)
+![](https://developer.android.com/static/blog/assets/before_After_Preload_57acfe3175_Z1xKloP.webp)
 
 ## **Key engineering learnings at scale**
 
@@ -77,7 +77,7 @@ Focus on delivering a reliable experience by minimizing stutters and loading tim
 - **Align your implementation with UI patterns**
 
 Customize preloading behavior as per your apps's UI. For example, use a "current-only" focus for mixed feeds like Facebook to save memory, and an "adjacent preload" strategy for vertical environments like Instagram Reels.
-![preloadingStrategy.png](https://developer.android.com/static/blog/assets/preloading_Strategy_381de8a469_Z1v4Bem.webp)
+![](https://developer.android.com/static/blog/assets/preloading_Strategy_381de8a469_Z1v4Bem.webp)
 
 - **Leverage Media3 for long-term code health**
 
@@ -129,7 +129,7 @@ Continue reading
   ## [How WhatsApp Upgraded to Secure, Seamless Sign-In for 1 Billion Users with Passkeys](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt)
 
   [arrow_forward](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt) WhatsApp is the world's largest messaging platform, serving billions of users globally. It is the default communication tool for people across diverse regions, connecting users through private, reliable, and secure messaging.
-  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Jain](https://developer.android.com/blog/authors/blog-author.md.txt) • 8 min read
+  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Manuja](https://developer.android.com/blog/authors/mayank-manuja.md.txt) • 8 min read
   - [#Passkeys](https://developer.android.com/blog/topics/passkeys.md.txt)
 - 3 Authors 18 Aug 2026 18 Aug 2026 ![](https://developer.android.com/static/blog/assets/Copy_of_ANDDM_TINDER_Strapi_d8536aec8a_1WnFNT.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 

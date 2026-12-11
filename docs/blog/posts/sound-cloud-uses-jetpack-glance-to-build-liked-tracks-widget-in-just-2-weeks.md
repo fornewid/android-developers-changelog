@@ -23,12 +23,12 @@ source: md.txt
 By showcasing the artwork of their recently liked tracks, the new Liked Tracks widget allows users to to jump directly to a specific song or access their full track list right from their home screen. This keeps SoundCloud front and center for listeners, acting as a shortcut to their personal libraries and encouraging them to tune back in.
 
 Liked Tracks isn't SoundCloud's first widget. Over a decade ago, SoundCloud developers used RemoteViews to create a Player widget that let users easily control playback and like tracks. After recently updating the Player widget based on design feedback, developers made sure to prioritize a personalized interface for Liked Tracks. The new widget features both light and dark modes, resizes freely to accommodate user preferences, and dynamically adapts its theme to complement the user's wallpaper. Backed by Glance, these design choices ensured the widget isn't just seamless to use but also serves as an appealing and tailored gateway into the SoundCloud app.
-![souncloudJetPack2.png](https://developer.android.com/static/blog/assets/souncloud_Jet_Pack2_9e2d2f9827_jE4xB.webp) SoundCloud's Liked Tracks widget in action.
+![](https://developer.android.com/static/blog/assets/souncloud_Jet_Pack2_9e2d2f9827_jE4xB.webp) SoundCloud's Liked Tracks widget in action.
 
 ## Accelerate development cycles with Glance
 
 Glance also played a crucial role in streamlining the development of Liked Tracks. For developers already proficient in Compose, Glance's intuitive design felt familiar, minimizing the learning curve and accelerating the team's onboarding. The platform's collection of code samples provided a useful starting point, too, helping developers quickly grasp its capabilities and best practices. "Using sample app repositories is a great way to learn. I can check out an entire repository and inspect how the code operates," said Sigute Kateivaite, lead SoundCloud engineer on the Android team. "It sped up our widget development by a lot."
-![SoundCloudJetPack3.png](https://developer.android.com/static/blog/assets/Sound_Cloud_Jet_Pack3_2faacf3a06_ZpJCQb.webp)
+![](https://developer.android.com/static/blog/assets/Sound_Cloud_Jet_Pack3_2faacf3a06_ZpJCQb.webp)
 
 The declarative nature of Glance's UI was especially beneficial to developers. Because they didn't have to use additional XML files when building, developers could create cleaner, more readable code with less boilerplate. Glance also allowed them to work with modules separately, meaning components could be written and integrated one at a time and reused for later iterations. By isolating components, developers could quickly test modules, identify and resolve issues, and build for different states without duplication, leading to more efficient workflows.
 
@@ -37,7 +37,7 @@ Glance's design also improved the overall code quality. The ability to make chan
 ## Elevate app widgets with the power of Glance
 
 With effective new workflows and no major development issues, the SoundCloud team applauds Glance for streamlining a successful production. "With the new Liked Tracks widget, rollout has been really stable," Sigute said. "Development and the testing process went really smoothly." Early data also shows promising results --- active users now interact with the widget to access the app multiple times a day on average.
-![SoundCloud4.png](https://developer.android.com/static/blog/assets/Sound_Cloud4_a50166d986_ZYTYkK.webp) 2X average daily active user interaction with widget feature.
+![](https://developer.android.com/static/blog/assets/Sound_Cloud4_a50166d986_ZYTYkK.webp) 2X average daily active user interaction with widget feature.
 
 Looking ahead, the SoundCloud team is eager to employ more of Glance to improve existing widgets, like adopting canonical layouts, and even develop new ones. While the current Liked Tracks widget focuses primarily on image display, the team is interested in including other types of content to further enrich user experience. Developers also hope to migrate the Player widget over to Glance to access the framework's robust theming options, simplify resizing processes, and address some long-standing bugs.
 
@@ -83,7 +83,7 @@ Continue reading
   ## [How WhatsApp Upgraded to Secure, Seamless Sign-In for 1 Billion Users with Passkeys](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt)
 
   [arrow_forward](https://developer.android.com/blog/posts/how-whats-app-upgraded-to-secure-seamless-sign-in-for-1-billion-users-with-passkeys.md.txt) WhatsApp is the world's largest messaging platform, serving billions of users globally. It is the default communication tool for people across diverse regions, connecting users through private, reliable, and secure messaging.
-  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Jain](https://developer.android.com/blog/authors/blog-author.md.txt) • 8 min read
+  [Niharika Arora](https://developer.android.com/blog/authors/niharika-arora.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt), [Mayank Manuja](https://developer.android.com/blog/authors/mayank-manuja.md.txt) • 8 min read
   - [#Passkeys](https://developer.android.com/blog/topics/passkeys.md.txt)
 - 3 Authors 18 Aug 2026 18 Aug 2026 ![](https://developer.android.com/static/blog/assets/Copy_of_ANDDM_TINDER_Strapi_d8536aec8a_1WnFNT.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 

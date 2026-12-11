@@ -25,13 +25,13 @@ Before we dive into the new Feature Group API, let's quickly recap what CameraX 
 ## What You Can Build with the Feature Group API
 
 You no longer need to gamble on feature combinations and can confidently deliver the best possible camera experiences -- like simultaneous HDR and 60 FPS video on capable hardware (e.g. a Pixel 10 Pro) -- while gracefully avoiding errors on devices that can't support the combination.
-![unnamed.png](https://developer.android.com/static/blog/assets/unnamed_36b4e63acd_1C7Cp5.webp) Pixel 10 Pro enabling both HDR and 60 FPS simultaneously ![unnamed (1).png](https://developer.android.com/static/blog/assets/unnamed_1_f0d1910035_1gNQNI.webp) On an older device where HDR and 60 FPS can't run simultaneously, only HDR is enabled while the 60 FPS option is disabled.
+![](https://developer.android.com/static/blog/assets/unnamed_36b4e63acd_1C7Cp5.webp) Pixel 10 Pro enabling both HDR and 60 FPS simultaneously ![](https://developer.android.com/static/blog/assets/unnamed_1_f0d1910035_1gNQNI.webp) On an older device where HDR and 60 FPS can't run simultaneously, only HDR is enabled while the 60 FPS option is disabled.
 
 With the Feature Group API, you can:
 
 - **Build smarter, dynamic UIs:** Intelligently enable or disable settings in your UI based on real-time hardware support. For example, if a user enables HDR, you can instantly gray out and disable the 60 FPS option if the combination isn't supported on that device.
 
-![hdr.gif](https://developer.android.com/static/blog/assets/hdr_be99ad603a_N5hgT.webp)
+![](https://developer.android.com/static/blog/assets/hdr_be99ad603a_N5hgT.webp)
 
 - **Deliver a reliable "High-Quality" mode:**Configure the camera with a prioritized list of desired features. CameraX automatically finds and enables the best-supported combination for any given device, ensuring a great result without complex, device-specific logic.
 - **Prevent camera session failures:** By verifying support beforehand, you prevent the camera from attempting to configure an unsupported combination, eliminating a common source of crashes and offering a smooth user experience.
@@ -240,6 +240,13 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/tahsin-masrur) ![View Tahsin Masrur's profile](https://developer.android.com/static/blog/assets/Tahsin_a6df1d8c3c_Z1XuFni.webp) ![View Tahsin Masrur's profile](https://developer.android.com/static/blog/assets/Tahsin_a6df1d8c3c_Z1XuFni.webp)
 Continue reading
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
@@ -255,16 +262,6 @@ Continue reading
   [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
   [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
   - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
-- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 04 Dec 2026 04 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_178_The_First_Beta_of_Android_18_DESIGN_Header_and_metadata_6c20f654c2_13fsc9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [The first beta of Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt) Today we're releasing the first beta of Android 18, continuing our work to build a platform that prioritizes privacy, security, and refined performance. This build kicks off our biweekly Android 18 Beta release cycle, running in parallel with the conclusion of the Android 17 QPR3 Beta program.
-  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 13 min read
-  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
-  - [#beta](https://developer.android.com/blog/topics/beta.md.txt)
-  - [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
-  - +1 ↩
 Stay in the loop
 
 

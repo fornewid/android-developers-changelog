@@ -15,7 +15,7 @@ source: md.txt
 ## **Bring Your Own Agent (BYOA): Integrate your preferred coding agents**
 
 You told us how important flexibility is to your workflows. You can now access the best agents along with the best Android development tools. If you prefer a specific ACP compliant agent --- you've got it. If you need the cost efficiency of a particular agent for your project --- you've got it. If you need to use a specific provider to align with an enterprise agreement --- you've got it.
-![BYOA_Claude_no_rounding.png](https://developer.android.com/static/blog/assets/BYOA_Claude_no_rounding_64d9b82578_Z2b5Xun.webp) Running Claude Agent in Android Studio
+![](https://developer.android.com/static/blog/assets/BYOA_Claude_no_rounding_64d9b82578_Z2b5Xun.webp) Running Claude Agent in Android Studio
 
 You can choose from over 40 coding agents --- including Claude Agent, Codex from OpenAI, Junie, and Google Antigravity. These agents have access to Android Studio tools like the Android Emulator, Build Systems, Logcat - and they also can use [Android skills](https://developer.android.com/tools/agents/android-skills.md.txt) to complete complex tasks.
 
@@ -24,21 +24,21 @@ To get started with BYOA, open the agent window and select your preferred agent,
 ## **Build for Android XR with Emulators**
 
 The Android XR Emulators for XR glasses, audio glasses, and display glasses are now stable in Android Studio with new and updated features, so you can build, iterate, and test Android XR experiences right from your laptop. The updated display glasses Emulator lets you customize the environment with your own 360-degree photos or video feed from a connected camera so you can test real physical environments from anywhere. We've also introduced new hardware LED indicators for microphone and camera states and made improvements to the Pairing Wizard to pair a virtual phone with virtual audio and display glasses faster and more reliably. To get started, launch the XR, audio, or display glasses Emulators from Device Manager.
-![emulator environment.png](https://developer.android.com/static/blog/assets/emulator_environment_86a016acf3_ZrhT3l.webp) Customizable environments for Intelligent Eyewear in the Android XR Emulator
+![](https://developer.android.com/static/blog/assets/emulator_environment_86a016acf3_ZrhT3l.webp) Customizable environments for Intelligent Eyewear in the Android XR Emulator
 
 ## **Discover, install, and manage Android skills in Android Studio**
 
-![installed-skills.png](https://developer.android.com/static/blog/assets/installed_skills_0845439fcc_Z1hj1AV.webp) Skill management in Android Studio
+![](https://developer.android.com/static/blog/assets/installed_skills_0845439fcc_Z1hj1AV.webp) Skill management in Android Studio
 
 It is now easier to discover, install, and manage Android [skills](https://developer.android.com/studio/gemini/skills.md.txt) directly in the skill manager in Android Studio, giving you granular control over the specialized workflows and procedural guidance available to the agent. Android Studio comes loaded with [Android skills](https://developer.android.com/tools/agents/android-skills.md.txt) and [Firebase agent skills](https://firebase.google.com/docs/ai-assistance/agent-skills)---like migrating legacy XML Views to Jetpack Compose, upgrading to AGP 9, implementing adaptive layouts for foldables and tablets, or integrating CameraX and Firebase services.
 
 Open the **Skills** editor tab from the Agent panel's three-dot menu (**Manage Agent Skills** ), by typing @ in the chat box and clicking **Manage skills** , or from **Settings \> Tools \> AI \> Skills Manager**.
-![manage-skills.png](https://developer.android.com/static/blog/assets/manage_skills_58274d1f9f_Z2jOAyC.webp) Invoke installed skills directly in chat using @ or open the skills manager
+![](https://developer.android.com/static/blog/assets/manage_skills_58274d1f9f_Z2jOAyC.webp) Invoke installed skills directly in chat using @ or open the skills manager
 
 ## **Agentic fixes with LeakCanary**
 
 Android Studio directly integrates LeakCanary with the built-in agent to help you diagnose and resolve memory leaks without leaving the IDE. This integration lets LeakCanary provide more meaningful narrative explanations of the underlying causes of memory leaks, and suggest specific code changes to correct them. Try this feature out in the LeakCanary task in the Profiler.
-![LeakCanary - AI Fix Zoomed in.png](https://developer.android.com/static/blog/assets/Leak_Canary_AI_Fix_Zoomed_in_6c582c3d5a_Z17WTmJ.webp) Leverage AI to fix memory leaks within Android Studio Profiler
+![](https://developer.android.com/static/blog/assets/Leak_Canary_AI_Fix_Zoomed_in_6c582c3d5a_Z17WTmJ.webp) Leverage AI to fix memory leaks within Android Studio Profiler
 
 ## **Gemini Enterprise in Android Studio**
 
@@ -53,7 +53,7 @@ Gemini Enterprise in Android Studio provides key capabilities for enterprise tea
 ### **Go from raw diffs to guided code reviews with Change Review**
 
 As agentic tools help you write and refactor code faster than ever, a new engineering bottleneck has emerged: reviewing and verifying all of that code. AI Change Review meets you wherever code changes live in Android Studio. You can launch a review from three visual entry points or directly from the Agent chat window.
-![change-review-entry-points.png](https://developer.android.com/static/blog/assets/change_review_entry_points_eab09cc019_Z1p6439.webp) Change Review works across: 1. Agent Changes 2. Pending Commits, and 3. the Git Log
+![](https://developer.android.com/static/blog/assets/change_review_entry_points_eab09cc019_Z1p6439.webp) Change Review works across: 1. Agent Changes 2. Pending Commits, and 3. the Git Log
 
 Change Review starts off by identifying Recommended Fixes where the agent independently reviews the agent changes, pending commits, or committed changes under review. Once you have addressed recommended fixes, you can click **Create Walkthrough** to kick off a guided walkthrough. Instead of forcing you to read files in alphabetical order, the guided walkthrough accelerates your review by grouping and prioritizing related diff chunks across your project into logical themes.
 

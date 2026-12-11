@@ -19,8 +19,7 @@ touchpad. Use this modifier to capture and process gestures that come from a
 touchpad or similar source.
 
 > [!NOTE]
-> **Note:** For more information about handling other types of input events (such as the camera action), see [handle physical input from audio and display
-> glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/physical-input).
+> **Note:** For more information about handling other types of input events (such as the camera action), see [handle physical input from intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/physical-input.md.txt).
 
 ## API surface
 

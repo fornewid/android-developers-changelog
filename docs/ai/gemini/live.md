@@ -32,7 +32,7 @@ Add the Firebase AI Logic library and App Check dependencies to your app-level
 ```groovy
 dependencies {
   // Import the Firebase BoM
-  implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+  implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
   // Add the dependencies for the Firebase AI Logic and App Check libraries
   // When using the BoM, you don't specify versions in Firebase library dependencies

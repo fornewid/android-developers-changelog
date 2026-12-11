@@ -25,14 +25,14 @@ Baseline Profiles effectively move the Just in Time (JIT) compilation steps away
 ## **Trello and Baseline Profiles**
 
 We asked engineers on the Trello app how Baseline Profiles affected their app's performance. After applying Baseline Profiles to their main user journey, Trello saw a significant 25 % reduction in app startup time.
-![image.png](https://developer.android.com/static/blog/assets/image_be5bddd852_Z1GsjQe.webp)
+![](https://developer.android.com/static/blog/assets/image_be5bddd852_Z1GsjQe.webp)
 
 Trello was able to improve their app's startup time by 25 % by using baseline profiles.
 
 ## **Baseline Profiles at Meta**
 
 Also, engineers at Meta recently published an article on how they are [accelerating their Android apps with Baseline Profiles](https://engineering.fb.com/2025/10/01/android/accelerating-our-android-apps-with-baseline-profiles/).
-![image.png](https://developer.android.com/static/blog/assets/image_557c651300_Z1G2nKs.webp)
+![](https://developer.android.com/static/blog/assets/image_557c651300_Z1G2nKs.webp)
 
 Across Meta's apps the teams have seen various critical metrics improve by up to 40 % after applying Baseline Profiles.
 
@@ -90,7 +90,7 @@ We also have extensive guidance on [Baseline Profiles](https://developer.android
 ## **Jetpack Compose performance improvements**
 
 The UI framework for Android has seen the performance investment of the engineering team pay off. From version 1.9 of Jetpack Compose, scroll jank has dropped to 0.2 % during an internal long scrolling benchmark test.
-![jankyFrames.png](https://developer.android.com/static/blog/assets/janky_Frames_69aa7bc2c6_Z28vaGh.webp)
+![](https://developer.android.com/static/blog/assets/janky_Frames_69aa7bc2c6_Z28vaGh.webp)
 
 These improvements were made possible because of several features packed into the most recent releases.
 
@@ -115,7 +115,7 @@ LazyColumn(state = state) {
 ## Pausable composition
 
 This feature allows compositions to be paused, and their work split up over several frames. The APIs landed in 1.9 and it is now used by default in 1.10 in lazy layout prefetch. You should see the most benefit with complex items with longer composition times.
-![image.png](https://developer.android.com/static/blog/assets/image_d2fb84104a_Z1LvixT.webp)
+![](https://developer.android.com/static/blog/assets/image_d2fb84104a_Z1LvixT.webp)
 
 ## More Compose performance optimizations
 
@@ -183,10 +183,10 @@ The Background Task Inspector is a powerful tool integrated directly into Androi
 To debug why scheduled work is not executing with the Background Task Inspector, consult the listed Work status(es). An 'Enqueued' status indicates your Work was scheduled, but is still waiting to run.
 
 **Benefits:** Aside from providing an easy way to view all tasks, this tool is especially useful if you have chained work. The Background Task inspector offers a graph view that can visualize if a previous task failing may have impacted the execution of the following task.
-![image.png](https://developer.android.com/static/blog/assets/image_33bce8e74c_Z20211q.webp)
+![](https://developer.android.com/static/blog/assets/image_33bce8e74c_Z20211q.webp)
 
 *Background Task Inspector list view*
-![image.png](https://developer.android.com/static/blog/assets/image_2ae46bdf75_27oKYP.webp)
+![](https://developer.android.com/static/blog/assets/image_2ae46bdf75_27oKYP.webp)
 
 *Background Task Inspector graph view*
 
@@ -235,7 +235,7 @@ First confirm in the [Android vitals excessive wake lock dashboard](https://play
 [Perfetto](http://ui.perfetto.dev/) is a tool for analyzing system traces. When using it for debugging WorkManager specifically, you can view the "Device State" section to see when your work started, how long it ran, and how it contributes to power consumption.
 
 Under "Device State: Jobs" track, you can see any workers that have been executed and their associated wake locks.
-![deviceState.png](https://developer.android.com/static/blog/assets/device_State_08fad1075f_2dENc5.webp)
+![](https://developer.android.com/static/blog/assets/device_State_08fad1075f_2dENc5.webp)
 
 *Device State section in Perfetto, showing CleanupWorker and BlurWorker execution.*
 

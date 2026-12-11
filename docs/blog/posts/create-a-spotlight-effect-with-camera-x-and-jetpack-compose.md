@@ -21,7 +21,7 @@ source: md.txt
 **📂** [**Part 4**](https://medium.com/androiddevelopers/adaptive-camera-smooth-tabletop-mode-with-animations-f57d77696e0f): Using adaptive APIs and the Compose animation framework to smoothly animate to and from tabletop mode on foldable phones.
 
 In this post, we'll dive into something a bit more visually engaging --- implementing a spotlight effect on top of our camera preview, using face detection as the basis for the effect. Why, you say? I'm not sure. But it sure looks cool 🙂. And, more importantly, it demonstrates how we can easily translate sensor coordinates into UI coordinates, allowing us to use them in Compose!
-![face-detection.gif](https://developer.android.com/static/blog/assets/face_detection_f698c55a29_1QO9Mw.webp)
+![](https://developer.android.com/static/blog/assets/face_detection_f698c55a29_1QO9Mw.webp)
 
 ## **Enable face detection**
 

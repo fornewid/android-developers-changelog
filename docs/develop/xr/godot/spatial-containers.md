@@ -4,14 +4,16 @@ url: https://developer.android.com/develop/xr/godot/spatial-containers
 source: md.txt
 ---
 
-<br />
-
-
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+> Documentation index: https://developer.android.com/develop/xr/godot/llms.txt
 
 <br />
 
-[Spatial Containers](https://developer.android.com/develop/xr/openxr/spatial-containers) let your app render 3D OpenXR content inside a
+
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+
+<br />
+
+[Spatial Containers](https://developer.android.com/develop/xr/openxr/spatial-containers.md.txt) let your app render 3D OpenXR content inside a
 system-managed 3D volumetric bounding box in Full Space Mode, or transition at
 runtime into a full-screen unbounded experience.
 
@@ -32,9 +34,9 @@ Before beginning, ensure your development environment and target device meet
 the following requirements:
 
 - **Godot version** : [Godot 4.8-dev](https://godotengine.org/download/) or higher.
-- **Project setup** : Complete all steps in the [Godot Engine project setup](https://developer.android.com/develop/xr/godot/setup) guide.
+- **Project setup** : Complete all steps in the [Godot Engine project setup](https://developer.android.com/develop/xr/godot/setup.md.txt) guide.
 - **Godot OpenXR Vendors Plugin** : Install version 5.2 or higher of the [Godot OpenXR Vendors Plugin](https://github.com/GodotVR/godot_openxr_vendors), which enables support for Android XR specific extensions.
-- **Target device** : An Android XR device supporting [Spatial API Level 4](https://developer.android.com/reference/kotlin/androidx/xr/runtime/SpatialApiVersions#SPATIAL_API_V4()) or higher. At runtime, call `OpenXRSpatialContainerExtension.is_enabled()` to verify whether the extension is available on the device.
+- **Target device** : An Android XR device supporting [Spatial API Level 4](https://developer.android.com/reference/kotlin/androidx/xr/runtime/SpatialApiVersions.md.txt#SPATIAL_API_V4()) or higher. At runtime, call `OpenXRSpatialContainerExtension.is_enabled()` to verify whether the extension is available on the device.
 
 ## Enable Spatial Containers in project settings
 
@@ -87,9 +89,9 @@ runtime permissions (and `android.permission.HEAD_TRACKING` is added to the
 manifest automatically when **Use Experimental Features** is enabled). However,
 if your app uses scene understanding features such as locking and anchoring a
 spatial container to the physical floor, your app must declare and request the
-[`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse) permission at runtime.
+[`android.permission.SCENE_UNDERSTANDING_COARSE`](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse) permission at runtime.
 
-See [Understand permissions for XR](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse) for details on Android XR permissions.
+See [Understand permissions for XR](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse) for details on Android XR permissions.
 If your app uses floor locking or scene understanding, declare and request
 `android.permission.SCENE_UNDERSTANDING_COARSE`:
 
@@ -105,8 +107,10 @@ If your app uses floor locking or scene understanding, declare and request
    requests the permission when OpenXR starts. If you need to request the
    permission manually in GDScript instead, call `OS.request_permission()`:
 
-       if not OS.get_granted_permissions().has("android.permission.SCENE_UNDERSTANDING_COARSE"):
-           OS.request_permission("android.permission.SCENE_UNDERSTANDING_COARSE")
+   ```gdscript
+   if not OS.get_granted_permissions().has("android.permission.SCENE_UNDERSTANDING_COARSE"):
+       OS.request_permission("android.permission.SCENE_UNDERSTANDING_COARSE")
+   ```
 
 ### Configure Full Space Mode
 
@@ -116,15 +120,17 @@ declares `XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED` in your custom build
 template (`android/build/AndroidManifest.xml`, installed using **Project \>
 Install Android Build Template...**):
 
-    <manifest ...>
-        <application ...>
-            <property
-                android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
-                android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED"
-                tools:replace="android:value" />
-            ...
-        </application>
-    </manifest>
+```xml
+<manifest ...>
+    <application ...>
+        <property
+            android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
+            android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED"
+            tools:replace="android:value" />
+        ...
+    </application>
+</manifest>
+```
 
 ## Work with Spatial Containers in GDScript
 
@@ -152,28 +158,30 @@ spatial container:
 - `spatial_container_bounds_mode_changed`: Emitted with `(spatial_container,
   bounds_mode)` when the container switches between `OpenXRSpatialContainerState.BOUNDED` and `OpenXRSpatialContainerState.IMMERSIVE`. Toggle environment visuals (such as skyboxes or passthrough) and mode-specific UI controls.
 
-    func _ready() -> void:
-        if OpenXRSpatialContainerExtension.is_enabled():
-            OpenXRSpatialContainerExtension.spatial_container_bounds_changed.connect(
-                _on_bounds_changed
-            )
-            OpenXRSpatialContainerExtension.spatial_container_bounds_mode_changed.connect(
-                _on_bounds_mode_changed
-            )
-            OpenXRSpatialContainerExtension.spatial_container_visibility_changed.connect(
-                _on_visibility_changed
-            )
-            OpenXRSpatialContainerExtension.spatial_container_interactability_changed.connect(
-                _on_interactability_changed
-            )
+```gdscript
+func _ready() -> void:
+    if OpenXRSpatialContainerExtension.is_enabled():
+        OpenXRSpatialContainerExtension.spatial_container_bounds_changed.connect(
+            _on_bounds_changed
+        )
+        OpenXRSpatialContainerExtension.spatial_container_bounds_mode_changed.connect(
+            _on_bounds_mode_changed
+        )
+        OpenXRSpatialContainerExtension.spatial_container_visibility_changed.connect(
+            _on_visibility_changed
+        )
+        OpenXRSpatialContainerExtension.spatial_container_interactability_changed.connect(
+            _on_interactability_changed
+        )
 
-    func _on_visibility_changed(_rid: RID, is_visible: bool) -> void:
-        # Pause or resume simulation and audio based on visibility
-        pass
+func _on_visibility_changed(_rid: RID, is_visible: bool) -> void:
+    # Pause or resume simulation and audio based on visibility
+    pass
 
-    func _on_interactability_changed(_rid: RID, is_interactive: bool) -> void:
-        # Enable or disable input handling and focus highlights
-        pass
+func _on_interactability_changed(_rid: RID, is_interactive: bool) -> void:
+    # Enable or disable input handling and focus highlights
+    pass
+```
 
 ### Scale 3D content to container bounds
 
@@ -182,15 +190,17 @@ dimension of `bounds` so that it preserves its aspect ratio and always fits
 inside the smallest side of the container. When transitioning to `IMMERSIVE`
 mode, restore your scene to its 1:1 scale:
 
-    func _on_bounds_changed(_rid: RID, bounds: Vector3) -> void:
-        var uniform_scale: float = min(bounds.x, bounds.y, bounds.z)
-        content_root.scale = Vector3.ONE * uniform_scale
+```gdscript
+func _on_bounds_changed(_rid: RID, bounds: Vector3) -> void:
+    var uniform_scale: float = min(bounds.x, bounds.y, bounds.z)
+    content_root.scale = Vector3.ONE * uniform_scale
 
-    func _on_bounds_mode_changed(
-        _rid: RID, bounds_mode: OpenXRSpatialContainerState.BoundsMode
-    ) -> void:
-        if bounds_mode == OpenXRSpatialContainerState.IMMERSIVE:
-            content_root.scale = Vector3.ONE
+func _on_bounds_mode_changed(
+    _rid: RID, bounds_mode: OpenXRSpatialContainerState.BoundsMode
+) -> void:
+    if bounds_mode == OpenXRSpatialContainerState.IMMERSIVE:
+        content_root.scale = Vector3.ONE
+```
 
 ### Switch between bounded and immersive modes
 
@@ -199,16 +209,18 @@ Call `request_main_spatial_container_bounds_mode` with
 `OpenXRSpatialContainerState.IMMERSIVE` to switch between a bounded 3D volume
 and a full-screen immersive view:
 
-    # Request transitioning to immersive mode (or pass BOUNDED to return)
-    OpenXRSpatialContainerExtension.request_main_spatial_container_bounds_mode(
-        OpenXRSpatialContainerState.IMMERSIVE
-    )
+```gdscript
+# Request transitioning to immersive mode (or pass BOUNDED to return)
+OpenXRSpatialContainerExtension.request_main_spatial_container_bounds_mode(
+    OpenXRSpatialContainerState.IMMERSIVE
+)
+```
 
 ## See also
 
-- [Build with Spatial Containers](https://developer.android.com/develop/xr/openxr/spatial-containers)
-- [Understand permissions for XR](https://developer.android.com/develop/xr/permissions#scene_understanding_coarse)
-- [Add support for Android XR to an existing Godot XR project](https://developer.android.com/develop/xr/godot/add-support)
+- [Build with Spatial Containers](https://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)
+- [Understand permissions for XR](https://developer.android.com/develop/xr/permissions.md.txt#scene_understanding_coarse)
+- [Add support for Android XR to an existing Godot XR project](https://developer.android.com/develop/xr/godot/add-support.md.txt)
 
 *** ** * ** ***
 

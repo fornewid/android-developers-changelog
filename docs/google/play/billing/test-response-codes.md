@@ -4,16 +4,18 @@ url: https://developer.android.com/google/play/billing/test-response-codes
 source: md.txt
 ---
 
-The Play Billing Library returns a [`BillingResult`](https://developer.android.com/reference/com/android/billingclient/api/BillingResult) response to let you
+> Documentation index: https://developer.android.com/google/play/billing/llms.txt
+
+The Play Billing Library returns a [`BillingResult`](https://developer.android.com/reference/com/android/billingclient/api/BillingResult.md.txt) response to let you
 know the outcome of an action that was triggered. For more
-information, see [handling `BillingResult` response codes](https://developer.android.com/google/play/billing/errors). Before you
+information, see [handling `BillingResult` response codes](https://developer.android.com/google/play/billing/errors.md.txt). Before you
 deploy your app to the production environment, you can test your app's various
 response flows by using the Response Simulator.
 
 ## Response Simulator
 
 When you integrate your app with the Play Billing Library, it can be difficult
-to test all of the [`BillingResponseCode`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode) flows, because you don't have much
+to test all of the [`BillingResponseCode`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode.md.txt) flows, because you don't have much
 control over the communication between the Play Store and Play's backend.
 The Response Simulator feature in the [Play Billing Lab](https://play.google.com/store/apps/details?id=com.google.android.apps.play.billingtestcompanion) app lets you
 configure error code responses for the Play Billing Library to test various complex
@@ -22,7 +24,7 @@ error scenarios.
 ### Enable billing overrides testing for the Play Billing Library
 
 > [!NOTE]
-> **Note:** Before testing, ensure that your app is using [Play Billing Library](https://developer.android.com/google/play/billing/integrate#dependency) version 7.1.1 or later.
+> **Note:** Before testing, ensure that your app is using [Play Billing Library](https://developer.android.com/google/play/billing/integrate.md.txt#dependency) version 7.1.1 or later.
 
 To enable communication between the Response Simulator and your app,
 you must enable billing overrides testing for the Play Billing Library
@@ -58,7 +60,7 @@ in the [Play Billing Lab](https://play.google.com/store/apps/details?id=com.goog
 
 #### Configure a response code
 
-1. In the Play Billing Lab app, sign in with a [license tester](https://developer.android.com/google/play/billing/test#license-testers) account for your app.
+1. In the Play Billing Lab app, sign in with a [license tester](https://developer.android.com/google/play/billing/test/setup.md.txt#license-testers) account for your app.
    This displays the Play Billing Lab **Dashboard** including
    the **Response Simulator** card.
 

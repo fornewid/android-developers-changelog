@@ -10,7 +10,7 @@ source: md.txt
 
 # Introducing Android XR SDK Developer Preview
 
-5 min read ![](https://developer.android.com/static/blog/assets/Android_XR_Unlocked_2a393b1726_OqFlk.webp) 12 Dec 2024 [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) Vice President, Product Management, Android Developer Today, we're launching the developer preview of the [**Android XR SDK**](http://developer.android.com/xr) - a comprehensive development kit for [Android XR](https://blog.google/products/android/android-xr). It's the newest platform in the Android family built for extended reality (XR) headsets (and glasses in the future!). You'll have endless opportunities to create and develop experiences that blend digital and physical worlds, using familiar Android APIs, tools and open standards created for XR. All of this means: if you build for Android, you're already building for XR! Read on to get started with development for headsets.
+5 min read ![](https://developer.android.com/static/blog/assets/Android_XR_Unlocked_2a393b1726_OqFlk.webp) 12 Dec 2024 [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) Vice President, Product Management, Android Developer Today, we're launching the developer preview of the [**Android XR SDK**](http://developer.android.com/xr.md.txt) - a comprehensive development kit for [Android XR](https://blog.google/products/android/android-xr). It's the newest platform in the Android family built for extended reality (XR) headsets (and glasses in the future!). You'll have endless opportunities to create and develop experiences that blend digital and physical worlds, using familiar Android APIs, tools and open standards created for XR. All of this means: if you build for Android, you're already building for XR! Read on to get started with development for headsets.
 
 With the Android XR SDK you can:
 
@@ -24,7 +24,7 @@ With the Android XR SDK you can:
 ### Your apps on Android XR
 
 The Android XR SDK is built on the existing foundations of Android app development. We're also bringing the Play Store to Android XR, where [**most Android**](https://developer.android.com/develop/xr/get-started.md.txt#app-manifest)**apps will automatically be made available** without any additional development effort. Users will be able to discover and use your existing apps in a whole new dimension. To differentiate your existing Compose app, you may [opt-in](https://developer.android.com/develop/xr/jetpack-xr-sdk/material-design.md.txt#use-enablexrcomponentoverrides), to automatically spatialize Material Design (M3) components and [Compose for adaptive layouts](https://developer.android.com/develop/ui/compose/layouts/adaptive) in XR.
-![apps_optimized.webp](https://developer.android.com/static/blog/assets/apps_optimized_9427c22aa9_ixgpf.webp)
+![](https://developer.android.com/static/blog/assets/apps_optimized_9427c22aa9_ixgpf.webp)
 
 *Apps optimized for large screens take advantage of sizing capabilities in Android XR*
 
@@ -51,7 +51,7 @@ The Jetpack XR SDK includes new [Jetpack](https://developer.android.com/jetpack.
 Kickstart your Jetpack XR SDK journey with the [**Hello XR Sample**](https://github.com/android/xr-samples), a straightforward introduction to the essential features of Jetpack Compose for XR.
 
 Learn more about [developing with the Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt).
-![jetnews.webp](https://developer.android.com/static/blog/assets/jetnews_6820eb2c7d_1yMPo1.webp)
+![](https://developer.android.com/static/blog/assets/jetnews_6820eb2c7d_1yMPo1.webp)
 
 *The JetNews sample app is an Android large-screen app adapted for Android XR*
 
@@ -62,7 +62,7 @@ We're also introducing new tools and capabilities to the latest preview of [Andr
 - Use the updated Layout Inspector to inspect and debug spatialized UI components created with Jetpack Compose for XR.
 
 Learn more about the XR enabled tools in [Android Studio and the Android XR Emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/studio-tools).
-![xr_emulator2.webp](https://developer.android.com/static/blog/assets/xr_emulator2_0d97fadcd3_KEjJ3.webp)
+![](https://developer.android.com/static/blog/assets/xr_emulator2_0d97fadcd3_KEjJ3.webp)
 
 *The Android XR Emulator in Android Studio has new controls to explore 3D space within the emulator*
 
@@ -84,7 +84,7 @@ We're also rolling out the Android XR Extensions for Unity with samples and inno
 -- Johan Gastrin, CTO at [**Resolution Games**](https://www.resolutiongames.com/)
 
 Check out our [getting started guide for unity](https://developer.android.com/develop/xr/unity.md.txt) and [Unity's blog post](https://on.unity.com/3DdnxJW) to learn more.
-![vacation_simulator.webp](https://developer.android.com/static/blog/assets/vacation_simulator_65f68eaafa_13PbJu.webp)
+![](https://developer.android.com/static/blog/assets/vacation_simulator_65f68eaafa_13PbJu.webp)
 
 [*Vacation Simulator*](https://owlchemylabs.com/blog/owlchemy-labs-announces-android-xr-support-for-job-simulator-vacation-simulator)* has been updated to Unity 6 and supports Android XR*
 
@@ -93,7 +93,7 @@ Check out our [getting started guide for unity](https://developer.android.com/de
 Chrome on Android XR supports the **WebXR** standard. If you're building for the web, you can enhance existing sites with 3D content or build new immersive experiences. You can also use full-featured frameworks like [three.js](https://threejs.org/), [A-Frame](https://aframe.io/), or [PlayCanvas](https://github.com/playcanvas/engine) to create virtual worlds, or you can use a simpler API like [model-viewer](https://modelviewer.dev/) so your users can visualize products in an e-commerce site. And because WebXR is an [open standard](https://www.w3.org/TR/webxr/), the same experiences you build for mobile AR devices or dedicated VR hardware seamlessly work on Android XR.
 
 Learn more about [developing with WebXR](https://developer.android.com/develop/xr/develop-with-webxr).
-![webxr_blur.webp](https://developer.android.com/static/blog/assets/webxr_blur_fe9ecfa326_9BdhT.webp)
+![](https://developer.android.com/static/blog/assets/webxr_blur_fe9ecfa326_9BdhT.webp)
 
 *Chrome on Android XR supports WebXR features including depth maps allowing virtual objects to interact with real world surfaces*
 
@@ -114,7 +114,7 @@ We couldn't be more proud or excited to be announcing the Developer Preview of t
 
 We look forward to interacting with your apps, reimagined to take advantage of the unique spatial capabilities of Android XR, using familiar tools like Android Studio and Jetpack Compose. We're eager to visit the amazing 3D worlds you build using powerful tools and open standards like Unity and OpenXR. Most of all, we can't wait to go on this journey with all of you that make up the amazing community of Android and Unity developers.
 
-To get started creating and developing for Android XR, check out [developer.android.com/develop/xr](https://developer.android.com/develop/xr) where you will find all of the tools, libraries and resources you need to create with the Android XR SDK! If you are interested in getting access to prerelease hardware and collaborating with the Android XR team, express your interest to participate in an **Android XR Developer Bootcamp** in 2025 by filling out this [form](https://developer.android.com/develop/xr#bootcamp).
+To get started creating and developing for Android XR, check out [developer.android.com/develop/xr](https://developer.android.com/develop/xr.md.txt) where you will find all of the tools, libraries and resources you need to create with the Android XR SDK! If you are interested in getting access to prerelease hardware and collaborating with the Android XR team, express your interest to participate in an **Android XR Developer Bootcamp** in 2025 by filling out this [form](https://developer.android.com/develop/xr.md.txt#bootcamp).
 Written by:
 
 -

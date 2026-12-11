@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/play-games-sidekick
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Play Games Sidekick is an overlay that helps players stay in your game by
 delivering relevant content and offers directly to players.
 
@@ -84,7 +86,7 @@ By releasing Sidekick to a small, controlled segment of your
 audience, you can isolate its impact by tracking metrics against your new game
 version.
 
-- **Prepare your release:** Integrate the Sidekick SDK into your game and prepare a new release build.
+- **Prepare your release:** Turn on Sidekick for your release in the Google Play Console and prepare a new release build. If your game is approved to use the [Sidekick SDK](https://developer.android.com/games/pgs/play-games-sidekick-sdk.md.txt), also integrate the SDK into your build.
 - **Start a staged rollout:** Publish your new build to the Production track using a 5% staged rollout in the Google Play Console. This exposes the Sidekick integration to a small fraction of your player base in real-time.
 - **Isolate by app version:** Ensure that your analytics tools are configured to filter data specifically for the app version containing the Sidekick integration.
 
@@ -202,7 +204,7 @@ To configure an exact position, specify the `orientation`,
 `horizontal-position`, and `vertical-position-percent` attributes on the
 `<default-entrypoint-position>` tag:
 
-- If `horizontal-position` and `vertical-position-percent` are both valid, they take precedence over the [`value` attribute](https://developer.android.com/games/pgs/achievements.md.txt) on the same tag.
+- If `horizontal-position` and `vertical-position-percent` are both valid, they take precedence over the [`value` attribute](https://developer.android.com/games/pgs/play-games-sidekick.md.txt#entry-point-position-edge) on the same tag.
 - If `horizontal-position` or `vertical-position-percent` attributes are missing or invalid, the entry point uses the `value` attribute if present.
 - If the `value` attribute is also missing or invalid, the entry point falls back to the default position.
 
@@ -311,10 +313,12 @@ you upload, follow these steps:
 
 1. Open [Play Console](https://play.google.com/console).
 2. Select a game.
-3. Go to **Testing** \> **Advanced settings**.
+3. Go to **Test and release** \> **Advanced settings**.
 4. On the **Play Games Sidekick** tab, select either
-   - Automatically make Sidekick is on by default for new app bundles you upload.
-   - Don't automatically make Sidekick default on for new app bundles you upload.
+   - **Automatically make Sidekick default on for new app bundles you
+     upload**.
+   - **Don't automatically make Sidekick default on for new app bundles you
+     upload**.
 5. Select **Save changes**.
 
 If your app updates are infrequent, we may periodically update the

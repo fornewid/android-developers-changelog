@@ -22,14 +22,14 @@ My wife and I adopted our son at 10 months. We later found out he couldn't speak
 Wagner**:** The app has almost 250 drawings, like digital flashcards. The child points to a card and the app announces the name of the object, place or feeling. Parents then more clearly understand what their child needs.
 
 Grazyelle**:** As a mom, after Gabriel started using the app, he was able to communicate and that reduced his feeling of crisis a lot. Before, he would be frustrated. Now with the app, my son can tell me what he needs.
-![07_BRAZIL_MATRAQUINHA_FOUNDERS_WAGNER_GRAZYELLE_ADRIANOYAMUTO.jpg](https://developer.android.com/static/blog/assets/07_BRAZIL_MATRAQUINHA_FOUNDERS_WAGNER_GRAZYELLE_ADRIANOYAMUTO_e2d04eb303_h7VuA.webp)
+![](https://developer.android.com/static/blog/assets/07_BRAZIL_MATRAQUINHA_FOUNDERS_WAGNER_GRAZYELLE_ADRIANOYAMUTO_e2d04eb303_h7VuA.webp)
 
 **Matraquinha started as a personal app for your family, but is now helping users in over 77 countries. How did you achieve this scale?**
 
 Adriano: When my brother came to me with the idea, we thought it would be for our family and had no idea it would turn into a global resource for more families. In the first week, we had 1 download. By the next year, we had 100,000 downloads, all organic with no ads. It showed us how important the app was to help families communicate with their non-verbal children.
 
 Adriano: It's truly incredible for us to be on Google Play because, even without being senior engineers, this tool gave us an opportunity---an entry point---to bring communication to other families. We use other tools like Firebase Analytics which lets us see which cards and categories people are using the most, this helps us when developing new versions.
-![09_BRAZIL_MATRAQUINHA_APP.png](https://developer.android.com/static/blog/assets/09_BRAZIL_MATRAQUINHA_APP_e6a279ac26_qzz6E.webp)
+![](https://developer.android.com/static/blog/assets/09_BRAZIL_MATRAQUINHA_APP_e6a279ac26_qzz6E.webp)
 
 **What is next for Matraquinha, and what features are you most excited about bringing to the community?**
 

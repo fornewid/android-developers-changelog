@@ -4,74 +4,94 @@ url: https://developer.android.com/design/ui/cars/guides/foundations/customize-a
 source: md.txt
 ---
 
-# Customize your app
+> Documentation index: https://developer.android.com/design/ui/cars/llms.txt
 
-Once you've determined the sequences of templates for your app task, you can customize the content of each template and some of the styling for your app.
+![Three media app screens with the same layout, each styled with different accent colors and different corner shapes for tabs, chips, and buttons.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-352-13209.png) **Figure 1.** Examples of shape and color customization
 
-To learn about which aspects of the overall visual design you can customize, see[Visual design customization](https://developer.android.com/design/ui/cars/guides/foundations/customize-app#visual-design-customization), which includes[App customization examples](https://developer.android.com/design/ui/cars/guides/foundations/customize-app#app-customization-examples). For AAOS versions of your app, be aware that vehicle OEMs can adjust the styling to fit their vehicles, as shown in[Vehicle OEM customization examples](https://developer.android.com/design/ui/cars/guides/foundations/customize-app#vehicle-oem-customization-examples).
+## Overview
 
-To learn about customization options for specific templates, see[Templates](https://developer.android.com/design/ui/cars/guides/templates/overview).
+To build a unique brand identity in the driving experience, you can opt in to
+custom styling instead of using default vehicle OEM theming.
 
-## Visual design customization
+Once you opt in to custom theming, you can customize component colors and
+shapes to tailor the look and feel of your app.
 
-While the app library determines the template layouts and default styling, app designers and vehicle OEMs both contribute to custom aspects of the visual design.
+Learn about the following customization topics:
 
-|          Aspect of UI          |                                                              What the library determines                                                               |                                                                                                                                                                   What apps determine or customize                                                                                                                                                                    |                                                                                   What vehicle OEMs can customize                                                                                   |
-|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Images and iconography**     | Iconography for standard elements, such as back button and loading spinner                                                                             | Apps provide all images and iconography (see[Material icons](https://fonts.google.com/icons?selected=Material+Icons)and[Google Play icon specifications](https://developer.android.com/distribute/google-play/resources/icon-design-specifications)), except as noted at left                                                                                         |                                                                                                                                                                                                     |
-| **Layout, sizing and shapes**  | Default layout, plus size and shapes of all elements (defaults are standard in Android Auto version of app)                                            | - Whether images and icons are "large" or "small" - Whether[tabs](https://developer.android.com/design/ui/cars/guides/templates/tab-template)appear at the top of certain templates for switching views - Whether a second map displays in the cluster ([Navigation template](https://developer.android.com/design/ui/cars/guides/templates/navigation-template)only) | Adjustments to size, shape, button locations and proportions of template elements in AAOS versions of app (or example, the exact sizing for "large" and "small" images and icons in their vehicles) |
-| **Typography and text length** | Font family and size in Android Auto version of app (see[Typography](https://developers.google.com/cars/design/android-auto/design-system/typography)) | Longer and shorter[variants of text strings](https://developer.android.com/training/cars/apps#multi-text), in some cases, to accommodate differing amounts of space on different car screens                                                                                                                                                                          | Font family and size in AAOS versions of app                                                                                                                                                        |
-| **Color**                      | Default colors in Android Auto version of app (except those supplied by apps, noted at right)                                                          | Colors of place-list markers, some text elements, and some background colors (review the next section,[Color customization](https://developer.android.com/design/ui/cars/guides/foundations/customize-app#color-customization)for more information).                                                                                                                  | Adjustments to default \& app-supplied colors to as needed to blend with vehicle UIs in AAOS versions of app                                                                                        |
+- [Who handles what](https://developer.android.com/design/ui/cars/guides/foundations/customize-app.md.txt#who-handles-what)
+- [Color](https://developer.android.com/design/ui/cars/guides/foundations/customize-app.md.txt#color)
+- [Shape](https://developer.android.com/design/ui/cars/guides/foundations/customize-app.md.txt#shape)
 
-## Color customization
+> [!NOTE]
+> **Note:** For more information about customization options for specific templates, see [Templates overview](https://developer.android.com/design/ui/cars/guides/templates/overview.md.txt).
 
-Apps can provide colors for elements of certain templates, as noted in the following list. For AAOS versions of your app, vehicle OEMs can make some adjustments.
+*** ** * ** ***
 
-Apps can customize the following:
+## Who handles what
 
-- **Text color** in secondary line of list[rows](https://developer.android.com/design/ui/cars/guides/components/row)(car maker controls color of primary line for AAOS)
-- **Button text color**
-- **Button background colors** (except on[action strip](https://developer.android.com/design/ui/cars/guides/components/action-strip)and[map action strip](https://developer.android.com/design/ui/cars/guides/components/map-action-strip))
-- **Place-list marker colors**
-- **Routing-card elements** : background color, images, and color of duration value in trip estimate (within[Navigation template requirements](https://developer.android.com/design/ui/cars/guides/templates/navigation-template#requirements))
-- **Turn-by-turn notifications**(background color)
+Although the system determines default layouts and styling, apps and vehicle
+OEMs can customize specific aspects of the visual design.
 
-| **Note:** When customizing text color, you can choose from 4 standard colors or up to 2 custom accents. You can choose any color for the other items in the list.
+| UI element | Library default | App customization | Vehicle OEM override |
+|---|---|---|---|
+| Geometry and layout | Material Design layouts based on screen size | Not customizable | Choose preset layouts, for example, tab orientation or cluster map display |
+| Typography | Material Design font styles, sizes, and weights | Can supply text variants for different screen sizes | Not customizable |
+| Color | Monochromatic base palette | Can customize palettes and colors across components | Not customizable |
+| Component size | Standard sizes for standard components (switches, tabs, etc.) | Can select size variants (large or small) for icons or grids | Not customizable |
+| Shape | Default corner radius values | Can apply predefined corner radius values | Not customizable |
+| Images and iconography | Standard system icons (back button, loading spinner, etc.) | Apps can provide custom images and icons | Not customizable |
 
-Examples of customized template components are shown in[App customization examples](https://developer.android.com/design/ui/cars/guides/foundations/customize-app#app-customization-examples)and[Vehicle OEM customization examples](https://developer.android.com/design/ui/cars/guides/foundations/customize-app#vehicle-oem-customization-examples).
+> [!NOTE]
+> **Note:** Before applying styling updates in code, use the Car App Library (CAL) Figma design kit to explore how your visual elements map to library design tokens.
+
+*** ** * ** ***
+
+## Color
+
+The default color palette in the Car App Library (CAL) is monochromatic.
+![Light theme and dark theme grids of grayscale swatches labeled with color roles, including primary, secondary, tertiary, container, surface, outline, scrim, and shadow.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-352-13218.png) **Figure 2.** Neutral palette color tokens in the CAL
+
+> [!NOTE]
+> **Note:** For more information about how color roles are used in CAL, see the [Material Design system](https://m3.material.io/styles/color/system/overview).
+
+Color is divided into four categories, with the following customization rules:
+
+| Category | Usage | App-themeable |
+|---|---|---|
+| Custom colors | Use for brand-specific elements outside the thematic palette, such as a custom play button | Yes |
+| Accent colors | Use to emphasize foreground elements, such as primary, secondary, and tertiary items | Yes |
+| Background colors | Use for backgrounds and low-emphasis screen areas | No |
+| Container colors | Use as fill colors for foreground elements, such as buttons | Yes |
 
 ### Choose colors for your app
 
-For most custom styling (other than the exceptions noted in the previous section), apps have the following color options:
+For most custom styling, you can choose from the following color options:
 
-- **Provide up to 2 custom accent colors**(with light and dark variants, to be applied as appropriate by Android Auto, or by vehicle OEMs for AAOS versions of apps)
-- **Choose from 4 standard Android for Cars colors**(current versions shown at right; these may change in the future)
+- **Provide up to two custom accent colors**: Include light and dark variants. Android Auto and Android Automotive OS (AAOS) apply these across active tab indicators, progress bars, and primary buttons.
+- **Choose from four standard Android for Cars colors**: Review the standard color options (these options are subject to future updates).
 
-<br />
+### Follow color customization guidelines
 
-![Standard colors for Android for Cars apps](https://developer.android.com/static/images/design/ui/cars/foundations/colors-standard.png)**Figure 1.**Standard colors![Accent colors for Android for Cars apps](https://developer.android.com/static/images/design/ui/cars/foundations/colors-accent.png)**Figure 2.**Sample accent colors
+When customizing colors for your app, follow these design rules:
 
-<br />
+- **Define accent colors**: Customize standalone UI components (such as high-visibility banners) by specifying distinct accent colors.
+- **Maintain color contrast**: To ensure legibility while driving, interactive elements must meet a minimum color contrast ratio of 4.5:1 against their background, while non-interactive elements must meet a 3:1 ratio. Non-compliant colors fall back to the default monochromatic palette.
+- **Support day and night themes**: Supply light and dark variants for every custom color to support system-wide theme switching on Android Auto and AAOS.
 
-Judicious use of color helps to focus the intent of a design. Be cautious about using colors when they don't serve a function.
-| **Note:** For legibility while driving, make sure contrast between foreground and background colors meets contrast requirements of 4.5:1.
+![The same media app home screen shown side by side in a light theme, with dark text on a light background, and a dark theme, with light text on a dark background.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-347-12525.png) **Figure 3.** Examples of day and night themes
 
-## App customization Examples
+*** ** * ** ***
 
-![App customization examples](https://developer.android.com/static/images/design/ui/cars/foundations/app-customization-examples.png)**Figure 3.**Examples of App customization.
+## Shape
 
-## Vehicle OEM customization examples
+To reflect your brand identity, you can customize components (such as tabs,
+filter chips, condensed items, banners, and images or icons) using predefined
+corner radius tokens from the Material Design system.
 
-These examples show additional style customizations a vehicle OEM might apply to the AAOS version of an app. While the color of the routing card comes from the app, vehicle OEMs customize the fonts, theming, and shapes for the routing card, buttons, and ETA card. They can also adjust button width, as shown in[Customize buttons](https://developer.android.com/design/ui/cars/guides/foundations/customize-app#customize-button).  
-![Standard colors for Android for Cars apps](https://developer.android.com/static/images/design/ui/cars/foundations/oem-daytime-navigation.png)**Figure 4.**OEM daytime navigation view![Accent colors for Android for Cars apps](https://developer.android.com/static/images/design/ui/cars/foundations/oem-nighttime-navigation.png)**Figure 5.**OEM nighttime navigation view
+> [!NOTE]
+> **Note:** All four corners of a component share the same radius value.
 
-<br />
+![Two versions of a media app library screen. On the left, the tab indicator, chips, cards, and buttons have rounded corners. On the right, the same components have square corners.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-347-12518.png) **Figure 4.** Predefined corner radius tokens for rectangular components
 
-### Customize button width, color, and shape
-
-These examples highlight how OEMs can customize button width, color, and shape, in the AAOS version of an app.
-
-For the button the app designated as the[primary button](https://developer.android.com/design/ui/cars/guides/components/button#primary-buttons), OEMs can decide whether to use an app accent color or their own accent color. They can also choose whether to put the primary button on the left or on the right, to accommodate situations such as vehicles with right-hand drive.  
-![Standard colors for OEM buttons](https://developer.android.com/static/images/design/ui/cars/foundations/oem-button-standard-colors.png)**Figure 6.**Example of primary button on left with standard colors![Custom colors for OEM buttons](https://developer.android.com/static/images/design/ui/cars/foundations/oem-button-custom-colors.png)**Figure 7.**Example of primary button on right with custom colors
-
-<br />
+> [!NOTE]
+> **Note:** For more information about corner radius tokens, see [Shapes in the Material Design system](https://m3.material.io/styles/shape/corner-radius-scale).

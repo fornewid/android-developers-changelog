@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/quota
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This topic describes how to detect and manage Play Games Services API usage in
 your game.
 
@@ -23,7 +25,7 @@ will automatically attempt to make the call again later when your game is no
 longer rate limited.
 
 To request additional quota for your games, see the
-[quota increase](https://developer.android.com/games/pgs/quota#quota-increase) section.
+[quota increase](https://developer.android.com/games/pgs/quota.md.txt#quota-increase) section.
 
 ## Manage your daily quota
 
@@ -46,7 +48,7 @@ Google Cloud Platform
 [documentation](https://developers.google.com/console/help/capping-usage).
 
 To request additional quota for your games, see the
-[quota increase](https://developer.android.com/games/pgs/quota#quota-increase) section.
+[quota increase](https://developer.android.com/games/pgs/quota.md.txt#quota-increase) section.
 
 ## Request a quota increase
 

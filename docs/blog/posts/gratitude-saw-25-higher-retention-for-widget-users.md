@@ -17,12 +17,12 @@ Developers Divij Gupta and Narendra Aanjna developed widgets for each of their a
 By surfacing interactive journaling prompts, affirmations, vision board images and metrics directly on the user's home screen, the team lowered the barrier to entry for daily reflection and reported **a 25% increase in retention** for widget users and **\~1K weekly journal entries from widgets**. This increase in user loyalty translates to tangible health outcomes for the users: consistent habit formations that support long-term mental well-being.
 
 *"Widgets helped us make the app more present in users' daily routines by providing quick inspiration, reminders, and reflections directly on the home screen. This increased engagement and made it easier for users to stay consistent with their mindfulness practices." -- Divij Gupta*
-![AANDDM_Gratitude_01.png](https://developer.android.com/static/blog/assets/AANDDM_Gratitude_01_5480b69b77_1D9tms.webp)
+![](https://developer.android.com/static/blog/assets/AANDDM_Gratitude_01_5480b69b77_1D9tms.webp)
 
 ### The Challenge: modernize without decreasing retention
 
 While the impact of widgets was clear, Gratitude's original XML-based RemoteViews implementation created technical debt. As the app's design system evolved toward Material 3, the legacy widgets became increasingly difficult to align with the modern UI. Every visual update required manual XML overhead and brittle workarounds, slowing developer velocity.
-![AANDDM_Gratitude_02.png](https://developer.android.com/static/blog/assets/AANDDM_Gratitude_02_bf11ffc3b7_ZHniCi.webp)
+![](https://developer.android.com/static/blog/assets/AANDDM_Gratitude_02_bf11ffc3b7_ZHniCi.webp)
 
 ### The Solution Part 1: migrating from XML to Jetpack Glance
 
@@ -35,10 +35,10 @@ Then, they migrated their widget suite to Jetpack Glance. This declarative frame
 - Replacing restrictive XML layouts with declarative code made the codebase easier to read, maintain, and reduced developer effort.
 - Jetpack Glance allowed the team to more easily implement [dynamic colors](https://developer.android.com/develop/ui/compose/glance/theme.md.txt), flexible [resizing](https://developer.android.com/develop/ui/compose/glance/build-ui.md.txt#sizemode.exact), and expanded configuration options. These features ensure the widgets harmonize with a user's unique home screen layout.
 
-![AANDDM_Gratitude_03.png](https://developer.android.com/static/blog/assets/AANDDM_Gratitude_03_f177cefe5d_ZF0eB8.webp)
+![](https://developer.android.com/static/blog/assets/AANDDM_Gratitude_03_f177cefe5d_ZF0eB8.webp)
 
 The following GIF shows two Gratitude widgets and adaptive resizing:
-![GratitudeAdaptiveWidgets.gif](https://developer.android.com/static/blog/assets/Gratitude_Adaptive_Widgets_fb927de278_Z2gqtal.webp)
+![](https://developer.android.com/static/blog/assets/Gratitude_Adaptive_Widgets_fb927de278_Z2gqtal.webp)
 
 While Glance simplified the UI, the team noted that testing across various OEM launchers was also essential to ensure layout consistency across devices.
 

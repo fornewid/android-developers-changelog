@@ -49,25 +49,25 @@ The following are a list of UX flows in which you can promote passkeys:
 
 - **User account registration:** Introduce passkey [creation](https://developer.android.com/identity/sign-in/credential-manager#create-passkey) prompts at key moments, such as when your users create their accounts:
 
-![contextualprompts.png](https://developer.android.com/static/blog/assets/contextualprompts_ec9b3bf2aa_Z1CEUPH.webp)
+![](https://developer.android.com/static/blog/assets/contextualprompts_ec9b3bf2aa_Z1CEUPH.webp)
 
 *Contextual Prompts during account creation*
 
 - **Sign in:** We recommend you encourage users to prompt passkeys in the moment after a user [signs](https://developer.android.com/identity/sign-in/credential-manager#sign-in) in with an OTP, password, or other-sign in mechanisms.
 
-![passkeys-credential-manager-sign-in.png](https://developer.android.com/static/blog/assets/passkeys_credential_manager_sign_in_3e69b4ba8d_Z229m1V.webp)
+![](https://developer.android.com/static/blog/assets/passkeys_credential_manager_sign_in_3e69b4ba8d_Z229m1V.webp)
 
 *Prompt passkey creation during sign-in*
 
 - **Account recovery:** The critical user journey (CUJ) for account recovery is one that historically presents friction to users. Prompting users to adopt passkeys during account recovery is a recommended path. Users who adopt passkeys experience a familiar account recovery experience as during sign-in.
 
-![passkeys-account-recovery.png](https://developer.android.com/static/blog/assets/passkeys_account_recovery_65d119446f_2mwgGV.webp)
+![](https://developer.android.com/static/blog/assets/passkeys_account_recovery_65d119446f_2mwgGV.webp)
 
 *Account Recovery flow*
 
 - **Password resets:** This is the perfect moment to prompt users to create a passkey; after the frustration of a password reset, users are typically more receptive to the convenience and security passkeys offer.
 
-![passkeys-new-password-created.png](https://developer.android.com/static/blog/assets/passkeys_new_password_created_4f0566c0a0_Z1Eh5VL.webp)
+![](https://developer.android.com/static/blog/assets/passkeys_new_password_created_4f0566c0a0_Z1Eh5VL.webp)
 
 *Create a passkey for faster sign-in next time*
 
@@ -81,7 +81,7 @@ Encouraging users to transition from passwords to passkeys requires a clear stra
   - Ability to use the same passkey across devices/platforms.
   - A consistent authentication experience.
 
-![create-passkeys-clear-value-proposition.png](https://developer.android.com/static/blog/assets/create_passkeys_clear_value_proposition_6ab75cb095_Z1VmiXB.webp)
+![](https://developer.android.com/static/blog/assets/create_passkeys_clear_value_proposition_6ab75cb095_Z1VmiXB.webp)
 
 *Passkey prompt with clear value proposition*
 
@@ -91,7 +91,7 @@ Encouraging users to transition from passwords to passkeys requires a clear stra
   - Make sure that users can fall back to their traditional sign-in methods or a recovery method, such as a username and password, if a passkey is not available or if they are using a different device.
 - **Provide users with clarity about credentials within your app's Settings UI:** Make sure your users understand their authentications options by displaying helpful information about each passkey within your app's settings. To learn more about adding credentials metadata, see the [Credential Manager documentation](https://developer.android.com/identity/sign-in/credential-manager#show-info).
 
-![passkeys-authentication-settings-ui.png](https://developer.android.com/static/blog/assets/passkeys_authentication_settings_ui_875626c229_ZHmB96.webp)
+![](https://developer.android.com/static/blog/assets/passkeys_authentication_settings_ui_875626c229_ZHmB96.webp)
 
 *Passkey Metadata on App's Settings screen*
 
@@ -112,7 +112,7 @@ To accelerate passkeys adoption, [Uber](https://play.google.com/store/apps/detai
 
 - **Offer passkeys without disrupting the core user experience:** Uber added a new account checkup experience in their account settings to highlight passkey benefits, resulting in high passkey adoption rates.
 
-![checkupflow.png](https://developer.android.com/static/blog/assets/checkupflow_f30ae96b3e_Z2l7rnh.webp)
+![](https://developer.android.com/static/blog/assets/checkupflow_f30ae96b3e_Z2l7rnh.webp)
 
 *User Account checkup flow*
 
@@ -139,7 +139,7 @@ To accelerate passkeys adoption, [Uber](https://play.google.com/store/apps/detai
 - **Targeted prompts:** They strategically maintained passkey generation in areas where user intent to sign-in or manage authentication is high, such as initial sign-up flows, explicit sign in pages, or account management sections.
 - **Positive outcome:** This refined deployment resulted in improved passkey generation numbers, indicating strong user adoption, without compromising user experience in critical business flows.
 
-![econiomic-times-passkeys-workflow.png](https://developer.android.com/static/blog/assets/econiomic_times_passkeys_workflow_d65a18f3ca_ZAj6S8.webp)
+![](https://developer.android.com/static/blog/assets/econiomic_times_passkeys_workflow_d65a18f3ca_ZAj6S8.webp)
 
 *Passkeys Management Screen*
 

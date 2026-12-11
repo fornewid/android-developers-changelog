@@ -15,12 +15,12 @@ source: md.txt
 ### **Goodbye Mobile Only, Hello Adaptive: Three essential updates from 2025 for building adaptive apps**
 
 In 2025 the Android ecosystem has grown far beyond the phone. Today, developers have the opportunity to reach over 500 million active devices, including foldables, tablets, XR, Chromebooks, and compatible cars.
-![9x.png](https://developer.android.com/static/blog/assets/9x_fe972fcca6_2lE7my.webp)
+![](https://developer.android.com/static/blog/assets/9x_fe972fcca6_2lE7my.webp)
 
 These aren't just additional screens; they represent a higher-value audience. We've seen that users who own both a phone and a tablet spend 9x more on apps and in-app purchases than those with just a phone. For foldable users, that average spend jumps to roughly 14x more\*.
 
 This engagement signals a necessary shift in development: [goodbye mobile apps, hello adaptive apps](https://developer.android.com/adaptive-apps).
-![adaptive-apps.png](https://developer.android.com/static/blog/assets/adaptive_apps_11b88516c3_Zf2Uoo.webp)
+![](https://developer.android.com/static/blog/assets/adaptive_apps_11b88516c3_Zf2Uoo.webp)
 
 <br />
 
@@ -37,7 +37,7 @@ Because this means your app context will change more frequently, it's important 
 As devices evolve, our existing definitions of "large" need to evolve with them. In October, we [released Jetpack WindowManager 1.5.0](https://android-developers.googleblog.com/2025/10/jetpack-windowmanager-15-is-stable.html) to better support the growing number of very large screens and desktop environments.
 
 On these surfaces, the standard "Expanded" layout, which usually fits two panes comfortably, often isn't enough. On a 27-inch monitor, two panes can look stretched and sparse, leaving valuable screen real estate unused. To solve this, WindowManager 1.5.0 introduced two new width window size classes: Large (1200dp to 1600dp) and Extra-large (1600dp+).
-![window_size_classes_width.png](https://developer.android.com/static/blog/assets/window_size_classes_width_fc5a56047b_4gGvB.webp)
+![](https://developer.android.com/static/blog/assets/window_size_classes_width_fc5a56047b_4gGvB.webp)
 
 These new breakpoints signal when to switch to high-density interfaces. Instead of stretching a typical list-detail view, you can take advantage of the width to show three or even four panes simultaneously. Imagine an email client that comfortably displays your folders, the inbox list, the open message, and a calendar sidebar, all in a single view. Support for these window size classes was added to [Compose Material 3 adaptive](https://developer.android.com/develop/ui/compose/layouts/adaptive)in the [1.2 release](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive.md.txt#1.2.0).
 
@@ -49,7 +49,7 @@ Built for Compose, [Nav3](https://developer.android.com/guide/navigation/navigat
 
 ### **A foundation for an adaptive future**
 
-![unnamed (1).png](https://developer.android.com/static/blog/assets/unnamed_1_35df31a846_Z1unGrr.webp)
+![](https://developer.android.com/static/blog/assets/unnamed_1_35df31a846_Z1unGrr.webp)
 
 <br />
 

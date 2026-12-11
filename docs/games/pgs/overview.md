@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 [Video](https://www.youtube.com/watch?v=v-6b_wWF96U)
 
 ### Google Play Games Services overview
@@ -18,7 +20,7 @@ application and the Play Games platform. Play Games Services also
 provides a centralized [Gamer Profile](https://play.google.com/games/profile)
 account that provides consistent player identification across different devices
 and form factors.
-[Get Started](https://developer.android.com/games/pgs/start)
+[Get Started](https://developer.android.com/games/pgs/start.md.txt)
 
 ## Key capabilities of the Play Games platform
 

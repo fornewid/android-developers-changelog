@@ -122,7 +122,7 @@ Description
 
 Alternatives
 
-:   See [Alternatives to data sync foreground services](https://developer.android.com/about/versions/15/changes/datasync-migration)
+:   See [Alternatives to data sync foreground services](https://developer.android.com/develop/background-work/background-tasks/data-transfer-options.md.txt)
     for detailed information.
 
 ### Health

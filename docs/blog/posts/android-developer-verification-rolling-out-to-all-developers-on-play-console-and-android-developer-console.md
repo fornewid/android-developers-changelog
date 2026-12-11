@@ -14,7 +14,7 @@ source: md.txt
 
 **To clarify, rollout details have been updated since this post was published. On September 30, 2026, developer verification protections will begin rolling out to** [**participating stores**](https://developer.android.com/developer-verification/guides.md.txt)**in select regions on certified Android devices. In 2027, we'll expand this globally.**
 
-**Find the latest guidance and timeline at** [**developer.android.com/developer-verification**](https://developer.android.com/developer-verification.md.txt)**.**
+**Find the latest guidance and timeline at** [**developer.android.com/developer-verification**](https://developer.android.com/developer-verification)**.**
 
 *** ** * ** ***
 
@@ -32,7 +32,7 @@ Today, we're starting to **roll out Android developer verification to all develo
 While verification tools are rolling out now, the experience for users downloading your apps will not change until later this year. The user side protections will first go live in Brazil, Indonesia, Singapore, and Thailand this September, before expanding globally in 2027. We've shared this timeline early to ensure you have ample time to complete your verification.
 
 Following this deadline, for the vast majority of users, the experience of installing apps will stay exactly the same. It's only when a user tries to install an unregistered app that they'll require ADB or [advanced flow](https://android-developers.googleblog.com/2026/03/android-developer-verification.html), helping us keep the broader community safe while preserving the flexibility for our power users.
-![large_260327_\[ABL_13\].png](https://developer.android.com/static/blog/assets/large_260327_ABL_13_1a8285830e_Z1aK3qo.webp) Developers can still choose where to distribute their apps. Most users' download experience will not change
+![](https://developer.android.com/static/blog/assets/large_260327_ABL_13_1a8285830e_Z1aK3qo.webp) Developers can still choose where to distribute their apps. Most users' download experience will not change
 
 ## Tailoring the verification experience to your feedback
 
@@ -40,11 +40,11 @@ To balance the need for safety with our commitment to openness, we've improved t
 
 - **For Android Studio developers:** In the next two months, you'll see your app's registration status right in Android Studio when you generate a signed App Bundle or APK.
 
-![DeveloperVerificationAndroidStudio (1).png](https://developer.android.com/static/blog/assets/Developer_Verification_Android_Studio_1_547620b4c6_16OoDN.webp) You'll see your app's registration status in Android Studio when you generate a signed App Bundle or APK.
+![](https://developer.android.com/static/blog/assets/Developer_Verification_Android_Studio_1_547620b4c6_16OoDN.webp) You'll see your app's registration status in Android Studio when you generate a signed App Bundle or APK.
 
 - **For Play developers:** If you've completed Play Console's developer verification requirements, your identity is already verified and we'll automatically register eligible Play apps for you. In the rare case that we are unable to register your apps for you, you will need to follow the manual app claim process. Over the next couple of weeks, more details will be provided in the Play Console and through email. Also, you'll be able to register apps you distribute outside of Play in the Play Console too.
 
-![large_unnamed.png](https://developer.android.com/static/blog/assets/large_unnamed_06d7b7a6d2_1vhLH1.webp) The Android developer verification page in your Play Console will show the registration status for each of your apps.
+![](https://developer.android.com/static/blog/assets/large_unnamed_06d7b7a6d2_1vhLH1.webp) The Android developer verification page in your Play Console will show the registration status for each of your apps.
 
 - **For students and hobbyists:** To keep Android accessible to everyone, we're building a free, no government ID required, limited distribution account so you can share your work with up to 20 devices. You only need an email account to get started. [Sign up for early access](https://google.qualtrics.com/jfe/form/SV_4N7NGE06NjJJdl4). We'll send invites in June.
 - **For power users:** We are maintaining the choice to install apps from any source. You can use the new [advanced flow](https://android-developers.googleblog.com/2026/03/android-developer-verification.html) for sideloading unregistered apps or continue using ADB. This maintains choice while protecting vulnerable users.
@@ -61,7 +61,7 @@ We're rolling this out carefully and working closely with developers, users, and
 - **September 30, 2026:** Apps must be registered by verified developers in order to be installed and updated on certified Android devices in Brazil, Indonesia, Singapore, and Thailand. Unregistered apps can be sideloaded with ADB or advanced flow.
 - **2027 and beyond:** We will roll out this requirement globally.
 
-We're committed to an Android that is both open and safe. Check out our [developer guides](https://developer.android.com/developer-verification.md.txt) to get started today.
+We're committed to an Android that is both open and safe. Check out our [developer guides](https://developer.android.com/developer-verification) to get started today.
 Written by:
 
 -

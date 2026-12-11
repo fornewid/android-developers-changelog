@@ -4,26 +4,28 @@ url: https://developer.android.com/develop/xr/tools-technologies
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/llms.txt
+
 When building an app for Android XR, you can choose from the following
 development platforms and technologies:
 
 ### Jetpack XR SDK
 
-The Jetpack XR SDK contains Android XR [Jetpack](https://developer.android.com/jetpack) libraries built
+The Jetpack XR SDK contains Android XR [Jetpack](https://developer.android.com/jetpack.md.txt) libraries built
 to take advantage of the unique capabilities of XR devices within the familiar
 development environment of Android Studio. Start with this SDK if you want to do
 any of the following:
 
 - Optimize or enhance an existing Android mobile or tablet app for XR headsets and wired XR glasses
 - Build a new Android XR app with immersive, spatialized elements for XR headsets and wired XR glasses
-- Build new augmented experiences that extend your phone app to audio and display glasses
+- Build new augmented experiences that extend your phone app to intelligent eyewear
 
 If you're already comfortable developing with Android Jetpack, the Jetpack XR
 SDK is a natural fit for you. It's designed to seamlessly integrate with those
 frameworks and libraries, and lets you use existing knowledge for building
 both immersive and augmented experiences.
 
-[Learn more about developing with the Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk).
+[Learn more about developing with the Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt).
 
 ### Unity
 
@@ -36,7 +38,7 @@ established OpenXR support and developer ecosystem.
 If you already have an XR experience built with Unity or if you are familiar
 with Unity development, then start with this option.
 
-[Learn more about developing with Unity for Android XR](https://developer.android.com/develop/xr/unity).
+[Learn more about developing with Unity for Android XR](https://developer.android.com/develop/xr/unity.md.txt).
 
 ### OpenXR
 
@@ -47,14 +49,14 @@ extensions](https://developer.android.com/develop/xr/openxr/extensions) for Andr
 development tools that support OpenXR and Android should be compatible with
 Android XR.
 
-[Learn more about OpenXR support for Android XR](https://developer.android.com/develop/xr/openxr).
+[Learn more about OpenXR support for Android XR](https://developer.android.com/develop/xr/openxr.md.txt).
 
 ### Godot
 
 Godot supports Android XR through its OpenXR integration. You can build and
 export XR applications for Android using the standard Godot workflow.
 
-[Learn more about developing with Godot for Android XR](https://developer.android.com/develop/xr/godot).
+[Learn more about developing with Godot for Android XR](https://developer.android.com/develop/xr/godot.md.txt).
 
 ### Unreal Engine
 
@@ -63,7 +65,7 @@ supports apps built with OpenXR through its support for the OpenXR 1.1
 specification and select vendor extensions, so you can use the standard tools
 and workflows you are already familiar with in Unreal Engine 5.
 
-[Learn more about developing with Unreal for Android XR](https://developer.android.com/develop/xr/unreal).
+[Learn more about developing with Unreal for Android XR](https://developer.android.com/develop/xr/unreal.md.txt).
 
 ### WebXR
 

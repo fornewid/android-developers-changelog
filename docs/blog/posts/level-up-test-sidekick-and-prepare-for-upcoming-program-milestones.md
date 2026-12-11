@@ -19,12 +19,12 @@ Today, we're inviting you to start testing Play Games Sidekick to keep your play
 ### **Boost retention and immersion with Play Games Sidekick**
 
 Play Games Sidekick is a helpful in-game overlay that gives players instant access to relevant gaming information---like rewards, offers, achievements, and quest progress--- keeping them immersed while driving higher engagement for developers. It serves as a seamless bridge to the highly visible "You" tab, connecting your game to 160 million monthly active users already engaging there and doubles as an active gaming companion that enhances the player experience with helpful, AI-generated Game Tips.
-![GooglePlayDevGTM_SideKick_1080_low_v004.gif](https://developer.android.com/static/blog/assets/Google_Play_Dev_GTM_Side_Kick_1080_low_v004_5bb9c193fd_ZzanU2.webp)
+![](https://developer.android.com/static/blog/assets/Google_Play_Dev_GTM_Side_Kick_1080_low_v004_5bb9c193fd_ZzanU2.webp)
 
 *Deep Rock Galactic: Survivor keeps players in the action with Play Games Sidekick *
 
 Today, Sidekick [officially debuts in over 90 games](https://play.google.com/store/apps/editorial?id=mc_games_editorialmd_gdc_sidekick_fcp), with the experience expanding to all Level Up titles later this year. But you don't need to wait for the broader rollout to get your game ready. You can now[enable Sidekick through Play Console](https://developer.android.com/games/pgs/play-games-sidekick.md.txt#sidekick-beta) to preview and test how your players will interact with features like Achievements, Streaks, Play Points Coupons, and Game Tips. Upon completing your testing, be sure to push Sidekick for production to ensure your game meets the Level Up user experience guidelines.
-![Level Up_ Test Sidekick and prepare for upcoming program milestones.png](https://developer.android.com/static/blog/assets/Level_Up_Test_Sidekick_and_prepare_for_upcoming_program_milestones_d933eb6dc7_Z27yAK1.webp)
+![](https://developer.android.com/static/blog/assets/Level_Up_Test_Sidekick_and_prepare_for_upcoming_program_milestones_d933eb6dc7_Z27yAK1.webp)
 
 *Enable Play Games Sidekick in Play Console to begin testing*
 
@@ -34,7 +34,7 @@ We are also rolling out two new Play Console updates to help you optimize your r
 
 - **Pre-reg device breakdowns:** To aid launch decisions, you can now analyze the [device distribution of your pre-registered audience](https://play.google.com/console/developers/app/devices/dashboard) by key device attributes including Android version, RAM and SoC. This enables you to optimize game performance, minimum specs, and marketing spend for the players already waiting for your game.
 
-![sidekick2.webp](https://developer.android.com/static/blog/assets/sidekick2_47b53ffe7e_12nBu9.webp)
+![](https://developer.android.com/static/blog/assets/sidekick2_47b53ffe7e_12nBu9.webp)
 
 *Identify launch-day risks and optimize performance for your players with new pre-registration device breakdowns*
 

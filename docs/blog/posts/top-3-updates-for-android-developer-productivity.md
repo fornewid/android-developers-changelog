@@ -22,12 +22,12 @@ To help you stay up to date, here is a summary of the **top 3 announcements for 
 The latest version of Android CLI introduces many new features, like programmatic version lookup and support for Journeys, and bridging capability to allow agents to **integrate directly with Android Studio** , via the [studio command](https://developer.android.com/tools/agents/android-cli.md.txt#studio-check).
 
 Running Android Studio alongside the agent and Android CLI enables more efficient navigation in your project, more precise output, and access **Android Studio's unique tooling**, such as performance profilers, Compose Previews, and Android Device Streaming.
-![1_agy-android-studio.png](https://developer.android.com/static/blog/assets/1_agy_android_studio_a46e984e8b_ZrkCtX.webp) Android CLI now integrates seamlessly with Android Studio
+![](https://developer.android.com/static/blog/assets/1_agy_android_studio_a46e984e8b_ZrkCtX.webp) Android CLI now integrates seamlessly with Android Studio
 
 Additionally, Google Antigravity now officially supports Android development, with the **Android resources bundle**, which includes the Android CLI and skills.
 
 You can either install the bundle during onboarding after installation, or later from the **Settings \> Customizations \> Build With Google Plugins** menu. This provides Antigravity with all the powerful tools and knowledge of Android CLI to enable it to perform core tasks---from creating projects to deploying your app on a new virtual device---much more easily and efficiently.
-![1_agy-android-cli.png](https://developer.android.com/static/blog/assets/1_agy_android_cli_3aaba89633_2MUmn.webp) Google Antigravity now offers the Android resources bundle
+![](https://developer.android.com/static/blog/assets/1_agy_android_cli_3aaba89633_2MUmn.webp) Google Antigravity now offers the Android resources bundle
 
 Android CLI is now available through more package managers: like npm and homebrew. For more information, check out the [Android CLI blog post](https://android-developers.googleblog.com/2026/05/android-cli-stable-1-0-agent-development.html) and [official documentation.](https://developer.android.com/tools/agents/android-cli.md.txt)
 
@@ -48,7 +48,7 @@ Android skills ground LLMs in **specialized workflows and domain knowledge,** fo
 - Testing setup
 - Wear OS Jetpack Compose Material3
 
-![2_android_skills_dev_keynote.gif](https://developer.android.com/static/blog/assets/2_android_skills_dev_keynote_d8cd996b6f_wR5zY.webp) Android skills keep growing
+![](https://developer.android.com/static/blog/assets/2_android_skills_dev_keynote_d8cd996b6f_wR5zY.webp) Android skills keep growing
 
 You can browse skills and install using the Android CLI commands:
 
@@ -62,7 +62,7 @@ For more information, check out the [official documentation.](https://developer.
 ### **3. Android Bench adds new models**
 
 Earlier this year, we launched [Android Bench](https://developer.android.com/bench) - our leaderboard for **testing LLMs on real-world Android development** challenges and tasks, with the goal of accelerating model improvements, so you have more helpful options for AI assistance.
-![BqxcGrPpA9yaLkh.png](https://developer.android.com/static/blog/assets/Bqxc_Gr_Pp_A9ya_Lkh_472be974e6_Z2hExuK.webp) Latest results from Android Bench leaderboard
+![](https://developer.android.com/static/blog/assets/Bqxc_Gr_Pp_A9ya_Lkh_472be974e6_Z2hExuK.webp) Latest results from Android Bench leaderboard
 
 You asked us to evaluate open models. So, at I/O, we added more commonly used ones, including our local model **Gemma 4** , to the leaderboard. We also added the latest models including **Gemini 3.5 Flash.**
 
@@ -100,14 +100,13 @@ Continue reading
   [arrow_forward](https://developer.android.com/blog/posts/android-cli-now-stable-1-accelerate-developing-for-android-using-any-agent.md.txt) As Android developers, you have many choices when it comes to the agents, tools, command-line interfaces (CLI), and LLMs you use for app development.
   [Simona Milanovic](https://developer.android.com/blog/authors/simona-milanovic.md.txt), [Ben Trengrove](https://developer.android.com/blog/authors/ben-trengrove.md.txt) • 5 min read
   - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
-- [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
-  ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt) Jetpack Compose is how Android UI gets built today. More than 72% of the top 1,000 apps use it in production, and at Google I/O 2026 we announced that Android is Compose first: our team is dedicated to supporting your Compose development, while the Views toolkit is in maintenance mode.
-  [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 Stay in the loop
 
 

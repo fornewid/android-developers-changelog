@@ -4,6 +4,8 @@ url: https://developer.android.com/games/pgs/android/gamestats
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This guide shows you how to use the Game Stats APIs in an Android application
 to unlock and display Game Stats in your game. The APIs can be found
 in the [`com.google.android.gms.games`](https://developers.google.com/android/reference/com/google/android/gms/games/package-summary)
@@ -13,7 +15,7 @@ packages.
 ## Before you begin
 
 If you haven't already done so, you might find it helpful to review the
-[Game Stats game concepts](https://developer.android.com/games/pgs/gamestats).
+[Game Stats game concepts](https://developer.android.com/games/pgs/gamestats.md.txt).
 
 Before you start to code using the Game Stats API:
 
@@ -22,7 +24,7 @@ Before you start to code using the Game Stats API:
   [Set Up Google Play services SDK](https://developers.google.com/android/guides/setup) guide.
 
 - Define the Game Stats that you want your game to unlock or display, by
-  following the instructions in the [Google Play Console guide](https://developer.android.com/games/pgs/integrate-gamestats).
+  following the instructions in the [Google Play Console guide](https://developer.android.com/games/pgs/integrate-gamestats.md.txt).
 
 ## Get a Game Stats client
 
@@ -50,46 +52,52 @@ The client side integration for `PlayerGameEvent` are:
 
 ### Java
 
+```java
 
-    // Build the PlayerGameEvent
-    PlayerGameEvent event = new PlayerGameEvent.Builder("matchCompleted")
-      .addProperty("matchId", "Match_A")
-      .addProperty("gameMode", "Battle_B")
-      .addProperty("mapId", "Location_XYZ")
-      .addProperty("isWinner", true)
-      .addProperty("playerElimination", 2)
-      .build();
+// Build the PlayerGameEvent
+PlayerGameEvent event = new PlayerGameEvent.Builder("matchCompleted")
+  .addProperty("matchId", "Match_A")
+  .addProperty("gameMode", "Battle_B")
+  .addProperty("mapId", "Location_XYZ")
+  .addProperty("isWinner", true)
+  .addProperty("playerElimination", 2)
+  .build();
 
-    List events = new ArrayList<>();
-    // ... populate list ...
+List events = new ArrayList<>();
+// ... populate list ...
+```
 
 #### Build `progressUpdate` Player Game Event
 
 ### Java
 
+```java
 
-    // Build the PlayerGameEvent
-    PlayerGameEvent event = new PlayerGameEvent.Builder("progressUpdate")
-      .addProperty("currentProgress", 52)
-      // Add other properties if needed
-      .build();
+// Build the PlayerGameEvent
+PlayerGameEvent event = new PlayerGameEvent.Builder("progressUpdate")
+  .addProperty("currentProgress", 52)
+  // Add other properties if needed
+  .build();
 
-    List events = new ArrayList<>();
-    // ... populate list ...
+List events = new ArrayList<>();
+// ... populate list ...
+```
 
 #### Record Event And Upload
 
 ### Java
 
+```java
 
-    // Buffers the event locally.
-    client.recordEvent(event);
+// Buffers the event locally.
+client.recordEvent(event);
 
-    // Buffers the events locally, (List version)
-    client.recordEvents(events);
+// Buffers the events locally, (List version)
+client.recordEvents(events);
 
-    // This submits the events to PGS
-    client.requestEventsUpload();
+// This submits the events to PGS
+client.requestEventsUpload();
+```
 
 > [!NOTE]
 > **Note:** Each uploaded event will be validated against the declared schema in the console. If the uploaded event contains properties or corresponding datatypes different from those declared in the console, the event won't be submitted and a relevant response will be sent in the API call response. In case of batch upload, each uploaded event will be validated against the declared schema and events failing the schema won't be submitted and will be shown in the response with the failure reason.

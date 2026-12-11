@@ -10,13 +10,13 @@ source: md.txt
 
 # How Calm Reimagined Mindfulness for Android XR
 
-4 min read ![](https://developer.android.com/static/blog/assets/how_Calm_edf30223a8_Z7VLxu.webp) 30 Oct 2025 [![View Stevan Silva's profile](https://developer.android.com/static/blog/assets/Stevan_Silva_7661118077_ZaY4rR.webp)](https://developer.android.com/blog/authors/stevan-silva.md.txt) [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) Group Product Manager [Calm](https://play.google.com/store/apps/details?id=com.calm.android) is a leading mental health and wellness company with over 180 million downloads. When they started their development for[Android XR,](https://developer.android.com/xr) their core engineering team was able to build their first functional XR orbiter menus on Day 1 and a core experience in just two weeks. This demonstrates that building for XR can be an [extension of existing Android development work,](https://developer.android.com/adaptive-apps) not something that has to be started from scratch. As a company dedicated to helping users sleep better, stress less, and live more mindfully, their extensive library has made Calm a trusted source for well-being content on Android.
+4 min read ![](https://developer.android.com/static/blog/assets/how_Calm_edf30223a8_Z7VLxu.webp) 30 Oct 2025 [![View Stevan Silva's profile](https://developer.android.com/static/blog/assets/Stevan_Silva_7661118077_ZaY4rR.webp)](https://developer.android.com/blog/authors/stevan-silva.md.txt) [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) Group Product Manager [Calm](https://play.google.com/store/apps/details?id=com.calm.android) is a leading mental health and wellness company with over 180 million downloads. When they started their development for[Android XR,](https://developer.android.com/xr.md.txt) their core engineering team was able to build their first functional XR orbiter menus on Day 1 and a core experience in just two weeks. This demonstrates that building for XR can be an [extension of existing Android development work,](https://developer.android.com/adaptive-apps) not something that has to be started from scratch. As a company dedicated to helping users sleep better, stress less, and live more mindfully, their extensive library has made Calm a trusted source for well-being content on Android.
 [Video](https://www.youtube.com/watch?v=yUx8T06arKQ)
 
 With the introduction of the [Android XR platform](https://android-developers.googleblog.com/2024/12/introducing-android-xr-sdk-developer-preview.html), the Calm team saw an opportunity to not just optimize their existing Android app, but to truly create the next generation of immersive experiences.
 
 We sat down with Kristen Coke, Lead Product Manager, and Jamie Martini, Sr. Manager of Engineering at Calm, to dive into their journey building for Android XR and learn how other developers can follow their lead.
-![calm.png](https://developer.android.com/static/blog/assets/calm_fe96e2fdff_ZL4guD.webp)
+![](https://developer.android.com/static/blog/assets/calm_fe96e2fdff_ZL4guD.webp)
 
 ***Q: What was the vision for the Calm experience on Android XR, and how does it advance your mission?***
 
@@ -25,7 +25,7 @@ We sat down with Kristen Coke, Lead Product Manager, and Jamie Martini, Sr. Mana
 If I had to describe it in one sentence, Calm on Android XR reimagines mindfulness for the world around you, turning any room into a fully immersive, multi-sensory meditation experience.
 
 We wanted to create a version of Calm that couldn't exist anywhere else, a serene and emotionally intelligent sanctuary that users don't just want to visit, but will return to again and again.
-![calm2.gif](https://developer.android.com/static/blog/assets/calm2_9a4a2fdb19_Z1TcD1P.webp)
+![](https://developer.android.com/static/blog/assets/calm2_9a4a2fdb19_Z1TcD1P.webp)
 
 ***Q: For developers who might think building for XR is a massive undertaking, what was your initial approach to bringing your existing Android app over?***
 
@@ -46,7 +46,7 @@ The [Android XR design guides](https://developer.android.com/design/ui/xr/guides
 Two of the key features we evolved were the Immersive Breathe Bubble and the Immersive Scene Experiences.
 
 The Breathe Bubble is our beloved breathwork experience, but brought into 3D. It's a softly pulsing orb that anchors users to their breath with full environmental immersion.
-![breathe_bubble.webp](https://developer.android.com/static/blog/assets/breathe_bubble_e363524e14_11hjmV.webp)
+![](https://developer.android.com/static/blog/assets/breathe_bubble_e363524e14_11hjmV.webp)
 
 And with our Immersive Scene Experiences, users can choose from a curated selection of ambient environments designed to gently wrap around them and fade into their physical environment. This was a fantastic way to take a proven 2D concept (the mobile app's customizable background scenes) and transform it for the spatial environment.
 
@@ -69,13 +69,13 @@ We quickly realized that in a multisensory environment, restraint was incredibly
 My advice to other developers? Begin by integrating the[Jetpack XR APIs](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt) into your existing Android app and reusing as much of your existing code as possible. That is the quickest way to get a functional prototype.
 
 **A (Kristen Coke, Lead Product Manager)**: Think as big as possible. Android XR gave us a whole new world to build our app within. Teams should ask themselves: What is the biggest, boldest version of your experience that you could possibly build? This is your opportunity to finally put into action what you've always wanted to do, because now, you have the platform that can make it real.
-![calm4.png](https://developer.android.com/static/blog/assets/calm4_7e5a953563_Zt3Thn.webp)
+![](https://developer.android.com/static/blog/assets/calm4_7e5a953563_Zt3Thn.webp)
 
 **Building the next generation of spatial experiences**
 
-The work the Calm team has done showcases how building on the [Android XR platform](https://developer.android.com/xr) can be a natural extension of your existing Android expertise. By leveraging the [Jetpack XR SDKs](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt), Calm quickly evolved their core mobile features into a stunning spatial experience.
+The work the Calm team has done showcases how building on the [Android XR platform](https://developer.android.com/xr.md.txt) can be a natural extension of your existing Android expertise. By leveraging the [Jetpack XR SDKs](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt), Calm quickly evolved their core mobile features into a stunning spatial experience.
 
-If you're ready to get started, you can find all the resources you need at[developer.android.com/xr](https://developer.android.com/xr). Head over there to download the latest SDK, explore our documentation, and start building today.
+If you're ready to get started, you can find all the resources you need at[developer.android.com/xr](https://developer.android.com/xr.md.txt). Head over there to download the latest SDK, explore our documentation, and start building today.
 Written by:
 
 -

@@ -388,4 +388,4 @@ update your backend state.
 ## Testing
 
 To test subscription management actions, see
-[Test subscription management actions](https://developer.android.com/google/play/billing/test.md.txt#subscription-management-actions).
+[Test subscription management actions](https://developer.android.com/google/play/billing/test/subscriptions.md.txt#subscription-management-actions).

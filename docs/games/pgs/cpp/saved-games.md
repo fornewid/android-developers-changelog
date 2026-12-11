@@ -4,29 +4,31 @@ url: https://developer.android.com/games/pgs/cpp/saved-games
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This guide shows you how to implement saved games using the snapshots API
 provided by Google Play Games Services in the C++ SDK. The APIs can be found
-in [`PgsSnapshotsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games#pgssnapshotsclient).
+in [`PgsSnapshotsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games.md.txt#pgssnapshotsclient).
 
 ### Before you begin
 
-- For information about the feature, see [Saved games](https://developer.android.com/games/pgs/savedgames).
+- For information about the feature, see [Saved games](https://developer.android.com/games/pgs/savedgames.md.txt).
 - Follow the instructions for installing and setting up your app to use
   Google Play Games Services in the
   [Set Up Google Play services SDK](https://developers.google.com/android/guides/setup) guide.
 
 - Define the saved games support for your game, by
   following the instructions in the
-  [Google Play Console guide](https://developer.android.com/games/pgs/leaderboards#creating_a_leaderboard).
+  [Google Play Console guide](https://developer.android.com/games/pgs/leaderboards.md.txt#creating_a_leaderboard).
 
 - Familiarize yourself with the recommendations described in
-  [Quality Checklist](https://developer.android.com/games/pgs/quality).
+  [Quality Checklist](https://developer.android.com/games/pgs/quality.md.txt).
 
 ### Get the snapshots client
 
 To start using the snapshots API, your game must first obtain a
-[`PgsSnapshotsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games#pgssnapshotsclient) handle. You can do this by calling the
-[`PgsSnapshotsClient_create()`](https://developer.android.com/games/services/cpp/v2/api/group/play-games#pgssnapshotsclient_create) method, passing in the Android Activity.
+[`PgsSnapshotsClient`](https://developer.android.com/games/services/cpp/v2/api/group/play-games.md.txt#pgssnapshotsclient) handle. You can do this by calling the
+[`PgsSnapshotsClient_create()`](https://developer.android.com/games/services/cpp/v2/api/group/play-games.md.txt#pgssnapshotsclient_create) method, passing in the Android Activity.
 
 **Note:** The C++ SDK functions return results asynchronously through
 callbacks.
@@ -47,7 +49,7 @@ You can integrate the snapshots API wherever your game provides players with
 the option to save or restore their progress.
 To simplify development, the snapshots API provides a default saved games
 selection user interface (UI). To launch this UI, call
-[`PgsSnapshotsClient_showSelectSnapshotUI`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotsclient_showselectsnapshotui).
+[`PgsSnapshotsClient_showSelectSnapshotUI`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotsclient_showselectsnapshotui).
 
 ```c++
 // Callback function to handle the result of showing the UI
@@ -89,11 +91,11 @@ void ShowSavedGamesUI(PgsSnapshotsClient* client, jobject activity) {
 
 To store content to a saved game:
 
-1. Asynchronously open a snapshot using [`PgsSnapshotsClient_open()`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotsclient_open). Specify `create_if_not_found` as true if you want to create a new save.
-2. The result is provided in the [`PgsSnapshotsClient_OpenCallback`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotsclient_opencallback). If successful and there's no conflict, you'll get a `PgsSnapshot*`.
+1. Asynchronously open a snapshot using [`PgsSnapshotsClient_open()`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotsclient_open). Specify `create_if_not_found` as true if you want to create a new save.
+2. The result is provided in the [`PgsSnapshotsClient_OpenCallback`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotsclient_opencallback). If successful and there's no conflict, you'll get a `PgsSnapshot*`.
 3. Prepare the data you want to save as a byte array (`uint8_t*`).
-4. Create a [`PgsSnapshotMetadataChange*`](https://developer.android.com/games/services/cpp/v2/api/struct/pgs-snapshot-metadata-change#struct_pgs_snapshot_metadata_change) object to describe the save.
-5. Call [`PgsSnapshotsClient_commitAndClose`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotsclient_commitandclose) to send the changes to
+4. Create a [`PgsSnapshotMetadataChange*`](https://developer.android.com/games/services/cpp/v2/api/struct/pgs-snapshot-metadata-change.md.txt#struct_pgs_snapshot_metadata_change) object to describe the save.
+5. Call [`PgsSnapshotsClient_commitAndClose`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotsclient_commitandclose) to send the changes to
    Google's servers.
 
    ```c++
@@ -172,10 +174,10 @@ To store content to a saved game:
 To retrieve saved games:
 
 1. Asynchronously open the snapshot by name using `PgsSnapshotsClient_open()`.
-2. In the [`PgsSnapshotsClient_OpenCallback`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotsclient_opencallback), if successful, access the
+2. In the [`PgsSnapshotsClient_OpenCallback`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotsclient_opencallback), if successful, access the
    data. The API provides a way to get the `uint8_t*` data and size, although
-   the method for reading bytes from [`PgsSnapshot`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshot) or an associated
-   [`PgsSnapshotContents`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotcontents) is not detailed in this document.
+   the method for reading bytes from [`PgsSnapshot`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshot) or an associated
+   [`PgsSnapshotContents`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotcontents) is not detailed in this document.
 
    ```c++
    // Assuming functions exist to read data from PgsSnapshotContents
@@ -230,9 +232,9 @@ To retrieve saved games:
 
 ### Handle saved game conflicts
 
-When [`PgsSnapshotsClient_open`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotsclient_open) callback is called, if the `conflict`
+When [`PgsSnapshotsClient_open`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotsclient_open) callback is called, if the `conflict`
 parameter is not `NULL`, a conflict has occurred use
-[`PgsSnapshotsClient_resolveConflict`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots#pgssnapshotsclient_resolveconflict) to resolve conflict.
+[`PgsSnapshotsClient_resolveConflict`](https://developer.android.com/games/services/cpp/v2/api/group/snapshots.md.txt#pgssnapshotsclient_resolveconflict) to resolve conflict.
 
 ```c++
 /// @brief Asynchronously resolves a snapshot conflict.

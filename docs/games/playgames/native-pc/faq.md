@@ -78,7 +78,7 @@ This document answers common questions about SDKs and publishing for Google Play
      buy](https://developer.android.com/games/playgames/native-pc/billing#show-products) for C++, and [Query product details](https://developer.android.com/games/playgames/native-pc/unity/billing.md.txt#query-details) for Unity.
    - **Avoid calling the APIs consecutively too many times in a short
      period:** Don't dispatch multiple product query batches simultaneously or back-to-back without pacing. Reuse a single `BillingClient` instance, serialize requests or limit concurrency to two or three in-flight calls at a time, and add a brief delay between consecutive batches.
-   - **Update to the latest SDK:** Update your integration to the latest Google Play Games on PC SDK release, version 26.9.261.0 for C++ or 26.9.261.0 for Unity, from the [Play Games PC SDK downloads](https://developer.android.com/games/playgames/native-pc/downloads) page to ensure your client includes the latest billing and IPC stability improvements.
+   - **Update to the latest SDK:** Update your integration to the latest Google Play Games on PC SDK release, version 26.11.578.0 for C++ or 26.11.578.0 for Unity, from the [Play Games PC SDK downloads](https://developer.android.com/games/playgames/native-pc/downloads.md.txt) page to ensure your client includes the latest billing and IPC stability improvements.
 10. What parameters are required when calling Query Purchases or Launch Purchase
     Flow in the Billing Client?
 

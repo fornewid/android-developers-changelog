@@ -31,14 +31,14 @@ Here are the new width breakpoints:
 - **Large:** For widths between 1200dp and 1600dp
 - **Extra-large:** For widths ≥1600dp
 
-![window_size_classes_width.png](https://developer.android.com/static/blog/assets/window_size_classes_width_99888c6d9f_Z1SBxlq.webp)
+![](https://developer.android.com/static/blog/assets/window_size_classes_width_99888c6d9f_Z1SBxlq.webp)
 
 *The different window size classes based on display width. *
 
 ### Why are these important?
 
 Starting with Android 16 QPR1 Beta 2, Android supports [connected displays](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-connected-displays.md.txt), enabling users to attach an external display to their device and transform it into a desktop-like tool with a large screen.
-![ADB_5350_asset.gif](https://developer.android.com/static/blog/assets/ADB_5350_asset_b3a38e5a7b_sMNOu.webp)
+![](https://developer.android.com/static/blog/assets/ADB_5350_asset_b3a38e5a7b_sMNOu.webp)
 
 *Phone connected to an external display, with a desktop session on the external display. *
 
@@ -136,6 +136,13 @@ Continue reading
 
   [arrow_forward](https://developer.android.com/blog/posts/android-devices-extend-seamlessly-to-connected-displays.md.txt) We are excited to announce a major milestone in bringing mobile and desktop computing closer together on Android: connected display support has reached general availability with the Android 16 QPR3 release!
   [Francesco Romano](https://developer.android.com/blog/authors/francesco-romano.md.txt) • 7 min read
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
@@ -144,13 +151,6 @@ Continue reading
   [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
   - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
-- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
-  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
-  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 Stay in the loop
 
 

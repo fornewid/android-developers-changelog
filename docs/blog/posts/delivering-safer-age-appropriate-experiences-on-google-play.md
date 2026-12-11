@@ -19,12 +19,12 @@ To support this, today, we are taking another big step in our ongoing partnershi
 The Play Age Signals API is a privacy-preserving tool that puts parents in the driver's seat allowing them to share their child's age range (e.g. 16-17) directly with apps. It also enables adults to easily share their age when prompted by the app developer. In turn, developers receive the signals they need to tailor their own in-app safety experiences and content for users in an age-appropriate way.
 
 We want to give developers the ability to choose the right protections for the nature of their app. A weather app, for example, shouldn't need the same safety settings as entertainment or media apps. Rather than enforcing one-size-fits-all rules, we give developers the flexibility to choose how they integrate safety signals. With this reliable signal, you retain complete agency to tailor your app's content, features, and settings to match your audience.
-![Production_InApp (1).png](https://developer.android.com/static/blog/assets/Production_In_App_1_9749f1b8d7_Zw4DLp.webp) Users have a choice to share their age range in a privacy-friendly way
+![](https://developer.android.com/static/blog/assets/Production_In_App_1_9749f1b8d7_Zw4DLp.webp) Users have a choice to share their age range in a privacy-friendly way
 
 ## Simplifying controls for parents
 
 Parents shouldn't have to manage complex safety settings across dozens of different apps to keep their children safe. The Play Age Signals API simplifies this by putting age-sharing controls in one place, directly inside the [Google Family Link app](https://families.google/). Parents have a choice to share their child's age range, and if they choose to share, all Play apps that use Play Age Signals API can receive age signals. This lets children jump straight into age-appropriate content without parents having to manually configure settings inside these apps. Age ranges are never shared by default, and parents can update or turn off these settings at any time.
-![FL_Settings (1).png](https://developer.android.com/static/blog/assets/FL_Settings_1_3f052e6c82_Z1smH3Y.webp) Centralized and easy way to manage age sharing settings for parents via Family Link App
+![](https://developer.android.com/static/blog/assets/FL_Settings_1_3f052e6c82_Z1smH3Y.webp) Centralized and easy way to manage age sharing settings for parents via Family Link App
 
 ## Building on our broader safety tools
 

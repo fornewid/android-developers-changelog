@@ -19,7 +19,7 @@ This release continues the shift in our release cadence, following this annual m
 #### Bubbles
 
 Bubbles is a windowing mode feature that offers a new floating UI experience separate from the [messaging bubbles API](https://developer.android.com/develop/ui/views/notifications/bubbles). Users can create an app bubble on their phone, foldable, or tablet by long-pressing an app icon on the launcher. On large screens, there is a bubble bar as part of the taskbar where users can organize, move between, and move bubbles to and from anchored points on the screen.
-![Bubbles.gif](https://developer.android.com/static/blog/assets/Bubbles_3804b5dbdd_BdDr8.webp)
+![](https://developer.android.com/static/blog/assets/Bubbles_3804b5dbdd_BdDr8.webp)
 
 You should follow the [guidelines for supporting multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt) to ensure your apps work correctly as bubbles.
 
@@ -28,7 +28,7 @@ Bubbles aren't yet fully enabled in Beta 2. Look for them in a future build of A
 #### **EyeDropper API**
 
 A new system-level EyeDropper API allows your app to request a color from any pixel on the display without requiring sensitive screen capture permissions.
-![Eyedropper_Tester.webp](https://developer.android.com/static/blog/assets/Eyedropper_Tester_0bb86c767e_2urHL9.webp)
+![](https://developer.android.com/static/blog/assets/Eyedropper_Tester_0bb86c767e_2urHL9.webp)
 
 ```
 val eyeDropperLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -47,7 +47,7 @@ fun launchColorPicker() {
 #### Contacts Picker
 
 A new system-level contacts picker via [ACTION_PICK_CONTACTS](https://developer.android.com/reference/kotlin/android/provider/ContactsPickerSessionContract#ACTION_PICK_CONTACTS:kotlin.String) grants temporary, session-based read access to only the specific data fields requested by the user, reducing the need for the broad [READ_CONTACTS](https://developer.android.com/reference/android/Manifest.permission.md.txt#READ_CONTACTS) permissions. It also allows for selections from the device's personal or work profiles.
-![android-17-contact-picker.gif](https://developer.android.com/static/blog/assets/android_17_contact_picker_abefb8ca84_187BjM.webp)
+![](https://developer.android.com/static/blog/assets/android_17_contact_picker_abefb8ca84_187BjM.webp)
 
 ```
 val contactPicker = rememberLauncherForActivityResult(StartActivityForResult()) {
@@ -139,12 +139,12 @@ All apps that rely on reading SMS messages for OTP extraction should transition 
 ### The Android 17 schedule
 
 We're going to be moving quickly from this Beta to our Platform Stability milestone, targeted for March. At this milestone, we'll deliver final SDK/NDK APIs. From that time forward, your app can target SDK 37 and publish to Google Play to help you complete your testing and collect user feedback in the several months before the general availability of Android 17.
-![Android Release Timeline.png](https://developer.android.com/static/blog/assets/Android_Release_Timeline_26e2e9e8a6_ZkRxYR.webp)
+![](https://developer.android.com/static/blog/assets/Android_Release_Timeline_26e2e9e8a6_ZkRxYR.webp)
 
 #### A year of releases
 
 We plan for Android 17 to continue to get updates in a series of quarterly releases. The upcoming release in Q2 is the only one where we introduce planned app breaking behavior changes. We plan to have a minor SDK release in Q4 with additional APIs and features.
-![Android Release Timeline_2.png](https://developer.android.com/static/blog/assets/Android_Release_Timeline_2_c6fb9f8c17_2qyhR7.webp)
+![](https://developer.android.com/static/blog/assets/Android_Release_Timeline_2_c6fb9f8c17_2qyhR7.webp)
 
 ### Get started with Android 17
 
@@ -154,11 +154,11 @@ If you are currently in the Android Beta program, you will be offered an over-th
 
 If you have Android 26Q1 Beta and would like to take the final stable release of 26Q1 and exit Beta, you need to ignore the over-the-air update to 26Q2 Beta 2 and wait for the release of 26Q1.
 
-We're looking for your feedback so please [report issues and submit feature requests](https://developer.android.com/about/versions/17/feedback.md.txt) on the [feedback page](https://developer.android.com/about/versions/16/feedback). The earlier we get your feedback, the more we can include in our work on the final release.
+We're looking for your feedback so please [report issues and submit feature requests](https://developer.android.com/about/versions/17/feedback) on the [feedback page](https://developer.android.com/about/versions/16/feedback). The earlier we get your feedback, the more we can include in our work on the final release.
 
 For the best development experience with Android 17, we recommend that you use the latest preview of [Android Studio (Panda)](https://developer.android.com/studio/preview). Once you're set up, here are some of the things you should do:
 
-- Compile against the new SDK, test in CI environments, and report any issues in our tracker on the [feedback page](https://developer.android.com/about/versions/17/feedback.md.txt).
+- Compile against the new SDK, test in CI environments, and report any issues in our tracker on the [feedback page](https://developer.android.com/about/versions/17/feedback).
 - Test your current app for compatibility, learn whether your app is affected by changes in Android 17, and install your app onto a device or emulator running Android 17 and extensively test it.
 
 We'll update the [preview/beta system images](https://developer.android.com/about/versions/17/download.md.txt) and SDK regularly throughout the Android 17 release cycle. Once you've installed a beta build, you'll automatically get future updates

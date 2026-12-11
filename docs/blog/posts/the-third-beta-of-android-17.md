@@ -15,7 +15,7 @@ source: md.txt
 ### Get your apps, libraries, tools, and game engines ready!
 
 If you develop an SDK, library, tool, or game engine, it's even more important to prepare any necessary updates now to prevent your downstream app and game developers from being blocked by compatibility issues and allow them to target the latest SDK features. Please let your downstream developers know if updates are needed to fully support Android 17.
-![large_Android17Timeline01.png](https://developer.android.com/static/blog/assets/large_Android17_Timeline01_134db2bea6_2grutv.webp)
+![](https://developer.android.com/static/blog/assets/large_Android17_Timeline01_134db2bea6_2grutv.webp)
 
 Testing involves installing your production app or a test app making use of your library or engine using Google Play or other means onto a device or emulator running Android 17 Beta 3. Work through all your app's flows and look for functional or UI issues. Review the behavior changes to focus your testing. Each release of Android contains platform changes that improve privacy, security, and overall user experience, and these changes can affect your apps. Here are some changes to focus on:
 
@@ -29,7 +29,7 @@ Testing involves installing your production app or a test app making use of your
 #### Photo Picker customization options
 
 Android now allows you to tailor the visual presentation of the photo picker to better complement your app's user interface. By leveraging the new [PhotoPickerUiCustomizationParams](https://developer.android.com/reference/android/widget/photopicker/PhotoPickerUiCustomizationParams.md.txt) API, you can modify the grid view aspect ratio from the standard 1:1 square to a 9:16 portrait display. This flexibility extends to both the ACTION_PICK_IMAGES intent and the embedded photo picker, enabling you to maintain a cohesive aesthetic when users interact with media.
-![large_(Default)11aspectratio.png](https://developer.android.com/static/blog/assets/large_Default_11aspectratio_7ae50afc21_ZxxGt.webp)
+![](https://developer.android.com/static/blog/assets/large_Default_11aspectratio_7ae50afc21_ZxxGt.webp)
 
 This is all part of our effort to help make the privacy-preserving Android photo picker fit seamlessly with your app experience. [Learn more about how you can embed the photo picker directly into your app for the most native experience](https://android-developers.googleblog.com/2026/01/httpsandroid-developers.googleblog.com202506android-embedded-photo-picker.html%20.html).
 
@@ -98,7 +98,7 @@ null
 
 #### System-provided Location Button
 
-![localcafe.jpg](https://developer.android.com/static/blog/assets/localcafe_7b76defb90_1jtoFF.webp)
+![](https://developer.android.com/static/blog/assets/localcafe_7b76defb90_1jtoFF.webp)
 
 Android is introducing a system-rendered location button that you will be able to embed directly into your app's layout using an Android Jetpack library. When a user taps this system button, your app is granted precise location access for the current session only. To implement this, you need to declare the USE_LOCATION_BUTTON permission.
 
@@ -147,7 +147,7 @@ TypedValue.COMPLEX_UNIT_DIP
 
 #### Hidden app labels on the home screen
 
-![Hiddenapplabelsonthehomescreen.png](https://developer.android.com/static/blog/assets/Hiddenapplabelsonthehomescreen_564d344c7c_1BL5rt.webp)
+![](https://developer.android.com/static/blog/assets/Hiddenapplabelsonthehomescreen_564d344c7c_1BL5rt.webp)
 
 Android now provides a user setting to hide app names (labels) on the home screen workspace. Ensure your app icon is distinct and recognizable.
 
@@ -173,7 +173,7 @@ override fun onError(error: Exception) {}
 
 #### Redesigned screen recording toolbar
 
-![large_Recording-redesign.png](https://developer.android.com/static/blog/assets/large_Recording_redesign_80bab493fe_Z20m8uV.webp)
+![](https://developer.android.com/static/blog/assets/large_Recording_redesign_80bab493fe_Z20m8uV.webp)
 
 ### Core functionality
 
@@ -196,7 +196,7 @@ This update brings extensive features and refinements from OpenJDK 21 and OpenJD
 
 You can [enroll any supported Pixel device](https://www.google.com/android/beta) or [use the 64-bit system images with the Android Emulator](https://developer.android.com/about/versions/17/get.md.txt#on_emulator).
 
-- Compile against the new SDK and report issues on the [feedback page](https://developer.android.com/about/versions/17/feedback.md.txt).
+- Compile against the new SDK and report issues on the [feedback page](https://developer.android.com/about/versions/17/feedback).
 - Test your current app for compatibility and learn whether your app is affected by changes in Android 17.
 
 For complete information, visit the [Android 17 developer site](https://developer.android.com/about/versions/17).

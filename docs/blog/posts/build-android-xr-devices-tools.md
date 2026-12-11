@@ -10,7 +10,7 @@ source: md.txt
 
 # Build for an expanding lineup of Android XR devices with production-ready tools from Android Developer Summit
 
-3 min read ![](https://developer.android.com/static/blog/assets/ABL_149_Strapi_A2_B_8fa837edce_1zewyL.webp) 06 Nov 2026 [![View Amy Zeppenfeld's profile](https://developer.android.com/static/blog/assets/Amyzeppenfeld_50a8b9e7f8_Z17af4b.webp)](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt)[![View Vinny DaSilva's profile](https://developer.android.com/static/blog/assets/unnamed_5_cdab7ecfba_Z1iwWr5.webp)](https://developer.android.com/blog/authors/vinny-da-silva.md.txt) [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt) \& [Vinny DaSilva](https://developer.android.com/blog/authors/vinny-da-silva.md.txt) From full immersion at home to glanceable experiences on the go, building on Android XR lets you meet users wherever they are. At [Android Developer Summit](https://developer.android.com/events/dev-summit.md.txt), we marked an exciting milestone with the launch of [XREAL AURA](https://blog.google/products-and-platforms/platforms/android/xreal-aura/), the first wired XR glasses powered by Android XR. Designed for lightweight comfort at under 95 grams with a portable compute puck, XREAL AURA leverages a shared Android foundation so your existing apps work out of the box on day one, giving you the perfect starting point to expand into richer spatial interactions.
+3 min read ![](https://developer.android.com/static/blog/assets/ABL_149_Strapi_A2_B_8fa837edce_1zewyL.webp) 06 Nov 2026 [![View Amy Zeppenfeld's profile](https://developer.android.com/static/blog/assets/IO_69af575bf3_ZUTGe6.webp)](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt)[![View Vinny DaSilva's profile](https://developer.android.com/static/blog/assets/unnamed_5_cdab7ecfba_Z1iwWr5.webp)](https://developer.android.com/blog/authors/vinny-da-silva.md.txt) [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt) \& [Vinny DaSilva](https://developer.android.com/blog/authors/vinny-da-silva.md.txt) From full immersion at home to glanceable experiences on the go, building on Android XR lets you meet users wherever they are. At [Android Developer Summit](https://developer.android.com/events/dev-summit.md.txt), we marked an exciting milestone with the launch of [XREAL AURA](https://blog.google/products-and-platforms/platforms/android/xreal-aura/), the first wired XR glasses powered by Android XR. Designed for lightweight comfort at under 95 grams with a portable compute puck, XREAL AURA leverages a shared Android foundation so your existing apps work out of the box on day one, giving you the perfect starting point to expand into richer spatial interactions.
 
 To help you build for this expanding hardware landscape, we're delivering production-grade tools across the entire platform stack. We've graduated core Jetpack XR libraries and device emulators to stable, added real-world anchoring in ARCore for Jetpack XR, streamlined 3D engine workflows across Unity, Godot, and Unreal Engine.
 
@@ -18,7 +18,7 @@ Read the highlights of our announcements here, and head over to the [Android Dev
 
 ### **Stabilizing core Jetpack XR foundations and developer tooling**
 
-For developers building native experiences with Kotlin and Compose, production readiness begins at the platform layer. The core Jetpack XR SDK libraries have officially graduated to stable, providing long-term API stability and production performance. This stable release includes[Jetpack SceneCore](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt) for building and manipulating the Android XR scene graph with 3D content, [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt) to handle environment perception, and [XR Runtime](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt) for standardized session management. Alongside these libraries, Android XR emulators in [Android Studio](https://developer.android.com/studio.md.txt) are now stable, letting you build, iterate, and visually validate layouts across XR devices directly from your laptop without needing physical hardware.
+For developers building native experiences with Kotlin and Compose, production readiness begins at the platform layer. The core Jetpack XR SDK libraries have officially graduated to stable, providing long-term API stability and production performance. This stable release includes[Jetpack SceneCore](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt) for building and manipulating the Android XR scene graph with 3D content, [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt) to handle environment perception, and [XR Runtime](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt) for standardized session management. Alongside these libraries, Android XR emulators in [Android Studio](https://developer.android.com/studio) are now stable, letting you build, iterate, and visually validate layouts across XR devices directly from your laptop without needing physical hardware.
 
 To see how these foundation APIs translate into real-world applications, watch[Moving beyond 2D with custom 3D geometry in the Jetpack XR SDK](https://youtu.be/mssk4zPs0zU?si=M0o-G0ZY1pZVtdX5). Discover how to animate glTF models, manipulate subnodes, use custom PBR materials at runtime, and generate real-time procedural 3D meshes in Kotlin using Jetpack SceneCore.
 [Video](https://www.youtube.com/watch?v=mssk4zPs0zU)
@@ -47,7 +47,7 @@ As the device lineup expands into audio interactions, we are introducing new too
 
 ### **Get started with the latest tools**
 
-With these updates to our core SDKs, emulators, and engine tools, you have the foundation to build immersive and augmented experiences across the Android XR ecosystem. Update to the latest stable release of Android Studio today to set up and test Android XR virtual devices for glasses form factors, add the stable Jetpack XR dependencies to your build files, or install the Android XR Engine Hub plugin for your preferred 3D engine. With new devices like XREAL AURA now available now, it's the perfect time to build for Android XR. Head over to our [Android XR Developer Site](https://developer.android.com/develop/xr) for the stable libraries, tools, and guides you need to get started today.
+With these updates to our core SDKs, emulators, and engine tools, you have the foundation to build immersive and augmented experiences across the Android XR ecosystem. Update to the latest stable release of Android Studio today to set up and test Android XR virtual devices for glasses form factors, add the stable Jetpack XR dependencies to your build files, or install the Android XR Engine Hub plugin for your preferred 3D engine. With new devices like XREAL AURA now available now, it's the perfect time to build for Android XR. Head over to our [Android XR Developer Site](https://developer.android.com/develop/xr.md.txt) for the stable libraries, tools, and guides you need to get started today.
 
 To explore all of our technical sessions and deep dives from the Android Dev Summit, check out the complete[Android XR Session Playlist](https://www.youtube.com/playlist?list=PLYoZJLA8zYxU).
 - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
@@ -60,7 +60,7 @@ Written by:
   ###### Developer Relations Engineer
 
   [read_more
-  View profile](https://developer.android.com/blog/authors/amy-zeppenfeld) ![View Amy Zeppenfeld's profile](https://developer.android.com/static/blog/assets/Amyzeppenfeld_50a8b9e7f8_Z17af4b.webp) ![View Amy Zeppenfeld's profile](https://developer.android.com/static/blog/assets/Amyzeppenfeld_50a8b9e7f8_Z17af4b.webp)
+  View profile](https://developer.android.com/blog/authors/amy-zeppenfeld) ![View Amy Zeppenfeld's profile](https://developer.android.com/static/blog/assets/IO_69af575bf3_ZUTGe6.webp) ![View Amy Zeppenfeld's profile](https://developer.android.com/static/blog/assets/IO_69af575bf3_ZUTGe6.webp)
 -
 
   ## [Vinny DaSilva](https://developer.android.com/blog/authors/vinny-da-silva.md.txt)
@@ -70,6 +70,13 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/vinny-da-silva) ![View Vinny DaSilva's profile](https://developer.android.com/static/blog/assets/unnamed_5_cdab7ecfba_Z1iwWr5.webp) ![View Vinny DaSilva's profile](https://developer.android.com/static/blog/assets/unnamed_5_cdab7ecfba_Z1iwWr5.webp)
 Continue reading
+- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - 3 Authors 18 Aug 2026 18 Aug 2026 ![](https://developer.android.com/static/blog/assets/Android_XR_beta_release_Strapi_a23ed1d892_2wR9tl.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Jetpack XR SDK core libraries reach beta: The next milestone for Android XR](https://developer.android.com/blog/posts/jetpack-xr-sdk-core-libraries-reach-beta-the-next-milestone-for-android-xr.md.txt)
@@ -88,18 +95,6 @@ Continue reading
   [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt), [Vinny DaSilva](https://developer.android.com/blog/authors/vinny-da-silva.md.txt) • 2 min read
   - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
   - [#Developer Preview 4](https://developer.android.com/blog/topics/developer-preview-4.md.txt)
-- [![View Amy Zeppenfeld's profile](https://developer.android.com/static/blog/assets/Amyzeppenfeld_50a8b9e7f8_Z17af4b.webp)](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt)[![View Stevan Silva's profile](https://developer.android.com/static/blog/assets/Stevan_Silva_7661118077_ZaY4rR.webp)](https://developer.android.com/blog/authors/stevan-silva.md.txt) 19 May 2026 19 May 2026 ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Text_Strapi_2000x1000_2d4221d884_2cdxMf.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Updates to the Android XR SDK: Introducing Developer Preview 4](https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-4.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-4.md.txt) We're excited to launch Developer Preview 4 of the Android XR SDK, continuing our focus on unifying cross-device development for headsets, wired XR glasses, and intelligent eyewear.
-  [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 5 min read
-  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
-  - [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
-  - [#Developer Preview](https://developer.android.com/blog/topics/developer-preview.md.txt)
-  - [#Unity](https://developer.android.com/blog/topics/unity.md.txt)
-  - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
-  - +3 ↩
 Stay in the loop
 
 

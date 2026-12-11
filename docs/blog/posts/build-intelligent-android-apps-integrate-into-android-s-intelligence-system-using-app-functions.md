@@ -31,7 +31,7 @@ Finally, we focused on hands-free note capturing. Typing out reminders or notes 
 This entire experience is built on Android MCP. Under this design, the app acts as a local MCP server. Rather than remote APIs, you provide your app features directly to the on-device intelligence system.  
 
 [Android AppFunctions](https://developer.android.com/ai/appfunctions.md.txt) is the API that brings this concept to life. It reads annotated Kotlin functions and compiles them into type-safe, sandboxed tool definitions that the privileged agent can discover and invoke locally on the device.
-![Android MCP diagram.png](https://developer.android.com/static/blog/assets/Android_MCP_diagram_4d09483a18_12sfEQ.webp) Diagram highlighting our apps, the android platform, and system agents coordinate AppFunctions.
+![](https://developer.android.com/static/blog/assets/Android_MCP_diagram_4d09483a18_12sfEQ.webp) Diagram highlighting our apps, the android platform, and system agents coordinate AppFunctions.
 
 Under the Android MCP model, your app acts as a local MCP server that exposes structured tools, while the Android platform serves as the central tool registry. On the MCP client side, agent apps are registered with the intelligence system after being granted system-privileged permissions to access the registry.
 

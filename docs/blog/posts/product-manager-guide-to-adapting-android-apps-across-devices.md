@@ -20,7 +20,7 @@ With this in mind, [Android 16 introduced API changes](https://android-developer
 
 ## Why you should prioritize adaptive now
 
-![500-plus-devices.png](https://developer.android.com/static/blog/assets/500_plus_devices_6428a9ddd7_Wh7T0.webp)
+![](https://developer.android.com/static/blog/assets/500_plus_devices_6428a9ddd7_Wh7T0.webp)
 
 *Source: internal Google data*
 
@@ -29,7 +29,7 @@ Prioritizing optimizations to make your app *adaptive* isn't just about keeping 
 - **Mobile apps can now reach users on over 500 million active large screen devices:** Mobile apps run on foldables, tablets, Chromebooks, and even compatible cars, with minimal changes. Android 16 will introduce significant advancements in desktop windowing for a true desktop-like experience on large screens, including connected displays. And Android XR opens a new dimension, allowing your existing apps to be available in immersive environments. The user expectation is clear: a consistent, high-quality experience that intelligently adapts to any screen -- be it a foldable, a tablet with a keyboard, or a movable, resizable window on a Chromebook.
 - **"The new baseline" with orientation and resizability API changes in Android 16:** We believe mobile apps are undergoing a shift to have UI adapt responsively to any screen size, just like websites. Android 16 will ignore app-defined restrictions like fixed orientation (portrait-only) and non-resizable windows, beginning with large screens (smallest width of the device is \>= 600dp) including tablets and inner displays on foldables. For most apps, it's key to helping them stretch to any screen size. In some cases if your app isn't adaptive, it could deliver a broken user experience on these screens. This moves adaptive design from a nice-to-have to a foundational requirement.
 
-![goodbye.png](https://developer.android.com/static/blog/assets/goodbye_80078e92da_19Ska9.webp)
+![](https://developer.android.com/static/blog/assets/goodbye_80078e92da_19Ska9.webp)
 
 - **Increase user reach and app discoverability in Play:** Adaptive apps are better positioned to be ranked higher in Play, and featured in editorial articles across form factors, reaching a wider audience across Play search and homepages. Additionally, Google Play Store surfaces ratings and reviews across all form factors. If your app is not optimized, a potential user's first impression might be tainted by a 1-star review complaining about a stretched UI on a device they don't even own yet. Users are also more likely to engage with apps that provide a great experience across their devices.
 - **Increased engagement on large screens:** Users on large screen devices often have different interaction patterns. On large screens, users may engage for longer sessions, perform more complex tasks, and consume more content.
@@ -41,7 +41,7 @@ Usage for 6 major media streaming apps in the US was up to **3x more for tablet 
 
 ## Today, most apps are building for smartphones only
 
-![android-16-form-factors_2.png](https://developer.android.com/static/blog/assets/android_16_form_factors_2_a6f81b479e_1Xe6yE.webp)
+![](https://developer.android.com/static/blog/assets/android_16_form_factors_2_a6f81b479e_1Xe6yE.webp)
 
 *"...looking at the number of users, the ROI does not justify the investment".*
 
@@ -59,7 +59,7 @@ Let's take a deeper look into why:
 
 ## Okay, I am convinced. Where do I start?
 
-![three-step-workflow.png](https://developer.android.com/static/blog/assets/three_step_workflow_d6b69bf56a_1GQ6zb.webp)
+![](https://developer.android.com/static/blog/assets/three_step_workflow_d6b69bf56a_1GQ6zb.webp)
 
 For organizations ready to move forward, Android offers many resources and developer tools to optimize apps to be adaptive. See below for how to get started:
 

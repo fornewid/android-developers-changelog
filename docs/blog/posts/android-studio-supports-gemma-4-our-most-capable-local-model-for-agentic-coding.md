@@ -47,7 +47,7 @@ To get started, ensure you have the latest version of **Android Studio** install
 
 1. Install an LLM provider, such as [LM Studio](https://lmstudio.ai/) or [Ollama](https://ollama.com/), on your local computer.
 2. In **Settings \> Tools \> AI \> Model Providers** add your LM Studio or Ollama instance.
-3. ![large_Screenshot_gemma4.png](https://developer.android.com/static/blog/assets/large_Screenshot_gemma4_e5d1d69bf8_Zjg0mh.webp)
+3. ![](https://developer.android.com/static/blog/assets/large_Screenshot_gemma4_e5d1d69bf8_Zjg0mh.webp)
 4. Download the Gemma 4 model from [Ollama](https://ollama.com/library?sort=newest&q=gemma) or [LM Studio](https://lmstudio.ai/models). Refer to hardware requirements for model size selection.
 5. In Agent Mode, select **Gemma 4** as your active model.
 

@@ -30,11 +30,11 @@ Here is a quick refresher on Android's adaptive app quality tiers:
 
 - [**Tier 3: Adaptive ready**](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-3.md.txt)**---**Apps must fill the available display area without letterboxing or compatibility modes. Apps must preserve state (scroll position, text input, media playback) during rotation, folding/unfolding, and resizing, while supporting multi-window environments.
 
-![letterbox_states_foldable.png](https://developer.android.com/static/blog/assets/letterbox_states_foldable_33dc54f480_Z2kPfxi.webp) Full screen app content.
+![](https://developer.android.com/static/blog/assets/letterbox_states_foldable_33dc54f480_Z2kPfxi.webp) Full screen app content.
 
 - [**Tier 2: Adaptive optimized**](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-2.md.txt)**---**Evaluates responsive multi-pane layouts, avoiding stretched UI elements, as well as basic support for external keyboard, mouse, trackpad, and stylus input across foldables, tablets, and other large screen devices.
 
-![multi-pane-layout.png](https://developer.android.com/static/blog/assets/multi_pane_layout_cb6124023a_XpSjy.webp) Multi-pane layouts.
+![](https://developer.android.com/static/blog/assets/multi_pane_layout_cb6124023a_XpSjy.webp) Multi-pane layouts.
 
 - [**Tier 1: Adaptive differentiated**](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/experiences/foldables.md.txt)**---** Evaluates tabletop and book postures, camera continuity, interactive picture-in-picture, and multi-instance support for media, video, reading, and multitasking apps.
 
@@ -48,15 +48,15 @@ Play Console allows you to upload dedicated foldable screenshots, showcasing bot
 
 - **Standard phone landscape screenshot** --- Showcase the adaptive support built into your app with the option to now include a landscape screenshot (16:9) in addition to the existing requirement of portrait screenshots (9:16). Devices in this category include the [Samsung Galaxy S26](https://www.samsung.com/us/smartphones/galaxy-s26/) and [Google Pixel 11 Pro](https://store.google.com/product/pixel_11_pro).
 
-![Blog_Foldables_StandardPhoneLandscapeScreenshot_alignedtext.png](https://developer.android.com/static/blog/assets/Blog_Foldables_Standard_Phone_Landscape_Screenshot_alignedtext_d77826c868_CMaiI.webp) Use Android CLI and Android Emulator to capture Play Console [ready screenshots](https://developer.android.com/google/play/requirements/screenshots-android-cli.md.txt).
+![](https://developer.android.com/static/blog/assets/Blog_Foldables_Standard_Phone_Landscape_Screenshot_alignedtext_d77826c868_CMaiI.webp) Use Android CLI and Android Emulator to capture Play Console [ready screenshots](https://developer.android.com/google/play/requirements/screenshots-android-cli.md.txt).
 
 - **Foldable devices with 1:1 inner display** ---Include at least one screenshot for an unfolded inner screen with an aspect ratio of 1:1. Devices in this category include the [Samsung Galaxy Z Fold8 Ultra](https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/) and [Google Pixel 11 Pro Fold](https://store.google.com/product/pixel_11_pro_fold).
 
-![Blog_Foldables_FoldableDeviceswith 1_1_InnerDisplay_1920.png](https://developer.android.com/static/blog/assets/Blog_Foldables_Foldable_Deviceswith_1_1_Inner_Display_1920_35b4956788_1JOECf.webp)
+![](https://developer.android.com/static/blog/assets/Blog_Foldables_Foldable_Deviceswith_1_1_Inner_Display_1920_35b4956788_1JOECf.webp)
 
 - **Foldable devices with 4:3 inner display** ---Provide at least one screenshot with an unfolded inner screen aspect ratio of 4:3 and at least one portrait screenshot with a folded outer screen aspect ratio of 10:16. You can optionally add a 16:10 landscape as well. Devices in this category include the [Samsung Galaxy Z Fold8](https://www.samsung.com/us/smartphones/galaxy-z-fold8/).
 
-![Blog_Foldables_FoldableDeviceswith_4_3_InnerDisplay_alignedtext.png](https://developer.android.com/static/blog/assets/Blog_Foldables_Foldable_Deviceswith_4_3_Inner_Display_alignedtext_d63f4e6441_Z1tqHzK.webp)
+![](https://developer.android.com/static/blog/assets/Blog_Foldables_Foldable_Deviceswith_4_3_Inner_Display_alignedtext_d63f4e6441_Z1tqHzK.webp)
 
 ## **Upcoming key milestones**
 

@@ -20,15 +20,15 @@ Earlier this year, we shared [how new tools are transforming app and content dis
 
 - **App comparisons on Ask Play:** Ask Play already helps users find the right app through natural conversation, understanding context and adapting to follow-up questions. Now, it can generate dynamic, side-by-side app comparisons directly in search results. When a user compares details like subscription models or offline capabilities, Ask Play summarizes your store listing and user reviews to help them choose your app with confidence.
 
-![C18_AskPlay_600.gif](https://developer.android.com/static/blog/assets/C18_Ask_Play_600_798ec5f621_Z1KVrG6.webp)
+![](https://developer.android.com/static/blog/assets/C18_Ask_Play_600_798ec5f621_Z1KVrG6.webp)
 
 - **Game finder:** Tailored by each player's gameplay habits, favorite mechanics, and community reviews, Game finder explains *why* a title is recommended and highlights what similar players and profiles you follow are enjoying. It begins rolling out to English-language users in the US today.
 
-![D8_GameFinder_600.gif](https://developer.android.com/static/blog/assets/D8_Game_Finder_600_9eed9e03be_1krraE.webp)
+![](https://developer.android.com/static/blog/assets/D8_Game_Finder_600_9eed9e03be_1krraE.webp)
 
 - **Play in Gemini:** People are increasingly discovering apps directly through conversations in Gemini---driving over 6 million app installs in just two months since launch. When someone describes a specific need, such as organizing family recipes or finding a collaborative task manager, Gemini matches their request to your store listing and key features, so they can evaluate and install your app with a single tap. And now, with Gemini Live, they can get these same app recommendations through voice conversations.
 
-![C19_PlayInGemini_800.gif](https://developer.android.com/static/blog/assets/C19_Play_In_Gemini_800_1d5951b079_1QcNFy.webp)
+![](https://developer.android.com/static/blog/assets/C19_Play_In_Gemini_800_1d5951b079_1QcNFy.webp)
 
 To make sure your app is represented accurately everywhere users discover content---from Ask Play and Game finder to the Gemini app and Collections on home screens---review the following checklist:
 
@@ -45,7 +45,7 @@ Once players find a game they love, recognizing their progress and connecting th
 
 - **Sprints:** Building on Leagues, which turn in-game leaderboards into month-long competitive seasons, Sprints are fast-paced, 48-hour challenges that match 2 to 5 players of similar skills. It gives players an exciting reason to jump back into your game throughout the week.
 
-![D16_Sprint_600.gif](https://developer.android.com/static/blog/assets/D16_Sprint_600_42b117ab00_Z22E38i.webp)
+![](https://developer.android.com/static/blog/assets/D16_Sprint_600_42b117ab00_Z22E38i.webp)
 
 - **Quests:**Beyond competing on leaderboards, players want their time and progress rewarded. We're expanding Quests beyond Play Points to include in-game rewards like character skins, performance boosters, and valuable currencies.
 

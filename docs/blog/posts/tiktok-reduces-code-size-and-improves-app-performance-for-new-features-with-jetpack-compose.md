@@ -23,7 +23,7 @@ Compose offered a direct solution to this structural problem.
 Furthermore, Compose's [measurement strategy](https://developer.android.com/develop/ui/compose/performance/phases.md.txt) helps reduce [*double taxation*](https://developer.android.com/topic/performance/rendering/optimizing-view-hierarchies.md.txt#double), making measure performance easier to optimize.
 
 To improve developer productivity, TikTok's central Design System team provides a component library for teams working on different app features. The team observed that Development in Compose is simple; leveraging small composables is highly effective, while incorporating large UI blocks with conditional logic is both straightforward and has minimal overhead.
-![junShenTikTok.png](https://developer.android.com/static/blog/assets/jun_Shen_Tik_Tok_efde1f1625_HLUTh.webp)
+![](https://developer.android.com/static/blog/assets/jun_Shen_Tik_Tok_efde1f1625_HLUTh.webp)
 
 ### **Building a path forward through strategic migration**
 

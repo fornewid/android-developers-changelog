@@ -10,16 +10,16 @@ source: md.txt
 
 ### [Develop with the Android XR SDK](http://developer.android.com/develop/xr/get-started.md.txt)
 
-Redefine how users interact with your app with Android XR --- from focused productivity and immersive entertainment on XR headsets and wired XR glasses, to lightweight, additive experiences on audio glasses and display glasses.
+Redefine how users interact with your app with Android XR --- from focused productivity and immersive entertainment on XR headsets and wired XR glasses, to lightweight, audio-first experiences on intelligent eyewear.
 [Develop for XR](http://developer.android.com/develop/xr/get-started.md.txt) XR headsets \| Wired XR glasses
 
-### [Build immersive experiences](https://developer.android.com/develop/xr/explore/immersive.md.txt)
+### [Build immersive experiences](https://developer.android.com/develop/xr/explore/immersive)
 
-Build engaging, immersive experiences that transport users to a fully-virtual space, or blend semi-immersive digital content with the user's environment to unlock real-world productivity and multi-tasking. [Build immersive](https://developer.android.com/develop/xr/explore/immersive.md.txt) Audio glasses \| Display glasses
+Build engaging, immersive experiences that transport users to a fully-virtual space, or blend semi-immersive digital content with the user's environment to unlock real-world productivity and multi-tasking. [Build immersive](https://developer.android.com/develop/xr/explore/immersive) Intelligent eyewear
 
 ### [Build augmented experiences](https://developer.android.com/develop/xr/explore/augmented.md.txt)
 
-Build lightweight, additive experiences that help users in everyday life on the go, at home, or at work. [Build augmented](https://developer.android.com/develop/xr/explore/augmented.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/material-design-16-9.svg)](http://developer.android.com/develop/xr/tools-technologies.md.txt)
+Build lightweight, audio-first experiences that help users at the right moments in their everyday life, whether they're on the go, at home, or at work. [Build augmented](https://developer.android.com/develop/xr/explore/augmented.md.txt) [![](http://developer.android.com/static/images/cluster-illustrations/material-design-16-9.svg)](http://developer.android.com/develop/xr/tools-technologies.md.txt)
 
 ### [Start with the tools you're familiar with](http://developer.android.com/develop/xr/tools-technologies.md.txt)
 
@@ -38,38 +38,38 @@ This JetNews app is an Android adaptive app that's been spatialized for Android 
 
 ## Build new, or port an app using other XR tools
 
-Bring your apps and experiences built with Unity, Godot, Unreal Engine, OpenXR, or WebXR to a new audience with minimal development. [Develop with other XR tools](http://developer.android.com/develop/xr.md.txt#build-with) ![](https://developer.android.com/static/images/develop/xr/job-simulator.jpg) Job Simulator is an Unity game ported to Android XR.
+Bring your apps and experiences built with Unity, Godot, Unreal Engine, OpenXR, or WebXR to a new audience with minimal development. [Develop with other XR tools](http://developer.android.com/develop/xr.md.txt#build-with) ![](https://developer.android.com/static/images/develop/xr/job-simulator.jpg) Job Simulator is a game built with Unity that runs on Android XR.
 
 *** ** * ** ***
 
-## Extend a mobile app to intelligent eyewear
+## Extend your app to intelligent eyewear
 
-Extend your mobile app to intelligent eyewear, such as audio glasses and display glasses, with augmented experiences that help your users connect with the world around them. [Start building for audio glasses and display glasses](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build.md.txt) ![](http://developer.android.com/static/images/design/ui/glasses/guides/glasses_principle_hands-free.png)
+[![](http://developer.android.com/static/images/develop/xr/intelligent-eyewear-audio-experience-music.jpg)](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build.md.txt) Build audio-first experiences that bring a user's world, your app, and Gemini together to help in their everyday life, whether they're on the go, at home, or at work. [Start building](http://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build.md.txt) [![](http://developer.android.com/static/images/develop/xr/intelligent-eyewear-glimmer.png)](http://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer.md.txt) Try out a new way to build UI that gives users timely, glanceable information right when they need it. Test your UI using the Android XR Emulator and Android Studio. [Build glanceable UI](http://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer.md.txt)
 
 ## Simplified development
 
-[![](http://developer.android.com/static/images/develop/xr/simplified-development_3x2.png)](http://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt)
+Reach users on any Android XR device with automatic support for compatible apps. ![](http://developer.android.com/static/images/develop/xr/simplified-development_3x2.png)
 
-### [Most Android apps are compatible with XR headsets and wired XR glasses](http://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt)
+### Immersive devices
 
-Existing 2D apps work by default in Android XR on XR headsets and ide 3D space. Differentiate your app for XR using familiar Android APIs, frameworks, and tools---like Jetpack Compose for XR, Android Studio, the emulator, and your preferred 3D tools. [Develop with the Jetpack XR SDK](http://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt)
+Already have a [compatible mobile app](https://developer.android.com/docs/quality-guidelines/android-xr.md.txt#android-xr) or [compatible adaptive app](https://developer.android.com/docs/quality-guidelines/android-xr/immersive.md.txt#android-xr-compatible)? Reach users on XR headsets and wired XR glasses devices without any additional changes.
+![](http://developer.android.com/static/images/develop/xr/intelligent-eyewear-compatible.png)
 
-## Easy on-ramp to bring apps to XR headsets and wired XR glasses
+### Intelligent eyewear
 
-![](http://developer.android.com/static/images/develop/xr/xr-compatible-mobile.png)
+Already have a Bluetooth audio experience in your [compatible mobile app](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#compatible-definition)? Reach users on intelligent eyewear without any additional changes.
 
-### XR-compatible mobile app
+## Create differentiated XR experiences
 
-Reach users on XR headsets and wired XR glasses devices with your existing [compatible](https://developer.android.com/docs/quality-guidelines/android-xr.md.txt#android-xr) mobile apps. No changes required.
-![](http://developer.android.com/static/images/develop/xr/xr-compatible-large.png)
+Use the unique capabilities of XR devices to build experiences that are only possible with XR. ![](http://developer.android.com/static/images/develop/xr/xr-differentiated.jpg)
 
-### XR-compatible large screen app
+### Differentiated immersive experiences
 
-Adaptive layouts ensure your app works across devices. Existing [large screen apps](https://developer.android.com/guide/topics/large-screens/tier-2-overview.md.txt) are optimized for XR headsets and wired XR glasses. No changes required. ![](http://developer.android.com/static/images/develop/xr/xr-compatible-diff.png)
+Use [spatial panels](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose.md.txt#create-spatial), [3D models](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-3d-models.md.txt), and [spatial environments](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-environments.md.txt) to create [differentiated experiences](https://developer.android.com/docs/quality-guidelines/android-xr/immersive.md.txt#android-xr-differentiated) for XR headsets and wired XR glasses. Or use Unity, OpenXR, Godot, Unreal Engine, or WebXR to build a fully-customized, immersive experience for these types of XR devices. ![](http://developer.android.com/static/images/develop/xr/intelligent-eyewear-differentiated.png)
 
-### XR-differentiated app
+### Differentiated augmented experiences
 
-Take advantage of [spatial panels](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose.md.txt#create-spatial), [3D models](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-3d-models.md.txt), and [spatial environments](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-environments.md.txt) to design an immersive experience for XR headsets and wired XR glasses. Or use Unity, OpenXR, Godot, Unreal Engine, or WebXR to build a fully-customized, immersive experience for these types of XR devices. ![](http://developer.android.com/static/images/picto-icons/tools-2.svg)
+Use the [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build.md.txt) to create audio-first, [differentiated experiences](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#differentiated-definition) for intelligent eyewear. ![](http://developer.android.com/static/images/picto-icons/tools-2.svg)
 
 ## Explore Android development tools
 
@@ -77,7 +77,7 @@ Create XR experiences using familiar tools, extended for XR. All XR devices
 
 ### Android Studio
 
-Develop with familiar Android Studio tools. Test your app using virtual devices in the emulator for [XR headsets and wired XR glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/xr-headsets-glasses.md.txt) or [audio glasses and display glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/glasses.md.txt). Debug your app's layout using the Layout Inspector. Display glasses \| Wired XR glasses
+Develop with familiar Android Studio tools. Test your app using virtual devices in the emulator for [XR headsets and wired XR glasses](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/xr-headsets-glasses.md.txt) or [intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/glasses.md.txt). Debug your app's layout using the Layout Inspector. Display glasses \| Wired XR glasses
 
 ### [Jetpack Compose Glimmer](http://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer)
 
@@ -140,4 +140,4 @@ Build meaningful experiences for XR headsets and wired XR glasses directly in a 
 
 ## Get started with design
 
-Android XR includes ready-to-go UI, components, and elements to help you design. [Design for XR headsets \& wired XR glasses](http://developer.android.com/design/ui/xr.md.txt) [Design for audio glasses and display glasses](http://developer.android.com/design/ui/ai-glasses.md.txt)
+Android XR includes ready-to-go UI, components, and elements to help you design. [Design for XR headsets \& wired XR glasses](http://developer.android.com/design/ui/xr) [Design for intelligent eyewear](http://developer.android.com/design/ui/ai-glasses)

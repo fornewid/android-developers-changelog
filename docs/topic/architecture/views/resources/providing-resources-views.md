@@ -282,12 +282,15 @@ There are two ways you can access a resource:
 
 You can use a resource in code by passing the resource ID as a method parameter.
 For example, you can set an [`ImageView`](https://developer.android.com/reference/android/widget/ImageView.md.txt) to use the
-`res/drawable/myimage.png` resource using [`setImageResource`](https://developer.android.com/reference/android/widget/ImageView.md.txt#setImageResource(int)):
+`res/drawable/ic_cloud.xml` resource using [`setImageResource`](https://developer.android.com/reference/android/widget/ImageView.md.txt#setImageResource(int)):
+
 
 ```kotlin
 val imageView = findViewById(R.id.myimageview) as ImageView
-imageView.setImageResource(R.drawable.myimage)
+imageView.setImageResource(R.drawable.ic_cloud)
 ```
+
+<br />
 
 You can also retrieve individual resources using methods in [`Resources`](https://developer.android.com/reference/android/content/res/Resources.md.txt),
 which you can get an instance of with [`getResources`](https://developer.android.com/reference/android/content/Context.md.txt#getResources()).

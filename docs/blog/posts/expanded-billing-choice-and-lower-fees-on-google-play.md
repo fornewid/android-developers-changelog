@@ -17,7 +17,7 @@ With some of these changes rolling out soon, the breakdown below outlines what i
 ## More billing flexibility
 
 Google Play's billing system safely, efficiently, and intuitively handles the complexities of taxes, compliance, and subscriptions across 195+ markets with 300+ local payment methods. However, we understand there are situations where your business needs more flexibility, and that's why we're offering you more options in how you handle digital commerce.
-![MM6_Offer alt billing.jpg](https://developer.android.com/static/blog/assets/MM_6_Offer_alt_billing_4648fa3b66_Z1mascA.webp)
+![](https://developer.android.com/static/blog/assets/MM_6_Offer_alt_billing_4648fa3b66_Z1mascA.webp)
 
 Building from existing programs, the new billing choice program is available to all developers globally who provide digital services or content to users within the United Kingdom and the European Economic Area, alongside programs in the United States. Following this initial phase, we will continue expanding availability to additional markets. You will find the global release schedule at the bottom of this post.
 
@@ -30,7 +30,7 @@ Please find all the details in the [**program page here**](https://support.googl
 To enable this new level of flexibility, we're separating our service fee from the billing fee. This starts on June 30, 2026, beginning with the United States, European Economic Area, and United Kingdom.
 
 Regardless of whether you use Google Play's billing system, alternative billing, or external web links, the service fee starts at 10% on your first $1M (USD) in annual earnings. This 10% service fee also applies to all auto-renewing subscriptions. For all other transactions, the rates in the table below applies:
-![MM6 rate card without border.jpg](https://developer.android.com/static/blog/assets/MM_6_rate_card_without_border_afb62ddf6d_W7yyq.webp)
+![](https://developer.android.com/static/blog/assets/MM_6_rate_card_without_border_afb62ddf6d_W7yyq.webp)
 
 For other transactions, the service fee will be determined by whether the transacting user's install is new or existing relative to the regional rollout date:
 
@@ -46,14 +46,14 @@ Review[**this Help Center article**](https://support.google.com/googleplay/andro
 We are also excited to announce even more opportunities for partners who deliver exceptional user experiences across the Android ecosystem: the revamped [**Games Level Up**](https://play.google.com/console/about/levelup/) and the new [**Apps Experience**](https://play.google.com/console/about/programs/appsexperience/) program. Detailed guidelines are now available on the respective program websites.
 
 Apps and games that meet all requirements are eligible for a new program rate card with reduced rates. See the table below for details:
-![MM6 rate card with border.jpg](https://developer.android.com/static/blog/assets/MM_6_rate_card_with_border_ebdc11a285_21VzlV.webp)
+![](https://developer.android.com/static/blog/assets/MM_6_rate_card_with_border_ebdc11a285_21VzlV.webp)
 
 Visit the [**Games Level Up**](https://play.google.com/console/about/levelup/) and [**Apps Experience**](https://play.google.com/console/about/programs/appsexperience/)program websites, review the guidelines, and start preparing your games and apps ahead of September 30, 2026, when the program rate cards officially become available.
 
 ## Global release schedule
 
 Evolving our business model requires technical infrastructure and alignment with local regulations, so these updates will roll out on a staggered timeline. To help you plan, here is the previously announced release schedule for each update across all markets:
-![MM6 Release Schedule.jpg](https://developer.android.com/static/blog/assets/MM_6_Release_Schedule_d93eab417f_1rAcUj.webp)
+![](https://developer.android.com/static/blog/assets/MM_6_Release_Schedule_d93eab417f_1rAcUj.webp)
 
 Here is a quick recap of the resources available to help you get started:
 

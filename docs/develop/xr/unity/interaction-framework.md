@@ -4,14 +4,16 @@ url: https://developer.android.com/develop/xr/unity/interaction-framework
 source: md.txt
 ---
 
-<br />
-
-
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+> Documentation index: https://developer.android.com/develop/xr/unity/llms.txt
 
 <br />
 
-The [Android XR Interaction Framework](https://developer.android.com/develop/xr/interaction-framework) (AXRIF) provides familiar, high-level,
+
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+
+<br />
+
+The [Android XR Interaction Framework](https://developer.android.com/develop/xr/interaction-framework.md.txt) (AXRIF) provides familiar, high-level,
 opinionated interactions for OpenXR applications on Android XR. AXRIF bridges
 the gap between system-level interactions and in-app interactions, offering an
 intuitive and cohesive way to handle user input.
@@ -24,7 +26,7 @@ Before beginning, ensure your development environment meets the following
 requirements:
 
 - **Unity version** : Unity 6 [version 6000.3.12f1](https://unity.com/releases/editor/whats-new/6000.3.12f1) or higher.
-- **Project setup** : Complete all steps in the [Unity project setup](https://developer.android.com/develop/xr/unity/setup) guide.
+- **Project setup** : Complete all steps in the [Unity project setup](https://developer.android.com/develop/xr/unity/setup.md.txt) guide.
 
 ## Set up and configure Unity
 

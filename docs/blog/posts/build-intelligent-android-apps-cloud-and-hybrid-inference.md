@@ -23,7 +23,7 @@ In this post, we will look at how you can leverage [**Firebase AI Logic**](https
 Sometimes a use case requires AI models with greater world knowledge, a much larger context window, or the ability to handle complex queries. In those scenarios, we can leverage cloud models.
 
 Other times, you want the best of both worlds: using hybrid inference to run on-device when available to lower costs, while falling back to the cloud to ensure compatibility for all devices.
-![features.png](https://developer.android.com/static/blog/assets/features_f241976ea5_me3L3.webp) Cloud and hybrid features in Jetpacker: Museum assistant with web grounding, hybrid restaurant review drafting, and support chat featuring custom-routed live translation.
+![](https://developer.android.com/static/blog/assets/features_f241976ea5_me3L3.webp) Cloud and hybrid features in Jetpacker: Museum assistant with web grounding, hybrid restaurant review drafting, and support chat featuring custom-routed live translation.
 
 Let's look at how we implemented three cloud and hybrid features in [Jetpacker](https://github.com/android/ai-samples/tree/main/jetpacker):
 
@@ -34,10 +34,10 @@ Let's look at how we implemented three cloud and hybrid features in [Jetpacker](
 ## Use LLM grounding for up-to-date informationMuseum assistant chatbot with LLM grounding
 
 The **Museum assistant**is an interactive chatbot designed to help users plan their museum visits. It provides visitors with up-to-date details regarding specific exhibits, current opening hours, ticket pricing, and more.
-![museum_assistant_upscaled.png](https://developer.android.com/static/blog/assets/museum_assistant_upscaled_86ffae3c30_13dHDV.webp) Museum assistant is a chatbot that answers questions, such as 'How can I get a ticket discount for Le Louvre?'
+![](https://developer.android.com/static/blog/assets/museum_assistant_upscaled_86ffae3c30_13dHDV.webp) Museum assistant is a chatbot that answers questions, such as 'How can I get a ticket discount for Le Louvre?'
 
 When building AI features, getting the model to answer with fresh, accurate, and specific real-world information is a common challenge. While cloud models possess massive amounts of world knowledge, they might not know about seasonal exhibits or the current day's opening hours.
-![grounding.png](https://developer.android.com/static/blog/assets/grounding_6a8e593136_1bBedi.webp) Grounding data is added to the context window to enable the model to answer questions correctly and accurately.
+![](https://developer.android.com/static/blog/assets/grounding_6a8e593136_1bBedi.webp) Grounding data is added to the context window to enable the model to answer questions correctly and accurately.
 
 To bridge this gap, we can use grounding techniques to add extra context to the model's context window. The [Firebase AI Logic SDK](https://firebase.google.com/products/firebase-ai-logic) supports three types of grounding:
 
@@ -91,7 +91,7 @@ var response = chat.sendMessage(prompt)
 Not every AI task requires a cloud-based model, and not every device is online. To help developers balance latency, cost, and offline availability, we recently introduced the [Firebase API for Hybrid Inference](https://firebase.google.com/docs/ai-logic/hybrid/android/get-started?api=dev).
 
 In Jetpacker, the **restaurant review** feature lets users review select topics and automatically drafts a review. To enable this for all users, we prioritize local execution with Gemini Nano, and fall back to cloud models on devices that don't support Gemini Nano.
-![review_upscaled.png](https://developer.android.com/static/blog/assets/review_upscaled_c12b0e6b00_28z63E.webp) The restaurant review feature uses hybrid inference to draft a review based on topics.
+![](https://developer.android.com/static/blog/assets/review_upscaled_c12b0e6b00_28z63E.webp) The restaurant review feature uses hybrid inference to draft a review based on topics.
 
 ```kotlin
 // implementation("com.google.firebase:firebase-ai-logic")
@@ -150,7 +150,7 @@ private val generativeModel = Firebase.ai(backend = GenerativeBackend.googleAI()
 ```
 
 Because receptionist responses are in the hotel's local language (for example, French for Hotel Le Meurice in Paris), we need to translate messages to the user's preferred language.
-![translation_upscaled.png](https://developer.android.com/static/blog/assets/translation_upscaled_5e297d961e_ZCXgRf.webp) Hotel support chat messages are automatically translated to the user's preferred language.
+![](https://developer.android.com/static/blog/assets/translation_upscaled_5e297d961e_ZCXgRf.webp) Hotel support chat messages are automatically translated to the user's preferred language.
 
 While hybrid models can configure simple routing preferences, complex scenarios require custom routing logic. In Jetpacker, we implement a custom routing stack that takes into account:
 

@@ -19,7 +19,7 @@ Here's what's in store for the program's first ever class:
 - Direct access: exclusive sessions with experts from Google and the world's top studios.
 
 Without further ado, join us in congratulating them!
-![APPSACC_Socials_ClassOf 2026.gif](https://developer.android.com/static/blog/assets/APPSACC_Socials_Class_Of_2026_e1f81c6f58_Z2aDGE6.webp)
+![](https://developer.android.com/static/blog/assets/APPSACC_Socials_Class_Of_2026_e1f81c6f58_Z2aDGE6.webp)
 
 ### Google Play Apps Accelerator \| Class of 2026
 

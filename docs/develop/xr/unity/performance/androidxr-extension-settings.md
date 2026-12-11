@@ -4,10 +4,12 @@ url: https://developer.android.com/develop/xr/unity/performance/androidxr-extens
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/xr/unity/performance/llms.txt
+
 <br />
 
 
-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
+Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
 
 <br />
 
@@ -21,8 +23,8 @@ reduce tracked rendering latency using late latching.
 Before following this guidance, make sure you've verified and completed the
 following prerequisites:
 
-- Complete all the steps for [setting up your project in Unity](https://developer.android.com/develop/xr/unity/setup).
-- [Import the Android XR Extensions for Unity package](https://developer.android.com/develop/xr/unity/xr-extensions-quickstart#import_packages).
+- Complete all the steps for [setting up your project in Unity](https://developer.android.com/develop/xr/unity/setup.md.txt).
+- [Import the Android XR Extensions for Unity package](https://developer.android.com/develop/xr/unity/xr-extensions-quickstart.md.txt#import_packages).
 
 ## Enable spacewarp
 
@@ -94,34 +96,36 @@ latency by close to a whole frame time.
 
 To enable late latching, turn on the feature at runtime for your app:
 
-    private XRDisplaySubsystem xrDisplay;
+```c#
+private XRDisplaySubsystem xrDisplay;
 
-    private XRDisplaySubsystem.LateLatchNode lateLatchNode = XRDisplaySubsystem.LateLatchNode.Head;
+private XRDisplaySubsystem.LateLatchNode lateLatchNode = XRDisplaySubsystem.LateLatchNode.Head;
 
-    void Start()
+void Start()
+{
+    List<XRDisplaySubsystem> xrDisplaySubsystems = new();
+
+    SubsystemManager.GetSubsystems(xrDisplaySubsystems);
+
+    if (xrDisplaySubsystems.Count >= 1)
     {
-        List<XRDisplaySubsystem> xrDisplaySubsystems = new();
-
-        SubsystemManager.GetSubsystems(xrDisplaySubsystems);
-
-        if (xrDisplaySubsystems.Count >= 1)
-        {
-            xrDisplay = xrDisplaySubsystems[0];
-        }
+        xrDisplay = xrDisplaySubsystems[0];
     }
+}
 
-    void Update()
+void Update()
+{
+    if (xrDisplay != null)
     {
-        if (xrDisplay != null)
-        {
-            transform.position += new Vector3(Mathf.Epsilon, 0, 0);
+        transform.position += new Vector3(Mathf.Epsilon, 0, 0);
 
-            Quaternion rot = transform.rotation;
+        Quaternion rot = transform.rotation;
 
-            rot.x += Mathf.Epsilon;
+        rot.x += Mathf.Epsilon;
 
-            transform.rotation = rot;
+        transform.rotation = rot;
 
-            xrDisplay.MarkTransformLateLatched(transform, lateLatchNode);
-        }
+        xrDisplay.MarkTransformLateLatched(transform, lateLatchNode);
     }
+}
+```
