@@ -1,0 +1,75 @@
+diff --git a/docs/xr.md b/docs/xr.md
+index 3d220ef8..78c60f8d 100644
+--- a/docs/xr.md
++++ b/docs/xr.md
+@@ -10,15 +10,15 @@ source: md.txt
+ Build experiences that push boundaries and transform how people create, explore, and enjoy
+ entertainment, powered by Android XR. With trusted tools and incredible immersive and
+ augmented capabilities, the only limit to what you can build is your imagination.
+-[Develop your app](https://developer.android.com/develop/xr) XR headsets \| Wired XR glasses
++[Develop your app](https://developer.android.com/develop/xr.md.txt) XR headsets \| Wired XR glasses
+ 
+ ### [Build immersive experiences](https://developer.android.com/develop/xr/explore/immersive)
+ 
+-Build engaging, immersive experiences that transport users to a fully-virtual space, or blend semi-immersive digital content with the user's environment to unlock real-world productivity and multi-tasking. [Build immersive](https://developer.android.com/develop/xr/explore/immersive) Audio glasses \| Display glasses
++Build engaging, immersive experiences that transport users to a fully-virtual space, or blend semi-immersive digital content with the user's environment to unlock real-world productivity and multi-tasking. [Build immersive](https://developer.android.com/develop/xr/explore/immersive) Intelligent eyewear
+ 
+-### [Build augmented experiences](https://developer.android.com/develop/xr/explore/augmented)
++### [Build augmented experiences](https://developer.android.com/develop/xr/explore/augmented.md.txt)
+ 
+-Build lightweight, additive experiences that help users in everyday life on the go, at home, or at work. [Build augmented](https://developer.android.com/develop/xr/explore/augmented)
++Build lightweight, audio-first experiences that help users at the right moments in their everyday life, whether they're on the go, at home, or at work. [Build augmented](https://developer.android.com/develop/xr/explore/augmented.md.txt)
+ 
+ ## Choose your preferred platform
+ 
+@@ -54,22 +54,29 @@ Use the power of web technologies to build XR experiences directly in a browser.
+ 
+ ### [Design immersive experiences](http://developer.android.com/design/ui/xr)
+ 
+-Bring your app into a world of infinite space on XR headsets and wired XR glasses devices. Users can multitask while grounded in the real world, or escape into full immersion. [Go design immersive](http://developer.android.com/design/ui/xr) [![](http://developer.android.com/static/images/develop/xr/jetpack-xr-sdk/build-augmented_720.png)](http://developer.android.com/design/ui/ai-glasses) Audio glasses \| Display glasses
++Bring your app into a world of infinite space on XR headsets and wired XR glasses devices. Users can multitask while grounded in the real world, or escape into full immersion. [Go design immersive](http://developer.android.com/design/ui/xr) [![](http://developer.android.com/static/images/develop/xr/jetpack-xr-sdk/build-augmented_720.png)](http://developer.android.com/design/ui/ai-glasses) Intelligent eyewear
+ 
+ ### [Design augmented experiences](http://developer.android.com/design/ui/ai-glasses)
+ 
+-Design experiences for audio and display glasses that enrich daily life, providing hands-free utility and discreet access to digital services. Audio and display glasses extend the reach of Android apps into a new, highly-personal form factor. [Go design augmented](http://developer.android.com/design/ui/ai-glasses) ![](http://developer.android.com/static/images/cluster-illustrations/samples.svg)
++Design experiences for glasses that enrich daily life, providing hands-free utility and discreet access to digital services. Intelligent eyewear extends the reach of Android apps into a new, highly-personal form factor. [Go design augmented](http://developer.android.com/design/ui/ai-glasses) ![](http://developer.android.com/static/images/cluster-illustrations/samples.svg)
+ 
+ ## Try out samples
+ 
+-Explore our collection of sample apps and codelabs for Android XR. [See all samples](http://developer.android.com/develop/xr/samples) XR headsets \| Wired XR glasses
++Explore our collection of sample apps and codelabs for Android XR. [See all samples](http://developer.android.com/develop/xr/samples.md.txt) XR headsets \| Wired XR glasses
+ 
+-### [Hello Android XR](https://github.com/android/xr-samples)
++### [Hello Android XR](https://github.com/android/xr-samples/tree/main/immersive-experiences/hello-android-xr)
+ 
+ Curious about what Android XR can do?
+ 
+ Check out the Hello Android XR sample app. See firsthand how spatial panels and environments come together in a real-world application.
+-Audio glasses \| Display glasses
++Intelligent eyewear
++
++### [XR Museum Audio Tour](https://github.com/android/xr-samples/tree/main/augmented-experiences/xr-museum-audio-tour)
++
++Explore an offline audio experience for intelligent eyewear built with Jetpack Projected, CameraX, ML Kit GenAI APIs, and MediaPipe.
++
++Print the bundled artwork posters, tap the glasses touchpad to identify pieces, and swipe to ask spoken follow-up questions with Gemini Nano.
++Intelligent eyewear
+ 
+ ### [Gemini Live Todo AI Glasses Sample](https://github.com/android/ai-samples/tree/prototype-ai-glasses)
+ 
+@@ -79,12 +86,11 @@ Users can add, remove, and update tasks by speaking to the app, showcasing a han
+ 
+ ## What's new
+ 
+-[![](http://developer.android.com/static/images/home/ads-droid-26.png)](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda)
++[![](http://developer.android.com/static/images/home/ads-droid-26.png)](https://www.youtube.com/playlist?list=PLYoZJLA8zYxU)
+ 
+-### [Android Dev Summit](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda)
++### [Android Dev Summit](https://www.youtube.com/playlist?list=PLYoZJLA8zYxU)
+ 
+-We're back in person with Android Dev Summit, along with a dedicated track for Android XR! Check out [the agenda](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda), and tune in to the talks to learn the latest about both Android XR and other products and features for developers across Android.
+-[Read more](https://rsvp.withgoogle.com/events/android-dev-summit-bayview/agenda) [![](http://developer.android.com/static/images/spot-icons/android-games.svg)](http://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)
++Thanks for joining us at the Android Dev Summit! Rewatch the Android XR talks, try things out, and send us your feedback. [Watch the talks](https://www.youtube.com/playlist?list=PLYoZJLA8zYxU) [![](http://developer.android.com/static/images/spot-icons/android-games.svg)](http://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)
+ 
+ ### [Updates for game engines](http://developer.android.com/develop/xr/openxr/spatial-containers.md.txt)
+ 

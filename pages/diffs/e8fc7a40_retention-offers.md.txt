@@ -1,0 +1,17 @@
+diff --git a/docs/google/play/billing/retention-offers.md b/docs/google/play/billing/retention-offers.md
+index 09c5b32b..f5cfabff 100644
+--- a/docs/google/play/billing/retention-offers.md
++++ b/docs/google/play/billing/retention-offers.md
+@@ -447,10 +447,10 @@ Keep the following behaviors in mind when you handle retention offers:
+ 
+ Google Play shows only active retention offers in the cancellation flow, and it
+ evaluates eligibility rules in real calendar time. To test retention offers with
+-a [license tester](https://developer.android.com/google/play/billing/test.md.txt#license-testers) account, use one of the following methods:
++a [license tester](https://developer.android.com/google/play/billing/test/setup.md.txt#license-testers) account, use one of the following methods:
+ 
+ > [!NOTE]
+-> **Note:** For license testers, the discounted renewals and the retention offer's discount periods follow the accelerated [test renewal periods](https://developer.android.com/google/play/billing/test.md.txt#renewals). For example, a monthly test subscription renews every 5 minutes, so a retention offer with 3 monthly discount periods ends after about 15 minutes.
++> **Note:** For license testers, the discounted renewals and the retention offer's discount periods follow the accelerated [test renewal periods](https://developer.android.com/google/play/billing/test/subscriptions.md.txt#renewals). For example, a monthly test subscription renews every 5 minutes, so a retention offer with 3 monthly discount periods ends after about 15 minutes.
+ 
+ - [Test a per-user retention offer](https://developer.android.com/google/play/billing/retention-offers.md.txt#test-per-user) on a production base plan, without showing the offer to real subscribers.
+ - [Test a rule-based retention offer](https://developer.android.com/google/play/billing/retention-offers.md.txt#test-rule-based) in a test app or on a test base plan that production users can't access.

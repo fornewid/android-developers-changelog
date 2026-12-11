@@ -1,0 +1,413 @@
+diff --git a/docs/training/data-storage/app-specific.md b/docs/training/data-storage/app-specific.md
+index f37f2547..917d5e82 100644
+--- a/docs/training/data-storage/app-specific.md
++++ b/docs/training/data-storage/app-specific.md
+@@ -68,17 +68,12 @@ file multiple times.
+ 
+ The following code snippet demonstrates how to use the `File` API:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val file = File(context.filesDir, filename)
+ ```
+ 
+-### Java
+-
+-```java
+-File file = new File(context.getFilesDir(), filename);
+-```
++<br />
+ 
+ #### Store a file using a stream
+ 
+@@ -89,25 +84,16 @@ to a file within the `filesDir` directory.
+ 
+ The following code snippet shows how to write some text to a file:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val filename = "myfile"
+ val fileContents = "Hello world!"
+ context.openFileOutput(filename, Context.MODE_PRIVATE).use {
+-        it.write(fileContents.toByteArray())
++    it.write(fileContents.toByteArray())
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-String filename = "myfile";
+-String fileContents = "Hello world!";
+-try (FileOutputStream fos = context.openFileOutput(filename, Context.MODE_PRIVATE)) {
+-    fos.write(fileContents.toByteArray());
+-}
+-```
++<br />
+ 
+ > [!CAUTION]
+ > **Caution:** On devices that run Android 7.0 (API level 24) or higher, unless you pass the `Context.MODE_PRIVATE` file mode into `openFileOutput()`, a [`SecurityException`](https://developer.android.com/reference/java/lang/SecurityException.md.txt) occurs.
+@@ -123,7 +109,6 @@ attribute.
+ To read a file as a stream, use
+ [`openFileInput()`](https://developer.android.com/reference/android/content/Context.md.txt#openFileInput(java.lang.String)):
+ 
+-### Kotlin
+ 
+ ```kotlin
+ context.openFileInput(filename).bufferedReader().useLines { lines ->
+@@ -133,25 +118,7 @@ context.openFileInput(filename).bufferedReader().useLines { lines ->
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-FileInputStream fis = context.openFileInput(filename);
+-InputStreamReader inputStreamReader =
+-        new InputStreamReader(fis, StandardCharsets.UTF_8);
+-StringBuilder stringBuilder = new StringBuilder();
+-try (BufferedReader reader = new BufferedReader(inputStreamReader)) {
+-    String line = reader.readLine();
+-    while (line != null) {
+-        stringBuilder.append(line).append('\n');
+-        line = reader.readLine();
+-    }
+-} catch (IOException e) {
+-    // Error occurred when opening raw file for reading.
+-} finally {
+-    String contents = stringBuilder.toString();
+-}
+-```
++<br />
+ 
+ > [!NOTE]
+ > **Note:** If you need to access a file as a stream at install time, save the file in your project's `/res/raw` directory. You can open these files with [`openRawResource()`](https://developer.android.com/reference/android/content/res/Resources.md.txt#openRawResource(int)), passing in the filename prefixed with `R.raw` as the resource ID. This method returns an [`InputStream`](https://developer.android.com/reference/java/io/InputStream.md.txt) that you can use to read the file. You cannot write to the original file.
+@@ -163,37 +130,24 @@ directory by calling
+ [`fileList()`](https://developer.android.com/reference/android/content/Context.md.txt#fileList()), as shown in
+ the following code snippet:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ var files: Array<String> = context.fileList()
+ ```
+ 
+-### Java
+-
+-```java
+-Array<String> files = context.fileList();
+-```
++<br />
+ 
+ #### Create nested directories
+ 
+ You can also create nested directories, or open an inner directory, by calling
+-[`getDir()`](https://developer.android.com/reference/kotlin/android/content/Context.md.txt#getdir) in Kotlin-based
+-code or by passing the root directory and a new directory name into a `File`
+-constructor in Java-based code:
++[`getDir()`](https://developer.android.com/reference/kotlin/android/content/Context.md.txt#getdir):
+ 
+-### Kotlin
+ 
+ ```kotlin
+ context.getDir(dirName, Context.MODE_PRIVATE)
+ ```
+ 
+-### Java
+-
+-```java
+-File directory = context.getFilesDir();
+-File file = new File(directory, filename);
+-```
++<br />
+ 
+ > [!NOTE]
+ > **Note:** [`dataDir`](https://developer.android.com/reference/kotlin/android/content/pm/ApplicationInfo.md.txt#datadir) is always an ancestor directory of this new directory.
+@@ -212,33 +166,23 @@ might be [removed sooner](https://developer.android.com/training/data-storage/ap
+ To create a cached file, call
+ [`File.createTempFile()`](https://developer.android.com/reference/java/io/File.md.txt#createTempFile(java.lang.String,%20java.lang.String)):
+ 
+-### Kotlin
+ 
+ ```kotlin
+ File.createTempFile(filename, null, context.cacheDir)
+ ```
+ 
+-### Java
+-
+-```java
+-File.createTempFile(filename, null, context.getCacheDir());
+-```
++<br />
+ 
+ Your app accesses a file in this directory using the
+ [`cacheDir`](https://developer.android.com/reference/android/content/Context.md.txt#getCacheDir()) property of a
+ context object and the [`File`](https://developer.android.com/reference/java/io/File.md.txt) API:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val cacheFile = File(context.cacheDir, filename)
+ ```
+ 
+-### Java
+-
+-```java
+-File cacheFile = new File(context.getCacheDir(), filename);
+-```
++<br />
+ 
+ > [!CAUTION]
+ > **Caution:** When the device is low on internal storage space, Android may delete these cache files to recover space. So check for the existence of your cache files before reading them.
+@@ -255,32 +199,23 @@ the following methods:
+ - The [`delete()`](https://developer.android.com/reference/java/io/File.md.txt#delete()) method on a `File` object
+   that represents the file:
+ 
+-  ### Kotlin
+ 
+   ```kotlin
+   cacheFile.delete()
+   ```
+ 
+-  ### Java
++  <br />
+ 
+-  ```java
+-  cacheFile.delete();
+-  ```
+ - The
+   [`deleteFile()`](https://developer.android.com/reference/android/content/Context.md.txt#deleteFile(java.lang.String))
+   method of the app's context, passing in the name of the file:
+ 
+-  ### Kotlin
+ 
+   ```kotlin
+   context.deleteFile(cacheFileName)
+   ```
+ 
+-  ### Java
+-
+-  ```java
+-  context.deleteFile(cacheFileName);
+-  ```
++  <br />
+ 
+ ## Access from external storage
+ 
+@@ -325,7 +260,6 @@ you can only read these files.
+ For example, the following methods are useful to determine the storage
+ availability:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Checks if a volume containing external storage is available
+@@ -336,26 +270,12 @@ fun isExternalStorageWritable(): Boolean {
+ 
+ // Checks if a volume containing external storage is available to at least read.
+ fun isExternalStorageReadable(): Boolean {
+-     return Environment.getExternalStorageState() in
++    return Environment.getExternalStorageState() in
+         setOf(Environment.MEDIA_MOUNTED, Environment.MEDIA_MOUNTED_READ_ONLY)
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-// Checks if a volume containing external storage is available
+-// for read and write.
+-private boolean isExternalStorageWritable() {
+-    return Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED);
+-}
+-
+-// Checks if a volume containing external storage is available to at least read.
+-private boolean isExternalStorageReadable() {
+-     return Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED) ||
+-            Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED_READ_ONLY);
+-}
+-```
++<br />
+ 
+ On devices without removable external storage, use the following command to
+ enable a virtual volume for testing your external storage availability logic:
+@@ -377,22 +297,12 @@ As shown in the code snippet, the first element in the returned array is
+ considered the primary external storage volume. Use this volume unless it's full
+ or unavailable.
+ 
+-### Kotlin
+-
+ ```kotlin
+ val externalStorageVolumes: Array<out File> =
+         ContextCompat.getExternalFilesDirs(applicationContext, null)
+ val primaryExternalStorage = externalStorageVolumes[0]
+ ```
+ 
+-### Java
+-
+-```java
+-File[] externalStorageVolumes =
+-        ContextCompat.getExternalFilesDirs(getApplicationContext(), null);
+-File primaryExternalStorage = externalStorageVolumes[0];
+-```
+-
+ > [!NOTE]
+ > **Note:** If your app is used on a device that runs Android 4.3 (API level 18) or lower, then the array contains just one element, which represents the primary external storage volume.
+ 
+@@ -406,17 +316,12 @@ file multiple times.
+ 
+ The following code snippet demonstrates how to call `getExternalFilesDir()`:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val appSpecificExternalDir = File(context.getExternalFilesDir(null), filename)
+ ```
+ 
+-### Java
+-
+-```java
+-File appSpecificExternalDir = new File(context.getExternalFilesDir(null), filename);
+-```
++<br />
+ 
+ > [!NOTE]
+ > **Note:** On Android 11 (API level 30) and higher, apps cannot create their own app-specific directory on external storage.
+@@ -427,17 +332,12 @@ To add an app-specific file to the cache within external storage, get a
+ reference to the
+ [`externalCacheDir`](https://developer.android.com/reference/android/content/Context.md.txt#getExternalCacheDir()):
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val externalCacheFile = File(context.externalCacheDir, filename)
+ ```
+ 
+-### Java
+-
+-```java
+-File externalCacheFile = new File(context.getExternalCacheDir(), filename);
+-```
++<br />
+ 
+ ### Remove cache files
+ 
+@@ -445,17 +345,12 @@ To remove a file from the external cache directory, use the
+ [`delete()`](https://developer.android.com/reference/java/io/File.md.txt#delete()) method on a `File` object that
+ represents the file:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ externalCacheFile.delete()
+ ```
+ 
+-### Java
+-
+-```java
+-externalCacheFile.delete();
+-```
++<br />
+ 
+ ### Media content
+ 
+@@ -463,36 +358,25 @@ If your app works with media files that provide value to the user only within
+ your app, it's best to store them in app-specific directories within external
+ storage, as demonstrated in the following code snippet:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ fun getAppSpecificAlbumStorageDir(context: Context, albumName: String): File? {
+     // Get the pictures directory that's inside the app-specific directory on
+     // external storage.
+-    val file = File(context.getExternalFilesDir(
+-            Environment.DIRECTORY_PICTURES), albumName)
+-    if (!file?.mkdirs()) {
++    val file = File(
++        context.getExternalFilesDir(
++            Environment.DIRECTORY_PICTURES
++        ),
++        albumName
++    )
++    if (!file.mkdirs()) {
+         Log.e(LOG_TAG, "Directory not created")
+     }
+     return file
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Nullable
+-File getAppSpecificAlbumStorageDir(Context context, String albumName) {
+-    // Get the pictures directory that's inside the app-specific directory on
+-    // external storage.
+-    File file = new File(context.getExternalFilesDir(
+-            Environment.DIRECTORY_PICTURES), albumName);
+-    if (file == null || !file.mkdirs()) {
+-        Log.e(LOG_TAG, "Directory not created");
+-    }
+-    return file;
+-}
+-```
++<br />
+ 
+ It's important that you use directory names provided by API constants like
+ [`DIRECTORY_PICTURES`](https://developer.android.com/reference/android/os/Environment.md.txt#DIRECTORY_PICTURES).
+@@ -523,19 +407,19 @@ files](https://developer.android.com/training/data-storage/app-specific#user-rem
+ The following code snippet shows an example of how your app can query free space
+ on the device:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // App needs 10 MB within internal storage.
+-const val NUM_BYTES_NEEDED_FOR_MY_APP = 1024 * 1024 * 10L;
++val NUM_BYTES_NEEDED_FOR_MY_APP = 1024 * 1024 * 10L
+ 
+ val storageManager = applicationContext.getSystemService<StorageManager>()!!
+ val appSpecificInternalDirUuid: UUID = storageManager.getUuidForPath(filesDir)
+ val availableBytes: Long =
+-        storageManager.getAllocatableBytes(appSpecificInternalDirUuid)
++    storageManager.getAllocatableBytes(appSpecificInternalDirUuid)
+ if (availableBytes >= NUM_BYTES_NEEDED_FOR_MY_APP) {
+     storageManager.allocateBytes(
+-        appSpecificInternalDirUuid, NUM_BYTES_NEEDED_FOR_MY_APP)
++        appSpecificInternalDirUuid, NUM_BYTES_NEEDED_FOR_MY_APP
++    )
+ } else {
+     val storageIntent = Intent().apply {
+         // To request that the user remove all app cache files instead, set
+@@ -545,27 +429,7 @@ if (availableBytes >= NUM_BYTES_NEEDED_FOR_MY_APP) {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-// App needs 10 MB within internal storage.
+-private static final long NUM_BYTES_NEEDED_FOR_MY_APP = 1024 * 1024 * 10L;
+-
+-StorageManager storageManager =
+-        getApplicationContext().getSystemService(StorageManager.class);
+-UUID appSpecificInternalDirUuid = storageManager.getUuidForPath(getFilesDir());
+-long availableBytes =
+-        storageManager.getAllocatableBytes(appSpecificInternalDirUuid);
+-if (availableBytes >= NUM_BYTES_NEEDED_FOR_MY_APP) {
+-    storageManager.allocateBytes(
+-            appSpecificInternalDirUuid, NUM_BYTES_NEEDED_FOR_MY_APP);
+-} else {
+-    // To request that the user remove all app cache files instead, set
+-    // "action" to ACTION_CLEAR_APP_CACHE.
+-    Intent storageIntent = new Intent();
+-    storageIntent.setAction(ACTION_MANAGE_STORAGE);
+-}
+-```
++<br />
+ 
+ > [!NOTE]
+ > **Note:** You aren't required to check the amount of available space before you save your file. You can instead try writing the file right away, then catch an [`IOException`](https://developer.android.com/reference/java/io/IOException.md.txt) if one occurs. You may need to do this if you don't know exactly how much space you need. For example, if you change the file's encoding before you save it by converting a PNG image to JPEG, you don't know the file's size beforehand.

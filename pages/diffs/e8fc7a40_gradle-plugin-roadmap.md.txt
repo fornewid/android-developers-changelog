@@ -1,0 +1,143 @@
+diff --git a/docs/build/releases/gradle-plugin-roadmap.md b/docs/build/releases/gradle-plugin-roadmap.md
+index 5943501d..313a8f03 100644
+--- a/docs/build/releases/gradle-plugin-roadmap.md
++++ b/docs/build/releases/gradle-plugin-roadmap.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/build/releases/gradle-plugin-roadmap
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/build/llms.txt
++
+ The Android Gradle Plugin (AGP) is the supported build system for Android
+ applications and includes support for compiling many different types of sources
+ and linking them together into an application that you can run on a physical
+@@ -21,7 +23,12 @@ updates](https://developer.android.com/studio/releases/gradle-plugin-api-updates
+ > [!NOTE]
+ > **Note:** The following timeframes are estimates and are subject to change.
+ 
+-## AGP 10.0 (late 2026)
++## AGP 10.0
++
++The release timeline for AGP 10.0 - including both public previews and the
++stable release - is to be determined because AGP 10.0 depends on Gradle 10.
++Until AGP 10.0 previews are available, you can validate your build against AGP
++10.0 requirements using [AGP 9.x flags](https://developer.android.com/build/releases/gradle-plugin-roadmap.md.txt#agp-10-testing).
+ 
+ ### Android Gradle Plugin 10.0 API changes and modernization
+ 
+@@ -89,7 +96,7 @@ artifact when developing custom Gradle plugins or build logic.
+ To help make your upgrade to AGP 10.0 seamless and predictable, follow these
+ migration practices:
+ 
+-1. **Run the AGP Upgrade Assistant:** Before upgrading directly to 10.0, run the official [AGP Upgrade Assistant](https://developer.android.com/build/agp-upgrade-assistant) in Android Studio (`Tools > AGP Upgrade Assistant`). It automates several common DSL and build script migrations and helps preserve existing build behaviors.
++1. **Run the AGP Upgrade Assistant:** Before upgrading directly to 10.0, run the official [AGP Upgrade Assistant](https://developer.android.com/build/agp-upgrade-assistant.md.txt) in Android Studio (`Tools > AGP Upgrade Assistant`). It automates several common DSL and build script migrations and helps preserve existing build behaviors.
+ 2. **Use Agent Mode skills in Android Studio:** Take advantage of AI upgrade skills (such as the AGP upgrade skills available in the [Android skills
+    repository](https://github.com/android/skills)) to automate and simplify migrating complex build logic and DSLs inside Android Studio.
+ 3. **Fix deprecation warnings in AGP 9.x first:** Upgrade your project to the latest AGP 9.x release and resolve all existing deprecation warnings. Once your project works with 9.x warning-free and without relying on `android.newDsl=false` or `android.builtInKotlin=false`, moving to 10.0 will be a smooth transition.
+@@ -102,23 +109,27 @@ querying legacy variants to lazily configuring variants using
+ 
+ **Before: Legacy Variant API (Removed in AGP 10.0)**
+ 
+-    // Eager evaluation using the legacy Variant API
+-    android {
+-        applicationVariants.all { variant ->
+-            if (variant.buildType.name == "release") {
+-                // Eagerly queries and modifies properties during evaluation
+-            }
++```kotlin
++// Eager evaluation using the legacy Variant API
++android {
++    applicationVariants.all { variant ->
++        if (variant.buildType.name == "release") {
++            // Eagerly queries and modifies properties during evaluation
+         }
+     }
++}
++```
+ 
+ **After: Modern Variant API (`androidComponents {}`)**
+ 
+-    // Lazy, Configuration Cache compatible Variant API
+-    androidComponents {
+-        onVariants(selector().withBuildType("release")) { variant ->
+-            // Safely and lazily configures properties
+-        }
++```kotlin
++// Lazy, Configuration Cache compatible Variant API
++androidComponents {
++    onVariants(selector().withBuildType("release")) { variant ->
++        // Safely and lazily configures properties
+     }
++}
++```
+ 
+ #### How to test AGP 10.0 behavior in AGP 9.x
+ 
+@@ -128,11 +139,13 @@ release, you can explicitly enforce AGP 10.0 behavior by verifying that your
+ `gradle.properties` disables any opt-outs and sets the following strict
+ behavior flags:
+ 
+-    # Enforce modern DSL and Variant API interfaces exclusively
+-    android.newDsl=true
++```properties
++# Enforce modern DSL and Variant API interfaces exclusively
++android.newDsl=true
+ 
+-    # Enforce built-in Kotlin support without optional opt-out
+-    android.builtInKotlin=true
++# Enforce built-in Kotlin support without optional opt-out
++android.builtInKotlin=true
++```
+ 
+ By enforcing `android.newDsl=true` and `android.builtInKotlin=true`, you can
+ verify that your custom build logic and third-party plugins are fully
+@@ -145,11 +158,13 @@ test modern behaviors, but need more time to migrate specific sub-projects, you
+ can selectively opt out individual modules starting in AGP 9.4.0-alpha04.
+ Add `android.newDsl.optOut` to `gradle.properties` specifying project paths:
+ 
+-    # Enable modern DSL globally across the build
+-    android.newDsl=true
++```properties
++# Enable modern DSL globally across the build
++android.newDsl=true
+ 
+-    # Selectively opt out specific sub-projects that still require legacy DSL APIs
+-    android.newDsl.optOut=:lib
++# Selectively opt out specific sub-projects that still require legacy DSL APIs
++android.newDsl.optOut=:lib
++```
+ 
+ > [!NOTE]
+ > **Note:** Sub-project opt-out (`android.newDsl.optOut`) is a temporary migration aid for AGP 9.x and will be removed along with `android.newDsl` in AGP 10.0.
+@@ -162,9 +177,11 @@ sub-projects off of `kotlin-android` (or for modules without Kotlin code),
+ configure those modules at the DSL level rather than the project level. Set
+ `enableKotlin = false` inside the module's build file:
+ 
+-    android {
+-        enableKotlin = false
+-    }
++```kotlin
++android {
++    enableKotlin = false
++}
++```
+ 
+ > [!NOTE]
+ > **Note:** Disabling built-in Kotlin at the module level (`enableKotlin = false`) on non-Kotlin sub-projects removes the Kotlin compiler task (improving build performance) and avoids adding dependencies on the Kotlin standard library.
+@@ -201,14 +218,14 @@ classes.
+ The [Variant APIs](https://medium.com/androiddevelopers/new-apis-in-the-android-gradle-plugin-f5325742e614) that were incubating in 4.1 and 4.2 are
+ stable and located in the [`gradle-api`](https://maven.google.com/web/index.html#com.android.tools.build:gradle-api) artifact. The
+ previous interfaces and classes used in the old Variant API are now
+-deprecated, and require [explicit opt-in](https://developer.android.com/build/releases/agp-9-0-0-release-notes#android-gradle-plugin-new-dsl) to use.
++deprecated, and require [explicit opt-in](https://developer.android.com/build/releases/agp-9-0-0-release-notes.md.txt#android-gradle-plugin-new-dsl) to use.
+ 
+ ### New DSL interfaces are stable, old ones are deprecated
+ 
+ The [DSL interfaces](https://medium.com/androiddevelopers/new-apis-in-the-android-gradle-plugin-f5325742e614) that were incubating in 4.1, 4.2, and
+ 7.0 are now stable and located in the `gradle-api` artifact. The previous
+ interfaces and classes used in the DSL are now deprecated, and require
+-[explicit opt-in](https://developer.android.com/build/releases/agp-9-0-0-release-notes#android-gradle-plugin-new-dsl) to use.
++[explicit opt-in](https://developer.android.com/build/releases/agp-9-0-0-release-notes.md.txt#android-gradle-plugin-new-dsl) to use.
+ 
+ ### Private internal AGP classes still accessible
+ 

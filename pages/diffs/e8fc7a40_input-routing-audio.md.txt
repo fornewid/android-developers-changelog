@@ -1,0 +1,98 @@
+diff --git a/docs/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md b/docs/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md
+index c555ca2b..a03b1a14 100644
+--- a/docs/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md
++++ b/docs/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md
+@@ -9,15 +9,16 @@ source: md.txt
+ <br />
+ 
+ 
+-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio Glasses [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
++Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
++Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+ 
+ <br />
+ 
+-On audio glasses, the system routes physical input (such as touchpad gestures or
+-button presses) based on user awareness rather than visual display focus.
+-Because users can't see a user interface, the system routes physical input to
+-the [projected activity](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types.md.txt#activity-lifecycle) of whichever app experience the user is sensing or
+-actively interacting with.
++On intelligent eyewear when there is either no display or the display is off,
++the system routes physical input (such as touchpad gestures or button presses)
++based on user awareness rather than visual display focus. In these cases, the
++user can't see an interface, so the system routes physical input based on the
++user's awareness and the concurrency state.
+ 
+ ## How the system determines user awareness
+ 
+@@ -25,22 +26,22 @@ The system determines user awareness by monitoring which of the following data
+ streams are active:
+ 
+ - **Audio output streams**: Voice readouts, audio cues, or media playback.
+-- **Microphone recording streams**: Ongoing voice commands or audio capture from a user's surroundings.
++- **Microphone recording streams**: Ongoing voice commands or recording a user's voice from their microphone.
+ - **Camera capture streams**: Video or photo streams.
+ 
+-Some data streams are transient and only hold user awareness for a short
+-time. For example, an audio readout of the next turn a user should take while
+-navigating a route. Other data streams are indefinite and hold user
+-awareness for as long as they continue. For example, media playback with an
+-endless, randomized playlist. When a transient data stream interrupts an
+-indefinite data stream, it temporarily gains user awareness.
++Some data streams are transient and only hold user awareness for a short time.
++For example, an audio readout of the next turn a user should take while
++navigating a route. Other data streams are indefinite and hold user awareness
++for as long as they continue. For example, media playback with an endless,
++randomized playlist. When a transient data stream interrupts an indefinite data
++stream, it temporarily gains user awareness.
+ 
+ ## Concurrency and input focus
+ 
+-Users often run multiple app experiences simultaneously on audio glasses. For
+-example, a user might listen to music while following turn-by-turn navigation.
+-In these cases, the system assigns a [concurrency state](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md.txt#how-focus-shifts) and shifts input
+-focus to match audio focus by doing the following things:
++Users often run multiple app experiences simultaneously. For example, a user
++might listen to music while following turn-by-turn navigation. In these cases,
++the system updates the [concurrency state](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md.txt#how-focus-shifts) and shifts input focus to match
++audio focus by doing the following things:
+ 
+ - Resuming or stopping your app's projected activity.
+ - Routing physical input to the foregrounded projected activity.
+@@ -51,13 +52,14 @@ This approach helps maintain a consistent user experience.
+ 
+ When your app gains user awareness, especially if its projected activity was in
+ the background, the system must be able to resume the activity and route
+-physical input to it.
++physical input to it. For example, your app might need to start an audio
++readout to provide an important update to the user about an ongoing activity.
+ 
+ To ensure the system can relaunch your activity:
+ 
+ 1. [**Create a pending intent**](https://developer.android.com/privacy-and-security/risks/pending-intent.md.txt): Build an explicit [`Intent`](https://developer.android.com/reference/kotlin/android/content/Intent.md.txt) pointing
+    to your target projected activity. Wrap the intent in a [`PendingIntent`](https://developer.android.com/reference/kotlin/android/app/PendingIntent.md.txt)
+-   and set [`FLAG_UPDATE_CURRENT`](https://developer.android.com/reference/kotlin/android/app/PendingIntent.md.txt#flag_update_current) or [`FLAG_IMMUTABLE`](https://developer.android.com/reference/kotlin/android/app/PendingIntent.md.txt#flag_mutable) to maintain
++   and set [`FLAG_UPDATE_CURRENT`](https://developer.android.com/reference/kotlin/android/app/PendingIntent.md.txt#flag_update_current) and [`FLAG_IMMUTABLE`](https://developer.android.com/reference/kotlin/android/app/PendingIntent.md.txt#flag_mutable) to maintain
+    secure and predictable launch behavior:
+ 
+ 
+@@ -126,8 +128,8 @@ streams and routes input based on these concurrency states:
+ 
+ | Concurrency state | Environmental context | System behavior and input focus | Example |
+ |---|---|---|---|
+-| **Non-concurrent** | A standalone projected activity is active; no background media session running. | Input focus is routed entirely to your projected activity, even during silent periods between readouts. | A user runs a workout tracking app. Even during moments of silence, touchpad inputs route directly to the fitness app. |
+-| **Semi-concurrent** | A projected activity is active, but a background media session exists in a paused state. | Input focus defaults to paused media controls during silent periods between app's active readouts. | A user runs a workout tracking app while music is paused. Between fitness coach updates, a touchpad tap resumes the music rather than triggering a workout function. |
++| **Non-concurrent** | A standalone projected activity is active; no background media session running. | Input focus is routed entirely to your projected activity, even during silent periods between readouts. | A user runs a workout tracking app. Even during moments of silence, touchpad inputs route directly to the fitness app because there is no background media session running. |
++| **Semi-concurrent** | A projected activity is active, but a background media session exists in a paused state. | Input focus defaults to paused media controls during silent periods between app's active readouts. | A user runs a workout tracking app while music is paused. Between fitness coach updates, a touchpad tap resumes the music rather than triggering a workout function. If the user unpauses the music while still tracking their workout, the concurrency state changes to concurrent. |
+ | **Concurrent** | Dual playback is active (for example, your app's audio announcement interrupts or ducks background music). | Audio focus equals input focus. Input focus routes to your projected activity during active readouts and reverts to media controls when the audio stream ends. | A user listens to music when a navigation app fires an instruction readout. During the readout, the navigation app gets input focus. After the readout finishes, input focus shifts back to media controls. |
+ 
+ ## System timing safeguards
+@@ -153,7 +155,7 @@ awareness during the entire journey.
+ ![](https://developer.android.com/static/images/develop/xr/jetpack-xr-sdk/input-routing-audio-a.png) **Figure 1**. How input focus would be routed for a navigation app in this non-concurrent scenario.
+ 
+ 1. The user launches navigation with no background music playing.
+-2. The navigation app launches its projected activity on audio glasses.
++2. The navigation app launches its projected activity on the glasses.
+ 3. Because no media session is active, the navigation app maintains touchpad input focus throughout the journey.
+ 4. User actions: Tapping during an active readout could mute the guidance. Tapping during silence could repeat the last instruction.
+ 

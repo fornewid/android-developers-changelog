@@ -1,0 +1,102 @@
+diff --git a/docs/docs/quality-guidelines/android-xr/augmented.md b/docs/docs/quality-guidelines/android-xr/augmented.md
+index ff9e53c2..c39d1d66 100644
+--- a/docs/docs/quality-guidelines/android-xr/augmented.md
++++ b/docs/docs/quality-guidelines/android-xr/augmented.md
+@@ -4,11 +4,13 @@ url: https://developer.android.com/docs/quality-guidelines/android-xr/augmented
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/docs/quality-guidelines/android-xr/llms.txt
++
+ <br />
+ 
+ 
+-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio \&  
+-Display Glasses [](https://developer.android.com/develop/xr/devices#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
++Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
++Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+ 
+ <br />
+ 
+@@ -17,9 +19,9 @@ app quality](https://developer.android.com/docs/quality-guidelines/core-app-qual
+ 
+ These app quality guidelines and policies focus on crucial, multimodal
+ interactions that are unique to the Android XR platform on intelligent eyewear,
+-as outlined in the [compatibility tier definitions](https://developer.android.com/docs/quality-guidelines/android-xr/augmented#tier-definitions), the [checklists](https://developer.android.com/docs/quality-guidelines/android-xr/augmented#checklist), and
+-the [policies for audio-only experiences](https://developer.android.com/docs/quality-guidelines/android-xr/augmented#policies-audio). Review these sections to verify
+-that your app provides a great user experience on audio and display glasses.
++as outlined in the [compatibility tier definitions](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#tier-definitions), the [checklists](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#checklist), and
++the [policies for audio-only experiences](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#policies-audio). Review these sections to verify
++that your app provides a great user experience on intelligent eyewear.
+ 
+ ## Augmented experiences: mobile app compatibility tier definitions
+ 
+@@ -35,10 +37,10 @@ Android XR platform automatically supports this type of app, provided it does
+ not rely on unsupported hardware features.
+ 
+ To achieve this capability, the platform seamlessly extends standard Android
+-system surfaces onto the glasses. For example, [notifications](https://developer.android.com/develop/ui/compose/notifications) are
+-automatically surfaced in the user's line of sight or read aloud (for audio
+-glasses), ensuring the user can complete critical, glanceable tasks without
+-needing to pull out their phone.
++system surfaces onto the glasses. For example, [notifications](https://developer.android.com/develop/ui/compose/notifications.md.txt) are
++automatically surfaced in the user's line of sight or read aloud (if there is
++no display or the display is turned off), ensuring the user can complete
++critical, glanceable tasks without needing to pull out their phone.
+ 
+ ### Differentiated
+ 
+@@ -50,8 +52,8 @@ To build these transformative augmented experiences, use the following
+ libraries:
+ 
+ - [**Jetpack Compose Glimmer**](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer): A Compose UI Toolkit for creating minimal and legible interfaces optimized for optical see-through displays.
+-- [**Jetpack Projected**](https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware): Manage resources and seamlessly bridge functionality between the companion phone (host) and the glasses (projected device).
+-- [**ARCore for Jetpack XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore): Access advanced perception capabilities like Device Tracking and the Geospatial API, which enable localization and context-aware features such as walking navigation.
++- [**Jetpack Projected**](https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware.md.txt): Manage resources and seamlessly bridge functionality between the companion phone (host) and the glasses (projected device).
++- [**ARCore for Jetpack XR**](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore.md.txt): Access advanced perception capabilities like Device Tracking and the Geospatial API, which enable localization and context-aware features such as walking navigation.
+ 
+ ## Augmented experiences: mobile app quality checklist
+ 
+@@ -70,8 +72,8 @@ compatibility tier.
+ 
+ Your app must fulfill the following core requirements:
+ 
+-- **Notifications** : Ensure all actionable and time-sensitive notifications use standard Android [`NotificationManager`](https://developer.android.com/reference/kotlin/android/app/NotificationManager) APIs so they can be correctly converted by the platform into audio read-outs (audio devices) or minimalist visual overlays (display devices).
+-- **Live Updates** : If the app has an ongoing activity (such as [progress-related tasks](https://developer.android.com/develop/ui/compose/notifications/live-update)), it must use the standard Live Update notifications framework so the platform can surface this information in a glanceable, hands-free manner.
++- **Notifications** : Ensure all actionable and time-sensitive notifications use standard Android [`NotificationManager`](https://developer.android.com/reference/kotlin/android/app/NotificationManager.md.txt) APIs so they can be correctly converted by the platform into audio read-outs (audio-only devices) or minimalist visual overlays (display devices).
++- **Live Updates** : If the app has an ongoing activity (such as [progress-related tasks](https://developer.android.com/develop/ui/compose/notifications/live-update.md.txt)), it must use the standard Live Update notifications framework so the platform can surface this information in a glanceable, hands-free manner.
+ - **Google Play**: The app must adhere to all applicable Android and Google Play policies. Compatibility is automatically determined based on manifest declarations and feature requirements.
+ 
+ ### Differentiated
+@@ -84,20 +86,20 @@ your app.
+ 
+ | Category | Area | Guidance |
+ |---|---|---|
+-| Core Functionality | Start glasses activity | Experiences should be launchable and controllable directly from the mobile app, especially for initial setup or navigating dense information before handing off to audio and display glasses that have a smaller set of UX capabilities. |
+-| Core Functionality | Open App command | Experiences should be configured with a zero-launch state on glasses with Gemini so that when a user prompts with an "Open \[App\]" [command](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/first-activity#declare-activity), the app bypasses traditional menus and immediately transitions into a ready-to-act audio experience, such as an audio-only background mode, a live listening state, or an immediate audio cue. |
+-| Core Functionality | Camera initiation | Camera access can be initiated either from a mobile entry point or activity, or from direct input using the [camera action gesture](https://developer.android.com/docs/quality-guidelines/android-xr/augmented#camera-action-gesture) on the device. If camera access is initiated from the mobile surface, the user should hear a countdown before starting camera streaming. |
+-| Core Functionality | Clarity and Consistency (Gestures) | Gestures (such as voice, taps, or swipes) should be implemented in a clear and consistent manner, aligning with user expectations for common interactions. Core gesture policies are outlined in the [subsequent, corresponding sections](https://developer.android.com/docs/quality-guidelines/android-xr/augmented#policies-audio). |
+-| Performance \& Stability | Battery | Optimize background processes following Android [background task](https://developer.android.com/develop/background-work/background-tasks) restrictions and minimize the use of high-drain sensors (such as the camera feed) when not actively in use. |
+-| Performance \& Stability | Camera frame rate \& resolution | Camera feed access should be configured to use the most-efficient configuration (lowest frame rate and resolution) for a given use-case. For more information on recommended configurations per use-case, refer to the [developer guidance](https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context#capture-video). |
++| Core Functionality | Start glasses activity | Experiences should be launchable and controllable directly from the mobile app, especially for initial setup or navigating dense information before handing off to the glasses that have a smaller set of UX capabilities. |
++| Core Functionality | Open App command | Experiences should be configured with a zero-launch state on glasses with Gemini so that when a user prompts with an "Open \[App\]" [command](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/first-activity.md.txt#declare-activity), the app bypasses traditional menus and immediately transitions into a ready-to-act audio experience, such as an audio-only background mode, a live listening state, or an immediate audio cue. |
++| Core Functionality | Camera initiation | Camera access can be initiated either from a mobile entry point or activity, or from direct input using the [camera action gesture](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#camera-action-gesture) on the device. If camera access is initiated from the mobile surface, the user should hear a countdown before starting camera streaming. |
++| Core Functionality | Clarity and Consistency (Gestures) | Gestures (such as voice, taps, or swipes) should be implemented in a clear and consistent manner, aligning with user expectations for common interactions. Core gesture policies are outlined in the [subsequent, corresponding sections](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#policies-audio). |
++| Performance \& Stability | Battery | Optimize background processes following Android [background task](https://developer.android.com/develop/background-work/background-tasks.md.txt) restrictions and minimize the use of high-drain sensors (such as the camera feed) when not actively in use. |
++| Performance \& Stability | Camera frame rate \& resolution | Camera feed access should be configured to use the most-efficient configuration (lowest frame rate and resolution) for a given use-case. For more information on recommended configurations per use-case, refer to the [developer guidance](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera.md.txt#capture-video). |
+ | Safety | Safety | Experiences should be designed around user-initiated actions and strictly minimize distracting the user from their immediate surroundings, especially during movement or in public spaces. |
+-| Privacy \& Security | Permissions | The app must [request glasses-specific permissions](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions) for hardware access (such as the camera or microphone) using the projected request permissions API and handling the redirection to the host device for user consent. |
++| Privacy \& Security | Permissions | The app must [request glasses-specific permissions](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions.md.txt) for hardware access (such as the camera or microphone) using the projected request permissions API and handling the redirection to the host device for user consent. |
+ | General Policy | Accessibility | Consider users with diverse needs and ensure alternative input methods are available (for example, using voice commands as a fallback for touchpad gestures) where appropriate. |
+-| General Policy | Testing | Thoroughly test all gesture and visual implementations across various user scenarios, lighting, and busy environmental conditions, using the [Android XR Emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/glasses) and [composable previews](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/preview). |
+-| Google Play | Policies | Adhere to all Google Play policies, including [glasses-specific policies outlined in the subsequent sections](https://developer.android.com/docs/quality-guidelines/android-xr/augmented#policies-audio) that help protect a user's privacy and well-being. |
++| General Policy | Testing | Thoroughly test all gesture and visual implementations across various user scenarios, lighting, and busy environmental conditions, using the [Android XR Emulator](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/glasses.md.txt) and [composable previews](https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer/preview). |
++| Google Play | Policies | Adhere to all Google Play policies, including [glasses-specific policies outlined in the subsequent sections](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#policies-audio) that help protect a user's privacy and well-being. |
+ | Audio Experience | Voice alerts | Voice alerts must be concise and provide only the most relevant, actionable information. Voice alerts for error conditions should work regardless of internet connectivity. Follow-ups and deeper conversations should be explicitly expected using an in-app agent or Gemini. |
+-| Audio Experience | Audio focus | Audio focus is tightly correlated to input focus. Apps should request and give up audio focus as appropriate and aligned with [Android guidelines](https://developer.android.com/media/optimize/audio-focus). |
+-| Audio Experience | Audio Policies | Gestures and LED behaviors should comply with all of the [policies for audio-only experiences](https://developer.android.com/docs/quality-guidelines/android-xr/augmented#policies-audio). |
++| Audio Experience | Audio focus | Audio focus is tightly correlated to input focus. Apps should request and give up audio focus as appropriate and aligned with [Android guidelines](https://developer.android.com/media/optimize/audio-focus.md.txt). |
++| Audio Experience | Audio Policies | Gestures and LED behaviors should comply with all of the [policies for audio-only experiences](https://developer.android.com/docs/quality-guidelines/android-xr/augmented.md.txt#policies-audio). |
+ 
+ ## Policies for audio-only experiences
+ 

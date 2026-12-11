@@ -1,5 +1,1462 @@
 [
   {
+    "date": "2026-12-11T15:11:09Z",
+    "commit_hash": "e8fc7a40",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-widgets/skill\" target=\"_blank\">Build Wear OS widgets with Glance and Remote Compose</a>",
+        "path": "agents/skills/wear/wear-widgets/skill.md",
+        "summary": "Added a note emphasizing the use of the latest published library versions for Wear widgets by default, while explicitly documenting the pre-release verified versions (`androidx.glance.wear` 1.0.0-alpha24, `androidx.compose.remote` 1.0.0-alpha25, and `androidx.wear.compose.remote` 1.0.0-alpha17) to help developers handle potential API changes and compiler errors.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai/gemini/developer-api\" target=\"_blank\">Gemini Developer API</a>",
+        "path": "ai/gemini/developer-api.md",
+        "summary": "Updated the Firebase BoM (Bill of Materials) version from 35.2.0 to 35.3.0 in the developer-api documentation. This ensures developers copy-paste the latest recommended version for Firebase AI Logic and App Check libraries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_developer-api.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai/gemini/live\" target=\"_blank\">Gemini Live API</a>",
+        "path": "ai/gemini/live.md",
+        "summary": "Updated the Firebase BoM version from 35.2.0 to 35.3.0 in the Gemini live documentation. This ensures developers use the latest stable release with up-to-date bug fixes and feature support for Firebase AI Logic and App Check.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_live.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android Developers' Blog</a>",
+        "path": "blog.md",
+        "summary": "The Android blog documentation was updated to feature a new post about building audio experiences for Android XR on intelligent eyewear, while an older post regarding Vulkan for high-performance gaming was removed from the latest feed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors.md",
+        "summary": "Updated author metadata for Amy Zeppenfeld in the blog documentation, incrementing her post count from 3 to 4 and updating her associated profile image asset.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_authors.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/14\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/14.md",
+        "summary": "Added author Ryan Bartley and removed author Shai Barack from the Android blog authors directory, keeping the author listings and pagination up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_14.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/16\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/16.md",
+        "summary": "The authors documentation was updated to add Summers Pittman as a Technical Solutions Engineer and remove Trevor Johns, keeping the author directory up to date with current Android team members and contributors.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/17\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors/17.md",
+        "summary": "The authors list on page 17 of the Android developer blog has been updated to include Trevor Johns while removing Yasmine Evjen, keeping the directory of contributors current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/amy-zeppenfeld\" target=\"_blank\">Amy Zeppenfeld</a>",
+        "path": "blog/authors/amy-zeppenfeld.md",
+        "summary": "Updated author profile for Amy Zeppenfeld to reflect 4 published posts, including a new blog post entry about building audio experiences for intelligent eyewear on Android XR, along with an updated avatar image.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_amy-zeppenfeld.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/blog-author\" target=\"_blank\">Mayank Jain</a>",
+        "path": "blog/authors/blog-author.md",
+        "summary": "Removed the blog post about WhatsApp upgrading to passkeys from Mayank Jain's author profile, updating the total post count from 2 to 1 and leaving only the Android Performance Analyzer post listed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_blog-author.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/loryn-hairston\" target=\"_blank\">Loryn Hairston</a>",
+        "path": "blog/authors/loryn-hairston.md",
+        "summary": "Updated Loryn Hairston's author profile to include a new blog post about building audio experiences for intelligent eyewear using Android XR, increasing the total post count from 3 to 4. This addition highlights new developer capabilities for Android XR and hardware availability for intelligent eyewear collections.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_loryn-hairston.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/mayank-manuja\" target=\"_blank\">Mayank Manuja</a>",
+        "path": "blog/authors/mayank-manuja.md",
+        "summary": "Added a new author profile documentation page for Mayank Manuja, highlighting his role as an Android Engineer at Meta and his contributions regarding passkeys implementation.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/stevan-silva\" target=\"_blank\">Stevan Silva</a>",
+        "path": "blog/authors/stevan-silva.md",
+        "summary": "Updated Stevan Silva's author profile to reflect 4 published posts by adding a new entry for the December 2026 article on building audio experiences for intelligent eyewear using Android XR.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_stevan-silva.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news.md",
+        "summary": "The product news documentation has been updated to include a new post regarding Android XR audio experiences for intelligent eyewear, while older entries like the game quality standards for foldables and large screens were removed as part of the content rotation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_product-news.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/10\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/10.md",
+        "summary": "Added a new product news post regarding Android XR updates for Unity, Unreal Engine, and Godot, along with the Android XR Engine Hub and Interaction Framework. Additionally, removed the blog post entry for 'Android UI Development is Compose First' and updated an author's profile asset reference.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/11\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/11.md",
+        "summary": "Updated the Product News category page to include a new post regarding Jetpack Compose as the 'Compose First' approach for Android UI development, while removing an older post entry for the April '26 Jetpack Compose release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/12\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/12.md",
+        "summary": "Updated the Product News category page to include the Jetpack Compose April '26 release announcement (version 1.11 with shared element debug tools and trackpad events) by Meghan Mehta, while removing an older entry for Android Studio Panda 3.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_12.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/13\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/13.md",
+        "summary": "The product news blog index was updated to include a new post regarding the stable release of Android Studio Panda 3 with enhanced AI agent mode controls, while removing an older entry for the Media3 1.10 release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_13.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/14\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/14.md",
+        "summary": "Updated the Product News category page by adding the announcement for Media3 1.10 (featuring Material 3 playback widgets and ExoPlayer/Transformer improvements) and removing an older post regarding desktop app design resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_14.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/15\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/15.md",
+        "summary": "The product news category page has been updated to include a new blog post entry by Ivy Knight about building adaptive Android apps for desktop experiences with refreshed design resources. Additionally, an older post regarding Android Studio Panda 2 by Matt Dyor was removed from this page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_15.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/16\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/16.md",
+        "summary": "Updated the product news blog index to include the announcement for Android Studio Panda 2 while removing an outdated entry regarding the first beta of Android 17. This keeps the product news category page fresh and accurately reflects the latest stable tooling releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_16.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/17\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/17.md",
+        "summary": "The product news category page has been updated to include the announcement for 'The First Beta of Android 17' authored by Matthew McCullough, while an older post regarding the Android Studio Otter 3 Feature Drop was removed. This keeps developers up to date with the latest platform release milestones focusing on privacy, security, and performance.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/18\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/18.md",
+        "summary": "Updated the Product News category page to include the announcement for the Android Studio Otter 3 Feature Drop release, featuring new agentic workflows and LLM flexibility, while removing an older year-in-review post for Google Play.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_18.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/19\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/19.md",
+        "summary": "The product news blog index was updated to include a new post by Sam Bright titled 'Notes from Google Play: A look back at the tools that powered your growth in 2025' and remove an older post about the Jetpack Compose December '25 release. This keeps the product news listing fresh and up to date with recent publications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_19.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/2\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/2.md",
+        "summary": "Updated the Product News blog category page by adding a new post on large screen and foldable quality standards for games by Aurash Mahbod, removing a post about intelligent apps from the Android Developer Summit, and updating an author profile asset.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/20\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/20.md",
+        "summary": "The product news documentation was updated to include the announcement for the stable Jetpack Compose December '25 release (featuring core Compose v1.10 and Material 3 v1.4) while removing the older entry for CameraX 1.5.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_20.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/21\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/21.md",
+        "summary": "The product news blog index was updated to include the new 'Introducing CameraX 1.5' post detailing professional-grade video and image capture capabilities, while older entries such as the Android XR optimization post were removed during pagination adjustments.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_21.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/22\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/22.md",
+        "summary": "Added a new blog post entry regarding performance optimization for Android XR with Unity by Luke Hopkins as part of the Android XR Spotlight Week, and removed an older entry for Android Studio Narwhal 4 Feature Drop. This updates the product news catalog to highlight the latest XR development resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_22.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/23\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/23.md",
+        "summary": "The product news blog index was updated to include a new post about the 'Android Studio Narwhal 4 Feature Drop', highlighting watch face support and stability improvements, while an older post regarding Google I/O 2025 was removed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_23.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/24\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/24.md",
+        "summary": "Added a new blog post entry for Google I/O 2025 focusing on building adaptive Android apps across diverse form factors. This update highlights essential strategies for modern Android development and multi-device support.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_24.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/3\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/3.md",
+        "summary": "The product news blog index was updated to include a new post about intelligent apps and AI agents from the Android Developer Summit by Jingyu Shi, while removing an older post regarding the Googlebook Linux Terminal Preview. This keeps the product news category page fresh and aligned with the latest platform announcements focusing on Gemini Nano, ML Kit, and Android MCP.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/4\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/4.md",
+        "summary": "Added a new blog post entry for the 'Googlebook Linux Terminal Preview' authored by Cyrus Stoller, and removed an older entry regarding the AndroidX Security State Libraries from the product news listing page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/5\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/5.md",
+        "summary": "The product news blog index was updated to include the announcement of the stable release of AndroidX Security State libraries (version 1.1.0 and Security State Provider version 1.0.0) while removing an older post regarding AAOS SDV security.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/6\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/6.md",
+        "summary": "The product news blog index was updated to include a new post regarding Android Automotive OS (AAOS SDV) security architecture, while an older post about Google Play age-appropriate experiences was removed. These updates keep the developer blog index current with the latest automotive and security announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/7\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/7.md",
+        "summary": "Updated the Product News blog category page (page 7) by adding a new post about the Google Play Age Signals API and removing an older post regarding expanded billing choices and lower fees, keeping the product news listings current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/8\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/8.md",
+        "summary": "Updated the product news blog index to include a new post by Paul Feng regarding expanded billing choices and lower fees on Google Play, while removing an older post by Ataul Munim about building premium Android experiences at Google I/O '26.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/9\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/9.md",
+        "summary": "Updated the Product News category page to include a new blog post entry regarding building premium Android experiences at Google I/O '26 by Ataul Munim, while removing an older post entry about Android XR updates for game engines. This keeps the product news feed fresh and current with the latest developer communications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest.md",
+        "summary": "Added a new blog post announcement for building audio experiences on Android XR for intelligent eyewear, updated author profile assets, removed an older blog post entry, and reordered topic tags to keep the latest Android documentation up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_latest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "The latest Android blog updates on page 10 have been refreshed to include the announcement for Health Connect Jetpack v1.1.0 by Brenda Shaw, while removing an older #WeArePlay community post by Robbie McLachlan. Additionally, minor topic tag ordering adjustments were made to keep the documentation current and properly indexed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "Updated the latest blog listings on page 11 by adding a new entry for the #WeArePlay series featuring a breast cancer awareness app founder by Robbie McLachlan, removing an older case study about X and passkeys, and reordering the topic tags list to include Android XR earlier.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/12\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/12.md",
+        "summary": "Added a new blog post entry highlighting how X improved its login success rate by 2x using passkeys, authored by Niharika Arora and Tracy Agyemang, and adjusted the ordering of the #Android XR topic tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_12.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/2\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/2.md",
+        "summary": "Added a new blog post announcement by Matthew McCullough titled 'Agentic and Flexible: A next era of Android development' from the Android Dev Summit, removed an older WhatsApp passkeys case study entry, and reordered the Android XR topic tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "The latest Android blog documentation page has been updated to include a new case study on WhatsApp adopting passkeys for secure sign-in, while removing an older post regarding changes to the Nearby Connections API and slightly reordering the topic tags sidebar.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "Updated the Android blog index page (4.md) to include a new announcement regarding upcoming changes to the Nearby Connections API focused on user privacy, removed an older post about the Android CLI 1.0 stable release, and slightly reorganized the topic tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "Updated the Android blog's latest updates page (5.md) by adding the stable 1.0 release announcement for the Android CLI, removing an older post about the Android 17 Fourth Beta, updating an author's profile image asset, and reordering the topic tags list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "Updated the latest Android blog listing to include the announcement for the Fourth Beta of Android 17 by Daniel Galpin, marking a crucial milestone for platform stability and app compatibility, while removing an older TikTok case study entry and reordering topic tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "Updated the Android blog index page (7.md) to include a new case study detailing how TikTok reduced code size by 58% and improved app performance using Jetpack Compose, while removing an older JioHotstar case study and updating topic tag order.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "Updated the latest blog list on page 8 by adding a new case study about JioHotstar optimizing its UX for foldables and tablets, and removing an older post regarding the Android 16 QPR2 release. These updates keep the developer documentation fresh with current large-screen development insights.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/9\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/9.md",
+        "summary": "Updated the latest blog list to include the Android 16 QPR2 release announcement by Matthew McCullough while removing an older post regarding Health Connect Jetpack v1.1.0. Additionally, minor reordering was applied to the topics list, moving the Android XR tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations\" target=\"_blank\">Accelerating your insights with faster, smarter monetization data and recommendations</a>",
+        "path": "blog/posts/accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md",
+        "summary": "Cleaned up image alt text/names in the main post body and updated the 'Continue reading' recommendations section by adding a new post about building audio experiences for intelligent eyewear with Android XR and removing an older post entry.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_accelerating-your-insights-with-faster-smarter-monetization-data-and-recommendations.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-devices-extend-seamlessly-to-connected-displays\" target=\"_blank\">Android devices extend seamlessly to connected displays</a>",
+        "path": "blog/posts/android-devices-extend-seamlessly-to-connected-displays.md",
+        "summary": "The documentation changes include minor cleanup of image alt text/formatting and an update to the 'Continue reading' section at the end of the post, replacing an older recommendation with a new blog post entry about building audio experiences for intelligent eyewear with Android XR.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_android-devices-extend-seamlessly-to-connected-displays.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability\" target=\"_blank\">Android Studio Narwhal 4 Feature Drop: watch face support and improved stability</a>",
+        "path": "blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md",
+        "summary": "The changes in this file only involve removing the alt text from several markdown image references, which is a trivial formatting update. Therefore, no meaningful documentation content changes were made.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/boosting-user-privacy-and-business-protection-with-updated-play-policies\" target=\"_blank\">Boosting user privacy and business protection with updated Play policies</a>",
+        "path": "blog/posts/boosting-user-privacy-and-business-protection-with-updated-play-policies.md",
+        "summary": "This update cleans up an image alt text/caption for the Android Contact Picker section and refreshes the \"Continue reading\" recommendations at the bottom of the blog post by adding a new article on building audio experiences for intelligent eyewear and removing an older entry.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_boosting-user-privacy-and-business-protection-with-updated-play-policies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini\" target=\"_blank\">Building a Mixed-Reality Tour Guide with Android XR, the Geospatial API, and Gemini</a>",
+        "path": "blog/posts/building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md",
+        "summary": "Updated the 'Continue reading' section of the blog post by adding a new recommended article on building audio experiences for intelligent eyewear with Android XR, and removing an older reference to the Android 18 beta release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_building-a-mixed-reality-tour-guide-with-android-xr-the-geospatial-api-and-gemini.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/celebrating-5-years-of-jetpack-compose\" target=\"_blank\">Celebrating 5 years of Jetpack Compose</a>",
+        "path": "blog/posts/celebrating-5-years-of-jetpack-compose.md",
+        "summary": "Updated the Jetpack Compose 5th anniversary blog post to clean up image markdown formatting and refresh the \"Continue reading\" related articles section by replacing an older post with a new post about building audio experiences for intelligent eyewear.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_celebrating-5-years-of-jetpack-compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/configure-and-troubleshoot-r8-keep-rules\" target=\"_blank\">Configure and troubleshoot R8 Keep Rules</a>",
+        "path": "blog/posts/configure-and-troubleshoot-r8-keep-rules.md",
+        "summary": "Updated the blog post to remove an alt text from an image and refreshed the automated \"Continue reading\" related articles section at the bottom of the page, adding a recent post about Android XR intelligent eyewear and removing an older post about Android 18.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_configure-and-troubleshoot-r8-keep-rules.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/eclipsa-video-hdr-that-looks-right-on-every-screen\" target=\"_blank\">Eclipsa Video: HDR That Looks Right on Every Screen</a>",
+        "path": "blog/posts/eclipsa-video-hdr-that-looks-right-on-every-screen.md",
+        "summary": "Cleaned up image alt-text descriptors in the Eclipsa Video blog post and updated the related articles footer section to include a new post on intelligent eyewear audio experiences while removing an older Android 18 beta reference.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_eclipsa-video-hdr-that-looks-right-on-every-screen.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2\" target=\"_blank\">Elevating media playback: A deep dive into Media3's PreloadManager - Part 2</a>",
+        "path": "blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md",
+        "summary": "Cleaned up image markdown tags by removing redundant alt text and updated the 'Continue reading' recommendation section at the bottom of the blog post to feature a new article about Android XR intelligent eyewear while removing an older ML Kit article.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google\" target=\"_blank\">Enhance your app for the new Pixel lineup: Unveiled at Made by Google</a>",
+        "path": "blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md",
+        "summary": "The changes clean up markdown image syntax by removing alt text descriptors and update the \"Continue reading\" recommendations section at the bottom of the post to feature a new article about building audio experiences for intelligent eyewear instead of the previous guide on migrating Views UI to Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content\" target=\"_blank\">Ensuring Safety in the Generative AI Ecosystem: Protecting Users from Non-Consensual Intimate Content</a>",
+        "path": "blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md",
+        "summary": "Updated the 'Continue reading' section at the end of the blog post to reflect the latest developer publications. This includes adding a new recommendation for building audio experiences for intelligent eyewear with Android XR and removing an older post entry.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/go-from-prompt-to-working-prototype-with-android-studio-panda-2\" target=\"_blank\">Go from prompt to working prototype with Android Studio Panda 2</a>",
+        "path": "blog/posts/go-from-prompt-to-working-prototype-with-android-studio-panda-2.md",
+        "summary": "Updated image markup by removing alt text identifiers and refreshed the 'Continue reading' recommendations section to feature the new intelligent eyewear audio experiences post instead of the Views to Jetpack Compose migration article.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_go-from-prompt-to-working-prototype-with-android-studio-panda-2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm\" target=\"_blank\">Introducing the Googlebook Linux Terminal Preview: A VM-Backed Environment for AI and Development</a>",
+        "path": "blog/posts/googlebook-linux-terminal-preview-vm.md",
+        "summary": "The documentation's 'Continue reading' section was updated to include a recent blog post about building audio experiences for intelligent eyewear with Android XR, while removing an older entry regarding the ML Kit Decisions API. This keeps the recommended reading list fresh and relevant for developers exploring new platform capabilities.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_googlebook-linux-terminal-preview-vm.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/introducing-cahier-a-new-android-git-hub-sample-for-large-screen-productivity-and-creativity\" target=\"_blank\">Introducing Cahier: A new Android GitHub sample for large screen productivity and creativity</a>",
+        "path": "blog/posts/introducing-cahier-a-new-android-git-hub-sample-for-large-screen-productivity-and-creativity.md",
+        "summary": "The image markdown tags in the Cahier blog post were updated to remove redundant alt text strings from the image references, cleaning up the source documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_introducing-cahier-a-new-android-git-hub-sample-for-large-screen-productivity-and-creativity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/kakao-mobility-uses-gemini-nano-on-device-to-reduce-costs-and-boost-call-conversion-by-45\" target=\"_blank\">Kakao Mobility uses Gemini Nano on-device to reduce costs and boost call conversion by 45%</a>",
+        "path": "blog/posts/kakao-mobility-uses-gemini-nano-on-device-to-reduce-costs-and-boost-call-conversion-by-45.md",
+        "summary": "Removed alt text from image markdown tags and updated an author name reference in the 'Continue reading' section to maintain accurate metadata and clean markdown formatting.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_kakao-mobility-uses-gemini-nano-on-device-to-reduce-costs-and-boost-call-conversion-by-45.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop\" target=\"_blank\">LLM flexibility, Agent Mode improvements, and new agentic experiences in Android Studio Otter 3 Feature Drop</a>",
+        "path": "blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md",
+        "summary": "The git diff removes explicit alt-text labels from image markdown references throughout the documentation blog post. These changes are purely formatting-related and do not alter the technical content regarding Android Studio Otter 3 features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences\" target=\"_blank\">ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences</a>",
+        "path": "blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md",
+        "summary": "Updated the 'Continue reading' section at the end of the blog post to replace older recommended articles with newer content related to Android XR and intelligent eyewear, keeping the cross-promotion links up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/modernizing-the-room\" target=\"_blank\">Room 3.0 - Modernizing the Room</a>",
+        "path": "blog/posts/modernizing-the-room.md",
+        "summary": "Updated the 'Continue reading' blog recommendations section at the end of the post, adding a new article card for Android XR intelligent eyewear audio experiences while removing an older entry about the Android 18 first beta.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_modernizing-the-room.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today\" target=\"_blank\">Start building audio experiences for intelligent eyewear today</a>",
+        "path": "blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md",
+        "summary": "Introduces the guide for building hands-free audio experiences and applications for intelligent eyewear using Android XR, Jetpack Projected, and AI tools like Gemini Nano. This new documentation helps developers extend their mobile apps to wearable glasses seamlessly.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/upcoming-changes-to-the-nearby-connections-api\" target=\"_blank\">Upcoming Changes to the Nearby Connections API</a>",
+        "path": "blog/posts/upcoming-changes-to-the-nearby-connections-api.md",
+        "summary": "The recommended related blog posts and reading suggestions at the end of the document were updated to feature new content regarding Android XR and intelligent eyewear instead of Jetpack Compose migration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_upcoming-changes-to-the-nearby-connections-api.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-4\" target=\"_blank\">Updates to the Android XR SDK: Introducing Developer Preview 4</a>",
+        "path": "blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-4.md",
+        "summary": "Updated the Android XR Developer Preview 4 documentation to include new related post references (such as building audio experiences for intelligent eyewear), update author profile image assets, and append appropriate `.md.txt` extensions to internal documentation and sample links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_updates-to-the-android-xr-sdk-introducing-developer-preview-4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/what-s-new-in-android-xr-tooling-engine-support-and-ecosystem-updates\" target=\"_blank\">What's New in Android XR: Tooling, Engine Support, and Ecosystem Updates</a>",
+        "path": "blog/posts/what-s-new-in-android-xr-tooling-engine-support-and-ecosystem-updates.md",
+        "summary": "Updated the 'Continue reading' section of the Android XR blog post to add a new related article about building audio experiences for intelligent eyewear and removed an older post regarding the Jetpack XR SDK beta release, alongside minor link path corrections.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_what-s-new-in-android-xr-tooling-engine-support-and-ecosystem-updates.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/x-improved-login-success-rate-after-adopting-passkeys\" target=\"_blank\">X improved login success rate by 2x after adopting passkeys</a>",
+        "path": "blog/posts/x-improved-login-success-rate-after-adopting-passkeys.md",
+        "summary": "The changes in the document are trivial, consisting of removing image alt text and updating an author's name reference in the 'Continue reading' section. Therefore, no meaningful documentation update is required.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_x-improved-login-success-rate-after-adopting-passkeys.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android-xr\" target=\"_blank\">#Android XR</a>",
+        "path": "blog/topics/android-xr.md",
+        "summary": "The Android XR documentation topic page was updated to include a new post regarding audio experiences for intelligent eyewear, alongside pagination elements and an updated documentation index link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_android-xr.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android-xr/2\" target=\"_blank\">#Android XR</a>",
+        "path": "blog/topics/android-xr/2.md",
+        "summary": "This new documentation page introduces Developer Preview 4 of the Android XR SDK, focusing on cross-device development for headsets, wired XR glasses, and intelligent eyewear.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/agp-9-0-0-release-notes\" target=\"_blank\">Android Gradle plugin 9.0.1 (January 2026)</a>",
+        "path": "build/releases/agp-9-0-0-release-notes.md",
+        "summary": "Updated the AGP 9.0.0 release notes caution message regarding the removal of the new DSL opt-out flag in AGP 10.0 by removing the specific mid-2026 timeline and adding a direct link to the Android Gradle plugin roadmap for scheduling details.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_agp-9-0-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/agp-9-5-0-release-notes\" target=\"_blank\">Android Gradle plugin 9.5.0 (October 2026)</a>",
+        "path": "build/releases/agp-9-5-0-release-notes.md",
+        "summary": "Added support for declaring per-process App memory budgets in AGP 9.5.0, and consolidated the release notes by removing individual alpha and release candidate changelog sections, moving their fixed issues directly under the final stable AGP 9.5.0 release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_agp-9-5-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/agp-9-6-0-release-notes\" target=\"_blank\">Android Gradle plugin 9.6.0</a>",
+        "path": "build/releases/agp-9-6-0-release-notes.md",
+        "summary": "The release notes for Android Gradle Plugin (AGP) 9.6.0 were updated to reflect changes in the compatibility table. Specifically, the minimum and default Gradle version requirement was bumped from 9.8.2 to 9.9.3, and the default Kotlin Gradle plugin (KGP) version was updated from 2.4.20 to 2.5.0.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_agp-9-6-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/gradle-plugin-roadmap\" target=\"_blank\">Enforce modern DSL and Variant API interfaces exclusively</a>",
+        "path": "build/releases/gradle-plugin-roadmap.md",
+        "summary": "Updated the Android Gradle Plugin (AGP) 10.0 roadmap documentation to remove the explicit 'late 2026' release timeframe, noting that the schedule is currently TBD due to its dependency on Gradle 10. Additionally, improved markdown formatting across code blocks and updated several documentation links to reference local text variants.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_gradle-plugin-roadmap.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/design/ui/cars/guides/foundations/customize-app\" target=\"_blank\">Customize your app</a>",
+        "path": "design/ui/cars/guides/foundations/customize-app.md",
+        "summary": "Updated the app customization guidelines for Android for Cars to restructure the documentation, modernize design terminology around Material Design roles, refine color contrast requirements, and expand details on shape and theme support.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_customize-app.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/services/fgs/service-types\" target=\"_blank\">Foreground service types</a>",
+        "path": "develop/background-work/services/fgs/service-types.md",
+        "summary": "Updated the documentation link for alternatives to data sync foreground services to point to the new developer guide instead of the Android 15 migration page. This matters because it directs developers to the most current and permanent resource for data transfer options.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_service-types.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/better-together/continue-on\" target=\"_blank\">About the Continue On feature</a>",
+        "path": "develop/better-together/continue-on.md",
+        "summary": "Updated the Continue On documentation to include support for Googlebook device transitions alongside tablets, adding references and updating figure descriptions accordingly. This matters because it broadens the scope of supported form factors for cross-device continuity developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_continue-on.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/better-together/continue-on/setup\" target=\"_blank\">Setup and test</a>",
+        "path": "develop/better-together/continue-on/setup.md",
+        "summary": "Updated the Continue On setup documentation to support Android 17 general availability and expanded device targets beyond Pixel devices, including support for Googlebooks and generic Android phones/tablets. The changes clarify cross-device services configuration paths, SDK setup instructions, and testing steps involving desktop windowing mode and web fallback flows.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_setup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/haptics/file-format\" target=\"_blank\">Android Haptic File Format</a>",
+        "path": "develop/ui/views/haptics/file-format.md",
+        "summary": "Introduces the Android Haptic File Format, an XML-based specification that decouples haptic design from source code to enable reusable, rich vibration patterns across apps.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/layout/webapps/managing-webview\" target=\"_blank\">Manage WebView objects</a>",
+        "path": "develop/ui/views/layout/webapps/managing-webview.md",
+        "summary": "Updated the WebView management documentation to improve clarity on checking WebView versions, handling Google Safe Browsing warnings (including updates on automatic initialization in newer WebView versions), and using the Geolocation API on secure origins.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_managing-webview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr\" target=\"_blank\">Android XR</a>",
+        "path": "develop/xr.md",
+        "summary": "Updated Android XR documentation terminology to replace references to 'audio glasses and display glasses' with 'intelligent eyewear' across guides, tools, and design links. It also reorganizes sections around simplified development and differentiated experiences, highlighting Gemini integration and new UI capabilities for glasses.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_xr.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/check-mobile-app-readiness\" target=\"_blank\">Check if your mobile app is ready for Android XR</a>",
+        "path": "develop/xr/check-mobile-app-readiness.md",
+        "summary": "The changes in this file are strictly trivial formatting updates, specifically appending '.md.txt' to internal documentation and guide links to support local or LLM-specific documentation indexing. No substantive technical guidance or documentation content was modified.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_check-mobile-app-readiness.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/devices\" target=\"_blank\">Understand the types of Android XR devices</a>",
+        "path": "develop/xr/devices.md",
+        "summary": "Updated documentation for Android XR devices to rebrand \"Audio glasses and display glasses\" to \"Intelligent eyewear\", updated related descriptive text and features, and adjusted internal documentation links to point to `.md.txt` files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_devices.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/explore\" target=\"_blank\">Explore what you can build with Android XR</a>",
+        "path": "develop/xr/explore.md",
+        "summary": "Updated the Android XR documentation to rebrand device categories (replacing 'audio glasses and display glasses' with 'intelligent eyewear' and 'audio-first experiences') and cleaned up several documentation links by removing '.md.txt' extensions to ensure proper navigation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_explore.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/explore/augmented\" target=\"_blank\">Explore augmented experiences for XR</a>",
+        "path": "develop/xr/explore/augmented.md",
+        "summary": "Updated the augmented reality documentation to rebrand terminology from 'audio and display glasses' to 'intelligent eyewear', expanded conversational AI options to include Gemini Nano alongside Gemini Live, and reorganized sections to feature Jetpack Compose Glimmer and Geospatial API links more effectively.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_augmented.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/gemini\" target=\"_blank\">Enhance your Android XR app with AI using Gemini APIs</a>",
+        "path": "develop/xr/gemini.md",
+        "summary": "Updated terminology in the Android XR documentation, replacing references to \"Audio & Display Glasses\" with \"Intelligent Eyewear\" and updating corresponding link targets and URLs to reflect the new nomenclature.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_gemini.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/get-started\" target=\"_blank\">Build for Android XR</a>",
+        "path": "develop/xr/get-started.md",
+        "summary": "The Android XR get-started documentation was updated to include a link to the LLM documentation index and refine device terminology by replacing references to 'audio glasses' and 'display glasses' with 'intelligent eyewear'. Additionally, descriptions for augmented experiences were updated to highlight audio-first capabilities, and internal documentation links were adjusted to point directly to markdown source files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_get-started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/godot/setup\" target=\"_blank\">Godot Engine project setup</a>",
+        "path": "develop/xr/godot/setup.md",
+        "summary": "The setup documentation for Godot XR development was updated to include a reference to the LLM documentation index and to update internal links to point directly to `.md.txt` files, ensuring proper navigation within the developer documentation platform.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_setup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context\" target=\"_blank\">Use a projected context to access hardware on intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md",
+        "summary": "The Jetpack XR SDK documentation was updated to reference \"Intelligent Eyewear\" instead of audio and display glasses, and large sections of code and implementation details for recording audio and capturing images via CameraX were removed or restructured.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_access-hardware-projected-context.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware\" target=\"_blank\">Access hardware on intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/access-hardware.md",
+        "summary": "Updated terminology across the document to refer to \"audio and display glasses\" as \"intelligent eyewear,\" added a new section introducing Android skills for hardware access via the Android CLI (`android skills add projected-hardware`), and included new links and prerequisites for accessing and cropping the camera sensor using CameraX.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_access-hardware.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/geospatial/troubleshooting\" target=\"_blank\">Troubleshoot issues with the Geospatial API</a>",
+        "path": "develop/xr/jetpack-xr-sdk/arcore/geospatial/troubleshooting.md",
+        "summary": "Updated the XR device terminology in the troubleshooting documentation, changing \"Audio & Display Glasses\" to \"Intelligent Eyewear\" to align with standard branding and device classification updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_troubleshooting.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/audio-interactions\" target=\"_blank\">Build audio interactions for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/audio-interactions.md",
+        "summary": "The documentation was updated to rebrand 'audio glasses' and 'display glasses' to 'Intelligent Eyewear'. Additionally, terminology regarding input routing was updated, a link was added to the latency masking section, and the list of related guides was streamlined by removing references to ASR, input routing, and earcons.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_audio-interactions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive\" target=\"_blank\">Get started building immersive experiences</a>",
+        "path": "develop/xr/jetpack-xr-sdk/build-immersive.md",
+        "summary": "Updated documentation links to reference local `.md.txt` files and formatted XML code snippets using proper markdown block syntax. These changes improve readability and compatibility with documentation parsing tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_build-immersive.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/gemini-live\" target=\"_blank\">Integrate with the Gemini Live API for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/gemini-live.md",
+        "summary": "Updated terminology across the Jetpack XR Gemini Live documentation, replacing references to \"audio glasses\" with \"intelligent eyewear\" and general device phrasing. It also includes minor UX guidance refinements, such as clarifying user research metrics for silence thresholds and correcting documentation link paths.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_gemini-live.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build\" target=\"_blank\">Start building for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/build.md",
+        "summary": "Updated the Jetpack XR SDK glasses documentation to reference new `.md.txt` links, renamed terminology from \"audio glasses and display glasses\" to \"intelligent eyewear\", and updated the guide's listed sections to include projected activities and runtime device availability checks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_build.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera-crop\" target=\"_blank\">Crop the camera sensor on intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/camera-crop.md",
+        "summary": "This new documentation explains how to implement hardware-accelerated sensor cropping on intelligent eyewear using CameraX and Camera2 interop, allowing developers to optimize computer vision tasks like OCR and barcode scanning while conserving battery and thermal limits.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera\" target=\"_blank\">Access the camera on intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/camera.md",
+        "summary": "This new documentation page provides guidance on using CameraX to capture photos, analyze frames, and stream video from intelligent eyewear cameras within the Jetpack XR SDK. It matters because it outlines essential patterns for handling single-stream hardware constraints, dynamic device reconnections, and camera presence listeners on XR devices.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/check-capabilities\" target=\"_blank\">Check device capabilities at runtime for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/check-capabilities.md",
+        "summary": "Updated terminology across the document, replacing references from 'Audio & Display Glasses' to 'Intelligent Eyewear', and reorganized display-related sections to be marked as '( Preview)' APIs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_check-capabilities.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/display\" target=\"_blank\">Try out glanceable UI on display glasses</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/display.md",
+        "summary": "Added documentation explaining how to build glanceable UI for display glasses using the Jetpack XR SDK and Jetpack Compose Glimmer.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/first-activity\" target=\"_blank\">Create your first activity for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/first-activity.md",
+        "summary": "Updated the documentation for building projected XR experiences to rebrand terminology from \"audio glasses and display glasses\" to \"intelligent eyewear\". The code examples and implementation details were updated to remove the Glimmer UI/Compose dependencies, integrate the TextToSpeech engine for audio greetings using the projected context, and implement ProjectedActivityCompat for input receiver handling and audio focus management.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_first-activity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/input-routing-audio\" target=\"_blank\">Understand physical input routing on intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/input-routing-audio.md",
+        "summary": "Updated documentation terminology from 'audio glasses' to 'intelligent eyewear' and clarified how the system handles input routing, concurrency states, and pending intent flag requirements for XR devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_input-routing-audio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/notifications/behavior\" target=\"_blank\">Understand notification behavior for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/notifications/behavior.md",
+        "summary": "Updated XR notification behavior documentation to replace references to 'audio glasses' with 'intelligent eyewear' and integrated details regarding Gemini Live proactive spoken notifications (currently in beta). The revision details how spoken notifications parse different notification styles (such as MessagingStyle and Standard style) with text optimizations for long messages, and expands the criteria for bridging notifications across device variants (audio-only vs. display-equipped glasses).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_behavior.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/physical-input\" target=\"_blank\">Handle physical input from intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/physical-input.md",
+        "summary": "Updated physical input documentation for XR glasses to rebrand 'Audio & Display Glasses' to 'Intelligent Eyewear', clarify generic motion event handling (noting that glasses with no display only use AXIS_X), update system Back gesture behavior based on specific glass capabilities, and refine the next steps and UI input references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_physical-input.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/record-audio\" target=\"_blank\">Record audio with the glasses' microphone</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/record-audio.md",
+        "summary": "This new documentation explains how to record audio from XR intelligent eyewear using Bluetooth Hands-Free Profile (HFP) and standard Android AudioManager APIs. It provides developers with the necessary implementation steps, including runtime permission handling and audio routing.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer/text\" target=\"_blank\">Text in Jetpack Compose Glimmer</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glimmer/text.md",
+        "summary": "Updated a documentation link for adding the `glimmer-google-fonts` library dependency to point to the correct anchor (`#display-glasses`) instead of `#augmented`. This ensures developers are directed to the appropriate setup instructions for display glasses.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_text.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions\" target=\"_blank\">Request hardware permissions for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/request-hardware-permissions.md",
+        "summary": "The documentation was updated to rebrand 'Audio & Display Glasses' to 'Intelligent Eyewear' throughout. Additionally, it clarifies the user flow details for requesting hardware permissions on devices without a display, specifying that permission instructions are delivered via spoken announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_request-hardware-permissions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/glasses\" target=\"_blank\">Create virtual devices for intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/run/create-avds/glasses.md",
+        "summary": "Updated terminology across the documentation to replace references to 'audio glasses and display glasses' with 'intelligent eyewear'. Additionally, internal documentation links were updated to point directly to markdown (.md.txt) files, and a documentation index link was added at the top.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_glasses.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/glasses\" target=\"_blank\">Run your app's augmented experiences on the emulator</a>",
+        "path": "develop/xr/jetpack-xr-sdk/run/emulator/glasses.md",
+        "summary": "Updated terminology across the Android XR emulator documentation, replacing references to 'audio glasses and display glasses' with 'intelligent eyewear' and changing 'Simulate audio glasses' to 'Simulate audio-only experiences'. Additionally, internal documentation links were updated to reference corresponding '.md.txt' files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_glasses.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/tts\" target=\"_blank\">Handle audio output for intelligent eyewear using Text to Speech</a>",
+        "path": "develop/xr/jetpack-xr-sdk/tts.md",
+        "summary": "Updated terminology across the Text-to-Speech (TTS) documentation, replacing references from \"audio glasses\" and \"display glasses\" to \"intelligent eyewear\" and \"devices with no display\". Additionally, updated the welcome sample message text and refined link references to align with the new nomenclature.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_tts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/openxr/spatial-containers\" target=\"_blank\">Build with Spatial Containers</a>",
+        "path": "develop/xr/openxr/spatial-containers.md",
+        "summary": "Updated the spatial-containers.md documentation by formatting code snippets into explicit Markdown code blocks (XML, C#, GDScript, and C++) and appending '.md.txt' extensions to various internal documentation links and reference paths for better compatibility.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_spatial-containers.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/package-and-distribute\" target=\"_blank\">Package and distribute apps for Android XR</a>",
+        "path": "develop/xr/package-and-distribute.md",
+        "summary": "Updated the package-and-distribute documentation to replace references to 'audio glasses' with 'intelligent eyewear' for terminology consistency. Additionally, updated several internal documentation links to point to their `.md.txt` source paths to support LLM indexing and cross-referencing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_package-and-distribute.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/samples\" target=\"_blank\">Samples</a>",
+        "path": "develop/xr/samples.md",
+        "summary": "Updated the Android XR documentation to correct repository links for the Hello Android XR sample and added a new section for the 'XR Museum Audio Tour' sample. This addition highlights how developers can build offline audio experiences for intelligent eyewear using Jetpack Projected, CameraX, ML Kit GenAI APIs, and MediaPipe.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_samples.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/support\" target=\"_blank\">Get support for the Android XR SDK</a>",
+        "path": "develop/xr/support.md",
+        "summary": "Updated the Android XR support documentation to include new resources for the Android XR Engine Hub, refined descriptions and headings for XR samples and intelligent eyewear prototypes, and updated internal link structures for better navigation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_support.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/tools-technologies\" target=\"_blank\">Select your development tools and technologies</a>",
+        "path": "develop/xr/tools-technologies.md",
+        "summary": "Updated documentation links to include '.md.txt' extensions for internal references and added a link to the LLMs documentation index. Additionally, updated terminology for augmented experiences by replacing 'audio and display glasses' with 'intelligent eyewear'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_tools-technologies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/unity/spatial-containers\" target=\"_blank\">Use Spatial Containers in Unity</a>",
+        "path": "develop/xr/unity/spatial-containers.md",
+        "summary": "Updated documentation for Unity spatial containers to fix internal link references by pointing them to their corresponding Markdown files and added proper code block syntax formatting for XML and C# code snippets.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_spatial-containers.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/distribute/play-policies\" target=\"_blank\">Google Play Policies</a>",
+        "path": "distribute/play-policies.md",
+        "summary": "Google Play documentation updates the policy timeline by removing three August 2026 entries related to anonymous and random chat apps, adding a new memory performance and DEX code minimization requirement for February 15, 2027, and updating the featured policy compliance links and past deadlines.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_play-policies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/docs/quality-guidelines/android-xr/augmented\" target=\"_blank\">Android XR: App Quality Guidelines and Policies for augmented experiences</a>",
+        "path": "docs/quality-guidelines/android-xr/augmented.md",
+        "summary": "Updated documentation terminology from \"Audio & Display Glasses\" to \"Intelligent Eyewear\" and refined notification behavior details for audio-only devices. Additionally, several internal documentation links were updated to append the \".md.txt\" extension.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_augmented.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/android-start\" target=\"_blank\">Get started with Play Games Services for Android games</a>",
+        "path": "games/pgs/android/android-start.md",
+        "summary": "The documentation updates internal links to point to `.md.txt` files and adds a new documentation index link at the top. This ensures proper navigation and references within the markdown-based documentation structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_android-start.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/events\" target=\"_blank\">Events for Android games</a>",
+        "path": "games/pgs/android/events.md",
+        "summary": "Added a documentation index link for LLMs and updated the sign-in checklist recommendations link to point directly to the source text file, ensuring better reference accuracy.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_events.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/friends\" target=\"_blank\">Friends in Android games</a>",
+        "path": "games/pgs/android/friends.md",
+        "summary": "This update formats code snippets with proper markdown language tags (java) across the friends API documentation and adds a reference link to the documentation index, improving readability and syntax highlighting.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_friends.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/android/gamestats\" target=\"_blank\">Game Stats for Android games</a>",
+        "path": "games/pgs/android/gamestats.md",
+        "summary": "Updated the Game Stats documentation by fixing broken links to point to `.md.txt` files, adding a reference to the documentation index, and properly formatting the Java code snippets for building and recording `PlayerGameEvent` objects with markdown code blocks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_gamestats.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/deprecation\" target=\"_blank\">Deprecation schedule</a>",
+        "path": "games/pgs/deprecation.md",
+        "summary": "Updated the Play Games Services v1 deprecation timeline, milestones, and impact details. The changes reorder and clarify the schedule for the June 2026 API removal, September 2026 GSI API removal, and June 2027 complete shutdown, along with updating internal documentation links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_deprecation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/management/management\" target=\"_blank\">Play Games Services Management API overview</a>",
+        "path": "games/pgs/management/management.md",
+        "summary": "Added a documentation index link pointing to llms.txt at the top of the management document, making it easier for automated tools and developers to discover related resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_management.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/migration_overview\" target=\"_blank\">Migration overview</a>",
+        "path": "games/pgs/migration_overview.md",
+        "summary": "Updated the Google Play Games Services v1 deprecation timeline and details, noting that the v1 SDK relied on Google Sign-In which was removed in September 2026, and updated internal documentation links to include markdown extensions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_migration_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/platform-authentication\" target=\"_blank\">Platform authentication</a>",
+        "path": "games/pgs/platform-authentication.md",
+        "summary": "Updated the Play Games Services v2 documentation caution note to remove a specific reference to 'Google Play Games Level Up (LU-PA-GAA)', streamlining the explanation of why developers should maintain broad sign-in coverage for dependent features like achievements and stats.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_platform-authentication.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/play-games-sidekick\" target=\"_blank\">Play Games Sidekick</a>",
+        "path": "games/pgs/play-games-sidekick.md",
+        "summary": "The Play Games Sidekick documentation has been updated to reflect changes in the Google Play Console UI navigation paths (moving from Testing to Test and release), clarify the release preparation steps involving the Play Console and the Sidekick SDK, and fix a broken internal link regarding entry point positioning attributes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_play-games-sidekick.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/support\" target=\"_blank\">Google Play Games Services support</a>",
+        "path": "games/pgs/support.md",
+        "summary": "Updated the Play Games Services support documentation by adding a link to the documentation index for LLMs and correcting a bug report documentation link to point to the appropriate markdown file path.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_support.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/test\" target=\"_blank\">Enable accounts for testing</a>",
+        "path": "games/pgs/test.md",
+        "summary": "Added a documentation index link pointing to llms.txt and updated the sign-in link reference to point to the local text version (.md.txt). This update helps AI agents and developers easily locate related documentation indexes and ensures proper navigation within the local documentation structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_test.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/unity/friends\" target=\"_blank\">Friends in Unity games</a>",
+        "path": "games/pgs/unity/friends.md",
+        "summary": "The documentation for Google Play Games Unity friends was updated to improve readability and correctness by properly formatting code snippets into C# markdown blocks and updating internal links to reference source file formats (.md.txt).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_friends.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/unity/leaderboards\" target=\"_blank\">Leaderboards in Unity games</a>",
+        "path": "games/pgs/unity/leaderboards.md",
+        "summary": "Updated documentation formatting to wrap code snippets in explicit C# markdown blocks and appended '.txt' extensions to internal documentation links to improve rendering and link resolution.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_leaderboards.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/unity/unity-start\" target=\"_blank\">Set up Google Play Games for Unity and authenticate</a>",
+        "path": "games/pgs/unity/unity-start.md",
+        "summary": "Updated the caution note regarding automatic profile creation suppression in the Unity Play Games Services documentation. The revision removed a specific link and reference to the Google Play Games Level Up guidelines (`LU-PA-GAA`), streamlining the text while retaining the core warning about maintaining sign-in coverage for dependent features through proper SDK initialization and manual authentication prompts.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_unity-start.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/downloads\" target=\"_blank\">Play for Native PC</a>",
+        "path": "games/playgames/native-pc/downloads.md",
+        "summary": "Updated the Play Games PC C++ SDK and Unity SDK versions from 26.9.261.0 to 26.11.578.0 in the downloads documentation. This matters because it informs developers of the latest stable releases, ensuring they access up-to-date features, bug fixes, and performance improvements for Google Play Games on PC.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_downloads.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/faq\" target=\"_blank\">Frequently asked questions</a>",
+        "path": "games/playgames/native-pc/faq.md",
+        "summary": "Updated the recommended Google Play Games on PC SDK version to 26.11.578.0 for both C++ and Unity, ensuring developers use the latest release containing billing and IPC stability improvements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_faq.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/support\" target=\"_blank\">Get support</a>",
+        "path": "games/support.md",
+        "summary": "Added a documentation index link pointing to llms.txt at the top of the support page, providing developers with a structured resource for LLM-based tools.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_support.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/test-rewards\" target=\"_blank\">Test Rewards</a>",
+        "path": "games/test-rewards.md",
+        "summary": "The documentation update adds a link to the LLM documentation index for AI-assisted workflows and corrects the URL path for the 'Test out-of-app purchases' reference link, ensuring developers are directed to the proper resource.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_test-rewards.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/cross-sell\" target=\"_blank\">Sell products across apps with cross-sell</a>",
+        "path": "google/play/billing/cross-sell.md",
+        "summary": "Updated the documentation link in the 'Test your cross-sell integration' section to point to the new out-of-app testing guide (test/out-of-app.md.txt), ensuring developers access the correct and current instructions for testing cross-sell purchases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_cross-sell.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/getting-ready\" target=\"_blank\">Getting ready</a>",
+        "path": "google/play/billing/getting-ready.md",
+        "summary": "Updated the documentation link regarding spend limits for Google Play Billing test purchases. The link now correctly points to the new setup documentation path (test/setup.md.txt) instead of the previous location, ensuring developers access accurate guidance on draft and internal test track spending restrictions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_getting-ready.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/promo\" target=\"_blank\">Promo codes</a>",
+        "path": "google/play/billing/promo.md",
+        "summary": "Updated the documentation link for testing promotional codes to point to the new regions-and-promos testing guide. This ensures developers are directed to the correct and up-to-date testing instructions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_promo.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/retention-offers\" target=\"_blank\">Retain subscribers with retention offers</a>",
+        "path": "google/play/billing/retention-offers.md",
+        "summary": "Updated documentation links for Google Play billing testing. The links for license testers and test renewal periods now point to the correct, reorganized test documentation pages (test/setup.md.txt and test/subscriptions.md.txt) instead of the legacy test.md.txt page, ensuring developers access accurate instructions for testing retention offers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_retention-offers.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/subscription-transition-plans\" target=\"_blank\">Subscription transition plans</a>",
+        "path": "google/play/billing/subscription-transition-plans.md",
+        "summary": "Updated the \"Test transition plans\" documentation link in the \"What's next\" section to point to the new dedicated subscriptions testing guide (`test/subscriptions.md.txt`). This ensures developers are directed to the most relevant and up-to-date testing instructions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_subscription-transition-plans.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/subscriptions\" target=\"_blank\">About subscriptions</a>",
+        "path": "google/play/billing/subscriptions.md",
+        "summary": "Updated documentation links to point to the correct test subscription paths and added guidance on how to verify app handling of delayed payments for prepaid plans using pending transactions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_subscriptions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test\" target=\"_blank\">Test your Google Play Billing Library integration</a>",
+        "path": "google/play/billing/test.md",
+        "summary": "The test documentation was significantly truncated, removing detailed sections on license testers, Play Billing Lab, consumable/non-consumable product testing, pending purchases, chargebacks, and subscription-specific testing procedures.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_test.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test/one-time\" target=\"_blank\">Test one-time products</a>",
+        "path": "google/play/billing/test/one-time.md",
+        "summary": "This new documentation page explains how to test one-time product purchases, including consumable, non-consumable, pending, and chargeback scenarios using Google Play license testers and mock payment instruments.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test/out-of-app\" target=\"_blank\">Test out-of-app purchases</a>",
+        "path": "google/play/billing/test/out-of-app.md",
+        "summary": "This new documentation page explains how to use Play Billing Lab to test end-to-end out-of-app purchases, such as featured products, purchase recommendations, Play Games Rewards, and agentic commerce via Gemini.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test/regions-and-promos\" target=\"_blank\">Test checkout and promo codes</a>",
+        "path": "google/play/billing/test/regions-and-promos.md",
+        "summary": "This new documentation page provides instructions on how to test regional pricing, real payment methods, and promo code redemptions using Play Billing Lab and license tester accounts before launching in production.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test/setup\" target=\"_blank\">Set up your test environment</a>",
+        "path": "google/play/billing/test/setup.md",
+        "summary": "This new documentation page provides a comprehensive guide on setting up testing environments for Google Play Billing, detailing how to configure license testers, use test tracks, manage spend limits, and utilize the Play Billing Lab app for simulating transactions and edge cases.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/test/subscriptions\" target=\"_blank\">Test subscriptions</a>",
+        "path": "google/play/billing/test/subscriptions.md",
+        "summary": "This new documentation page explains how to test Google Play subscription lifecycles, renewals, price changes, and management actions using license testers and Play Billing Lab.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/vitals/lmk\" target=\"_blank\">Low memory killers</a>",
+        "path": "google/play/vitals/lmk.md",
+        "summary": "Updated the Android vitals LMK documentation to specify that user-perceived LMK tracking applies to devices running Android 12 (API level 31) and higher, clarified the definition of a user-perceived LMK based on foreground activity (`oom_score_adj = 0`), and noted that the user-perceived LMK rate is an informational stability metric without a hard bad behavior threshold.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_lmk.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/navigation/navigation-3/recipes/navscenedecorator\" target=\"_blank\">Nav UI with Scene Decorators Recipe</a>",
+        "path": "guide/navigation/navigation-3/recipes/navscenedecorator.md",
+        "summary": "Updated the Navigation Scene Decorator recipe and documentation to use `ResponsiveNavigationScene` and `ResponsiveNavigationSceneDecoratorStrategy`. The changes add support for robust slot-size caching (`NavSlotSizeCache`), improved handling of predictive back transitions using `pendingTargetState`, static shared element transitions with custom z-indexing, and proper edge-to-edge window inset consumption.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_navscenedecorator.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/autofill/autofill-services\" target=\"_blank\">Build autofill services</a>",
+        "path": "identity/autofill/autofill-services.md",
+        "summary": "Removed all Java code snippets from the autofill services documentation, standardizing the code examples exclusively on Kotlin. This streamlines the guide to focus on modern Android development practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_autofill-services.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/core\" target=\"_blank\">Core</a>",
+        "path": "jetpack/androidx/releases/core.md",
+        "summary": "Added `androidx.core.os.MemorySnapshot` to capture low-overhead point-in-time process and UID cgroup memory statistics, along with several other API additions including supplemental view descriptions, call attribute updates for group calls and contact URIs, and a preview publication info API for accessibility services.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_core.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/transformer/getting-started\" target=\"_blank\">Getting started</a>",
+        "path": "media/media3/transformer/getting-started.md",
+        "summary": "The getting-started documentation for Media3 Transformer was updated to clarify that MP4 is the default output format and to explain how developers can export to alternative formats like fragmented MP4, WebM, AAC, Ogg, or WAV by configuring a custom muxer.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_getting-started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/quality\" target=\"_blank\">Quality</a>",
+        "path": "quality.md",
+        "summary": "Added a new documentation section for Android XR quality guidelines, outlining standards for immersive and augmented app experiences on the platform, and updated the Wear OS section icon and link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_quality.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/install\" target=\"_blank\">Install Android Studio</a>",
+        "path": "studio/install.md",
+        "summary": "Updated the Android Studio installation documentation to reflect the release of Android Studio Rabbit 3 (version 2026.2.3), replacing Rabbit 2 (2026.2.2 Patch 3). Additionally, updated the minimum supported version for cloud service integrations (such as Gemini and Firebase Crashlytics) to Panda 3 to ensure developers are aware of the latest version requirements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_install.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference version 2026-12-11 instead of 2026-12-08, updating all corresponding download links and filenames for Windows, macOS, and Linux distributions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_nightly.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview\" target=\"_blank\">Android Studio Preview</a>",
+        "path": "studio/preview.md",
+        "summary": "Updated the preview documentation to bump the Android Studio version from Stingray 1 | 2026.3.1 Canary 5 to Canary 6, updating all corresponding download URLs and filenames for Windows, macOS, and Linux distributions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/features\" target=\"_blank\">Release notes for Android Studio preview</a>",
+        "path": "studio/preview/features.md",
+        "summary": "The Android Studio preview documentation has been updated to include several new developer features and enhancements for the Stingray release. Key additions include the Icon Widget for finding and adding Material or local icons via the AI assistant, Navigation 3 back stack visualization within Compose Preview and Layout Inspector, AGP test suites with unified reports and code coverage, and Resilient Sync which allows partial project imports and continued code navigation when configuration errors occur. Additionally, the documentation for AGP test suites was relocated and expanded to highlight unified reporting.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_features.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases\" target=\"_blank\">Android Studio Rabbit 3</a>",
+        "path": "studio/releases.md",
+        "summary": "Updated the Android Studio release documentation to reflect the promotion of Android Studio Rabbit 3 (version 2026.2.3) as the latest stable release, replacing Android Studio Rabbit 2 Patch 3. This update updates download URLs, version strings, and file names for Linux and ChromeOS installations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_releases.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/fixed-bugs/studio/2026.3.1\" target=\"_blank\">Android Studio Stingray 1 Closed Issues</a>",
+        "path": "studio/releases/fixed-bugs/studio/2026.3.1.md",
+        "summary": "Added release notes for Android Studio Stingray 1 | 2026.3.1 Canary 6, released alongside Android Gradle Plugin 9.6.0-alpha09. This update documents fixes for key issues across AGP (such as R8 metadata API exposure), Compose Preview (including CJK font weight support and parallel screenshot validation memory fixes), Layout preview, and the Translations Editor.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_2026.3.1.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/quickstart\" target=\"_blank\">Get started building Android apps with AI agents</a>",
+        "path": "tools/agents/quickstart.md",
+        "summary": "Updated documentation links for the 'Bring Your Own Agent' feature to point to the specific release notes page. Added a new recommendation advising users to instruct their coding agents to fetch Markdown documentation directly using `.md` suffixes or HTTP headers to reduce token usage.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_quickstart.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/generic-system-image/releases\" target=\"_blank\">Generic System Image releases</a>",
+        "path": "topic/generic-system-image/releases.md",
+        "summary": "Added documentation, download links, and terms and conditions for Android 18 Generic System Image (GSI) Beta releases, and updated Android 17 QPR2 entries to reflect its status as a stable release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_releases.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-factories\" target=\"_blank\">Create ViewModels with dependencies</a>",
+        "path": "topic/libraries/architecture/viewmodel/viewmodel-factories.md",
+        "summary": "The documentation link for Android Jetpack was updated to point to its local markdown reference file (`jetpack.md.txt`) instead of the external web URL. This change matters for internal documentation resolution and tooling consistency.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_viewmodel-factories.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/app-optimization/add-keep-rules\" target=\"_blank\">Add keep rules</a>",
+        "path": "topic/performance/app-optimization/add-keep-rules.md",
+        "summary": "Updated the R8 keep rules documentation with important behavioral changes starting in AGP 9.0—notably that omitting member specifications no longer implicitly keeps default constructors. The update also improves code block formatting, syntax correctness for class annotations and constructor calls, and internal documentation link structures.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_add-keep-rules.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/app-memory-budgets\" target=\"_blank\">Set app memory budgets</a>",
+        "path": "topic/performance/memory/app-memory-budgets.md",
+        "summary": "Updated the app memory budgets documentation to include support for new device form-factor attributes ('pc' and 'xr') and device RAM tiers ('android:maxDeviceRamMb') starting in Android 18. Added guidance on handling shared UIDs with per-process budgets, expanded runtime APIs to support C/C++ alongside Kotlin and Java, and documented new payload details for over-budget callbacks in Android 18.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_app-memory-budgets.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/guide/tools-overview\" target=\"_blank\">Sort by private clean + private dirty memory</a>",
+        "path": "topic/performance/memory/guide/tools-overview.md",
+        "summary": "Updated the `showmap` tool documentation and command examples to correctly incorporate `run-as <package>` for `user` builds and clarified the requirements for running the command across different build types (user vs. userdebug/eng).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_tools-overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/guide/webview-memory\" target=\"_blank\">WebView and memory</a>",
+        "path": "topic/performance/memory/guide/webview-memory.md",
+        "summary": "Updated the WebView memory guide by formatting code snippets and command lines with proper markdown syntax, expanding the architecture diagram with descriptive SVG links, removing internal device codenames (rango) in favor of 'Pixel 10 Pro Fold', and adjusting footer navigation links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_webview-memory.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/data-storage/app-specific\" target=\"_blank\">Access app-specific files</a>",
+        "path": "training/data-storage/app-specific.md",
+        "summary": "Removed all Java code snippets from the documentation, leaving only Kotlin examples to streamline the content and focus entirely on modern Android development practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_app-specific.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/data-storage/shared/datasets\" target=\"_blank\">Access shared datasets</a>",
+        "path": "training/data-storage/shared/datasets.md",
+        "summary": "The documentation was updated to remove Java code snippets and Kotlin/Java tab headings, standardizing the code examples to Kotlin only. This simplifies the documentation maintenance and aligns with the modern Android development recommendation favoring Kotlin.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_datasets.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/data-storage/shared/documents-files\" target=\"_blank\">Access documents and other files from shared storage</a>",
+        "path": "training/data-storage/shared/documents-files.md",
+        "summary": "Removed all Java code snippets from the Storage Access Framework documentation, leaving only the Kotlin implementations. This change modernizes the documentation by focusing entirely on Kotlin as the primary language for Android development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_documents-files.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/data-storage/sqlite\" target=\"_blank\">Save data using SQLite</a>",
+        "path": "training/data-storage/sqlite.md",
+        "summary": "Removed all Java code snippets from the SQLite training documentation, leaving only the Kotlin examples. This update modernizes the guide by focusing exclusively on Kotlin, reducing duplication and aligning with Android's Kotlin-first development recommendation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_sqlite.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/printing/custom-docs\" target=\"_blank\">Printing custom documents</a>",
+        "path": "training/printing/custom-docs.md",
+        "summary": "Removed all Java code snippets from the custom documents printing guide, standardizing the documentation to feature exclusively Kotlin examples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_custom-docs.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/printing/html-docs\" target=\"_blank\">Printing HTML documents</a>",
+        "path": "training/printing/html-docs.md",
+        "summary": "Removed all Java code snippets from the printing documentation, leaving only Kotlin examples and updating context references (such as changing `getActivity()` to `this`). This streamlines the guide to focus solely on modern Kotlin development practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_html-docs.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/printing/photos\" target=\"_blank\">Printing photos</a>",
+        "path": "training/printing/photos.md",
+        "summary": "The photo printing documentation was updated to clean up raw URL references into readable class and method names, remove the redundant Java code snippet, update the sample resource reference, and fix internal documentation links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_photos.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/secure-file-sharing/retrieve-info\" target=\"_blank\">Retrieving file information</a>",
+        "path": "training/secure-file-sharing/retrieve-info.md",
+        "summary": "Cleaned up documentation references by removing full URL paths for Android framework classes and methods, removed Java code snippets leaving only Kotlin examples, and added an LLM documentation index link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_retrieve-info.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/testing/fundamentals\" target=\"_blank\">Fundamentals of testing Android apps</a>",
+        "path": "training/testing/fundamentals.md",
+        "summary": "The changes in the fundamentals documentation are purely trivial, consisting only of adding periods to code comment sentences and inserting HTML line break tags (<br />) between code blocks and headings for layout spacing. No technical content, explanations, or code logic were altered.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_fundamentals.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/testing/other-components/ui-automator-legacy\" target=\"_blank\">Use the UI Automator legacy API</a>",
+        "path": "training/testing/other-components/ui-automator-legacy.md",
+        "summary": "Updated the Android Studio documentation link in the UI Automator legacy testing guide to remove the redundant file extension, ensuring the link directs users correctly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_ui-automator-legacy.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/notifications\" target=\"_blank\">Notifications on Wear OS</a>",
+        "path": "training/wearables/notifications.md",
+        "summary": "Updated documentation links for wearable notifications to point to the new Jetpack Compose-based notification guides and resources, ensuring developers are directed to modern UI implementation practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_notifications.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/tiles/get_started\" target=\"_blank\">Get started with tiles</a>",
+        "path": "training/wearables/tiles/get_started.md",
+        "summary": "Updated the Wear OS tiles guide to reference Material 3 libraries (`protolayout-material3`) and introduced documentation for `Material3TileService` as the recommended approach for building tile layouts, which simplifies scoping by running directly with `MaterialScope` as its receiver.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_get_started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/xr\" target=\"_blank\">Android XR</a>",
+        "path": "xr.md",
+        "summary": "The Android XR documentation was updated to rebrand device categories under the term \"Intelligent eyewear\" and update relevant links (such as internal markdown file references and specific sample repositories like the XR Museum Audio Tour). Additionally, the Android Dev Summit section was updated from a live event RSVP link to a YouTube playlist for rewatching recorded talks.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e8fc7a40_xr.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10T15:11:18Z",
     "commit_hash": "46ff6863",
     "entries": [

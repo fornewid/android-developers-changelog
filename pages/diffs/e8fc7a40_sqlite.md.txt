@@ -1,0 +1,385 @@
+diff --git a/docs/training/data-storage/sqlite.md b/docs/training/data-storage/sqlite.md
+index f10b5a37..de5bb87c 100644
+--- a/docs/training/data-storage/sqlite.md
++++ b/docs/training/data-storage/sqlite.md
+@@ -47,8 +47,6 @@ work harmoniously with the Android framework.
+ For example, the following contract defines the table name and column names for a
+ single table representing an RSS feed:
+ 
+-### Kotlin
+-
+ ```kotlin
+ object FeedReaderContract {
+     // Table contents are grouped together in an anonymous object.
+@@ -60,54 +58,22 @@ object FeedReaderContract {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-public final class FeedReaderContract {
+-    // To prevent someone from accidentally instantiating the contract class,
+-    // make the constructor private.
+-    private FeedReaderContract() {}
+-
+-    /* Inner class that defines the table contents */
+-    public static class FeedEntry implements BaseColumns {
+-        public static final String TABLE_NAME = "entry";
+-        public static final String COLUMN_NAME_TITLE = "title";
+-        public static final String COLUMN_NAME_SUBTITLE = "subtitle";
+-    }
+-}
+-```
+-
+ ## Create a database using a SQL helper
+ 
+ Once you have defined how your database looks, you should implement methods
+ that create and maintain the database and tables. Here are some typical
+ statements that create and delete a table:
+ 
+-### Kotlin
+-
+ ```kotlin
+ private const val SQL_CREATE_ENTRIES =
+-        "CREATE TABLE ${FeedEntry.TABLE_NAME} (" +
+-                "${BaseColumns._ID} INTEGER PRIMARY KEY," +
+-                "${FeedEntry.COLUMN_NAME_TITLE} TEXT," +
+-                "${FeedEntry.COLUMN_NAME_SUBTITLE} TEXT)"
++    "CREATE TABLE ${FeedEntry.TABLE_NAME} (" +
++        "${BaseColumns._ID} INTEGER PRIMARY KEY," +
++        "${FeedEntry.COLUMN_NAME_TITLE} TEXT," +
++        "${FeedEntry.COLUMN_NAME_SUBTITLE} TEXT)"
+ 
+ private const val SQL_DELETE_ENTRIES = "DROP TABLE IF EXISTS ${FeedEntry.TABLE_NAME}"
+ ```
+ 
+-### Java
+-
+-```java
+-private static final String SQL_CREATE_ENTRIES =
+-    "CREATE TABLE " + FeedEntry.TABLE_NAME + " (" +
+-    FeedEntry._ID + " INTEGER PRIMARY KEY," +
+-    FeedEntry.COLUMN_NAME_TITLE + " TEXT," +
+-    FeedEntry.COLUMN_NAME_SUBTITLE + " TEXT)";
+-
+-private static final String SQL_DELETE_ENTRIES =
+-    "DROP TABLE IF EXISTS " + FeedEntry.TABLE_NAME;
+-```
+-
+ Just like files that you save on the device's [internal
+ storage](https://developer.android.com/guide/topics/data/data-storage#filesInternal), Android stores your database in your app's private folder. Your data is
+ secure, because by default this area is not
+@@ -137,8 +103,6 @@ but they are not required.
+ For example, here's an implementation of `SQLiteOpenHelper` that
+ uses some of the commands shown above:
+ 
+-### Kotlin
+-
+ ```kotlin
+ class FeedReaderDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+     override fun onCreate(db: SQLiteDatabase) {
+@@ -146,7 +110,7 @@ class FeedReaderDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_
+     }
+     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+         // This database is only a cache for online data, so its upgrade policy is
+-        // to simply to discard the data and start over
++        // to simply to discard the data and start over.
+         db.execSQL(SQL_DELETE_ENTRIES)
+         onCreate(db)
+     }
+@@ -161,83 +125,32 @@ class FeedReaderDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-public class FeedReaderDbHelper extends SQLiteOpenHelper {
+-    // If you change the database schema, you must increment the database version.
+-    public static final int DATABASE_VERSION = 1;
+-    public static final String DATABASE_NAME = "FeedReader.db";
+-
+-    public FeedReaderDbHelper(Context context) {
+-        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+-    }
+-    public void onCreate(SQLiteDatabase db) {
+-        db.execSQL(SQL_CREATE_ENTRIES);
+-    }
+-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+-        // This database is only a cache for online data, so its upgrade policy is
+-        // to simply to discard the data and start over
+-        db.execSQL(SQL_DELETE_ENTRIES);
+-        onCreate(db);
+-    }
+-    public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+-        onUpgrade(db, oldVersion, newVersion);
+-    }
+-}
+-```
+-
+ To access your database, instantiate your subclass of
+ `SQLiteOpenHelper`:
+ 
+-### Kotlin
+-
+ ```kotlin
+ val dbHelper = FeedReaderDbHelper(context)
+ ```
+ 
+-### Java
+-
+-```java
+-FeedReaderDbHelper dbHelper = new FeedReaderDbHelper(getContext());
+-```
+-
+ ## Put information into a database
+ 
+ Insert data into the database by passing a `ContentValues`
+ object to the `insert()` method:
+ 
+-### Kotlin
+-
+ ```kotlin
+-// Gets the data repository in write mode
++// Gets the data repository in write mode.
+ val db = dbHelper.writableDatabase
+ 
+-// Create a new map of values, where column names are the keys
++// Create a new map of values, where column names are the keys.
+ val values = ContentValues().apply {
+     put(FeedEntry.COLUMN_NAME_TITLE, title)
+     put(FeedEntry.COLUMN_NAME_SUBTITLE, subtitle)
+ }
+ 
+-// Insert the new row, returning the primary key value of the new row
++// Insert the new row, returning the primary key value of the new row.
+ val newRowId = db?.insert(FeedEntry.TABLE_NAME, null, values)
+ ```
+ 
+-### Java
+-
+-```java
+-// Gets the data repository in write mode
+-SQLiteDatabase db = dbHelper.getWritableDatabase();
+-
+-// Create a new map of values, where column names are the keys
+-ContentValues values = new ContentValues();
+-values.put(FeedEntry.COLUMN_NAME_TITLE, title);
+-values.put(FeedEntry.COLUMN_NAME_SUBTITLE, subtitle);
+-
+-// Insert the new row, returning the primary key value of the new row
+-long newRowId = db.insert(FeedEntry.TABLE_NAME, null, values);
+-```
+-
+ The first argument for `insert()`
+ is the table name.
+ 
+@@ -261,8 +174,6 @@ and `update()`, except the column list
+ defines the data you want to fetch (the "projection"), rather than the data to insert. The results
+ of the query are returned to you in a `Cursor` object.
+ 
+-### Kotlin
+-
+ ```kotlin
+ val db = dbHelper.readableDatabase
+ 
+@@ -270,56 +181,24 @@ val db = dbHelper.readableDatabase
+ // you will actually use after this query.
+ val projection = arrayOf(BaseColumns._ID, FeedEntry.COLUMN_NAME_TITLE, FeedEntry.COLUMN_NAME_SUBTITLE)
+ 
+-// Filter results WHERE "title" = 'My Title'
++// Filter results WHERE "title" = 'My Title'.
+ val selection = "${FeedEntry.COLUMN_NAME_TITLE} = ?"
+ val selectionArgs = arrayOf("My Title")
+ 
+-// How you want the results sorted in the resulting Cursor
++// How you want the results sorted in the resulting Cursor.
+ val sortOrder = "${FeedEntry.COLUMN_NAME_SUBTITLE} DESC"
+ 
+ val cursor = db.query(
+-        FeedEntry.TABLE_NAME,   // The table to query
+-        projection,             // The array of columns to return (pass null to get all)
+-        selection,              // The columns for the WHERE clause
+-        selectionArgs,          // The values for the WHERE clause
+-        null,                   // don't group the rows
+-        null,                   // don't filter by row groups
+-        sortOrder               // The sort order
++    FeedEntry.TABLE_NAME, // The table to query.
++    projection, // The array of columns to return (pass null to get all).
++    selection, // The columns for the WHERE clause.
++    selectionArgs, // The values for the WHERE clause.
++    null, // don't group the rows.
++    null, // don't filter by row groups.
++    sortOrder // The sort order.
+ )
+ ```
+ 
+-### Java
+-
+-```java
+-SQLiteDatabase db = dbHelper.getReadableDatabase();
+-
+-// Define a projection that specifies which columns from the database
+-// you will actually use after this query.
+-String[] projection = {
+-    BaseColumns._ID,
+-    FeedEntry.COLUMN_NAME_TITLE,
+-    FeedEntry.COLUMN_NAME_SUBTITLE
+-    };
+-
+-// Filter results WHERE "title" = 'My Title'
+-String selection = FeedEntry.COLUMN_NAME_TITLE + " = ?";
+-String[] selectionArgs = { "My Title" };
+-
+-// How you want the results sorted in the resulting Cursor
+-String sortOrder =
+-    FeedEntry.COLUMN_NAME_SUBTITLE + " DESC";
+-
+-Cursor cursor = db.query(
+-    FeedEntry.TABLE_NAME,   // The table to query
+-    projection,             // The array of columns to return (pass null to get all)
+-    selection,              // The columns for the WHERE clause
+-    selectionArgs,          // The values for the WHERE clause
+-    null,                   // don't group the rows
+-    null,                   // don't filter by row groups
+-    sortOrder               // The sort order
+-    );
+-```
+-
+ The third and fourth arguments (`selection` and `selectionArgs`) are
+ combined to create a WHERE clause. Because the arguments are provided separately from the selection
+ query, they are escaped before being combined. This makes your selection statements immune to SQL
+@@ -340,8 +219,6 @@ to release its resources.
+ For example, the following shows how to get all the item IDs stored in a cursor
+ and add them to a list:
+ 
+-### Kotlin
+-
+ ```kotlin
+ val itemIds = mutableListOf<Long>()
+ with(cursor) {
+@@ -353,18 +230,6 @@ with(cursor) {
+ cursor.close()
+ ```
+ 
+-### Java
+-
+-```java
+-List itemIds = new ArrayList<>();
+-while(cursor.moveToNext()) {
+-  long itemId = cursor.getLong(
+-      cursor.getColumnIndexOrThrow(FeedEntry._ID));
+-  itemIds.add(itemId);
+-}
+-cursor.close();
+-```
+-
+ ## Delete information from a database
+ 
+ To delete rows from a table, you need to provide selection criteria that
+@@ -377,8 +242,6 @@ tests. The arguments are values to test against that are bound into the clause.
+ Because the result isn't handled the same as a regular SQL statement, it is
+ immune to SQL injection.
+ 
+-### Kotlin
+-
+ ```kotlin
+ // Define 'where' part of query.
+ val selection = "${FeedEntry.COLUMN_NAME_TITLE} LIKE ?"
+@@ -388,17 +251,6 @@ val selectionArgs = arrayOf("MyTitle")
+ val deletedRows = db.delete(FeedEntry.TABLE_NAME, selection, selectionArgs)
+ ```
+ 
+-### Java
+-
+-```java
+-// Define 'where' part of query.
+-String selection = FeedEntry.COLUMN_NAME_TITLE + " LIKE ?";
+-// Specify arguments in placeholder order.
+-String[] selectionArgs = { "MyTitle" };
+-// Issue SQL statement.
+-int deletedRows = db.delete(FeedEntry.TABLE_NAME, selection, selectionArgs);
+-```
+-
+ 
+ The return value for the `delete()` method
+ indicates the number of rows that were deleted from the database.
+@@ -412,46 +264,24 @@ Updating the table combines the `ContentValues` syntax of
+ `insert()` with the `WHERE` syntax
+ of `delete()`.
+ 
+-### Kotlin
+-
+ ```kotlin
+ val db = dbHelper.writableDatabase
+ 
+-// New value for one column
++// New value for one column.
+ val title = "MyNewTitle"
+ val values = ContentValues().apply {
+     put(FeedEntry.COLUMN_NAME_TITLE, title)
+ }
+ 
+-// Which row to update, based on the title
++// Which row to update, based on the title.
+ val selection = "${FeedEntry.COLUMN_NAME_TITLE} LIKE ?"
+ val selectionArgs = arrayOf("MyOldTitle")
+ val count = db.update(
+-        FeedEntry.TABLE_NAME,
+-        values,
+-        selection,
+-        selectionArgs)
+-```
+-
+-### Java
+-
+-```java
+-SQLiteDatabase db = dbHelper.getWritableDatabase();
+-
+-// New value for one column
+-String title = "MyNewTitle";
+-ContentValues values = new ContentValues();
+-values.put(FeedEntry.COLUMN_NAME_TITLE, title);
+-
+-// Which row to update, based on the title
+-String selection = FeedEntry.COLUMN_NAME_TITLE + " LIKE ?";
+-String[] selectionArgs = { "MyOldTitle" };
+-
+-int count = db.update(
+-    FeedReaderDbHelper.FeedEntry.TABLE_NAME,
++    FeedEntry.TABLE_NAME,
+     values,
+     selection,
+-    selectionArgs);
++    selectionArgs
++)
+ ```
+ 
+ 
+@@ -466,8 +296,6 @@ expensive to call when the database is closed, you should leave your database co
+ open for as long as you possibly need to access it. Typically, it is optimal to close the database
+ in the `onDestroy()` of the calling Activity.
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun onDestroy() {
+     dbHelper.close()
+@@ -475,16 +303,6 @@ override fun onDestroy() {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-protected void onDestroy() {
+-    dbHelper.close();
+-    super.onDestroy();
+-}
+-```
+-
+ ## Debug your database
+ 
+ The Android SDK includes a `sqlite3` shell tool that lets you browse

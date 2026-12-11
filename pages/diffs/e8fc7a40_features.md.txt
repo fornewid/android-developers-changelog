@@ -1,0 +1,114 @@
+diff --git a/docs/studio/preview/features.md b/docs/studio/preview/features.md
+index 48e7e41d..5880208b 100644
+--- a/docs/studio/preview/features.md
++++ b/docs/studio/preview/features.md
+@@ -42,8 +42,7 @@ respective channels.
+ 
+ Each preview version of Android Studio is published alongside a corresponding
+ version of the Android Gradle plugin (AGP). Preview versions of Studio should
+-work with any
+-[compatible](https://developer.android.com/studio/releases.md.txt#android_gradle_plugin_and_android_studio_compatibility)
++work with any [compatible](https://developer.android.com/studio/releases.md.txt#android_gradle_plugin_and_android_studio_compatibility)
+ stable version of AGP. However, if you're using a preview version of AGP, you
+ must use the corresponding preview version of Studio (for example, Android
+ Studio Chipmunk Canary 7 with AGP 7.2.0-alpha07). Attempts to use divergent
+@@ -62,15 +61,6 @@ The following are new features in Android Studio Stingray 1.
+ To see what's been fixed in this version of Android Studio, see the [closed
+ issues](https://developer.android.com/studio/releases/fixed-bugs/studio/2026.3.1).
+ 
+-### Test suites in the Android Gradle plugin
+-
+-Group unit tests, instrumented tests, asset tests, or mixed combinations into
+-named test suites using the AGP `testOptions` DSL. Each suite defines its own
+-source sets, dependencies, JUnit Platform test engines, and target build
+-variants. For more information, see [Test suites in the Android Gradle
+-plugin](https://developer.android.com/studio/preview/test-suites), [Unit test suites](https://developer.android.com/studio/preview/unit-test-suites.md.txt), and [Instrumented
+-test suites](https://developer.android.com/studio/preview/instrumented-test-suites).
+-
+ ### Compose Preview Screenshot Testing tool
+ 
+ Use the Compose Preview Screenshot Testing tool to test your Compose UIs and
+@@ -88,11 +78,12 @@ prediction. This lets you balance quality, speed, and quota usage across
+ features.
+ ![](https://developer.android.com/static/studio/preview/images/model-assignment.png) Model Assignment settings in Android Studio.
+ 
+-To configure this, go to **File** (**Android Studio** on macOS) **\> Settings \> Tools \>
+-AI \> Model Providers** , select the **Model Assignment** tab, and use the dropdowns
+-to assign a model to each feature category. You can also change the model directly
+-from the model selector dropdown in the Agent Mode panel---the Model Assignment
+-settings for **Thinking** features will automatically update to reflect your selection.
++To configure this, go to **File** (**Android Studio** on macOS) **\> Settings \>
++Tools \> AI \> Model Providers** , select the **Model Assignment** tab, and use the
++dropdowns to assign a model to each feature category. You can also change the
++model directly from the model selector drop-down in the Agent Mode panel---the
++Model Assignment settings for **Thinking** features will automatically update to
++reflect your selection.
+ 
+ ### Publish to Google Play for testing
+ 
+@@ -126,6 +117,47 @@ Sampling** , and **Java/Kotlin Method Recording** is now **Method Trace**.
+ To learn more, see [Profile your app performance](https://developer.android.com/studio/profile.md.txt). If you have
+ feedback or encounter issues, [report a bug](https://developer.android.com/studio/report-bugs.md.txt).
+ 
++### Find and add icons with the Icon Widget
++
++![](https://developer.android.com/static/studio/releases/assistant/images/icon-widget.png)
++
++You can now ask the agent in Android Studio to find and add icons for you.
++Describe the icon you need, by name or by what it's for, and the agent first
++checks your project's existing resources for a match. If there isn't one, it
++searches the Material Symbols library and shows you a set of options to choose
++from directly in the chat. The selected icon is added to your project as an
++optimized Kotlin ImageVector for Compose, or as an XML vector drawable, placed
++in the right package and file following your project's conventions and tracked
++in the Changes drawer so you can review or revert it.
++
++### Visualize the Navigation 3 back stack
++
++![](https://developer.android.com/static/studio/releases/assistant/images/vis-nav3.png)
++
++You can now see your app's Navigation 3 back stack directly in Android Studio.
++To visualize in Interactive Preview without deploying to a device, open the
++navigation panel on any Compose Preview that uses NavDisplay to see the live
++back stack with the current destination marked, updating as you tap through the
++UI.
++
++In Layout Inspector, selecting a NavDisplay in the Component Tree shows a Back
++stack section in the Properties panel that lists each destination and its
++arguments, updating as you navigate the running app. This makes it easier to
++spot navigation loops, unexpected stack growth, and incorrect back destinations
++while you develop.
++
++### AGP test suites and unified reports
++
++Group unit tests, instrumented tests, asset tests, or mixed combinations into
++named test suites using the AGP `testOptions` DSL. Each suite defines its own
++source sets, dependencies, JUnit Platform test engines, and target build
++variants. For more information, see [Test suites in the Android Gradle
++plugin](https://developer.android.com/studio/preview/test-suites), [Unit test suites](https://developer.android.com/studio/preview/unit-test-suites.md.txt), and [Instrumented
++test suites](https://developer.android.com/studio/preview/instrumented-test-suites).
++
++This feature also lets you view [unified test reports](https://developer.android.com/studio/test/command-line.md.txt#view-test-reports) and
++[unified code coverage reports](https://developer.android.com/studio/test/coverage-report.md.txt#unified).
++
+ ### Faster project opening with Phased Sync
+ 
+ Starting with Android Studio Stingray 1, Phased Sync incrementally sets up
+@@ -134,4 +166,14 @@ waiting for Gradle sync to finish, Android Studio receives project information
+ as it becomes available. You can start navigating code, using code completion,
+ and working on your project while the remaining sync phases run in the
+ background. This approach reduces wait times, especially for large multi-module
+-projects.
+\ No newline at end of file
++projects.
++
++### Better error recovery with Resilient Sync
++
++Starting with Android Studio Stingray 1, Resilient Sync allows partial project
++imports. Instead of aborting the entire sync on a configuration or dependency
++failure affecting a Gradle project, Android Studio continues importing
++unaffected projects and preserves source roots for partially configured ones.
++You can keep navigating code, using code completion, and editing your IDE
++project while fixing the errors reported in the Sync tool window. Resilient Sync
++requires Gradle 9.7 or higher with Phased Sync enabled.
+\ No newline at end of file

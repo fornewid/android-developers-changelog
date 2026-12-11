@@ -1,0 +1,472 @@
+diff --git a/docs/topic/performance/app-optimization/add-keep-rules.md b/docs/topic/performance/app-optimization/add-keep-rules.md
+index 1fcb8932..beb4e911 100644
+--- a/docs/topic/performance/app-optimization/add-keep-rules.md
++++ b/docs/topic/performance/app-optimization/add-keep-rules.md
+@@ -10,7 +10,7 @@ and then members---methods, constructors, or fields---within that class to prese
+ The general syntax for a keep rule is as follows:
+ 
+ 
+-    -https://developer.android.com/topic/performance/app-optimization/add-keep-rules#keep-option[,https://developer.android.com/topic/performance/app-optimization/add-keep-rules#keep-option-modifier,<keep_option_modifier_2>,...] https://developer.android.com/topic/performance/app-optimization/add-keep-rules#class-spec
++    -<keep_option>[,<keep_option_modifier_1>,<keep_option_modifier_2>,...] <class_specification>
+ 
+ The following is an example of a keep rule that uses `keepclassmembers` as the
+ keep option, `allowoptimization` as the modifier, and keeps
+@@ -21,7 +21,7 @@ keep option, `allowoptimization` as the modifier, and keeps
+     }
+ 
+ > [!NOTE]
+-> **Note:** Apart from rules that specify items that must be kept, R8 also lets you configure additional rules that impact the optimization. For more information, see [Additional rule types](https://developer.android.com/topic/performance/app-optimization/additional-rule-types), [Troubleshooting rules](https://developer.android.com/topic/performance/app-optimization/troubleshooting-rules), and [Global options](https://developer.android.com/topic/performance/app-optimization/global-options).
++> **Note:** Apart from rules that specify items that must be kept, R8 also lets you configure additional rules that impact the optimization. For more information, see [Additional rule types](https://developer.android.com/topic/performance/app-optimization/additional-rule-types.md.txt), [Troubleshooting rules](https://developer.android.com/topic/performance/app-optimization/troubleshooting-rules.md.txt), and [Global options](https://developer.android.com/topic/performance/app-optimization/global-options.md.txt).
+ 
+ ## Keep option
+ 
+@@ -35,7 +35,7 @@ The following table describes these keep options:
+ | **Keep option** | **Description** |
+ |---|---|
+ | `keepclassmembers` | Preserves specified members only if R8 doesn't remove the class that contains them. |
+-| `keep` | Preserves specified classes and the specified members (fields and methods), preventing them from being optimized. **Note** : `keep` should generally only be used with [keep option modifiers](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#keep-option-modifier) because `keep` by itself prevents optimizations of any kind from happening on matched classes. |
++| `keep` | Preserves specified classes and the specified members (fields and methods), preventing them from being optimized. **Note** : `keep` should generally only be used with [keep option modifiers](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#keep-option-modifier) because `keep` by itself prevents optimizations of any kind from happening on matched classes. |
+ | `keepclasseswithmembers` | Preserves a class and its specified members only if the class has all of the members from the class specification. |
+ | `keepclassmembernames` | Prevents the renaming of specified class members, but does not prevent the class or its members from being removed. **Note:** The meaning of this option is often misunderstood; consider using the equivalent `-keepclassmembers,allowshrinking` instead. |
+ | `keepnames` | Prevents the renaming of classes and their members, but it does not prevent them from being removed entirely if they are deemed unused. **Note:** The meaning of this option is often misunderstood; consider using the equivalent `-keep,allowshrinking` instead. |
+@@ -93,7 +93,7 @@ The following example shows how you should specify the `MaterialButton` class:
+ - Correct: `com.google.android.material.button.MaterialButton`
+ - Incorrect: `MaterialButton`
+ 
+-Class specifications also [specify the members](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#member-spec) within a class that should be
++Class specifications also [specify the members](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#member-spec) within a class that should be
+ kept. For example, the following rule keeps the `MyClass` class and the
+ `someSpecificMethod()` method:
+ 
+@@ -102,30 +102,31 @@ kept. For example, the following rule keeps the `MyClass` class and the
+     }
+ 
+ > [!IMPORTANT]
+-> **Important:** If you don't specify members, R8 implicitly changes the rule to keep the default constructor for the class. For more information, see [Omitting the member specification](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#omit-member-spec). It is recommended to [specify members](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#member-spec) in your keep rules.
++> **Important:** Starting in Android Gradle Plugin (AGP) 9.0 (with R8 full mode and `android.r8.strictFullModeForKeepRules=true` enabled by default), omitting the member specification keeps only the class itself and no longer implicitly keeps its default constructor (`void <init>();`). Always [specify members](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#member-spec) explicitly when constructors or methods are invoked reflectively. For version details, see [Omit the member specification](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#omit-member-spec).
+ 
+ ### Specify classes based on annotations
+ 
+-To specify classes based on their annotations, prefix the annotation's fully
+-qualified Java name with an `@` symbol. For example:
++To specify classes based on their annotations, place `@` and the annotation's
++fully qualified Java name before the `class` keyword. For example:
+ 
+-    -keep class @com.example.MyAnnotation com.example.MyClass
++    -keep @com.example.MyAnnotation class com.example.MyClass
+ 
+-If a keep rule has more than one annotation, it keeps classes that have all of
+-the listed annotations. You can list multiple annotations, but the rule applies
+-only if the class has every listed annotation. For example, the following rule
+-keeps all the classes annotated by both `Annotation1` and `Annotation2`.
++If a keep rule lists more than one annotation, it matches classes annotated
++with every listed annotation. For example, the following rule keeps all classes
++annotated with both `Annotation1` and `Annotation2`:
+ 
+-    -keep class @com.example.Annotation1 @com.example.Annotation2 *
++    -keep @com.example.Annotation1 @com.example.Annotation2 class *
+ 
+ ### Specify subclasses and implementations
+ 
+-To target a subclass, or class that implements an interface, use `extend` and
+-`implements`, respectively.
++To target a subclass, or a class that implements an interface, use `extends`
++and `implements`, respectively.
+ 
+ For example, if you have class `Bar` with subclass `Foo` as follows:
+ 
+-    class Foo : Bar()
++```kotlin
++class Foo : Bar()
++```
+ 
+ The following keep rule preserves all the subclasses of `Bar`. Note that the
+ keep rule doesn't include the superclass `Bar` itself.
+@@ -134,7 +135,9 @@ keep rule doesn't include the superclass `Bar` itself.
+ 
+ If you have class `Foo` that implements the interface `Bar`:
+ 
+-    class Foo : Bar
++```kotlin
++class Foo : Bar
++```
+ 
+ The following keep rule preserves all classes that implement `Bar`. Note that
+ the keep rule doesn't include the interface `Bar` itself.
+@@ -155,7 +158,7 @@ package and its sub-packages, and all the public and protected members in these
+ classes.
+ 
+ > [!NOTE]
+-> **Note:** [Package-wide keep rules should only be used temporarily](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally#use-package-wide) when enabling R8.
++> **Note:** [Package-wide keep rules should only be used temporarily](https://developer.android.com/topic/performance/app-optimization/adopt-optimizations-incrementally.md.txt#use-package-wide) when enabling R8.
+ 
+     -keep public class com.example.api.** { public protected *; }
+ 
+@@ -177,11 +180,13 @@ Use the following guidelines to keep such fields.
+ - To keep an `internal` class, method or field, treat it as public. For
+   example, consider the following Kotlin source:
+ 
+-      package com.example
+-      internal class ImportantInternalClass {
+-        internal val f: Int
+-        internal fun m() {}
+-      }
++  ```kotlin
++  package com.example
++  internal class ImportantInternalClass {
++    internal val f: Int
++    internal fun m() {}
++  }
++  ```
+ 
+   The `internal` classes, methods and fields are `public` in the `.class`
+   files produced by the Kotlin compiler, so you must use the `public` keyword
+@@ -198,15 +203,17 @@ Use the following guidelines to keep such fields.
+   For example, consider a concrete real-world repository class defined in
+   Kotlin as follows:
+ 
+-      package com.example.repository
++  ```kotlin
++  package com.example.repository
+ 
+-      import com.example.model.User
++  import com.example.model.User
+ 
+-      class UserRepository {
+-          suspend fun fetchUser(id: String): User {
+-              // Implementation details...
+-          }
++  class UserRepository {
++      suspend fun fetchUser(id: String): User {
++          // Implementation details...
+       }
++  }
++  ```
+ 
+   When the Kotlin compiler compiles this class into bytecode, `suspend`
+   functions undergo a Continuation-Passing Style (CPS) transformation. The
+@@ -216,7 +223,9 @@ Use the following guidelines to keep such fields.
+ 
+   The compiled method signature in the bytecode appears as follows:
+ 
+-      public final Object fetchUser(String id, Continuation<? super User> continuation);
++  ```java
++  public final Object fetchUser(String id, Continuation<? super User> continuation);
++  ```
+ 
+   To write a keep rule for this function, you cannot use the Kotlin `suspend`
+   syntax. Instead, you must match the compiled bytecode signature
+@@ -256,7 +265,7 @@ annotations. For example, to keep methods and fields annotated with
+ You can combine this with class-level annotation matching for powerful, targeted
+ rules:
+ 
+-    -keep class @com.example.ClassAnnotation * {
++    -keep @com.example.ClassAnnotation class * {
+       @com.example.MethodAnnotation <methods>;
+       @com.example.FieldAnnotation <fields>;
+     }
+@@ -270,12 +279,12 @@ an explicit link between your code and your keep rules and often leads to more
+ robust configurations. The `androidx.annotation` annotation library, for
+ example, uses this mechanism.
+ 
+-For reflection in your own code, you can also use [Jetpack Keep](https://developer.android.com/topic/performance/app-optimization/jetpack-keep-annotations).
++For reflection in your own code, you can also use [Jetpack Keep](https://developer.android.com/topic/performance/app-optimization/jetpack-keep-annotations.md.txt).
+ Instead of writing keep rules that target annotations, you annotate your code,
+ and a Gradle plugin generates the keep rules for you.
+ 
+ > [!NOTE]
+-> **Note:** You can also use [wildcards](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#wildcards) and [access specifiers](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#access-modifier) while specifying members in keep rules.
++> **Note:** You can also use [wildcards](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#wildcards) and [access specifiers](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#access-modifier) while specifying members in keep rules.
+ 
+ ### Methods
+ 
+@@ -299,7 +308,7 @@ follows:
+     }
+ 
+ To learn more about how to specify types for return types and parameter types,
+-see [Types](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#types).
++see [Types](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#types).
+ 
+ ### Constructors
+ 
+@@ -309,8 +318,8 @@ in the member specification for a keep rule is as follows:
+     [<access_modifier>] <init>(parameter_types);
+ 
+ For example, the following keep rule keeps a constructor for a
+-[UI state holder](https://developer.android.com/topic/architecture/ui-layer/stateholders) that
+-takes a [repository](https://developer.android.com/topic/architecture/data-layer#architecture) instance.
++[UI state holder](https://developer.android.com/topic/architecture/ui-layer/stateholders.md.txt) that
++takes a [repository](https://developer.android.com/topic/architecture/data-layer.md.txt#architecture) instance.
+ 
+     -keep class com.example.ui.state.UserViewModel {
+         public <init>(com.example.repository.UserDataRepository);
+@@ -348,7 +357,7 @@ follows:
+ 
+ This section describes how to specify return types, parameter types, and field
+ types in keep rule member specifications. Remember to use the
+-[generated Java names](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#inspect-java-names) to specify types if they're different from the Kotlin
++[generated Java names](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#inspect-java-names) to specify types if they're different from the Kotlin
+ source code.
+ 
+ #### Primitive types
+@@ -377,13 +386,15 @@ learn more about how generic types are changed, see [Type erasure](https://kotli
+ For example, if you have the following code with an unbounded generic type
+ defined in `Box.kt`:
+ 
+-    package com.myapp.data
++```kotlin
++package com.myapp.data
+ 
+-    class Box<T>(val item: T) {
+-        fun getItem(): T {
+-            return item
+-        }
++class Box<T>(val item: T) {
++    fun getItem(): T {
++        return item
+     }
++}
++```
+ 
+ After type erasure, the `T` is replaced by `Object`. To keep the class
+ constructor and method, your rule must use `java.lang.Object` in place of the
+@@ -393,23 +404,25 @@ An example keep rule would be as follows:
+ 
+     # Keep the constructor and methods of the Box class.
+     -keep class com.myapp.data.Box {
+-        public init(java.lang.Object);
++        public <init>(java.lang.Object);
+         public java.lang.Object getItem();
+     }
+ 
+ If you have the following code with a bounded generic type in `NumberBox.kt`:
+ 
+-    package com.myapp.data
++```kotlin
++package com.myapp.data
+ 
+-    // T is constrained to be a subtype of Number
+-    class NumberBox<T : Number>(val number: T)
++// T is constrained to be a subtype of Number
++class NumberBox<T : Number>(val number: T)
++```
+ 
+ In this case, type erasure replaces `T` with its bound, `java.lang.Number`.
+ 
+ An example keep rule would be as follows:
+ 
+     -keep class com.myapp.data.NumberBox {
+-        public init(java.lang.Number);
++        public <init>(java.lang.Number);
+     }
+ 
+ When using app-specific generic types as a base class, it's necessary to
+@@ -417,13 +430,15 @@ include keep rules for the base classes as well.
+ 
+ For example, for the following code:
+ 
+-    package com.myapp.data
++```kotlin
++package com.myapp.data
+ 
+-    data class UnpackOptions(val useHighPriority: Boolean)
++data class UnpackOptions(val useHighPriority: Boolean)
+ 
+-    // The generic Box class with UnpackOptions as the bounded type
+-    class Box<T: UnpackOptions>(val item: T) {
+-    }
++// The generic Box class with UnpackOptions as the bounded type
++class Box<T: UnpackOptions>(val item: T) {
++}
++```
+ 
+ You can use a keep rule with `includedescriptorclasses` to preserve both the
+ `UnpackOptions` class and `Box` class method with a single rule as follows:
+@@ -440,22 +455,24 @@ generic types are erased, a parameter like `List<Product>` is seen as
+ For example, if you have a utility class with a function that processes a list
+ of `Product` objects as follows:
+ 
+-    package com.myapp.utils
++```kotlin
++package com.myapp.utils
+ 
+-    import com.myapp.data.Product
+-    import android.util.Log
++import com.myapp.data.Product
++import android.util.Log
+ 
+-    class DataProcessor {
+-        // This is the function we want to keep
+-        fun processProducts(products: List<Product>) {
+-            Log.d("DataProcessor", "Processing ${products.size} products.")
+-            // Business logic ...
+-        }
++class DataProcessor {
++    // This is the function we want to keep
++    fun processProducts(products: List<Product>) {
++        Log.d("DataProcessor", "Processing ${products.size} products.")
++        // Business logic ...
+     }
++}
+ 
+-    // The data class used in the list (from the previous example)
+-    package com.myapp.data
+-    data class Product(val id: String, val name: String)
++// The data class used in the list (from the previous example)
++package com.myapp.data
++data class Product(val id: String, val name: String)
++```
+ 
+ You could use the following keep rule to protect only the `processProducts`
+ function:
+@@ -474,13 +491,15 @@ of the array. This applies to both class types and primitive types.
+ 
+ For example, if you have the following code:
+ 
+-    package com.example.data
++```kotlin
++package com.example.data
+ 
+-    class ImageProcessor {
+-      fun process(): ByteArray {
+-        // process image to return a byte array
+-      }
+-    }
++class ImageProcessor {
++  fun process(): ByteArray {
++    // process image to return a byte array
++  }
++}
++```
+ 
+ You could use the following keep rule:
+ 
+@@ -496,10 +515,12 @@ following:
+ 
+     -keep class com.myapp.MyClass { *; }
+ 
+-To preserve only the class, along with its default constructor, but not other
+-members, use the following:
++To preserve only the class and its no-argument constructor, specify `<init>();`
++explicitly:
+ 
+-    -keep class com.myapp.MyClass
++    -keep class com.myapp.MyClass {
++        void <init>();
++    }
+ 
+ It is recommended that you always specify some members. For example, the
+ following example keeps the public field `text` and the public method
+@@ -518,17 +539,19 @@ To keep all public fields and public methods, see the following example:
+ 
+ ### Omit the member specification
+ 
+-Omitting the member specification causes R8 to keep the default constructor for
+-the class.
++In AGP 9.0 and higher (`android.r8.strictFullModeForKeepRules=true` by default
++in R8 full mode), omitting the member specification (`-keep class
++com.example.MyClass` or `-keep class com.example.MyClass {}`) keeps only the
++`MyClass` type itself and does *not* keep its default constructor. To preserve
++the default constructor for reflection, declare `void <init>();` explicitly:
+ 
+-For example, if you write either `-keep class com.example.MyClass` or
+-`-keep class com.example.MyClass {}`, R8 treats them as if you wrote the
+-following:
+-
+-    -keep class com.example.MyClass{
++    -keep class com.example.MyClass {
+       void <init>();
+     }
+ 
++> [!NOTE]
++> **Note:** In AGP 8.x (or when `android.enableR8.fullMode=false` or `android.r8.strictFullModeForKeepRules=false`), R8 implicitly expands `-keep class com.example.MyClass` to include `void <init>();`.
++
+ ### Negate member name patterns
+ 
+ Starting with Android Gradle Plugin (AGP) 9.2.0, you can negate member
+@@ -552,17 +575,19 @@ To keep all public methods in `com.example.MyClass` except those ending with
+ ## Package-level functions
+ 
+ To reference a Kotlin function that's defined outside of a class (commonly
+-called top level functions), make sure to use the [generated Java name](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#inspect-java-names) for
++called top level functions), make sure to use the [generated Java name](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#inspect-java-names) for
+ the class implicitly added by the Kotlin compiler. The class name is the Kotlin
+ filename with `Kt` appended. For example, if you have a Kotlin file called
+ `MyClass.kt` defined as follows:
+ 
+-    package com.example.myapp.utils
++```kotlin
++package com.example.myapp.utils
+ 
+-    // A top-level function not inside a class
+-    fun isEmailValid(email: String): Boolean {
+-        return email.contains("@")
+-    }
++// A top-level function not inside a class
++fun isEmailValid(email: String): Boolean {
++    return email.contains("@")
++}
++```
+ 
+ To write a keep rule for the `isEmailValid` function, the class specification
+ needs to target the generated class `MyClassKt`:
+@@ -592,11 +617,13 @@ Here are some examples of how to use the special wildcards:
+   them all. For example, this `DataStore` class has multiple `setValue`
+   methods:
+ 
+-      class DataStore {
+-          fun setValue(key: String, value: Int) { ... }
+-          fun setValue(key: String, value: Boolean) { ... }
+-          fun setValue(key: String, value: Float) { ... }
+-      }
++  ```kotlin
++  class DataStore {
++      fun setValue(key: String, value: Int) { ... }
++      fun setValue(key: String, value: Boolean) { ... }
++      fun setValue(key: String, value: Float) { ... }
++  }
++  ```
+ 
+   The following keep rule keeps all the methods:
+ 
+@@ -608,9 +635,11 @@ Here are some examples of how to use the special wildcards:
+   to write a keep rule that keeps them all. For example, if you have the
+   following classes:
+ 
+-      com.example.models.UserV1 {...}
+-      com.example.models.UserV2 {...}
+-      com.example.models.UserV3 {...}
++  ```kotlin
++  com.example.models.UserV1 {...}
++  com.example.models.UserV2 {...}
++  com.example.models.UserV3 {...}
++  ```
+ 
+   The following keep rule keeps all of the classes:
+ 
+@@ -624,9 +653,9 @@ Here are some examples of how to use the special wildcards:
+ - If you use \* by itself, it acts as an alias for \*\*. For example, the
+   following keep rules are equivalent:
+ 
+-      -keepclasseswithmembers class * { public static void main(java.lang.String[];) }
++      -keepclasseswithmembers class * { public static void main(java.lang.String[]); }
+ 
+-      -keepclasseswithmembers class ** { public static void main(java.lang.String[];) }
++      -keepclasseswithmembers class ** { public static void main(java.lang.String[]); }
+ 
+ ## Conditional keep rules
+ 
+@@ -730,10 +759,10 @@ need it.
+ 
+ When writing keep rules, you must specify classes and other reference types
+ using their names after they're compiled into Java bytecode (see
+-[Class specification](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#class-spec) and [Types](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#types) for examples). To check what the
++[Class specification](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#class-spec) and [Types](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#types) for examples). To check what the
+ generated Java names for your code are, use either of the following tools in
+ Android Studio:
+ 
+-- [APK Analyzer](https://developer.android.com/studio/debug/apk-analyzer#show_bytecode_find_usages_and_generate_keep_rule)
++- [APK Analyzer](https://developer.android.com/studio/debug/apk-analyzer.md.txt#show_bytecode_find_usages_and_generate_keep_rule)
+ - With the Kotlin source file open, inspect the bytecode by going to **Tools \>
+   Kotlin \> Show Kotlin Bytecode \> Decompile**.
+\ No newline at end of file

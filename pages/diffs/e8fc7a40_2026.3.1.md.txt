@@ -1,0 +1,19 @@
+diff --git a/docs/studio/releases/fixed-bugs/studio/2026.3.1.md b/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
+index 1034e79d..d8a936e2 100644
+--- a/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
++++ b/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
+@@ -6,6 +6,14 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/studio/releases/llms.txt
+ 
++### Android Studio Stingray 1 \| 2026.3.1 Canary 6
++
++**Released together with:**
++
++- Android Gradle Plugin 9.6.0-alpha09
++
++Fixed Issues **Android Gradle Plugin** [Issue #586898549](https://issuetracker.google.com/issues/586898549) \[AGP 10.0\] Make AGP's R8 metadata file available through the public Variant/Artifacts API [Issue #539890513](https://issuetracker.google.com/issues/539890513) My build just stopped **Compose Preview** [Issue #454667750](https://issuetracker.google.com/issues/454667750) Compose Preview: FontWeight does not apply to CJK (Chinese/Japanese/Korean) characters **Compose Preview Screenshot Testing** [Issue #574114174](https://issuetracker.google.com/issues/574114174) Compose Screenshot Testing: support parallel validation to utilize multicore CPUs [Issue #574322345](https://issuetracker.google.com/issues/574322345) Screenshot validation worker's native memory grows with every preview until the JVM exits (b/469819154's fix covered Java heap only) **Layout and Resource Editing** [Issue #150151293](https://issuetracker.google.com/issues/150151293) Layout preview trouble with TextClock object **Translations Editor** [Issue #566265245](https://issuetracker.google.com/issues/566265245) Android Studio is getting worse and worse.
++
+ ### Android Studio Stingray 1 \| 2026.3.1 Canary 5
+ 
+ **Released together with:**

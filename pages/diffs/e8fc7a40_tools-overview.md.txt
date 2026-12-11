@@ -1,0 +1,51 @@
+diff --git a/docs/topic/performance/memory/guide/tools-overview.md b/docs/topic/performance/memory/guide/tools-overview.md
+index fc3b7ef6..a199540b 100644
+--- a/docs/topic/performance/memory/guide/tools-overview.md
++++ b/docs/topic/performance/memory/guide/tools-overview.md
+@@ -66,7 +66,7 @@ the high SwapPss):
+   the `Native Heap` and `Dalvik Heap` have been moved to ZRAM.
+ 
+ - **Key Point** : The **Java Heap** and **Native Heap** values in the
+-  "App Summary"section represent **resident** (physical) memory. If an
++  "App Summary" section represent **resident** (physical) memory. If an
+   application's memory has been compressed into ZRAM, these specific summary
+   values may appear much lower than expected. Always check the
+   **TOTAL SWAP PSS** or the detailed `SwapPss` column to get the full picture.
+@@ -238,11 +238,10 @@ For a much more detailed breakdown of a process's memory mappings, use
+ `showmap`. This tool reads from `/proc/<pid>/smaps`.
+ 
+ > [!NOTE]
+-> **Note:** To run this command, you must build your app with `<profileable
+-> android:shell="true"/>` or `<debuggable>`.
++> **Note:** On `user` builds, `showmap` requires `android:debuggable="true"` on `<application>` and must run through `run-as` (on `userdebug` or `eng` builds, you can run `adb shell showmap` directly after `adb root`).
+ 
+ ```bash
+-adb shell showmap <pid>
++adb shell run-as <package> showmap <pid>
+ ```
+ 
+ `showmap` lists every memory map in the process. Key mappings to look for
+@@ -258,7 +257,7 @@ You can sort the output to find the largest private memory consumers:
+ 
+ ```bash
+ # Sort by private clean + private dirty memory
+-adb shell showmap <pid> | awk '{print $6+$7, $0}' | sort -rn | head -n 10
++adb shell run-as <package> showmap <pid> | awk '{print $6+$7, $0}' | sort -rn | head -n 10
+ ```
+ 
+ Sample output:
+@@ -285,11 +284,12 @@ and dirty memory.
+    ```bash
+    adb shell pidof com.android.memorylab
+    ```
+-3. **Inspect with showmap**:
++3. **Inspect with showmap** : Use `run-as` with a debuggable build of MemoryLab,
++   or omit `run-as` after running `adb root` on `userdebug` or `eng` builds:
+ 
+    ```bash
+    # Replace <PID> with the actual process ID from the previous step
+-   adb shell showmap <PID> | grep "memorylab-clean"
++   adb shell run-as com.android.memorylab showmap <PID> | grep "memorylab-clean"
+    ```
+ 4. **Identify the mapping** : You should see an anonymous mapping labeled
+    **`[anon:memorylab-clean]`** with a virtual size of exactly 10240 KB. Note

@@ -1,0 +1,58 @@
+diff --git a/docs/games/pgs/deprecation.md b/docs/games/pgs/deprecation.md
+index 53a593ec..59fc60d1 100644
+--- a/docs/games/pgs/deprecation.md
++++ b/docs/games/pgs/deprecation.md
+@@ -4,9 +4,11 @@ url: https://developer.android.com/games/pgs/deprecation
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/llms.txt
++
+ This document lists the deprecation schedule for the Play Games Services v1 SDK.
+ 
+-Following the deprecation of [Google Sign-in (GSI)](https://developer.android.com/identity/legacy/gsi) API and
++Following the deprecation of [Google Sign-in (GSI)](https://developer.android.com/identity/legacy/gsi.md.txt) API and
+ [planned shutdown](https://android-developers.googleblog.com/2024/09/streamlining-android-authentication-credential-manager-replaces-legacy-apis.html) we are deprecating the Play Games Services v1 SDK and APIs.
+ You must migrate your game to the Play Games Services v2 SDK to get the latest
+ features.
+@@ -15,30 +17,31 @@ The deprecation timelines are as follows:
+ 
+ | Date | Deprecation milestone | Impact | Developer action |
+ |---|---|---|---|
+-| September 2026 | GSI API Removal | If a game adds new features, such as liveops, missions, or maps, that don't rely on Google authentication except for Play Games Services v1 API these features will continue to work. <br /> If your game uses a third-party SDK or a Google SDK other than Play Games Services v1 that requires an authentication upgrade, upgrading to the latest version of that SDK might cause compilation errors. | 1. Follow the resolution path mentioned here when facing compilation error. 2. Ensure you migrate to Play Games Services v2 as per the solution path mentioned here right after the solution is released towards the end of Q2 2026. |
+-| June 2026 | Play Games Services v1 API removals | A new Play Games Services v1 SDK with removed GSI APIs has been published with no further bug fixes or updates to existing Play Games Services v1 features. If an existing v1 title ends up upgrading to latest Play Games Services v1 version, the Play Games Services functionalities on this new version will stop working. | 1. Games on Play Games Services v1 must not upgrade their v1 SDK to `com.google.android.gms:play-services-games:25.0.0`, which removes v1 APIs. 2. Any game that hasn't migrated to Play Games Services v2 might experience compilation errors because `play-services-auth` no longer provides GSI as of May 2026. 3. Following the timeline mentioned in previous section, games can maintain vigilance about upgrading other SDKs and ensure that other SDKs are not using the new Credential Manager SDK until they are migrated to Play Games Services v2. |
+-| May 2027 | Play Games Services v1 shutdown | All traffic from Play Games Services v1 blocked with no compilation of a game. Existing Play Games Services v1 APIs stop working in the production environment. | Only option is to migrate to Play Games Services v2 before this deadline to avoid player onboarding and login disruptions. |
++| June 15, 2026 | Play Games Services v1 API removals | A new Play Games Services v1 SDK (`com.google.android.gms:play-services-games:25.0.0`) has been published with v1 APIs removed and no further bug fixes or updates to existing Play Games Services v1 features. Existing v1 titles compiled against earlier versions continue to function until June 2027, but upgrading to `25.0.0` or later removes Play Games Services v1 functionality. | 1. Games on Play Games Services v1 must not upgrade their v1 SDK to `com.google.android.gms:play-services-games:25.0.0` before migrating to v2. 2. Begin migrating to [Play Games Services v2](https://developer.android.com/games/pgs/android/migrate-to-v2.md.txt) and verify whether other SDKs in your app depend on legacy Google Sign-In (`play-services-auth`). |
++| September 2026 | GSI API removal | The legacy Google Sign-In (GSI) API was removed from `com.google.android.gms:play-services-auth`. If a game adds new features, such as liveops, missions, or maps, that don't rely on Google authentication other than Play Games Services v1, these features continue to work. If your game uses a third-party SDK or another Google SDK that requires an authentication upgrade, upgrading to the latest version of that SDK might cause compilation errors. | 1. Follow the [resolution path for GSI API removal](https://developer.android.com/games/pgs/deprecation.md.txt#gsi-api-removal-impact) when facing compilation errors. 2. Migrate to [Play Games Services v2](https://developer.android.com/games/pgs/android/migrate-to-v2.md.txt) and avoid upgrading other SDKs to versions that require Credential Manager until your game has migrated. |
++| June 2027 | Play Games Services v1 shutdown | All traffic from Play Games Services v1 is blocked. Existing Play Games Services v1 APIs stop working in the production environment, even if your game is compiled against an earlier version of the v1 SDK. | Migrate to [Play Games Services v2](https://developer.android.com/games/pgs/android/migrate-to-v2.md.txt) before this deadline to avoid player onboarding and sign-in disruptions. |
+ 
+ - After September 2025, the games v1 SDK and APIs are deprecated. Existing
+   titles with previous v1 integrations continue to function. Google Play
+   prevents publishing new titles that use the v1 SDK and APIs.
+ 
+-- Since June 15, 2026, the deprecated APIs have been removed from the SDK.
++- Since June 15, 2026, the deprecated APIs have been removed from
++  `com.google.android.gms:play-services-games:25.0.0`.
+ 
+ - Since September 2026, the Google Sign-In for Android API is no longer
+   supported.
+ 
+-- From June 2027, the games v1 SDK will be removed. Calls to these APIs
+-  will fail, even if you're using previous versions of the SDK.
++- Starting in June 2027, the games v1 SDK and APIs will be shut down. Calls to
++  these APIs will fail, even if you use previous versions of the SDK.
+ 
+ The following table lists the games v1 (SDK) versions, its deprecation dates,
+ and migration guides:
+ 
+ | SDK version | Release date | Migration guide |
+ |---|---|---|
+-| [play-services-games:v24.0.0](https://mvnrepository.com/artifact/com.google.android.gms/play-services-games) | September 12, 2025 Deprecated | [Migrate to v2(Java or Kotlin)](https://developer.android.com/games/pgs/android/migrate-to-v2) |
+-| [v0.10.15 Unity](https://github.com/playgameservices/play-games-plugin-for-unity/releases) | September 17, 2025 Deprecated | [Migrate to v2(Unity)](https://developer.android.com/games/pgs/unity/migrate-to-v2) |
+-| [play-services-games:v25.0.0](https://mvnrepository.com/artifact/com.google.android.gms/play-services-games) | June 15, 2026 Play Games Services v1 API removed from the SDK. | [Migrate to v2(Java or Kotlin)](https://developer.android.com/games/pgs/android/migrate-to-v2) |
++| [play-services-games:v24.0.0](https://mvnrepository.com/artifact/com.google.android.gms/play-services-games) | September 12, 2025 Deprecated | [Migrate to v2(Java or Kotlin)](https://developer.android.com/games/pgs/android/migrate-to-v2.md.txt) |
++| [v0.10.15 Unity](https://github.com/playgameservices/play-games-plugin-for-unity/releases) | September 17, 2025 Deprecated | [Migrate to v2(Unity)](https://developer.android.com/games/pgs/unity/migrate-to-v2.md.txt) |
++| [play-services-games:v25.0.0](https://mvnrepository.com/artifact/com.google.android.gms/play-services-games) | June 15, 2026 Play Games Services v1 API removed from the SDK. | [Migrate to v2(Java or Kotlin)](https://developer.android.com/games/pgs/android/migrate-to-v2.md.txt) |
+ 
+ ## Sample impact of GSI API removal
+ 

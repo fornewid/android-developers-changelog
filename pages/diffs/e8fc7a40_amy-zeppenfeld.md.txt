@@ -1,0 +1,26 @@
+diff --git a/docs/blog/authors/amy-zeppenfeld.md b/docs/blog/authors/amy-zeppenfeld.md
+index 2e393530..6673da2f 100644
+--- a/docs/blog/authors/amy-zeppenfeld.md
++++ b/docs/blog/authors/amy-zeppenfeld.md
+@@ -6,13 +6,20 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/blog/authors/llms.txt
+ 
+-3 posts ![](https://developer.android.com/static/blog/assets/Amyzeppenfeld_50a8b9e7f8_Z17af4b.webp)
++4 posts ![](https://developer.android.com/static/blog/assets/IO_69af575bf3_ZUTGe6.webp)
+ 
+ # Amy Zeppenfeld
+ 
+ Developer Relations Engineer
+ 
+ Android XR
++- 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
++  3 min read
++  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - 06 Nov 2026 06 Nov 2026 ![](https://developer.android.com/static/blog/assets/ABL_149_Strapi_A2_B_8fa837edce_1zewyL.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Build for an expanding lineup of Android XR devices with production-ready tools from Android Developer Summit](https://developer.android.com/blog/posts/build-android-xr-devices-tools.md.txt)

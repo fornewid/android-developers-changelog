@@ -1,0 +1,16 @@
+diff --git a/docs/media/media3/transformer/getting-started.md b/docs/media/media3/transformer/getting-started.md
+index af35d5e7..6f9b6d47 100644
+--- a/docs/media/media3/transformer/getting-started.md
++++ b/docs/media/media3/transformer/getting-started.md
+@@ -100,8 +100,9 @@ For more information about media items, see the [ExoPlayer media items
+ page](https://developer.android.com/media/media3/exoplayer/media-items). The input can be a progressive or an adaptive
+ stream, but the output is always a progressive stream. For adaptive inputs, the
+ highest-resolution tracks are always selected for the transformation. The input
+-can be of any container format [supported](https://developer.android.com/media/media3/transformer/supported-formats.md.txt) by ExoPlayer, but
+-the output is always an MP4 file.
++can be of any container format [supported](https://developer.android.com/media/media3/transformer/supported-formats.md.txt) by ExoPlayer. By default, the
++output is an MP4 file. To export to other formats, such as fragmented MP4,
++WebM, AAC, Ogg, or WAV, configure a [custom muxer](https://developer.android.com/media/media3/transformer/customization.md.txt#custom-muxers).
+ 
+ You can execute multiple export operations sequentially on the same
+ `Transformer` instance, but concurrent exports with the same instance are not

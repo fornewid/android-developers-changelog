@@ -1,0 +1,47 @@
+diff --git a/docs/games/pgs/migration_overview.md b/docs/games/pgs/migration_overview.md
+index 77991b9d..43f673be 100644
+--- a/docs/games/pgs/migration_overview.md
++++ b/docs/games/pgs/migration_overview.md
+@@ -4,16 +4,14 @@ url: https://developer.android.com/games/pgs/migration_overview
+ source: md.txt
+ ---
+ 
+-Google Play Games Services, games v1 SDK relies on Google Sign-In for Android which is
+-deprecated and will be removed from the [Google Play services Auth
+-SDK](https://maven.google.com/web/index.html?q=play-services-auth#com.google.android.gms:play-services-auth)
+-(`com.google.android.gms:play-services-auth`) in 2025. New games apps can use
+-games v1 until 2025. The Google Sign-In removal introduces dependency issues for
+-existing games apps. Migrate existing games apps from the [games v1
+-SDK](https://developers.google.com/android/games_v1/reference/com/google/android/gms/games/package-summary)
+-to the [games v2
+-SDK](https://developers.google.com/android/reference/com/google/android/gms/games/package-summary)
+-resolves dependency issues introduced by the Google Sign-In removal.
++> Documentation index: https://developer.android.com/games/llms.txt
++
++The Google Play Games Services v1 SDK relies on the deprecated Google Sign-In for Android API,
++which was removed from the [Google Play services Auth SDK](https://maven.google.com/web/index.html?q=play-services-auth#com.google.android.gms:play-services-auth)
++(`com.google.android.gms:play-services-auth`) in September 2026. Google Play
++prevents publishing new games that use the games v1 SDK, and existing titles
++must migrate to the [games v2 SDK](https://developers.google.com/android/reference/com/google/android/gms/games/package-summary) before the v1 shutdown. For milestone
++dates and impact details, see the [deprecation schedule](https://developer.android.com/games/pgs/deprecation.md.txt).
+ 
+ Google Play Games Services v1 to v2 migration is a significant update that simplifies
+ development and supports cross-platform gaming. Google Play Games Services v2 decouples
+@@ -64,7 +62,7 @@ The following is a brief overview of the components and SDKs:
+   - The games application uses two GMS Core modules:
+     - **Games Module.** provides game-specific features, such as leaderboards, achievements, and game state management.
+     - **Auth Module.** Handles user authentication and authorization operations.
+-  - The Games and Auth SDKs in the games application communicate with the corresponding modules using [AIDL](https://developer.android.com/develop/background-work/services/aidl) interfaces, indicating inter-process communication (IPC).
++  - The Games and Auth SDKs in the games application communicate with the corresponding modules using [AIDL](https://developer.android.com/develop/background-work/services/aidl.md.txt) interfaces, indicating inter-process communication (IPC).
+ 
+   <br />
+ 
+@@ -175,7 +173,7 @@ SDKs:
+ |---|---|---|
+ | Authentication | Integration with `play-services-auth` required. | Simplified and streamlined; no `play-services-auth` required. |
+ | Authorization | Additional code for success, failures, and retries. | Managed by the SDK |
+-| Server Access Token | Can request additional [OAuth 2.0 scopes](https://developers.google.com/identity/protocols/oauth2/scopes#oauth2) with `GoogleSigninClient`. <br /> Additional code for error handling during authentication. | Can request three basic OAuth 2.0 identity scopes with `GamesSignInClient` when requesting server-side access to Play Games Services web APIs. For more information, see [Server-side access to Play Games Services](https://developer.android.com/games/pgs/android/server-access) and [Retrieve server authentication codes](https://developer.android.com/games/pgs/unity/unity-start#retrieve-auth-codes). |
++| Server Access Token | Can request additional [OAuth 2.0 scopes](https://developers.google.com/identity/protocols/oauth2/scopes#oauth2) with `GoogleSigninClient`. <br /> Additional code for error handling during authentication. | Can request three basic OAuth 2.0 identity scopes with `GamesSignInClient` when requesting server-side access to Play Games Services web APIs. For more information, see [Server-side access to Play Games Services](https://developer.android.com/games/pgs/android/server-access.md.txt) and [Retrieve server authentication codes](https://developer.android.com/games/pgs/unity/unity-start.md.txt#retrieve-auth-codes). |
+ | Sign-in process | Uses `GoogleSigninClient`. <br /> Additional code for handling of boilerplate code for automatic authentication and error handling. | Uses `GamesSignInClient`. <br /> SDK handles boilerplate code, automatic authentication, and error handling. The "signing in" is separated into two distinct layers: - Platform authentication: handled by the Play Games Services v2 SDK. - In-game authentication: handled by the game. |
+ | Welcome Popup | Additional code required. Developers can control its placement and timing. | No Additional code required. Consistent user interface across all games configured with games v2 SDK. |
+ | Dependencies | Requires `play-services-auth`. | The Games module takes care of authorization and authentication. You need not add any additional dependencies. |

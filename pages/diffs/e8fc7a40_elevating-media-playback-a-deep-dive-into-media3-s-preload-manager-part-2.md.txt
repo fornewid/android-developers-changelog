@@ -1,0 +1,50 @@
+diff --git a/docs/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md b/docs/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md
+index b5076021..8c5f72ee 100644
+--- a/docs/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md
++++ b/docs/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md
+@@ -66,7 +66,7 @@ Additionally, by inspecting the [PreloadException](https://developer.android.com
+ The DefaultPreloadManager and ExoPlayer are designed to work together. To ensure stability and efficiency, they must share several core [components](https://developer.android.com/media/media3/exoplayer/customization.md.txt). If they operate with separate, uncoordinated components, it could impact thread safety and usability of preloaded tracks on the player since we need to ensure that preloaded tracks should be played on the correct player. The separate components could also compete for limited resources like network bandwidth and memory, which could lead to performance degradation. An important part of the lifecycle is handling appropriate disposal, the recommended order of disposal is to release the PreloadManager first, followed by the ExoPlayer.
+ 
+ The DefaultPreloadManager.Builder is designed to facilitate this sharing and has APIs to [instantiate](https://developer.android.com/media/media3/exoplayer/preloading-media/preloadmanager/create.md.txt#create-dpm) both your PreloadManager and a linked player instance. Let's see why components like BandwidthMeter, LoadControl, TrackSelector, Looper must be shared. Check the [visual representation](https://developer.android.com/reference/kotlin/androidx/media3/exoplayer/ExoPlayer.md.txt#threading-model) of how these components interact with ExoPlayer Playback.
+-![preloadManager2.png](https://developer.android.com/static/blog/assets/preload_Manager2_66609d424a_Zd2az4.webp)
++![](https://developer.android.com/static/blog/assets/preload_Manager2_66609d424a_Zd2az4.webp)
+ 
+ ### Preventing bandwidth conflicts with a shared BandwidthMeter
+ 
+@@ -129,7 +129,7 @@ val preloadManager = val preloadManagerBuilder.build()
+ ## Production-ready preloading: The sliding window pattern
+ 
+ In a dynamic feed, a user can scroll through a virtually infinite amount of content. If you continuously add videos to the DefaultPreloadManager without a corresponding removal strategy, you will inevitably cause an OutOfMemoryError. Each preloaded MediaSource holds onto a [**SampleQueue**](https://developer.android.com/reference/androidx/media3/exoplayer/source/SampleQueue.md.txt), which allocates memory buffers. As these accumulate, they can exhaust the application's heap space. The solution is an algorithm you may already be familiar with, called the sliding window. The sliding window pattern maintains a small, manageable set of items in memory that are logically adjacent to the user's current position in the feed. As the user scrolls, this "window" of managed items slides with them, adding new items that come into view, and also removing items that are now distant.
+-![slidingwindow.png](https://developer.android.com/static/blog/assets/slidingwindow_a063aa1f77_Z1vuh2x.webp)
++![](https://developer.android.com/static/blog/assets/slidingwindow_a063aa1f77_Z1vuh2x.webp)
+ 
+ ### Implementing the sliding window pattern
+ 
+@@ -180,6 +180,13 @@ Continue reading
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/elevating-media-playback-introducing-preloading-with-media3-part-1.md.txt) In today's media-centric apps, delivering a smooth, uninterrupted playback experience is key to a delightful user experience. Users expect their videos to start instantly and play seamlessly without pauses.
+   [Mayuri Khinvasara Khabya](https://developer.android.com/blog/authors/mayuri-khabya.md.txt) • 8 min read
++- 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt) Android XR unlocks an exciting way to build helpful audio experiences using the Android tools and code patterns you already know. And today, Gentle Monster and Warby Parker Intelligent Eyewear collections are available for purchase.
++  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) • 3 min read
++  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+ - [![View Burak Nehbit's profile](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)](https://developer.android.com/blog/authors/burak-nehbit.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_177_02_6ea1088ef1_Z1Xrfcq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Migrate your Views UI to Jetpack Compose with Android Studio](https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose.md.txt)
+@@ -188,13 +195,6 @@ Continue reading
+   [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt) • 4 min read
+   - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+-- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt) Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
+-  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
+-  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ Stay in the loop
+ 
+ 

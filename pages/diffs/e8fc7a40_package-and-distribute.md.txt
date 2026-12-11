@@ -1,0 +1,168 @@
+diff --git a/docs/develop/xr/package-and-distribute.md b/docs/develop/xr/package-and-distribute.md
+index 37490ef7..83b8baf2 100644
+--- a/docs/develop/xr/package-and-distribute.md
++++ b/docs/develop/xr/package-and-distribute.md
+@@ -4,25 +4,40 @@ url: https://developer.android.com/develop/xr/package-and-distribute
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/xr/llms.txt
++
+ <br />
+ 
+ 
+-Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices#xr-glasses) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Audio Glasses [](https://developer.android.com/develop/xr/devices#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices)
++Applicable XR devices This guidance helps you build experiences for these types of XR devices. [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt) ![](https://developer.android.com/static/images/develop/xr/xr-headsets-icon.svg) XR Headsets [](https://developer.android.com/develop/xr/devices.md.txt#xr-headsets) ![](https://developer.android.com/static/images/develop/xr/xr-glasses-icon.svg) Wired XR Glasses [](https://developer.android.com/develop/xr/devices.md.txt#xr-glasses) ![](https://developer.android.com/static/images/develop/xr/ai-glasses-icon.svg) Intelligent  
++Eyewear [](https://developer.android.com/develop/xr/devices.md.txt#audio-display) [Learn about XR device types →](https://developer.android.com/develop/xr/devices.md.txt)
+ 
+ <br />
+ 
+ Through Google Play, Android XR brings your app's immersive and augmented
+ experiences to a variety of XR devices like XR headsets, wired XR glasses, and
+-audio glasses.
++intelligent eyewear.
+ 
+ Read this guide to learn how to prepare and distribute your apps to Android XR
+ users through Google Play. Also make sure to review the [Android XR app quality
+ guidelines](https://developer.android.com/docs/quality-guidelines/android-xr) for information on usability and quality standards for different
+ types of app experiences.
+ 
++<br />
++
+ > [!IMPORTANT]
+-> **Important:** App distribution through the Google Play Store is available for [immersive app experiences](https://developer.android.com/develop/xr/explore/immersive) on XR headsets and wired XR glasses devices; and for [augmented experiences](https://developer.android.com/develop/xr/explore/augmented) on audio glasses. For display glasses, [get
+-> started developing](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build), [run and debug your app](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/augmented) on the Android XR emulator, and stay tuned for more updates on distribution in the future.
++> **Important:** App distribution through the Google Play Store is available for:
++>
++> <br />
++>
++> - [Immersive app experiences](https://developer.android.com/develop/xr/explore/immersive) on XR headsets and wired XR glasses.
++> - [Augmented experiences](https://developer.android.com/develop/xr/explore/augmented.md.txt) on intelligent eyewear that doesn't have a display.
++>
++> For intelligent eyewear with a display (also called *display glasses* ), you can
++> [try out glanceable UI](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/display.md.txt) and [run and debug your app](https://developer.android.com/develop/xr/jetpack-xr-sdk/run/augmented.md.txt) on the Android XR
++> emulator.
++
++<br />
+ 
+ ## Get started with the Play Store and Play Console
+ 
+@@ -32,8 +47,8 @@ app for Android XR will feel familiar. If you're new to the [Play Store](https:/
+ 
+ On some Android XR devices like XR headsets and wired XR glasses, a user can
+ visit the Play Store and download an app directly to the device. On other
+-devices like audio glasses, a user downloads an app to their companion device
+-(like a phone), which then connects to the glasses to provide the app's
++devices like intelligent eyewear, a user downloads an app to their companion
++device (like a phone), which then connects to the glasses to provide the app's
+ experience.
+ 
+ Uploading and publishing an app requires a Play Console account. You can develop
+@@ -47,13 +62,13 @@ The [Play Console Help Center](https://support.google.com/googleplay/android-dev
+ - [Create and set up your app](https://support.google.com/googleplay/android-developer/answer/9859152) using Play Console
+ - [Set up pricing](https://support.google.com/googleplay/android-developer/answer/6334373) for your app
+ - Set up an [open, closed, or internal test](https://support.google.com/googleplay/android-developer/answer/9845334)
+-- Learn about the [Android App Bundle publishing format](https://developer.android.com/guide/app-bundle) and the [app
++- Learn about the [Android App Bundle publishing format](https://developer.android.com/guide/app-bundle.md.txt) and the [app
+   bundle explorer](https://support.google.com/googleplay/android-developer/answer/9844279)
+ - [View reports, statistics, and insights](https://support.google.com/googleplay/android-developer/topic/3450942) about your app and its users
+ 
+ ## Learn about Android app bundles and size restrictions
+ 
+-An [Android App Bundle](https://developer.android.com/guide/app-bundle/app-bundle-format) is a publishing format that includes all your app's
++An [Android App Bundle](https://developer.android.com/guide/app-bundle/app-bundle-format.md.txt) is a publishing format that includes all your app's
+ compiled code and resources, and defers APK generation and signing to Google
+ Play.
+ 
+@@ -67,9 +82,9 @@ Most app projects won't require much effort to build app bundles that support
+ serving optimized APKs. Optimized APK serving becomes an automatic benefit if
+ you're already doing any of these things:
+ 
+-- [Organize your code and resources according to established conventions](https://developer.android.com/guide/topics/resources/providing-resources#AlternativeResources)
+-- [Build signed Android App Bundles](https://developer.android.com/studio/publish/app-signing#sign-apk) using Android Studio or by [using the
+-  command line](https://developer.android.com/studio/build/building-cmdline) and [upload them to Google Play](https://developer.android.com/studio/publish/upload-bundle)
++- [Organize your code and resources according to established conventions](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#AlternativeResources)
++- [Build signed Android App Bundles](https://developer.android.com/studio/publish/app-signing.md.txt#sign-apk) using Android Studio or by [using the
++  command line](https://developer.android.com/studio/build/building-cmdline) and [upload them to Google Play](https://developer.android.com/studio/publish/upload-bundle.md.txt)
+ 
+ [Google Play's maximum size limits](https://support.google.com/googleplay/android-developer/answer/9859372#size_limits) also apply to Android XR apps.
+ 
+@@ -92,13 +107,13 @@ depending on the types of app experiences you're building.
+ 
+ ### Choose a release track for apps with augmented experiences
+ 
+-If you're publishing your app's augmented experiences for audio glasses, use the
+-mobile release track. Play Console doesn't have a dedicated release track for
+-audio glasses.
++If you're publishing your app's augmented experiences for intelligent eyewear,
++use the mobile release track. Play Console doesn't have a dedicated release
++track for intelligent eyewear.
+ 
+-You can implement features and content for audio glasses into your existing
+-mobile APK and publish the same assets on the mobile release track without any
+-specific publishing changes in Play Console.
++You can implement features and content for intelligent eyewear into your
++existing mobile APK and publish the same assets on the mobile release track
++without any specific publishing changes in Play Console.
+ 
+ ### Choose a release track for apps with immersive experiences
+ 
+@@ -109,18 +124,18 @@ glasses, there are two release tracks you can use:
+ - **Dedicated Android XR release track**: A dedicated track for apps and app variants that are exclusively available on Android XR devices.
+ 
+ The release track you choose depends primarily on whether you're adding [spatial
+-UI](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose), [3D models](https://developer.android.com/design/ui/xr/guides/3d-content), or [spatial environments](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-environments) to an existing mobile
+-app or building a new [XR app](https://developer.android.com/develop/xr/get-started). Read the following sections to help you
++UI](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose), [3D models](https://developer.android.com/design/ui/xr/guides/3d-content.md.txt), or [spatial environments](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-environments.md.txt) to an existing mobile
++app or building a new [XR app](https://developer.android.com/develop/xr/get-started.md.txt). Read the following sections to help you
+ decide which release track is right for your app.
+ 
+ #### 1. Spatialize an existing mobile app
+ 
+ Existing apps published on the mobile release track are automatically
+ discoverable on Google Play for Android XR users, as long as the app doesn't
+-include any [unsupported features](https://developer.android.com/develop/xr/get-started#unsupported-features) for Android XR.
++include any [unsupported features](https://developer.android.com/develop/xr/get-started.md.txt#unsupported-features) for Android XR.
+ 
+ If you choose to differentiate your mobile app for XR by adding features such as
+-[spatial UI](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose), [3D models](https://developer.android.com/design/ui/xr/guides/3d-content), or [spatial environments](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-environments), you have two
++[spatial UI](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose.md.txt), [3D models](https://developer.android.com/design/ui/xr/guides/3d-content.md.txt), or [spatial environments](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-environments.md.txt), you have two
+ options for how you can distribute the app to Android XR users. In either case,
+ use the same package name as your existing app.
+ 
+@@ -158,8 +173,8 @@ To publish to the Android XR dedicated track, your app must declare one of the
+ following features in its manifest, depending on the tools you're using to build
+ your app:
+ 
+-- **Jetpack XR SDK** : Declare the [`android.software.xr.api.spatial`](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive#android.software.xr.api.spatial) feature. For more information about this and other features that you can declare, see the [corresponding section in the Jetpack XR SDK guide](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive#packagemanager-features).
+-- **Unity, Godot, Unreal Engine, or OpenXR** : Declare the [`android.software.xr.api.openxr`](https://developer.android.com/develop/xr/openxr/get-started#android.software.xr.api.openxr) feature. For more information about this and other features that you can declare, see the [corresponding section
++- **Jetpack XR SDK** : Declare the [`android.software.xr.api.spatial`](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive.md.txt#android.software.xr.api.spatial) feature. For more information about this and other features that you can declare, see the [corresponding section in the Jetpack XR SDK guide](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive.md.txt#packagemanager-features).
++- **Unity, Godot, Unreal Engine, or OpenXR** : Declare the [`android.software.xr.api.openxr`](https://developer.android.com/develop/xr/openxr/get-started.md.txt#android.software.xr.api.openxr) feature. For more information about this and other features that you can declare, see the [corresponding section
+   in the OpenXR guide](https://developer.android.com/develop/xr/openxr/get-started#packagemanager-features).
+ 
+ Apps that are published to the Android XR dedicated track are only visible to
+@@ -178,8 +193,8 @@ To publish to the Android XR dedicated track, your app must declare one of the
+ following features in its manifest, depending on the tools you're using to build
+ your app:
+ 
+-- **Jetpack XR SDK** : Declare the [`android.software.xr.api.spatial`](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive#android.software.xr.api.spatial) feature. For more information about this and other features that you can declare, see the [corresponding section in the Jetpack XR SDK guide](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive#packagemanager-features).
+-- **Unity, Godot, Unreal Engine, or OpenXR** : Declare the [`android.software.xr.api.openxr`](https://developer.android.com/develop/xr/openxr/get-started#android.software.xr.api.openxr) feature. For more information about this and other features that you can declare, see the [corresponding section
++- **Jetpack XR SDK** : Declare the [`android.software.xr.api.spatial`](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive.md.txt#android.software.xr.api.spatial) feature. For more information about this and other features that you can declare, see the [corresponding section in the Jetpack XR SDK guide](https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive.md.txt#packagemanager-features).
++- **Unity, Godot, Unreal Engine, or OpenXR** : Declare the [`android.software.xr.api.openxr`](https://developer.android.com/develop/xr/openxr/get-started.md.txt#android.software.xr.api.openxr) feature. For more information about this and other features that you can declare, see the [corresponding section
+   in the OpenXR guide](https://developer.android.com/develop/xr/openxr/get-started#packagemanager-features).
+ 
+ Apps that are published to the Android XR dedicated track are only visible to
+@@ -219,10 +234,10 @@ restrict your app's compatible devices.
+ 
+ ## See also
+ 
+-- [Prepare your app for release](https://developer.android.com/studio/publish#publishing-prepare)
++- [Prepare your app for release](https://developer.android.com/studio/publish.md.txt#publishing-prepare)
+ - [Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151)
+-- [Sign your app](https://developer.android.com/studio/publish/app-signing)
+-- [Upload your app](https://developer.android.com/studio/publish/upload-bundle)
++- [Sign your app](https://developer.android.com/studio/publish/app-signing.md.txt)
++- [Upload your app](https://developer.android.com/studio/publish/upload-bundle.md.txt)
+ - [Set up an open, closed, or internal test](https://support.google.com/googleplay/android-developer/answer/9845334)
+ - [Release with confidence](https://developer.android.com/distribute/best-practices/launch/launch-checklist)
+ - [App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465?ref_topic=7072031)
