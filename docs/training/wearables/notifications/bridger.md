@@ -180,4 +180,4 @@ notifications work with asynchronous notifications:
 ### Design considerations
 
 Wear OS notifications have their own design guidelines. For more information,
-see the [Wear OS Design Guidelines](https://developer.android.com/training/wearables/design).
+see the [Wear OS Design Guidelines](https://developer.android.com/design/ui/wear/guides/m2-5/surfaces/notifications.md.txt).

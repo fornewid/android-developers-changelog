@@ -123,9 +123,9 @@ the same project, add a project-level dependency:
 1. Navigate to **File \> Project
    Structure \> Dependencies**.
 2. Select the module that you want to add the library.
-3. In the **Declared Dependencies** tab, click ![](https://developer.android.com/static/studio/images/buttons/ic_plus.png) and select **Module Dependency** from the menu.   
+3. In the **Declared Dependencies** tab, click ![Add dependency plus icon](https://developer.android.com/static/studio/images/buttons/ic_plus.png) and select **Module Dependency** from the menu.   
 
-   ![](https://developer.android.com/static/studio/images/projects/psd-add-module-dependency-dropdown.png)
+   ![Project Structure dialog with Module Dependency selected in the add menu.](https://developer.android.com/static/studio/images/projects/psd-add-module-dependency-dropdown.png)
 4. In the **Add Module Dependency** dialog, select your library module.
 
    ![Add module dependency in the Project Structure
@@ -171,9 +171,9 @@ proceed as follows:
 1. Navigate to **File \>
    Project Structure \>
    Dependencies**.
-2. In the **Declared Dependencies** tab, click ![](https://developer.android.com/static/studio/images/buttons/ic_plus.png) and select **Library Dependency** in the menu.   
+2. In the **Declared Dependencies** tab, click ![Add dependency plus icon](https://developer.android.com/static/studio/images/buttons/ic_plus.png) and select **Library Dependency** in the menu.   
 
-   ![](https://developer.android.com/static/studio/images/projects/psd-add-library-dependency-dropdown.png)
+   ![Project Structure dialog with Library Dependency selected in the add menu.](https://developer.android.com/static/studio/images/projects/psd-add-library-dependency-dropdown.png)
 3. In the **Add Library Dependency** dialog, use the search box to find the
    library to add. This form searches the repositories specified in the
    in the `dependencyResolutionManagement { repositories {...}}` block in the
@@ -207,10 +207,9 @@ To use your Android library's code in another app module, proceed as follows:
 1. Navigate to **File \>
    Project Structure \>
    Dependencies**.
-2. In the **Declared Dependencies** tab, click ![](https://developer.android.com/static/studio/images/buttons/ic_plus.png) and select **Jar
-   Dependency** in the menu.   
+2. In the **Declared Dependencies** tab, click ![Add dependency plus icon](https://developer.android.com/static/studio/images/buttons/ic_plus.png) and select **Jar Dependency** in the menu.   
 
-   ![](https://developer.android.com/static/studio/images/projects/psd-add-jar-dependency-dropdown.png)
+   ![Project Structure dialog with Jar Dependency selected in the add menu.](https://developer.android.com/static/studio/images/projects/psd-add-jar-dependency-dropdown.png)
 3. In the **Add Jar/Aar Dependency** dialog, enter the path to your AAR
    or JAR file, then select the configuration to which the dependency
    applies. If the library should be available to all configurations, select the

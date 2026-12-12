@@ -13,7 +13,7 @@ set of APIs to easily handle drag events.
 
 The Compose dragging APIs abstract away the complexity of raw touch events.
 Instead of manually calculating touch coordinates and managing gesture
-lifecycles with [`pointerInput`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/pointer/package-summary.md.txt#(androidx.compose.ui.Modifier).pointerInput(kotlin.Any,kotlin.Any,kotlin.coroutines.SuspendFunction1)), you can use built-in modifiers that tie
+lifecycles with [`pointerInput`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/pointer/pointerInput.modifier.md.txt#(androidx.compose.ui.Modifier).pointerInput(kotlin.Any,kotlin.Any,androidx.compose.ui.input.pointer.PointerInputEventHandler)), you can use built-in modifiers that tie
 directly into Compose's state management and animation systems.
 
 This page describes how and when to use each dragging API.
@@ -35,7 +35,7 @@ a single orientation, and reports the drag distance in pixels.
 
 It's important to note that this modifier is similar to `scrollable`, in that it
 only detects the gesture. You need to hold the state and represent it on screen
-by, for example, moving the element via the [`offset`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.ui.Modifier).offset(androidx.compose.ui.unit.Dp,%20androidx.compose.ui.unit.Dp)) modifier:
+by, for example, moving the element via the [`offset`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/offset.modifier.md.txt#(androidx.compose.ui.Modifier).offset(kotlin.Function1)) modifier:
 
 
 ```kotlin
@@ -59,7 +59,7 @@ private fun DraggableText() {
 <br />
 
 If you need to control the whole dragging gesture, consider using the drag
-gesture detector instead, via the [`pointerInput`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/pointer/package-summary.md.txt#(androidx.compose.ui.Modifier).pointerInput(kotlin.Any,kotlin.coroutines.SuspendFunction1)) modifier.
+gesture detector instead, via the [`pointerInput`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/pointer/pointerInput.modifier.md.txt#(androidx.compose.ui.Modifier).pointerInput(kotlin.Any,androidx.compose.ui.input.pointer.PointerInputEventHandler)) modifier.
 
 
 ```kotlin

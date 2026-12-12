@@ -50,7 +50,7 @@ To navigate between files and tool windows, use these shortcuts:
 The navigation bar lets you move between files in a project using the following
 shortcuts:
 
-- To activate the navigation bar, press Alt+Home (on macOS, <kbd>Option+Fn+Left</kbd>).
+- To activate the navigation bar, press <kbd>Alt+Home</kbd> (on macOS, <kbd>Option+Fn+Left</kbd>).
 - To switch between items in the navigation hierarchy, press the left arrow or the right arrow.
 - To open a popup window displaying the contents of the current item, press the spacebar.
 

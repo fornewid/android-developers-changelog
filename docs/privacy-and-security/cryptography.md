@@ -44,7 +44,6 @@ common cryptographic operations in your app.
 
 ### Encrypt a message
 
-### Kotlin
 
 ```kotlin
 val plaintext: ByteArray = ...
@@ -57,22 +56,10 @@ val ciphertext: ByteArray = cipher.doFinal(plaintext)
 val iv: ByteArray = cipher.iv
 ```
 
-### Java
-
-```java
-byte[] plaintext = ...;
-KeyGenerator keygen = KeyGenerator.getInstance("AES");
-keygen.init(256);
-SecretKey key = keygen.generateKey();
-Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5PADDING");
-cipher.init(Cipher.ENCRYPT_MODE, key);
-byte[] ciphertext = cipher.doFinal(plaintext);
-byte[] iv = cipher.getIV();
-```
+<br />
 
 ### Generate a message digest
 
-### Kotlin
 
 ```kotlin
 val message: ByteArray = ...
@@ -80,78 +67,51 @@ val md = MessageDigest.getInstance("SHA-256")
 val digest: ByteArray = md.digest(message)
 ```
 
-### Java
-
-```java
-byte[] message = ...;
-MessageDigest md = MessageDigest.getInstance("SHA-256");
-byte[] digest = md.digest(message);
-```
+<br />
 
 ### Generate a digital signature
 
-You need to have a [`PrivateKey`](https://developer.android.com/reference/java/security/PrivateKey) object
+You need to have a [`PrivateKey`](https://developer.android.com/reference/java/security/PrivateKey.md.txt) object
 containing the signing key, which you
 can generate at runtime, read from a file bundled with your app, or obtain from
 some other source depending on your needs.
 
-### Kotlin
 
 ```kotlin
 val message: ByteArray = ...
 val key: PrivateKey = ...
 val s = Signature.getInstance("SHA256withECDSA")
-        .apply {
-            initSign(key)
-            update(message)
-        }
+    .apply {
+        initSign(key)
+        update(message)
+    }
 val signature: ByteArray = s.sign()
 ```
 
-### Java
-
-```java
-byte[] message = ...;
-PrivateKey key = ...;
-Signature s = Signature.getInstance("SHA256withECDSA");
-s.initSign(key);
-s.update(message);
-byte[] signature = s.sign();
-```
+<br />
 
 ### Verify a digital signature
 
-You need to have a [`PublicKey`](https://developer.android.com/reference/kotlin/java/security/PublicKey)
+You need to have a [`PublicKey`](https://developer.android.com/reference/kotlin/java/security/PublicKey.md.txt)
 object containing the signer's public key,
 which you can read from a file bundled with your app, [extract from a
 certificate](https://developer.android.com/reference/javax/security/cert/Certificate#getPublicKey()), or
 obtain from some other source depending on your needs.
 
-### Kotlin
 
 ```kotlin
 val message: ByteArray = ...
 val signature: ByteArray = ...
 val key: PublicKey = ...
 val s = Signature.getInstance("SHA256withECDSA")
-        .apply {
-            initVerify(key)
-            update(message)
-        }
+    .apply {
+        initVerify(key)
+        update(message)
+    }
 val valid: Boolean = s.verify(signature)
 ```
 
-### Java
-
-```java
-byte[] message = ...;
-byte[] signature = ...;
-PublicKey key = ...;
-Signature s = Signature.getInstance("SHA256withECDSA");
-s.initVerify(key);
-s.update(message);
-boolean valid = s.verify(signature);
-```
+<br />
 
 ## Implementation complexities
 
@@ -162,7 +122,7 @@ the ones that you'll most likely encounter.
 ### OAEP MGF1 message digest
 
 RSA OAEP ciphers are parameterized by two different message digests: the "main"
-digest and the MGF1 digest. There are [`Cipher`](https://developer.android.com/reference/javax/crypto/Cipher)
+digest and the MGF1 digest. There are [`Cipher`](https://developer.android.com/reference/javax/crypto/Cipher.md.txt)
 identifiers that include digest
 names, such as `Cipher.getInstance("RSA/ECB/OAEPwithSHA-256andMGF1Padding")`,
 which specifies the main digest and leaves the MGF1 digest unspecified. For Android
@@ -174,29 +134,19 @@ cipher with OAEPPadding, as in `Cipher.getInstance("RSA/ECB/OAEPPadding")`, and
 provide an `OAEPParameterSpec` to `init()` to explicitly choose both digests.
 This is shown in the code that follows:
 
-### Kotlin
 
 ```kotlin
 val key: Key = ...
 val cipher = Cipher.getInstance("RSA/ECB/OAEPPadding")
-        .apply {
-            // To use SHA-256 the main digest and SHA-1 as the MGF1 digest
-            init(Cipher.ENCRYPT_MODE, key, OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA1, PSource.PSpecified.DEFAULT))
-            // To use SHA-256 for both digests
-            init(Cipher.ENCRYPT_MODE, key, OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT))
-        }
+    .apply {
+        // To use SHA-256 the main digest and SHA-1 as the MGF1 digest.
+        init(Cipher.ENCRYPT_MODE, key, OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA1, PSource.PSpecified.DEFAULT))
+        // To use SHA-256 for both digests.
+        init(Cipher.ENCRYPT_MODE, key, OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT))
+    }
 ```
 
-### Java
-
-```java
-Key key = ...;
-Cipher cipher = Cipher.getInstance("RSA/ECB/OAEPPadding");
-// To use SHA-256 the main digest and SHA-1 as the MGF1 digest
-cipher.init(Cipher.ENCRYPT_MODE, key, new OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA1, PSource.PSpecified.DEFAULT));
-// To use SHA-256 for both digests
-cipher.init(Cipher.ENCRYPT_MODE, key, new OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, PSource.PSpecified.DEFAULT));
-```
+<br />
 
 ## Deprecated functionality
 
@@ -211,24 +161,14 @@ deprecated](https://android-developers.googleblog.com/2018/03/cryptography-chang
 This only affects cases where you explicitly request the Bouncy Castle provider,
 as shown in the following example:
 
-### Kotlin
-
 ```kotlin
 Cipher.getInstance("AES/CBC/PKCS7PADDING", "BC")
 // OR
 Cipher.getInstance("AES/CBC/PKCS7PADDING", Security.getProvider("BC"))
 ```
 
-### Java
-
-```java
-Cipher.getInstance("AES/CBC/PKCS7PADDING", "BC");
-// OR
-Cipher.getInstance("AES/CBC/PKCS7PADDING", Security.getProvider("BC"));
-```
-
 As noted in the section about
-[specifying a provider only with the Android Keystore system](https://developer.android.com/privacy-and-security/cryptography#provider-android-keystore),
+[specifying a provider only with the Android Keystore system](https://developer.android.com/privacy-and-security/cryptography.md.txt#provider-android-keystore),
 requesting a specific provider is discouraged. If you follow
 that guideline, this deprecation doesn't affect you.
 
@@ -242,7 +182,6 @@ pass an explicit IV, the PBE ciphers on Android currently assume an IV of zero.
 When using PBE ciphers, always pass an explicit IV, as shown in the following
 code snippet:
 
-### Kotlin
 
 ```kotlin
 val key: SecretKey = ...
@@ -252,42 +191,26 @@ SecureRandom().nextBytes(iv)
 cipher.init(Cipher.ENCRYPT_MODE, key, IvParameterSpec(iv))
 ```
 
-### Java
-
-```java
-SecretKey key = ...;
-Cipher cipher = Cipher.getInstance("PBEWITHSHA256AND256BITAES-CBC-BC");
-byte[] iv = new byte[16];
-new SecureRandom().nextBytes(iv);
-cipher.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(iv));
-```
+<br />
 
 ### Crypto provider
 
 As of Android 9 (API level 28), the Crypto Java Cryptography Architecture
 (JCA) provider has been removed. If your app requests an instance of the
 Crypto provider, such as by calling the following method, a
-[`NoSuchProviderException`](https://developer.android.com/reference/java/security/NoSuchProviderException)
+[`NoSuchProviderException`](https://developer.android.com/reference/java/security/NoSuchProviderException.md.txt)
 occurs.
-
-### Kotlin
 
 ```kotlin
 SecureRandom.getInstance("SHA1PRNG", "Crypto")
 ```
 
-### Java
-
-```java
-SecureRandom.getInstance("SHA1PRNG", "Crypto");
-```
-
 ### Jetpack security-crypto library
 
 All APIs in the
-[`security-crypto`](https://developer.android.com/reference/androidx/security/crypto/package-summary)
+[`security-crypto`](https://developer.android.com/reference/androidx/security/crypto/package-summary.md.txt)
 Jetpack library were deprecated in the stable release of
-[version `1.1.0`](https://developer.android.com/jetpack/androidx/releases/security#security-crypto_version_110_2).
+[version `1.1.0`](https://developer.android.com/jetpack/androidx/releases/security.md.txt#security-crypto_version_110_2).
 There won't be any subsequent releases of this library.
 
 The deprecation annotations are visible if you have any of the following
@@ -317,25 +240,25 @@ dependencies {
 
 These are the JCA algorithm identifiers that are supported on Android:
 
-- [`AlgorithmParameterGenerator`](https://developer.android.com/reference/java/security/AlgorithmParameterGenerator)
-- [`AlgorithmParameters`](https://developer.android.com/reference/java/security/AlgorithmParameters)
-- [`CertPathBuilder`](https://developer.android.com/reference/java/security/cert/CertPathBuilder)
-- [`CertPathValidator`](https://developer.android.com/reference/java/security/cert/CertPathValidator)
-- [`CertStore`](https://developer.android.com/reference/java/security/cert/CertStore)
-- [`CertificateFactory`](https://developer.android.com/reference/java/security/cert/CertificateFactory)
-- [`Cipher`](https://developer.android.com/reference/kotlin/javax/crypto/Cipher)
-- [`KeyAgreement`](https://developer.android.com/reference/kotlin/javax/crypto/KeyAgreement)
-- [`KeyFactory`](https://developer.android.com/reference/java/security/KeyFactory)
-- [`KeyGenerator`](https://developer.android.com/reference/kotlin/javax/crypto/KeyGenerator)
-- [`KeyManagerFactory`](https://developer.android.com/reference/javax/net/ssl/KeyManagerFactory)
-- [`KeyPairGenerator`](https://developer.android.com/reference/java/security/KeyPairGenerator)
-- [`KeyStore`](https://developer.android.com/reference/java/security/KeyStore)
-- [`Mac`](https://developer.android.com/reference/kotlin/javax/crypto/Mac)
-- [`MessageDigest`](https://developer.android.com/reference/java/security/MessageDigest)
-- [`SSLContext`](https://developer.android.com/reference/javax/net/ssl/SSLContext)
-- [`SSLEngine.Supported`](https://developer.android.com/reference/javax/net/ssl/SSLEngine)
-- [`SSLSocket.Supported`](https://developer.android.com/reference/javax/net/ssl/SSLSocket)
-- [`SecretKeyFactory`](https://developer.android.com/reference/kotlin/javax/crypto/SecretKeyFactory)
-- [`SecureRandom`](https://developer.android.com/reference/java/security/SecureRandom)
-- [`Signature`](https://developer.android.com/reference/java/security/Signature)
-- [`TrustManagerFactory`](https://developer.android.com/reference/javax/net/ssl/TrustManagerFactory)
+- [`AlgorithmParameterGenerator`](https://developer.android.com/reference/java/security/AlgorithmParameterGenerator.md.txt)
+- [`AlgorithmParameters`](https://developer.android.com/reference/java/security/AlgorithmParameters.md.txt)
+- [`CertPathBuilder`](https://developer.android.com/reference/java/security/cert/CertPathBuilder.md.txt)
+- [`CertPathValidator`](https://developer.android.com/reference/java/security/cert/CertPathValidator.md.txt)
+- [`CertStore`](https://developer.android.com/reference/java/security/cert/CertStore.md.txt)
+- [`CertificateFactory`](https://developer.android.com/reference/java/security/cert/CertificateFactory.md.txt)
+- [`Cipher`](https://developer.android.com/reference/kotlin/javax/crypto/Cipher.md.txt)
+- [`KeyAgreement`](https://developer.android.com/reference/kotlin/javax/crypto/KeyAgreement.md.txt)
+- [`KeyFactory`](https://developer.android.com/reference/java/security/KeyFactory.md.txt)
+- [`KeyGenerator`](https://developer.android.com/reference/kotlin/javax/crypto/KeyGenerator.md.txt)
+- [`KeyManagerFactory`](https://developer.android.com/reference/javax/net/ssl/KeyManagerFactory.md.txt)
+- [`KeyPairGenerator`](https://developer.android.com/reference/java/security/KeyPairGenerator.md.txt)
+- [`KeyStore`](https://developer.android.com/reference/java/security/KeyStore.md.txt)
+- [`Mac`](https://developer.android.com/reference/kotlin/javax/crypto/Mac.md.txt)
+- [`MessageDigest`](https://developer.android.com/reference/java/security/MessageDigest.md.txt)
+- [`SSLContext`](https://developer.android.com/reference/javax/net/ssl/SSLContext.md.txt)
+- [`SSLEngine.Supported`](https://developer.android.com/reference/javax/net/ssl/SSLEngine.md.txt)
+- [`SSLSocket.Supported`](https://developer.android.com/reference/javax/net/ssl/SSLSocket.md.txt)
+- [`SecretKeyFactory`](https://developer.android.com/reference/kotlin/javax/crypto/SecretKeyFactory.md.txt)
+- [`SecureRandom`](https://developer.android.com/reference/java/security/SecureRandom.md.txt)
+- [`Signature`](https://developer.android.com/reference/java/security/Signature.md.txt)
+- [`TrustManagerFactory`](https://developer.android.com/reference/javax/net/ssl/TrustManagerFactory.md.txt)

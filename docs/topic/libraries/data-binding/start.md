@@ -17,8 +17,7 @@ running Android 4.0 (API level 14) or higher.
 
 We recommend using the latest Android Gradle plugin in your project.
 However, data binding is supported on version 1.5.0 and higher. For more
-information, see how to [update the Android Gradle
-plugin](https://developer.android.com/studio/releases/gradle-plugin#updating-plugin).
+information, see how to [update the Android Gradle plugin](https://developer.android.com/build/releases/about-agp.md.txt#updating-plugin).
 
 ## Build environment
 
@@ -54,7 +53,7 @@ example, it supports the following features for data binding expressions:
 
 > [!CAUTION]
 > **Caution:** Arrays and a [generic
-> type](https://docs.oracle.com/javase/tutorial/java/generics/types.html), such as the [`Observable`](https://developer.android.com/reference/androidx/databinding/Observable) interface, might incorrectly display errors.
+> type](https://docs.oracle.com/javase/tutorial/java/generics/types.html), such as the [`Observable`](https://developer.android.com/reference/android/databinding/Observable.md.txt) interface, might incorrectly display errors.
 
 The **Preview** pane in the **Layout Editor** displays the default value of data
 binding expressions, if provided. For example, the **Preview** pane displays the

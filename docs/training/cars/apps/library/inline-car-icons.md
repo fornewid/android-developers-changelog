@@ -40,3 +40,8 @@ val row = Row.Builder()
 ```
 
 <br />
+
+To learn how to control icon tinting (`CarIconStyle.TINTED` versus
+`CarIconStyle.ORIGINAL`), corner shapes (`Shape`), and image sizing across
+templates and components, see [Icon styling, tinting, and image sizing](https://developer.android.com/training/cars/apps/library/customization.md.txt#icon-styling) in
+[Customize your app](https://developer.android.com/training/cars/apps/library/customization.md.txt).

@@ -4,11 +4,13 @@ url: https://developer.android.com/studio/releases/past-releases/as-otter-3-feat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Otter 3 Feature Drop.
 
 ## App Links AI Assistant
 
-Implementing [Android App Links](https://developer.android.com/training/app-links/about) is essential for a
+Implementing [Android App Links](https://developer.android.com/training/app-links/about.md.txt) is essential for a
 seamless user experience, but writing the logic to handle intents can often be
 manual and tedious.
 The App Links Assistant---a plugin designed to help you validate and implement
@@ -42,17 +44,17 @@ manual overhead.
 
 ## Journeys for Android Studio in Studio Labs
 
-In Android Studio Otter 3 Feature Drop, [Journeys for Android Studio](https://developer.android.com/studio/gemini/journeys)
+In Android Studio Otter 3 Feature Drop, [Journeys for Android Studio](https://developer.android.com/studio/gemini/journeys.md.txt)
 is moving to Studio Labs as an experimental feature, making it accessible in RC
 and stable versions of Android Studio through the Studio Labs menu.
 
-For more information, see [Studio Labs](https://developer.android.com/studio/gemini/labs).
+For more information, see [Studio Labs](https://developer.android.com/studio/gemini/labs.md.txt).
 
 ## UI development in Agent Mode
 
 Gemini in Android Studio is now more deeply integrated into the UI development
 workflow directly
-within the [Compose Preview](https://developer.android.com/develop/ui/compose/tooling/previews), helping you
+within the [Compose Preview](https://developer.android.com/develop/ui/compose/tooling/previews.md.txt), helping you
 go from design to a high-quality implementation faster. These new capabilities
 are designed to assist you at every stage, from initial code generation to
 iteration, refinement, and debugging, with entry points in the context of
@@ -206,7 +208,7 @@ key. After you've configured a provider, you can select the remote model from
 the model picker in the AI chat window.
 ![Settings dialog containing a form for entry of remote model provider information.](https://developer.android.com/static/studio/gemini/images/remote-model-provider-settings.png) Enter the remote model provider information.
 
-For details, see [Use a remote model](https://developer.android.com/studio/gemini/use-a-remote-model).
+For details, see [Use a remote model](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt).
 
 ## Find and review changes using the changes drawer
 
@@ -248,7 +250,7 @@ Studio agent can access external tools and resources, and you don't have to do
 as much work installing and maintaining the server yourself. For example, you
 can connect to Figma's remote MCP server to connect to Figma files without
 installing Figma's desktop app. To learn more about how to add an MCP server,
-see [Add an MCP server](https://developer.android.com/studio/gemini/add-mcp-server).
+see [Add an MCP server](https://developer.android.com/studio/gemini/add-mcp-server.md.txt).
 Quickly add a screen to your app using the Figma remote MCP server.
 
 <br />

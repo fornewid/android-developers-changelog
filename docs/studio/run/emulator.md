@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/run/emulator
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/run/llms.txt
+
 The Android Emulator simulates Android devices on your computer so that you can
 test your application on a variety of devices and Android API levels without
 needing to have each physical device. The emulator offers these advantages:
@@ -28,7 +30,7 @@ page covers the core emulator functionalities and how to get started
 with it.
 
 Alternatively, you can deploy your app to a physical device. For more
-information, see [Run apps on a hardware device](https://developer.android.com/studio/run/device).
+information, see [Run apps on a hardware device](https://developer.android.com/studio/run/device.md.txt).
 
 ## Get started with the emulator
 
@@ -37,15 +39,15 @@ virtually. The emulator comes with Android Studio, so you don't
 need to install it separately. To use the emulator, follow these basic
 steps, which are described in more detail in the sections that follow:
 
-1. [Verify that you have the system requirements](https://developer.android.com/studio/run/emulator#requirements).
-2. [Create an Android Virtual Device (AVD)](https://developer.android.com/studio/run/emulator#avd).
-3. [Run your app on the emulator](https://developer.android.com/studio/run/emulator#runningapp).
-4. [Navigate the emulator](https://developer.android.com/studio/run/emulator#navigate).
+1. [Verify that you have the system requirements](https://developer.android.com/studio/run/emulator.md.txt#requirements).
+2. [Create an Android Virtual Device (AVD)](https://developer.android.com/studio/run/emulator.md.txt#avd).
+3. [Run your app on the emulator](https://developer.android.com/studio/run/emulator.md.txt#runningapp).
+4. [Navigate the emulator](https://developer.android.com/studio/run/emulator.md.txt#navigate).
 
 This page covers the steps to set up and explore your virtual testing
 environment in more detail. If you already have your app running on the emulator
 and are ready to use more advanced features, see
-[Advanced emulator usage](https://developer.android.com/studio/run/advanced-emulator-usage).
+[Advanced emulator usage](https://developer.android.com/studio/run/advanced-emulator-usage.md.txt).
 
 If you're experiencing issues with the emulator, see
 [Troubleshoot known issues with Android
@@ -70,14 +72,14 @@ computer with at least the following specs:
 Running higher API levels and/or virtual devices with larger screens may require
 higher system specs than listed above. If you don't have these specs, the emulator might still run but not smoothly.
 In this case, consider testing on a physical device instead by
-following the guidance at [Run apps on a hardware device](https://developer.android.com/studio/run/device).
+following the guidance at [Run apps on a hardware device](https://developer.android.com/studio/run/device.md.txt).
 
 ### Create an Android Virtual Device
 
 Each instance of the Android Emulator uses an *Android virtual device (AVD)* to
 specify the Android version and hardware characteristics of the simulated
 device. To create an AVD, see
-[Create and manage virtual devices](https://developer.android.com/studio/run/managing-avds).
+[Create and manage virtual devices](https://developer.android.com/studio/run/managing-avds.md.txt).
 
 Each AVD functions as an independent device with its own private storage for
 user data, SD card, and so on. By default, the emulator stores the user data, SD
@@ -95,9 +97,9 @@ Android Emulator and run an app in your project:
    ![The target device menu](https://developer.android.com/static/studio/images/run/target-device-dropdown.png) **Figure 1.** The target device menu.
 2. Click **Run** . The emulator might take a minute or so to launch for the
    first time, but subsequent launches use a
-   [snapshot](https://developer.android.com/studio/run/advanced-emulator-usage#snapshots) and should launch
+   [snapshot](https://developer.android.com/studio/run/advanced-emulator-usage.md.txt#snapshots) and should launch
    faster. If you experience issues, see the
-   [troubleshooting guide](https://developer.android.com/studio/run/emulator-troubleshooting).
+   [troubleshooting guide](https://developer.android.com/studio/run/emulator-troubleshooting.md.txt).
 
 Once your app is installed on your AVD, you can run it from the device as you
 would run any app on a device. Any time you want to deploy new changes,
@@ -181,4 +183,4 @@ window.
 
 To update the Android Emulator, select the **Android Emulator** component
 in the **SDK Tools** tab of the **SDK Manager** . For instructions, see
-[Update your tools using the SDK Manager](https://developer.android.com/studio/intro/update#sdk-manager).
+[Update your tools using the SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager).

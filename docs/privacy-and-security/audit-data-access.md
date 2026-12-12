@@ -37,24 +37,31 @@ method or an application's
 The following code snippet defines an `AppOpsManager.OnOpNotedCallback` for
 auditing data access within a single activity:
 
-### Kotlin
 
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
     val appOpsCallback = object : AppOpsManager.OnOpNotedCallback() {
         private fun logPrivateDataAccess(opCode: String, trace: String) {
-            Log.i(MY_APP_TAG, "Private data accessed. " +
-                    "Operation: $opCode\nStack Trace:\n$trace")
+            Log.i(
+                MY_APP_TAG,
+                "Private data accessed. " +
+                    "Operation: $opCode\nStack Trace:\n$trace"
+            )
         }
 
         override fun onNoted(syncNotedAppOp: SyncNotedAppOp) {
             logPrivateDataAccess(
-                    syncNotedAppOp.op, Throwable().stackTrace.toString())
+                syncNotedAppOp.op,
+                Throwable().stackTrace.toString()
+            )
         }
 
         override fun onSelfNoted(syncNotedAppOp: SyncNotedAppOp) {
             logPrivateDataAccess(
-                    syncNotedAppOp.op, Throwable().stackTrace.toString())
+                syncNotedAppOp.op,
+                Throwable().stackTrace.toString()
+            )
         }
 
         override fun onAsyncNoted(asyncNotedAppOp: AsyncNotedAppOp) {
@@ -63,49 +70,12 @@ override fun onCreate(savedInstanceState: Bundle?) {
     }
 
     val appOpsManager =
-            getSystemService(AppOpsManager::class.java) as AppOpsManager
+        getSystemService(AppOpsManager::class.java) as AppOpsManager
     appOpsManager.setOnOpNotedCallback(mainExecutor, appOpsCallback)
 }
 ```
 
-### Java
-
-```java
-@Override
-public void onCreate(@Nullable Bundle savedInstanceState,
-        @Nullable PersistableBundle persistentState) {
-    AppOpsManager.OnOpNotedCallback appOpsCallback =
-            new AppOpsManager.OnOpNotedCallback() {
-        private void logPrivateDataAccess(String opCode, String trace) {
-            Log.i(MY_APP_TAG, "Private data accessed. " +
-                    "Operation: $opCode\nStack Trace:\n$trace");
-        }
-
-        @Override
-        public void onNoted(@NonNull SyncNotedAppOp syncNotedAppOp) {
-            logPrivateDataAccess(syncNotedAppOp.getOp(),
-                    Arrays.toString(new Throwable().getStackTrace()));
-        }
-
-        @Override
-        public void onSelfNoted(@NonNull SyncNotedAppOp syncNotedAppOp) {
-            logPrivateDataAccess(syncNotedAppOp.getOp(),
-                    Arrays.toString(new Throwable().getStackTrace()));
-        }
-
-        @Override
-        public void onAsyncNoted(@NonNull AsyncNotedAppOp asyncNotedAppOp) {
-            logPrivateDataAccess(asyncNotedAppOp.getOp(),
-                    asyncNotedAppOp.getMessage());
-        }
-    };
-
-    AppOpsManager appOpsManager = getSystemService(AppOpsManager.class);
-    if (appOpsManager != null) {
-        appOpsManager.setOnOpNotedCallback(getMainExecutor(), appOpsCallback);
-    }
-}
-```
+<br />
 
 The `onAsyncNoted()` and `onSelfNoted()` methods are called in specific
 situations:
@@ -168,45 +138,26 @@ app.
 The following code snippet demonstrates how to create an attribution tag for a
 photo-location-sharing part of an app:
 
-### Kotlin
 
 ```kotlin
 class SharePhotoLocationActivity : AppCompatActivity() {
     lateinit var attributionContext: Context
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         attributionContext = createAttributionContext("sharePhotos")
     }
 
     fun getLocation() {
         val locationManager = attributionContext.getSystemService(
-                LocationManager::class.java) as LocationManager
+            LocationManager::class.java
+        ) as LocationManager
         // Use "locationManager" to access device location information.
     }
 }
 ```
 
-### Java
-
-```java
-public class SharePhotoLocationActivity extends AppCompatActivity {
-    private Context attributionContext;
-
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState,
-            @Nullable PersistableBundle persistentState) {
-        attributionContext = createAttributionContext("sharePhotos");
-    }
-
-    public void getLocation() {
-        LocationManager locationManager =
-                attributionContext.getSystemService(LocationManager.class);
-        if (locationManager != null) {
-            // Use "locationManager" to access device location information.
-        }
-    }
-}
-```
+<br />
 
 ### Include attribution tags in access logs
 
@@ -218,77 +169,46 @@ include the names of the attribution tags that you defined.
 
 The following code snippet shows updated logic that logs attribution tags:
 
-### Kotlin
 
 ```kotlin
 val appOpsCallback = object : AppOpsManager.OnOpNotedCallback() {
     private fun logPrivateDataAccess(
-            opCode: String, attributionTag: String, trace: String) {
-        Log.i(MY_APP_TAG, "Private data accessed. " +
-                    "Operation: $opCode\n " +
-                    "Attribution Tag:$attributionTag\nStack Trace:\n$trace")
+        opCode: String,
+        attributionTag: String?,
+        trace: String
+    ) {
+        Log.i(
+            MY_APP_TAG,
+            "Private data accessed. " +
+                "Operation: $opCode\n " +
+                "Attribution Tag:$attributionTag\nStack Trace:\n$trace"
+        )
     }
 
     override fun onNoted(syncNotedAppOp: SyncNotedAppOp) {
-        logPrivateDataAccess(syncNotedAppOp.op,
-                syncNotedAppOp.attributionTag,
-                Throwable().stackTrace.toString())
+        logPrivateDataAccess(
+            syncNotedAppOp.op,
+            syncNotedAppOp.attributionTag,
+            Throwable().stackTrace.toString()
+        )
     }
 
     override fun onSelfNoted(syncNotedAppOp: SyncNotedAppOp) {
-        logPrivateDataAccess(syncNotedAppOp.op,
-                syncNotedAppOp.attributionTag,
-                Throwable().stackTrace.toString())
+        logPrivateDataAccess(
+            syncNotedAppOp.op,
+            syncNotedAppOp.attributionTag,
+            Throwable().stackTrace.toString()
+        )
     }
 
     override fun onAsyncNoted(asyncNotedAppOp: AsyncNotedAppOp) {
-        logPrivateDataAccess(asyncNotedAppOp.op,
-                asyncNotedAppOp.attributionTag,
-                asyncNotedAppOp.message)
+        logPrivateDataAccess(
+            asyncNotedAppOp.op,
+            asyncNotedAppOp.attributionTag,
+            asyncNotedAppOp.message
+        )
     }
 }
 ```
 
-### Java
-
-```java
-@Override
-public void onCreate(@Nullable Bundle savedInstanceState,
-        @Nullable PersistableBundle persistentState) {
-    AppOpsManager.OnOpNotedCallback appOpsCallback =
-            new AppOpsManager.OnOpNotedCallback() {
-        private void logPrivateDataAccess(String opCode,
-                String attributionTag, String trace) {
-            Log.i("MY_APP_TAG", "Private data accessed. " +
-                    "Operation: $opCode\n " +
-                    "Attribution Tag:$attributionTag\nStack Trace:\n$trace");
-        }
-
-        @Override
-        public void onNoted(@NonNull SyncNotedAppOp syncNotedAppOp) {
-            logPrivateDataAccess(syncNotedAppOp.getOp(),
-                    syncNotedAppOp.getAttributionTag(),
-                    Arrays.toString(new Throwable().getStackTrace()));
-        }
-
-        @Override
-        public void onSelfNoted(@NonNull SyncNotedAppOp syncNotedAppOp) {
-            logPrivateDataAccess(syncNotedAppOp.getOp(),
-                    syncNotedAppOp.getAttributionTag(),
-                    Arrays.toString(new Throwable().getStackTrace()));
-        }
-
-        @Override
-        public void onAsyncNoted(@NonNull AsyncNotedAppOp asyncNotedAppOp) {
-            logPrivateDataAccess(asyncNotedAppOp.getOp(),
-                    asyncNotedAppOp.getAttributionTag(),
-                    asyncNotedAppOp.getMessage());
-        }
-    };
-
-    AppOpsManager appOpsManager = getSystemService(AppOpsManager.class);
-    if (appOpsManager != null) {
-        appOpsManager.setOnOpNotedCallback(getMainExecutor(), appOpsCallback);
-    }
-}
-```
+<br />

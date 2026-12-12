@@ -531,11 +531,11 @@ text(
 
 Finally, if you need to control *size* or *letter spacing* (not recommended),
 use [basicText()](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/layout/package-summary.md.txt#basicText(androidx.wear.protolayout.types.LayoutString,androidx.wear.protolayout.LayoutElementBuilders.FontStyle,androidx.wear.protolayout.modifiers.LayoutModifier,kotlin.Int,kotlin.Int,kotlin.Int,kotlin.Float)) instead of [text()](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/material3/package-summary.md.txt#(androidx.wear.protolayout.material3.MaterialScope).text(androidx.wear.protolayout.types.LayoutString,androidx.wear.protolayout.modifiers.LayoutModifier,kotlin.Int,androidx.wear.protolayout.types.LayoutColor,kotlin.Boolean,kotlin.Boolean,kotlin.Boolean,kotlin.Int,kotlin.Int,kotlin.Int,kotlin.collections.List)), and construct a value for the
-`fontStyle` property using [fontStyle()](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/layout/package-summary.md.txt#fontStyle(kotlin.Float,kotlin.Boolean,kotlin.Boolean,androidx.wear.protolayout.types.LayoutColor,kotlin.Int,kotlin.Float,kotlin.collections.List,kotlin.collections.List,kotlin.collections.List)).)).
+`fontStyle` property using [fontStyle()](https://developer.android.com/reference/kotlin/androidx/wear/protolayout/layout/package-summary.md.txt#fontStyle(kotlin.Float,kotlin.Boolean,kotlin.Boolean,androidx.wear.protolayout.types.LayoutColor,kotlin.Int,kotlin.Float,kotlin.collections.List,kotlin.collections.List,kotlin.collections.List)).
 
 ### Shape and margins
 
-You can change the corner radius of almost every component using its`shape`
+You can change the corner radius of almost every component using its `shape`
 property. Values come from the `MaterialScope` property `shapes`:
 
 

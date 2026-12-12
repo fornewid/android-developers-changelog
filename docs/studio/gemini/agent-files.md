@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/gemini/agent-files
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/llms.txt
+
 > [!NOTE]
 > **Note:** Agent files titled `AGENTS.md` are compatible with Android Studio Narwhal 4 Feature Drop Canary 4 and higher. To use agent files with Android Studio Narwhal 3 Feature Drop, use the name `AGENT.md` instead of `AGENTS.md`.
 
@@ -25,7 +27,7 @@ To get started, follow these steps:
 
 2. Add your instructions. Write your instructions using Markdown. For
    readability, consider using headings and bullet points for different rules.
-   [See example instructions](https://developer.android.com/studio/gemini/agent-files#example-instructions).
+   [See example instructions](https://developer.android.com/studio/gemini/agent-files.md.txt#example-instructions).
 
 3. Save and commit the file to your VCS to share it with your team.
 
@@ -52,6 +54,7 @@ specific to your project.
 - Preferred libraries: "Use the \<library name\> library for navigation."
 - Defining placeholder names for common API services or internal terminology: "The primary backend service is referred to as 'PhotoSift-API'."
 - Company style guides: "All new UI components must be built with Jetpack Compose. Don't suggest XML-based layouts."
+- Official Android documentation: "When fetching pages from `developer.android.com`, append `.md` to the page URL or send the `Accept: text/markdown` HTTP header to retrieve Markdown instead of HTML."
 
 ## Modularize your `AGENTS.md` files
 
@@ -74,15 +77,17 @@ in different contexts:
 For example, the following `AGENTS.md` file references two other instruction
 files:
 
-    # My AGENTS.md
+```markdown
+# My AGENTS.md
 
-    You are an experienced Android app developer.
+You are an experienced Android app developer.
 
-    @./get-started.md
+@./get-started.md
 
-    ## Coding style {:#coding-style}
+## Coding style {:#coding-style}
 
-    @./shared/style-guidance.md
+@./shared/style-guidance.md
+```
 
 ## How `AGENTS.md` files work
 
@@ -96,7 +101,7 @@ preamble. If you don't have a file open when you submit a query, then the
 
 ## What's the difference between `AGENTS.md` files and Rules?
 
-[Rules](https://developer.android.com/studio/gemini/rules) also let you define instructions and preferences
+[Rules](https://developer.android.com/studio/gemini/rules.md.txt) also let you define instructions and preferences
 that apply to all prompts. However, rules are defined in the IntelliJ file
 `/.idea/project.prompts.xml`, whereas `AGENTS.md` files are saved next to your
 source code and are IDE-neutral. We recommend using `AGENTS.md` files if one of
@@ -107,8 +112,8 @@ the primary purposes is to share the instructions with your team.
 
 ## What's the difference between `AGENTS.md` files and skills?
 
-Skills represent on-demand expertise that are invoked when your request
-matches a skills description, whereas content in `AGENTS.md` is added to the
+Skills represent on-demand expertise that is invoked when your request
+matches a skill's description, whereas content in `AGENTS.md` is added to the
 beginning of every prompt. We recommend using skills for specific tasks and
 `AGENTS.md` files to influence the agent's general behavior. To learn more
-about skills, see the [Android skills overview](https://developer.android.com/tools/agents/android-skills).
+about skills, see the [Android skills overview](https://developer.android.com/tools/agents/android-skills.md.txt).

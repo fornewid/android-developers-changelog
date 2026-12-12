@@ -65,8 +65,9 @@ By default, all available analysis categories are performed. Use
   permissions of all its modules. Available for `.aab`, `.apk`, and `.aar`
   files; a `.jar` file has no manifest. In an `.aar` file, an element that
   removes a permission from the apps that use the library
-  (`tools:node="remove"`) isn't listed. A file whose manifest is missing or
-  can't be read is an error.
+  (`tools:node="remove"`) isn't listed. A file whose manifest declares no
+  permissions is reported with `Declared Permissions: None`. A file whose
+  manifest is missing or can't be read is an error.
 
 - **`optimization`**: Compiler optimizations, DEX sizes, and code-shrinking
   metadata:
@@ -107,14 +108,16 @@ Sample JSON output:
   "results": [
     {
       "artifactPath": "app-release.apk",
-      "permissions": [
-        {
-          "name": "android.permission.INTERNET"
-        },
-        {
-          "name": "android.permission.POST_NOTIFICATIONS"
-        }
-      ]
+      "permissions": {
+        "declared": [
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          }
+        ]
+      }
     }
   ]
 }
@@ -166,6 +169,16 @@ Sample JSON output:
           "versionName": "1.0",
           "versionCode": "1"
         }
+      },
+      "permissions": {
+        "declared": [
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          }
+        ]
       }
     }
   ]

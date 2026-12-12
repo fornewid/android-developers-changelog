@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/gemini/labs
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/llms.txt
+
 We've heard feedback that developers want to access AI features in stable
 channels as soon as possible. You can now discover and try out the latest AI
 experimental features through the **Studio Labs** menu in the Settings menu
@@ -17,23 +19,5 @@ automatically enabled in canary releases and no action is required.
 
 ## Studio Labs features
 
-### Journeys for Android Studio
-
-[Journeys for Android Studio](https://developer.android.com/studio/gemini/journeys) helps make end-to-end
-tests easier to write and maintain by letting you use natural language
-to describe the steps and assertions for each test---called a journey. By
-leveraging the agent's vision and reasoning capabilities, steps written in
-natural language are converted into actions that the agent performs on your app,
-making your journeys easier to write and understand. Additionally, you can write
-and describe more complex assertions, which the agent evaluates based on what it
-sees on the device in order to determine whether your journeys pass or fail.
-
-And because the agent reasons about which actions to perform to satisfy the
-goals, journeys are more resilient to subtle changes to your app's layout or
-behavior, resulting in fewer flaky tests when running against different versions
-of your app and different device configurations.
-
-Write and run journeys right from Android Studio against any local or remote
-Android-powered device. The IDE provides a new editor experience for crafting
-journeys as well as rich results that help you better follow the agent's
-reasoning and execution of your journey.
+As of the stable version of Android Studio (Android Studio Rabbit 3),
+there are no experimental features accessible through Studio Labs.

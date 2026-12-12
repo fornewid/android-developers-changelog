@@ -18,9 +18,9 @@ android profiler systemtrace start [-h] [--activity=PARAM] [--device=PARAM] [--d
 
 - `--activity=PARAM` - Activity to launch with --launch; defaults to the launcher activity. Only when 'start' creates the session (not allowed after 'prepare').
 - `--device=PARAM` - Device serial or AVD name.
-- `--disable=PARAM` - Trace options not to record: a group (cpu, gpu, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls. Only when 'start' creates the session (not allowed after 'prepare').
+- `--disable=PARAM` - Trace options not to record: a group (cpu, gpu, memory, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, memory.process, memory.system, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls. Only when 'start' creates the session (not allowed after 'prepare').
 - `--duration=PARAM` - Duration in seconds (auto-stops trace and restores device if --keep-session is false).
-- `--enable=PARAM` - Trace options to record on top of the preset: a group (cpu, gpu, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls. Only when 'start' creates the session (not allowed after 'prepare').
+- `--enable=PARAM` - Trace options to record on top of the preset: a group (cpu, gpu, memory, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, memory.process, memory.system, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls. Only when 'start' creates the session (not allowed after 'prepare').
 - `-h,--help` - Shows the help message for the specified command.
 - `--keep-session` - Keep the session alive after the recording ends (requires --duration or --wait); for manual recordings pass --keep-session to 'stop'.
 - `--launch` - Launch target application after trace buffer settles.
@@ -51,7 +51,7 @@ directory if it's omitted.
 
 A preset is the set of trace options to start from:
 
-- `default`: CPU scheduling, thread slices, CPU frequency and idle states, and the frame lifecycle. Used if `--preset` is omitted.
+- `default`: CPU scheduling, thread slices, CPU frequency and idle states, the frame lifecycle, and process and system memory. Used if `--preset` is omitted.
 - `graphics`: Everything in `default`, plus GPU frequency, GPU memory, GPU work periods, GPU counters, and Vulkan CPU timing. Requires `--package`.
 
 Pass `--enable` and `--disable` to add or remove trace options, either a group

@@ -173,7 +173,6 @@ by a certificate authority (CA).
 To generate the key pair, use a `KeyPairGenerator`
 with `KeyGenParameterSpec`:
 
-### Kotlin
 
 ```kotlin
 /*
@@ -183,12 +182,12 @@ with `KeyGenParameterSpec`:
  * SHA-512 as the message digest.
  */
 val kpg: KeyPairGenerator = KeyPairGenerator.getInstance(
-        KeyProperties.KEY_ALGORITHM_EC,
-        "AndroidKeyStore"
+    KeyProperties.KEY_ALGORITHM_EC,
+    "AndroidKeyStore"
 )
 val parameterSpec: KeyGenParameterSpec = KeyGenParameterSpec.Builder(
-        alias,
-        KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY
+    alias,
+    KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY
 ).run {
     setDigests(KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA512)
     build()
@@ -199,26 +198,7 @@ kpg.initialize(parameterSpec)
 val kp = kpg.generateKeyPair()
 ```
 
-### Java
-
-```java
-/*
- * Generate a new EC key pair entry in the Android Keystore by
- * using the KeyPairGenerator API. The private key can only be
- * used for signing or verification and only with SHA-256 or
- * SHA-512 as the message digest.
- */
-KeyPairGenerator kpg = KeyPairGenerator.getInstance(
-        KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore");
-kpg.initialize(new KeyGenParameterSpec.Builder(
-        alias,
-        KeyProperties.PURPOSE_SIGN | KeyProperties.PURPOSE_VERIFY)
-        .setDigests(KeyProperties.DIGEST_SHA256,
-            KeyProperties.DIGEST_SHA512)
-        .build());
-
-KeyPair kp = kpg.generateKeyPair();
-```
+<br />
 
 ### Import encrypted keys into secure hardware
 
@@ -275,7 +255,6 @@ all the standard `KeyStore` APIs.
 
 List entries in the keystore by calling the `aliases()` method:
 
-### Kotlin
 
 ```kotlin
 /*
@@ -283,29 +262,18 @@ List entries in the keystore by calling the `aliases()` method:
  * AndroidKeyStore provider to list the currently stored entries.
  */
 val ks: KeyStore = KeyStore.getInstance("AndroidKeyStore").apply {
-   load(null)
+    load(null)
 }
 val aliases: Enumeration<String> = ks.aliases()
 ```
 
-### Java
-
-```java
-/*
- * Load the Android KeyStore instance using the
- * AndroidKeyStore provider to list the currently stored entries.
- */
-KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
-ks.load(null);
-Enumeration<String> aliases = ks.aliases();
-```
+<br />
 
 #### Sign and verify data
 
 Sign data by fetching the `KeyStore.Entry` from the keystore and using the
 `Signature` APIs, such as `sign()`:
 
-### Kotlin
 
 ```kotlin
 /*
@@ -327,29 +295,10 @@ val signature: ByteArray = Signature.getInstance("SHA256withECDSA").run {
 }
 ```
 
-### Java
-
-```java
-/*
- * Use a PrivateKey in the KeyStore to create a signature over
- * some data.
- */
-KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
-ks.load(null);
-KeyStore.Entry entry = ks.getEntry(alias, null);
-if (!(entry instanceof PrivateKeyEntry)) {
-    Log.w(TAG, "Not an instance of a PrivateKeyEntry");
-    return null;
-}
-Signature s = Signature.getInstance("SHA256withECDSA");
-s.initSign(((PrivateKeyEntry) entry).getPrivateKey());
-s.update(data);
-byte[] signature = s.sign();
-```
+<br />
 
 Similarly, verify data with the `verify(byte[])` method:
 
-### Kotlin
 
 ```kotlin
 /*
@@ -373,27 +322,7 @@ val valid: Boolean = Signature.getInstance("SHA256withECDSA").run {
 }
 ```
 
-### Java
-
-```java
-/*
- * Verify a signature previously made by a private key in the
- * KeyStore. This uses the X.509 certificate attached to the
- * private key in the KeyStore to validate a previously
- * generated signature.
- */
-KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
-ks.load(null);
-KeyStore.Entry entry = ks.getEntry(alias, null);
-if (!(entry instanceof PrivateKeyEntry)) {
-    Log.w(TAG, "Not an instance of a PrivateKeyEntry");
-    return false;
-}
-Signature s = Signature.getInstance("SHA256withECDSA");
-s.initVerify(((PrivateKeyEntry) entry).getCertificate());
-s.update(data);
-boolean valid = s.verify(signature);
-```
+<br />
 
 ### Require user authentication for key use
 

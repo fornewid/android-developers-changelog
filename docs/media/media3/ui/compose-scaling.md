@@ -49,7 +49,7 @@ context.
 
 When the player extends to the window edges, apply
 [`windowInsetsPadding`](https://developer.android.com/develop/ui/compose/system/insets-ui.md.txt) with
-[`WindowInsets.safeDrawing`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/WindowInsets.Companion.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).safeDrawing()) and [`only`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets).only(androidx.compose.foundation.layout.WindowInsetsSides)) to each
+[`WindowInsets.safeDrawing`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/WindowInsets.Companion.md.txt#(androidx.compose.foundation.layout.WindowInsets.Companion).safeDrawing) and [`only`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary.md.txt#(androidx.compose.foundation.layout.WindowInsets).only(androidx.compose.foundation.layout.WindowInsetsSides)) to each
 [`PlayerDefaults`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/PlayerDefaults.md.txt) control bar on the edges where it meets the
 system bars or display cutout (for example, `Top + Horizontal` on `TopControls`
 and `Bottom + Horizontal` on `BottomControls`). This keeps the controls clear of
@@ -282,11 +282,11 @@ these options can also result in broken layouts during screen rotations or
 
 Whether displaying a 16:9 video on a 4:3 screen or a 4:3 video on a 16:9
 display, the [`Player`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/Player.composable.md.txt) composable defaults to
-[`ContentScale.Fit`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Fit()). This keeps the full video visible
+[`ContentScale.Fit`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Fit). This keeps the full video visible
 without clipping by applying letterboxing or pillarboxing.
 
 Subsequent display mode changes (such as zooming or cropping) should be
-user-driven. For example, switch to [`ContentScale.Crop`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Crop()) to
+user-driven. For example, switch to [`ContentScale.Crop`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Crop) to
 fill the container completely. An interactive scaling toggle balances layout
 requirements with user choice.
 
@@ -355,8 +355,8 @@ fun ZoomableVideoPlayer(player: Player, modifier: Modifier = Modifier) {
 > **Key Point:** Avoid hand-written cropping or scaling math. Use [`ContentScale`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt) (through [`Player`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/Player.composable.md.txt) or [`ContentFrame`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/ContentFrame.composable.md.txt)), which keeps the video's aspect ratio accurate as the container size changes.
 
 While there are several content scaling options, choose the scaling option based
-on your use case: use [`ContentScale.Crop`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Crop()) for short-form
+on your use case: use [`ContentScale.Crop`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Crop) for short-form
 video or scrollable feeds where filling the screen is the primary goal, and
-default to [`ContentScale.Fit`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Fit()) for media with vital margin
+default to [`ContentScale.Fit`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/ContentScale.md.txt#Fit) for media with vital margin
 information, such as sports scores or subtitles, to safeguard essential visual
 context.

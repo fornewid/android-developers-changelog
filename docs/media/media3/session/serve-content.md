@@ -132,7 +132,7 @@ with a `MediaBrowser` through either of these interfaces.
 
 The `MediaLibraryService` API expects your media library to be structured in a
 tree format, with a single root node and children nodes that may be
-[playable](https://developer.android.com/reference/kotlin/androidx/media3/common/MediaMetadata.md.txt#isPlayable()) or further [browsable](https://developer.android.com/reference/kotlin/androidx/media3/common/MediaMetadata.md.txt#isBrowsable()).
+[playable](https://developer.android.com/reference/kotlin/androidx/media3/common/MediaMetadata.md.txt#isPlayable) or further [browsable](https://developer.android.com/reference/kotlin/androidx/media3/common/MediaMetadata.md.txt#isBrowsable).
 
 A [`MediaLibrarySession`](https://developer.android.com/reference/androidx/media3/session/MediaLibraryService.MediaLibrarySession.md.txt) extends the `MediaSession` API to add content
 browsing APIs. Compared to the [`MediaSession` callback](https://developer.android.com/reference/androidx/media3/session/MediaSession.Callback.md.txt), the

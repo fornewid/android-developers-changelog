@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-chipmunk-rel
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Chipmunk.
 
 ## Support for creating your app with Jetpack Compose
@@ -38,7 +40,7 @@ To detect jank,
    If prompted by the **Select Deployment Target** dialog, choose the device to
    which to deploy your app for profiling. If you've connected a device over USB
    but don't see it listed, ensure that you have
-   [enabled USB debugging](https://developer.android.com/studio/debug/dev-options#enable).
+   [enabled USB debugging](https://developer.android.com/studio/debug/dev-options.md.txt#enable).
 3. Click anywhere in the **CPU** timeline to open the CPU Profiler.
 
 4. You should see the **Janky frames** track under **Display** . By default, the
@@ -56,7 +58,7 @@ To detect jank,
    toggling the checkboxes **All Frames** and **Lifecycle** , respectively.
    ![Screenshot of Profiler as above but with All Frames and Lifecycle checkboxes checked](https://developer.android.com/static/studio/images/profile/jank_detection-allframes_lifecycle_checkboxed.png)
 
-For more information, see [UI jank detection](https://developer.android.com/studio/profile/jank-detection).
+For more information, see [UI jank detection](https://developer.android.com/studio/profile/jank-detection.md.txt).
 
 ## Patch releases
 
@@ -72,23 +74,9 @@ With Android Studio Chipmunk Patch 2 and Android Gradle 7.2.2, you can
 compile against Android 13 APIs by setting `compileSdk=33`. The
 highest supported *minimum* Sdk version is 32. `minSdk = 33`
 is not supported until Android Gradle plugin 7.3.0-beta05.
-
-| Fixed Issues ||
-|---|---|
-| **C++ Debugger** | |---| | [Issue #37119428](https://issuetracker.google.com/issues/37119428) Release version of a native library from a dependent project gets packaged even for a debug build variant | |
-| **Design Tools** | |---| | [Issue #232045613](https://issuetracker.google.com/issues/232045613) Ctrl + D or "show diff" button doesn't show git diff | |
-| **Dexer (D8)** | |---| | [Issue #235325369](https://issuetracker.google.com/issues/235325369) Document the compiler version required for each desugared library version | |
-| **Gradle** | |---| | [Issue #188871862](https://issuetracker.google.com/issues/188871862) Lint UnusedResources False Positive with Import Alias | |
-| **Import/Sync** | |---| | [Issue #234353685](https://issuetracker.google.com/issues/234353685) Build problem with multiple product flavours in new version | |
-| **Shrinker (R8)** | |---| | [Issue #236875523](https://issuetracker.google.com/issues/236875523) ArrayIndexOutOfBoundsException in IntSwitch | | [Issue #236618700](https://issuetracker.google.com/issues/236618700) R8 3.1.7-dev and above improperly optimizes Enums, leading to NoSuchFieldError | | [Issue #223424356](https://issuetracker.google.com/issues/223424356) R8 causing VerifyError on Scala libraries | | [Issue #232379893](https://issuetracker.google.com/issues/232379893) Gradle 7.2.0 causing APK build error com.android.tools.r8.CompilationFailedException | | [Issue #236615030](https://issuetracker.google.com/issues/236615030) NPE in shrinker, R8 version 3.2.60 | | [Issue #236294139](https://issuetracker.google.com/issues/236294139) \[R8 3.3.57\] NoClassDefFound due to interface replaced with abstract class with higher SDK requirements | | [Issue #231030461](https://issuetracker.google.com/issues/231030461) NullPointerException in FieldAssignmentTracker using 3.3.35 | |
+Fixed Issues **C++ Debugger** [Issue #37119428](https://issuetracker.google.com/issues/37119428) Release version of a native library from a dependent project gets packaged even for a debug build variant **Design Tools** [Issue #232045613](https://issuetracker.google.com/issues/232045613) Ctrl + D or "show diff" button doesn't show git diff **Dexer (D8)** [Issue #235325369](https://issuetracker.google.com/issues/235325369) Document the compiler version required for each desugared library version **Gradle** [Issue #188871862](https://issuetracker.google.com/issues/188871862) Lint UnusedResources False Positive with Import Alias **Import/Sync** [Issue #234353685](https://issuetracker.google.com/issues/234353685) Build problem with multiple product flavours in new version **Shrinker (R8)** [Issue #236875523](https://issuetracker.google.com/issues/236875523) ArrayIndexOutOfBoundsException in IntSwitch [Issue #236618700](https://issuetracker.google.com/issues/236618700) R8 3.1.7-dev and above improperly optimizes Enums, leading to NoSuchFieldError [Issue #223424356](https://issuetracker.google.com/issues/223424356) R8 causing VerifyError on Scala libraries [Issue #232379893](https://issuetracker.google.com/issues/232379893) Gradle 7.2.0 causing APK build error com.android.tools.r8.CompilationFailedException [Issue #236615030](https://issuetracker.google.com/issues/236615030) NPE in shrinker, R8 version 3.2.60 [Issue #236294139](https://issuetracker.google.com/issues/236294139) \[R8 3.3.57\] NoClassDefFound due to interface replaced with abstract class with higher SDK requirements [Issue #231030461](https://issuetracker.google.com/issues/231030461) NullPointerException in FieldAssignmentTracker using 3.3.35
 
 ### Android Studio Chipmunk \| 2021.2.1 Patch 1 (May 2022)
 
 This minor update includes the following bug fixes:
-
-| Fixed Issues ||
-|---|---|
-| **Dexer (D8)** | |---| | [Issue #218298666](https://issuetracker.google.com/issues/218298666) Art / Dalvik VMs prior to version 8 does not support the fix for JDK-8272564 | |
-| **IntelliJ** | |---| | [Issue #225751091](https://issuetracker.google.com/issues/225751091) File watcher failed to start on Ubuntu 20.04 | | [Issue #206465485](https://issuetracker.google.com/issues/206465485) MBP 15" 2018 Touch Bar menu is missed. | |
-| **Run** | |---| | [Issue #232134751](https://issuetracker.google.com/issues/232134751) Devices option is not visible and unable to run the app even though app module is available. | |
-| **Shrinker (R8)** | |---| | [Issue #228791247](https://issuetracker.google.com/issues/228791247) Why does R8 doesn't backport default interface methods but D8 does? | | [Issue #218400336](https://issuetracker.google.com/issues/218400336) CIRCULAR REFERENCE: com.android.tools.r8.internal.R10: Unexpected type in conversion to primitive: OBJECT | |
+Fixed Issues **Dexer (D8)** [Issue #218298666](https://issuetracker.google.com/issues/218298666) Art / Dalvik VMs prior to version 8 does not support the fix for JDK-8272564 **IntelliJ** [Issue #225751091](https://issuetracker.google.com/issues/225751091) File watcher failed to start on Ubuntu 20.04 [Issue #206465485](https://issuetracker.google.com/issues/206465485) MBP 15" 2018 Touch Bar menu is missed. **Run** [Issue #232134751](https://issuetracker.google.com/issues/232134751) Devices option is not visible and unable to run the app even though app module is available. **Shrinker (R8)** [Issue #228791247](https://issuetracker.google.com/issues/228791247) Why does R8 doesn't backport default interface methods but D8 does? [Issue #218400336](https://issuetracker.google.com/issues/218400336) CIRCULAR REFERENCE: com.android.tools.r8.internal.R10: Unexpected type in conversion to primitive: OBJECT

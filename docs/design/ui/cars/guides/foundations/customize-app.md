@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/design/ui/cars/llms.txt
 
-![Three media app screens with the same layout, each styled with different accent colors and different corner shapes for tabs, chips, and buttons.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-352-13209.png) **Figure 1.** Examples of shape and color customization
+![Three media app screens with the same layout, each styled with different accent colors and different corner shapes for tabs, chips, and buttons.](https://developer.android.com/static/design/ui/cars/guides/foundations/customize-your-app-assets/image-352-13209.png) **Figure 1.** Examples of shape and color customization
 
 ## Overview
 
@@ -49,7 +49,7 @@ OEMs can customize specific aspects of the visual design.
 ## Color
 
 The default color palette in the Car App Library (CAL) is monochromatic.
-![Light theme and dark theme grids of grayscale swatches labeled with color roles, including primary, secondary, tertiary, container, surface, outline, scrim, and shadow.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-352-13218.png) **Figure 2.** Neutral palette color tokens in the CAL
+![Light theme and dark theme grids of grayscale swatches labeled with color roles, including primary, secondary, tertiary, container, surface, outline, scrim, and shadow.](https://developer.android.com/static/design/ui/cars/guides/foundations/customize-your-app-assets/image-352-13218.png) **Figure 2.** Neutral palette color tokens in the CAL
 
 > [!NOTE]
 > **Note:** For more information about how color roles are used in CAL, see the [Material Design system](https://m3.material.io/styles/color/system/overview).
@@ -78,7 +78,7 @@ When customizing colors for your app, follow these design rules:
 - **Maintain color contrast**: To ensure legibility while driving, interactive elements must meet a minimum color contrast ratio of 4.5:1 against their background, while non-interactive elements must meet a 3:1 ratio. Non-compliant colors fall back to the default monochromatic palette.
 - **Support day and night themes**: Supply light and dark variants for every custom color to support system-wide theme switching on Android Auto and AAOS.
 
-![The same media app home screen shown side by side in a light theme, with dark text on a light background, and a dark theme, with light text on a dark background.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-347-12525.png) **Figure 3.** Examples of day and night themes
+![The same media app home screen shown side by side in a light theme, with dark text on a light background, and a dark theme, with light text on a dark background.](https://developer.android.com/static/design/ui/cars/guides/foundations/customize-your-app-assets/image-347-12525.png) **Figure 3.** Examples of day and night themes
 
 *** ** * ** ***
 
@@ -91,7 +91,7 @@ corner radius tokens from the Material Design system.
 > [!NOTE]
 > **Note:** All four corners of a component share the same radius value.
 
-![Two versions of a media app library screen. On the left, the tab indicator, chips, cards, and buttons have rounded corners. On the right, the same components have square corners.](https://developer.android.com/design/ui/cars/guides/foundations/customize-your-app-assets/image-347-12518.png) **Figure 4.** Predefined corner radius tokens for rectangular components
+![Two versions of a media app library screen. On the left, the tab indicator, chips, cards, and buttons have rounded corners. On the right, the same components have square corners.](https://developer.android.com/static/design/ui/cars/guides/foundations/customize-your-app-assets/image-347-12518.png) **Figure 4.** Predefined corner radius tokens for rectangular components
 
 > [!NOTE]
 > **Note:** For more information about corner radius tokens, see [Shapes in the Material Design system](https://m3.material.io/styles/shape/corner-radius-scale).

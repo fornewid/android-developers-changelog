@@ -239,56 +239,66 @@ This code example shows how to build an example playback template that sets a
 header action which allows the user to navigate to a screen with the queue
 of songs.
 
+
 ```kotlin
 val playbackTemplate = MediaPlaybackTemplate.Builder()
-      .setHeader(
+    .setHeader(
         Header.Builder()
-          .setStartHeaderAction(Action.BACK)
-          .addEndHeaderAction(
+            .setStartHeaderAction(Action.BACK)
+            .addEndHeaderAction(
                 Action.Builder()
-                  .setTitle(model.context.getString(R.string.queue_button_title))
-                  .setIcon(
-                    CarIcon.Builder(
-                        IconCompat.createWithResource(
-                          model.context,
-                          R.drawable.gs_queue_music_vd_theme_24,
-                        ))
-                      .build())
-                  .setOnClickListener(showQueueScreen())
-                  .build())
-          .setTitle(model.context.getString(R.string.media_playback_view_title))
-          .build())
-      .build()
+                    .setTitle(model.context.getString(R.string.queue_button_title))
+                    .setIcon(
+                        CarIcon.Builder(
+                            IconCompat.createWithResource(
+                                model.context,
+                                R.drawable.gs_queue_music_vd_theme_24,
+                            )
+                        )
+                            .build()
+                    )
+                    .setOnClickListener(showQueueScreen())
+                    .build()
+            )
+            .setTitle(model.context.getString(R.string.media_playback_view_title))
+            .build()
+    )
+    .build()
 ```
+
+<br />
+
+In Car App Library 1.9 and higher, you can also customize the accent color of
+playback controls and the progress bar's stroke cap on `MediaPlaybackTemplate`
+using [`MediaPlaybackStyle`](https://developer.android.com/training/cars/apps/library/customization.md.txt#progress-and-media-styling).
 
 When you use [`MediaPlaybackTemplate`](https://developer.android.com/reference/kotlin/androidx/car/app/media/model/MediaPlaybackTemplate.md.txt), register a
 `MediaSession` token using the [`MediaPlaybackManager`](https://developer.android.com/reference/androidx/car/app/media/MediaPlaybackManager.md.txt) in your
 `CarAppService`. Failing to do so causes an error to be displayed when a
 `MediaPlaybackTemplate` is sent to the host.
 
-```kotlin
-import androidx.car.app.media.MediaPlaybackManager
-...
 
+```kotlin
 override fun onCreateSession(sessionInfo: SessionInfo): Session {
     return object : Session() {
-        ...
+        // ...
 
         init {
-          lifecycle.addObserver(
-            LifecycleEventObserver { _, event ->
-              if (event == ON_CREATE) {
-                val token = ... // MediaSessionCompat.Token
-                (carContext.getCarService(CarContext.MEDIA_PLAYBACK_SERVICE) as MediaPlaybackManager)
-                  .registerMediaPlaybackToken(token)
-              }
-              ...
-            }
-          )
+            lifecycle.addObserver(
+                LifecycleEventObserver { _, event ->
+                    if (event == ON_CREATE) {
+                        val token = getMediaSessionToken() // MediaSessionCompat.Token
+                        (carContext.getCarService(CarContext.MEDIA_PLAYBACK_SERVICE) as MediaPlaybackManager)
+                            .registerMediaPlaybackToken(token)
+                    }
+                }
+            )
         }
     }
 }
 ```
+
+<br />
 
 `.registerMediaPlaybackToken` is necessary for exposing media playback
 information and controls to Android Auto. This is also important for the host to
@@ -329,16 +339,19 @@ One convenient way to categorize media within your app, is using the
 [`SectionedItemTemplate`](https://developer.android.com/reference/androidx/car/app/model/SectionedItemTemplate.md.txt) inside a
 [`TabTemplate`](https://developer.android.com/reference/androidx/car/app/model/TabTemplate.md.txt).
 
+
 ```kotlin
-val template =
-      SectionedItemTemplate.Builder()...build();
-val tabTemplate =
-      TabTemplate.Builder(tabCallback)
-          .setTabContents(TabContents.Builder(template).build)
-          .setHeaderAction(Action.APP_ICON)
-          ...
-          .build();
+val template = SectionedItemTemplate.Builder()
+    // ...
+    .build()
+val tabTemplate = TabTemplate.Builder(tabCallback)
+    .setTabContents(TabContents.Builder(template).build())
+    .setHeaderAction(Action.APP_ICON)
+    // ...
+    .build()
 ```
+
+<br />
 
 ### Car app library 1.9 components and features
 
@@ -346,10 +359,12 @@ val tabTemplate =
 components for unique browsing capabilities, such as [Chips](https://developer.android.com/reference/kotlin/androidx/car/app/model/Chip.md.txt),
 [Progress Bars](https://developer.android.com/reference/kotlin/androidx/car/app/model/CarProgressBar.md.txt), [Condensed Items](https://developer.android.com/reference/kotlin/androidx/car/app/model/CondensedItem.md.txt),
 [Interactive and Expanded Header](https://developer.android.com/reference/kotlin/androidx/car/app/model/Header.md.txt),
-[Spotlight Sections](https://developer.android.com/reference/kotlin/androidx/car/app/model/SpotlightSection.md.txt) and [Banners](https://developer.android.com/reference/kotlin/androidx/car/app/model/Banner.md.txt).
+[Spotlight Sections](https://developer.android.com/reference/kotlin/androidx/car/app/model/SpotlightSection.md.txt), and [Banners](https://developer.android.com/reference/kotlin/androidx/car/app/model/Banner.md.txt).
 
-> [!NOTE]
-> **Note:** Car App Library API 1.9 is in alpha, reach out to express interest in [joining our beta program](https://goo.gle/Media-Comms-EAP).
+To learn how to style these components, including configuring
+[`TabStyle`](https://developer.android.com/training/cars/apps/library/customization.md.txt#tab-styling), [`MediaPlaybackStyle`](https://developer.android.com/training/cars/apps/library/customization.md.txt#progress-and-media-styling),
+[`BannerStyle`](https://developer.android.com/training/cars/apps/library/customization.md.txt#banners), and [`ChipStyle`](https://developer.android.com/training/cars/apps/library/customization.md.txt#chip-styling), see
+[Customization features in Car App Library 1.9](https://developer.android.com/training/cars/apps/library/customization.md.txt#customization-1-9).
 
 ![A music app interface displays recently played songs and albums,
 including two vertical rows and three horizontal album art portraits.](https://developer.android.com/static/training/cars/images/HomePage.png)
@@ -357,7 +372,7 @@ including two vertical rows and three horizontal album art portraits.](https://d
 **Figure 3:** A
 `SectionedItemTemplate` containing `Chips`,
 `Condensed Items`, an `Interactive Header`,
-`Grid Items`, and a `Minimized Control Panel`
+`Grid Items`, and a `Miniplayer`
 
 <br />
 
@@ -383,13 +398,16 @@ navigate to the `MediaPlaybackTemplate` with minimal distraction.To meet the
 [`MFT-1`](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt#car-optimized-tier) quality requirement, your app must have a way to access
 the `MediaPlaybackTemplate` from all media browsing screens.
 
-If you are using `SectionedItemTemplate` you can achieve this by adding an
-action button that [navigates you](https://developer.android.com/training/cars/apps/library/screen-navigation.md.txt) to the media playback screen. Use the
-standard Car App Library `Action.MEDIA_PLAYBACK` action. A media app will
-surface this action as a [Minimized control panel](https://developer.android.com/design/ui/cars/guides/components/fab.md.txt),
-which is required to meet the [`MFT-1`](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt#car-optimized-tier) quality requirement if you are
-using Car App Library API 1.9 or higher. For other templates, a header action is
-another way to achieve this.
+The host automatically shows a [miniplayer](https://developer.android.com/design/ui/cars/guides/components/minimized-control-panel/minimized-control-panel.md.txt)
+to get quick access to the playback controls. The intent to open the playback
+controls from the miniplayer needs to be handled using the
+[`SHOW_MEDIA_PLAYBACK`](https://developer.android.com/training/cars/apps/media.md.txt#sys-media-playback-intents) intent action.
+
+Because `Action.MEDIA_PLAYBACK` is unsupported in Car App Library API 9 and
+higher, media apps are discouraged from using the `MEDIA_PLAYBACK` action.
+Media apps are permitted to use only one [floating action button](https://developer.android.com/design/ui/cars/guides/components/fab.md.txt), because
+the other slot is used to display the miniplayer. For other templates, a header
+action is another way to open the playback controls.
 
 ### Handle system media playback intents
 
@@ -428,46 +446,55 @@ In your `Session` class, override `onNewIntent()` to parse the incoming intent.
 If the incoming intent action matches `SHOW_MEDIA_PLAYBACK`, navigate the user
 to your Now Playing screen.
 
+
 ```kotlin
-@Override
-public void onNewIntent(@NonNull Intent intent) {
-    super.onNewIntent(intent);
-    if (SHOW_MEDIA_PLAYBACK.equals(intent.getAction())) {
-        ScreenManager screenManager = getCarContext().getCarService(ScreenManager.class);
+override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    if (SHOW_MEDIA_PLAYBACK == intent.action) {
+        val screenManager = carContext.getCarService(ScreenManager::class.java)
         // Avoid redundant navigation if already on the playing screen
-        if (screenManager.getTop() instanceof MyMediaPlayScreen) {
-            return;
+        if (screenManager.top is MyMediaPlayScreen) {
+            return
         }
-        screenManager.push(MyMediaPlayScreen.createScreenFromPlaying(
-                getCarContext(), mMediaSessionController));
+        screenManager.push(
+            MyMediaPlayScreen.createScreenFromPlaying(
+                carContext,
+                mediaSessionController
+            )
+        )
     }
 }
 ```
+
+<br />
 
 If you are using a trampoline activity, check for the intent action within
 `onCreate()`. Pass this action to the `CarAppActivity` creation intent before
 calling `finish()`.
 
+
 ```kotlin
-public class LaunchableTrampoline extends AppCompatActivity {
-    private static final String SHOW_MEDIA_PLAYBACK = "androidx.car.app.media.action.SHOW_MEDIA_PLAYBACK";
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        Intent receivedIntent = getIntent();
-        String action;
-
-        if (SHOW_MEDIA_PLAYBACK.equals(receivedIntent.getAction())) {
-            action = SHOW_MEDIA_PLAYBACK;
+class LaunchableTrampoline : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val receivedIntent = intent
+        val action = if (SHOW_MEDIA_PLAYBACK == receivedIntent.action) {
+            SHOW_MEDIA_PLAYBACK
         } else {
-            action = Intent.ACTION_MAIN;
+            Intent.ACTION_MAIN
         }
 
-        Intent intent = new Intent(action);
-        intent.setClassName(getPackageName(), "androidx.car.app.activity.CarAppActivity");
-        startActivity(intent);
-        finish();
+        val intent = Intent(action)
+        intent.setClassName(packageName, "androidx.car.app.activity.CarAppActivity")
+        startActivity(intent)
+        finish()
+    }
+
+    companion object {
+        private const val SHOW_MEDIA_PLAYBACK =
+            "androidx.car.app.media.action.SHOW_MEDIA_PLAYBACK"
     }
 }
 ```
+
+<br />

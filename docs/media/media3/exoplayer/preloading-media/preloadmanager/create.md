@@ -35,10 +35,10 @@ player's in-memory buffer, making it ready for instant playback, while
 caching saves the media data to a persistent disk cache to save player
 memory. The status control can reply with one of these status codes:
 
-- [`STAGE_SPECIFIED_RANGE_LOADED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SPECIFIED_RANGE_LOADED()): The preload manager should load the content from the specified start position and for the specified duration (given in milliseconds) into the player's in-memory buffer.
-- [`STAGE_SPECIFIED_RANGE_CACHED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SPECIFIED_RANGE_CACHED()): The preload manager should cache the content from the specified start position and for the specified duration (given in milliseconds) onto the disk cache.
-- [`STAGE_TRACKS_SELECTED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_TRACKS_SELECTED()): The preload manager should load and process the content track's information, and select the tracks. The preload manager shouldn't start loading the content yet.
-- [`STAGE_SOURCE_PREPARED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SOURCE_PREPARED()): The preload manager should prepare the content source. For example, if the content's metadata is in a separate manifest file, the preload manager might fetch and parse that manifest.
+- [`STAGE_SPECIFIED_RANGE_LOADED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SPECIFIED_RANGE_LOADED): The preload manager should load the content from the specified start position and for the specified duration (given in milliseconds) into the player's in-memory buffer.
+- [`STAGE_SPECIFIED_RANGE_CACHED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SPECIFIED_RANGE_CACHED): The preload manager should cache the content from the specified start position and for the specified duration (given in milliseconds) onto the disk cache.
+- [`STAGE_TRACKS_SELECTED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_TRACKS_SELECTED): The preload manager should load and process the content track's information, and select the tracks. The preload manager shouldn't start loading the content yet.
+- [`STAGE_SOURCE_PREPARED`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SOURCE_PREPARED): The preload manager should prepare the content source. For example, if the content's metadata is in a separate manifest file, the preload manager might fetch and parse that manifest.
 - `null`: The preload manager shouldn't load any content or metadata for that media item.
 
 You'll need to have a strategy for deciding how much content to load for each
@@ -133,7 +133,7 @@ val preloadManager = preloadManagerBuilder.build()
 <br />
 
 While the setter methods of the builder are basically optional for
-customization, if you want to [cache](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SPECIFIED_RANGE_CACHED()) any media
+customization, if you want to [cache](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.PreloadStatus.md.txt#STAGE_SPECIFIED_RANGE_CACHED) any media
 items to disk, you must configure the builder with a `Cache` by calling
 [`setCache()`](https://developer.android.com/reference/androidx/media3/exoplayer/source/preload/DefaultPreloadManager.Builder.md.txt#setCache(androidx.media3.datasource.cache.Cache)). If no cache is configured, trying to cache the media
 items will lead to an `IllegalStateException`.

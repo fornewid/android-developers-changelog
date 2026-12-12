@@ -8,8 +8,7 @@ source: md.txt
 
 To get started with AI in Android Studio, follow these steps:
 
-1. [Download Android Studio](https://developer.android.com/studio). Note that some features are under active development and only available through [Studio Labs](https://developer.android.com/studio/gemini/labs.md.txt) or a [preview
-   version of Android Studio](https://developer.android.com/studio/preview).
+1. [Download Android Studio](https://developer.android.com/studio). Some features are under active development and only available through a [preview version of Android Studio](https://developer.android.com/studio/preview).
 2. To launch an agent, open or start an Android Studio project and click **Agent** ![](https://developer.android.com/static/studio/images/agent-icon.png). Alternatively, click **View \> Tool Windows \> Agent**.
 3. Use the **Agents** drop-down to add, configure, and select agents.
 

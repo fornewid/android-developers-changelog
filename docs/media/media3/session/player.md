@@ -64,7 +64,7 @@ primarily of 4 categories of information:
 
 1. Playback state
    - Retrieve with [`getPlaybackState()`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#getPlaybackState()).
-   - The state value defined by the interface are [`STATE_IDLE`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_IDLE()), [`STATE_BUFFERING`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_BUFFERING()), [`STATE_READY`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_READY()), and [`STATE_ENDED`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_ENDED()).
+   - The state value defined by the interface are [`STATE_IDLE`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_IDLE), [`STATE_BUFFERING`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_BUFFERING), [`STATE_READY`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_READY), and [`STATE_ENDED`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#STATE_ENDED).
 2. Playlist of media items
    - A sequence of `MediaItem` instances for playback.
    - Retrieve with [`getCurrentTimeline()`](https://developer.android.com/reference/kotlin/androidx/media3/common/Player.md.txt#getCurrentTimeline())
@@ -207,8 +207,8 @@ Beyond the `getState()` method, you only need to implement methods that are used
 for commands your player declares to be available. Find the overridable handler
 method that corresponds to the functionality you want to implement. For example,
 override the [`handleSeek()`](https://developer.android.com/reference/androidx/media3/common/SimpleBasePlayer.md.txt#handleSeek(int,long,int)) method to support operations like
-[`COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM()) and
-[`COMMAND_SEEK_TO_NEXT_MEDIA_ITEM`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_SEEK_TO_NEXT_MEDIA_ITEM()).
+[`COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM) and
+[`COMMAND_SEEK_TO_NEXT_MEDIA_ITEM`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#COMMAND_SEEK_TO_NEXT_MEDIA_ITEM).
 
 ### Modify `Player` implementations
 

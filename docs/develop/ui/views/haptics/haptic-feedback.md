@@ -72,19 +72,22 @@ button and then releasing it.
 
 ### Kotlin
 
+
 ```kotlin
 class HapticTouchListener : View.OnTouchListener {
-  override fun onTouch(View view, MotionEvent event) : Boolean {
-    when (event.actionMasked) {
-      MotionEvent.ACTION_DOWN ->
-        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-      MotionEvent.ACTION_UP ->
-        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY_RELEASE)
+    override fun onTouch(view: View, event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN ->
+                view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            MotionEvent.ACTION_UP ->
+                view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY_RELEASE)
+        }
+        return true
     }
-    return true
-  }
 }
 ```
+
+<br />
 
 ### Java
 
@@ -118,16 +121,19 @@ example for a submit button feedback.
 
 ### Kotlin
 
+
 ```kotlin
 submitButton.setOnClickListener { view ->
-  val successful = performSubmit()
-  if (successful) {
-    view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
-  } else {
-    view.performHapticFeedback(HapticFeedbackConstants.REJECT)
-  }
+    val successful = performSubmit()
+    if (successful) {
+        view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+    } else {
+        view.performHapticFeedback(HapticFeedbackConstants.REJECT)
+    }
 }
 ```
+
+<br />
 
 ### Java
 
@@ -173,11 +179,12 @@ as follows:
 
 ### Kotlin
 
-```kotlin
-import android.os.Vibrator
 
+```kotlin
 val vibrator = context.getSystemService(Vibrator::class.java)
 ```
+
+<br />
 
 ### Java
 
@@ -207,12 +214,15 @@ This example plays a Click effect.
 
 ### Kotlin
 
+
 ```kotlin
 val vibrator = context.getSystemService(Vibrator::class.java)
-...
-// Requires VIBRATE permission
+// ...
+// Requires VIBRATE permission.
 vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
 ```
+
+<br />
 
 ### Java
 

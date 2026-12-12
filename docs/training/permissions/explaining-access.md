@@ -159,25 +159,15 @@ system reminds the user that the device-wide toggle is turned off.
 To check whether a device supports microphone and camera toggles, add the logic
 that appears in the following code snippet:
 
-### Kotlin
 
 ```kotlin
 val sensorPrivacyManager = applicationContext
-        .getSystemService(SensorPrivacyManager::class.java)
-        as SensorPrivacyManager
+    .getSystemService(SensorPrivacyManager::class.java)
+    as SensorPrivacyManager
 val supportsMicrophoneToggle = sensorPrivacyManager
-        .supportsSensorToggle(Sensors.MICROPHONE)
+    .supportsSensorToggle(Sensors.MICROPHONE)
 val supportsCameraToggle = sensorPrivacyManager
-        .supportsSensorToggle(Sensors.CAMERA)
+    .supportsSensorToggle(Sensors.CAMERA)
 ```
 
-### Java
-
-```java
-SensorPrivacyManager sensorPrivacyManager = getApplicationContext()
-        .getSystemService(SensorPrivacyManager.class);
-boolean supportsMicrophoneToggle = sensorPrivacyManager
-        .supportsSensorToggle(Sensors.MICROPHONE);
-boolean supportsCameraToggle = sensorPrivacyManager
-        .supportsSensorToggle(Sensors.CAMERA);
-```
+<br />

@@ -1243,8 +1243,8 @@ To learn more, see[Install and configure the NDK, CMake, and LLDB](https://devel
 
 Android Studio now officially supports ChromeOS devices, such as the HP
 Chromebook x360 14, Acer Chromebook 13/Spin 13, and others that you can read
-about in the [system requirements](https://developer.android.com/studio.md.txt#Requirements). To get
-started, [download Android Studio](https://developer.android.com/studio.md.txt) on your compatible
+about in the [system requirements](https://developer.android.com/studio#Requirements). To get
+started, [download Android Studio](https://developer.android.com/studio) on your compatible
 ChromeOS device and follow the
 [installation instructions](https://developer.android.com/studio/install.md.txt#chrome-os).
 
@@ -1383,7 +1383,7 @@ To see a list of notable bug fixes, read the related post on the
 - Profiling is disabled when deploying your app to a device
   running Android Q Beta.
 
-- When using the Data Binding Library, `LiveDataListener.onChanged()` might fail with a NPE. A fix for this issue will be included in Android Studio 3.4.1 and is already available in the latest [Preview version](https://developer.android.com/studio/preview.md.txt) of Android Studio 3.5. (See [issue #122066788](https://issuetracker.google.com/122066788))
+- When using the Data Binding Library, `LiveDataListener.onChanged()` might fail with a NPE. A fix for this issue will be included in Android Studio 3.4.1 and is already available in the latest [Preview version](https://developer.android.com/studio/preview) of Android Studio 3.5. (See [issue #122066788](https://issuetracker.google.com/122066788))
 
 <br />
 
@@ -1924,6 +1924,8 @@ especially if you continue to see performance issues.
 
 <br />
 
+<br />
+
 ##### Profiler memory allocation tracking options
 
 <br />
@@ -2395,7 +2397,7 @@ Android Jetpack helps to accelerate Android development with components, tools,
 and guidance that eliminate repetitive tasks and enable you to more quickly and
 easily build high-quality, testable apps. Android Studio includes the following
 updates to support Jetpack. For more information, see the
-[Jetpack documentation](https://developer.android.com/jetpack.md.txt).
+[Jetpack documentation](https://developer.android.com/jetpack).
 
 ##### Navigation Editor
 
@@ -2940,6 +2942,8 @@ To start the assistant, choose **Tools \> Connection Assistant**.
 
 The ADB Connection Assistant provides instructions, in-context controls, and
 a list of connected devices in a series of pages in the **Assistant** panel.
+
+<br />
 
 <br />
 
@@ -3812,471 +3816,163 @@ This is a minor update to Android Studio 2.3 that fixes an issue where some
 physical Android devices did not work properly with [Instant Run](https://developer.android.com/studio/run.md.txt#instant-run) (see [Issue
 #235879](https://code.google.com/p/android/issues/detail?id=235879)).
 
-    <h3 class="hide-from-toc">
-      New
-    </h3>
+### New
 
-    <div class="video-wrapper-left">
-      <iframe class="devsite-embedded-youtube-video" data-video-id="VFyKclKBGf0"
-              data-autohide="1" data-showinfo="0" frameborder="0" allowfullscreen>
-      </iframe>
-    </div>
+[Video](https://www.youtube.com/watch?v=VFyKclKBGf0)
 
-    <ul>
-      <li>Android Studio can now convert PNG, BMP, JPG, and static GIF files to
-      WebP format. WebP is an image file format from Google that provides lossy
-      compression (like JPEG) as well as transparency (like PNG) but can provide
-      better compression than either JPEG or PNG. For more information, see
-        <a href="/studio/write/convert-webp.html">Convert images to WebP in Android
-        Studio</a>.
-      </li>
+- Android Studio can now convert PNG, BMP, JPG, and static GIF files to WebP format. WebP is an image file format from Google that provides lossy compression (like JPEG) as well as transparency (like PNG) but can provide better compression than either JPEG or PNG. For more information, see [Convert images to WebP in Android
+  Studio](https://developer.android.com/studio/write/convert-webp).
+- The new [App Links
+  Assistant](https://developer.android.com/studio/write/app-link-indexing) simplifies the process of adding Android App Links to your app into a step-by-step wizard. Android App Links are HTTP URLs that bring users directly to specific content in your Android app.
+- The Layout Editor now includes support for two new ConstraintLayout features:
+  - Define a view size based on an aspect ratio.
+  - Create packed, spread, and weighted linear groups with constraint chains.
 
-      <li>The new <a href="/studio/write/app-link-indexing.html">App Links
-      Assistant</a> simplifies the process of adding Android App Links to your app
-      into a step-by-step wizard. Android App Links are HTTP URLs that bring users
-      directly to specific content in your Android app.
-      </li>
+  For more information, see [Build a Responsive UI with
+  ConstraintLayout](https://developer.android.com/training/constraint-layout).
+- The Layout Editor also now lets you create a list of [favorite attributes](https://developer.android.com/studio/views/layout-editor.md.txt#edit-properties) so you don't have to click **View all attributes** to access the attributes you use most.
+- When adding a material icon using the Vector Import Dialog (**File \>
+  New \> Vector Asset** ), you can now filter the list of available icons by category or by icon name. For more information, see [Adding a material
+  icon](https://developer.android.com/studio/write/vector-asset-studio#materialicon).
+- [New and updated
+  annotations](https://developer.android.com/studio/write/annotations#accessibility). The new `@RestrictTo` annotation for methods, classes, and packages lets you restrict an API. The updated `@VisibleForTesting` annotation now has an optional `otherwise` argument that lets you designate what the visibility of a method should be if not for the need to make it visible for testing. Lint uses the `otherwise` option to enforce the intended visibility of the method.
+- New [lint baseline support](https://developer.android.com/studio/write/lint.md.txt#snapshot) allows you to use a snapshot of your project's current set of warnings as a baseline for future inspection runs so only new issues are reported. The baseline snapshot lets you start using lint to fail the build for new issues without having to go back and address all existing issues first.
+- New lint checks, including the following:
+  - Obsolete `SDK_INT` Checks: Android Studio removes obsolete code that checks for SDK versions.
+  - Object Animator Validation: Lint analyzes your code to make sure that your `ObjectAnimator` calls reference valid methods with the right signatures and checks that those methods are annotated with `
+    @Keep` to prevent ProGuard from renaming or removing them during release builds.
+  - Unnecessary Item Decorator Copy: Older versions of the `RecyclerView` library did not include a divider decorator class, but one was provided as a sample in the support demos. Recent versions of the library have a divider decorator class. Lint looks for the old sample and suggests replacing it with the new one.
+  - WifiManager Leak: Prior to Android 7.0 (API level 24), initializing the `WifiManager` with `Context.getSystemService()` can cause a memory leak if the context is not the application context. Lint looks for these initializations, and if it *cannot* determine that the context is the application context, it suggests you use `Context.getApplicationContext()` to get the proper context for the initialization.
+  - Improved Resource Prefix: The existing `resourcePrefix` lint check had many limitations. You can now configure your project with a prefix, such as `android { resourcePrefix 'my_lib'
+    }`, and lint makes sure that all of your resources are using this prefix. You can use variations of the name for styles and themes. For example for the <var translate="no">my_lib</var> prefix, you can have themes named `MyLibTheme`, `myLibAttr`, `my_lib_layout`, and so on.
+  - Switch to WebP: This check identifies images in your project that can be converted to WebP format based on your project's `minSdkVersion` setting. An associated quickfix can automatically convert the images, or you can [convert images to WebP](https://developer.android.com/studio/write/convert-webp.md.txt) manually.
+  - Unsafe WebP: If your project already includes WebP images, this check analyzes your project to ensure that your `minSdkVersion` setting is high enough to support the included images. For more information about WebP support in Android and Android Studio, see [Which browsers natively support WebP?](https://developers.google.com/speed/webp/faq#which_web_browsers_natively_support_webp) and [Create WebP Images Using Android
+    Studio](https://developer.android.com/studio/write/convert-webp).
 
-      <li>The Layout Editor now includes support for two new ConstraintLayout
-      features:
-        <ul>
-          <li>Define a view size based on an aspect ratio.
-          </li>
-          <li>Create packed, spread, and weighted linear groups with constraint
-          chains.
-          </li>
-        </ul>
-        For more information, see <a href=
-        "/training/constraint-layout/index.html">Build a Responsive UI with
-        ConstraintLayout</a>.
-      </li>
+### Changes
 
-      <li>The Layout Editor also now lets you create a list of <a href=
-      "/studio/views/layout-editor#edit-properties">favorite attributes</a> so
-      you don't have to click <b>View all attributes</b> to access the attributes
-      you use most.
-      </li>
+- A separate button to push changes with Instant Run: After deploying your app, you now click **Apply Changes** ![](https://developer.android.com/static/studio/images/buttons/toolbar-apply-changes.svg) to quickly push incremental changes to your running app using Instant Run. The **Run** ![](https://developer.android.com/static/studio/images/buttons/toolbar-run.png) and **Debug** ![](https://developer.android.com/static/studio/images/buttons/toolbar-debug.png) buttons are always available to you when you want to reliably push your changes and force an app restart.
+  - Instant Run is supported only when deploying your app to a target device running Android 5.0 (API level 21) or higher.
+  - Instant Run is no longer disabled for projects that [link to external native
+    projects](https://developer.android.com/studio/projects/add-native-code) using CMake or ndk-build. However, you can only use Instant Run to push incremental changes to your Java code, not your native code.
+  - Cold swaps (which you can force for a running app by clicking **Run** ![](https://developer.android.com/static/studio/images/buttons/toolbar-run.png)) are now more reliable. Forcing a cold swap also fixes the issue where changes to notification and widget UIs were not updated on the target device.
+  - Includes optimizations that make app startup much faster. These optimizations may affect profiling, so you should temporarily [disable Instant Run](https://developer.android.com/studio/run.md.txt#disable-ir) whenever profiling your app.
+-
+  The **AVD Manager** ![](https://developer.android.com/static/studio/images/buttons/toolbar-avd-manager.png) and **SDK Manager** ![](https://developer.android.com/static/studio/images/buttons/toolbar-sdk-manager.png) buttons are now included in the lean Navigation Bar as
+  well as the full Toolbar. To use the lean Navigation Bar, click
+  **View** to open the View menu, then ensure that **Navigation Bar**
+  is selected and **Toolbar** is *not* selected.
 
-      <li>When adding a material icon using the Vector Import Dialog (<b>File &gt;
-      New &gt; Vector Asset</b>), you can now filter the list of available icons by
-      category or by icon name. For more information, see <a href=
-      "/studio/write/vector-asset-studio.html#materialicon">Adding a material
-      icon</a>.
-      </li>
-
-      <li>
-        <a href="/studio/write/annotations.html#accessibility">New and updated
-        annotations</a>. The new <code>@RestrictTo</code> annotation for methods,
-        classes, and packages lets you restrict an API. The updated
-        <code>@VisibleForTesting</code> annotation now has an optional
-        <code>otherwise</code> argument that lets you designate what the visibility
-        of a method should be if not for the need to make it visible for testing.
-        Lint uses the <code>otherwise</code> option to enforce the intended
-        visibility of the method.
-      </li>
-
-      <li>New <a href="/studio/write/lint.html#snapshot">lint baseline support</a>
-      allows you to use a snapshot of your project's current set of warnings as a
-      baseline for future inspection runs so only new issues are reported. The
-      baseline snapshot lets you start using lint to fail the build for new issues
-      without having to go back and address all existing issues first.
-      </li>
-
-      <li>New lint checks, including the following:
-        <ul>
-          <li>Obsolete <code>SDK_INT</code> Checks: Android Studio removes obsolete
-          code that checks for SDK versions.
-          </li>
-          <li>Object Animator Validation: Lint analyzes your code to make sure that
-          your <code>ObjectAnimator</code> calls reference valid methods with the
-          right signatures and checks that those methods are annotated with <code>
-            @Keep</code> to prevent ProGuard from renaming or removing them during
-            release builds.
-          </li>
-          <li>Unnecessary Item Decorator Copy: Older versions of the
-          <code>RecyclerView</code> library did not include a divider decorator
-          class, but one was provided as a sample in the support demos. Recent
-          versions of the library have a divider decorator class. Lint looks for
-          the old sample and suggests replacing it with the new one.
-          </li>
-          <li>WifiManager Leak: Prior to Android 7.0 (API level 24), initializing
-          the <code>WifiManager</code> with <code><a href="/reference/android/content/Context.html#getSystemService(java.lang.Class&lt;T&gt;)">Context.getSystemService()</a></code>
-          can cause a memory leak if the context is not the application context.
-          Lint looks for these initializations, and if it <em>cannot</em> determine
-          that the context is the application context, it suggests you use <code><a href="/reference/android/content/Context.html#getApplicationContext()">Context.getApplicationContext()</a></code> to get the proper context for the
-          initialization.
-          </li>
-          <li>Improved Resource Prefix: The existing <code>resourcePrefix</code>
-          lint check had many limitations. You can now configure your project with
-          a prefix, such as <code>android { resourcePrefix '<var>my_lib</var>'
-          }</code>, and lint makes sure that all of your resources are using this
-          prefix. You can use variations of the name for styles and themes. For
-          example for the <var>my_lib</var> prefix, you can have themes named
-          <code>MyLibTheme</code>, <code>myLibAttr</code>,
-          <code>my_lib_layout</code>, and so on.
-          </li>
-          <li>Switch to WebP: This check identifies images in your project that can
-          be converted to WebP format based on your project's
-          <code>minSdkVersion</code> setting. An associated quickfix can
-          automatically convert the images, or you can <a href=
-          "/studio/write/convert-webp.html">convert images to WebP</a> manually.
-          </li>
-          <li>Unsafe WebP: If your project already includes WebP images, this check
-          analyzes your project to ensure that your <code>minSdkVersion</code>
-          setting is high enough to support the included images. For more
-          information about WebP support in Android and Android Studio, see
-          <a class="external" href=
-          "https://developers.google.com/speed/webp/faq#which_web_browsers_natively_support_webp">
-            Which browsers natively support WebP?</a> and <a href=
-            "/studio/write/convert-webp.html">Create WebP Images Using Android
-            Studio</a>.
-          </li>
-        </ul>
-      </li>
-    </ul>
-
-    <h3 class="hide-from-toc">
-      Changes
-    </h3>
-
-    <ul>
-      <li>A separate button to push changes with Instant Run: After deploying your
-      app, you now click <b>Apply Changes</b> <img src=
-      "/studio/images/buttons/toolbar-apply-changes.svg" alt="" class=
-      "inline-icon"> to quickly push incremental changes to your running app using
-      Instant Run. The <b>Run</b> <img src="/studio/images/buttons/toolbar-run.png"
-        alt="" class="inline-icon"> and <b>Debug</b> <img src=
-        "/studio/images/buttons/toolbar-debug.png" alt="" class="inline-icon">
-        buttons are always available to you when you want to reliably push your
-        changes and force an app restart.
-        <ul>
-          <li>Instant Run is supported only when deploying your app to a target
-          device running Android 5.0 (API level 21) or higher.
-          </li>
-          <li>Instant Run is no longer disabled for projects that <a href=
-          "/studio/projects/add-native-code.html">link to external native
-          projects</a> using CMake or ndk-build. However, you can only use Instant
-          Run to push incremental changes to your Java code, not your native code.
-          </li>
-          <li>Cold swaps (which you can force for a running app by clicking
-          <strong>Run</strong> <img src="/studio/images/buttons/toolbar-run.png"
-          alt="" class="inline-icon">) are now more reliable. Forcing a cold swap
-          also fixes the issue where changes to notification and widget UIs were
-          not updated on the target device.
-          </li>
-          <li>Includes optimizations that make app startup much faster. These
-          optimizations may affect profiling, so you should temporarily <a href=
-          "/studio/run/index.html#disable-ir">disable Instant Run</a> whenever
-          profiling your app.
-          </li>
-        </ul>
-      </li>
-
-      <li>
-        <p>
-          The <b>AVD Manager</b> <img src=
-          "/studio/images/buttons/toolbar-avd-manager.png" alt="" class=
-          "inline-icon"> and <b>SDK Manager</b> <img src=
-          "/studio/images/buttons/toolbar-sdk-manager.png" alt="" class=
-          "inline-icon"> buttons are now included in the lean Navigation Bar as
-          well as the full Toolbar. To use the lean Navigation Bar, click
-          <b>View</b> to open the View menu, then ensure that <b>Navigation Bar</b>
-          is selected and <b>Toolbar</b> is <em>not</em> selected.
-        </p>
-        <img src="/studio/images/releases/navigationbar_sdkavd_2x.png" width="757">
-      </li>
-
-      <li>The "Hybrid" debugger has been renamed to "Dual" debugger.
-      </li>
-
-      <li>In the <a href="/studio/run/rundebugconfig.html">Run/Debug
-      Configurations</a> dialog, under Defaults in the left pane, the following run
-      configuration names have changed with no behavior changes:
-        <ul>
-          <li>The JUnit name has changed to Android JUnit. If you have a project
-          that uses JUnit run configurations, those configurations are transformed
-          to Android JUnit run configurations the first time you open the project
-          with Android Studio. A dialog appears to inform you of the name change.
-          </li>
-          <li>The Android Tests name has changed to Android Instrumented Tests.
-          </li>
-        </ul>
-      </li>
-
-      <li>The <a href="/studio/debug/am-gpu-debugger.html">GPU Debugger</a> has
-      been removed from Android Studio as of version 2.3. An open-source,
-      standalone version of the tool is now available on <a href=
-      "https://github.com/google/gapid" class="external-link">GitHub</a>.
-      </li>
-
-      <li>The Run/Debug option is no longer available when you right-click a <code>
-        *.gradle build</code> script.
-      </li>
-
-      <li>All templates now use <code>ConstraintLayout</code> as the default
-      layout.
-      </li>
-
-      <li>The Widgets palette in the Layout Editor has been redesigned.
-      </li>
-    </ul>
-
-    <p>
-      This release also includes a number of bug fixes. <a href=
-      "https://code.google.com/p/android/issues/list?can=1&amp;q=target%3D2.3+status%3DReleased&amp;colspec=ID+Status+Priority+Owner+Summary+Stars+Reporter+Opened&amp;cells=tiles">
-      See all bug fixes in 2.3.0.</a>
-    </p>
-
-    <p class="note">
-      <b>Known issue:</b> Some device manufacturers block apps from automatically
-      launching after being installed on the device. When deploying your app to a
-      physical device using Android Studio 2.3, this restriction breaks the
-      intended behavior of Instant Run and causes the following error output:
-      <code>Error: Not found; no service started</code>. To avoid this issue,
-      either <a href="/studio/run/emulator.html">use the emulator</a> or enable
-      automatic launching for your app in your device's settings. The procedure
-      for doing this is different for each device, so check the instructions
-      provided by the manufacturer. To learn more about this issue, see
-      <a href="https://code.google.com/p/android/issues/detail?id=235879">Issue
-        #235879</a>.
-    </p>
+  ![](https://developer.android.com/static/studio/images/releases/navigationbar_sdkavd_2x.png)
+- The "Hybrid" debugger has been renamed to "Dual" debugger.
+- In the [Run/Debug
+  Configurations](https://developer.android.com/studio/run/rundebugconfig) dialog, under Defaults in the left pane, the following run configuration names have changed with no behavior changes:
+  - The JUnit name has changed to Android JUnit. If you have a project that uses JUnit run configurations, those configurations are transformed to Android JUnit run configurations the first time you open the project with Android Studio. A dialog appears to inform you of the name change.
+  - The Android Tests name has changed to Android Instrumented Tests.
+- The [GPU Debugger](https://developer.android.com/studio/debug/am-gpu-debugger) has been removed from Android Studio as of version 2.3. An open-source, standalone version of the tool is now available on [GitHub](https://github.com/google/gapid).
+- The Run/Debug option is no longer available when you right-click a `
+  *.gradle build` script.
+- All templates now use `ConstraintLayout` as the default layout.
+- The Widgets palette in the Layout Editor has been redesigned.
 
 
-<br />
+This release also includes a number of bug fixes. [See all bug fixes in 2.3.0.](https://code.google.com/p/android/issues/list?can=1&q=target%3D2.3+status%3DReleased&colspec=ID+Status+Priority+Owner+Summary+Stars+Reporter+Opened&cells=tiles)
 
-<br />
+
+**Known issue:** Some device manufacturers block apps from automatically
+launching after being installed on the device. When deploying your app to a
+physical device using Android Studio 2.3, this restriction breaks the
+intended behavior of Instant Run and causes the following error output:
+`Error: Not found; no service started`. To avoid this issue,
+either [use the emulator](https://developer.android.com/studio/run/emulator.md.txt) or enable
+automatic launching for your app in your device's settings. The procedure
+for doing this is different for each device, so check the instructions
+provided by the manufacturer. To learn more about this issue, see
+[Issue
+#235879](https://code.google.com/p/android/issues/detail?id=235879).
 
 ### 2.2 (September 2016)
-
-<br />
-
-<br />
 
 
 **2.2.3 (December 2016)**
 
-<br />
 
-    <p>
-      This is a minor update to Android Studio 2.2. It includes a bug fixes
-      focused around gradle, the core IDE, and lint.
-    </p>
+This is a minor update to Android Studio 2.2. It includes a bug fixes
+focused around gradle, the core IDE, and lint.
 
-    <p>
-      Highlighted build changes:
-    </p>
 
-    <ul>
-      <li>ProGuard version rollback. Due to a <a href=
-      "https://sourceforge.net/p/proguard/bugs/625/">correctness issue</a>
-      discovered in ProGuard 5.3.1, we have rolled back to ProGuard 5.2.1. We
-      have worked with the ProGuard team on getting a fix quickly, and we expect
-      to roll forward to ProGuard 5.3.2 in Android Studio 2.3 Canary 3.
-      </li>
-      <li>Bug fix for <code>aaptOptions</code> <code>IgnoreAssetsPattern</code>
-      not working properly (<a href="http://b.android.com/224167">issue
-      224167</a>)
-      </li>
-      <li>Bug fix for Gradle autodownload for Constraint Layout library
-        (<a href="https://code.google.com/p/android/issues/detail?id=212128">issue
-        212128</a>)
-      </li>
-      <li>Bug fix for a JDK8/Kotlin compiler + dx issue (<a href=
-      "http://b.android.com/227729">issue 227729</a>)
-      </li>
-    </ul>
+Highlighted build changes:
 
-    <p>
-      <a href=
-      "https://code.google.com/p/android/issues/list?can=1&amp;q=target%3D2.2.3+status%3AReleased+&amp;colspec=ID+Status+Priority+Owner+Summary+Stars+Reporter+Opened&amp;cells=tiles">
-      See all bug fixes in 2.2.3</a>.
-    </p>
+- ProGuard version rollback. Due to a [correctness issue](https://sourceforge.net/p/proguard/bugs/625/) discovered in ProGuard 5.3.1, we have rolled back to ProGuard 5.2.1. We have worked with the ProGuard team on getting a fix quickly, and we expect to roll forward to ProGuard 5.3.2 in Android Studio 2.3 Canary 3.
+- Bug fix for `aaptOptions` `IgnoreAssetsPattern` not working properly ([issue
+  224167](http://b.android.com/224167))
+- Bug fix for Gradle autodownload for Constraint Layout library ([issue
+  212128](https://code.google.com/p/android/issues/detail?id=212128))
+- Bug fix for a JDK8/Kotlin compiler + dx issue ([issue 227729](http://b.android.com/227729))
 
-<br />
 
-<br />
-
-<br />
-
+[See all bug fixes in 2.2.3](https://code.google.com/p/android/issues/list?can=1&q=target%3D2.2.3+status:Released+&colspec=ID+Status+Priority+Owner+Summary+Stars+Reporter+Opened&cells=tiles).
 
 **2.2.2 (October 2016)**
 
-<br />
 
-    <p>
-      This is a minor update to Android Studio 2.2. It includes a number of small
-      changes and bug fixes, including:
-    </p>
+This is a minor update to Android Studio 2.2. It includes a number of small
+changes and bug fixes, including:
 
-    <ul>
-      <li>When reporting Instant Run issues through the IDE, the report now also
-      includes logcat output for <code>InstantRun</code> events. To help us
-      improve Instant Run, please <a href=
-      "/studio/run/index.html#submit-feedback">enable extra logging and report
-      any issues</a>.
-      </li>
-      <li>A number of small bug fixes for Gradle.
-      </li>
-      <li>A fix for problems with generating multiple APKs.
-      </li>
-    </ul>
-
-<br />
-
-<br />
-
-<br />
-
+- When reporting Instant Run issues through the IDE, the report now also includes logcat output for `InstantRun` events. To help us improve Instant Run, please [enable extra logging and report
+  any issues](https://developer.android.com/studio/run#submit-feedback).
+- A number of small bug fixes for Gradle.
+- A fix for problems with generating multiple APKs.
 
 **2.2.1 (October 2016)**
 
-<br />
 
-    <p>
-      This is a minor update to Android Studio 2.2. It includes several bug fixes
-      and a new feature to enable extra logging to help us troubleshoot Instant
-      Run issues---to help us improve Instant Run, please <a href=
-      "/studio/run/index.html#submit-feedback">enable extra logging and report
-      any issues</a>.
-    </p>
-
-<br />
-
-<br />
-
-<br />
+This is a minor update to Android Studio 2.2. It includes several bug fixes
+and a new feature to enable extra logging to help us troubleshoot Instant
+Run issues---to help us improve Instant Run, please [enable extra logging and report
+any issues](https://developer.android.com/studio/run#submit-feedback).
 
 ### New
 
-<br />
-
-<br />
-
 [Video](https://www.youtube.com/watch?v=NbHsi3-uR8E)
-
-<br />
-
-<br />
 
 - All new **[Layout
   Editor](https://developer.android.com/studio/views/layout-editor)** with tools custom-built to support [ConstraintLayout](https://developer.android.com/training/constraint-layout).
-
-    <li>New <strong><a href=
-    "http://tools.android.com/tech-docs/layout-inspector">Layout
-    Inspector</a></strong> lets you examine snapshots of your layout hierarchy
-    while your app is running on the emulator or a device.
-    </li>
-
-    <li>New <strong><a href="/studio/write/firebase.html">Assistant</a></strong>
-    window to help you integrate Firebase services into your app.
-    </li>
-
-    <li>New <strong><a href="/studio/debug/apk-analyzer.html">APK
-    Analyzer</a></strong> tool so you can inspect the contents of your packaged
-    app.
-    </li>
-
-    <li>New <strong><a href=
-    "http://tools.android.com/tech-docs/test-recorder">Espresso Test
-    Recorder</a></strong> tool (currently in beta) to help you create UI tests by
-    recording your own interactions.
-    </li>
-
-    <li>New <strong><a href=
-    "http://tools.android.com/tech-docs/build-cache">build cache</a></strong>
-    (currently experimental) to speed up build performance.
-    </li>
-
-    <li>New <strong>C/C++ build integration with CMake and ndk-build</strong>.
-    Compile and build new or existing native code into libraries packaged into
-    your APK, and debug using lldb. For new projects, Android Studio uses CMake
-    by default, but also supports ndk-build for existing projects. To learn how
-    to include native code in your Android application, read <a href=
-    "/studio/projects/add-native-code.html">Add C and C++ Code to Your
-    Project</a>. To learn how to debug native code with lldb, see <a href=
-    "/studio/debug/index.html#debug-native">Debug Native Code</a>.
-    </li>
-
-    <li>New <strong><a href="/studio/intro/index.html#sample-code">Samples
-    Browser</a></strong> so you can easily look up Google Android sample code
-    from within Android Studio to jump start app development.
-    </li>
-
-    <li>New <strong>Merged Manifest Viewer</strong> to help you diagnose how your
-    manifest file merges with your app dependencies across project build
-    variants.
-    </li>
-
-    <li>The <strong>Run</strong> window now contains log messages for the current
-    running app. Note that you can configure the <a href=
-    "/studio/debug/am-logcat.html">logcat Monitor</a> display, but not the
-    <strong>Run</strong> window.
-    </li>
-
-    <li>New <strong><a href="/studio/run/emulator.html">Android
-    Emulator</a></strong> features:
-      <ul>
-        <li>Added new <strong>Virtual</strong> <strong>Sensors</strong> and
-        <strong>Cellular</strong> &gt; <strong>Signal Strength</strong> controls.
-        </li>
-        <li>Added an <strong>LTE</strong> option to the <strong>Cellular</strong>
-        &gt; <strong>Network type</strong> control.
-        </li>
-        <li>Added simulated vertical swipes for scrolling through vertical menus
-        with a mouse wheel.
-        </li>
-      </ul>
-    </li>
-
-    <li>New <strong><a href="/studio/run/rundebugconfig.html">Run/Debug
-    Configuration</a></strong> features:
-      <ul>
-        <li>The <strong>Debugger</strong> tab of the Android App and Android
-        Tests templates now contain several new options for debugging with LLDB.
-        </li>
-        <li>The <strong>Profiling</strong> tab of the Android App and Android
-        Tests templates now contain a <strong>Capture GPU Commands</strong>
-        option for enabling GPU tracing. You can display GPU traces in the GPU
-        Debugger (a beta feature).
-        </li>
-        <li>The Android Tests template now has a <strong>Firebase Test Lab Device
-        Matrix</strong> option for the <strong>Deployment Target</strong>.
-        </li>
-        <li>The Native Application template has been deprecated. If you use this
-        template in a project, Android Studio automatically converts it to the
-        Android App template.
-        </li>
-        <li>The Android Application template has been renamed to Android App.
-        </li>
-      </ul>
-    </li>
-
-    <li>Improved installation, configuration, performance, and UI features in the
-    <strong><a href="/studio/debug/am-gpu-debugger.html">GPU
-    Debugger</a></strong> (currently in beta).
-    </li>
-
-    <li>Android Studio now comes bundled with <strong>OpenJDK 8</strong>.
-    Existing projects still use the JDK specified in <strong>File &gt; Project
-    Structure &gt; SDK Location</strong>. You can switch to use the new bundled
-    JDK by clicking <strong>File &gt; Project Structure &gt; SDK
-    Location</strong> and checking the <strong>Use embedded JDK</strong>
-    checkbox.
-    </li>
-
-    <li>Added new <strong>help menus and buttons</strong> in the UI so you can
-    more easily find the online documentation.
-    </li>
-
-<br />
-
-<br />
+- New **[Layout
+  Inspector](http://tools.android.com/tech-docs/layout-inspector)** lets you examine snapshots of your layout hierarchy while your app is running on the emulator or a device.
+- New **[Assistant](https://developer.android.com/studio/write/firebase.md.txt)** window to help you integrate Firebase services into your app.
+- New **[APK
+  Analyzer](https://developer.android.com/studio/debug/apk-analyzer)** tool so you can inspect the contents of your packaged app.
+- New **[Espresso Test
+  Recorder](http://tools.android.com/tech-docs/test-recorder)** tool (currently in beta) to help you create UI tests by recording your own interactions.
+- New **[build cache](http://tools.android.com/tech-docs/build-cache)** (currently experimental) to speed up build performance.
+- New **C/C++ build integration with CMake and ndk-build** . Compile and build new or existing native code into libraries packaged into your APK, and debug using lldb. For new projects, Android Studio uses CMake by default, but also supports ndk-build for existing projects. To learn how to include native code in your Android application, read [Add C and C++ Code to Your
+  Project](https://developer.android.com/studio/projects/add-native-code). To learn how to debug native code with lldb, see [Debug Native Code](https://developer.android.com/studio/debug.md.txt#debug-native).
+- New **[Samples
+  Browser](https://developer.android.com/studio/intro#sample-code)** so you can easily look up Google Android sample code from within Android Studio to jump start app development.
+- New **Merged Manifest Viewer** to help you diagnose how your manifest file merges with your app dependencies across project build variants.
+- The **Run** window now contains log messages for the current running app. Note that you can configure the [logcat Monitor](https://developer.android.com/studio/debug/am-logcat) display, but not the **Run** window.
+- New **[Android
+  Emulator](https://developer.android.com/studio/run/emulator)** features:
+  - Added new **Virtual** **Sensors** and **Cellular** \> **Signal Strength** controls.
+  - Added an **LTE** option to the **Cellular** \> **Network type** control.
+  - Added simulated vertical swipes for scrolling through vertical menus with a mouse wheel.
+- New **[Run/Debug
+  Configuration](https://developer.android.com/studio/run/rundebugconfig)** features:
+  - The **Debugger** tab of the Android App and Android Tests templates now contain several new options for debugging with LLDB.
+  - The **Profiling** tab of the Android App and Android Tests templates now contain a **Capture GPU Commands** option for enabling GPU tracing. You can display GPU traces in the GPU Debugger (a beta feature).
+  - The Android Tests template now has a **Firebase Test Lab Device
+    Matrix** option for the **Deployment Target**.
+  - The Native Application template has been deprecated. If you use this template in a project, Android Studio automatically converts it to the Android App template.
+  - The Android Application template has been renamed to Android App.
+- Improved installation, configuration, performance, and UI features in the **[GPU
+  Debugger](https://developer.android.com/studio/debug/am-gpu-debugger)** (currently in beta).
+- Android Studio now comes bundled with **OpenJDK 8** . Existing projects still use the JDK specified in **File \> Project
+  Structure \> SDK Location** . You can switch to use the new bundled JDK by clicking **File \> Project Structure \> SDK
+  Location** and checking the **Use embedded JDK** checkbox.
+- Added new **help menus and buttons** in the UI so you can more easily find the online documentation.
 
 ### Changes
-
-<br />
-
-<br />
 
 - Updated the IDE codebase from IntelliJ 15 to **IntelliJ
   2016.1**
@@ -4296,75 +3992,22 @@ physical Android devices did not work properly with [Instant Run](https://develo
   - Cold swap fails for devices that doesn't properly support run-as. ([Bug: #210875](http://b.android.com/210875))
   - App crash after instant run restart. ([Bug: #219744](http://b.android.com/219744))
   - ClassNotFoundException observed when switching from Instant Run to Instant Debug. ([Bug: #215805](http://b.android.com/215805))
-
-    <li>Improved performance for <strong>Gradle sync</strong> within the IDE,
-    especially for large projects.
-    </li>
-
-    <li>Improved build times for both full and incremental builds with new app
-    packaging code.
-    </li>
-
-    <li>Improved <strong>Jack compiler performance and features</strong>,
-    including support for annotation processors and dexing in process. To learn
-    more, read the <a href=
-    "/studio/releases/gradle-plugin.html#revisions">Android plugin for Gradle
-    2.2.0 release notes</a>.
-    </li>
-
-    <li>Removed the <strong>Scale</strong> AVD property from the AVD Manager.
-    </li>
-
-    <li>The Android Emulator <strong>-port</strong> and <strong>-ports</strong>
-    command-line options now report which ports and serial number the emulator
-    instance is using, and warn if there are any issues with the values you
-    provided.
-    </li>
-
-    <li>Improved the <strong><a href=
-    "/studio/write/create-java-class.html">Create New Class dialog</a></strong>
-    and the corresponding file templates. <strong>Note:</strong> If you've
-    previously customized the <strong>AnnotationType</strong>,
-    <strong>Class</strong>, <strong>Enum</strong>, <strong>Interface</strong>, or
-    <strong>Singleton</strong> file templates, you need to modify your templates
-    to comply with the new templates or you won't be able to use the new fields
-    in the <strong>Create New Class</strong> dialog.
-    </li>
-
-    <li>Improved the <strong><a href=
-    "/studio/write/vector-asset-studio.html">Vector Asset Studio</a></strong>
-    user interface and added support for Adobe Photoshop Document (PSD) files.
-    </li>
-
-    <li>Improved the <strong><a href=
-    "/studio/write/image-asset-studio.html">Image Asset Studio</a></strong> user
-    interface.
-    </li>
-
-    <li>Improved the <strong>Theme Editor</strong>'s Resource Picker.
-    </li>
-
-    <li>Fixed memory leaks and reduced overall memory usage in Android Studio.
-    </li>
-
-    <li>Added a <strong>Background</strong> button in the <strong><a href=
-    "/studio/intro/update.html#sdk-manager">SDK Manager</a></strong> so you can
-    get back to work and install your packages in the background.
-    </li>
-
-    <li>Improved <strong><a href="/studio/intro/accessibility.html">Accessibility
-    features</a></strong>, including support for screen readers and keyboard
-    navigation.
-    </li>
-
-    <li>Enhanced <strong>Code Analysis</strong> includes code quality checks for
-    Java 8 language usage and more cross-file analysis.
-    </li>
-
-    <li>Several toolbar icons have changed.
-    </li>
-
-<br />
+- Improved performance for **Gradle sync** within the IDE, especially for large projects.
+- Improved build times for both full and incremental builds with new app packaging code.
+- Improved **Jack compiler performance and features** , including support for annotation processors and dexing in process. To learn more, read the [Android plugin for Gradle
+  2.2.0 release notes](https://developer.android.com/studio/releases/gradle-plugin#revisions).
+- Removed the **Scale** AVD property from the AVD Manager.
+- The Android Emulator **-port** and **-ports** command-line options now report which ports and serial number the emulator instance is using, and warn if there are any issues with the values you provided.
+- Improved the **[Create New Class dialog](https://developer.android.com/studio/write/create-java-class.md.txt)** and the corresponding file templates. **Note:** If you've previously customized the **AnnotationType** , **Class** , **Enum** , **Interface** , or **Singleton** file templates, you need to modify your templates to comply with the new templates or you won't be able to use the new fields in the **Create New Class** dialog.
+- Improved the **[Vector Asset Studio](https://developer.android.com/studio/write/vector-asset-studio.md.txt)** user interface and added support for Adobe Photoshop Document (PSD) files.
+- Improved the **[Image Asset Studio](https://developer.android.com/studio/write/image-asset-studio)** user interface.
+- Improved the **Theme Editor**'s Resource Picker.
+- Fixed memory leaks and reduced overall memory usage in Android Studio.
+- Added a **Background** button in the **[SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager)** so you can get back to work and install your packages in the background.
+- Improved **[Accessibility
+  features](https://developer.android.com/studio/intro/accessibility)**, including support for screen readers and keyboard navigation.
+- Enhanced **Code Analysis** includes code quality checks for Java 8 language usage and more cross-file analysis.
+- Several toolbar icons have changed.
 
 ### 2.1 (April 2016)
 
@@ -4732,7 +4375,7 @@ See [tools.android.com](http://tools.android.com/recent) for a full list of chan
 This version of the Android plugin requires the following:
 
 - [Gradle 5.6.4](https://docs.gradle.org/5.6.4/release-notes.html).
-  To learn more, read the section about [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+  To learn more, read the section about [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 
 - [SDK Build Tools 28.0.3](https://developer.android.com/studio/releases/build-tools#notes) or higher.
 
@@ -4745,7 +4388,7 @@ features for
 in Android 11](https://developer.android.com/about/versions/11/privacy/package-visibility).
 
 
-See the [4.0.1 release notes](https://developer.android.com/studio/releases/archives.md.txt#4.0.1) for details.
+See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-4-0-0-release-notes.md.txt#4.0.1) for details.
 
 #### New features
 
@@ -4865,7 +4508,7 @@ native libraries, include the following in your app's manifest:
 attribute has been replaced by the `useLegacyPackaging` DSL
 option. For more information, see the release note
 [Use the DSL to package compressed
-native libraries](https://developer.android.com/studio/releases/archives#compress-native-libs-dsl).
+native libraries](https://developer.android.com/build/releases/agp-4-2-0-release-notes#compress-native-libs-dsl).
 
 ##### Default NDK version
 
@@ -4991,7 +4634,7 @@ This version of the Android plugin requires the following:
 - [Gradle
   5.4.1](https://docs.gradle.org/5.4.1/release-notes.html).
   To learn more, read the section about
-  [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+  [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 
 - [SDK Build Tools
   28.0.3](https://developer.android.com/studio/releases/build-tools#notes) or higher.
@@ -5005,7 +4648,7 @@ features for
 in Android 11](https://developer.android.com/about/versions/11/privacy/package-visibility).
 
 
-See the [4.0.1 release notes](https://developer.android.com/studio/releases/archives.md.txt#4.0.1) for details.
+See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-4-0-0-release-notes.md.txt#4.0.1) for details.
 
 **3.5.3 (December 2019)**
 
@@ -5094,7 +4737,7 @@ This version of the Android plugin requires the following:
 
 - [Gradle
   5.1.1](https://docs.gradle.org/5.1.1/release-notes.html) or higher. To learn more, read the section about
-  [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+  [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 
   Note: When using Gradle 5.0 and higher, the
   [default Gradle daemon memory heap size](https://docs.gradle.org/current/userguide/upgrading_version_4.html#rel5.0:default_memory_settings)
@@ -5114,7 +4757,7 @@ features for
 in Android 11](https://developer.android.com/about/versions/11/privacy/package-visibility).
 
 
-See the [4.0.1 release notes](https://developer.android.com/studio/releases/archives.md.txt#4.0.1) for details.
+See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-4-0-0-release-notes.md.txt#4.0.1) for details.
 
 **3.4.2 (July 2019)**
 
@@ -5267,7 +4910,7 @@ This version of the Android plugin requires the following:
 
 - [Gradle
   4.10.1](https://docs.gradle.org/4.10.1/release-notes.html) or higher. To learn more, read the section about
-  [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+  [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 
   Note: When using Gradle 5.0 and higher, the
   [default
@@ -5288,7 +4931,7 @@ features for
 in Android 11](https://developer.android.com/about/versions/11/privacy/package-visibility).
 
 
-See the [4.0.1 release notes](https://developer.android.com/studio/releases/archives.md.txt#4.0.1) for details.
+See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-4-0-0-release-notes.md.txt#4.0.1) for details.
 
 **3.3.2 (March 2019)**
 
@@ -5469,7 +5112,7 @@ fixes and performance improvements.
 
 This version of the Android plugin requires the following:
 
-- [Gradle 4.6](https://docs.gradle.org/4.6/release-notes.html) or higher. To learn more, read the section about [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+- [Gradle 4.6](https://docs.gradle.org/4.6/release-notes.html) or higher. To learn more, read the section about [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 - [SDK Build Tools
   28.0.3](https://developer.android.com/studio/releases/build-tools#notes) or higher.
 
@@ -5613,7 +5256,7 @@ This version of the Android plugin requires the following:
   4.4](https://docs.gradle.org/current/release-notes.html) or higher.
 
   To learn more, read the section about
-  [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+  [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 - [Build Tools
   27.0.3](https://developer.android.com/studio/releases/build-tools#notes) or higher.
 
@@ -5740,7 +5383,7 @@ and include a trace of your build using the
 
 This version of the Android plugin requires the following:
 
-- [Gradle 4.1](https://docs.gradle.org/current/release-notes.html) or higher. To learn more, read the section about [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+- [Gradle 4.1](https://docs.gradle.org/current/release-notes.html) or higher. To learn more, read the section about [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 - [Build Tools 26.0.2](https://developer.android.com/studio/releases/build-tools#notes) or higher. With this update, you no longer need to specify a version for the build tools---the plugin uses the minimum required version by default. So, you can now remove the `android.buildToolsVersion` property.
 
 
@@ -5995,7 +5638,7 @@ and include a trace of your build using the
 
 This version of the Android plugin requires the following:
 
-- [Gradle 4.1](https://docs.gradle.org/current/release-notes.html) or higher. To learn more, read the section about [updating Gradle](https://developer.android.com/studio/releases/archives.md.txt#updating-gradle).
+- [Gradle 4.1](https://docs.gradle.org/current/release-notes.html) or higher. To learn more, read the section about [updating Gradle](https://developer.android.com/build/releases/about-agp.md.txt#updating-gradle).
 - [Build Tools 26.0.2](https://developer.android.com/studio/releases/build-tools#notes) or higher. With this update, you no longer need to specify a version for the build tools---the plugin uses the minimum required version by default. So, you can now remove the `android.buildToolsVersion` property.
 
 
@@ -6256,7 +5899,7 @@ New:
       Build Cache](https://developer.android.com/studio/build/build-cache).
       - Includes a `cleanBuildCache` task that [clears
         the build cache](https://developer.android.com/studio/build/build-cache#clear_the_build_cache).
-      - If you are using the experimental version of build cache (included in earlier versions of the plugin), you should [update your plugin](https://developer.android.com/studio/releases/archives.md.txt#updating-plugin) to the latest version.
+      - If you are using the experimental version of build cache (included in earlier versions of the plugin), you should [update your plugin](https://developer.android.com/build/releases/about-agp.md.txt#updating-plugin) to the latest version.
 
 Changes:
 :
@@ -6534,15 +6177,7 @@ New:
         }
       }
       ```
-
-            </li>
-
-            <li>Added an experimental code shrinker to support pre-dexing and reduce re-dexing
-            of dependencies, which are not supported with Proguard. This improves the build
-            speed of your debug build variant. Because the experimental shrinker does not
-            support optimization and obfuscation, you should enable Proguard for your
-            release builds. To enable the experimental shrinker for your debug builds, add
-            the following to your module-level <code>build.gradle</code> file:
+    - Added an experimental code shrinker to support pre-dexing and reduce re-dexing of dependencies, which are not supported with Proguard. This improves the build speed of your debug build variant. Because the experimental shrinker does not support optimization and obfuscation, you should enable Proguard for your release builds. To enable the experimental shrinker for your debug builds, add the following to your module-level `build.gradle` file:
 
       ### Groovy
 
@@ -6579,39 +6214,19 @@ New:
         }
       }
       ```
-
-            </li>
-
-            <li>Added logging support and improved performance for the resource shrinker.
-            The resource shrinker now logs all of its operations into a <code>resources.txt</code>
-            file located in the same folder as the Proguard log files.
-            </li>
-          </ul>
-
-      <br />
+    - Added logging support and improved performance for the resource shrinker. The resource shrinker now logs all of its operations into a `resources.txt` file located in the same folder as the Proguard log files.
 
 Changed behavior:
 :
     - When `minSdkVersion` is set to 18 or higher, APK signing uses SHA256.
+    - DSA and ECDSA keys can now sign APK packages.
+      **Note:** The [Android keystore](https://developer.android.com/training/articles/keystore) provider no
+      longer supports [DSA keys on Android 6.0](https://developer.android.com/about/versions/marshmallow/android-6.0-changes.md.txt#behavior-keystore) (API level 23) and higher.
 
-          <li>DSA and ECDSA keys can now sign APK packages.
-
-            <p class="note">
-              <strong>Note:</strong> The <a href=
-              "/training/articles/keystore.html">Android keystore</a> provider no
-              longer supports <a href=
-              "/about/versions/marshmallow/android-6.0-changes.html#behavior-keystore">
-              DSA keys on Android 6.0</a> (API level 23) and higher.
-            </p>
-
-          </li>
-        </ul>
 
 Fixed issues:
 :
     - Fixed an issue that caused duplicate AAR dependencies in both the test and main build configurations.
-
-<br />
 
 ### Android plugin for Gradle, revision 1.5.0 (November 2015)
 

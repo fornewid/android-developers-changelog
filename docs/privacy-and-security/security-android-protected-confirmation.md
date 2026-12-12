@@ -54,69 +54,36 @@ the following steps:
    object that informs your app when the user has accepted the prompt shown in a
    confirmation dialog:
 
-   ### Kotlin
 
    ```kotlin
    class MyConfirmationCallback : ConfirmationCallback() {
 
-         override fun onConfirmed(dataThatWasConfirmed: ByteArray?) {
-             super.onConfirmed(dataThatWasConfirmed)
-             // Sign dataThatWasConfirmed using your generated signing key.
-             // By completing this process, you generate a signed statement.
-         }
+       override fun onConfirmed(dataThatWasConfirmed: ByteArray) {
+           super.onConfirmed(dataThatWasConfirmed)
+           // Sign dataThatWasConfirmed using your generated signing key.
+           // By completing this process, you generate a signed statement.
+       }
 
-         override fun onDismissed() {
-             super.onDismissed()
-             // Handle case where user declined the prompt in the
-             // confirmation dialog.
-         }
+       override fun onDismissed() {
+           super.onDismissed()
+           // Handle case where user declined the prompt in the
+           // confirmation dialog.
+       }
 
-         override fun onCanceled() {
-             super.onCanceled()
-             // Handle case where your app closed the dialog before the user
-             // responded to the prompt.
-         }
+       override fun onCanceled() {
+           super.onCanceled()
+           // Handle case where your app closed the dialog before the user
+           // responded to the prompt.
+       }
 
-         override fun onError(e: Exception?) {
-             super.onError(e)
-             // Handle the exception that the callback captured.
-         }
-     }
-   ```
-
-   ### Java
-
-   ```java
-   public class MyConfirmationCallback extends ConfirmationCallback {
-
-     @Override
-     public void onConfirmed(@NonNull byte[] dataThatWasConfirmed) {
-         super.onConfirmed(dataThatWasConfirmed);
-         // Sign dataThatWasConfirmed using your generated signing key.
-         // By completing this process, you generate a signed statement.
-     }
-
-     @Override
-     public void onDismissed() {
-         super.onDismissed();
-         // Handle case where user declined the prompt in the
-         // confirmation dialog.
-     }
-
-     @Override
-     public void onCanceled() {
-         super.onCanceled();
-         // Handle case where your app closed the dialog before the user
-         // responded to the prompt.
-     }
-
-     @Override
-     public void onError(Throwable e) {
-         super.onError(e);
-         // Handle the exception that the callback captured.
-     }
+       override fun onError(e: Throwable?) {
+           super.onError(e)
+           // Handle the exception that the callback captured.
+       }
    }
    ```
+
+   <br />
 
    If the user approves the dialog, the `onConfirmed()` callback is
    called. The `dataThatWasConfirmed` BLOB is a
@@ -141,50 +108,28 @@ the following steps:
 5. Add logic similar to that shown in the following code snippet to display the
    dialog itself:
 
-   ### Kotlin
 
    ```kotlin
    // This data structure varies by app type. This is an example.
-     data class ConfirmationPromptData(val sender: String,
-             val receiver: String, val amount: String)
+   data class ConfirmationPromptData(
+       val sender: String,
+       val receiver: String,
+       val amount: String
+   )
 
-     val myExtraData: ByteArray = byteArrayOf()
-     val myDialogData = ConfirmationPromptData("Ashlyn", "Jordan", "$500")
-     val threadReceivingCallback = Executor { runnable -> runnable.run() }
-     val callback = MyConfirmationCallback()
+   val myExtraData: ByteArray = byteArrayOf()
+   val myDialogData = ConfirmationPromptData("Ashlyn", "Jordan", "$500")
+   val threadReceivingCallback = Executor { runnable -> runnable.run() }
+   val callback = MyConfirmationCallback()
 
-     val dialog = ConfirmationPrompt.Builder(context)
-             .setPromptText("${myDialogData.sender}, send
-                             ${myDialogData.amount} to
-                             ${myDialogData.receiver}?")
-             .setExtraData(myExtraData)
-             .build()
-     dialog.presentPrompt(threadReceivingCallback, callback)
+   val dialog = ConfirmationPrompt.Builder(context)
+       .setPromptText("${myDialogData.sender}, send ${myDialogData.amount} to ${myDialogData.receiver}?")
+       .setExtraData(myExtraData)
+       .build()
+   dialog.presentPrompt(threadReceivingCallback, callback)
    ```
 
-   ### Java
-
-   ```java
-     // This data structure varies by app type. This is an example.
-     class ConfirmationPromptData {
-         String sender, receiver, amount;
-         ConfirmationPromptData(String sender, String receiver, String amount) {
-             this.sender = sender;
-             this.receiver = receiver;
-             this.amount = amount;
-         }
-     };
-     final int MY_EXTRA_DATA_LENGTH = 100;
-     byte[] myExtraData = new byte[MY_EXTRA_DATA_LENGTH];
-     ConfirmationPromptData myDialogData = new ConfirmationPromptData("Ashlyn", "Jordan", "$500");
-     Executor threadReceivingCallback = Runnable::run;
-     MyConfirmationCallback callback = new MyConfirmationCallback();
-     ConfirmationPrompt dialog = (new ConfirmationPrompt.Builder(getApplicationContext()))
-             .setPromptText("${myDialogData.sender}, send ${myDialogData.amount} to ${myDialogData.receiver}?")
-             .setExtraData(myExtraData)
-             .build();
-     dialog.presentPrompt(threadReceivingCallback, callback);
-   ```
+   <br />
 
    > [!NOTE]
    > **Note:** The confirmation prompt UI, which consists of a full-screen dialog, isn't customizable. However, the framework takes care of localizing button text for you.

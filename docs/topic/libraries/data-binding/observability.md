@@ -314,8 +314,7 @@ example:
 The UI automatically updates whenever the user's name value changes.
 
 > [!NOTE]
-> **Note:** `StateFlow` support is a preview feature that requires version `7.0.0-alpha04` or higher of the [Android Gradle
-> plugin](https://developer.android.com/studio/releases/gradle-plugin).
+> **Note:** `StateFlow` support is a preview feature that requires version `7.0.0-alpha04` or higher of the [Android Gradle plugin](https://developer.android.com/build/releases/gradle-plugin).
 
 #### Disable StateFlow support
 

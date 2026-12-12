@@ -128,7 +128,7 @@ attributes:
     :   Indicates whether the application includes resources to accommodate any screen density. For applications that support Android 1.6 (API level 4) and higher, this is `"true"`
         by default. *Don't* set it to `"false"` unless you're absolutely certain that
         it's necessary for your application to work. The only time it might be necessary to disable this
-        is if your app directly manipulates bitmaps. For more information, see the [Screen compatibility overview](https://developer.android.com/guide/practices/screens_support.md.txt#DensityConsiderations).
+        is if your app directly manipulates bitmaps. For more information, see the [Screen compatibility overview](https://developer.android.com/training/multiscreen/screendensities.md.txt#DensityConsiderations).
 
     `android:requiresSmallestWidthDp`
     :   Specifies the minimum `smallestWidth` required for the app. The `smallestWidth`
@@ -156,7 +156,7 @@ attributes:
         If your application properly resizes for smaller screen sizes, down to the
         "small" size or a minimum width of 320dp, you don't need to use this attribute. Otherwise,
         use a value for this attribute that
-        matches the smallest value used by your application for the [smallest screen width qualifier](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#SmallestScreenWidthQualifier) (`sw<N>dp`).
+        matches the smallest value used by your application for the [smallest screen width qualifier](https://developer.android.com/topic/architecture/views/resources/providing-resources-views.md.txt#provide-alternative) (`sw<N>dp`).
 
 
         **Caution:** The Android system doesn't pay attention to this

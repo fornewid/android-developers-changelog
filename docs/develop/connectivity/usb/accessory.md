@@ -8,76 +8,25 @@ source: md.txt
 
 USB accessory mode allows users to connect
 USB host hardware specifically designed for Android-powered devices. The accessories must adhere
-to the Android accessory protocol outlined in the [Android Accessory Development Kit](http://accessories.android.com/demokit) documentation.
+to the [Android Open Accessory
+protocol](https://source.android.com/docs/core/interaction/accessories/protocol).
 This allows Android-powered devices that cannot act as a USB host to still interact with USB
 hardware. When an Android-powered device is in USB accessory mode, the attached Android USB
 accessory acts as the host, provides power to the USB bus, and enumerates connected devices.
-Android 3.1 (API level 12) supports USB accessory mode and the feature is also backported to
-Android 2.3.4 (API level 10) to enable support for a broader range of devices.
-
-## Choose the right USB accessory APIs
-
-Although the USB accessory APIs were introduced to the platform in Android 3.1, they are also
-available in Android 2.3.4 using the Google APIs add-on library. Because these APIs were
-backported using an external library, there are two packages that you can import to support USB
-accessory mode. Depending on what Android-powered devices you want to support, you might have to
-use one over the other:
-
-- `com.android.future.usb`: To support USB accessory mode in Android 2.3.4, the
-  [Google APIs add-on
-  library](https://developers.google.com/android/guides/overview) includes the backported USB accessory APIs and they are contained in this
-  namespace. Android 3.1 also supports importing and calling the classes within this namespace to
-  support applications written with the add-on library. This add-on library is a thin wrapper
-  around the `android.hardware.usb` accessory APIs and does not support USB host mode.
-
-  If you want to support the widest range of devices that support USB accessory mode, use the
-  add-on library and import this package. It is important to note that not all Android 2.3.4
-  devices are required to support the USB accessory feature. Each individual device manufacturer
-  decides whether or not to support this capability, which is why you must declare it in your
-  manifest file.
-- `android.hardware.usb`: This namespace contains the classes that support USB accessory mode in Android 3.1. This package is included as part of the framework APIs, so Android 3.1 supports USB accessory mode without the use of an add-on library. Use this package if you only care about Android 3.1 or newer devices that have hardware support for USB accessory mode, which you can declare in your manifest file.
-
-### Install the Google APIs add-on library
-
-If you want to install the add-on, you can do so by installing the Google APIs Android API 10
-package with the SDK Manager. See [Installing the Google APIs
-Add-on](http://code.google.com/android/add-ons/google-apis/installing.html) for more information on installing the add-on library.
+Android 3.1 (API level 12) and higher support USB accessory mode directly in the platform.
 
 ## API overview
 
-Because the add-on library is a wrapper for the framework APIs, the classes that support the
-USB accessory feature are similar. You can use the reference documentation for the `android.hardware.usb` even if you are using the add-on library.
-
-**Note:** There is, however, a minor [usage
-difference](https://developer.android.com/develop/connectivity/usb/accessory#usage) between the add-on library and framework APIs that you should be aware of.
-
-The following table describes the classes that support the USB accessory APIs:
+The following table describes the USB accessory APIs in the `android.hardware.usb` package:
 
 | Class | Description |
 |---|---|
 | `UsbManager` | Lets you enumerate and communicate with connected USB accessories. |
 | `UsbAccessory` | Represents a USB accessory and contains methods to access its identifying information. |
 
-### Usage differences between the add-on library and platform APIs
+### Obtain the UsbManager and UsbAccessory objects
 
-There are two usage differences between using the Google APIs add-on library and the platform
-APIs.
-
-If you are using the add-on library, you must obtain the `UsbManager` object in the following manner:
-
-### Kotlin
-
-```kotlin
-val manager = UsbManager.getInstance(this)
-```
-
-### Java
-
-```java
-UsbManager manager = UsbManager.getInstance(this);
-```
-
-If you are not using the add-on library, you must obtain the `UsbManager` object in the following manner:
+Obtain the `UsbManager` object as follows:
 
 ### Kotlin
 
@@ -92,21 +41,7 @@ UsbManager manager = (UsbManager) getSystemService(Context.USB_SERVICE);
 ```
 
 When you filter for a connected accessory with an intent filter, the `UsbAccessory` object is contained inside the intent that is passed to your
-application. If you are using the add-on library, you must obtain the `UsbAccessory` object in the following manner:
-
-### Kotlin
-
-```kotlin
-val accessory = UsbManager.getAccessory(intent)
-```
-
-### Java
-
-```java
-UsbAccessory accessory = UsbManager.getAccessory(intent);
-```
-
-If you are not using the add-on library, you must obtain the `UsbAccessory` object in the following manner:
+application. Obtain the `UsbAccessory` object as follows:
 
 ### Kotlin
 
@@ -127,8 +62,7 @@ working with the USB accessory APIs. The [manifest and resource file
 examples](https://developer.android.com/develop/connectivity/usb/accessory#manifest-example) show how to declare these items:
 
 - Because not all Android-powered devices are guaranteed to support the USB accessory APIs, include a `<uses-feature>` element that declares that your application uses the `android.hardware.usb.accessory` feature.
-- If you are using the [add-on library](https://developers.google.com/android/guides/overview), add the `<uses-library>` element specifying `com.android.future.usb.accessory` for the library.
-- Set the minimum SDK of the application to API Level 10 if you are using the add-on library or 12 if you are using the `android.hardware.usb` package.
+- Set the minimum SDK of the application to API level 12 or higher to use the `android.hardware.usb` package.
 - If you want your application to be notified of an attached USB accessory, specify an
   `<intent-filter>` and `<meta-data>` element pair for the
   `android.hardware.usb.action.USB_ACCESSORY_ATTACHED` intent in your main activity.
@@ -161,11 +95,9 @@ The following example shows a sample manifest and its corresponding resource fil
 ```xml
 <manifest ...>
     <uses-feature android:name="android.hardware.usb.accessory" />
-    
-    <uses-sdk android:minSdkVersion="<version>" />
+    <uses-sdk android:minSdkVersion="12" />
     ...
     <application>
-      <uses-library android:name="com.android.future.usb.accessory" />
         <activity ...>
             ...
             <intent-filter>
@@ -243,21 +175,7 @@ USB accessories that you're interested in:
 ```
 
 In your activity, you can obtain the `UsbAccessory` that represents
-the attached accessory from the intent like this (with the add-on library):
-
-### Kotlin
-
-```kotlin
-val accessory = UsbManager.getAccessory(intent)
-```
-
-### Java
-
-```java
-UsbAccessory accessory = UsbManager.getAccessory(intent);
-```
-
-or like this (with the platform APIs):
+the attached accessory from the intent like this:
 
 ### Kotlin
 
@@ -309,7 +227,7 @@ permission explicitly in your application before connecting to the accessory.
 Explicitly asking for permission might be necessary in some situations such as when your
 application enumerates accessories that are already connected and then wants to communicate with
 one. You must check for permission to access an accessory before trying to communicate with it.
-If not, you will receive a runtime error if the user denied permission to access the
+If not, you receive a runtime error if the user denied permission to access the
 accessory.
 
 To explicitly obtain permission, first create a broadcast receiver. This receiver listens for
@@ -475,8 +393,8 @@ In the thread's `run()` method, you can read and write to the accessory by using
 the `FileInputStream` or `FileOutputStream` objects. When reading
 data from an accessory with a `FileInputStream` object, ensure that the buffer that
 you use is big enough to store the USB packet data. The Android accessory protocol supports
-packet buffers up to 16384 bytes, so you can choose to always declare your buffer to be of this
-size for simplicity.
+packet buffers up to 16,384 bytes, so you can choose to always declare your
+buffer to be of this size for simplicity.
 
 **Note:** At a lower level, the packets are 64 bytes for USB
 full-speed accessories and 512 bytes for USB high-speed accessories. The Android accessory
@@ -489,7 +407,7 @@ Threads](https://developer.android.com/guide/components/processes-and-threads#Th
 
 When you are done communicating with an accessory or if the accessory was detached, close the
 file descriptor that you opened by calling `close()`.
-To listen for detached events, create a broadcast receiver like below:
+To listen for detached events, create a broadcast receiver as follows:
 
 ### Kotlin
 

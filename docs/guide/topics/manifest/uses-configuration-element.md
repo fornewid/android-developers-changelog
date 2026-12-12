@@ -31,7 +31,7 @@ description:
     users and support devices that provide D-pad input in addition to or instead of touch.
 
     For
-    information about how to support D-pad input in your app, read [Handle controller actions](https://developer.android.com/develop/ui/views/touch-and-input/game-controllers/controller-input). If
+    information about how to support D-pad input in your app, read [Handle controller actions](https://developer.android.com/games/sdk/game-controller/controller-input.md.txt). If
     your app absolutely can't function without a touchscreen, then instead use the [`<uses-feature>`](https://developer.android.com/guide/topics/manifest/uses-feature-element.md.txt) tag to
     declare the required touchscreen type, ranging from `"android.hardware.faketouch"` for basic
     touch-style events to more advanced touch types such as `"android.hardware.touchscreen.multitouch.jazzhand"` for distinct input from multiple fingers.

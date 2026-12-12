@@ -146,6 +146,24 @@ arguments, updating as you navigate the running app. This makes it easier to
 spot navigation loops, unexpected stack growth, and incorrect back destinations
 while you develop.
 
+### Edit Compose gradients visually with the Gradient Editor
+
+![The Gradient Editor showing a mesh gradient with draggable points,
+a color palette, and the generated Kotlin code.](https://developer.android.com/static/studio/releases/assistant/images/gradient-editor.png)
+
+You can now create and adjust Jetpack Compose gradients visually in Android
+Studio instead of typing colors and coordinates by hand. A gutter icon appears
+next to supported gradient calls in your Kotlin code: the `Brush`
+`linearGradient`, `radialGradient`, `sweepGradient`, `horizontalGradient`, and
+`verticalGradient` functions, and `MeshGradientPainter`. Click the icon to open
+the Gradient Editor on that gradient, drag the handles, color stops, or mesh
+points until it looks right, and click **OK**. Only the arguments you changed
+are updated, and your comments and formatting are kept.
+
+To start a new gradient, select **Tools \> Gradient Editor** to open the editor
+as a playground, try the different gradient types, and copy the generated
+Kotlin code into your project.
+
 ### AGP test suites and unified reports
 
 Group unit tests, instrumented tests, asset tests, or mixed combinations into

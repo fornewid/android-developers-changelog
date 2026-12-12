@@ -131,6 +131,13 @@ indicate the system is working, as shown in the example.
 Status chips allow users to keep track of Live Updates when the notification is
 not in view. Use [`setShortCriticalText`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setShortCriticalText(java.lang.String)) or [`setWhen`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setWhen(long)) to convey
 important state information regarding your progress-centric notification.
+
+On Android 17 (API level 37) and higher, if your Live Update uses
+[`MetricStyle`](https://developer.android.com/reference/android/app/Notification.MetricStyle.md.txt) and you don't call `setShortCriticalText`, the status chip
+displays the style's critical metric (the first metric by default). Use
+[`setCriticalMetric`](https://developer.android.com/reference/android/app/Notification.MetricStyle.md.txt#setCriticalMetric(int)) to choose a different metric, or pass
+[`METRIC_INDEX_NONE`](https://developer.android.com/reference/android/app/Notification.MetricStyle.md.txt#METRIC_INDEX_NONE) to fall back to `setWhen` or an icon-only chip. For
+more information, see [Metric style notifications](https://developer.android.com/develop/ui/views/notifications/metric-style.md.txt).
 ![status chip with icon](https://developer.android.com/static/images/ui/notifications/status-chip-1.png) **Figure 5.** Indeterminate state displays the small icon, `Notification.Builder#setSmallIcon`. ![status chip with time](https://developer.android.com/static/images/ui/notifications/status-chip-2.png) **Figure 6.** Use `Notification.Builder#setShortCriticalText` to show absolute time. ![status chip with info](https://developer.android.com/static/images/ui/notifications/status-chip-3.png) **Figure 7.** Use `Notification.Builder#setShortCriticalText` to convey critical information.
 
 ### When time

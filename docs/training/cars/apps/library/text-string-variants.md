@@ -39,3 +39,8 @@ val gridItem = GridItem.Builder()
 Add strings in the order of from most to least preferred. For example, from
 longest to shortest. The host picks the appropriate-length string depending
 on the amount of space available on the car screen.
+
+In addition to list rows and grid items, `CarText` variants are supported on
+customizable Car App Library version 1.9 components and higher, such
+as [`Banner`](https://developer.android.com/training/cars/apps/library/customization.md.txt#banners), [`Chip`](https://developer.android.com/training/cars/apps/library/customization.md.txt#chip-styling), [`CondensedItem`](https://developer.android.com/training/cars/apps/library/customization.md.txt#condensed-and-spotlight), and [`Header`](https://developer.android.com/training/cars/apps/library/customization.md.txt#headers).
+For details on styling these components, see [Customize your app](https://developer.android.com/training/cars/apps/library/customization.md.txt).

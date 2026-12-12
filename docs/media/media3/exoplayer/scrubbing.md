@@ -51,7 +51,7 @@ only for the duration of an interactive user scrubbing gesture:
 Leaving scrubbing mode active outside a drag gesture has unintended side
 effects:
 
-- **Playback is suppressed** : While scrubbing mode is enabled, ExoPlayer sets the playback suppression reason to [`Player.PLAYBACK_SUPPRESSION_REASON_SCRUBBING`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#PLAYBACK_SUPPRESSION_REASON_SCRUBBING()), so `Player.isPlaying` returns `false`. When you call `setScrubbingModeEnabled(false)`, normal playback resumes automatically if `playWhenReady` is `true`.
+- **Playback is suppressed** : While scrubbing mode is enabled, ExoPlayer sets the playback suppression reason to [`Player.PLAYBACK_SUPPRESSION_REASON_SCRUBBING`](https://developer.android.com/reference/androidx/media3/common/Player.md.txt#PLAYBACK_SUPPRESSION_REASON_SCRUBBING), so `Player.isPlaying` returns `false`. When you call `setScrubbingModeEnabled(false)`, normal playback resumes automatically if `playWhenReady` is `true`.
 - **Non-visual tracks are disabled**: Audio and metadata tracks are disabled by default while scrubbing.
 - **Power and decoder usage increase**: Scrubbing mode boosts video codec operating rates, which consumes additional hardware and battery resources if left enabled.
 
@@ -102,7 +102,7 @@ public static void onScrubStop(ExoPlayer exoPlayer, long positionMs, boolean can
 
 ## How scrubbing mode optimizes seeking
 
-With [`ScrubbingModeParameters.DEFAULT`](https://developer.android.com/reference/androidx/media3/exoplayer/ScrubbingModeParameters.md.txt#DEFAULT()), ExoPlayer applies
+With [`ScrubbingModeParameters.DEFAULT`](https://developer.android.com/reference/androidx/media3/exoplayer/ScrubbingModeParameters.md.txt#DEFAULT), ExoPlayer applies
 several optimizations while scrubbing mode is active:
 
 - **Coalesces rapid seeks** : Rather than preempting an active seek on every pointer move, ExoPlayer finishes decoding and rendering the current target frame while holding only the most recent seek position queued. Superseded intermediate seeks are dropped and reported to [`AnalyticsListener.onDroppedSeeksWhileScrubbing`](https://developer.android.com/reference/androidx/media3/exoplayer/analytics/AnalyticsListener.md.txt#onDroppedSeeksWhileScrubbing(androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime,int)).

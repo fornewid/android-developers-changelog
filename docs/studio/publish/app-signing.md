@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/publish/app-signing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/publish/llms.txt
+
 Android requires that all APKs be digitally signed with a certificate before
 they are installed on a device or updated. When releasing using [Android App
 Bundles](https://developer.android.com/guide/app-bundle), you need to sign your app bundle with an upload
@@ -18,20 +20,20 @@ and how to configure Play App Signing.
 The following is a high-level overview of the steps you might need to take to
 sign and publish a new app to Google Play:
 
-1. [Generate an upload key and keystore](https://developer.android.com/studio/publish/app-signing#generate-key)
-2. [Sign your app with your upload key](https://developer.android.com/studio/publish/app-signing#sign_release)
-3. [Configure Play App Signing](https://developer.android.com/studio/publish/app-signing#enroll)
-4. [Upload your app to Google Play](https://developer.android.com/studio/publish/upload-bundle)
+1. [Generate an upload key and keystore](https://developer.android.com/studio/publish/app-signing.md.txt#generate-key)
+2. [Sign your app with your upload key](https://developer.android.com/studio/publish/app-signing.md.txt#sign_release)
+3. [Configure Play App Signing](https://developer.android.com/studio/publish/app-signing.md.txt#enroll)
+4. [Upload your app to Google Play](https://developer.android.com/studio/publish/upload-bundle.md.txt)
 5. [Prepare \& roll out release of your app](https://support.google.com/googleplay/android-developer/answer/7159011)
 
 If instead your app is already published to the Google Play Store with an
 existing app signing key, or you would like to choose the app signing key for a
 new app instead of having Google generate it, follow these steps:
 
-1. [Sign your app](https://developer.android.com/studio/publish/app-signing#sign_release) with your app's *signing key*.
-2. [Upload your app's signing key](https://developer.android.com/studio/publish/app-signing#enroll_existing) to Play App Signing.
-3. (Recommended) [Generate and register an upload certificate](https://developer.android.com/studio/publish/app-signing#generate-key) for future updates to your app
-4. [Upload your app to Google Play](https://developer.android.com/studio/publish/upload-bundle)
+1. [Sign your app](https://developer.android.com/studio/publish/app-signing.md.txt#sign_release) with your app's *signing key*.
+2. [Upload your app's signing key](https://developer.android.com/studio/publish/app-signing.md.txt#enroll_existing) to Play App Signing.
+3. (Recommended) [Generate and register an upload certificate](https://developer.android.com/studio/publish/app-signing.md.txt#generate-key) for future updates to your app
+4. [Upload your app to Google Play](https://developer.android.com/studio/publish/upload-bundle.md.txt)
 5. [Prepare \& roll out release of your app](https://support.google.com/googleplay/android-developer/answer/7159011)
 
 This page also explores how to manage your own keys for when uploading your app
@@ -73,7 +75,7 @@ By comparison, for apps that have not opted in to Play
 App Signing, if you lose your app's signing key, you lose the ability to update your app.
 
 > [!IMPORTANT]
-> **Important:** If you want to use the same signing key across multiple stores, make sure to provide your own signing key when you [configure Play App Signing](https://developer.android.com/studio/publish/app-signing#enroll), instead of having Google generate one for you.
+> **Important:** If you want to use the same signing key across multiple stores, make sure to provide your own signing key when you [configure Play App Signing](https://developer.android.com/studio/publish/app-signing.md.txt#enroll), instead of having Google generate one for you.
 
 ![](https://developer.android.com/static/studio/images/publish/appsigning_googleplayappsigningdiagram_2x.png)
 
@@ -113,12 +115,12 @@ The following are the different types of keys you should understand:
 
 - **App signing key:** The key that is used to sign APKs that are installed on a user's device. As part of Android's secure update model, the signing key never changes during the lifetime of your app. The app signing key is private and must be kept secret. You can, however, share the certificate that is generated using your app signing key.
 - **Upload key:** The key you use to sign the app bundle or APK before you
-  upload it for [app signing with Google Play](https://developer.android.com/studio/publish/app-signing#app-signing-google-play). You must
+  upload it for [app signing with Google Play](https://developer.android.com/studio/publish/app-signing.md.txt#app-signing-google-play). You must
   keep the upload key secret. However, you can share the certificate that
   is generated using your upload key. You may generate an upload key in one of the
   following ways:
 
-  - If you choose for Google to generate the app signing key for you when you opt in, then the key you use to [sign your app for release](https://developer.android.com/studio/publish/app-signing#sign-apk) is designated as your upload key.
+  - If you choose for Google to generate the app signing key for you when you opt in, then the key you use to [sign your app for release](https://developer.android.com/studio/publish/app-signing.md.txt#sign-apk) is designated as your upload key.
   - If you provide the app signing key to Google when opting in your new or existing app, then you have the option to generate a new upload key during or after opting in for increased security.
   - If you do not generate a new upload key, you continue to use your app signing key as your upload key to sign each release.
 
@@ -217,14 +219,14 @@ App Signing, you can generate one using Android Studio as follows:
 6. **Key**
 
    - **Alias:** Enter an identifying name for your key.
-   - **Password:** Create and confirm a secure password for your key. This should be the same as your keystore password. (Please refer to the [known issue](https://developer.android.com/studio/known-issues#ki-key-keystore-warning) for more information)
+   - **Password:** Create and confirm a secure password for your key. This should be the same as your keystore password. (Please refer to the [known issue](https://developer.android.com/studio/known-issues.md.txt#ki-key-keystore-warning) for more information)
    - **Validity (years):** Set the length of time in years that your key will be valid. Your key should be valid for at least 25 years, so you can sign app updates with the same key through the lifespan of your app.
    - **Certificate:** Enter some information about yourself for your certificate. This information is not displayed in your app, but is included in your certificate as part of the APK.
 7. Once you complete the form, click **OK**.
 
 8. If you would like to build and sign your app with your upload key, continue
    to the section about how to
-   [Sign your app with your upload key](https://developer.android.com/studio/publish/app-signing#sign_release). If you only want to
+   [Sign your app with your upload key](https://developer.android.com/studio/publish/app-signing.md.txt#sign_release). If you only want to
    generate the key and keystore, click **Cancel**.
 
 ### Sign your app with your key
@@ -243,7 +245,7 @@ To sign your app using Android Studio, follow these steps:
 3. Select a module from the drop down.
 4. Specify the path to your keystore, the alias for your key, and enter the
    passwords for both. If you haven't yet prepared your upload keystore
-   and key, first [Generate an upload key and keystore](https://developer.android.com/studio/publish/app-signing#generate-key) and then
+   and key, first [Generate an upload key and keystore](https://developer.android.com/studio/publish/app-signing.md.txt#generate-key) and then
    return to complete this step.
 
    ![](https://developer.android.com/static/studio/images/publish/generate-signed-apk-wizard_2x.png)
@@ -254,7 +256,7 @@ To sign your app using Android Studio, follow these steps:
    <br />
 
    > [!NOTE]
-   > **Note:** For increased security, Google Play is introducing a new process to upload signing keys, and the option **Export encrypted key** in Android Studio is being deprecated. If you're signing an app with an existing app signing key, and you'd like to opt your app in to Play App Signing, see [Opt in an existing app](https://developer.android.com/studio/publish/app-signing#enroll_existing) for the process to encrypt and export your signing key.
+   > **Note:** For increased security, Google Play is introducing a new process to upload signing keys, and the option **Export encrypted key** in Android Studio is being deprecated. If you're signing an app with an existing app signing key, and you'd like to opt your app in to Play App Signing, see [Opt in an existing app](https://developer.android.com/studio/publish/app-signing.md.txt#enroll_existing) for the process to encrypt and export your signing key.
 
 5. Click **Next**.
 
@@ -292,7 +294,7 @@ Console](https://developer.android.com/studio/publish/upload-bundle).
 ## Using Play App Signing
 
 As described earlier in this page, configuring
-[Play App Signing](https://developer.android.com/studio/publish/app-signing#app-signing-google-play) is required to
+[Play App Signing](https://developer.android.com/studio/publish/app-signing.md.txt#app-signing-google-play) is required to
 sign your app for distribution through Google Play (except for apps
 created before August 2021, which may continue distributing self-signed APKs).
 The steps you need to take depend on whether your app has not yet been
@@ -304,7 +306,7 @@ August 2021 using an existing app signing key.
 To configure signing for an app that has not yet been published to Google Play,
 proceed as follows:
 
-1. If you haven't already done so, [generate an upload key](https://developer.android.com/studio/publish/app-signing#generate-key) and [sign your app](https://developer.android.com/studio/publish/app-signing#sign_release) with that upload key.
+1. If you haven't already done so, [generate an upload key](https://developer.android.com/studio/publish/app-signing.md.txt#generate-key) and [sign your app](https://developer.android.com/studio/publish/app-signing.md.txt#sign_release) with that upload key.
 2. Sign in to your [Play Console](https://play.google.com/console/).
 3. Follow the steps to [prepare \& roll out your release](https://support.google.com/googleplay/android-developer/answer/7159011) to create a new release.
 4. After you choose a release track, configure app signing under the **App
@@ -329,7 +331,7 @@ signing key for you. Simply sign subsequent updates to your app using your app's
 upload key before uploading it to Google Play.
 
 If you need to create a new upload key for you app, go to the section about how
-to [Reset a lost or compromised private upload key](https://developer.android.com/studio/publish/app-signing#reset_upload_key).
+to [Reset a lost or compromised private upload key](https://developer.android.com/studio/publish/app-signing.md.txt#reset_upload_key).
 
 ### Opt in an existing app
 
@@ -358,7 +360,7 @@ Play Console provides the option to register one for future updates to the app.
 Although this is an optional step, it's recommended that you publish your app
 with a key that's separate from the one Google Play uses to distribute your app
 to users. That way, Google keeps your signing key secure, and you have the
-option to [reset a lost or compromised private upload key](https://developer.android.com/studio/publish/app-signing#reset_upload_key).
+option to [reset a lost or compromised private upload key](https://developer.android.com/studio/publish/app-signing.md.txt#reset_upload_key).
 This section describes how to create an upload key, generate an upload
 certificate from it, and register that certificate with Google Play for future
 updates of your app.
@@ -372,10 +374,10 @@ an upload certificate in the Play Console:
 If you are not publishing an update to an existing app that's already opted in
 to Play App Signing, and you'd like to register an upload certificate,
 complete the steps below and continue on to the section about how to
-[reset a lost or compromised private upload key](https://developer.android.com/studio/publish/app-signing#reset_upload_key).
+[reset a lost or compromised private upload key](https://developer.android.com/studio/publish/app-signing.md.txt#reset_upload_key).
 
 If you haven't already done so,
-[generate an upload key and keystore](https://developer.android.com/studio/publish/app-signing#generate-key).
+[generate an upload key and keystore](https://developer.android.com/studio/publish/app-signing.md.txt#generate-key).
 
 After you create your upload key and keystore, you need to generate a public
 certificate from your upload key using
@@ -390,7 +392,7 @@ $ keytool -export -rfc
 ```
 
 Now that you have your upload certificate, register it with Google when prompted
-in the Play Console or [when resetting your upload key](https://developer.android.com/studio/publish/app-signing#reset_upload_key).
+in the Play Console or [when resetting your upload key](https://developer.android.com/studio/publish/app-signing.md.txt#reset_upload_key).
 
 #### Upgrade your app signing key
 
@@ -467,7 +469,7 @@ by removing it from the build files and storing it separately. You can read
 more about how to remove your signing information from your build files in
 [Remove Signing Information from Your Build
 Files](https://developer.android.com/studio/publish/app-signing#secure-shared-keystore). For more about keeping your signing information secure, see
-[Keep your key secure](https://developer.android.com/studio/publish/app-signing#secure_key), below.
+[Keep your key secure](https://developer.android.com/studio/publish/app-signing.md.txt#secure_key), below.
 
 ### Sign each product flavor differently
 
@@ -529,7 +531,7 @@ and secure place. If you lose access to your app signing key or your key is
 compromised, Google cannot retrieve the app signing key for you, and you will
 not be able to release new versions of your app to users as updates to the
 original app. For more information, see
-[Keep your key secure](https://developer.android.com/studio/publish/app-signing#secure_key), below.
+[Keep your key secure](https://developer.android.com/studio/publish/app-signing.md.txt#secure_key), below.
 
 If you manage your own app signing key and keystore, when you sign your APK, you
 will sign it locally using your app signing key and upload the signed APK
@@ -543,7 +545,7 @@ directly to the Google Play Store for distribution as shown in figure 12.
 <br />
 
 When you use
-[Play App Signing](https://developer.android.com/studio/publish/app-signing#google-play-app-signing),
+[Play App Signing](https://developer.android.com/studio/publish/app-signing.md.txt#google-play-app-signing),
 Google keeps your signing key safe, and ensures your apps are
 correctly signed and able to receive updates throughout their lifespans.
 However, if you decide to manage your app signing key yourself, there are a few
@@ -573,7 +575,7 @@ new versions are available.
 
 If you choose to manage and secure your app signing key and keystore yourself
 (instead of opting in to
-[Play App Signing](https://developer.android.com/studio/publish/app-signing#app-signing-google-play)), securing your app
+[Play App Signing](https://developer.android.com/studio/publish/app-signing.md.txt#app-signing-google-play)), securing your app
 signing key is of critical
 importance, both to you and to the user. If you allow someone to use your key,
 or if you leave your keystore and passwords in an unsecured location such that a
@@ -581,7 +583,7 @@ third-party could find and use them, your authoring identity and the trust of
 the user are compromised.
 
 > [!NOTE]
-> **Note:** If you use Play App Signing, your app signing key is kept secure using Google's infrastructure. You should still keep your upload key secure as described below. If your upload key is compromised, you can [request an upload key reset](https://developer.android.com/studio/publish/app-signing#reset_upload_key) in the Play Console.
+> **Note:** If you use Play App Signing, your app signing key is kept secure using Google's infrastructure. You should still keep your upload key secure as described below. If your upload key is compromised, you can [request an upload key reset](https://developer.android.com/studio/publish/app-signing.md.txt#reset_upload_key) in the Play Console.
 
 If a third party should manage to take your app signing key without your knowledge or
 permission, that person could sign and distribute apps that maliciously replace

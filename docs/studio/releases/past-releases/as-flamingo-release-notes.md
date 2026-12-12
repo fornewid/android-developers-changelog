@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-flamingo-rel
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Flamingo.
 
 ## Patch releases
@@ -13,7 +15,7 @@ The following is a list of the patch releases in Android Studio Flamingo.
 ### Android Studio Flamingo \| 2022.2.1 Patch 2 (May 2023)
 
 This minor update includes
-[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2022.2.1#android-studio-flamingo-patch-2-2022.2.1.20).
+[these bug fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2022.2.1.md.txt#android-studio-flamingo-patch-2-2022.2.1.20).
 
 ### Android Studio Flamingo \| 2022.2.1 Patch 1 (May 2023)
 
@@ -24,7 +26,7 @@ This minor update includes [these Android Gradle plugin bug fixes](https://devel
 With the introductions of
 [dynamic color](https://m3.material.io/styles/color/dynamic-color/overview)
 in Material 3 and
-[themed app icons](https://developer.android.com/about/versions/13/features#themed-app-icons)
+[themed app icons](https://developer.android.com/about/versions/13/features.md.txt#themed-app-icons)
 in Android 13, you can now create layouts or launcher icons that are tinted to
 inherit the coloring of the user's chosen wallpaper. You can use this feature
 starting with Android Studio Flamingo Beta 1.
@@ -46,7 +48,7 @@ the toolbar to switch wallpapers and see how your
 ### Dynamic color preview
 
 For Compose Preview: We've added a new attribute, `wallpaper`, to the
-[Composable Preview](https://developer.android.com/develop/ui/compose/tooling/previews) annotation. If
+[Composable Preview](https://developer.android.com/develop/ui/compose/tooling/previews.md.txt) annotation. If
 you've enabled
 [dynamic color](https://m3.material.io/styles/color/dynamic-color/overview)
 in your app, you can use this new attribute to switch wallpapers and see how
@@ -75,7 +77,7 @@ the menu bar (or **Android Studio** \> **Preferences** on macOS), click on
 
 ## Compose Tracing
 
-The [System tracing](https://developer.android.com/topic/performance/tracing) utility is an Android tool that
+The [System tracing](https://developer.android.com/topic/performance/tracing.md.txt) utility is an Android tool that
 saves device activity to a trace file, which provides an overall picture of your
 app's system processes for a given period of time. Starting with Android Studio
 Flamingo, you can view your Compose functions in the
@@ -100,7 +102,7 @@ Tracing:
 `implementation("androidx.compose.runtime:runtime-tracing:1.0.0-alpha01")`
 
 To view recomposition tracing,
-[open the Android Studio Profiler](https://developer.android.com/studio/profile#profile-profileable-app)
+[open the Android Studio Profiler](https://developer.android.com/studio/profile.md.txt#profile-profileable-app)
 and select the CPU profiler. Navigate your app to the UI that you want to trace
 and then select **System Trace** and **Record** . While recording, use your app
 in order to cause recomposition. Once you stop recording and the trace
@@ -120,7 +122,7 @@ or module. By default, templates use Compose Material 3 unless they are
 specified as a Views template. We recommend using the Compose Material 3
 templates (for example, **Empty Activity** ) as the best practice for creating an
 Android app. To learn more, see the
-[Compose Material 3 reference](https://developer.android.com/jetpack/androidx/releases/compose-material3).
+[Compose Material 3 reference](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt).
 
 To view the templates, go to open the **New Project** or **Create New Module**
 wizard by selecting **File** \> **New** \> **New Project** or **New Module** from
@@ -195,7 +197,7 @@ specific status code as well as modify that status code.
 
 In the **Header rules** subsection, you can create multiple sub-rules that add
 or modify headers in a response. When you create multiple header rules, use the
-up and down arrows ![](https://developer.android.com/static/studio/images/buttons/network-inspector-up-down-arrows.png)
+up and down arrows ![Up and down arrow buttons](https://developer.android.com/static/studio/images/buttons/network-inspector-up-down-arrows.png)
 at the top of the **Rules** table to change the order of the header rules. The
 order affects the header of the modified response because the header rules are
 applied in the order that they are listed.
@@ -228,7 +230,7 @@ in the order that they are listed in the table.
 The Layout Inspector now automatically connects to apps on virtual or physical
 devices. Specifically, the Layout Inspector automatically connects to debuggable
 processes running in the foreground of a connected device. If you have feedback
-on this feature, please [file a bug](https://developer.android.com/studio/report-bugs).
+on this feature, please [file a bug](https://developer.android.com/studio/report-bugs.md.txt).
 
 ## Updates to App Quality Insights
 
@@ -280,7 +282,8 @@ following directly in the **App Quality Insights** tool window:
   in the **Issues** panel.
 
 If you're new to App Quality Insights and would like to learn more, see the
-[earlier release note](https://developer.android.com/studio/releases/past-releases/as-flamingo-release-notes#aqi).
+[earlier release
+note](https://developer.android.com/studio/releases/past-releases/as-electric-eel-release-notes#aqi).
 
 ### Investigate with limited functionality when offline
 
@@ -303,7 +306,7 @@ and return to an online state, click **Reconnect**.
 
 Android Studio Flamingo and AGP 7.3 introduces one-click automated profileable
 builds, which makes it easier to configure a
-[profileable app](https://developer.android.com/studio/profile#profileable-apps) and profile it. This
+[profileable app](https://developer.android.com/studio/profile.md.txt#profileable-apps) and profile it. This
 feature requires a virtual or physical test device running API level 29 or
 higher. To use the feature, click the arrow next to the **Profile app** icon
 ![](https://developer.android.com/static/studio/images/profile-app-icon.png)
@@ -323,11 +326,11 @@ and choose between two options:
   ![Profiling with complete data.](https://developer.android.com/static/studio/images/profiling-with-complete-data.png)
 
 To learn more about testing your app with minimal performance costs, see
-[Profileable applications](https://developer.android.com/studio/profile#profileable-apps).
+[Profileable applications](https://developer.android.com/studio/profile.md.txt#profileable-apps).
 
 ## Lint support for SDK extensions
 
-Android Studio Flamingo provides [lint](https://developer.android.com/studio/write/lint) support for SDK
+Android Studio Flamingo provides [lint](https://developer.android.com/studio/write/lint.md.txt) support for SDK
 extensions. This feature allows you to update the lint tool's API check to
 correctly enforce API access in the presence of API backports and for new API
 surfaces like the [Android Privacy Sandbox](https://developer.android.com/design-for-safety/privacy-sandbox).
@@ -359,4 +362,4 @@ will use the latest stable version of the Android Gradle plugin and JDK 17.
 However, existing projects might break, and you might have to manually set the
 JDK to a compatible version.
 
-To learn more, see [Set the JDK version](https://developer.android.com/studio/intro/studio-config#jdk).
+To learn more, see [Set the JDK version](https://developer.android.com/studio/intro/studio-config.md.txt#jdk).

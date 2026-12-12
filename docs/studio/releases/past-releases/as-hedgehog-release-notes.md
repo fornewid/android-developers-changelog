@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-hedgehog-rel
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Hedgehog.
 
 ## IntelliJ IDEA 2023.1 platform update
@@ -14,13 +16,13 @@ the Studio IDE experience. For details on the changes, see the
 
 ## Analyze Android vitals in App Quality Insights
 
-[**App Quality Insights**](https://developer.android.com/studio/debug/app-quality-insights) now includes
-[Android vitals](https://developer.android.com/google/play/vitals) data, so you can more easily access
+[**App Quality Insights**](https://developer.android.com/studio/debug/app-quality-insights.md.txt) now includes
+[Android vitals](https://developer.android.com/google/play/vitals.md.txt) data, so you can more easily access
 core metrics collected by Google Play and improve your user experience. Use
 Android vitals to address issues related to app stability to help improve the
 quality of your app on Google Play.
 
-![](https://developer.android.com/static/studio/images/aqi-vitals.png)
+![Android vitals issues and a stack trace in the App Quality Insights tool window.](https://developer.android.com/static/studio/images/aqi-vitals.png)
 
 You can view Android vitals issues, filter them, and jump from stack trace to
 code all from the **App Quality Insights** tool window. To get started, follow
@@ -46,10 +48,10 @@ counts might differ:
 Starting in Android Studio Hedgehog, the Power Profiler shows power consumption
 on devices. You can view this new data in the On Device Power Rails Monitor (ODPM).
 The ODPM segments the data by subsystems called **Power Rails** .
-See [Profileable power rails](https://developer.android.com/studio/profile/power-profiler#power-rails)
+See [Profileable power rails](https://developer.android.com/studio/profile/power-profiler.md.txt#power-rails)
 for a list of supported subsystems.
 
-The [System Trace](https://developer.android.com/studio/profile/cpu-profiler)
+The [System Trace](https://developer.android.com/studio/profile/cpu-profiler.md.txt)
 records and displays power consumption data.
 It is part of the CPU profiler. This data helps you to visually correlate power
 consumption of the device with the actions occurring in your app.
@@ -73,9 +75,9 @@ misconfigurations.
 
 To open the App Links Assistant navigate to **Tools \> App Links Assistant** in
 Android Studio. For more information about app links, see
-[Add Android App Links](https://developer.android.com/studio/write/app-link-indexing).
+[Add Android App Links](https://developer.android.com/studio/write/app-link-indexing.md.txt).
 
-![](https://developer.android.com/static/studio/images/app-links-assistant.png)
+![The App Links Assistant listing the results of deep link checks.](https://developer.android.com/static/studio/images/app-links-assistant.png)
 
 ## Live Edit updated manual mode shortcut
 
@@ -112,13 +114,13 @@ for example Grid or List, when you need to see UI variants.
 
 When parts of your Compose UI recompose unexpectedly, it's sometimes difficult
 to understand why. Now, when setting a breakpoint on a composable function, the
-[debugger](https://developer.android.com/studio/debug) lists the parameters of the composable and their
+[debugger](https://developer.android.com/studio/debug.md.txt) lists the parameters of the composable and their
 state, so you can more easily identify what changes might have caused the
 recomposition. For example, when you pause on a composable, the debugger can
 tell you exactly which parameters have "Changed" or have remained "Unchanged",
 so you can more efficiently investigate the cause of the recomposition.
 
-![](https://developer.android.com/static/studio/images/compose-state-debugger.png)
+![The debugger showing a composable's parameters marked as Changed, Unchanged, or Static.](https://developer.android.com/static/studio/images/compose-state-debugger.png)
 
 ## Device mirroring
 
@@ -130,7 +132,7 @@ more right from the Studio IDE itself.
 
 Device mirroring is always available when there are devices connected to the
 computer that have USB or wireless debugging enabled. You can start and stop
-mirroring using the [**Running Devices** window](https://developer.android.com/studio/releases/past-releases/as-hedgehog-release-notes#running-devices) or the
+mirroring using the [**Running Devices** window](https://developer.android.com/studio/releases/past-releases/as-hedgehog-release-notes.md.txt#running-devices) or the
 **Device Manager** (**View \> Tool Windows \> Device Manager** ). You can also
 customize when device mirroring is activated in its settings
 (**Settings \> Tools \> Device Mirroring**).
@@ -187,7 +189,7 @@ device, close the device tab.
 ## Embedded Layout Inspector
 
 Starting with Android Studio Hedgehog Canary 2, you can run the
-[Layout Inspector](https://developer.android.com/studio/debug/layout-inspector) directly in the
+[Layout Inspector](https://developer.android.com/studio/debug/layout-inspector.md.txt) directly in the
 **Running Devices** tool window. This experimental feature conserves screen real
 estate and helps organize your UI debugging workflow in a single tool window. In
 embedded mode you can show a view hierarchy, inspect the properties of each
@@ -197,18 +199,18 @@ of options, you still need to run the Layout Inspector in a standalone window
 **Android Studio \> Settings \> Experimental \> Layout Inspector** on macOS).
 
 A limitation of the embedded Layout Inspector is that
-[3D mode](https://developer.android.com/studio/debug/layout-inspector#rotate-layout) is only available in
-[snapshots](https://developer.android.com/studio/debug/layout-inspector#capture-layout-snapshots).
+[3D mode](https://developer.android.com/studio/debug/layout-inspector.md.txt#rotate-layout) is only available in
+[snapshots](https://developer.android.com/studio/debug/layout-inspector.md.txt#capture-layout-snapshots).
 
 To help us improve the embedded Layout Inspector, please send us
-[feedback](https://developer.android.com/studio/report-bugs).
+[feedback](https://developer.android.com/studio/report-bugs.md.txt).
 
-![](https://developer.android.com/static/studio/images/embedded-layout-inspector.png)
+![The Layout Inspector embedded in the Running Devices window.](https://developer.android.com/static/studio/images/embedded-layout-inspector.png)
 
 ## New UI improvements
 
 The
-[new UI](https://developer.android.com/studio/releases/past-releases/as-giraffe-release-notes#new-ui-theme)
+[new UI](https://developer.android.com/studio/releases/past-releases/as-giraffe-release-notes.md.txt#new-ui-theme)
 for Android Studio brings a more modern, cleaner look and feel to the Studio
 IDE. We've listened to your feedback so far and have fixed issues related to the
 following features in Android Studio Hedgehog:
@@ -221,9 +223,9 @@ following features in Android Studio Hedgehog:
 
 ## SDK Upgrade Assistant updates
 
-The [SDK Upgrade Assistant](https://developer.android.com/build/sdk-upgrade-assistant) provides a
+The [SDK Upgrade Assistant](https://developer.android.com/build/sdk-upgrade-assistant.md.txt) provides a
 step-by-step wizard flow to help you with
-[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target)
+[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target)
 upgrades. Here are the updates to the SDK Upgrade Assistant in Android Studio
 Hedgehog:
 
@@ -232,7 +234,7 @@ Hedgehog:
 - For certain changes, pinpoint exactly where in code the changes need to be made
 
 > [!IMPORTANT]
-> **Important:** Starting August 31, 2023, all apps must target Android 13 (API level 33) or higher in order to be submitted to Google Play for review and remain discoverable by all Google Play users. Learn more about meeting [Google Play's target API level requirement](https://developer.android.com/google/play/requirements/target-sdk).
+> **Important:** Starting August 31, 2023, all apps must target Android 13 (API level 33) or higher in order to be submitted to Google Play for review and remain discoverable by all Google Play users. Learn more about meeting [Google Play's target API level requirement](https://developer.android.com/google/play/requirements/target-sdk.md.txt).
 
 ## Disable build optimization for target API level only
 
@@ -258,7 +260,7 @@ folder exclusion list.
 Android Studio Hedgehog and higher don't support importing Eclipse ADT
 projects. You can still open these projects, but they are no longer
 recognized as Android projects. If you need to import this type of project
-you can use [an earlier version of Android Studio](https://developer.android.com/studio/archive). If a given version of Android
+you can use [an earlier version of Android Studio](https://developer.android.com/studio/archive.md.txt). If a given version of Android
 Studio is unable to import your project, you can try with an even
 earlier version. Once the project is converted into an Android project using an
 earlier version of Android Studio, you can use the AGP Upgrade Assistant to work
@@ -306,7 +308,7 @@ authentication process to use for your needs, see
    2. Authorize the use of your user credentials for API access. We recommend
       authorizing by passing a
       [service account JSON file](https://firebase.google.com/docs/admin/setup#initialize_the_sdk_in_non-google_environments) to Gradle using the
-      [DSL](https://developer.android.com/studio/releases/past-releases/as-hedgehog-release-notes#ftl-gmd-dsl) in the module-level build script:
+      [DSL](https://developer.android.com/studio/releases/past-releases/as-hedgehog-release-notes.md.txt#ftl-gmd-dsl) in the module-level build script:
 
       ### Kotlin
 
@@ -408,290 +410,294 @@ authentication process to use for your needs, see
         
       ```
 
-   ### Create and run tests on a Gradle-managed Firebase Test Lab device
+### Create and run tests on a Gradle-managed Firebase Test Lab device
 
-   You can specify a Firebase Test Lab device for Gradle to use for testing your
-   app in the module-level build script. The following code sample creates a
-   Pixel 3 running API level 30 as a Gradle-managed Test Lab device called
-   `ftlDevice`. The `firebaseTestLab {}` block is available when you apply the
-   `com.google.firebase.testlab` plugin to your module. The minimum supported
-   Android Gradle Plugin version is 8.2.0-alpha01.
+You can specify a Firebase Test Lab device for Gradle to use for testing your
+app in the module-level build script. The following code sample creates a
+Pixel 3 running API level 30 as a Gradle-managed Test Lab device called
+`ftlDevice`. The `firebaseTestLab {}` block is available when you apply the
+`com.google.firebase.testlab` plugin to your module. The minimum supported
+Android Gradle Plugin version is 8.2.0-alpha01.
 
-   ### Kotlin
+### Kotlin
 
-   ```kotlin
-   firebaseTestLab {
-     managedDevices {
-       create("ftlDevice") {
-         device = "Pixel3"
-         apiLevel = 30
-       }
-     }
-     ...
-   }
-   ```
+```kotlin
+firebaseTestLab {
+  managedDevices {
+    create("ftlDevice") {
+      device = "Pixel3"
+      apiLevel = 30
+    }
+  }
+  ...
+}
+```
 
-   ### Groovy
+### Groovy
 
-   ```groovy
-   firebaseTestLab {
-     managedDevices {
-       ftlDevice {
-         device = "Pixel3"
-         apiLevel = 30
-       }
-     }
-     ...
-   }
-   ```
+```groovy
+firebaseTestLab {
+  managedDevices {
+    ftlDevice {
+      device = "Pixel3"
+      apiLevel = 30
+    }
+  }
+  ...
+}
+```
 
-   > [!TIP]
-   > **Tip:** If you're using Android Studio to edit you build configuration, you can see available devices and their compatible API levels as autocomplete suggestions.
+> [!TIP]
+> **Tip:** If you're using Android Studio to edit you build configuration, you can see available devices and their compatible API levels as autocomplete suggestions.
 
-   To run your tests using the Gradle-managed Test Lab devices you configured, use
-   the following command. `device-name` is the name of the device you configured in
-   your Gradle build script, such as `ftlDevice`, and `BuildVariant` is the build
-   variant of your app you want to test. Note that Gradle doesn't run tests in
-   parallel or support other Google Cloud CLI configurations for Test Lab devices.
+To run your tests using the Gradle-managed Test Lab devices you configured, use
+the following command. `device-name` is the name of the device you configured in
+your Gradle build script, such as `ftlDevice`, and `BuildVariant` is the build
+variant of your app you want to test. Note that Gradle doesn't run tests in
+parallel or support other Google Cloud CLI configurations for Test Lab devices.
 
-   On Windows:
+On Windows:
 
-   ```
-   gradlew device-nameBuildVariantAndroidTest
-   ```
+```
+gradlew device-nameBuildVariantAndroidTest
+```
 
-   On Linux or macOS:
+On Linux or macOS:
 
-   ```
-   ./gradlew device-nameBuildVariantAndroidTest
-   ```
+```
+./gradlew device-nameBuildVariantAndroidTest
+```
 
-   The test output includes a path to an HTML file that has the test report. You
-   can also import test results into Android Studio for further analysis by
-   clicking **Run \> Test History** in the IDE.
+The test output includes a path to an HTML file that has the test report. You
+can also import test results into Android Studio for further analysis by
+clicking **Run \> Test History** in the IDE.
 
-   ### Create and run tests on a device group
+### Create and run tests on a device group
 
-   To scale your testing, add multiple Gradle-managed Firebase Test Lab devices to
-   a device group and then run tests on all of them with a single command. Say you
-   have multiple devices set up as follows:
+To scale your testing, add multiple Gradle-managed Firebase Test Lab devices to
+a device group and then run tests on all of them with a single command. Say you
+have multiple devices set up as follows:
 
-       firebaseTestLab {
-         managedDevices {
-           create("GalaxyS23Ultra") { ... }
-           create("GalaxyZFlip3") { ... }
-           create("GalaxyZFold3") { ... }
-           create("GalaxyTabS2") { ... }
-         }
-       }
+```kotlin
+firebaseTestLab {
+  managedDevices {
+    create("GalaxyS23Ultra") { ... }
+    create("GalaxyZFlip3") { ... }
+    create("GalaxyZFold3") { ... }
+    create("GalaxyTabS2") { ... }
+  }
+}
+```
 
-   To add them to a device group called `samsungGalaxy`, use the `groups {}` block:
+To add them to a device group called `samsungGalaxy`, use the `groups {}` block:
 
-       firebaseTestLab {
-         managedDevices {...}
-       }
+```kotlin
+firebaseTestLab {
+  managedDevices {...}
+}
 
-       android {
-         ...
-         testOptions {
-           managedDevices {
-             groups {
-               create("samsungGalaxy") {
-                 targetDevices.add(devices["GalaxyS23Ultra"])
-                 targetDevices.add(devices["GalaxyZFlip3"])
-                 targetDevices.add(devices["GalaxyZFold3"])
-                 targetDevices.add(devices["GalaxyTabS3"])
-               }
-             }
-           }
-         }
-       }
+android {
+  ...
+  testOptions {
+    managedDevices {
+      groups {
+        create("samsungGalaxy") {
+          targetDevices.add(devices["GalaxyS23Ultra"])
+          targetDevices.add(devices["GalaxyZFlip3"])
+          targetDevices.add(devices["GalaxyZFold3"])
+          targetDevices.add(devices["GalaxyTabS3"])
+        }
+      }
+    }
+  }
+}
+```
 
-   To run tests on all the devices in the device group, use the following command:
+To run tests on all the devices in the device group, use the following command:
 
-   On Windows:
+On Windows:
 
-   ```
-   gradlew group-nameGroupBuildVariantAndroidTest
-   ```
+```
+gradlew group-nameGroupBuildVariantAndroidTest
+```
 
-   On Linux or macOS:
+On Linux or macOS:
 
-   ```
-   ./gradlew group-nameGroupBuildVariantAndroidTest
-   ```
+```
+./gradlew group-nameGroupBuildVariantAndroidTest
+```
 
-   ### Optimize test runs with smart sharding
+### Optimize test runs with smart sharding
 
-   Testing on Gradle-managed Test Lab devices now supports smart sharding. Smart
-   sharding automatically distributes your tests across shards such that each shard
-   runs for approximately the same time, reducing manual allocation efforts and
-   overall test run duration. Smart sharding uses your test history, or information
-   about how long your tests have taken to run previously, to distribute tests in
-   an optimal way. Note that you need version 0.0.1-alpha05 of the Gradle plugin
-   for Firebase Test Lab to use smart sharding.
+Testing on Gradle-managed Test Lab devices now supports smart sharding. Smart
+sharding automatically distributes your tests across shards such that each shard
+runs for approximately the same time, reducing manual allocation efforts and
+overall test run duration. Smart sharding uses your test history, or information
+about how long your tests have taken to run previously, to distribute tests in
+an optimal way. Note that you need version 0.0.1-alpha05 of the Gradle plugin
+for Firebase Test Lab to use smart sharding.
 
-   To enable smart sharding, specify the amount of time tests within each shard
-   should take. You should set the target shard time duration to at least five
-   minutes less than `timeoutMinutes` to avoid the situation where shards are
-   canceled before tests can finish.
+To enable smart sharding, specify the amount of time tests within each shard
+should take. You should set the target shard time duration to at least five
+minutes less than `timeoutMinutes` to avoid the situation where shards are
+canceled before tests can finish.
 
-   ```kotlin
-   firebaseTestLab {
-     ...
-     testOptions {
-       targetedShardDurationMinutes = 2
-     }
-   }
-   ```
+```kotlin
+firebaseTestLab {
+  ...
+  testOptions {
+    targetedShardDurationMinutes = 2
+  }
+}
+```
 
-   To learn more, read about the [new DSL options](https://developer.android.com/studio/releases/past-releases/as-hedgehog-release-notes#ftl-gmd-dsl).
+To learn more, read about the [new DSL options](https://developer.android.com/studio/releases/past-releases/as-hedgehog-release-notes.md.txt#ftl-gmd-dsl).
 
-   ### Updated DSL for Gradle-managed Firebase Test Lab devices
+### Updated DSL for Gradle-managed Firebase Test Lab devices
 
-   There are more DSL options you can configure to help customize your test runs or
-   migrate from other solutions you may already be using. See some of these options
-   as described in the following code snippet.
+There are more DSL options you can configure to help customize your test runs or
+migrate from other solutions you may already be using. See some of these options
+as described in the following code snippet.
 
-   ```kotlin
-   firebaseTestLab {
-     ...
+```kotlin
+firebaseTestLab {
+  ...
 
-     /**
-      * A path to a JSON file that contains service account credentials to access to
-      * a Firebase Test Lab project.
+  /**
+   * A path to a JSON file that contains service account credentials to access to
+   * a Firebase Test Lab project.
+   */
+  serviceAccountCredentials.set(file("your_service_account_credentials.json"))
+
+
+  testOptions {
+    fixture {
+      /**
+       * Whether to grant permissions on the device before tests begin.
+       * Available options are "all" or "none".
+       *
+       * Default value is "all".
+       */
+      grantedPermissions = "all"
+
+      /**
+       * Map of files to push to the device before starting the test.
+       *
+       * The key is the location on the device.
+       * The value is the location of the file, either local or in Google Cloud.
+       */
+      extraDeviceFiles["/sdcard/dir1/file1.txt"] = "local/file.txt"
+      extraDeviceFiles["/sdcard/dir2/file2.txt"] = "gs://bucket/file.jpg"
+
+      /**
+       * The name of the network traffic profile.
+       *
+       * Specifies network conditions to emulate when running tests.
+       *
+       * Default value is empty.
+       */
+      networkProfile = "LTE"
+    }
+
+    execution {
+      /**
+       * The maximum time to run the test execution before cancellation,
+       * measured in minutes. Does not include the setup or teardown of device,
+       * and is handled server-side.
+       *
+       * The maximum possible testing time is 45 minutes on physical devices
+       * and 60 minutes on virtual devices.
+       *
+       * Defaults to 15 minutes.
+       */
+       timeoutMinutes = 30
+
+      /**
+       * Number of times the test should be rerun if tests fail.
+       * The number of times a test execution should be retried if one
+       * or more of its test cases fail.
+       *
+       * The max number of times is 10.
+       *
+       * The default number of times is 0.
+       */
+      maxTestReruns = 2
+
+      /**
+       * Ensures only a single attempt is made for each execution if
+       * an infrastructure issue occurs. This doesn't affect `maxTestReruns`.
+       * Normally, two or more attempts are made by Firebase Test Lab if a
+       * potential infrastructure issue is detected. This is best enabled for
+       * latency sensitive workloads. The number of execution failures might be
+       * significantly greater with `failFast` enabled.
+       *
+       * Defaults to false.
+       */
+      failFast = false
+
+      /**
+       * The number of shards to split the tests across.
+       * 
+       * Default to 0 for no sharding.
+       */
+      numUniformShards = 20
+
+      /**
+      * For smart sharding, the target length of time each shard should takes in
+      * minutes. Maxes out at 50 shards for physical devices and 100 shards for
+      * virtual devices.
+      *
+      * Only one of numUniformShards or targetedShardDurationMinutes can be set.
+      *
+      * Defaults to 0 for no smart sharding.
       */
-     serviceAccountCredentials.set(file("your_service_account_credentials.json"))
+      targetedShardDurationMinutes = 15
+    }
 
+    results {
+      /**
+       * The name of the Google storage bucket to store the test results in.
+       *
+       * If left unspecified, the default bucket is used.
+       *
+       * Please refer to Firebase Test Lab permissions for required permissions
+       * for using the bucket.
+       */
+      cloudStorageBucket = "bucketLocationName"
 
-     testOptions {
-       fixture {
-         /**
-          * Whether to grant permissions on the device before tests begin.
-          * Available options are "all" or "none".
-          *
-          * Default value is "all".
-          */
-         grantedPermissions = "all"
+      /**
+       * Name of test results for the Firebase console history list.
+       * All tests results with the same history name are grouped
+       * together in the Firebase console in a time-ordered test history list.
+       *
+       * Defaults to the application label in the APK manifest in Flank/Fladle.
+       */
+      resultsHistoryName = "application-history"
 
-         /**
-          * Map of files to push to the device before starting the test.
-          *
-          * The key is the location on the device.
-          * The value is the location of the file, either local or in Google Cloud.
-          */
-         extraDeviceFiles["/sdcard/dir1/file1.txt"] = "local/file.txt"
-         extraDeviceFiles["/sdcard/dir2/file2.txt"] = "gs://bucket/file.jpg"
+      /**
+       * List of paths to copy from the test device's storage to the test
+       * results folder. These must be absolute paths under /sdcard or
+       * /data/local/tmp.
+       */
+      directoriesToPull.addAll(
+        "/sdcard/path/to/something"
+      )
 
-         /**
-          * The name of the network traffic profile.
-          *
-          * Specifies network conditions to emulate when running tests.
-          *
-          * Default value is empty.
-          */
-         networkProfile = "LTE"
-       }
+      /**
+       * Whether to enable video recording during the test.
+       *
+       * Disabled by default.
+       */
+      recordVideo = false
 
-       execution {
-         /**
-          * The maximum time to run the test execution before cancellation,
-          * measured in minutes. Does not include the setup or teardown of device,
-          * and is handled server-side.
-          *
-          * The maximum possible testing time is 45 minutes on physical devices
-          * and 60 minutes on virtual devices.
-          *
-          * Defaults to 15 minutes.
-          */
-          timeoutMinutes = 30
-
-         /**
-          * Number of times the test should be rerun if tests fail.
-          * The number of times a test execution should be retried if one
-          * or more of its test cases fail.
-          *
-          * The max number of times is 10.
-          *
-          * The default number of times is 0.
-          */
-         maxTestReruns = 2
-
-         /**
-          * Ensures only a single attempt is made for each execution if
-          * an infrastructure issue occurs. This doesn't affect `maxTestReruns`.
-          * Normally, two or more attempts are made by Firebase Test Lab if a
-          * potential infrastructure issue is detected. This is best enabled for
-          * latency sensitive workloads. The number of execution failures might be
-          * significantly greater with `failFast` enabled.
-          *
-          * Defaults to false.
-          */
-         failFast = false
-
-         /**
-          * The number of shards to split the tests across.
-          * 
-          * Default to 0 for no sharding.
-          */
-         numUniformShards = 20
-
-         /**
-         * For smart sharding, the target length of time each shard should takes in
-         * minutes. Maxes out at 50 shards for physical devices and 100 shards for
-         * virtual devices.
-         *
-         * Only one of numUniformShards or targetedShardDurationMinutes can be set.
-         *
-         * Defaults to 0 for no smart sharding.
-         */
-         targetedShardDurationMinutes = 15
-       }
-
-       results {
-         /**
-          * The name of the Google storage bucket to store the test results in.
-          *
-          * If left unspecified, the default bucket is used.
-          *
-          * Please refer to https://firebase.google.com/docs/projects/iam/permissions#test-lab for required permissions
-          * for using the bucket.
-          */
-         cloudStorageBucket = "bucketLocationName"
-
-         /**
-          * Name of test results for the Firebase console history list.
-          * All tests results with the same history name are grouped
-          * together in the Firebase console in a time-ordered test history list.
-          *
-          * Defaults to the application label in the APK manifest in Flank/Fladle.
-          */
-         resultsHistoryName = "application-history"
-
-         /**
-          * List of paths to copy from the test device's storage to the test
-          * results folder. These must be absolute paths under /sdcard or
-          * /data/local/tmp.
-          */
-         directoriesToPull.addAll(
-           "/sdcard/path/to/something"
-         )
-
-         /**
-          * Whether to enable video recording during the test.
-          *
-          * Disabled by default.
-          */
-         recordVideo = false
-
-         /**
-          * Whether to enable performance metrics. If enabled, monitors and records
-          * performance metrics such as CPU, memory, and network usage.
-          *
-          * Defaults to false.
-          */
-         performanceMetrics = true
-       }
-     }
-   }
-   ```
+      /**
+       * Whether to enable performance metrics. If enabled, monitors and records
+       * performance metrics such as CPU, memory, and network usage.
+       *
+       * Defaults to false.
+       */
+      performanceMetrics = true
+    }
+  }
+}
+```

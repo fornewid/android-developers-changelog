@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-koala-featur
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Koala Feature Drop.
 
 ## Patch releases
@@ -17,7 +19,7 @@ fixes](https://developer.android.com/studio/releases/fixed-bugs/studio/2024.1.2#
 
 ## Android Device Streaming: more devices and improved sign-up
 
-[Android Device Streaming](https://developer.android.com/studio/run/android-device-streaming) now includes the
+[Android Device Streaming](https://developer.android.com/studio/run/android-device-streaming.md.txt) now includes the
 following devices, in addition to the portfolio of 20+ device models already
 available:
 
@@ -33,7 +35,7 @@ much faster.
 including promotional quota for the Firebase Blaze plan projects available for a
 limited time.
 
-![](https://developer.android.com/static/studio/images/device-streaming-kfd.png)
+![A remote Samsung Galaxy Z Fold5 streaming in the Running Devices window of Android Studio.](https://developer.android.com/static/studio/images/device-streaming-kfd.png)
 
 ## USB cable speed detection
 
@@ -50,9 +52,9 @@ USB cable speed detection is available with the following:
 
 - Devices running API level 30 (Android 11) or higher.
 - Workstations running macOS or Linux. Windows support is coming soon.
-- The latest version of the [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools).
+- The latest version of the [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools.md.txt).
 
-![](https://developer.android.com/static/studio/images/usb-check.png)
+![A connection speed warning that recommends upgrading to a faster USB cable.](https://developer.android.com/static/studio/images/usb-check.png)
 
 The information provided by Android Studio is similar to the information you can
 get using one of the following tools, depending on your OS:
@@ -72,7 +74,7 @@ real physical Firebase device. With granular permissions scoping, you will
 always be in control of which services have access to your account. To get
 started, click the profile avatar and sign in with your developer account.
 
-![](https://developer.android.com/static/studio/images/sign-in-flow.png)
+![The Android Studio Sign-in Wizard, where you choose the cloud services to enable.](https://developer.android.com/static/studio/images/sign-in-flow.png)
 
 ## Device UI setting shortcuts
 
@@ -103,7 +105,7 @@ you're interested in, whether it's profiling your app's CPU, memory, or power
 usage. For example, you can start a system trace task to profile and improve
 your app's startup time right from the UI as soon as you open the Profiler.
 
-![](https://developer.android.com/static/studio/images/task-based-profiler.png)
+![The Profiler Home tab, showing a process list and the profiler tasks you can start.](https://developer.android.com/static/studio/images/task-based-profiler.png)
 
 ## Wear OS tiles preview panel
 
@@ -182,7 +184,7 @@ development process. To get started follow these steps:
 
 ## Live Edit for Compose enabled by default and new shortcut
 
-[Live Edit](https://developer.android.com/develop/ui/compose/tooling/iterative-development#live-edit) is now
+[Live Edit](https://developer.android.com/develop/ui/compose/tooling/iterative-development.md.txt#live-edit) is now
 enabled in manual mode by default. It has increased stability and more robust
 change detection, including support for import statements.
 

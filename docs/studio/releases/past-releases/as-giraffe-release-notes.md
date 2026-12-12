@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-giraffe-rele
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Giraffe.
 
 ## Use Live Edit to update composables in real time
@@ -15,7 +17,7 @@ writing and building your app, letting you focus on writing code longer without
 interruption. To try Live Edit, use AGP 8.1 or higher and Compose 1.3.0 or
 higher.
 
-To learn more, see the [Live Edit documentation](https://developer.android.com/studio/run#live-edit).
+To learn more, see the [Live Edit documentation](https://developer.android.com/studio/run.md.txt#live-edit).
 
 ## New UI preview
 
@@ -24,7 +26,7 @@ Android Studio Giraffe introduces support for the
 from IntelliJ. To opt in to this option, go to
 **Android Studio \> Settings \> Appearance \& Behavior**.
 
-![](https://developer.android.com/static/studio/images/new-ui-theme.png)
+![Android Studio with the new UI theme enabled.](https://developer.android.com/static/studio/images/new-ui-theme.png)
 
 The redesigned theme aims to reduce visual complexity, provide easier access to
 essential features, and disclose complex features as needed --- resulting in
@@ -43,7 +45,7 @@ If you'd like to provide feedback on the new UI in Android Studio,
 
 ## New API support for Compose Animation Preview
 
-[Compose Animation Preview](https://developer.android.com/develop/ui/compose/tooling/animation-preview)
+[Compose Animation Preview](https://developer.android.com/develop/ui/compose/tooling/animation-preview.md.txt)
 now also supports
 [`animate*AsState`](https://developer.android.com/jetpack/compose/animation#animate-as-state),
 [`CrossFade`](https://developer.android.com/jetpack/compose/animation#crossfade),
@@ -59,7 +61,7 @@ Giraffe Canary 3 and Compose 1.4.0-alpha04 or higher.
 ## Support for Grammatical Inflection API
 
 Android Studio Giraffe Canary 7 introduces support for the
-[Grammatical Inflection API](https://developer.android.com/about/versions/14/features#grammatical-inflection)
+[Grammatical Inflection API](https://developer.android.com/about/versions/14/features.md.txt#grammatical-inflection)
 (available as of Android 14 Developer Preview 1).
 
 This new feature lets you personalize the UI for your users by adding
@@ -89,7 +91,7 @@ or attach the debugger to a given process
 ## New Android SDK Upgrade Assistant
 
 Starting with Android Studio Giraffe, see the steps required to upgrade the
-[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target), or
+[`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target), or
 the API level that your app targets, directly in the Studio IDE. The Android SDK
 Upgrade Assistant pulls documentation directly into its tool window, so you
 don't have to jump back and forth between your browser and the IDE.
@@ -101,7 +103,7 @@ the `targetSdkVersion`:
 - It filters the full list of changes to only show steps relevant to your app.
 
 > [!IMPORTANT]
-> **Important:** Starting August 31, 2023, all apps must target Android 12 (API level 33) or higher to be submitted to Google Play for review and remain discoverable for all Google Play users. Configuring your app to target a recent API level ensures that users benefit from security and performance improvements while your app can still run on lower Android versions (down to the specified `minSdkVersion`). To learn more, see the [Google Play target API level requirement](https://developer.android.com/google/play/requirements/target-sdk).
+> **Important:** Starting August 31, 2023, all apps must target Android 12 (API level 33) or higher to be submitted to Google Play for review and remain discoverable for all Google Play users. Configuring your app to target a recent API level ensures that users benefit from security and performance improvements while your app can still run on lower Android versions (down to the specified `minSdkVersion`). To learn more, see the [Google Play target API level requirement](https://developer.android.com/google/play/requirements/target-sdk.md.txt).
 
 To open the Android SDK Upgrade Assistant, go to
 **Tools \> Android SDK Upgrade Assistant** . In the **Assistant** panel, select
@@ -111,7 +113,7 @@ you should upgrade `targetSdkVersion` values one level at a time.
 To help us create the best experience for you,
 [submit feedback and bugs](https://issuetracker.google.com/issues/new?component=1267157&template=1750462).
 
-![](https://developer.android.com/static/studio/images/sdk-upgrade-assistant.png)
+![The Android SDK Upgrade Assistant panel, listing upgrade paths between API levels.](https://developer.android.com/static/studio/images/sdk-upgrade-assistant.png)
 
 ## Enhanced diagnostic tools and bug reporting
 

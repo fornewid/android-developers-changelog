@@ -226,5 +226,5 @@ override fun onTileRequest(
 ## Recommended for you
 
 - [Create your first Tile in Wear OS](https://developer.android.com/codelabs/wear-tiles)
-- [Migrate to ProtoLayout namespaces](https://developer.android.com/training/wearables/tiles/migrate-to-protolayout)
+- [Migrate to ProtoLayout namespaces](https://developer.android.com/training/wearables/tiles/versioning.md.txt#migrate-tiles-protolayout)
 - [Show dynamic updates in tiles](https://developer.android.com/training/wearables/tiles/dynamic.md.txt)

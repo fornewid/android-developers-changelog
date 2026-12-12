@@ -25,7 +25,7 @@ Place your image resources in the `res/drawable` folder, for example
 The `PartImage` element, as with other containers in Watch Face Format,
 can be modified in
 many ways, including being scaled, rotated, transformed, tinted, or masked.
-See the [`PartImage`](https://developer.android.com/training/wearables/wff/group/part/image/part-image) reference for more information.
+See the [`PartImage`](https://developer.android.com/reference/wear-os/wff/group/part/image/part-image.md.txt) reference for more information.
 
 ### Vary the background
 

@@ -4,12 +4,14 @@ url: https://developer.android.com/studio/publish/upload-bundle
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/publish/llms.txt
+
 After you [sign the release version of your
 app](https://developer.android.com/studio/publish/app-signing#sign-apk), the next step is to upload it to
 Google Play to inspect, test, and publish your app. Before you get started, you
 must meet the following requirements:
 
-- If you haven't already done so, [enroll in Play App Signing](https://developer.android.com/studio/publish/app-signing#enroll), which is the mandatory way to
+- If you haven't already done so, [enroll in Play App Signing](https://developer.android.com/studio/publish/app-signing.md.txt#enroll), which is the mandatory way to
   upload and sign all new apps since August 2021.
 
 - Ensure that your app meets Google Play's size requirements.

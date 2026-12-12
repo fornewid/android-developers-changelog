@@ -310,7 +310,8 @@ filters and metadata.
 
     <intent-filter>
         <action android:name="androidx.glance.wear.action.BIND_WIDGET_PROVIDER" />
-        <!-- If you already have a Tile, omit the following line. -->
+        <!-- If you already have a Tile, omit the following line and the
+             Tile compatibility metadata. -->
         <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
     </intent-filter>
 
@@ -321,6 +322,14 @@ filters and metadata.
     <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
         android:resource="@drawable/tile_preview" />
+
+    <!-- Required for Tile compatibility mode (renderer 1.6 or higher). -->
+    <meta-data
+        android:name="tiles_schema_major_version"
+        android:value="1" />
+    <meta-data
+        android:name="tiles_schema_minor_version"
+        android:value="600" />
 </service>
 ```
 

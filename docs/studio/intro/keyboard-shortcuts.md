@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/intro/keyboard-shortcuts
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/intro/llms.txt
+
 Keyboard shortcuts are a useful way of quickly navigating around Android
 Studio and performing common actions. In many cases, using keyboard shortcuts is
 faster than using the GUI.
@@ -85,7 +87,7 @@ shows the default keyboard shortcuts by operating system.
 **Note:** In addition to the default keymaps in
 table 3, you can select from a number of preset keymaps or create a custom
 keymap. For more about customizing your keyboard shortcuts, see the
-[Configure custom keymaps](https://developer.android.com/studio/intro/keyboard-shortcuts#custom) section.
+[Configure custom keymaps](https://developer.android.com/studio/intro/keyboard-shortcuts.md.txt#custom) section.
 
 
 **Table 3.** Default keyboard shortcuts for Windows or Linux and

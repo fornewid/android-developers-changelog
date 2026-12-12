@@ -63,7 +63,7 @@ of your codebase that generated the crash.
 > [!NOTE]
 > **Note:** This feature currently only supports version control using git.
 
-![](https://developer.android.com/static/studio/images/aqi-vcs-integration.png)
+![App Quality Insights stack trace with a show diff link next to the crashing line.](https://developer.android.com/static/studio/images/aqi-vcs-integration.png)
 
 To integrate your version control system with **App Quality Insights**, you
 need the following minimum requirements:
@@ -120,7 +120,7 @@ similar stack traces. To view events in each variant of a crash report, select
 a variant from the dropdown. To aggregate information for all variants, select
 **All**.
 
-![](https://developer.android.com/static/studio/images/aqi-variants.png)
+![The Variant menu in App Quality Insights, listing the variants of a crash.](https://developer.android.com/static/studio/images/aqi-variants.png)
 
 ## Compose UI Check
 
@@ -165,7 +165,7 @@ Starting with Android Studio Iguana, you can generate
 using the **Baseline Profile Generator** template in the new module wizard
 (**File \> New \> New Module**).
 
-![](https://developer.android.com/static/studio/images/baseline-profile-wizard.png)
+![The Baseline Profile Generator template in the Create New Module wizard.](https://developer.android.com/static/studio/images/baseline-profile-wizard.png)
 
 This template sets up your project so that it can support Baseline Profiles. It
 uses the new Baseline Profiles Gradle plugin, which automates the process of
@@ -175,7 +175,7 @@ The template also creates a run configuration that lets you generate a
 Baseline Profile with one click from the **Select Run/Debug Configuration**
 drop-down list.
 
-![](https://developer.android.com/static/studio/images/baseline-profile-run-config.png)
+![The Generate Baseline Profile run configuration in the run configurations menu.](https://developer.android.com/static/studio/images/baseline-profile-run-config.png)
 
 ## Test against configuration changes with the Espresso Device API
 

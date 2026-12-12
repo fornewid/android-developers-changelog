@@ -4,13 +4,15 @@ url: https://developer.android.com/studio/releases/past-releases/as-ladybug-feat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Ladybug Feature Drop.
 
 ## Wear Tiles Animation Preview
 
 [Android Studio Ladybug Canary 2+](https://developer.android.com/studio/preview)
 now supports Wear Tile Animation Previews, making it easier than ever to inspect
-and debug your [tile animations](https://developer.android.com/training/wearables/tiles/animations)
+and debug your [tile animations](https://developer.android.com/training/wearables/tiles/animations.md.txt)
 directly within the IDE. This feature builds upon the
 [Wear Tiles Preview](https://developer.android.com/training/wearables/tiles/preview)
 support introduced in Android Studio Koala.
@@ -56,10 +58,10 @@ Android Studio.
 ## Motion Editor deprecation
 
 In the upcoming release, we will be deprecating the
-[Motion Editor](https://developer.android.com/studio/write/motion-editor) as part of our ongoing transition
+[Motion Editor](https://developer.android.com/studio/write/motion-editor.md.txt) as part of our ongoing transition
 from XML to [Jetpack Compose](https://developer.android.com/compose). Compose offers a more modern and
 efficient approach to building animations, and we encourage developers to start
-using [Compose Animation Preview](https://developer.android.com/develop/ui/compose/tooling/animation-preview)
+using [Compose Animation Preview](https://developer.android.com/develop/ui/compose/tooling/animation-preview.md.txt)
 for new projects.
 
 ## New Gemini in Android Studio features
@@ -90,12 +92,12 @@ Android Studio now also displays notes from SDK authors directly in the editor
 to save you time. When a recommended version or version range is available,
 Android Studio will also include a quick fix:
 
-![](https://developer.android.com/static/studio/images/sdk-author-note.png)
+![The SDK Insights panel showing a note from an SDK author.](https://developer.android.com/static/studio/images/sdk-author-note.png)
 
 Android Studio also displays warnings when a specific SDK version has
 known security vulnerabilities. This information helps you discover and address
 these issues during app development so you can
-follow [best practices](https://developer.android.com/guide/practices/sdk-best-practices).
+follow [best practices](https://developer.android.com/guide/practices/sdk-best-practices.md.txt).
 
 ## Mock sensor capabilities and values
 
@@ -109,7 +111,7 @@ on Wear OS devices.
 
 To open and use the panel, do the following:
 
-1. Create or open an [Android Virtual Device (AVD)](https://developer.android.com/studio/run/managing-avds) and [run your app on the emulator](https://developer.android.com/studio/run/emulator#avd).
+1. Create or open an [Android Virtual Device (AVD)](https://developer.android.com/studio/run/managing-avds.md.txt) and [run your app on the emulator](https://developer.android.com/studio/run/emulator.md.txt#avd).
 2. In the emulator panel, select **Wear Health Services** . ![Open Wear Health Services panel](https://developer.android.com/static/images/tools/e-health-services.png) The **Wear Health Services** panel opens, showing a list of sensors that are available on different Android-powered devices.
 
 After the panel opens, you can do the following:
@@ -138,7 +140,7 @@ the main menu bar.
 Android Studio Ladybug Feature Drop Patch 1 and higher informs you if the
 active run configuration is missing a "Gradle-aware Make" step. If the run
 configuration is missing that step, you were probably impacted by a
-[known issue](https://developer.android.com/studio/known-issues#run-config-missing-gradle) that was
+[known issue](https://developer.android.com/studio/known-issues.md.txt#run-config-missing-gradle) that was
 introduced in Ladybug Feature Drop Canary 9. To fix this, you can manually
 add the "Gradle-aware Make" step in the "Before launch" section of the
 run configuration settings. You can get there by clicking on

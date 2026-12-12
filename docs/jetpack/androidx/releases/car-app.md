@@ -4,13 +4,15 @@ url: https://developer.android.com/jetpack/androidx/releases/car-app
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Car App
 
-[User Guide](https://developer.android.com/training/cars) [Code Sample](https://github.com/android/car-samples) [Codelab](https://developer.android.com/codelabs/car-app-library-fundamentals) Build templated apps for Android Auto and Android Automotive OS.
+[User Guide](https://developer.android.com/training/cars.md.txt) [Code Sample](https://github.com/android/car-samples) [Codelab](https://developer.android.com/codelabs/car-app-library-fundamentals) Build templated apps for Android Auto and Android Automotive OS.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| October 07, 2026 | [1.7.0](https://developer.android.com/jetpack/androidx/releases/car-app#1.7.0) | [1.8.0-rc01](https://developer.android.com/jetpack/androidx/releases/car-app#1.8.0-rc01) | - | [1.9.0-alpha03](https://developer.android.com/jetpack/androidx/releases/car-app#1.9.0-alpha03) |
+| October 07, 2026 | [1.7.0](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.7.0) | [1.8.0-rc01](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.8.0-rc01) | - | [1.9.0-alpha03](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.9.0-alpha03) |
 
 ## Declaring dependencies
 
@@ -127,7 +129,7 @@ May 19, 2026
 - **Spotlight Section**: Showcases featured content collections or editorial recommendations by pairing a prominent hero image with adjacent condensed items.
 - **Condensed Items**: Displays compact visual components that restrict text to one line, allowing more content to fit on the screen without overwhelming the driver.
 - **Chips**: Provides compact, interactive elements used to filter content or trigger quick actions, supporting customizable shapes, borders, and colors.
-- **Minimized Control Panel**: Implements a persistent, responsive, and condensed version of the Now Playing View (NPV) that automatically appears during active playback.
+- **Miniplayer**: Implements a persistent, responsive, and condensed version of the Now Playing View (NPV) that automatically appears during active playback.
 - **Banners**: Showcases special app experiences, new features, or important messages with distinct visual prominence through customizable background fills and corner radii.
 - **Section Header**: Defines interactive titles, overlines, brand icons, and trailing action buttons for individual content groups within the sectioned item template.
 - **Expanded Header Layout**: Upgrades standard headers within the sectioned item template to support rich layouts, such as background images that collapse on scroll and secondary actions.
@@ -525,7 +527,7 @@ September 7, 2022
 
 In addition to capabilities added in Car App Library 1.3.0-alpha01, the following features have been added as part of beta01 (All features here only involve with host side changes without any API changes):
 
-- The floating navigation bar will continue to show even when a user is in a map-based selection screen in `PlaceListNavigationTemplate`, `RoutePreviewNavigationTemplate`, and `MapTemplate`. This can be done by updating navigation info through [`NavigationManager.updateTrip()`](https://developer.android.com/reference/androidx/car/app/navigation/NavigationManager#updateTrip(androidx.car.app.navigation.model.Trip)).
+- The floating navigation bar will continue to show even when a user is in a map-based selection screen in `PlaceListNavigationTemplate`, `RoutePreviewNavigationTemplate`, and `MapTemplate`. This can be done by updating navigation info through [`NavigationManager.updateTrip()`](https://developer.android.com/reference/androidx/car/app/navigation/NavigationManager.md.txt#updateTrip(androidx.car.app.navigation.model.Trip)).
 - Enable the action button with `FLAG_DEFAULT` to have a timeout animation. This button will be clicked by default after the timeout. (`[API 5 - All Templates]`)
 - A `Row`s subtext is not truncated when the car is parked, but truncated to 2 lines while driving. (`[API 5 - All Templates]`)
 - Support disabled state for `Action`, `Toggle`, `Row` (`[API 5 - All Templates]`)
@@ -728,7 +730,7 @@ July 21, 2021
 
 **New Features**
 
-- API Level 3: Added a `CarHardwareManager`that can be used to query vehicle's hardware data, such as model and make, fuel levels and other sensors. Currently, this feature is only available for Android Auto 6.7+ in the open-testing channel. Testing this in a desktop environment requires a new version of `Desktop Head Unit` which will be released separately. Stay tuned on [Test Android apps for cars page](https://developer.android.com/training/cars/testing) for details on when the new version becomes available.
+- API Level 3: Added a `CarHardwareManager`that can be used to query vehicle's hardware data, such as model and make, fuel levels and other sensors. Currently, this feature is only available for Android Auto 6.7+ in the open-testing channel. Testing this in a desktop environment requires a new version of `Desktop Head Unit` which will be released separately. Stay tuned on [Test Android apps for cars page](https://developer.android.com/training/cars/testing.md.txt) for details on when the new version becomes available.
 - Follow the [development guide](https://developer.android.com/training/cars/apps) and the library reference for additional details and design guidelines on how to use these features in car hosts that are compatible with API level 3.
 
 **API Changes**
@@ -871,9 +873,9 @@ This is the first Jetpack release of the previously closed source library, and i
 
 **New Features**
 
-- Introduced a [`GridTemplate`](https://developer.android.com/reference/androidx/car/app/model/GridTemplate) which your app can use to show a list of UI elements in a grid layout.
-- Introduced a [`CarAppService.createHostValidator`](https://developer.android.com/reference/androidx/car/app/CarAppService#createHostValidator()) method to validate that a host connection is from a trusted source (for example, Android Auto).
-- Added a [`CarAppExtender.Builder.setColor`](https://developer.android.com/reference/androidx/car/app/notification/CarAppExtender.Builder#setColor(androidx.car.app.model.CarColor)) API. ([b/174231592](https://issuetracker.google.com/issues/174231592))
+- Introduced a [`GridTemplate`](https://developer.android.com/reference/androidx/car/app/model/GridTemplate.md.txt) which your app can use to show a list of UI elements in a grid layout.
+- Introduced a [`CarAppService.createHostValidator`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt#createHostValidator()) method to validate that a host connection is from a trusted source (for example, Android Auto).
+- Added a [`CarAppExtender.Builder.setColor`](https://developer.android.com/reference/androidx/car/app/notification/CarAppExtender.Builder.md.txt#setColor(androidx.car.app.model.CarColor)) API. ([b/174231592](https://issuetracker.google.com/issues/174231592))
 
 **Bug Fixes**
 

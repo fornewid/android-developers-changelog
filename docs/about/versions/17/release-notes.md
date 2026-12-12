@@ -385,7 +385,7 @@ android:recreateOnConfigChanges manifest attribute.
 
 ##### Audio \& Video
 
-- **Constant Quality for Video Recording** : [setVideoEncodingQuality()](https://developer.android.com/reference/android/media/MediaRecorder.md.txt#setVideoQuality(int)) in [MediaRecorder](https://developer.android.com/reference/android/media/MediaRecorder.md.txt) lets you configure a constant quality (CQ) mode for video encoders.
+- **Constant Quality for Video Recording** : [`setVideoEncodingQuality()`](https://developer.android.com/reference/kotlin/android/media/MediaRecorder.md.txt#setVideoEncodingQuality(kotlin.Int)) in [`MediaRecorder`](https://developer.android.com/reference/kotlin/android/media/MediaRecorder.md.txt) lets you configure a constant quality (CQ) mode for video encoders.
 - **Background Audio Hardening**: Audio playback, focus requests, and volume changes initiate silently (fail) if the app is not in a valid lifecycle state.
 - **VVC Support** : Added platform support for [Versatile Video Coding (H.266)](https://developer.android.com/guide/topics/media/media-formats#video-formats).
 

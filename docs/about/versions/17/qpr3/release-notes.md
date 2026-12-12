@@ -6,6 +6,15 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/about/versions/llms.txt
 
+### Beta 5.1
+
+|---|---|
+| **Release date** | December 10, 2026 |
+| **Builds** | DP11.261109.008.A1 |
+| **Emulator support** | x86 (64-bit), ARM (v8-A) |
+| **Security patch level** | 2026-11-05 |
+| **Google Play services** | 26.41.31 |
+
 ### Beta 5
 
 |---|---|

@@ -123,6 +123,7 @@ device:
 
 ### Kotlin
 
+
 ```kotlin
 val timings: LongArray = longArrayOf(50, 50, 50, 50, 50, 100, 350, 250)
 val amplitudes: IntArray = intArrayOf(77, 79, 84, 99, 143, 255, 0, 255)
@@ -130,6 +131,8 @@ val repeatIndex = -1 // Don't repeat.
 
 vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex))
 ```
+
+<br />
 
 ### Java
 
@@ -161,6 +164,7 @@ revised version:
 
 ### Kotlin
 
+
 ```kotlin
 val timings: LongArray = longArrayOf(
     25, 25, 50, 25, 25, 25, 25, 25, 25, 25, 75, 25, 25,
@@ -174,6 +178,8 @@ val repeatIndex = -1 // Don't repeat.
 
 vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex))
 ```
+
+<br />
 
 ### Java
 

@@ -36,7 +36,7 @@ or display glasses).
 
 Follow these steps to request the permission:
 
-1. [Declare following permission](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions.md.txt#declare-permissions) in your app's manifest file:
+1. [Declare the following permission](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions.md.txt#declare-permissions) in your app's manifest file:
 
    - [`RECORD_AUDIO`](https://developer.android.com/reference/kotlin/android/Manifest.permission.md.txt#RECORD_AUDIO:kotlin.String)
 2. Request the `RECORD_AUDIO` permission at

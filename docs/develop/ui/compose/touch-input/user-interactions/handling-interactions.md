@@ -968,4 +968,4 @@ canceling existing animations and starting new ones.
 - Note: link text is displayed when JavaScript is off
 - [Understand gestures](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures.md.txt)
 - [Kotlin for Jetpack Compose](https://developer.android.com/develop/ui/compose/kotlin.md.txt)
-- [Material Components and layouts](https://developer.android.com/develop/ui/compose/layouts/material)
+- [Material Components and layouts](https://developer.android.com/develop/ui/compose/components)

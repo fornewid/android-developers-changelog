@@ -11,7 +11,7 @@ call when it completes. You also can listen for data events resulting from data
 changes that your app makes anywhere on the Wear OS by Google network.
 
 > [!NOTE]
-> **Note:** The Data Layer API can only send messages and synchronize data with Android phones or Wear OS watches. If a Wear OS device is paired with an iOS device, the Data Layer API doesn't work. For this reason, don't use the Data Layer API as the primary way to communicate with a network. Instead, follow the same pattern in your Wear OS app as in a mobile app, with some minor differences as described in [Network access and sync on Wear OS](https://developer.android.com/training/wearables/data-layer/network-access).
+> **Note:** The Data Layer API can only send messages and synchronize data with Android phones or Wear OS watches. If a Wear OS device is paired with an iOS device, the Data Layer API doesn't work. For this reason, don't use the Data Layer API as the primary way to communicate with a network. Instead, follow the same pattern in your Wear OS app as in a mobile app, with some minor differences as described in [Network access and sync on Wear OS](https://developer.android.com/training/wearables/data/network-communication.md.txt).
 
 For an example of effectively working with the Data Layer API, see the [Android
 DataLayer Sample](https://github.com/android/wear-os-samples/tree/main/DataLayer) app.

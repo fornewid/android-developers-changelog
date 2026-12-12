@@ -472,7 +472,7 @@ However, there is an empty pendingCancellation object present.
 A `SUBSCRIPTION_CANCELED` notification gets sent followed by a
 `SUBSCRIPTION_EXPIRED` at the end of the commitment period.
 
-The subscription resource for a installment subscription purchase that is
+The subscription resource for an installment subscription purchase that is
 pending cancellation looks similar to the following example:
 
 ```json
@@ -851,7 +851,7 @@ the [purchases.subscriptionsv2.get](https://developers.google.com/android-publis
 in the subscription.
 
 When price changes are applied to existing subscribers as *opt-in*, you will
-received an RTDN if the user takes action to confirm or reject the new price.
+receive an RTDN if the user takes action to confirm or reject the new price.
 
 #### Handle user confirmation of an opt-in price change
 

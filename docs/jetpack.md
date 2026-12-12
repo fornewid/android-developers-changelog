@@ -140,8 +140,8 @@ Explore how modern Android architecture is implemented in a real world app [View
 | [input](https://developer.android.com/jetpack/androidx/releases/input.md.txt) | Reduce the latency of input interactions by predicting future MotionEvents |
 | [interpolator](https://developer.android.com/jetpack/androidx/releases/interpolator.md.txt) | Use animation interpolators on older platforms. |
 | [javascriptengine](https://developer.android.com/jetpack/androidx/releases/javascriptengine.md.txt) | Enable your Android app to evaluate JavaScript. |
-| [jetifier](https://developer.android.com/jetpack/androidx/releases/jetifier.md.txt) | A standalone tool that migrates a library's dependencies on the deprecated support library to equivalent AndroidX dependencies. |
-| [leanback](https://developer.android.com/jetpack/androidx/releases/leanback.md.txt) | A standalone tool that migrates a library's dependencies on the deprecated support library to equivalent AndroidX dependencies. |
+| [jetifier](https://developer.android.com/jetpack/androidx/releases/jetifier.md.txt) | Deprecated. A standalone tool that migrates a library's dependencies on the deprecated support library to equivalent AndroidX dependencies. |
+| [leanback](https://developer.android.com/jetpack/androidx/releases/leanback.md.txt) | Deprecated. A standalone tool that migrates a library's dependencies on the deprecated support library to equivalent AndroidX dependencies. |
 | [legacy](https://developer.android.com/jetpack/androidx/releases/legacy.md.txt) | This artifact and its classes are deprecated. Starting with Android 8, background check restrictions make this class no longer useful. |
 | [lint](https://developer.android.com/jetpack/androidx/releases/lint.md.txt) | Lint checks to verify usage of Gradle APIs |
 | [loader](https://developer.android.com/jetpack/androidx/releases/loader.md.txt) | Load data for your UI that survives configuration changes. |

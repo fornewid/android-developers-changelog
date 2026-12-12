@@ -21,11 +21,11 @@ device to the outside world.
 | Networks: [**Overview**](https://developer.android.com/develop/connectivity/network-ops.md.txt) | Overview of guides that cover performing various network operations, including connections, management, parsing XML, monitoring, and more. |
 | Networks: [**5G**](https://developer.android.com/develop/connectivity/5g/enhance-with-5g.md.txt) | Take advantage of 5G networking. |
 | Networks: [**VPN**](https://developer.android.com/develop/connectivity/vpn.md.txt) | Develop and test your own VPN client for a device that runs Android. |
-| Networks: [**Wi-Fi scanning**](https://developer.android.com/develop/connectivity/wifi-scan) | Get a list of Wi-Fi access points visible from a device. |
-| Networks: [**Wi-Fi Direct (P2P)**](https://developer.android.com/develop/connectivity/wifip2p) | Connect supported devices directly to each other without an intermediate access point. |
-| Networks: [**Wi-Fi Aware**](https://developer.android.com/develop/connectivity/wifi-aware) | Enable devices running Android 8.0 (API level 26) and higher to discover and connect directly to each other without any other type of connectivity between them. Also known as Neighbor Awareness Networking (NAN). |
-| Networks: [**Wi-Fi Round-Trip Time (RTT)**](https://developer.android.com/develop/connectivity/wifi-rtt) | Measure the distance to nearby RTT-capable Wi-Fi access points and peer Wi-Fi Aware devices. |
-| Networks: [**Wi-Fi local-only hotspot**](https://developer.android.com/develop/connectivity/localonlyhotspot) | Enable apps on devices connected to a Wi-Fi hotspot to communicate with each other. |
+| Networks: [**Wi-Fi scanning**](https://developer.android.com/develop/connectivity/wifi/wifi-scan.md.txt) | Get a list of Wi-Fi access points visible from a device. |
+| Networks: [**Wi-Fi Direct (P2P)**](https://developer.android.com/develop/connectivity/wifi/wifip2p.md.txt) | Connect supported devices directly to each other without an intermediate access point. |
+| Networks: [**Wi-Fi Aware**](https://developer.android.com/develop/connectivity/wifi/wifi-aware.md.txt) | Enable devices running Android 8.0 (API level 26) and higher to discover and connect directly to each other without any other type of connectivity between them. Also known as Neighbor Awareness Networking (NAN). |
+| Networks: [**Wi-Fi Round-Trip Time (RTT)**](https://developer.android.com/develop/connectivity/wifi/wifi-rtt.md.txt) | Measure the distance to nearby RTT-capable Wi-Fi access points and peer Wi-Fi Aware devices. |
+| Networks: [**Wi-Fi local-only hotspot**](https://developer.android.com/develop/connectivity/wifi/localonlyhotspot.md.txt) | Enable apps on devices connected to a Wi-Fi hotspot to communicate with each other. |
 | Bluetooth: [**Overview**](https://developer.android.com/develop/connectivity/bluetooth.md.txt) | Overview of Android Bluetooth support, including basics and key classes and interfaces. |
 | Bluetooth: [**Bluetooth Classic**](https://developer.android.com/develop/connectivity/bluetooth/setup.md.txt) | Set up baseline Bluetooth connectivity on your app. |
 | Bluetooth: [**Bluetooth Low Energy (BLE)**](https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview.md.txt) | Transfer small amounts of data between nearby devices and interacting with proximity sensors. |

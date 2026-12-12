@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/releases/past-releases/as-meerkat-feat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/releases/past-releases/llms.txt
+
 The following are new features in Android Studio Meerkat Feature Drop.
 
 ## Themed icon support
@@ -27,14 +29,14 @@ contrast issues.
 
 Starting with Meerkat Feature Drop Canary 2, Android Studio uses the same user
 configurations across canary, beta, and stable releases. As a result, "Preview"
-has been dropped from the [configuration directory path](https://developer.android.com/studio/troubleshoot#directories)
+has been dropped from the [configuration directory path](https://developer.android.com/studio/troubleshoot.md.txt#directories)
 for Android Studio in canary and beta releases.
 
 Additionally, to let feature drop releases run simultaneously with platform
 update releases, we've added a micro version to the config directory path. For
 example, `AndroidStudio2024.3.2` is used instead of `AndroidStudio2024.3`.
 
-See [Export and import IDE settings](https://developer.android.com/studio/intro/studio-config#ExportImportSettings)
+See [Export and import IDE settings](https://developer.android.com/studio/intro/studio-config.md.txt#ExportImportSettings)
 if you'd like to import configurations manually.
 
 ## Prompt Library
@@ -53,7 +55,7 @@ To apply a saved prompt, right-click in the Editor and navigate to
 eliminates the need to retype commonly used prompts, saving you time and
 effort.
 
-![](https://developer.android.com/static/studio/images/prompt-library.png)
+![The Prompt Library settings page in Android Studio, with a list of saved prompts.](https://developer.android.com/static/studio/images/prompt-library.png)
 
 ## Motion editor deprecation
 
@@ -81,4 +83,4 @@ We want to focus our efforts on making Compose as good as it can be.
 We encourage you to
 learn more about
 [building animations with Jetpack Compose](https://developer.android.com/develop/ui/compose/animation/introduction)
-and [Compose animation tools](https://developer.android.com/develop/ui/compose/tooling/animation-preview).
+and [Compose animation tools](https://developer.android.com/develop/ui/compose/tooling/animation-preview.md.txt).
