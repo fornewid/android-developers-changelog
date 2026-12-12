@@ -1,0 +1,15 @@
+diff --git a/docs/tools/agents/android-cli/commands/profiler_systemtrace_prepare.md b/docs/tools/agents/android-cli/commands/profiler_systemtrace_prepare.md
+index 42fe0041..25916300 100644
+--- a/docs/tools/agents/android-cli/commands/profiler_systemtrace_prepare.md
++++ b/docs/tools/agents/android-cli/commands/profiler_systemtrace_prepare.md
+@@ -20,8 +20,8 @@ android profiler systemtrace prepare [-h] [--activity=PARAM] [--device=PARAM] [-
+ 
+ - `--activity=PARAM` - Activity name to launch; if omitted, launches default activity.
+ - `--device=PARAM` - Device serial or AVD name.
+-- `--disable=PARAM` - Trace options not to record: a group (cpu, gpu, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls.
+-- `--enable=PARAM` - Trace options to record on top of the preset: a group (cpu, gpu, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls.
++- `--disable=PARAM` - Trace options not to record: a group (cpu, gpu, memory, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, memory.process, memory.system, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls.
++- `--enable=PARAM` - Trace options to record on top of the preset: a group (cpu, gpu, memory, vulkan, compose) or an individual option (cpu.freq, cpu.sched, cpu.syscalls, cpu.slices, gpu.freq, gpu.memory, gpu.work-period, gpu.frame-lifecycle, gpu.counters, memory.process, memory.system, vulkan.cpu-timing, vulkan.debug-names, vulkan.screenshots, compose.composition, compose.recomposition); repeatable or comma-separated. Individual options take precedence over groups, e.g. --enable cpu --disable cpu.syscalls.
+ - `-h,--help` - Shows the help message for the specified command.
+ - `--launch` - Launch target application upfront after device preparation.
+ - `--package=PARAM` - Package name of the app to profile.

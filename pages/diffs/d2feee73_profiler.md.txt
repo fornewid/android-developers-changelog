@@ -1,0 +1,14 @@
+diff --git a/docs/tools/agents/android-cli/commands/profiler.md b/docs/tools/agents/android-cli/commands/profiler.md
+index c18d5c27..4f9e8b86 100644
+--- a/docs/tools/agents/android-cli/commands/profiler.md
++++ b/docs/tools/agents/android-cli/commands/profiler.md
+@@ -27,5 +27,6 @@ android profiler [-h]
+ ## Subcommands
+ 
+ - **[`heapdump`](https://developer.android.com/tools/agents/android-cli/commands/profiler_heapdump.md.txt)** - Capture Android JVM heap dump snapshots (requires API 31+ for --type=perfetto, or API 29+ with --type=hprof).
++- **[`leakcanary`](https://developer.android.com/tools/agents/android-cli/commands/profiler_leakcanary.md.txt)** - Detect memory leaks with LeakCanary (requires API 29+).
+ - **[`session`](https://developer.android.com/tools/agents/android-cli/commands/profiler_session.md.txt)** - Manage profiling sessions of any type: list them, query their status, or terminate them.
+-- **[`systemtrace`](https://developer.android.com/tools/agents/android-cli/commands/profiler_systemtrace.md.txt)** - System tracing tools. Captures CPU scheduling, thread slices, frame lifecycle, GPU counters, Vulkan timing, and Jetpack Compose composition into a Perfetto trace file.
+\ No newline at end of file
++- **[`systemtrace`](https://developer.android.com/tools/agents/android-cli/commands/profiler_systemtrace.md.txt)** - System tracing tools. Captures CPU scheduling, thread slices, frame lifecycle, GPU counters, memory usage, Vulkan timing, and Jetpack Compose composition into a Perfetto trace file.
+\ No newline at end of file

@@ -1,0 +1,26 @@
+diff --git a/docs/tools/agents/android-cli/commands/profiler_systemtrace.md b/docs/tools/agents/android-cli/commands/profiler_systemtrace.md
+index c97f746d..22903ac9 100644
+--- a/docs/tools/agents/android-cli/commands/profiler_systemtrace.md
++++ b/docs/tools/agents/android-cli/commands/profiler_systemtrace.md
+@@ -7,8 +7,8 @@ source: md.txt
+ > Documentation index: https://developer.android.com/tools/agents/android-cli/commands/llms.txt
+ 
+ System tracing tools. Captures CPU scheduling, thread slices, frame lifecycle,
+-GPU counters, Vulkan timing, and Jetpack Compose composition into a Perfetto
+-trace file.
++GPU counters, memory usage, Vulkan timing, and Jetpack Compose composition into
++a Perfetto trace file.
+ 
+ ## Usage
+ 
+@@ -36,8 +36,8 @@ android profiler systemtrace [-h]
+ 
+ The `android profiler systemtrace` command set records system traces from a
+ connected Android device or emulator. A system trace captures CPU scheduling,
+-thread slices, the frame lifecycle, GPU counters, Vulkan timing, and Jetpack
+-Compose composition into a [Perfetto](https://perfetto.dev/docs/) trace file.
++thread slices, the frame lifecycle, GPU counters, memory usage, Vulkan timing,
++and Jetpack Compose composition into a [Perfetto](https://perfetto.dev/docs/) trace file.
+ 
+ Each recording runs in a profiling session, which a background daemon keeps
+ alive between commands. The session puts the device and the app into a profiling

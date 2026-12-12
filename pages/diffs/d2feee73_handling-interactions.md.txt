@@ -1,0 +1,12 @@
+diff --git a/docs/develop/ui/compose/touch-input/user-interactions/handling-interactions.md b/docs/develop/ui/compose/touch-input/user-interactions/handling-interactions.md
+index e8c56a7b..19227e3f 100644
+--- a/docs/develop/ui/compose/touch-input/user-interactions/handling-interactions.md
++++ b/docs/develop/ui/compose/touch-input/user-interactions/handling-interactions.md
+@@ -968,4 +968,4 @@ canceling existing animations and starting new ones.
+ - Note: link text is displayed when JavaScript is off
+ - [Understand gestures](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures.md.txt)
+ - [Kotlin for Jetpack Compose](https://developer.android.com/develop/ui/compose/kotlin.md.txt)
+-- [Material Components and layouts](https://developer.android.com/develop/ui/compose/layouts/material)
+\ No newline at end of file
++- [Material Components and layouts](https://developer.android.com/develop/ui/compose/components)
+\ No newline at end of file

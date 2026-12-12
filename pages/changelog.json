@@ -1,5 +1,453 @@
 [
   {
+    "date": "2026-12-12T15:11:11Z",
+    "commit_hash": "d2feee73",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/download-ota\" target=\"_blank\">OTA images for Google Pixel</a>",
+        "path": "about/versions/17/qpr3/download-ota.md",
+        "summary": "Updated the Android 17 QPR3 Beta documentation to reflect a new release date (December 10, 2026), a new build identifier (DP11.261109.008.A1), and updated OTA download links and SHA-256 checksums across all supported Pixel devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_download-ota.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/download\" target=\"_blank\">Factory images for Google Pixel</a>",
+        "path": "about/versions/17/qpr3/download.md",
+        "summary": "Updated the Android 17 QPR3 download documentation to reflect the release of Beta 5.1 (build DP11.261109.008.A1), providing new factory image ZIP links, file names, and SHA-256 checksums across all supported Pixel devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_download.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/get\" target=\"_blank\">Get Android 17 QPR 3</a>",
+        "path": "about/versions/17/qpr3/get.md",
+        "summary": "Updated the Android Flash Tool URL for Android 17 QPR3 to point to the new beta5.1 release preview, ensuring developers use the correct flashing tool version for testing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_get.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/gsi-release-notes\" target=\"_blank\">Android 17 QPR 3 GSI binaries and release notes</a>",
+        "path": "about/versions/17/qpr3/gsi-release-notes.md",
+        "summary": "Updated the Android 17 QPR3 GSI documentation to release beta 5.1 (Build DP11.261109.008.A1). This update refreshes the Android Flash Tool links, build dates, and all corresponding ARM64 and x86_64 download links, filenames, and SHA-256 checksums.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_gsi-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/17/qpr3/release-notes\" target=\"_blank\">Release notes</a>",
+        "path": "about/versions/17/qpr3/release-notes.md",
+        "summary": "Added release notes for Beta 5.1 of Android 17 QPR3, detailing the release date (December 10, 2026), build number (DP11.261109.008.A1), emulator support, security patch level (2026-11-05), and Google Play services version. This matters for developers tracking the latest minor update and its specific configurations for testing and deployment.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/devtools/android-cli/skill\" target=\"_blank\">Journey: <Name of the journey></a>",
+        "path": "agents/skills/devtools/android-cli/skill.md",
+        "summary": "Added a new 'leakcanary' command to the profiling toolset for memory leak detection on API 29+ devices, and updated the 'systemtrace' command documentation to include memory usage tracing capabilities.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/design/ui/cars/guides/components/minimized-control-panel/minimized-control-panel\" target=\"_blank\">Miniplayer</a>",
+        "path": "design/ui/cars/guides/components/minimized-control-panel/minimized-control-panel.md",
+        "summary": "Updated the documentation to consistently rebrand the 'minimized control panel' to the 'miniplayer' across the guide. This clarifies terminology for developers building media apps using the Car App Library and aligns the text with updated car app quality guidelines.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_minimized-control-panel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/usb/accessory\" target=\"_blank\">USB accessory overview</a>",
+        "path": "develop/connectivity/usb/accessory.md",
+        "summary": "Removed legacy documentation and references regarding the deprecated Android 2.3.4 Google APIs add-on library (`com.android.future.usb`) for USB accessories. The documentation is now streamlined to focus entirely on the native framework APIs (`android.hardware.usb`) introduced in Android 3.1 (API level 12).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_accessory.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/notifications/live-update\" target=\"_blank\">Create live update notifications</a>",
+        "path": "develop/ui/compose/notifications/live-update.md",
+        "summary": "Added documentation for Android 17 (API level 37) behavior regarding `MetricStyle` notifications and status chips. It explains how the status chip automatically displays the critical metric by default when `setShortCriticalText` is not called, and how developers can use `setCriticalMetric` or `METRIC_INDEX_NONE` to customize this behavior.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_live-update.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions\" target=\"_blank\">Handling user interactions</a>",
+        "path": "develop/ui/compose/touch-input/user-interactions/handling-interactions.md",
+        "summary": "Updated the 'Material Components and layouts' documentation link at the end of the file to point to the correct components path (`https://developer.android.com/develop/ui/compose/components`), ensuring users are directed to the right resource instead of a broken or outdated URL.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_handling-interactions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/notifications/metric-style\" target=\"_blank\">Create a metric style notification</a>",
+        "path": "develop/ui/views/notifications/metric-style.md",
+        "summary": "The metric-style notification documentation has been expanded to include comprehensive guides on defining metrics using `Notification.Metric` and its subclasses (such as `FixedInt`, `FixedFloat`, and `FixedText`), guidelines for handling text metrics, and instructions on choosing critical metrics for status bar chips using Live Updates. Additionally, backward-compatibility details for Android versions lower than Android 17 (API level 37) using `NotificationCompat.MetricStyle` and updated reference links were added.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_metric-style.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/distribute/aep\" target=\"_blank\">Apps Experience Program</a>",
+        "path": "distribute/aep.md",
+        "summary": "The Apps Experience Program (AEP) documentation was updated to include a reference to the LLM documentation index and to introduce a new eligibility requirement. Specifically, apps must now maintain good standing and comply with Google Play Developer Policies for at least 6 months to qualify for program rates, adding a waiting period for non-compliant apps.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_aep.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/distribute/aep/aep-guidelines-overview\" target=\"_blank\">AEP guidelines overview</a>",
+        "path": "distribute/aep/aep-guidelines-overview.md",
+        "summary": "Updated the Apps Experience Program (AEP) documentation to include explicit program eligibility terms—such as maintaining good standing for at least 6 months and complying with Google Play Developer Policies—along with a reference link to the program's enrollment details. Additionally, added an LLM documentation index link and updated internal relative links to point to .md.txt files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_aep-guidelines-overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/distribute/play-policies\" target=\"_blank\">Google Play Policies</a>",
+        "path": "distribute/play-policies.md",
+        "summary": "Google Play has updated its upcoming policy requirements scheduled for February 15, 2027. Specifically, the memory and DEX code optimization guidelines now include clearer terminology and size thresholds (apps with over 10 MB and games with over 50 MB of DEX code) for mandatory R8 optimization, shrinking, and obfuscation metrics to help developers prevent performance throttling and process terminations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_play-policies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/develop/multiplatform/support-large-screen-resizability\" target=\"_blank\">Support large screen resizability</a>",
+        "path": "games/develop/multiplatform/support-large-screen-resizability.md",
+        "summary": "Updated the documentation for large-screen game resizability to recommend modern APIs like WindowInsetsController and WindowInsets for managing immersive mode, corrected XML configuration snippets for manifest entries, and removed outdated notes regarding Android 12 and Android 16 behavior.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_support-large-screen-resizability.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/lifecycle/subscriptions\" target=\"_blank\">Subscription lifecycle</a>",
+        "path": "google/play/billing/lifecycle/subscriptions.md",
+        "summary": "Minor grammar and typo fixes were made in the subscriptions documentation, specifically correcting 'a installment' to 'an installment' and 'you will received' to 'you will receive'. These updates improve the overall readability and professionalism of the documentation without altering technical guidance.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_subscriptions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/manifest/supports-screens-element\" target=\"_blank\"><supports-screens></a>",
+        "path": "guide/topics/manifest/supports-screens-element.md",
+        "summary": "Updated documentation links in the `<supports-screens>` manifest element guide to point to the correct, current locations for screen density considerations and alternative resource qualification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_supports-screens-element.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack\" target=\"_blank\">Android Jetpack Dev Resources - Android Developers</a>",
+        "path": "jetpack.md",
+        "summary": "The documentation was updated to mark the `jetifier` and `leanback` Jetpack libraries as deprecated. This is important for developers to stay informed about unsupported libraries and plan their migrations accordingly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_jetpack.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/explorer\" target=\"_blank\">Explore the Jetpack libraries by type</a>",
+        "path": "jetpack/androidx/explorer.md",
+        "summary": "The documentation for the `jetifier` and `leanback` Jetpack libraries was updated to explicitly mark them as deprecated. This matters for developers as it clarifies the maintenance status of these tools and libraries, steering them away from deprecated dependencies.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_explorer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/jetifier\" target=\"_blank\">Jetifier</a>",
+        "path": "jetpack/androidx/releases/jetifier.md",
+        "summary": "Updated the Jetifier documentation to explicitly mark the tool as deprecated and no longer maintained. It adds a caution callout directing developers to disable the Jetifier flag and points to the updated documentation index.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_jetifier.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/privacy-and-security/audit-data-access\" target=\"_blank\">Audit access to data</a>",
+        "path": "privacy-and-security/audit-data-access.md",
+        "summary": "Removed all Java code snippets from the data access auditing documentation, leaving only the Kotlin examples. This update simplifies the guide to focus exclusively on Kotlin implementations for auditing data access and handling attribution tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_audit-data-access.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/privacy-and-security/cryptography\" target=\"_blank\">Cryptography</a>",
+        "path": "privacy-and-security/cryptography.md",
+        "summary": "Removed Java code snippets across all cryptography examples, leaving only the Kotlin implementations, and updated various documentation links to include '.md.txt' extensions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_cryptography.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/privacy-and-security/security-android-protected-confirmation\" target=\"_blank\">Android Protected Confirmation</a>",
+        "path": "privacy-and-security/security-android-protected-confirmation.md",
+        "summary": "The Protected Confirmation documentation was updated to remove Java code examples, retaining only Kotlin snippets for implementing `ConfirmationCallback` and displaying the confirmation prompt. This simplifies the guide to focus solely on modern Android development practices with Kotlin.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_security-android-protected-confirmation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/gemini/agent-files\" target=\"_blank\">My AGENTS.md</a>",
+        "path": "studio/gemini/agent-files.md",
+        "summary": "Updated the agent-files.md documentation to include a link to the documentation index, fixed markdown formatting for code blocks, updated internal documentation links to point to their .txt source files, and added advice on fetching official Android documentation in Markdown format.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_agent-files.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/gemini/generate-compose-previews\" target=\"_blank\">Generate Compose previews</a>",
+        "path": "studio/gemini/generate-compose-previews.md",
+        "summary": "Added a documentation index link, updated a link to use the .md.txt format, and introduced a new section covering how to prototype UI designs in a sandbox using the agent in Android Studio without altering project files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_generate-compose-previews.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/gemini/get-started\" target=\"_blank\">Get started with AI in Android Studio</a>",
+        "path": "studio/gemini/get-started.md",
+        "summary": "Updated the get-started documentation for AI features in Android Studio by removing references to Studio Labs and streamlining the instructions for accessing preview versions and launching the development agent.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_get-started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/gemini/labs\" target=\"_blank\">AI features in Studio Labs</a>",
+        "path": "studio/gemini/labs.md",
+        "summary": "The Studio Labs documentation was updated to reflect that no experimental features are currently available through Studio Labs as of the stable Android Studio Rabbit 3 release, removing the previous documentation for 'Journeys for Android Studio' and adding a link to the documentation index.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_labs.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/intro/update\" target=\"_blank\">Update the IDE and SDK tools</a>",
+        "path": "studio/intro/update.md",
+        "summary": "Updated the Android Studio update and SDK tools documentation to include a new documentation index link, refined formatting for release channels (such as the RC channel), added a dedicated section for recommended SDK packages, and incorporated instructions for auto-downloading missing packages with Gradle.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_update.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/features\" target=\"_blank\">Release notes for Android Studio preview</a>",
+        "path": "studio/preview/features.md",
+        "summary": "Added documentation for the new Gradient Editor in Android Studio, which allows developers to visually create and adjust Jetpack Compose gradients (including linear, radial, sweep, and mesh gradients) directly from the IDE rather than writing code manually.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_features.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/archives\" target=\"_blank\">Older releases</a>",
+        "path": "studio/releases/archives.md",
+        "summary": "Cleaned up internal documentation links by removing outdated '.md.txt' extensions across release notes and removed a large block of outdated release details for Android Studio 2.3.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_archives.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/analyze\" target=\"_blank\">android analyze</a>",
+        "path": "tools/agents/android-cli/commands/analyze.md",
+        "summary": "Updated the documentation for the `analyze` command to reflect changes in how app permissions are reported. The `permissions` output in the JSON results has been restructured from a flat array into a nested object containing a `declared` array, and a new edge-case behavior was added to explicitly report 'Declared Permissions: None' when an artifact's manifest contains no permissions. This matters for developers parsing the command's JSON output or auditing app permissions via the CLI.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_analyze.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler\" target=\"_blank\">android profiler</a>",
+        "path": "tools/agents/android-cli/commands/profiler.md",
+        "summary": "Added a new `leakcanary` subcommand to the Android CLI profiler documentation to support memory leak detection on API 29+ devices, and updated the `systemtrace` subcommand description to include memory usage tracking in Perfetto trace files. These additions expand the available profiling capabilities and improve documentation accuracy.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_profiler.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_leakcanary\" target=\"_blank\">Interact with the app.</a>",
+        "path": "tools/agents/android-cli/commands/profiler_leakcanary.md",
+        "summary": "This new documentation page introduces the Android CLI command set for detecting memory leaks using LeakCanary on API 29+ devices. It outlines the usage, options, subcommands, and a typical workflow to monitor apps and analyze heap dumps.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_leakcanary_dump\" target=\"_blank\">android profiler leakcanary dump</a>",
+        "path": "tools/agents/android-cli/commands/profiler_leakcanary_dump.md",
+        "summary": "Added documentation for the `android profiler leakcanary dump` command, which triggers an immediate heap dump and Shark analysis for an active LeakCanary profiling session.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_leakcanary_events\" target=\"_blank\">android profiler leakcanary events</a>",
+        "path": "tools/agents/android-cli/commands/profiler_leakcanary_events.md",
+        "summary": "This new documentation page introduces the `android profiler leakcanary events` CLI command, allowing developers to monitor and stream LeakCanary session events, heap dumps, and memory leak detections in real time.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_leakcanary_start\" target=\"_blank\">android profiler leakcanary start</a>",
+        "path": "tools/agents/android-cli/commands/profiler_leakcanary_start.md",
+        "summary": "Added documentation for the `android profiler leakcanary start` command, which initiates background memory leak monitoring for an app using the Studio LeakCanary library. This matters because it provides developers with CLI instructions to automate heap dumps, track memory leaks, and manage profiling sessions.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_leakcanary_stop\" target=\"_blank\">android profiler leakcanary stop</a>",
+        "path": "tools/agents/android-cli/commands/profiler_leakcanary_stop.md",
+        "summary": "This new documentation page introduces the `android profiler leakcanary stop` CLI command, which finalizes a LeakCanary session, dumps the heap if needed, and prints detected memory leaks. It matters because it provides developers with a streamlined way to conclude memory profiling sessions and retrieve actionable leak reports.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_systemtrace\" target=\"_blank\">Launch the app and navigate to the target screen.</a>",
+        "path": "tools/agents/android-cli/commands/profiler_systemtrace.md",
+        "summary": "Updated the system trace documentation to include 'memory usage' alongside CPU scheduling, GPU counters, and other metrics captured by the profiler tool. This ensures users are aware that memory tracking is part of the recorded Perfetto trace file.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_profiler_systemtrace.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_systemtrace_prepare\" target=\"_blank\">android profiler systemtrace prepare</a>",
+        "path": "tools/agents/android-cli/commands/profiler_systemtrace_prepare.md",
+        "summary": "Updated the `profiler_systemtrace_prepare` documentation to include the new 'memory' trace group and individual memory options (`memory.process`, `memory.system`) for the `--disable` and `--enable` parameters. This addition allows developers to capture and filter memory-related system trace data more granularly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_profiler_systemtrace_prepare.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/profiler_systemtrace_start\" target=\"_blank\">android profiler systemtrace start</a>",
+        "path": "tools/agents/android-cli/commands/profiler_systemtrace_start.md",
+        "summary": "Updated the system trace documentation for the Android CLI profiler command to include new memory-related options (`memory` group, `memory.process`, and `memory.system`) in the `--disable` and `--enable` parameters, and added process and system memory tracking to the `default` tracing preset. This matters because developers can now explicitly include or exclude memory metrics during system trace profiling.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_profiler_systemtrace_start.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/release-notes\" target=\"_blank\">Release notes for Android CLI</a>",
+        "path": "tools/agents/android-cli/release-notes.md",
+        "summary": "Release notes for Android CLI version 1.1.17205650 have been added, introducing several important features and breaking changes. These include LeakCanary memory leak detection support, consistent screen annotation numbering, automatic emulator log printing on boot failures, a breaking structural change to the `permissions` field in analyze output, and default process/system memory recording in system traces.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/generic-system-image/releases\" target=\"_blank\">Generic System Image releases</a>",
+        "path": "topic/generic-system-image/releases.md",
+        "summary": "Updated the Generic System Image (GSI) documentation to reflect the release of Android 17 QPR3 Beta 5.1 and a new build version (DP11.261109.008.A1) dated December 10, 2026. This update provides developers with the latest flash links, checksums, and download options for ARM64 and x86_64 architectures (both with and without GMS).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_releases.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/appstartup/analysis-optimization\" target=\"_blank\">App startup analysis and optimization</a>",
+        "path": "topic/performance/appstartup/analysis-optimization.md",
+        "summary": "Updated the app startup analysis and optimization documentation to improve clarity, reorganize sections, expand guidance on measuring TTID and TTFD metrics, and refine troubleshooting steps for analyzing thread states and identifying expensive operations during startup.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_analysis-optimization.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/constraints-api\" target=\"_blank\">Constraints API</a>",
+        "path": "training/cars/apps/library/constraints-api.md",
+        "summary": "Added documentation for handling incomplete rows and columns in multi-column sections for Car App Library 1.9 and higher. This explains how to use new strategies in `CondensedSection`, `GridSection`, and `SpotlightSection` builders to automatically truncate partially filled trailing rows or columns instead of relying solely on `ConstraintManager.getContentLimit()`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_constraints-api.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/customization\" target=\"_blank\">Customize your app</a>",
+        "path": "training/cars/apps/library/customization.md",
+        "summary": "This document introduces the customization features in the Car App Library, detailing how developers can apply brand colors, custom shapes, and icons while respecting OEM and system styling guidelines.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/glossary-concepts\" target=\"_blank\">Glossary and concepts</a>",
+        "path": "training/cars/apps/library/glossary-concepts.md",
+        "summary": "Updated the glossary documentation for Android for Cars App Library by adding a documentation index link, updating reference links to include '.md.txt' suffixes, expanding model descriptions to include component shapes and styling references, and updating template restriction details to mention grid templates and the constraints API.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_glossary-concepts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/inline-car-icons\" target=\"_blank\">Add inline CarIcons for rows</a>",
+        "path": "training/cars/apps/library/inline-car-icons.md",
+        "summary": "Added a reference section at the end of the inline car icons documentation that guides developers on how to control icon tinting, corner shapes, and image sizing by linking to the new customization guide.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_inline-car-icons.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/set-up-project\" target=\"_blank\">Set up your project</a>",
+        "path": "training/cars/apps/library/set-up-project.md",
+        "summary": "Updated the project setup documentation for Android Car App development to include a documentation index reference, format code snippets properly using Markdown syntax, and append '.md.txt' to internal documentation links. Additionally, new guidance was added regarding Car App API version 1.9 and higher, explaining how to preserve custom theme attributes by overriding `getCarAppThemeSource()` to return `THEME_SOURCE_APP` in response to dynamic, OEM-provided styling.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_set-up-project.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/text-string-variants\" target=\"_blank\">Add text string variants</a>",
+        "path": "training/cars/apps/library/text-string-variants.md",
+        "summary": "The documentation was updated to clarify that `CarText` string variants are now supported on customizable Car App Library version 1.9 components and higher (such as Banners, Chips, CondensedItems, and Headers), in addition to traditional list rows and grid items. This matters for developers building adaptive UI layouts for car screens using newer library versions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_text-string-variants.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/media\" target=\"_blank\">Build a templated media app</a>",
+        "path": "training/cars/apps/media.md",
+        "summary": "Updated the media app documentation for Android Auto to reflect Car App Library 1.9 features, such as component styling guides, handling system media playback intents, replacing 'Minimized Control Panel' references with 'miniplayer', and discouraging the use of `Action.MEDIA_PLAYBACK` in favor of system-managed intents. Also updated code snippets from Java to Kotlin and improved formatting.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_media.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/permissions/explaining-access\" target=\"_blank\">Explain access to more sensitive information</a>",
+        "path": "training/permissions/explaining-access.md",
+        "summary": "Removed the Java code snippet for checking device-wide microphone and camera toggles via `SensorPrivacyManager`, leaving only the Kotlin implementation and adjusting its formatting. This change helps streamline the documentation by focusing on Kotlin as the primary language for modern Android development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_explaining-access.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/data/events\" target=\"_blank\">Handle Data Layer events on Wear</a>",
+        "path": "training/wearables/data/events.md",
+        "summary": "Updated a documentation link within a note about Data Layer API limitations on Wear OS paired with iOS devices. The link was corrected to point directly to the network communication documentation file, ensuring developers are directed to the right resource for alternative network access patterns.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_events.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/notifications/live-updates\" target=\"_blank\">Live Updates</a>",
+        "path": "training/wearables/notifications/live-updates.md",
+        "summary": "Updated documentation links across the Live Updates guide for Wear OS, migrating references from the older Views-based notification paths to the new Compose-based notification documentation and guides. This ensures developers are directed to the correct Jetpack Compose implementation resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_live-updates.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/tiles/interactions\" target=\"_blank\">Interact with tiles</a>",
+        "path": "training/wearables/tiles/interactions.md",
+        "summary": "Updated the link for migrating to ProtoLayout namespaces in the Wear OS tiles documentation to point directly to the versioning and migration guide, ensuring developers follow the correct and most up-to-date migration path.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_interactions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/wff/images\" target=\"_blank\">Work with images</a>",
+        "path": "training/wearables/wff/images.md",
+        "summary": "Updated the documentation link for the `PartImage` element to point to the new reference path (`/reference/wear-os/wff/group/part/image/part-image.md.txt`). This ensures developers are directed to the correct and current API documentation URL.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_images.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/widgets/get_started\" target=\"_blank\">Get started with widgets</a>",
+        "path": "training/wearables/widgets/get_started.md",
+        "summary": "Updated the Wear OS widget setup guide to include required metadata for Tile compatibility mode (renderer 1.6 or higher) and clarified the intent filter and metadata omissions for developers who already implement Tiles.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d2feee73_get_started.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T15:11:09Z",
     "commit_hash": "e8fc7a40",
     "entries": [

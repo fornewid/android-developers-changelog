@@ -1,0 +1,19 @@
+diff --git a/docs/tools/agents/android-cli/release-notes.md b/docs/tools/agents/android-cli/release-notes.md
+index bd841282..26c343ae 100644
+--- a/docs/tools/agents/android-cli/release-notes.md
++++ b/docs/tools/agents/android-cli/release-notes.md
+@@ -14,6 +14,14 @@ This page lists the new features in every Android CLI release. To download
+ Android CLI, go to the [download page](https://developer.android.com/tools/agents/android-cli/download.md.txt). To learn more,
+ see the [Android CLI overview](https://developer.android.com/tools/agents/android-cli.md.txt).
+ 
++## Version 1.1.17205650 (December 2026)
++
++- **LeakCanary memory leak detection** : `android profiler leakcanary` monitors debuggable apps for memory leaks and analyzes heap dumps on the host with Shark. Use `start` (with `--project` or `--package`), `events`, `dump`, and `stop` to track retained objects and write a leak report folder. It requires Android 10 (API level 29) or higher and `com.android.tools.studio.leakcanary:leakcanary` 1.1.0 or newer in the app.
++- **Consistent screen annotation labels** : `android screen capture --annotate` now renumbers features after noise filtering so drawn labels always match the labels used by `android screen resolve`.
++- **Show emulator logs on failure** : If `android emulator start` fails to boot the emulator, print emulator warnings and errors from the log.
++- **Permissions structure in analyze output (breaking change)** : In `android analyze --format=json` and `--format=textproto`, each result's `permissions` field is now an object with `declared` (the permission list), `error`, and `errorMessage` (`error_message` in `textproto`) instead of a top-level list and `permissionsError` (`permissions_error` in `textproto`). APKs, AABs, and AARs whose manifest declares no permissions now emit an empty `permissions` object and print `Declared Permissions: None` in text output.
++- **Memory recording in system traces** : `android profiler systemtrace` now records process memory (`memory.process`) and system memory (`memory.system`) by default, including in system-wide traces without `--package` and in `--preset=graphics`. Turn them off with `--disable=memory`, `--disable=memory.process`, or `--disable=memory.system`.
++
+ ## Version 1.1.17123800 (December 2026)
+ 
+ - **Deprecated `android studio render-compose-preview`** : `android studio render-compose-preview` is now deprecated and will be removed in a future release. Use `android preview render` instead, which renders Jetpack Compose `@Preview` functions and exports component tree JSON files without requiring a running Android Studio instance.
