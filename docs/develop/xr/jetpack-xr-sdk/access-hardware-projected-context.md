@@ -65,6 +65,7 @@ fun monitorProjectedDeviceConnectivity(
             ProjectedContext.isProjectedDeviceConnected(context, coroutineContext)
                 .distinctUntilChanged()
                 .collectLatest { isConnected ->
+                    // Update your app's UI on the phone (for example, enable a "Launch on glasses" button)
                     // Clean up any previous session resources prior to state transitions.
                     cleanupAction?.invoke()
                     cleanupAction = null
