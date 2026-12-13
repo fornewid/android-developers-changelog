@@ -1,0 +1,764 @@
+diff --git a/docs/training/data-storage/shared/media.md b/docs/training/data-storage/shared/media.md
+index 4ea55128..4cc67212 100644
+--- a/docs/training/data-storage/shared/media.md
++++ b/docs/training/data-storage/shared/media.md
+@@ -32,16 +32,15 @@ To interact with the media store abstraction, use a
+ [`ContentResolver`](https://developer.android.com/reference/android/content/ContentResolver.md.txt) object that you
+ retrieve from your app's context:
+ 
+-### Kotlin
+ 
+ ```kotlin
+-val projection = arrayOf(media-database-columns-to-retrieve)
+-val selection = sql-where-clause-with-placeholder-variables
+-val selectionArgs = values-of-placeholder-variables
+-val sortOrder = sql-order-by-clause
++val projection = arrayOf(mediaDatabaseColumnsToRetrieve)
++val selection = sqlWhereClauseWithPlaceholderVariables
++val selectionArgs = valuesOfPlaceholderVariables
++val sortOrder = sqlOrderByClause
+ 
+ applicationContext.contentResolver.query(
+-    MediaStore.media-type.Media.EXTERNAL_CONTENT_URI,
++    MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+     projection,
+     selection,
+     selectionArgs,
+@@ -54,31 +53,7 @@ applicationContext.contentResolver.query(
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-String[] projection = new String[] {
+-        media-database-columns-to-retrieve
+-};
+-String selection = sql-where-clause-with-placeholder-variables;
+-String[] selectionArgs = new String[] {
+-        values-of-placeholder-variables
+-};
+-String sortOrder = sql-order-by-clause;
+-
+-Cursor cursor = getApplicationContext().getContentResolver().query(
+-    MediaStore.media-type.Media.EXTERNAL_CONTENT_URI,
+-    projection,
+-    selection,
+-    selectionArgs,
+-    sortOrder
+-);
+-
+-while (cursor.moveToNext()) {
+-    // Use an ID column from the projection to get
+-    // a URI representing the media item itself.
+-}
+-```
++<br />
+ 
+ The system automatically scans an external storage volume and adds media files
+ to the following well-defined collections:
+@@ -211,14 +186,14 @@ To find media that satisfies a particular set of conditions, such as a duration
+ of 5 minutes or longer, use a SQL-like selection statement similar to the one
+ shown in the following code snippet:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Need the READ_EXTERNAL_STORAGE permission if accessing video files that your
+ // app didn't create.
+ 
+ // Container for information about each video.
+-data class Video(val uri: Uri,
++data class Video(
++    val uri: Uri,
+     val name: String,
+     val duration: Int,
+     val size: Int
+@@ -250,7 +225,7 @@ val selectionArgs = arrayOf(
+ // Display videos in alphabetical order based on their display name.
+ val sortOrder = "${MediaStore.Video.Media.DISPLAY_NAME} ASC"
+ 
+-val query = ContentResolver.query(
++val query = contentResolver.query(
+     collection,
+     projection,
+     selection,
+@@ -261,9 +236,9 @@ query?.use { cursor ->
+     // Cache column indices.
+     val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
+     val nameColumn =
+-            cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME)
++        cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME)
+     val durationColumn =
+-            cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION)
++        cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION)
+     val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE)
+ 
+     while (cursor.moveToNext()) {
+@@ -285,79 +260,7 @@ query?.use { cursor ->
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-// Need the READ_EXTERNAL_STORAGE permission if accessing video files that your
+-// app didn't create.
+-
+-// Container for information about each video.
+-class Video {
+-    private final Uri uri;
+-    private final String name;
+-    private final int duration;
+-    private final int size;
+-
+-    public Video(Uri uri, String name, int duration, int size) {
+-        this.uri = uri;
+-        this.name = name;
+-        this.duration = duration;
+-        this.size = size;
+-    }
+-}
+-List<Video> videoList = new ArrayList<Video>();
+-
+-Uri collection;
+-if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+-    collection = MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL);
+-} else {
+-    collection = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
+-}
+-
+-String[] projection = new String[] {
+-    MediaStore.Video.Media._ID,
+-    MediaStore.Video.Media.DISPLAY_NAME,
+-    MediaStore.Video.Media.DURATION,
+-    MediaStore.Video.Media.SIZE
+-};
+-String selection = MediaStore.Video.Media.DURATION +
+-        " >= ?";
+-String[] selectionArgs = new String[] {
+-    String.valueOf(TimeUnit.MILLISECONDS.convert(5, TimeUnit.MINUTES));
+-};
+-String sortOrder = MediaStore.Video.Media.DISPLAY_NAME + " ASC";
+-
+-try (Cursor cursor = getApplicationContext().getContentResolver().query(
+-    collection,
+-    projection,
+-    selection,
+-    selectionArgs,
+-    sortOrder
+-)) {
+-    // Cache column indices.
+-    int idColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID);
+-    int nameColumn =
+-            cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME);
+-    int durationColumn =
+-            cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION);
+-    int sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE);
+-
+-    while (cursor.moveToNext()) {
+-        // Get values of columns for a given video.
+-        long id = cursor.getLong(idColumn);
+-        String name = cursor.getString(nameColumn);
+-        int duration = cursor.getInt(durationColumn);
+-        int size = cursor.getInt(sizeColumn);
+-
+-        Uri contentUri = ContentUris.withAppendedId(
+-                MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id);
+-
+-        // Stores column values and the contentUri in a local object
+-        // that represents the media file.
+-        videoList.add(new Video(contentUri, name, duration, size));
+-    }
+-}
+-```
++<br />
+ 
+ When performing such a query in your app, keep the following in mind:
+ 
+@@ -379,23 +282,16 @@ To load the thumbnail for a given media file, use
+ and pass in the size of the thumbnail that you want to load, as shown in the
+ following code snippet:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Load thumbnail of a specific media item.
+ val thumbnail: Bitmap =
+-        applicationContext.contentResolver.loadThumbnail(
+-        content-uri, Size(640, 480), null)
++    applicationContext.contentResolver.loadThumbnail(
++        contentUri, Size(640, 480), null
++    )
+ ```
+ 
+-### Java
+-
+-```java
+-// Load thumbnail of a specific media item.
+-Bitmap thumbnail =
+-        getApplicationContext().getContentResolver().loadThumbnail(
+-        content-uri, new Size(640, 480), null);
+-```
++<br />
+ 
+ ## Open a media file
+ 
+@@ -408,7 +304,6 @@ direct file path.
+ To open a media file using a file descriptor, use logic similar to that shown in
+ the following code snippet:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Open a specific media item using ParcelFileDescriptor.
+@@ -417,54 +312,28 @@ val resolver = applicationContext.contentResolver
+ // "rw" for read-and-write.
+ // "rwt" for truncating or overwriting existing file contents.
+ val readOnlyMode = "r"
+-resolver.openFileDescriptor(content-uri, readOnlyMode).use { pfd ->
++resolver.openFileDescriptor(contentUri, readOnlyMode).use { pfd ->
+     // Perform operations on "pfd".
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-// Open a specific media item using ParcelFileDescriptor.
+-ContentResolver resolver = getApplicationContext()
+-        .getContentResolver();
+-
+-// "rw" for read-and-write.
+-// "rwt" for truncating or overwriting existing file contents.
+-String readOnlyMode = "r";
+-try (ParcelFileDescriptor pfd =
+-        resolver.openFileDescriptor(content-uri, readOnlyMode)) {
+-    // Perform operations on "pfd".
+-} catch (IOException e) {
+-    e.printStackTrace();
+-}
+-```
++<br />
+ 
+ ### File stream
+ 
+ To open a media file using a file stream, use logic similar to that shown in
+ the following code snippet:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Open a specific media item using InputStream.
+ val resolver = applicationContext.contentResolver
+-resolver.openInputStream(content-uri).use { stream ->
++resolver.openInputStream(contentUri).use { stream ->
+     // Perform operations on "stream".
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-// Open a specific media item using InputStream.
+-ContentResolver resolver = getApplicationContext()
+-        .getContentResolver();
+-try (InputStream stream = resolver.openInputStream(content-uri)) {
+-    // Perform operations on "stream".
+-}
+-```
++<br />
+ 
+ ### Direct file paths
+ 
+@@ -545,19 +414,13 @@ The following volumes are particularly useful to keep in mind:
+ You can discover other volumes by calling
+ [`MediaStore.getExternalVolumeNames()`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#getExternalVolumeNames(android.content.Context)):
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val volumeNames: Set<String> = MediaStore.getExternalVolumeNames(context)
+ val firstVolumeName = volumeNames.iterator().next()
+ ```
+ 
+-### Java
+-
+-```java
+-Set<String> volumeNames = MediaStore.getExternalVolumeNames(context);
+-String firstVolumeName = volumeNames.iterator().next();
+-```
++<br />
+ 
+ ### Location where media was captured
+ 
+@@ -579,12 +442,11 @@ complete the following steps:
+    calling [`setRequireOriginal()`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#setRequireOriginal(android.net.Uri)) and passing in the URI of the
+    photograph, as shown in the following code snippet:
+ 
+-   ### Kotlin
+ 
+    ```kotlin
+-   val photoUri: Uri = Uri.withAppendedPath(
+-           MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+-           cursor.getString(idColumnIndex)
++   var photoUri: Uri = Uri.withAppendedPath(
++       MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
++       cursor.getString(idColumnIndex)
+    )
+ 
+    // Get location data using the Exifinterface library.
+@@ -598,34 +460,7 @@ complete the following steps:
+    }
+    ```
+ 
+-   ### Java
+-
+-   ```java
+-   Uri photoUri = Uri.withAppendedPath(
+-           MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+-           cursor.getString(idColumnIndex));
+-
+-   final double[] latLong;
+-
+-   // Get location data using the Exifinterface library.
+-   // Exception occurs if ACCESS_MEDIA_LOCATION permission isn't granted.
+-   photoUri = MediaStore.setRequireOriginal(photoUri);
+-   InputStream stream = getContentResolver().openInputStream(photoUri);
+-   if (stream != null) {
+-       ExifInterface exifInterface = new ExifInterface(stream);
+-       double[] returnedLatLong = exifInterface.getLatLong();
+-
+-       // If lat/long is null, fall back to the coordinates (0, 0).
+-       latLong = returnedLatLong != null ? returnedLatLong : new double[2];
+-
+-       // Don't reuse the stream associated with
+-       // the instance of "ExifInterface".
+-       stream.close();
+-   } else {
+-       // Failed to load the stream, so return the coordinates (0, 0).
+-       latLong = new double[2];
+-   }
+-   ```
++   <br />
+ 
+ #### Videos
+ 
+@@ -634,8 +469,6 @@ To access location information within a video's metadata, use the
+ class, as shown in the following code snippet. Your app doesn't need to request
+ any additional permissions to use this class.
+ 
+-### Kotlin
+-
+ ```kotlin
+ val retriever = MediaMetadataRetriever()
+ val context = applicationContext
+@@ -672,41 +505,6 @@ private fun extractVideoLocationInfo(videoUri: Uri) {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+-Context context = getApplicationContext();
+-
+-// Find the videos that are stored on a device by querying the video collection.
+-try (Cursor cursor = context.getContentResolver().query(
+-    collection,
+-    projection,
+-    selection,
+-    selectionArgs,
+-    sortOrder
+-)) {
+-    int idColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID);
+-    while (cursor.moveToNext()) {
+-        long id = cursor.getLong(idColumn);
+-        Uri videoUri = ContentUris.withAppendedId(
+-                MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id);
+-        extractVideoLocationInfo(videoUri);
+-    }
+-}
+-
+-private void extractVideoLocationInfo(Uri videoUri) {
+-    try {
+-        retriever.setDataSource(context, videoUri);
+-    } catch (RuntimeException e) {
+-        Log.e(APP_TAG, "Cannot retrieve video file", e);
+-    }
+-    // Metadata uses a standardized format.
+-    String locationMetadata = retriever.extractMetadata(
+-            MediaMetadataRetriever.METADATA_KEY_LOCATION);
+-}
+-```
+-
+ ### Sharing
+ 
+ Some apps let users share media files with each other. For example, social
+@@ -745,7 +543,6 @@ on devices that run Android 10 or higher. That's because, on these devices, you
+ can only modify the contents of a volume if it's the primary volume, as
+ described in the [Storage volumes](https://developer.android.com/training/data-storage/shared/media.md.txt#storage-volume) section.
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Add a specific media item.
+@@ -769,35 +566,10 @@ val newSongDetails = ContentValues().apply {
+ // Keep a handle to the new song's URI in case you need to modify it
+ // later.
+ val myFavoriteSongUri = resolver
+-        .insert(audioCollection, newSongDetails)
++    .insert(audioCollection, newSongDetails)
+ ```
+ 
+-### Java
+-
+-```java
+-// Add a specific media item.
+-ContentResolver resolver = getApplicationContext()
+-        .getContentResolver();
+-
+-// Find all audio files on the primary external storage device.
+-Uri audioCollection;
+-if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+-    audioCollection = MediaStore.Audio.Media
+-            .getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+-} else {
+-    audioCollection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+-}
+-
+-// Publish a new song.
+-ContentValues newSongDetails = new ContentValues();
+-newSongDetails.put(MediaStore.Audio.Media.DISPLAY_NAME,
+-        "My Song.mp3");
+-
+-// Keep a handle to the new song's URI in case you need to modify it
+-// later.
+-Uri myFavoriteSongUri = resolver
+-        .insert(audioCollection, newSongDetails);
+-```
++<br />
+ 
+ ### Toggle pending status for media files
+ 
+@@ -813,7 +585,6 @@ The following code snippet builds on the previous code snippet. This
+ snippet shows how to use the `IS_PENDING` flag when storing a long song in the
+ directory corresponding to the `MediaStore.Audio` collection:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Add a media item that other apps don't see until the item is
+@@ -835,7 +606,7 @@ val songDetails = ContentValues().apply {
+     put(MediaStore.Audio.Media.IS_PENDING, 1)
+ }
+ 
+-val songContentUri = resolver.insert(audioCollection, songDetails)
++val songContentUri = resolver.insert(audioCollection, songDetails) ?: return
+ 
+ // "w" for write.
+ resolver.openFileDescriptor(songContentUri, "w", null).use { pfd ->
+@@ -849,43 +620,7 @@ songDetails.put(MediaStore.Audio.Media.IS_PENDING, 0)
+ resolver.update(songContentUri, songDetails, null, null)
+ ```
+ 
+-### Java
+-
+-```java
+-// Add a media item that other apps don't see until the item is
+-// fully written to the media store.
+-ContentResolver resolver = getApplicationContext()
+-        .getContentResolver();
+-
+-// Find all audio files on the primary external storage device.
+-Uri audioCollection;
+-if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+-    audioCollection = MediaStore.Audio.Media
+-            .getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+-} else {
+-    audioCollection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+-}
+-
+-ContentValues songDetails = new ContentValues();
+-songDetails.put(MediaStore.Audio.Media.DISPLAY_NAME,
+-        "My Workout Playlist.mp3");
+-songDetails.put(MediaStore.Audio.Media.IS_PENDING, 1);
+-
+-Uri songContentUri = resolver
+-        .insert(audioCollection, songDetails);
+-
+-// "w" for write.
+-try (ParcelFileDescriptor pfd =
+-        resolver.openFileDescriptor(songContentUri, "w", null)) {
+-    // Write data into the pending audio file.
+-}
+-
+-// Now that you're finished, release the "pending" status and let other apps
+-// play the audio track.
+-songDetails.clear();
+-songDetails.put(MediaStore.Audio.Media.IS_PENDING, 0);
+-resolver.update(songContentUri, songDetails, null, null);
+-```
++<br />
+ 
+ ### Give a hint for file location
+ 
+@@ -908,7 +643,6 @@ to provide the system a hint for where to store the newly written files.
+ 
+ To update a media file that your app owns, use code similar to the following:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Updates an existing media item.
+@@ -929,41 +663,14 @@ val updatedSongDetails = ContentValues().apply {
+ // Use the individual song's URI to represent the collection that's
+ // updated.
+ val numSongsUpdated = resolver.update(
+-        myFavoriteSongUri,
+-        updatedSongDetails,
+-        selection,
+-        selectionArgs)
++    myFavoriteSongUri,
++    updatedSongDetails,
++    selection,
++    selectionArgs
++)
+ ```
+ 
+-### Java
+-
+-```java
+-// Updates an existing media item.
+-long mediaId = // MediaStore.Audio.Media._ID of item to update.
+-ContentResolver resolver = getApplicationContext()
+-        .getContentResolver();
+-
+-// When performing a single item update, prefer using the ID.
+-String selection = MediaStore.Audio.Media._ID + " = ?";
+-
+-// By using selection + args you protect against improper escaping of
+-// values. Here, "song" is an in-memory object that caches the song's
+-// information.
+-String[] selectionArgs = new String[] { getId().toString() };
+-
+-// Update an existing song.
+-ContentValues updatedSongDetails = new ContentValues();
+-updatedSongDetails.put(MediaStore.Audio.Media.DISPLAY_NAME,
+-        "My Favorite Song.mp3");
+-
+-// Use the individual song's URI to represent the collection that's
+-// updated.
+-int numSongsUpdated = resolver.update(
+-        myFavoriteSongUri,
+-        updatedSongDetails,
+-        selection,
+-        selectionArgs);
+-```
++<br />
+ 
+ If scoped storage is unavailable or not enabled, the process shown in the
+ preceding code snippet also works for files that your app doesn't own.
+@@ -974,18 +681,17 @@ preceding code snippet also works for files that your app doesn't own.
+ ### Update in native code
+ 
+ If you need to write media files using native libraries, pass the file's
+-associated file descriptor from your Java-based or Kotlin-based code into your
+-native code.
++associated file descriptor from your Kotlin-based code into your native code.
+ 
+ The following code snippet shows how to pass a media object's file descriptor
+ into your app's native code:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ val contentUri: Uri = ContentUris.withAppendedId(
+-        MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+-        cursor.getLong(BaseColumns._ID))
++    MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
++    cursor.getLong(cursor.getColumnIndexOrThrow(BaseColumns._ID))
++)
+ val fileOpenMode = "r"
+ val parcelFd = resolver.openFileDescriptor(contentUri, fileOpenMode)
+ val fd = parcelFd?.detachFd()
+@@ -993,21 +699,7 @@ val fd = parcelFd?.detachFd()
+ // close(2) on the file descriptor when you're done using it.
+ ```
+ 
+-### Java
+-
+-```java
+-Uri contentUri = ContentUris.withAppendedId(
+-        MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+-        cursor.getLong(Integer.parseInt(BaseColumns._ID)));
+-String fileOpenMode = "r";
+-ParcelFileDescriptor parcelFd =
+-        resolver.openFileDescriptor(contentUri, fileOpenMode);
+-if (parcelFd != null) {
+-    int fd = parcelFd.detachFd();
+-    // Pass the integer value "fd" into your native code. Remember to call
+-    // close(2) on the file descriptor when you're done using it.
+-}
+-```
++<br />
+ 
+ ### Update other apps' media files
+ 
+@@ -1020,8 +712,6 @@ the [`RecoverableSecurityException`](https://developer.android.com/reference/and
+ that the platform throws. You can then request that the user grant your app
+ write access to that specific item, as shown in the following code snippet:
+ 
+-### Kotlin
+-
+ ```kotlin
+ // Apply a grayscale filter to the image at the given content URI.
+ try {
+@@ -1047,35 +737,6 @@ try {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-try {
+-    // "w" for write.
+-    ParcelFileDescriptor imageFd = getContentResolver()
+-            .openFileDescriptor(image-content-uri, "w");
+-    setGrayscaleFilter(imageFd);
+-} catch (SecurityException securityException) {
+-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+-        RecoverableSecurityException recoverableSecurityException;
+-        if (securityException instanceof RecoverableSecurityException) {
+-            recoverableSecurityException =
+-                    (RecoverableSecurityException)securityException;
+-        } else {
+-            throw new RuntimeException(
+-                    securityException.getMessage(), securityException);
+-        }
+-        IntentSender intentSender =recoverableSecurityException.getUserAction()
+-                .getActionIntent().getIntentSender();
+-        startIntentSenderForResult(intentSender, image-request-code,
+-                null, 0, 0, 0, null);
+-    } else {
+-        throw new RuntimeException(
+-                securityException.getMessage(), securityException);
+-    }
+-}
+-```
+-
+ Complete this process each time your app needs to modify a media file that it
+ didn't create.
+ 
+@@ -1095,46 +756,27 @@ storage](https://developer.android.com/training/data-storage/use-cases#opt-out-s
+ To remove an item that your app no longer needs in the media store, use logic
+ similar to what's shown in the following code snippet:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ // Remove a specific media item.
+ val resolver = applicationContext.contentResolver
+ 
+ // URI of the image to remove.
+-val imageUri = "..."
++val imageUri = Uri.parse("...")
+ 
+ // WHERE clause.
+ val selection = "..."
+-val selectionArgs = "..."
++val selectionArgs = arrayOf("...")
+ 
+ // Perform the actual removal.
+ val numImagesRemoved = resolver.delete(
+-        imageUri,
+-        selection,
+-        selectionArgs)
++    imageUri,
++    selection,
++    selectionArgs
++)
+ ```
+ 
+-### Java
+-
+-```java
+-// Remove a specific media item.
+-ContentResolver resolver = getApplicationContext()
+-        getContentResolver();
+-
+-// URI of the image to remove.
+-Uri imageUri = "...";
+-
+-// WHERE clause.
+-String selection = "...";
+-String[] selectionArgs = "...";
+-
+-// Perform the actual removal.
+-int numImagesRemoved = resolver.delete(
+-        imageUri,
+-        selection,
+-        selectionArgs);
+-```
++<br />
+ 
+ If scoped storage is unavailable or isn't enabled, you can use the preceding
+ code snippet to remove files that other apps own. If scoped storage is enabled,
+@@ -1215,8 +857,6 @@ to update or delete the specified media files.
+ 
+ For example, here is how to structure a call to `createWriteRequest()`:
+ 
+-### Kotlin
+-
+ ```kotlin
+ val urisToModify = /* A collection of content URIs to modify. */
+ val editPendingIntent = MediaStore.createWriteRequest(contentResolver,
+@@ -1227,24 +867,10 @@ startIntentSenderForResult(editPendingIntent.intentSender, EDIT_REQUEST_CODE,
+     null, 0, 0, 0)
+ ```
+ 
+-### Java
+-
+-```java
+-List<Uri> urisToModify = /* A collection of content URIs to modify. */
+-PendingIntent editPendingIntent = MediaStore.createWriteRequest(contentResolver,
+-                  urisToModify);
+-
+-// Launch a system prompt requesting user permission for the operation.
+-startIntentSenderForResult(editPendingIntent.getIntentSender(),
+-    EDIT_REQUEST_CODE, null, 0, 0, 0);
+-```
+-
+ Evaluate the user's response. If the user provided consent, proceed with the
+ media operation. Otherwise, explain to the user why your app needs the
+ permission:
+ 
+-### Kotlin
+-
+ ```kotlin
+ override fun onActivityResult(requestCode: Int, resultCode: Int,
+                  data: Intent?) {
+@@ -1260,23 +886,6 @@ override fun onActivityResult(requestCode: Int, resultCode: Int,
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-@Override
+-protected void onActivityResult(int requestCode, int resultCode,
+-                   @Nullable Intent data) {
+-    ...
+-    if (requestCode == EDIT_REQUEST_CODE) {
+-        if (resultCode == Activity.RESULT_OK) {
+-            /* Edit request granted; proceed. */
+-        } else {
+-            /* Edit request not granted; explain to the user. */
+-        }
+-    }
+-}
+-```
+-
+ You can use this same general pattern with
+ [`createFavoriteRequest()`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#createFavoriteRequest(android.content.ContentResolver,%20java.util.Collection%3Candroid.net.Uri%3E,%20boolean)),
+ [`createTrashRequest()`](https://developer.android.com/reference/android/provider/MediaStore.md.txt#createTrashRequest(android.content.ContentResolver,%20java.util.Collection%3Candroid.net.Uri%3E,%20boolean)),

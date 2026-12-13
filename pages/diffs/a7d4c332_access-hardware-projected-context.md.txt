@@ -1,0 +1,12 @@
+diff --git a/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md b/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md
+index 2bed489d..78a090ae 100644
+--- a/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md
++++ b/docs/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md
+@@ -65,6 +65,7 @@ fun monitorProjectedDeviceConnectivity(
+             ProjectedContext.isProjectedDeviceConnected(context, coroutineContext)
+                 .distinctUntilChanged()
+                 .collectLatest { isConnected ->
++                    // Update your app's UI on the phone (for example, enable a "Launch on glasses" button)
+                     // Clean up any previous session resources prior to state transitions.
+                     cleanupAction?.invoke()
+                     cleanupAction = null

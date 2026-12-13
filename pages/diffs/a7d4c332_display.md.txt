@@ -1,0 +1,52 @@
+diff --git a/docs/develop/xr/jetpack-xr-sdk/glasses/display.md b/docs/develop/xr/jetpack-xr-sdk/glasses/display.md
+index 37f85717..958c4eab 100644
+--- a/docs/develop/xr/jetpack-xr-sdk/glasses/display.md
++++ b/docs/develop/xr/jetpack-xr-sdk/glasses/display.md
+@@ -142,14 +142,47 @@ class ProjectedMainActivity : ComponentActivity() {
+ 
+             val controller = ProjectedDisplayController.create(this@ProjectedMainActivity)
+             displayController = controller
++
++            keepScreenOn(controller)
++
+             val observer = GlassesLifecycleObserver(
+                 context = this@ProjectedMainActivity,
+                 controller = controller,
+                 onVisualsChanged = { visualsOn -> areVisualsOn = visualsOn }
+             )
+             lifecycle.addObserver(observer)
++
++            observePresentationMode(controller)
+         }
+     }
++
++    private val presentationModeListener =
++        Consumer<ProjectedDisplayController.PresentationModeFlags> { presentationModeFlags ->
++            areVisualsOn = presentationModeFlags.hasPresentationMode(PresentationMode.VISUALS_ON)
++            // Tune visual UI and audio verbosity based on areVisualsOn.
++        }
++
++    private suspend fun observePresentationMode(controller: ProjectedDisplayController) {
++        repeatOnLifecycle(Lifecycle.State.STARTED) {
++            controller.addPresentationModeChangedListener(listener = presentationModeListener)
++            try {
++                awaitCancellation()
++            } finally {
++                controller.removePresentationModeChangedListener(presentationModeListener)
++            }
++        }
++    }
++
++    private fun keepScreenOn(controller: ProjectedDisplayController) {
++        controller.addLayoutParamsFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
++    }
++
++    private fun onActiveInteractionFinished() {
++        // Clear FLAG_KEEP_SCREEN_ON as soon as it is no longer needed to save battery.
++        displayController?.removeLayoutParamsFlags(
++            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
++        )
++    }
+ }
+ ```
+ 

@@ -1,5 +1,67 @@
 [
   {
+    "date": "2026-12-13T15:09:44Z",
+    "commit_hash": "a7d4c332",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/SurfaceTransformationSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/SurfaceTransformationSample.kt.md",
+        "summary": "Updated the SurfaceTransformationOnCustomComponent sample to make the transformation parameter optional, add a fallback modifier for standalone usage, and properly apply container painters, background colors, and graphics layer transformations with clipping.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a7d4c332_SurfaceTransformationSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill\" target=\"_blank\">Display Glasses with Jetpack Compose Glimmer</a>",
+        "path": "agents/skills/xr/display-glasses-with-jetpack-compose-glimmer/skill.md",
+        "summary": "Updated the Jetpack Compose Glimmer XR documentation to include best practices for managing screen wake locks and presentation modes. The changes introduce utility functions to keep the screen on using WindowManager flags during active interactions to save battery, alongside observing presentation mode changes to tune UI and audio verbosity.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a7d4c332_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context\" target=\"_blank\">Use a projected context to access hardware on intelligent eyewear</a>",
+        "path": "develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md",
+        "summary": "Added a code comment example to the projected device connectivity monitoring snippet. This clarifies how developers can use the connection state to update phone UI elements, such as enabling a 'Launch on glasses' button.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a7d4c332_access-hardware-projected-context.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/display\" target=\"_blank\">Try out glanceable UI on display glasses</a>",
+        "path": "develop/xr/jetpack-xr-sdk/glasses/display.md",
+        "summary": "Updated the Jetpack XR SDK display documentation to include best practices for managing screen state and presentation modes in projected smart glasses activities. The changes add code snippets demonstrating how to use `ProjectedDisplayController` to keep the screen on during active interactions to prevent unintended dimming, and how to observe presentation mode changes to dynamically adjust UI and audio verbosity.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a7d4c332_display.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/data-storage/shared/media\" target=\"_blank\">Access media files from shared storage</a>",
+        "path": "training/data-storage/shared/media.md",
+        "summary": "Removed all Java code snippets from the shared media documentation, leaving only the Kotlin examples. This update streamlines the guide to focus exclusively on Kotlin implementations for interacting with media stores and managing shared storage.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a7d4c332_media.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/versions/7-1\" target=\"_blank\">Wear OS 7.1</a>",
+        "path": "training/wearables/versions/7-1.md",
+        "summary": "Updated the Wear OS 7.1 documentation to include detailed integration instructions for API level 37.2. Key additions include guidance on configuring `compileSdk` with `minorApiLevel = 2`, handling runtime SDK checks without triggering `NoSuchFieldError` on older devices, supporting bridged phone media sessions via Media3 and platform APIs, and implementing notification ranking synchronization alongside AI-generated conversation summaries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a7d4c332_7-1.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/versions/emulator/2026/12\" target=\"_blank\">Wear OS 7.1 stable emulator for December 2026</a>",
+        "path": "training/wearables/versions/emulator/2026/12.md",
+        "summary": "Updated the Wear OS 7.1 stable emulator documentation to clarify setup instructions, Android 17 QPR2 behavior changes (such as self-broadcast deferral and USSD restrictions), and prerequisites for testing bridged phone features and AI conversation summaries. The changes also include updated ADB command guidance for resetting gesture hint tracking on signed builds and additional details on API level 37.2 diff reports.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a7d4c332_12.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-12T15:11:11Z",
     "commit_hash": "d2feee73",
     "entries": [
