@@ -1,0 +1,13 @@
+diff --git a/docs/google/play/billing/security.md b/docs/google/play/billing/security.md
+index 5702163c..66b24762 100644
+--- a/docs/google/play/billing/security.md
++++ b/docs/google/play/billing/security.md
+@@ -87,7 +87,7 @@ For more information about purchase acknowledgment and consumption, see
+ > **Note:** Don't grant entitlement when the purchase state is PENDING.
+ 
+ > [!NOTE]
+-> **Note:** Don't use orderId to check for duplicate purchases or as a primary key in your database, as not all purchases generate an orderId. In particular, purchases made with promo codes don't generate an orderId.
++> **Note:** Don't use `orderId` to check for duplicate purchases or as a primary key in your database, because not all purchases generate an `orderId`. In particular, purchases made with promo codes and [Play Games Rewards](https://developer.android.com/games/rewards.md.txt) grants don't generate an `orderId`. Use `purchaseToken` instead.
+ 
+ ## Protecting your unlocked content
+ 

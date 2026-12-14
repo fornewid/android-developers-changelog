@@ -1,0 +1,196 @@
+diff --git a/docs/kotlin/parcelize.md b/docs/kotlin/parcelize.md
+index cc02f28c..4326d844 100644
+--- a/docs/kotlin/parcelize.md
++++ b/docs/kotlin/parcelize.md
+@@ -67,11 +67,13 @@ class User(val firstName: String, val lastName: String, val age: Int) : Parcelab
+ 
+ `@Parcelize` requires all serialized properties to be declared in the
+ primary constructor. The plugin issues a warning on each property
+-with a backing field declared in the class body. Also, you can't
++with a backing field declared in the class body. By default, you can't
+ apply `@Parcelize` if some of the primary constructor parameters are
+-not properties.
++not properties (see
++[Non-`val` or `var` parameters in primary constructor](https://developer.android.com/kotlin/parcelize.md.txt#non_val_or_var_parameters_in_primary_constructor)).
+ 
+-If your class requires more advanced serialization logic, write it inside a companion class:
++If your class requires more advanced serialization logic, write it inside a
++companion object:
+ 
+ 
+ ```kotlin
+@@ -95,16 +97,20 @@ data class User(val firstName: String, val lastName: String, val age: Int) : Par
+ 
+ `@Parcelize` supports a wide range of types:
+ 
+-- Primitive types (and their boxed versions)
++- Primitive and unsigned types (and their boxed versions)
+ - Objects and enums
+ - `String`, `CharSequence`
+-- `Duration`
+-- `Exception`
+-- `Size`, `SizeF`, `Bundle`, `IBinder`, `IInterface`, `FileDescriptor`
++- `SpannableString` (available since Kotlin 2.5.0)
++- `kotlin.time.Duration`
++- `kotlin.uuid.Uuid`
++- `CharRange`, `IntRange`, `LongRange`
++- `Size`, `SizeF`, `Bundle`, `PersistableBundle`, `IBinder`, `FileDescriptor`
+ - `SparseArray`, `SparseIntArray`, `SparseLongArray`, `SparseBooleanArray`
+-- All `Serializable` (including `Date`) and `Parcelable` implementations
+-- Collections of all supported types: `List` (mapped to `ArrayList`), `Set` (mapped to `LinkedHashSet`), `Map` (mapped to `LinkedHashMap`)
+-  - Also a number of concrete implementations: `ArrayList`, `LinkedList`, `SortedSet`, `NavigableSet`, `HashSet`, `LinkedHashSet`, `TreeSet`, `SortedMap`, `NavigableMap`, `HashMap`, `LinkedHashMap`, `TreeMap`, `ConcurrentHashMap`
++- All `Serializable` (including `Date` and `Exception`) and `Parcelable` implementations
++- Collections of all supported types:
++  - `List` and `MutableList` (mapped to `ArrayList`), `Set` and `MutableSet` (mapped to `LinkedHashSet`), `Map` and `MutableMap` (mapped to `LinkedHashMap`)
++  - Concrete and specialized collections: `ArrayList`, `ArrayDeque`, `SortedSet` and `NavigableSet` (mapped to `TreeSet`), `HashSet`, `LinkedHashSet`, `SortedMap`, `NavigableMap`, `HashMap`, `LinkedHashMap`, `TreeMap`, `ConcurrentHashMap`
++  - `kotlinx.collections.immutable` collections: `ImmutableList`, `PersistentList`, `ImmutableSet`, `PersistentSet`, `ImmutableMap`, `PersistentMap`
+ - Arrays of all supported types
+ - Nullable versions of all supported types
+ 
+@@ -159,6 +165,11 @@ class MyClass(val external: @WriteWith<ExternalClassParceler>() ExternalClass) :
+ 
+ <br />
+ 
++Starting in Kotlin 2.4.20, a `Parceler<T>` for a non-nullable type can also be
++used for nullable `T?` properties with `@TypeParceler` or `@WriteWith`.
++Parcelize handles null values automatically, so you don't need to write a
++separate `Parceler<T?>`.
++
+ ## Create data from Parcel
+ 
+ In Java code, you can access the `CREATOR` field directly.
+@@ -209,7 +220,7 @@ class MyClass(
+ 
+ <br />
+ 
+-## Use android.os.Parcel.writeValue for serializing a property
++## Use `android.os.Parcel.writeValue` for serializing a property
+ 
+ You can annotate a type with `@RawValue` to make Parcelize use
+ `Parcel.writeValue` for that property.
+@@ -231,8 +242,9 @@ way to serialize the property.
+ ## Parcelize with sealed classes and sealed interfaces
+ 
+ Parcelize requires a class to parcelize to not be abstract. This limitation does
+-not hold for sealed classes. When the `@Parcelize` annotation is used on a
+-sealed class, it does not need to be repeated for the deriving classes.
++not hold for sealed classes and sealed interfaces. When the `@Parcelize`
++annotation is used on a sealed class or sealed interface, it does not need to be
++repeated for the deriving classes.
+ 
+ 
+ ```kotlin
+@@ -248,6 +260,11 @@ class MyClass(val a: SealedClass.A, val b: SealedClass.B, val c: SealedClass) :
+ 
+ <br />
+ 
++By default, annotating a sealed class or sealed interface with `@Parcelize` only
++propagates the annotation to concrete subclasses and doesn't generate a
++`CREATOR` field on the sealed parent. To generate a polymorphic `CREATOR` on the
++sealed root, see [Polymorphic sealed hierarchies](https://developer.android.com/kotlin/parcelize.md.txt#polymorphic-sealed).
++
+ ## Setup Parcelize for Kotlin multiplatform
+ 
+ > [!CAUTION]
+@@ -317,6 +334,78 @@ requires referencing the `Parcel` class, for example
+ > [!CAUTION]
+ > **Caution:** Features described in this section are not guaranteed to be stable and may change in future versions without warning. Feel free to [provide feedback](https://developer.android.com/kotlin/parcelize.md.txt#feedback) if you encounter any issues.
+ 
++### Polymorphic sealed hierarchies
++
++Available since Kotlin 2.5.0.
++
++When paired with `@Parcelize`, the `@PolymorphicSealed` annotation instructs the
++compiler to generate a static polymorphic `CREATOR` field on a `sealed class` or
++`sealed interface` and prepend an integer discriminator tag in each subclass's
++`writeToParcel()` implementation. Both `@PolymorphicSealed` and `@ParcelTag`
++require the `kotlinx.parcelize.Experimental` opt-in.
++
++
++```kotlin
++@OptIn(kotlinx.parcelize.Experimental::class)
++@Parcelize
++@PolymorphicSealed
++sealed class ScreenState : Parcelable {
++    data object Loading : ScreenState()
++    data class Content(val data: String) : ScreenState()
++    data class Error(val message: String) : ScreenState()
++}
++```
++
++<br />
++
++Generating a `CREATOR` on the sealed parent enables direct deserialization
++without reflection---including `parcelableCreator<T>()`, typed `Parcel` APIs,
++AIDL, and reflection-free serialization when the sealed type is used in another
++`@Parcelize` class:
++
++
++```kotlin
++fun writeHistory(parcel: Parcel, history: List<ScreenState>) {
++    parcel.writeTypedList(history)
++}
++
++fun readHistory(parcel: Parcel): List<ScreenState>? {
++    return parcel.createTypedArrayList(parcelableCreator<ScreenState>())
++}
++```
++
++<br />
++
++By default, Parcelize auto-assigns integer tags (`0`, `1`, `2`, ...) based on
++subclass declaration order. To assign stable tags that don't change if
++subclasses are reordered, annotate subclasses with `@ParcelTag`:
++
++
++```kotlin
++@OptIn(kotlinx.parcelize.Experimental::class)
++@Parcelize
++@PolymorphicSealed
++sealed class ScreenState : Parcelable {
++    @ParcelTag(0)
++    data object Loading : ScreenState()
++
++    @ParcelTag(1)
++    data class Content(val data: String) : ScreenState()
++
++    @ParcelTag(2)
++    data class Error(val message: String) : ScreenState()
++}
++```
++
++<br />
++
++`@PolymorphicSealed` enforces the following rules:
++
++- **Direct nesting:** All subclasses must be declared directly inside the body of the annotated `sealed class` or `sealed interface` (top-level, cross-file, and externally nested subclasses are not supported).
++- **Flat concrete hierarchy:** Subclasses must be final, concrete types (`class`, `data class`, `object`, or `data object`). Nested `sealed`, `abstract`, and `open` subclasses are not supported.
++- **Single polymorphic hierarchy:** A subclass can belong to at most one `@PolymorphicSealed` hierarchy.
++- **Tag assignment:** `@ParcelTag` is all-or-nothing---if any subclass uses `@ParcelTag`, every subclass in the hierarchy must have a unique `Int` tag (negative values and `const val` expressions are supported).
++
+ ### Data class serializer
+ 
+ Available since Kotlin 2.1.0.
+@@ -368,11 +457,11 @@ class DataWrapper(val wrapped: @DataClass MyData) : Parcelable
+ 
+ <br />
+ 
+-### Non val or var parameters in primary constructor
++### Non-`val` or `var` parameters in primary constructor
+ 
+ Available since Kotlin 2.1.0.
+ 
+-To enable this feature add `experimentalCodeGeneration=true` to the parcelize
++To enable this feature, add `experimentalCodeGeneration=true` to the Parcelize
+ plugin arguments.
+ 
+ ```kotlin
+@@ -385,7 +474,7 @@ kotlin {
+ ```
+ 
+ This feature lifts the restriction on primary constructor arguments having to be
+-`val` or `var`. This solves one pain point of using parcelize with inheritance,
++`val` or `var`. This solves one pain point of using Parcelize with inheritance,
+ which earlier required using `open` properties.
+ 
+ 

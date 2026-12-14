@@ -1,0 +1,21 @@
+diff --git a/docs/guide/topics/manifest/activity-element.md b/docs/guide/topics/manifest/activity-element.md
+index 5841e57b..f71f01fa 100644
+--- a/docs/guide/topics/manifest/activity-element.md
++++ b/docs/guide/topics/manifest/activity-element.md
+@@ -21,7 +21,7 @@ syntax:
+                                      "grammaticalGender", "keyboard",
+                                      "keyboardHidden", "layoutDirection", "locale",
+                                      "mcc", "mnc", "navigation", "orientation",
+-                                     "screenLayout", "screenSize",
++                                     "resourcesUnused", "screenLayout", "screenSize",
+                                      "smallestScreenSize", "touchscreen", "uiMode"]
+               android:directBootAware=["true" | "false"]
+               android:documentLaunchMode=["intoExisting" | "always" |
+@@ -288,6 +288,7 @@ attributes:
+         | `"mnc"` | A change to the IMSI mobile network code (MNC) when a SIM is detected that updates the MNC. |
+         | `"navigation"` | A change to the navigation type (trackball or D-pad). Normally, this does not happen. |
+         | `"orientation"` | A change to the screen orientation, such as when the user rotates the device. **Note:** If your application targets Android 3.2 (API level 13) or higher, also declare the `"screenLayout"` and `"screenSize"` configurations, because screen layout and screen size can change when a device switches between portrait and landscape orientations. |
++        | `"resourcesUnused"` | This is probably not the flag you want, the resources compiler supports a less dangerous version of it, 'allKnown', that only suppresses all currently existing configuration change restarts depending on your target SDK rather than whatever the latest SDK supports, allowing the application to work with resources on future Platform versions. Activity doesn't use Android Resources at all and doesn't need to be restarted on any configuration changes. This overrides all other flags, and this is recommended to be used individually. Corresponds to `ActivityInfo.CONFIG_RESOURCES_UNUSED`. *Added in API level 36*. |
+         | `"screenLayout"` | A change to the screen layout, such as when a different display becomes active. |
+         | `"screenSize"` | A change to the current available screen size. This represents a change in the currently available size, relative to the current aspect ratio, so it changes when the user switches between landscape and portrait. *Added in API level 13*. |
+         | `"smallestScreenSize"` | A change to the physical screen size. This represents a change in size regardless of orientation, so it only changes when the actual physical screen size changes, such as switching to an external display. A change to this configuration corresponds to a change in the [`smallestWidth` configuration](https://developer.android.com/guide/topics/resources/providing-resources.md.txt#SmallestScreenWidthQualifier). *Added in API level 13*. |

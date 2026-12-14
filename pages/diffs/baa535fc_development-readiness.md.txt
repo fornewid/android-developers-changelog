@@ -1,0 +1,14 @@
+diff --git a/docs/games/playgames/development-readiness.md b/docs/games/playgames/development-readiness.md
+index a6d70b30..6db2c5ee 100644
+--- a/docs/games/playgames/development-readiness.md
++++ b/docs/games/playgames/development-readiness.md
+@@ -51,8 +51,7 @@ any issues it discovers.
+ ### Unsupported OpenGL version test
+ 
+ - **What it tests:** the OpenGL version specified in the manifest is supported on Google Play Games on PC.
+-- **How to address test failures:** make sure your game supports [the minimum
+-  OpenGL ES or Vulkan versions](https://developer.android.com/games/playgames/graphics#opengles-version) for Google Play Games on PC and update your `AndroidManifest.xml` accordingly.
++- **How to address test failures:** this check requires `android:glEsVersion` to be OpenGL ES 3.1 or earlier. Update your `AndroidManifest.xml` accordingly, and see [Configure graphics](https://developer.android.com/games/playgames/graphics.md.txt#prefer-vulkan) for OpenGL ES and Vulkan guidance.
+ 
+ ### Play Games Services v2 SDK integration test (Optional)
+ 

@@ -1,5 +1,115 @@
 [
   {
+    "date": "2026-12-14T15:11:23Z",
+    "commit_hash": "baa535fc",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/games/pgs/integrate-achievements\" target=\"_blank\">Integrate the achievements</a>",
+        "path": "games/pgs/integrate-achievements.md",
+        "summary": "Updated the 'Steps Needed' field requirements for achievements in the documentation to clarify that it must be a whole number between 2 and 10,000, and explicitly stated that commas should not be included.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_integrate-achievements.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/development-package\" target=\"_blank\">Package a game for Google Play Games on PC</a>",
+        "path": "games/playgames/development-package.md",
+        "summary": "Updated the development package documentation for Google Play Games on PC by fixing broken code block formatting, adding proper Markdown syntax highlighting for Kotlin, Java, and C# code snippets, correcting syntax errors in the C# keyboard detection snippet, and updating internal documentation links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_development-package.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/development-readiness\" target=\"_blank\">Validate your Google Play Games on PC game readiness</a>",
+        "path": "games/playgames/development-readiness.md",
+        "summary": "Updated the unsupported OpenGL version test documentation to explicitly state that the check requires `android:glEsVersion` to be OpenGL ES 3.1 or earlier, and updated the reference link to the graphics configuration guide. This helps developers more precisely configure their manifest and graphics requirements for Google Play Games on PC.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_development-readiness.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/faq\" target=\"_blank\">Google Play Games FAQ</a>",
+        "path": "games/playgames/faq.md",
+        "summary": "Updated the Google Play Games on PC FAQ documentation to improve clarity, fix broken or relative link structures (adding `.md.txt` extensions), format code snippets properly using Markdown code blocks, and refresh imagery and instructions regarding mouse input modes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_faq.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/input-sdk-migration-2\" target=\"_blank\">Upgrade Input SDK for Java and Kotlin to version 1.1</a>",
+        "path": "games/playgames/input-sdk-migration-2.md",
+        "summary": "Updated the key mapping events documentation link to point to the correct remapping listener anchor and corrected the `INPUT_MAP_VERSION` constant value to \"1.0.0\" in the Java code example to ensure accurate migration instructions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_input-sdk-migration-2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/rewards\" target=\"_blank\">Rewards</a>",
+        "path": "games/rewards.md",
+        "summary": "Added a new section detailing how to handle Play Games Rewards on the backend using real-time developer notifications (RTDN) and the Google Play Developer API. This update matters because it instructs developers on how to differentiate rewards from paid purchases using specific notification types, utilize the purchaseToken instead of an orderId for database keys, and verify offer details to ensure proper reward fulfillment and accounting separation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_rewards.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/getting-ready\" target=\"_blank\">Getting ready</a>",
+        "path": "google/play/billing/getting-ready.md",
+        "summary": "Updated the Real-time developer notifications documentation to include the new 'ONE_TIME_PRODUCT_REWARDED' event type under the option for all subscriptions and one-time products. This ensures developers are aware of all supported event types for rewarded one-time product purchases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_getting-ready.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/lifecycle/one-time\" target=\"_blank\">One-time purchase lifecycle</a>",
+        "path": "google/play/billing/lifecycle/one-time.md",
+        "summary": "Updated the one-time product documentation to integrate support for Play Games Rewards. Added a new section detailing how to handle `ONE_TIME_PRODUCT_REWARDED` real-time developer notifications (RTDN), verify reward entitlements via the Play Developer API, route fulfillments separately from paid revenue, and adhere to the 3-day acknowledgment window before automatic revocation. Also updated cancellation and backend processing flows to incorporate reward-based purchases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_one-time.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/rtdn-reference\" target=\"_blank\">Real-time developer notifications reference guide</a>",
+        "path": "google/play/billing/rtdn-reference.md",
+        "summary": "The Real-Time Developer Notifications (RTDN) documentation has been updated to support Play Games Rewards for one-time products. This adds a new notification type (`ONE_TIME_PRODUCT_REWARDED`, value `3`), updates the descriptions for `notificationType`, `purchaseToken`, and `sku` under `OneTimeProductNotification`, includes a JSON example for the new reward notification, and provides important implementation notes regarding lack of order IDs and handling reward acknowledgments.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_rtdn-reference.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/security\" target=\"_blank\">Fight fraud and abuse</a>",
+        "path": "google/play/billing/security.md",
+        "summary": "Updated the security documentation for Google Play Billing to clarify that Play Games Rewards grants, in addition to promo codes, do not generate an orderId. Developers are now explicitly advised to use purchaseToken instead of orderId for checking duplicate purchases or as a database primary key to prevent data integrity issues.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_security.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/manifest/activity-element\" target=\"_blank\"><activity></a>",
+        "path": "guide/topics/manifest/activity-element.md",
+        "summary": "Added documentation for the new `resourcesUnused` value to the `android:configChanges` attribute in the `<activity>` manifest element. This configuration change flag corresponds to `ActivityInfo.CONFIG_RESOURCES_UNUSED`, added in API level 36, which allows activities that do not use Android Resources to avoid restarts on any configuration changes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_activity-element.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/kotlin/parcelize\" target=\"_blank\">Parcelable implementation generator</a>",
+        "path": "kotlin/parcelize.md",
+        "summary": "The Parcelize documentation has been updated to reflect new features and improvements in recent Kotlin versions. Key additions include support for new types (such as unsigned types, ranges, `Uuid`, and immutable collections), automatic handling of nullability for custom parcelers starting in Kotlin 2.4.20, and the introduction of experimental polymorphic sealed hierarchies via `@PolymorphicSealed` and `@ParcelTag` in Kotlin 2.5.0.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_parcelize.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference the new Stingray 2 release (version 2026.3.2 Nightly 2026-12-14), replacing the older Stingray 1 version. This update modifies download links, splash screen graphics, and file paths across Windows, macOS, and Linux platforms to point users to the latest nightly build binaries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/baa535fc_nightly.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T15:09:44Z",
     "commit_hash": "a7d4c332",
     "entries": [
