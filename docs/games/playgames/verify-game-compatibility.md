@@ -4,8 +4,10 @@ url: https://developer.android.com/games/playgames/verify-game-compatibility
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This topic describes the troubleshooting steps to take when your game fails to
-load in the [developer emulator](https://developer.android.com/games/playgames/pg-emulator) for
+load in the [developer emulator](https://developer.android.com/games/playgames/pg-emulator.md.txt) for
 Google Play Games on PC. After you complete these steps you can make
 another attempt to test your game in the emulator.
 
@@ -14,9 +16,9 @@ another attempt to test your game in the emulator.
 Before you get started, make sure that you've completed the steps in the
 following guides:
 
-- The [get started guide](https://developer.android.com/games/playgames/start) for Google Play Games on PC.
+- The [get started guide](https://developer.android.com/games/playgames/start.md.txt) for Google Play Games on PC.
 
-- The [developer emulator](https://developer.android.com/games/playgames/pg-emulator) guide.
+- The [developer emulator](https://developer.android.com/games/playgames/pg-emulator.md.txt) guide.
 
 ## Verify Play Console settings
 
@@ -56,11 +58,15 @@ Google Play Console:
 
 ### Device integrity
 
-During certification process, do not turn on untrustworthy device exclusion in Play Console. An option in the Google Play Console allows you to
-[prevent your app from being available to install](https://developer.android.com/google/play/integrity/additional-tools#prevent-untrustworthy-devices-from-getting-app)
-from Google Play on devices that don't pass integrity checks which also prevent Google reviewers from accessing the game.
+During the certification process, don't turn on store listing device checks in
+the Play Console. An option in the Google Play Console lets you [prevent
+your app from being available to install](https://support.google.com/googleplay/android-developer/answer/13857328#zippy=%2Cstore-listing-device-checks)
+from Google Play on devices that don't pass integrity checks, which also
+prevents Google reviewers from accessing the game.
 
-Check **Reach and devices \> Device catalog \> Device exclusion rules \> Play Integrity**
+Check **Protected with Play \> Play Store protection \> Prevent installs on risky
+devices \> Manage checks** in Google Play Console.
 
-Don't enable this exclusion rule in the device catalog for
-Google Play Games on PC games during the certification process. You can enable it after your game pass certification.
+Don't enable store listing device checks for Google Play Games on PC games
+during the certification process. You can enable them after your game passes
+certification.

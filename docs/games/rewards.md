@@ -4,6 +4,8 @@ url: https://developer.android.com/games/rewards
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Play Games Rewards are in-game items that can be distributed to your players as
 incentives and rewards to drive increased engagement from the Google Play Games
 platform through experiences like [Quests](https://support.google.com/googleplay/answer/11534416) and Social Challenges.
@@ -84,6 +86,17 @@ the flow once Play Game Rewards have been created.
 your game also prompts the user to decide which in-game identity such reward
 should be delivered to. Users will only be shown these rewards if their PGS ID
 and Play Billing account match.
+
+### Handle Play Games Rewards on your backend
+
+To detect and separate Play Games Rewards from paid one-time purchases on your
+backend server, use [real-time developer notifications](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#one-time) (RTDN) and the
+Google Play Developer API:
+
+- **Enable one-time product RTDNs** : In the Google Play Console, [enable real-time developer notifications](https://developer.android.com/google/play/billing/getting-ready.md.txt#enable-rtdn) and select **Get all
+  notifications for subscriptions and one-time products** . When Google Play grants a reward, your Cloud Pub/Sub topic receives a `OneTimeProductNotification` with `notificationType` set to `3` (`ONE_TIME_PRODUCT_REWARDED`), rather than `1` (`ONE_TIME_PRODUCT_PURCHASED`). If you don't acknowledge a reward within 3 days, Google Play revokes the entitlement and sends `ONE_TIME_PRODUCT_CANCELED` (`2`).
+- **Use `purchaseToken` as your unique key** : Play Games Rewards grants don't generate an `orderId` in client [`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt) objects or [`purchases.productsv2.getproductpurchasev2`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.productsv2/getproductpurchasev2) responses. Key database idempotency on `purchaseToken` rather than `orderId`, and keep reward fulfillment separate from paid purchase revenue and payer accounting.
+- **Verify offer details on the server** : Call `purchases.productsv2.getproductpurchasev2` with the `purchaseToken` to verify entitlement state and inspect `productLineItem[].productOfferDetails.offerId` if you share a product ID between paid offers and reward offers.
 
 ## Test Play Games Rewards
 

@@ -4,13 +4,15 @@ url: https://developer.android.com/games/playgames/emulator
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 [Download Stable Edition](https://dl.google.com/tag/s/appguid=%7BC601E9A4-03B0-4188-843E-80058BF16EF9%7D&appname=GPG_Developer_Emulator_Stable&needsadmin=true&ap=prod/play/games/Install-GooglePlayGames-DeveloperEmulator-Stable.exe)
-[Other Downloads](https://developer.android.com/games/playgames/emulator#other-downloads)
+[Other Downloads](https://developer.android.com/games/playgames/emulator.md.txt#other-downloads)
 
 The Google Play Games on PC Developer Emulator is a developer focused emulator for
 Google Play Games on PC. It features a configurable emulator and surrounding
 tooling to make it easy to build, test, and debug your PC title. This emulator
-is useful for [testing and developing](https://developer.android.com/games/playgames/pg-emulator) games for Google Play Games on PC.
+is useful for [testing and developing](https://developer.android.com/games/playgames/pg-emulator.md.txt) games for Google Play Games on PC.
 
 ## Terms and Conditions
 
@@ -43,7 +45,7 @@ based workflows. This means that the developer emulator:
 - Can force the aspect ratio for testing
 - Provides manual control over whether the mouse sends mouse or emulated touch events
 - Supports debugging and sideloading games
-- Does not return `MEETS_VIRTUAL_INTEGRITY` from [Play Integrity Protection](https://developer.android.com/games/playgames/integrity)
+- Does not return `MEETS_VIRTUAL_INTEGRITY` from [Play Integrity Protection](https://developer.android.com/games/playgames/integrity.md.txt)
 
 ## Enabling Virtualization
 
@@ -55,14 +57,15 @@ your BIOS/Firmware.
 ## Data Collection
 
 The Google Play Games on PC Developer Emulator may collect performance and stability data
-to improve our product. Developers cannot opt out of the data collection. The
-following list contains what the Google Play Games on PC.
+to improve our product. Developers can't opt out of the data collection. The
+following list describes the data that the Google Play Games on PC Developer Emulator
+collects:
 
 ### Crash Reports
 
-When the HPE or the HPE Service's program encounters a problem and crashes, a
-"minidump" file which contains a subset of the crashing process and shared lib's
-memory snapshot, is created and sent to Google.
+When the Google Play Games on PC Developer Emulator or its service encounters a problem and
+crashes, a "minidump" file that contains a subset of the crashing process and
+shared library's memory snapshot is created and sent to Google.
 
 Along with the dump file, we also collect the following metadata:
 
@@ -75,8 +78,9 @@ Along with the dump file, we also collect the following metadata:
 
 ### Metrics (performance and stability)
 
-HPE collects performance and stability metrics which help HPE developers analyse
-and improve HPE. The list of metrics we collect include the following:
+The Google Play Games on PC Developer Emulator collects performance and stability metrics
+that help Google analyze and improve the emulator. The list of metrics we
+collect includes the following:
 
 - Emulator's main process cpu usage in percentage
 - Emulator's main process memory usage in mb
@@ -115,7 +119,7 @@ and improve HPE. The list of metrics we collect include the following:
 - Emulator exit code
 - Launching an app is cancelled
 - App package name (if applicable)
-- HPE version number
+- Google Play Games on PC Developer Emulator version number
 - Hardware information
   - CPU name
   - GPU name

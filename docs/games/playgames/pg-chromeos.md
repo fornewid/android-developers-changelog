@@ -24,7 +24,7 @@ APK files to your ChromeOS devices. If you haven't already done so,
 we recommend that you install one of the following
 tools, which include the latest version of adb:
 
-- [Android Studio](https://developer.android.com/studio.md.txt)
+- [Android Studio](https://developer.android.com/studio)
 
 - [Android SDK Platform tools](https://developer.android.com/studio/releases/platform-tools#downloads)
 
@@ -45,15 +45,13 @@ If you need to toggle gameplay features based on device type, look for the
 
 ```kotlin
 var isPC = packageManager.hasSystemFeature("org.chromium.arc")
-  
 ```
 
 ### Java
 
 ```java
 PackageManager pm = getPackageManager();
-boolean isPC = pm.hasSystemFeature("org.chromium.arc")
-  
+boolean isPC = pm.hasSystemFeature("org.chromium.arc");
 ```
 
 ### C#
@@ -63,5 +61,4 @@ var unityPlayerClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
 var currentActivity = unityPlayerClass.GetStatic<AndroidJavaObject>("currentActivity");
 var packageManager = currentActivity.Call<AndroidJavaObject>("getPackageManager");
 var isPC = packageManager.Call<bool>("hasSystemFeature", "org.chromium.arc");
-  
 ```

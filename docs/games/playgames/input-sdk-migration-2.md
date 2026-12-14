@@ -81,7 +81,7 @@ earlier version of the Input SDK, consider reading the
 Upgrading to 1.1.1-beta enables new features including:
 
 - [Triggering scene control changes](https://developer.android.com/games/playgames/input-sdk-start.md.txt#input-contexts).
-- [Receiving notifications of key mapping events](https://developer.android.com/games/playgames/input-sdk-start.md.txt#remapping-restrictions).
+- [Receiving notifications of key mapping events](https://developer.android.com/games/playgames/input-sdk-start.md.txt#remapping-listener).
 - Disabling remapping per Action, Group, Context, or Map.
 
 ### Upgrade dependency
@@ -577,7 +577,7 @@ companion object {
 
 ```java
 
-public static final String INPUT_MAP_VERSION = "1.0.0-beta";
+public static final String INPUTMAP_VERSION = "1.0.0";
 public static final long INPUT_MAP_ID = 0;
 
 public static final InputMap gameInputMap = InputMap.create(

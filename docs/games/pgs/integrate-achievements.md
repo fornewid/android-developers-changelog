@@ -108,7 +108,7 @@ These fields are described in the following table:
 | Name | Required | Maximum of 100 characters |
 | Description | Optional | Maximum of 500 characters |
 | Incremental Value | Required | `True` or `False` |
-| Steps Needed | Required if `Incremental Value` is `True.` | Number (no fractions or decimals). The maximum value is 10000. |
+| Steps Needed | Required if `Incremental Value` is `True`. | Whole number from 2 to 10,000. Don't include commas, fractions, or decimals. |
 | Initial State | Required | `Hidden` or `Revealed` |
 | Points | Required | Number that is a multiple of 5, and the value must be between 5 and 200 |
 | List Order | Optional | Number (no fractions or decimals, and greater than zero) |

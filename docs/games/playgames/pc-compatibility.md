@@ -87,16 +87,14 @@ determine if your game is running on the Google Play Games on PC platform:
 ### Kotlin
 
 ```kotlin
-    var isPC = packageManager.hasSystemFeature("com.google.android.play.feature.HPE_EXPERIENCE")
-  
+var isPC = packageManager.hasSystemFeature("com.google.android.play.feature.HPE_EXPERIENCE")
 ```
 
 ### Java
 
 ```java
-    PackageManager pm = getPackageManager();
-    boolean isPC = pm.hasSystemFeature("com.google.android.play.feature.HPE_EXPERIENCE")
-  
+PackageManager pm = getPackageManager();
+boolean isPC = pm.hasSystemFeature("com.google.android.play.feature.HPE_EXPERIENCE");
 ```
 
 ### C#
@@ -106,7 +104,6 @@ var unityPlayerClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
 var currentActivity = unityPlayerClass.GetStatic<AndroidJavaObject>("currentActivity");
 var packageManager = currentActivity.Call<AndroidJavaObject>("getPackageManager");
 var isPC = packageManager.Call<bool>("hasSystemFeature", "com.google.android.play.feature.HPE_EXPERIENCE");
-  
 ```
 
 ## Handle Android lifecycle Events

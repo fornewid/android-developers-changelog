@@ -4,8 +4,10 @@ url: https://developer.android.com/games/playgames/input-sdk
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 > [!NOTE]
-> **Note:** Games that are played with only the left-mouse button are not required to integrate the Input SDK. These games are supported using with the [compatibility mode](https://developer.android.com/games/playgames/input#compatibility-mode). This document applies to all other games that need more than the left-mouse button.
+> **Note:** Games that are played with only the left-mouse button are not required to integrate the Input SDK. These games are supported using with the [compatibility mode](https://developer.android.com/games/playgames/input.md.txt#compatibility-mode). This document applies to all other games that need more than the left-mouse button.
 
 The Input SDK provides a unified interface that allows players to
 view and change the mouse and keyboard bindings for any game they wish to play
@@ -20,7 +22,7 @@ When developing for PCs, games need to support a mouse and keyboard instead. You
 should only enable this SDK on Google Play Games on PC.
 
 > [!NOTE]
-> **Note:** For information about the other Google Play Games on PC requirements, see [Get started with Google Play Games on PC](https://developer.android.com/games/playgames/start).
+> **Note:** For information about the other Google Play Games on PC requirements, see [Get started with Google Play Games on PC](https://developer.android.com/games/playgames/start.md.txt).
 
 The Input SDK is an important element for keeping players happy and
 engaged with your game on different platforms. The experience afforded by
@@ -39,13 +41,14 @@ When using the remapping feature, Android will detect when the user is typing te
 into a text field and disable remapping, so your game doesn't have to
 manually disable remapping for these scenarios.
 
-For more information, see [best practices](https://developer.android.com/games/playgames/input-sdk-start#input-sdk-best-practices)
-and [restrictions](https://developer.android.com/games/playgames/input-sdk-start#remapping-restrictions) of the Input SDK to help build the best PC experience possible for your game.
+For more information, see [best practices](https://developer.android.com/games/playgames/input-sdk-start.md.txt#input-sdk-best-practices) and [restrictions](https://developer.android.com/games/playgames/input-sdk-start.md.txt#remapping-restrictions) of the
+Input SDK to help build the best PC experience possible for your
+game.
 
 ## Integration guide
 
 For information about integrating the Input SDK, see
-[Get started with the Input SDK](https://developer.android.com/games/playgames/input-sdk-start).
+[Get started with the Input SDK](https://developer.android.com/games/playgames/input-sdk-start.md.txt).
 
 ## Sample games
 
@@ -86,7 +89,7 @@ improve our product, including the following data:
 
 The Input SDK is
 [available on the Google Maven Repository](https://maven.google.com/web/index.html#com.google.android.libraries.play.games:inputmapping).
-See the [Getting Started Guide](https://developer.android.com/games/playgames/input-sdk-start#adding-the-sdk) for instructions
+See the [Getting Started Guide](https://developer.android.com/games/playgames/input-sdk-start.md.txt#adding-the-sdk) for instructions
 on how to your Java or Kotlin project.
 
 Download the Input SDK for Unity from the

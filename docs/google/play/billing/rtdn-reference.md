@@ -118,11 +118,18 @@ A `OneTimeProductNotification` contains the following fields:
 | Property Name | Value | Description |
 |---|---|---|
 | version | string | The version of this notification. Initially, this will be "1.0". This version is distinct from other version fields. |
-| notificationType | int | The type of notification. It can have the following values: - (1) ONE_TIME_PRODUCT_PURCHASED - A one-time product was successfully purchased by a user. - (2) ONE_TIME_PRODUCT_CANCELED - A one-time product purchase has been canceled or revoked. |
-| purchaseToken | string | The token provided to the user's device when purchase was made. |
-| sku | string | The purchased one-time product ID (for example, "sword_001") |
+| notificationType | int | The type of notification. It can have the following values: - (1) ONE_TIME_PRODUCT_PURCHASED - A one-time product was successfully purchased by a user. - (2) ONE_TIME_PRODUCT_CANCELED - A one-time product purchase or granted reward has been canceled or revoked. - (3) ONE_TIME_PRODUCT_REWARDED - A one-time product entitlement was granted to a user through [Play Games Rewards](https://developer.android.com/games/rewards.md.txt). This notification is sent only when you select **Get all notifications for subscriptions and one-time products** in the Google Play Console. If a reward isn't acknowledged within three days, Google Play revokes the entitlement and sends `ONE_TIME_PRODUCT_CANCELED`. |
+| purchaseToken | string | The token provided to the user's device when the user made the purchase or received the reward. |
+| sku | string | The one-time product ID (for example, "sword_001"). |
 
-### Example
+> [!NOTE]
+> **Note:** Play Games Rewards grants don't generate an `orderId` in client [`Purchase`](https://developer.android.com/reference/com/android/billingclient/api/Purchase.md.txt) objects or [`purchases.productsv2.getproductpurchasev2`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.productsv2/getproductpurchasev2) responses. Use `purchaseToken` as your unique identifier, and handle `ONE_TIME_PRODUCT_REWARDED` notifications separately from paid purchase revenue and payer accounting.
+
+For more information about handling Play Games Rewards on your backend and
+testing with Play Billing Lab, see [Handle Play Games Rewards](https://developer.android.com/google/play/billing/lifecycle/one-time.md.txt#rewards)
+and [Test Rewards](https://developer.android.com/games/test-rewards.md.txt).
+
+### Examples
 
 Here's an example of a notification for a new one-time purchase:
 
@@ -135,6 +142,23 @@ Here's an example of a notification for a new one-time purchase:
   {
     "version":"1.0",
     "notificationType":1,
+    "purchaseToken":"PURCHASE_TOKEN",
+    "sku":"my.sku"
+  }
+}
+```
+
+Here's an example of a notification for a Play Games Rewards grant:
+
+```json
+{
+  "version":"1.0",
+  "packageName":"com.some.thing",
+  "eventTimeMillis":"1503349566168",
+  "oneTimeProductNotification":
+  {
+    "version":"1.0",
+    "notificationType":3,
     "purchaseToken":"PURCHASE_TOKEN",
     "sku":"my.sku"
   }

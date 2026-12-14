@@ -288,7 +288,7 @@ To enable Real-time developer notifications for your app, do the following:
 8. Choose which notification types you'd like to receive.
 
    - **Get notifications for subscriptions and all voided purchases** - receive real-time developer notifications related to subscriptions and voided purchases. You won't receive notifications for one-time product purchases.
-   - **Get all notifications for subscriptions and one-time products** - receive notifications for all subscription and voided purchase events. You'll also receive one-time product purchase events, such as `ONE_TIME_PRODUCT_PURCHASED` and `ONE_TIME_PRODUCT_CANCELED`. See [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time.md.txt) to learn more about these purchase events.
+   - **Get all notifications for subscriptions and one-time products** - receive notifications for all subscription and voided purchase events. You'll also receive one-time product events, such as `ONE_TIME_PRODUCT_PURCHASED`, `ONE_TIME_PRODUCT_CANCELED`, and `ONE_TIME_PRODUCT_REWARDED`. See [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time.md.txt) to learn more about these events.
 9. Click **Save changes**.
 
 ### Verifying your configuration
