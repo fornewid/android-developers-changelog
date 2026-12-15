@@ -1,0 +1,273 @@
+diff --git a/docs/topic/performance/sqlite-performance-best-practices.md b/docs/topic/performance/sqlite-performance-best-practices.md
+index 3f4f2bbc..7154776a 100644
+--- a/docs/topic/performance/sqlite-performance-best-practices.md
++++ b/docs/topic/performance/sqlite-performance-best-practices.md
+@@ -124,21 +124,69 @@ after `onCreate` and `onUpgrade`. Even when the schema already exists, these
+ statements still run on every open, and `setVersion` writes to the database
+ file.
+ 
++### Avoid repeated schema version checks
++
++[`SQLiteDatabase.getVersion`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#getVersion()) looks like an in-memory getter, but it runs
++`PRAGMA user_version;` against SQLite on every call. In Android 17 (API level
++37) and lower, Android doesn't keep `PRAGMA` statements in the per-connection
++prepared statement cache, so each `getVersion` call also compiles the pragma
++again.
++
++If you use `SQLiteOpenHelper`, don't call `getVersion` on hot paths.
++`SQLiteOpenHelper` runs `onCreate`, `onUpgrade`, or `onDowngrade` and calls
++`setVersion` before `onOpen` runs, or throws an exception if a read-only
++database has a different version. After the helper opens the database, its
++version matches the constant passed to the helper constructor:
++
++```kotlin
++// Avoid: runs PRAGMA user_version on every call.
++if (db.getVersion() >= 3) {
++    // Use v3 schema.
++}
++
++// Recommended with SQLiteOpenHelper: use the constructor version constant.
++if (AppDatabaseHelper.DATABASE_VERSION >= 3) {
++    // Use v3 schema.
++}
++```
++
++If you open `SQLiteDatabase` directly without `SQLiteOpenHelper`, read
++`getVersion` once right after opening the database, store the value alongside
++the database handle, and clear it when you close the database.
++
++> [!NOTE]
++> **Note:** Keep the schema version in process memory only when a single process owns schema upgrades for that database file. If another process or raw `PRAGMA user_version` statement modifies the file externally, an in-memory value can become stale.
++
+ ### Size the prepared statement cache
+ 
+ Android caches compiled statements for each connection in a least recently
+ used (LRU) cache. The cache holds 25 statements by default, and you can raise
+-it up to [`MAX_SQL_CACHE_SIZE`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#MAX_SQL_CACHE_SIZE) (100) with [`setMaxSqlCacheSize`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#setMaxSqlCacheSize(int)). If a
+-database runs more than 25 distinct statements in its hot paths, the cache
+-thrashes and SQLite compiles the same statements repeatedly.
+-
+-First, [parameterize your queries](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#parameterize-queries). No cache size can help SQL that's built
+-with string concatenation, because each unique literal string becomes a new
+-entry that evicts reusable statements from the cache. Then check the statement
+-cache hits and misses under `POOL STATS` in [`dumpsys meminfo`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#dumpsys-meminfo). For
+-example, a `settings.db` database with 147,921 hits and 89,616 misses has a 38%
+-miss rate. Raising the cache size on a database like this can eliminate most
+-misses while using only a few kilobytes of memory per cached statement.
++it up to [`MAX_SQL_CACHE_SIZE`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#MAX_SQL_CACHE_SIZE) (100) with [`setMaxSqlCacheSize`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#setMaxSqlCacheSize(int)).
++
++Increasing the cache size increases memory cost. Because the cache is per
++connection, a WAL connection pool multiplies cached statement memory across
++active connections, and compiled statements stay allocated until they're evicted
++from the cache or the connection closes. Even so, if a database runs more than
++25 distinct hot queries, keeping a larger cache and retaining more compiled
++statements is better than running an undersized cache that misses and recompiles
++SQL repeatedly.
++
++Before you raise the limit, use the diagnostic tools to inspect what is filling
++the cache rather than following a blanket rule:
++
++1. Check `cache size`, `cache hits`, and `cache misses` under `PER CONNECTION STATS` in [`dumpsys meminfo`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#dumpsys-meminfo). A miss count alone doesn't prove cache thrash, because statements that can't be cached still increment `cache misses` on every lookup. Look for connections whose `cache size` is pinned at the limit of 25 alongside growing `cache misses`, such as `settings.db` in the `dumpsys meminfo` sample.
++2. Run `adb shell dumpsys dbinfo <package-name> -v` and inspect the cached SQL under `Prepared statement cache` in [`dumpsys dbinfo`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#dumpsys-dbinfo) to check for cache misuse before raising the limit:
++   - **Unparameterized literals** : Entries with `numParameters=0` that differ only in literal constants such as `WHERE id=1042` and `WHERE id=1043`. [Parameterize your queries](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#parameterize-queries) with `?` bind arguments because no cache size helps concatenated SQL.
++   - **Variable-length placeholder lists** : Separate cache slots for `IN (?,?)`, `IN (?,?,?)`, `IN (?,?,?,?,?)`, and other list lengths. Batch to a fixed chunk size or use a temporary table so one statement handles all batches.
++   - **Near-duplicate query shapes**: Logically identical queries with minor differences in whitespace, aliases, column order, or dynamically built clauses. Consolidate and share the SQL templates.
++   - **Uncached statements** : `Prepared statement cache` holds only `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `REPLACE`, and, in Android 14 (API level 34) QPR2 and higher, `WITH` statements. Statements that can't be cached, such as `BEGIN`, `COMMIT`, `ROLLBACK`, DDL, and most `PRAGMA` statements, still count as `cache misses` even though they never enter the cache. In Android 17 (API level 37) and lower, `PRAGMA user_version;` from `getVersion` also misses the cache on every call. Inspect uncached statements in `Most recently executed operations` or Perfetto traces instead.
++
++If a connection's `cache size` is at the limit of 25 and
++`adb shell dumpsys dbinfo <package-name> -v` confirms 25 distinct, parameterized
++hot statements, raise the cache size and compare `cache misses` growth and
++memory usage before and after the change. On memory-constrained devices such as
++low-RAM phones or TVs, make this decision per database from measured miss
++reductions rather than raising every helper to 100.
+ 
+ To raise the cache size, override `onConfigure` in your `SQLiteOpenHelper`
+ subclass:
+@@ -334,7 +382,7 @@ database as a `BLOB`. SQLite minimizes file system calls and is
+ [faster than the underlying file system](https://www.sqlite.org/fasterthanfs.html) in some cases.
+ 
+ > [!NOTE]
+-> **Note:** On Android, consider using a file for any data that is several multiples of 4 KB. On Android 15 (API level 35) and higher, calling [`createRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#createRawStatement(java.lang.String)) within an active transaction returns a [`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt) that reads columns directly without `CursorWindow` buffering.
++> **Note:** On Android, consider using a file for any data that is several multiples of 4 KB. On Android 15 (API level 35) and higher, calling [`createRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#createRawStatement(java.lang.String)) within an active transaction returns a [`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt) that reads columns directly without `CursorWindow` buffering. For more information, see [Avoid cursor window overhead on hot reads](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#avoid-cursor-window).
+ 
+ ## Improve query performance
+ 
+@@ -522,6 +570,70 @@ db.rawQuery("""
+ }
+ ```
+ 
++### Avoid cursor window overhead on hot reads
++
++Every `rawQuery` or `query` call returns a `Cursor` backed by a native
++`CursorWindow` buffer that copies row data out of SQLite before app code reads
++it. On hot paths or single-value lookups, allocating and filling `CursorWindow`
++buffers on every query creates avoidable native-heap churn.
++
++On Android 15 (API level 35) and higher, use [`createRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#createRawStatement(java.lang.String)) inside
++an active transaction such as [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) to get a
++[`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt). Prefer `SQLiteRawStatement` for both single-value
++lookups and multi-row or multi-column hot reads. A `SQLiteRawStatement` steps
++rows and reads columns directly from SQLite without `CursorWindow` buffering.
++Parameter indices in bind calls start at 1, whereas column indices in column
++getter calls start at 0.
++
++```kotlin
++db.beginTransactionReadOnly()
++try {
++    db.createRawStatement(
++        "SELECT name FROM Customers WHERE city = ? LIMIT 100"
++    ).use { stmt ->
++        stmt.bindText(1, city)
++        while (stmt.step()) {
++            val name = stmt.getColumnText(0)
++            // Process name
++        }
++    }
++    db.setTransactionSuccessful()
++} finally {
++    db.endTransaction()
++}
++```
++
++On Android 14 (API level 34) and lower, `SQLiteRawStatement` isn't available.
++For single-value queries that return one integer or string, use
++[`compileStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#compileStatement(java.lang.String)) with [`simpleQueryForLong`](https://developer.android.com/reference/android/database/sqlite/SQLiteStatement.md.txt#simpleQueryForLong()) or
++[`simpleQueryForString`](https://developer.android.com/reference/android/database/sqlite/SQLiteStatement.md.txt#simpleQueryForString()), or use `DatabaseUtils.longForQuery` and
++`DatabaseUtils.stringForQuery`. These methods run without allocating a `Cursor`
++or `CursorWindow`, and throw [`SQLiteDoneException`](https://developer.android.com/reference/android/database/sqlite/SQLiteDoneException.md.txt) when a query returns
++zero rows.
++
++For lookups that might not match, wrap the query in a scalar subquery so SQLite
++always returns one row with `NULL` when no row matches, avoiding exception-based
++control flow. With a scalar subquery, `simpleQueryForString` returns `null` for
++SQL `NULL`. For `simpleQueryForLong`, SQL `NULL` converts to `0`, so use
++`COALESCE((SELECT ...), -1)` when you need a distinct sentinel value. Aggregate
++queries such as `SELECT COUNT(*)` and `SELECT EXISTS(...)` always return one
++row.
++
++For example, the following code wraps a lookup in a scalar subquery with
++`simpleQueryForString`:
++
++```kotlin
++fun getNameById(db: SQLiteDatabase, id: Long): String? {
++    return db.compileStatement(
++        // Scalar subquery returns NULL instead of zero rows when unmatched.
++        "SELECT (SELECT name FROM Customers WHERE id = ?)"
++    ).use { stmt ->
++        stmt.bindLong(1, id)
++        stmt.simpleQueryForString()
++    }
++}
++```
++
+ ### Use aggregate functions whenever possible
+ 
+ Use aggregate functions for aggregate results without row data. For example, the
+@@ -545,23 +657,28 @@ db.rawQuery("""
+ ```
+ 
+ To only check whether a matching row exists, use `EXISTS()` to return `0` if a
+-matching row doesn't exist and `1` if one or more rows match:
++matching row doesn't exist and `1` if one or more rows match. Using
++`compileStatement` with `simpleQueryForLong` avoids allocating a `CursorWindow`
++on all API levels. On Android 15 (API level 35) and higher, prefer
++[`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt) as shown in
++[Avoid cursor window overhead on hot reads](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#avoid-cursor-window):
+ 
+ ```kotlin
+-db.rawQuery("""
++val hasCustomer = db.compileStatement("""
+     SELECT EXISTS (
+         SELECT null
+         FROM Customers
+-        WHERE city = 'Paris'
++        WHERE city = ?
+     );
+-    """.trimIndent(),
+-    null
+-).use { cursor ->
+-    if (cursor.moveToFirst() && cursor.getInt(0) == 1) {
+-        // At least one customer from Paris
+-    } else {
+-        // No customers from Paris
+-    }
++    """.trimIndent()
++).use { stmt ->
++    stmt.bindString(1, "Paris")
++    stmt.simpleQueryForLong() == 1L
++}
++if (hasCustomer) {
++    // At least one customer from Paris
++} else {
++    // No customers from Paris
+ }
+ ```
+ 
+@@ -594,20 +711,21 @@ db.rawQuery("""
+ }
+ ```
+ 
+-However, by using `COUNT()`, the database returns only the
+-count:
++However, by using `COUNT()` with `compileStatement` and `simpleQueryForLong`,
++the database returns only the count without allocating a `CursorWindow` on all
++API levels. On Android 15 (API level 35) and higher, prefer
++[`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt) as shown in
++[Avoid cursor window overhead on hot reads](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#avoid-cursor-window):
+ 
+ ```kotlin
+-db.rawQuery("""
++val count = db.compileStatement("""
+     SELECT COUNT(*)
+     FROM Customers;
+-    """.trimIndent(),
+-    null
+-).use { cursor ->
+-    cursor.moveToFirst()
+-    val count = cursor.getInt(0)
+-    // Use count
++    """.trimIndent()
++).use { stmt ->
++    stmt.simpleQueryForLong()
+ }
++// Use count
+ ```
+ 
+ In Android 17 (API level 37) and lower, calling `getCount` right before
+@@ -1082,7 +1200,7 @@ connection pool:
+ 
+ Use these stats to decide what to fix:
+ 
+-- A high miss rate means that SQLite compiles the same statements repeatedly. First, look for SQL that's built with string concatenation and [parameterize it](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#parameterize-queries). If your queries are already parameterized and the per-connection `cache size` is at the limit of 25, [raise the cache size](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#statement-cache).
++- Growing `cache misses` can come from uncacheable statements such as transactions and `PRAGMA` statements, or from SQLite compiling statements repeatedly. Inspect `adb shell dumpsys dbinfo <package-name> -v` for SQL built with string concatenation and [parameterize it](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#parameterize-queries). If your queries are already parameterized and the per-connection `cache size` is at the limit of 25, [raise the cache size](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#statement-cache).
+ - A database path that appears more than once without a `(1)`-style suffix means that your app opened the same file twice. [Open each database once](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#open-once).
+ - A database that your app rarely uses still holds memory while it's open. [Close it when you're done](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#close-idle).
+ 
+@@ -1138,8 +1256,25 @@ Look for the following:
+ - `Most recently executed operations`: the last 20 operations on each connection, with their duration and SQL. Look for patterns such as the same query running in a loop, or many writes in a row outside of a transaction. In Android 15 QPR1 and higher, this list also includes explicit transactions.
+ - `totalLongOperations` and `Operations exceeding 2000ms`: available in Android 15 QPR1 and higher. They show how many operations and transactions took longer than 2 seconds, and list the last 10 of them.
+ - `Acquired connections` and `Connection waiters`: connections that are in use and threads that are waiting for a connection. Waiters indicate contention, such as a long write transaction that blocks other writes.
+-- `Prepared statement cache`: printed with `-v`. Many entries that differ only in literal values point to SQL that's built with string concatenation.
+-- The same path under more than one `Connection pool for` heading means that your app opened the same file twice.
++- `Prepared statement cache`: printed with `-v`, listing each cached statement's
++  parameter count, type, read-only flag, and SQL string. For example:
++
++        Prepared statement cache:
++          0: statementPtr=0x7b4c012400, numParameters=0, type=1, readOnly=true,
++             sql="SELECT name FROM Customers WHERE id=1042"
++          1: statementPtr=0x7b4c012800, numParameters=0, type=1, readOnly=true,
++             sql="SELECT name FROM Customers WHERE id=1043"
++          2: statementPtr=0x7b4c012c00, numParameters=2, type=1, readOnly=true,
++             sql="SELECT name FROM Customers WHERE id IN (?,?)"
++          3: statementPtr=0x7b4c013000, numParameters=5, type=1, readOnly=true,
++             sql="SELECT name FROM Customers WHERE id IN (?,?,?,?,?)"
++
++  Look for `numParameters=0` entries that differ only in literal constants
++  (string concatenation), variable-length `IN (?, ...)` lists consuming multiple
++  slots, or near-duplicate query shapes before you
++  [raise the statement cache size](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#statement-cache).
++- The same path under more than one `Connection pool for` heading means that
++  your app opened the same file twice.
+ 
+ ## Additional resources
+ 

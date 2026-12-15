@@ -1,0 +1,35 @@
+diff --git a/docs/develop/xr/jetpack-xr-sdk/transition-home-space-to-full-space.md b/docs/develop/xr/jetpack-xr-sdk/transition-home-space-to-full-space.md
+index 08516d1f..ea4242be 100644
+--- a/docs/develop/xr/jetpack-xr-sdk/transition-home-space-to-full-space.md
++++ b/docs/develop/xr/jetpack-xr-sdk/transition-home-space-to-full-space.md
+@@ -26,16 +26,7 @@ Full Space to take advantage of spatial and 3D capabilities. When your app has
+ focus, you can transition between these modes by requesting the corresponding
+ space.
+ 
+-## Use `SpaceToggleButton` to switch between Home Space and Full Space
+-
+-To transition between Home Space and Full Space, use the
+-[`SpaceToggleButton`](https://developer.android.com/reference/kotlin/androidx/xr/compose/material3/SpaceToggleButton.composable.md.txt#SpaceToggleButton(androidx.compose.ui.Modifier,androidx.compose.material3.IconToggleButtonColors,kotlin.Function1)) composable from the [Material Design for XR](https://developer.android.com/jetpack/androidx/releases/xr-compose-material3.md.txt)
+-library.
+-
+-This is a composable button that adapts to the current spatial mode and toggles
+-between Full Space and Home Space.
+-
+-## Build a custom transition between Home Space and Full Space
++## Request Home Space or Full Space
+ 
+ If you are using the Jetpack Compose for XR library, request home space or full
+ space using the [`LocalSession`](https://developer.android.com/reference/kotlin/androidx/xr/compose/platform/package-summary.md.txt#LocalSession()) composition local.
+@@ -61,8 +52,10 @@ xrSession.scene.requestHomeSpace()
+ 
+ <br />
+ 
+-Review our [design guidance](https://developer.android.com/design/ui/xr/guides/foundations.md.txt) to learn
+-more about Home Space to Full Space and how to best transition between the two.
++To let users switch modes, call these methods from a standard Material 3 icon
++button, such as an `IconToggleButton` that shows the current mode. Read the
++[design guidance](https://developer.android.com/design/ui/xr/guides/foundations.md.txt) to learn more about Home Space to Full Space and how to
++best transition between the two.
+ 
+ ## Declare the default mode for launch
+ 

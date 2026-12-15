@@ -1,0 +1,84 @@
+diff --git a/docs/build/releases/agp-9-6-0-release-notes.md b/docs/build/releases/agp-9-6-0-release-notes.md
+index 72a240c5..8639fe3a 100644
+--- a/docs/build/releases/agp-9-6-0-release-notes.md
++++ b/docs/build/releases/agp-9-6-0-release-notes.md
+@@ -29,20 +29,20 @@ Here is other compatibility info:
+ 
+ ## Separate default and minimum Kotlin Gradle plugin versions
+ 
+-Starting with AGP 9.6.0-alpha04, AGP separates its default Kotlin Gradle plugin
+-(KGP) version (**2.4.20** ) from its minimum supported KGP version (**2.2.10** ).
++Starting with AGP 9.6, AGP separates its default Kotlin Gradle plugin
++(KGP) version (**2.5.0** ) from its minimum supported KGP version (**2.2.10** ).
+ In its published Gradle module metadata, AGP declares its runtime dependency on
+ KGP using Gradle [rich version constraints](https://docs.gradle.org/current/userguide/dependency_versions.html#sec:rich-version-constraints)
+-with `prefer("2.4.20")` and `reject("(,2.2.10)")`:
++with `prefer("2.5.0")` and `reject("(,2.2.10)")`:
+ 
+-- **Default KGP version (2.4.20)** : If your build doesn't declare a KGP version---for example, when you use [built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt) without applying any Kotlin Gradle plugin---Gradle resolves KGP 2.4.20 automatically.
+-- **Supported KGP range (2.2.10 or higher)**: If your build declares any KGP version of 2.2.10 or higher, including versions lower than the 2.4.20 default (such as 2.2.10 or 2.3.10) or versions higher than 2.4.20, Gradle uses your declared version with built-in Kotlin enabled instead of forcing an upgrade to 2.4.20.
++- **Default KGP version (2.5.0)** : If your build doesn't declare a KGP version---for example, when you use [built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt) without applying any Kotlin Gradle plugin---Gradle resolves KGP 2.5.0 automatically.
++- **Supported KGP range (2.2.10 or higher)**: If your build declares any KGP version of 2.2.10 or higher, including versions lower than the 2.5.0 default (such as 2.2.10 or 2.3.10) or versions higher than 2.5.0, Gradle uses your declared version with built-in Kotlin enabled instead of forcing an upgrade to 2.5.0.
+ - **Unsupported KGP versions (lower than 2.2.10)** : AGP 9.6 rejects KGP versions lower than 2.2.10. If your build or a plugin requests a KGP version lower than 2.2.10, buildscript dependency resolution fails, even if you set `android.builtInKotlin=false` in `gradle.properties`. Gradle's error output lists which plugin or dependency requested the lower version; upgrade that plugin or declare KGP 2.2.10 or higher.
+ 
+ > [!IMPORTANT]
+ > **Important:** If you upgrade from AGP 9.0 through 9.5, the following KGP behavior changes apply:
+ 
+-- **Default KGP moves from 2.2.10 to 2.4.20** : Builds that don't declare a KGP version move from KGP 2.2.10 to 2.4.20. To keep compiling with KGP 2.2.10 (or another supported version), [declare that KGP version
++- **Default KGP moves from 2.2.10 to 2.5.0** : Builds that don't declare a KGP version move from KGP 2.2.10 to 2.5.0. To keep compiling with KGP 2.2.10 (or another supported version), [declare that KGP version
+   explicitly](https://developer.android.com/build/releases/agp-9-6-0-release-notes#specify-kgp-version).
+ - **KGP versions lower than 2.2.10 fail resolution instead of
+   auto-upgrading**: In AGP 9.0 through 9.5, Gradle automatically upgraded KGP versions lower than 2.2.10 to 2.2.10. Starting with AGP 9.6, KGP versions lower than 2.2.10 fail dependency resolution.
+@@ -88,7 +88,7 @@ aligns KGP to that version automatically through
+ `org.jetbrains.kotlin:kotlin-gradle-plugins-bom`.
+ 
+ If you don't use the Android settings plugin or apply other Kotlin Gradle
+-plugins and you want to use a KGP version other than the 2.4.20 default, add
++plugins and you want to use a KGP version other than the 2.5.0 default, add
+ `org.jetbrains.kotlin:kotlin-gradle-plugin` to the `buildscript` block in your
+ top-level build file:
+ 
+@@ -115,16 +115,16 @@ buildscript {
+ Replace `KGP_VERSION` with the KGP version that you want to use, which must be
+ 2.2.10 or higher (for example, `2.2.10` or `2.3.10`). You don't need
+ `version { strictly(...) }` or `android.builtInKotlin=false` to use a supported
+-KGP version lower than the 2.4.20 default.
++KGP version lower than the 2.5.0 default.
+ 
+ ### Considerations when pinning lower KGP versions
+ 
+-If you pin a KGP version lower than the 2.4.20 default, keep the following
++If you pin a KGP version lower than the 2.5.0 default, keep the following
+ Gradle compatibility considerations in mind (see
+ [Compatibility](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#compatibility) for the required Gradle version):
+ 
+-- **Kotlin convention plugins in `buildSrc` or included builds** : Starting with AGP 9.6.0-alpha04, AGP requires Gradle 9.8.2. Gradle 9.8.2 bundles Kotlin 2.4, so `gradleApi()` contains classes with Kotlin 2.4 metadata. Because KGP 2.2.x can read Kotlin metadata only up to version 2.3, Kotlin convention plugins in `buildSrc` or included builds that apply `org.jetbrains.kotlin.jvm` at KGP 2.2.x and compile against `gradleApi()` fail with an incompatible metadata version error. Configure those plugin builds to use KGP 2.3.0 or higher (precompiled script plugins that use Gradle's bundled `kotlin-dsl` plugin are unaffected), even if your Android modules pin KGP 2.2.10.
+-- **Deprecation warnings with `--warning-mode=fail`** : KGP versions lower than 2.3.20 (including 2.2.10 and 2.3.10) call Gradle APIs that are deprecated in Gradle 9.8.2, which causes builds to fail when you run Gradle with `--warning-mode=fail`. To avoid these KGP deprecation warnings, use the default KGP version (2.4.20). Other plugins, such as KSP, might still emit Gradle 9 deprecation warnings independently.
++- **Kotlin convention plugins in `buildSrc` or included builds** : Starting with AGP 9.6.0-alpha09, AGP requires Gradle 9.9.3. Gradle 9.9.3 bundles Kotlin 2.4, so `gradleApi()` contains classes with Kotlin 2.4 metadata. Because KGP 2.2.x can read Kotlin metadata only up to version 2.3, Kotlin convention plugins in `buildSrc` or included builds that apply `org.jetbrains.kotlin.jvm` at KGP 2.2.x and compile against `gradleApi()` fail with an incompatible metadata version error. Configure those plugin builds to use KGP 2.3.0 or higher (precompiled script plugins that use Gradle's bundled `kotlin-dsl` plugin are unaffected), even if your Android modules pin KGP 2.2.10.
++- **Deprecation warnings with `--warning-mode=fail`** : KGP versions lower than 2.3.20 (including 2.2.10 and 2.3.10) call Gradle APIs that are deprecated in Gradle 9.9.3, which causes builds to fail when you run Gradle with `--warning-mode=fail`. To avoid these KGP deprecation warnings, use the default KGP version (2.5.0). Other plugins, such as KSP, might still emit Gradle 9 deprecation warnings independently.
+ 
+ ## Removed runtime version constraint on KSP
+ 
+@@ -137,11 +137,21 @@ independently in your build files without AGP overriding the KSP version or
+ requiring `version { strictly(...) }`.
+ 
+ Because AGP 9.6 no longer upgrades KSP automatically and raises the default KGP
+-version to 2.4.20, projects that declare a Kotlin-prefixed KSP version (such as
++version to 2.5.0, projects that declare a Kotlin-prefixed KSP version (such as
+ `2.2.10-2.0.2`) must upgrade KSP to a version compatible with their KGP version
+ (see [KSP releases](https://github.com/google/ksp/releases)), or
+ [pin KGP](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#specify-kgp-version) to a compatible version.
+ 
++## Deprecated experimental built-in Kotlin plugin
++
++AGP 9.6 deprecates the `com.android.experimental.built-in-kotlin` plugin for
++removal in AGP 10.0. Because [built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt) is
++enabled by default in AGP 9.0 and higher, remove
++`com.android.experimental.built-in-kotlin` from your build files. If you
++temporarily opt out of built-in Kotlin by setting `android.builtInKotlin=false`
++in `gradle.properties`, replace it with `com.android.built-in-kotlin` instead.
++For upcoming removals, see the [AGP 10.0 roadmap](https://developer.android.com/build/releases/gradle-plugin-roadmap.md.txt#agp-10-removed).
++
+ ## Unified coverage and test reports
+ 
+ > [!WARNING]

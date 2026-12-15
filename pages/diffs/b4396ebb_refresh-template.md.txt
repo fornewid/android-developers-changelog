@@ -1,0 +1,28 @@
+diff --git a/docs/training/cars/apps/library/refresh-template.md b/docs/training/cars/apps/library/refresh-template.md
+index 531dae53..0c09e931 100644
+--- a/docs/training/cars/apps/library/refresh-template.md
++++ b/docs/training/cars/apps/library/refresh-template.md
+@@ -4,14 +4,18 @@ url: https://developer.android.com/training/cars/apps/library/refresh-template
+ source: md.txt
+ ---
+ 
+-Your app can request the content of a `Screen` to be invalidated by calling the
+-[`Screen.invalidate`](https://developer.android.com/reference/androidx/car/app/Screen#invalidate()) method. The host subsequently calls back into your
+-app's [`Screen.onGetTemplate`](https://developer.android.com/reference/androidx/car/app/Screen#onGetTemplate()) method to retrieve the template with the new
+-contents.
++> Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
++
++Templates in the Car App Library are immutable snapshots sent to the host.
++When a property or local state variable changes in your `Screen` class, the
++car display doesn't update until you call [`Screen.invalidate`](https://developer.android.com/reference/androidx/car/app/Screen.md.txt#invalidate()). When you
++call `invalidate`, the host calls back into your app's
++[`Screen.onGetTemplate`](https://developer.android.com/reference/androidx/car/app/Screen.md.txt#onGetTemplate()) method to retrieve a new template reflecting the
++updated state.
+ 
+ When refreshing a `Screen`, it's important to understand the specific content
+ in the template that can be updated so the host doesn't count the new template
+-against the template quota. To learn more, see [Template restrictions](https://developer.android.com/training/cars/apps/library/template-restrictions).
++against the template quota. To learn more, see [Template restrictions](https://developer.android.com/training/cars/apps/library/template-restrictions.md.txt).
+ 
+ We recommend that you structure your screens to have a one-to-one mapping
+ between a `Screen` and the type of template it returns through its

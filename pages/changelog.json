@@ -1,5 +1,415 @@
 [
   {
+    "date": "2026-12-15T15:10:57Z",
+    "commit_hash": "b4396ebb",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/skill\" target=\"_blank\">Android Profiler Skill</a>",
+        "path": "agents/skills/profilers/android-profiler/skill.md",
+        "summary": "Updated the Android profiler skill documentation to rename the `perfetto-trace-recording` workflow to `recording`. The workflow description was also expanded to explicitly include emulators as targets and recompositions as a use case for investigation, ensuring better alignment with current profiling capabilities.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/recording/recording\" target=\"_blank\">Recording Android performance data</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/recording/recording.md",
+        "summary": "This new documentation outlines the workflow for capturing traces, heap dumps, and other profiling data using the Android CLI profiler. It provides clear instructions on command setup, recording execution, result validation, and session cleanup.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/recording/references/example-configs/cpu_profile.pftxt.rawcontent\" target=\"_blank\">CPU callstack sampling via traced_perf: periodic stack samples to find hot</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/recording/references/example-configs/cpu_profile.pftxt.rawcontent.md",
+        "summary": "Added an example Perfetto configuration file (`cpu_profile.pftxt`) to demonstrate how to perform CPU callstack sampling using `traced_perf`, `linux.process_stats`, and `linux.ftrace` data sources. This matters because it provides developers with a ready-to-use template for profiling app performance and identifying hot functions.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/recording/references/example-configs/memory_counters.pftxt.rawcontent\" target=\"_blank\">System and per-process memory over time: meminfo/vmstat counters polled</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/recording/references/example-configs/memory_counters.pftxt.rawcontent.md",
+        "summary": "Added a new Perfetto configuration file that defines data sources for tracking system and per-process memory counters, including meminfo, vmstat, process RSS, and low-memory-killer activity.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/recording/references/perfetto\" target=\"_blank\">Recording with Perfetto</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/recording/references/perfetto.md",
+        "summary": "Added a new reference documentation page detailing how to use Perfetto helper scripts and custom configurations for native heap profiling, CPU callstack sampling, and memory tracking on Android.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/workflows/system-trace-analysis/references/compose\" target=\"_blank\">Jetpack Compose in a trace</a>",
+        "path": "agents/skills/profilers/android-profiler/workflows/system-trace-analysis/references/compose.md",
+        "summary": "Updated the Jetpack Compose system trace analysis documentation to specify the exact recording mechanism (`compose.composition` through `recording`) required when per-composable slices are missing due to omitted tracing libraries or settings.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_compose.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai/gemini-nano\" target=\"_blank\">Gemini Nano</a>",
+        "path": "ai/gemini-nano.md",
+        "summary": "The Gemini Nano documentation has been updated to include references to new on-device AI capabilities, specifically adding documentation and CLI instructions for the ML Kit GenAI Embeddings API Android skill. Additionally, internal documentation links were updated to point directly to their markdown counterparts (.md.txt) and a documentation index link was added at the top of the file.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_gemini-nano.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/migrate-to-built-in-kotlin\" target=\"_blank\">Add the following plugin definition</a>",
+        "path": "build/migrate-to-built-in-kotlin.md",
+        "summary": "Updated the default Kotlin Gradle Plugin (KGP) version for Android Gradle Plugin (AGP) 9.6 from 2.4.20 to 2.5.0 across the documentation, including default version constraints, release notes references, and pinning considerations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_migrate-to-built-in-kotlin.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/migrate-to-ksp\" target=\"_blank\">Migrate from kapt to KSP</a>",
+        "path": "build/migrate-to-ksp.md",
+        "summary": "Updated the default Kotlin Gradle plugin version referenced for AGP 9.6 from 2.4.20 to 2.5.0 in the KSP migration guide. This update ensures developers are aware of the new default version and the necessity to manually upgrade KSP or pin KGP accordingly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_migrate-to-ksp.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/agp-9-0-0-release-notes\" target=\"_blank\">Android Gradle plugin 9.0.1 (January 2026)</a>",
+        "path": "build/releases/agp-9-0-0-release-notes.md",
+        "summary": "Updated the release notes documentation for Android Gradle Plugin (AGP) 9.0 to reflect changes planned for AGP 9.6, specifically bumping the default Kotlin Gradle Plugin (KGP) version from 2.4.20 to 2.5.0 in the reference notes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_agp-9-0-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/agp-9-6-0-release-notes\" target=\"_blank\">Android Gradle plugin 9.6.0</a>",
+        "path": "build/releases/agp-9-6-0-release-notes.md",
+        "summary": "Updated the default Kotlin Gradle plugin (KGP) version from 2.4.20 to 2.5.0, bumped the required Gradle version reference to 9.9.3 for convention plugin compatibility details, deprecated the experimental built-in Kotlin plugin in preparation for AGP 10.0, and updated instructions for opting out of built-in Kotlin.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_agp-9-6-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/build/releases/gradle-plugin-roadmap\" target=\"_blank\">Enforce modern DSL and Variant API interfaces exclusively</a>",
+        "path": "build/releases/gradle-plugin-roadmap.md",
+        "summary": "Added the experimental built-in Kotlin plugin (`com.android.experimental.built-in-kotlin`) to the list of deprecated APIs and flags in the Android Gradle Plugin roadmap. This matters for developers because it informs them that the plugin must be removed from build files as built-in Kotlin becomes enabled by default in AGP 9.0 and strictly enforced in AGP 10.0.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_gradle-plugin-roadmap.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/adaptive-apps/guides/xr/build-adaptive-apps-for-xr\" target=\"_blank\">Build adaptive apps for XR</a>",
+        "path": "develop/adaptive-apps/guides/xr/build-adaptive-apps-for-xr.md",
+        "summary": "Updated documentation links to reference specific local Markdown files and refined the adaptation strategies guidance. Specifically, canonical layouts now explicitly recommend using `ListDetailPaneScaffold` and `SupportingPaneScaffold` for Home Space resizing and spatial panels for Full Space, replacing the previous generic Material Design link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_build-adaptive-apps-for-xr.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/compose/spatial-external-surface\" target=\"_blank\">Spatial external surfaces</a>",
+        "path": "develop/xr/jetpack-xr-sdk/compose/spatial-external-surface.md",
+        "summary": "Updated the link for `SpatialExternalSurface` in the documentation to point directly to the correct Kotlin reference page (`androidx/xr/compose/subspace/SpatialExternalSurface.composable.md.txt`) instead of a material design guide, improving navigation and accuracy for developers implementing stereoscopic video content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_spatial-external-surface.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/set-up-sdk\" target=\"_blank\">Set up the Jetpack XR SDK</a>",
+        "path": "develop/xr/jetpack-xr-sdk/set-up-sdk.md",
+        "summary": "Removed references and dependency declarations for the 'Material Design for XR' library (`androidx.xr.compose.material3:material3`) from the Jetpack XR SDK setup documentation and code snippets. This update ensures developers no longer include the deprecated or removed material dependency when configuring their XR projects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_set-up-sdk.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/transition-home-space-to-full-space\" target=\"_blank\">Transition from Home Space to Full Space</a>",
+        "path": "develop/xr/jetpack-xr-sdk/transition-home-space-to-full-space.md",
+        "summary": "The documentation was updated to remove references to the `SpaceToggleButton` component. It now recommends using standard Material 3 components like `IconToggleButton` combined with `LocalSession` or `XRSession` methods to handle transitions between Home Space and Full Space.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_transition-home-space-to-full-space.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/billing\" target=\"_blank\">Integrate the Google Play for Native PC Billing Library into your app</a>",
+        "path": "games/playgames/native-pc/billing.md",
+        "summary": "Updated the billing documentation for Google Play Games on PC to correct the class name from `BillingClientParameters` to `BillingClientParams`, fix typos in product ID examples, and improve the C++ code snippets demonstrating purchase processing without a backend server by passing the `BillingClient` reference correctly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_billing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/unity/billing\" target=\"_blank\">Billing</a>",
+        "path": "games/playgames/native-pc/unity/billing.md",
+        "summary": "Updated the billing documentation to correct a typographical error in the API description by removing mentions of subscriptions, and fixed a syntax error in the C# code snippet by adding the missing generic type parameter to the ProductId list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_billing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/playgames/native-pc/unity/integrity\" target=\"_blank\">Play Integrity</a>",
+        "path": "games/playgames/native-pc/unity/integrity.md",
+        "summary": "Updated the documentation for creating the IntegrityClient in Unity to clarify that developers must explicitly call `Dispose` (such as in `OnDestroy`) to properly release underlying SDK resources, replacing the previous statement that the factory handled disposal automatically.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_integrity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/data/autobackup\" target=\"_blank\">Back up user data with Auto Backup</a>",
+        "path": "identity/data/autobackup.md",
+        "summary": "Updated the `onEstimateFullBackupBytes` method signature in the Auto Backup documentation to include `quotaBytes` and `transportFlags` parameters. This change ensures developers implement the correct method signature when providing estimated backup sizes in Kotlin and Java.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_autobackup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/exoplayer/preloading-media/preloadmanager/concepts\" target=\"_blank\">Preload manager concepts</a>",
+        "path": "media/media3/exoplayer/preloading-media/preloadmanager/concepts.md",
+        "summary": "Updated a documentation link in the ExoPlayer PreloadManager concepts guide to point to the correct anchor (#fetch-play instead of #set-index) for managing the currently playing item's index, ensuring developers are directed to the appropriate section.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_concepts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/transformer/compositionplayer\" target=\"_blank\">Preview Edits with CompositionPlayer</a>",
+        "path": "media/media3/transformer/compositionplayer.md",
+        "summary": "Updated the documentation link for exporting a `Composition` from the old export section anchor to the new create-composition anchor, ensuring users are directed to the correct part of the documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_compositionplayer.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ndk/guides/abis\" target=\"_blank\">Android ABIs</a>",
+        "path": "ndk/guides/abis.md",
+        "summary": "Updated internal documentation links to point to .md.txt files, updated x86 ABI specifications to include SSE4.1, SSE4.2, and POPCNT extensions (aligning with the 32-bit subset of x86-64-v2), and improved code block formatting for build configuration examples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_abis.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/quality/core-value/app-eligibility\" target=\"_blank\">Inline Install API eligibility criteria for apps</a>",
+        "path": "quality/core-value/app-eligibility.md",
+        "summary": "The `app-eligibility.md` documentation has been updated to include new Ad UI requirements for developers using the Inline Install API. Key additions include a new compliance requirement for Ad UI, guidelines ensuring informed user actions (such as mandatory clear close buttons with a minimum 50x50 dp clickable area for obstructing ads), rules against auto-invoking the install experience without a user tap on a call to action, and internal link adjustments pointing to .md.txt resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_app-eligibility.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/debug\" target=\"_blank\">Debug your app</a>",
+        "path": "studio/debug.md",
+        "summary": "The debugging documentation was significantly expanded to include comprehensive guides on configuring debuggable build variants in both Groovy and Kotlin, starting debugging sessions, attaching to running processes, using the Debug window, managing debugger types (Java, Native, Dual), leveraging system logs, and working with various types of breakpoints.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_debug.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/docs\" target=\"_blank\">android docs</a>",
+        "path": "tools/agents/android-cli/commands/docs.md",
+        "summary": "Added a note explaining that agents can retrieve developer.android.com pages directly as Markdown by appending '.md' to the URL or using the 'Accept: text/markdown' HTTP header. This matters because it provides a more efficient way for AI agents to consume documentation without parsing HTML.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_docs.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-cli/commands/docs_fetch\" target=\"_blank\">android docs fetch</a>",
+        "path": "tools/agents/android-cli/commands/docs_fetch.md",
+        "summary": "Added a note to the docs_fetch command documentation explaining that AI agents can now retrieve developer.android.com pages directly in Markdown format by appending '.md' to the URL or by sending the 'Accept: text/markdown' HTTP header. This matters because it allows agents to consume documentation more efficiently without parsing heavy HTML.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_docs_fetch.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/anrs/diagnose-and-fix-anrs\" target=\"_blank\">Diagnose and fix ANRs</a>",
+        "path": "topic/performance/anrs/diagnose-and-fix-anrs.md",
+        "summary": "The documentation was updated to include a new section on inspecting ANR diagnostics programmatically starting in Android 17 (API level 37). It covers retrieving historical ANR details via `ActivityManager.getHistoricalProcessExitReasons()` and `ApplicationExitInfo.getAnrInfo()`, as well as setting up pre-ANR warnings using `ActivityManager.registerAnrWarningListener()` to capture telemetry before an ANR timeout occurs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_diagnose-and-fix-anrs.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/app-memory-budgets\" target=\"_blank\">Set app memory budgets</a>",
+        "path": "topic/performance/memory/app-memory-budgets.md",
+        "summary": "Updated documentation for app memory budgets to clarify that each process state's budget is enforced independently and does not require hierarchical sizing (e.g., background budgets can exceed perceptible or foreground budgets based on working set needs). Added details on build tool validation to catch unreachable or shadowed budgets, and noted that over-budget event payloads now include graduated pressure classifications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_app-memory-budgets.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/sqlite-performance-best-practices\" target=\"_blank\">Best practices for SQLite performance</a>",
+        "path": "topic/performance/sqlite-performance-best-practices.md",
+        "summary": "The SQLite performance best practices documentation was updated to include guidance on avoiding repeated schema version checks via `getVersion()`, detailed instructions on diagnosing and sizing the prepared statement cache, and recommendations for avoiding `CursorWindow` overhead on hot reads using `SQLiteRawStatement` on Android 15+ or `SQLiteStatement` helpers on older versions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_sqlite-performance-best-practices.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/views/sqlite-performance-best-practices-views\" target=\"_blank\">Best practices for SQLite performance (Views)</a>",
+        "path": "topic/performance/views/sqlite-performance-best-practices-views.md",
+        "summary": "Added documentation and code examples on avoiding CursorWindow overhead during SQLite hot reads. The guide introduces `SQLiteRawStatement` for Android 15+ to step rows and read columns directly without buffering, and details using `SQLiteStatement` (`compileStatement`, `simpleQueryForLong`, `simpleQueryForString`) combined with scalar subqueries for efficient single-value lookups and aggregate checks on older API levels.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_sqlite-performance-best-practices-views.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/auto\" target=\"_blank\">Add support for Android Auto to your templated app</a>",
+        "path": "training/cars/apps/auto.md",
+        "summary": "The documentation has been updated to clarify how to configure a mobile app module for Android Auto support and added a new section on sharing Car App Library code across platforms when targeting both Android Auto and Android Automotive OS. This matters because it provides clearer setup instructions and best practices for multi-platform car app development using shared library modules.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_auto.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/automotive-os\" target=\"_blank\">Add support for Android Automotive OS to your templated app</a>",
+        "path": "training/cars/apps/automotive-os.md",
+        "summary": "Updated the Android Automotive OS documentation to reflect modern development practices. Key changes include removing the deprecated package attribute from the manifest example, adding a requirement for mipmap launcher icons, correcting Gradle dependency snippets for shared modules, clarifying where to place the `automotive_app_desc.xml` file, providing guidance on selecting the correct run configuration in Android Studio, and adding a new comparison entry for API key restrictions when managing separate versus combined packages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_automotive-os.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/carappservice-session\" target=\"_blank\">Create your CarAppService and Session</a>",
+        "path": "training/cars/apps/library/carappservice-session.md",
+        "summary": "The documentation was updated to reflect API changes in `CarAppService.onCreateSession` (now taking a `SessionInfo` parameter), introduced guidance on validating incoming host connections using `createHostValidator()`, and added best practices for managing session-scoped resources and handling car configuration changes within the `Session` lifecycle.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_carappservice-session.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/carcontext-class\" target=\"_blank\">CarContext class</a>",
+        "path": "training/cars/apps/library/carcontext-class.md",
+        "summary": "Added a new section detailing how to start another car app using `CarContext.startCarApp`, including instructions for handing off tasks like navigation with `geo:` URIs, handling `HostException`, and lifecycle considerations. Also updated reference links throughout the document to point to local Markdown files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_carcontext-class.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/connection-api\" target=\"_blank\">Connection API</a>",
+        "path": "training/cars/apps/library/connection-api.md",
+        "summary": "The `CarConnection` API documentation has been updated to clarify that `CarConnection` for Android Auto only reports general connection or projection status to a car, rather than indicating whether the specific app is currently active on the car screen. Additionally, the guide now highlights that developers can initialize `CarConnection` not only in the car app's `Session`, but also in the mobile app's UI using tools like `observeAsState` in Jetpack Compose.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_connection-api.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/draw-maps\" target=\"_blank\">Draw maps</a>",
+        "path": "training/cars/apps/library/draw-maps.md",
+        "summary": "Updated the draw-maps guide to include comprehensive instructions and code examples for rendering maps using the Maps SDK for Android with `MapWithContentTemplate` and `NavigationTemplate`, alongside formatting and link fixes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_draw-maps.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/glossary-concepts\" target=\"_blank\">Glossary and concepts</a>",
+        "path": "training/cars/apps/library/glossary-concepts.md",
+        "summary": "The glossary and concepts documentation for the Android for Cars App Library was updated to include a comprehensive introduction to the client-host architecture, explaining the roles of the client app, host, CarAppService, Session, and Screen components along with an architectural diagram. Additionally, technical references and links were updated, such as adding the SessionInfo parameter to onCreateSession, clarifying the Google Automotive App Host system app description, and correcting documentation links for the Screen stack.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_glossary-concepts.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/lifecycles\" target=\"_blank\">CarAppService, Session, and Screen lifecycles</a>",
+        "path": "training/cars/apps/library/lifecycles.md",
+        "summary": "The `lifecycles.md` documentation has been updated to include a documentation index link, convert reference links to local markdown targets, restructure headings, and add explicit guidance on how to observe and manage resources using `Session` and `Screen` lifecycles. This matters because it provides developers with clearer, more actionable best practices for resource management and state synchronization in Android for Cars applications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_lifecycles.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/refresh-template\" target=\"_blank\">Refresh the contents of a template</a>",
+        "path": "training/cars/apps/library/refresh-template.md",
+        "summary": "Updated the Car App Library refresh template documentation to clarify that templates are immutable snapshots and explicitly explain how calling `Screen.invalidate` triggers `Screen.onGetTemplate` to update the car display. Additionally, internal documentation links were updated to reference local markdown files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_refresh-template.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/screen-navigation\" target=\"_blank\">Implement screen navigation</a>",
+        "path": "training/cars/apps/library/screen-navigation.md",
+        "summary": "Added a concrete example and an architectural diagram illustrating how the `ScreenManager` class handles screen navigation stacks by pushing and popping screens in Android for Cars apps.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_screen-navigation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/set-up-project\" target=\"_blank\">Set up your project</a>",
+        "path": "training/cars/apps/library/set-up-project.md",
+        "summary": "The documentation was updated to detail the four distinct Car App Library artifacts and provide a recommended multi-module project structure for apps targeting both Android Auto and Android Automotive OS. Additionally, it clarifies the usage, requirements, and exception handling associated with the `androidx.car.app.minCarApiLevel` manifest declaration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_set-up-project.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/template-restrictions\" target=\"_blank\">Template restrictions</a>",
+        "path": "training/cars/apps/library/template-restrictions.md",
+        "summary": "The car app template restrictions documentation was updated to include specific refresh guidelines for the `MapWithContentTemplate`, add a reference to the LLM index file, convert reference links to local markdown targets, and refine terminology from 'quota' to 'limit'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_template-restrictions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/navigation\" target=\"_blank\">Build a navigation app</a>",
+        "path": "training/cars/apps/navigation.md",
+        "summary": "The navigation documentation was updated to add guidance on using the Maps SDK for Android with `MapWithContentTemplate`, and several internal links were fixed or updated to point to more specific documentation pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_navigation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/poi\" target=\"_blank\">Build a point of interest app</a>",
+        "path": "training/cars/apps/poi.md",
+        "summary": "The POI app documentation has been updated to restructure the sections on template access and usage. It adds a dedicated section for building with `MapWithContentTemplate`, detailing how to render maps using the Maps SDK for Android and clarifying that developers must draw markers directly on their map renderer rather than using `Place` metadata pins.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_poi.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/weather\" target=\"_blank\">Build a weather app</a>",
+        "path": "training/cars/apps/weather.md",
+        "summary": "The documentation for building weather apps for cars was updated to improve clarity and formatting. Changes include wrapping code snippets in proper Markdown code blocks, updating internal links to point to local markdown files, adding a reference to the Maps SDK for Android for rendering maps with the `MapWithContentTemplate`, and providing a link to the documentation index.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_weather.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/platforms/automotive-os/google-play/google-services\" target=\"_blank\">Google Play services for cars with Google built-in</a>",
+        "path": "training/cars/platforms/automotive-os/google-play/google-services.md",
+        "summary": "Updated the Google Play services availability table for Android Automotive OS by replacing full reference URLs with concise package names and adding a new entry for the Maps SDK for Android with relevant developer guidelines and limitations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_google-services.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/testing/dhu\" target=\"_blank\">The display name following the colon can be whatever you like.</a>",
+        "path": "training/cars/testing/dhu.md",
+        "summary": "Updated internal documentation links to point to .md.txt files and formatted code and configuration blocks using proper Markdown syntax (such as ```bash and ```ini) across the Desktop Head Unit (DHU) guide.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_dhu.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/testing/emulator\" target=\"_blank\">Test using the Android Automotive OS emulator</a>",
+        "path": "training/cars/testing/emulator.md",
+        "summary": "Updated documentation for Android Automotive OS emulator system images. The changes include adding references to an llms.txt index, updating various internal links with `.md.txt` extensions, adding a note about testing the Maps SDK for Android using Google Play system images, and updating the availability status of older system images from Android Studio preview to stable.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_emulator.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/whats-new\" target=\"_blank\">What's new</a>",
+        "path": "training/cars/whats-new.md",
+        "summary": "Updated the Android for Cars 'whats-new' documentation to include recent December 2026 updates, highlighting the availability of the Maps SDK for Android on Android Automotive OS with Google built-in, new API 36.1 (Android 16) emulator images, and corresponding link adjustments across various car app development guides.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_whats-new.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/testing/espresso/multiprocess\" target=\"_blank\">Multiprocess Espresso</a>",
+        "path": "training/testing/espresso/multiprocess.md",
+        "summary": "This update cleans up documentation links in the Multiprocess Espresso guide by converting absolute URLs for reference elements (such as targetProcesses and AndroidJUnitRunner) into clean relative links or standard anchor references, and adds a link to the documentation index for LLMs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b4396ebb_multiprocess.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-14T15:11:23Z",
     "commit_hash": "baa535fc",
     "entries": [

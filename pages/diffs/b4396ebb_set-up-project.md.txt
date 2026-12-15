@@ -1,0 +1,126 @@
+diff --git a/docs/training/cars/apps/library/set-up-project.md b/docs/training/cars/apps/library/set-up-project.md
+index 5f8db9f6..5edd793f 100644
+--- a/docs/training/cars/apps/library/set-up-project.md
++++ b/docs/training/cars/apps/library/set-up-project.md
+@@ -6,18 +6,41 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
+ 
+-This page describes how to install the Car App library and how to configure
+-the manifest file for your app.
++This page describes the Car App Library artifacts, how to organize a shared
++multi-module project, and how to configure the manifest file for your app.
+ 
+-## Install the Car App library
++## Install the Car App Library
+ 
+ To add the library to your app, see the Jetpack library [release page](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#declaring_dependencies).
++The library is split into four artifacts so you include only what each module
++needs:
++
++- `androidx.car.app:app`: Core library classes, templates, and APIs shared across both Android Auto and Android Automotive OS.
++- `androidx.car.app:app-projected`: Optional Android Auto-specific APIs for mobile apps.
++- `androidx.car.app:app-automotive`: Android Automotive OS-specific components such as `CarAppActivity`, required in your automotive module.
++- `androidx.car.app:app-testing`: Auxiliary classes that you can use to validate your app's performance in a test environment. See [Review the testing library](https://developer.android.com/training/cars/apps/library/test-library.md.txt).
+ 
+ > [!IMPORTANT]
+ > **Important:** When depending on alpha and beta releases of the library, take extra caution when using newly introduced or experimental APIs. Specifically, new APIs in alpha releases and APIs that are annotated as experimental can change---and potentially break---your app when the hosts are updated. **We strongly
+ > recommend that you don't refer to these categories of APIs in your production
+ > APKs.**
+ 
++## Structure a multi-module project
++
++If your app targets both Android Auto and Android Automotive OS, we recommend
++that you keep your Car App Library code in a shared Android library module
++(for example, `:common:car-app-service` with `minSdk = 23`) that both your
++`:app` (mobile) and `:automotive` (`minSdk = 29`) modules depend on. Keep domain
++models and repositories in a separate shared module, such as `:common:data`.
++![Module dependency graph showing app depending on common:car-app-service and common:data, automotive depending on common:car-app-service, and common:car-app-service depending on common:data.](https://developer.android.com/static/training/cars/images/cal-multi-module-dependencies.png) **Figure 1.** Multi-module layout for sharing Car App Library code and resources between Android Auto and Android Automotive OS.
++
++Using Gradle manifest merging, the build system automatically combines
++declarations from `:common:car-app-service` (such as your `<service>`,
++permissions, and `minCarApiLevel`) into both platform APKs, while
++platform-specific modules only declare their own platform metadata (such as
++`com.google.android.gms.car.application` in `:app` and `CarAppActivity` in
++`:automotive`).
++
+ ## Configure your app's manifest files
+ 
+ Before you can create your car app, you must configure your app's
+@@ -50,7 +73,7 @@ interest app in your manifest:
+     </service>
+ 
+     ...
+-<application>
++</application>
+ ```
+ 
+ > [!CAUTION]
+@@ -96,14 +119,14 @@ For detailed descriptions of each category and the criteria required to qualify
+ for a category, see [Android app quality for cars](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt).
+ 
+ > [!NOTE]
+-> **Note:** The car app category isn't tied to the [category you choose for listing your app in Google Play](https://support.google.com/googleplay/android-developer/answer/9859673), which is used to help users discover the most relevant apps in the Play Store.
++> **Note:** The car app category isn't tied to the [category you choose for listing your app in Google Play](https://support.google.com/googleplay/android-developer/answer/9859673), which is used to help users discover the most relevant apps in the Google Play Store.
+ 
+ ### Specify the app name and icon
+ 
+-To represent your app in the system UI, `carPermissionActivityLayout` must
+-specify an app name and an icon for the host. Use the [`label`](https://developer.android.com/guide/topics/manifest/service-element.md.txt#label) and
+-[`icon`](https://developer.android.com/guide/topics/manifest/service-element.md.txt#icon) attributes of your [`CarAppService`](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt) to specify the app name and
+-icon used by the host to represent your app:
++To represent your app in the system UI, you must specify an app name and an
++icon for the host. Use the [`label`](https://developer.android.com/guide/topics/manifest/service-element.md.txt#label) and [`icon`](https://developer.android.com/guide/topics/manifest/service-element.md.txt#icon) attributes of your
++[`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt) to specify the app name and icon used by the host to
++represent your app:
+ 
+ ```xml
+ ...
+@@ -129,7 +152,7 @@ To set a custom theme for your car app:
+    ```xml
+    <meta-data
+        android:name="androidx.car.app.theme"
+-       android:resource="@style/MyCarAppTheme />
++       android:resource="@style/MyCarAppTheme" />
+    ```
+ 2. Declare your [style resource](https://developer.android.com/guide/topics/resources/style-resource.md.txt) to set the attributes for your custom car
+    app theme:
+@@ -156,25 +179,29 @@ and component styling, see [Customize your app](https://developer.android.com/tr
+ 
+ ### Car App API level
+ 
+-The Car App Library defines its own API levels so that you can know which
+-library features are supported by the template host on a vehicle.
+-To retrieve the highest Car App API level supported by a host, use the
+-[`getCarAppApiLevel`](https://developer.android.com/reference/androidx/car/app/CarContext.md.txt#getCarAppApiLevel())
+-method.
+-
+-Declare the minimum Car App API level supported by your app in your
+-`AndroidManifest.xml` file:
++The Car App Library defines its own API levels, independent of the Android OS
++API level, to represent the contract between your app and the template host on a
++vehicle. Because hosts update independently of your app, your manifest must
++declare the minimum Car App API level your app requires to run:
+ 
+ ```xml
+ <manifest ...>
+     <application ...>
+         <meta-data
+             android:name="androidx.car.app.minCarApiLevel"
+-            android:value="1"/>
++            android:value="7"/>
+     </application>
+ </manifest>
+ ```
+ 
++> [!IMPORTANT]
++> **Important:** If you omit `androidx.car.app.minCarApiLevel` from your manifest, the Car App Library throws an `IllegalArgumentException` when the host binds to your `CarAppService`. Set the value to the highest `@RequiresCarApi` level your app depends on unconditionally. For example, set the value to `7` when using `MapWithContentTemplate` or `Header` setters on `ListTemplate.Builder` and `PaneTemplate.Builder`.
++
++To take advantage of newer features only when the connected host supports them
++while still supporting older hosts, keep `minCarApiLevel` at your minimum
++baseline and check [`carContext.carAppApiLevel`](https://developer.android.com/reference/androidx/car/app/CarContext.md.txt#getCarAppApiLevel()) at runtime before calling
++higher-level APIs.
++
+ For details about maintaining backward compatibility and declaring
+ the minimum API level required to use a feature, see the documentation for the
+ [`RequiresCarApi`](https://developer.android.com/reference/androidx/car/app/annotations/RequiresCarApi.md.txt) annotation. For a definition of which API
