@@ -4,13 +4,15 @@ url: https://developer.android.com/training/cars/testing/dhu
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/cars/testing/llms.txt
+
 The Desktop Head Unit (DHU) lets your development machine emulate an Android
 Auto head unit so that you can run and test Android Auto apps. The DHU runs on
 Windows, macOS, and Linux systems.
 
 After you've installed the DHU, you can test your Android Auto apps by
 connecting your mobile device to it using one of the supported connection
-mechanisms described in [Run the DHU](https://developer.android.com/training/cars/testing/dhu#running-dhu).
+mechanisms described in [Run the DHU](https://developer.android.com/training/cars/testing/dhu.md.txt#running-dhu).
 
 > [!NOTE]
 > **Note:** If you are testing on a mobile device running Android 10 (API level 29) or higher, you need to sign in to the Google Play Store and update the Android Auto app before running the DHU for the first time. If you are building a media app, you can also test your media session implementation using the [Media Controller
@@ -23,10 +25,10 @@ To report bugs or request features related to the DHU, use the
 
 To install the DHU on your development machine:
 
-1. Enable developer mode on a mobile device running Android 9 (API level 28) or higher, as described in [Configure on-device developer options](https://developer.android.com/studio/debug/dev-options).
+1. Enable developer mode on a mobile device running Android 9 (API level 28) or higher, as described in [Configure on-device developer options](https://developer.android.com/studio/debug/dev-options.md.txt).
 2. Compile and install your app on the device.
 3. Install [Android Auto](https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead) on the device. If Android Auto is already installed, make sure that you are using the latest version.
-4. In Android Studio, open the [SDK Manager](https://developer.android.com/studio/intro/update#sdk-manager) and navigate to the **SDK
+4. In Android Studio, open the [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) and navigate to the **SDK
    Tools** tab, then download the **Android Auto Desktop Head Unit Emulator**
    package.
 
@@ -37,7 +39,9 @@ To install the DHU on your development machine:
 5. On Linux or macOS systems, run the following command in that directory to
    make the DHU binary executable:
 
-    chmod +x ./desktop-head-unit
+```bash
+chmod +x ./desktop-head-unit
+```
 
 > [!NOTE]
 > **Note:** The DHU includes a `libusb` library, which is downloaded to the same directory. This library should stay in the same location as the DHU executable for it to run properly.
@@ -48,7 +52,9 @@ If you are running DHU version 2.x on a Linux system, you need to install some
 additional libraries. The DHU binary depends on `GLIBC` version 2.32 or later.
 You can check the `GLIBC` version of your system by running this command:
 
-    ldd --version
+```bash
+ldd --version
+```
 
 If the version is lower than 2.32, update `GLIBC` to 2.32 or later, which might
 require you to upgrade the OS to a version that is compatible with `GLIBC` 2.32
@@ -59,33 +65,39 @@ procedure varies depending on your Linux distribution. For example, on
 Debian-derived Linux distributions, you can install the libraries with this
 command:
 
-    sudo apt-get install libc++1 libc++abi1
+```bash
+sudo apt-get install libc++1 libc++abi1
+```
 
 ### Install pre-release versions of the DHU
 
 To get access to pre-release versions of the DHU, you can either use a [preview
-version of Android Studio](https://developer.android.com/studio/preview/install-preview) or [change the update channel](https://developer.android.com/studio/preview/install-preview#change_your_update_channel) of your existing
+version of Android Studio](https://developer.android.com/studio/preview/install-preview) or [change the update channel](https://developer.android.com/studio/preview/install-preview.md.txt#change_your_update_channel) of your existing
 Android Studio installation to the beta channel.
 
 ## Run the DHU
 
 After you install the DHU, you can test your Android Auto apps by connecting
 your mobile device and workstation over USB. Run the DHU by connecting your
-mobile device to a development machine using either the [Accessory Mode](https://developer.android.com/training/cars/testing/dhu#connection-aoap)
-(recommended for DHU 2.x), or [ADB Tunneling](https://developer.android.com/training/cars/testing/dhu#connection-adb).
+mobile device to a development machine using either the [Accessory Mode](https://developer.android.com/training/cars/testing/dhu.md.txt#connection-aoap)
+(recommended for DHU 2.x), or [ADB Tunneling](https://developer.android.com/training/cars/testing/dhu.md.txt#connection-adb).
 
 ### Connect using Accessory Mode
 
 Android Auto supports connecting to DHU version 2.x with the [Android Open
 Accessory (AOA)](https://source.android.com/devices/accessories/protocol) protocol, using the following command:
 
-    ./desktop-head-unit --usb
+```bash
+./desktop-head-unit --usb
+```
 
 By default, the DHU scans through the list of available USB devices and attempts
 to connect to the first compatible one. To target a specific device, include the
 device ID as part of the `--usb` command, as follows:
 
-    ./desktop-head-unit --usb=[DEVICE_ID]
+```bash
+./desktop-head-unit --usb=[DEVICE_ID]
+```
 
 > [!NOTE]
 > **Note:** On Windows, this feature might require installation of the `WinUSB` driver against your mobile device and might interfere with the ADB connection. If the DHU fails to discover and connect to the mobile device, try running `adb kill-server` before starting the DHU or using the alternate connection method in the following section.
@@ -96,7 +108,7 @@ This method requires setting up a connection to the Android Auto head unit
 server over [Android Debug Bridge (`adb`)](https://developer.android.com/studio/command-line/adb). Follow these steps to set up
 tunneling and run the DHU:
 
-1. [Enable Android Auto developer mode](https://developer.android.com/training/cars/testing#developer-mode) if it is not already.
+1. [Enable Android Auto developer mode](https://developer.android.com/training/cars/testing.md.txt#developer-mode) if it is not already.
 2. If the head unit server is not already running, open the overflow menu and
    select **Start head unit server**, as shown in figure 1.
 
@@ -122,21 +134,24 @@ tunneling and run the DHU:
    number on the mobile device. This configuration lets the DHU connect to the
    head unit server running on the mobile device over a TCP socket.
 
-       adb forward tcp:5277 tcp:5277
-
+   ```bash
+   adb forward tcp:5277 tcp:5277
+   ```
 7. Start the DHU by running the command `desktop-head-unit.exe` on Windows, or
    `./desktop-head-unit` on macOS or Linux, from the
    `SDK_LOCATION/extras/google/auto/` directory:
 
-       cd SDK_LOCATION/extras/google/auto
-       desktop-head-unit.exe # Windows
-       ./desktop-head-unit # macOS or Linux
+   ```bash
+   cd SDK_LOCATION/extras/google/auto
+   desktop-head-unit.exe # Windows
+   ./desktop-head-unit # macOS or Linux
+   ```
 
 ![DHU running on a development machine](https://developer.android.com/static/images/training/cars/android-auto-dhu.png) DHU running on a development machine.
 
 1. If this is the first time you are connecting the mobile device to the DHU, check the mobile device's screen to accept the terms of service and adjust permission settings as needed.
 
-After the DHU has started, you can use [DHU console commands](https://developer.android.com/training/cars/testing/dhu#dhu-commands) to run and
+After the DHU has started, you can use [DHU console commands](https://developer.android.com/training/cars/testing/dhu.md.txt#dhu-commands) to run and
 test your app.
 
 ### Command-line options
@@ -145,17 +160,21 @@ By default, the head unit server connects over port 5277. To override the host
 or port, use the `--adb=<[localhost:]port>` flag, as shown in the following
 example:
 
-    ./desktop-head-unit --adb=5999
+```bash
+./desktop-head-unit --adb=5999
+```
 
 By default, the DHU emulates an Android Auto-compatible head unit with a
 touchscreen user interface. Simulate user touches by clicking the DHU with a
 mouse. To emulate head units that use a rotary controller for input, you can use
 the `-i rotary` flag, as shown in the following example:
 
-    ./desktop-head-unit -i controller
+```bash
+./desktop-head-unit -i controller
+```
 
 When the DHU is in rotary-controller mode, you can use keyboard shortcuts to
-simulate controller operations. See the [Rotary controller](https://developer.android.com/training/cars/testing/dhu#test-rotary) section for more
+simulate controller operations. See the [Rotary controller](https://developer.android.com/training/cars/testing/dhu.md.txt#test-rotary) section for more
 details. In rotary controller mode, the DHU ignores mouse clicks. You must
 operate Android Auto with the simulated rotary-controller operations.
 
@@ -163,7 +182,7 @@ Other command-line options for DHU are listed in the following table:
 
 | Option | Description |
 |---|---|
-| `-c`, `--config=FILE` | Use the specified configuration `.ini` file. Refer to the [Configure the DHU](https://developer.android.com/training/cars/testing/dhu#configure-dhu) section for more details. |
+| `-c`, `--config=FILE` | Use the specified configuration `.ini` file. Refer to the [Configure the DHU](https://developer.android.com/training/cars/testing/dhu.md.txt#configure-dhu) section for more details. |
 | `-i`, `--input=INPUT` | Use specified input mode, one of: `touch`, `rotary`, or `hybrid`. |
 | `-a`, `--adb=HOSTPORT` | Use ADB transport. Optional `host:port` or `port`. Defaults to port 5277. |
 | `-a`, `--usb=DEVICE_ID` | Use USB AOA transport. Optional `DEVICE_ID`. |
@@ -189,11 +208,11 @@ commands can be run on the same line by separating them with `;`.
 | `sleep [seconds]` |   | Sleep for one second. If a delay is specified, sleep that many `seconds`. This can be used for scripting the head unit with `./desktop-head-unit < script.txt` in, for example, a CI environment. |
 | `screenshot filename.png` |   | Save a screenshot to `filename.png.` |
 | `licenses` |   | Display licenses of libraries used in the DHU. |
-| `keycode keycode` |   | Send <var translate="no">keycode</var>, one of the names listed in the [Keycodes](https://developer.android.com/training/cars/testing/dhu#test-keycodes) section. |
+| `keycode keycode` |   | Send <var translate="no">keycode</var>, one of the names listed in the [Keycodes](https://developer.android.com/training/cars/testing/dhu.md.txt#test-keycodes) section. |
 
 ### Touch and touchpad
 
-When touch or touchpad is [enabled](https://developer.android.com/training/cars/testing/dhu#input-configuration), clicking in the display window, for
+When touch or touchpad is [enabled](https://developer.android.com/training/cars/testing/dhu.md.txt#input-configuration), clicking in the display window, for
 touch, or touchpad window, for touchpad, registers as a touch event.
 
 For touch, simulate multi-touch by right-clicking the first finger location,
@@ -211,7 +230,7 @@ focus.
 
 ### Rotary controller
 
-The DHU has rotary controller support. When it is [enabled](https://developer.android.com/training/cars/testing/dhu#input-configuration), the following
+The DHU has rotary controller support. When it is [enabled](https://developer.android.com/training/cars/testing/dhu.md.txt#input-configuration), the following
 actions are supported:
 
 - Clicking up, down, left, and right on the D-pad
@@ -264,7 +283,9 @@ commands are included with the DHU. These sound files are located in the
 
 To run an individual `.wav` file in the DHU prompt, use the following command:
 
-    mic play /path/to/filename.wav
+```bash
+mic play /path/to/filename.wav
+```
 
 The following table lists other microphone-related commands:
 
@@ -279,7 +300,7 @@ The following table lists other microphone-related commands:
 
 The DHU supports simulating changes in the vehicle's sensor data with the
 following commands. To mock sensor data and send it to Android Auto, the
-corresponding sensors must be enabled with the [configuration](https://developer.android.com/training/cars/testing/dhu#sensor-configuration) `.ini` used
+corresponding sensors must be enabled with the [configuration](https://developer.android.com/training/cars/testing/dhu.md.txt#sensor-configuration) `.ini` used
 file when starting the DHU.
 
 | Command | Description |
@@ -343,42 +364,48 @@ This can be enabled using the `instrumentcluster` entry in the `[general]`
 section of the configuration file, or by the `navcluster` or `phonecluster`
 entries to control each feature separately.
 
-    [general]
-    ...
-    instrumentcluster = true
+```ini
+[general]
+...
+instrumentcluster = true
+```
 
 ### Cluster Display
 
 Some vehicles have cluster displays capable of displaying rich visual
 information such as map tiles. Starting with version 2.1 of the DHU (currently
-available using the [Android Studio Beta update channel](https://developer.android.com/studio/preview/install-preview#change_your_update_channel) ), you can emulate
+available using the [Android Studio Beta update channel](https://developer.android.com/studio/preview/install-preview.md.txt#change_your_update_channel) ), you can emulate
 such a display on your development machine.
 
 This can be done using a configuration file with a cluster `[display]` section.
-`[display]` sections support the same [video configuration options](https://developer.android.com/training/cars/testing/dhu#video-configuration) as the
+`[display]` sections support the same [video configuration options](https://developer.android.com/training/cars/testing/dhu.md.txt#video-configuration) as the
 main display configured in the `[general]` section of the file.
 ![](https://developer.android.com/static/images/training/cars/dhu_main.png) **Figure 3.** The main screen when running the DHU with a secondary cluster display. ![](https://developer.android.com/static/images/training/cars/dhu_cluster.png) **Figure 4.** The cluster screen when running the DHU with a secondary cluster display.
 
-    ...
+```ini
+...
 
-    # The display name following the colon can be whatever you like.
-    [display:cluster]
-    # Setting the displaytype as cluster is what lets the DHU know how to handle it.
-    displaytype = cluster
-    resolution = 800x480
-    dpi = 160
-    ...
+# The display name following the colon can be whatever you like.
+[display:cluster]
+# Setting the displaytype as cluster is what lets the DHU know how to handle it.
+displaytype = cluster
+resolution = 800x480
+dpi = 160
+...
+```
 
 This configuration can either be added directly to an existing `.ini` file or
 you can reuse it by putting it in a separate file and passing multiple
 configuration files when launching the DHU. When using multiple configuration
 files, later definitions of a given value override earlier ones.
 
-    # Launch your landscape configuration with your cluster display configuration
-    ./desktop-head-unit -c landscape.ini -c cluster.ini
+```bash
+# Launch your landscape configuration with your cluster display configuration
+./desktop-head-unit -c landscape.ini -c cluster.ini
 
-    # Launch the portait configuration with the same cluster display configuration
-    ./desktop-head-unit -c portrait.ini -c cluster.ini
+# Launch the portait configuration with the same cluster display configuration
+./desktop-head-unit -c portrait.ini -c cluster.ini
+```
 
 ### Media Playback Status
 
@@ -388,9 +415,11 @@ status, such as what track is playing.
 
 This can be enabled using the `playbackstatus` entry in the `[general]` section.
 
-    [general]
-    ...
-    playbackstatus = true
+```ini
+[general]
+...
+playbackstatus = true
+```
 
 ### Keycodes
 
@@ -398,7 +427,9 @@ The DHU provides a set of default keycodes that simulates the set of shortcut
 buttons that are commonly available in vehicles. For example, the `home` keycode
 can be triggered in the DHU prompt as follows:
 
-    keycode home
+```bash
+keycode home
+```
 
 The following table lists other available keycodes:
 
@@ -430,16 +461,18 @@ You can also specify a configuration file to load using the `-c` flag:
 
 The following snippet shows a sample configuration:
 
-    [general]
-    touch = true
-    touchpad = false
-    controller = false
-    instrumentcluster = false
-    resolution = 800x480
-    dpi = 160
-    framerate = 30
-    fueltypes = unleaded,electric,hydrogen
-    evconnectors = supercharger
+```ini
+[general]
+touch = true
+touchpad = false
+controller = false
+instrumentcluster = false
+resolution = 800x480
+dpi = 160
+framerate = 30
+fueltypes = unleaded,electric,hydrogen
+evconnectors = supercharger
+```
 
 Sample configuration files that demonstrate different head unit settings you can
 test against are under the
@@ -476,19 +509,23 @@ and a 60 px margin on the top and bottom.
 
 The following example configuration emulates a typical 6-inch screen (750x450):
 
-    [general]
-    ...
-    resolution = 800x480
-    marginwidth = 50
-    marginheight = 30
+```ini
+[general]
+...
+resolution = 800x480
+marginwidth = 50
+marginheight = 30
+```
 
 And the following example configuration emulates a very wide screen:
 
-    [general]
-    ...
-    resolution = 1280x720
-    marginwidth = 0
-    marginheight = 220
+```ini
+[general]
+...
+resolution = 1280x720
+marginwidth = 0
+marginheight = 220
+```
 
 The following table lists other video configuration options:
 
@@ -511,18 +548,20 @@ The following table lists other video configuration options:
 
 To mock sensor data and send it to Android Auto, the corresponding sensors must
 be enabled using the following options. If a sensor is not enabled, any data
-sent for that sensor using the [DHU commands](https://developer.android.com/training/cars/testing/dhu#sensors) is ignored. This configuration
+sent for that sensor using the [DHU commands](https://developer.android.com/training/cars/testing/dhu.md.txt#sensors) is ignored. This configuration
 must be put in a `[sensors]` section, not in the `[general]` section used for
 most other config.
 
-    [general]
-    touch = true
-    ...
+```ini
+[general]
+touch = true
+...
 
-    [sensors]
-    location = true
-    fuel = true
-    ...
+[sensors]
+location = true
+fuel = true
+...
+```
 
 | Name | Default | Type | Description |
 |---|---|---|---|
@@ -562,7 +601,17 @@ Sometimes the DHU shows a blank screen when first connected. You can work around
 this by doing the following:
 
 1. Close the DHU.
-2. Follow step 5 described in [Run the DHU](https://developer.android.com/training/cars/testing/dhu#connection-adb) to stop and restart the Head Unit Server.
+2. Follow step 5 described in [Run the DHU](https://developer.android.com/training/cars/testing/dhu.md.txt#connection-adb) to stop and restart the Head Unit Server.
 3. Start the DHU again.
 4. Grant any additional permissions requested on the phone screen. The DHU might shut down once more.
 5. Restart the DHU if necessary.
+
+### Debug Car App Library errors in Logcat
+
+When your Car App Library app crashes or displays an error screen in the DHU
+(for example, due to a missing manifest permission, an unsupported template
+combination, or exceeding the template step quota), open **Logcat** in Android
+Studio and filter by `package:mine` to inspect exceptions thrown by your app
+process. If the host rejects a template or fails to bind to your service, clear
+the package filter temporarily and search for `CarApp` in Logcat to view
+host-side validation errors.

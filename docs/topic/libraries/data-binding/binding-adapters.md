@@ -491,10 +491,6 @@ example:
    android:layout_height="wrap_content"/>
 ```
 
-<br />
-
-<br />
-
 ## Additional resources
 
 To learn more about data binding, see the following resources.

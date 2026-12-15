@@ -21,7 +21,7 @@ work.
 
 For this reason, don't use the Data Layer API as the
 primary way to communicate with a network. Instead, follow the
-[same pattern as a mobile app, with some minor differences](https://developer.android.com/training/wearables/data-layer/network-access).
+[same pattern as a mobile app, with some minor differences](https://developer.android.com/training/wearables/data/network-communication.md.txt).
 
 
 You normally don't implement [`DataItem`](https://developers.google.com/android/reference/com/google/android/gms/wearable/DataItem.html)
@@ -36,7 +36,7 @@ directly. Instead, you do the following:
 When requesting data items, the system returns objects that properly implement the
 `DataItem` interface. However, instead of working with raw bytes using
 `setData()`, we recommend that you
-[use a data map](https://developer.android.com/training/wearables/data-layer/data-items#SyncData),
+[use a data map](https://developer.android.com/training/wearables/data/data-items.md.txt#SyncData),
 which exposes a data item with a `Bundle`-like interface.
 
 
@@ -152,4 +152,4 @@ app.
 
 You can also implement the listener as a service. For more information, see
 [Listen for Data Layer
-events](https://developer.android.com/training/wearables/data-layer/events#Listen).
+events](https://developer.android.com/training/wearables/data/events#Listen).

@@ -613,8 +613,7 @@ restore operation:
 
 **New Size Estimation Method:**
 
-- `onEstimateFullBackupBytes()`: This method lets you provide an estimated size of the data your app intends to back up. Implementation is **strongly
-  recommended** if your app performs significant data transformations during backup or handles a large volume of data, as it can improve efficiency by avoiding the default system dry run. For apps with small, straightforward backups, this method is typically not necessary.
+- `onEstimateFullBackupBytes(long, int)`: This method lets you provide an estimated size of the data your app intends to back up. Implementation is **strongly recommended** if your app performs significant data transformations during backup or handles a large volume of data, as it can improve efficiency by avoiding the default system dry run. For apps with small, straightforward backups, this method is typically not necessary.
 
 **Example Usage:**
 
@@ -641,7 +640,7 @@ override fun onRestoreFile(input: FullRestoreDataInput) {
 }
 
 // Optional: Provide an estimate of the backup size
-override fun onEstimateFullBackupBytes(): Long {
+override fun onEstimateFullBackupBytes(quotaBytes: Long, transportFlags: Int): Long {
     return calculateEstimatedBackupSize()
 }
 ```
@@ -674,7 +673,7 @@ public void onRestoreFile(FullRestoreDataInput input) {
 
 // Optional: Provide an estimate of the backup size
 @Override
-public long onEstimateFullBackupBytes() {
+public long onEstimateFullBackupBytes(long quotaBytes, int transportFlags) {
     return calculateEstimatedBackupSize();
 }
 ```

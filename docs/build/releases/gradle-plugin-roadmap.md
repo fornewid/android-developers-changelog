@@ -80,6 +80,7 @@ away from the following end-of-life APIs and flags:
 | Classpath / configuration access: - `getCompileConfiguration()` - `getCompileClasspath()` | **The Instrumentation API:** To modify or inspect bytecode (the most common use case for classpath access), use `variant.instrumentation.transformClassesWith(...)` using `AsmClassVisitorFactory`. |
 | Eager property mutation: - `buildConfigField()` - `resValue()` | **Lazy \`MapProperty\` instances:** Use `variant.buildConfigFields.put(...)` and `variant.manifestPlaceholders.put(...)`. |
 | Opt-out flags: - `android.newDsl` - `android.builtInKotlin` | No direct replacement. Remove these flags from `gradle.properties`; the modern DSL and built-in Kotlin are strictly enforced. |
+| Experimental built-in Kotlin plugin (`com.android.experimental.built-in-kotlin`) | No direct replacement. Remove this plugin from your build files; built-in Kotlin is enabled by default in AGP 9.0 and higher and is strictly enforced in AGP 10.0. |
 | Legacy Variant API extensions: - `applicationVariants` - `libraryVariants` - `testVariants` - `unitTestVariants` | Replace with `androidComponents.onVariants()`. |
 | Variant filtering (`variantFilter` block) | Replace with `androidComponents.beforeVariants()` using variant selectors. |
 | SDK and NDK components: - `sdkDirectory` - `ndkDirectory` - `bootClasspath` - `adbExecutable` | Access SDK components using `androidComponents.sdkComponents`. |

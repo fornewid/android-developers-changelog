@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks/pers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/persistent/llms.txt
+
 WorkManager is a library for scheduling and executing deferrable background work
 in Android. It is the recommended replacement for Firebase JobDispatcher. The
 following guide will walk you through the process of migrating your Firebase
@@ -74,10 +76,10 @@ work to a background thread. On the other hand, if you are using
 background thread.
 
 WorkManager has similar concepts. The fundamental unit of work in WorkManager is
-a [`ListenableWorker`](https://developer.android.com/reference/androidx/work/ListenableWorker). There are
+a [`ListenableWorker`](https://developer.android.com/reference/androidx/work/ListenableWorker.md.txt). There are
 also other useful subtypes of workers like
-[`Worker`](https://developer.android.com/reference/androidx/work/Worker),
-[`RxWorker`](https://developer.android.com/reference/androidx/work/RxWorker), and `CoroutineWorker` (when
+[`Worker`](https://developer.android.com/reference/androidx/work/Worker.md.txt),
+[`RxWorker`](https://developer.android.com/reference/androidx/work/RxWorker.md.txt), and `CoroutineWorker` (when
 using Kotlin coroutines).
 
 ### JobService maps to a ListenableWorker
@@ -153,7 +155,7 @@ The `ListenableFuture` here eventually returns a `ListenableWorker.Result` type
 which can be one of `Result.success()`, `Result.success(Data outputData)`,
 `Result.retry()`, `Result.failure()`, or `Result.failure(Data outputData)`. For
 more information, see the reference page for
-[`ListenableWorker.Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result).
+[`ListenableWorker.Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result.md.txt).
 
 `onStopped()` is called to signal that the `ListenableWorker` needs to stop,
 either because the constraints are no longer being met (for example, because the
@@ -228,11 +230,11 @@ jobs on a background thread.
 ## JobBuilder maps to WorkRequest
 
 FirebaseJobBuilder uses `Job.Builder` to represent `Job` metadata. WorkManager
-uses [`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest) to fill this role.
+uses [`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt) to fill this role.
 
 WorkManager has two types of `WorkRequest`s:
-[`OneTimeWorkRequest`](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest) and
-[`PeriodicWorkRequest`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest).
+[`OneTimeWorkRequest`](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest.md.txt) and
+[`PeriodicWorkRequest`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt).
 
 If you are currently using `Job.Builder.setRecurring(true)`, then you should
 create a new `PeriodicWorkRequest`. Otherwise, you should use a
@@ -319,7 +321,7 @@ To achieve the same with WorkManager you will need to:
 ### Setting up inputs for the Worker
 
 `FirebaseJobDispatcher` uses a `Bundle` to send input data to the `JobService`.
-WorkManager uses [`Data`](https://developer.android.com/reference/androidx/work/Data.Builder) instead. So
+WorkManager uses [`Data`](https://developer.android.com/reference/androidx/work/Data.Builder.md.txt) instead. So
 that becomes:
 
 ### Kotlin
@@ -343,7 +345,7 @@ Data input = new Data.Builder()
 `FirebaseJobDispatcher` uses
 [`Job.Builder.setConstaints(...)`](https://github.com/firebase/firebase-jobdispatcher-android/blob/master/jobdispatcher/src/main/java/com/firebase/jobdispatcher/Job.java#L287)
 to set up constraints on jobs. WorkManager uses
-[`Constraints`](https://developer.android.com/reference/androidx/work/Constraints) instead.
+[`Constraints`](https://developer.android.com/reference/androidx/work/Constraints.md.txt) instead.
 
 ### Kotlin
 
@@ -374,8 +376,8 @@ Constraints constraints = new Constraints.Builder()
 ### Creating the WorkRequest (OneTime or Periodic)
 
 To create `OneTimeWorkRequest`s and `PeriodicWorkRequest`s you should use
-[`OneTimeWorkRequest.Builder`](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest.Builder)
-and [`PeriodicWorkRequest.Builder`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.Builder).
+[`OneTimeWorkRequest.Builder`](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest.Builder.md.txt)
+and [`PeriodicWorkRequest.Builder`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.Builder.md.txt).
 
 To create a `OneTimeWorkRequest` which is similar to the above `Job` you should
 do the following:
@@ -512,8 +514,8 @@ When using WorkManager, you can achieve the same result by using
 `enqueueUniqueWork()` and `enqueueUniquePeriodicWork()` APIs (when using a
 `OneTimeWorkRequest` and a `PeriodicWorkRequest`, respectively). For more
 information, see the reference pages for
-[`WorkManager.enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager#enqueueUniqueWork(java.lang.String,%20androidx.work.ExistingWorkPolicy,%20androidx.work.OneTimeWorkRequest))
-and [`WorkManager.enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager#enqueueUniquePeriodicWork(java.lang.String,%20androidx.work.ExistingPeriodicWorkPolicy,%20androidx.work.PeriodicWorkRequest)).
+[`WorkManager.enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniqueWork(java.lang.String,%20androidx.work.ExistingWorkPolicy,%20androidx.work.OneTimeWorkRequest))
+and [`WorkManager.enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(java.lang.String,%20androidx.work.ExistingPeriodicWorkPolicy,%20androidx.work.PeriodicWorkRequest)).
 
 This will look something like:
 

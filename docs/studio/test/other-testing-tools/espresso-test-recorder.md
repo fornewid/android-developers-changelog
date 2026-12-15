@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/test/other-testing-tools/espresso-test
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/test/other-testing-tools/llms.txt
+
 The Espresso Test Recorder tool lets you create UI tests for your app without writing any test
 code. By recording a test scenario, you can record your interactions with a device and add
 assertions to verify UI elements in particular snapshots of your app. Espresso Test Recorder then
@@ -11,7 +13,7 @@ takes the saved recording and automatically generates a corresponding UI test th
 test your app.
 
 Espresso Test Recorder writes tests based on the
-[Espresso Testing framework](https://developer.android.com/training/testing/espresso), an API
+[Espresso Testing framework](https://developer.android.com/training/testing/espresso.md.txt), an API
 in AndroidX Test. The Espresso API encourages you to create concise and
 reliable UI tests based on user actions. By stating expectations, interactions,
 and assertions without directly accessing the underlying app's activities and
@@ -23,7 +25,7 @@ views, this structure prevents test flakiness and optimizes test run speed.
 Before using Espresso Test Recorder, make sure you turn off animations on your test device to
 prevent unexpected results. Follow the [Espresso setup
 instructions](https://developer.android.com/training/testing/espresso/setup), but note that you do not need to manually set a dependency reference to the
-Espresso library because Test Recorder does this automatically when you [save a recording](https://developer.android.com/studio/test/other-testing-tools/espresso-test-recorder#save-a-recording). These steps only need to be done once for a given
+Espresso library because Test Recorder does this automatically when you [save a recording](https://developer.android.com/studio/test/other-testing-tools/espresso-test-recorder.md.txt#save-a-recording). These steps only need to be done once for a given
 project.
 
 ## Record an Espresso test
@@ -62,7 +64,7 @@ logged UI interactions.
 
 ### Add assertions to verify UI elements
 
-Assertions verify the existence or contents of a [View](https://developer.android.com/reference/android/view/View) element through three main types:
+Assertions verify the existence or contents of a [View](https://developer.android.com/reference/android/view/View.md.txt) element through three main types:
 
 - **text is**: Checks the text content of the selected View element
 - **exists**: Checks that the View element is present in the current View hierarchy visible on the screen

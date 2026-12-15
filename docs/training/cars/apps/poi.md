@@ -35,24 +35,15 @@ The following example shows how to declare the app category:
       </intent-filter>
     </service>
     ...
-<application>
+</application>
 ```
 
 ## Access the map templates
 
-POI apps can access the
-[`PlaceListMapTemplate`](https://developer.android.com/reference/androidx/car/app/model/PlaceListMapTemplate.md.txt)
-and [`MapWithContentTemplate`](https://developer.android.com/reference/androidx/car/app/navigation/model/MapWithContentTemplate.md.txt).
+POI apps can use either the [`MapWithContentTemplate`](https://developer.android.com/reference/androidx/car/app/navigation/model/MapWithContentTemplate.md.txt) or the
+[`PlaceListMapTemplate`](https://developer.android.com/reference/androidx/car/app/model/PlaceListMapTemplate.md.txt).
 
-The `PlaceListMapTemplate` is specifically designed for showing a list of the
-POIs alongside a map that is rendered by the host.
-
-The `MapWithContentTemplate` can be used to display lists and other types of
-content alongside a map that is rendered by your app. See
-[Draw maps](https://developer.android.com/training/cars/apps#draw-maps) for more details on using this
-template.
-
-To access these templates, your app needs to declare the
+To access either template, your app needs to declare the
 `androidx.car.app.MAP_TEMPLATES` permission in its `AndroidManifest.xml` file:
 
 ```xml
@@ -63,10 +54,18 @@ To access these templates, your app needs to declare the
 </manifest>
 ```
 
-> [!NOTE]
-> **Note:** The `PlaceListMapTemplate` is available for use only by apps declaring the `androidx.car.app.category.POI` category or the deprecated `androidx.car.app.category.PARKING` or `androidx.car.app.category.CHARGING` categories. For navigation apps, see [Access the navigation templates](https://developer.android.com/training/cars/apps/navigation.md.txt#access-navigation-templates).
+## Build with PlaceListMapTemplate
 
-## Refresh PlaceListMapTemplate content
+The `PlaceListMapTemplate` is specifically designed for showing a list of the
+POIs alongside a map that is rendered by the host.
+
+The `PlaceListMapTemplate` is available for use only by apps declaring the
+`androidx.car.app.category.POI` category or the deprecated
+`androidx.car.app.category.PARKING` or `androidx.car.app.category.CHARGING`
+categories. For navigation apps, see
+[Access the navigation templates](https://developer.android.com/training/cars/apps/navigation.md.txt#access-navigation-templates).
+
+### Refresh content shown in the map
 
 You can provide drivers a way to refresh content by tapping a button while
 browsing lists of places built with
@@ -105,10 +104,23 @@ method of your `OnContentRefreshListener` implementation is called. Within
 method. The host then calls back into your app's
 [`Screen.onGetTemplate`](https://developer.android.com/reference/androidx/car/app/Screen.md.txt#onGetTemplate())
 method to retrieve the template with the refreshed content. See [Refresh the
-contents of a template](https://developer.android.com/training/cars/apps#refresh-template) for more information about
+contents of a template](https://developer.android.com/training/cars/apps/library/refresh-template) for more information about
 refreshing templates. As long as the next template returned by `onGetTemplate`
 is of the same type, it is counted as a refresh and does not count toward the
 template quota.
+
+## Build with MapWithContentTemplate
+
+The `MapWithContentTemplate` is designed to give you more flexibility in the
+content you display in the template. It can be used to display lists, grids,
+messages, and other types of content alongside a map that is rendered by your
+app. You can use the [Maps SDK for Android](https://developers.google.com/maps/documentation/android-sdk/overview) to render maps in
+`MapWithContentTemplate` on Android Auto and on Android Automotive OS cars with
+Google built-in. For more information about using this template, see
+[Draw maps](https://developer.android.com/training/cars/apps/library/draw-maps.md.txt).
+
+> [!NOTE]
+> **Note:** Unlike `PlaceListMapTemplate`, `MapWithContentTemplate` doesn't draw map pins from `Place` metadata attached to each row. `MapWithContentTemplate` uses your own app-rendered map surface, and you must draw markers directly on your map renderer.
 
 ## Integrate with Gemini or Google Assistant using App Actions
 

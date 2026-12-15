@@ -16,8 +16,9 @@ with an integrity verdict token that you verify on your backend server.
 ## Create the client
 
 Use the factory to create the `IntegrityClient`. The factory registers
-Unity-specific callbacks and disposes of the client when the script is
-destroyed.
+Unity-specific callbacks. You must call `Dispose` on the client (for example,
+in `OnDestroy`) when the script is destroyed to release underlying SDK
+resources.
 
 ```c#
 using UnityEngine;

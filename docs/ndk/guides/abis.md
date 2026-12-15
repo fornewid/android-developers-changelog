@@ -4,6 +4,8 @@ url: https://developer.android.com/ndk/guides/abis
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ndk/guides/llms.txt
+
 Different Android devices use different CPUs, which in turn support different
 instruction sets. Each combination of CPU and instruction set has its own
 Application Binary Interface (ABI). An ABI includes the following information:
@@ -28,10 +30,10 @@ list of those kinds of ABI issues affecting 32-bit systems, see
 
 | ABI | Supported Instruction Sets | Notes |
 |---|---|---|
-| [`armeabi-v7a`](https://developer.android.com/ndk/guides/abis#v7a) | - armeabi - Thumb-2 - Neon | Incompatible with ARMv5/v6 devices. |
-| [`arm64-v8a`](https://developer.android.com/ndk/guides/abis#arm64-v8a) | - AArch64 | Armv8.0 only. |
-| [`x86`](https://developer.android.com/ndk/guides/abis#x86) | - x86 (IA-32) - MMX - SSE/2/3 - SSSE3 | No support for MOVBE or SSE4. |
-| [`x86_64`](https://developer.android.com/ndk/guides/abis#86-64) | - x86-64 - MMX - SSE/2/3 - SSSE3 - SSE4.1, 4.2 - POPCNT - CMPXCHG16B - LAHF-SAHF | Full [x86-64-v2](https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels). |
+| [`armeabi-v7a`](https://developer.android.com/ndk/guides/abis.md.txt#v7a) | - armeabi - Thumb-2 - Neon | Incompatible with ARMv5/v6 devices. |
+| [`arm64-v8a`](https://developer.android.com/ndk/guides/abis.md.txt#arm64-v8a) | - AArch64 | Armv8.0 only. |
+| [`x86`](https://developer.android.com/ndk/guides/abis.md.txt#x86) | - x86 (IA-32) - MMX - SSE/2/3 - SSSE3 - SSE4.1, 4.2 - POPCNT | 32-bit subset of [x86-64-v2](https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels). |
+| [`x86_64`](https://developer.android.com/ndk/guides/abis.md.txt#86-64) | - x86-64 - MMX - SSE/2/3 - SSSE3 - SSE4.1, 4.2 - POPCNT - CMPXCHG16B - LAHF-SAHF | Full [x86-64-v2](https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels). |
 
 **Note:** Historically the NDK supported ARMv5
 (armeabi), and 32-bit and 64-bit MIPS, but support for these ABIs was removed in
@@ -45,10 +47,10 @@ For information about the parts of the ABI that aren't Android-specific, see
 [Application Binary Interface (ABI) for the ARM Architecture](https://developer.arm.com/architectures/system-architectures/software-standards/abi)
 
 The NDK's build systems generate Thumb-2 code by default unless you use
-`LOCAL_ARM_MODE` in your [`Android.mk`](https://developer.android.com/ndk/guides/android_mk) for
-ndk-build or `ANDROID_ARM_MODE` when configuring [CMake](https://developer.android.com/ndk/guides/cmake).
+`LOCAL_ARM_MODE` in your [`Android.mk`](https://developer.android.com/ndk/guides/android_mk.md.txt) for
+ndk-build or `ANDROID_ARM_MODE` when configuring [CMake](https://developer.android.com/ndk/guides/cmake.md.txt).
 
-For more information on the history of Neon, see [Neon Support](https://developer.android.com/ndk/guides/cpu-arm-neon).
+For more information on the history of Neon, see [Neon Support](https://developer.android.com/ndk/guides/cpu-arm-neon.md.txt).
 
 For historical reasons, this ABI uses `-mfloat-abi=softfp` causing all `float`
 values to be passed in integer registers and all `double` values to be passed
@@ -90,11 +92,14 @@ Android's ABI includes the base instruction set plus
 the [MMX](https://en.wikipedia.org/wiki/MMX_%28instruction_set%29),
 [SSE](https://en.wikipedia.org/wiki/Streaming_SIMD_Extensions),
 [SSE2](https://en.wikipedia.org/wiki/SSE2),
-[SSE3](https://en.wikipedia.org/wiki/SSE3), and
-[SSSE3](https://en.wikipedia.org/wiki/SSSE3) extensions.
+[SSE3](https://en.wikipedia.org/wiki/SSE3),
+[SSSE3](https://en.wikipedia.org/wiki/SSSE3),
+[SSE4.1](https://en.wikipedia.org/wiki/SSE4#SSE4.1), and
+[SSE4.2](https://en.wikipedia.org/wiki/SSE4#SSE4.2) extensions,
+as well as the POPCNT instruction (the 32-bit subset of x86-64-v2).
 
 The ABI does not include any other optional IA-32 instruction set
-extensions such as MOVBE or any variant of SSE4.
+extensions such as MOVBE, SHA, or any variant of AVX.
 You can still use these extensions, as long as you use runtime feature-probing to
 enable them, and provide fallbacks for devices that do not support them.
 
@@ -167,15 +172,17 @@ application supports, use `abiFilters`. For example, to build for only
 ### ndk-build
 
 ndk-build builds for all non-deprecated ABIs by default. You can target a
-specific ABIs by setting `APP_ABI` in your [Application.mk](https://developer.android.com/ndk/guides/application_mk) file. The
+specific ABIs by setting `APP_ABI` in your [Application.mk](https://developer.android.com/ndk/guides/application_mk.md.txt) file. The
 following snippet shows a few examples of using `APP_ABI`:
 
-    APP_ABI := arm64-v8a  # Target only arm64-v8a
-    APP_ABI := all  # Target all ABIs, including those that are deprecated.
-    APP_ABI := armeabi-v7a x86_64  # Target only armeabi-v7a and x86_64.
+```makefile
+APP_ABI := arm64-v8a  # Target only arm64-v8a
+APP_ABI := all  # Target all ABIs, including those that are deprecated.
+APP_ABI := armeabi-v7a x86_64  # Target only armeabi-v7a and x86_64.
+```
 
 For more information on the values you can specify for `APP_ABI`, see
-[Application.mk](https://developer.android.com/ndk/guides/application_mk).
+[Application.mk](https://developer.android.com/ndk/guides/application_mk.md.txt).
 
 ### CMake
 
@@ -184,19 +191,21 @@ explicitly. You do this with the `ANDROID_ABI` variable, which must be
 specified on the command line (cannot be set in your CMakeLists.txt). For
 example:
 
-    $ cmake -DANDROID_ABI=arm64-v8a ...
-    $ cmake -DANDROID_ABI=armeabi-v7a ...
-    $ cmake -DANDROID_ABI=x86 ...
-    $ cmake -DANDROID_ABI=x86_64 ...
+```cmake
+$ cmake -DANDROID_ABI=arm64-v8a ...
+$ cmake -DANDROID_ABI=armeabi-v7a ...
+$ cmake -DANDROID_ABI=x86 ...
+$ cmake -DANDROID_ABI=x86_64 ...
+```
 
 For the other flags that must be passed to CMake to build with the NDK, see
-the [CMake guide](https://developer.android.com/ndk/guides/cmake).
+the [CMake guide](https://developer.android.com/ndk/guides/cmake.md.txt).
 
 The default behavior of the build system is to include the binaries for each ABI
 in a single APK, also known as a [fat APK](https://en.wikipedia.org/wiki/Fat_binary). A fat APK is significantly larger
 than one containing only the binaries for a single ABI; the tradeoff is gaining
 wider compatibility, but at the expense of a larger APK. It is strongly
-recommended that you take advantage of either [App Bundles](https://developer.android.com/guide/app-bundle) or [APK Splits](https://developer.android.com/studio/build/configure-apk-splits) to
+recommended that you take advantage of either [App Bundles](https://developer.android.com/guide/app-bundle.md.txt) or [APK Splits](https://developer.android.com/studio/build/configure-apk-splits) to
 reduce the size of your APKs while still maintaining maximum device
 compatibility.
 
@@ -218,9 +227,9 @@ libraries on filepaths inside the APK matching the following pattern:
 /lib/<abi>/lib<name>.so
 ```
 
-Here, `<abi>` is one of the ABI names listed under [Supported ABIs](https://developer.android.com/ndk/guides/abis#sa),
+Here, `<abi>` is one of the ABI names listed under [Supported ABIs](https://developer.android.com/ndk/guides/abis.md.txt#sa),
 and `<name>` is the name of the library as you defined it for the `LOCAL_MODULE`
-variable in the [`Android.mk`](https://developer.android.com/ndk/guides/android_mk) file. Since
+variable in the [`Android.mk`](https://developer.android.com/ndk/guides/android_mk.md.txt) file. Since
 APK files are just zip files, it is trivial to open them and confirm that the shared native
 libraries are where they belong.
 
@@ -249,7 +258,7 @@ properties indicate:
 This mechanism ensures that the system extracts the best machine code from
 the package at installation time.
 
-You can force install an apk for a specific [ABI](https://developer.android.com/ndk/guides/abis#sa).
+You can force install an apk for a specific [ABI](https://developer.android.com/ndk/guides/abis.md.txt#sa).
 This can be useful for testing on devices that support more than one ABI.
 Use the following command:
 
@@ -314,7 +323,7 @@ runtime.
 ## ARMv9: Enabling PAC and BTI for C/C++
 
 > [!IMPORTANT]
-> **Important:** PAC and BTI are two of many tools available for memory debugging and mitigation. See [Memory error debugging and mitigation](https://developer.android.com/ndk/guides/memory-debug) for an overview of all the tools.
+> **Important:** PAC and BTI are two of many tools available for memory debugging and mitigation. See [Memory error debugging and mitigation](https://developer.android.com/ndk/guides/memory-debug.md.txt) for an overview of all the tools.
 
 Enabling PAC/BTI will provide protection against some attack vectors.
 PAC protects return addresses by cryptographically signing them in a function's

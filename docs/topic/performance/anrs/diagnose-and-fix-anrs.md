@@ -51,7 +51,7 @@ Input dispatch ANRs are usually caused by issues on the main thread. If the main
 thread was blocked waiting to acquire a lock, the holder thread can also be
 involved.
 
-To avoid input dispatch ANRs, following these best practices:
+To avoid input dispatch ANRs, follow these best practices:
 
 - Don't perform blocking or long-running operations on the main thread. Consider using [`StrictMode`](https://developer.android.com/reference/android/os/StrictMode.md.txt) to catch accidental activity on the main thread.
 - Minimize lock contention between main thread and other threads.
@@ -67,7 +67,7 @@ Here are some common causes and suggested fixes for input dispatch ANRs.
 | [Many consecutive binder calls](https://developer.android.com/topic/performance/anrs/find-unresponsive-thread.md.txt#consecutive-binder-calls) | Main thread makes many consecutive synchronous binder calls. | Don't perform binder calls in a tight loop. |
 | [Blocking I/O](https://developer.android.com/topic/performance/anrs/find-unresponsive-thread.md.txt#blocking-io) | Main thread makes blocking I/O call, such as database or network access. | Move all blocking IO off the main thread. |
 | [Lock contention](https://developer.android.com/topic/performance/anrs/find-unresponsive-thread.md.txt#lock-contention) | Main thread is blocked waiting to acquire a lock. | Reduce lock contention between the main thread and other thread. Optimize slow code in the other thread. |
-| [Expensive frame](https://developer.android.com/topic/performance/anrs/find-unresponsive-thread.md.txt#expensive-frame) | Rendering too much in a single frame, causing severe jank. | Do less work rending the frame. Don't use n^2^ algorithms. Use efficient components for things like scrolling or paging---for example, the Jetpack [Paging library](https://developer.android.com/topic/libraries/architecture/paging/v3-overview.md.txt). |
+| [Expensive frame](https://developer.android.com/topic/performance/anrs/find-unresponsive-thread.md.txt#expensive-frame) | Rendering too much in a single frame, causing severe jank. | Do less work rendering the frame. Don't use n^2^ algorithms. Use efficient components for things like scrolling or paging---for example, the Jetpack [Paging library](https://developer.android.com/topic/libraries/architecture/paging/v3-overview.md.txt). |
 | [Blocked by other component](https://developer.android.com/topic/performance/anrs/find-unresponsive-thread.md.txt#blocked-by-component) | A different component, such as a broadcast receiver, is running and blocking the main thread. | Move non-UI work off the main thread as much as possible. Run broadcast receivers on a different thread. |
 | GPU hang | GPU hang is a system or hardware issue that causes rendering to be blocked and hence an input dispatch ANR. | Unfortunately, there usually aren't any fixes on the app side. If possible, contact the hardware team to troubleshoot. |
 
@@ -663,6 +663,39 @@ ANRs without stack frames aren't actionable from the cluster signature or ANR
 report. To debug, look at other clusters for the app, since if an issue is large
 enough it'll usually have its own cluster where stack frames are present.
 Another option is to look at [Perfetto traces](https://perfetto.dev/docs/).
+
+## Inspect ANR diagnostics programmatically
+
+Starting in Android 17 (API level 37), you can use platform APIs to inspect
+structured ANR metadata after a process exits and to receive pre-ANR warnings
+when your app approaches a timeout.
+
+### Historical ANR details
+
+When you query historical exits with
+[`ActivityManager.getHistoricalProcessExitReasons()`](https://developer.android.com/reference/android/app/ActivityManager.md.txt#getHistoricalProcessExitReasons(java.lang.String,%20int,%20int)) and
+[`getReason()`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#getReason()) returns [`ApplicationExitInfo.REASON_ANR`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#REASON_ANR), call
+[`ApplicationExitInfo.getAnrInfo()`](https://developer.android.com/reference/android/app/ApplicationExitInfo.md.txt#getAnrInfo()) to retrieve an
+[`ApplicationExitInfo.AnrInfo`](https://developer.android.com/reference/android/app/ApplicationExitInfo.AnrInfo.md.txt) object. Use `AnrInfo` to inspect details
+such as the [`AnrTypes`](https://developer.android.com/reference/android/app/AnrTypes.md.txt) category, timeout duration, user perceptibility,
+and correlation ID. For non-ANR exit reasons, `getAnrInfo()` returns `null`.
+
+### Pre-ANR warnings
+
+To capture diagnostics before an ANR completes, register a listener with
+[`ActivityManager.registerAnrWarningListener()`](https://developer.android.com/reference/android/app/ActivityManager.md.txt#registerAnrWarningListener(java.util.concurrent.Executor,%20java.util.function.Consumer%3Candroid.app.AnrWarningResult%3E)). When your app approaches
+an ANR timeout, the system delivers an [`AnrWarningResult`](https://developer.android.com/reference/android/app/AnrWarningResult.md.txt) with timing and
+diagnostic details.
+
+> [!NOTE]
+> **Note:** Pre-ANR warnings for [`ANR_TYPE_INPUT_DISPATCH`](https://developer.android.com/reference/android/app/AnrTypes.md.txt#ANR_TYPE_INPUT_DISPATCH) and [`ANR_TYPE_INPUT_DISPATCH_NO_FOCUSED_WINDOW`](https://developer.android.com/reference/android/app/AnrTypes.md.txt#ANR_TYPE_INPUT_DISPATCH_NO_FOCUSED_WINDOW) start in Android 17 QPR2 (API level 37.2).
+
+Keep the following constraints in mind when using pre-ANR warnings:
+
+- **Run callbacks on a background thread** : Pass a background `Executor`---such as a dedicated thread pool or a Kotlin coroutine dispatcher converted with `asExecutor()`---because the main thread is often blocked when an ANR is impending.
+- **Treat callbacks as best-effort**: Delivery is best-effort, and callbacks might not run or finish before the process terminates.
+- **Unregister with the same listener instance** : Call [`ActivityManager.unregisterAnrWarningListener()`](https://developer.android.com/reference/android/app/ActivityManager.md.txt#unregisterAnrWarningListener(java.util.function.Consumer%3Candroid.app.AnrWarningResult%3E)) with the exact `Consumer` instance that you passed to `registerAnrWarningListener()`.
+- **Correlate warnings with exit records** : Match the ANR type and ID between `AnrWarningResult` and `ApplicationExitInfo.AnrInfo` on the next launch to link a warning to a completed ANR.
 
 ## Known issues
 

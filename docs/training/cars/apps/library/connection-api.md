@@ -11,11 +11,14 @@ source: md.txt
 >
 > Regardless of the Car App Library version, for apps that target Android 13 (API level 33) or lower, `CarConnection` API doesn't encounter this issue, even on a device running Android 14 or higher.
 
-To determine if your app is running on Android Auto or Android Automotive OS,
-use the [`CarConnection` API](https://developer.android.com/reference/androidx/car/app/connection/CarConnection.md.txt) to retrieve connection information at runtime.
-For example:
+To determine whether your app is connected to Android Auto or running on
+Android Automotive OS, use the [`CarConnection` API](https://developer.android.com/reference/androidx/car/app/connection/CarConnection.md.txt) to retrieve connection
+information at runtime.
 
-1. In your car app's `Session`, initialize a `CarConnection` and subscribe to `LiveData` updates:
+> [!IMPORTANT]
+> **Important:** For Android Auto, `CarConnection` only reports whether the device is connected or projecting to a car. It doesn't tell you whether your specific app is currently open or visible on the car screen. To observe whether your car app is active in the foreground, observe your `Session` and `Screen` [lifecycles](https://developer.android.com/training/cars/apps/library/lifecycles.md.txt).
+
+1. In your car app's `Session` (or in your mobile app's UI, such as using `observeAsState` in Jetpack Compose), initialize a `CarConnection` and subscribe to `LiveData` updates:
 
 
 ```kotlin

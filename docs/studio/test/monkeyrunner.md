@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/test/monkeyrunner
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/test/monkeyrunner/llms.txt
+
 The legacy `monkeyrunner` tool provides an API for writing programs that control an
 Android device or emulator from outside of Android code.
 
@@ -14,14 +16,14 @@ that installs an Android app or test package, runs it, sends keystrokes to it,
 takes screenshots of its user interface, and stores screenshots on the workstation.
 
 **Caution:** The `monkeyrunner` API is unmaintained. We recommend using the
-[UI Automator](https://developer.android.com/training/testing/other-components/ui-automator)
+[UI Automator](https://developer.android.com/training/testing/other-components/ui-automator.md.txt)
 testing framework instead.
 
 
 The `monkeyrunner` tool isn't related to the
 [UI/Application Exerciser Monkey](https://developer.android.com/tools/help/monkey),
 also known as the `monkey` tool. The `monkey` tool runs in an
-`https://developer.android.com/tools/help/adb` shell directly on the
+`adb` shell directly on the
 device or emulator and generates pseudo-random streams of user and system events. In comparison,
 the `monkeyrunner` tool controls devices and emulators from a workstation by sending
 specific commands and events from an API.
@@ -32,12 +34,12 @@ The `monkeyrunner` tool provides these features for Android testing:
 - **Multiple device control** : The `monkeyrunner` API can apply one or more test suites across multiple devices or emulators. You can physically attach all the devices or start up all the emulators (or both) at once, connect to each one in turn programmatically, and then run one or more tests. You can also start up an emulator configuration programmatically, run one or more tests, and then shut down the emulator.
 - **Functional testing** : `monkeyrunner` can run an automated start-to-finish test of an Android app. You provide input values with keystrokes or touch events and view the results as screenshots.
 - **Regression testing** : `monkeyrunner` can test app stability by running an app and comparing its output screenshots to a set of screenshots that are known to be correct.
-- **Extensible automation** : Since `monkeyrunner` is an API toolkit, you can develop a system of Python-based modules and programs for controlling Android devices. Besides using the `monkeyrunner` API itself, you can use the standard Python `http://docs.python.org/library/os.html` and `http://docs.python.org/library/subprocess.html` modules to call Android tools, such as [Android Debug Bridge](https://developer.android.com/tools/help/adb).
+- **Extensible automation** : Since `monkeyrunner` is an API toolkit, you can develop a system of Python-based modules and programs for controlling Android devices. Besides using the `monkeyrunner` API itself, you can use the standard Python `os` and `subprocess` modules to call Android tools, such as [Android Debug Bridge](https://developer.android.com/tools/help/adb).
 
 
   You can also add your own classes to the `monkeyrunner` API. This is
   described in more detail in the
-  [Extend monkeyrunner with plugins](https://developer.android.com/studio/test/monkeyrunner#Plugins) section.
+  [Extend monkeyrunner with plugins](https://developer.android.com/studio/test/monkeyrunner.md.txt#Plugins) section.
 
 
 The `monkeyrunner` tool uses [Jython](http://www.jython.org/), an implementation of Python that uses the Java programming language. Jython lets
@@ -48,11 +50,11 @@ can use Python syntax to access the constants, classes, and methods of the API.
 
 
 Here is a simple `monkeyrunner` program that connects to a device, creating a
-`https://developer.android.com/tools/help/MonkeyDevice`
+`MonkeyDevice`
 object. Using the `MonkeyDevice` object, the program installs an Android application
 package, runs one of its activities, and sends key events to the activity.
 The program then takes a screenshot of the result, creating a
-`https://developer.android.com/tools/help/MonkeyImage` object.
+`MonkeyImage` object.
 From this object, the program writes out a PNG file containing the screenshot.
 
 ```python
@@ -94,9 +96,9 @@ result.writeToFile('myproject/shot1.png','png')
 The `monkeyrunner` API is contained in three modules in the
 `com.android.monkeyrunner` package:
 
-- `https://developer.android.com/tools/help/MonkeyRunner`: A class of utility methods for `monkeyrunner` programs. This class provides a method for connecting `monkeyrunner` to a device or emulator. It also provides methods for creating UIs for a `monkeyrunner` program and for displaying the built-in help.
-- `https://developer.android.com/tools/help/MonkeyDevice`: Represents a device or emulator. This class provides methods for installing and uninstalling packages, starting an Activity, and sending keyboard or touch events to an app. You also use this class to run test packages.
-- `https://developer.android.com/tools/help/MonkeyImage`: Represents a screen capture image. This class provides methods for capturing screens, converting bitmap images to various formats, comparing two `MonkeyImage` objects, and writing an image to a file.
+- `MonkeyRunner`: A class of utility methods for `monkeyrunner` programs. This class provides a method for connecting `monkeyrunner` to a device or emulator. It also provides methods for creating UIs for a `monkeyrunner` program and for displaying the built-in help.
+- `MonkeyDevice`: Represents a device or emulator. This class provides methods for installing and uninstalling packages, starting an Activity, and sending keyboard or touch events to an app. You also use this class to run test packages.
+- `MonkeyImage`: Represents a screen capture image. This class provides methods for capturing screens, converting bitmap images to various formats, comparing two `MonkeyImage` objects, and writing an image to a file.
 
 
 In a Python program, you access each class as a Python module. The `monkeyrunner`
@@ -137,9 +139,9 @@ Table 1 explains the `monkeyrunner` flags and arguments.
 
 | Argument | Description |
 |---|---|
-| `-plugin <plugin_jar>` | (Optional) Specifies a JAR file containing a plugin for `monkeyrunner`. To learn more about `monkeyrunner` plugins, see the [Extend monkeyrunner with plugins](https://developer.android.com/studio/test/monkeyrunner#Plugins) section. To specify more than one file, include the argument multiple times. |
+| `-plugin <plugin_jar>` | (Optional) Specifies a JAR file containing a plugin for `monkeyrunner`. To learn more about `monkeyrunner` plugins, see the [Extend monkeyrunner with plugins](https://developer.android.com/studio/test/monkeyrunner.md.txt#Plugins) section. To specify more than one file, include the argument multiple times. |
 | `<program_filename>` | If you provide this argument, the `monkeyrunner` command runs the contents of the file as a Python program. Otherwise, the command starts an interactive session. |
-| `<program_options>` | (Optional) Flags and arguments for the program in `` <program_file>`. ` `` |
+| `<program_options>` | (Optional) Flags and arguments for the program in `<program_file>`. |
 
 ## monkeyrunner built-in help
 
@@ -167,12 +169,12 @@ can also use this feature to initialize the `monkeyrunner` environment.
 
 To provide a plugin to `monkeyrunner`, invoke the `monkeyrunner` command
 with the `-plugin <plugin_jar>` argument described in
-[table 1](https://developer.android.com/studio/test/monkeyrunner#table1).
+[table 1](https://developer.android.com/studio/test/monkeyrunner.md.txt#table1).
 
 
 In your plugin code, you can import and extend the main `monkeyrunner` classes
 `MonkeyDevice`, `MonkeyImage`, and `MonkeyRunner` in
-`com.android.monkeyrunner` (see the section about [the `monkeyrunner` API](https://developer.android.com/studio/test/monkeyrunner#APIClasses)).
+`com.android.monkeyrunner` (see the section about [the `monkeyrunner` API](https://developer.android.com/studio/test/monkeyrunner.md.txt#APIClasses)).
 
 
 Note that plugins don't give you access to the Android SDK. You can't import packages

@@ -38,12 +38,15 @@ To navigate to a composable, you should use [`NavController.navigate<T>`](https:
 With this overload, `navigate()` takes a single `route` argument for which you
 pass a type. It serves as the key to a destination.
 
+
 ```kotlin
 @Serializable
 object FriendsList
 
 navController.navigate(route = FriendsList)
 ```
+
+<br />
 
 To navigate to a composable in the navigation graph, first define your
 `NavGraph` such that [each destination corresponds to a type](https://developer.android.com/guide/navigation/design.md.txt#compose). For
@@ -78,6 +81,7 @@ following snippet:
 6. When `MyAppNavHost` adds `ProfileScreen` to the navigation graph, for `onNavigateToFriends` it passes a lambda that calls `navigate(route =
    FriendsList`).
 7. This ensures that when the user presses the button `ProfileScreen`, they navigate correctly to `FriendsListScreen`.
+
 
 ```kotlin
 @Serializable
@@ -117,6 +121,8 @@ fun ProfileScreen(
 }
 ```
 
+<br />
+
 > [!WARNING]
 > **Warning:** You should only call `navigate()` as part of a callback and not as part of your composable itself. This avoids calling `navigate()` on every recomposition.
 
@@ -127,23 +133,10 @@ overload. It takes the resource ID of either an action or a destination. The
 following code snippet shows how you can use this overload to navigate to the
 `ViewTransactionsFragment`:
 
-### Kotlin
-
 ```kotlin
 viewTransactionsButton.setOnClickListener { view ->
   view.findNavController().navigate(R.id.viewTransactionsAction)
 }
-```
-
-### Java
-
-```java
-viewTransactionsButton.setOnClickListener(new View.OnClickListener() {
-  @Override
-  public void onClick(View view) {
-      Navigation.findNavController(view).navigate(R.id.viewTransactionsAction);
-  }
-});
 ```
 
 When navigating using IDs, you should use [actions](https://developer.android.com/guide/navigation/design/actions.md.txt) where possible. Actions
@@ -151,7 +144,7 @@ provide additional information in your navigation graph, visually showing how
 your destinations connect to each other.
 
 > [!NOTE]
-> **Note:** For buttons, there are three variants of [`Navigation.createNavigateOnClickListener()`](https://developer.android.com/reference/androidx/navigation/Navigation.md.txt#createNavigateOnClickListener(androidx.navigation.NavDirections)). These variants are useful if you're using the Java programming language. If you're using Kotlin, `OnClickListener` is a SAM interface, so you can use a trailing lambda. This approach can be shorter and easier to read than calling `createNavigateOnClickListener()` directly.
+> **Note:** For buttons, there are three variants of [`Navigation.createNavigateOnClickListener()`](https://developer.android.com/reference/androidx/navigation/Navigation.md.txt#createNavigateOnClickListener(androidx.navigation.NavDirections)). Because `OnClickListener` is a SAM interface, you can also use a trailing lambda. This approach can be shorter and easier to read than calling `createNavigateOnClickListener()` directly.
 
 > [!NOTE]
 > **Note:** To handle other common UI components, such as the top app bar and bottom navigation, see [Update UI components with NavigationUI](https://developer.android.com/guide/navigation/integrations/ui.md.txt).
@@ -166,6 +159,7 @@ IDs (actions) defined in your XML navigation graph.
 To change destinations from Compose code, expose an event (lambda) from your
 composable:
 
+
 ```kotlin
 @Composable
 fun MyScreen(onNavigateToProfile: () -> Unit) {
@@ -174,6 +168,8 @@ fun MyScreen(onNavigateToProfile: () -> Unit) {
     }
 }
 ```
+
+<br />
 
 In your fragment, bridge Compose and the Fragment-based Navigation component
 by calling the Fragment's `NavController` when the event is triggered:
@@ -201,22 +197,11 @@ To navigate to an [implicit deep link destination](https://developer.android.com
 [`navigate(NavDeepLinkRequest)`](https://developer.android.com/reference/androidx/navigation/NavController.md.txt#navigate(androidx.navigation.NavDeepLinkRequest)) overload. The follow snippet provides an
 implementation of this method:
 
-### Kotlin
-
 ```kotlin
 val request = NavDeepLinkRequest.Builder
   .fromUri("android-app://androidx.navigation.app/profile".toUri())
   .build()
 findNavController().navigate(request)
-```
-
-### Java
-
-```java
-NavDeepLinkRequest request = NavDeepLinkRequest.Builder
-  .fromUri(Uri.parse("android-app://androidx.navigation.app/profile"))
-  .build()
-NavHostFragment.findNavController(this).navigate(request)
 ```
 
 Unlike navigation using action or destination IDs, you can navigate to any deep

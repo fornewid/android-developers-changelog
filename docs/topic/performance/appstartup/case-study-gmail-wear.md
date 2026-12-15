@@ -17,7 +17,7 @@ to investigate it.
 
 ## Capture a trace and look at app startup
 
-To start analyzing, [capture a trace](https://developer.android.com/topic/performance/tracing/on-device) that
+To start analyzing, [capture a trace](https://developer.android.com/topic/performance/tracing/on-device.md.txt) that
 includes app startup for closer inspection in
 [Perfetto](https://ui.perfetto.dev/) or Android Studio. This case
 study uses Perfetto because it shows you what's happening across the device
@@ -39,15 +39,15 @@ issues or bottlenecks there.
 ![Android App Startups row with option to pin highlighted.](https://developer.android.com/static/topic/performance/images/gmail-wear-pin-app-startup.png) **Figure 2.** Pin the Android App Startups custom metric to the top of your dashboard for easier analysis.
 
 Note that the **Android App Startups** metric represents the
-[time to initial display](https://developer.android.com/topic/performance/issues/launch-time#time-initial),
+[time to initial display](https://developer.android.com/topic/performance/issues/launch-time.md.txt#time-initial),
 even if you're using `reportFullyDrawn()`. To identify the
-[time to full display](https://developer.android.com/topic/performance/issues/launch-time#time-full), search
+[time to full display](https://developer.android.com/topic/performance/issues/launch-time.md.txt#time-full), search
 for `reportFullyDrawn()` in the Perfetto search box.
 
 ## Check the main thread
 
-First, examine see what's happening on the
-[main thread](https://developer.android.com/guide/components/processes-and-threads#Threads). The main thread
+First, see what's happening on the
+[main thread](https://developer.android.com/guide/components/processes-and-threads.md.txt#Threads). The main thread
 is very important because it's usually where all the UI rendering happens; when
 it's blocked, no drawing can happen and your app appears to be frozen. So you
 want to make sure that no long running operations are happening on the main
@@ -106,10 +106,10 @@ reply`. Make sure that the app doesn't make unnecessary binder transactions
 during startup, since they increase the risk of CPU contention. If you can,
 defer work that involves binder calls to after the app startup period. If you
 have to make binder transactions, make sure they don't take longer than your
-device's [Vsync refresh rate](https://developer.android.com/games/optimize#rendering-smoothness).
+device's [Vsync refresh rate](https://developer.android.com/games/optimize.md.txt#rendering-smoothness).
 
 > [!TIP]
-> **Tip:** The [CPU profiler](https://developer.android.com/studio/profile/jank-detection) in Android Studio can show you your app's activity with respect to the device's Vsync rate.
+> **Tip:** The [CPU profiler](https://developer.android.com/studio/profile/jank-detection.md.txt) in Android Studio can show you your app's activity with respect to the device's Vsync rate.
 
 The first binder transaction, usually occurring at the same time as the
 `ActivityThreadMain` slice, seems to be quite long in this case. To find out
@@ -172,17 +172,17 @@ improvements:
 
 - Since they noticed contention during app startup when looking at the [CPU
   activity](https://developer.android.com/topic/performance/appstartup/case-study-gmail-wear#runnable-state), they replaced the spinner animation used to indicate that the app is loading with a single static image. They also prolonged the splash screen to defer shimmer state, the second screen state used to indicate that the app is loading, to free CPU resources. This improved app startup latency by 50%.
-- From looking at time spent in [`OpenDexFilesFromOat*`](https://developer.android.com/topic/performance/appstartup/case-study-gmail-wear#opendexfilesfromoat) and [JIT
+- From looking at time spent in [`OpenDexFilesFromOat*`](https://developer.android.com/topic/performance/appstartup/case-study-gmail-wear.md.txt#opendexfilesfromoat) and [JIT
   activity](https://developer.android.com/topic/performance/appstartup/case-study-gmail-wear#jit-activity), they enabled [R8](https://developer.android.com/build/shrink-code#shrink-code) rewriting of [Baseline
   Profiles](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile). This improved app startup latency by 20%.
 
 > [!TIP]
-> **Tip:** To enable R8 rewriting of Baseline Profiles, make sure you're using AGP 8.2 or higher. [See the functionalities that come with each version of AGP](https://developer.android.com/topic/performance/baselineprofiles/overview#recommended-versions).
+> **Tip:** To enable R8 rewriting of Baseline Profiles, make sure you're using AGP 8.2 or higher. [See the functionalities that come with each version of AGP](https://developer.android.com/topic/performance/baselineprofiles/overview.md.txt#recommended-versions).
 
 Here are some tips from the team on how to analyze app performance efficiently:
 
-- Set up an ongoing process that is able to automatically collect traces and results. Consider setting up automated tracing for your app using [benchmarking](https://developer.android.com/topic/performance/benchmarking/benchmarking-overview).
-- Use A/B testing for changes you think will improve things, and reject them if they don't. You can measure the performance under different scenarios using the [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview) library.
+- Set up an ongoing process that is able to automatically collect traces and results. Consider setting up automated tracing for your app using [benchmarking](https://developer.android.com/topic/performance/benchmarking/benchmarking-overview.md.txt).
+- Use A/B testing for changes you think will improve things, and reject them if they don't. You can measure the performance under different scenarios using the [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt) library.
 
 To learn more, see the following resources:
 

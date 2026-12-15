@@ -6,14 +6,26 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/training/cars/apps/library/llms.txt
 
-This terminology and these concepts are used throughout this section.
+Apps built with the Android for Cars App Library follow a client-host
+architecture. Your app acts as the client, providing structured data models and
+templates to a host app, such as Android Auto on mobile devices, or the Google
+Automotive App Host system app on Android Automotive OS. The host renders the UI
+on the car display to meet driver distraction guidelines and adapt across screen
+sizes and input modalities.
+
+A single `CarAppService` can create multiple `Session` instances (for example,
+one for the main display and another for an instrument cluster display), and
+each `Session` manages its own stack of `Screen` instances.
+![Client-host architecture diagram showing the car display communicating with the host, which connects to CarAppService, which manages multiple Session instances, each with its own stack of Screen instances.](https://developer.android.com/static/training/cars/images/cal-client-host-architecture.png) **Figure 1.** Client-host architecture of a Car App Library app.
+
+The following terminology and concepts are used throughout these guides.
 
 `CarAppService`
 :   [`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt) is an abstract [`Service`](https://developer.android.com/reference/android/app/Service.md.txt) class that your app
     must implement and export to be discovered and managed by the host.
     Your app's `CarAppService` uses [`createHostValidator`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt#createHostValidator()) to validate that
     a host connection can be trusted and, subsequently, uses
-    [`onCreateSession`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt#onCreateSession()) to provide [`Session`](https://developer.android.com/reference/androidx/car/app/Session.md.txt) instances for each
+    [`onCreateSession`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt#onCreateSession(androidx.car.app.SessionInfo)) to provide [`Session`](https://developer.android.com/reference/androidx/car/app/Session.md.txt) instances for each
     connection.
 
 Host
@@ -25,7 +37,8 @@ Host
     interactions.
 
     On mobile devices, this host is implemented by Android Auto. On Android
-    Automotive OS, this host is installed as a system app.
+    Automotive OS, this host is installed as a system app (the Google Automotive
+    App Host).
 
 Models and templates
 
@@ -51,7 +64,7 @@ Models and templates
 
     A `Screen` has a [lifecycle](https://developer.android.com/training/cars/apps/library/lifecycles.md.txt#screen-lifecycle) and is used by the app to send the template
     to display when the screen is visible. `Screen` instances can also be pushed
-    and popped to and from a [`Screen` stack](https://developer.android.com/training/cars/apps/library/template-restrictions.md.txt) to confirm they meet
+    and popped to and from a [`Screen` stack](https://developer.android.com/training/cars/apps/library/screen-navigation.md.txt) while adhering to
     [template flow restrictions](https://developer.android.com/training/cars/apps/library/template-restrictions.md.txt).
 
 `Session`

@@ -4,6 +4,8 @@ url: https://developer.android.com/ai/gemini-nano
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/ai/gemini-nano/llms.txt
+
 Gemini Nano lets you deliver rich generative AI experiences without needing
 a network connection or sending data to the cloud. On-device AI is a great
 solution for use-cases where low cost and privacy safeguards are your primary
@@ -62,9 +64,22 @@ through a high-level interface:
 
 ### Use the ML Kit Prompt API
 
-Use an [Android skill](https://developer.android.com/tools/agents/android-skills) to integrate and optimize the ML Kit Prompt API in your app. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use an [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to integrate and optimize the ML Kit Prompt API in your app. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add ml-kit-genai-prompt-api
+
+<br />
+
+
+## Android skills
+
+[View on GitHub](https://github.com/android/skills/tree/main/device-ai/ml-kit-genai-embedding)
+
+### ML Kit GenAI Embeddings API
+
+Use the ML Kit GenAI Embeddings API [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to implement on-device text and multimodal embeddings and semantic search in your app. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
+
+    android skills add ml-kit-genai-embedding
 
 <br />
 
@@ -115,7 +130,7 @@ principally due to the following:
 Although Gemini Nano is ideal for offline and privacy-sensitive tasks, it has
 on-device constraints such as token limits, device hardware limitations, and
 model capability boundaries. In these scenarios, you can use
-[hybrid inference](https://developer.android.com/ai/hybrid) to balance AI workloads between the local device and the
+[hybrid inference](https://developer.android.com/ai/hybrid.md.txt) to balance AI workloads between the local device and the
 cloud.
 
 To ensure a consistent user experience across all devices and handle complex

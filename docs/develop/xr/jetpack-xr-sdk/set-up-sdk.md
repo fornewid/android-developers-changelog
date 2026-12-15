@@ -36,7 +36,6 @@ and compatibility issues for each of the required libraries:
 - [XR Runtime](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt)
 - [Jetpack SceneCore](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt)
 - [Jetpack Compose for XR](https://developer.android.com/jetpack/androidx/releases/xr-compose.md.txt)
-- [Material Design for XR](https://developer.android.com/jetpack/androidx/releases/xr-compose-material3.md.txt)
 - [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt)
 
 Then, add the necessary dependencies to your app's `build.gradle.kts` file:
@@ -48,7 +47,6 @@ dependencies {
     implementation "androidx.xr.runtime:runtime:1.1.0-alpha03"
     implementation "androidx.xr.scenecore:scenecore:1.1.0-alpha02"
     implementation "androidx.xr.compose:compose:1.0.0-rc01"
-    implementation "androidx.xr.compose.material3:material3:1.0.0-alpha18"
     implementation "androidx.xr.arcore:arcore:1.1.0-alpha02"
 }
 ```
@@ -60,7 +58,6 @@ dependencies {
     implementation("androidx.xr.runtime:runtime:1.1.0-alpha03")
     implementation("androidx.xr.scenecore:scenecore:1.1.0-alpha02")
     implementation("androidx.xr.compose:compose:1.0.0-rc01")
-    implementation("androidx.xr.compose.material3:material3:1.0.0-alpha18")
     implementation("androidx.xr.arcore:arcore:1.1.0-alpha02")
 }
 ```

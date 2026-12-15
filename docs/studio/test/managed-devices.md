@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/test/managed-devices
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/test/llms.txt
+
 Build-managed devices improve consistency, performance, and reliability for
 your automated instrumented tests. This feature, available for API levels 27 and
 higher, lets you configure virtual or remote physical test devices in your
@@ -138,7 +140,7 @@ build variant of your app you want to test, such as `Debug`.
 gradlew device-nameBuildVariantAndroidTest
 ```
 
-To run your tests on a [group](https://developer.android.com/studio/test/managed-devices#define-groups) of build-managed devices, use
+To run your tests on a [group](https://developer.android.com/studio/test/managed-devices.md.txt#define-groups) of build-managed devices, use
 the following command.
 
 ### Linux and macOS
@@ -202,7 +204,7 @@ running your instrumented tests. ATDs improve runtime performance in a few ways:
 > **Warning:** Screenshot tests that depend on hardware rendering currently aren't supported when using ATDs.
 
 Before getting started, make sure you
-[update the Android Emulator](https://developer.android.com/studio/releases/emulator) to the latest
+[update the Android Emulator](https://developer.android.com/studio/releases/emulator.md.txt) to the latest
 available version. Then, specify an "-atd" image when defining a build-managed
 device in your module-level build file, as shown below:
 
@@ -248,9 +250,9 @@ android {
 }
 ```
 
-You can also [create device groups](https://developer.android.com/studio/test/managed-devices#define-groups) as you can with other
+You can also [create device groups](https://developer.android.com/studio/test/managed-devices.md.txt#define-groups) as you can with other
 build-managed devices. To further leverage the performance improvements, you
-can also use ATDs with [test sharding](https://developer.android.com/studio/test/managed-devices#test-sharding) to reduce the total test
+can also use ATDs with [test sharding](https://developer.android.com/studio/test/managed-devices.md.txt#test-sharding) to reduce the total test
 execution time of your test suite.
 
 ### What's removed from ATD images?
@@ -263,9 +265,9 @@ be useful.
 
 | What's removed in ATD images | Why you might not need this when running automated tests |
 |---|---|
-| Google product apps: - Mail - Maps - Chrome - Messages - Play Store, and others | Your automated tests should focus on your own app's logic while assuming that other apps or the platform will function correctly. With [Espresso-Intents](https://developer.android.com/training/testing/espresso/intents), you can match and validate your outgoing intents or even provide stub responses in place of actual intent responses. |
-| Settings apps and services: - CarrierConfig - EmergencyInfo - OneTimeInitializer - PhotoTable (screensavers) - Provision - Settings app - StorageManager - Telephony APN Configuration - WallpaperCropper - WallpaperPicker | These apps present a GUI for end-users to change platform settings, set up their device, or manage device storage. This is typically outside the scope of app-level automated testing. <br /> **Note:** [Settings provider](https://developer.android.com/reference/android/provider/Settings) is still available in the ATD image. |
-| Settings apps and services: - CarrierConfig - EmergencyInfo - OneTimeInitializer - PhotoTable (screensavers) - Provision - Settings app - StorageManager - Telephony APN Configuration - WallpaperCropper - WallpaperPicker | These apps present a GUI for end-users to change platform settings, set up their device, or manage device storage. This is typically outside the scope of app-level automated testing. <br /> **Note:** [Settings provider](https://developer.android.com/reference/android/provider/Settings) is still available in the ATD image. |
+| Google product apps: - Mail - Maps - Chrome - Messages - Play Store, and others | Your automated tests should focus on your own app's logic while assuming that other apps or the platform will function correctly. With [Espresso-Intents](https://developer.android.com/training/testing/espresso/intents.md.txt), you can match and validate your outgoing intents or even provide stub responses in place of actual intent responses. |
+| Settings apps and services: - CarrierConfig - EmergencyInfo - OneTimeInitializer - PhotoTable (screensavers) - Provision - Settings app - StorageManager - Telephony APN Configuration - WallpaperCropper - WallpaperPicker | These apps present a GUI for end-users to change platform settings, set up their device, or manage device storage. This is typically outside the scope of app-level automated testing. <br /> **Note:** [Settings provider](https://developer.android.com/reference/android/provider/Settings.md.txt) is still available in the ATD image. |
+| Settings apps and services: - CarrierConfig - EmergencyInfo - OneTimeInitializer - PhotoTable (screensavers) - Provision - Settings app - StorageManager - Telephony APN Configuration - WallpaperCropper - WallpaperPicker | These apps present a GUI for end-users to change platform settings, set up their device, or manage device storage. This is typically outside the scope of app-level automated testing. <br /> **Note:** [Settings provider](https://developer.android.com/reference/android/provider/Settings.md.txt) is still available in the ATD image. |
 | SystemUI | Your automated tests should focus on your own app's logic while assuming that other apps or the platform will function correctly. |
 | AOSP apps and services: - Browser2 - Calendar - Camera2 - Contacts - Dialer - DeskClock - Gallery2 - LatinIME - Launcher3QuickStep - Music - QuickSearchBox - SettingsIntelligence | These apps and services are typically outside the scope of automated tests for your app's code. |
 
@@ -312,7 +314,7 @@ works](https://cloud.google.com/docs/authentication/application-default-credenti
    2. Authorize the use of your user credentials for API access. We recommend
       authorizing by passing a
       [service account JSON file](https://firebase.google.com/docs/admin/setup#initialize_the_sdk_in_non-google_environments) to Gradle using the
-      [DSL](https://developer.android.com/studio/test/managed-devices#ftl-gmd-dsl) in the module-level build script:
+      [DSL](https://developer.android.com/studio/test/managed-devices.md.txt#ftl-gmd-dsl) in the module-level build script:
 
       ### Kotlin
 
@@ -440,7 +442,7 @@ firebaseTestLab {
 ```
 
 To define a group of build-managed devices including Firebase Test Lab devices,
-see [Define groups of devices](https://developer.android.com/studio/test/managed-devices#define-groups).
+see [Define groups of devices](https://developer.android.com/studio/test/managed-devices.md.txt#define-groups).
 
 To run your tests, use the [same commands used to run other build-managed
 devices](https://developer.android.com/studio/test/managed-devices#run-tests). Note that Gradle doesn't run tests in parallel or support
@@ -471,7 +473,7 @@ firebaseTestLab {
 ```
 
 To learn more, read about the
-[Firebase Test Lab device DSL options](https://developer.android.com/studio/test/managed-devices#ftl-gmd-dsl).
+[Firebase Test Lab device DSL options](https://developer.android.com/studio/test/managed-devices.md.txt#ftl-gmd-dsl).
 
 ### Updated DSL for Test Lab devices
 
@@ -581,7 +583,7 @@ firebaseTestLab {
        *
        * If left unspecified, the default bucket is used.
        *
-       * Please refer to https://firebase.google.com/docs/projects/iam/permissions#test-lab for required permissions
+       * Please refer to Firebase Test Lab permissions for required permissions
        * for using the bucket.
        */
       cloudStorageBucket = "bucketLocationName"

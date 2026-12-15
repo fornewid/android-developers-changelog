@@ -100,7 +100,7 @@ block or version catalog without AGP overriding the KSP version or requiring
 `version { strictly(...) }`. Use a KSP version that is compatible with your
 project's Kotlin Gradle plugin (KGP) version; see the [KSP releases](https://github.com/google/ksp/releases) page
 for compatibility details. Because AGP 9.6 raises its default KGP version to
-2.4.20 and no longer upgrades KSP automatically, projects that still declare a
+2.5.0 and no longer upgrades KSP automatically, projects that still declare a
 Kotlin-prefixed KSP version (such as `2.2.10-2.0.2`) must upgrade KSP (or pin
 KGP) themselves.
 

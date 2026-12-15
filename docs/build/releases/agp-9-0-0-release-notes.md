@@ -165,7 +165,7 @@ Likewise, if you use a KSP version lower than 2.2.10-2.0.2, AGP will upgrade it
 to 2.2.10-2.0.2 to match the KGP version.
 
 > [!NOTE]
-> **Note:** Starting with AGP 9.6, builds without a declared KGP version use KGP 2.4.20 by default while keeping 2.2.10 as the minimum supported version, KGP versions lower than 2.2.10 fail dependency resolution instead of upgrading to 2.2.10 automatically, and AGP removes its runtime version constraint on KSP. For more information, see [Separate default and minimum Kotlin Gradle plugin
+> **Note:** Starting with AGP 9.6, builds without a declared KGP version use KGP 2.5.0 by default while keeping 2.2.10 as the minimum supported version, KGP versions lower than 2.2.10 fail dependency resolution instead of upgrading to 2.2.10 automatically, and AGP removes its runtime version constraint on KSP. For more information, see [Separate default and minimum Kotlin Gradle plugin
 > versions](https://developer.android.com/build/releases/agp-9-6-0-release-notes#kgp-default-and-minimum-versions) and [Removed runtime version constraint on KSP](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#ksp-version-constraint-removed) in the AGP 9.6 release notes.
 
 ### Upgrade to a higher KGP version
@@ -189,7 +189,7 @@ file:
 ### Downgrade to a lower KGP version
 
 > [!NOTE]
-> **Note:** Starting with AGP 9.6, downgrading KGP below 2.2.10 is no longer supported---builds requesting a KGP version lower than 2.2.10 fail dependency resolution even with `android.builtInKotlin=false` and `strictly`. The instructions in this section apply only to AGP 9.0 through 9.5. In AGP 9.6 and higher, the default KGP version is 2.4.20 and the minimum is 2.2.10; to use a KGP version from 2.2.10 up to 2.4.20, declare that version directly with built-in Kotlin enabled (see [Specify a KGP version](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#specify-kgp-version)). AGP 9.6 and higher also [no longer constrain the KSP version](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#ksp-version-constraint-removed).
+> **Note:** Starting with AGP 9.6, downgrading KGP below 2.2.10 is no longer supported---builds requesting a KGP version lower than 2.2.10 fail dependency resolution even with `android.builtInKotlin=false` and `strictly`. The instructions in this section apply only to AGP 9.0 through 9.5. In AGP 9.6 and higher, the default KGP version is 2.5.0 and the minimum is 2.2.10; to use a KGP version from 2.2.10 up to 2.5.0, declare that version directly with built-in Kotlin enabled (see [Specify a KGP version](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#specify-kgp-version)). AGP 9.6 and higher also [no longer constrain the KSP version](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#ksp-version-constraint-removed).
 
 You can only downgrade the KGP version below 2.2.10 in AGP 9.0 through 9.5 if
 you've [opted out of built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt#opt-out-of-built-in-kotlin).

@@ -132,9 +132,9 @@ tag:
 </manifest>
 ```
 
-This sets a 256MB resident memory budget across all processes and states for
-the package. When the app's memory footprint exceeds 256MB, the operating
-system trims inactive memory pages using eviction and swap.
+This sets a 256 MB resident memory budget across all processes and states
+for the package. When the app's memory footprint exceeds 256 MB, the
+operating system trims inactive memory pages using eviction and swap.
 
 > [!NOTE]
 > **Note:** A manifest budget can't exceed system memory limits. If a declared budget exceeds the device's system limit, the system limit is applied instead.
@@ -145,7 +145,7 @@ An app requires different amounts of memory depending on its user visibility:
 
 - **Foreground**: The process is hosting a visible Activity interacting with the user. This state typically has the largest footprint due to active UI and graphics.
 - **Perceptible**: The process is perceptible to the user but doesn't host a visible window (for example, hosting a media playback foreground service, an active background download, turn-by-turn navigation, or an active input method).
-- **Background**: The process is running background jobs, receivers, or data syncs. It is expected to maintain a minimal footprint.
+- **Background**: The process is running background jobs, receivers, or data syncs. Size this budget to the active working set of those background tasks.
 
 You can declare multiple `<memory-budget>` clauses to match these states:
 
@@ -179,6 +179,13 @@ A foreground or omitted-state clause isn't required. If you declare only
 defaults to `foreground`, which cascades to `perceptible` and `background`
 unless a later clause overrides those states. For details on clause ordering,
 see [Resolution rule: last applicable clause takes effect](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#resolution-rule).
+
+Each state's resolved budget is enforced independently when the process enters
+that state. A `background` budget doesn't have to be smaller than a
+`perceptible` or `foreground` budget. If a process's background work, such as
+background indexing or sync jobs, needs a larger active working set than a
+lightweight `perceptible` service, size each state to its own working set rather
+than inflating `perceptible` or `foreground` to match `background`.
 
 When sizing budgets for each state, target the active working set of that state
 rather than the peak resident memory (RSS high-water mark):
@@ -268,7 +275,7 @@ dedicated process budgets using the `<process>` tag inside `<processes>`.
 
 For example, consider a streaming music app (`com.example.radio`):
 
-1. **Main process** : Hosts the visible UI and the audio playback engine ([`MediaSessionService`](https://developer.android.com/reference/androidx/media3/session/MediaSessionService.md.txt) with a `mediaPlayback` foreground service). When visible, the process operates under the 180MB foreground budget. When the user leaves the app while music continues playing, the process enters the `perceptible` state, where a 64MB budget is sufficient for the playback engine and audio buffer.
+1. **Main process** : Hosts the visible UI and the audio playback engine ([`MediaSessionService`](https://developer.android.com/reference/androidx/media3/session/MediaSessionService.md.txt) with a `mediaPlayback` foreground service). When visible, the process operates under the 180 MB foreground budget. When the user leaves the app while music continues playing, the process enters the `perceptible` state, where a 64 MB budget is sufficient for the playback engine and audio buffer.
 2. **Sync process (`:sync`)** : Dedicated process running background metadata synchronization and download indexing. Because this process is only ever active in the background, you don't need to explicitly declare `state="background"`; a single budget applies.
 
 ```xml
@@ -410,7 +417,7 @@ with display specifications:
   height:
 
   ```xml
-  <!-- Baseline 180MB + 16MB multiplied by (density ratio)^2 -->
+  <!-- Baseline 180 MB + 16 MB multiplied by (density ratio)^2 -->
   <memory-budget
       android:maxMb="180"
       android:additionalMbPerDensity="16" />
@@ -427,7 +434,7 @@ with display specifications:
   raw pixel count rather than UI density buckets:
 
   ```xml
-  <!-- Baseline 128MB + 16 bytes per window pixel -->
+  <!-- Baseline 128 MB + 16 bytes per window pixel -->
   <!-- For example, a 4-byte RGBA full-window buffer with double or quadruple
        buffering -->
   <memory-budget
@@ -532,6 +539,15 @@ Because the last applicable budget wins, ordering matters:
 
 - Place general baseline budgets before state-specific (`perceptible`, `background`) or form-factor (`android:feature`) overrides.
 - Within a given state or form factor, order `android:maxDeviceRamMb` clauses from largest RAM threshold to smallest (for example, unconstrained default first, then `8192`, then `4096`).
+
+The platform enforces only the last applicable clause for the process's state
+and doesn't require `android:maxMb` values to decrease from `foreground` to
+`perceptible` to `background`. When clauses appear in order from `foreground` to
+`perceptible` to `background` so a later higher-priority clause doesn't shadow a
+lower-priority state, each state can declare the budget its own active working
+set requires. Build tools can fail the build with an unreachable-budget error
+if a later clause completely shadows an earlier one across state, feature, and
+`android:maxDeviceRamMb`, unless the later clause requires a higher API level.
 
 ### XML attribute reference
 
@@ -661,7 +677,7 @@ budgetManager.registerProcessOverBudgetListener(Looper.getMainLooper()) { _ ->
 Instead, dispatch over-budget callbacks on the `Looper` of a background
 [`HandlerThread`](https://developer.android.com/reference/android/os/HandlerThread.md.txt). In Android 18 (API level 38) and higher,
 override `OnOverBudgetListener.onOverBudget(OverBudgetEvent)` to receive an
-[`OverBudgetEvent`](https://developer.android.com/reference/android/app/MemoryBudgetManager.OverBudgetEvent) payload containing an actionable
+`OverBudgetEvent` payload containing a graduated
 pressure classification, current anonymous and file-backed residency, and
 window deltas since the previous callback. Because `onOverBudget(long)` is the
 interface's abstract method, implement it as a no-op when targeting only

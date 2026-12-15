@@ -4,6 +4,8 @@ url: https://developer.android.com/training/testing/espresso/multiprocess
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/testing/espresso/llms.txt
+
 As your app grows, you might find it useful to place some of your app components
 in a process other than your app's main process. To test app components in these
 *non-default processes*, you can use the functionality of Multiprocess Espresso.
@@ -68,16 +70,18 @@ src/androidTest/AndroidManifest.xml
 The previous snippet indicates to the Android framework that you want it to test
 every process in your app's package. If you want to test only a subset of your
 app's processes, you can specify a comma-separated list within the
-`https://developer.android.com/reference/android/content/pm/InstrumentationInfo#targetProcesses` element instead:
+`targetProcesses` element instead:
 
-    <instrumentation
-        ...
-        android:targetProcesses=
-                "androidx.test.mytestapp:myFirstAppProcessToTest,
-                 androidx.test.mytestapp:mySecondAppProcessToTest" ... />
+```xml
+<instrumentation
+    ...
+    android:targetProcesses=
+            "androidx.test.mytestapp:myFirstAppProcessToTest,
+             androidx.test.mytestapp:mySecondAppProcessToTest" ... />
+```
 
 > [!NOTE]
-> **Note:** Multiprocess Espresso ignores the value of `https://developer.android.com/reference/android/content/pm/InstrumentationInfo#targetProcesses` if you set it to your app package's main process.
+> **Note:** Multiprocess Espresso ignores the value of `targetProcesses` if you set it to your app package's main process.
 
 ## Understand the tool's architecture
 
@@ -86,10 +90,10 @@ interaction, such as a button press, that starts an activity in a secondary
 process. The system then completes the following steps to enable cross-process
 testing using Espresso:
 
-1. The Android Framework creates and starts a new process to follow your app's navigational structure. Each `https://developer.android.com/reference/android/app/Instrumentation` process includes a new instance of [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner). At this stage, the 2 instrumentation processes cannot communicate with each other.
-2. Each [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner) instance registers Espresso as its testing framework.
-3. The 2 instances of [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner) perform a handshake to establish a connection between each other. At the same time, each [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner) instance connects all registered clients like Espresso with their respective counterparts in other processes so that these clients can form a direct communication channel between themselves.
-4. Each [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner) instance continues to look for newly-added instrumentation instances and testing framework clients, establishing additional communication channels as needed.
+1. The Android Framework creates and starts a new process to follow your app's navigational structure. Each `Instrumentation` process includes a new instance of [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt). At this stage, the 2 instrumentation processes cannot communicate with each other.
+2. Each [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt) instance registers Espresso as its testing framework.
+3. The 2 instances of [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt) perform a handshake to establish a connection between each other. At the same time, each [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt) instance connects all registered clients like Espresso with their respective counterparts in other processes so that these clients can form a direct communication channel between themselves.
+4. Each [`AndroidJUnitRunner`](https://developer.android.com/reference/androidx/test/runner/AndroidJUnitRunner.md.txt) instance continues to look for newly-added instrumentation instances and testing framework clients, establishing additional communication channels as needed.
 
 Figure 1 illustrates the result of this process:
 ![](https://developer.android.com/static/images/training/testing/multiprocess_espresso.png) **Figure 1.** Establishing communication between multiple instrumentation processes using Multiprocess Espresso

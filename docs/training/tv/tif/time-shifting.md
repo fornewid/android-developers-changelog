@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/tif/time-shifting
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/tif/llms.txt
+
 Use time-shifting APIs in your TV input service to let users pause, rewind, and
 fast-forward live programs in your service channels. If your app supports
 time-shifting, users gain flexibility in how they watch your content:
@@ -22,7 +24,7 @@ time-shifting to pause a program to watch the next day or pause a program to
 watch later while they switch to a different channel.
 
 
-Use the [TV recording APIs](https://developer.android.com/training/tv/tif/content-recording) if you want
+Use the [TV recording APIs](https://developer.android.com/training/tv/tif/content-recording.md.txt) if you want
 to let your users record program content to watch outside of the current playback
 session.
 
@@ -30,7 +32,7 @@ session.
 
 
 To add time-shifting support to your TV input service, you need to implement the
-time-shifting APIs in your `https://developer.android.com/reference/android/media/tv/TvInputService.Session` class,
+time-shifting APIs in your `TvInputService.Session` class,
 handle recording and playback of time-shifting recordings in your app, and notify
 the system that your input service provides time-shifting support.
 
@@ -38,17 +40,17 @@ the system that your input service provides time-shifting support.
 The `TvInputService.Session` methods that you implement are
 the following:
 
-- `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftGetCurrentPosition()`: called by the system to get the current playback position in milliseconds. For more details, see the [Track playback times](https://developer.android.com/training/tv/tif/time-shifting#track-playback-times) section.
-- `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftGetStartPosition()`: called by the system to get the start position of the current time-shift recording in milliseconds. For more details, see the [Track playback times](https://developer.android.com/training/tv/tif/time-shifting#track-playback-times) section.
-- `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftPause()`: called when the user pauses playback.
-- `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftResume()`: called when the user resumes playback.
-- `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftSeekTo(long)`: called when the system needs to seek a new time position. Normally, the new position is between the start position and the current position.
-- `https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftSetPlaybackParams(android.media.PlaybackParams)`: called by the system to provide playback parameters, such as playback speed, for the current session. For more details, see the [Support playback parameters](https://developer.android.com/training/tv/tif/time-shifting#support-playback-parameters) section.
+- `onTimeShiftGetCurrentPosition()`: called by the system to get the current playback position in milliseconds. For more details, see the [Track playback times](https://developer.android.com/training/tv/tif/time-shifting.md.txt#track-playback-times) section.
+- `onTimeShiftGetStartPosition()`: called by the system to get the start position of the current time-shift recording in milliseconds. For more details, see the [Track playback times](https://developer.android.com/training/tv/tif/time-shifting.md.txt#track-playback-times) section.
+- `onTimeShiftPause()`: called when the user pauses playback.
+- `onTimeShiftResume()`: called when the user resumes playback.
+- `onTimeShiftSeekTo(long)`: called when the system needs to seek a new time position. Normally, the new position is between the start position and the current position.
+- `onTimeShiftSetPlaybackParams(PlaybackParams)`: called by the system to provide playback parameters, such as playback speed, for the current session. For more details, see the [Support playback parameters](https://developer.android.com/training/tv/tif/time-shifting.md.txt#support-playback-parameters) section.
 
 
 For more information about how to inform the system that your input service supports
 time-shifting, see the
-[Notify the system about time-shifting status](https://developer.android.com/training/tv/tif/time-shifting#notify-about-timeshift-status)
+[Notify the system about time-shifting status](https://developer.android.com/training/tv/tif/time-shifting.md.txt#notify-about-timeshift-status)
 section.
 
 
@@ -73,12 +75,12 @@ Because the user can
 use time-shifting at any time while watching program content, your TV
 input service must begin recording time-shifting content as soon as the user
 tunes to a channel in your
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTune(android.net.Uri)`
+`onTune()`
 implementation. You also need to
 inform the system that you are capable of recording by calling
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTimeShiftStatusChanged(int)`,
+`notifyTimeShiftStatusChanged(int)`,
 as described in the
-[Notify the system about time-shifting status](https://developer.android.com/training/tv/tif/time-shifting#notify-about-timeshift-status)
+[Notify the system about time-shifting status](https://developer.android.com/training/tv/tif/time-shifting.md.txt#notify-about-timeshift-status)
 section.
 
 ## Manage recorded content storage
@@ -87,7 +89,7 @@ section.
 Your TV input service is responsible for storing time-shifting recordings in
 your app's private app storage and playing back content when the system calls
 your time-shifting methods, such as
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftResume()`.
+`onTimeShiftResume()`.
 If your content is already stored in the cloud and your app can manage
 time-shifting recordings in the cloud, you can use cloud storage instead
 of app storage.
@@ -111,7 +113,7 @@ content from minute 1 to minute 31.
 If your TV input service can't support time-shifting due to lack of
 storage, you must inform the system. For more details on how to notify the
 system about time-shifting support restrictions, see the
-[Notify the system about time-shifting status](https://developer.android.com/training/tv/tif/time-shifting#notify-about-timeshift-status)
+[Notify the system about time-shifting status](https://developer.android.com/training/tv/tif/time-shifting.md.txt#notify-about-timeshift-status)
 section.
 
 
@@ -122,22 +124,22 @@ session, delete your recorded time-shifting data.
 
 
 If your TV input service supports time-shifting, call
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTimeShiftStatusChanged(int)` in your
+`notifyTimeShiftStatusChanged(TvInputManager.TIME_SHIFT_STATUS_AVAILABLE)` in your
 implementation of
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTune(android.net.Uri)` when a user tunes
+`onTune()` when a user tunes
 to a channel.
 
 
 To inform the system if any time-shifting capabilities of your input service
 change, use
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTimeShiftStatusChanged(int)`.
+`notifyTimeShiftStatusChanged(int)`.
 For example, if your TV input service cannot support time-shifting
 due to storage space restrictions or other reasons, call
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTimeShiftStatusChanged(int)`.
+`notifyTimeShiftStatusChanged(TvInputManager.TIME_SHIFT_STATUS_UNAVAILABLE)`.
 
 
 If your TV input service can't support time-shifting at all, call
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#notifyTimeShiftStatusChanged(int)`
+`notifyTimeShiftStatusChanged(TvInputManager.TIME_SHIFT_STATUS_UNSUPPORTED)`
 when a playback session is created. The system treats any input service that
 never calls
 `notifyTimeShiftStatusChanged()` as an input service that can't
@@ -150,7 +152,7 @@ earlier.
 The start position of a time-shifting recording is the earliest absolute time
 position, in milliseconds since the epoch, that the user can seek to. This is
 usually the time when the video playback starts after
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTune(android.net.Uri)` is called.
+`onTune()` is called.
 However, when the user watches an amount of content that exceeds what
 your app can record, you need to start recording a new segment for
 time-shifting and update your start time accordingly.
@@ -187,9 +189,9 @@ public long onTimeShiftGetCurrentPosition() {
 
 
 Ensure that the start time you provide when the system calls your
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftGetStartPosition()`
+`onTimeShiftGetStartPosition()`
 is never greater than the current time position you provide in
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftGetCurrentPosition()`.
+`onTimeShiftGetCurrentPosition()`.
 The system uses these calls to
 update the time-shifting duration in the playback controls UI.
 
@@ -204,8 +206,8 @@ for rewinding or fast-forwarding.
 
 
 The system calls your
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTimeShiftSetPlaybackParams(android.media.PlaybackParams)`
-method with a `https://developer.android.com/reference/android/media/PlaybackParams` object that contains
+`onTimeShiftSetPlaybackParams(PlaybackParams)`
+method with a `PlaybackParams` object that contains
 parameters for the current session. Use this information to
 configure your media playback engine appropriately.
 

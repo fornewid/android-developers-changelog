@@ -45,7 +45,7 @@ Your app has to do the following:
   > [!IMPORTANT]
   > **Important:** The `MediaSource` returned by the preload manager must be played on an `ExoPlayer` created by that preload manager's builder.
 
-- [Tell the preload manager the index of the currently playing item](https://developer.android.com/media/media3/exoplayer/preloading-media/preloadmanager/manage-play.md.txt#set-index).
+- [Tell the preload manager the index of the currently playing item](https://developer.android.com/media/media3/exoplayer/preloading-media/preloadmanager/manage-play.md.txt#fetch-play).
   This information is used by the preload manager to determine how close
   each media item is to the playing item, and dynamically prioritize
   preloading accordingly. When the user navigates to a new item, update that

@@ -4,24 +4,26 @@ url: https://developer.android.com/develop/connectivity/bluetooth/transfer-data
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/connectivity/bluetooth/llms.txt
+
 After you have successfully [connected to a Bluetooth
 device](https://developer.android.com/develop/connectivity/bluetooth/connect-bluetooth-devices), each
 one has a connected
-[`BluetoothSocket`](https://developer.android.com/reference/android/bluetooth/BluetoothSocket). You can now
+[`BluetoothSocket`](https://developer.android.com/reference/android/bluetooth/BluetoothSocket.md.txt). You can now
 share information between devices. Using the `BluetoothSocket`, the general
 procedure to transfer data is as follows:
 
-1. Get the [`InputStream`](https://developer.android.com/reference/java/io/InputStream) and
-   [`OutputStream`](https://developer.android.com/reference/java/io/OutputStream) that handle transmissions
+1. Get the [`InputStream`](https://developer.android.com/reference/java/io/InputStream.md.txt) and
+   [`OutputStream`](https://developer.android.com/reference/java/io/OutputStream.md.txt) that handle transmissions
    through the socket using
-   [`getInputStream()`](https://developer.android.com/reference/android/bluetooth/BluetoothSocket#getInputStream())
+   [`getInputStream()`](https://developer.android.com/reference/android/bluetooth/BluetoothSocket.md.txt#getInputStream())
    and
-   [`getOutputStream()`](https://developer.android.com/reference/android/bluetooth/BluetoothSocket#getOutputStream()),
+   [`getOutputStream()`](https://developer.android.com/reference/android/bluetooth/BluetoothSocket.md.txt#getOutputStream()),
    respectively.
 
 2. Read and write data to the streams using
-   [`read(byte[])`](https://developer.android.com/reference/java/io/InputStream#read(byte%5B%5D)) and
-   [`write(byte[])`](https://developer.android.com/reference/java/io/OutputStream#write(byte%5B%5D)).
+   [`read(byte[])`](https://developer.android.com/reference/java/io/InputStream.md.txt#read(byte%5B%5D)) and
+   [`write(byte[])`](https://developer.android.com/reference/java/io/OutputStream.md.txt#write(byte%5B%5D)).
 
 There are, of course, implementation details to consider. In particular, you
 should use a dedicated thread for reading from the stream and writing to it.
@@ -230,13 +232,13 @@ public class MyBluetoothService {
 After the constructor acquires the necessary streams, the thread waits for data
 to come through the `InputStream`. When `read(byte[])` returns with data from
 the stream, the data is sent to the main activity using a member
-[`Handler`](https://developer.android.com/reference/android/os/Handler) from the parent class. The thread
+[`Handler`](https://developer.android.com/reference/android/os/Handler.md.txt) from the parent class. The thread
 then waits for more bytes to be read from the `InputStream`.
 
 To send outgoing data, you call the thread's `write()` method from the main
 activity and pass in the bytes to be sent. This method calls `write(byte[])` to
 send the data to the remote device. If an
-[`IOException`](https://developer.android.com/reference/java/io/IOException) is thrown when calling
+[`IOException`](https://developer.android.com/reference/java/io/IOException.md.txt) is thrown when calling
 `write(byte[])`, the thread sends a toast to the main activity, explaining to
 the user that the device couldn't send the given bytes to the other
 (connected) device.
@@ -246,5 +248,5 @@ time by closing the `BluetoothSocket`. Always call this method when you're done
 using the Bluetooth connection.
 
 For a demonstration of using the Bluetooth APIs, see the [Bluetooth Chat sample
-app](https://github.com/android/connectivity-samples/tree/master/BluetoothChat)
+app](https://github.com/android/connectivity-samples/tree/main/BluetoothChat)
 on GitHub.

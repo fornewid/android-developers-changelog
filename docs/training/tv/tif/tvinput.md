@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/tif/tvinput
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/tif/llms.txt
+
 A TV input service represents a media stream source, and lets you present your media content in a
 linear, broadcast TV fashion as channels and programs. With a TV input service, you can provide
 parental controls, program guide information, and content ratings. The TV input service works
@@ -29,23 +31,23 @@ repository. See that repository for an example of how to include the library in 
 
 ### Declare your TV input service in the manifest
 
-Your app must provide a `https://developer.android.com/reference/android/media/tv/TvInputService`-compatible
+Your app must provide a `TvInputService`-compatible
 service that the system uses to access your app. The TIF
 Companion Library provides the `BaseTvInputService` class, which
-provides a default implementation of `https://developer.android.com/reference/android/media/tv/TvInputService`
+provides a default implementation of `TvInputService`
 that you can customize. Create a subclass of `BaseTvInputService`,
 and declare the subclass in your manifest as a service.
 
 Within the manifest declaration, specify the
-`https://developer.android.com/reference/android/Manifest.permission#BIND_TV_INPUT` permission to allow the
+`BIND_TV_INPUT` permission to allow the
 service to connect the TV input to the system. A system service
 performs the binding and has the
-`https://developer.android.com/reference/android/Manifest.permission#BIND_TV_INPUT` permission.
+`BIND_TV_INPUT` permission.
 The system TV app sends requests to TV input services
-through the `https://developer.android.com/reference/android/media/tv/TvInputManager` interface.
+through the `TvInputManager` interface.
 
 In your service declaration, include an intent filter that specifies
-`https://developer.android.com/reference/android/media/tv/TvInputService` as the action to perform with the
+`TvInputService` as the action to perform with the
 intent. Also declare the service metadata as a separate XML resource. The
 service declaration, intent filter, and service metadata declaration are shown
 in the following example:
@@ -71,7 +73,7 @@ metadata XML file must include a setup interface that describes the TV input's
 initial configuration and channel scan. The metadata file should also contain a
 flag stating whether or not users are able to record content. For more
 information on how to support recording content in your app, see
-[Support content recording](https://developer.android.com/training/tv/tif/content-recording).
+[Support content recording](https://developer.android.com/training/tv/tif/content-recording.md.txt).
 
 The service metadata file is located in the XML resources directory
 for your app and must match the name of the resource you declared in the
@@ -206,7 +208,7 @@ channel data to sync, and how often the periodic sync should occur. The
 default method syncs 48 hours of channel data every 12 hours.
 
 For more details about channel data and the EPG, see
-[Work with channel data](https://developer.android.com/training/tv/tif/channel).
+[Work with channel data](https://developer.android.com/training/tv/tif/channel.md.txt).
 
 ### Handle tuning requests and media playback
 
@@ -269,14 +271,14 @@ your media player that implements `TvPlayer`. The
 If your TV input service can't use the TIF Companion Library, you need
 to implement the following components:
 
-- `https://developer.android.com/reference/android/media/tv/TvInputService` provides long-running and background availability for the TV input
-- `https://developer.android.com/reference/android/media/tv/TvInputService.Session` maintains the TV input state and communicates with the hosting app
-- `https://developer.android.com/reference/android/media/tv/TvContract` describes the channels and programs available to the TV input
-- `https://developer.android.com/reference/android/media/tv/TvContract.Channels` represents information about a TV channel
-- `https://developer.android.com/reference/android/media/tv/TvContract.Programs` describes a TV program with data such as program title and start time
-- `https://developer.android.com/reference/android/media/tv/TvTrackInfo` represents an audio, video, or subtitle track
-- `https://developer.android.com/reference/android/media/tv/TvContentRating` describes a content rating, allows for custom content rating schemes
-- `https://developer.android.com/reference/android/media/tv/TvInputManager` provides an API to the system TV app and manages the interaction with TV inputs and apps
+- `TvInputService` provides long-running and background availability for the TV input
+- `TvInputService.Session` maintains the TV input state and communicates with the hosting app
+- `TvContract` describes the channels and programs available to the TV input
+- `TvContract.Channels` represents information about a TV channel
+- `TvContract.Programs` describes a TV program with data such as program title and start time
+- `TvTrackInfo` represents an audio, video, or subtitle track
+- `TvContentRating` describes a content rating, allows for custom content rating schemes
+- `TvInputManager` provides an API to the system TV app and manages the interaction with TV inputs and apps
 
 You also need to do the following:
 
@@ -288,18 +290,18 @@ You also need to do the following:
 
 ### Define your TV input service
 
-For your service, you extend the `https://developer.android.com/reference/android/media/tv/TvInputService` class. A
-`https://developer.android.com/reference/android/media/tv/TvInputService` implementation is a
+For your service, you extend the `TvInputService` class. A
+`TvInputService` implementation is a
 [bound service](https://developer.android.com/guide/components/bound-services) where the system service
 is the client that binds to it. The service lifecycle methods
 you need to implement are illustrated in figure 1.
 
-The `https://developer.android.com/reference/android/app/Service#onCreate()` method initializes and starts the
-`https://developer.android.com/reference/android/os/HandlerThread` which provides a process thread separate from the UI thread to
-handle system-driven actions. In the following example, the `https://developer.android.com/reference/android/app/Service#onCreate()`
-method initializes the `https://developer.android.com/reference/android/view/accessibility/CaptioningManager` and prepares to handle
-the `https://developer.android.com/reference/android/media/tv/TvInputManager#ACTION_BLOCKED_RATINGS_CHANGED`
-and `https://developer.android.com/reference/android/media/tv/TvInputManager#ACTION_PARENTAL_CONTROLS_ENABLED_CHANGED` actions. These
+The `onCreate` method initializes and starts the
+`HandlerThread` which provides a process thread separate from the UI thread to
+handle system-driven actions. In the following example, the `onCreate`
+method initializes the `CaptioningManager` and prepares to handle
+the `ACTION_BLOCKED_RATINGS_CHANGED`
+and `ACTION_PARENTAL_CONTROLS_ENABLED_CHANGED` actions. These
 actions describe system intents fired when the user changes the parental control settings, and when
 there is a change on the list of blocked ratings.
 
@@ -355,23 +357,23 @@ public void onCreate() {
 
 **Figure 1.**TvInputService lifecycle.
 
-See [Control content](https://developer.android.com/training/tv/tif/ui#control) for more information about working with blocked content and providing
-parental control. See `https://developer.android.com/reference/android/media/tv/TvInputManager` for more system-driven actions that
+See [Control content](https://developer.android.com/training/tv/tif/ui.md.txt#control) for more information about working with blocked content and providing
+parental control. See `TvInputManager` for more system-driven actions that
 you may want to handle in your TV input service.
 
-The `https://developer.android.com/reference/android/media/tv/TvInputService` creates a
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session` that implements `https://developer.android.com/reference/android/os/Handler.Callback`
+The `TvInputService` creates a
+`TvInputService.Session` that implements `Handler.Callback`
 to handle player state changes. With
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onSetSurface(android.view.Surface)`,
-the `https://developer.android.com/reference/android/media/tv/TvInputService.Session` sets the `https://developer.android.com/reference/android/view/Surface` with the
-video content. See [Integrate player with surface](https://developer.android.com/training/tv/tif/ui#surface)
-for more information about working with `https://developer.android.com/reference/android/view/Surface` to render video.
+`onSetSurface`,
+the `TvInputService.Session` sets the `Surface` with the
+video content. See [Integrate player with surface](https://developer.android.com/training/tv/tif/ui.md.txt#surface)
+for more information about working with `Surface` to render video.
 
-The `https://developer.android.com/reference/android/media/tv/TvInputService.Session` handles the
-`https://developer.android.com/reference/android/media/tv/TvInputService.Session#onTune(android.net.Uri)`
+The `TvInputService.Session` handles the
+`onTune`
 event when the user selects a channel, and notifies the system TV app for changes in the content and
 content metadata. These `notify` methods are described in
-[Control Content](https://developer.android.com/training/tv/tif/ui#control) and [Handle track selection](https://developer.android.com/training/tv/tif/ui#track)
+[Control Content](https://developer.android.com/training/tv/tif/ui.md.txt#control) and [Handle track selection](https://developer.android.com/training/tv/tif/ui.md.txt#track)
 further in this training.
 
 ### Define your setup activity
@@ -386,6 +388,6 @@ and update channel data](https://developer.android.com/training/tv/tif/channel).
 
 ## Additional references
 
-- [android.media.tv](https://developer.android.com/reference/android/media/tv/package-summary)
+- [android.media.tv](https://developer.android.com/reference/android/media/tv/package-summary.md.txt)
 - [TV
   Input Framework](https://source.android.com/devices/tv/index.html)

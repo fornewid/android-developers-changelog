@@ -277,37 +277,52 @@ To group configurations in folders, follow these steps:
 3. Click **Create New Folder** ![](https://developer.android.com/static/studio/images/rdc-icreatenewfolder_2-1.png).
 4. Type a name in the **Folder Name** field.
 5. Click **Apply** to save the name.
-
-- Drag items from the same template category into the folder.
-- Order the folders and configurations in the same template category by dragging them into position.
-- Click **OK** to close the dialog.
+6. Drag items from the same template category into the folder.
+7. Order the folders and configurations in the same template category by dragging them into position.
+8. Click **OK** to close the dialog.
 
 ## Define before-launch
 operations
 
-- You can specify tasks to execute before applying the run/debug configuration. The tasks are performed in the order they appear in the list.
-- **Note:** Defining before launch tasks is an advanced feature. Instead of using this feature, we recommend that you put any preparation logic as tasks in your `build.gradle` file so they'll be executed when you build from the command line.
-- To create a task list, follow these steps:
-  1. At the bottom of the **Run/Debug Configurations** dialog under **Before launch** (you may need to scroll down), click **Add** ![](https://developer.android.com/static/studio/images/rdc-iaddnewconfig_2-1.png) and select a task type. If a dialog opens, fill in the fields and click **OK**.
-  2. Add more tasks as needed.
-  3. To order the tasks, drag them or select a task and click **Up** ![](https://developer.android.com/static/studio/images/rdc-imoveup_2-1.png) and **Down** ![](https://developer.android.com/static/studio/images/rdc-imovedown_2-1.png) to move it up or down in the list.
-  4. Select **Show this page** if you want to display the run/debug configuration settings before applying them.
+
+You can specify tasks to execute before applying the run/debug
+configuration. The tasks are performed in the order they appear in the list.
+
+**Note:** Defining before launch tasks is an advanced feature. Instead of
+using this feature, we recommend that you put any preparation logic as tasks in your
+`build.gradle` file so they'll be executed when you build from the command line.
 
 
-     This option is deselected by
-     default.
-  5. Select **Active tool window** if you want the [Run](https://www.jetbrains.com/help/idea/2026.2/run-tool-window.html) or [Debug](https://www.jetbrains.com/help/idea/2026.2/debug-tool-window.html) tool window to be activated when you run or debug your app.
+To create a task list, follow these steps:
+
+1. At the bottom of the **Run/Debug Configurations** dialog under **Before launch** (you may need to scroll down), click **Add** ![](https://developer.android.com/static/studio/images/rdc-iaddnewconfig_2-1.png) and select a task type. If a dialog opens, fill in the fields and click **OK**.
+2. Add more tasks as needed.
+3. To order the tasks, drag them or select a task and click **Up** ![](https://developer.android.com/static/studio/images/rdc-imoveup_2-1.png) and **Down** ![](https://developer.android.com/static/studio/images/rdc-imovedown_2-1.png) to move it up or down in the list.
+4. Select **Show this page** if you want to display the run/debug configuration settings before applying them.
 
 
-     This option is selected by default.
-- To remove a task from the list, follow these steps:
-  1. Select a task.
-  2. Click **Remove** ![](https://developer.android.com/static/studio/images/rdc-iremove_2-1.png).
-- To edit a task, follow these steps:
-  1. Select a task.
-  2. Click **Edit** ![](https://developer.android.com/static/studio/images/rdc-iedit_2-1.png).
-  3. Edit the task settings in the dialog that opens, and then click **OK**.
-- The following table lists the available tasks you can add.
+   This option is deselected by
+   default.
+5. Select **Active tool window** if you want the [Run](https://www.jetbrains.com/help/idea/2026.2/run-tool-window.html) or [Debug](https://www.jetbrains.com/help/idea/2026.2/debug-tool-window.html) tool window to be activated when you run or debug your app.
+
+
+   This option is selected by default.
+
+
+To remove a task from the list, follow these steps:
+
+1. Select a task.
+2. Click **Remove** ![](https://developer.android.com/static/studio/images/rdc-iremove_2-1.png).
+
+
+To edit a task, follow these steps:
+
+1. Select a task.
+2. Click **Edit** ![](https://developer.android.com/static/studio/images/rdc-iedit_2-1.png).
+3. Edit the task settings in the dialog that opens, and then click **OK**.
+
+
+The following table lists the available tasks you can add.
 
 | Task | Description |
 |---|---|
@@ -321,48 +336,70 @@ operations
 | Gradle-aware Make | Compile the project and run Gradle. |
 | App Engine Gradle builder | The App Engine Gradle builder task syncs the project and then builds the module. |
 
-- 
-
 ## Configuration templates
 
-- Android Studio provides configuration templates to help you get started quickly. The following sections describe the templates that apply to Android development with Android Studio:
-  - [Android App](https://developer.android.com/studio/run/rundebugconfig.md.txt#android-application)
-  - [Android Tests](https://developer.android.com/studio/run/rundebugconfig.md.txt#android-tests)
-  - [App Engine DevAppServer](https://developer.android.com/studio/run/rundebugconfig.md.txt#app-engine)
-  - [Wear OS Complication, Tile, and Watch Face](https://developer.android.com/studio/run/rundebugconfig.md.txt#wear-os-configs)
-- **Note:** Android Studio 2.1.*x* and lower had a Native Application template, which newer versions don't have. If you have a Native Application template in a project, Android Studio converts it to Android App when you load the project. A **Convert Project** dialog guides you through the process.
+
+Android Studio provides configuration templates to help you get started
+quickly. The following sections describe the templates that apply to
+Android development with Android Studio:
+
+- [Android App](https://developer.android.com/studio/run/rundebugconfig.md.txt#android-application)
+- [Android Tests](https://developer.android.com/studio/run/rundebugconfig.md.txt#android-tests)
+- [App Engine DevAppServer](https://developer.android.com/studio/run/rundebugconfig.md.txt#app-engine)
+- [Wear OS Complication, Tile, and Watch Face](https://developer.android.com/studio/run/rundebugconfig.md.txt#wear-os-configs)
+
+**Note:** Android Studio 2.1.*x* and lower had a Native
+Application template, which newer versions don't have. If you have a Native Application template
+in a project, Android Studio converts it to Android App when you load the project.
+A **Convert Project** dialog guides you through the process.
 
 ### Unsupported templates
 
-- The following unsupported templates come from IntelliJ IDEA and aren't specific to Android development with Android Studio. For information about using these templates, follow the links to the IntelliJ IDEA documentation.
-  - [Application](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-application.html)
-  - [Compound](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-compound.html)
-  - [Gradle](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-gradle.html)
-  - [Groovy](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-groovy.html)
-  - [JAR
-    Application](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-jar-application.html)
-  - [Java
-    Scratch](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-java-scratch.html)
-  - [JUnit](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-junit.html)
-  - [Kotlin](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-kotlin.html)
-  - [Kotlin Script](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-kotlin-script.html)
-  - [Remote Debug](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-remote.html)
-  - [Shell Script](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-shell-script.html)
-  - [TestNG](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-testng.html)
+
+The following unsupported templates come from IntelliJ IDEA and aren't specific
+to Android development with Android Studio. For information about using these templates,
+follow the links to the IntelliJ IDEA documentation.
+
+- [Application](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-application.html)
+- [Compound](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-compound.html)
+- [Gradle](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-gradle.html)
+- [Groovy](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-groovy.html)
+- [JAR
+  Application](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-jar-application.html)
+- [Java
+  Scratch](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-java-scratch.html)
+- [JUnit](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-junit.html)
+- [Kotlin](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-kotlin.html)
+- [Kotlin Script](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-kotlin-script.html)
+- [Remote Debug](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-remote.html)
+- [Shell Script](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-shell-script.html)
+- [TestNG](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-testng.html)
 
 ### Common configuration options
 
-- The **Name** , **Allow parallel run** , and **Store as project file** options are common to multiple configuration templates. To learn more about them, see [Common settings](https://www.jetbrains.com/help/webstorm/run-debug-configurations-dialog.html#common).
-- Android Studio stores the shared run/debug configuration in individual XML files under the `project_directory/.idea/runConfigurations/` folder. For more information, see [Directory-based format](https://www.jetbrains.com/help/idea/2026.2/creating-and-managing-projects.html#directory-based) in the IntelliJ projects documentation.
+
+The **Name** , **Allow parallel run** , and **Store as project file** options are common
+to multiple configuration templates. To learn more about them, see
+[Common settings](https://www.jetbrains.com/help/webstorm/run-debug-configurations-dialog.html#common).
+
+
+Android Studio stores the shared run/debug configuration in individual XML
+files under the `project_directory/.idea/runConfigurations/` folder.
+For more information, see
+[Directory-based format](https://www.jetbrains.com/help/idea/2026.2/creating-and-managing-projects.html#directory-based) in the IntelliJ projects documentation.
 
 ### Android App
 
-- You can run or debug Android apps and activities on virtual or hardware devices by using configurations based on this template.
-- 
+
+You can run or debug Android apps and activities on virtual or hardware devices
+by using configurations based on this template.
 
 #### General tab
 
-- In the **General** tab, you can specify installation, launch, and deployment options. The **Miscellaneous** tab also contains installation options.
+
+In the **General** tab, you can specify installation, launch, and
+deployment options. The **Miscellaneous** tab also contains
+installation options.
 
 | Field | Description |
 |---|---|
@@ -379,7 +416,10 @@ operations
 
 #### Miscellaneous tab
 
-- In the **Miscellaneous** tab, you can specify logcat, installation, launch, and deployment options. The **General** tab also contains installation options.
+
+In the **Miscellaneous** tab, you can specify logcat,
+installation, launch, and deployment options. The **General** tab
+also contains installation options.
 
 | Field | Description |
 |---|---|
@@ -391,15 +431,29 @@ operations
 
 #### Debugger tab
 
-- Specify debug options in the **Debugger** tab.
-- For C and C++ code, Android Studio uses the [LLDB](http://lldb.llvm.org/) debugger. In addition to the normal Android Studio UI, the debugger window has an **LLDB** tab that lets you enter LLDB commands during debugging. You can enter the same commands that Android Studio uses to display information in the debugger UI, and you can perform additional operations.
-- For C and C++ projects, you can add symbol directories, as well as LLDB startup and post attach commands, in the **Debugger** tab. To do so, you use buttons similar to the following:
-  - **Add** ![](https://developer.android.com/static/studio/images/rdc-iaddnewconfig_2-1.png) - Add a directory or command.
-  - **Remove** ![](https://developer.android.com/static/studio/images/rdc-iremove_2-1.png) - Select a directory or command, and then click this button to remove the item.
-  - **Up** ![](https://developer.android.com/static/studio/images/rdc-imoveup_2-1.png) - Select a directory or command, and then click this button to move the item up in the list.
-  - **Down** ![](https://developer.android.com/static/studio/images/rdc-imovedown_2-1.png) - Select a directory or command, and then click this button to move the item down in the list.
-- See [Debug Your
-  App](https://developer.android.com/studio/debug) for more information about debugging in Android Studio.
+
+Specify debug options in the **Debugger** tab.
+
+
+For C and C++ code, Android Studio uses the [LLDB](http://lldb.llvm.org/) debugger. In addition to the normal
+Android Studio UI, the debugger window has an **LLDB** tab that
+lets you enter LLDB commands during debugging. You can enter the same commands
+that Android Studio uses to display information in the debugger UI, and you can perform
+additional operations.
+
+
+For C and C++ projects, you can add symbol directories, as well as LLDB startup
+and post attach commands, in the **Debugger** tab. To do so, you use
+buttons similar to the following:
+
+- **Add** ![](https://developer.android.com/static/studio/images/rdc-iaddnewconfig_2-1.png) - Add a directory or command.
+- **Remove** ![](https://developer.android.com/static/studio/images/rdc-iremove_2-1.png) - Select a directory or command, and then click this button to remove the item.
+- **Up** ![](https://developer.android.com/static/studio/images/rdc-imoveup_2-1.png) - Select a directory or command, and then click this button to move the item up in the list.
+- **Down** ![](https://developer.android.com/static/studio/images/rdc-imovedown_2-1.png) - Select a directory or command, and then click this button to move the item down in the list.
+
+
+See [Debug Your
+App](https://developer.android.com/studio/debug) for more information about debugging in Android Studio.
 
 | Field | Description |
 |---|---|
@@ -413,20 +467,33 @@ operations
 
 #### Profiling tab
 
-- The **Enable advanced profiling** option must be checked to enable certain features in the [Android Profiler](https://developer.android.com/studio/profile.md.txt) when your device is running Android 7.1 or lower.
+The **Enable advanced profiling** option must be checked to enable certain
+features in the [Android Profiler](https://developer.android.com/studio/profile.md.txt) when
+your device is running Android 7.1 or lower.
 
 ### Android Tests
 
-- The test template that you should use depends on your [source set](https://developer.android.com/studio/build/build-variants#sourcesets). The Android Instrumented Tests template is for an [instrumented
-  test](https://developer.android.com/training/testing/unit-testing). The Android JUnit template is for a local unit test.
-- **Note:** If you're using Firebase Test Lab to test on a variety of devices, you can use the Android JUnit template to define your instrumented tests. For more information, see [Run Your Tests
-  with Firebase Test Lab](https://developer.android.com/training/testing/unit-testing/instrumented-unit-tests#run-ctl).
-- The following tab descriptions cover the tabs and fields for the Android Instrumented test template. For information about the tabs and fields for the Android JUnit test template, see the IntelliJ [Run/Debug
-  Configuration: JUnit](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-junit.html) page.
+
+The test template that you should use depends on your
+[source set](https://developer.android.com/studio/build/build-variants#sourcesets). The Android Instrumented
+Tests template is for an [instrumented
+test](https://developer.android.com/training/testing/unit-testing). The Android JUnit template is for a local unit test.
+
+**Note:** If you're using Firebase Test Lab to test on a variety of devices, you can use the Android JUnit
+template to define your instrumented tests. For more information, see [Run Your Tests
+with Firebase Test Lab](https://developer.android.com/training/testing/unit-testing/instrumented-unit-tests#run-ctl).
+
+
+The following tab descriptions cover the tabs and fields for the Android Instrumented test
+template. For information about the tabs and fields for the Android JUnit test template, see the
+IntelliJ [Run/Debug
+Configuration: JUnit](https://www.jetbrains.com/help/idea/2026.2/run-debug-configuration-junit.html) page.
 
 #### General tab
 
-- In **General** tab, you can specify test location, instrumentation runner, adb shell, and deployment options.
+
+In **General** tab, you can specify test location,
+instrumentation runner, adb shell, and deployment options.
 
 | Field | Description |
 |---|---|
@@ -440,7 +507,8 @@ operations
 
 #### Miscellaneous tab
 
-- The **Miscellaneous** tab contains logcat and installation options.
+
+The **Miscellaneous** tab contains logcat and installation options.
 
 | Field | Description |
 |---|---|
@@ -451,15 +519,29 @@ operations
 
 #### Debugger tab
 
-- Specify debug options in the **Debugger** tab.
-- For C and C++ code, Android Studio uses the [LLDB](http://lldb.llvm.org/) debugger. In addition to the normal Android Studio UI, the debugger window has an **LLDB** tab that lets you enter LLDB commands during debugging. You can enter the same commands that Android Studio uses to display information in the debugger UI, and you can perform additional operations.
-- For C and C++ projects, you can add symbol directories, as well as LLDB startup and post attach commands, in the **Debugger** tab. To do so, you use buttons similar to the following:
-  - **Add** ![](https://developer.android.com/static/studio/images/rdc-iaddnewconfig_2-1.png) - Add a directory or command.
-  - **Remove** ![](https://developer.android.com/static/studio/images/rdc-iremove_2-1.png) - Select a directory or command, and then click this button to remove the item.
-  - **Up** ![](https://developer.android.com/static/studio/images/rdc-imoveup_2-1.png) - Select a directory or command, and then click this button to move the item up in the list.
-  - **Down** ![](https://developer.android.com/static/studio/images/rdc-imovedown_2-1.png) - Select a directory or command, and then click this button to move the item down in the list.
-- See [Debug Your
-  App](https://developer.android.com/studio/debug) for more information about debugging in Android Studio.
+
+Specify debug options in the **Debugger** tab.
+
+
+For C and C++ code, Android Studio uses the [LLDB](http://lldb.llvm.org/) debugger. In addition to the normal
+Android Studio UI, the debugger window has an **LLDB** tab that
+lets you enter LLDB commands during debugging. You can enter the same commands
+that Android Studio uses to display information in the debugger UI, and you can perform
+additional operations.
+
+
+For C and C++ projects, you can add symbol directories, as well as LLDB startup
+and post attach commands, in the **Debugger** tab. To do so, you use
+buttons similar to the following:
+
+- **Add** ![](https://developer.android.com/static/studio/images/rdc-iaddnewconfig_2-1.png) - Add a directory or command.
+- **Remove** ![](https://developer.android.com/static/studio/images/rdc-iremove_2-1.png) - Select a directory or command, and then click this button to remove the item.
+- **Up** ![](https://developer.android.com/static/studio/images/rdc-imoveup_2-1.png) - Select a directory or command, and then click this button to move the item up in the list.
+- **Down** ![](https://developer.android.com/static/studio/images/rdc-imovedown_2-1.png) - Select a directory or command, and then click this button to move the item down in the list.
+
+
+See [Debug Your
+App](https://developer.android.com/studio/debug) for more information about debugging in Android Studio.
 
 | Field | Description |
 |---|---|
@@ -473,9 +555,15 @@ operations
 
 ### App Engine DevAppServer
 
-- This run/debug configuration applies to the Google Cloud Platform. When you follow these steps and sync your project to the `build.gradle` file, Android Studio creates an App Engine DevAppServer configuration for you.
-- Note that the IntellJ IDEA [App
-  Engine Server](https://www.jetbrains.com/help/pycharm/2026.2/run-debug-configuration-app-engine-server.html) template is a different template that's not available in Android Studio.
+
+This run/debug configuration applies to the Google Cloud Platform. When you follow these steps and
+sync your project to the `build.gradle` file, Android Studio creates
+an App Engine DevAppServer configuration for you.
+
+
+Note that the IntellJ IDEA [App
+Engine Server](https://www.jetbrains.com/help/pycharm/2026.2/run-debug-configuration-app-engine-server.html) template is a different template that's not available in
+Android Studio.
 
 | Field | Description |
 |---|---|
@@ -492,9 +580,18 @@ operations
 
 ### Wear OS run/debug configurations
 
-- The Wear OS Complication, Tile, and Watch Face templates let you run or debug Wear OS apps on virtual or hardware devices. Most of the template configuration options are the same as the [Android App options](https://developer.android.com/studio/run/rundebugconfig.md.txt#android-application). Here are the options that are more specific to the Wear OS run/debug configurations:
-  - For all Wear run/debug configurations, you have to select a specific complication data source, tile, or watch face (depending on the template) to apply the configuration to. Generally each of these entities corresponds to a class in your code.
-  - For the Wear OS Complication run/debug configuration, you must choose the **Slot** where you want to put the complication data provided by the complication data source. You can choose to put it at the top, right, bottom, left, or background of the watch face.
-  - For the Wear OS Complication run/debug configuration, you must also select the **Type** of the complication data provided by the complication data source. The types you can choose from are limited to those that are provided by the chosen complication data source *and* supported by the chosen slot. For a list of complication data types, see [Types and fields](https://developer.android.com/training/wearables/watch-faces/adding-complications#types-fields).
-- Alternatively, you can also run these surfaces from the gutter icon that is located next to the declaration of the surface, as shown in the following image. If an error occurs, such as "Error while setting the tile," check that you've correctly configured the surface, including [declaring the surface in your manifest](https://developer.android.com/training/wearables/tiles/get_started.md.txt#create).
+
+The Wear OS Complication, Tile, and Watch Face templates let you run or debug Wear OS apps on
+virtual or hardware devices. Most of the template configuration options are the same as the
+[Android App options](https://developer.android.com/studio/run/rundebugconfig.md.txt#android-application). Here are the options that are more
+specific to the Wear OS run/debug configurations:
+
+- For all Wear run/debug configurations, you have to select a specific complication data source, tile, or watch face (depending on the template) to apply the configuration to. Generally each of these entities corresponds to a class in your code.
+- For the Wear OS Complication run/debug configuration, you must choose the **Slot** where you want to put the complication data provided by the complication data source. You can choose to put it at the top, right, bottom, left, or background of the watch face.
+- For the Wear OS Complication run/debug configuration, you must also select the **Type** of the complication data provided by the complication data source. The types you can choose from are limited to those that are provided by the chosen complication data source *and* supported by the chosen slot. For a list of complication data types, see [Types and fields](https://developer.android.com/training/wearables/watch-faces/adding-complications#types-fields).
+
+
+Alternatively, you can also run these surfaces from the gutter icon that is located next to the
+declaration of the surface, as shown in the following image. If an error occurs, such as
+"Error while setting the tile," check that you've correctly configured the surface, including [declaring the surface in your manifest](https://developer.android.com/training/wearables/tiles/get_started.md.txt#create).
 ![Run button in the gutter next to a WatchFaceService class.](https://developer.android.com/static/studio/images/run/wearos_os_gutter_run.png) **Figure 1.** Run a Wear OS surface directly using the gutter icon.

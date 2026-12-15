@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/games/playgames/native-pc/unity/llms.txt
 
-The Billing API lets you to sell digital goods and subscriptions. The C#
+The Billing API lets you sell digital goods. The C#
 wrapper provides a type-safe, asynchronous interface for the underlying Google
 Play Billing Library.
 
@@ -66,7 +66,7 @@ public async Task GetProductDetailsAsync()
     try
     {
         // Define the list of products you want to query
-        var productList = new List
+        var productList = new List<ProductId>
         {
             // Use ProductType.InApp for consumables/non-consumables
             new ProductId { Id = "gem_pack_100", ProductType = ProductType.InApp },

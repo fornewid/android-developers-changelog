@@ -21,7 +21,7 @@ or monoscopic content.
 ## Add a surface for image or video content
 
 This example demonstrates how to load side-by-side stereoscopic video using
-[Media3 Exoplayer](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-3d-models.md.txt) and [`SpatialExternalSurface`](https://developer.android.com/develop/xr/jetpack-xr-sdk/material-design.md.txt):
+[Media3 Exoplayer](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-3d-models.md.txt) and [`SpatialExternalSurface`](https://developer.android.com/reference/kotlin/androidx/xr/compose/subspace/SpatialExternalSurface.composable.md.txt):
 
 
 ```kotlin

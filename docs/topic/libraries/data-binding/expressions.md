@@ -804,10 +804,6 @@ For example, the following layout isn't supported:
 </layout>
 ```
 
-<br />
-
-<br />
-
 ## Additional resources
 
 To learn more about data binding, consult the following additional resources.

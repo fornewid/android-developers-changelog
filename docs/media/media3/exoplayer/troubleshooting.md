@@ -313,7 +313,7 @@ similar to this one in Logcat:
 
 `NO_UNSUPPORTED_TYPE` means that the device is not able to decode the media
 sample format specified by the `mimeType`. See the [Android media formats
-documentation](https://developer.android.com/guide/topics/media/media-formats#core) for information about supported sample formats. [How can I get
+documentation](https://developer.android.com/media/platform/supported-formats) for information about supported sample formats. [How can I get
 a decoding library to load and be used for playback?](https://developer.android.com/media/media3/exoplayer/troubleshooting#how-can-i-get-a-decoding-library-to-load-and-be-used-for-playback) may also be useful.
 
 #### How can I get a decoding library to load and be used for playback?

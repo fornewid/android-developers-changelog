@@ -167,11 +167,12 @@ decrypt the integrity token on Google's servers:
 
 1. [Create a service account](https://cloud.google.com/iam/docs/service-accounts-create) within the Google Cloud project that's linked to your app.
 2. On your app's server, fetch the access token from your service account
-   credentials using the playintegrity scope, and make the following request:
+   credentials using the `playintegrity` scope, and make the following request:
 
-       playintegrity.googleapis.com/v1/<var>PACKAGE_NAME</var>:decodePcIntegrityToken -d \
-        '{ "integrity_token": "<var>INTEGRITY_TOKEN</var>" }'
-
+   ```
+   playintegrity.googleapis.com/v1/PACKAGE_NAME:decodePcIntegrityToken -d \
+   '{ "integrity_token": "INTEGRITY_TOKEN" }'
+   ```
 3. Read the JSON response.
 
 The resulting payload is a plain-text token that contains integrity verdicts
@@ -245,7 +246,7 @@ allowing a game event to proceed or denying access to risky traffic.
 ```json
 "deviceIntegrity": {
   "deviceRecognitionVerdict": ["MEETS_PC_INTEGRITY"]
-}
+},
 "accountDetails": {
   "appLicensingVerdict": "LICENSED"
 }
@@ -316,8 +317,8 @@ may help if the user addresses the condition that caused the issue.
 | `kError` | Fatal error during SDK action. | 1 | Verify your API implementation before retrying. |
 | `kCloudProjectNumberIsInvalid` | The Cloud Project number is invalid. | 2 | Verify that your cloud project number is configured on Google Cloud Console correctly and the requests are made with the correct cloud project number. |
 | `kRequestHashTooLong` | The request hash is too long. | 3 | The generated request hashes are too long. Make sure they are less than 500 characters. |
-| `kNoValidPreparedTokenFound` | There is no prepared token before making the token request. | 4 | Call the \[PrepareIntegrityToken\]\[prepare-token\] action before making the \[RequestIntegrityToken\]\[request-integrity-token\] call. |
-| `kSdkRuntimeUpdateRequired` | An update is needed for the Play for Native SDK. | 8 | Make sure that the Google Play services client on the device is up to date and you are using the latest version of the Play for Native PC SDK. |
+| `kNoValidPreparedTokenFound` | There is no prepared token before making the token request. | 4 | Call [`PrepareIntegrityToken`](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/integrity/integrity-client.md.txt#classgoogle_1_1play_1_1integrity_1_1_integrity_client_1a16b2300dfd23a2cbf3096e893f70a273) before calling [`RequestIntegrityToken`](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/integrity/integrity-client.md.txt#classgoogle_1_1play_1_1integrity_1_1_integrity_client_1a4357e1b01ef9be5eb0e6a69bb45ed021). |
+| `kSdkRuntimeUpdateRequired` | An update is needed for Google Play Games and the SDK runtime. | 8 | Make sure that Google Play Games and the SDK runtime on the device are up to date and that you're using the latest version of the Google Play Games PC SDK. |
 
 ## Test different Play Integrity API responses within your app
 

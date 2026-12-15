@@ -31,7 +31,7 @@ complete with all specified edits, in real-time, allowing users to see exactly
 how their edits will look before committing to the potentially time- and
 resource-consuming export process. The same `Composition` object can then be
 used with a [`Transformer`](https://developer.android.com/reference/androidx/media3/transformer/Transformer.md.txt) instance for export, which you can learn more
-about in [Exporting a `Composition`](https://developer.android.com/media/media3/transformer/composition.md.txt#export).
+about in [Exporting a `Composition`](https://developer.android.com/media/media3/transformer/composition.md.txt#create-composition).
 
 ### `CompositionPlayer` versus `ExoPlayer`
 

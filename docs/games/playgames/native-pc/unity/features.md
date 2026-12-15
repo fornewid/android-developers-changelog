@@ -67,12 +67,12 @@ public class GooglePlayPCSDKInit : MonoBehaviour
             if (result.IsOk)
             {
                 _isInitialized = true;
-                Debug.Log("SDK Initialized Successfully!");
+                Debug.Log("<color=green>SDK Initialized Successfully!</color>");
                 // You can now create BillingClient or IntegrityClient instances
             }
             else
             {
-                Debug.LogError($"Initialization Failed!");
+                Debug.LogError($"<color=red>Initialization Failed!</color>");
                 Debug.LogError($"Error Code: {result.Code}");
                 Debug.LogError($"Message: {result.ErrorMessage}");
             }

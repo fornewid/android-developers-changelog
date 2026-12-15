@@ -38,6 +38,9 @@ Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resou
 1. Run [`android docs search`](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt) with a natural-language query or keywords to find matching documentation articles and their `kb://` URLs.
 2. Run [`android docs fetch`](https://developer.android.com/tools/agents/android-cli/commands/docs_fetch.md.txt) with a `kb://` URL returned by `search` to output the full Markdown content of the article to standard output.
 
+> [!NOTE]
+> **Note:** Agents can retrieve `developer.android.com` pages directly as Markdown instead of HTML by appending `.md` to the page URL or sending the `Accept: text/markdown` HTTP header.
+
 ### Examples
 
 Search for articles about app performance and fetch a matching result:

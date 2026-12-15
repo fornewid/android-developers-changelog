@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/connectivity/wifi/use-nsd
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/connectivity/wifi/llms.txt
+
 Network service discovery (NSD) gives your app access to services that other
 devices provide on a local network. Devices that support NSD include printers,
 webcams, HTTPS servers, and other mobile devices.
@@ -29,9 +31,9 @@ to connect to the same application running on another device.
 **Note:** This step is optional. If
 you don't care about broadcasting your app's services over the local network,
 you can skip forward to the
-next section, [Discover Services on the Network](https://developer.android.com/develop/connectivity/wifi/use-nsd#discover).
+next section, [Discover Services on the Network](https://developer.android.com/develop/connectivity/wifi/use-nsd.md.txt#discover).
 
-To register your service on the local network, first create a `https://developer.android.com/reference/android/net/nsd/NsdServiceInfo` object. This object provides the information
+To register your service on the local network, first create a `NsdServiceInfo` object. This object provides the information
 that other devices on the network use when they're deciding whether to connect to your
 service.
 
@@ -131,7 +133,7 @@ public void initializeServerSocket() {
 }
 ```
 
-Now that you've defined the `https://developer.android.com/reference/android/net/nsd/NsdServiceInfo` object, you need to implement the `https://developer.android.com/reference/android/net/nsd/NsdManager.RegistrationListener` interface. This
+Now that you've defined the `NsdServiceInfo` object, you need to implement the `RegistrationListener` interface. This
 interface contains callbacks used by Android to alert your application of the
 success or failure of service registration and unregistration.
 
@@ -196,10 +198,10 @@ public void initializeRegistrationListener() {
 ```
 
 Now you have all the pieces to register your service. Call the method
-`https://developer.android.com/reference/android/net/nsd/NsdManager#registerService(android.net.nsd.NsdServiceInfo, int, android.net.nsd.NsdManager.RegistrationListener)`.
+`registerService()`.
 
 Note that this method is asynchronous, so any code that needs to run
-after the service has been registered must go in the `https://developer.android.com/reference/android/net/nsd/NsdManager.RegistrationListener#onServiceRegistered(android.net.nsd.NsdServiceInfo)` method.
+after the service has been registered must go in the `onServiceRegistered()` method.
 
 ### Kotlin
 
@@ -247,9 +249,9 @@ anything the application can't work with.
 
 Service discovery, like service registration, has two steps:
 setting up a discovery listener with the relevant callbacks, and making a single asynchronous
-API call to `https://developer.android.com/reference/android/net/nsd/NsdManager#discoverServices(java.lang.String, int, android.net.nsd.NsdManager.DiscoveryListener)`.
+API call to `discoverServices()`.
 
-First, instantiate an anonymous class that implements `https://developer.android.com/reference/android/net/nsd/NsdManager.DiscoveryListener`. The following snippet shows a
+First, instantiate an anonymous class that implements `NsdManager.DiscoveryListener`. The following snippet shows a
 simple example:
 
 ### Kotlin
@@ -372,7 +374,7 @@ only want to connect to instances of itself running on other devices. However, i
 application wants to connect to a network printer, it's enough to see that the service type
 is "_ipp._tcp".
 
-After setting up the listener, call `https://developer.android.com/reference/android/net/nsd/NsdManager#discoverServices(java.lang.String, int, android.net.nsd.NsdManager.DiscoveryListener)`, passing in the service type
+After setting up the listener, call `discoverServices()`, passing in the service type
 your application should look for, the discovery protocol to use, and the
 listener you just created.
 
@@ -393,9 +395,9 @@ nsdManager.discoverServices(
 
 When your application finds a service on the network to connect to, it
 must first determine the connection information for that service, using the
-`https://developer.android.com/reference/android/net/nsd/NsdManager#resolveService(android.net.nsd.NsdServiceInfo, android.net.nsd.NsdManager.ResolveListener)` method.
-Implement a `https://developer.android.com/reference/android/net/nsd/NsdManager.ResolveListener` to pass into this
-method, and use it to get a `https://developer.android.com/reference/android/net/nsd/NsdServiceInfo` containing
+`resolveService()` method.
+Implement a `NsdManager.ResolveListener` to pass into this
+method, and use it to get a `NsdServiceInfo` containing
 the connection information.
 
 ### Kotlin

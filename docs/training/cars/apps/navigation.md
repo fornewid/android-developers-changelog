@@ -15,7 +15,7 @@ to implement the functionality of your turn-by-turn navigation app.
 ## Declare navigation support in your manifest
 
 Your navigation app needs to declare the `androidx.car.app.category.NAVIGATION`
-[car app category](https://developer.android.com/training/cars/apps#supported-app-categories) in the intent
+[car app category](https://developer.android.com/training/cars/apps/library/set-up-project.md.txt#supported-app-categories) in the intent
 filter of its [`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt):
 
 ```xml
@@ -73,7 +73,7 @@ the background with the map and, during active navigation, turn-by-turn
 directions.
 
 - [`NavigationTemplate`](https://developer.android.com/reference/androidx/car/app/navigation/model/NavigationTemplate.md.txt): A template that displays an optional informational message and travel estimates during active navigation.
-- [`MapWithContentTemplate`](https://developer.android.com/reference/androidx/car/app/navigation/model/MapWithContentTemplate.md.txt): A template that allows an app to render map tiles with some sort of content (for example, a list). The content is usually rendered as an overlay on top of the map tiles, with the map visible and stable areas adjusting to the content.
+- [`MapWithContentTemplate`](https://developer.android.com/reference/androidx/car/app/navigation/model/MapWithContentTemplate.md.txt): A template that allows an app to render map tiles with some sort of content (for example, a list). The content is usually rendered as an overlay on top of the map tiles, with the map visible and stable areas adjusting to the content. You can use the [Maps SDK for Android](https://developers.google.com/maps/documentation/android-sdk/overview) to render maps in `MapWithContentTemplate` on Android Auto and on Android Automotive OS cars with Google built-in.
 
 For more details about how to design your navigation app's user interface using
 these templates, see [Navigation apps](https://developers.google.com/cars/design/create-apps/app-types/navigation).
@@ -90,10 +90,10 @@ the `androidx.car.app.NAVIGATION_TEMPLATES` permission in its
 </manifest>
 ```
 
-An additional permission is required to [draw maps](https://developer.android.com/training/cars/apps#draw-maps).
+An additional permission is required to [draw maps](https://developer.android.com/training/cars/apps/library/draw-maps.md.txt).
 
 > [!NOTE]
-> **Note:** The `NavigationTemplate` (as well as the deprecated `MapTemplate`, `PlaceListNavigationTemplate`, and `RoutePreviewNavigationTemplate`) can only be used by apps declaring the `androidx.car.app.category.NAVIGATION` [car app category](https://developer.android.com/training/cars/apps#supported-app-categories). Only declare the `NAVIGATION_TEMPLATES` permission for navigation apps. For point of interest (POI) apps, see "Access the map templates" in [Build a point of interest app](https://developer.android.com/training/cars/apps/poi.md.txt#access-map-templates).
+> **Note:** The `NavigationTemplate` (as well as the deprecated `MapTemplate`, `PlaceListNavigationTemplate`, and `RoutePreviewNavigationTemplate`) can only be used by apps declaring the `androidx.car.app.category.NAVIGATION` [car app category](https://developer.android.com/training/cars/apps/library/set-up-project.md.txt#supported-app-categories). Only declare the `NAVIGATION_TEMPLATES` permission for navigation apps. For point of interest (POI) apps, see "Access the map templates" in [Build a point of interest app](https://developer.android.com/training/cars/apps/poi.md.txt#access-map-templates).
 
 ### Migrate to the MapWithContentTemplate
 
@@ -317,7 +317,7 @@ following snippet:
 ### Lifecycle and State Management
 
 Starting with API level 6, the car app
-[lifecycle flow](https://developer.android.com/training/cars/apps#carappservice-session-screen-lifecycles)
+[lifecycle flow](https://developer.android.com/training/cars/apps/library/lifecycles.md.txt)
 stays the same, but now `CarAppService::onCreateSession` takes a parameter of
 type [`SessionInfo`](https://developer.android.com/reference/androidx/car/app/SessionInfo.md.txt) that provides
 additional information about the `Session` being created (namely, the display
@@ -513,7 +513,7 @@ When the user clicks the refresh button, the
 The host then calls back into your app's
 [`Screen.onGetTemplate`](https://developer.android.com/reference/androidx/car/app/Screen.md.txt#onGetTemplate())
 method to retrieve the template with the refreshed content. See
-[Refresh the contents of a template](https://developer.android.com/training/cars/apps#refresh-template) for
+[Refresh the contents of a template](https://developer.android.com/training/cars/apps/library/refresh-template.md.txt) for
 more information about refreshing templates. As long as the next template
 returned by
 [`onGetTemplate`](https://developer.android.com/reference/androidx/car/app/Screen.md.txt#onGetTemplate()) is of
@@ -553,7 +553,7 @@ This is shown in the following example:
 
 In Android Auto, the default navigation car app corresponds to the last
 navigation app that the user launched. The default app
-[receives navigation intents](https://developer.android.com/training/cars/apps#start-car-app) when the user
+[receives navigation intents](https://developer.android.com/training/cars/apps/library/carcontext-class.md.txt#start-car-app) when the user
 invokes navigation commands through the Assistant or when another app sends an
 intent to start navigation.
 

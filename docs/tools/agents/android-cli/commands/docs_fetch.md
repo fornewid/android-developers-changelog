@@ -36,6 +36,9 @@ the [Android Knowledge Base](https://developer.android.com/studio/gemini/access-
 To discover valid `kb://` URLs, run [`android docs search <query>`](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt)
 first.
 
+> [!NOTE]
+> **Note:** Agents can retrieve `developer.android.com` pages directly as Markdown instead of HTML by appending `.md` to the page URL or sending the `Accept: text/markdown` HTTP header.
+
 ### Examples
 
 Fetch the performance overview article from the Android Knowledge Base:

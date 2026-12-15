@@ -408,6 +408,105 @@ try (Cursor cursor = db.rawQuery("""
 }
 ```
 
+### Avoid cursor window overhead on hot reads
+
+Every `rawQuery` or `query` call returns a `Cursor` backed by a native
+`CursorWindow` buffer that copies row data out of SQLite before app code reads
+it. On hot paths or single-value lookups, allocating and filling `CursorWindow`
+buffers on every query creates avoidable native-heap churn.
+
+On Android 15 (API level 35) and higher, use [`createRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#createRawStatement(java.lang.String)) inside
+an active transaction such as [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) to get a
+[`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt). Prefer `SQLiteRawStatement` for both single-value
+lookups and multi-row or multi-column hot reads. A `SQLiteRawStatement` steps
+rows and reads columns directly from SQLite without `CursorWindow` buffering.
+Parameter indices in bind calls start at 1, whereas column indices in column
+getter calls start at 0.
+
+### Kotlin
+
+```kotlin
+db.beginTransactionReadOnly()
+try {
+    db.createRawStatement(
+        "SELECT name FROM Customers WHERE city = ? LIMIT 100"
+    ).use { stmt ->
+        stmt.bindText(1, city)
+        while (stmt.step()) {
+            val name = stmt.getColumnText(0)
+            // Process name
+        }
+    }
+    db.setTransactionSuccessful()
+} finally {
+    db.endTransaction()
+}
+```
+
+### Java
+
+```java
+db.beginTransactionReadOnly();
+try (SQLiteRawStatement stmt = db.createRawStatement(
+    "SELECT name FROM Customers WHERE city = ? LIMIT 100")) {
+  stmt.bindText(1, city);
+  while (stmt.step()) {
+    String name = stmt.getColumnText(0);
+    // Process name
+  }
+  db.setTransactionSuccessful();
+} finally {
+  db.endTransaction();
+}
+```
+
+On Android 14 (API level 34) and lower, `SQLiteRawStatement` isn't available.
+For single-value queries that return one integer or string, use
+[`compileStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#compileStatement(java.lang.String)) with [`simpleQueryForLong`](https://developer.android.com/reference/android/database/sqlite/SQLiteStatement.md.txt#simpleQueryForLong()) or
+[`simpleQueryForString`](https://developer.android.com/reference/android/database/sqlite/SQLiteStatement.md.txt#simpleQueryForString()), or use `DatabaseUtils.longForQuery` and
+`DatabaseUtils.stringForQuery`. These methods run without allocating a `Cursor`
+or `CursorWindow`, and throw [`SQLiteDoneException`](https://developer.android.com/reference/android/database/sqlite/SQLiteDoneException.md.txt) when a query returns
+zero rows.
+
+For lookups that might not match, wrap the query in a scalar subquery so SQLite
+always returns one row with `NULL` when no row matches, avoiding exception-based
+control flow. With a scalar subquery, `simpleQueryForString` returns `null` for
+SQL `NULL`. For `simpleQueryForLong`, SQL `NULL` converts to `0`, so use
+`COALESCE((SELECT ...), -1)` when you need a distinct sentinel value. Aggregate
+queries such as `SELECT COUNT(*)` and `SELECT EXISTS(...)` always return one
+row.
+
+For example, the following code wraps a lookup in a scalar subquery with
+`simpleQueryForString`:
+
+### Kotlin
+
+```kotlin
+fun getNameById(db: SQLiteDatabase, id: Long): String? {
+    return db.compileStatement(
+        // Scalar subquery returns NULL instead of zero rows when unmatched.
+        "SELECT (SELECT name FROM Customers WHERE id = ?)"
+    ).use { stmt ->
+        stmt.bindLong(1, id)
+        stmt.simpleQueryForString()
+    }
+}
+```
+
+### Java
+
+```java
+@Nullable
+public String getNameById(SQLiteDatabase db, long id) {
+  try (SQLiteStatement stmt = db.compileStatement(
+      // Scalar subquery returns NULL instead of zero rows when unmatched.
+      "SELECT (SELECT name FROM Customers WHERE id = ?)")) {
+    stmt.bindLong(1, id);
+    return stmt.simpleQueryForString();
+  }
+}
+```
+
 ### Use aggregate functions whenever possible
 
 Use aggregate functions for aggregate results without row data. For example, the
@@ -450,43 +549,51 @@ try (Cursor cursor = db.rawQuery("""
 ```
 
 To only check whether a matching row exists, use `EXISTS()` to return `0` if a
-matching row doesn't exist and `1` if one or more rows match:
+matching row doesn't exist and `1` if one or more rows match. Using
+`compileStatement` with `simpleQueryForLong` avoids allocating a `CursorWindow`
+on all API levels. On Android 15 (API level 35) and higher, prefer
+[`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt) as shown in
+[Avoid cursor window overhead on hot reads](https://developer.android.com/topic/performance/views/sqlite-performance-best-practices-views.md.txt#avoid-cursor-window):
 
 ### Kotlin
 
 ```kotlin
-db.rawQuery("""
+val hasCustomer = db.compileStatement("""
     SELECT EXISTS (
         SELECT null
         FROM Customers
-        WHERE city = 'Paris'
+        WHERE city = ?
     );
-    """.trimIndent(),
-    null
-).use { cursor ->
-    if (cursor.moveToFirst() && cursor.getInt(0) == 1) {
-        // At least one customer from Paris
-    } else {
-        // No customers from Paris
-    }
+    """.trimIndent()
+).use { stmt ->
+    stmt.bindString(1, "Paris")
+    stmt.simpleQueryForLong() == 1L
+}
+if (hasCustomer) {
+    // At least one customer from Paris
+} else {
+    // No customers from Paris
 }
 ```
 
 ### Java
 
 ```java
-try (Cursor cursor = db.rawQuery("""
+boolean hasCustomer;
+try (SQLiteStatement stmt = db.compileStatement("""
     SELECT EXISTS (
       SELECT null
       FROM Customers
-      WHERE city = 'Paris'
+      WHERE city = ?
     );
-    """, null)) {
-  if (cursor.moveToFirst() && cursor.getInt(0) == 1) {
-    // At least one customer from Paris
-  } else {
-    // No customers from Paris
-  }
+    """)) {
+  stmt.bindString(1, "Paris");
+  hasCustomer = stmt.simpleQueryForLong() == 1L;
+}
+if (hasCustomer) {
+  // At least one customer from Paris
+} else {
+  // No customers from Paris
 }
 ```
 
@@ -534,35 +641,36 @@ try (Cursor cursor = db.rawQuery("""
 }
 ```
 
-However, by using `COUNT()`, the database returns only the
-count:
+However, by using `COUNT()` with `compileStatement` and `simpleQueryForLong`,
+the database returns only the count without allocating a `CursorWindow` on all
+API levels. On Android 15 (API level 35) and higher, prefer
+[`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt) as shown in
+[Avoid cursor window overhead on hot reads](https://developer.android.com/topic/performance/views/sqlite-performance-best-practices-views.md.txt#avoid-cursor-window):
 
 ### Kotlin
 
 ```kotlin
-db.rawQuery("""
+val count = db.compileStatement("""
     SELECT COUNT(*)
     FROM Customers;
-    """.trimIndent(),
-    null
-).use { cursor ->
-    cursor.moveToFirst()
-    val count = cursor.getInt(0)
-    // Use count
+    """.trimIndent()
+).use { stmt ->
+    stmt.simpleQueryForLong()
 }
+// Use count
 ```
 
 ### Java
 
 ```java
-try (Cursor cursor = db.rawQuery("""
+long count;
+try (SQLiteStatement stmt = db.compileStatement("""
     SELECT COUNT(*)
     FROM Customers;
-    """, null)) {
-  cursor.moveToFirst();
-  int count = cursor.getInt(0);
-  // Use count
+    """)) {
+  count = stmt.simpleQueryForLong();
 }
+// Use count
 ```
 
 In Android 17 (API level 37) and lower, calling `getCount` right before

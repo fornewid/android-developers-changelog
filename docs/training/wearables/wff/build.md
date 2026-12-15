@@ -42,7 +42,7 @@ The easiest way to see the process of how to use Gradle to build the watch face
 is to take a look at the [samples on GitHub](https://github.com/android/wear-os-samples/tree/main/WatchFaceFormat).
 
 As well as building the watch face, the Gradle scripts in these projects check
-the watch face XML for validity using the [validator tools](https://developer.android.com/training/wearables/wff/setup.md.txt#check_your_watch_face_correctness_and_performance).
+the watch face XML for validity using the [validator tools](https://developer.android.com/training/wearables/wff/setup.md.txt#check-watch).
 
 ## Check the watch face prior to submission to Google Play
 

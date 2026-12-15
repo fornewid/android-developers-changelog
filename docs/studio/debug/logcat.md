@@ -4,9 +4,11 @@ url: https://developer.android.com/studio/debug/logcat
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/debug/llms.txt
+
 The **Logcat** window in Android Studio helps you debug your app by
 displaying logs from your device in real time---for example, messages that you
-added to your app with the [`Log`](https://developer.android.com/reference/android/util/Log) class, messages
+added to your app with the [`Log`](https://developer.android.com/reference/android/util/Log.md.txt) class, messages
 from services that run on Android, or system messages, such as when a garbage
 collection occurs. When an app throws an exception, Logcat shows a message
 followed by the associated stack trace containing links to the line of code.
@@ -15,7 +17,7 @@ followed by the associated stack trace containing links to the line of code.
 
 To view the log messages for your app, do the following.
 
-1. In Android Studio, [build and run your app](https://developer.android.com/studio/run) on a physical device or emulator.
+1. In Android Studio, [build and run your app](https://developer.android.com/studio/run.md.txt) on a physical device or emulator.
 2. Select **View \> Tool Windows \> Logcat** from the menu bar.
 
 By default, Logcat scrolls to the end. Clicking in the Logcat view or scrolling
@@ -231,7 +233,7 @@ You can view your query history by clicking
 next to the query field. To favorite a query so that it stays at the top of the
 list across all your studio projects, click the star next to it. You can also
 use the `name:` key to make favorite queries more easy to recognize. For more
-information, see [Special queries](https://developer.android.com/studio/debug/logcat#special-queries).
+information, see [Special queries](https://developer.android.com/studio/debug/logcat.md.txt#special-queries).
 
 ![UI for favoriting a query](https://developer.android.com/static/studio/images/debug/logcat-fav-query.png)
 

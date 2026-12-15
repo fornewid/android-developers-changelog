@@ -37,8 +37,8 @@ PC.
 > **Warning:** This is a build-breaking change because the previous default constructor has been removed, requiring all existing clients to update their code.
 
 For SDK version `26.3.312.0` and later, use
-[`BillingClientParameters`](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/billing-client-params.md.txt) to configure and
-instantiate a [`BillingClient`](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client.md.txt#classgoogle_1_1play_1_1billing_1_1_billing_client_1ab37ad67715270323b393019d8c60573a). This lets you to enable
+[`BillingClientParams`](https://developer.android.com/games/playgames/native-pc/reference/struct/google/play/billing/billing-client-params.md.txt) to configure and
+instantiate a [`BillingClient`](https://developer.android.com/games/playgames/native-pc/reference/class/google/play/billing/billing-client.md.txt#classgoogle_1_1play_1_1billing_1_1_billing_client_1ab37ad67715270323b393019d8c60573a). This lets you enable
 specific features during initialization, such as pending purchases.
 
 ```c++
@@ -104,8 +104,8 @@ history, you must consume the product before they can buy it again.
 
 ```c++
 QueryProductDetailsParams params;
-params.product_ids.push_back({"example_costmetic_1", ProductType::kTypeInApp});
-params.product_ids.push_back({"example_costmetic_1", ProductType::kTypeInApp});
+params.product_ids.push_back({"example_cosmetic_1", ProductType::kTypeInApp});
+params.product_ids.push_back({"example_cosmetic_2", ProductType::kTypeInApp});
 params.product_ids.push_back({"example_battle_pass", ProductType::kTypeInApp});
 
 auto promise = std::make_shared<std::promise<QueryProductDetailsResult>>();
@@ -226,10 +226,16 @@ void ProcessPurchasesWithServer(std::vector<ProductPurchaseDetails> purchases) {
 > **Note:** Because consumption requests can occasionally fail, you must check your secure backend server to ensure that each purchase token hasn't been used so your app doesn't grant entitlement multiple times for the same purchase. For this reason we strongly recommend processing consumable purchases with a backend server. Alternatively, your app can wait until you receive a successful consumption response from Google Play before granting entitlement. If you choose to withhold purchases from the user until Google Play sends a successful consumption response, you must be very careful not to lose track of the purchases for which you have sent a consumption request.
 
 ```c++
-void ProcessPurchasesWithoutServer(std::vector<ProductPurchaseDetails> purchases) {
+bool ProcessPurchaseWithoutServer(BillingClient& billing_client,
+                                  const ProductPurchaseDetails& purchase);
+
+void ProcessPurchasesWithoutServer(
+    BillingClient& billing_client,
+    const std::vector<ProductPurchaseDetails>& purchases) {
    std::vector<std::string> entitled_product_ids;
    for (const auto& purchase : purchases) {
-      auto was_successful = ProcessPurchasePurchaseWithoutServer(purchase);
+      auto was_successful =
+          ProcessPurchaseWithoutServer(billing_client, purchase);
       if (was_successful) {
          entitled_product_ids.push_back(purchase.product_id);
       }
@@ -243,7 +249,8 @@ void ProcessPurchasesWithoutServer(std::vector<ProductPurchaseDetails> purchases
    // ...
 }
 
-bool ProcessPurchasePurchaseWithoutServer(ProductPurchaseDetails purchase) {
+bool ProcessPurchaseWithoutServer(BillingClient& billing_client,
+                                  const ProductPurchaseDetails& purchase) {
    auto is_purchase_completed =
       purchase.purchase_state == PurchaseState::kPurchaseStatePurchased;
    if (!is_purchase_completed) {

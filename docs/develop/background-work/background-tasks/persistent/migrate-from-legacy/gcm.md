@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/background-work/background-tasks/pers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/background-work/background-tasks/persistent/llms.txt
+
 This document explains how to migrate apps to use the WorkManager client library
 to perform background operations instead of the GCMNetworkManager library. The
 preferred way for an app to schedule background jobs is to use WorkManager. By
@@ -103,7 +105,7 @@ need a class that does this; simply remove your `GcmTaskService` from the
 manifest.
 
 > [!NOTE]
-> **Note:** You might have added logic to your `GcmTaskService` to do some work before dispatching the task to the handler. In that case, you need to refactor and move that logic into the [`Worker`](https://developer.android.com/reference/androidx/work/Worker) class you define in the next section.
+> **Note:** You might have added logic to your `GcmTaskService` to do some work before dispatching the task to the handler. In that case, you need to refactor and move that logic into the [`Worker`](https://developer.android.com/reference/androidx/work/Worker.md.txt) class you define in the next section.
 
 ### Define the Worker
 
@@ -113,7 +115,7 @@ which specifies just what work needs to be done. You need to rewrite that as a
 requests](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work).
 
 > [!NOTE]
-> **Note:** In GCMNetworkManager, the task defines both what work you want to do, and when the task should run. With the `WorkManager` library, you use two different classes to define these elements. The [`Worker`](https://developer.android.com/reference/androidx/work/Worker) defines the task you want to perform; when you create the [`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest), you specify any constraints on when the job should run.
+> **Note:** In GCMNetworkManager, the task defines both what work you want to do, and when the task should run. With the `WorkManager` library, you use two different classes to define these elements. The [`Worker`](https://developer.android.com/reference/androidx/work/Worker.md.txt) defines the task you want to perform; when you create the [`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt), you specify any constraints on when the job should run.
 
 The [sample GCMNetworkManager
 code](https://developer.android.com/develop/background-work/background-tasks/persistent/migrate-from-legacy/gcm#gcm-before)
@@ -161,19 +163,19 @@ There are a few differences between the GCM task and the `Worker`:
 
 - GCM uses a `TaskParams` object to pass parameters to the task. The `WorkManager` uses input data, which you can specify on the `WorkRequest`, as described in the `WorkManager` documentation for [Defining input/output for
   your task](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#input_output). In both cases, you can pass key/value pairs specifying any persistable parameters needed by the task.
-- The `GcmTaskService` signals success or failure by returning flags like `GcmNetworkManager.RESULT_SUCCESS`. A WorkManager `Worker` signals its results by using a [`ListenableWorker.Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result) method, like [`ListenableWorker.Result.success()`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result#success()), and returning that method's return value.
+- The `GcmTaskService` signals success or failure by returning flags like `GcmNetworkManager.RESULT_SUCCESS`. A WorkManager `Worker` signals its results by using a [`ListenableWorker.Result`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result.md.txt) method, like [`ListenableWorker.Result.success()`](https://developer.android.com/reference/androidx/work/ListenableWorker.Result.md.txt#success()), and returning that method's return value.
 - As we mentioned, you do not set the constraints or tags when you define the `Worker`; instead, you do this in the next step, when you create the `WorkRequest`.
 
 ### Schedule the work request
 
 Defining a `Worker` specifies *what* you need done. To specify when the work
 should be done, you need to define the
-[`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest):
+[`WorkRequest`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt):
 
-1. Create a [`OneTimeWorkRequest`](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest) or [`PeriodicWorkRequest`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest), and set any desired constraints specifying when the task should run, as well as any tags to identify your work.
-2. Pass the request to [`WorkManager.enqueue()`](https://developer.android.com/reference/androidx/work/WorkManager#enqueue(androidx.work.WorkRequest)) to have the task queued for execution.
+1. Create a [`OneTimeWorkRequest`](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest.md.txt) or [`PeriodicWorkRequest`](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.md.txt), and set any desired constraints specifying when the task should run, as well as any tags to identify your work.
+2. Pass the request to [`WorkManager.enqueue()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueue(androidx.work.WorkRequest)) to have the task queued for execution.
 
-For example, the [previous section](https://developer.android.com/develop/background-work/background-tasks/persistent/migrate-from-legacy/gcm#define-worker) showed how to convert a
+For example, the [previous section](https://developer.android.com/develop/background-work/background-tasks/persistent/migrate-from-legacy/gcm.md.txt#define-worker) showed how to convert a
 `OneoffTask` to an equivalent `Worker`. However, that `Worker` did not include
 the `OneoffTask` object's execution constraints and tag. Instead, we set the
 constraints and task ID when we create the `WorkRequest`. We'll also specify
@@ -212,7 +214,7 @@ WorkManager.getInstance().enqueue(uploadTask);
 ```
 
 > [!NOTE]
-> **Note:** With GCMNetworkManager, every task must have a unique tag. The analogous WorkManager construct is the `WorkRequest` ID. This ID is automatically set by WorkManager when the request is created; you get the ID by calling [`WorkRequest.getId()`](https://developer.android.com/reference/androidx/work/WorkRequest#getId). WorkManager also allows you to define tags for your jobs, but these are different from GCMNetworkManager tags because they need not be unique; you might have several similar WorkManager tasks all enqueued at once, and all using the same tag.
+> **Note:** With GCMNetworkManager, every task must have a unique tag. The analogous WorkManager construct is the `WorkRequest` ID. This ID is automatically set by WorkManager when the request is created; you get the ID by calling [`WorkRequest.getId()`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#getId). WorkManager also allows you to define tags for your jobs, but these are different from GCMNetworkManager tags because they need not be unique; you might have several similar WorkManager tasks all enqueued at once, and all using the same tag.
 
 > [!NOTE]
 > **Note:** GCMNetworkManager requires you to define an execution window, but WorkManager does not require this. Instead, WorkManager runs the job as soon as possible after the constraints are met. In this example, we assume you don't actually need to set a specific time for the job to run.
@@ -233,20 +235,20 @@ the task's Builder object; for example, you can set a network requirement by
 calling [`Task.Builder.setRequiredNetwork()`](https://developer.google.com/android/reference/com/google/android/gms/gcm/Task.Builder.html#setRequiredNetwork(int)).
 
 In WorkManager, you create a
-[`Constraints.Builder`](https://developer.android.com/reference/androidx/work/Constraints.Builder) object and
+[`Constraints.Builder`](https://developer.android.com/reference/androidx/work/Constraints.Builder.md.txt) object and
 call that object's methods to set constraints (for example,
-[`Constraints.Builder.setRequiredNetworkType())`](https://developer.android.com/reference/androidx/work/Constraints.Builder#setRequiredNetworkType(androidx.work.NetworkType)),
+[`Constraints.Builder.setRequiredNetworkType())`](https://developer.android.com/reference/androidx/work/Constraints.Builder.md.txt#setRequiredNetworkType(androidx.work.NetworkType)),
 then use the Builder to create a Constraints object which you can attach to the
 work request. For more information, see [Defining your work
 requests](https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work#constraints).
 
 > [!NOTE]
-> **Note:** GCMNetworkManager allows you to specify a specific execution window for your task. There is no equivalent functionality in WorkManager. If you need to do work at a precise time, we recommend using other options, like [`AlarmManager`](https://developer.android.com/reference/android/app/AlarmManager).
+> **Note:** GCMNetworkManager allows you to specify a specific execution window for your task. There is no equivalent functionality in WorkManager. If you need to do work at a precise time, we recommend using other options, like [`AlarmManager`](https://developer.android.com/reference/android/app/AlarmManager.md.txt).
 
 | GCMNetworkManager constraint | WorkManager equivalent | Notes |
 |---|---|---|
 | [`setPersisted()`](https://developers.google.com/android/reference/com/google/android/gms/gcm/Task.Builder#setPersisted(boolean)) | *(not required)* | All WorkManager jobs are persisted across device reboots |
-| [`setRequiredNetwork()`](https://developers.google.com/android/reference/com/google/android/gms/gcm/Task.Builder#public-abstract-task.builder-setrequirednetwork-int-requirednetworkstate) | [`setRequiredNetworkType()`](https://developer.android.com/reference/androidx/work/Constraints.Builder#setRequiredNetworkType(androidx.work.NetworkType)) | By default GCMNetworkManager requires network access. WorkManager does not require network access by default. If your job requires network access, you must use `setRequiredNetworkType(CONNECTED)`, or set some more specific network type. |
+| [`setRequiredNetwork()`](https://developers.google.com/android/reference/com/google/android/gms/gcm/Task.Builder#public-abstract-task.builder-setrequirednetwork-int-requirednetworkstate) | [`setRequiredNetworkType()`](https://developer.android.com/reference/androidx/work/Constraints.Builder.md.txt#setRequiredNetworkType(androidx.work.NetworkType)) | By default GCMNetworkManager requires network access. WorkManager does not require network access by default. If your job requires network access, you must use `setRequiredNetworkType(CONNECTED)`, or set some more specific network type. |
 | [`setRequiresCharging()`](https://developers.google.com/android/reference/com/google/android/gms/gcm/Task.Builder#public-abstract-task.builder-setrequirescharging-boolean-requirescharging) |   |   |
 
 ### Other mappings
@@ -261,18 +263,18 @@ All GCMNetworkManager tasks must have a tag string, which you set by calling the
 Builder's [`setTag()`](https://developers.google.com/android/reference/com/google/android/gms/gcm/Task.Builder#setTag(java.lang.String))
 method. WorkManager jobs are uniquely identified by an ID, which is
 automatically generated by WorkManager; you can get that ID by calling
-[`WorkRequest.getId()`](https://developer.android.com/reference/androidx/work/WorkRequest#getId()). In
+[`WorkRequest.getId()`](https://developer.android.com/reference/androidx/work/WorkRequest.md.txt#getId()). In
 addition, work requests can *optionally* have one or more tags. To set a tag for
 your WorkManager job, call the
-[`WorkRequest.Builder.addTag()`](https://developer.android.com/reference/androidx/work/WorkRequest.Builder#addTag(java.lang.String))
+[`WorkRequest.Builder.addTag()`](https://developer.android.com/reference/androidx/work/WorkRequest.Builder.md.txt#addTag(java.lang.String))
 method, before you use that Builder to create the `WorkRequest`.
 
 In GCMNetworkManager, you can call
 [`setUpdateCurrent()`](https://developers.google.com/android/reference/com/google/android/gms/gcm/Task.Builder.html#setUpdateCurrent(boolean))
 to specify whether the task should replace any existing task with the same tag.
 The equivalent WorkManager approach is to enqueue the task by calling
-[`enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager#enqueueUniqueWork(java.lang.String,%2520androidx.work.ExistingWorkPolicy,%2520java.util.List%3Candroidx.work.OneTimeWorkRequest%3E))
-or [`enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager#enqueueUniquePeriodicWork(java.lang.String,%2520androidx.work.ExistingPeriodicWorkPolicy,%2520androidx.work.PeriodicWorkRequest));
+[`enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniqueWork(java.lang.String,%2520androidx.work.ExistingWorkPolicy,%2520java.util.List%3Candroidx.work.OneTimeWorkRequest%3E))
+or [`enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(java.lang.String,%2520androidx.work.ExistingPeriodicWorkPolicy,%2520androidx.work.PeriodicWorkRequest));
 if you use these methods, you give the job a unique name, and also specify how
 WorkManager should handle the request if there's already a pending job with that
 name. For more information, see [Handling unique

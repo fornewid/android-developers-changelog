@@ -14,7 +14,7 @@ plugin. If you experience an issue not already included here, please
 **Upgrade to preview:** Each release of Android Studio and the Android
 Gradle plugin aims to improve stability and performance, and add new features.
 To experience the benefits of upcoming releases now, download and install
-[Android Studio Preview](https://developer.android.com/studio/preview.md.txt).
+[Android Studio Preview](https://developer.android.com/studio/preview).
 
 ## Known Issues with Android Studio
 
@@ -160,7 +160,7 @@ navigating to **Tools \> SDK Manager** . In the **SDK Platforms** tab, check
 the box labeled **Show Package Details** and select revision 9 or higher of
 the Android 11 emulator.
 
-![](https://developer.android.com/static/studio/images/emulator-sdk-manager.png)
+![Android 11 revision 9 in SDK Manager](https://developer.android.com/static/studio/images/emulator-sdk-manager.png)
 
 ### Studio doesn't start after upgrade
 
@@ -619,7 +619,7 @@ continue to use Kotlin 1.6.21.
 
 This section describes known issues that have been fixed in a recent release. If
 you are experiencing any of these issues, you should [update Android
-Studio](https://developer.android.com/studio) to the latest stable or [preview version](https://developer.android.com/studio/preview.md.txt).
+Studio](https://developer.android.com/studio) to the latest stable or [preview version](https://developer.android.com/studio/preview).
 
 **Fixed in Android Studio Rabbit 1 Canary 5**
 
