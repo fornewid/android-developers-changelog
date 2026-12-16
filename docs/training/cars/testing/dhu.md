@@ -16,7 +16,7 @@ mechanisms described in [Run the DHU](https://developer.android.com/training/car
 
 > [!NOTE]
 > **Note:** If you are testing on a mobile device running Android 10 (API level 29) or higher, you need to sign in to the Google Play Store and update the Android Auto app before running the DHU for the first time. If you are building a media app, you can also test your media session implementation using the [Media Controller
-> Test app](https://developer.android.com/guide/topics/media-apps/audio-app/media-controller-test).
+> Test app](https://developer.android.com/media/optimize/mct).
 
 To report bugs or request features related to the DHU, use the
 [issue tracker](https://issuetracker.google.com/components/961266).
@@ -72,7 +72,7 @@ sudo apt-get install libc++1 libc++abi1
 ### Install pre-release versions of the DHU
 
 To get access to pre-release versions of the DHU, you can either use a [preview
-version of Android Studio](https://developer.android.com/studio/preview/install-preview) or [change the update channel](https://developer.android.com/studio/preview/install-preview.md.txt#change_your_update_channel) of your existing
+version of Android Studio](https://developer.android.com/studio/preview/install-preview) or [change the update channel](https://developer.android.com/studio/intro/update.md.txt#channels) of your existing
 Android Studio installation to the beta channel.
 
 ## Run the DHU
@@ -85,7 +85,7 @@ mobile device to a development machine using either the [Accessory Mode](https:/
 ### Connect using Accessory Mode
 
 Android Auto supports connecting to DHU version 2.x with the [Android Open
-Accessory (AOA)](https://source.android.com/devices/accessories/protocol) protocol, using the following command:
+Accessory (AOA)](https://source.android.com/docs/core/interaction/accessories/protocol) protocol, using the following command:
 
 ```bash
 ./desktop-head-unit --usb
@@ -105,7 +105,7 @@ device ID as part of the `--usb` command, as follows:
 ### Connect using ADB Tunneling
 
 This method requires setting up a connection to the Android Auto head unit
-server over [Android Debug Bridge (`adb`)](https://developer.android.com/studio/command-line/adb). Follow these steps to set up
+server over [Android Debug Bridge (`adb`)](https://developer.android.com/tools/adb.md.txt). Follow these steps to set up
 tunneling and run the DHU:
 
 1. [Enable Android Auto developer mode](https://developer.android.com/training/cars/testing.md.txt#developer-mode) if it is not already.
@@ -374,7 +374,7 @@ instrumentcluster = true
 
 Some vehicles have cluster displays capable of displaying rich visual
 information such as map tiles. Starting with version 2.1 of the DHU (currently
-available using the [Android Studio Beta update channel](https://developer.android.com/studio/preview/install-preview.md.txt#change_your_update_channel) ), you can emulate
+available using the [Android Studio Beta update channel](https://developer.android.com/studio/intro/update.md.txt#channels) ), you can emulate
 such a display on your development machine.
 
 This can be done using a configuration file with a cluster `[display]` section.

@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/studio/write/llms.txt
 
 > [!NOTE]
-> **Note:** Apps Links Assistant Web Checks is only available in the latest stable channel version of Android Studio and major versions (including their patches) released in the previous 10 months. Currently, the oldest supported version is **Panda 3** . If you are using an older version of Android Studio, you will need to update to access Cloud services. For more information, see [Android Studio and Cloud services compatibility](https://developer.android.com/studio/releases.md.txt#service-compat).
+> **Note:** App Links Assistant Web Checks is only available in the latest stable channel version of Android Studio and major versions (including their patches) released in the previous 10 months. Currently, the oldest supported version is **Panda 3** . If you are using an older version of Android Studio, you will need to update to access Cloud services. For more information, see [Android Studio and Cloud services compatibility](https://developer.android.com/studio/releases.md.txt#service-compat).
 
 Android App Links are HTTP URLs that bring users directly to specific
 content in your Android app. Android App Links can drive more traffic to
@@ -133,7 +133,7 @@ private fun handleIntent(intent: Intent) {
 
 ## Associate your app with your website
 
-After setting up URL support for your app, the App Links Assistant generates a Digital Assets
+After setting up URL support for your app, the App Links Assistant generates a Digital Asset
 Links file you can use to
 [associate your website with
 your app](https://developer.android.com/training/app-links/configure-assetlinks#declare-website).
@@ -183,7 +183,7 @@ generate a Digital Asset Links file.
    `https`.
 7. Click **Link and Verify** to confirm that you've uploaded the correct Digital Asset Links file to the correct location.
 
-The App Link Assistant can validate the Digital Assets Links file that should be published on
+The App Links Assistant can validate the Digital Asset Links file that should be published on
 your website. For each domain that's declared in the manifest file, the Assistant parses the file
 on your website, performs validation checks, and provides a detailed explanation on how to fix any
 errors.

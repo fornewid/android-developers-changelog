@@ -54,7 +54,7 @@ A progress timeline in the agent window shows which step is running, and where t
 
 ## Build and deploy from anywhere with Android CLI
 
-Earlier this year, we launched [Android CLI](https://developer.android.com/cli) as a tool-first interface that gives your agents the Android expertise they need, enhanced with official Android skills. Android CLI works in any terminal, with any agent harness, and in your CI pipelines, so your agents can build, run, and debug Android apps autonomously without burning through tokens guessing how Android works. Here's what's new:
+Earlier this year, we launched [Android CLI](https://developer.android.com/cli.md.txt) as a tool-first interface that gives your agents the Android expertise they need, enhanced with official Android skills. Android CLI works in any terminal, with any agent harness, and in your CI pipelines, so your agents can build, run, and debug Android apps autonomously without burning through tokens guessing how Android works. Here's what's new:
 
 ### Test on real physical devices, from anywhere
 
@@ -174,8 +174,8 @@ Getting rejected from review is a frustrating way to slow down a launch. The `pl
 
 Ready to dive in? Here's how to get started:
 
-- Download [the latest stable version of Android Studio](https://developer.android.com/studio) to try Bring Your Own Agent, Change Review, and the XR Emulators.
-- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview) to try Lightbuild.
+- Download [the latest stable version of Android Studio](https://developer.android.com/studio.md.txt) to try Bring Your Own Agent, Change Review, and the XR Emulators.
+- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) to try Lightbuild.
 - [Install Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) and run `android init` to set up your agent.
 - Install the Android plugin in Google Antigravity App.
 - Browse and install [Android skills](https://developer.android.com/tools/agents/android-skills/browse.md.txt).

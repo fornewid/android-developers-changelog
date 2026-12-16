@@ -112,7 +112,7 @@ recommend Room.
 
 A `RoomDatabase` relies on a `SQLiteDriver` to perform database operations,
 and you must configure an implementation using
-[`RoomDatabase.Builder.setDriver`](https://developer.android.com/reference/kotlin/androidx/room3/RoomDatabase.md.txt#setDriver(androidx.sqlite.SQLiteDriver)). Room provides
+[`RoomDatabase.Builder.setDriver`](https://developer.android.com/reference/kotlin/androidx/room3/RoomDatabase.Builder.md.txt#setDriver(androidx.sqlite.SQLiteDriver)). Room provides
 [`RoomDatabase.useReaderConnection`](https://developer.android.com/reference/kotlin/androidx/room3/package-summary.md.txt#(androidx.room3.RoomDatabase).useReaderConnection(kotlin.coroutines.SuspendFunction1)) and
 [`RoomDatabase.useWriterConnection`](https://developer.android.com/reference/kotlin/androidx/room3/package-summary.md.txt#(androidx.room3.RoomDatabase).useWriterConnection(kotlin.coroutines.SuspendFunction1)) for more direct access to the managed
 database connections.

@@ -1243,8 +1243,8 @@ To learn more, see[Install and configure the NDK, CMake, and LLDB](https://devel
 
 Android Studio now officially supports ChromeOS devices, such as the HP
 Chromebook x360 14, Acer Chromebook 13/Spin 13, and others that you can read
-about in the [system requirements](https://developer.android.com/studio#Requirements). To get
-started, [download Android Studio](https://developer.android.com/studio) on your compatible
+about in the [system requirements](https://developer.android.com/studio.md.txt#Requirements). To get
+started, [download Android Studio](https://developer.android.com/studio.md.txt) on your compatible
 ChromeOS device and follow the
 [installation instructions](https://developer.android.com/studio/install.md.txt#chrome-os).
 
@@ -1383,7 +1383,7 @@ To see a list of notable bug fixes, read the related post on the
 - Profiling is disabled when deploying your app to a device
   running Android Q Beta.
 
-- When using the Data Binding Library, `LiveDataListener.onChanged()` might fail with a NPE. A fix for this issue will be included in Android Studio 3.4.1 and is already available in the latest [Preview version](https://developer.android.com/studio/preview) of Android Studio 3.5. (See [issue #122066788](https://issuetracker.google.com/122066788))
+- When using the Data Binding Library, `LiveDataListener.onChanged()` might fail with a NPE. A fix for this issue will be included in Android Studio 3.4.1 and is already available in the latest [Preview version](https://developer.android.com/studio/preview.md.txt) of Android Studio 3.5. (See [issue #122066788](https://issuetracker.google.com/122066788))
 
 <br />
 
@@ -4558,7 +4558,7 @@ plugin and D8.
 - Data binding is now incremental by default. To learn more, see
   [issue #110061530](https://issuetracker.google.com/110061530).
 
-- All unit tests, including Roboelectric unit tests, are now fully
+- All unit tests, including Robolectric unit tests, are now fully
   cacheable. To learn more, see
   [issue #115873047](https://issuetracker.google.com/115873047).
 
@@ -4661,7 +4661,7 @@ fixes and performance improvements.
 
 This minor update supports Android Studio 3.5.2 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/11/android-studio-352-available.html).
 
 **3.5.1 (October 2019)**
@@ -4669,7 +4669,7 @@ To see a list of noteable bug fixes, read the related post on the
 
 This minor update supports Android Studio 3.5.1 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/10/android-studio-351-available.html).
 
 <br />
@@ -4764,7 +4764,7 @@ See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-4
 
 This minor update supports Android Studio 3.4.2 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/07/android-studio-342-available.html).
 
 **3.4.1 (May 2019)**
@@ -4772,7 +4772,7 @@ To see a list of noteable bug fixes, read the related post on the
 
 This minor update supports Android Studio 3.4.1 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/05/android-studio-341-available.html).
 
 <br />
@@ -4938,7 +4938,7 @@ See the [4.0.1 release notes](https://developer.android.com/build/releases/agp-4
 
 This minor update supports Android Studio 3.3.2 and includes various bug
 fixes and performance improvements.
-To see a list of noteable bug fixes, read the related post on the
+To see a list of notable bug fixes, read the related post on the
 [Release Updates blog](https://androidstudio.googleblog.com/2019/03/android-studio-332-available.html).
 
 **3.3.1 (February 2019)**
@@ -5373,7 +5373,7 @@ similar to the following:
 | 1-line Java change (implementation change) | \~2 mins 15 s | \~29 s | \~6.4 s |
 |---|---|---|---|
 
-Some of these changes break existing builds. So, you should consider the\\
+Some of these changes break existing builds. So, you should consider the
 effort of migrating your project before using the new plugin.
 
 If you don't experience the performance improvements described above,
@@ -5398,7 +5398,7 @@ bug fixes and performance improvements.
 - When making changes to dependency, Gradle performs faster builds by not re-compiling modules that do not have access to that dependency's API. You should restrict which dependencies leak their APIs to other modules by [using
   Gradle's new dependency configurations](https://developer.android.com/studio/build/dependencies#dependency_configurations): `implementation`, `api`, `compileOnly`, and `runtimeOnly`.
 - Faster incremental build speed due to per-class dexing. Each class is now compiled into separate DEX files, and only the classes that are modified are re-dexed. You should also expect improved build speeds for apps that set `minSdkVersion` to 20 or lower, and use [legacy multi-dex](https://developer.android.com/studio/build/multidex#mdex-pre-l).
-- Improved build speeds by optimizing certain tasks to use chached outputs. To benefit from this optimization, you need to first [enable the Gradle build cache](https://docs.gradle.org/current/userguide/build_cache.html#sec:build_cache_enable).
+- Improved build speeds by optimizing certain tasks to use cached outputs. To benefit from this optimization, you need to first [enable the Gradle build cache](https://docs.gradle.org/current/userguide/build_cache.html#sec:build_cache_enable).
 - Improved incremental resource processing using AAPT2, which is now enabled by default. If you are experiencing issues while using AAPT2, please [report a bug](https://developer.android.com/studio/report-bugs.md.txt). You can also disable AAPT2 by setting `android.enableAapt2=false` in your `gradle.properties` file and restarting the Gradle daemon by running `./gradlew --stop` from the command line.
 
 #### New features
@@ -5465,7 +5465,7 @@ bug fixes and performance improvements.
   ```
 - Added `testOptions.unitTests.includeAndroidResources` to
   support unit tests that require Android resources, such as
-  [Roboelectric](http://robolectric.org/). When you set this
+  [Robolectric](http://robolectric.org/). When you set this
   property to `true`, the plugin performs resource, asset, and
   manifest merging before running your unit tests. Your tests can then
   inspect `com/android/tools/test_config.properties` on the
@@ -5628,7 +5628,7 @@ similar to the following:
 | 1-line Java change (implementation change) | \~2 mins 15 s | \~29 s | \~6.4 s |
 |---|---|---|---|
 
-Some of these changes break existing builds. So, you should consider the\\
+Some of these changes break existing builds. So, you should consider the
 effort of migrating your project before using the new plugin.
 
 If you don't experience the performance improvements described above,
@@ -5653,7 +5653,7 @@ bug fixes and performance improvements.
 - When making changes to dependency, Gradle performs faster builds by not re-compiling modules that do not have access to that dependency's API. You should restrict which dependencies leak their APIs to other modules by [using
   Gradle's new dependency configurations](https://developer.android.com/studio/build/dependencies#dependency_configurations): `implementation`, `api`, `compileOnly`, and `runtimeOnly`.
 - Faster incremental build speed due to per-class dexing. Each class is now compiled into separate DEX files, and only the classes that are modified are re-dexed. You should also expect improved build speeds for apps that set `minSdkVersion` to 20 or lower, and use [legacy multi-dex](https://developer.android.com/studio/build/multidex#mdex-pre-l).
-- Improved build speeds by optimizing certain tasks to use chached outputs. To benefit from this optimization, you need to first [enable the Gradle build cache](https://docs.gradle.org/current/userguide/build_cache.html#sec:build_cache_enable).
+- Improved build speeds by optimizing certain tasks to use cached outputs. To benefit from this optimization, you need to first [enable the Gradle build cache](https://docs.gradle.org/current/userguide/build_cache.html#sec:build_cache_enable).
 - Improved incremental resource processing using AAPT2, which is now enabled by default. If you are experiencing issues while using AAPT2, please [report a bug](https://developer.android.com/studio/report-bugs.md.txt). You can also disable AAPT2 by setting `android.enableAapt2=false` in your `gradle.properties` file and restarting the Gradle daemon by running `./gradlew --stop` from the command line.
 
 #### New features
@@ -5720,7 +5720,7 @@ bug fixes and performance improvements.
   ```
 - Added `testOptions.unitTests.includeAndroidResources` to
   support unit tests that require Android resources, such as
-  [Roboelectric](http://robolectric.org/). When you set this
+  [Robolectric](http://robolectric.org/). When you set this
   property to `true`, the plugin performs resource, asset, and
   manifest merging before running your unit tests. Your tests can then
   inspect `com/android/tools/test_config.properties` on the

@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/publishing/distribute
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/llms.txt
+
 If your apps meet the core app quality guidelines on Android devices and provide
 a high-quality experience for Android TV devices, your apps appear on Google
 Play and can be discovered on Android TV and Google TV.
@@ -22,17 +24,17 @@ following requirements.
 
 ### Meet quality guidelines
 
-Verify that your app meets the [Android TV app quality](https://developer.android.com/docs/quality-guidelines/tv-app-quality)
+Verify that your app meets the [Android TV app quality](https://developer.android.com/docs/quality-guidelines/tv-app-quality.md.txt)
 guidelines. Meeting these criteria helps your app provide a high-quality
 experience and makes it eligible for discovery on Google Play.
 
 For general information about preparing for launch on Google Play, see the
-[Launch Checklist](https://developer.android.com/distribute/best-practices/launch/launch-checklist).
+[Launch Checklist](https://google.play/business/guides/releasewithconfidence/).
 
 ### Check 64-bit compatibility
 
 From August 1, 2026, your TV app must support both
-[64-bit architectures](https://developer.android.com/google/play/requirements/64-bit) and [16 KB page sizes](https://developer.android.com/guide/practices/page-sizes).
+[64-bit architectures](https://developer.android.com/google/play/requirements/64-bit.md.txt) and [16 KB page sizes](https://developer.android.com/guide/practices/page-sizes.md.txt).
 
 ### Check package names
 
@@ -52,7 +54,7 @@ to Android TV and submit your app for review.
 1. **Upload your app bundle:** Upload your Android app bundle (AAB) that includes support for Android TV.
 2. **Update your store listing:**
    - **Screenshots:** Add at least one Android TV screenshot. These must comply with the [screenshot requirements](https://support.google.com/googleplay/android-developer/answer/9866151#zippy=%2Cscreenshots).
-   - **Banner:** Add an [Android TV banner graphic](https://developer.android.com/training/tv/start/start#banner).
+   - **Banner:** Add an [Android TV banner graphic](https://developer.android.com/training/tv/get-started/create.md.txt#banner).
    - **Description:** Mention "Android TV" in your app's description.
 3. **Opt in to Android TV:**
    1. Go to **Setup \> Advanced Settings**.
@@ -67,7 +69,7 @@ to Android TV and submit your app for review.
 ### Results
 
 After you opt in and publish, Google Play submits your app for review against
-the [Android TV app quality criteria](https://developer.android.com/docs/quality-guidelines/tv-app-quality) and notifies you of the
+the [Android TV app quality criteria](https://developer.android.com/docs/quality-guidelines/tv-app-quality.md.txt) and notifies you of the
 result.
 
 If your app meets the technical and quality criteria for Android TV, as
@@ -89,5 +91,5 @@ There are three approval states:
 
 ## See also
 
-- [Android TV app quality](https://developer.android.com/docs/quality-guidelines/tv-app-quality)
-- [Launch checklist](https://developer.android.com/distribute/best-practices/launch/launch-checklist)
+- [Android TV app quality](https://developer.android.com/docs/quality-guidelines/tv-app-quality.md.txt)
+- [Launch checklist](https://google.play/business/guides/releasewithconfidence/)

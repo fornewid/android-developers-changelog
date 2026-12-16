@@ -28,7 +28,7 @@ placing a phone call, to another car app by calling
 [`CarContext.startCarApp`](https://developer.android.com/reference/androidx/car/app/CarContext.md.txt#startCarApp(android.content.Intent)).
 
 To start navigation to a location, create an `Intent` with
-[`CarContext.ACTION_NAVIGATE`](https://developer.android.com/reference/androidx/car/app/CarContext.md.txt#ACTION_NAVIGATE()) and a `geo:` URI rather than
+[`CarContext.ACTION_NAVIGATE`](https://developer.android.com/reference/androidx/car/app/CarContext.md.txt#ACTION_NAVIGATE) and a `geo:` URI rather than
 `Intent.ACTION_VIEW`. Supported `geo:` URI formats include the following:
 
 - `geo:latitude,longitude` for exact coordinates.

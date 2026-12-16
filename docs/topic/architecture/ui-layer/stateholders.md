@@ -79,10 +79,11 @@ That is, the following permutations of the UI layer pipeline are valid:
 - UI state produced and managed by the UI itself. For example, a simple,
   reusable basic counter:
 
+
   ```kotlin
   @Composable
   fun Counter() {
-      // The UI state is managed by the UI itself
+      // The UI state is managed by the UI itself.
       var count by remember { mutableStateOf(0) }
       Row {
           Button(onClick = { ++count }) {
@@ -94,8 +95,12 @@ That is, the following permutations of the UI layer pipeline are valid:
       }
   }
   ```
+
+  <br />
+
 - UI logic → UI. For example, showing or hiding a button that allows a user to
   jump to the top of a list.
+
 
   ```kotlin
   @Composable
@@ -107,56 +112,66 @@ That is, the following permutations of the UI layer pipeline are valid:
           }
       }
 
-      // Create the LazyColumn with the lazyListState
-      ...
+      // Create the LazyColumn with the lazyListState.
+      // ...
 
-      // Show or hide the button (UI logic) based on the list scroll position
+      // Show or hide the button (UI logic) based on the list scroll position.
       AnimatedVisibility(visible = !isAtTopOfList) {
           ScrollToTopButton()
       }
   }
   ```
+
+  <br />
+
 - Business logic → UI. A UI element displaying the current user's photo on the
   screen.
+
 
   ```kotlin
   @Composable
   fun UserProfileScreen(viewModel: UserProfileViewModel = hiltViewModel()) {
-      // Read screen UI state from the business logic state holder
+      // Read screen UI state from the business logic state holder.
       val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-      // Call on the UserAvatar Composable to display the photo
+      // Call on the UserAvatar Composable to display the photo.
       UserAvatar(picture = uiState.profilePicture)
   }
   ```
+
+  <br />
+
 - Business logic → UI logic → UI. A UI element that scrolls to display the
   right information on the screen for a given UI state.
+
 
   ```kotlin
   @Composable
   fun ContactsList(viewModel: ContactsViewModel = hiltViewModel()) {
-      // Read screen UI state from the business logic state holder
+      // Read screen UI state from the business logic state holder.
       val uiState by viewModel.uiState.collectAsStateWithLifecycle()
       val contacts = uiState.contacts
       val deepLinkedContact = uiState.deepLinkedContact
 
       val listState = rememberLazyListState()
 
-      // Create the LazyColumn with the lazyListState
-      ...
+      // Create the LazyColumn with the lazyListState.
+      // ...
 
-      // Perform UI logic that depends on information from business logic
+      // Perform UI logic that depends on information from business logic.
       if (deepLinkedContact != null && contacts.isNotEmpty()) {
           LaunchedEffect(listState, deepLinkedContact, contacts) {
               val deepLinkedContactIndex = contacts.indexOf(deepLinkedContact)
               if (deepLinkedContactIndex >= 0) {
-                // Scroll to deep linked item
-                listState.animateScrollToItem(deepLinkedContactIndex)
+                  // Scroll to deep linked item.
+                  listState.animateScrollToItem(deepLinkedContactIndex)
               }
           }
       }
   }
   ```
+
+  <br />
 
 In the case where both kinds of logic are applied to the UI state production
 pipeline, **business logic must always be applied before UI logic**. Trying to apply
@@ -226,6 +241,7 @@ its own unique business logic state holder.](https://developer.android.com/stati
 Acting as the business logic state holder, the `AuthorViewModel` produces the
 UI state in this case:
 
+
 ```kotlin
 @HiltViewModel
 class AuthorViewModel @Inject constructor(
@@ -236,12 +252,14 @@ class AuthorViewModel @Inject constructor(
 
     val uiState: StateFlow<AuthorScreenUiState> = ...
 
-    // Business logic
+    // Business logic.
     fun followAuthor(followed: Boolean) {
-      ...
+        // ...
     }
 }
 ```
+
+<br />
 
 Notice that the `AuthorViewModel` has the attributes outlined previously:
 
@@ -304,6 +322,7 @@ Since the logic for deciding the appropriate navigation UI element used in the
 `NiaApp` composable function doesn't depend on business logic, it can be managed
 by a plain class state holder called `NiaAppState`:
 
+
 ```kotlin
 @Stable
 class NiaAppState(
@@ -311,26 +330,28 @@ class NiaAppState(
     val windowSizeClass: WindowSizeClass
 ) {
 
-    // UI logic
+    // UI logic.
     val shouldShowBottomBar: Boolean
         get() = windowSizeClass.widthSizeClass == WindowWidthSizeClass.Compact ||
             windowSizeClass.heightSizeClass == WindowHeightSizeClass.Compact
 
-    // UI logic
+    // UI logic.
     val shouldShowNavRail: Boolean
         get() = !shouldShowBottomBar
 
-   // UI State
+    // UI State.
     val currentDestination: NavDestination?
         @Composable get() = navController
             .currentBackStackEntryAsState().value?.destination
 
-    // UI logic
+    // UI logic.
     fun navigate(destination: NiaNavigationDestination, route: String? = null) { /* ... */ }
 
-     /* ... */
+    /* ... */
 }
 ```
+
+<br />
 
 In the preceding example, the following details regarding `NiaAppState` are
 notable:
@@ -375,27 +396,30 @@ The following code snippet shows how [Compose's `DrawerState`](https://developer
 another internal state holder, [`SwipeableState`](https://developer.android.com/reference/kotlin/androidx/compose/material/SwipeableState.md.txt), and how an app's UI logic
 state holder could depend on `DrawerState`:
 
+
 ```kotlin
 @Stable
 class DrawerState(/* ... */) {
-  internal val swipeableState = SwipeableState(/* ... */)
-  // ...
+    internal val swipeableState = SwipeableState(/* ... */)
+    // ...
 }
 
 @Stable
 class MyAppState(
-  private val drawerState: DrawerState,
-  private val navController: NavHostController
+    private val drawerState: DrawerState,
+    private val navController: NavHostController
 ) { /* ... */ }
 
 @Composable
 fun rememberMyAppState(
-  drawerState: DrawerState = rememberDrawerState(DrawerValue.Closed),
-  navController: NavHostController = rememberNavController()
+    drawerState: DrawerState = rememberDrawerState(DrawerValue.Closed),
+    navController: NavHostController = rememberNavController()
 ): MyAppState = remember(drawerState, navController) {
-  MyAppState(drawerState, navController)
+    MyAppState(drawerState, navController)
 }
 ```
+
+<br />
 
 > [!CAUTION]
 > **Caution:** Given that screen level state holders manage the business logic complexity of a screen or part of it, it wouldn't make sense a screen level state holder depends on another screen level state holder. If you're in this scenario, reconsider your screens and state holders and ensure that's what you need.
@@ -412,51 +436,54 @@ the UI logic state holder class receives just what it needs as parameters
 from the ViewModel, instead of passing the whole ViewModel instance as a
 dependency.
 
+
 ```kotlin
 class MyScreenViewModel(/* ... */) {
-  val uiState: StateFlow<MyScreenUiState> = /* ... */
-  fun doSomething() { /* ... */ }
-  fun doAnotherThing() { /* ... */ }
-  // ...
+    val uiState: StateFlow<MyScreenUiState> = /* ... */
+    fun doSomething() { /* ... */ }
+    fun doAnotherThing() { /* ... */ }
+    // ...
 }
 
 @Stable
 class MyScreenState(
-  // DO NOT pass a ViewModel instance to a plain state holder class
-  // private val viewModel: MyScreenViewModel,
+    // DO NOT pass a ViewModel instance to a plain state holder class.
+    // private val viewModel: MyScreenViewModel,
 
-  // Instead, pass only what it needs as a dependency
-  private val someState: StateFlow<SomeState>,
-  private val doSomething: () -> Unit,
+    // Instead, pass only what it needs as a dependency.
+    private val someState: Flow<SomeState>,
+    private val doSomething: () -> Unit,
 
-  // Other UI-scoped types
-  private val scaffoldState: ScaffoldState
+    // Other UI-scoped types.
+    private val scaffoldState: ScaffoldState
 ) {
-  /* ... */
+    /* ... */
 }
 
 @Composable
 fun rememberMyScreenState(
-  someState: StateFlow<SomeState>,
-  doSomething: () -> Unit,
-  scaffoldState: ScaffoldState = rememberScaffoldState()
+    someState: Flow<SomeState>,
+    doSomething: () -> Unit,
+    scaffoldState: ScaffoldState = rememberScaffoldState()
 ): MyScreenState = remember(someState, doSomething, scaffoldState) {
-  MyScreenState(someState, doSomething, scaffoldState)
+    MyScreenState(someState, doSomething, scaffoldState)
 }
 
 @Composable
 fun MyScreen(
-  modifier: Modifier = Modifier,
-  viewModel: MyScreenViewModel = viewModel(),
-  state: MyScreenState = rememberMyScreenState(
-    someState = viewModel.uiState.map { it.toSomeState() },
-    doSomething = viewModel::doSomething
-  ),
-  // ...
+    modifier: Modifier = Modifier,
+    viewModel: MyScreenViewModel = viewModel(),
+    state: MyScreenState = rememberMyScreenState(
+        someState = viewModel.uiState.map { it.toSomeState() },
+        doSomething = viewModel::doSomething
+    ),
+    // ...
 ) {
-  /* ... */
+    /* ... */
 }
 ```
+
+<br />
 
 The following diagram represents the dependencies between the UI and different
 state holders of the previous code snippet:

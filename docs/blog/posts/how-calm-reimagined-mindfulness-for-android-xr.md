@@ -10,7 +10,7 @@ source: md.txt
 
 # How Calm Reimagined Mindfulness for Android XR
 
-4 min read ![](https://developer.android.com/static/blog/assets/how_Calm_edf30223a8_Z7VLxu.webp) 30 Oct 2025 [![View Stevan Silva's profile](https://developer.android.com/static/blog/assets/Stevan_Silva_7661118077_ZaY4rR.webp)](https://developer.android.com/blog/authors/stevan-silva.md.txt) [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) Group Product Manager [Calm](https://play.google.com/store/apps/details?id=com.calm.android) is a leading mental health and wellness company with over 180 million downloads. When they started their development for[Android XR,](https://developer.android.com/xr.md.txt) their core engineering team was able to build their first functional XR orbiter menus on Day 1 and a core experience in just two weeks. This demonstrates that building for XR can be an [extension of existing Android development work,](https://developer.android.com/adaptive-apps) not something that has to be started from scratch. As a company dedicated to helping users sleep better, stress less, and live more mindfully, their extensive library has made Calm a trusted source for well-being content on Android.
+4 min read ![](https://developer.android.com/static/blog/assets/how_Calm_edf30223a8_Z7VLxu.webp) 30 Oct 2025 [![View Stevan Silva's profile](https://developer.android.com/static/blog/assets/Stevan_Silva_7661118077_ZaY4rR.webp)](https://developer.android.com/blog/authors/stevan-silva.md.txt) [Stevan Silva](https://developer.android.com/blog/authors/stevan-silva.md.txt) Group Product Manager [Calm](https://play.google.com/store/apps/details?id=com.calm.android) is a leading mental health and wellness company with over 180 million downloads. When they started their development for[Android XR,](https://developer.android.com/xr) their core engineering team was able to build their first functional XR orbiter menus on Day 1 and a core experience in just two weeks. This demonstrates that building for XR can be an [extension of existing Android development work,](https://developer.android.com/adaptive-apps) not something that has to be started from scratch. As a company dedicated to helping users sleep better, stress less, and live more mindfully, their extensive library has made Calm a trusted source for well-being content on Android.
 [Video](https://www.youtube.com/watch?v=yUx8T06arKQ)
 
 With the introduction of the [Android XR platform](https://android-developers.googleblog.com/2024/12/introducing-android-xr-sdk-developer-preview.html), the Calm team saw an opportunity to not just optimize their existing Android app, but to truly create the next generation of immersive experiences.
@@ -73,9 +73,9 @@ My advice to other developers? Begin by integrating the[Jetpack XR APIs](https:/
 
 **Building the next generation of spatial experiences**
 
-The work the Calm team has done showcases how building on the [Android XR platform](https://developer.android.com/xr.md.txt) can be a natural extension of your existing Android expertise. By leveraging the [Jetpack XR SDKs](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt), Calm quickly evolved their core mobile features into a stunning spatial experience.
+The work the Calm team has done showcases how building on the [Android XR platform](https://developer.android.com/xr) can be a natural extension of your existing Android expertise. By leveraging the [Jetpack XR SDKs](https://developer.android.com/develop/xr/jetpack-xr-sdk.md.txt), Calm quickly evolved their core mobile features into a stunning spatial experience.
 
-If you're ready to get started, you can find all the resources you need at[developer.android.com/xr](https://developer.android.com/xr.md.txt). Head over there to download the latest SDK, explore our documentation, and start building today.
+If you're ready to get started, you can find all the resources you need at[developer.android.com/xr](https://developer.android.com/xr). Head over there to download the latest SDK, explore our documentation, and start building today.
 Written by:
 
 -

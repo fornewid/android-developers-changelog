@@ -138,12 +138,12 @@ Continue reading
   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
   - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
   - +1 ↩
-- [![View Dohyun Kim 's profile](https://developer.android.com/static/blog/assets/unnamed_9_32194bcd5a_1BsIwy.webp)](https://developer.android.com/blog/authors/dohyun-kim.md.txt) 02 Dec 2026 02 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_167_Strapi_264096a359_1cAtKp.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+- [![View Rebecca Franks's profile](https://developer.android.com/static/blog/assets/unnamed_12_b05cc1bf55_Z1XnKqa.webp)](https://developer.android.com/blog/authors/rebecca-franks.md.txt) 15 Dec 2026 15 Dec 2026 ![](https://developer.android.com/static/blog/assets/blog_hero_2000x1000_f8bfada59e_ZCw5m0.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
 
-  ## [Vulkan: The Essential Standard for High-Performance Android Gaming](https://developer.android.com/blog/posts/vulkan-high-performance-android-gaming.md.txt)
+  ## [Catching Jetpack Compose performance gotchas with your AI coding agent](https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/vulkan-high-performance-android-gaming.md.txt) Vulkan is not just a replacement for older APIs; it is a fundamental shift in how software communicates with graphics hardware. By shifting direct control from the driver to the application, Vulkan empowers developers to unlock key advantages.
-  [Dohyun Kim](https://developer.android.com/blog/authors/dohyun-kim.md.txt) • 5 min read
+  [arrow_forward](https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent.md.txt) On a modern 120 Hz Android phone, your app gets roughly 8.3 milliseconds to produce each frame. Meet that metric every time and everything feels smooth. Miss it, and your users feel the stutter right away.
+  [Rebecca Franks](https://developer.android.com/blog/authors/rebecca-franks.md.txt) • 10 min read
 Stay in the loop
 
 

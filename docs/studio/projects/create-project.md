@@ -4,9 +4,11 @@ url: https://developer.android.com/studio/projects/create-project
 source: md.txt
 ---
 
-Android Studio makes it easy to create Android apps for various form factors,
-such as phones, tablets, TVs, and Wear devices. This page explains how to start
-a new Android app project or import an existing project.
+> Documentation index: https://developer.android.com/studio/projects/llms.txt
+
+Android Studio streamlines the process for creating Android apps for various
+form factors, such as phones, tablets, TVs, and Wear devices. This page explains
+how to start a new Android app project or import an existing project.
 
 If you don't have a project open, create a new project by clicking
 **New Project** on the Android Studio Welcome screen.
@@ -21,13 +23,13 @@ If you have a project open, create a new project by selecting
 
 ## Android CLI
 
-[Download the Android CLI](https://developer.android.com/tools/agents)
+[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
 
 ### Try Android CLI to create a new project
 
-Try [Android CLI](https://developer.android.com/tools/agents) if you're not using Android Studio or prefer to do things from the command line.  
+Try [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
 
-For example, use the [`android create`](https://developer.android.com/tools/agents/android-cli/commands/create) command when you need to create a new project.
+For example, use the [`android create`](https://developer.android.com/tools/agents/android-cli/commands/create.md.txt) command when you need to create a new project.
 
     android create empty-activity --name=MyApp
 
@@ -64,7 +66,7 @@ configure.
 3. Specify the **Save location** where you want to locally store your project.
 
    > [!NOTE]
-   > **Note:** On macOS, we recommend saving your project in the `/Users/user_name/AndroidStudioProjects` directory. Certain versions of macOS include a security feature called Transparency, Consent, and Control (TCC) that protects specific folders, including `Documents`, `Desktop`, and `Downloads`. If you use these folders, the [project files](https://developer.android.com/studio/projects#ProjectFiles) might not show up correctly in Android Studio unless you give Android Studio special permission to access those folders.
+   > **Note:** On macOS, we recommend saving your project in the `/Users/user_name/AndroidStudioProjects` directory. Certain versions of macOS include a security feature called Transparency, Consent, and Control (TCC) that protects specific folders, including `Documents`, `Desktop`, and `Downloads`. If you use these folders, the [project files](https://developer.android.com/studio/projects.md.txt#ProjectFiles) might not show up correctly in Android Studio unless you give Android Studio special permission to access those folders.
 
 4. Select the **Language** you want Android Studio to use when creating sample
    code for your new project. **Kotlin is the recommended language** and is
@@ -85,18 +87,18 @@ configure.
    replace the Android Support libraries. To use the legacy support libraries
    instead, select **Use legacy android.support libraries** . However, this is
    not recommended, as the legacy support libraries are no longer supported. To
-   learn more, see the [AndroidX overview](https://developer.android.com/jetpack/androidx).
+   learn more, see the [AndroidX overview](https://developer.android.com/jetpack/androidx.md.txt).
 
 7. When you're ready to create your project, click **Finish**.
 
 Android Studio creates your new project with some basic code and resources to
 get you started. If you decide to add support for a different device form factor
-later, you can [add a module](https://developer.android.com/studio/projects/add-app-module) to your project. And if you want to share code
+later, you can [add a module](https://developer.android.com/studio/projects/add-app-module.md.txt) to your project. And if you want to share code
 and resources between modules, you can do so by creating an [Android
 library](https://developer.android.com/studio/projects/android-library).
 
 For more information about the Android project structure and module types, see
-the [Projects overview](https://developer.android.com/studio/projects). If you're new to Android development altogether,
+the [Projects overview](https://developer.android.com/studio/projects.md.txt). If you're new to Android development altogether,
 see [Get started with Android](https://developer.android.com/training).
 
 ## Import an existing project
@@ -120,5 +122,5 @@ Now that you've created your project, the next step is to build it and run it on
 a virtual or physical device. Android Studio sets up a default run configuration
 to help you get started.
 
-To learn more, see [Build and run your app](https://developer.android.com/studio/run) and the guides that cover
-running on the [Android Emulator](https://developer.android.com/studio/run/emulator) and on [physical hardware devices](https://developer.android.com/studio/run/device).
+To learn more, see [Build and run your app](https://developer.android.com/studio/run.md.txt) and the guides that cover
+running on the [Android Emulator](https://developer.android.com/studio/run/emulator.md.txt) and on [physical hardware devices](https://developer.android.com/studio/run/device.md.txt).

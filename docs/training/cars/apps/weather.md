@@ -63,7 +63,7 @@ should include both categories:
 
 To implement your app, refer to [Using the Android for Cars App Library](https://developer.android.com/training/cars/apps/library.md.txt) on
 how Car App Library apps are built. Also, be sure to familiarize yourself with
-the [Car app quality guidelines for weather apps](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt?category=weather#app_categories), as your app will be
+the [Car app quality guidelines for weather apps](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt?category=weather#app-categories), as your app will be
 reviewed against these guidelines.
 
 ### Draw maps

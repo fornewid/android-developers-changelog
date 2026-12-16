@@ -150,11 +150,11 @@ The latest updated popular libraries. [See all Jetpack library updates](https://
 
 ## ![](https://developer.android.com/static/images/logos/android-studio.svg) Android Studio
 
-Recent updates to Android Studio and tools [See more about Android Studio](https://developer.android.com/studio.md.txt) Canary
+Recent updates to Android Studio and tools [See more about Android Studio](https://developer.android.com/studio.md.txt) RC
 
-### [Stingray 1 \| 2026.3.1 Canary 6](https://developer.android.com/studio/preview.md.txt)
+### [Stingray 1 \| 2026.3.1 RC 1](https://developer.android.com/studio/preview.md.txt)
 
-December 10, 2026 Stable
+December 15, 2026 Stable
 
 ### [Rabbit 3 \| 2026.2.3](https://developer.android.com/studio/releases.md.txt)
 

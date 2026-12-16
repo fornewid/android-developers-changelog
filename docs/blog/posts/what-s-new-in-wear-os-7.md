@@ -81,7 +81,7 @@ We're currently running an Early Access Program for any developers who are inter
 
 Also coming soon, without any development effort at all, users will be able to invoke and track [automated app tasks](https://developer.android.com/ai/computer-control.md.txt), for selected phone apps, directly from their watch, like placing an order with DoorDash!
 
-Keep an eye out for these flexible options on how to prepare and connect your app to the Android intelligence system on our [developer blog](https://developer.android.com/ai).
+Keep an eye out for these flexible options on how to prepare and connect your app to the Android intelligence system on our [developer blog](https://developer.android.com/ai.md.txt).
 
 ### Wear Workout Tracker
 

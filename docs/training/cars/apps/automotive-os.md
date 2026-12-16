@@ -13,7 +13,7 @@ resources in your Android Auto app, but you must create a separate build that
 meets the requirements described on this page.
 
 > [!IMPORTANT]
-> **Important:** This guide assumes that you have implemented all the features in [Use the Android for Cars App Library](https://developer.android.com/training/cars/apps).
+> **Important:** This guide assumes that you have implemented all the features in [Use the Android for Cars App Library](https://developer.android.com/training/cars/apps/library.md.txt).
 
 To run your car app on Android Automotive OS, you need the latest
 Templates Host, which comes as a system app.
@@ -32,7 +32,7 @@ described in sections on this page:
 3. [Declare your `CarAppService` and `CarAppActivity`](https://developer.android.com/training/cars/apps/automotive-os.md.txt#car-app-activity)
 4. [Update your Gradle dependencies](https://developer.android.com/training/cars/apps/automotive-os.md.txt#update-gradle-dependencies)
 
-Use the latest stable version of [Android Studio](https://developer.android.com/studio) to ensure
+Use the latest stable version of [Android Studio](https://developer.android.com/studio.md.txt) to ensure
 that all Android Automotive OS features are enabled.
 
 ## Create an automotive module
@@ -286,7 +286,7 @@ receiving a URL shared from a phone using [Quick Share](https://support.google.c
 
 To inform the OS that your app is able to handle deep links, you'll need to add
 the appropriate intent filters within the `<activity>` element for your app's
-`CarAppActivity`. See [Add intent filters for incoming links](https://developer.android.com/training/app-links/deep-linking#adding-filters) for additional
+`CarAppActivity`. See [Add intent filters for incoming links](https://developer.android.com/training/app-links/create-deeplinks.md.txt#add-intent) for additional
 guidance.
 
 For the best user experience, we recommend supporting all of the deep links
@@ -295,7 +295,7 @@ app.
 
 ### Handle deep link intents
 
-To handle intents, your app should [read the data from incoming intents](https://developer.android.com/training/app-links/deep-linking#handling-intents)
+To handle intents, your app should [read the data from incoming intents](https://developer.android.com/training/app-links/create-deeplinks.md.txt#read-data)
 both when your car app's `Session` is being created during
 [`onCreateScreen()`](https://developer.android.com/reference/androidx/car/app/Session.md.txt#onCreateScreen(android.content.Intent)) as well as when it receives a new intent during
 [`onNewIntent()`](https://developer.android.com/reference/androidx/car/app/Session.md.txt#onNewIntent(android.content.Intent)):

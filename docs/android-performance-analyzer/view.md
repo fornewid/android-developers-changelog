@@ -36,9 +36,9 @@ You can use the following keyboard shortcuts to navigate the trace view:
 - <kbd>Up</kbd> and <kbd>Down</kbd> to scroll vertically.
 - Hold <kbd>Shift</kbd> while using any of these shortcuts to speed up navigation.
 
-You can also navigate by clicking and dragging, by using the scrollbars on the
-right and bottom sides of the trace view, or by scrolling horizontally and
-vertically with your trackpad or mouse wheel.
+You can also navigate by dragging, by using the scrollbars on the right and
+bottom sides of the trace view, or by scrolling horizontally and vertically with
+your trackpad or mouse wheel.
 
 When you open a trace file for the first time, it starts fully zoomed-out so
 that the entire timeline is visible. To zoom in or back out again, use
@@ -54,18 +54,17 @@ panel or press the <kbd>Esc</kbd> key.
 
 ### Select a time range
 
-You can select a time range by either clicking and dragging on the timeline bar
-at the top of the trace view or by clicking and dragging anywhere in the trace
-view while holding <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS).
+You can select a time range by either dragging on the timeline bar at the top of
+the trace view or by dragging anywhere in the trace view while holding
+<kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS).
 
 To deselect a time range, click anywhere in the trace view outside of the
 selected slice.
 
 ### Box-select items
 
-You can click and drag a time range across multiple tracks while holding
-<kbd>Shift</kbd> to box-select items within that time range for all included
-tracks.
+You can drag a time range across multiple tracks while holding <kbd>Shift</kbd>
+to box-select items within that time range for all included tracks.
 
 This also opens a details panel with a tabbed view of tables that contain all
 selected items.
@@ -130,8 +129,8 @@ personalized analysis.
 - Click ![](https://developer.android.com/static/android-performance-analyzer/images/icon-run-query.png) **Run Query** or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on macOS) to run the query.
 - Use the navigation buttons at the bottom if your query results extend onto multiple pages.
 - Click ![](https://developer.android.com/static/android-performance-analyzer/images/icon-copy-query.png) **Copy Query** to copy the contents of the query window to the clipboard.
-- Click ![](https://developer.android.com/static/android-performance-analyzer/images/icon-query-history.png) **History** for a scrollable dropdown list of queries executed previously. Query history is shared across trace files and projects.
-- Click ![](https://developer.android.com/static/android-performance-analyzer/images/icon-trace-tab.png) **Trace** in the lop-left corner to return to the trace view.
+- Click ![](https://developer.android.com/static/android-performance-analyzer/images/icon-query-history.png) **History** for a scrollable list of queries executed previously. Query history is shared across trace files and projects.
+- Click ![](https://developer.android.com/static/android-performance-analyzer/images/icon-trace-tab.png) **Trace** in the top-left corner to return to the trace view.
 
 You can also let your [preferred AI agent](https://developer.android.com/android-performance-analyzer/agentic.md.txt) write a query for you. Click
 ![](https://developer.android.com/static/images/logos/gemini.svg)

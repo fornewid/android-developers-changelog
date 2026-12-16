@@ -392,7 +392,6 @@ your RTT capable-products here.
 | Google Pixel 9 Pro XL | 14+ |
 | Google Pixel 9 | 14+ |
 | Google Pixel 9 Pro | 14+ |
-| Google Pixel 9 Pro XL | 14+ |
 | Google Pixel 7a | 14+ |
 | Google Pixel 7 | 14+ |
 | Google Pixel 8 | 14+ |
@@ -400,7 +399,6 @@ your RTT capable-products here.
 | Google Pixel 8a | 14+ |
 | Samsung SM-S918B | 14+ |
 | Samsung SM-A515F | 14+ |
-| Google Pixel 9 Pro | 14+ |
 | Samsung SM-A546E | 14+ |
 | Samsung SM-S928B | 14+ |
 | Samsung SM-A217F | 14+ |
@@ -409,7 +407,6 @@ your RTT capable-products here.
 | Samsung SM-A135F | 14+ |
 | Samsung SM-S911B | 14+ |
 | Xiaomi 21091116AI | 14+ |
-| Google Pixel 9 | 14+ |
 | Samsung SM-A127F | 14+ |
 | Google Pixel 7 Pro | 14+ |
 | Samsung SM-A556E | 14+ |

@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/topic/libraries/support-library/llms.txt
 
 **Note:** With the release of Support Library 28.0.0, the `android.support`-packaged
-libraries are deprecated and replaced by individually-versioned [Jetpack](https://developer.android.com/jetpack.md.txt)
+libraries are deprecated and replaced by individually-versioned [Jetpack](https://developer.android.com/jetpack)
 libraries packaged as [`androidx`](https://developer.android.com/jetpack/androidx.md.txt). The initial 1.0.0
 release of the Jetpack libraries provides parity with Support Library 28.0.0 and provides a
 starting point for [migrating](https://developer.android.com/jetpack/androidx/migrate.md.txt) to the new `androidx`
@@ -158,12 +158,11 @@ These libraries provide specific feature sets and can be included in your applic
 independently from each other.
 
 ### v7 appcompat library
-Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 **Note:** The appcompat library has migrated into the
 [AndroidX](https://developer.android.com/jetpack/androidx.md.txt) library, which is an [Android
-Jetpack](https://developer.android.com/jetpack) component. See it in use in the
-[Sunflower](https://github.com/android/sunflower) demo app.
+Jetpack](https://developer.android.com/jetpack) component.
 
 This library adds support for the
 [Action Bar](https://developer.android.com/guide/topics/ui/actionbar) user

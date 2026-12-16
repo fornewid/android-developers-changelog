@@ -38,7 +38,7 @@ val template = MessageTemplate.Builder("Hello world!")
 
 <br />
 
-The [`Action.BACK`](https://developer.android.com/reference/androidx/car/app/model/Action.md.txt#BACK()) object is a standard [`Action`](https://developer.android.com/reference/androidx/car/app/model/Action.md.txt) that automatically
+The [`Action.BACK`](https://developer.android.com/reference/androidx/car/app/model/Action.md.txt#BACK) object is a standard [`Action`](https://developer.android.com/reference/androidx/car/app/model/Action.md.txt) that automatically
 invokes [`ScreenManager.pop`](https://developer.android.com/reference/androidx/car/app/ScreenManager.md.txt#pop()). This behavior can be overridden by using the
 [`OnBackPressedDispatcher`](https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcher.md.txt) instance available from the `CarContext`.
 

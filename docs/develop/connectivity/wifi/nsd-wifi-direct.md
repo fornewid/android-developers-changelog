@@ -359,7 +359,7 @@ Finally, make the call to `discoverServices()`.
 ```
 
 If all goes well, hooray, you're done! If you encounter problems, remember
-that the asynchronous calls you've made take an
+that the asynchronous calls you've made take a
 `WifiP2pManager.ActionListener` as an argument, and
 this provides you with callbacks indicating success or failure. To diagnose
 problems, put debugging code in `onFailure()`. The error code

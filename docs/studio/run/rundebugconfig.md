@@ -561,7 +561,7 @@ sync your project to the `build.gradle` file, Android Studio creates
 an App Engine DevAppServer configuration for you.
 
 
-Note that the IntellJ IDEA [App
+Note that the IntelliJ IDEA [App
 Engine Server](https://www.jetbrains.com/help/pycharm/2026.2/run-debug-configuration-app-engine-server.html) template is a different template that's not available in
 Android Studio.
 

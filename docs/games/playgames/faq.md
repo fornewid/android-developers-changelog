@@ -9,7 +9,7 @@ source: md.txt
 This topic answers common questions about developing for
 Google Play Games on PC.
 
-## Q: Is there a size limit for an Google Play Games on PC upload?
+## Q: Is there a size limit for a Google Play Games on PC upload?
 
 A: For the app bundle format, the limit is 150MB base + 2GB
 [Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery). If this

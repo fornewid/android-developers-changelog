@@ -59,7 +59,7 @@ Change Review starts off by identifying Recommended Fixes where the agent indepe
 
 ## **Getting Started**
 
-You can start using these features by downloading the latest stable version of [Android Studio](https://developer.android.com/studio). If you find a bug, please [file an issue](https://developer.android.com/studio/report-bugs.md.txt). Please connect with the Android developer community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), and [X](https://x.com/androidstudio).
+You can start using these features by downloading the latest stable version of [Android Studio](https://developer.android.com/studio.md.txt). If you find a bug, please [file an issue](https://developer.android.com/studio/report-bugs.md.txt). Please connect with the Android developer community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), and [X](https://x.com/androidstudio).
 
 You can see demos and talks about these features and more at [Android Dev Summit](https://developer.android.com/events/dev-summit.md.txt), live-streaming today. You can also read more about [updates to agentic tools for Android](https://developer.android.com/blog/posts/android-dev-summit-26-developer-tools-performance.md.txt). We can't wait to see what you'll build!
 - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)

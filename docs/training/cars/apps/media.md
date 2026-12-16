@@ -27,13 +27,13 @@ Park-to-drive experiences are now available in beta Templated media apps are now
 ## Configure your app's manifest
 
 In addition to the steps described in
-[Using the Android for Cars App Library](https://developer.android.com/training/cars/apps#configure-manifest-files), the following are
+[Using the Android for Cars App Library](https://developer.android.com/training/cars/apps/library/set-up-project.md.txt#configure-manifest), the following are
 required of templated media apps:
 
 ### Declare category support in your manifest
 
 Your app needs to declare the `androidx.car.app.category.MEDIA`
-[car app category](https://developer.android.com/training/cars/apps#supported-app-categories) in the intent
+[car app category](https://developer.android.com/training/cars/apps/library/set-up-project.md.txt#supported-app-categories) in the intent
 filter of its [`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt).
 
 ```xml
@@ -67,7 +67,7 @@ manifest file:
 ### Set the minimum car app API level
 
 Media apps using the `MediaPlaybackTemplate` are only supported in CAL API 8 and
-higher, be sure your minimum [`Car App API level`](https://developer.android.com/training/cars/apps#api-level) is set to 8.
+higher, be sure your minimum [`Car App API level`](https://developer.android.com/training/cars/apps/library/set-up-project.md.txt#api-level) is set to 8.
 
 ```xml
 <application ...>
@@ -210,7 +210,7 @@ the Automotive OS dedicated track.
 ## Support voice actions
 
 Voice-enable your app to allow users to complete common actions hands-free.
-See [support voice actions for media](https://developer.android.com/training/cars/media.md.txt#support_voice) for more detailed implementation
+See [support voice actions for media](https://developer.android.com/training/cars/media/voice-actions.md.txt) for more detailed implementation
 instructions. With a templated media app if you receive a voice command, you
 don't need to update your `MediaBrowserService` or `MediaLibraryService` with
 search results. Instead, consider adding an action in your media playback
@@ -322,7 +322,7 @@ which lets you use the [`GridSection`](https://developer.android.com/reference/a
 and text items.
 
 > [!CAUTION]
-> **Caution:** The screen stack can have a maximum depth of five screens. See [Template restrictions](https://developer.android.com/training/cars/apps#template-restrictions).
+> **Caution:** The screen stack can have a maximum depth of five screens. See [Template restrictions](https://developer.android.com/training/cars/apps/library/template-restrictions.md.txt).
 
 ![A music app interface displays recently played songs and albums,
 including two vertical rows and three horizontal album art portraits.](https://developer.android.com/static/training/cars/images/sectioned-item.png)

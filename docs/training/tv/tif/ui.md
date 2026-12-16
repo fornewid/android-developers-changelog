@@ -62,7 +62,7 @@ public void onSetStreamVolume(float volume) {
 }
 ```
 
-Similarly, here's how to do it using [ExoPlayer](https://developer.android.com/guide/topics/media/exoplayer):
+Similarly, here's how to do it using [ExoPlayer](https://developer.android.com/media/media3/exoplayer.md.txt):
 
 ### Kotlin
 

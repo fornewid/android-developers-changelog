@@ -4,11 +4,13 @@ url: https://developer.android.com/topic/architecture/data-layer/offline-first
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/architecture/data-layer/llms.txt
+
 An offline-first app is an app that is able to perform all, or a critical subset
 of its core functionality without access to the internet. That is, it can
 perform some or all of its business logic offline.
 
-Considerations for building an offline-first app start in the [data layer](https://developer.android.com/topic/architecture/data-layer),
+Considerations for building an offline-first app start in the [data layer](https://developer.android.com/topic/architecture/data-layer.md.txt),
 which offers access to application data and business logic. From time to time,
 the app might need to refresh this data from sources external to the device. In
 doing so, it might need to call on network resources to stay up to date.
@@ -33,13 +35,13 @@ An app that satisfies these criteria is often called an offline-first app.
 
 ## Design an offline-first app
 
-When designing an offline-first app, start in the [data layer](https://developer.android.com/topic/architecture/data-layer) and
+When designing an offline-first app, start in the [data layer](https://developer.android.com/topic/architecture/data-layer.md.txt) and
 the two main operations that you can perform on app data:
 
-- **Reads** : Retrieving data for use by other parts of the app like displaying information to the user. In Compose, you usually accomplish this by observing [state](https://developer.android.com/develop/ui/compose/state). When your UI observes the local data source as state, the screen reflects the latest local data automatically.
+- **Reads** : Retrieving data for use by other parts of the app like displaying information to the user. In Compose, you usually accomplish this by observing [state](https://developer.android.com/develop/ui/compose/state.md.txt). When your UI observes the local data source as state, the screen reflects the latest local data automatically.
 - **Writes**: Persisting user input for later retrieval. In Compose, you usually achieve this using events and actions sent from the UI to the ViewModel.
 
-[Repositories](https://developer.android.com/topic/architecture/data-layer#architecture) in the data layer are responsible for combining data sources
+[Repositories](https://developer.android.com/topic/architecture/data-layer.md.txt#architecture) in the data layer are responsible for combining data sources
 to provide app data. In an offline-first app, there must be at least one data
 source that does not need network access to perform its most critical tasks. One
 of these critical tasks is reading data.
@@ -62,13 +64,13 @@ utilizes network resources:
 
 ### The local data source
 
-The local data source is the canonical [source of truth](https://developer.android.com/topic/architecture/data-layer#source-of-truth) for the app. It
+The local data source is the canonical [source of truth](https://developer.android.com/topic/architecture/data-layer.md.txt#source-of-truth) for the app. It
 should be the exclusive source of any data that higher layers of the app read.
 This ensures data consistency between connection states. The local data
 source is often backed by storage that is persisted to disk. Some common means
 of persisting data to disk are the following:
 
-- Structured data sources, such as relational databases like [Room](https://developer.android.com/training/data-storage/room)
+- Structured data sources, such as relational databases like [Room](https://developer.android.com/training/data-storage/room.md.txt)
 - Unstructured data sources---for example, protocol buffers with DataStore
 - Simple files
 
@@ -87,7 +89,7 @@ communicate with it, and use it to update the local data source.
 
 Building an offline-first data layer can be approached in two primary ways:
 
-- **Custom synchronization stack** : You maintain local databases with [Room](https://developer.android.com/training/data-storage/room) or files in local storage, build custom network clients, and schedule reconciliation workers with [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent). This approach provides maximum control over schemas and custom conflict resolution algorithms.
+- **Custom synchronization stack** : You maintain local databases with [Room](https://developer.android.com/training/data-storage/room.md.txt) or files in local storage, build custom network clients, and schedule reconciliation workers with [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt). This approach provides maximum control over schemas and custom conflict resolution algorithms.
 - **Managed cloud services** : Solutions like [Cloud Firestore](https://firebase.google.com/docs/firestore) can provide an all-in-one local cache and real-time cloud stream. The SDK handles disk caching, offline write queuing, and bidirectional sync automatically, delivering real-time data streams directly to your repository. For relational PostgreSQL backends, [Firebase SQL Connect](https://firebase.google.com/docs/sql-connect) generates type-safe Kotlin client SDKs that integrate seamlessly with your repositories. For unstructured data (such as media, large files, or backups), [Cloud Storage for Firebase](https://firebase.google.com/docs/storage) provides cloud-hosted object storage with upload and download operations that automatically pause and resume across network interruptions.
 
 ### Exposing resources
@@ -104,53 +106,60 @@ The following directory structure helps visualize this concept. The
 `AuthorEntity` represents an author read from the app's local database, and the
 `NetworkAuthor` represents an author serialized over the network:
 
-    data/
-    ├─ local/
-    │ ├─ entities/
-    │ │ ├─ AuthorEntity
-    │ ├─ dao/
-    │ ├─ NiADatabase
-    ├─ network/
-    │ ├─ NiANetwork
-    │ ├─ models/
-    │ │ ├─ NetworkAuthor
-    ├─ model/
-    │ ├─ Author
-    ├─ repository/
+```text
+data/
+├─ local/
+│ ├─ entities/
+│ │ ├─ AuthorEntity
+│ ├─ dao/
+│ ├─ NiADatabase
+├─ network/
+│ ├─ NiANetwork
+│ ├─ models/
+│ │ ├─ NetworkAuthor
+├─ model/
+│ ├─ Author
+├─ repository/
+```
 
 The details of the `AuthorEntity` and `NetworkAuthor` follow:
 
-    /**
-     * Network representation of [Author]
-     */
-    @Serializable
-    data class NetworkAuthor(
-        val id: String,
-        val name: String,
-        val imageUrl: String,
-        val twitter: String,
-        val mediumPage: String,
-        val bio: String,
-    )
 
-    /**
-     * Defines an author for either an [EpisodeEntity] or [NewsResourceEntity].
-     * It has a many-to-many relationship with both entities
-     */
-    @Entity(tableName = "authors")
-    data class AuthorEntity(
-        @PrimaryKey
-        val id: String,
-        val name: String,
-        @ColumnInfo(name = "image_url")
-        val imageUrl: String,
-        @ColumnInfo(defaultValue = "")
-        val twitter: String,
-        @ColumnInfo(name = "medium_page", defaultValue = "")
-        val mediumPage: String,
-        @ColumnInfo(defaultValue = "")
-        val bio: String,
-    )
+```kotlin
+/**
+ * Network representation of [Author]
+ */
+@Serializable
+data class NetworkAuthor(
+    val id: String,
+    val name: String,
+    val imageUrl: String,
+    val twitter: String,
+    val mediumPage: String,
+    val bio: String,
+)
+
+/**
+ * Defines an author for either an [EpisodeEntity] or [NewsResourceEntity].
+ * It has a many-to-many relationship with both entities
+ */
+@Entity(tableName = "authors")
+data class AuthorEntity(
+    @PrimaryKey
+    val id: String,
+    val name: String,
+    @ColumnInfo(name = "image_url")
+    val imageUrl: String,
+    @ColumnInfo(defaultValue = "")
+    val twitter: String,
+    @ColumnInfo(name = "medium_page", defaultValue = "")
+    val mediumPage: String,
+    @ColumnInfo(defaultValue = "")
+    val bio: String,
+)
+```
+
+<br />
 
 It is good practice to keep both the `AuthorEntity` and the `NetworkAuthor`
 internal to the data layer and expose a third type for external layers to
@@ -158,50 +167,60 @@ consume. This protects external layers from minor changes in the local and
 network data sources that don't fundamentally change the behavior of the app.
 This is demonstrated in the following snippet:
 
-    /**
-     * External data layer representation of a "Now in Android" Author
-     */
-    data class Author(
-        val id: String,
-        val name: String,
-        val imageUrl: String,
-        val twitter: String,
-        val mediumPage: String,
-        val bio: String,
-    )
+
+```kotlin
+/**
+ * External data layer representation of a "Now in Android" Author
+ */
+data class Author(
+    val id: String,
+    val name: String,
+    val imageUrl: String,
+    val twitter: String,
+    val mediumPage: String,
+    val bio: String,
+)
+```
+
+<br />
 
 The network model can then define an extension method to convert it to the local
 model, and the local model similarly has one to convert it to the external
 representation as shown in the following snippet:
 
-    /**
-     * Converts the network model to the local model for persisting
-     * by the local data source
-     */
-    fun NetworkAuthor.asEntity() = AuthorEntity(
-        id = id,
-        name = name,
-        imageUrl = imageUrl,
-        twitter = twitter,
-        mediumPage = mediumPage,
-        bio = bio,
-    )
 
-    /**
-     * Converts the local model to the external model for use
-     * by layers external to the data layer
-     */
-    fun AuthorEntity.asExternalModel() = Author(
-        id = id,
-        name = name,
-        imageUrl = imageUrl,
-        twitter = twitter,
-        mediumPage = mediumPage,
-        bio = bio,
-    )
+```kotlin
+/**
+ * Converts the network model to the local model for persisting
+ * by the local data source
+ */
+fun NetworkAuthor.asEntity() = AuthorEntity(
+    id = id,
+    name = name,
+    imageUrl = imageUrl,
+    twitter = twitter,
+    mediumPage = mediumPage,
+    bio = bio,
+)
+
+/**
+ * Converts the local model to the external model for use
+ * by layers external to the data layer
+ */
+fun AuthorEntity.asExternalModel() = Author(
+    id = id,
+    name = name,
+    imageUrl = imageUrl,
+    twitter = twitter,
+    mediumPage = mediumPage,
+    bio = bio,
+)
+```
+
+<br />
 
 > [!NOTE]
-> **Note:** Mappers like the preceding example often map between models defined in different modules. As a result, it's often beneficial to define these mappers in the modules where they are used to avoid tightly coupled modules. See the [modularization guide](https://developer.android.com/topic/modularization/patterns#communication) for more details.
+> **Note:** Mappers like the preceding example often map between models defined in different modules. As a result, it's often beneficial to define these mappers in the modules where they are used to avoid tightly coupled modules. See the [modularization guide](https://developer.android.com/topic/modularization/patterns.md.txt#communication) for more details.
 
 ## Reads
 
@@ -220,17 +239,22 @@ is restored to the app. Furthermore, `OfflineFirstTopicRepository` reads data
 directly from the local data source. It can only notify its readers of data
 changes by updating its local data source first.
 
-    class TopicsViewModel(
-        offlineFirstTopicsRepository: OfflineFirstTopicsRepository
-    ) : ViewModel() {
 
-        val topics: StateFlow<List<Topic>> = offlineFirstTopicsRepository.getTopicsStream()
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = emptyList()
-            )
-    }
+```kotlin
+class TopicsViewModel(
+    offlineFirstTopicsRepository: OfflineFirstTopicsRepository
+) : ViewModel() {
+
+    val topics: StateFlow<List<Topic>> = offlineFirstTopicsRepository.getTopicsStream()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
+        )
+}
+```
+
+<br />
 
 > [!NOTE]
 > **Note:** In an offline-first app, read operations from repositories read directly from the local data source. Write any updates to the local data source first, so that the local data source updates its consumers since it is observable.
@@ -242,7 +266,7 @@ operator. Composables then collect those states using
 lifecycle-aware manner.
 
 For more information on `collectAsStateWithLifecycle()`, see
-[State and Jetpack Compose](https://developer.android.com/develop/ui/compose/state#use-other-types-of-state-in-jetpack-compose).
+[State and Jetpack Compose](https://developer.android.com/develop/ui/compose/state.md.txt#use-other-types-of-state-in-jetpack-compose).
 
 ### Error handling strategies
 
@@ -258,19 +282,24 @@ reader is collecting data.
 
 You can use the [`catch`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/catch.html) operator in a `ViewModel` as follows:
 
-    class AuthorViewModel(
-        authorsRepository: AuthorsRepository,
-        ...
-    ) : ViewModel() {
-       private val authorId: String = ...
 
-       // Observe author information
-        private val authorStream: Flow<Author> =
-            authorsRepository.getAuthorStream(
-                id = authorId
-            )
+```kotlin
+class AuthorViewModel(
+    authorsRepository: AuthorsRepository,
+    // ...
+) : ViewModel() {
+    private val authorId: String = ...
+
+    // Observe author information.
+    private val authorStream: Flow<Author> =
+        authorsRepository.getAuthorStream(
+            id = authorId
+        )
             .catch { emit(Author.empty()) }
-    }
+}
+```
+
+<br />
 
 > [!NOTE]
 > **Note:** The `catch` operator only prevents the exception from crashing the app; the backing `Flow` still terminates. To resume collecting from the flow after the exception, consider the [`retry`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/retry.html) method.
@@ -279,32 +308,37 @@ For a more resilient approach, consider an LCE (Loading Content Error) solution.
 In LCE, when there is a failure while reading, you show an error state. Usually,
 you achieve LCE by modeling the UI states as [Kotlin sealed classes](https://kotlinlang.org/docs/sealed-classes.html).
 
-    // Define the LCE UI state
-    sealed interface AuthorUiState {
-        data object Loading : AuthorUiState
-        data class Success(val author: Author) : AuthorUiState
-        data object Error : AuthorUiState
-    }
 
-    class AuthorViewModel(
-        authorsRepository: AuthorsRepository,
-        ...
-    ) : ViewModel() {
-        private val authorId: String = ...
+```kotlin
+// Define the LCE UI state.
+sealed interface AuthorUiState {
+    data object Loading : AuthorUiState
+    data class Success(val author: Author) : AuthorUiState
+    data object Error : AuthorUiState
+}
 
-        // Observe author information and map to LCE state
-        val authorUiState: StateFlow<AuthorUiState> =
-            authorsRepository.getAuthorStream(id = authorId)
-                .map<Author, AuthorUiState> { author ->
-                    AuthorUiState.Success(author)
-                }
-                .catch { emit(AuthorUiState.Error) }
-                .stateIn(
-                    scope = viewModelScope,
-                    started = SharingStarted.WhileSubscribed(5_000),
-                    initialValue = AuthorUiState.Loading
-                )
-    }
+class AuthorViewModel(
+    authorsRepository: AuthorsRepository,
+    // ...
+) : ViewModel() {
+    private val authorId: String = ...
+
+    // Observe author information and map to LCE state.
+    val authorUiState: StateFlow<AuthorUiState> =
+        authorsRepository.getAuthorStream(id = authorId)
+            .map<Author, AuthorUiState> { author ->
+                AuthorUiState.Success(author)
+            }
+            .catch { emit(AuthorUiState.Error) }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = AuthorUiState.Loading
+            )
+}
+```
+
+<br />
 
 #### Network data source
 
@@ -341,14 +375,19 @@ as suspend functions. This avoids blocking the UI thread, and helps with error
 handling because writes in offline-first apps can fail when crossing a network
 boundary.
 
-    interface UserDataRepository {
-        /**
-         * Updates the bookmarked status for a news resource
-         */
-        suspend fun updateNewsResourceBookmark(newsResourceId: String, bookmarked: Boolean)
-    }
 
-In the preceding snippet, the asynchronous API of choice is [Coroutines](https://developer.android.com/kotlin/coroutines) as
+```kotlin
+interface UserDataRepository {
+    /**
+     * Updates the bookmarked status for a news resource
+     */
+    suspend fun updateNewsResourceBookmark(newsResourceId: String, bookmarked: Boolean)
+}
+```
+
+<br />
+
+In the preceding snippet, the asynchronous API of choice is [Coroutines](https://developer.android.com/kotlin/coroutines.md.txt) as
 the method suspends.
 
 ### Write strategies
@@ -371,14 +410,14 @@ from attempting to write data in the first place. Here are some strategies you
 can employ in these scenarios:
 
 - If an app requires internet access to write data, you can opt not to present a UI to the user that lets them write data, or at the very least you can disable it.
-- You can use an [`AlertDialog`](https://developer.android.com/develop/ui/compose/components/dialog) that the user can't dismiss, or a [`Snackbar`](https://developer.android.com/develop/ui/compose/components/snackbar), to notify the user that they are offline.
+- You can use an [`AlertDialog`](https://developer.android.com/develop/ui/compose/components/dialog.md.txt) that the user can't dismiss, or a [`Snackbar`](https://developer.android.com/develop/ui/compose/components/snackbar.md.txt), to notify the user that they are offline.
 
 #### Queued writes
 
 When you have an object you want to write, insert it into a queue. When the app
 gets back online, drain the queue with exponential backoff. On
 Android, draining an offline queue is persistent work that is often delegated to
-[WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent).
+[WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt).
 ![Write queues with retries](https://developer.android.com/static/images/topic/architecture/data-layer/write-backoff.png) **Figure 5**: Write queues with retries.
 
 This approach is a good choice in the following scenarios:
@@ -433,34 +472,41 @@ out to the network, persist the data to the local data source, and then read
 from the local data source to present information back to the user. In the case
 where there is no network connectivity, the repository might request data from
 the local data source alone. This is the pattern used by the
-[Jetpack Paging Library](https://developer.android.com/topic/libraries/architecture/paging/v3-network-db) with its [`RemoteMediator`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator) API.
+[Jetpack Paging Library](https://developer.android.com/topic/libraries/architecture/paging/v3-network-db.md.txt) with its [`RemoteMediator`](https://developer.android.com/reference/kotlin/androidx/paging/RemoteMediator.md.txt) API.
 
-    class FeedRepository(...) {
 
-        fun feedPagingSource(): PagingSource<FeedItem> { ... }
+```kotlin
+class FeedRepository(/* ... */) {
+
+    fun feedPagingSource(): PagingSource<Int, FeedItem> {
+        // ...
     }
+}
 
-    class FeedViewModel(
-        private val repository: FeedRepository
-    ) : ViewModel() {
-        private val pager = Pager(
-            config = PagingConfig(
-                pageSize = NETWORK_PAGE_SIZE,
-                enablePlaceholders = false
-            ),
-            remoteMediator = FeedRemoteMediator(...),
-            pagingSourceFactory = feedRepository::feedPagingSource
-        )
+class FeedViewModel(
+    private val feedRepository: FeedRepository
+) : ViewModel() {
+    private val pager = Pager(
+        config = PagingConfig(
+            pageSize = NETWORK_PAGE_SIZE,
+            enablePlaceholders = false
+        ),
+        remoteMediator = FeedRemoteMediator(/* ... */),
+        pagingSourceFactory = feedRepository::feedPagingSource
+    )
 
-        val feedPagingData = pager.flow
-    }
+    val feedPagingData = pager.flow
+}
+```
+
+<br />
 
 The advantages and disadvantages of pull-based synchronization are summarized in
 the following table:
 
 | Advantages | Disadvantages |
 |---|---|
-| Relatively easy to implement. | Prone to heavy data use. This is because repeated visits to a navigation destination trigger unnecessary refetching of unchanged information. You can mitigate this through proper caching. This can be done in the UI layer with the [`cachedIn`](https://developer.android.com/reference/kotlin/androidx/paging/package-summary#(kotlinx.coroutines.flow.Flow).cachedIn(kotlinx.coroutines.CoroutineScope)) operator, or in the network layer with an HTTP cache. |
+| Relatively easy to implement. | Prone to heavy data use. This is because repeated visits to a navigation destination trigger unnecessary refetching of unchanged information. You can mitigate this through proper caching. This can be done in the UI layer with the [`cachedIn`](https://developer.android.com/reference/kotlin/androidx/paging/package-summary.md.txt#(kotlinx.coroutines.flow.Flow).cachedIn(kotlinx.coroutines.CoroutineScope)) operator, or in the network layer with an HTTP cache. |
 | Data that is not needed is never fetched. | Does not scale well with relational data because the model pulled needs to be self-sufficient. If the model being synchronized depends on other models to be fetched to populate itself, the heavy data use problem mentioned earlier becomes even more significant. Furthermore, it can cause dependencies between repositories of the parent model and repositories of the nested model. |
 
 ### Push-based synchronization
@@ -478,13 +524,20 @@ update only the data that was marked as stale. This work is delegated to the
 fetched to the local data source. Since the repository exposes its data with
 observable types, readers are notified of any changes.
 
-    class UserDataRepository(...) {
 
-        suspend fun synchronize() {
-            val userData = networkDataSource.fetchUserData()
-            localDataSource.saveUserData(userData)
-        }
+```kotlin
+class UserDataRepository(
+    // ...
+) {
+
+    suspend fun synchronize() {
+        val userData = networkDataSource.fetchUserData()
+        localDataSource.saveUserData(userData)
     }
+}
+```
+
+<br />
 
 In this approach, the app is far less dependent on the network data source and
 can work without it for extended periods. It offers both read and write
@@ -552,11 +605,11 @@ utilities:
   - Reads: Used as a signal to drain the read queue when the app is connected, and for synchronization.
   - Writes: Used as a signal to drain the write queue when the app is connected, and for synchronization.
 
-Both cases are examples of the [persistent work](https://developer.android.com/develop/background-work/background-tasks/persistent#types) that [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent)
+Both cases are examples of the [persistent work](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt#types) that [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt)
 excels at.
 
 > [!NOTE]
-> **Note:** You can use [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) messages for push-based synchronization. When the device receives an FCM data message in `FirebaseMessagingService.onMessageReceived()`, you can enqueue a [WorkManager request](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work) to execute the work. For more information, see [Receive messages in Android apps](https://firebase.google.com/docs/cloud-messaging/android/receive-messages).
+> **Note:** You can use [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) messages for push-based synchronization. When the device receives an FCM data message in `FirebaseMessagingService.onMessageReceived()`, you can enqueue a [WorkManager request](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work.md.txt) to execute the work. For more information, see [Receive messages in Android apps](https://firebase.google.com/docs/cloud-messaging/android/receive-messages).
 
 For example, in the [Now in Android](https://github.com/android/nowinandroid) sample app,
 WorkManager is used as both a read queue and network monitor when synchronizing
@@ -571,75 +624,91 @@ the local data source. On startup, the app does the following:
 These actions are illustrated in the following diagram:
 ![Data synchronization in the Now in Android app](https://developer.android.com/static/images/topic/architecture/data-layer/nia-sync.png) **Figure 10**: Data synchronization in the Now in Android app.
 
-The enqueueing of the synchronization work with [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent) follows by
-specifying it as [unique work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work#unique-work) with the `KEEP` [`ExistingWorkPolicy`](https://developer.android.com/reference/kotlin/androidx/work/ExistingWorkPolicy):
+The enqueueing of the synchronization work with [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent.md.txt) follows by
+specifying it as [unique work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work.md.txt#unique-work) with the `KEEP` [`ExistingWorkPolicy`](https://developer.android.com/reference/kotlin/androidx/work/ExistingWorkPolicy.md.txt):
 
-    class SyncInitializer : Initializer<Sync> {
-       override fun create(context: Context): Sync {
-           WorkManager.getInstance(context).apply {
-               // Queue sync on app startup and ensure only one
-               // sync worker runs at any time
-               enqueueUniqueWork(
-                   SyncWorkName,
-                   ExistingWorkPolicy.KEEP,
-                   SyncWorker.startUpSyncWork()
-               )
-           }
-           return Sync
-       }
+
+```kotlin
+class SyncInitializer : Initializer<Sync> {
+    override fun create(context: Context): Sync {
+        WorkManager.getInstance(context).apply {
+            // Queue sync on app startup and ensure only one
+            // sync worker runs at any time.
+            enqueueUniqueWork(
+                SyncWorkName,
+                ExistingWorkPolicy.KEEP,
+                SyncWorker.startUpSyncWork()
+            )
+        }
+        return Sync
     }
+}
+```
+
+<br />
 
 > [!NOTE]
-> **Note:** The read queue in "Now in Android" is simple enough to be represented with just the [`enqueueUniqueWork`](https://developer.android.com/reference/kotlin/androidx/work/WorkManager#enqueueUniqueWork(kotlin.String,androidx.work.ExistingWorkPolicy,kotlin.collections.List)) API. For firmer guarantees about the order in which the queue is drained, use a more robust queue implementation with a data persistence API like Room or DataStore. A `Worker` can then be set up to sequentially drain this queue.
+> **Note:** The read queue in "Now in Android" is simple enough to be represented with just the [`enqueueUniqueWork`](https://developer.android.com/reference/kotlin/androidx/work/WorkManager.md.txt#enqueueUniqueWork(kotlin.String,androidx.work.ExistingWorkPolicy,kotlin.collections.List)) API. For firmer guarantees about the order in which the queue is drained, use a more robust queue implementation with a data persistence API like Room or DataStore. A `Worker` can then be set up to sequentially drain this queue.
 
 `SyncWorker.startupSyncWork()` is defined as the following:
 
 
-    /**
-     Create a WorkRequest to call the SyncWorker using a DelegatingWorker.
-     This allows for dependency injection into the SyncWorker in a different
-     module than the app module without having to create a custom WorkManager
-     configuration.
-    */
-    fun startUpSyncWork() = OneTimeWorkRequestBuilder<DelegatingWorker>()
-        // Run sync as expedited work if the app is able to.
-        // If not, it runs as regular work.
-       .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-       .setConstraints(SyncConstraints)
-        // Delegate to the SyncWorker.
-       .setInputData(SyncWorker::class.delegatedData())
-       .build()
+```kotlin
+/**
+ Create a WorkRequest to call the SyncWorker using a DelegatingWorker.
+ This allows for dependency injection into the SyncWorker in a different
+ module than the app module without having to create a custom WorkManager
+ configuration.
+ */
+fun startUpSyncWork() = OneTimeWorkRequestBuilder<DelegatingWorker>()
+    // Run sync as expedited work if the app is able to.
+    // If not, it runs as regular work.
+    .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+    .setConstraints(SyncConstraints)
+    // Delegate to the SyncWorker.
+    .setInputData(SyncWorker::class.delegatedData())
+    .build()
 
-    val SyncConstraints
-       get() = Constraints.Builder()
-           .setRequiredNetworkType(NetworkType.CONNECTED)
-           .build()
+val SyncConstraints
+    get() = Constraints.Builder()
+        .setRequiredNetworkType(NetworkType.CONNECTED)
+        .build()
+```
 
-Specifically, the [`Constraints`](https://developer.android.com/reference/kotlin/androidx/work/Constraints) defined by `SyncConstraints` require that
-the [`NetworkType`](https://developer.android.com/reference/kotlin/androidx/work/NetworkType) be `NetworkType.CONNECTED`. That is, it waits until the
+<br />
+
+Specifically, the [`Constraints`](https://developer.android.com/reference/kotlin/androidx/work/Constraints.md.txt) defined by `SyncConstraints` require that
+the [`NetworkType`](https://developer.android.com/reference/kotlin/androidx/work/NetworkType.md.txt) be `NetworkType.CONNECTED`. That is, it waits until the
 network is available before it runs.
 
-Once the network is available, the [Worker](https://developer.android.com/reference/kotlin/androidx/work/Worker) drains the unique work queue
+Once the network is available, the [Worker](https://developer.android.com/reference/kotlin/androidx/work/Worker.md.txt) drains the unique work queue
 specified by the `SyncWorkName` by delegating to the appropriate `Repository`
 instances. If the synchronization fails, the `doWork()` method returns with
 `Result.retry()`. WorkManager will automatically retry synchronization with
 exponential backoff. Otherwise, it returns `Result.success()`, completing
 synchronization.
 
-    class SyncWorker(...) : CoroutineWorker(appContext, workerParams), Synchronizer {
 
-        override suspend fun doWork(): Result = withContext(ioDispatcher) {
-            // First sync the repositories in parallel
-            val syncedSuccessfully = awaitAll(
-                async { topicRepository.sync() },
-                async { authorsRepository.sync() },
-                async { newsRepository.sync() },
-            ).all { it }
+```kotlin
+class SyncWorker(
+    // ...
+) : CoroutineWorker(appContext, workerParams), Synchronizer {
 
-            if (syncedSuccessfully) Result.success()
-            else Result.retry()
-        }
+    override suspend fun doWork(): Result = withContext(ioDispatcher) {
+        // First sync the repositories in parallel.
+        val syncedSuccessfully = awaitAll(
+            async { topicRepository.sync() },
+            async { authorsRepository.sync() },
+            async { newsRepository.sync() },
+        ).all { it }
+
+        if (syncedSuccessfully) Result.success()
+        else Result.retry()
     }
+}
+```
+
+<br />
 
 ## Samples
 
@@ -649,6 +718,6 @@ Go explore them to see this guidance in practice:
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [UI State production](https://developer.android.com/topic/architecture/ui-layer/state-production)
-- [UI layer](https://developer.android.com/topic/architecture/ui-layer)
-- [Data layer](https://developer.android.com/topic/architecture/data-layer)
+- [UI State production](https://developer.android.com/topic/architecture/ui-layer/state-production.md.txt)
+- [UI layer](https://developer.android.com/topic/architecture/ui-layer.md.txt)
+- [Data layer](https://developer.android.com/topic/architecture/data-layer.md.txt)

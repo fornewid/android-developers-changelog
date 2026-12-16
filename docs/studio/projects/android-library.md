@@ -176,7 +176,7 @@ proceed as follows:
    ![Project Structure dialog with Library Dependency selected in the add menu.](https://developer.android.com/static/studio/images/projects/psd-add-library-dependency-dropdown.png)
 3. In the **Add Library Dependency** dialog, use the search box to find the
    library to add. This form searches the repositories specified in the
-   in the `dependencyResolutionManagement { repositories {...}}` block in the
+   `dependencyResolutionManagement { repositories {...}}` block in the
    `settings.gradle` or `settings.gradle.kts` file.
 
    ![Add library dependency in the Project Structure

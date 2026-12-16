@@ -22,7 +22,7 @@ Ready to dive deeper? Let's jump into the major updates that will streamline you
 [Developer Preview 4 of the Android XR SDK](https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-4.md.txt) delivers the APIs and tools you need to design and build right from your laptop. This update includes the specific libraries required to target both immersive and augmented experiences. Check out the video below for a comprehensive breakdown of the latest in Android XR:
 [Video](https://www.youtube.com/watch?v=1KOO2lqsdaA)
 
-To test all of these interactions without needing physical hardware, you can emulate and iterate on your code entirely within [Android Studio](https://developer.android.com/studio/preview). Check out our tooling deep dive to see how you can use XR emulator today:
+To test all of these interactions without needing physical hardware, you can emulate and iterate on your code entirely within [Android Studio](https://developer.android.com/studio/preview.md.txt). Check out our tooling deep dive to see how you can use XR emulator today:
 [Video](https://www.youtube.com/watch?v=saRE0t11KJY)
 
 #### Extending your mobile apps for intelligent eyewear

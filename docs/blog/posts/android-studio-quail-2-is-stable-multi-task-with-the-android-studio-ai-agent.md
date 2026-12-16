@@ -61,7 +61,7 @@ Beyond new features, we've continued our focus on quality by addressing numerous
 
 ### **Get Started**
 
-Ready to dive in and accelerate your development? [Download](https://developer.android.com/studio) Android Studio Quail 2 and start exploring these new features today! As always, your feedback is crucial to us. [Check known issues](https://developer.android.com/studio/known-issues.md.txt), [report bugs](https://developer.android.com/studio/report-bugs.md.txt), and be part of our vibrant community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all) [Medium](https://medium.com/androiddevelopers), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), or [X](https://twitter.com/androidstudio).
+Ready to dive in and accelerate your development? [Download](https://developer.android.com/studio.md.txt) Android Studio Quail 2 and start exploring these new features today! As always, your feedback is crucial to us. [Check known issues](https://developer.android.com/studio/known-issues.md.txt), [report bugs](https://developer.android.com/studio/report-bugs.md.txt), and be part of our vibrant community on [LinkedIn](https://www.linkedin.com/showcase/androiddev/posts/?feedView=all) [Medium](https://medium.com/androiddevelopers), [YouTube](https://www.youtube.com/c/AndroidDevelopers/videos), or [X](https://twitter.com/androidstudio).
 - [#Gemini in Android Studio](https://developer.android.com/blog/topics/gemini-in-android-studio.md.txt)
 - [# Quail 2](https://developer.android.com/blog/topics/quail-2.md.txt)
 - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)

@@ -24,10 +24,7 @@ bring users back to your app.
 
 
 This guide teaches you how to create recommendations and provide them to the Android framework
-so users can discover and enjoy your app content. See also the sample implementation in
-the
-[Leanback sample app](https://github.com/android/tv-samples/tree/main/Leanback)
-.
+so users can discover and enjoy your app content.
 
 ## Best practices for recommendations
 

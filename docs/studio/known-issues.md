@@ -14,7 +14,7 @@ plugin. If you experience an issue not already included here, please
 **Upgrade to preview:** Each release of Android Studio and the Android
 Gradle plugin aims to improve stability and performance, and add new features.
 To experience the benefits of upcoming releases now, download and install
-[Android Studio Preview](https://developer.android.com/studio/preview).
+[Android Studio Preview](https://developer.android.com/studio/preview.md.txt).
 
 ## Known Issues with Android Studio
 
@@ -619,7 +619,7 @@ continue to use Kotlin 1.6.21.
 
 This section describes known issues that have been fixed in a recent release. If
 you are experiencing any of these issues, you should [update Android
-Studio](https://developer.android.com/studio) to the latest stable or [preview version](https://developer.android.com/studio/preview).
+Studio](https://developer.android.com/studio) to the latest stable or [preview version](https://developer.android.com/studio/preview.md.txt).
 
 **Fixed in Android Studio Rabbit 1 Canary 5**
 

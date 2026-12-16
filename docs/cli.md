@@ -47,12 +47,6 @@ Download options for all platforms
   sudo apt-get update
   sudo apt-get install android-cli
   ```
--
-
-  ### Download for Linux directly
-
-
-  [Download Android CLI for Linux](https://dl.google.com/android/cli/latest/linux_x86_64/android)
 
 ## Mac with Apple chip
 
@@ -92,12 +86,6 @@ Download options for all platforms
   brew tap android/tap
   brew install android-cli
   ```
--
-
-  ### Download for Mac with Apple chip directly
-
-
-  [Download Android CLI for Mac with Apple chip](https://dl.google.com/android/cli/latest/darwin_arm64/android)
 
 ## Mac with Intel chip
 
@@ -137,12 +125,6 @@ Download options for all platforms
   brew tap android/tap
   brew install android-cli
   ```
--
-
-  ### Download for Mac with Intel chip directly
-
-
-  [Download Android CLI for Mac with Intel chip](https://dl.google.com/android/cli/latest/darwin_x86_64/android)
 
 ## Windows
 

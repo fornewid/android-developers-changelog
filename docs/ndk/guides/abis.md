@@ -35,20 +35,20 @@ list of those kinds of ABI issues affecting 32-bit systems, see
 | [`x86`](https://developer.android.com/ndk/guides/abis.md.txt#x86) | - x86 (IA-32) - MMX - SSE/2/3 - SSSE3 - SSE4.1, 4.2 - POPCNT | 32-bit subset of [x86-64-v2](https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels). |
 | [`x86_64`](https://developer.android.com/ndk/guides/abis.md.txt#86-64) | - x86-64 - MMX - SSE/2/3 - SSSE3 - SSE4.1, 4.2 - POPCNT - CMPXCHG16B - LAHF-SAHF | Full [x86-64-v2](https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels). |
 
-**Note:** Historically the NDK supported ARMv5
-(armeabi), and 32-bit and 64-bit MIPS, but support for these ABIs was removed in
-NDK r17.
+> [!NOTE]
+> **Note:** Historically the NDK supported ARMv5 (armeabi), and 32-bit and 64-bit MIPS, but support for these ABIs was removed in NDK r17.
 
 ### armeabi-v7a
 
 This ABI is for 32-bit ARM CPUs. It includes Thumb-2 and Neon.
 
 For information about the parts of the ABI that aren't Android-specific, see
-[Application Binary Interface (ABI) for the ARM Architecture](https://developer.arm.com/architectures/system-architectures/software-standards/abi)
+[Application Binary Interface (ABI) for the ARM
+Architecture](https://developer.arm.com/architectures/system-architectures/software-standards/abi)
 
 The NDK's build systems generate Thumb-2 code by default unless you use
-`LOCAL_ARM_MODE` in your [`Android.mk`](https://developer.android.com/ndk/guides/android_mk.md.txt) for
-ndk-build or `ANDROID_ARM_MODE` when configuring [CMake](https://developer.android.com/ndk/guides/cmake.md.txt).
+`LOCAL_ARM_MODE` in your [`Android.mk`](https://developer.android.com/ndk/guides/android_mk.md.txt) for ndk-build or
+`ANDROID_ARM_MODE` when configuring [CMake](https://developer.android.com/ndk/guides/cmake.md.txt).
 
 For more information on the history of Neon, see [Neon Support](https://developer.android.com/ndk/guides/cpu-arm-neon.md.txt).
 
@@ -64,22 +64,20 @@ This ABI uses a 64-bit `long double` ([IEEE binary64](https://en.wikipedia.org/w
 
 This ABI is for 64-bit ARM CPUs.
 
-See Arm's
-[Learn the Architecture](https://developer.arm.com/architectures/learn-the-architecture)
-for complete details of the parts of the ABI that aren't Android-specific. Arm
-also offers some porting advice in
-[64-bit Android Development](https://developer.arm.com/64bit).
+See the [Application Binary Interface (ABI) for the Arm
+Architecture](https://developer.arm.com/architectures/system-architectures/software-standards/abi) for complete details of the parts of
+the ABI that aren't Android-specific.
 
-You can use [Neon intrinsics](https://developer.arm.com/architectures/instruction-sets/simd-isas/neon/intrinsics)
-in C and C++ code to take advantage of the Advanced SIMD extension. The
-[Neon Programmer's Guide for Armv8-A](https://developer.arm.com/architectures/instruction-sets/simd-isas/neon/neon-programmers-guide-for-armv8-a)
-provides more information about Neon intrinsics and Neon programming in general.
+You can use [Neon intrinsics](https://developer.arm.com/architectures/instruction-sets/simd-isas/neon/intrinsics) in C and C++
+code to take advantage of the Advanced SIMD extension. The
+[Neon Programmer's Guide for Armv8-A](https://developer.arm.com/architectures/instruction-sets/simd-isas/neon/neon-programmers-guide-for-armv8-a) provides
+more information about Neon intrinsics and Neon programming in general.
 
 On Android, the platform-specific x18 register is reserved for
-[ShadowCallStack](https://source.android.com/devices/tech/debug/shadow-call-stack)
-and should not be touched by your code. Current versions of Clang default to
-using the `-ffixed-x18` option on Android, so unless you have hand-written
-assembler (or a very old compiler) you shouldn't need to worry about this.
+[ShadowCallStack](https://source.android.com/devices/tech/debug/shadow-call-stack) and shouldn't be touched by your code.
+Current versions of Clang default to using the `-ffixed-x18` option on Android,
+so unless you have hand-written assembler (or a very old compiler) you
+shouldn't need to worry about this.
 
 This ABI uses a 128-bit `long double` ([IEEE binary128](https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format)).
 
@@ -99,9 +97,9 @@ the [MMX](https://en.wikipedia.org/wiki/MMX_%28instruction_set%29),
 as well as the POPCNT instruction (the 32-bit subset of x86-64-v2).
 
 The ABI does not include any other optional IA-32 instruction set
-extensions such as MOVBE, SHA, or any variant of AVX.
-You can still use these extensions, as long as you use runtime feature-probing to
-enable them, and provide fallbacks for devices that do not support them.
+extensions such as MOVBE, SHA, or any variant of AVX. You can still use these
+extensions, as long as you use runtime feature-probing to enable them, and
+provide fallbacks for devices that don't support them.
 
 The NDK toolchain assumes 16-byte stack alignment before a function call. The default tools and
 options enforce this rule. If you are writing assembly code, you must make sure to maintain stack
@@ -109,18 +107,17 @@ alignment, and ensure that other compilers also obey this rule.
 
 Refer to the following documents for more details:
 
-- [Calling
-  conventions for different C++ compilers and operating systems](http://www.agner.org/optimize/calling_conventions.pdf)
+- [Calling conventions for different C++ compilers and operating
+  systems](http://www.agner.org/optimize/calling_conventions.pdf)
 - [Intel IA-32 Intel Architecture Software Developer's Manual, Volume 2:
   Instruction Set Reference](http://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-instruction-set-reference-manual-325383.pdf)
-- [Intel
-  IA-32 Intel Architecture Software Developer's Manual, Volume 3: System
-  Programming Guide](http://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-system-programming-manual-325384.pdf)
-- [System V Application Binary
-  Interface: Intel386 Processor Architecture Supplement](http://www.sco.com/developers/devspecs/abi386-4.pdf)
+- [Intel IA-32 Intel Architecture Software Developer's Manual, Volume 3:
+  System Programming Guide](http://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-system-programming-manual-325384.pdf)
+- [System V Application Binary Interface: Intel386 Processor Architecture
+  Supplement](http://www.sco.com/developers/devspecs/abi386-4.pdf)
 
-This ABI uses a 64-bit `long double` ([IEEE binary64](https://en.wikipedia.org/wiki/Double-precision_floating-point_format) the same as `double`, and not the more
-common 80-bit Intel-only `long double`).
+This ABI uses a 64-bit `long double` ([IEEE binary64](https://en.wikipedia.org/wiki/Double-precision_floating-point_format) the same as `double`, and
+not the more common 80-bit Intel-only `long double`).
 
 ### x86_64
 
@@ -138,17 +135,18 @@ Android's ABI includes the base instruction set plus
 the POPCNT instruction.
 
 The ABI does not include any other optional x86-64 instruction set
-extensions such as MOVBE, SHA, or any variant of AVX.
-You can still use these extensions, as long as you use runtime feature probing to
-enable them, and provide fallbacks for devices that do not support them.
+extensions such as MOVBE, SHA, or any variant of AVX. You can still use these
+extensions, as long as you use runtime feature probing to enable them, and
+provide fallbacks for devices that don't support them.
 
 Refer to the following documents for more details:
 
-- [Calling conventions for
-  different C++ compilers and operating systems](http://www.agner.org/optimize/calling_conventions.pdf)
-- [Intel64 and IA-32 Architectures Software Developer's Manual, Volume 2: Instruction Set
-  Reference](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html?iid=tech_vt_tech+64-32_manuals)
-- [Intel64 and IA-32 Intel Architecture Software Developer's Manual Volume 3: System Programming](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html?iid=tech_vt_tech+64-32_manuals)
+- [Calling conventions for different C++ compilers and operating
+  systems](http://www.agner.org/optimize/calling_conventions.pdf)
+- [Intel64 and IA-32 Architectures Software Developer's Manual, Volume 2:
+  Instruction Set Reference](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html?iid=tech_vt_tech+64-32_manuals)
+- [Intel64 and IA-32 Intel Architecture Software Developer's Manual Volume 3:
+  System Programming](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html?iid=tech_vt_tech+64-32_manuals)
 
 This ABI uses a 128-bit `long double` ([IEEE binary128](https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format)).
 
@@ -156,7 +154,7 @@ This ABI uses a 128-bit `long double` ([IEEE binary128](https://en.wikipedia.org
 
 ### Gradle
 
-Gradle (whether used via Android Studio or from the command line) builds for
+Gradle (whether used in Android Studio or from the command line) builds for
 all non-deprecated ABIs by default. To restrict the set of ABIs that your
 application supports, use `abiFilters`. For example, to build for only
 64-bit ABIs, set the following configuration in your `build.gradle`:
@@ -171,7 +169,7 @@ application supports, use `abiFilters`. For example, to build for only
 
 ### ndk-build
 
-ndk-build builds for all non-deprecated ABIs by default. You can target a
+ndk-build builds for all non-deprecated ABIs by default. You can target
 specific ABIs by setting `APP_ABI` in your [Application.mk](https://developer.android.com/ndk/guides/application_mk.md.txt) file. The
 following snippet shows a few examples of using `APP_ABI`:
 
@@ -188,7 +186,7 @@ For more information on the values you can specify for `APP_ABI`, see
 
 With CMake, you build for a single ABI at a time and must specify your ABI
 explicitly. You do this with the `ANDROID_ABI` variable, which must be
-specified on the command line (cannot be set in your CMakeLists.txt). For
+specified on the command line and can't be set in your CMakeLists.txt. For
 example:
 
 ```cmake
@@ -253,7 +251,7 @@ The Android system knows at runtime which ABI(s) it supports, because build-spec
 properties indicate:
 
 - The primary ABI for the device, corresponding to the machine code used in the system image itself.
-- Optionally, secondary ABIs, corresponding to other ABI that the system image also supports.
+- Optionally, secondary ABIs, corresponding to other ABIs that the system image also supports.
 
 This mechanism ensures that the system extracts the best machine code from
 the package at installation time.
@@ -265,8 +263,6 @@ Use the following command:
 ```
 adb install --abi abi-identifier path_to_apk
 ```
-
-<br />
 
 ### Automatic extraction of native code at install time
 
@@ -325,7 +321,7 @@ runtime.
 > [!IMPORTANT]
 > **Important:** PAC and BTI are two of many tools available for memory debugging and mitigation. See [Memory error debugging and mitigation](https://developer.android.com/ndk/guides/memory-debug.md.txt) for an overview of all the tools.
 
-Enabling PAC/BTI will provide protection against some attack vectors.
+Enabling PAC/BTI provides protection against some attack vectors.
 PAC protects return addresses by cryptographically signing them in a function's
 prolog and checking that the return address is still correctly signed in the
 epilog. BTI prevents jumping to arbitrary locations in your code by requiring
@@ -338,13 +334,11 @@ protection, but you can run the same code on ARMv8 devices too: no need for
 multiple variants of your library. Even on ARMv9 devices, PAC/BTI only applies
 to 64-bit code.
 
-Enabling PAC/BTI will cause a slight increase in code size, typically 1%.
+Enabling PAC/BTI causes a slight increase in code size, typically 1%.
 
-See Arm's [Learn the architecture - Providing protection for
-complex software](https://developer.arm.com/documentation/102433/0100/Overview)
-([PDF](https://documentation-service.arm.com/static/62bdb1d031ea212bb66257c5?token))
-for a detailed explanation of the attack vectors PAC/BTI target, and how
-the protection works.
+See Arm's [Learn the architecture - Providing protection for complex
+software](https://developer.arm.com/documentation/102433/0100/Overview) ([PDF](https://documentation-service.arm.com/static/62bdb1d031ea212bb66257c5?token)) for a detailed explanation of
+the attack vectors PAC/BTI target, and how the protection works.
 
 ### Build changes
 
@@ -383,9 +377,9 @@ Displaying notes found in: .note.gnu.property
 $
 ```
 
-- Old versions of OpenSSL (prior to 1.1.1i) have a bug in hand-written assembler
+- Versions of OpenSSL earlier than 1.1.1i have a bug in hand-written assembler
   that causes PAC failures. Upgrade to the current OpenSSL.
 
-- Old versions of some app DRM systems generate code that violates PAC/BTI
+- Earlier versions of some app DRM systems generate code that violates PAC/BTI
   requirements. If you're using app DRM and see issues when enabling PAC/BTI,
   contact your DRM vendor for a fixed version.

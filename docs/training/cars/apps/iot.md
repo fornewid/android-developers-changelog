@@ -36,9 +36,9 @@ in the intent filter of its
 ## Implement your app's functionality
 
 To implement your app, see
-[Using the Android for Cars App Library](https://developer.android.com/training/cars/apps) on how Car App
+[Using the Android for Cars App Library](https://developer.android.com/training/cars/apps/library.md.txt) on how Car App
 Library apps are built. Also, be sure to read the
-[Car App Quality Guidelines for IOT apps](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt?category=iot#app_categories)
+[Car App Quality Guidelines for IOT apps](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt?category=iot#app-categories)
 , because your app will be reviewed against these guidelines.
 
 For IoT apps, the [`GridTemplate`](https://developer.android.com/reference/androidx/car/app/model/GridTemplate.md.txt)

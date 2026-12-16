@@ -46,7 +46,11 @@ application. Obtain the `UsbAccessory` object as follows:
 ### Kotlin
 
 ```kotlin
-val accessory = intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY) as UsbAccessory
+val accessory = IntentCompat.getParcelableExtra(
+    intent,
+    UsbManager.EXTRA_ACCESSORY,
+    UsbAccessory::class.java
+)
 ```
 
 ### Java
@@ -117,8 +121,6 @@ corresponding model, manufacturer, and version should be filtered. The accessory
 attributes to the Android-powered device:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-
 <resources>
     <usb-accessory model="DemoKit" manufacturer="Google" version="1.0"/>
 </resources>
@@ -167,8 +169,6 @@ The following example shows how to declare the corresponding resource file that 
 USB accessories that you're interested in:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-
 <resources>
     <usb-accessory manufacturer="Google, Inc." model="DemoKit" version="1.0" />
 </resources>
@@ -180,7 +180,11 @@ the attached accessory from the intent like this:
 ### Kotlin
 
 ```kotlin
-val accessory = intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY) as UsbAccessory
+val accessory = IntentCompat.getParcelableExtra(
+    intent,
+    UsbManager.EXTRA_ACCESSORY,
+    UsbAccessory::class.java
+)
 ```
 
 ### Java
@@ -245,7 +249,11 @@ private val usbReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (ACTION_USB_PERMISSION == intent.action) {
             synchronized(this) {
-                val accessory: UsbAccessory? = intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY)
+                val accessory: UsbAccessory? = IntentCompat.getParcelableExtra(
+                    intent,
+                    UsbManager.EXTRA_ACCESSORY,
+                    UsbAccessory::class.java
+                )
 
                 if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) {
                     accessory?.apply {
@@ -294,12 +302,23 @@ activity:
 
 ```kotlin
 private const val ACTION_USB_PERMISSION = "com.android.example.USB_PERMISSION"
-...
+// ...
 val manager = getSystemService(Context.USB_SERVICE) as UsbManager
-...
-permissionIntent = PendingIntent.getBroadcast(this, 0, Intent(ACTION_USB_PERMISSION), 0)
+// ...
+permissionIntent = PendingIntentCompat.getBroadcast(
+    this,
+    0,
+    Intent(ACTION_USB_PERMISSION).setPackage(packageName),
+    0,
+    true
+)
 val filter = IntentFilter(ACTION_USB_PERMISSION)
-registerReceiver(usbReceiver, filter)
+ContextCompat.registerReceiver(
+    this,
+    usbReceiver,
+    filter,
+    ContextCompat.RECEIVER_NOT_EXPORTED
+)
 ```
 
 ### Java
@@ -321,7 +340,7 @@ To display the dialog that asks users for permission to connect to the accessory
 
 ```kotlin
 lateinit var accessory: UsbAccessory
-...
+// ...
 usbManager.requestPermission(accessory, permissionIntent)
 ```
 
@@ -353,10 +372,10 @@ private lateinit var accessory: UsbAccessory
 private var fileDescriptor: ParcelFileDescriptor? = null
 private var inputStream: FileInputStream? = null
 private var outputStream: FileOutputStream? = null
-...
+// ...
 
 private fun openAccessory() {
-    Log.d(TAG, "openAccessory: $mAccessory")
+    Log.d(TAG, "openAccessory: $accessory")
     fileDescriptor = usbManager.openAccessory(accessory)
     fileDescriptor?.fileDescriptor?.also { fd ->
         inputStream = FileInputStream(fd)
@@ -416,7 +435,11 @@ var usbReceiver: BroadcastReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
 
         if (UsbManager.ACTION_USB_ACCESSORY_DETACHED == intent.action) {
-            val accessory: UsbAccessory? = intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY)
+            val accessory: UsbAccessory? = IntentCompat.getParcelableExtra(
+                intent,
+                UsbManager.EXTRA_ACCESSORY,
+                UsbAccessory::class.java
+            )
             accessory?.apply {
                 // call your method that cleans up and closes communication with the accessory
             }

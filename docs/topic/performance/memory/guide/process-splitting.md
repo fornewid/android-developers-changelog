@@ -63,6 +63,28 @@ separate cached UI process uses much less physical memory in the common case,
 keeps your app within the not visible limit, and reduces low-memory
 terminations for your app and across the device.
 
+### Know when not to split
+
+Splitting into a second process pays off when a memory-intensive UI process
+would otherwise stay at an elevated priority during long-lived background work.
+Avoid splitting in the following cases:
+
+- **Lightweight UI or Wear OS apps**: If your UI process already has a small footprint, the fixed cost of a second Android Runtime instance, loaded classes, and duplicated libraries can exceed the memory that splitting saves.
+- **Short-lived background work** : Brief broadcast receivers or occasional `WorkManager` tasks don't hold the UI process elevated long enough to offset the overhead of starting and maintaining a second process.
+- **Overlapping UI and worker lifetimes with shared state**: If both processes frequently run at the same time and load the same caches or dependency injection graphs, combined peak memory rises instead of falling.
+
+In these cases, keep components in one process and combine `perceptible` and
+`background` [app memory budgets](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#process-state-budgets) with explicit UI
+cache cleanup when the user leaves. Because the system doesn't deliver
+`TRIM_MEMORY_UI_HIDDEN` or `TRIM_MEMORY_BACKGROUND` while a foreground service
+or service binding keeps a process in the `perceptible` state, observe the
+`ON_STOP` event from [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt) or track
+when all activities stop with
+[`Application.ActivityLifecycleCallbacks`](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.md.txt)
+alongside [`onTrimMemory`](https://developer.android.com/topic/performance/memory/manage-app-memory.md.txt#release) and
+[`OnOverBudgetListener`](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#over-budget-listeners). For more information,
+see [Optimize bitmap memory](https://developer.android.com/topic/performance/memory/bitmaps.md.txt#fgs-trap).
+
 ## Isolate background work in a dedicated process
 
 To eliminate UI and graphics residency during background work, run long-lived
@@ -121,12 +143,12 @@ process:
 ```
 
 Memory use in `:bg` counts against both its own budget and the app-wide
-budget. On devices running versions earlier than Android 17 QPR2, the system
+budget. On devices running versions lower than Android 17 QPR2, the system
 ignores `<memory-budget>`, while `android:process=":bg"` works on all API
 levels.
 
 > [!NOTE]
-> **Note:** Declaring per-process memory budgets in `<processes>` requires Android Gradle Plugin 9.5.0 (or 9.6.0-alpha01) or higher. Lower versions don't list your other processes in `<processes>`, and the app then fails to install.
+> **Note:** Declaring per-process memory budgets in `<processes>` requires Android Gradle Plugin 9.5.0 (or 9.6.0-alpha01) or later. Earlier versions don't list your other processes in `<processes>`, and the app then fails to install.
 
 ### Gate initialization in Application.onCreate
 
@@ -212,6 +234,84 @@ reference engine classes such as `UnityPlayer`. The `:bg` process then never
 loads the engine native libraries. To confirm, check that
 `adb shell cat /proc/<pid>/maps` for the `:bg` process doesn't list
 `libunity.so` or `libil2cpp.so`.
+
+### Keep dependency injection lean across processes
+
+Dependency injection containers attached to your `Application` class, such as
+[Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt) with `@HiltAndroidApp` and `SingletonComponent`, run
+independently in each process. Because Android instantiates `Application` in
+both the main process and `:bg`, each process builds its own copy of any
+singletons initialized during startup.
+
+With `@HiltAndroidApp`, `super.onCreate` injects every `@Inject` field declared
+on `Application` before your `Application.getProcessName` check runs. Any UI
+cache, image loader, or analytics SDK injected directly onto `Application`
+initializes in `:bg` as well as in the main process.
+
+To avoid duplicating singletons across processes, structure dependency
+injection around process boundaries:
+
+- **Defer process-specific fields on `Application`** : Dagger and Hilt create `@Singleton` bindings lazily on first request. Wrap process-specific dependencies on `Application` in `javax.inject.Provider` or `dagger.Lazy`, or resolve them after the `Application.getProcessName` check through a Hilt [`@EntryPoint`](https://developer.android.com/training/dependency-injection/hilt-android.md.txt#not-supported), so `:bg` doesn't instantiate UI singletons.
+- **Load only worker modules in manual containers** : If `Application.onCreate` starts a service locator or dependency injection container manually, register only lightweight worker modules when `Application.getProcessName` ends with `:bg`.
+- **Wire minimal workers without the full app graph** : If `:bg` hosts a single headless service, construct its HTTP client and database handle directly or use a dedicated minimal Dagger component instead of `@AndroidEntryPoint` on the worker service.
+
+The following example injects `Provider` instances into a `@HiltAndroidApp`
+class so `super.onCreate` doesn't construct UI dependencies inside `:bg`:
+
+### Kotlin
+
+```kotlin
+@HiltAndroidApp
+class HeavyApplication : Application() {
+    // Avoid: Direct @Inject fields run during super.onCreate in every
+    // process, including :bg, before getProcessName runs.
+    // @Inject lateinit var uiInitializer: UiInitializer
+
+    @Inject lateinit var uiInitializer: Provider<UiInitializer>
+    @Inject lateinit var workerInitializer: Provider<WorkerInitializer>
+
+    override fun onCreate() {
+        super.onCreate()
+        val processName = Application.getProcessName()
+        if (processName != null && processName.endsWith(BG_PROCESS_SUFFIX)) {
+            workerInitializer.get().initialize()
+            return
+        }
+        uiInitializer.get().initialize()
+    }
+
+    companion object {
+        private const val BG_PROCESS_SUFFIX = ":bg"
+    }
+}
+```
+
+### Java
+
+```java
+@HiltAndroidApp
+public final class HeavyApplication extends Application {
+    private static final String BG_PROCESS_SUFFIX = ":bg";
+
+    // Avoid: Direct @Inject fields run during super.onCreate in every
+    // process, including :bg, before getProcessName runs.
+    // @Inject UiInitializer uiInitializer;
+
+    @Inject Provider<UiInitializer> uiInitializer;
+    @Inject Provider<WorkerInitializer> workerInitializer;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        String processName = Application.getProcessName();
+        if (processName != null && processName.endsWith(BG_PROCESS_SUFFIX)) {
+            workerInitializer.get().initialize();
+            return;
+        }
+        uiInitializer.get().initialize();
+    }
+}
+```
 
 ### Communicate without pinning the UI process
 

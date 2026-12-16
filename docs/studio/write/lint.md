@@ -25,11 +25,11 @@ To improve linting performance, you can also
 
 ## Android CLI
 
-[Download the Android CLI](https://developer.android.com/tools/agents.md.txt)
+[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
 
 ### Try Android CLI to analyze your file
 
-Try [Android CLI](https://developer.android.com/tools/agents.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
+Try [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
 
 For example, use the [`android studio analyze-file`](https://developer.android.com/tools/agents/android-cli/commands/studio_analyze-file.md.txt) command when you need to analyze your file for errors, warnings, and lint issues.
 
@@ -62,7 +62,7 @@ Android Studio. You can view warnings and errors in two ways:
 
 **Note:** When your code is compiled in Android Studio, additional
 [IntelliJ code inspections](https://www.jetbrains.com/help/idea/2026.2/code-inspection.html) run to streamline code
-review. Keep [Android Studio](https://developer.android.com/studio) as up-to-date as possible to ensure
+review. Keep [Android Studio](https://developer.android.com/studio.md.txt) as up-to-date as possible to ensure
 the latest lint rules and inspections are available.
 
 Figure 1 shows how the lint tool processes app source files.

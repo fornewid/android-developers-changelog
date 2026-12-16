@@ -14,7 +14,7 @@ SDK packages from the IDE](https://developer.android.com/studio/intro/update#sdk
 
 ## Android CLI
 
-[Download the Android CLI](https://developer.android.com/tools/agents.md.txt)
+[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
 
 ### Use Android CLI to manage packages for the Android SDK
 
@@ -25,21 +25,22 @@ The `sdkmanager` tool is deprecated. Instead, use the Android CLI [`android sdk`
 <br />
 
 The `sdkmanager` tool is provided in the
-[Android SDK Command-Line Tools](https://developer.android.com/studio/command-line#tools-sdk) package.
-To use the SDK Manager to install a version of the command-line tools,
-follow these steps:
+[Android SDK Command-Line Tools](https://developer.android.com/tools.md.txt#tools-sdk) package. To use the SDK Manager
+to install a version of the command-line tools, follow these steps:
 
 1. Download the latest [command line tools package](https://developer.android.com/studio.md.txt#command-line-tools-only) from the [Android Studio](https://developer.android.com/studio.md.txt) page and extract the package.
 2. Move the unzipped `cmdline-tools` directory into a new directory of your choice, such as <var translate="no">android_sdk</var>. This new directory is your Android SDK directory.
-3. In the unzipped `cmdline-tools` directory, create a sub-directory called `latest`.
+3. In the unzipped `cmdline-tools` directory, create a subdirectory called `latest`.
 4. Move the original `cmdline-tools` directory contents, including the `lib` directory, `bin` directory, `NOTICE.txt` file, and `source.properties` file, into the newly created `latest` directory. You can now use the command-line tools from this location.
-5. (Optional) To install a previous version of the command-line tools, run
-   the following command:
+5. (Optional) To install a previous version of the command-line tools, run the
+   following command:
 
    ```
    android_sdk/cmdline-tools/latest/bin/sdkmanager --install "cmdline-tools;version"
    ```
-   Substitute `version` with the version you want to install, for example `5.0`.
+
+   Substitute `version` with the version you want to
+   install, for example `5.0`.
 
    > [!NOTE]
    > **Note:** For local usage, you can use the `latest` packages. For scripts, choose a specific version instead to ensure stability.
@@ -143,7 +144,8 @@ This prompts you to accept any licenses that haven't already been accepted.
 
 ## Options
 
-The following table lists the available options for the commands listed in the preceding section:
+The following table lists the available options for the commands listed in the
+preceding section:
 
 | Option | Description |
 |---|---|
@@ -153,9 +155,9 @@ The following table lists the available options for the commands listed in the p
 | `--no_https` | Force all connections to use HTTP rather than HTTPS. |
 | `--newer` | With `--list`, show only new or updatable packages. |
 | `--verbose` | Verbose output mode. Errors, warnings and informational messages are printed. |
-| `--proxy={http | socks}` | Connect via a proxy of the given type: either `http` for high level protocols such as HTTP or FTP, or `socks` for a SOCKS (V4 or V5) proxy. |
+| `--proxy={http | socks}` | Connect using a proxy of the given type: either `http` for high level protocols such as HTTP or FTP, or `socks` for a SOCKS (V4 or V5) proxy. |
 | `--proxy_host={IP_address | DNS_address}` | IP or DNS address of the proxy to use. |
 | `--proxy_port=port_number` | Proxy port number to connect to. |
 
 > [!NOTE]
-> **Note:** If you want to install packages for an operating system different from the current machine, set the [`REPO_OS_OVERRIDE`](https://developer.android.com/studio/command-line/variables#repo_os_override) environment variable to either `"windows"`, `"macosx"`, or `"linux"`.
+> **Note:** If you want to install packages for an operating system different from the current machine, set the [`REPO_OS_OVERRIDE`](https://developer.android.com/tools/variables.md.txt#repo_os_override) environment variable to either `"windows"`, `"macosx"`, or `"linux"`.

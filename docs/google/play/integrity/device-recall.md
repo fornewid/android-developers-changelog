@@ -53,6 +53,11 @@ Device recall has the following timing considerations:
 - The recall bits for a device will be stored for 3 years after the last read or write access.
 - If you need to delete all data associated with a device, your app can reset all three values on that device to false. This will automatically reset the time stamps.
 
+Device recall has the following reliability considerations:
+
+- Device recall cannot guarantee 100% unique device identification in all cases. For around 0.05% of devices---primarily on older Android versions---multiple physical devices cannot be reliably distinguished from one another. When this happens, Play returns an unevaluated verdict if it detects the ambiguity, or otherwise those devices may read or overwrite the same recall bits.
+- Specifically, when Play detects that a device cannot be uniquely identified, or when device recall prerequisites aren't met, the `deviceRecall` field in the verdict is empty (`values: {}, writeDates: {}`). That is, the verdict is unevaluated.
+
 For developers with multiple apps and developers transferring apps, device
 recall works as follows:
 

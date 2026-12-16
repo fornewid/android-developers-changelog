@@ -7,10 +7,12 @@ source: md.txt
 > Documentation index: https://developer.android.com/identity/sign-in/llms.txt
 
 This guide shows how to create, sign in with, and delete a restore key using
-the Credential Manager API, including how to restore sign-in state silently in
-the background with a foreground fallback, handle WebView and Custom Tabs
-sessions, configure your relying party server, and integrate with third-party
-authentication providers or cross-platform frameworks.
+the Credential Manager API, including how to choose between standard WebAuthn
+verification and storing login session tokens or account metadata with the
+`largeBlob` extension, restore sign-in state silently in the background with a
+foreground fallback, handle WebView and Custom Tabs sessions, configure your
+relying party server, and integrate with third-party authentication providers or
+cross-platform frameworks.
 
 
 ## Android skills
@@ -36,13 +38,35 @@ catch
 [`GetCredentialProviderConfigurationException`](https://developer.android.com/reference/androidx/credentials/exceptions/GetCredentialProviderConfigurationException.md.txt) so your app falls back
 gracefully to standard sign-in.
 
+## Choose an architectural path
+
+Before implementing Restore Credentials, choose which integration path fits
+your app's authentication backend and implementation budget:
+
+| Architectural path | Best for | Backend work required | Minimum Google Play services version |
+|---|---|---|---|
+| **Standard WebAuthn verification (recommended)** | Apps that already support [passkeys](https://developer.android.com/identity/passkeys.md.txt), plan to add passkeys, or want hardware-backed challenge-response security | WebAuthn relying party endpoints for challenge generation and signature verification | `242200000` (v24.22) and higher |
+| **WebAuthn `largeBlob` extension ([implementation steps](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#store-metadata-largeblob))** | Apps using federated single sign-on (SSO), OAuth, or custom session backends that want to reduce backend implementation cost | None beyond your existing session validation or token-refresh endpoints (no WebAuthn server required) | `26.43` and higher |
+
+- **Standard WebAuthn verification (recommended)** : Verify signed restore key assertions on a WebAuthn relying party server before issuing fresh session tokens. Because the private key never leaves Google Play services and signs a one-time server challenge on the new device, this path prevents bearer token replay, supports per-device revocation, and reuses the same server infrastructure as [passkeys](https://developer.android.com/identity/passkeys.md.txt).
+- **WebAuthn `largeBlob` extension (lower backend cost for SSO and token-based
+  apps)** : If your app authenticates through federated single sign-on (SSO) or doesn't operate a WebAuthn server, you can use [`largeBlob`](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#store-metadata-largeblob) (up to 16 KiB) **to store the login session token (such as an OAuth refresh token,
+  not recommended) directly on the old device and retrieve it on the new
+  device**---letting you sign users back in using your existing token-refresh backend without building WebAuthn server endpoints---or to attach account metadata alongside a standard restore key.
+
+> [!CAUTION]
+> **Caution:** Storing login session tokens directly in `largeBlob` isn't advisable, especially when your backend can verify WebAuthn assertions (for example, if your roadmap includes passkeys), because a restored session token is returned to your app as a bearer token rather than verified through a cryptographic challenge. If you store login session tokens in `largeBlob` to avoid building a WebAuthn backend, only store tokens that your server can invalidate on sign-out or password reset (never raw passwords or permanent API keys). Exchange and rotate the restored token on your backend before signing the user in on the new device---using the same long-lived token across multiple devices is strongly discouraged to support capabilities such as per-device revocation. Overwrite `largeBlob` whenever the token refreshes, and clear the restore key on sign-out.
+
 ## Prerequisites
 
 Set up a WebAuthn [relying party server](https://developer.android.com/identity/credential-manager.md.txt#authentication-terminology) similar to a [passkeys](https://developer.android.com/identity/passkeys.md.txt) relying
 party server. If you already operate a WebAuthn [server](https://developers.google.com/identity/passkeys/developer-guides/server-introduction) for
 passkeys, you can reuse the same cryptographic verification library and
 endpoints for restore keys while applying the [server-side architecture and key
-lifecycle guidelines](https://developer.android.com/identity/sign-in/restore-credentials-implementation#server-side-guidelines).
+lifecycle guidelines](https://developer.android.com/identity/sign-in/restore-credentials-implementation#server-side-guidelines). If you chose the
+[`largeBlob` path](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#choose-architectural-path) to store and restore login session tokens directly
+without building a WebAuthn server, you can reuse your existing session or
+token-refresh backend---see [Store session tokens or account metadata](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#store-metadata-largeblob).
 
 > [!NOTE]
 > **Note:** While server-side verification uses WebAuthn, your client app can support restore keys without supporting user-facing passkeys. Store restore keys with a distinct credential flag in your backend database so they don't appear in user-facing passkey management screens. Unlike user-created passkeys, Restore Credentials binds keys to your app's package name and signing-certificate SHA-256 digest and doesn't require hosting a Digital Asset Links (`assetlinks.json`) file. Because restore keys work independently of your primary authentication method (such as passwords, OTP, or Sign in with Google), you don't need to change your app's existing sign-in UI.
@@ -118,7 +142,8 @@ Credentials across your client app and backend server:
    2. [**Get the restore key**](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#get-restore): Call `getCredential()` through a shared retrieval helper synchronously in `BackupAgent.onRestoreFinished()` (Tier 1, recommended) and as a fallback on first launch in `Activity.onCreate()` (Tier 2).
    3. [**Handle the sign-in response**](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#handle-sign-in): Cast the returned credential to `RestoreCredential`, verify `authenticationResponseJson` on your server, and refresh push notification tokens.
 3. [**Delete a restore key**](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#delete-restore): Perform a dual clear with `clearCredentialState()` (`ClearCredentialStateRequest()` and `ClearCredentialStateRequest.TYPE_CLEAR_RESTORE_CREDENTIAL`) and delete your local sync marker from `Context.getNoBackupFilesDir()` whenever the user signs out or when a session is invalidated remotely, paired with server-side credential ID deactivation.
-4. [**Server-side architecture and key lifecycle guidelines**](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#server-side-guidelines): Configure your relying party server to differentiate restore keys from passkeys, support `1:N` multidevice mapping with preserved `credId` rewrapping, and enforce authoritative server-side `credId` revocation.
+4. [**Store session tokens or account metadata (optional)**](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#store-metadata-largeblob): Use the WebAuthn `largeBlob` extension (`support`, `write`, `read`) to store and restore login session tokens directly without a WebAuthn server, or to attach up to 16 KiB of account metadata to the restore key.
+5. [**Server-side architecture and key lifecycle guidelines**](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#server-side-guidelines): Configure your relying party server to differentiate restore keys from passkeys, support `1:N` multidevice mapping with preserved `credId` rewrapping, and enforce authoritative server-side `credId` revocation.
 
 ## Create a restore key
 
@@ -458,6 +483,219 @@ call, when the user turns off or deletes backup data in Android settings or
 Google One, or automatically after 57 days of device backup inactivity. Always
 pair client-side deletion with server-side deactivation of the credential ID
 (`credId`).
+
+## Store session tokens or account metadata (optional)
+
+Restore Credentials supports the W3C WebAuthn Level 3 `largeBlob` extension,
+which lets your app attach up to 16 KiB (16,384 raw bytes) of Base64URL-encoded
+data---such as a login session token or account bootstrap metadata---directly to
+the user's restore key (see [Choose an architectural path](https://developer.android.com/identity/sign-in/restore-credentials-implementation.md.txt#choose-architectural-path)). Attached data
+is encrypted at rest alongside the restore key, inherits
+`isCloudBackupEnabled`, is bound to your app's package name and signing
+certificate, and transfers through end-to-end encrypted cloud backup and D2D
+setup even when `android:allowBackup="false"`.
+
+Adopting `largeBlob` requires no new Jetpack dependencies or Kotlin classes in
+`androidx.credentials` (`1.5.0` or higher) and no changes to WebAuthn
+verification logic. Google Play services processes `extensions.largeBlob` and
+`clientExtensionResults.largeBlob` on the client, leaving `attestationObject`,
+`clientDataJSON`, `authenticatorData`, and the ECDSA `signature` unchanged.
+
+### Key use cases and developer benefits
+
+You can use `largeBlob` either to simplify backend integration or to carry
+cold-start account context alongside a restore key:
+
+- **Store and restore login session tokens directly (no WebAuthn server
+  needed)** : If your app authenticates through federated SSO (such as OAuth or OpenID Connect) or uses a token-based backend without WebAuthn infrastructure, you can store the user's login session token (for example, a refresh token) in `largeBlob` on the previous device and retrieve it on the new device. This lets you restore the user's sign-in state using your existing token-refresh endpoint without building a WebAuthn server. Overwrite `largeBlob` with a new `write` call whenever the token rotates, exchange and rotate the restored token on your backend before signing the user in, and clear the restore key on sign-out.
+- **Pre-authentication routing and tenant context**: Store multi-region, enterprise workspace, or environment endpoints that your app needs on cold start before knowing which backend shard should verify the restore key assertion or session token.
+- **End-to-end encryption (E2EE) and originating-device metadata** : Carry key-derivation salts, cryptographic seeds, or compact client-encrypted metadata for E2EE apps, along with originating-device continuity hints (`sourceDeviceModel`, `sourceInstallId`) bound to the restore key lifecycle.
+- **Essential bootstrap context when `android:allowBackup="false"`**: Security-sensitive or regulated apps that disable general Android Auto Backup can still transfer compact login or account bootstrap data through Restore Credentials' encrypted key transfer pipeline.
+
+> [!IMPORTANT]
+> **Important:** Use `largeBlob` only for compact, credential-bound login tokens or bootstrap metadata (16 KiB or smaller), not as a general file store. Continue pairing Restore Credentials with Android Auto Backup (`dataExtractionRules` or `BackupAgent`) for general preferences, cached databases, or offline drafts. While storing login session tokens directly in `largeBlob` isn't advisable when your backend can verify WebAuthn assertions, if you use this pattern, never store raw passwords or non-expiring credentials---always validate and rotate the restored session token on your backend before granting access so signed-out or revoked sessions can't be reused.
+
+### Version compatibility and graceful fallback
+
+The `largeBlob` extension for Restore Credentials requires Android 9 (API level
+28) or higher, `androidx.credentials:credentials:1.5.0` or higher, and Google
+Play services `26.43` or higher.
+
+Devices running Google Play services versions lower than `26.43` degrade
+gracefully without failing credential creation or sign-in:
+
+1. During `createCredential()`, lower Google Play services versions ignore the unknown `extensions.largeBlob` object, still generate and store the restore key, and omit `largeBlob` from `clientExtensionResults` (so `supported` evaluates to `false`).
+2. Checking `if (supported)` before calling the `write` step lets devices on Google Play services lower than `26.43` fall back to standard Restore Credentials behavior without extra `try` and `catch` branching.
+3. During `getCredential()` on a new device, if no blob was written or Google Play services is lower than `26.43`, the WebAuthn assertion is still returned and `clientExtensionResults.largeBlob.blob` is omitted.
+
+### 1. Request largeBlob support during restore key creation
+
+Per the WebAuthn Level 3 specification, `createCredential()` negotiates
+`largeBlob` support and doesn't write blob bytes directly. Include
+`"extensions": { "largeBlob": { "support": "preferred" } }` (or `"required"`)
+in the `PublicKeyCredentialCreationOptions` JSON passed to
+[`CreateRestoreCredentialRequest`](https://developer.android.com/reference/androidx/credentials/CreateRestoreCredentialRequest.md.txt), retain the `E2eeUnavailableException`
+fallback, and inspect `clientExtensionResults.largeBlob.supported`. If you're
+using `largeBlob` to store login session tokens without a WebAuthn server, your
+app can construct this creation JSON locally using a 32-byte `SecureRandom`
+challenge without sending `CreateRestoreCredentialResponse` to a backend
+WebAuthn verifier:
+
+```kotlin
+suspend fun createRestoreKeyWithLargeBlobSupport(
+    creationOptionsJson: JSONObject,
+): CreateRestoreCredentialResponse {
+    // Negotiate WebAuthn largeBlob support during key creation (do not include read or write).
+    val extensions = creationOptionsJson.optJSONObject("extensions") ?: JSONObject()
+    extensions.put("largeBlob", JSONObject().put("support", "preferred"))
+    creationOptionsJson.put("extensions", extensions)
+
+    val requestJson = creationOptionsJson.toString()
+    return try {
+        credentialManager.createCredential(
+            context = context,
+            request = CreateRestoreCredentialRequest(
+                requestJson = requestJson,
+                isCloudBackupEnabled = true,
+            ),
+        ) as CreateRestoreCredentialResponse
+    } catch (e: E2eeUnavailableException) {
+        credentialManager.createCredential(
+            context = context,
+            request = CreateRestoreCredentialRequest(
+                requestJson = requestJson,
+                isCloudBackupEnabled = false,
+            ),
+        ) as CreateRestoreCredentialResponse
+    }
+}
+
+// Requires Google Play services 26.43+; older versions ignore the extension and return false.
+fun isLargeBlobSupported(response: CreateRestoreCredentialResponse): Boolean =
+    JSONObject(response.responseJson)
+        .optJSONObject("clientExtensionResults")
+        ?.optJSONObject("largeBlob")
+        ?.optBoolean("supported", false) == true
+```
+
+> [!NOTE]
+> **Note:** Don't include `read` or `write` in `extensions.largeBlob` during `createCredential()`. Doing so causes the request to fail with [`CreateRestoreCredentialDomException`](https://developer.android.com/reference/androidx/credentials/exceptions/restorecredential/CreateRestoreCredentialDomException.md.txt).
+
+### 2. Write the session token or metadata to the restore key
+
+Immediately after `createCredential()` succeeds when `isLargeBlobSupported()`
+returns `true` (and whenever your login session token refreshes or your
+metadata changes), encode your payload (`16,384` bytes or smaller) as unpadded
+Base64URL and call `getCredential()` with `GetRestoreCredentialOption`.
+
+Because this `write` call only updates the local credential entry on the source
+device and its assertion isn't sent to a WebAuthn server, you don't need a
+server challenge round-trip; generate a fresh 32-byte `SecureRandom` challenge
+on-device:
+
+```kotlin
+suspend fun writeRestoreCredentialLargeBlob(
+    rpId: String,
+    metadataBytes: ByteArray,
+): Boolean {
+    val maxLargeBlobBytes = 16 * 1024 // 16 KiB raw byte limit
+    require(metadataBytes.size <= maxLargeBlobBytes) {
+        "largeBlob payload (${metadataBytes.size} bytes) exceeds 16 KiB ($maxLargeBlobBytes bytes)."
+    }
+
+    // Generate a local challenge (no server round-trip needed to update local metadata)
+    // and encode both challenge and blob as unpadded URL-safe Base64 (RFC 4648).
+    val base64UrlFlags = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
+    val challengeBytes = ByteArray(32).also { SecureRandom().nextBytes(it) }
+    val encodedChallenge = Base64.encodeToString(challengeBytes, base64UrlFlags)
+    val encodedBlob = Base64.encodeToString(metadataBytes, base64UrlFlags)
+
+    val writeRequestJson = JSONObject()
+        .put("challenge", encodedChallenge)
+        .put("rpId", rpId)
+        .put(
+            "extensions",
+            JSONObject().put("largeBlob", JSONObject().put("write", encodedBlob)),
+        )
+        .toString()
+
+    val result = credentialManager.getCredential(
+        context = context,
+        request = GetCredentialRequest(
+            listOf(GetRestoreCredentialOption(requestJson = writeRequestJson)),
+        ),
+    )
+    val restoreCredential = result.credential as RestoreCredential
+    return JSONObject(restoreCredential.authenticationResponseJson)
+        .optJSONObject("clientExtensionResults")
+        ?.optJSONObject("largeBlob")
+        ?.optBoolean("written", false) == true
+}
+```
+
+Follow these validation constraints when writing to `largeBlob`:
+
+- **Strict Base64URL encoding** : Encode bytes using URL-safe Base64 without line wraps or padding (`Base64.URL_SAFE or Base64.NO_WRAP or
+  Base64.NO_PADDING` per RFC 4648). Standard Base64 `+` and `/` characters, `null`, or non-string `write` values fail with [`GetCredentialUnknownException`](https://developer.android.com/reference/androidx/credentials/exceptions/GetCredentialUnknownException) on `getCredential()`.
+- **Maximum payload size** : The decoded byte array must be 16 KiB (16,384 raw bytes, or 21,846 unpadded Base64URL characters) or smaller. Larger payloads fail with [`GetCredentialUnknownException`](https://developer.android.com/reference/androidx/credentials/exceptions/GetCredentialUnknownException.md.txt).
+- **Single credential descriptor** : Omit `allowCredentials` or include at most one credential descriptor (`<= 1` entry); passing multiple entries fails with [`GetCredentialUnknownException`](https://developer.android.com/reference/androidx/credentials/exceptions/GetCredentialUnknownException.md.txt).
+- **Mutual exclusion** : Don't pass both `"read": true` and `"write"` in the same `getCredential()` call; combining both fails with [`GetCredentialUnknownException`](https://developer.android.com/reference/androidx/credentials/exceptions/GetCredentialUnknownException.md.txt).
+- **Cloud backup preservation and updates** : Updating `largeBlob` preserves the `isCloudBackupEnabled` setting configured when the restore key was created. Call `write` again whenever your login session token rotates or your metadata changes without re-creating the restore key.
+- **Automatic cleanup on sign-out** : Calling `clearCredentialState()` with `ClearCredentialStateRequest(ClearCredentialStateRequest.TYPE_CLEAR_RESTORE_CREDENTIAL)` deletes both the stored `RestoreCredential` and any attached `largeBlob` session token or metadata, with no extra sign-out code required.
+
+### 3. Read the session token or metadata on the new device
+
+When retrieving the restore key on the new device (in
+`BackupAgent.onRestoreFinished()` or on first launch in `Activity.onCreate()`),
+add `"extensions": { "largeBlob": { "read": true } }` to the
+`PublicKeyCredentialRequestOptions` JSON:
+
+- **Restoring a login session token without a WebAuthn server** : Build the request JSON with a locally generated 32-byte `SecureRandom` challenge and `"extensions": { "largeBlob": { "read": true } }`, decode the stored login session token from `clientExtensionResults.largeBlob.blob`, and exchange it with your backend's token-refresh or session validation endpoint to sign the user in.
+- **Using standard WebAuthn verification with metadata** : Add `"extensions": { "largeBlob": { "read": true } }` to the challenge JSON from your WebAuthn server. A single `getCredential()` call returns both the signed WebAuthn assertion for server verification and the Base64URL-encoded metadata in `clientExtensionResults.largeBlob.blob`:
+
+```kotlin
+class RestoredCredentialPayload(
+    val authenticationResponseJson: String,
+    val largeBlobBytes: ByteArray?,
+)
+
+suspend fun getRestoreKeyAndLargeBlob(
+    authenticationOptionsJson: JSONObject,
+): RestoredCredentialPayload {
+    // Request the attached largeBlob alongside the WebAuthn assertion in a single call.
+    val extensions =
+        authenticationOptionsJson.optJSONObject("extensions") ?: JSONObject()
+    extensions.put("largeBlob", JSONObject().put("read", true))
+    authenticationOptionsJson.put("extensions", extensions)
+
+    val result = credentialManager.getCredential(
+        context = context,
+        request = GetCredentialRequest(
+            listOf(GetRestoreCredentialOption(authenticationOptionsJson.toString())),
+        ),
+    )
+    val restoreCredential = result.credential as RestoreCredential
+    val responseJson = restoreCredential.authenticationResponseJson
+    val blobBase64Url = JSONObject(responseJson)
+        .optJSONObject("clientExtensionResults")
+        ?.optJSONObject("largeBlob")
+        ?.optString("blob", "")
+        .orEmpty()
+
+    val decodedBytes = if (blobBase64Url.isNotEmpty()) {
+        Base64.decode(blobBase64Url, Base64.URL_SAFE)
+    } else {
+        null // No blob was written, or Google Play services < 26.43
+    }
+    return RestoredCredentialPayload(
+        authenticationResponseJson = responseJson,
+        largeBlobBytes = decodedBytes,
+    )
+}
+```
+
+> [!NOTE]
+> **Note:** If no metadata was written to the restore key, or if Google Play services is lower than `26.43`, `clientExtensionResults.largeBlob.blob` is omitted and the WebAuthn assertion still succeeds normally.
 
 ## Server-side architecture and key lifecycle guidelines
 

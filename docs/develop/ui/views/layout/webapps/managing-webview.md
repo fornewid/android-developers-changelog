@@ -319,7 +319,7 @@ when using web content, see
 diagnose WebView memory](https://developer.android.com/develop/ui/views/layout/webapps/manage-webview-memory). To learn more about how the system handles
 low-memory situations across processes, see
 [Processes and app
-lifecycle](https://developer.android.com/guide/topics/processes/process-lifecycle).
+lifecycle](https://developer.android.com/guide/components/activities/process-lifecycle).
 
 ## Preserve state and navigation history
 

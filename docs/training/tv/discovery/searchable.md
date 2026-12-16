@@ -23,10 +23,6 @@ suggestions](https://developer.android.com/guide/topics/search/adding-custom-sug
 Before reading this guide, make sure you're familiar with the concepts explained
 in the [Search API guide](https://developer.android.com/guide/topics/search). Also, read [Add search functionality](https://developer.android.com/training/search).
 
-The sample code in this guide comes from the
-[Leanback sample app](https://github.com/android/tv-samples/tree/main/Leanback)
-.
-
 > [!NOTE]
 > **Note:** Android TV's search interface also retrieves content from Google Search servers that has been marked for use with Google *media actions* . If you add your content with media action markup to Google's search index, your content appears in the Android TV search results with a UI that users can use to start viewing the content in your app. For more information about media actions, see [Media Actions](https://developers.google.com/actions/media/).
 

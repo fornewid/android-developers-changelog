@@ -113,6 +113,6 @@ Follow these steps to process a new one-time purchase:
 > rejected or unfulfilled purchases](https://developer.android.com/google/play/billing/integrate#rejected-purchases)).
 
 There are also purchase acknowledgement and consume methods available in the
-Play Billing Library that allow you to process purchases from you app, but we
+Play Billing Library that allow you to process purchases from your app, but we
 recommend that you handle processing in your backend if you have one for a more
 secure implementation.

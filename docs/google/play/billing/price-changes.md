@@ -64,7 +64,7 @@ refer to the [Play Console Help Center](https://support.google.com/googleplay/an
 
 ### End a legacy price cohort with the Google Play Developer API
 
-To programmaticaly end a legacy price cohort, use the
+To programmatically end a legacy price cohort, use the
 [`monetization.subscriptions.basePlans.migratePrices`](https://developers.google.com/android-publisher/api-ref/rest/v3/monetization.subscriptions.basePlans/migratePrices) method. This method
 migrates subscribers who are receiving a historical subscription price to the
 current base plan price for the specified regions. The method also triggers

@@ -53,7 +53,7 @@ From building with on-device models, exploring hybrid inference to building agen
 
 ### Start Building Today
 
-Whether you are experimenting with AppFunctions to prepare for the intelligence system, or looking to bring the power of Google's AI within your own app, we've got you covered. Dive deeper into the code snippets, samples and comprehensive developer guides on the Android AI [hub](https://developer.android.com/ai). For the full breakdown of what's new, check out the official **AI on Android at Google I/O 2026** [playlist](https://www.youtube.com/playlist?list=PLWz5rJ2EKKc-GL3584TkxUyoPfzPkB1mV).
+Whether you are experimenting with AppFunctions to prepare for the intelligence system, or looking to bring the power of Google's AI within your own app, we've got you covered. Dive deeper into the code snippets, samples and comprehensive developer guides on the Android AI [hub](https://developer.android.com/ai.md.txt). For the full breakdown of what's new, check out the official **AI on Android at Google I/O 2026** [playlist](https://www.youtube.com/playlist?list=PLWz5rJ2EKKc-GL3584TkxUyoPfzPkB1mV).
 
 We are excited to see what you build!
 - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)

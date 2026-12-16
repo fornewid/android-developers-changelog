@@ -598,7 +598,7 @@ in `BackupAgent` to better support cross-platform data transfers.
 
 **New Transport Flag:**
 
-- `FLAG_CROSS_PLATFORM_TRANSFER_IOS`: This flag is added to the `transportFlags` provided to your `BackupAgent`.
+- `FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS`: This flag is added to the `transportFlags` provided to your `BackupAgent`.
   - In `onFullBackup`, this flag is set if the current backup operation is part of a data export to an iOS device.
   - In the new `onRestoreFile` overload, this flag is set if the data is being imported from an iOS device.
 
@@ -608,7 +608,7 @@ A new overload of `onRestoreFile` is introduced, which takes a single
 `FullRestoreDataInput` parameter. This object provides more context about the
 restore operation:
 
-- `FullRestoreDataInput.getTransportFlags()`: Returns the transport flags for the current restore operation, which can include `FLAG_CROSS_PLATFORM_TRANSFER_IOS`.
+- `FullRestoreDataInput.getTransportFlags()`: Returns the transport flags for the current restore operation, which can include `FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS`.
 - `FullRestoreDataInput.getContentVersion()`: Returns the content version string provided by the *source application* on the other platform during a cross-platform transfer. This value is an empty string if not provided by the source.
 
 **New Size Estimation Method:**
@@ -624,7 +624,7 @@ restore operation:
 
 override fun onFullBackup(out: FullBackupDataOutput) {
     // Check if this is a cross-platform export to iOS
-    if ((out.transportFlags and FLAG_CROSS_PLATFORM_TRANSFER_IOS) != 0) {
+    if ((out.transportFlags and FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS) != 0) {
         Log.d(TAG, "onFullBackup for iOS transfer")
         // Your custom export logic here
         // Call fullBackupFile() for files to include
@@ -632,7 +632,7 @@ override fun onFullBackup(out: FullBackupDataOutput) {
 }
 
 override fun onRestoreFile(input: FullRestoreDataInput) {
-    if ((input.transportFlags and FLAG_CROSS_PLATFORM_TRANSFER_IOS) != 0) {
+    if ((input.transportFlags and FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS) != 0) {
         val sourceContentVersion = input.contentVersion
         Log.d(TAG, "onRestoreFile from iOS, content version: $sourceContentVersion")
         // Your custom import logic here, using input.data, input.destination, etc.
@@ -655,7 +655,7 @@ override fun onEstimateFullBackupBytes(quotaBytes: Long, transportFlags: Int): L
 @Override
 public void onFullBackup(FullBackupDataOutput out) throws IOException {
     // Check if this is a cross-platform export to iOS
-    if ((out.getTransportFlags() & FLAG_CROSS_PLATFORM_TRANSFER_IOS) != 0) {
+    if ((out.getTransportFlags() & FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS) != 0) {
         Log.d(TAG, "onFullBackup for iOS transfer");
         // Your custom export logic here
         // Call fullBackupFile() for files to include
@@ -664,7 +664,7 @@ public void onFullBackup(FullBackupDataOutput out) throws IOException {
 
 @Override
 public void onRestoreFile(FullRestoreDataInput input) {
-    if ((input.getTransportFlags() & FLAG_CROSS_PLATFORM_TRANSFER_IOS) != 0) {
+    if ((input.getTransportFlags() & FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS) != 0) {
         String sourceContentVersion = input.getContentVersion();
         Log.d(TAG, "onRestoreFile from iOS, content version: " + sourceContentVersion);
         // Your custom import logic here, using input.getData(), input.getDestination(), etc.

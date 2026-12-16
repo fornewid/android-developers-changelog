@@ -10,7 +10,7 @@ For the best experience developing with Compose, download and install [Android
 Studio](https://developer.android.com/studio). It includes many [smart editor features](https://developer.android.com/develop/ui/compose/tooling.md.txt), such as new project
 templates and the ability to immediately preview your Compose UI and animations.
 
-[Get Android Studio](https://developer.android.com/studio)
+[Get Android Studio](https://developer.android.com/studio.md.txt)
 
 Follow these instructions to create a new Compose app project, set up
 Compose for an existing app project, or import a sample app written in Compose.
@@ -18,11 +18,11 @@ Compose for an existing app project, or import a sample app written in Compose.
 
 ## Android CLI
 
-[Download the Android CLI](https://developer.android.com/tools/agents.md.txt)
+[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
 
 ### Android CLI for new Compose app projects
 
-Try [Android CLI](https://developer.android.com/tools/agents.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
+Try [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
 
 For example, use the [`android create`](https://developer.android.com/tools/agents/android-cli/commands/create.md.txt) command when you need to create a new Compose app project.
 

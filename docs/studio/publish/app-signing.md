@@ -154,7 +154,7 @@ IDE automatically creates the debug keystore and certificate in
 > **Tip:** Your project's debug keystore may not be located in the default location. To confirm the location of your project's keystore in Android Studio 2024.2.1:
 >
 > 1. Open the Gradle Tool Window.
-> 2. Select your proiect.
+> 2. Select your project.
 > 3. Expand the Gradle settings tree starting from **app** ( **app** \> **tasks** \> **android** ).
 > 4. Under **android** , select **signingReport** .  
 >    ![Screenshot of expanded project Gradle configuration tree](https://developer.android.com/static/studio/images/projects/project-gradle-configuration.png)
@@ -330,7 +330,7 @@ Google Play generates (unless you upload an existing key) and manages your app's
 signing key for you. Simply sign subsequent updates to your app using your app's
 upload key before uploading it to Google Play.
 
-If you need to create a new upload key for you app, go to the section about how
+If you need to create a new upload key for your app, go to the section about how
 to [Reset a lost or compromised private upload key](https://developer.android.com/studio/publish/app-signing.md.txt#reset_upload_key).
 
 ### Opt in an existing app

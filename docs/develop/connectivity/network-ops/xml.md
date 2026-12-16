@@ -15,7 +15,7 @@ changes. Uploading and parsing XML data is a common task for network-connected
 apps. This topic explains how to parse XML documents and use their data.
 
 To learn more about creating web-based content in your Android app, see
-[Web-based content](https://developer.android.com/guide/webapps).
+[Web-based content](https://developer.android.com/develop/ui/views/layout/webapps.md.txt).
 
 ## Choose a parser
 

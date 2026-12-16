@@ -139,6 +139,7 @@ into a composable can trigger unnecessary recompositions.
 
 Pass a stable URL string or `@DrawableRes` `Int` into your composable instead:
 
+
 ```kotlin
 // Prefer this:
 @Composable
@@ -151,6 +152,8 @@ fun MyImage(painter: Painter) {
 
 }
 ```
+
+<br />
 
 ## Recommended for you
 

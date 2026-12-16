@@ -63,7 +63,7 @@ Samsung's new foldable devices come with Gemini Nano 4, our latest on-device mod
 
 ## Start optimizing today
 
-The tools and frameworks are ready to help you optimize your app for all screen sizes. Begin by exploring our guidance for [building adaptive apps](https://developer.android.com/develop/adaptive-apps)to learn more about core adaptive design principles.
+The tools and frameworks are ready to help you optimize your app for all screen sizes. Begin by exploring our guidance for [building adaptive apps](https://developer.android.com/develop/adaptive-apps.md.txt)to learn more about core adaptive design principles.
 
 To dive deeper, check out our comprehensive [YouTube playlist](https://www.youtube.com/playlist?list=PLD2U7gd1-ieo). Finally, ensure your app delivers a flawless, premium experience on the newest form factors by reviewing our dedicated quality guidelines for [trifolds and landscape foldables](https://developer.android.com/develop/adaptive-apps/guides/foldables/trifolds-and-landscape-foldables.md.txt) and [WearOS](https://developer.android.com/design/ui/wear/guides/get-started.md.txt).
 

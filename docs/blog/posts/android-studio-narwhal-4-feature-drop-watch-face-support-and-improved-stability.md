@@ -10,7 +10,7 @@ source: md.txt
 
 # Android Studio Narwhal 4 Feature Drop: watch face support and improved stability
 
-5 min read ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) 09 Oct 2025 [![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)](https://developer.android.com/blog/authors/paris-hsu.md.txt) [Paris Hsu](https://developer.android.com/blog/authors/paris-hsu.md.txt) Product Manager, Android Studio [Android Studio Narwhal 4 Feature Drop](https://developer.android.com/studio) is now stable and ready for you to use! This release brings targeted support for declarative Wear OS watch faces, a new customization option for your Project view, and continues our focus on quality by fixing 550+ numbers of bugs to improve stability and performance. You told us Agent Mode has been really helpful for your productivity, and we've now graduated it from being in preview to being stable.
+5 min read ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) 09 Oct 2025 [![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)](https://developer.android.com/blog/authors/paris-hsu.md.txt) [Paris Hsu](https://developer.android.com/blog/authors/paris-hsu.md.txt) Product Manager, Android Studio [Android Studio Narwhal 4 Feature Drop](https://developer.android.com/studio.md.txt) is now stable and ready for you to use! This release brings targeted support for declarative Wear OS watch faces, a new customization option for your Project view, and continues our focus on quality by fixing 550+ numbers of bugs to improve stability and performance. You told us Agent Mode has been really helpful for your productivity, and we've now graduated it from being in preview to being stable.
 
 This is also the final feature drop for the Android Studio Narwhal releases. With the [new monthly release cadence](https://android-developers.googleblog.com/2025/08/accelerating-development-with-monthly-releases-android-studio-2x-more-than-before.html), we've been delivering new features and bug fixes every month. The last three Narwhal releases have been packed with features, including the launch of Agent Mode and Compose previews. We'd like to not only share what's new in this release, but also recap some key features from the Narwhal releases.
 
@@ -107,9 +107,9 @@ To recap, the entire Android Studio Narwhal release series, including this Narwh
 
 ## Get started
 
-Ready to accelerate your development? [**Download**](https://developer.android.com/studio)**Android Studio Narwhal 4 Feature Drop from the stable channel today!**
+Ready to accelerate your development? [**Download**](https://developer.android.com/studio.md.txt)**Android Studio Narwhal 4 Feature Drop from the stable channel today!**
 
-Your feedback is essential. Please continue to share your thoughts by [reporting bugs](https://developer.android.com/studio/report-bugs.md.txt) or [suggesting features](https://developer.android.com/studio/report-bugs.md.txt). For early access to the latest features, download Android Studio from the [Canary channel](https://developer.android.com/studio/preview).
+Your feedback is essential. Please continue to share your thoughts by [reporting bugs](https://developer.android.com/studio/report-bugs.md.txt) or [suggesting features](https://developer.android.com/studio/report-bugs.md.txt). For early access to the latest features, download Android Studio from the [Canary channel](https://developer.android.com/studio/preview.md.txt).
 
 Join our vibrant Android developer community on[LinkedIn](https://www.google.com/search?q=https://www.linkedin.com/company/android-developers/),[Medium](https://android-developers.googleblog.com/),[YouTube](https://www.youtube.com/user/androiddevelopers), or[X](https://x.com/AndroidDev). We can't wait to see what you build!
 - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)

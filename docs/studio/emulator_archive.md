@@ -24,7 +24,7 @@ specified in the `package.xml` file. Specifically, follow these steps:
    - On Linux, it's the `$HOME/Android/Sdk` directory.
 
    You can check where your SDK installation directory is by opening Studio and clicking
-   **Android Studio \> Preferences \> Appearances \& Behavior \> System Settings \>
+   **Android Studio \> Preferences \> Appearance \& Behavior \> System Settings \>
    Android SDK** . The **Android SDK Location** file path is your SDK installation
    directory location.
 

@@ -78,7 +78,7 @@ This document answers common questions about SDKs and publishing for Google Play
      buy](https://developer.android.com/games/playgames/native-pc/billing#show-products) for C++, and [Query product details](https://developer.android.com/games/playgames/native-pc/unity/billing.md.txt#query-details) for Unity.
    - **Avoid calling the APIs consecutively too many times in a short
      period:** Don't dispatch multiple product query batches simultaneously or back-to-back without pacing. Reuse a single `BillingClient` instance, serialize requests or limit concurrency to two or three in-flight calls at a time, and add a brief delay between consecutive batches.
-   - **Update to the latest SDK:** Update your integration to the latest Google Play Games on PC SDK release, version 26.11.578.0 for C++ or 26.11.578.0 for Unity, from the [Play Games PC SDK downloads](https://developer.android.com/games/playgames/native-pc/downloads.md.txt) page to ensure your client includes the latest billing and IPC stability improvements.
+   - **Update to the latest SDK:** Update your integration to the latest Google Play Games on PC SDK release, version 26.11.578.0 for C++ or 26.11.578.0 for Unity, from the [Play Games PC SDK downloads](https://developer.android.com/games/playgames/native-pc/downloads) page to ensure your client includes the latest billing and IPC stability improvements.
 10. What parameters are required when calling Query Purchases or Launch Purchase
     Flow in the Billing Client?
 
@@ -364,6 +364,16 @@ This document answers common questions about SDKs and publishing for Google Play
    missing, you should direct the user to the
    [Google Play Games on PC installation page](https://play.google.com/googleplaygames) to download and install the
    client.
+5. Why does SDK initialization fail in developer mode?
+
+   If `GooglePlayInitialize` (C++) or
+   `GooglePlayInitialization.InitializeAsync` (C#) fails while running an
+   unsigned build in developer mode, check the error details and verify the
+   following:
+   - **Restart the service after setting the early-access partner (EAP)
+     GUID** : If initialization fails with `InitializationError::kError` (C++) or `InitializationError.Error` (C#) and the message `Internal error`, restart the **Google Play Games Services (VERSION)** service in Windows **Services** , or restart Windows. Restarting only the Google Play Games app window doesn't restart the service. For the internal service name and earlier installations, see [Enable early access](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt#step-2). Also confirm that `EarlyAccessPartnerGuid` matches the GUID provided for your team.
+   - **Verify the `manifest.xml` file location and contents** : Confirm that the `manifest.xml` file is in the same directory as the executable initializing the SDK. In Play mode inside the Unity Editor, that directory is the [Unity Editor folder](https://developer.android.com/games/playgames/native-pc/unity/developer_mode.md.txt#step-1). Also confirm that the file contains `<IsDeveloperMode>true</IsDeveloperMode>` directly under `<Application>` using lowercase `true`. A missing or invalid `manifest.xml` fails with `InitializationError::kError` (C++) or `InitializationError.Error` (C#) and an invalid or missing package name message. A missing or non-lowercase `<IsDeveloperMode>true</IsDeveloperMode>` tag fails with `InitializationError::kActionRequiredShutdownClientProcess` (C++) or `InitializationError.ActionRequiredShutdownClientProcess` (C#) once `EarlyAccessPartnerGuid` is synced.
+   - **Verify your signed-in account** : Confirm that you're signed in to Google Play Games on PC. If no account is signed in, initialization fails with `InitializationError::kError` (C++) or `InitializationError.Error` (C#) and the message `No account available`. For full setup instructions, see the developer mode guide for [C++](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt) or [Unity](https://developer.android.com/games/playgames/native-pc/unity/developer_mode.md.txt).
 
 ## Testing
 
@@ -427,7 +437,7 @@ This document answers common questions about SDKs and publishing for Google Play
 2. How can I start developing for Google Play Games on PC in Unity or UE
    Editor?
 
-   - Enable the [developer Mode](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt) and proceed with testing.
+   - Enable developer mode for [C++](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt) or [Unity](https://developer.android.com/games/playgames/native-pc/unity/developer_mode.md.txt) and proceed with testing.
    - Add the `manifest.xml` and `.dll` files. For more information, see [developer document](https://developer.android.com/games/playgames/native-pc/setup.md.txt#prerequisites).
    - Register an [early access partner GUID](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt#step-2) for testing purposes.
 3. How can I use registry keys correctly?

@@ -145,7 +145,7 @@ redesigned. Users can now use the controls to view thumbnails of open tabs and
 close the active tab, as well as access the overflow menu for instant access to
 Settings and other controls.
 
-To ensure a consistent viewing experience, the Browser extends it's support
+To ensure a consistent viewing experience, the Browser extends its support
 for popular web standards such as CSS 3D, animations, and CSS fixed
 positioning to all sites, mobile or desktop. It also adds support for embedded
 playback of HTML5 video content. To make it easier to manage favorite

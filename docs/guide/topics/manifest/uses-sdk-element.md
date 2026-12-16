@@ -8,7 +8,7 @@ Google Play uses the `<uses-sdk>`
 attributes declared in your app manifest to filter your app from devices
 that don't meet its platform version requirements. Before setting these
 attributes, make sure that you understand
-[Google Play filters](https://developer.android.com/google/play/filters).
+[Google Play filters](https://developer.android.com/google/play/filters.md.txt).
 
 syntax:
 :
@@ -20,7 +20,7 @@ syntax:
     ```
 
 contained in:
-:   `https://developer.android.com/guide/topics/manifest/manifest-element`
+:   `<manifest>`
 
 description:
 
@@ -37,7 +37,7 @@ description:
     It's not possible to specify that an app either targets or requires a minor SDK version.
 
     Also read the document about
-    [versioning your applications](https://developer.android.com/tools/publishing/versioning).
+    [versioning your applications](https://developer.android.com/studio/publish/versioning.md.txt).
 
 attributes:
 :
@@ -71,13 +71,13 @@ attributes:
         For example, setting this value to "11" or higher
         lets the system apply the Holo default theme to your app when running on Android 3.0 or
         higher and also disables [screen
-        compatibility mode](https://developer.android.com/guide/practices/screen-compat-mode) when running on larger screens, because support for API level 11 implicitly
+        compatibility mode](https://developer.android.com/guide/topics/manifest/supports-screens-element#compat-mode) when running on larger screens, because support for API level 11 implicitly
         supports larger screens.
 
 
         There are many compatibility behaviors that the system can enable based on the value you set
         for this attribute. Several of these behaviors are described by the corresponding platform versions
-        in the `https://developer.android.com/reference/android/os/Build.VERSION_CODES` reference.
+        in the `Build.VERSION_CODES` reference.
 
 
         To maintain your application along with each Android release, increase
@@ -169,52 +169,52 @@ exactly one API level, although support is implicit for all earlier API levels
 API level 1, and subsequent releases have incremented the API level. APIs
 introduced or deprecated in pre-release preview SDKs that haven't reached
 platform stability are marked as
-["API under development"](https://developer.android.com/guide/topics/manifest/uses-sdk-element#apis-under-development) instead of an API
+["API under development"](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#apis-under-development) instead of an API
 level number.
 
 The following table specifies the API level supported by each version of the
 Android platform. For information about the relative numbers of devices that
-are running each version, see the [Distribution dashboard](https://developer.android.com/about/dashboards).
+are running each version, see the [Distribution dashboard](https://developer.android.com/about/dashboards.md.txt).
 
 | Platform Version | API level | VERSION_CODE | Notes |
 |---|---|---|---|
-| [Android 17](https://developer.android.com/about/versions/17) | [37](https://developer.android.com/sdk/api_diff/37/changes "Diff Report") | [`CINNAMON_BUN`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#CINNAMON_BUN) | [Platform Highlights](https://developer.android.com/about/versions/17/summary) |
-| [Android 16](https://developer.android.com/about/versions/16) | [36](https://developer.android.com/sdk/api_diff/36/changes "Diff Report") | [`BAKLAVA`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#BAKLAVA) | [Platform Highlights](https://developer.android.com/about/versions/16/summary) |
-| [Android 15](https://developer.android.com/about/versions/15) | [35](https://developer.android.com/sdk/api_diff/35/changes "Diff Report") | [`VANILLA_ICE_CREAM`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#VANILLA_ICE_CREAM) | [Platform Highlights](https://developer.android.com/about/versions/15/summary) |
-| [Android 14](https://developer.android.com/about/versions/14) | [34](https://developer.android.com/sdk/api_diff/34/changes "Diff Report") | [`UPSIDE_DOWN_CAKE`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#UPSIDE_DOWN_CAKE) | [Platform Highlights](https://developer.android.com/about/versions/14/summary) |
-| [Android 13](https://developer.android.com/about/versions/13) | [33](https://developer.android.com/sdk/api_diff/33/changes "Diff Report") | [`TIRAMISU`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#TIRAMISU) | [Platform Highlights](https://developer.android.com/about/versions/13/summary) |
-| [Android 12](https://developer.android.com/about/versions/12) | [32](https://developer.android.com/sdk/api_diff/32/changes "Diff Report") | [`S_V2`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#S_V2) | [Platform Highlights](https://developer.android.com/about/versions/12/12L/summary) |
-| [Android 12](https://developer.android.com/about/versions/12) | [31](https://developer.android.com/sdk/api_diff/31/changes "Diff Report") | [`S`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#S) | [Platform Highlights](https://developer.android.com/about/versions/12/features) |
-| [Android 11](https://developer.android.com/about/versions/11) | [30](https://developer.android.com/sdk/api_diff/30/changes "Diff Report") | [`R`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#R) | [Platform Highlights](https://developer.android.com/about/versions/11/features) |
-| [Android 10](https://developer.android.com/about/versions/10) | [29](https://developer.android.com/sdk/api_diff/29/changes "Diff Report") | [`Q`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#Q) | [Platform Highlights](https://developer.android.com/about/versions/10/features) |
-| [Android 9](https://developer.android.com/about/versions/pie) | [28](https://developer.android.com/sdk/api_diff/28/changes "Diff Report") | [`P`](https://developer.android.com/reference/android/os/Build.VERSION_CODES#P) | [Platform Highlights](https://developer.android.com/about/versions/pie/android-9.0) |
-| [Android 8.1](https://developer.android.com/about/versions/oreo/android-8.1) | [27](https://developer.android.com/sdk/api_diff/27/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#O_MR1` | [Platform Highlights](https://developer.android.com/about/versions/oreo/android-8.1) |
-| [Android 8.0](https://developer.android.com/about/versions/oreo) | [26](https://developer.android.com/sdk/api_diff/26/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#O` | [Platform Highlights](https://developer.android.com/about/versions/oreo/android-8.0) |
-| [Android 7.1.1 Android 7.1](https://developer.android.com/about/versions/nougat/android-7.1) | [25](https://developer.android.com/sdk/api_diff/25/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#N_MR1` | [Platform Highlights](https://developer.android.com/about/versions/nougat) |
-| [Android 7.0](https://developer.android.com/about/versions/nougat/android-7.0) | [24](https://developer.android.com/sdk/api_diff/24/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#N` | [Platform Highlights](https://developer.android.com/about/versions/nougat) |
-| [Android 6.0](https://developer.android.com/about/versions/marshmallow/android-6.0) | [23](https://developer.android.com/sdk/api_diff/23/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#M` | [Platform Highlights](https://developer.android.com/about/versions/marshmallow) |
-| [Android 5.1](https://developer.android.com/about/versions/android-5.1) | [22](https://developer.android.com/sdk/api_diff/22/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#LOLLIPOP_MR1` | [Platform Highlights](https://developer.android.com/about/versions/lollipop) |
-| [Android 5.0](https://developer.android.com/about/versions/android-5.0) | [21](https://developer.android.com/sdk/api_diff/21/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#LOLLIPOP` | [Platform Highlights](https://developer.android.com/about/versions/lollipop) |
-| Android 4.4W | [20](https://developer.android.com/sdk/api_diff/20/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#KITKAT_WATCH` | KitKat for Wearables Only |
-| [Android 4.4](https://developer.android.com/about/versions/android-4.4) | [19](https://developer.android.com/sdk/api_diff/19/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#KITKAT` | [Platform Highlights](https://developer.android.com/about/versions/kitkat) |
-| [Android 4.3](https://developer.android.com/about/versions/android-4.3) | [18](https://developer.android.com/sdk/api_diff/18/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#JELLY_BEAN_MR2` | [Platform Highlights](https://developer.android.com/about/versions/jelly-bean) |
-| [Android 4.2, 4.2.2](https://developer.android.com/about/versions/android-4.2) | [17](https://developer.android.com/sdk/api_diff/17/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#JELLY_BEAN_MR1` | [Platform Highlights](https://developer.android.com/about/versions/jelly-bean#android-42) |
-| [Android 4.1, 4.1.1](https://developer.android.com/about/versions/android-4.1) | [16](https://developer.android.com/sdk/api_diff/16/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#JELLY_BEAN` | [Platform Highlights](https://developer.android.com/about/versions/jelly-bean#android-41) |
-| [Android 4.0.3, 4.0.4](https://developer.android.com/about/versions/android-4.0.3) | [15](https://developer.android.com/sdk/api_diff/15/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#ICE_CREAM_SANDWICH_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-4.0-highlights) |
-| [Android 4.0, 4.0.1, 4.0.2](https://developer.android.com/about/versions/android-4.0) | [14](https://developer.android.com/sdk/api_diff/14/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#ICE_CREAM_SANDWICH` | [Platform Highlights](https://developer.android.com/about/versions/android-4.0-highlights) |
-| [Android 3.2](https://developer.android.com/about/versions/android-3.2) | [13](https://developer.android.com/sdk/api_diff/13/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#HONEYCOMB_MR2` |   |
-| [Android 3.1.x](https://developer.android.com/about/versions/android-3.1) | [12](https://developer.android.com/sdk/api_diff/12/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#HONEYCOMB_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-3.1-highlights) |
-| [Android 3.0.x](https://developer.android.com/about/versions/android-3.0) | [11](https://developer.android.com/sdk/api_diff/11/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#HONEYCOMB` | [Platform Highlights](https://developer.android.com/about/versions/android-3.0-highlights) |
-| [Android 2.3.4 Android 2.3.3](https://developer.android.com/about/versions/android-2.3.3) | [10](https://developer.android.com/sdk/api_diff/10/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#GINGERBREAD_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-2.3-highlights) |
-| [Android 2.3.2 Android 2.3.1 Android 2.3](https://developer.android.com/about/versions/android-2.3) | [9](https://developer.android.com/sdk/api_diff/9/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#GINGERBREAD` | [Platform Highlights](https://developer.android.com/about/versions/android-2.3-highlights) |
-| [Android 2.2.x](https://developer.android.com/about/versions/android-2.2) | [8](https://developer.android.com/sdk/api_diff/8/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#FROYO` | [Platform Highlights](https://developer.android.com/about/versions/android-2.2-highlights) |
-| [Android 2.1.x](https://developer.android.com/about/versions/android-2.1) | [7](https://developer.android.com/sdk/api_diff/7/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#ECLAIR_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-2.0-highlights) |
-| [Android 2.0.1](https://developer.android.com/about/versions/android-2.0.1) | [6](https://developer.android.com/sdk/api_diff/6/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#ECLAIR_0_1` | [Platform Highlights](https://developer.android.com/about/versions/android-2.0-highlights) |
-| [Android 2.0](https://developer.android.com/about/versions/android-2.0) | [5](https://developer.android.com/sdk/api_diff/5/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#ECLAIR` | [Platform Highlights](https://developer.android.com/about/versions/android-2.0-highlights) |
-| [Android 1.6](https://developer.android.com/about/versions/android-1.6) | [4](https://developer.android.com/sdk/api_diff/4/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#DONUT` | [Platform Highlights](https://developer.android.com/about/versions/android-1.6-highlights) |
-| [Android 1.5](https://developer.android.com/about/versions/android-1.5) | [3](https://developer.android.com/sdk/api_diff/3/changes "Diff Report") | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#CUPCAKE` | [Platform Highlights](https://developer.android.com/about/versions/android-1.5-highlights) |
-| [Android 1.1](https://developer.android.com/about/versions/android-1.1) | 2 | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#BASE_1_1` |   |
-| Android 1.0 | 1 | `https://developer.android.com/reference/android/os/Build.VERSION_CODES#BASE` |   |
+| [Android 17](https://developer.android.com/about/versions/17) | [37](https://developer.android.com/sdk/api_diff/37/changes "Diff Report") | [`CINNAMON_BUN`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#CINNAMON_BUN) | [Platform Highlights](https://developer.android.com/about/versions/17/summary.md.txt) |
+| [Android 16](https://developer.android.com/about/versions/16) | [36](https://developer.android.com/sdk/api_diff/36/changes "Diff Report") | [`BAKLAVA`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#BAKLAVA) | [Platform Highlights](https://developer.android.com/about/versions/16/summary.md.txt) |
+| [Android 15](https://developer.android.com/about/versions/15) | [35](https://developer.android.com/sdk/api_diff/35/changes "Diff Report") | [`VANILLA_ICE_CREAM`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#VANILLA_ICE_CREAM) | [Platform Highlights](https://developer.android.com/about/versions/15/summary.md.txt) |
+| [Android 14](https://developer.android.com/about/versions/14) | [34](https://developer.android.com/sdk/api_diff/34/changes "Diff Report") | [`UPSIDE_DOWN_CAKE`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#UPSIDE_DOWN_CAKE) | [Platform Highlights](https://developer.android.com/about/versions/14/summary.md.txt) |
+| [Android 13](https://developer.android.com/about/versions/13) | [33](https://developer.android.com/sdk/api_diff/33/changes "Diff Report") | [`TIRAMISU`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#TIRAMISU) | [Platform Highlights](https://developer.android.com/about/versions/13/summary.md.txt) |
+| [Android 12](https://developer.android.com/about/versions/12) | [32](https://developer.android.com/sdk/api_diff/32/changes "Diff Report") | [`S_V2`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#S_V2) | [Platform Highlights](https://developer.android.com/about/versions/12/12L/summary.md.txt) |
+| [Android 12](https://developer.android.com/about/versions/12) | [31](https://developer.android.com/sdk/api_diff/31/changes "Diff Report") | [`S`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#S) | [Platform Highlights](https://developer.android.com/about/versions/12/features.md.txt) |
+| [Android 11](https://developer.android.com/about/versions/11) | [30](https://developer.android.com/sdk/api_diff/30/changes "Diff Report") | [`R`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#R) | [Platform Highlights](https://developer.android.com/about/versions/11/features.md.txt) |
+| [Android 10](https://developer.android.com/about/versions/10) | [29](https://developer.android.com/sdk/api_diff/29/changes "Diff Report") | [`Q`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#Q) | [Platform Highlights](https://developer.android.com/about/versions/10/features.md.txt) |
+| [Android 9](https://developer.android.com/about/versions/pie) | [28](https://developer.android.com/sdk/api_diff/28/changes "Diff Report") | [`P`](https://developer.android.com/reference/android/os/Build.VERSION_CODES.md.txt#P) | [Platform Highlights](https://developer.android.com/about/versions/pie/android-9.0.md.txt) |
+| [Android 8.1](https://developer.android.com/about/versions/oreo/android-8.1.md.txt) | [27](https://developer.android.com/sdk/api_diff/27/changes "Diff Report") | `O_MR1` | [Platform Highlights](https://developer.android.com/about/versions/oreo/android-8.1.md.txt) |
+| [Android 8.0](https://developer.android.com/about/versions/oreo) | [26](https://developer.android.com/sdk/api_diff/26/changes "Diff Report") | `O` | [Platform Highlights](https://developer.android.com/about/versions/oreo/android-8.0.md.txt) |
+| [Android 7.1.1 Android 7.1](https://developer.android.com/about/versions/nougat/android-7.1.md.txt) | [25](https://developer.android.com/sdk/api_diff/25/changes "Diff Report") | `N_MR1` | [Platform Highlights](https://developer.android.com/about/versions/nougat.md.txt) |
+| [Android 7.0](https://developer.android.com/about/versions/nougat/android-7.0.md.txt) | [24](https://developer.android.com/sdk/api_diff/24/changes "Diff Report") | `N` | [Platform Highlights](https://developer.android.com/about/versions/nougat.md.txt) |
+| [Android 6.0](https://developer.android.com/about/versions/marshmallow/android-6.0.md.txt) | [23](https://developer.android.com/sdk/api_diff/23/changes "Diff Report") | `M` | [Platform Highlights](https://developer.android.com/about/versions/marshmallow.md.txt) |
+| [Android 5.1](https://developer.android.com/about/versions/lollipop/android-5.1.md.txt) | [22](https://developer.android.com/sdk/api_diff/22/changes "Diff Report") | `LOLLIPOP_MR1` | [Platform Highlights](https://developer.android.com/about/versions/lollipop.md.txt) |
+| [Android 5.0](https://developer.android.com/about/versions/lollipop/android-5.0.md.txt) | [21](https://developer.android.com/sdk/api_diff/21/changes "Diff Report") | `LOLLIPOP` | [Platform Highlights](https://developer.android.com/about/versions/lollipop.md.txt) |
+| Android 4.4W | [20](https://developer.android.com/sdk/api_diff/20/changes "Diff Report") | `KITKAT_WATCH` | KitKat for Wearables Only |
+| [Android 4.4](https://developer.android.com/about/versions/kitkat/android-4.4.md.txt) | [19](https://developer.android.com/sdk/api_diff/19/changes "Diff Report") | `KITKAT` | [Platform Highlights](https://developer.android.com/about/versions/kitkat.md.txt) |
+| [Android 4.3](https://developer.android.com/about/versions/android-4.3.md.txt) | [18](https://developer.android.com/sdk/api_diff/18/changes "Diff Report") | `JELLY_BEAN_MR2` | [Platform Highlights](https://developer.android.com/about/versions/jelly-bean.md.txt) |
+| [Android 4.2, 4.2.2](https://developer.android.com/about/versions/android-4.2.md.txt) | [17](https://developer.android.com/sdk/api_diff/17/changes "Diff Report") | `JELLY_BEAN_MR1` | [Platform Highlights](https://developer.android.com/about/versions/jelly-bean.md.txt#android-42) |
+| [Android 4.1, 4.1.1](https://developer.android.com/about/versions/android-4.1.md.txt) | [16](https://developer.android.com/sdk/api_diff/16/changes "Diff Report") | `JELLY_BEAN` | [Platform Highlights](https://developer.android.com/about/versions/jelly-bean.md.txt#android-41) |
+| [Android 4.0.3, 4.0.4](https://developer.android.com/about/versions/android-4.0.3.md.txt) | [15](https://developer.android.com/sdk/api_diff/15/changes "Diff Report") | `ICE_CREAM_SANDWICH_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-4.0-highlights.md.txt) |
+| [Android 4.0, 4.0.1, 4.0.2](https://developer.android.com/about/versions/android-4.0.md.txt) | [14](https://developer.android.com/sdk/api_diff/14/changes "Diff Report") | `ICE_CREAM_SANDWICH` | [Platform Highlights](https://developer.android.com/about/versions/android-4.0-highlights.md.txt) |
+| [Android 3.2](https://developer.android.com/about/versions/android-3.2.md.txt) | [13](https://developer.android.com/sdk/api_diff/13/changes "Diff Report") | `HONEYCOMB_MR2` |   |
+| [Android 3.1.x](https://developer.android.com/about/versions/android-3.1.md.txt) | [12](https://developer.android.com/sdk/api_diff/12/changes "Diff Report") | `HONEYCOMB_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-3.1-highlights.md.txt) |
+| [Android 3.0.x](https://developer.android.com/about/versions/android-3.0.md.txt) | [11](https://developer.android.com/sdk/api_diff/11/changes "Diff Report") | `HONEYCOMB` | [Platform Highlights](https://developer.android.com/about/versions/android-3.0-highlights.md.txt) |
+| [Android 2.3.4 Android 2.3.3](https://developer.android.com/about/versions/android-2.3.3.md.txt) | [10](https://developer.android.com/sdk/api_diff/10/changes "Diff Report") | `GINGERBREAD_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-2.3-highlights.md.txt) |
+| [Android 2.3.2 Android 2.3.1 Android 2.3](https://developer.android.com/about/versions/android-2.3.md.txt) | [9](https://developer.android.com/sdk/api_diff/9/changes "Diff Report") | `GINGERBREAD` | [Platform Highlights](https://developer.android.com/about/versions/android-2.3-highlights.md.txt) |
+| [Android 2.2.x](https://developer.android.com/about/versions/android-2.2.md.txt) | [8](https://developer.android.com/sdk/api_diff/8/changes "Diff Report") | `FROYO` | [Platform Highlights](https://developer.android.com/about/versions/android-2.2-highlights.md.txt) |
+| [Android 2.1.x](https://developer.android.com/about/versions/android-2.1.md.txt) | [7](https://developer.android.com/sdk/api_diff/7/changes "Diff Report") | `ECLAIR_MR1` | [Platform Highlights](https://developer.android.com/about/versions/android-2.0-highlights.md.txt) |
+| [Android 2.0.1](https://developer.android.com/about/versions/android-2.0.1.md.txt) | [6](https://developer.android.com/sdk/api_diff/6/changes "Diff Report") | `ECLAIR_0_1` | [Platform Highlights](https://developer.android.com/about/versions/android-2.0-highlights.md.txt) |
+| [Android 2.0](https://developer.android.com/about/versions/android-2.0.md.txt) | [5](https://developer.android.com/sdk/api_diff/5/changes "Diff Report") | `ECLAIR` | [Platform Highlights](https://developer.android.com/about/versions/android-2.0-highlights.md.txt) |
+| [Android 1.6](https://developer.android.com/about/versions/android-1.6.md.txt) | [4](https://developer.android.com/sdk/api_diff/4/changes "Diff Report") | `DONUT` | [Platform Highlights](https://developer.android.com/about/versions/android-1.6-highlights.md.txt) |
+| [Android 1.5](https://developer.android.com/about/versions/android-1.5.md.txt) | [3](https://developer.android.com/sdk/api_diff/3/changes "Diff Report") | `CUPCAKE` | [Platform Highlights](https://developer.android.com/about/versions/android-1.5-highlights.md.txt) |
+| [Android 1.1](https://developer.android.com/about/versions/android-1.1.md.txt) | 2 | `BASE_1_1` |   |
+| Android 1.0 | 1 | `BASE` |   |
 
 ### APIs under development
 
@@ -224,7 +224,7 @@ number. This label applies to both "Added in" and "Deprecated in" notices until
 the SDK reaches platform stability and receives a final major or minor API
 level. APIs under development have the following characteristics:
 
-- **Pre-release preview status:** The API addition or deprecation is part of an active [Beta](https://developer.android.com/about/versions) or [Canary](https://developer.android.com/about/canary) preview SDK release before API level finalization.
+- **Pre-release preview status:** The API addition or deprecation is part of an active [Beta](https://developer.android.com/about/versions) or [Canary](https://developer.android.com/about/canary.md.txt) preview SDK release before API level finalization.
 - **No stability guarantee:** Unlike released APIs (which have a permanent API level and are backward-compatible across future releases), APIs under development might change signatures, be renamed, or be removed entirely between preview SDK releases.
 
 #### Check for APIs under development at runtime (`PREVIEW_SDK_INT`)
@@ -235,7 +235,7 @@ to guard calls to unreleased APIs. An API present in preview 1 might be
 modified or dropped in preview 2.
 
 Instead, apps experimenting with preview features must check the
-[`Build.VERSION.PREVIEW_SDK_INT`](https://developer.android.com/reference/android/os/Build.VERSION#PREVIEW_SDK_INT)
+[`Build.VERSION.PREVIEW_SDK_INT`](https://developer.android.com/reference/android/os/Build.VERSION.md.txt#PREVIEW_SDK_INT)
 value for strict equality (`==`) against the exact preview revision
 the app was compiled against:
 
@@ -261,7 +261,7 @@ they are designed to support. The element offers three key attributes:
 
 - `android:minSdkVersion`: the minimum API level on which the application is able to run. The default value is "1".
 - `android:targetSdkVersion`: the API level on which the application is designed to run. In some cases, this lets the application use manifest elements or behaviors defined in the target API level, rather than being restricted to using only those defined for the minimum API level.
-- `android:maxSdkVersion`: the maximum API level on which the application is able to run. **Important:** Read the [information about this attribute](https://developer.android.com/guide/topics/manifest/uses-sdk-element#maxsdk) on this page before using it.
+- `android:maxSdkVersion`: the maximum API level on which the application is able to run. **Important:** Read the [information about this attribute](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#maxsdk) on this page before using it.
 
 For example, to specify the minimum system API level that an application
 requires in order to run, the application includes in its manifest a
@@ -277,7 +277,7 @@ compares the values against its own internal API level. The system lets the
 installation begin only if these conditions are met:
 
 - If a `android:minSdkVersion` attribute is declared, its value is less than or equal to the system's API level integer. If not declared, the system assumes that the application requires API level 1.
-- If a `android:maxSdkVersion` attribute is declared, its value is equal to or greater than the system's API level integer. If not declared, the system assumes that the application has no maximum API level. Read the [description of this attribute](https://developer.android.com/guide/topics/manifest/uses-sdk-element#maxsdk) for more information about how the system handles it.
+- If a `android:maxSdkVersion` attribute is declared, its value is equal to or greater than the system's API level integer. If not declared, the system assumes that the application has no maximum API level. Read the [description of this attribute](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#maxsdk) for more information about how the system handles it.
 
 When declared in an application's manifest, a `<uses-sdk>`
 element might look like this:
@@ -405,7 +405,7 @@ also double-click the `android.bat` (Windows) or `android` (OS X/Linux) file.
 
 To run your application against different platform versions in the emulator,
 create an AVD for each platform version that you want to test. For more
-information about AVDs, see [Create and manage virtual devices](https://developer.android.com/tools/devices). If
+information about AVDs, see [Create and manage virtual devices](https://developer.android.com/studio/run/managing-avds.md.txt). If
 you are using a physical device for testing, make sure that you know the API level
 of the Android platform it runs. See the table in this document for
 a list of platform versions and their API levels.
@@ -440,5 +440,5 @@ content area on each documentation page. The API level for class members is
 specified in their detailed description headers, at the right margin. For
 pre-release API additions or deprecations that haven't reached platform
 stability, these locations display
-["API under development"](https://developer.android.com/guide/topics/manifest/uses-sdk-element#apis-under-development) instead of an API
+["API under development"](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#apis-under-development) instead of an API
 level number.

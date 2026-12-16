@@ -4,6 +4,8 @@ url: https://developer.android.com/tools/adb
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/tools/llms.txt
+
 Android Debug Bridge (`adb`) is a versatile command-line tool that lets you communicate with a
 device. The `adb` command facilitates a variety of device actions, such as installing and
 debugging apps. `adb` provides access to a Unix shell that you can use to run a variety
@@ -14,23 +16,23 @@ of commands on a device. It is a client-server program that includes three compo
 - **A server**, which manages communication between the client and the daemon. The server runs as a background process on your development machine.
 
 `adb` is included in the Android SDK Platform Tools package. Download this
-package with the [SDK Manager](https://developer.android.com/studio/intro/update#sdk-manager), which installs
+package with the [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager), which installs
 it at `android_sdk/platform-tools/`. If you want the standalone Android SDK
 Platform Tools package, [download it here](https://developer.android.com/studio/releases/platform-tools).
 
 For information on connecting a device for use over `adb`, including how to use the Connection
 Assistant to troubleshoot common problems, see
-[Run apps on a hardware device](https://developer.android.com/studio/run/device).
+[Run apps on a hardware device](https://developer.android.com/studio/run/device.md.txt).
 
 ## Android CLI
 
-[Download the Android CLI](https://developer.android.com/tools/agents)
+[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
 
 ### Try Android CLI to communicate with a device
 
-Try [Android CLI](https://developer.android.com/tools/agents) if you're not using Android Studio or prefer to do things from the command line.  
+Try [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
 
-For example, use the [`android run`](https://developer.android.com/tools/agents/android-cli/commands/run) or [`screen capture`](https://developer.android.com/tools/agents/android-cli/commands/screen_capture) commands when you need to deploy and interact with an app on a device from the command line.
+For example, use the [`android run`](https://developer.android.com/tools/agents/android-cli/commands/run.md.txt) or [`screen capture`](https://developer.android.com/tools/agents/android-cli/commands/screen_capture.md.txt) commands when you need to deploy and interact with an app on a device from the command line.
 
     android [install|run|screen capture|layout]
 
@@ -91,13 +93,13 @@ that USB debugging and other adb commands cannot be executed unless you're able 
 device and acknowledge the dialog.
 
 For more information about connecting to a device over USB, read
-[Run apps on a hardware device](https://developer.android.com/studio/run/device).
+[Run apps on a hardware device](https://developer.android.com/studio/run/device.md.txt).
 
 ## Connect to a device over Wi-Fi
 
 **Note:** The instructions below do not apply to Wear devices running
 Android 11 (API level 30). See the guide to
-[debugging a Wear OS app](https://developer.android.com/training/wearables/get-started/debugging#wifi-debugging) for
+[debugging a Wear OS app](https://developer.android.com/training/wearables/get-started/debugging.md.txt#wifi-debugging) for
 more information.
 
 Android 11 (API level 30) and higher support deploying and debugging your app wirelessly from
@@ -106,7 +108,7 @@ app to multiple remote devices without ever needing to physically connect your d
 USB. This eliminates the need to deal with common USB connection issues, such as driver
 installation.
 
-Android 17, alongside [adb 37.0.0](https://developer.android.com/tools/releases/platform-tools) introduces
+Android 17, alongside [adb 37.0.0](https://developer.android.com/tools/releases/platform-tools.md.txt) introduces
 adb Wi-Fi 2.0 which solves many of the usability issues with the previous version. Notably, the
 device will automatically connect to the workstation when the device connects to a wireless
 debugging trusted network.
@@ -121,7 +123,7 @@ Before you begin using wireless debugging, do the following:
   Android version](https://support.google.com/android/answer/7680439).
 
 - On your workstation, update to the latest version of the
-  [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools).
+  [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools.md.txt).
 
 To use wireless debugging, you must pair your device to your workstation using a QR code or a
 pairing code. Your workstation and device must be connected to the same wireless network. To
@@ -132,7 +134,7 @@ once. The device will remain paired with your workstation until you explicitly f
 revoke adb debugging authorizations on your device.
 The device and the workstation will automatically connect when they are on the same network.
 
-1. [Enable developer options](https://developer.android.com/studio/debug/dev-options#enable)
+1. [Enable developer options](https://developer.android.com/studio/debug/dev-options.md.txt#enable)
    on your device.
 
 2. On your device, tap **Wireless debugging**:
@@ -146,7 +148,7 @@ The device and the workstation will automatically connect when they are on the s
    a Google Pixel phone showing the Wireless debugging systems setting.](https://developer.android.com/static/studio/images/run/adb_wifi-wireless_debugging_setting.png) **Figure 2.** The **Wireless debugging** setting on a Google Pixel phone.
 
    **Note:** Android Studio users can pair their device with a QR code, select **Pair device with QR code** and scan the
-   QR code obtained from the [Pair devices over Wi-Fi dialog](https://developer.android.com/studio/run/device#wireless)
+   QR code obtained from the [Pair devices over Wi-Fi dialog](https://developer.android.com/studio/run/device.md.txt#wireless)
    in Android Studio.
 4. On your device, select **Pair using pairing code** and
    take note of the IP address, port number, and pairing code displayed on the device.
@@ -161,7 +163,7 @@ The device and the workstation will automatically connect when they are on the s
 
    ![Screenshot of
    pairing on the command line.](https://developer.android.com/static/studio/images/run/adb_wifi-cmd_line_pairing.png) **Figure 3.** A message indicates that your device has been successfully paired.
-8. After your device is paired, [verify that your device is connected.](https://developer.android.com/tools/adb#devicestatus)
+8. After your device is paired, [verify that your device is connected.](https://developer.android.com/tools/adb.md.txt#devicestatus)
    You can now use your device wirelessly similar to how you would with a USB connection.
 
    To unpair your workstation, navigate to **Wireless debugging** on your device.
@@ -169,7 +171,7 @@ The device and the workstation will automatically connect when they are on the s
    Alternatively, you can click the **Revoke adb debugging authorizations** on your device
    Settings page to unapair your workstation and all other previously paired workstations.
 9. If you want to quickly turn on and off wireless debugging, you can use the
-   [Quick settings developer tiles](https://developer.android.com/studio/debug/dev-options#general) for
+   [Quick settings developer tiles](https://developer.android.com/studio/debug/dev-options.md.txt#general) for
    **Wireless debugging** , found in **Developer Options** \> **Quick settings developer
    tiles**.
 
@@ -184,7 +186,7 @@ troubleshooting steps to resolve the issue.
 #### Check whether your workstation and device meet the prerequisites
 
 Check that the workstation and device meet the prerequisites listed at the
-[beginning of this section](https://developer.android.com/tools/adb#wireless-adb-android-11).
+[beginning of this section](https://developer.android.com/tools/adb.md.txt#wireless-adb-android-11).
 
 #### Check whether the adb setup on your workstation is correct
 
@@ -192,7 +194,7 @@ Check that the workstation and device meet the prerequisites listed at the
 To verify that your ADB setup on your workstation is correct, open a terminal on your
 workstation and enter `adb server-status`. Verify that the output shows the following:
 
-- **`version: "37.0.0"` or higher:** If this is not the case, download the latest version of the [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools).
+- **`version: "37.0.0"` or higher:** If this is not the case, download the latest version of the [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools.md.txt).
 - **`mdns_enabled: true`** : If this is set to `false`, then adb won't be able to automatically discover devices on your network. To resolve this issue, you must set the `ADB_MDNS` environment variable to `1` and then restart the adb server by running `adb kill-server` and then `adb start-server`.
 - **`mdns_backend: LIBADBMDNS`** : If this is not the case, then adb is using an obsolete library to automatically discover devices on your network. To resolve this issue, you must set the `ADB_MDNS_OPENSCREEN` environment variable to `0` and then restart the adb server by running `adb kill-server` and then `adb start-server`.
 
@@ -202,7 +204,7 @@ adb relies on mDNS to automatically discover and connect to paired devices.
 To check whether your network supports mDNS, do the following:
 
 1. On your device, enable wireless debugging as described in the
-   [Connect to a device over Wi-Fi](https://developer.android.com/tools/adb#wireless-adb-android-11) section.
+   [Connect to a device over Wi-Fi](https://developer.android.com/tools/adb.md.txt#wireless-adb-android-11) section.
 
 2. On your workstation, open a terminal and enter `adb mdns track-services --proto-text`.
 
@@ -237,7 +239,7 @@ ADB Wi-Fi 2.0 is supported on Android 17 and higher.
 To check whether your device supports ADB Wi-Fi 2.0, do the following:
 
 1. On your device, enable wireless debugging as described in the
-   [Connect to a device over Wi-Fi](https://developer.android.com/tools/adb#wireless-adb-android-11) section.
+   [Connect to a device over Wi-Fi](https://developer.android.com/tools/adb.md.txt#wireless-adb-android-11) section.
 
 2. On your workstation, open a terminal and enter `adb mdns track-services --proto-text`.
 
@@ -252,7 +254,7 @@ If you are still having issues connecting to your device wirelessly, you can rep
 
 Please ensure that you provide the following information in your report:
 
-- **The logs from your device:** Reproduce the issue and attach the [device logs](https://developer.android.com/studio/debug/bug-report)
+- **The logs from your device:** Reproduce the issue and attach the [device logs](https://developer.android.com/studio/debug/bug-report.md.txt)
 - **The logs from adb on your workstation:**
   1. **Set the environment variable** `ADB_TRACE=all`.
   2. **Restart the adb server** by running `adb kill-server` and then `adb start-server`.
@@ -268,7 +270,7 @@ higher), the caveat being that it also involves an \*initial\* connection over p
 
 **Note:** The following instructions do not apply to Wear devices
 running Android 10 (API level 29) or lower. See the guide about
-[debugging a Wear OS app](https://developer.android.com/training/wearables/get-started/debugging#wifi-debugging) for
+[debugging a Wear OS app](https://developer.android.com/training/wearables/get-started/debugging.md.txt#wifi-debugging) for
 more information.
 
 `adb` usually communicates with the device over USB, but you can also use
@@ -459,14 +461,14 @@ adb install path_to_apk
 
 You must use the `-t` option with the `install`
 command when you install a test APK. For more information,
-see [`-t`](https://developer.android.com/tools/adb#-t-option).
+see [`-t`](https://developer.android.com/tools/adb.md.txt#-t-option).
 
 To install multiple APKs use `install-multiple`. This is useful if you download all
 the APKs for a specific device for your app from the Play Console and want to install them on an
 emulator or physical device.
 
 For more information about how to create an APK file that you can install on an emulator/device
-instance, see [Build and run your app](https://developer.android.com/studio/run).
+instance, see [Build and run your app](https://developer.android.com/studio/run.md.txt).
 
 **Note:** If you are using Android Studio, you do not need to use
 `adb` directly to install your app on the emulator or device. Instead, Android Studio
@@ -626,13 +628,13 @@ adb shell am start -a android.intent.action.VIEW
 
 | Command | Description |
 |---|---|
-| `start [options] intent` | Start an `https://developer.android.com/reference/android/app/Activity` specified by `intent`. See the [Specification for intent arguments](https://developer.android.com/tools/adb#IntentSpec). Options are: - `-D`: Enable debugging. - `-W`: Wait for launch to complete. - `--start-profiler file`: Start profiler and send results to `file`. - `-P file`: Like `--start-profiler`, but profiling stops when the app goes idle. - `-R count`: Repeat the activity launch `count` times. Prior to each repeat, the top activity will be finished. - `-S`: Force stop the target app before starting the activity. - `--opengl-trace`: Enable tracing of OpenGL functions. - `--user user_id | current`: Specify which user to run as; if not specified, then run as the current user. - `--debug-link`: (Android 17 and higher) Diagnose URL and intent resolution for app links, printing matched manifest intent filters and Dynamic App Link rules. |
-| ` startservice [options] intent ` | Start the `https://developer.android.com/reference/android/app/Service` specified by `intent`. See the [Specification for intent arguments](https://developer.android.com/tools/adb#IntentSpec). Options are: - `--user user_id | current`: Specify which user to run as. If not specified, then run as the current user. |
+| `start [options] intent` | Start an `Activity` specified by `intent`. See the [Specification for intent arguments](https://developer.android.com/tools/adb.md.txt#IntentSpec). Options are: - `-D`: Enable debugging. - `-W`: Wait for launch to complete. - `--start-profiler file`: Start profiler and send results to `file`. - `-P file`: Like `--start-profiler`, but profiling stops when the app goes idle. - `-R count`: Repeat the activity launch `count` times. Prior to each repeat, the top activity will be finished. - `-S`: Force stop the target app before starting the activity. - `--opengl-trace`: Enable tracing of OpenGL functions. - `--user user_id | current`: Specify which user to run as; if not specified, then run as the current user. - `--debug-link`: (Android 17 and higher) Diagnose URL and intent resolution for app links, printing matched manifest intent filters and Dynamic App Link rules. |
+| ` startservice [options] intent ` | Start the `Service` specified by `intent`. See the [Specification for intent arguments](https://developer.android.com/tools/adb.md.txt#IntentSpec). Options are: - `--user user_id | current`: Specify which user to run as. If not specified, then run as the current user. |
 | ` force-stop package ` | Force-stop everything associated with `package`. |
 | ` kill [options] package ` | Kill all processes associated with `package`. This command kills only processes that are safe to kill and that will not impact the user experience. Options are: - `--user user_id | all | current`: Specify which user's processes to kill. If not specified, then kill all users' processes. |
 | ` kill-all ` | Kill all background processes. |
-| ` broadcast [options] intent ` | Issue a broadcast intent. See the [Specification for intent arguments](https://developer.android.com/tools/adb#IntentSpec). Options are: - `[--user user_id | all | current]`: Specify which user to send to. If not specified, then send to all users. |
-| ` instrument [options] component ` | Start monitoring with an `https://developer.android.com/reference/android/app/Instrumentation` instance. Typically the target `component` is the form `test_package/runner_class`. Options are: - `-r`: Print raw results (otherwise decode `report_key_streamresult`). Use with `[-e perf true]` to generate raw output for performance measurements. - `-e name value`: Set argument `name` to `value`. For test runners a common form is ` -e testrunner_flag value[,value...]`. - `-p file`: Write profiling data to `file`. - `-w`: Wait for instrumentation to finish before returning. Required for test runners. - `--no-window-animation`: Turn off window animations while running. - `--user user_id | current`: Specify which user instrumentation runs in. If not specified, run in the current user. |
+| ` broadcast [options] intent ` | Issue a broadcast intent. See the [Specification for intent arguments](https://developer.android.com/tools/adb.md.txt#IntentSpec). Options are: - `[--user user_id | all | current]`: Specify which user to send to. If not specified, then send to all users. |
+| ` instrument [options] component ` | Start monitoring with an `Instrumentation` instance. Typically the target `component` is the form `test_package/runner_class`. Options are: - `-r`: Print raw results (otherwise decode `report_key_streamresult`). Use with `[-e perf true]` to generate raw output for performance measurements. - `-e name value`: Set argument `name` to `value`. For test runners a common form is ` -e testrunner_flag value[,value...]`. - `-p file`: Write profiling data to `file`. - `-w`: Wait for instrumentation to finish before returning. Required for test runners. - `--no-window-animation`: Turn off window animations while running. - `--user user_id | current`: Specify which user instrumentation runs in. If not specified, run in the current user. |
 | ` profile start process file ` | Start profiler on `process`, write results to `file`. |
 | ` profile stop process ` | Stop profiler on `process`. |
 | ` dumpheap [options] process file ` | Dump the heap of `process`, write to `file`. Options are: - `--user [user_id | current]`: When supplying a process name, specify the user of the process to dump. If not specified, the current user is used. - `-b [| png | jpg | webp]`: Dump bitmaps from graphics memory (API level 35 and above). Optionally specify the format to dump in (PNG by default). - `-n`: Dump native heap instead of managed heap. |
@@ -643,9 +645,9 @@ adb shell am start -a android.intent.action.VIEW
 | ` screen-compat {on | off} package ` | Control [screen compatibility](https://developer.android.com/guide/practices/screen-compat-mode) mode of `package`. |
 | ` display-size [reset | widthxheight] ` | Override device display size. This command is helpful for testing your app across different screen sizes by mimicking a small screen resolution using a device with a large screen, and vice versa. Example: `am display-size 1280x800` |
 | ` display-density dpi ` | Override device display density. This command is helpful for testing your app across different screen densities by mimicking a high-density screen environment using a low-density screen, and vice versa. Example: `am display-density 480` |
-| ` to-uri intent ` | Print the given intent specification as a URI. See the [Specification for intent arguments](https://developer.android.com/tools/adb#IntentSpec). |
-| ` to-intent-uri intent ` | Print the given intent specification as an `intent:` URI. See the [Specification for intent arguments](https://developer.android.com/tools/adb#IntentSpec). |
-| ` memory-limiter subcommand [options] ` | Adjust or disable the [memory limits imposed on devices running Android 17 and higher](https://developer.android.com/about/versions/17/behavior-changes-all#app-memory-limits). Has no effect on devices running Android 16 and lower. Subcommands are: - `ignore uid|none|all`: Instructs the memory limiter to ignore some or all processes. Passing a UID (Android User ID) instructs the memory limiter to ignore enforcement on all processes associated with that UID. You can also pass `all` (ignore all apps) or `none` (do not ignore any apps). Passing `none` overrides any previous calls to `am memory-limiter ignore`. If you instruct the memory limiter to ignore a UID, you can still apply a manual memory limit to a process within the app by calling `am memory-limiter manual`. - `manual pid limit|max|none`: Instructs the system to impose a memory constraint on the process with the specified PID (Process ID). The memory constraint is specified as an integer number of MB; for example, passing 30 specifies that the process is limited to 30 MB of memory. Passing `max` removes all memory limits on that process. Passing `none` removes any manual limits set on the process, restoring the system's default limit (if any). - `status`: Reports the current status of the memory limiter. The status includes the memory limits imposed on visible and non-visible processes. |
+| ` to-uri intent ` | Print the given intent specification as a URI. See the [Specification for intent arguments](https://developer.android.com/tools/adb.md.txt#IntentSpec). |
+| ` to-intent-uri intent ` | Print the given intent specification as an `intent:` URI. See the [Specification for intent arguments](https://developer.android.com/tools/adb.md.txt#IntentSpec). |
+| ` memory-limiter subcommand [options] ` | Adjust or disable the [memory limits imposed on devices running Android 17 and higher](https://developer.android.com/about/versions/17/behavior-changes-all.md.txt#app-memory-limits). Has no effect on devices running Android 16 and lower. Subcommands are: - `ignore uid|none|all`: Instructs the memory limiter to ignore some or all processes. Passing a UID (Android User ID) instructs the memory limiter to ignore enforcement on all processes associated with that UID. You can also pass `all` (ignore all apps) or `none` (do not ignore any apps). Passing `none` overrides any previous calls to `am memory-limiter ignore`. If you instruct the memory limiter to ignore a UID, you can still apply a manual memory limit to a process within the app by calling `am memory-limiter manual`. - `manual pid limit|max|none`: Instructs the system to impose a memory constraint on the process with the specified PID (Process ID). The memory constraint is specified as an integer number of MB; for example, passing 30 specifies that the process is limited to 30 MB of memory. Passing `max` removes all memory limits on that process. Passing `none` removes any manual limits set on the process, restoring the system's default limit (if any). - `status`: Reports the current status of the memory limiter. The status includes the memory limits imposed on visible and non-visible processes. |
 
 #### Specification for intent arguments
 
@@ -674,7 +676,7 @@ Show all
 
 `-f flags`
 :   Add flags to the intent, as supported by
-    `https://developer.android.com/reference/android/content/Intent#setFlags(int)`.
+    `setFlags()`.
 
 `--esn extra_key`
 :   Add a null extra. This option is not supported for URI intents.
@@ -699,7 +701,7 @@ Show all
 
 `--ecn extra_key extra_component_name_value`
 :   Add a component name, which is converted and passed as
-    a `https://developer.android.com/reference/android/content/ComponentName` object.
+    a `ComponentName` object.
 
 `--eia extra_key extra_int_value[,extra_int_value...]`
 :   Add an array of integers.
@@ -711,70 +713,70 @@ Show all
 :   Add an array of floats.
 
 `--grant-read-uri-permission`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION`.
+:   Include the flag `FLAG_GRANT_READ_URI_PERMISSION`.
 
 `--grant-write-uri-permission`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_WRITE_URI_PERMISSION`.
+:   Include the flag `FLAG_GRANT_WRITE_URI_PERMISSION`.
 
 `--debug-log-resolution`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_DEBUG_LOG_RESOLUTION`.
+:   Include the flag `FLAG_DEBUG_LOG_RESOLUTION`.
 
 `--exclude-stopped-packages`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_EXCLUDE_STOPPED_PACKAGES`.
+:   Include the flag `FLAG_EXCLUDE_STOPPED_PACKAGES`.
 
 `--include-stopped-packages`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_INCLUDE_STOPPED_PACKAGES`.
+:   Include the flag `FLAG_INCLUDE_STOPPED_PACKAGES`.
 
 `--activity-brought-to-front`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_BROUGHT_TO_FRONT`.
+:   Include the flag `FLAG_ACTIVITY_BROUGHT_TO_FRONT`.
 
 `--activity-clear-top`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_CLEAR_TOP`.
+:   Include the flag `FLAG_ACTIVITY_CLEAR_TOP`.
 
 `--activity-clear-when-task-reset`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET`.
+:   Include the flag `FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET`.
 
 `--activity-exclude-from-recents`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS`.
+:   Include the flag `FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS`.
 
 `--activity-launched-from-history`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY`.
+:   Include the flag `FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY`.
 
 `--activity-multiple-task`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_MULTIPLE_TASK`.
+:   Include the flag `FLAG_ACTIVITY_MULTIPLE_TASK`.
 
 `--activity-no-animation`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NO_ANIMATION`.
+:   Include the flag `FLAG_ACTIVITY_NO_ANIMATION`.
 
 `--activity-no-history`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NO_HISTORY`.
+:   Include the flag `FLAG_ACTIVITY_NO_HISTORY`.
 
 `--activity-no-user-action`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NO_USER_ACTION`.
+:   Include the flag `FLAG_ACTIVITY_NO_USER_ACTION`.
 
 `--activity-previous-is-top`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_PREVIOUS_IS_TOP`.
+:   Include the flag `FLAG_ACTIVITY_PREVIOUS_IS_TOP`.
 
 `--activity-reorder-to-front`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_REORDER_TO_FRONT`.
+:   Include the flag `FLAG_ACTIVITY_REORDER_TO_FRONT`.
 
 `--activity-reset-task-if-needed`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_RESET_TASK_IF_NEEDED`.
+:   Include the flag `FLAG_ACTIVITY_RESET_TASK_IF_NEEDED`.
 
 `--activity-single-top`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_SINGLE_TOP`.
+:   Include the flag `FLAG_ACTIVITY_SINGLE_TOP`.
 
 `--activity-clear-task`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_CLEAR_TASK`.
+:   Include the flag `FLAG_ACTIVITY_CLEAR_TASK`.
 
 `--activity-task-on-home`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_TASK_ON_HOME`.
+:   Include the flag `FLAG_ACTIVITY_TASK_ON_HOME`.
 
 `--receiver-registered-only`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_RECEIVER_REGISTERED_ONLY`.
+:   Include the flag `FLAG_RECEIVER_REGISTERED_ONLY`.
 
 `--receiver-replace-pending`
-:   Include the flag `https://developer.android.com/reference/android/content/Intent#FLAG_RECEIVER_REPLACE_PENDING`.
+:   Include the flag `FLAG_RECEIVER_REPLACE_PENDING`.
 
 `--selector`
 :   Requires the use of `-d` and `-t` options to set the intent data and
@@ -864,10 +866,10 @@ adb shell dpm command
 | `set-active-admin [options] component` | Sets <var translate="no">component</var> as active admin. Options are: - `--user user_id`: Specify the target user. You can also pass `--user current` to select the current user. |
 | `set-profile-owner [options] component` | Set <var translate="no">component</var> as active admin and its package as profile owner for an existing user. Options are: - `--user user_id`: Specify the target user. You can also pass `--user current` to select the current user. - `--name name`: Specify the human-readable organization name. |
 | `set-device-owner [options] component` | Set <var translate="no">component</var> as active admin and its package as device owner. Options are: - `--user user_id`: Specify the target user. You can also pass `--user current` to select the current user. - `--name name`: Specify the human-readable organization name. |
-| `remove-active-admin [options] component` | Disable an active admin. The app must declare `https://developer.android.com/guide/topics/manifest/application-element#testOnly` in the manifest. This command also removes device and profile owners. Options are: - `--user user_id`: Specify the target user. You can also pass `--user current` to select the current user. |
-| `clear-freeze-period-record` | Clear the device's record of previously set freeze periods for system OTA updates. This is useful to avoid the device scheduling restrictions when developing apps that manage freeze periods. See [Manage system updates](https://developer.android.com/work/dpc/system-updates#development_and_testing). Supported on devices running Android 9.0 (API level 28) and higher. |
-| `force-network-logs` | Force the system to make any existing network logs ready for retrieval by a DPC. If there are connection or DNS logs available, the DPC receives the `https://developer.android.com/reference/android/app/admin/DeviceAdminReceiver#onNetworkLogsAvailable(android.content.Context,%20android.content.Intent,%20long,%20int)` callback. See [Network activity logging](https://developer.android.com/work/dpc/logging#development_and_testing). This command is rate-limited. Supported on devices running Android 9.0 (API level 28) and higher. |
-| `force-security-logs` | Force the system to make any existing security logs available to the DPC. If there are logs available, the DPC receives the `https://developer.android.com/reference/android/app/admin/DeviceAdminReceiver#onSecurityLogsAvailable(android.content.Context,%20android.content.Intent)` callback. See [Log enterprise device activity](https://developer.android.com/work/dpc/security#log_enterprise_device_activity). This command is rate-limited. Supported on devices running Android 9.0 (API level 28) and higher. |
+| `remove-active-admin [options] component` | Disable an active admin. The app must declare `android:testOnly` in the manifest. This command also removes device and profile owners. Options are: - `--user user_id`: Specify the target user. You can also pass `--user current` to select the current user. |
+| `clear-freeze-period-record` | Clear the device's record of previously set freeze periods for system OTA updates. This is useful to avoid the device scheduling restrictions when developing apps that manage freeze periods. See [Manage system updates](https://developer.android.com/work/dpc/system-updates.md.txt#development_and_testing). Supported on devices running Android 9.0 (API level 28) and higher. |
+| `force-network-logs` | Force the system to make any existing network logs ready for retrieval by a DPC. If there are connection or DNS logs available, the DPC receives the `onNetworkLogsAvailable()` callback. See [Network activity logging](https://developer.android.com/work/dpc/logging.md.txt#development_and_testing). This command is rate-limited. Supported on devices running Android 9.0 (API level 28) and higher. |
+| `force-security-logs` | Force the system to make any existing security logs available to the DPC. If there are logs available, the DPC receives the `onSecurityLogsAvailable()` callback. See [Log enterprise device activity](https://developer.android.com/work/dpc/security.md.txt#log_enterprise_device_activity). This command is rate-limited. Supported on devices running Android 9.0 (API level 28) and higher. |
 
 ### Take a screenshot
 
@@ -1017,7 +1019,7 @@ Additionally, to help make it easier and more secure to keep testing your app, u
 
 If your app needs to detect and adapt to the default settings of the `testharness`
 command, use the
-[`ActivityManager.isRunningInUserTestHarness()`](https://developer.android.com/reference/android/app/ActivityManager#isRunningInUserTestHarness()).
+[`ActivityManager.isRunningInUserTestHarness()`](https://developer.android.com/reference/android/app/ActivityManager.md.txt#isRunningInUserTestHarness()).
 
 ### sqlite
 
@@ -1048,7 +1050,7 @@ only available when using `libusb` backend.
 
 You can choose a backend by using the `ADB_LIBUSB` environment variable.
 If it isn't set, adb uses its default backend. The default behavior varies among OS. Starting
-with [ADB v34](https://developer.android.com/tools/releases/platform-tools#revisions), the
+with [ADB v34](https://developer.android.com/tools/releases/platform-tools.md.txt#revisions), the
 `libusb` backend is used by default on all OS except Windows, where the native backend is
 used by default. If `ADB_LIBUSB` is
 set, it determines whether the native backend or `libusb` is used. See the

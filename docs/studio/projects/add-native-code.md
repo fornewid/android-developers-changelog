@@ -166,6 +166,6 @@ To add new C/C++ source files to an existing project, proceed as follows:
 
 <br />
 
-After you add new C/C++ files to you project, you still need to
+After you add new C/C++ files to your project, you still need to
 [configure CMake](https://developer.android.com/studio/projects/configure-cmake.md.txt) to include the files in
 your native library.

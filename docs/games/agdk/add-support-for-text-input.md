@@ -16,7 +16,7 @@ input.
 `GameTextInput` provides a straightforward API to show or hide the soft
 keyboard, set or get the currently-edited text, and receive notifications when
 the text is changed. This is not meant for fully-fledged text editor apps, but
-still provides selection and composing region support for typical uses cases in
+still provides selection and composing region support for typical use cases in
 games. Also, this library supports advanced
 [input method editor (IME)](https://developer.android.com/develop/ui/views/touch-and-input/creating-input-method.md.txt) features such as spell-checking,
 completions, and multi-key characters.

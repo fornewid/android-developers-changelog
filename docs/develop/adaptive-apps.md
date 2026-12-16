@@ -26,7 +26,7 @@ Create layouts that adapt to any screen or any app window size or orientation. M
 
 ### AI assistance and tooling
 
-Accelerate your adaptive app development with AI assistance in [Android Studio](https://developer.android.com/studio.md.txt), [Antigravity](https://antigravity.google/), and---standalone or in the terminal of your favorite IDE---[Android CLI](https://developer.android.com/tools/agents.md.txt). Test your app with the Android resizable virtual device emulator or a variety of form factor emulators to check the dynamic performance of your adaptive layouts. ![](http://developer.android.com/static/develop/adaptive-apps/images/quality-at-every-level.svg)
+Accelerate your adaptive app development with AI assistance in [Android Studio](https://developer.android.com/studio.md.txt), [Antigravity](https://antigravity.google/), and---standalone or in the terminal of your favorite IDE---[Android CLI](https://developer.android.com/cli.md.txt). Test your app with the Android resizable virtual device emulator or a variety of form factor emulators to check the dynamic performance of your adaptive layouts. ![](http://developer.android.com/static/develop/adaptive-apps/images/quality-at-every-level.svg)
 
 ### Quality at every level
 

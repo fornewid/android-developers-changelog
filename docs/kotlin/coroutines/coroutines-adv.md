@@ -70,7 +70,7 @@ To specify where the coroutines should run, Kotlin provides three dispatchers
 that you can use:
 
 - **Dispatchers.Main** - Use this dispatcher to run a coroutine on the main Android thread. This should be used only for interacting with the UI and performing quick work. Examples include calling `suspend` functions, running Android UI framework operations, and updating [`LiveData`](https://developer.android.com/topic/libraries/architecture/livedata.md.txt) objects.
-- **Dispatchers.IO** - This dispatcher is optimized to perform disk or network I/O outside of the main thread. Examples include using the [Room component](https://developer.android.com/topic/libraries/architecture/room), reading from or writing to files, and running any network operations.
+- **Dispatchers.IO** - This dispatcher is optimized to perform disk or network I/O outside of the main thread. Examples include using the [Room component](https://developer.android.com/training/data-storage/room.md.txt), reading from or writing to files, and running any network operations.
 - **Dispatchers.Default** - This dispatcher is optimized to perform CPU-intensive work outside of the main thread. Example use cases include sorting a list and parsing JSON.
 
 Continuing the previous example, you can use the dispatchers to re-define the
@@ -206,7 +206,7 @@ ongoing work (i.e. the running coroutines) can be cancelled by calling
 `scope.cancel()` at any point in time. In Android, some KTX libraries provide
 their own `CoroutineScope` for certain lifecycle classes. For example,
 `ViewModel` has a
-[`viewModelScope`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#(androidx.lifecycle.ViewModel).viewModelScope:kotlinx.coroutines.CoroutineScope),
+[`viewModelScope`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#(androidx.lifecycle.ViewModel).viewModelScope),
 and `Lifecycle` has [`lifecycleScope`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#lifecyclescope).
 Unlike a dispatcher, however, a `CoroutineScope` doesn't run the coroutines.
 

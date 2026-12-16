@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/develop/connectivity/bluetooth/llms.txt
 
-Once you have [connected to a BLE GATT server](https://developer.android.com/develop/connectivity/bluetooth/connect-gatt-server), you can use the connection
+Once you have [connected to a BLE GATT server](https://developer.android.com/develop/connectivity/bluetooth/ble/connect-gatt-server.md.txt), you can use the connection
 to find out what services are available on the device, query data from the
 device, and request notifications when a certain GATT characteristic changes.
 
@@ -108,7 +108,7 @@ class BluetoothLeService extends Service {
 }
 ```
 
-The service uses [broadcasts](https://developer.android.com/guide/components/broadcasts) to notify the activity. Once the services have
+The service uses [broadcasts](https://developer.android.com/develop/background-work/background-tasks/broadcasts.md.txt) to notify the activity. Once the services have
 been discovered, the service can call [`getServices`](https://developer.android.com/reference/android/bluetooth/BluetoothGatt.md.txt#getServices()) to get the reported
 data.
 

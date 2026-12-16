@@ -731,7 +731,7 @@ elements:
             animation.
 
     `<item>`
-    :   A single frame of animation. Must be a child of a `<animation-list>` element.
+    :   A single frame of animation. Must be a child of an `<animation-list>` element.
 
         Attributes:
 

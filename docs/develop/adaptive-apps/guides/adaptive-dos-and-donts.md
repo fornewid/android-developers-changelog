@@ -96,7 +96,7 @@ Optimizing layouts for different display sizes is the central premise of
 adaptive design. Adaptive apps focus on app window size rather than device
 screen size. When the app is full screen, the app window is the device screen.
 
-[Window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/window-size-classes) provide a systematic way of determining and categorizing
+[Window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes.md.txt) provide a systematic way of determining and categorizing
 the size of the app window. Adapt your app by changing layouts as the window
 size class of your app changes.
 ✓ Do

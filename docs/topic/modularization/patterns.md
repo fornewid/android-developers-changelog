@@ -4,7 +4,9 @@ url: https://developer.android.com/topic/modularization/patterns
 source: md.txt
 ---
 
-There is no single [modularization](https://developer.android.com/topic/modularization) strategy that fits all projects. Due to
+> Documentation index: https://developer.android.com/topic/modularization/llms.txt
+
+There is no single [modularization](https://developer.android.com/topic/modularization.md.txt) strategy that fits all projects. Due to
 the flexible nature of Gradle there are few constraints as to how you can
 organize a project. This page gives an overview of some general rules and common
 patterns that you can employ when developing multi module Android apps.
@@ -33,10 +35,10 @@ low coupling and high cohesion:
 
 The way you organize your modules mainly depends on your app architecture. Below
 are some common types of modules you could introduce in your app while following
-our [recommended app architecture](https://developer.android.com/topic/architecture).
+our [recommended app architecture](https://developer.android.com/topic/architecture.md.txt).
 
 > [!NOTE]
-> **Note:** This section assumes that you are familiar with the concepts outlined in our [guide to app architecture](https://developer.android.com/topic/architecture).
+> **Note:** This section assumes that you are familiar with the concepts outlined in our [guide to app architecture](https://developer.android.com/topic/architecture.md.txt).
 
 ### Data modules
 
@@ -93,7 +95,7 @@ an app's architecture. The following are examples of common modules:
 
 ### Test modules
 
-[Test modules](https://developer.android.com/training/dependency-injection) are Android modules that are used for testing purposes only.
+[Test modules](https://developer.android.com/training/dependency-injection.md.txt) are Android modules that are used for testing purposes only.
 The modules contain test code, test resources, and test dependencies that are only
 required for running tests and are not needed during the application's runtime.
 Test modules are created to separate test-specific code from the main
@@ -145,20 +147,30 @@ mediator is the module that owns the navigation graph (usually an app module).
 In the example, we use navigation to pass the data from the home feature to the
 checkout feature using the [**Navigation**](https://developer.android.com/guide/navigation/navigation-pass-data) component.
 
-    navController.navigate("checkout/$bookId")
+
+```kotlin
+navController.navigate("checkout/$bookId")
+```
+
+<br />
 
 The checkout destination receives a book id as an argument which it uses to
 fetch information about the book. You can use the [saved state handle](https://developer.android.com/topic/libraries/architecture/viewmodel-savedstate) to
 retrieve navigation arguments inside a destination feature's `ViewModel`.
 
-    class CheckoutViewModel(savedStateHandle: SavedStateHandle, ...) : ViewModel() {
 
-       val uiState: StateFlow<CheckoutUiState> =
-          savedStateHandle.getStateFlow<String>("bookId", "").map { bookId ->
-              // produce UI state calling bookRepository.getBook(bookId)
-          }
-          ...
-    }
+```kotlin
+class CheckoutViewModel(savedStateHandle: SavedStateHandle, /* ... */) : ViewModel() {
+
+    val uiState: StateFlow<CheckoutUiState> =
+        savedStateHandle.getStateFlow<String>("bookId", "").map { bookId ->
+            // produce UI state calling bookRepository.getBook(bookId).
+        }
+            // ...
+}
+```
+
+<br />
 
 You shouldn't pass objects as navigation arguments. Instead, use simple ids
 that features can use to access and load desired resources from the data layer.
@@ -203,16 +215,18 @@ module also depends on the abstraction module.
 ### Dependency injection
 
 By now you might be wondering how the feature module is connected with the
-implementation module. The answer is [Dependency Injection](https://developer.android.com/training/dependency-injection). The feature
+implementation module. The answer is [Dependency Injection](https://developer.android.com/training/dependency-injection.md.txt). The feature
 module doesn't directly create the required database instance. Instead, it
 specifies what dependencies it needs. These dependencies are then supplied
-externally, usually in the [app module](https://developer.android.com/topic/modularization/patterns#app-modules).
+externally, usually in the [app module](https://developer.android.com/topic/modularization/patterns.md.txt#app-modules).
 
-    releaseImplementation(project(":database:impl:firestore"))
+```kotlin
+releaseImplementation(project(":database:impl:firestore"))
 
-    debugImplementation(project(":database:impl:room"))
+debugImplementation(project(":database:impl:room"))
 
-    androidTestImplementation(project(":database:impl:mock"))
+androidTestImplementation(project(":database:impl:mock"))
+```
 
 > [!NOTE]
 > **Note:** You can define varying dependencies for distinct build types. For example, the release build could use the Firestore implementation, the debug build could rely on a local Room database, and instrumented tests could employ a mock implementation.
@@ -243,7 +257,7 @@ To implement dependency inversion, follow these steps:
 1. **Create an abstraction module**: This module should contain APIs (interfaces and models) that defines the behavior of your feature.
 2. **Create implementation modules** : Implementation modules should rely on the API module and implement the behavior of an abstraction. ![Instead of high level modules depending on low level modules directly, high level and implementation modules depend on the abstraction module.](https://developer.android.com/static/topic/modularization/images/2_api_impl.png) **Figure 10**. Implementation modules depend on abstraction module.
 3. **Make high level modules dependent on abstraction modules** : Instead of directly depending on a specific implementation, make your modules dependent on abstraction modules. High level modules don't need to know implementation details, they only need the contract (API). ![High level modules depend on abstractions, not implementation.](https://developer.android.com/static/topic/modularization/images/2_api_impl_feature.png) **Figure 11**. High level modules depend on abstractions, not implementation.
-4. **Provide implementation module** : Finally, you need to provide the actual implementation for your dependencies. The specific implementation depends on your project setup, but the [app module](https://developer.android.com/topic/modularization/patterns#app-modules) is usually a good place to do this. To provide the implementation specify it as a [dependency for your selected
+4. **Provide implementation module** : Finally, you need to provide the actual implementation for your dependencies. The specific implementation depends on your project setup, but the [app module](https://developer.android.com/topic/modularization/patterns.md.txt#app-modules) is usually a good place to do this. To provide the implementation specify it as a [dependency for your selected
    build variant or a testing source set](https://developer.android.com/build/build-variants#dependencies). ![App module provides actual implementation.](https://developer.android.com/static/topic/modularization/images/2_api_impl_app.png) **Figure 12**. App module provides actual implementation.
 
 ## General best practices
@@ -283,7 +297,7 @@ that need to be rebuilt.
 There are three essential types of modules that Android studio supports:
 
 - **App modules** are an entry point to your application. They can contain source code, resources, assets and an `AndroidManifest.xml`. The output of an app module is an Android App Bundle (AAB) or an Android Application Package (APK).
-- [**Library modules**](https://developer.android.com/studio/projects/android-library) have the same content as the app modules. They are used by other Android modules as a dependency. The output of a library module is an Android Archive (AAR) are structurally identical to app modules but they are compiled to an Android Archive (AAR) file which can later be used by other modules as a [dependency](https://developer.android.com/studio/build/dependencies). A library module makes it possible to encapsulate and reuse the same logic and resources across many app modules.
+- [**Library modules**](https://developer.android.com/studio/projects/android-library.md.txt) have the same content as the app modules. They are used by other Android modules as a dependency. The output of a library module is an Android Archive (AAR) are structurally identical to app modules but they are compiled to an Android Archive (AAR) file which can later be used by other modules as a [dependency](https://developer.android.com/studio/build/dependencies). A library module makes it possible to encapsulate and reuse the same logic and resources across many app modules.
 - **Kotlin and Java libraries** don't contain any Android resources, assets, or manifest files.
 
 Since Android modules come with overhead, preferably, you'd want to use the

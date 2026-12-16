@@ -294,7 +294,7 @@ If your device is currently running Android 17 QPR3 Beta and you prefer to recei
 - Ignore the downgrade OTA update
 - Wait for the stable public Android 17 QPR3 release.
 
-To develop and test with Android 18, we recommend using the latest preview of [Android Studio (Stingray)](https://developer.android.com/studio/preview). Once you're set up, here are the first steps to take:
+To develop and test with Android 18, we recommend using the latest preview of [Android Studio (Stingray)](https://developer.android.com/studio/preview.md.txt). Once you're set up, here are the first steps to take:
 
 - **Test your active working set and runtime compatibility:** Install your current app on a Pixel device or Android Emulator running Android 18 Beta 1 to evaluate background services under soft memory limits (`adb shell am memory-limiter status`), calibrate App Memory Budgets, and test against universal lock-free `MessageQueue` behavior (especially in pre-API-37 apps or SDKs that reflect on `MessageQueue`), ART sealed-class verification, and `StrictMode` detection of implicit URI grants.
 - **Compile against the preview SDK**, integrate with your CI workflows, and try out new APIs.

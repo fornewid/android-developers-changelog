@@ -142,16 +142,6 @@ version to 2.5.0, projects that declare a Kotlin-prefixed KSP version (such as
 (see [KSP releases](https://github.com/google/ksp/releases)), or
 [pin KGP](https://developer.android.com/build/releases/agp-9-6-0-release-notes.md.txt#specify-kgp-version) to a compatible version.
 
-## Deprecated experimental built-in Kotlin plugin
-
-AGP 9.6 deprecates the `com.android.experimental.built-in-kotlin` plugin for
-removal in AGP 10.0. Because [built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin.md.txt) is
-enabled by default in AGP 9.0 and higher, remove
-`com.android.experimental.built-in-kotlin` from your build files. If you
-temporarily opt out of built-in Kotlin by setting `android.builtInKotlin=false`
-in `gradle.properties`, replace it with `com.android.built-in-kotlin` instead.
-For upcoming removals, see the [AGP 10.0 roadmap](https://developer.android.com/build/releases/gradle-plugin-roadmap.md.txt#agp-10-removed).
-
 ## Unified coverage and test reports
 
 > [!WARNING]

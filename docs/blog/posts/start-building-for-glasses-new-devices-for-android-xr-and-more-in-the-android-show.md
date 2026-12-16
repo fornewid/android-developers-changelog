@@ -50,7 +50,7 @@ Godot now includes Android XR support, leveraging its focus on OpenXR to enable 
 
 ### **Watch The Android Show \| XR Edition**
 
-Thank you for tuning into the [The Android Show \| XR Edition](http://d.android.com/events/show). Start building differentiated experiences today using the [Developer Preview 3 SDK](https://android-developers.googleblog.com/2025/12/build-for-ai-glasses-with-android-xr.html) and test your apps with the XR Emulator in Android Studio. Your feedback is crucial as we continue to build this platform together. Head over to [developer.android.com/xr](http://developer.android.com/xr.md.txt) to learn more and share your feedback.
+Thank you for tuning into the [The Android Show \| XR Edition](http://d.android.com/events/show). Start building differentiated experiences today using the [Developer Preview 3 SDK](https://android-developers.googleblog.com/2025/12/build-for-ai-glasses-with-android-xr.html) and test your apps with the XR Emulator in Android Studio. Your feedback is crucial as we continue to build this platform together. Head over to [developer.android.com/xr](http://developer.android.com/xr) to learn more and share your feedback.
 Written by:
 
 -

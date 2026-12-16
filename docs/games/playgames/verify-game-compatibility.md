@@ -54,7 +54,7 @@ Google Play Console:
 2. **Device mode(google vsoc_kiwi_x86_64)** : **Supported**
 
    1. Verify that **Device mode(google vsoc_kiwi_x86_64)** is labeled as **Supported** .
-      - If it is labeled as **Unsupported** , click the arrow icon, and then **Show more** to display to display details about fixing the issue.
+      - If it is labeled as **Unsupported** , click the arrow icon, and then **Show more** to display details about fixing the issue.
 
 ### Device integrity
 

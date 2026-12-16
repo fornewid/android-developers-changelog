@@ -40,7 +40,7 @@ attaching it to a parent, etc.). To create a composable function, just add the
 #### Add a text element
 
 
-To begin, download the most recent version of [Android Studio](https://developer.android.com/studio), and create an app by selecting **New Project** , and under the
+To begin, download the most recent version of [Android Studio](https://developer.android.com/studio.md.txt), and create an app by selecting **New Project** , and under the
 **Phone and Tablet** category, select **Empty Activity** .
 Name your app **ComposeTutorial** and click **Finish**. The default
 template already contains some Compose elements, but in this tutorial you will build it up step
@@ -695,7 +695,7 @@ show preview hide preview ![](https://developer.android.com/static/develop/ui/co
 #### Enable dark theme
 
 
-[Dark theme](https://developer.android.com/guide/topics/ui/look-and-feel/darktheme)
+[Dark theme](https://developer.android.com/develop/ui/views/theming/darktheme.md.txt)
 (or night mode) can be enabled to avoid a bright display especially at night, or simply to save
 the device battery. Thanks to the Material Design support, Jetpack Compose can handle the dark
 theme by default. Having used Material Design colors, text and backgrounds will automatically

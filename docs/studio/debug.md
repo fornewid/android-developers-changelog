@@ -498,7 +498,7 @@ watchpoints you created for those variables.
 
 To set a watchpoint, you must meet the following requirements:
 
-- Your target physical device or emulator uses an x86 or x86_64 CPU. If your device uses an ARM CPU, then you must align the boundary of your variable's address in memory to either 4 bytes, for 32-bit processors, or 8 bytes, for 64-bit processors. To align a variable in your native code, specify `__attribute__((aligned(num_bytes)))` in the variable deceleration, as shown below:
+- Your target physical device or emulator uses an x86 or x86_64 CPU. If your device uses an ARM CPU, then you must align the boundary of your variable's address in memory to either 4 bytes, for 32-bit processors, or 8 bytes, for 64-bit processors. To align a variable in your native code, specify `__attribute__((aligned(num_bytes)))` in the variable declaration, as shown below:
 
   ```c++
   // For a 64-bit ARM processor

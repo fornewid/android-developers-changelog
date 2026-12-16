@@ -71,7 +71,7 @@ android {
 ```
 
 > [!TIP]
-> **Tip:** If you're using Android Studio to edit you build configuration, you can see available devices and their compatible API levels as autocomplete suggestions.
+> **Tip:** If you're using Android Studio to edit your build configuration, you can see available devices and their compatible API levels as autocomplete suggestions.
 
 ## Define groups of devices
 
@@ -144,10 +144,6 @@ To run your tests on a [group](https://developer.android.com/studio/test/managed
 the following command.
 
 ### Linux and macOS
-
-```
-./gradlew group-nameGroupBuildVariantAndroidTest
-```
 
 ```
 ./gradlew group-nameGroupBuildVariantAndroidTest

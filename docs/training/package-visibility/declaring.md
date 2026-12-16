@@ -46,7 +46,7 @@ by adding a `<queries>` element in your [AAR manifest file](https://developer.an
 declare in their own manifests.
 
 If your library involves communication with a host app, such as using a
-[bound service](https://developer.android.com/guide/components/bound-services), include a `<package>` element that specifies the host app's
+[bound service](https://developer.android.com/develop/background-work/services/bound-services.md.txt), include a `<package>` element that specifies the host app's
 package name:
 
 ```xml

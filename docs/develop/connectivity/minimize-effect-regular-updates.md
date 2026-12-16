@@ -52,13 +52,13 @@ resources and on-demand downloads such as full-size images. You can use HTTP
 cache headers to ensure that your caching strategy doesn't result in your app
 displaying stale data. For more information on caching network responses, see
 [Avoid redundant
-downloads](https://developer.android.com/training/efficient-downloads/redundant_redundant#LocalCache).
+downloads](https://developer.android.com/develop/connectivity/avoid-unoptimized-downloads#cache-http-responses).
 
 On Android 11 and higher, your app can use the same large datasets that other
 apps use for use cases such as machine learning and media playback. When your
 app needs to access a shared dataset, it can first check for a cached version
 before attempting to download a new copy. To learn more about shared datasets,
-see [Access shared datasets](https://developer.android.com/preview/features/shared-datasets).
+see [Access shared datasets](https://developer.android.com/training/data-storage/shared/datasets.md.txt).
 
 ### Use greater bandwidth to download more data less often
 
@@ -316,7 +316,7 @@ WorkManager.getInstance(context).enqueue(request)
 In addition to WorkManager, the Android platform provides several other tools
 to help you create an efficient schedule for completing networking tasks, such
 as polling. To learn more about using these tools, see the
-[Guide to background processing](https://developer.android.com/guide/background).
+[Guide to background processing](https://developer.android.com/develop/background-work/background-tasks.md.txt).
 
 ## Optimize server-initiated requests
 

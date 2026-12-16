@@ -169,10 +169,10 @@ It's an amazing time to develop for Android XR. With the Jetpack XR SDK moving t
 
 ### Read the documentation, explore the samples, and check out the XR experiments
 
-Head to the [official Android Developer site](http://developer.android.com/xr.md.txt) for full technical guides, API reference, and instructions on setting up the new emulator. Get inspired with our samples and experiments. See how we've used these APIs to build immersive spatial layouts, load 3D models, explore spatial audio, and more!
+Head to the [official Android Developer site](http://developer.android.com/xr) for full technical guides, API reference, and instructions on setting up the new emulator. Get inspired with our samples and experiments. See how we've used these APIs to build immersive spatial layouts, load 3D models, explore spatial audio, and more!
 
-- [Visit the Android XR webpage](http://developer.android.com/xr.md.txt)
-- [Explore XR samples](https://developer.android.com/develop/xr/samples.md.txt)
+- [Visit the Android XR webpage](http://developer.android.com/xr)
+- [Explore XR samples](https://developer.android.com/develop/xr/samples)
 - [Explore XR experiments](https://developer.android.com/develop/xr/experiments)
 
 ### Check out what's new for game engines

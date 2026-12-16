@@ -4,6 +4,8 @@ url: https://developer.android.com/training/tv/get-started/controllers
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/tv/get-started/llms.txt
+
 TV devices require a secondary hardware device for interacting with
 apps---a basic remote controller, pointer remote, or game controller.
 To provide a consistent user experience, your app must support directional pad
@@ -20,7 +22,7 @@ D-pad controls. Otherwise, warn the user that a controller is required and let
 them exit your game gracefully using the D-pad controller.
 
 For more information about navigation with D-pad controllers for TV devices, see
-[TV navigation](https://developer.android.com/training/tv/get-started/navigation).
+[TV navigation](https://developer.android.com/training/tv/get-started/navigation.md.txt).
 
 ## Handle controller disconnects
 
@@ -40,18 +42,20 @@ sample demonstrates how to enable an activity to handle configuration changes,
 including a keyboard or navigation device connecting, disconnecting, or
 reconnecting:
 
-    <activity
-      android:name="com.example.android.TvActivity"
-      android:label="@string/app_name"
-      android:configChanges="keyboard|keyboardHidden|navigation"
-      android:theme="@style/Theme.Leanback">
+```xml
+<activity
+  android:name="com.example.android.TvActivity"
+  android:label="@string/app_name"
+  android:configChanges="keyboard|keyboardHidden|navigation"
+  android:theme="@style/Theme.Leanback">
 
-      <intent-filter>
-        <action android:name="android.intent.action.MAIN" />
-        <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-      </intent-filter>
-      ...
-    </activity>
+  <intent-filter>
+    <action android:name="android.intent.action.MAIN" />
+    <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+  </intent-filter>
+  ...
+</activity>
+```
 
 This configuration change lets the app continue running through a reconnection
 event---rather than being restarted by the Android framework, which isn't a
@@ -81,29 +85,31 @@ maintaining full D-pad compatibility.
 
 To indicate that your app is navigable with pointer and touch input, configure
 your app manifest with the `android.software.leanback.supports_touch`
-[`<property>`](https://developer.android.com/guide/topics/manifest/property-element) set to `true` inside the `<application>` element (or inside
+[`<property>`](https://developer.android.com/guide/topics/manifest/property-element.md.txt) set to `true` inside the `<application>` element (or inside
 individual `<activity>` elements to configure support per activity):
 
-    <manifest ...>
-        <!-- Signal whether the app is adaptive or built just for TV -->
-        <uses-feature
-            android:name="android.software.leanback"
-            android:required="true|false" />
-        <!-- Ensure the app can be installed on conventional TVs -->
-        <uses-feature
-            android:name="android.hardware.touchscreen"
-            android:required="false" />
-        <application ...>
-            <!-- Signal whether the app supports pointer remotes -->
-            <property
-                android:name="android.software.leanback.supports_touch"
-                android:value="true" />
-            ...
-        </application>
-    </manifest>
+```xml
+<manifest ...>
+    <!-- Signal whether the app is adaptive or built just for TV -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="true|false" />
+    <!-- Ensure the app can be installed on conventional TVs -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <application ...>
+        <!-- Signal whether the app supports pointer remotes -->
+        <property
+            android:name="android.software.leanback.supports_touch"
+            android:value="true" />
+        ...
+    </application>
+</manifest>
+```
 
 > [!NOTE]
-> **Note:** Setting `android.software.leanback.supports_touch` to `true` enables native cursor and touch mode on devices that support a pointer remote, rather than relying on platform compatibility emulation. An activity-level `<property>` declaration overrides the application-level declaration for that activity. For more information, see [Declare touch support](https://developer.android.com/training/tv/get-started/hardware#supports_touch).
+> **Note:** Setting `android.software.leanback.supports_touch` to `true` enables native cursor and touch mode on devices that support a pointer remote, rather than relying on platform compatibility emulation. An activity-level `<property>` declaration overrides the application-level declaration for that activity. For more information, see [Declare touch support](https://developer.android.com/training/tv/get-started/hardware.md.txt#supports_touch).
 
 ### Support click, hover, and scroll interactions
 
@@ -111,21 +117,21 @@ When supporting pointer remotes, make sure your UI components respond
 appropriately to cursor and touch input across the following interactions:
 
 - **Click and selection:** all focusable, selectable UI elements must be clickable with the pointer remote, matching the behavior of D-pad selection (`KEYCODE_DPAD_CENTER`).
-  - **Jetpack Compose:** use `Modifier.clickable()` or `pointerInput` modifiers. For more details, see [Tap and press](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press).
-  - **Views:** handle click events on views. For more details, see the [Input events overview](https://developer.android.com/develop/ui/views/touch-and-input/input-events).
+  - **Jetpack Compose:** use `Modifier.clickable()` or `pointerInput` modifiers. For more details, see [Tap and press](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press.md.txt).
+  - **Views:** handle click events on views. For more details, see the [Input events overview](https://developer.android.com/develop/ui/views/touch-and-input/input-events.md.txt).
 - **Visual hover states:** provide a clear visual hover effect to indicate when the pointer cursor is positioned over a selectable item.
-  - **Jetpack Compose:** use `Modifier.hoverable()` or observe hover states using an `InteractionSource`. For more details, see [Handle user interactions](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions).
-  - **Views:** define hover states using [state-list drawables](https://developer.android.com/guide/topics/resources/drawable-resource#StateList) with `android:state_hovered="true"`.
+  - **Jetpack Compose:** use `Modifier.hoverable()` or observe hover states using an `InteractionSource`. For more details, see [Handle user interactions](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions.md.txt).
+  - **Views:** define hover states using [state-list drawables](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt#StateList) with `android:state_hovered="true"`.
 - **Swipe and fling scrolling:** horizontal and vertical scrolling triggered by a swipe or fling gesture on a touch-sensitive center D-pad button must work smoothly across all scrollable content.
 - **Drag scrolling:** users must be able to drag to scroll vertically (up and down) or horizontally (left and right) across scrollable containers.
-  - **Jetpack Compose:** standard scrollable containers support pointer and touch scrolling by default. For custom implementations, see [Pointer input in Compose](https://developer.android.com/develop/ui/compose/touch-input/pointer-input).
-  - **Views:** standard scrollable views support touch scrolling by default. For custom input handling, see [Touch and input](https://developer.android.com/develop/ui/views/touch-and-input/input).
+  - **Jetpack Compose:** standard scrollable containers support pointer and touch scrolling by default. For custom implementations, see [Pointer input in Compose](https://developer.android.com/develop/ui/compose/touch-input/pointer-input.md.txt).
+  - **Views:** standard scrollable views support touch scrolling by default. For custom input handling, see [Touch and input](https://developer.android.com/develop/ui/views/touch-and-input/input.md.txt).
 - **Media playback scrubbing:** during media playback (such as TV shows and movies), users must be able to interact with the playback progress bar (seek bar) by pointing and clicking to jump to a past or future timestamp, as well as dragging (scrubbing) along the progress bar to seek to a specific time.
 
 ## Handle button events
 
 When the user clicks a button on a controller, your app receives an event with a
-[`KeyEvent`](https://developer.android.com/reference/android/view/KeyEvent). The intended behavior for the button might be a media event,
+[`KeyEvent`](https://developer.android.com/reference/android/view/KeyEvent.md.txt). The intended behavior for the button might be a media event,
 like play, pause, or stop, or it might be a TV-type event, like selection or
 navigation. To provide a good user experience, assign consistent behavior to
 controller buttons.
@@ -145,22 +151,22 @@ the following table:
 
 When the user is watching media, assign behavior to the buttons that generate
 `KeyEvent` types as shown in the following table. If your app is controlling a
-[`MediaSession`](https://developer.android.com/guide/topics/media-apps/media-apps-overview), use a [`MediaControllerAdapter`](https://developer.android.com/reference/androidx/leanback/media/MediaControllerAdapter) to call one of the
+[`MediaSession`](https://developer.android.com/guide/topics/media-apps/media-apps-overview), use a [`MediaControllerAdapter`](https://developer.android.com/reference/androidx/leanback/media/MediaControllerAdapter.md.txt) to call one of the
 `MediaControllerCompat.TransportControls` methods shown in the table. Note that
 the selection buttons act as Play or Pause buttons in this context.
 
 | `KeyEvent` | TransportControls call | Behavior |
 |---|---|---|
-| `BUTTON_SELECT`, `BUTTON_A`, `ENTER`, `DPAD_CENTER`, `KEYCODE_NUMPAD_ENTER` | [`play()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls#play()) | Play |
-| `BUTTON_START`, `BUTTON_SELECT`, `BUTTON_A`, `ENTER`, `DPAD_CENTER`, `KEYCODE_NUMPAD_ENTER` | [`pause()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls#pause()) | Pause |
-| `BUTTON_R1` | [`skipToNext()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls#skipToNext()) | Skip to next |
-| `BUTTON_L1` | [`skipToPrevious()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls#skipToPrevious()) | Skip to previous |
-| `DPAD_RIGHT`, `BUTTON_R2`, `AXIS_RTRIGGER`, `AXIS_THROTTLE` | [`fastForward()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls#fastForward()) | Fast forward |
-| `DPAD_LEFT`, `BUTTON_L2`, `AXIS_LTRIGGER`, `AXIS_BRAKE` | [`rewind()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls#rewind()) | Rewind |
-| N/A | [`stop()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls#stop()) | Stop |
+| `BUTTON_SELECT`, `BUTTON_A`, `ENTER`, `DPAD_CENTER`, `KEYCODE_NUMPAD_ENTER` | [`play()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.md.txt#play()) | Play |
+| `BUTTON_START`, `BUTTON_SELECT`, `BUTTON_A`, `ENTER`, `DPAD_CENTER`, `KEYCODE_NUMPAD_ENTER` | [`pause()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.md.txt#pause()) | Pause |
+| `BUTTON_R1` | [`skipToNext()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.md.txt#skipToNext()) | Skip to next |
+| `BUTTON_L1` | [`skipToPrevious()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.md.txt#skipToPrevious()) | Skip to previous |
+| `DPAD_RIGHT`, `BUTTON_R2`, `AXIS_RTRIGGER`, `AXIS_THROTTLE` | [`fastForward()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.md.txt#fastForward()) | Fast forward |
+| `DPAD_LEFT`, `BUTTON_L2`, `AXIS_LTRIGGER`, `AXIS_BRAKE` | [`rewind()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.md.txt#rewind()) | Rewind |
+| N/A | [`stop()`](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.md.txt#stop()) | Stop |
 
 > [!NOTE]
-> **Note:** When you use a `MediaSession`, don't override the handling of media-specific buttons, such as [`KEYCODE_MEDIA_PLAY`](https://developer.android.com/reference/android/view/KeyEvent#KEYCODE_MEDIA_PLAY) or [`KEYCODE_MEDIA_PAUSE`](https://developer.android.com/reference/android/view/KeyEvent#KEYCODE_MEDIA_PAUSE). The system automatically triggers the appropriate [`MediaSession.Callback`](https://developer.android.com/reference/android/media/session/MediaSession.Callback) method.
+> **Note:** When you use a `MediaSession`, don't override the handling of media-specific buttons, such as [`KEYCODE_MEDIA_PLAY`](https://developer.android.com/reference/android/view/KeyEvent.md.txt#KEYCODE_MEDIA_PLAY) or [`KEYCODE_MEDIA_PAUSE`](https://developer.android.com/reference/android/view/KeyEvent.md.txt#KEYCODE_MEDIA_PAUSE). The system automatically triggers the appropriate [`MediaSession.Callback`](https://developer.android.com/reference/android/media/session/MediaSession.Callback.md.txt) method.
 
 ## Provide appropriate Back button behavior
 
@@ -208,7 +214,7 @@ UI doesn't depend on the use of these buttons.
 
 When multiple players are playing a game, each with their own controller, it's
 important to map each player-controller pair. For information about how to
-implement controller-number identification, see [`getControllerNumber()`](https://developer.android.com/reference/android/view/InputDevice#getControllerNumber()).
+implement controller-number identification, see [`getControllerNumber()`](https://developer.android.com/reference/android/view/InputDevice.md.txt#getControllerNumber()).
 
 ### Handle controller disconnects
 

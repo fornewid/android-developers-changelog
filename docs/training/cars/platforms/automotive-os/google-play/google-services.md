@@ -25,11 +25,11 @@ Android Automotive OS cars with Google built-in:
 | [AppSearch](https://developer.android.com/develop/ui/views/search/appsearch.md.txt) | `com.google.android.gms.appsearch` |
 | Auth | `com.google.android.gms.auth` `com.google.android.gms.auth.account` |
 | Auth API | `com.google.android.gms.auth.api` `com.google.android.gms.auth.api.credentials` `com.google.android.gms.auth.api.signin` |
-| [Cronet](https://developer.android.com/guide/topics/connectivity/cronet) | `com.google.android.gms.net` |
+| [Cronet](https://developer.android.com/develop/connectivity/cronet.md.txt) | `com.google.android.gms.net` |
 | [FIDO2](https://developers.google.com/identity/fido/android/native-apps) | `com.google.android.gms.fido` |
 | [Firebase Authentication](https://firebase.google.com/docs/auth/) | `com.google.firebase.auth` |
 | [Firebase Dynamic Links](https://firebase.google.com/docs/dynamic-links/) | `com.google.firebase.dynamiclinks` |
-| [Google Analytics for Firebase](https://firebase.google.com/docs/analytics/android/start/) | `com.google.firebase.analytics` `com.google.android.gms.measurement` |
+| [Google Analytics for Firebase](https://firebase.google.com/docs/analytics/android/get-started) | `com.google.firebase.analytics` `com.google.android.gms.measurement` |
 | [Google Analytics Services](https://developers.google.com/analytics/) | `com.google.android.gms.analytics` |
 | [Google Awareness](https://developers.google.com/awareness/) | `com.google.android.gms.awareness` |
 | [Google Pay](https://developers.google.com/pay/) | `com.google.android.gms.wallet` |
@@ -41,7 +41,7 @@ Android Automotive OS cars with Google built-in:
 | [Nearby](https://developers.google.com/nearby/) | `com.google.android.gms.nearby` |
 | [Places](https://cloud.google.com/maps-platform/places/) | `com.google.android.gms.location.places` |
 | [Play Integrity API](https://developer.android.com/google/play/integrity) | `com.google.android.play.core.integrity` `com.google.android.play.core.integrity.model` |
-| [SafetyNet](https://developer.android.com/training/safetynet) *Deprecated: use Play Integrity API instead* | `com.google.android.gms.safetynet` |
+| [SafetyNet](https://developer.android.com/privacy-and-security/safetynet.md.txt) *Deprecated: use Play Integrity API instead* | `com.google.android.gms.safetynet` |
 | Stats | `com.google.android.gms.stats` |
 | [Tasks](https://developers.google.com/android/guides/tasks) | `com.google.android.gms.tasks` |
 | [Thread Network](https://developers.home.google.com/thread) | `com.google.android.gms.threadnetwork` |

@@ -31,11 +31,11 @@ Compose test v2 APIs use [`ComposeUiTestConfig`](https://developer.android.com/r
 environment. APIs that create setup functions for tests, such as
 [`createComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createComposeRule(androidx.compose.ui.test.ComposeUiTestConfig)), [`runComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runComposeUiTest(androidx.compose.ui.test.ComposeUiTestConfig,kotlin.coroutines.SuspendFunction1)), and other related APIs,
 accept `ComposeUiTestConfig`. This configuration object consolidates
-environmental related APIs like [`effectContext`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#effectContext()), [`runTestContext`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#runTestContext()),
-and [`testTimeout`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#testTimeout()) into a single object.
+environmental related APIs like [`effectContext`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#effectContext), [`runTestContext`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#runTestContext),
+and [`testTimeout`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#testTimeout) into a single object.
 
-The configuration model also manages [`inputMode`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#inputMode()). Compose test v2 APIs
-enforce [`InputMode.Touch`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/InputMode.md.txt#Touch()) by default at the start of each test to ensure
+The configuration model also manages [`inputMode`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTestConfig.md.txt#inputMode). Compose test v2 APIs
+enforce [`InputMode.Touch`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/InputMode.md.txt#Touch) by default at the start of each test to ensure
 determinism and prevent input mode state from leaking between tests.
 
 `ComposeUiTestConfig` is part of the Compose testing v2 APIs, which use

@@ -18,7 +18,7 @@ Toolbox is responsible for handling updates to Android Studio. Toolbox lets you 
 RC, and stable versions of Android Studio in parallel. It also lets you roll back to earlier
 versions of each, if required. When an update is available it displays in Toolbox, as
 shown in figure 1.
-![Jetbrains Toolbox showing updcates available](https://developer.android.com/static/studio/images/jetbrains-toolbox_2x.png)
+![Jetbrains Toolbox showing updates available](https://developer.android.com/static/studio/images/jetbrains-toolbox_2x.png)
 
 **Figure 1.** Jetbrains Toolbox showing available updates.
 
@@ -33,7 +33,7 @@ click **File** \>**Settings** \>**Appearance \& Behavior** \>
 Updates for Android Studio are available from the following
 release channels:
 
-- **Canary channel:** these bleeding-edge releases are updated roughly weekly and are available for download on the [Preview release](https://developer.android.com/studio/preview) page.
+- **Canary channel:** these bleeding-edge releases are updated roughly weekly and are available for download on the [Preview release](https://developer.android.com/studio/preview.md.txt) page.
 
   In addition to receiving canary versions of Android Studio, you also receive preview
   versions of other SDK tools, including the Android Emulator.
@@ -44,8 +44,8 @@ release channels:
 
   **Note:** This channel is not recommended for
   production development.
-- **RC channel:** these are release candidates based on stable canary builds and are available for download on the [Preview release](https://developer.android.com/studio/preview) page. They are released to get feedback before being integrated into the stable channel.
-- **Stable channel:** the official, stable release of [Android Studio](https://developer.android.com/studio).
+- **RC channel:** these are release candidates based on stable canary builds and are available for download on the [Preview release](https://developer.android.com/studio/preview.md.txt) page. They are released to get feedback before being integrated into the stable channel.
+- **Stable channel:** the official, stable release of [Android Studio](https://developer.android.com/studio.md.txt).
 
 If you'd like to try one of the preview channels (canary or RC)
 while still using the stable build for your production projects, you

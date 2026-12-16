@@ -103,6 +103,7 @@ and the result is written into the UI state.
 
 ### Compose State
 
+
 ```kotlin
 @Stable
 interface DiceUiState {
@@ -111,7 +112,7 @@ interface DiceUiState {
     val numberOfRolls: Int?
 }
 
-private class MutableDiceUiState: DiceUiState {
+private class MutableDiceUiState : DiceUiState {
     override var firstDieValue: Int? by mutableStateOf(null)
     override var secondDieValue: Int? by mutableStateOf(null)
     override var numberOfRolls: Int by mutableStateOf(0)
@@ -122,7 +123,7 @@ class DiceRollViewModel : ViewModel() {
     private val _uiState = MutableDiceUiState()
     val uiState: DiceUiState = _uiState
 
-    // Called from the UI
+    // Called from the UI.
     fun rollDice() {
         _uiState.firstDieValue = Random.nextInt(from = 1, until = 7)
         _uiState.secondDieValue = Random.nextInt(from = 1, until = 7)
@@ -131,7 +132,10 @@ class DiceRollViewModel : ViewModel() {
 }
 ```
 
+<br />
+
 ### StateFlow
+
 
 ```kotlin
 data class DiceUiState(
@@ -145,18 +149,20 @@ class DiceRollViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(DiceUiState())
     val uiState: StateFlow<DiceUiState> = _uiState.asStateFlow()
 
-    // Called from the UI
+    // Called from the UI.
     fun rollDice() {
         _uiState.update { currentState ->
             currentState.copy(
-            firstDieValue = Random.nextInt(from = 1, until = 7),
-            secondDieValue = Random.nextInt(from = 1, until = 7),
-            numberOfRolls = currentState.numberOfRolls + 1,
+                firstDieValue = Random.nextInt(from = 1, until = 7),
+                secondDieValue = Random.nextInt(from = 1, until = 7),
+                numberOfRolls = currentState.numberOfRolls + 1,
             )
         }
     }
 }
 ```
+
+<br />
 
 #### Mutating the UI state from asynchronous calls
 
@@ -172,6 +178,7 @@ state change to the UI state.
 
 ### Compose State
 
+
 ```kotlin
 @Stable
 interface AddEditTaskUiState {
@@ -183,7 +190,7 @@ interface AddEditTaskUiState {
     val isTaskSaved: Boolean
 }
 
-private class MutableAddEditTaskUiState : AddEditTaskUiState() {
+private class MutableAddEditTaskUiState : AddEditTaskUiState {
     override var title: String by mutableStateOf("")
     override var description: String by mutableStateOf("")
     override var isTaskCompleted: Boolean by mutableStateOf(false)
@@ -192,31 +199,34 @@ private class MutableAddEditTaskUiState : AddEditTaskUiState() {
     override var isTaskSaved: Boolean by mutableStateOf(false)
 }
 
-class AddEditTaskViewModel(...) : ViewModel() {
+class AddEditTaskViewModel(
+    // ...
+) : ViewModel() {
 
-   private val _uiState = MutableAddEditTaskUiState()
-   val uiState: AddEditTaskUiState = _uiState
+    private val _uiState = MutableAddEditTaskUiState()
+    val uiState: AddEditTaskUiState = _uiState
 
-   private fun createNewTask() {
+    private fun createNewTask() {
         viewModelScope.launch {
-            val newTask = Task(uiState.value.title, uiState.value.description)
+            val newTask = Task(uiState.title, uiState.description)
             try {
                 tasksRepository.saveTask(newTask)
                 // Write data into the UI state.
                 _uiState.isTaskSaved = true
-            }
-            catch(cancellationException: CancellationException) {
+            } catch (cancellationException: CancellationException) {
                 throw cancellationException
-            }
-            catch(exception: Exception) {
-                _uiState.userMessage = getErrorMessage(exception))
+            } catch (exception: Exception) {
+                _uiState.userMessage = getErrorMessage(exception)
             }
         }
     }
 }
 ```
 
+<br />
+
 ### StateFlow
+
 
 ```kotlin
 data class AddEditTaskUiState(
@@ -228,12 +238,14 @@ data class AddEditTaskUiState(
     val isTaskSaved: Boolean = false
 )
 
-class AddEditTaskViewModel(...) : ViewModel() {
+class AddEditTaskViewModel(
+    // ...
+) : ViewModel() {
 
-   private val _uiState = MutableStateFlow(AddEditTaskUiState())
-   val uiState: StateFlow<AddEditTaskUiState> = _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(AddEditTaskUiState())
+    val uiState: StateFlow<AddEditTaskUiState> = _uiState.asStateFlow()
 
-   private fun createNewTask() {
+    private fun createNewTask() {
         viewModelScope.launch {
             val newTask = Task(uiState.value.title, uiState.value.description)
             try {
@@ -242,11 +254,9 @@ class AddEditTaskViewModel(...) : ViewModel() {
                 _uiState.update {
                     it.copy(isTaskSaved = true)
                 }
-            }
-            catch(cancellationException: CancellationException) {
+            } catch (cancellationException: CancellationException) {
                 throw cancellationException
-            }
-            catch(exception: Exception) {
+            } catch (exception: Exception) {
                 _uiState.update {
                     it.copy(userMessage = getErrorMessage(exception))
                 }
@@ -255,6 +265,8 @@ class AddEditTaskViewModel(...) : ViewModel() {
     }
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** Coroutines launched in the `viewModelScope` of an [AAC](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt) [`ViewModel`](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt), run to completion, exceptionally or otherwise. This occurs whether the UI is visible or not, unless the Coroutines are explicitly canceled or the `ViewModel` is cleared. This is typically fine for most requests as they tend to be short lived. Don't use the `viewModelScope` to run requests that last for 5 seconds or more. Instead, enqueue them as deferred or long-running work with WorkManager.
@@ -276,19 +288,20 @@ needs to be called from a CPU-bound Coroutine.
 
 ### Compose State
 
+
 ```kotlin
 class DiceRollViewModel(
-    private val defaultDispatcher: CoroutineScope = Dispatchers.Default
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : ViewModel() {
 
     private val _uiState = MutableDiceUiState()
     val uiState: DiceUiState = _uiState
 
-  // Called from the UI
-  fun rollDice() {
-        viewModelScope.launch() {
-            // Other Coroutines that may be called from the current context
-            ...
+    // Called from the UI.
+    fun rollDice() {
+        viewModelScope.launch {
+            // Other Coroutines that may be called from the current context.
+            // ...
             withContext(defaultDispatcher) {
                 Snapshot.withMutableSnapshot {
                     _uiState.firstDieValue = SlowRandom.nextInt(from = 1, until = 7)
@@ -301,21 +314,24 @@ class DiceRollViewModel(
 }
 ```
 
+<br />
+
 ### StateFlow
+
 
 ```kotlin
 class DiceRollViewModel(
-    private val defaultDispatcher: CoroutineScope = Dispatchers.Default
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DiceUiState())
     val uiState: StateFlow<DiceUiState> = _uiState.asStateFlow()
 
-  // Called from the UI
-  fun rollDice() {
-        viewModelScope.launch() {
-            // Other Coroutines that may be called from the current context
-            ...
+    // Called from the UI.
+    fun rollDice() {
+        viewModelScope.launch {
+            // Other Coroutines that may be called from the current context.
+            // ...
             withContext(defaultDispatcher) {
                 _uiState.update { currentState ->
                     currentState.copy(
@@ -329,6 +345,8 @@ class DiceRollViewModel(
     }
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** If all coroutines launched need to be called from a different context, you can call `viewModelScope.launch(defaultDispatcher){ }` directly.
@@ -345,6 +363,7 @@ straightforward approach to state production.
 When using Kotlin Flows, you can achieve this with the [combine](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/combine.html) function.
 An example of this can be seen in the ["Now in Android" sample](https://github.com/android/nowinandroid) in the
 `InterestsViewModel`:
+
 
 ```kotlin
 class InterestsViewModel(
@@ -365,9 +384,11 @@ class InterestsViewModel(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = InterestsUiState.Loading
-    )
+        )
 }
 ```
+
+<br />
 
 > [!NOTE]
 > **Note:** You can use the [`stateIn`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/state-in.html) operator to convert the combined `Flow` into a [`StateFlow`](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow.md.txt) as the observable API for UI state.
@@ -407,6 +428,7 @@ just deleted it:
 
 ### Compose State
 
+
 ```kotlin
 class TaskDetailViewModel @Inject constructor(
     private val tasksRepository: TasksRepository,
@@ -425,7 +447,7 @@ class TaskDetailViewModel @Inject constructor(
             isTaskDeleted = isTaskDeleted
         )
     }
-        // Convert the result to the appropriate observable API for the UI
+        // Convert the result to the appropriate observable API for the UI.
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -439,7 +461,10 @@ class TaskDetailViewModel @Inject constructor(
 }
 ```
 
+<br />
+
 ### StateFlow
+
 
 ```kotlin
 class TaskDetailViewModel @Inject constructor(
@@ -459,7 +484,7 @@ class TaskDetailViewModel @Inject constructor(
             isTaskDeleted = isTaskDeleted
         )
     }
-        // Convert the result to the appropriate observable API for the UI
+        // Convert the result to the appropriate observable API for the UI.
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -473,6 +498,8 @@ class TaskDetailViewModel @Inject constructor(
 }
 ```
 
+<br />
+
 > [!NOTE]
 > **Note:** Compose `State` is converted to a flow using the [`snapshotFlow`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/package-summary.md.txt#snapshotFlow(kotlin.Function0)) API.
 
@@ -480,7 +507,7 @@ class TaskDetailViewModel @Inject constructor(
 
 The choice of the output API for UI state and the nature of its presentation
 depend largely on the API your app uses to render the UI, such as Compose.
-[Jetpack Compose](https://developer.android.com/compose.md.txt) is the recommended modern toolkit for building native UI.
+[Jetpack Compose](https://developer.android.com/compose) is the recommended modern toolkit for building native UI.
 Considerations here include the following:
 
 - Reading state in a [lifecycle-aware](https://medium.com/androiddevelopers/consuming-flows-safely-in-jetpack-compose-cde014d0d5a3) manner.
@@ -509,6 +536,7 @@ in the [`stateIn`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-corouti
 an [idempotent](https://en.wikipedia.org/wiki/Idempotence) `initialize` function to explicitly start the state
 production pipeline as shown in the following snippet:
 
+
 ```kotlin
 class MyViewModel : ViewModel() {
 
@@ -517,15 +545,17 @@ class MyViewModel : ViewModel() {
     // This function is idempotent provided it is only called from the UI thread.
     @MainThread
     fun initialize() {
-        if(initializeCalled) return
+        if (initializeCalled) return
         initializeCalled = true
 
         viewModelScope.launch {
-            // seed the state production pipeline
+            // seed the state production pipeline.
         }
     }
 }
 ```
+
+<br />
 
 > [!WARNING]
 > **Warning:** Don't launch asynchronous operations in the `init` block or constructor of a `ViewModel`. You must avoid launching asynchronous operations as side effects of creating an object because the asynchronous code can read from or write to the object before it is fully initialized. This is also referred to as leaking the object, and it can lead to subtle and hard to diagnose errors. This is particularly important when working with Compose State. When the ViewModel holds Compose State fields, don't launch a Coroutine in the `init` block of the `ViewModel` that updates the Compose State fields; otherwise, an `IllegalStateException` can occur.

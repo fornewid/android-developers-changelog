@@ -33,7 +33,7 @@ you don't care about broadcasting your app's services over the local network,
 you can skip forward to the
 next section, [Discover Services on the Network](https://developer.android.com/develop/connectivity/wifi/use-nsd.md.txt#discover).
 
-To register your service on the local network, first create a `NsdServiceInfo` object. This object provides the information
+To register your service on the local network, first create an `NsdServiceInfo` object. This object provides the information
 that other devices on the network use when they're deciding whether to connect to your
 service.
 
@@ -396,8 +396,8 @@ nsdManager.discoverServices(
 When your application finds a service on the network to connect to, it
 must first determine the connection information for that service, using the
 `resolveService()` method.
-Implement a `NsdManager.ResolveListener` to pass into this
-method, and use it to get a `NsdServiceInfo` containing
+Implement an `NsdManager.ResolveListener` to pass into this
+method, and use it to get an `NsdServiceInfo` containing
 the connection information.
 
 ### Kotlin

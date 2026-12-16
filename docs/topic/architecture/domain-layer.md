@@ -4,6 +4,8 @@ url: https://developer.android.com/topic/architecture/domain-layer
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/topic/architecture/llms.txt
+
 The domain layer is an *optional* layer that sits between the UI layer and the
 data layer.
 ![When it is included, the optional domain layer provides dependencies to
@@ -55,10 +57,15 @@ page](https://developer.android.com/jetpack/guide/data-layer).
 For example, in your app, you might have a use case class that fetches data from
 a news repository and an author repository, and combines them:
 
-    class GetLatestNewsWithAuthorsUseCase(
-      private val newsRepository: NewsRepository,
-      private val authorsRepository: AuthorsRepository
-    ) { /* ... */ }
+
+```kotlin
+class GetLatestNewsWithAuthorsUseCase(
+    private val newsRepository: NewsRepository,
+    private val authorsRepository: AuthorsRepository
+) { /* ... */ }
+```
+
+<br />
 
 Because use cases contain reusable logic, they can also be used by other use
 cases. It's normal to have multiple levels of use cases in the domain layer. For
@@ -66,11 +73,16 @@ example, the use case defined in the example below can make use of the
 `FormatDateUseCase` use case if multiple classes from the UI layer rely on time
 zones to display the proper message on the screen:
 
-    class GetLatestNewsWithAuthorsUseCase(
-      private val newsRepository: NewsRepository,
-      private val authorsRepository: AuthorsRepository,
-      private val formatDateUseCase: FormatDateUseCase
-    ) { /* ... */ }
+
+```kotlin
+class GetLatestNewsWithAuthorsUseCase(
+    private val newsRepository: NewsRepository,
+    private val authorsRepository: AuthorsRepository,
+    private val formatDateUseCase: FormatDateUseCase
+) { /* ... */ }
+```
+
+<br />
 
 ![GetLatestNewsWithAuthorsUseCase depends on repository classes from the
 data layer, but it also depends on FormatDataUseCase, another use case class
@@ -82,17 +94,22 @@ In Kotlin, you can make use case class instances callable as functions by
 defining the `invoke()` function with the `operator` modifier. See the following
 example:
 
-    class FormatDateUseCase(userRepository: UserRepository) {
 
-        private val formatter = SimpleDateFormat(
-            userRepository.getPreferredDateFormat(),
-            userRepository.getPreferredLocale()
-        )
+```kotlin
+class FormatDateUseCase(userRepository: UserRepository) {
 
-        operator fun invoke(date: Date): String {
-            return formatter.format(date)
-        }
+    private val formatter = SimpleDateFormat(
+        userRepository.getPreferredDateFormat(),
+        userRepository.getPreferredLocale()
+    )
+
+    operator fun invoke(date: Date): String {
+        return formatter.format(date)
     }
+}
+```
+
+<br />
 
 In this example, the `invoke()` method in `FormatDateUseCase` allows you to
 call instances of the class as if they were functions. The `invoke()` method is
@@ -100,13 +117,18 @@ not restricted to any specific signature---it can take any number of parameters
 and return any type. You can also overload `invoke()` with different signatures
 in your class. You'd call the use case from the example above as follows:
 
-    class MyViewModel(formatDateUseCase: FormatDateUseCase) : ViewModel() {
-        init {
-            val today = Calendar.getInstance()
-            val todaysDate = formatDateUseCase(today)
-            /* ... */
-        }
+
+```kotlin
+class MyViewModel(formatDateUseCase: FormatDateUseCase) : ViewModel() {
+    init {
+        val today = Calendar.getInstance()
+        val todaysDate = formatDateUseCase(today)
+        /* ... */
     }
+}
+```
+
+<br />
 
 To learn more about the `invoke()` operator, see the [Kotlin
 docs](https://kotlinlang.org/docs/operator-overloading.html#invoke-operator).
@@ -134,14 +156,19 @@ cached to reuse it on multiple screens of the app.
 The following example shows a use case that performs its work on a background
 thread:
 
-    class MyUseCase(
-        private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
-    ) {
 
-        suspend operator fun invoke(...) = withContext(defaultDispatcher) {
-            // Long-running blocking operations happen on a background thread.
-        }
+```kotlin
+class MyUseCase(
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+) {
+
+    suspend operator fun invoke(/* ... */) = withContext(defaultDispatcher) {
+        // Long-running blocking operations happen on a background thread.
     }
+}
+```
+
+<br />
 
 ## Common tasks
 
@@ -175,27 +202,32 @@ create a `GetLatestNewsWithAuthorsUseCase` class to abstract the logic out of
 the ViewModel and make it more readable. This also makes the logic easier to
 test in isolation, and reusable in different parts of the app.
 
-    /**
-     * This use case fetches the latest news and the associated author.
-     */
-    class GetLatestNewsWithAuthorsUseCase(
-      private val newsRepository: NewsRepository,
-      private val authorsRepository: AuthorsRepository,
-      private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
-    ) {
-        suspend operator fun invoke(): List<ArticleWithAuthor> =
-            withContext(defaultDispatcher) {
-                val news = newsRepository.fetchLatestNews()
-                val result: MutableList<ArticleWithAuthor> = mutableListOf()
-                // This is not parallelized, the use case is linearly slow.
-                for (article in news) {
-                    // The repository exposes suspend functions
-                    val author = authorsRepository.getAuthor(article.authorId)
-                    result.add(ArticleWithAuthor(article, author))
-                }
-                result
+
+```kotlin
+/**
+ * This use case fetches the latest news and the associated author.
+ */
+class GetLatestNewsWithAuthorsUseCase(
+    private val newsRepository: NewsRepository,
+    private val authorsRepository: AuthorsRepository,
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+) {
+    suspend operator fun invoke(): List<ArticleWithAuthor> =
+        withContext(defaultDispatcher) {
+            val news = newsRepository.fetchLatestNews()
+            val result: MutableList<ArticleWithAuthor> = mutableListOf()
+            // This is not parallelized, the use case is linearly slow.
+            for (article in news) {
+                // The repository exposes suspend functions.
+                val author = authorsRepository.getAuthor(article.authorId)
+                result.add(ArticleWithAuthor(article, author))
             }
-    }
+            result
+        }
+}
+```
+
+<br />
 
 The logic maps all items in the `news` list; so even though the data layer is
 main-safe, this work shouldn't block the main thread because you don't know how
@@ -203,7 +235,7 @@ many items it'll process. That's why the use case moves the work to a background
 thread using the default dispatcher.
 
 > [!NOTE]
-> **Note:** The [Room library](https://developer.android.com/training/data-storage/room) lets you query [relationships](https://developer.android.com/training/data-storage/room/relationships) between different entities in a database. If the database is the [source of
+> **Note:** The [Room library](https://developer.android.com/training/data-storage/room.md.txt) lets you query [relationships](https://developer.android.com/training/data-storage/room/relationships.md.txt) between different entities in a database. If the database is the [source of
 > truth](https://developer.android.com/jetpack/guide/data-layer#source-of-truth), you can create a query that does all that work for you. In that case, it's better to create a repository class like `NewsWithAuthorsRepository` instead of a use case.
 
 ## Other consumers
@@ -238,7 +270,7 @@ approach.
 
 ## Testing
 
-[General testing guidance](https://developer.android.com/training/testing) applies when testing the domain
+[General testing guidance](https://developer.android.com/training/testing.md.txt) applies when testing the domain
 layer. For other UI tests, developers typically use fake repositories, and it's
 good practice to use fake repositories when testing the domain layer as well.
 
@@ -250,5 +282,5 @@ Go explore them to see this guidance in practice:
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Data layer](https://developer.android.com/topic/architecture/data-layer)
-- [UI State production](https://developer.android.com/topic/architecture/ui-layer/state-production)
+- [Data layer](https://developer.android.com/topic/architecture/data-layer.md.txt)
+- [UI State production](https://developer.android.com/topic/architecture/ui-layer/state-production.md.txt)
