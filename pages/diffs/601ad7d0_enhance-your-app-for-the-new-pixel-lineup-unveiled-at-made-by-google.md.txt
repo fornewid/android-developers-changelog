@@ -1,0 +1,13 @@
+diff --git a/docs/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md b/docs/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md
+index 457ffdb2..7031434b 100644
+--- a/docs/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md
++++ b/docs/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md
+@@ -67,7 +67,7 @@ Build smart capabilities into your app using our self-service tools and [Gemini
+ 
+ ## **Shape the next generation of experiences for the Pixel ecosystem today**
+ 
+-Made by Google showcases what's possible when hardware and software evolve together, and you are at the center of that innovation. You can begin optimizing your apps today by exploring our updated[adaptive guidance](https://developer.android.com/develop/adaptive-apps), creating [glanceable experiences](https://developer.android.com/wear) for Wear OS 7, and integrating on-device AI with[ML Kit](https://developers.google.com/ml-kit).
++Made by Google showcases what's possible when hardware and software evolve together, and you are at the center of that innovation. You can begin optimizing your apps today by exploring our updated[adaptive guidance](https://developer.android.com/develop/adaptive-apps.md.txt), creating [glanceable experiences](https://developer.android.com/wear) for Wear OS 7, and integrating on-device AI with[ML Kit](https://developers.google.com/ml-kit).
+ 
+ To help you implement these updates even faster, you can now leverage [Android skills](https://developer.android.com/tools/agents/android-skills.md.txt), which provide AI-optimized instructions for agents and tools. Whether you are using Gemini in Android Studio or running the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt)through other agents, Android skills give your AI tools the context needed to execute complex workflows automatically. For instance, you can prompt your agent with the [CameraX skill](https://github.com/android/skills/tree/main/camera/camerax) to handle camera display scaling across foldables, or use the [Adaptive skill](https://github.com/android/skills/tree/main/jetpack-compose/adaptive) to set up dynamic Compose layouts without additional manual work.
+ 

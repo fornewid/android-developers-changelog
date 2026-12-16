@@ -1,0 +1,36 @@
+diff --git a/docs/tools/avdmanager.md b/docs/tools/avdmanager.md
+index 80f49124..6641fbf0 100644
+--- a/docs/tools/avdmanager.md
++++ b/docs/tools/avdmanager.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/tools/avdmanager
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/tools/llms.txt
++
+ The `avdmanager` is a tool that lets you create and manage Android
+ Virtual Devices (AVDs) from the command line. An AVD lets you define the
+ characteristics of an Android phone, Wear OS watch, or Android TV device that
+@@ -12,11 +14,11 @@ you want to simulate in the Android Emulator.
+ 
+ ## Android CLI
+ 
+-[Download the Android CLI](https://developer.android.com/tools/agents)
++[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
+ 
+ ### Use Android CLI to create Android Virtual Devices
+ 
+-The `avdmanager` tool is deprecated. Instead, use the Android CLI [`android emulator`](https://developer.android.com/tools/agents/android-cli) command to create AVDs.
++The `avdmanager` tool is deprecated. Instead, use the Android CLI [`android emulator`](https://developer.android.com/tools/agents/android-cli/commands/emulator.md.txt) command to create AVDs.
+ 
+     android emulator [create|remove]
+ 
+@@ -24,7 +26,7 @@ The `avdmanager` tool is deprecated. Instead, use the Android CLI [`android emul
+ 
+ If you're using Android Studio, then you don't need to use this tool and you
+ can instead
+-[create and manage AVDs from the IDE](https://developer.android.com/studio/run/managing-avds).
++[create and manage AVDs from the IDE](https://developer.android.com/studio/run/managing-avds.md.txt).
+ 
+ The `avdmanager` tool is included in the Android SDK Command-Line Tools package
+ at

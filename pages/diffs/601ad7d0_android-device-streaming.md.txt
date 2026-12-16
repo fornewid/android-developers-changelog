@@ -1,0 +1,27 @@
+diff --git a/docs/studio/run/android-device-streaming.md b/docs/studio/run/android-device-streaming.md
+index cd62a753..34732960 100644
+--- a/docs/studio/run/android-device-streaming.md
++++ b/docs/studio/run/android-device-streaming.md
+@@ -48,7 +48,7 @@ The following devices are now available from Android Device Streaming:
+ 
+ To get started, follow these steps:
+ 
+-1. If you haven't already done so, download and install the latest version of [Android Studio](https://developer.android.com/studio.md.txt). If you'd like early access to unreleased features, download and install the [latest Canary release](https://developer.android.com/studio/preview).
++1. If you haven't already done so, download and install the latest version of [Android Studio](https://developer.android.com/studio.md.txt). If you'd like early access to unreleased features, download and install the [latest Canary release](https://developer.android.com/studio/preview.md.txt).
+ 2. Open an Android Studio project.
+ 3. Navigate to **View \> Tool Windows \> Device Manager** and click the Firebase button near the top of the window.
+ 4. If you're not already signed in to your developer account, click **Log in to
+@@ -146,11 +146,11 @@ Here's how to enable a partner lab:
+ 
+ ## Android CLI
+ 
+-[Download the Android CLI](https://developer.android.com/tools/agents.md.txt)
++[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
+ 
+ ### Try Android CLI to connect to remote physical devices
+ 
+-Try [Android CLI](https://developer.android.com/tools/agents.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
++Try [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
+ 
+ For example, use the [`android device remote`](https://developer.android.com/tools/agents/android-cli/commands/device_remote.md.txt) command when you need to reserve and connect to remote physical devices.
+ 

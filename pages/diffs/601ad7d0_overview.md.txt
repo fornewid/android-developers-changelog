@@ -1,0 +1,13 @@
+diff --git a/docs/design/ui/cars/guides/components/overview.md b/docs/design/ui/cars/guides/components/overview.md
+index a0020de1..41531f47 100644
+--- a/docs/design/ui/cars/guides/components/overview.md
++++ b/docs/design/ui/cars/guides/components/overview.md
+@@ -9,7 +9,7 @@ source: md.txt
+ > [!NOTE]
+ > **Note:** Start building with Car App Library version 1.9 components to create more differentiated and expressive in-car experiences.
+ 
+-The [1.9.0-alpha01](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#version_19_2) release of the Car App Library (CAL) lets you build
++The [1.9.0-alpha01](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.9.0-alpha01) release of the Car App Library (CAL) lets you build
+ more differentiated, expressive experiences across Android Auto and cars with
+ Google built-in. This page provides guidance on what each component is and how
+ to apply it.

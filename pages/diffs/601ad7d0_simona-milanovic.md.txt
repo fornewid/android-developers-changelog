@@ -1,0 +1,23 @@
+diff --git a/docs/blog/authors/simona-milanovic.md b/docs/blog/authors/simona-milanovic.md
+index 4b463915..209bd010 100644
+--- a/docs/blog/authors/simona-milanovic.md
++++ b/docs/blog/authors/simona-milanovic.md
+@@ -6,11 +6,17 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/blog/authors/llms.txt
+ 
+-3 posts ![](https://developer.android.com/static/blog/assets/Screenshot_2026_05_19_at_9_30_31_AM_4ebf3b750d_OxFbo.webp)
++4 posts ![](https://developer.android.com/static/blog/assets/Screenshot_2026_05_19_at_9_30_31_AM_4ebf3b750d_OxFbo.webp)
+ 
+ # Simona Milanovic
+ 
+ Developer Relations Engineer
++- 15 Dec 2026 15 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_186_1_24313f7522_Z1EOl0B.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Compose Previews, Crashlytics signals, profiling, and 40+ skills --- what's new in Android CLI and skills](https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling.md.txt) Today, we're sharing the latest updates to Android CLI.
++  5 min read
+ - 02 Oct 2026 02 Oct 2026 ![](https://developer.android.com/static/blog/assets/ABL_135_Android_CLI_and_Android_skills_Strapi_d22702426a_ZIUXgH.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Device Streaming and Android skills - available in Android CLI](https://developer.android.com/blog/posts/android-cli-device-streaming-and-skills.md.txt)

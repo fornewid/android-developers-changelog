@@ -1,0 +1,27 @@
+diff --git a/docs/studio/releases/emulator.md b/docs/studio/releases/emulator.md
+index ed8b8b9f..722e231d 100644
+--- a/docs/studio/releases/emulator.md
++++ b/docs/studio/releases/emulator.md
+@@ -26,6 +26,22 @@ Emulator, see the
+ 
+ For known issues and troubleshooting, please see [Emulator Troubleshooting](https://developer.android.com/studio/run/emulator-troubleshooting.md.txt).
+ 
++## Standalone UI migration to Android Device Hub
++
++Starting with the [Next Generation Android Emulator
++(Preview)](https://developer.android.com/studio/releases/emulator#next-gen-emulator-preview) 37.1.11 Canary release, the standalone
++Android Emulator UI uses [Android Device
++Hub](https://developer.android.com/tools/agents/android-cli/commands/device_hub) instead of the legacy Qt UI.
++The Qt-based standalone UI is removed in the next-generation emulator and isn't
++actively developed going forward.
++
++This change affects your workflow in the following ways:
++
++- **Standalone emulator windows** : When you [launch the emulator in a separate
++  window](https://developer.android.com/studio/run/emulator-launch-separate-window) or from the command line, eligible virtual devices open in Android Device Hub.
++- **Embedded emulator in Android Studio** : Virtual devices that run inside the **Running Devices** tool window in Android Studio don't open in Android Device Hub.
++- **Legacy Qt UI issues** : Because standalone UI development has moved to Android Device Hub, we don't plan to fix issues that are specific to the legacy Qt UI. If you previously reported a Qt UI issue, test the workflow in Android Device Hub and [report a bug](https://developer.android.com/studio/report-bugs.md.txt) if the problem persists.
++
+ ## 37.3.10 Stable (Nov 19, 2026)
+ 
+ - Added support for the KosmicKrisp Vulkan-on-Metal graphics driver on macOS 26+

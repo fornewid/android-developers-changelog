@@ -1,0 +1,15 @@
+diff --git a/docs/google/play/integrity/setup.md b/docs/google/play/integrity/setup.md
+index 56f416d8..d1fb4e81 100644
+--- a/docs/google/play/integrity/setup.md
++++ b/docs/google/play/integrity/setup.md
+@@ -73,7 +73,9 @@ is subject to [eligibility criteria](https://support.google.com/googleplay/andro
+ 
+ Your app or SDK has a default daily limit of 10,000 total requests, tied
+ to the associated Cloud Project Number. If you anticipate a higher volume,
+-you can request a quota increase.
++[link your Cloud project](https://developer.android.com/google/play/integrity/setup.md.txt#set-google-console) to your app or SDK and request a quota
++increase. Token requests using a Cloud project not linked to your app or SDK
++are capped at the default daily limit.
+ 
+ | Action | Daily quota | Notes |
+ |---|---|---|

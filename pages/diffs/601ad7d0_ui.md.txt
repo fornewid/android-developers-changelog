@@ -1,0 +1,13 @@
+diff --git a/docs/training/tv/tif/ui.md b/docs/training/tv/tif/ui.md
+index 6827868c..66ceb7c4 100644
+--- a/docs/training/tv/tif/ui.md
++++ b/docs/training/tv/tif/ui.md
+@@ -62,7 +62,7 @@ public void onSetStreamVolume(float volume) {
+ }
+ ```
+ 
+-Similarly, here's how to do it using [ExoPlayer](https://developer.android.com/guide/topics/media/exoplayer):
++Similarly, here's how to do it using [ExoPlayer](https://developer.android.com/media/media3/exoplayer.md.txt):
+ 
+ ### Kotlin
+ 

@@ -1,0 +1,22 @@
+diff --git a/docs/training/wearables/compose/lists.md b/docs/training/wearables/compose/lists.md
+index cb284ae9..17a251ee 100644
+--- a/docs/training/wearables/compose/lists.md
++++ b/docs/training/wearables/compose/lists.md
+@@ -249,7 +249,7 @@ these best practices so your composable scales, fades, and morphs smoothly near
+ the display edges:
+ 
+ - **Expose `SurfaceTransformation`** : Accept an optional [`SurfaceTransformation`](https://developer.android.com/reference/kotlin/androidx/wear/compose/material3/SurfaceTransformation.md.txt) parameter (defaulting to `null`), matching standard Wear Compose Material 3 components like `Card` and `Button`. This lets callers in a `TransformingLazyColumn` pass `SurfaceTransformation(transformationSpec)` while letting the component work normally outside of a list.
+-- **Apply `Modifier.transformedHeight` first in calling code** : When placing your custom composable in a `TransformingLazyColumn`, pass `Modifier.transformedHeight(this, transformationSpec)` as the first modifier in the calling code's modifier chain. While `SurfaceTransformation` applies the visual scaling and fading effects, `transformedHeight` is critical for telling the list layout to recalculate the item's height as it shrinks.
++- **Apply `Modifier.transformedHeight` on the list item** : When placing your custom composable in a `TransformingLazyColumn`, include `Modifier.transformedHeight(this, transformationSpec)` in the modifier chain passed to the item's root composable. While `SurfaceTransformation` applies the visual scaling and fading effects, `transformedHeight` is critical for telling the list layout to recalculate the item's height as it shrinks.
+ - **Apply transformation layers, caller `modifier`, and painter in order** :
+   1. **Container transformation layer** : Start the root container's modifier chain with `Modifier.graphicsLayer` and `applyContainerTransformation()`, so that both the background and the content are drawn within the scaled, tilted coordinate space.
+   2. **Caller `modifier`** : Apply the `modifier` parameter passed by the caller (which includes `Modifier.transformedHeight`) next, before any internal sizing or padding.
+@@ -325,7 +325,7 @@ fun BoardingPassCard(
+ **Figure 3.** A custom boarding pass composable transforming as it scrolls through a list.
+ 
+ You can then use `BoardingPassCard` inside a `TransformingLazyColumn` by passing
+-`Modifier.transformedHeight` as the first modifier, along with
++`Modifier.transformedHeight` on the item's modifier chain, along with
+ `SurfaceTransformation(transformationSpec)`:
+ 
+ ```kotlin

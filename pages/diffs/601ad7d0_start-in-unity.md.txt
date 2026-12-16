@@ -1,0 +1,22 @@
+diff --git a/docs/games/engines/unity/start-in-unity.md b/docs/games/engines/unity/start-in-unity.md
+index 8474a5c9..5c00f700 100644
+--- a/docs/games/engines/unity/start-in-unity.md
++++ b/docs/games/engines/unity/start-in-unity.md
+@@ -109,7 +109,7 @@ waste battery power on unnecessary display updates.
+ 
+ To enable the library, in **Project Settings** \> **Player** , under
+ **Settings for Android** , check the **Optimized Frame Pacing** checkbox.
+-![Dialog box showing Project Settings > Player Settings > Optimized Fame Pacing](https://developer.android.com/static/images/games/engines/unity/unity-projectsettings-player.png) **Figure 1.** **Optimized Frame Pacing** is available under **Player Settings** in Unity 2019.2 and greater.
++![Dialog box showing Project Settings > Player Settings > Optimized Frame Pacing](https://developer.android.com/static/images/games/engines/unity/unity-projectsettings-player.png) **Figure 1.** **Optimized Frame Pacing** is available under **Player Settings** in Unity 2019.2 and greater.
+ 
+ ### Vulkan API
+ 
+@@ -205,7 +205,7 @@ menu:
+ > [!NOTE]
+ > **Note:** The Device Simulator is an experimental module. Before you can install it with Unity Package Manager, you must check the **Enable Pre-release Packages** checkbox under **Project Settings** \> **Package Manager**.
+ 
+-![Project Settings > Player Settings > Optimized Fame Pacing](https://developer.android.com/static/images/games/engines/unity/unity-package-manager.png) **Figure 6.** Check **Enable Pre-release Packages** before you download the Device Simulator package.
++![Project Settings > Package Manager > Enable Pre-release Packages](https://developer.android.com/static/images/games/engines/unity/unity-package-manager.png) **Figure 6.** Check **Enable Pre-release Packages** before you download the Device Simulator package.
+ 
+ For more UI optimization techniques for Unity, see the following tutorial from
+ Unity: [Optimizing Unity UI](https://learn.unity.com/tutorial/optimizing-unity-ui).

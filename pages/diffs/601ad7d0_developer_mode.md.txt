@@ -1,0 +1,49 @@
+diff --git a/docs/games/playgames/native-pc/setup/developer_mode.md b/docs/games/playgames/native-pc/setup/developer_mode.md
+index dd26fd49..5aa22040 100644
+--- a/docs/games/playgames/native-pc/setup/developer_mode.md
++++ b/docs/games/playgames/native-pc/setup/developer_mode.md
+@@ -25,7 +25,7 @@ Games.
+ 
+ ## Prerequisites
+ 
+-- Obtain an early-access partner (EAP) GUID. This a secret key that allows your development team to use the SDK from within your game engine editor without needing to package or digitally sign your game executable or launch it from Google Play Games.
++- Obtain an early-access partner (EAP) GUID. This is a secret key that allows your development team to use the SDK from within your game engine editor without needing to package or digitally sign your game executable or launch it from Google Play Games.
+ 
+ > [!NOTE]
+ > **Note:** Work with your Google Partner to get an early-access partner GUID for your development team. **Prepared to start onboarding?** Reach out by email to [google-play-games-pc@google.com](mailto:google-play-games-pc@google.com). The onboarding specialists will assist you with the next steps.
+@@ -62,18 +62,29 @@ terminal with the command:
+ 
+     C:\> reg add "HKLM\Software\Google\Play Games Services" /v EarlyAccessPartnerGuid /t REG_SZ /d EAP GUID
+ 
++After you add or update the `EarlyAccessPartnerGuid` value, restart the
++**Google Play Games Services (VERSION)** service in Windows **Services** , where
++`VERSION` is the installed service version, or restart Windows. Restarting only
++the Google Play Games app window doesn't restart the service.
++
++> [!NOTE]
++> **Note:** The internal Windows service name is `GooglePlayGamesServices-VERSION`. On earlier installations, both the display name and the internal service name are `Google Play Games Services`.
++
++If SDK initialization fails in developer mode, see the
++[FAQ](https://developer.android.com/games/playgames/native-pc/faq.md.txt#Initialization).
++
+ ## **Step 3**: Sign into Google Play Games for PC
+ 
+ When developer mode is enabled, the SDK uses the account signed into
+ [Google Play Games for PC](https://play.google.com/googleplaygames) when making API
+ calls. If multiple accounts are signed in, the active account will be used.
+ 
+-If your game not been publicly released (has never published to the production
+-release track inside of the Play Console), we recommend using a Google Account
+-that has joined your game's internal testing group. Internal testers will have
+-access to your game before release which is required for some SDK APIs to
+-function. For example, completing a purchase with Play Billing. You may manage
+-your app's internal testers inside of the
++If your game has not been publicly released (has never published to the
++production release track inside of the Play Console), we recommend using a
++Google Account that has joined your game's internal testing group. Internal
++testers will have access to your game before release which is required for some
++SDK APIs to function. For example, completing a purchase with Play Billing. You
++may manage your app's internal testers inside of the
+ [Play Console](https://google.play/business/internal-testing/).
+ 
+ ## Next steps

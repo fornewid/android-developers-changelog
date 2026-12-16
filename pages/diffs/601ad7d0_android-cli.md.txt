@@ -1,0 +1,14 @@
+diff --git a/docs/tools/agents/android-cli.md b/docs/tools/agents/android-cli.md
+index ba699bc8..3619957b 100644
+--- a/docs/tools/agents/android-cli.md
++++ b/docs/tools/agents/android-cli.md
+@@ -37,6 +37,9 @@ Android CLI also gives your agents access to
+ and the specialized [Android Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources.md.txt) to help ensure that
+ your projects apply Android-recommended patterns and best practices.
+ 
++> [!NOTE]
++> **Note:** Agents can retrieve `developer.android.com` pages directly as Markdown instead of HTML by appending `.md` to the page URL or sending the `Accept: text/markdown` HTTP header.
++
+ For a complete description of Android CLI commands and options, see the
+ [Android CLI command reference](https://developer.android.com/tools/agents/android-cli/commands.md.txt).
+ 

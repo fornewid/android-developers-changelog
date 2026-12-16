@@ -1,0 +1,64 @@
+diff --git a/docs/studio/debug/layout-inspector.md b/docs/studio/debug/layout-inspector.md
+index cda70917..c16aeb5e 100644
+--- a/docs/studio/debug/layout-inspector.md
++++ b/docs/studio/debug/layout-inspector.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/debug/layout-inspector
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/studio/debug/llms.txt
++
+ The Layout Inspector in Android Studio lets you inspect and debug the layout
+ inside a running app in an emulator or physical device. You can inspect the
+ attributes of each component, compare your app layout with design mockups, and
+@@ -12,13 +14,13 @@ display a magnified view of your app.
+ 
+ ## Android CLI
+ 
+-[Download the Android CLI](https://developer.android.com/tools/agents)
++[Download the Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
+ 
+ ### Try Android CLI to debug your layout
+ 
+-Try [Android CLI](https://developer.android.com/tools/agents) if you're not using Android Studio or prefer to do things from the command line.  
++Try [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) if you're not using Android Studio or prefer to do things from the command line.  
+ 
+-For example, use the [`android layout`](https://developer.android.com/tools/agents/android-cli/commands/layout) command when you need to inspect and debug your layout.
++For example, use the [`android layout`](https://developer.android.com/tools/agents/android-cli/commands/layout.md.txt) command when you need to inspect and debug your layout.
+ 
+     android layout
+ 
+@@ -31,12 +33,12 @@ can cause poor performance. Some coding errors can prevent your UI from
+ recomposing and, therefore, can prevent your UI changes from appearing on the
+ screen.
+ 
+-For more information, see [Debug your Compose UI](https://developer.android.com/develop/ui/compose/tooling/debug).
++For more information, see [Debug your Compose UI](https://developer.android.com/develop/ui/compose/tooling/debug.md.txt).
+ ![](https://developer.android.com/static/studio/images/embedded-layout-inspector.png) **Figure 1.**Embedded Layout Inspector for the Jetchat app.
+ 
+ ## Get started
+ 
+-To start the Layout Inspector, [run your app](https://developer.android.com/studio/run), go to the
++To start the Layout Inspector, [run your app](https://developer.android.com/studio/run.md.txt), go to the
+ **Running Devices** window, and click **Toggle Layout Inspector** ![Toggle
+ embedded layout inspector
+ button](https://developer.android.com/static/studio/images/design/start-embedded-layout-inspector.png). If you
+@@ -51,8 +53,8 @@ Here's how to do some common tasks:
+   inspect button](https://developer.android.com/static/studio/images/design/deep-inspect.png), and then click the components. Alternatively, navigate to your code by double-clicking the components.
+ - To interact with the app, disable **Toggle Deep Inspect** ![Toggle deep
+   inspect button](https://developer.android.com/static/studio/images/design/deep-inspect.png).
+-- To inspect physical devices, enable [device mirroring](https://developer.android.com/studio/run/device#device-mirroring).
+-- To enable live updates as you update your app's UI, check that [Live Edit](https://developer.android.com/develop/ui/compose/tooling/iterative-development#live-edit) is enabled.
++- To inspect physical devices, enable [device mirroring](https://developer.android.com/studio/run/device.md.txt#device-mirroring).
++- To enable live updates as you update your app's UI, check that [Live Edit](https://developer.android.com/develop/ui/compose/tooling/iterative-development.md.txt#live-edit) is enabled.
+ 
+ ## Select or isolate a component
+ 
+@@ -124,4 +126,4 @@ option from the **Layout Inspector** toolbar.
+ 
+ ### Views content
+ 
+-- [Debug your layout with Layout Inspector (Views)](https://developer.android.com/studio/views/layout-inspector-views)
+\ No newline at end of file
++- [Debug your layout with Layout Inspector (Views)](https://developer.android.com/studio/views/layout-inspector-views.md.txt)
+\ No newline at end of file

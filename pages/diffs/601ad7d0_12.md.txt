@@ -1,0 +1,43 @@
+diff --git a/docs/blog/latest/12.md b/docs/blog/latest/12.md
+index 5e723ac5..c57ee2cb 100644
+--- a/docs/blog/latest/12.md
++++ b/docs/blog/latest/12.md
+@@ -9,6 +9,30 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Summers Pittman's profile](https://developer.android.com/static/blog/assets/Summers_Pittman_e1dd057c92_kjk5I.webp)](https://developer.android.com/blog/authors/summers-pittman.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) 04 Mar 2025 04 Mar 2025 ![](https://developer.android.com/static/blog/assets/soundcloud_Jet_Pack_8602d748f3_d7p87.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
++
++  ## [SoundCloud uses Jetpack Glance to build Liked Tracks widget in just 2 weeks](https://developer.android.com/blog/posts/sound-cloud-uses-jetpack-glance-to-build-liked-tracks-widget-in-just-2-weeks.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/sound-cloud-uses-jetpack-glance-to-build-liked-tracks-widget-in-just-2-weeks.md.txt) To make it even easier for users to listen on Android, developers at SoundCloud --- an artist-first music platform --- turned to Jetpack Glance to create a Liked Tracks widget for their highly-rated app, which boasts 4.6 stars and over 100 million downloads.
++  [Summers Pittman](https://developer.android.com/blog/authors/summers-pittman.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) • 3 min read
++  - [#Jetpack](https://developer.android.com/blog/topics/jetpack.md.txt)
++  - [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)
++- [![View Jolanda Verhoef's profile](https://developer.android.com/static/blog/assets/jolanda_b0e2beee3e_1gwMmp.webp)](https://developer.android.com/blog/authors/jolanda-verhoef.md.txt) 23 Jan 2025 23 Jan 2025 ![](https://developer.android.com/static/blog/assets/camera_X_Jetpack_09bc5a0414_1xSUVV.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
++
++  ## [Create a spotlight effect with CameraX and Jetpack Compose](https://developer.android.com/blog/posts/create-a-spotlight-effect-with-camera-x-and-jetpack-compose.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/create-a-spotlight-effect-with-camera-x-and-jetpack-compose.md.txt) In this post, we'll dive into something a bit more visually engaging --- implementing a spotlight effect on top of our camera preview, using face detection as the basis for the effect.
++  [Jolanda Verhoef](https://developer.android.com/blog/authors/jolanda-verhoef.md.txt) • 8 min read
++  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
++  - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
++  - [#Mobile App Development](https://developer.android.com/blog/topics/mobile-app-development.md.txt)
++  - +1 ↩
++- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 12 Dec 2024 12 Dec 2024 ![](https://developer.android.com/static/blog/assets/Android_XR_Unlocked_2a393b1726_OqFlk.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Introducing Android XR SDK Developer Preview](https://developer.android.com/blog/posts/introducing-android-xr-sdk-developer-preview.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/introducing-android-xr-sdk-developer-preview.md.txt) Today, we're launching the developer preview of the Android XR SDK - a comprehensive development kit for Android XR. It's the newest platform in the Android family built for extended reality (XR) headsets (and glasses in the future!).
++  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 5 min read
+ - [![View Niharika Arora's profile](https://developer.android.com/static/blog/assets/niharika_2910f6d612_Z1FQFmj.webp)](https://developer.android.com/blog/authors/niharika-arora.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) 21 Nov 2024 21 Nov 2024 ![](https://developer.android.com/static/blog/assets/x_Passkeys_45bf854440_ZkMOm6.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+ 
+   ## [X improved login success rate by 2x after adopting passkeys](https://developer.android.com/blog/posts/x-improved-login-success-rate-after-adopting-passkeys.md.txt)
+@@ -116,6 +140,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)
+ - [#aosp](https://developer.android.com/blog/topics/aosp.md.txt)
+ - [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
++- [#Android X](https://developer.android.com/blog/topics/android-x.md.txt)
+ - [#authentication](https://developer.android.com/blog/topics/authentication)
+ - [#CredentialManager](https://developer.android.com/blog/topics/credential-manager)
+ - [#Layouts](https://developer.android.com/blog/topics/layouts)

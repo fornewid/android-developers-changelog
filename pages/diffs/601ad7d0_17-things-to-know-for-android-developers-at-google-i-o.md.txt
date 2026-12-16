@@ -1,0 +1,13 @@
+diff --git a/docs/blog/posts/17-things-to-know-for-android-developers-at-google-i-o.md b/docs/blog/posts/17-things-to-know-for-android-developers-at-google-i-o.md
+index 99b9a2bd..51d22172 100644
+--- a/docs/blog/posts/17-things-to-know-for-android-developers-at-google-i-o.md
++++ b/docs/blog/posts/17-things-to-know-for-android-developers-at-google-i-o.md
+@@ -37,7 +37,7 @@ The Migration Assistant in Android Studio is designed to port apps from platform
+ 
+ #### 5: Building Intelligent Apps with generative AI
+ 
+-Generative AI enables you to create apps that are more intelligent, personalized, and agentic than ever before. This year, we introduced the latest advancements in on-device intelligence with a preview of Gemini Nano 4 for tasks like data extraction and summarization. We also expanded cloud capabilities via Firebase AI Logic, allowing developers to leverage Gemini models with robust grounding (including URL, Maps, and web search) to build smarter, more capable assistants. Furthermore, we unveiled our hybrid inference approach and the new [Agent Development Kit (ADK) for Android](https://goo.gle/ADK_IO26), alongside communication protocols like AG-UI and A2UI that simplify the creation of autonomous, agentic experiences. To start integrating these powerful features, explore the [developer documentation](https://developer.android.com/ai), and watch the technical deep dive session where we showcase all these technologies.
++Generative AI enables you to create apps that are more intelligent, personalized, and agentic than ever before. This year, we introduced the latest advancements in on-device intelligence with a preview of Gemini Nano 4 for tasks like data extraction and summarization. We also expanded cloud capabilities via Firebase AI Logic, allowing developers to leverage Gemini models with robust grounding (including URL, Maps, and web search) to build smarter, more capable assistants. Furthermore, we unveiled our hybrid inference approach and the new [Agent Development Kit (ADK) for Android](https://goo.gle/ADK_IO26), alongside communication protocols like AG-UI and A2UI that simplify the creation of autonomous, agentic experiences. To start integrating these powerful features, explore the [developer documentation](https://developer.android.com/ai.md.txt), and watch the technical deep dive session where we showcase all these technologies.
+ 
+ #### 6: Experiment with AppFunctions today
+ 
