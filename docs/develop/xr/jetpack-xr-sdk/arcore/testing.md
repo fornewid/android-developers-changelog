@@ -30,7 +30,7 @@ file:
 
 ```kotlin
 dependencies {
-    testImplementation("androidx.xr.arcore:arcore-testing:1.1.0-alpha02")
+    testImplementation("androidx.xr.arcore:arcore-testing:1.1.0-alpha03")
 }
 ```
 
@@ -38,7 +38,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    testImplementation "androidx.xr.arcore:arcore-testing:1.1.0-alpha02"
+    testImplementation "androidx.xr.arcore:arcore-testing:1.1.0-alpha03"
 }
 ```
 
@@ -49,7 +49,7 @@ If your app depends on [XR SceneCore](https://developer.android.com/jetpack/andr
 
 ```kotlin
 dependencies {
-    testImplementation("androidx.xr.scenecore:scenecore-testing:1.1.0-alpha02")
+    testImplementation("androidx.xr.scenecore:scenecore-testing:1.1.0-alpha03")
 }
 ```
 
@@ -57,7 +57,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    testImplementation "androidx.xr.scenecore:scenecore-testing:1.1.0-alpha02"
+    testImplementation "androidx.xr.scenecore:scenecore-testing:1.1.0-alpha03"
 }
 ```
 

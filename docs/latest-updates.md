@@ -152,7 +152,7 @@ The latest updated popular libraries. [See all Jetpack library updates](https://
 
 Recent updates to Android Studio and tools [See more about Android Studio](https://developer.android.com/studio.md.txt) RC
 
-### [Stingray 1 \| 2026.3.1 RC 1](https://developer.android.com/studio/preview.md.txt)
+### [Stingray 1 \| 2026.3.1 RC 1](https://developer.android.com/studio/preview)
 
 December 15, 2026 Stable
 
@@ -188,13 +188,13 @@ subset of functionality, each with its own set of release notes.
 
 | Maven Group ID | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|---|
-| [compose.animation](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt) | December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.14.0-alpha02) |
+| [compose.animation](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt) | December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.14.0-alpha03) |
 | [compose.compiler](https://developer.android.com/jetpack/androidx/releases/compose-compiler.md.txt) | August 7, 2024 | [1.5.15](https://developer.android.com/jetpack/androidx/releases/compose-compiler.md.txt#1.5.15) | - | - | - |
-| [compose.foundation](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt) | December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha02) |
-| [compose.material](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt) | December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha02) |
-| [compose.material3](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt) | December 02, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.5.0) | - | - | [1.6.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.6.0-alpha02) |
-| [compose.runtime](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt) | December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha02) |
-| [compose.ui](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt) | December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha02) |
+| [compose.foundation](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt) | December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha03) |
+| [compose.material](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt) | December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha03) |
+| [compose.material3](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt) | December 16, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.5.0) | - | - | [1.6.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.6.0-alpha03) |
+| [compose.runtime](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt) | December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha03) |
+| [compose.ui](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt) | December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha03) |
 
 [View the Compose Library](https://developer.android.com/jetpack/androidx/releases/compose.md.txt) <button class="devsite-dialog-close">Close</button>
 
@@ -205,20 +205,20 @@ This table lists all the artifacts in the `androidx.camera` group.
 
 | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| camera-camera2 | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
-| camera-core | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
-| camera-compose | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
-| camera-effects | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
-| camera-extensions | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
+| camera-camera2 | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
+| camera-core | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
+| camera-compose | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
+| camera-effects | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
+| camera-extensions | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
 | camera-feature-combination-query | - | - | - | [1.5.0-alpha06](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.5.0-alpha06) |
 | camera-feature-combination-query-play-services | - | - | - | [1.5.0-alpha06](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.5.0-alpha06) |
-| camera-lifecycle | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
-| camera-mlkit-vision | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
-| camera-view | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
+| camera-lifecycle | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
+| camera-mlkit-vision | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
+| camera-view | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
 | camera-viewfinder | - | - | [1.3.0-beta02](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.3.0-beta02) | [1.4.0-alpha07](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.4.0-alpha07) |
-| camera-video | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | - |
+| camera-video | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01) |
 
-This library was last updated on: November 18, 2026 [View the Camera Library](https://developer.android.com/jetpack/androidx/releases/camera.md.txt) <button class="devsite-dialog-close">Close</button>
+This library was last updated on: December 16, 2026 [View the Camera Library](https://developer.android.com/jetpack/androidx/releases/camera.md.txt) <button class="devsite-dialog-close">Close</button>
 
 ### Wear Maven Group versions
 
@@ -234,4 +234,4 @@ This table lists all the artifacts in the `androidx.wear` group.
 | wear-phone-interactions | [1.1.1](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#1.1.1) | - | - | - |
 | wear-remote-interactions | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#1.2.0) | [1.3.0-rc01](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#1.3.0-rc01) | - | - |
 
-This library was last updated on: December 02, 2026 [View the Wear Library](https://developer.android.com/jetpack/androidx/releases/wear.md.txt) <button class="devsite-dialog-close">Close</button>
+This library was last updated on: December 16, 2026 [View the Wear Library](https://developer.android.com/jetpack/androidx/releases/wear.md.txt) <button class="devsite-dialog-close">Close</button>

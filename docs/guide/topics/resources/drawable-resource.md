@@ -880,6 +880,7 @@ example:
 
     And the following code performs a 500 ms transition from the first item to the second:
 
+
     ```kotlin
     val button: ImageButton = findViewById(R.id.button)
     val drawable: Drawable = button.drawable
@@ -1077,6 +1078,7 @@ example:
 
     The following code gets the drawable and increases the amount of clipping to
     progressively reveal the image:
+
 
     ```kotlin
     val imageview: ImageView = findViewById(R.id.image)
@@ -1456,8 +1458,9 @@ example:
 
     This application code gets the shape drawable and applies it to a view:
 
+
     ```kotlin
-    val shape: Drawable? = getDrawable(resources, R.drawable.gradient_box, getTheme())
+    val shape: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.gradient_box, getTheme())
 
     val tv: TextView = findViewById(R.id.textview)
     tv.background = shape

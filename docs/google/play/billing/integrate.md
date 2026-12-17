@@ -383,7 +383,7 @@ suspend fun processPurchases() {
 
 Rarely, some devices are unable to support `ProductDetails` and
 `queryProductDetailsAsync()`, usually due to outdated versions of [Google Play
-Services](https://support.google.com/googleplay/answer/9037938). To provide proper support for this scenario, learn how to use
+services](https://support.google.com/googleplay/answer/9037938). To provide proper support for this scenario, learn how to use
 backwards compatibility features in the [Play Billing Library 7 migration
 guide](https://developer.android.com/google/play/billing/migrate-gpblv7#showing-products).
 
@@ -945,9 +945,9 @@ purchase.
 
 Supported in versions 4.0 and higher of the Google Play Billing Library,
 Google Play allows customers to purchase more than one of the same one-time
-product in one transaction by specifying a quantity from the purchase cart. Your
-app is expected to handle multi-quantity purchases and grant entitlement based
-on the specified purchase quantity.
+product---up to a maximum of 10 units per transaction---by specifying a quantity
+from the purchase cart. Your app must handle multi-quantity purchases and grant
+entitlement based on the specified purchase quantity.
 
 > [!NOTE]
 > **Note:** Multi-quantity is meant for consumable one-time products, products that can be purchased, consumed, and purchased again. Don't enable this feature for products that are not meant to be purchased repeatedly. And in the case of offers, multi-quantity purchases are only supported for [purchase options (buy or rent)](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers.md.txt#options) and not [offers](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers.md.txt#options).

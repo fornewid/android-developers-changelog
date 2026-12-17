@@ -14,7 +14,7 @@ Write Jetpack Compose applications for Wear OS devices by providing functionalit
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.7.2) | - | - | [1.8.0-alpha05](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.8.0-alpha05) |
+| December 16, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.7.2) | - | [1.8.0-beta01](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.8.0-beta01) | - |
 
 > [!NOTE]
 > **Note:** Starting from version [1.5.0-beta01](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.5.0-beta01), `androidx.wear.compose:compose-material3` is released as part of the Wear Compose library group. It supersedes the legacy `androidx.wear.compose:compose-material` library. Use Wear Compose Material 3 to get the latest features, including [Material 3 Expressive design](https://android-developers.googleblog.com/2025/05/whats-new-in-wear-os-6.html). Don't mix objects from this library with objects from `androidx.wear.compose:compose-material` or the mobile [Compose Material 3](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt) library.
@@ -100,6 +100,39 @@ for more information.
 <br />
 
 ## Version 1.8
+
+### Version 1.8.0-beta01
+
+December 16, 2026
+
+`androidx.wear.compose:compose-*:1.8.0-beta01` is released. Version 1.8.0-beta01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..7ab99dc77acff2cca1a3f402761942f4ef02536e/wear/compose).
+
+The 1.8.0-beta01 release of Compose for Wear OS indicates that this release of the library is feature complete and the API is locked. Wear Compose 1.8.0-beta01 includes the following new functionality:
+
+- Added support for the Wear 8 System Status Bar with updates to `AppScaffold` and `ScreenScaffold`. Also introduced `Modifier.suppressStatusBar` for screens that cannot currently support the System Status Bar, and `LocalTimeSource` so that tests and previews can update the time when falling back to `TimeText` prior to Wear 8.
+- Rotary and fling snapping of `TransformingLazyColumn` now step through tall items in several snaps instead of skipping to their center in a single snap. By default, an item taller than the band around the center of a round screen in which it is fully visible is split into equal segments, each with its own snap point. The new `Modifier.snapSegmentThreshold` in `TransformingLazyColumnItemScope` customizes how an item is split, or keeps it whole if the `threshold` \>= `measuredHeight`.
+- `Dialog` now supports predictive back gestures from API 36 onwards, providing haptic feedback at the dismiss threshold and matching Navigation 3 exit transitions
+- Added `PullToRefreshBox`, which has drag distances and refresh thresholds tailored for Wear OS devices.
+- Added `AlertDialog` one-handed gestures for scrolling, `AlertDialogDefaults.ConfirmButton` and `AlertDialogDefaults.EdgeButton`.
+- `Slider` now has a discrete integer steps overload and `showMinimumSegment` parameter.
+- Added `DurationPicker` which allows users to select a duration (as opposed to the existing `TimePicker`, which should only be used to select a time).
+- Added `Modifier.drawCurvedToEdge`, which transforms a component to an arc around the border of its circular, parent container. This warps everything (not just `curvedText`) and is a performant alternative to `CurvedLayout`.
+
+**API Changes**
+
+- Updated `AlertDialogDefaults.EdgeButton` and `AlertDialogDefaults.ConfirmButton` gesture overloads to accept required `gestureEnabled`, added `AlertDialogDefaults.confirmGestureLabel`, removed `AlertDialogDefaults.GestureDisabled`, and defaulted `gestureVisibilityThreshold` (where `0f` now activates as soon as any part of the button is visible rather than disabling gestures). ([I9ed9d](https://android-review.googlesource.com/#/q/I9ed9df426105688108ec2ec60369c5045eb25dad))
+
+**Bug Fixes**
+
+- Fixed an issue in `TransformingLazyColumn` where resizing an item above the anchor with `Modifier.animateItem()` triggered a placement animation that overlapped following items. ([I2fcfc](https://android-review.googlesource.com/#/q/I2fcfcf11d3ccaf3e0fa99a3045c30ab8cc946154))
+- `TransformingLazyColumnDefaults.snapFlingBehavior` now uses the same springs as rotary snapping for its final snap animation. ([I4d3f5](https://android-review.googlesource.com/#/q/I4d3f57fd23be0330bab9629f3fd3ce141d9c384d))
+- Fixed an issue in `TransformingLazyColumnState.animateScrollToItem` where items with changing transformed heights could jump when the scroll finished, or where scrolling to a visible item with a `scrollOffset` could go in the wrong direction. ([I2a9b1](https://android-review.googlesource.com/#/q/I2a9b18e541ced794c4d9c861d629dab247e54207))
+- Fixed an issue in `TransformingLazyColumn` where the anchor item's `scrollProgress`, `transformedHeight`, and anchor handoff lagged by one frame during mid-list scrolling. ([I3bc1c](https://android-review.googlesource.com/#/q/I3bc1c962f41e0c2e9faa0b0f6125b904bf8e9bbc))
+- One-handed gesture indicators now use system-provided, OEM-customizable hint animations when available on Wear SDK 37.2+, falling back to the built-in animations otherwise. ([I476ba](https://android-review.googlesource.com/#/q/I476ba9e0f2097dd249b4d4d66087d4812f0caa1f))
+- One-handed gestures now honor each gesture's `LocalHapticFeedback` instead of sharing a single `HapticFeedback` instance per View. ([I0140c](https://android-review.googlesource.com/#/q/I0140c10036c606ded14f07c7e9b6a1fc33b10c44))
+- Improved `AnimatedText` draw performance and reduced per-frame allocations. ([I66c42](https://android-review.googlesource.com/#/q/I66c4237f00cad860aa884fd66e539cb3a096844a))
+- One-handed gesture indicators are no longer shown while the device is in ambient mode or the screen is off. ([I15fcf](https://android-review.googlesource.com/#/q/I15fcfe0f6652b8a64b61a72e810f77e87cd7f9b8))
+- Changed `TransformingLazyColumn` scroll offsets (`anchorItemScrollOffset`, `initialAnchorItemScrollOffset`, and `scrollOffset` in scroll methods) to be relative to each item's untransformed (measured) center rather than its transformed center, so scroll offsets vary linearly across transformed items and restore accurately. ([I143a1](https://android-review.googlesource.com/#/q/I143a191487c38fb95459371854c3f2d4131ebb3a))
 
 ### Version 1.8.0-alpha05
 

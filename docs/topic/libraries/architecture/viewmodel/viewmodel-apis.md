@@ -150,47 +150,63 @@ Compose application using Jetpack Navigation, this owner is the current
 Navigation back stack entry. This means the ViewModel remains in memory as long
 as that destination is present in the back stack.
 
+
 ```kotlin
-import androidx.lifecycle.viewmodel.compose.viewModel
+// import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun MyAppNavHost() {
-    // ...
-    composable("myScreen") { backStackEntry ->
-        // Retrieve the NavBackStackEntry of "parentNavigationRoute"
-        val parentEntry = remember(backStackEntry) {
-            navController.getBackStackEntry("parentNavigationRoute")
+    val navController = rememberNavController()
+    NavHost(navController = navController, startDestination = "parentNavigationRoute") {
+        navigation(startDestination = "myScreen", route = "parentNavigationRoute") {
+            // ...
+            composable("myScreen") { backStackEntry ->
+                // Retrieve the NavBackStackEntry of "parentNavigationRoute".
+                val parentEntry = remember(backStackEntry) {
+                    navController.getBackStackEntry("parentNavigationRoute")
+                }
+                // Get the ViewModel scoped to the `parentNavigationRoute` Nav graph.
+                val parentViewModel: SharedViewModel = viewModel(parentEntry)
+                // ...
+            }
         }
-        // Get the ViewModel scoped to the `parentNavigationRoute` Nav graph
-        val parentViewModel: SharedViewModel = viewModel(parentEntry)
-        // ...
     }
 }
 ```
+
+<br />
 
 If you're using Hilt in addition to Jetpack Navigation, you can use the
 [`hiltNavGraphViewModels(graphId)`](https://developer.android.com/reference/kotlin/androidx/hilt/navigation/fragment/package-summary.md.txt#hiltnavgraphviewmodels)
 API as follows.
 
+
 ```kotlin
-import androidx.hilt.navigation.compose.hiltViewModel
+// import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
 @Composable
 fun MyAppNavHost() {
-    // ...
-    composable("myScreen") { backStackEntry ->
-        val parentEntry = remember(backStackEntry) {
-            navController.getBackStackEntry("parentNavigationRoute")
-        }
+    val navController = rememberNavController()
+    NavHost(navController = navController, startDestination = "parentNavigationRoute") {
+        navigation(startDestination = "myScreen", route = "parentNavigationRoute") {
+            // ...
+            composable("myScreen") { backStackEntry ->
+                val parentEntry = remember(backStackEntry) {
+                    navController.getBackStackEntry("parentNavigationRoute")
+                }
 
-        // ViewModel API available in hilt.hilt-navigation-compose
-        // The ViewModel is scoped to the `parentNavigationRoute` Navigation graph
-        // and is provided using the Hilt-generated ViewModel factory
-        val parentViewModel: SharedViewModel = hiltViewModel(parentEntry)
-        // ...
+                // ViewModel API available in hilt.hilt-lifecycle-viewmodel-compose.
+                // The ViewModel is scoped to the `parentNavigationRoute` Navigation graph
+                // and is provided using the Hilt-generated ViewModel factory.
+                val parentViewModel: SharedViewModel = hiltViewModel(parentEntry)
+                // ...
+            }
+        }
     }
 }
 ```
+
+<br />
 
 ## Additional resources
 

@@ -193,8 +193,8 @@ API 29 or higher
 Use the highest supported profile and set the B-frame parameter to 1:
 
 ```java
-format.setInt32(KEY_PROFILE, AVCProfileHigh);
-format.setInt32(KEY_MAX_B_FRAMES, 1);
+format.setInteger(KEY_PROFILE, AVCProfileHigh);
+format.setInteger(KEY_MAX_B_FRAMES, 1);
 ```
 
 Do not set `KEY_LATENCY` in this situation.
@@ -208,8 +208,8 @@ accommodates some limitations in the
 [`MediaMuxer`](https://developer.android.com/reference/android/media/MediaMuxer.md.txt) in these system versions
 
 ```java
-format.setInt32(KEY_PROFILE, AVCProfileHigh);
-format.setInt32(KEY_LATENCY, 1);
+format.setInteger(KEY_PROFILE, AVCProfileHigh);
+format.setInteger(KEY_LATENCY, 1);
 ```
 
 The `KEY_LATENCY` value prohibits the codecs from generating B-frames, but still
@@ -226,7 +226,7 @@ API 25 and earlier
 Use the baseline profile for safest results.
 
 ```java
-format.setInt32(KEY_PROFILE, AVCProfileBaseline);
+format.setInteger(KEY_PROFILE, AVCProfileBaseline);
 ```
 
 Prior to version 7, Android AOSP supports only the baseline profile. However, it

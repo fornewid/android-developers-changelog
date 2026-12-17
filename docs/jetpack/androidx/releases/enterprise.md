@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.1.0](https://developer.android.com/jetpack/androidx/releases/enterprise.md.txt#1.1.0) | - | [1.2.0-beta01](https://developer.android.com/jetpack/androidx/releases/enterprise.md.txt#1.2.0-beta01) | - |
+| December 16, 2026 | [1.1.0](https://developer.android.com/jetpack/androidx/releases/enterprise.md.txt#1.1.0) | [1.2.0-rc01](https://developer.android.com/jetpack/androidx/releases/enterprise.md.txt#1.2.0-rc01) | - | - |
 
 ## Declaring dependencies
 
@@ -63,6 +63,12 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.2
+
+### Version 1.2.0-rc01
+
+December 16, 2026
+
+`androidx.enterprise:enterprise-feedback:1.2.0-rc01` and `androidx.enterprise:enterprise-feedback-testing:1.2.0-rc01` are released. Version 1.2.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..665c8ab738a136e760f168b1ee9d17e4f5b2e66c/enterprise).
 
 ### Version 1.2.0-beta01
 

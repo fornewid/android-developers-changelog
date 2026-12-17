@@ -156,6 +156,16 @@ schedule background work, use [WorkManager](https://developer.android.com/develo
 For communication within a process, use direct calls such as callbacks or
 Kotlin flows instead of broadcasts.
 
+#### Enhanced Picture-in-Picture actions
+
+Android 17 QPR2 (API level 37.2) adds APIs to customize controls in
+Picture-in-Picture (PiP) windows:
+
+- **Primary menu action:** Call [`PictureInPictureParams.Builder.setActions`](https://developer.android.com/reference/android/app/PictureInPictureParams.Builder.md.txt#setActions(java.util.List%3Candroid.app.RemoteAction%3E,%20android.app.RemoteAction)) with a `primaryAction` to emphasize a primary control and opt in to the modern PiP menu UI, and read it with [`getPrimaryAction`](https://developer.android.com/reference/android/app/PictureInPictureParams.md.txt#getPrimaryAction()).
+- **Always-visible overlay actions:** Call [`setOverlayActions`](https://developer.android.com/reference/android/app/PictureInPictureParams.Builder.md.txt#setOverlayActions(java.util.List%3Candroid.app.RemoteAction%3E,%20android.app.RemoteAction)) to display prominent controls---such as a call-to-action or skip button during ad playback---without requiring the user to tap the PiP window first. Check device limits with [`Activity.getMaxNumPictureInPictureOverlayActions`](https://developer.android.com/reference/android/app/Activity.md.txt#getMaxNumPictureInPictureOverlayActions()) and inspect configured actions with [`getOverlayActions`](https://developer.android.com/reference/android/app/PictureInPictureParams.md.txt#getOverlayActions()) and [`getPrimaryOverlayAction`](https://developer.android.com/reference/android/app/PictureInPictureParams.md.txt#getPrimaryOverlayAction()).
+
+For more information, see [Add controls](https://developer.android.com/develop/ui/views/picture-in-picture.md.txt#add_controls).
+
 #### Known issue in Beta 7.1
 
 Pixel 11 Pro Fold users may have to re-enroll Face Unlock for it to function

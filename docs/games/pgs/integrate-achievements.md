@@ -75,7 +75,7 @@ table for the precise filenames to use in your zip file:
 | Filename | Required or Optional | Accepted values |
 | Filename | Required or Optional | Accepted values |
 |---|---|---|
-| [`AchievementsMetadata.csv`](https://developer.android.com/games/pgs/integrate-achievements.md.txt#achievementsmetadatacsv-format) | Required | Metadata for each achievement. See [Attributes](https://developer.android.com/games/pgs/integrate-achievements.md.txt#attributes). |
+| [`AchievementsMetadata.csv`](https://developer.android.com/games/pgs/integrate-achievements.md.txt#achievementsmetadatacsv-format) | Required | Metadata for each achievement. See [Basic elements of achievements](https://developer.android.com/games/pgs/achievements.md.txt#basic-elements-of-achievements). |
 | [`AchievementsLocalizations.csv`](https://developer.android.com/games/pgs/integrate-achievements.md.txt#achievementslocalizationcsv-format) | Optional | Provides translations for achievement names and descriptions. |
 | [`AchievementsIconsMappings.csv`](https://developer.android.com/games/pgs/integrate-achievements.md.txt#achievementsiconsmappingscsv-format) | Optional | Maps achievements to their icon files. |
 | [Icon files](https://developer.android.com/games/pgs/integrate-achievements.md.txt#icon-files) | Optional | Icons in PNG, JPEG, or JPG format. |
@@ -336,14 +336,13 @@ To verify that the achievements work as intended, follow the steps to test them:
 
 Here's how to find quick statistics for individual achievements:
 
-- In the [Google Play Console](https://play.google.com/apps/publish/).
-- Go to **Settings\> Game projects**.
-- Select a game.
-- On the left-hand menu, click **Achievements**.
-- On your **Achievements** page, you can find statistics to understand whether your players are unlocking the achievements.
+1. In the [Google Play Console](https://play.google.com/console), select a game.
+2. Go to **Grow users \> Play Games Services \> Setup and management \>
+   Achievements**.
+3. On the **Achievements** page, view statistics to understand whether your players are unlocking the achievements.
 
 You can also track time series performance of achievements in the
-**Grow users \> Play Games Services \> Game statistics** page.
+**Grow users \> Play Games Services \> Statistics** page.
 
 ## Publish the achievements
 

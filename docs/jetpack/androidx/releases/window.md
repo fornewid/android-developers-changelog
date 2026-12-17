@@ -4,6 +4,8 @@ url: https://developer.android.com/jetpack/androidx/releases/window
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 <br />
 
 # WindowManager
@@ -12,7 +14,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| June 17, 2026 | [1.5.1](https://developer.android.com/jetpack/androidx/releases/window#1.5.1) | - | - | [1.6.0-alpha05](https://developer.android.com/jetpack/androidx/releases/window#1.6.0-alpha05) |
+| December 16, 2026 | [1.5.1](https://developer.android.com/jetpack/androidx/releases/window.md.txt#1.5.1) | - | - | [1.6.0-alpha06](https://developer.android.com/jetpack/androidx/releases/window.md.txt#1.6.0-alpha06) |
 
 ## Declaring dependencies
 
@@ -80,6 +82,25 @@ for more information.
 <br />
 
 ## Version 1.6
+
+### Version 1.6.0-alpha06
+
+December 16, 2026
+
+`androidx.window:window-*:1.6.0-alpha06` is released. Version 1.6.0-alpha06 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/14c2f2ed81d0f61a3227641684cd875e95dd6529..f4067c941bb455becd802e233959da49a90d5218/window).
+
+**API Changes**
+
+- Added `WindowAreaControllerRule` and a capabilities parameter on `WindowArea` (`TestWindowArea.createTestWindowArea` in Java) in window-testing to support unit testing `WindowAreaController` interactions. ([I873e2](https://android-review.googlesource.com/#/q/I873e2dacd51da87b8fd41e9ffeec0cd73261150c))
+- Removed the `watchosArm32` target, which Kotlin 2.5 no longer supports. ([Ic048d](https://android-review.googlesource.com/#/q/Ic048d3ac5dc60b7e62f0d1d7f683431f67f6209f))
+- Removes the Experimental annotation from the `WindowAreaController#presentContentOnWindowArea` and related APIs. Also removes the `WindowAreaControllerCallbackAdapter` as the java compatible API's are now in the base `WindowAreaController`. ([I080e3](https://android-review.googlesource.com/#/q/I080e34dd928df1c4353bd5ee1eceb31173b36bed))
+
+**Bug Fixes**
+
+- Fixed an issue where a `RuntimeException` during `WindowAreaController#transferToWindowArea` could prevent the process from starting future rear display sessions. ([I09856](https://android-review.googlesource.com/#/q/I09856e95f3b1cd156efb2e655dc6f01bd4f9eaf3), [b/592416244](https://issuetracker.google.com/issues/592416244))
+- `compileSdk` for Compose UI and the Compose libraries that build against it (Animation, Foundation, Material 3, UI Test, UI Tooling, UI `ViewBinding` and Navigation3 UI) updated to 37.2. This will require transitively updating `compileSdk` for all apps and libraries using them. ([I2859d](https://android-review.googlesource.com/#/q/I2859d6c2a90dea97c73f0c19bb1558ee6d076166))
+- `androidx.lifecycle:lifecycle-runtime` dependency was updated to 2.10.0. This version is required for bundled lifecycle runtime lint checks to run with AGP version 9.5.0-alpha04 or later. ([I99bfd](https://android-review.googlesource.com/#/q/I99bfdb355ffd7f1083dbdac4167b1f5577740116), [b/556807521](https://issuetracker.google.com/issues/556807521))
+- `compileSdk` for Compose libraries updated to 37.1. This will require transitively updating `compileSdk` for all apps and libraries using Compose. ([I05b0f](https://android-review.googlesource.com/#/q/I05b0f9385d2b99ddcc4041b2ce2d96aea3bd391e))
 
 ### Version 1.6.0-alpha05
 

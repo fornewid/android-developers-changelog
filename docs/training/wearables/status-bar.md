@@ -43,7 +43,7 @@ To support the system status bar in your app, update your app's `targetSdk`
 version to 35 or higher. The platform only activates the system status bar
 for apps targeting API 35+ to preserve backward compatibility for legacy apps.
 In addition, update your [Wear Compose dependencies](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#version_18_2) to the latest alpha
-version---currently 1.8.0-alpha05---as shown in the following
+version---currently ---as shown in the following
 code snippet. If your app is using an older version of Wear Compose, you can use
 the [Wear Compose Material 3 migration skill](https://github.com/android/skills/tree/main/wear/wear-compose-m3) to facilitate the
 migration.
@@ -55,8 +55,8 @@ migration.
     }
 
     dependencies {
-        implementation("androidx.wear.compose:compose-foundation:1.8.0-alpha05")
-        implementation("androidx.wear.compose:compose-material3:1.8.0-alpha05")
+        implementation("androidx.wear.compose:compose-foundation:")
+        implementation("androidx.wear.compose:compose-material3:")
     }
 
 ## Use the system status bar
@@ -65,7 +65,7 @@ migration.
 > **Note:** The version of Compose for Wear OS used in the following snippets is an alpha release. The exact API surface is subject to change.
 
 In the latest alpha version of [Wear Compose Material 3 1.8.0](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#version_18_2)---currently
-1.8.0-alpha05---the library automatically opts your app in by
+---the library automatically opts your app in by
 merging the `com.google.wear.ENABLE_GLOBAL_STATUS_BAR` `<meta-data>` property
 into your `AndroidManifest.xml`. At runtime, `AppScaffold` and `ScreenScaffold`
 check whether the system status bar is enabled on the device and whether this
@@ -258,37 +258,35 @@ status bar automatically, View-based apps must explicitly opt in by adding the
 
 ### Monitor top window insets
 
-Use `ViewCompat.setOnApplyWindowInsetsListener` and check the value of
-`windowInsets.getInsets(WindowInsetsCompat.Type.statusBars())`. When
-`statusBarInsets.top > 0`, remove your legacy 12 o'clock UI and adjust top
-padding; otherwise, fall back to your legacy UI:
-
-<br />
+Use `ViewCompat.setOnApplyWindowInsetsListener` and read
+`windowInsets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars())`.
+When `statusBarInsets.top > 0`, remove your legacy 12 o'clock UI and adjust top
+padding; otherwise, fall back to your legacy UI. Using
+`getInsetsIgnoringVisibility` keeps padding stable and prevents falling back to
+your legacy UI when the status bar hides:
 
 ```kotlin
 ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, windowInsets ->
-    val statusBarInsets = windowInsets.getInsets(
+    val statusBarInsets = windowInsets.getInsetsIgnoringVisibility(
         WindowInsetsCompat.Type.statusBars()
     )
 
     if (statusBarInsets.top > 0) {
-        // status bar is visible: remove legacy 12 o'clock UI and apply top inset padding
+        // System status bar is available: remove legacy 12 o'clock UI and apply top inset padding
         view.updatePadding(top = statusBarInsets.top)
     } else {
-        // status bar is not visible: fall back to legacy UI and padding
+        // System status bar is unavailable (pre-Wear OS 8): fall back to legacy UI and padding
     }
 
     WindowInsetsCompat.CONSUMED
 }
 ```
 
-<br />
-
 ### Programmatically hide and show the status bar
 
 Unlike `ScreenScaffold` in Compose, View-based apps must explicitly
 hide or show the system status bar (for example, when entering a full-screen
-immersive view or coordinating scroll-away behavior) using
+immersive view or hiding the status bar dynamically) using
 `WindowInsetsControllerCompat`:
 
 <br />

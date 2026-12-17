@@ -22,6 +22,13 @@ Tools and resources to help you build faster and easier.
 
 ## The Latest
 
+- [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) 16 Dec 2026 16 Dec 2026 ![](https://developer.android.com/static/blog/assets/04_Blog_Strapi_Banner_V6_cb105d2df4_1qAgX9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Notes from Google Play 2026: Broader reach, smarter tools, lasting growth](https://developer.android.com/blog/posts/notes-from-google-play-2026.md.txt)
+
+  Thank you for making 2026 our best year yet. Together, we continued to deliver delightful experiences to over 3 billion users and make Google Play so much more than a store.
+  [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt) • 7 min read
+  - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
 - [![View Rebecca Franks's profile](https://developer.android.com/static/blog/assets/unnamed_12_b05cc1bf55_Z1XnKqa.webp)](https://developer.android.com/blog/authors/rebecca-franks.md.txt) 15 Dec 2026 15 Dec 2026 ![](https://developer.android.com/static/blog/assets/blog_hero_2000x1000_f8bfada59e_ZCw5m0.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
 
   ## [Catching Jetpack Compose performance gotchas with your AI coding agent](https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent.md.txt)
@@ -57,13 +64,6 @@ Tools and resources to help you build faster and easier.
   Over the years, we have heard from many development teams that one of their biggest challenges as their app grows in size and complexity, is around build performance and speed. To add to the difficulty, our Android documentation didn't provide many specifics around how to tackle these challenges.
   [Aurimas Liutikas](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) • 1 min read
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
-- [![View David Chou's profile](https://developer.android.com/static/blog/assets/David_Chou_226df78370_ZVseX2.webp)](https://developer.android.com/blog/authors/david-chou.md.txt) 08 Dec 2026 08 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_172_ML_Kit_Decision_API_b0f8041067_2hNSIt.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Fast, trusted calibrated on-device decisions with the new ML Kit Decisions API](https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api.md.txt)
-
-  Today, we're launching the ML Kit Decisions API (Alpha). Built on Gemini Nano 4 (built on Gemma 4) and Android AICore.
-  [David Chou](https://developer.android.com/blog/authors/david-chou.md.txt) • 7 min read
-  - [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
 [arrow_forward
 See all latest posts](https://developer.android.com/blog/latest) ![](https://developer.android.com/static/blog/assets/product_news_droid_599a11ad69_d4ee764ece_1Ad42c.webp)
 

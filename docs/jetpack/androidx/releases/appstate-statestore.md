@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | - | - | - | [1.0.0-alpha04](https://developer.android.com/jetpack/androidx/releases/appstate-statestore.md.txt#1.0.0-alpha04) |
+| December 16, 2026 | - | - | - | [1.0.0-alpha05](https://developer.android.com/jetpack/androidx/releases/appstate-statestore.md.txt#1.0.0-alpha05) |
 
 ## Declaring dependencies
 
@@ -27,10 +27,10 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.appstate.statestore:statestore:1.0.0-alpha04"
-    implementation "androidx.appstate.statestore:statestore-datastore:1.0.0-alpha04"
-    implementation "androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha04"
-    implementation "androidx.appstate.statestore:statestore-wasm:1.0.0-alpha04"
+    implementation "androidx.appstate.statestore:statestore:1.0.0-alpha05"
+    implementation "androidx.appstate.statestore:statestore-datastore:1.0.0-alpha05"
+    implementation "androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha05"
+    implementation "androidx.appstate.statestore:statestore-wasm:1.0.0-alpha05"
 }
 ```
 
@@ -38,10 +38,10 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.appstate.statestore:statestore:1.0.0-alpha04")
-    implementation("androidx.appstate.statestore:statestore-datastore:1.0.0-alpha04")
-    implementation("androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha04")
-    implementation("androidx.appstate.statestore:statestore-wasm:1.0.0-alpha04")
+    implementation("androidx.appstate.statestore:statestore:1.0.0-alpha05")
+    implementation("androidx.appstate.statestore:statestore-datastore:1.0.0-alpha05")
+    implementation("androidx.appstate.statestore:statestore-datastore-wasm:1.0.0-alpha05")
+    implementation("androidx.appstate.statestore:statestore-wasm:1.0.0-alpha05")
 }
 ```
 
@@ -61,6 +61,16 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.0
+
+### Version 1.0.0-alpha05
+
+December 16, 2026
+
+`androidx.appstate.statestore:statestore-*:1.0.0-alpha05` is released. Version 1.0.0-alpha05 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..7ab99dc77acff2cca1a3f402761942f4ef02536e/appstate/statestore).
+
+**API Changes**
+
+- Replaced StateStore.getState, setState, and updateState with contains, get, getOrPut, put, set, and update to match the general `Map` operators. ([I18b25](https://android-review.googlesource.com/#/q/I18b2565c6fe8711b984d519fbc2713cf6d04cd04))
 
 ### Version 1.0.0-alpha04
 

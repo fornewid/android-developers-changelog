@@ -8,14 +8,13 @@ source: md.txt
 
 This guide shows you how to use the achievements APIs in an Android application
 to unlock and display achievements in your game. The APIs can be found
-in the [`com.google.android.gms.games`](https://developers.google.com//android/reference/com/google/android/gms/games/package-summary)
-and [`com.google.android.gms.games.achievements`](https://developers.google.com//android/reference/com/google/android/gms/games/achievement/package-summary)
-packages.
+in the [`com.google.android.gms.games`](https://developers.google.com/android/reference/com/google/android/gms/games/package-summary) and
+[`com.google.android.gms.games.achievement`](https://developers.google.com/android/reference/com/google/android/gms/games/achievement/package-summary) packages.
 
 ## Before you begin
 
 If you haven't already done so, you might find it helpful to review the
-[achievements game concepts](https://developer.android.com/games/pgs/achievements.md.txt).
+[game concepts for achievements](https://developer.android.com/games/pgs/achievements.md.txt).
 
 Before you start to code using the achievements API:
 
@@ -24,7 +23,8 @@ Before you start to code using the achievements API:
   [Set Up Google Play Services SDK](https://developers.google.com/android/guides/setup) guide.
 
 - Define the achievements that you want your game to unlock or display, by
-  following the instructions in the [Google Play Console guide](https://developer.android.com/games/pgs/integrate-achievements.md.txt#add-achievements).
+  following the instructions to
+  [Add achievements using the Google Play Console guide](https://developer.android.com/games/pgs/integrate-achievements.md.txt#add-achievements).
 
 - Download and review the achievements code samples in the
   [Android samples page](https://github.com/playgameservices/android-basic-samples).
@@ -35,19 +35,16 @@ Before you start to code using the achievements API:
 ## Get an achievements client
 
 To start using the achievements API, your game must first obtain an
-[`AchievementsClient`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient)
-object. You can do this by calling the
-[`Games.getAchievementClient()`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient#public-abstract-taskintent-getachievementsintent)
-method and passing in the activity.
+[`AchievementsClient`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient) object. You can do this by calling the
+[`PlayGames.getAchievementsClient`](https://developers.google.com/android/reference/com/google/android/gms/games/PlayGames#getAchievementsClient(android.app.Activity)) method and passing in the activity.
 
 > [!NOTE]
-> **Note:** The [`AchievementsClient`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient) class makes use of the Google Play services [`Task`](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task) class to return results asynchronously. To learn more about using tasks to manage threaded work, see the [Tasks API developer guide](https://developers.google.com/android/guides/tasks).
+> **Note:** The [`AchievementsClient`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient) class uses the Google Play services [`Task`](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task) class to return results asynchronously. To learn more about using tasks to manage threaded work, see [The Task APIs](https://developers.google.com/android/guides/tasks) developer guide.
 
 ## Unlock achievements
 
-To unlock an achievement, call the
-[`AchievementsClient.unlock()`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient#unlock(java.lang.String))
-method and pass in the achievement ID.
+To unlock an achievement, call the [`AchievementsClient.unlock`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient#unlock(java.lang.String)) method and
+pass in the achievement ID.
 
 The following code snippet shows how your app can unlock achievements:
 
@@ -56,8 +53,7 @@ PlayGames.getAchievementsClient(this).unlock(getString(R.string.my_achievement_i
 ```
 
 If the achievement is of the *incremental* type (that is, several steps are
-required to unlock it), call [`AchievementsClient.increment()`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient#increment(java.lang.String,%20int))
-instead.
+required to unlock it), call [`AchievementsClient.increment`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient#increment(java.lang.String,%20int)) instead.
 
 The following code snippet shows how your app can increment the player's
 achievement:
@@ -79,12 +75,9 @@ quota.
 ## Display achievements
 
 To show a player's achievements, call
-[`AchievementsClient.getAchievementsIntent()`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient#public-abstract-taskintent-getachievementsintent)
-to get an
-[`Intent`](http://developer.android.com/reference/android/content/Intent.md.txt)
-to create the default achievements user interface. Your game can then bring up
-the UI by calling
-[`startActivityForResult`](http://developer.android.com/reference/android/app/Activity.md.txt#startActivityForResult(android.content.Intent,%20int)).
+[`AchievementsClient.getAchievementsIntent`](https://developers.google.com/android/reference/com/google/android/gms/games/AchievementsClient#public-abstract-taskintent-getachievementsintent) to get an [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) to
+create the default achievements user interface. Your game can then bring up the
+UI by calling [`startActivityForResult`](https://developer.android.com/reference/android/app/Activity.md.txt#startActivityForResult(android.content.Intent,%20int)).
 
 The following code snippet shows how your app can display the default
 achievement user interface. In the snippet, `RC_ACHIEVEMENT_UI` is an arbitrary

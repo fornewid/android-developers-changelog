@@ -18,6 +18,42 @@ to 2018.
 To view the current versions for every component,
 see the [versions page](https://developer.android.com/jetpack/androidx/versions.md.txt).
 
+## December 16, 2026
+
+- [Appfunctions Version 1.1.0-alpha02](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.1.0-alpha02)
+- [Appstate Statestore Version 1.0.0-alpha05](https://developer.android.com/jetpack/androidx/releases/appstate-statestore.md.txt#1.0.0-alpha05)
+- [Appstate Transform Version 1.0.0-alpha05](https://developer.android.com/jetpack/androidx/releases/appstate-transform.md.txt#1.0.0-alpha05)
+- [Benchmark Version 1.6.0-alpha04](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.6.0-alpha04)
+- [Camera Featurecombinationquery Version 1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera-featurecombinationquery.md.txt#1.8.0-alpha01)
+- [Camera Version 1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera.md.txt#1.8.0-alpha01)
+- [Camera Viewfinder Version 1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.8.0-alpha01)
+- [Car App Version 1.9.0-alpha04](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.9.0-alpha04)
+- [Compose Animation Version 1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.14.0-alpha03)
+- [Compose Foundation Version 1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha03)
+- [Compose Material 3 Version 1.6.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt#1.6.0-alpha03)
+- [Compose Material Version 1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha03)
+- [Compose Remote Foundation Version 1.0.0-alpha09](https://developer.android.com/jetpack/androidx/releases/compose-remote-foundation.md.txt#1.0.0-alpha09)
+- [Compose Remote Version 1.0.0-alpha26](https://developer.android.com/jetpack/androidx/releases/compose-remote.md.txt#1.0.0-alpha26)
+- [Compose Runtime Version 1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha03)
+- [Compose UI Version 1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha03)
+- [Datastore Version 1.4.0-alpha01](https://developer.android.com/jetpack/androidx/releases/datastore.md.txt#1.4.0-alpha01)
+- [Glance Wear Version 1.0.0-alpha25](https://developer.android.com/jetpack/androidx/releases/glance-wear.md.txt#1.0.0-alpha25)
+- [Ink Version 1.1.0-alpha14](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.1.0-alpha14)
+- [Navigation3 Version 1.3.0-alpha07](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.3.0-alpha07)
+- [People Version 1.0.0-alpha01](https://developer.android.com/jetpack/androidx/releases/people.md.txt#1.0.0-alpha01)
+- [Test Backup Version 1.0.0-alpha07](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha07)
+- [Tracing Version 2.1.0-alpha02](https://developer.android.com/jetpack/androidx/releases/tracing.md.txt#2.1.0-alpha02)
+- [Wear Compose Remote Version 1.0.0-alpha18](https://developer.android.com/jetpack/androidx/releases/wear-compose-remote.md.txt#1.0.0-alpha18)
+- [Wear-tooling-preview Version 1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-tooling-preview-1.1.0-alpha01)
+- [Webkit Version 1.19.0-alpha04](https://developer.android.com/jetpack/androidx/releases/webkit.md.txt#1.19.0-alpha04)
+- [Window Version 1.6.0-alpha06](https://developer.android.com/jetpack/androidx/releases/window.md.txt#1.6.0-alpha06)
+- [Xr Arcore Version 1.1.0-alpha03](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt#1.1.0-alpha03)
+- [Xr Compose Version 1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/xr-compose.md.txt#1.1.0-alpha01)
+- [Xr Glimmer Version 1.0.0-alpha24](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt#1.0.0-alpha24)
+- [Xr Projected Version 1.0.0-alpha16](https://developer.android.com/jetpack/androidx/releases/xr-projected.md.txt#1.0.0-alpha16)
+- [Xr Runtime Version 1.1.0-alpha04](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt#1.1.0-alpha04)
+- [Xr Scenecore Version 1.1.0-alpha03](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt#1.1.0-alpha03)
+
 ## December 03, 2026
 
 - [Test Backup Version 1.0.0-alpha06](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha06)

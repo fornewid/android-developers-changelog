@@ -6,6 +6,15 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/about/versions/llms.txt
 
+### Beta 6
+
+|---|---|
+| **Release date** | December 16, 2026 |
+| **Builds** | DP11.261109.014 |
+| **Emulator support** | x86 (64-bit), ARM (v8-A) |
+| **Security patch level** | 2026-12-05 |
+| **Google Play services** | 26.41.31 |
+
 ### Beta 5.1
 
 |---|---|
@@ -60,7 +69,7 @@ source: md.txt
 | **Security patch level** | 2026-08-05 |
 | **Google Play services** | 26.32.34 |
 
-### Android 17 QPR 3 Beta 5 (December 2026)
+### Android 17 QPR 3 Beta 6 (December 2026)
 
 Building on the [initial release of Android 17](https://developer.android.com/about/versions/17), we continue to
 update the platform with fixes and improvements that are then rolled out to
@@ -72,6 +81,15 @@ Although these updates don't include app-impacting API changes, we provide
 images of the latest QPR beta builds so you can test your app with these builds
 as needed (for example, if there are upcoming features that might impact the
 user experience of your app).
+
+### Top Issues fixed in Beta 6 (December 2026)
+
+Top issues fixed include:
+
+- *The on-screen keyboard obscures the inline reply text field in the notification shade when active media playback controls are visible. ([**Issue #505016667**](https://issuetracker.google.com/issues/505016667), [**Issue #506002245**](https://issuetracker.google.com/issues/506002245), [**Issue #530396287**](https://issuetracker.google.com/issues/530396287))*
+- *Replying to messages in the notification shade truncates sent messages when an active media notification is present. ([**Issue #573911016**](https://issuetracker.google.com/issues/573911016))*
+- *Microphone audio fails to transmit clearly or cuts out during VoIP calls when using Bluetooth LE Audio headsets. ([**Issue #586578449**](https://issuetracker.google.com/issues/586578449))*
+- *Health Connect throws a SecurityException despite permissions being granted after unused app permissions are automatically revoked. ([**Issue #554866533**](https://issuetracker.google.com/issues/554866533))*
 
 ### Top Issues fixed in Beta 5 (December 2026)
 

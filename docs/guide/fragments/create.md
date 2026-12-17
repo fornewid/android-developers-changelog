@@ -51,7 +51,7 @@ dependencies in your app's `build.gradle` file:
 
 ```groovy
 dependencies {
-    def fragment_version = "1.9.1"
+    def fragment_version = "1.9.2"
 
     // Java language implementation
     implementation "androidx.fragment:fragment:$fragment_version"
@@ -64,7 +64,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    val fragment_version = "1.9.1"
+    val fragment_version = "1.9.2"
 
     // Java language implementation
     implementation("androidx.fragment:fragment:$fragment_version")

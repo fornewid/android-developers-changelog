@@ -197,7 +197,7 @@ To add AndroidX Core to your application project, add the following dependency t
 ```groovy
 dependencies {
     ...
-    implementation "androidx.core:core-ktx:1.19.1"
+    implementation "androidx.core:core-ktx:1.20.0"
 }
 ```
 
@@ -206,7 +206,7 @@ dependencies {
 ```kotlin
 dependencies {
     ...
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
 }
 ```
 

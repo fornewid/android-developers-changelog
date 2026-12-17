@@ -12,7 +12,7 @@ With the introduction of richer animations and dynamic effects in Material 3
 Expressive, you should validate and improve the performance of your app's key
 workflows.
 
-Use the [Jetpack Compose Performance](https://developer.android.com/jetpack/compose/performance) guide to configure and develop your app
+Use the [Jetpack Compose Performance](https://developer.android.com/develop/ui/compose/performance.md.txt) guide to configure and develop your app
 for optimal performance using Jetpack Compose. This document highlights some of
 the techniques described in that guide.
 
@@ -32,7 +32,7 @@ update. To learn more, read our [blog about the 1.8 release](https://android-dev
 
 ### Baseline profiles
 
-To improve your app's performance, use [baseline profiles](https://developer.android.com/jetpack/compose/performance#use-baseline). Group together
+To improve your app's performance, use [baseline profiles](https://developer.android.com/develop/ui/compose/performance/baseline-profiles.md.txt). Group together
 the classes and methods that represent your app's key workflows, which the
 system can pre-compile using a baseline profile. This can reduce startup times,
 cut down on janky frames, and offer additional performance improvements.
@@ -48,22 +48,22 @@ Verify your baseline profiles using the following techniques:
 
 #### Startup Profiles
 
-As a subset of baseline profiles, [Startup Profiles](https://developer.android.com/topic/performance/baselineprofiles/dex-layout-optimizations) further optimize the
+As a subset of baseline profiles, [Startup Profiles](https://developer.android.com/topic/performance/startupprofiles/dex-layout-optimizations.md.txt) further optimize the
 classes and methods they contain to reduce app startup latency.
 
 Adding a startup profile will increase the APK size of your app, so before
 adding one to your production release, be sure to assess the tradeoff between
 APK size and startup latency.
 
-To get started, read [Create a Startup Profile](https://developer.android.com/topic/performance/baselineprofiles/dex-layout-optimizations#create-startup).
+To get started, read [Create a Startup Profile](https://developer.android.com/topic/performance/startupprofiles/dex-layout-optimizations.md.txt#create-startup).
 
 ### R8
 
-Use the [R8 compiler](https://developer.android.com/studio/build/shrink-code) to shrink and optimize apps. R8 removes unused code and
+Use the [R8 compiler](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization.md.txt) to shrink and optimize apps. R8 removes unused code and
 resources, rewrites code to optimize runtime performance, and more.
 
 In the [improve performance Overview](https://developer.android.com/topic/performance/improving-overview.md.txt) guides, read the considerations for
-R8, including key steps for [removing unused resources](https://developer.android.com/studio/build/shrink-code#shrink-resources).
+R8, including key steps for [removing unused resources](https://developer.android.com/topic/performance/app-optimization/customize-which-resources-to-keep.md.txt).
 
 ## Performance Measurement and Validation
 
@@ -110,7 +110,7 @@ adb shell cmd package bg-dexopt-job
 Then, re-run the previous command to verify that the status is `speed-profile`.
 
 For situations where optimization occurs at install, see [Sideload the baseline
-profile](https://developer.android.com/topic/performance/baselineprofiles#measuring-baseline).
+profile](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure#sideload-baseline-profile).
 
 ### UI Automator API
 
@@ -124,7 +124,7 @@ Macrobenchmarks test larger use cases of your app, especially app startup and
 complex UI manipulations. To get started, see the [implementation guide](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt).
 
 For an example of using macrobenchmarks to validate the performance of
-baseline profiles, see the [performance samples](https://github.com/android/performance-samples/blob/main/MacrobenchmarkSample/baseBenchmarks/src/main/java/com/example/benchmark/macro/base/startup/StartupBenchmark.kt) on GitHub.
+baseline profiles, see the [performance samples](https://github.com/android/performance-samples/blob/main/MacrobenchmarkSample/macrobenchmark/src/main/kotlin/com/example/macrobenchmark/benchmark/startup/StartupBenchmark.kt) on GitHub.
 
 ### JankStats Library
 

@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.5.0) | - | - | [1.6.0-alpha03](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.6.0-alpha03) |
+| December 16, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.5.0) | - | - | [1.6.0-alpha04](https://developer.android.com/jetpack/androidx/releases/benchmark.md.txt#1.6.0-alpha04) |
 
 ## Declaring dependencies
 
@@ -139,6 +139,16 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.6
+
+### Version 1.6.0-alpha04
+
+December 16, 2026
+
+`androidx.benchmark:benchmark-*:1.6.0-alpha04` is released. Version 1.6.0-alpha04 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..6aee5466b10a0604dd0c304ebf81c9687f065931/benchmark).
+
+**Bug Fixes**
+
+- Updated build configuration to avoid using Project objects as dependency notations, ensuring compatibility with upcoming Gradle versions. ([Idcd9b8](https://android-review.googlesource.com/q/Idcd9b8faa0086ba53aba7b9b60a9b228ccc42e95))
 
 ### Version 1.6.0-alpha03
 

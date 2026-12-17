@@ -136,7 +136,7 @@ To register a receiver with a context, perform the following steps:
 
    ```groovy
    dependencies {
-       def core_version = "1.19.1"
+       def core_version = "1.20.0"
 
        // Java language implementation
        implementation "androidx.core:core:$core_version"
@@ -169,7 +169,7 @@ To register a receiver with a context, perform the following steps:
 
    ```kotlin
    dependencies {
-       val core_version = "1.19.1"
+       val core_version = "1.20.0"
 
        // Java language implementation
        implementation("androidx.core:core:$core_version")

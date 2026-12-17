@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| September 23, 2026 | [1.9.1](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.9.1) | - | - | - |
+| December 16, 2026 | [1.9.2](https://developer.android.com/jetpack/androidx/releases/fragment.md.txt#1.9.2) | - | - | - |
 
 > [!CAUTION]
 > **Caution:** This library is in maintenance mode and will only receive critical fixes; new features are not planned. We recommend using [Jetpack Compose](https://developer.android.com/jetpack/compose) for building Android UIs. See [Compose-first](https://developer.android.com/develop/ui/compose/first.md.txt) for more information.
@@ -30,7 +30,7 @@ your app or module:
 
 ```groovy
 dependencies {
-    def fragment_version = "1.9.1"
+    def fragment_version = "1.9.2"
 
     // Java language implementation
     implementation "androidx.fragment:fragment:$fragment_version"
@@ -48,7 +48,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    val fragment_version = "1.9.1"
+    val fragment_version = "1.9.2"
 
     // Java language implementation
     implementation("androidx.fragment:fragment:$fragment_version")
@@ -77,6 +77,18 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.9
+
+### Version 1.9.2
+
+December 16, 2026
+
+`androidx.fragment:fragment-*:1.9.2` is released. Version 1.9.2 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/c7972964157bfe3513d2a89b1cc14205d132148a..c2bc6f4348d2920d9ec8c7366a9bcb61935e611c/fragment).
+
+**Bug Fixes**
+
+- Fixed a `NullPointerException` when completing a predictive back transition after a cancelled or non-seekable operation remained running. ([I1ad81](https://android-review.googlesource.com/#/q/I1ad811d95f76154c17e6c927c914458e4b6e8c3d), [b/422521560](https://issuetracker.google.com/issues/422521560))
+- Fixed an issue where cancelling or interrupting a non-seekable predictive back transition could leave a ghost fragment view attached to the container. ([I877b8](https://android-review.googlesource.com/#/q/I877b88c636898846c465e5b3da540b614bc1ae0e), [b/472398021](https://issuetracker.google.com/issues/472398021))
+- Fixed an issue where cancelling predictive back with fragment animators could leave overlapping fragments or partially animated views. ([I8ca97](https://android-review.googlesource.com/#/q/I8ca9789bc310ffa625666ffa620789979becc2c6), [b/466139394](https://issuetracker.google.com/issues/466139394))
 
 ### Version 1.9.1
 

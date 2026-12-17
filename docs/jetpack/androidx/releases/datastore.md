@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| October 21, 2026 | [1.3.0](https://developer.android.com/jetpack/androidx/releases/datastore.md.txt#1.3.0) | - | - | - |
+| December 16, 2026 | [1.3.0](https://developer.android.com/jetpack/androidx/releases/datastore.md.txt#1.3.0) | - | - | [1.4.0-alpha01](https://developer.android.com/jetpack/androidx/releases/datastore.md.txt#1.4.0-alpha01) |
 
 ## Declare dependencies
 
@@ -248,6 +248,22 @@ clicking the star button.
 
 See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
 for more information.
+
+## Version 1.4
+
+### Version 1.4.0-alpha01
+
+December 16, 2026
+
+`androidx.datastore:datastore-*:1.4.0-alpha01` is released. Version 1.4.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/de4cda56f812357e582b3e1aa32bc737636614a2..9106673256c2a2e101addd2dc636084a6a0a5fe4/datastore).
+
+**API Changes**
+
+- Added a new API `DataStore`.`fetchCurrentData` to enable faster data access for users who don't need Kotlin Flow ([Id5f50](https://android-review.googlesource.com/#/q/Id5f507a2a5a23285df801dfed7f4ff584e04edce))
+
+**Bug Fixes**
+
+- Fixed a bug where DataStore files written by serializers that do not explicitly flush their sink could be left zero-filled (when under 8 KiB) or missing trailing bytes (up to 8 KiB on larger files), causing `CorruptionException` after an abrupt power loss. ([I9461c](https://android-review.googlesource.com/#/q/I9461c2be8161a6ffaf382b300192ecd0ac1b6e9f), [b/346197747](https://issuetracker.google.com/issues/346197747))
 
 ## Version 1.3
 

@@ -22,7 +22,7 @@ This table lists all the artifacts in the `androidx.wear` group.
 | wear-phone-interactions | [1.1.1](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-phone-interactions-1.1.1) | - | - | - |
 | wear-remote-interactions | [1.2.0](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-remote-interactions-1.2.0) | [1.3.0-rc01](https://developer.android.com/jetpack/androidx/releases/wear.md.txt#wear-remote-interactions-1.3.0-rc01) | - | - |
 
-This library was last updated on: December 02, 2026
+This library was last updated on: December 16, 2026
 
 ## Declaring dependencies
 
@@ -1448,6 +1448,18 @@ January 27, 2021
 - Migrate WatchFaceCompanion class from Wearable Support Library to AndroidX. The migrated class is renamed as WatchFaceConfigIntentHelper which provides helper functions to specify the ID and component name in the watch face configuration activities in companion on the phone, it can also be used locally to configure the watch face on the wearable device. ([Ia455f](https://android-review.googlesource.com/#/q/Ia455f4dc525b7fba3425608ae5a12b05399c476e))
 
 ## Wear-Tooling-Preview
+
+### Version 1.1
+
+#### Version 1.1.0-alpha01
+
+December 16, 2026
+
+`androidx.wear:wear-tooling-preview:1.1.0-alpha01` is released. Version 1.1.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5b26896e52ff3bce385a4211e47750dda343998c..7833a3daad62becef68a0ab3fc83606c6aa3df27/wear/wear-tooling-preview).
+
+**API Changes**
+
+- Added `WearDevices.LARGE_ROUND_EXPANDED` and `WearDevices.SMALL_ROUND_EXPANDED` for vertically expanded Wear OS previews. ([I223d2](https://android-review.googlesource.com/#/q/I223d28745b9c215ea1af5fb9907bb25cf77c1ca6))
 
 ### Version 1.0
 

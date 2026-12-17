@@ -191,10 +191,10 @@ allprojects {
 ```groovy
 dependencies {
     // If your app is written in Java
-    implementation 'androidx.core:core:1.19.1'
+    implementation 'androidx.core:core:1.20.0'
 
     // If your app is written in Kotlin
-    implementation 'androidx.core:core-ktx:1.19.1'
+    implementation 'androidx.core:core-ktx:1.20.0'
 }
 ```
 
@@ -203,10 +203,10 @@ dependencies {
 ```kotlin
 dependencies {
     // If your app is written in Java
-    implementation("androidx.core:core:1.19.1")
+    implementation("androidx.core:core:1.20.0")
 
     // If your app is written in Kotlin
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
 }
 ```
 
@@ -583,7 +583,7 @@ fun notify(context: Context, appConversation: YourAppConversation) {
 ## Additional resources
 
 - [Google Design for Driving: Messaging apps](https://developers.google.com/cars/design/android-auto/apps/voice-messaging)
-- [Notifications overview](https://developer.android.com/guide/topics/ui/notifiers/notifications)
+- [Notifications overview](https://developer.android.com/develop/ui/compose/notifications.md.txt)
 
 ## Report an Android Auto messaging notification issue
 

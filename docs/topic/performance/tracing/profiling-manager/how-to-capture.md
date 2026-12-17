@@ -26,7 +26,7 @@ Jetpack libraries to your `build.gradle.kts` file.
 ```kotlin
    dependencies {
        implementation("androidx.tracing:tracing-ktx:2.0.5")
-       implementation("androidx.core:core:1.19.1")
+       implementation("androidx.core:core:1.20.0")
    }
    
 ```
@@ -36,7 +36,7 @@ Jetpack libraries to your `build.gradle.kts` file.
 ```groovy
    dependencies {
        implementation 'androidx.tracing:tracing-ktx:2.0.5'
-       implementation 'androidx.core:core:1.19.1'
+       implementation 'androidx.core:core:1.20.0'
    }
    
 ```

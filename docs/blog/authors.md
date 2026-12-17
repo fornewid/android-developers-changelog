@@ -1105,7 +1105,7 @@ source: md.txt
   VP \& General Manager
 
 
-  1 post
+  2 posts
 - ![](https://developer.android.com/static/blog/assets/sameer_samat_a8edc4d0ef_2bRzSh.webp)
 
   ## [Sameer Samat](https://developer.android.com/blog/authors/sameer-samat.md.txt)

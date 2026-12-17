@@ -90,7 +90,7 @@ dependencies to your app's `build.gradle` file:
 
     dependencies {
       implementation "androidx.wear:wear-ongoing:1.1.1"
-      implementation "androidx.core:core:1.19.1"
+      implementation "androidx.core:core:1.20.0"
     }
 
 ## Create an Ongoing Activity

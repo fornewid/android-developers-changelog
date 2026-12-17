@@ -14,7 +14,7 @@ This document serves as a general-purpose guide to migrate an existing app to
 use the Navigation component.
 
 > [!NOTE]
-> **Note:** This documentation uses fragments as examples, as they allow for integration with other [Jetpack lifecycle-aware components](https://developer.android.com/jetpack#android-jetpack-components). In addition to fragments, the Navigation component also supports [custom destinations](https://developer.android.com/topic/libraries/architecture/navigation/navigation-add-new).
+> **Note:** This documentation uses fragments as examples, as they allow for integration with other [Jetpack lifecycle-aware components](https://developer.android.com/jetpack.md.txt#android-jetpack-components). In addition to fragments, the Navigation component also supports [custom destinations](https://developer.android.com/topic/libraries/architecture/navigation/navigation-add-new).
 
 At a high level, migration involves these steps:
 

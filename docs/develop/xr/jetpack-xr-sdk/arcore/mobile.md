@@ -44,7 +44,7 @@ Use the following dependency specification in your `build.gradle` file:
 
 ```groovy
 dependencies {
-    implementation "androidx.xr.arcore:arcore-play-services:1.1.0-alpha02"
+    implementation "androidx.xr.arcore:arcore-play-services:1.1.0-alpha03"
     implementation "com.google.ar:core:1.51.0"
 }
 ```
@@ -53,7 +53,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.xr.arcore:arcore-play-services:1.1.0-alpha02")
+    implementation("androidx.xr.arcore:arcore-play-services:1.1.0-alpha03")
     implementation("com.google.ar:core:1.51.0")
 }
 ```

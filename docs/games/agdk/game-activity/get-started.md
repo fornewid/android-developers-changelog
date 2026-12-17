@@ -47,7 +47,7 @@ to their C or C++ game code.
   [`SurfaceView`](https://developer.android.com/reference/android/view/SurfaceView.md.txt) that lets you
   interface with any other Android UI element.
 
-- Handles Java activity events. This allows any Android UI element (such as a
+- Handles Java activity events. This allows any Android UI element (such as an
   [`EditText`](https://developer.android.com/reference/android/widget/EditText.md.txt), a
   [`WebView`](https://developer.android.com/reference/android/webkit/WebView.md.txt) or an
   [`Ad`](https://developers.google.com/admob/android/quick-start)) to be

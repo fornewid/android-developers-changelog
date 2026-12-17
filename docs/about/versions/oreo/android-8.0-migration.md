@@ -85,7 +85,7 @@ to targeting your app to Android 8.0, so be sure you complete those steps first.
 
 You can get the SDK packages to build your app with Android 8.0
 (API level 26) using the latest version of
-[Android Studio](https://developer.android.com/studio) (Android Studio 3.0+ is recommended).
+[Android Studio](https://developer.android.com/studio.md.txt) (Android Studio 3.0+ is recommended).
 Android Studio 3.0+ includes tools to help you with Android 8.0 features
 such as [adaptive icons](https://developer.android.com/guide/practices/ui_guidelines/icon_design_adaptive) and
 [downloadable fonts](https://developer.android.com/guide/topics/ui/look-and-feel/downloadable-fonts).

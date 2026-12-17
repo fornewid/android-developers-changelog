@@ -33,7 +33,7 @@ requests:
 |   | **Standard API request** | **Classic API request** |
 | **Pre-requisites** |   |   |
 |---|---|---|
-| Minimum Android SDK required**\*** | Android 6.0 (API level 23) or higher | Android 6.0 (API level 23) or higher |
+| Minimum Android SDK required**\*** | Android 7.0 (API level 24) or higher | Android 7.0 (API level 24) or higher |
 | Google Play requirements | Google Play Store and Google Play services | Google Play Store and Google Play services |
 | API warm up required | ✔️ (a few seconds) | ❌ |
 | Typical request latency | A few hundred milliseconds | A few seconds |

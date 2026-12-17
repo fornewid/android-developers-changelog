@@ -4,6 +4,8 @@ url: https://developer.android.com/jetpack/androidx/releases/games
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/jetpack/androidx/llms.txt
+
 # Android Games
 
 [User Guide](https://developer.android.com/games/sdk) The android games library mirrors the Android Game SDK which is available as a binary download. You can use the androidx library instead of manually downloading and integrating the Android Game SDK into your build.
@@ -19,14 +21,14 @@ This table lists all the artifacts in the `androidx.games` group.
 
 | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| games-activity | [4.4.2](https://developer.android.com/jetpack/androidx/releases/games#games-activity-4.4.2) | - | - | - |
-| games-controller | [2.0.2](https://developer.android.com/jetpack/androidx/releases/games#games-controller-2.0.2) | - | - | [2.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/games#games-controller-2.3.0-alpha01) |
-| games-frame-pacing | [2.1.3](https://developer.android.com/jetpack/androidx/releases/games#games-frame-pacing-2.1.3) | - | - | [2.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/games#games-frame-pacing-2.3.0-alpha01) |
-| games-memory-advice | [2.0.1](https://developer.android.com/jetpack/androidx/releases/games#games-memory-advice-2.0.1) | - | [2.1.0-beta01](https://developer.android.com/jetpack/androidx/releases/games#games-memory-advice-2.1.0-beta01) | [2.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/games#games-memory-advice-2.3.0-alpha01) |
-| games-text-input | [4.3.1](https://developer.android.com/jetpack/androidx/releases/games#games-text-input-4.3.1) | - | - | - |
-| games-performance-tuner | [2.0.0](https://developer.android.com/jetpack/androidx/releases/games#games-performance-tuner-2.0.0) | - | - | [2.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/games#games-performance-tuner-2.3.0-alpha01) |
+| games-activity | [4.4.2](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-activity-4.4.2) | - | - | - |
+| games-controller | [2.0.2](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-controller-2.0.2) | - | - | [2.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-controller-2.3.0-alpha01) |
+| games-frame-pacing | [2.1.3](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-frame-pacing-2.1.3) | - | [2.3.0-beta01](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-frame-pacing-2.3.0-beta01) | - |
+| games-memory-advice | [2.0.1](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-memory-advice-2.0.1) | - | [2.1.0-beta01](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-memory-advice-2.1.0-beta01) | [2.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-memory-advice-2.3.0-alpha01) |
+| games-text-input | [4.3.1](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-text-input-4.3.1) | - | - | - |
+| games-performance-tuner | [2.0.0](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-performance-tuner-2.0.0) | - | - | [2.3.0-alpha01](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-performance-tuner-2.3.0-alpha01) |
 
-This library was last updated on: May 06, 2026
+This library was last updated on: December 16, 2026
 
 ## Requirements
 
@@ -145,8 +147,10 @@ your main app's `CMakeLists.txt` file:
 This will allow you to include header files from the Android Game SDK in your
 game code:
 
-    #include "swappy/swappyGL.h"
-    #include "tuningfork/tuningfork.h"
+```c
+#include "swappy/swappyGL.h"
+#include "tuningfork/tuningfork.h"
+```
 
 In your main app's `CMakeLists.txt` file, find `target_link_libraries` for the
 main shared library. Add the references to the Android Game SDK static libraries
@@ -1476,6 +1480,26 @@ June 16, 2021
 ## Games-Frame-Pacing
 
 ### Version 2.3
+
+#### Version 2.3.0-beta01
+
+December 16, 2026
+
+`androidx.games:games-frame-pacing:2.3.0-beta01` is released. Version 2.3.0-beta01 contains [these commits](https://android.googlesource.com/platform/frameworks/opt/gamesdk/+log/044fd03c4a7d3b75aeb6ca2bd7fb6155d2cdb787..26ccc16a1772991cce592a1b7c854713e832291b/games-frame-pacing).
+
+**New Features**
+
+- Improved Adaptive Refresh Rate (ARR) and LTPO display pacing, including ARR refresh-rate discovery (API 31+/36+), stall-free refresh-rate switching, and stabilized rate voting.
+- Added support for initializing Swappy with any `android.content.Context` (such as a `Service`, `Application`, or `Presentation`) instead of requiring an `Activity`.
+- Added Perfetto trace scopes and counters for Swappy frame pacing.
+- Added 16 KB page size support (also in `2.1.3`) and updated the build to NDK r27.
+
+**Bug Fixes**
+
+- Disabled platform Choreographer render-ahead on Swappy-managed windows where supported to avoid VSYNC timing conflicts.
+- Fixed Vulkan crashes and validation errors, including ARM Mali sync command buffer crashes, semaphore reuse on \>2-image swapchains, and multi-wait-semaphore presents.
+- Fixed `SwappyGL` re-initialization crashes, `ANativeWindow` and JNI local reference leaks, `getSupportedRefreshPeriodsNS` bounds checks, and thread-safety data races.
+- Fixed auto-mode pacing, `resetFramePacing`, `setMaxAutoSwapIntervalNS`, and `swapIntervalChanged` behavior across refresh-rate switches, pauses, and window rebinds.
 
 #### Version 2.3.0-alpha01
 

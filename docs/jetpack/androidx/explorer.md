@@ -113,6 +113,7 @@ Select a category:
 | [paging \*](https://developer.android.com/jetpack/androidx/releases/paging.md.txt) | Load data in pages, and present it in a RecyclerView. |
 | [palette](https://developer.android.com/jetpack/androidx/releases/palette.md.txt) | Extract representative color palettes from images. |
 | [pdf](https://developer.android.com/jetpack/androidx/releases/pdf.md.txt) | A library to add pdf viewing capabilities inside apps. |
+| [people](https://developer.android.com/jetpack/androidx/releases/people.md.txt) | -- |
 | [percentlayout](https://developer.android.com/jetpack/androidx/releases/percentlayout.md.txt) | This artifact and its classes are deprecated. Use ConstraintLayout and associated layouts instead. |
 | [performance](https://developer.android.com/jetpack/androidx/releases/performance.md.txt) | Provides source annotations for performance optimizations. |
 | [photopicker](https://developer.android.com/jetpack/androidx/releases/photopicker.md.txt) | This library provides an integration for Compose and Android Views for the embedded photo picker. |

@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.9.0](https://developer.android.com/jetpack/androidx/releases/mediarouter.md.txt#1.9.0) | - | - | - |
+| December 16, 2026 | [1.9.1](https://developer.android.com/jetpack/androidx/releases/mediarouter.md.txt#1.9.1) | - | - | - |
 
 ## Declaring dependencies
 
@@ -27,7 +27,7 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.mediarouter:mediarouter:1.9.0"
+    implementation "androidx.mediarouter:mediarouter:1.9.1"
 }
 ```
 
@@ -35,7 +35,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.mediarouter:mediarouter:1.9.0")
+    implementation("androidx.mediarouter:mediarouter:1.9.1")
 }
 ```
 
@@ -55,6 +55,18 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.9
+
+### Version 1.9.1
+
+December 16, 2026
+
+`androidx.mediarouter:mediarouter:1.9.1` and `androidx.mediarouter:mediarouter-testing:1.9.1` are released. Version 1.9.1 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/89cb022d69fdba98938d496c46c19b6c238df3b9..eb7374952b57950f300e46f9f9da58341b1fa867/mediarouter).
+
+**Bug Fixes**
+
+- Fixed a race condition where selecting a route via the system Output Switcher before it was present in the app's route list (such as when local network permission is not granted) could fail to select the route and complete playback transfer. ([I0d8bd](https://android-review.googlesource.com/#/q/I0d8bd3906f1f27dec3308c518c982139b306590a))
+- Fixed `BadParcelableException` and `ClassCastException` crashes when unparceling route descriptor bundles (`MediaRouteDescriptor` and `MediaRouteProviderDescriptor`) containing unknown `Parcelable` classes or unexpected types from external route providers. ([I2a495](https://android-review.googlesource.com/#/q/I2a495153fc7e4b5860883eb69d31e601394078f2))
+- Fixed a regression in `MediaRouteChooserDialog` where route items could not be activated using screen readers (such as TalkBack) or keyboard navigation. ([Icae96](https://android-review.googlesource.com/#/q/Icae96139d848559842738a2e030f7e197d6b2b32))
 
 ### Version 1.9.0
 
@@ -109,16 +121,15 @@ September 09, 2026
 - Add API to determine the source of a route selection event. ([I6ce8d](https://android-review.googlesource.com/#/q/I6ce8d3142cc2616fcbca3d915c19d9c5a8ef0afe))
 - Introduce a new API `MediaRouter`#`isMediaTransferEnabled` ([I92f6f](https://android-review.googlesource.com/#/q/I92f6f31097cdf0012754cae95c53cb421ee5d8ec))
 - Add new `MediaRouteDescriptor#getRoutingControllerId` to expose the routing control id associated with selected routes from `MediaRouter2`. ([Iadae8](https://android-review.googlesource.com/#/q/Iadae84fb4b77a39ef10b52ef559ae512bfe0d03c))
-
-## - Add MediaRouterParams support for enabling the media transfer feature without the need for a manifest tag. ([Iec56b](https://android-review.googlesource.com/#/q/Iec56b51f515792df6c37972dad84ffda2e84a313))
+- Add MediaRouterParams support for enabling the media transfer feature without the need for a manifest tag. ([Iec56b](https://android-review.googlesource.com/#/q/Iec56b51f515792df6c37972dad84ffda2e84a313))
 
 **Bug Fixes**
 
 - Fixed a potential `ClassCastException` in `MediaRouter2Utils` when handling intent filters from external route providers. ([Ifa880](https://android-review.googlesource.com/#/q/Ifa88027ab35e1b5b2b62dbafad706ee48cd20f32))
 - This library now uses [JSpecify nullness annotations](https://jspecify.dev/), which are type-use. ([I06c8c](https://android-review.googlesource.com/#/q/I06c8c494abd93450f9327fcb5a9bca5f5bc02139), [b/326456246](https://issuetracker.google.com/issues/326456246))
-- Fix bug causing crashes when specific colors aren't defined in the active theme. ([cedecb](https://android-review.googlesource.com/#/q/cedecb539e584a956c3e164a2daa918555b58703)
+- Fix bug causing crashes when specific colors aren't defined in the active theme. ([cedecb](https://android-review.googlesource.com/#/q/cedecb539e584a956c3e164a2daa918555b58703))
 - Fix crash caused by malicious apps passing malformed parcels (such as MediaRouteDescriptors) via binder ([I47b8e](https://android-review.googlesource.com/#/q/I47b8ead5995aa7435b6323b7fb479e1ce41dc18a), [Ifa880](https://android-review.googlesource.com/#/q/Ifa88027ab35e1b5b2b62dbafad706ee48cd20f32))
-- Improve logging around MediaRouteProvider misbehavior. ([I65e3d](https://android-review.googlesource.com/#/q/I65e3ded776428c568d9ab882e4ddf61b1885a688)).
+- Improve logging around MediaRouteProvider misbehavior. ([I65e3d](https://android-review.googlesource.com/#/q/I65e3ded776428c568d9ab882e4ddf61b1885a688))
 
 ### Version 1.9.0-alpha01
 

@@ -12,7 +12,7 @@ Query camera capabilities.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-featurecombinationquery.md.txt#1.7.0) | - | - | - |
+| December 16, 2026 | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-featurecombinationquery.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera-featurecombinationquery.md.txt#1.8.0-alpha01) |
 
 ## Declaring dependencies
 
@@ -29,10 +29,10 @@ your app or module:
 ```groovy
 dependencies {
     // Use to pull in the base feature combination query library
-    implementation "androidx.camera.featurecombinationquery:featurecombinationquery:1.7.0"
+    implementation "androidx.camera.featurecombinationquery:featurecombinationquery:1.8.0-alpha01"
 
     // Optional [recommended]: Use to enable play services as a query provider
-    implementation "androidx.camera.featurecombinationquery:featurecombinationquery-play-services:1.7.0"
+    implementation "androidx.camera.featurecombinationquery:featurecombinationquery-play-services:1.8.0-alpha01"
 }
 ```
 
@@ -41,10 +41,10 @@ dependencies {
 ```kotlin
 dependencies {
     // Use to pull in the base feature combination query library
-    implementation("androidx.camera.featurecombinationquery:featurecombinationquery:1.7.0")
+    implementation("androidx.camera.featurecombinationquery:featurecombinationquery:1.8.0-alpha01")
 
     // Optional [recommended]: Use to enable play services as a query provider
-    implementation("androidx.camera.featurecombinationquery:featurecombinationquery-play-services:1.7.0")
+    implementation("androidx.camera.featurecombinationquery:featurecombinationquery-play-services:1.8.0-alpha01")
 }
 ```
 
@@ -62,6 +62,14 @@ clicking the star button.
 
 See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
 for more information.
+
+## Version 1.8
+
+### Version 1.8.0-alpha01
+
+December 16, 2026
+
+`androidx.camera.featurecombinationquery:featurecombinationquery:1.8.0-alpha01` and `androidx.camera.featurecombinationquery:featurecombinationquery-play-services:1.8.0-alpha01` are released. Version 1.8.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/f10325d8016188131590e7b71ef776064836791f..b797707da60acae749a6a5e5ea7f8eba3d5eb33f/camera/featurecombinationquery).
 
 ## Version 1.7
 

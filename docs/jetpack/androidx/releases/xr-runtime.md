@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt#1.0.0) | - | - | [1.1.0-alpha03](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt#1.1.0-alpha03) |
+| December 16, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt#1.0.0) | - | - | [1.1.0-alpha04](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt#1.1.0-alpha04) |
 
 ## Declaring dependencies
 
@@ -27,10 +27,10 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.xr.runtime:runtime:1.1.0-alpha03"
+    implementation "androidx.xr.runtime:runtime:1.1.0-alpha04"
 
     // Use in environments that do not support OpenXR
-    testImplementation "androidx.xr.runtime:runtime-testing:1.1.0-alpha03"
+    testImplementation "androidx.xr.runtime:runtime-testing:1.1.0-alpha04"
 }
 ```
 
@@ -38,10 +38,10 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.xr.runtime:runtime:1.1.0-alpha03")
+    implementation("androidx.xr.runtime:runtime:1.1.0-alpha04")
 
     // Use in environments that do not support OpenXR
-    testImplementation("androidx.xr.runtime:runtime-testing:1.1.0-alpha03")
+    testImplementation("androidx.xr.runtime:runtime-testing:1.1.0-alpha04")
 }
 ```
 
@@ -63,6 +63,20 @@ for more information.
 ## Runtime
 
 ### Version 1.1
+
+#### Version 1.1.0-alpha04
+
+December 16, 2026
+
+`androidx.xr.runtime:runtime-*:1.1.0-alpha04` is released. Version 1.1.0-alpha04 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/eec25abffecb8c38fa7268d15be4c617820276ce..c32fd44a3b4be42a75ac12f8241552f8a94b43b0/xr/runtime).
+
+**API Changes**
+
+- `RequiresSpatialApi` can now be applied to property setters. ([I838d1](https://android-review.googlesource.com/#/q/I838d1a377263926910df4bda7536cea0161c99ca))
+
+**Bug Fixes**
+
+- Upgraded the `com.google.guava:guava` dependency constraint in `runtime-testing` from `32.0.1-android` to `33.7.2-android` to remediate `CVE-2026-102554`. ([Id03bba](https://android-review.googlesource.com/q/Id03bbac5b25782f3bf9e1474bed2bdb0751010bb))
 
 #### Version 1.1.0-alpha03
 

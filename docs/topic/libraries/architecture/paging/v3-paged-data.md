@@ -122,17 +122,20 @@ method automatically on subsequent refreshes of the data. For offset-based
 pagination where keys represent item positions, you can calculate the refresh
 key relative to `state.anchorPosition`:
 
+
 ```kotlin
 // Only for positional or offset PagingSources where Key is a 0-based item index
 // rather than a page number.
 override fun getRefreshKey(state: PagingState<Int, User>): Int? {
-  // Center the refreshed load around the user's current viewport so the list
-  // does not jump back to the top on invalidation.
-  return state.anchorPosition?.let { anchorPosition ->
-    (anchorPosition - state.config.initialLoadSize / 2).coerceAtLeast(0)
-  }
+    // Center the refreshed load around the user's current viewport so the list
+    // does not jump back to the top on invalidation.
+    return state.anchorPosition?.let { anchorPosition ->
+        (anchorPosition - state.config.initialLoadSize / 2).coerceAtLeast(0)
+    }
 }
 ```
+
+<br />
 
 ### Handle errors
 

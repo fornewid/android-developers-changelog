@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha02) |
+| December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.14.0-alpha03) |
 
 ## Structure
 
@@ -103,6 +103,40 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.14
+
+### Version 1.14.0-alpha03
+
+December 16, 2026
+
+`androidx.compose.ui:ui-*:1.14.0-alpha03` is released. Version 1.14.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/ui).
+
+**API Changes**
+
+- Added `TestMode` (with `TestMode.Default`, `TestMode.Disabled`, `TestMode.Element`, `TestMode.isInTestMode()`, and `TestMode.current()`). Compose UI tests add `TestMode.Default` to every composition so code can detect that it runs under a test. Tests can pass `TestMode.Disabled` to turn test mode off or custom `TestMode.Element`s in `ComposeUiTestConfig.effectContext`. ([I89ad4](https://android-review.googlesource.com/#/q/I89ad4130ae0afafae0897b8cef62d5b8b5b0e3ed), [b/228303840](https://issuetracker.google.com/issues/228303840))
+- Added `BlurScope.grainIntensity`, `BackdropBlurScope.grainIntensity`, and a `grainIntensity` parameter on `BlurRadiusSpec.createRenderEffect`, `Modifier.blur`, and `Modifier.backdropBlur` to apply fine frosted grain over blurred output on Android 13 and above. ([I31300](https://android-review.googlesource.com/#/q/I31300a120ad911f30f652fcb8738cbfbcb4fedbe))
+- Added `Modifier.backdropBlur` and `BackdropBlurScope` to blur the content drawn behind a composable. Supported on Android 12 and above for uniform blurs, and Android 13 and above for spatially-varying blurs. ([Id3b7c](https://android-review.googlesource.com/#/q/Id3b7c5a75ac6209e6fd8fd5249d4348c943117f5))
+- Added `GraphicsLayerScope.backdropRenderEffect` and a `backdropRenderEffect` parameter on `Modifier.graphicsLayer` to apply a `RenderEffect` to the content drawn behind a composable. Supported on Android 12 and above. ([I15f62](https://android-review.googlesource.com/#/q/I15f62d419fbff863f582a478fb0f2c9394782750))
+- Added `GraphicsLayer.backdropRenderEffect` to apply a `RenderEffect` to the content drawn behind a layer on Android 12 and above, and `GraphicsContext.withDrawPass` for standalone host views to drive backdrop updates. ([Ib3b41](https://android-review.googlesource.com/#/q/Ib3b41fd197e052f2b63f7af3b9e59cd363a668dc))
+- Added `TextureAtlas`, `buildTextureAtlas`, and `rememberTextureAtlas` to pack images, text, and custom drawings into a single `ImageBitmap` of sprites. ([I4a396](https://android-review.googlesource.com/#/q/I4a3964c576bbed917fd9349fb6da09e55f846595), [b/559951615](https://issuetracker.google.com/issues/559951615))
+- Added `ComposeUiFlags.isCancelPointerInputOnUnplacedEnabled` (disabled by default) to cancel active pointer input gestures when a Composable is unplaced while remaining attached to the composition. ([I00811](https://android-review.googlesource.com/#/q/I00811f4d738fab4c74eb40cbfa5681fed90ac403))
+- Added experimental `AndroidComposeUiFlags.isContentCaptureV2Enabled` flag for Content Capture API v2. ([Ic9150](https://android-review.googlesource.com/#/q/Ic9150f74d6d4d42e8368f955d2e1a3a7e3fba7e9))
+- Added `VelocityTracker.addIndirectPointerInputChange` to track indirect pointer input changes including historical changes. ([Ib5e66](https://android-review.googlesource.com/#/q/Ib5e66581360e64f042cd43dfbbe7126bfeae810f))
+- Added a `penumbra` parameter to `SpotLight` and `SpotLight.fromAngles` to control the softness of the spotlight cone edge. The range of `coneAngleDegrees` of a `SpotLight` is narrowed from \[0, 180\] to \[0, 90\] and throws `IllegalArgumentException` for values outside \[0, 90\]. ([I24baa](https://android-review.googlesource.com/#/q/I24baa2bdefd2ae97582d9c1af8959b46baab7714))
+- Removed `AndroidComposeUiFlags.isViewBasedSemanticsHandlerEnabled`. ([I80465](https://android-review.googlesource.com/#/q/I8046567fc874a6526edbc532558651ff6fcff2fc), [b/486998514](https://issuetracker.google.com/issues/486998514))
+- Updated `Devices` (PHONE, FOLDABLE, TABLET, TV_720p, TV_1080p) and `PreviewScreenSizes` to default `keyboardKind` to `none` instead of `virtual`. ([I8651f](https://android-review.googlesource.com/#/q/I8651f03a3db5e745950baec06202f5b435a3121f))
+
+**Bug Fixes**
+
+- Enabled `ComposeUiFlags.isCancelPointerInputOnUnplacedEnabled` by default so active pointer input gestures are cancelled when a Composable is unplaced while remaining attached to the composition. ([I49133](https://android-review.googlesource.com/#/q/I49133b52e8f116d30b4b2a11cd780ac8359516b3))
+- Fixed `@PreviewWrapper` being ignored when the `PreviewWrapperProvider` is declared inside another class or object. ([I406d0](https://android-review.googlesource.com/#/q/I406d02857280300c03cb0df19176a36ffd1fb639), [b/552675462](https://issuetracker.google.com/issues/552675462))
+- Indirect pointer events injected with history now populate `IndirectPointerInputChange.historical`. ([I7f01d](https://android-review.googlesource.com/#/q/I7f01d12c1e9cc9ebfa5ef8b66a5d38aac79d2990))
+- Reading `Color.Unspecified` no longer recomputes the color on every access ([I101e7](https://android-review.googlesource.com/#/q/I101e7c57c5b92783a6397ec4f615a460c6cd826a))
+- Fixed `GraphicsLayer` tracking of child layers when a layer stops drawing its only child layer, draws the same child layer more than once, or throws while drawing. ([I3170b](https://android-review.googlesource.com/#/q/I3170b294a5afb67f52284a930a8b77f279bd518e))
+- `SpanStyle.color` now overrides an active `ShaderBrush` on Android instead of being ignored while a shader is set. ([I3e8ce](https://android-review.googlesource.com/#/q/I3e8cebff8bc8590388750550f8445501013ca5f8))
+
+**External Contribution**
+
+- Fixed a memory leak where a `LayoutNode` could keep the modifiers of a removed `LayoutNode`, or its own removed modifiers, and the objects they capture, reachable. ([Iea4db](https://android-review.googlesource.com/#/q/Iea4dbb60b14f3ce4296b9f9b335bc8b2fa7b3d54), [b/566473059](https://issuetracker.google.com/issues/566473059))
 
 ### Version 1.14.0-alpha02
 

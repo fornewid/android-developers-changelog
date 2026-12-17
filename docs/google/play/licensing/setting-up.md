@@ -158,9 +158,7 @@ compiled sources in their `.apk` files. In the context of licensing,
 this means that you can do most of your licensing development once, in a library
 project, then include the library sources in your various application projects.
 In this way, you can maintain a uniform implementation of licensing
-across all of your projects and maintain it centrally. If you aren't familiar
-with library projects or how to use them, see
-[Managing Projects](https://developer.android.com/tools/projects#LibraryProjects).
+across all of your projects and maintain it centrally.
 
 If you are working in Android Studio, you need to add the LVL to your
 project as a new module.
@@ -206,7 +204,7 @@ android update lib-project
 ```
 
 For more information about working with library projects,
-see [Setting up a Library Project](https://developer.android.com/tools/projects/projects-cmdline#SettingUpLibraryProject).
+see [Setting up a Library Project](https://developer.android.com/studio/projects/android-library.md.txt).
 
 ## Setting Up the Testing Environment
 

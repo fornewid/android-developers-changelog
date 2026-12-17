@@ -531,6 +531,17 @@ that session to make the user aware of the session's location sharing status.
 The user can choose whether or not to share location and the user's decision
 will be final. If the extra is not requested, location is redacted by default.
 
+**Note on transcoded media:** On versions of Android lower than
+Android 18, or for apps targeting Android 17 or lower, if the
+PhotoPicker generates transcoded media for an app using
+`MediaStore.ACTION_PICK_IMAGES` and location metadata is not shared, opening a
+`MediaStore.setRequireOriginal()` stream on the returned URI returns the
+redacted media without throwing. Starting in Android 18
+(targetSdkVersion 38), opening a `MediaStore.setRequireOriginal()` stream on a
+transcoded media URI returned by `MediaStore.ACTION_PICK_IMAGES` throws
+`UnsupportedOperationException` unless location metadata was requested and
+approved by the user.
+
 **Note on `ACCESS_MEDIA_LOCATION` retention:** Retaining `ACCESS_MEDIA_LOCATION`
 in your manifest might be useful for backward compatibility to ensure consistent
 location access across the following scenarios:
@@ -542,11 +553,13 @@ location access across the following scenarios:
 - **How to identify impact:** Your app is impacted if it targets Android 18 (targetSdkVersion 38) or higher and:
   - Launches `Intent.ACTION_GET_CONTENT` and expects location metadata relying solely on holding `ACCESS_MEDIA_LOCATION` permission without passing `MediaStore.EXTRA_REQUEST_LOCATION_METADATA_ACCESS`.
   - Calls `MediaStore.setRequireOriginal(uri)` or appends `requireOriginal=1` on `content://` URIs returned from `ACTION_GET_CONTENT` solely based on holding the `ACCESS_MEDIA_LOCATION`.
+  - Calls `MediaStore.setRequireOriginal(uri)` on transcoded media URIs generated in `MediaStore.ACTION_PICK_IMAGES` when location access was not requested or was declined by the user.
 - **What developers need to do:**
 
   - **Pass the intent extra:** Explicitly set
     `MediaStore.EXTRA_REQUEST_LOCATION_METADATA_ACCESS` to `true` when
-    launching `ACTION_GET_CONTENT` if location metadata is needed:
+    launching `ACTION_GET_CONTENT` or `MediaStore.ACTION_PICK_IMAGES` if
+    location metadata is needed:
 
     ```kotlin
     val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
@@ -570,7 +583,7 @@ location access across the following scenarios:
     ```
 - **Risks of inaction:**
 
-  - **Runtime crashes (`UnsupportedOperationException`):** Opening streams from `MediaStore.setRequireOriginal()` URIs or using third-party media libraries that append `requireOriginal=1` on `ACTION_GET_CONTENT` URIs will throw an unhandled `UnsupportedOperationException` if location access was not requested or was declined by the user.
+  - **Runtime crashes (`UnsupportedOperationException`):** Opening streams from `MediaStore.setRequireOriginal()` URIs or using third-party media libraries that append `requireOriginal=1` on `ACTION_GET_CONTENT` URIs or transcoded media URIs generated in `MediaStore.ACTION_PICK_IMAGES` will throw an unhandled `UnsupportedOperationException` if location access was not requested or was declined by the user.
   - **Silent loss of location metadata:** Apps targeting Android 18 (targetSdkVersion 38) or higher that rely solely on holding `ACCESS_MEDIA_LOCATION` without passing `MediaStore.EXTRA_REQUEST_LOCATION_METADATA_ACCESS` will silently receive media with EXIF GPS coordinates redacted by default.
 
 ### Protection against NFC phishing attacks

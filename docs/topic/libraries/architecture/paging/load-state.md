@@ -198,25 +198,28 @@ Because `pagingItems.loadState` emits a new `CombinedLoadStates` object whenever
 updates from recomposing a parent scope that only toggles a full-screen refresh
 indicator:
 
+
 ```kotlin
 val showFullScreenLoading by remember(pagingItems) {
-  derivedStateOf {
-    // Avoid recomposing on prepend or append updates while scrolling, and
-    // avoid covering existing items during a background refresh.
-    pagingItems.loadState.source.refresh is LoadState.Loading &&
-      pagingItems.itemCount == 0
-  }
+    derivedStateOf {
+        // Avoid recomposing on prepend or append updates while scrolling, and
+        // avoid covering existing items during a background refresh.
+        pagingItems.loadState.source.refresh is LoadState.Loading &&
+            pagingItems.itemCount == 0
+    }
 }
 
 if (showFullScreenLoading) {
-  Box(
-    modifier = Modifier.fillMaxSize(),
-    contentAlignment = Alignment.Center
-  ) {
-    CircularProgressIndicator()
-  }
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator()
+    }
 }
 ```
+
+<br />
 
 ## React to load state changes
 

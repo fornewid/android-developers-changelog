@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| October 07, 2026 | [1.7.0](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.7.0) | [1.8.0-rc01](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.8.0-rc01) | - | [1.9.0-alpha03](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.9.0-alpha03) |
+| December 16, 2026 | [1.8.0](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.8.0) | - | - | [1.9.0-alpha04](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.9.0-alpha04) |
 
 ## Declaring dependencies
 
@@ -27,16 +27,16 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.car.app:app:1.7.0"
+    implementation "androidx.car.app:app:1.8.0"
 
     // For Android Auto specific functionality
-    implementation "androidx.car.app:app-projected:1.7.0"
+    implementation "androidx.car.app:app-projected:1.8.0"
 
     // For Android Automotive specific functionality
-    implementation "androidx.car.app:app-automotive:1.7.0"
+    implementation "androidx.car.app:app-automotive:1.8.0"
 
     // For testing
-    testImplementation "androidx.car.app:app-testing:1.7.0"
+    testImplementation "androidx.car.app:app-testing:1.8.0"
 }
 ```
 
@@ -44,16 +44,16 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.car.app:app:1.7.0")
+    implementation("androidx.car.app:app:1.8.0")
 
     // For Android Auto specific functionality
-    implementation("androidx.car.app:app-projected:1.7.0")
+    implementation("androidx.car.app:app-projected:1.8.0")
 
     // For Android Automotive specific functionality
-    implementation("androidx.car.app:app-automotive:1.7.0")
+    implementation("androidx.car.app:app-automotive:1.8.0")
 
     // For testing
-    testImplementation("androidx.car.app:app-testing:1.7.0")
+    testImplementation("androidx.car.app:app-testing:1.8.0")
 }
 ```
 
@@ -94,6 +94,24 @@ October 07, 2026
 - Clarified documentation on `CarProgressBar.Builder.setStyle()` and `CarIcon.Builder.setStyle()`, and updated `bouncycastle` dependency in `:car:app:app-testing`. ([I2cdb3](https://android-review.googlesource.com/#/q/I2cdb36b8e315c806bf53fb1865361e6a6dfbb0df), [Ie02d5](https://android-review.googlesource.com/#/q/Ie02d5f36493fd8f16350e3d2443f2e2924b94f44))
 
 ## Version 1.9
+
+### Version 1.9.0-alpha04
+
+December 16, 2026
+
+`androidx.car.app:app-*:1.9.0-alpha04` is released. Version 1.9.0-alpha04 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/79a2dcb030436c38d006807afc5ada74c93890bf..9f04aeaa7de326824150d84e76c6731ec3180e11/car/app).
+
+**API Changes**
+
+- **Car API 9 Opt-In Removal** : Removed `@ExperimentalCarApi` from Car API 9 APIs (no longer requires `@OptIn`), and removed obsolete experimental `setBanner`/`getBanner` methods from `PaneTemplate` and `MediaPlaybackTemplate`. ([I47128](https://android-review.googlesource.com/#/q/I471284ec32e3daf4b536d942812338b9593d195b), [Ie1aac](https://android-review.googlesource.com/#/q/Ie1aac18184bd8ddeee6223ee478ef030c4206cde), [I4b052](https://android-review.googlesource.com/#/q/I4b0527f714fb762041b1f11c35c3cb798f3cc207), [I803cc](https://android-review.googlesource.com/#/q/I803cc7a373ef86989cde1d659e9b03cda43d5749), [I3930d](https://android-review.googlesource.com/#/q/I3930da7fdbde211f827723bc1f50ff18d450bb70), [I8ba5b](https://android-review.googlesource.com/#/q/I8ba5b10ed314e6de33bfb3cd88ff4e4dfa9021a5), [Iea6d6](https://android-review.googlesource.com/#/q/Iea6d67a1bc44347cfc52528154044f6d6d23b184), [I7da54](https://android-review.googlesource.com/#/q/I7da54fc65baf9ba6f466f3f2af8982222ab2bca0), [I9b22d](https://android-review.googlesource.com/#/q/I9b22db70a082e878418e37ac61a0d135daa12740), [I3afbf](https://android-review.googlesource.com/#/q/I3afbf63c0c42b6f70d81ed670665b7f69ef13374))
+- **Icon Styling** : Deprecated `CarIcon.Builder(IconCompat)` in favor of explicit styling APIs (`CarIcon.createTintedIcon`, `CarIcon.createOriginalIcon`, or `CarIcon.Builder(IconCompat, CarIconStyle)`). ([I4a1f1](https://android-review.googlesource.com/#/q/I4a1f12c9b290ca356182dccf6acd11c751bcb6ee))
+- **Media Playback** : Replaced experimental `MediaPlaybackStyle.Builder#setMediaAccentColor` / `MediaPlaybackStyle#getMediaAccentColor` with `MetadataExtras.KEY_MEDIA_ACCENT_COLOR` and `KEY_MEDIA_ACCENT_COLOR_DARK` for per-item accent colors, and added experimental Car API 10 video playback APIs (`setVideoEnabled`, `setAutoHideControlsEnabled`, `isVideoEnabled`, `isAutoHideControlsEnabled`) to `MediaPlaybackTemplate`. ([If800f](https://android-review.googlesource.com/#/q/If800f02219fb54cf9352943155e631b5465f2032), [I29c8c](https://android-review.googlesource.com/#/q/I29c8c5e207cb464d75059ea230ea2dd90c7fdf18))
+- **Template \& Constraint Updates** : Allowed nullable values in `SectionHeader.Builder#setHeadline(CharSequence)`, allowed up to 2 titled content actions (including 1 optional primary action) in `SectionedItemTemplate`, restricted `SectionedItemTemplate` inside `MapWithContentTemplate` to `RowSection` and `GridSection`, required at least 3 items in `SpotlightSection.Builder#build`, and increased `InCallTemplate` max content actions from 5 to 9. ([I546a2](https://android-review.googlesource.com/#/q/I546a2cd187fd79f140e34c1bd208249bcbba4a99), [I82d04](https://android-review.googlesource.com/#/q/I82d04ea7204126a27954f3bd067e943dc0a634d2), [If3cc4](https://android-review.googlesource.com/#/q/If3cc4c337d097edd1756f29af621310216efb8ec), [Ib974a](https://android-review.googlesource.com/#/q/Ib974a30ce4b7f141f003ee144c2e46a1505cf933), [I79579](https://android-review.googlesource.com/#/q/I79579a2be35257ef62efe3d607d975191617b3ca))
+
+**Bug Fixes**
+
+- **Android Automotive (`app-automotive`)** : Exposed `androidx.fragment:fragment` as an `api` dependency to fix `CarAppActivity` lint `Instantiatable` errors, added `BIND_ALLOW_ACTIVITY_STARTS` when binding the renderer host on Android 14+, and fixed crashes in `TemplateSurfaceView` before view model binding and on the error screen's "Check for updates" action (including support for non-Play app stores). ([Id8d28](https://android-review.googlesource.com/#/q/Id8d28aa8977ad7c1b73a6168a88b2517dda2b290), [Ia7ddf](https://android-review.googlesource.com/#/q/Ia7ddf849862a8bfe54c54b5ddb90e29421b9624f), [Ib152a](https://android-review.googlesource.com/#/q/Ib152aec72b462f2dd1cf45490a44221274a810b7), [I7d178](https://android-review.googlesource.com/#/q/I7d1781572ce9d020aa3a740d5972f04566cc3fa9), [b/396334725](https://issuetracker.google.com/issues/396334725))
+- **Core Library** : Fixed a `Cursor` resource leak in `CarConnection`, and fixed `equals()`/`hashCode()` implementations in `Action`, `Row`, `CondensedItem`, and `Background`. ([I0f34b](https://android-review.googlesource.com/#/q/I0f34b72c550e53439ae49971e85aa15222bfa368), [b/585216819](https://issuetracker.google.com/issues/585216819), [I07744](https://android-review.googlesource.com/#/q/I077449910dd12c6a49238f88c76f61db345d3fc2), [I5be2b](https://android-review.googlesource.com/#/q/I5be2b5a7c1a893fee9bcb387ef7b649079c35f44), [I9b22d](https://android-review.googlesource.com/#/q/I9b22db70a082e878418e37ac61a0d135daa12740))
 
 ### Version 1.9.0-alpha02
 
@@ -147,6 +165,30 @@ Version 1.9.0-alpha01 contains [these commits](https://android.googlesource.com/
 - Added experimental support for subtitles in Header and a new Background model. ([I66b5b](https://android-review.googlesource.com/#/q/I66b5b6dbea58075b54e998c0d243341d6edb3803))
 
 ## Version 1.8
+
+### Version 1.8.0
+
+December 16, 2026
+
+`androidx.car.app:app-*:1.8.0` is released. Version 1.8.0 brings **Car API level 8** to stable across both **Android Auto** and **Android Automotive OS (AAOS)** , and contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/dd0029781d89efa8a4e0cde206734e5ebef5f6ec..7d82e4ccb9b9220c6ef9c7a17e078385539dd559/car/app).
+
+**Important changes since 1.7.0:**
+
+- **Android Auto \& Android Automotive OS availability:** All Car API level 8 capabilities in 1.8.0 are now available on both Android Auto and Android Automotive OS.
+- **Templated Media Apps \& Playback Experience:**
+  - Build templated media apps as an alternative to `MediaBrowse`-based apps using `CATEGORY_MEDIA_APP`, `CarAppPermission.MEDIA_TEMPLATES`, and `FEATURE_CAR_APP_LIBRARY_MEDIA`.
+  - Customize the in-car media playback experience with `MediaPlaybackTemplate` and `MediaPlaybackManager` (`CarContext.MEDIA_PLAYBACK_SERVICE`).
+  - Display live playback-state indicators with `Action.MEDIA_PLAYBACK` and `CarIcon.MEDIA_PLAYBACK`, and launch the playback screen with `ACTION_MEDIA_SHOW_PLAYBACK_VIEW`.
+- **Sectioned Item Template (`SectionedItemTemplate`):**
+  - Combine list (`RowSection`) and grid (`GridSection`) subsections in a single screen, including inside `TabTemplate`.
+  - Control scroll position persistence across template refreshes and back navigation (`scrollStatePersistenceStrategy`), track visible items with `OnItemVisibilityChangeListener`, and customize list accelerators with `alphabeticalIndexingStrategy` and per-item `setIndexable()`.
+- **Row \& Grid Enhancements:**
+  - Configure grid item sizing (`ITEM_SIZE_SMALL`, `ITEM_SIZE_MEDIUM`, `ITEM_SIZE_LARGE`, and `ITEM_SIZE_EXTRA_LARGE` in `GridSection`), circular item images (`ITEM_IMAGE_SHAPE_CIRCLE`), and `Badge` overlays on `GridItem` images.
+  - Add end images to rows with `Row.Builder.setEndImage()` and use new `IMAGE_TYPE_EXTRA_SMALL` and `IMAGE_TYPE_MEDIUM` row image types.
+- **Additional API \& Platform Updates:**
+  - Added `Mileage.getOdometerKilometers()` (deprecating `getOdometerMeters()`), `CarAppExtender.addAction(Action)`, `ItemList.toBuilder()`, `ListTemplate.toBuilder()`, and stabilized `CarClimate` / `CarZone` hardware APIs.
+  - Raised the default `minSdk` from API 21 to API 23.
+- **Security Fix:** This is the first stable release that includes the security fix introduced in 1.8.0-rc01. If you are using an earlier version, please update to this version.
 
 ### Version 1.8.0-rc01
 

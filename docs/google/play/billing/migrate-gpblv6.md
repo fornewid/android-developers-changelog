@@ -105,7 +105,7 @@ backend integrations:
   the new subscription purchase status endpoint
   ([`purchases.subscriptionsv2.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get)) to manage purchases for these
   subscriptions, as the old purchase status endpoint
-  ([`purchases.subscriptions.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptions/get)) only returns the data necessary to
+  (`purchases.subscriptions.get`) only returns the data necessary to
   handle backward-compatible base plans and offers purchases. Read the
   [Manage subscription purchase status section](https://developer.android.com/google/play/billing/migrate-gpblv6.md.txt#manage-subscription-status) for more information.
 
@@ -470,7 +470,7 @@ billingClient.queryPurchasesAsync(
 );
 ```
 
-The steps to manage [out of app purchases](https://developer.android.com/google/play/billing/integrate.md.txt#ooap) and [pending transactions](https://developer.android.com/google/play/billing/integrate.md.txt#pending)
+The steps to manage [out of app purchases](https://developer.android.com/google/play/billing/integrate.md.txt#process) and [pending transactions](https://developer.android.com/google/play/billing/integrate.md.txt#pending)
 haven't changed.
 
 ### Manage subscription purchase status with the new API in your backend
@@ -492,7 +492,7 @@ see the guide to the [May 2022 new subscription features](https://developer.andr
 When migrating your purchase status management module:
 
 - Call the [Subscription Purchases API](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2) every time you receive a [`SubscriptionNotification` Real Time Developer Notification](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#sub) to pull the latest information about the subscription status.
-- Replace your calls to [`purchases.subscriptions.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptions/get) with the new version of the Subscription Purchases API, [`purchases.subscriptionsv2.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get).
+- Replace your calls to `purchases.subscriptions.get` with the new version of the Subscription Purchases API, [`purchases.subscriptionsv2.get`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/get).
 - Use the new [`SubscriptionPurchaseV2`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2#resource:-subscriptionpurchasev2) resource, which provides enough information to manage purchase entitlement for subscriptions in the new model.
 
 This new endpoint returns the status for all your subscription products and

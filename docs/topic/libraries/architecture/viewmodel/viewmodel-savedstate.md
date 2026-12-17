@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/topic/libraries/architecture/viewmodel/llms.txt
 
 # Saved State module for ViewModel
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
 
 As mentioned in [Saving UI States](https://developer.android.com/topic/libraries/architecture/saving-states.md.txt#onsaveinstancestate), [`ViewModel`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModel.md.txt) objects can handle
 configuration changes, so you don't need to worry about state in rotations

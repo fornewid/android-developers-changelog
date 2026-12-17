@@ -16,8 +16,7 @@ Google Play Games plugin for Unity, as discussed in the
 When you set up your project and plugin, create the achievements in
 Google Play Console and then update the plugin with the Android resources
 for your achievements. For details about creating achievements in
-Play Console, see the
-[achievements guide](https://developer.android.com/games/pgs/achievements.md.txt#create_an_achievement).
+Play Console, see [Add achievements](https://developer.android.com/games/pgs/integrate-achievements.md.txt#add-achievements).
 
 ## Reveal and unlock an achievement
 

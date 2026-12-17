@@ -44,7 +44,7 @@ description:
 
     For example, the intent filters on the alias might
     specify the `"android.intent.action.MAIN"`
-    and `"android.intent.category.LAUNCHER"`" flags, causing it to
+    and `"android.intent.category.LAUNCHER"` flags, causing it to
     be represented in the application launcher, even though none of the
     filters on the target activity itself set these flags.
 

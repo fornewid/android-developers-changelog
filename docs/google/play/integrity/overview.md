@@ -92,7 +92,7 @@ requests:
 
 |   | **Standard API request** | **Classic API request** |
 |---|---|---|
-| Minimum Android SDK required**\*** | Android 6.0 (API level 23) or higher | Android 6.0 (API level 23) or higher |
+| Minimum Android SDK required**\*** | Android 7.0 (API level 24) or higher | Android 7.0 (API level 24) or higher |
 | API warm up required | ✔️ (a few seconds) | ❌ |
 | Typical request latency | A few hundred milliseconds | A few seconds |
 | Potential request frequency | Frequent (on-demand check for any action or request) | Infrequent (one-off check for highest value actions or most sensitive requests) |

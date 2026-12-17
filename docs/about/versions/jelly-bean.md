@@ -303,7 +303,7 @@ hierarchy.
 A new layout mode lets you manage the positioning of Views inside ViewGroups
 according to their **optical bounds**, rather than their clip
 bounds. Clip bounds represent a widget's actual outer boundary, while the new
-optical bounds describe the where the widget appears to be, within the clip
+optical bounds describe where the widget appears to be, within the clip
 bounds. You can use the optical bounds layout mode to properly align widgets
 that use outer visual effects such as shadows and glows.
 
@@ -491,7 +491,7 @@ graph for each visible Activity, including the navigation bar and notification
 bar.
 
 A green line highlights the **16ms threshold** for rendering
-operations, so you can assess the your app's effective framerate relative
+operations, so you can assess your app's effective framerate relative
 to a 60 fps goal (because 1/60th of a second equals roughly 16ms).
 If you see operations that cross the green line, you
 can analyze them further using Systrace and other tools.
@@ -632,7 +632,7 @@ as the device screensaver. A user can enable Daydream from the Settings app and
 then choose the daydream to display.
 
 Daydreams combine the best capabilities of live wallpapers and home screen
-widgets, but they are more powerful. They let you offer the any kind of content
+widgets, but they are more powerful. They let you offer any kind of content
 in a completely new context, with user interactions such as flipping through
 photos, playing audio or video, or jumping straight into your app with a single
 touch.
@@ -885,7 +885,7 @@ these operations for best performance.
 
 ### Ongoing optimization improvements
 
-When you use Renderscript for computation operations, you apps benefit from
+When you use Renderscript for computation operations, your apps benefit from
 **ongoing performance and optimization improvements** in the
 Renderscript engine itself, without any impact on your app code or any need for
 recompilation.
@@ -1193,7 +1193,7 @@ Android 4.1 helps apps **manage data usage** appropriately when the device is **
 
 ### Media codec access
 
-Android 4.1 provides low-level access to platform hardware and software codecs. Apps can query the system to discover what **low-level media codecs** are available on the device and then and use them in the ways they need. For example, you can now create multiple instances of a media codec, queue input buffers, and receive output buffers in return. In addition, the media codec framework supports protected content. Apps can query for an available codec that is able to play protected content with a DRM solution available on the device.
+Android 4.1 provides low-level access to platform hardware and software codecs. Apps can query the system to discover what **low-level media codecs** are available on the device and then use them in the ways they need. For example, you can now create multiple instances of a media codec, queue input buffers, and receive output buffers in return. In addition, the media codec framework supports protected content. Apps can query for an available codec that is able to play protected content with a DRM solution available on the device.
 
 ### USB Audio
 

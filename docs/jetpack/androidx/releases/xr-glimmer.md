@@ -12,7 +12,7 @@ Design language and UI toolkit for building augmented Android XR experiences
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | - | - | - | [1.0.0-alpha23](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt#1.0.0-alpha23) |
+| December 16, 2026 | - | - | - | [1.0.0-alpha24](https://developer.android.com/jetpack/androidx/releases/xr-glimmer.md.txt#1.0.0-alpha24) |
 
 ## Declaring dependencies
 
@@ -29,7 +29,7 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.xr.glimmer:glimmer:1.0.0-alpha23"
+    implementation "androidx.xr.glimmer:glimmer:1.0.0-alpha24"
 }
 ```
 
@@ -37,7 +37,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.xr.glimmer:glimmer:1.0.0-alpha23")
+    implementation("androidx.xr.glimmer:glimmer:1.0.0-alpha24")
 }
 ```
 
@@ -57,6 +57,22 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.0
+
+### Version 1.0.0-alpha24
+
+December 16, 2026
+
+`androidx.xr.glimmer:glimmer:1.0.0-alpha24` and `androidx.xr.glimmer:glimmer-google-fonts:1.0.0-alpha24` are released. Version 1.0.0-alpha24 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..d9737c4ae4c2cc17d7f226268150fd4a5f7c96f7/xr/glimmer).
+
+**API Changes**
+
+- Adds determinate and indeterminate `CircularWavyProgressIndicator` and `CircularProgressIndicator` ([Ie728e](https://android-review.googlesource.com/#/q/Ie728e7c08144ca5cb249b77cf6c049edf71f169b))
+
+**Bug Fixes**
+
+- Updated default `primary`, `positive`, and `negative` values in `Colors`. ([I14481](https://android-review.googlesource.com/#/q/I14481fcbe8adfc4739185056f106e3e0187b95e2))
+- Updated default `primary`, `positive`, and `negative` values in `RemoteColors`. ([I81edf](https://android-review.googlesource.com/#/q/I81edfe0194938255fd14fb37f92f4931a53dbfe2))
+- Fixed a `VerticalStack` issue where reordering keyed items could unexpectedly shift focus and scroll position. ([Ic46be](https://android-review.googlesource.com/#/q/Ic46be11e005be5403944fb67c8a65a6aa0c6b51f))
 
 ### Version 1.0.0-alpha23
 

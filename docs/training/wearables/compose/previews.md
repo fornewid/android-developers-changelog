@@ -27,11 +27,11 @@ following dependencies to your module's `build.gradle.kts` file:
 dependencies {
     // Provides @WearPreview* multipreview annotations
     // (such as @WearPreviewDevices and @WearPreviewFontScales)
-    implementation("androidx.wear.compose:compose-ui-tooling:1.8.0-alpha05")
+    implementation("androidx.wear.compose:compose-ui-tooling:1.8.0-beta01")
 
     // Provides WearDevices constants
     // (such as WearDevices.SMALL_ROUND and WearDevices.LARGE_ROUND)
-    implementation("androidx.wear:wear-tooling-preview:1.0.0")
+    implementation("androidx.wear:wear-tooling-preview:1.1.0-alpha01")
 
     // Standard Compose preview support and interactive/animation inspection
     implementation("androidx.compose.ui:ui-tooling-preview")

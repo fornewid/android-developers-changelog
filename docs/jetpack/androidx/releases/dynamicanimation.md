@@ -15,7 +15,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.1.0](https://developer.android.com/jetpack/androidx/releases/dynamicanimation.md.txt#1.1.0) | - | - | [1.2.0-alpha01](https://developer.android.com/jetpack/androidx/releases/dynamicanimation.md.txt#1.2.0-alpha01) |
+| December 16, 2026 | [1.1.0](https://developer.android.com/jetpack/androidx/releases/dynamicanimation.md.txt#1.1.0) | [1.2.0-rc01](https://developer.android.com/jetpack/androidx/releases/dynamicanimation.md.txt#1.2.0-rc01) | - | - |
 
 ## Declaring dependencies
 
@@ -34,7 +34,7 @@ dependencies {
     implementation "androidx.dynamicanimation:dynamicanimation:1.1.0"
 
     // Kotlin
-    implementation "androidx.dynamicanimation:dynamicanimation-ktx:1.2.0-alpha01"
+    implementation "androidx.dynamicanimation:dynamicanimation-ktx:"
 }
 ```
 
@@ -46,7 +46,7 @@ dependencies {
     implementation("androidx.dynamicanimation:dynamicanimation:1.1.0")
 
     // Kotlin
-    implementation("androidx.dynamicanimation:dynamicanimation-ktx:1.2.0-alpha01")
+    implementation("androidx.dynamicanimation:dynamicanimation-ktx:")
 }
 ```
 
@@ -66,6 +66,12 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.2
+
+### Version 1.2.0-rc01
+
+December 16, 2026
+
+`androidx.dynamicanimation:dynamicanimation:1.2.0-rc01` and `androidx.dynamicanimation:dynamicanimation-ktx:1.2.0-rc01` are released. Version 1.2.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/015c35dd988db618b5b70c580dd6563a5f8780a8..f23d1c22069704a752baa844aa5fb07878710b0c/dynamicanimation).
 
 ### Version 1.2.0-alpha01
 

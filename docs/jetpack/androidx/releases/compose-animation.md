@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.14.0-alpha02) |
+| December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-animation.md.txt#1.14.0-alpha03) |
 
 ## Structure
 
@@ -103,6 +103,23 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.14
+
+### Version 1.14.0-alpha03
+
+December 16, 2026
+
+`androidx.compose.animation:animation-*:1.14.0-alpha03` is released. Version 1.14.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/animation).
+
+**API Changes**
+
+- Added `ComposeAnimationFlags.isSharedBoundsFadeOnScaleLayerEnabled`, disabled by default. When enabled, `sharedBounds` with `scaleToBounds` applies its fade on the scale layer, so the faded content is rasterized once per transition instead of every frame. ([I9c8b6](https://android-review.googlesource.com/#/q/I9c8b68ad97d47e6e1afab4a1a07a9fa79f857a91), [b/576252004](https://issuetracker.google.com/issues/576252004))
+
+**Bug Fixes**
+
+- Fixed `DeferredTransition` overshooting or bouncing on handoff when a gesture settles near rest or pauses before release. ([Ib5858](https://android-review.googlesource.com/#/q/Ib5858218db266f604f1d9fa25680e076995932ea))
+- Fixed an issue where `AnimatedContent` ran the wrong enter and exit animations when an ongoing transition was reversed, such as a predictive back gesture started during a navigation transition. The exiting content no longer uses a stale `transitionSpec`, content returning into view now follows its enter transition instead of snapping into place, and an `InterruptionAwareAnimationSpec` used in an enter transition is now also respected when exiting content is interrupted and returns into view. ([I3183e](https://android-review.googlesource.com/#/q/I3183e8f42be45d09a9012b78043c8512ab5b7c41), [b/553963040](https://issuetracker.google.com/issues/553963040))
+- Modifier.`sharedElementWithCallerManagedVisibility` no longer runs a transition for a call site that is added while not visible. ([Idac26](https://android-review.googlesource.com/#/q/Idac26139293427aa81d4715676778cf6f027a1ad))
+- Fixed shared elements applying conflicting `DeferredTransitionBehavior`s when matched entries on different screens configure different behaviors; the exiting entry's behavior now takes precedence. ([I668c7](https://android-review.googlesource.com/#/q/I668c74b091b42afe129c4c8a09157a00ba17e255))
 
 ### Version 1.14.0-alpha02
 

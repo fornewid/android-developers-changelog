@@ -205,7 +205,7 @@ manifest file:
 ### Play a predefined `VibrationEffect`
 
 > [!CAUTION]
-> **Caution:** Following the [guidelines](https://developer.android.com/develop/ui/views/haptics/haptics-principles.md.txt#guidelines), effects should be *clear* and their strengths should correspond with *importance*. If an effect isn't available, consider falling back to nothing rather than a discordant alternative.
+> **Caution:** Following the [guidelines](https://developer.android.com/develop/ui/views/haptics/haptics-principles.md.txt#haptics_design_guidelines), effects should be *clear* and their strengths should correspond with *importance*. If an effect isn't available, consider falling back to nothing rather than a discordant alternative.
 
 Predefined effects can be prepared using [`VibrationEffect.createPredefined`](https://developer.android.com/reference/android/os/VibrationEffect.md.txt#createPredefined(int)),
 then played using one of the `vibrate` methods on [`Vibrator`](https://developer.android.com/reference/android/os/Vibrator.md.txt).

@@ -588,7 +588,7 @@ BillingResult billingResult = billingClient.launchBillingFlow(activity, billingF
 
 #### Replacement recommendations
 
-The following table shows diferrent proration scenarios along with what we
+The following table shows different proration scenarios along with what we
 recommend for each scenario:
 
 | Scenario | Recommended replacement mode | Result |

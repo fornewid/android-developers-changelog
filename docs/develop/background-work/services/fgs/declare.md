@@ -45,7 +45,7 @@ You might use a service like this to play music.
 
 ### Key points about the code
 
-- In this example, the service has only one type, `media`. If
+- In this example, the service has only one type, `mediaPlayback`. If
   multiple types apply to your service, separate them with the `|`
   operator. For example, if your service uses the camera and microphone,
   declare it like this:

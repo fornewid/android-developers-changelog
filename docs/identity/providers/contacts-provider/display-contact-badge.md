@@ -1,10 +1,20 @@
 ---
-title: https://developer.android.com/identity/providers/contacts-provider/display-contact-badge
+title: Display the quick contact badge  |  Identity  |  Android Developers
 url: https://developer.android.com/identity/providers/contacts-provider/display-contact-badge
-source: md.txt
+source: html-scrape
 ---
 
-> Documentation index: https://developer.android.com/identity/providers/contacts-provider/llms.txt
+* [Android Developers](https://developer.android.com/)
+* [Design & Plan](https://developer.android.com/design)
+* [Security](https://developer.android.com/security)
+* [Identity](https://developer.android.com/identity)
+* [Guides](https://developer.android.com/identity/credential-manager)
+
+Send feedback
+
+# Display the quick contact badge Stay organized with collections Save and categorize content based on your preferences.
+
+
 
 This page shows you how to add a `QuickContactBadge` to your UI
 and how to bind data to it. A `QuickContactBadge` is a widget that
@@ -12,24 +22,19 @@ initially appears as a thumbnail image. Although you can use any `Bitmap`
 for the thumbnail image, you usually use a `Bitmap` decoded from the
 contact's photo thumbnail image.
 
-
 The small image acts as a control; when users tap the image, the
 `QuickContactBadge` expands into a dialog containing the following:
 
 A large image
-:
-    The large image associated with the contact or, if no image is available, a placeholder
+:   The large image associated with the contact or, if no image is available, a placeholder
     graphic.
 
-
 App icons
-:
-    An app icon for each piece of detail data that can be handled by a built-in app. For
+:   An app icon for each piece of detail data that can be handled by a built-in app. For
     example, if the contact's details include one or more email addresses, an email icon
     appears. When users tap the icon, all the contact's email addresses appear. When users
     tap one of the addresses, the email app displays a screen for composing a message to the
     selected email address.
-
 
 The `QuickContactBadge` view provides instant access to a contact's
 details and a fast way to communicate with the contact. Users don't have to look up
@@ -39,11 +44,10 @@ want to use, and send the information for that method directly to the appropriat
 
 ## Add a QuickContactBadge view
 
-
 To add a `QuickContactBadge`, insert a
 `<QuickContactBadge>` element in your layout, as shown in the following example:
 
-```xml
+```
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
@@ -59,40 +63,34 @@ To add a `QuickContactBadge`, insert a
 
 ## Retrieve provider data
 
-
 To display a contact in the `QuickContactBadge`, you need a content URI
 for the contact and a `Bitmap` for the small image. You generate
 both the content URI and the `Bitmap` from columns retrieved from the
 Contacts Provider. Specify these columns as part of the projection you use to load data into
 your `Cursor`.
 
-
 For Android 3.0 (API level 11) and higher, include the following columns in your projection:
 
-- `Contacts._ID`
-- `Contacts.LOOKUP_KEY`
-- `Contacts.PHOTO_THUMBNAIL_URI`
-
+* `Contacts._ID`
+* `Contacts.LOOKUP_KEY`
+* `Contacts.PHOTO_THUMBNAIL_URI`
 
 For Android 2.3.3 (API level 10) and lower, use the following columns:
 
-- `Contacts._ID`
-- `Contacts.LOOKUP_KEY`
-
+* `Contacts._ID`
+* `Contacts.LOOKUP_KEY`
 
 The examples on this page assume that a
 `Cursor` that contains these columns and any other selected
 columns has been loaded. To learn how to retrieve columns in a `Cursor`, see
-[Retrieve a list of contacts](https://developer.android.com/training/contacts-provider/retrieve-names).
+[Retrieve a list of contacts](/training/contacts-provider/retrieve-names).
 
 ## Set the contact URI and thumbnail
-
 
 Once you have the necessary columns, you can bind data to the
 `QuickContactBadge`.
 
 ### Set the contact URI
-
 
 To set the content URI for the contact, call
 `getLookupUri(id,lookupKey)` to
@@ -102,7 +100,7 @@ contact. This is shown in the following example:
 
 ### Kotlin
 
-```kotlin
+```
     // The Cursor that contains contact rows
     var cursor: Cursor? = null
     // The index of the _ID column in the Cursor
@@ -132,7 +130,7 @@ contact. This is shown in the following example:
 
 ### Java
 
-```java
+```
     // The Cursor that contains contact rows
     Cursor cursor;
     // The index of the _ID column in the Cursor
@@ -158,24 +156,20 @@ contact. This is shown in the following example:
     binding.badge.assignContactUri(contactUri);
 ```
 
-
 When users tap the `QuickContactBadge` icon, the contact's
 details appear in the dialog.
 
 ### Set the photo thumbnail
-
 
 Setting the contact URI for the `QuickContactBadge` does not automatically
 load the contact's thumbnail photo. To load the photo, get a URI for the photo from the
 contact's `Cursor` row, use it to open the file containing the compressed
 thumbnail photo, and read the file into a `Bitmap`.
 
-
 **Note:** The
 `PHOTO_THUMBNAIL_URI` column isn't available
 in platform versions prior to 3.0. For those versions, you must retrieve the URI
 from the `Contacts.Photo` subtable.
-
 
 First, set up variables to access the `Cursor` containing the
 `Contacts._ID` and
@@ -183,7 +177,7 @@ First, set up variables to access the `Cursor` containing the
 
 ### Kotlin
 
-```kotlin
+```
     // The column in which to find the thumbnail ID
     var thumbnailColumn: Int = 0
     /*
@@ -213,7 +207,7 @@ First, set up variables to access the `Cursor` containing the
 
 ### Java
 
-```java
+```
     // The column in which to find the thumbnail ID
     int thumbnailColumn;
     /*
@@ -241,7 +235,6 @@ First, set up variables to access the `Cursor` containing the
     ...
 ```
 
-
 Define a method that takes photo-related data for the contact and dimensions for the
 destination view and returns the properly sized thumbnail in a
 `Bitmap`. Start by constructing a URI that points to the
@@ -249,7 +242,7 @@ thumbnail:
 
 ### Kotlin
 
-```kotlin
+```
     /**
      * Load a contact photo thumbnail and return it as a Bitmap,
      * resizing the image to the provided image dimensions as needed.
@@ -314,7 +307,7 @@ thumbnail:
 
 ### Java
 
-```java
+```
     /**
      * Load a contact photo thumbnail and return it as a Bitmap,
      * resizing the image to the provided image dimensions as needed.
@@ -388,14 +381,13 @@ thumbnail:
     }
 ```
 
-
 Call the `loadContactPhotoThumbnail()` method in your code to get the
 thumbnail `Bitmap`, and use the result to set the photo thumbnail in
 your `QuickContactBadge`:
 
 ### Kotlin
 
-```kotlin
+```
     ...
     /*
      * Decodes the thumbnail file to a Bitmap
@@ -413,7 +405,7 @@ your `QuickContactBadge`:
 
 ### Java
 
-```java
+```
     ...
     /*
      * Decodes the thumbnail file to a Bitmap
@@ -429,7 +421,6 @@ your `QuickContactBadge`:
 
 ## Add a QuickContactBadge to a ListView
 
-
 A `QuickContactBadge` is a useful addition to a
 `ListView` that displays a list of contacts. Use the
 `QuickContactBadge` to display a thumbnail photo for each contact; when
@@ -437,12 +428,11 @@ users tap the thumbnail, the `QuickContactBadge` dialog appears.
 
 ### Add the QuickContactBadge element
 
-
 To start, add a `QuickContactBadge` view element to your item layout
 For example, if you want to display a `QuickContactBadge` and a name for
 each contact you retrieve, put the following XML into a layout file:
 
-```xml
+```
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -461,11 +451,9 @@ each contact you retrieve, put the following XML into a layout file:
 </RelativeLayout>
 ```
 
-
 In the following sections, this file is referred to as `contact_item_layout.xml`.
 
 ### Set up a custom CursorAdapter
-
 
 To bind a `CursorAdapter` to a `ListView`
 containing a `QuickContactBadge`, define a custom adapter that
@@ -475,37 +463,31 @@ data in the `Cursor` before you bind it to the
 `Cursor` columns to the `QuickContactBadge`. Neither
 of these operations is possible in a regular `CursorAdapter`.
 
-
 The subclass of `CursorAdapter` that you define must
 override the following methods:
 
 `CursorAdapter.newView()`
-:
-    Inflates a new `View` object to hold the item layout. In the override
+:   Inflates a new `View` object to hold the item layout. In the override
     of this method, store handles to the child `View` objects of the layout,
     including the child `QuickContactBadge`. By taking this approach, you
     avoid having to get handles to the child `View` objects each time you
     inflate a new layout.
-
 
     You must override this method so you can get handles to the individual child
     `View` objects. This technique lets you control their binding in
     `CursorAdapter.bindView()`.
 
 `CursorAdapter.bindView()`
-:
-    Moves data from the current `Cursor` row to the child
+:   Moves data from the current `Cursor` row to the child
     `View` objects of the item layout. You must override this method so
     you can bind both the contact's URI and thumbnail to the
     `QuickContactBadge`. The default implementation only permits a one-to-one
     mapping between a column and a `View`.
 
-
 The following code snippet contains an example of a custom subclass of
 `CursorAdapter`:
 
 ### Define the custom list adapter
-
 
 Define the subclass of
 `CursorAdapter`,
@@ -515,7 +497,7 @@ including its constructor, and override
 
 ### Kotlin
 
-```kotlin
+```
     /**
      * Defines a class that holds resource IDs of each item layout
      * row to prevent having to look them up each time data is
@@ -594,7 +576,7 @@ including its constructor, and override
 
 ### Java
 
-```java
+```
     private class ContactsAdapter extends CursorAdapter {
         private LayoutInflater inflater;
         ...
@@ -680,18 +662,16 @@ including its constructor, and override
 
 ### Set up variables
 
-
 In your code, set up variables including a `Cursor` projection that
 includes the necessary columns, as shown in the following example.
 
-
 **Note:** The following code snippets use the method
 `loadContactPhotoThumbnail()`, which is defined in the
-[Set the contact URI and thumbnail](https://developer.android.com/identity/providers/contacts-provider/display-contact-badge.md.txt#SetURIThumbnail) section.
+[Set the contact URI and thumbnail](#SetURIThumbnail) section.
 
 ### Kotlin
 
-```kotlin
+```
 /*
  * Defines a projection based on platform version. This ensures
  * that you retrieve the correct columns.
@@ -749,7 +729,7 @@ class ContactsFragment : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
 
 ### Java
 
-```java
+```
 public class ContactsFragment extends Fragment implements
         LoaderManager.LoaderCallbacks<Cursor> {
 ...
@@ -808,13 +788,12 @@ public class ContactsFragment extends Fragment implements
 
 ### Set up the ListView
 
-
 In `Fragment.onCreate()`, instantiate the custom
 cursor adapter and get a handle to the `ListView`:
 
 ### Kotlin
 
-```kotlin
+```
     override fun onCreateView(
             inflater: LayoutInflater,
             container: ViewGroup?,
@@ -838,7 +817,7 @@ cursor adapter and get a handle to the `ListView`:
 
 ### Java
 
-```java
+```
     @Override
     public View onCreateView(LayoutInflater inflater,
             ViewGroup container, Bundle savedInstanceState) {
@@ -856,13 +835,12 @@ cursor adapter and get a handle to the `ListView`:
     ...
 ```
 
-
 In `onViewCreated()`, bind the
 `ContactsAdapter` to the `ListView`:
 
 ### Kotlin
 
-```kotlin
+```
 override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
     /*
@@ -880,7 +858,7 @@ override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
 ### Java
 
-```java
+```
 @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         ...
@@ -898,7 +876,6 @@ override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     ...
 ```
 
-
 When you get back a `Cursor` containing the contacts data, usually in
 `onLoadFinished()`,
 call `swapCursor()` to move the
@@ -907,7 +884,7 @@ call `swapCursor()` to move the
 
 ### Kotlin
 
-```kotlin
+```
 override fun onLoadFinished(loader: Loader<Cursor>, cursor: Cursor) {
     // When the loader has completed, swap the cursor into the adapter
     mAdapter?.swapCursor(cursor)
@@ -916,13 +893,12 @@ override fun onLoadFinished(loader: Loader<Cursor>, cursor: Cursor) {
 
 ### Java
 
-```java
+```
 public void onLoadFinished(Loader<Cursor> loader, Cursor cursor) {
         // When the loader has completed, swap the cursor into the adapter
         mAdapter.swapCursor(cursor);
     }
 ```
-
 
 When you bind a `Cursor` to a
 `ListView` with a `CursorAdapter`
@@ -934,7 +910,7 @@ This is shown in the following example:
 
 ### Kotlin
 
-```kotlin
+```
     override fun onLoaderReset(loader: Loader<Cursor>) {
         // Removes remaining reference to the previous Cursor
         adapter?.swapCursor(null)
@@ -943,10 +919,18 @@ This is shown in the following example:
 
 ### Java
 
-```java
+```
     @Override
     public void onLoaderReset(Loader<Cursor> loader) {
         // Removes remaining reference to the previous Cursor
         adapter.swapCursor(null);
     }
 ```
+
+
+
+
+
+
+
+Send feedback

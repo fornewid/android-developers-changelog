@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/devices/assistant/assistant-sharing
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 Users on Android phones can ask Google Assistant to share app content with
 another user using a voice command like *"Hey Google, send this to Jane."* Based
 on the first user's system options, Assistant can then incorporate text from

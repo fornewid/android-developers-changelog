@@ -256,4 +256,4 @@ Example:
    immediately.
 
 > [!NOTE]
-> **Note:** The [`purchases.subscriptionsv2.revoke`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke) API is a replacement and improvement of the legacy [`purchases.subscription.revoke`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptions/revoke). The main difference is that the new method allows partial refunds while the legacy is capable of only full refunds. Be aware that a user refund is based on the value of the latest order.
+> **Note:** The [`purchases.subscriptionsv2.revoke`](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2/revoke) API is a replacement and improvement of the legacy `purchases.subscription.revoke`. The main difference is that the new method allows partial refunds while the legacy is capable of only full refunds. Be aware that a user refund is based on the value of the latest order.

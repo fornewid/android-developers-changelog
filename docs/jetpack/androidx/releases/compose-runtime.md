@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha02) |
+| December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#1.14.0-alpha03) |
 
 ## Structure
 
@@ -107,6 +107,16 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.14
+
+### Version 1.14.0-alpha03
+
+December 16, 2026
+
+`androidx.compose.runtime:runtime-*:1.14.0-alpha03` is released. Version 1.14.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/runtime).
+
+**Bug Fixes**
+
+- Fixed an issue in the `LinkComposer` where attempting to remove tail slots in a `MovableContent` block that is moving can cause an invalid seek error. This notably affected XR components like `Orbiter` and `SpatialPopup`. ([I8cb02](https://android-review.googlesource.com/#/q/I8cb0265ff66ad5d9177254479052223008b5139d))
 
 ### Version 1.14.0-alpha02
 

@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | - | [1.0.0-rc01](https://developer.android.com/jetpack/androidx/releases/text-vertical.md.txt#1.0.0-rc01) | - | - |
+| December 16, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/text-vertical.md.txt#1.0.0) | - | - | - |
 
 ## Declaring dependencies
 
@@ -27,7 +27,7 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.text:text-vertical:1.0.0-rc01"
+    implementation "androidx.text:text-vertical:1.0.0"
 }
 ```
 
@@ -35,7 +35,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.text:text-vertical:1.0.0-rc01")
+    implementation("androidx.text:text-vertical:1.0.0")
 }
 ```
 
@@ -55,6 +55,20 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.0
+
+### Version 1.0.0
+
+December 16, 2026
+
+`androidx.text:text-vertical:1.0.0` and `androidx.text:text-vertical-compose:1.0.0` are released. Version 1.0.0 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/cd8ce2bdb21194a81a76325a8e65dad5d7e28681..b87e31a5d9cae71b0950b24659ac92a79b30d315/text).
+
+**Major features of 1.0.0:**
+
+- `VerticalTextLayout` breaks text into vertical columns and draws them, mainly for Japanese. By default, Japanese characters stay upright and Latin characters turn sideways. `TextOrientation` changes this for all text, and `TextOrientationSpan` changes it for a range. `TextOrientationSpan.CombineUpright` combines a few characters into one horizontal block (tate-chu-yoko).
+- `RubySpan` adds ruby text, the small reading aid next to the base text. `EmphasisSpan` adds emphasis marks such as dots or circles. `AnnotationPosition` sets which side they appear on. `FontShearSpan` slants vertical text like italics.
+- `RubySpan` and `EmphasisSpan` also work in horizontal text layouts such as `StaticLayout`.
+- The `text-vertical-compose` artifact adds the `VerticalText` composable and `VerticalTextStyle`. `VerticalText` accepts `String`, `AnnotatedString`, and `Spanned` text. Use `maxColumns`, `minColumns`, and `overflow` to control its size and clipping. The `buildVerticalText` DSL adds ruby text, emphasis marks, orientation, and styles.
+- The library supports Android 7.0 (API level 24) and higher. On Android 16 (API level 36) and higher, it uses [`Paint.VERTICAL_TEXT_FLAG`](https://developer.android.com/reference/android/graphics/Paint.md.txt#VERTICAL_TEXT_FLAG). On lower versions, it uses its own fallback to draw vertical text. The `text-vertical` APIs follow Kotlin style and also work from Java.
 
 ### Version 1.0.0-rc01
 

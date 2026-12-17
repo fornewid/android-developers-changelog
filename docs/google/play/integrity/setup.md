@@ -137,7 +137,7 @@ The latest Android library for the Play Integrity API is available from
 `build.gradle` file:
 
 ```groovy
-implementation 'com.google.android.play:integrity:1.6.0'
+implementation 'com.google.android.play:integrity:1.7.0'
 ```
 
 ### Unity

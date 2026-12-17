@@ -123,7 +123,6 @@ The following example demonstrates how to explicitly instantiate the
 in-process AAC decoder, falling back to the default decoder if the in-process
 component is unavailable on the device:
 
-### Kotlin
 
 ```kotlin
 val INPROC_AAC_CODEC = "c2.android.inproc.aac.decoder"
@@ -139,21 +138,7 @@ fun createAudioDecoder(): MediaCodec {
 }
 ```
 
-### Java
-
-```java
-private static final String INPROC_AAC_CODEC = "c2.android.inproc.aac.decoder";
-
-public MediaCodec createAudioDecoder() throws IOException {
-    try {
-        // Attempt to opt in to the low-latency in-process AAC decoder
-        return MediaCodec.createByCodecName(INPROC_AAC_CODEC);
-    } catch (IllegalArgumentException e) {
-        // Fall back to the default platform AAC decoder
-        return MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_AUDIO_AAC);
-    }
-}
-```
+<br />
 
 ### Configure Jetpack Media3 or ExoPlayer
 
@@ -161,7 +146,6 @@ If your app uses Jetpack Media3 or ExoPlayer, you can create a custom
 `MediaCodecSelector` to prioritize in-process decoders when they are available
 on the device:
 
-### Kotlin
 
 ```kotlin
 class InprocPreferredMediaCodecSelector : MediaCodecSelector {
@@ -187,35 +171,7 @@ class InprocPreferredMediaCodecSelector : MediaCodecSelector {
 }
 ```
 
-### Java
-
-```java
-public class InprocPreferredMediaCodecSelector implements MediaCodecSelector {
-    private static final Set<String> INPROC_NAMES = new HashSet<>(Arrays.asList(
-        "c2.android.inproc.opus.decoder",
-        "c2.android.inproc.aac.decoder",
-        "c2.android.inproc.flac.decoder",
-        "c2.android.inproc.mp3.decoder"
-    ));
-
-    @Override
-    public List<MediaCodecInfo> getDecoderInfos(
-            String mimeType,
-            boolean requiresSecureDecoder,
-            boolean requiresTunnelingDecoder) throws MediaCodecUtil.DecoderQueryException {
-        List<MediaCodecInfo> defaultInfos = new ArrayList<>(
-            MediaCodecUtil.getDecoderInfos(mimeType, requiresSecureDecoder, requiresTunnelingDecoder)
-        );
-        // Sort in-process decoders to the top of the selection list
-        defaultInfos.sort((a, b) -> {
-            boolean aInproc = INPROC_NAMES.contains(a.name);
-            boolean bInproc = INPROC_NAMES.contains(b.name);
-            return Boolean.compare(bInproc, aInproc);
-        });
-        return defaultInfos;
-    }
-}
-```
+<br />
 
 ## Roadmap to default system decoders
 

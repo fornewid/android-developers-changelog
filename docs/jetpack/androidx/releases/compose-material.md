@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha02) |
+| December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-material.md.txt#1.14.0-alpha03) |
 
 ## Structure
 
@@ -103,6 +103,12 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.14
+
+### Version 1.14.0-alpha03
+
+December 16, 2026
+
+`androidx.compose.material:material-*:1.14.0-alpha03` is released. Version 1.14.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/material).
 
 > [!NOTE]
 > **Note:** Public APIs in `androidx.compose.material:material` are being annotated with `@Deprecated` throughout the `1.14.0` alpha cycle ahead of `1.14.0-beta01`.

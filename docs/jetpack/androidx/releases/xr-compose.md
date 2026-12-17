@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | - | [1.0.0-rc01](https://developer.android.com/jetpack/androidx/releases/xr-compose.md.txt#1.0.0-rc01) | - | - |
+| December 16, 2026 | - | [1.0.0-rc02](https://developer.android.com/jetpack/androidx/releases/xr-compose.md.txt#1.0.0-rc02) | - | [1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/xr-compose.md.txt#1.1.0-alpha01) |
 
 ## Declaring dependencies
 
@@ -27,10 +27,10 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.xr.compose:compose:1.0.0-rc01"
+    implementation "androidx.xr.compose:compose:1.1.0-alpha01"
 
     // Use to write unit tests
-    testImplementation "androidx.xr.compose:compose-testing:1.0.0-rc01"
+    testImplementation "androidx.xr.compose:compose-testing:1.1.0-alpha01"
 }
 ```
 
@@ -38,10 +38,10 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.xr.compose:compose:1.0.0-rc01")
+    implementation("androidx.xr.compose:compose:1.1.0-alpha01")
 
     // Use to write unit tests
-    testImplementation("androidx.xr.compose:compose-testing:1.0.0-rc01")
+    testImplementation("androidx.xr.compose:compose-testing:1.1.0-alpha01")
 }
 ```
 
@@ -60,7 +60,36 @@ clicking the star button.
 See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
 for more information.
 
+## Version 1.1
+
+### Version 1.1.0-alpha01
+
+December 16, 2026
+
+`androidx.xr.compose:compose:1.1.0-alpha01` and `androidx.xr.compose:compose-testing:1.1.0-alpha01` are released. Version 1.1.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/cf06e612b15d86e7be32990aecfc6a110c6e6b1d..e9cae132ebd095906873a35d5e2220017c24316d/xr/compose).
+
+**API Changes**
+
+- Added subspace modifier `spatialContinuityTarget` and `SpatialContinuityCapturer`, which allow a Subspace composable to serve as a reference location for launching subsequent activities. For example, in an app with dual `SpatialPanels`, capturing placement continuity on the right panel ensures new activities (and the current activity upon reload) are centered around that panel's coordinates. ([I8f9cf](https://android-review.googlesource.com/#/q/I8f9cfce0f36d2c38b6ebefc7fa3e77afc6cafc19))
+
+**Bug Fixes**
+
+- Fixed child entity reparenting and combined scale ordering on `CoreModelEntity` when children or scale modifiers attach before `glTF` loading finishes. ([Ib06d1](https://android-review.googlesource.com/#/q/Ib06d143a30765dc8e23a2279540586e4ef09814f))
+- `compileSdk` for Compose UI and the Compose libraries that build against it (Animation, Foundation, Material 3, UI Test, UI Tooling, UI `ViewBinding` and Navigation3 UI) updated to 37.2. This will require transitively updating `compileSdk` for all apps and libraries using them. ([I2859d](https://android-review.googlesource.com/#/q/I2859d6c2a90dea97c73f0c19bb1558ee6d076166))
+- Fixed `equals()` type checks in `SubspaceOffset` and `SubspacePadding` elements to prevent unnecessary modifier updates on every recomposition ([I71c5c723951c5e1c3fb15eaaf071a335006e045c](https://android-review.googlesource.com/q/I71c5c723951c5e1c3fb15eaaf071a335006e045c)).
+- Fixed inverted `hitPosition` equality check in `SpatialInputEvent.equals` ([I27efa5b2a57437627494d972f17d4feb4533c938](https://android-review.googlesource.com/q/I27efa5b2a57437627494d972f17d4feb4533c938)).
+
 ## Version 1.0
+
+### Version 1.0.0-rc02
+
+December 16, 2026
+
+`androidx.xr.compose:compose:1.0.0-rc02` and `androidx.xr.compose:compose-testing:1.0.0-rc02` are released. Version 1.0.0-rc02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/cf06e612b15d86e7be32990aecfc6a110c6e6b1d..fe98d96ab1b8575c2b5fc24164f989d021d41456/xr/compose).
+
+**Bug Fixes**
+
+- Fixed a memory leak in `SpatialExternalSurfaceBaseSphere` by correctly handling the passthrough listener and preventing the retention of `SurfaceEntity` instances. ([I04ee83](https://android-review.googlesource.com/q/I04ee83b61164bd745e92a82cb4b92bbae04701f4))
 
 ### Version 1.0.0-rc01
 

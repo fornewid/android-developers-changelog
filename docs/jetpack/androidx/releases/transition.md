@@ -15,7 +15,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.7.2) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.8.0-alpha01) |
+| December 16, 2026 | [1.7.2](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.7.2) | [1.8.0-rc01](https://developer.android.com/jetpack/androidx/releases/transition.md.txt#1.8.0-rc01) | - | - |
 
 ## Declaring dependencies
 
@@ -64,6 +64,12 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.8
+
+### Version 1.8.0-rc01
+
+December 16, 2026
+
+`androidx.transition:transition:1.8.0-rc01` and `androidx.transition:transition-ktx:1.8.0-rc01` are released. Version 1.8.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/015c35dd988db618b5b70c580dd6563a5f8780a8..e5bb314ae41ef34e06a493860c7a343ff097c7a3/transition).
 
 ### Version 1.8.0-alpha01
 

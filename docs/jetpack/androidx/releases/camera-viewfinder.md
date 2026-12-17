@@ -15,11 +15,11 @@ This table lists all the artifacts in the `androidx.camera-viewfinder` group.
 
 | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| viewfinder-compose | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.7.0) | - | - | - |
-| viewfinder-core | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.7.0) | - | - | - |
-| viewfinder-view | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.7.0) | - | - | - |
+| viewfinder-compose | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.8.0-alpha01) |
+| viewfinder-core | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.8.0-alpha01) |
+| viewfinder-view | [1.7.0](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.7.0) | - | - | [1.8.0-alpha01](https://developer.android.com/jetpack/androidx/releases/camera-viewfinder.md.txt#1.8.0-alpha01) |
 
-This library was last updated on: November 18, 2026
+This library was last updated on: December 16, 2026
 
 ## Declaring dependencies
 
@@ -36,9 +36,9 @@ your app or module:
 dependencies {
     // Use to implement camera viewfinders
     
-    implementation "androidx.camera.viewfinder:viewfinder-view:1.7.0"
-    implementation "androidx.camera.viewfinder:viewfinder-compose:1.7.0"
-    implementation "androidx.camera.viewfinder:viewfinder-core:1.7.0"
+    implementation "androidx.camera.viewfinder:viewfinder-view:1.8.0-alpha01"
+    implementation "androidx.camera.viewfinder:viewfinder-compose:1.8.0-alpha01"
+    implementation "androidx.camera.viewfinder:viewfinder-core:1.8.0-alpha01"
 
 }
 ```
@@ -48,9 +48,9 @@ dependencies {
 ```kotlin
 dependencies {
     // Use to implement camera viewfinders
-    implementation("androidx.camera.viewfinder:viewfinder-view:1.7.0")
-    implementation("androidx.camera.viewfinder:viewfinder-core:1.7.0")
-    implementation("androidx.camera.viewfinder:viewfinder-compose:1.7.0")
+    implementation("androidx.camera.viewfinder:viewfinder-view:1.8.0-alpha01")
+    implementation("androidx.camera.viewfinder:viewfinder-core:1.8.0-alpha01")
+    implementation("androidx.camera.viewfinder:viewfinder-compose:1.8.0-alpha01")
 
 
 }
@@ -70,6 +70,19 @@ clicking the star button.
 
 See the [Issue Tracker documentation](https://developers.google.com/issue-tracker)
 for more information.
+
+## Version 1.8
+
+### Version 1.8.0-alpha01
+
+December 16, 2026
+
+`androidx.camera.viewfinder:viewfinder-compose:1.8.0-alpha01`, `androidx.camera.viewfinder:viewfinder-core:1.8.0-alpha01`, and `androidx.camera.viewfinder:viewfinder-view:1.8.0-alpha01` are released. Version 1.8.0-alpha01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/f10325d8016188131590e7b71ef776064836791f..b797707da60acae749a6a5e5ea7f8eba3d5eb33f/camera/viewfinder).
+
+**Bug Fixes**
+
+- Fixed `Viewfinder` and `ViewfinderView` in `ImplementationMode.EXTERNAL` to apply `TransformationInfo.sourceRotation` for `TransformationMode.PRE_APPLIED` sources on API 29+, and updated the default `ImplementationMode` selection to fall back to `ImplementationMode.EMBEDDED` on API levels below 29 when no mode is explicitly requested (for `ViewfinderView`, when the `TransformationInfo` is set before the surface session is requested). Explicit `ImplementationMode.EXTERNAL` requests remain honored on all API levels; producers on API levels below 29 that request `EXTERNAL` with frames already rotated to match the display should pass `sourceRotation = 0`. ([I78877](https://android-review.googlesource.com/#/q/I78877288b720e5ca1bb5642063176982e7353415))
+- Fixed `Viewfinder` and `ViewfinderView` in `ImplementationMode.EMBEDDED` to apply `TransformationInfo.sourceRotation` for `TransformationMode.PRE_APPLIED` sources, ignored `TransformationInfo` mirroring flags for `PRE_APPLIED` sources, and fixed Compose `Viewfinder` to track 180-degree display rotations. Producers whose frames are already rotated to match the display should pass `sourceRotation = 0`. ([Ic4065](https://android-review.googlesource.com/#/q/Ic4065799a9c3631c5be3063ac565e2adad0d5618))
 
 ## Version 1.7
 

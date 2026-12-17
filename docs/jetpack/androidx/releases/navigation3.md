@@ -12,7 +12,7 @@ Navigation 3 is a new navigation library designed to work with Compose.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.2.2](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.2.2) | - | - | [1.3.0-alpha06](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.3.0-alpha06) |
+| December 16, 2026 | [1.2.2](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.2.2) | - | - | [1.3.0-alpha07](https://developer.android.com/jetpack/androidx/releases/navigation3.md.txt#1.3.0-alpha07) |
 
 ## Declaring dependencies
 
@@ -27,9 +27,9 @@ your app or module:
 
 ```groovy
 dependencies {
-    implementation "androidx.navigation3:navigation3-runtime:1.3.0-alpha06"
-    implementation "androidx.navigation3:navigation3-ui:1.3.0-alpha06"
-    implementation "androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha06"
+    implementation "androidx.navigation3:navigation3-runtime:1.3.0-alpha07"
+    implementation "androidx.navigation3:navigation3-ui:1.3.0-alpha07"
+    implementation "androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha07"
 }
 ```
 
@@ -37,9 +37,9 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.navigation3:navigation3-runtime:1.3.0-alpha06")
-    implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha06")
-    implementation("androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha06")
+    implementation("androidx.navigation3:navigation3-runtime:1.3.0-alpha07")
+    implementation("androidx.navigation3:navigation3-ui:1.3.0-alpha07")
+    implementation("androidx.navigation3:navigation3-dynamic-features:1.3.0-alpha07")
 }
 ```
 
@@ -59,6 +59,20 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.3
+
+### Version 1.3.0-alpha07
+
+December 16, 2026
+
+`androidx.navigation3:navigation3-*:1.3.0-alpha07` is released. Version 1.3.0-alpha07 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..6861df0fb3d944d5919d45dcb32a2eb76f722bae/navigation3).
+
+**API Changes**
+
+- Added `NavDisplay` overloads supporting predictive back animations via `predictivePopTransformSpec` (`MutableContentTransform`), along with `NavDisplay.PredictivePopTransformKey` and `NavDisplay.predictivePopTransformSpec` metadata APIs. The previous `NavDisplay` overloads with a default `predictivePopTransitionSpec` have been hidden (`DeprecationLevel.HIDDEN`) for binary compatibility and replaced by overloads where `predictivePopTransitionSpec` is a required parameter. Callers passing `predictivePopTransitionSpec` positionally or as a trailing lambda must now pass it by name or migrate to `predictivePopTransformSpec`. ([I5a233](https://android-review.googlesource.com/#/q/I5a2334eb3fae697773dbbfc606e4cf32c2723cb4), [b/561731740](https://issuetracker.google.com/issues/561731740))
+
+**Bug Fixes**
+
+- Fixed an issue where `NavEntryDecorator.onPop` was not invoked when an entry was popped in the same frame that `NavDisplay` or `rememberDecoratedNavEntries` was removed from composition. ([Icc109](https://android-review.googlesource.com/#/q/Icc1091caab0f86e1b63360957f8ac474fc4c38e3))
 
 ### Version 1.3.0-alpha06
 

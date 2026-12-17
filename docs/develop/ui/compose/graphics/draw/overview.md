@@ -249,7 +249,7 @@ Canvas(modifier = Modifier.fillMaxSize()) {
 To draw text in Compose, you can typically use the `Text` composable. However,
 if you are in a `DrawScope` or you want to draw your text manually with
 customization, you can use the
-[`DrawScope.drawText()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/drawscope/DrawScope.md.txt#(androidx.compose.ui.graphics.drawscope.DrawScope).drawText(androidx.compose.ui.text.TextMeasurer,androidx.compose.ui.text.AnnotatedString,androidx.compose.ui.geometry.Offset,androidx.compose.ui.text.TextStyle,androidx.compose.ui.text.style.TextOverflow,kotlin.Boolean,kotlin.Int,kotlin.collections.List,androidx.compose.ui.unit.IntSize))
+[`DrawScope.drawText()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/drawscope/DrawScope.md.txt#(androidx.compose.ui.graphics.drawscope.DrawScope).drawText(androidx.compose.ui.text.TextMeasurer,androidx.compose.ui.text.AnnotatedString,androidx.compose.ui.geometry.Offset,androidx.compose.ui.text.TextStyle,androidx.compose.ui.text.style.TextOverflow,kotlin.Boolean,kotlin.Int,kotlin.collections.List,androidx.compose.ui.geometry.Size,androidx.compose.ui.graphics.BlendMode))
 method.
 
 To draw text, create a [`TextMeasurer`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextMeasurer.md.txt) using [`rememberTextMeasurer`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/rememberTextMeasurer.composable.md.txt#rememberTextMeasurer(kotlin.Int))

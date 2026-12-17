@@ -181,7 +181,7 @@ support for rotary input.
 
 ## Edit your run configurations for media apps
 
-Media apps on Automotive OS apps are different than other Android apps. Android
+Media apps on Automotive OS are different than other Android apps. Android
 Automotive OS interacts with your media app using explicit intents and by
 sending calls to your [media browser service](https://developer.android.com/training/cars/media.md.txt#tc-media-browser-service).
 

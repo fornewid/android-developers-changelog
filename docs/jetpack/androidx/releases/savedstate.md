@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| December 02, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.5.0) | - | - | [1.6.0-alpha07](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.6.0-alpha07) |
+| December 16, 2026 | [1.5.0](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.5.0) | [1.6.0-rc01](https://developer.android.com/jetpack/androidx/releases/savedstate.md.txt#1.6.0-rc01) | - | - |
 
 ## Declaring dependencies
 
@@ -63,6 +63,20 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 1.6
+
+### Version 1.6.0-rc01
+
+December 16, 2026
+
+`androidx.savedstate:savedstate-*:1.6.0-rc01` is released. Version 1.6.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..e99287c531cd7db8d5dc38dddf44993bcd466e43/savedstate).
+
+**Behavior Changes**
+
+- Changed the default root key used when serializing non-structured root values to `SavedState` from `""` to `"value"`, aligning with `kotlinx.serialization` conventions and improving debuggability. ([Id3e796](https://android-review.googlesource.com/#/q/Id3e796f3abcf20842ee1f346a501e7c17c7e82ec))
+
+**Bug Fixes**
+
+- Fixed a collision during `SavedState` serialization when a property uses `@SerialName("")` by tracking the root explicitly instead of relying on an empty key. ([Ia0dc2](https://android-review.googlesource.com/#/q/Ia0dc2100529116b4e2d09582a3046ba1ffdbe512))
 
 ### Version 1.6.0-alpha07
 

@@ -72,7 +72,7 @@ devices:
 ### Flash or manually install a system image
 
 Alternatively, if you'd rather flash your device, we recommend using the [Android Flash
-Tool](https://flash.android.com/preview/cinnamonbun-qpr3-beta5.1). If you need to flash your device manually for some other reason, you can get an Android 17 QPR 3 system image for your device on the [Pixel downloads page](https://developer.android.com/about/versions/17/qpr3/download.md.txt). See the general instructions on the downloads page for how to flash a system image to your device. This approach can be useful when you need more control over testing, such as for automated testing or regression testing. Android 17 QPR 3 Beta images are available for [supported Pixel devices](https://developer.android.com/about/versions/17/qpr3/get.md.txt#google-pixel-devices).
+Tool](https://flash.android.com/preview/cinnamonbun-qpr3-beta6). If you need to flash your device manually for some other reason, you can get an Android 17 QPR 3 system image for your device on the [Pixel downloads page](https://developer.android.com/about/versions/17/qpr3/download.md.txt). See the general instructions on the downloads page for how to flash a system image to your device. This approach can be useful when you need more control over testing, such as for automated testing or regression testing. Android 17 QPR 3 Beta images are available for [supported Pixel devices](https://developer.android.com/about/versions/17/qpr3/get.md.txt#google-pixel-devices).
 
 <br />
 
@@ -95,7 +95,7 @@ of virtual devices from these device categories:
 
 To set up a virtual device to emulate a typical phone, follow these steps:
 
-1. Install [Android Studio Meerkat \| 2024.3.1](https://developer.android.com/studio).
+1. Install [Android Studio Meerkat \| 2024.3.1](https://developer.android.com/studio.md.txt).
 2. In Android Studio, click **Tools \> SDK Manager**.
 3. In the **SDK Tools tab** , select the latest version of **Android Emulator** , and then click the **OK** button. This action installs the latest version if it isn't already installed.
 4. In Android Studio, click **Tools \> Device Manager** . In the
@@ -127,7 +127,7 @@ To set up a virtual device to emulate a typical phone, follow these steps:
 To set up a virtual device to emulate a tablet or other large-screen device,
 follow these steps:
 
-1. Install [Android Studio Meerkat \| 2024.3.1](https://developer.android.com/studio).
+1. Install [Android Studio Meerkat \| 2024.3.1](https://developer.android.com/studio.md.txt).
 2. In Android Studio, click **Tools \> SDK Manager**.
 3. In the **SDK Tools tab** , select the latest version of **Android Emulator** , and then click the **OK** button. This action installs the latest version if it isn't already installed.
 4. In Android Studio, click **Tools \> Device Manager** . In the **Device

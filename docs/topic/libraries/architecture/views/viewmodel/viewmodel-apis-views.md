@@ -4,17 +4,19 @@ url: https://developer.android.com/topic/libraries/architecture/views/viewmodel/
 source: md.txt
 ---
 
-# ViewModel Scoping APIs (Views)
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+> Documentation index: https://developer.android.com/topic/libraries/architecture/views/viewmodel/llms.txt
 
-[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-apis)
+# ViewModel Scoping APIs (Views)
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+
+[Concepts and Jetpack Compose implementation](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-apis.md.txt)
 
 Scope is key to using ViewModels effectively. Each ViewModel is scoped to an
-object that implements the [`ViewModelStoreOwner`](https://developer.android.com/reference/androidx/lifecycle/ViewModelStoreOwner) interface. There are
+object that implements the [`ViewModelStoreOwner`](https://developer.android.com/reference/androidx/lifecycle/ViewModelStoreOwner.md.txt) interface. There are
 several APIs that allow you to more easily manage the scope of your ViewModels.
 
 > [!NOTE]
-> **Note:** For more information on scope and ViewModel lifecycle, see the [ViewModel Overview](https://developer.android.com/topic/libraries/architecture/viewmodel#scope).
+> **Note:** For more information on scope and ViewModel lifecycle, see the [ViewModel Overview](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt#scope).
 
 The `ViewModelProvider.get()` method lets you obtain an instance of a ViewModel
 scoped to any `ViewModelStoreOwner`. For Kotlin users, there are different
@@ -25,7 +27,7 @@ extension function implementations use the ViewModelProvider API under the hood.
 
 You can scope a ViewModel to an Activity, Fragment, or destination of a
 Navigation graph. The
-[`viewModels()`](https://developer.android.com/reference/kotlin/androidx/activity/package-summary#(androidx.activity.ComponentActivity)) extension
+[`viewModels()`](https://developer.android.com/reference/kotlin/androidx/activity/package-summary.md.txt#(androidx.activity.ComponentActivity).viewModels(kotlin.Function0,kotlin.Function0)) extension
 functions provided by the Activity, Fragment, and Navigation libraries
 allow you to get an instance of the ViewModel
 scoped to the closest `ViewModelStoreOwner`.
@@ -109,7 +111,7 @@ public class MyFragment extends Fragment {
 ```
 
 Getting an Activity-scoped ViewModel from a Fragment is a common use case. When
-doing so, you can use the [`activityViewModels()`](https://developer.android.com/reference/kotlin/androidx/fragment/app/package-summary#(androidx.fragment.app.Fragment).activityViewModels(kotlin.Function0,kotlin.Function0))
+doing so, you can use the [`activityViewModels()`](https://developer.android.com/reference/kotlin/androidx/fragment/app/package-summary.md.txt#(androidx.fragment.app.Fragment).activityViewModels(kotlin.Function0,kotlin.Function0))
 Views extension function. If you're not using Views and Kotlin,
 you can use the same APIs as above and by passing the right owner.
 
@@ -147,9 +149,9 @@ public class MyFragment extends Fragment {
 ## ViewModels scoped to the Navigation graph
 
 Navigation graphs are also ViewModel store owners. If you're using
-[Navigation Fragment](https://developer.android.com/guide/navigation), you can get an instance of a
+[Navigation Fragment](https://developer.android.com/guide/navigation.md.txt), you can get an instance of a
 ViewModel scoped to a Navigation graph with the
-[`navGraphViewModels(graphId)`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary#(androidx.fragment.app.Fragment).navGraphViewModels(kotlin.Int,kotlin.Function0,kotlin.Function0))
+[`navGraphViewModels(graphId)`](https://developer.android.com/reference/kotlin/androidx/navigation/package-summary.md.txt#(androidx.fragment.app.Fragment).navGraphViewModels(kotlin.Int,kotlin.Function0,kotlin.Function0))
 Views extension function.
 
 ### Views
@@ -191,7 +193,7 @@ public class MyFragment extends Fragment {
 ```
 
 If you're using Hilt in addition to Jetpack Navigation, you can use the
-[`hiltNavGraphViewModels(graphId)`](https://developer.android.com/reference/kotlin/androidx/hilt/navigation/fragment/package-summary#hiltnavgraphviewmodels)
+[`hiltNavGraphViewModels(graphId)`](https://developer.android.com/reference/kotlin/androidx/hilt/navigation/fragment/package-summary.md.txt#hiltnavgraphviewmodels)
 API as follows.
 
 ### Views
@@ -236,5 +238,5 @@ public class MyFragment extends Fragment {
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Layouts and binding expressions](https://developer.android.com/topic/libraries/data-binding/expressions)
-- [ViewModel overview](https://developer.android.com/topic/libraries/architecture/viewmodel)
+- [Layouts and binding expressions](https://developer.android.com/topic/libraries/data-binding/expressions.md.txt)
+- [ViewModel overview](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt)

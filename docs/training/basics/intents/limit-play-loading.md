@@ -27,7 +27,7 @@ For this use case, you can use the `REQUIRE_SECURE_ENV` property regardless of
 the Android version that your app runs on.
 
 On-device Android container apps are
-[required](https://support.google.com/googleplay/android-developer/answer/9888379)
+[required](https://support.google.com/googleplay/android-developer/answer/16559646)
 to respect this declaration.
 
 For more information about on-device Android containers, see the [Help

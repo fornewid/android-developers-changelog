@@ -5,7 +5,7 @@ source: md.txt
 ---
 
 # DataStore
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
 
 
 Try with Kotlin Multiplatform Kotlin Multiplatform allows sharing the data layer with other platforms. Learn how to set up and work with DataStore in KMP [Set up DataStore for KMP →](https://developer.android.com/kotlin/multiplatform/datastore.md.txt) ![](https://developer.android.com/static/images/android-kmp-logo.png)

@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [2.0.5](https://developer.android.com/jetpack/androidx/releases/tracing.md.txt#2.0.5) | - | - | [2.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/tracing.md.txt#2.1.0-alpha01) |
+| December 16, 2026 | [2.0.5](https://developer.android.com/jetpack/androidx/releases/tracing.md.txt#2.0.5) | - | - | [2.1.0-alpha02](https://developer.android.com/jetpack/androidx/releases/tracing.md.txt#2.1.0-alpha02) |
 
 ## Declaring dependencies
 
@@ -71,6 +71,25 @@ for more information.
 ## Tracing
 
 ### Version 2.1
+
+#### Version 2.1.0-alpha02
+
+December 16, 2026
+
+`androidx.tracing:tracing-*:2.1.0-alpha02` is released. Version 2.1.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..7ab99dc77acff2cca1a3f402761942f4ef02536e/tracing).
+
+**API Changes**
+
+- Reduced `TraceEvent` and serializer allocations by switching to a block-backed list implementation and exposing read-only `List` getters. ([Ib40df](https://android-review.googlesource.com/#/q/Ib40dfef69efd9aa513f94029b17c02814b9ce760))
+
+**Bug Fixes**
+
+- Use Linux kernel thread IDs (`/proc/thread-self`) on desktop so in-process traces align with Linux Perfetto scheduling tracks. ([I8631d](https://android-review.googlesource.com/#/q/I8631d7f0f608885bff236fdde10aad9db9564aeb))
+- Avoid redundant OS thread ID lookups in `ProcessTrack` when tracing across multiple threads. ([I2b446](https://android-review.googlesource.com/#/q/I2b4465a044bdfcf63924bc7c993d180855293392))
+
+**External Contribution**
+
+- Reduced per-Track memory footprint in androidx.tracing. ([Ib0395](https://android-review.googlesource.com/#/q/Ib03958fc557d99047c55637ae6d41ab63a115997), [b/586597136](https://issuetracker.google.com/issues/586597136))
 
 #### Version 2.1.0-alpha01
 

@@ -32,8 +32,8 @@ I have read and agree with the above terms and conditions <button class="button 
 
 1. Do either of the following:
 
-   - Install [Android Studio](https://developer.android.com/studio) version 4.0 or higher. Use the SDK Manager UI to install Android SDK Platform version 10.0 (API level 29).
-   - Install the [Android SDK command-line tools](https://developer.android.com/studio#command-line-tools-only) and use [`sdkmanager`](https://developer.android.com/tools/sdkmanager.md.txt) to install Android SDK Platform version 10.0 (API level 29).
+   - Install [Android Studio](https://developer.android.com/studio.md.txt) version 4.0 or higher. Use the SDK Manager UI to install Android SDK Platform version 10.0 (API level 29).
+   - Install the [Android SDK command-line tools](https://developer.android.com/studio.md.txt#command-line-tools-only) and use [`sdkmanager`](https://developer.android.com/tools/sdkmanager.md.txt) to install Android SDK Platform version 10.0 (API level 29).
 2. Prepare Android Studio for native development by using the
    [SDK Manager](https://developer.android.com/studio/intro/update.md.txt#sdk-manager) to install CMake and the Android Native
    Development Kit (NDK). For more information about creating or importing
@@ -99,7 +99,7 @@ I have read and agree with the above terms and conditions <button class="button 
            // Import these feature-specific AARs for each Google Play Core library.
            implementation 'com.google.android.play:app-update:2.1.0'
            implementation 'com.google.android.play:asset-delivery:2.3.0'
-           implementation 'com.google.android.play:integrity:1.6.0'
+           implementation 'com.google.android.play:integrity:1.7.0'
            implementation 'com.google.android.play:review:2.0.2'
 
            // Import these common dependencies.
@@ -161,7 +161,7 @@ I have read and agree with the above terms and conditions <button class="button 
        // Import these feature-specific AARs for each Google Play Core library.
        implementation("com.google.android.play:app-update:2.1.0")
        implementation("com.google.android.play:asset-delivery:2.3.0")
-       implementation("com.google.android.play:integrity:1.6.0")
+       implementation("com.google.android.play:integrity:1.7.0")
        implementation("com.google.android.play:review:2.0.2")
 
        // Import these common dependencies.

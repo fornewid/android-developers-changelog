@@ -15,7 +15,7 @@ JobDispatcher implementation to WorkManager.
 
 To import the WorkManager library into your Android project, add the
 dependencies listed in
-[Getting started with WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager/basics).
+[Getting started with WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started.md.txt).
 
 ## From JobService to workers
 
@@ -514,8 +514,8 @@ When using WorkManager, you can achieve the same result by using
 `enqueueUniqueWork()` and `enqueueUniquePeriodicWork()` APIs (when using a
 `OneTimeWorkRequest` and a `PeriodicWorkRequest`, respectively). For more
 information, see the reference pages for
-[`WorkManager.enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniqueWork(java.lang.String,%20androidx.work.ExistingWorkPolicy,%20androidx.work.OneTimeWorkRequest))
-and [`WorkManager.enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(java.lang.String,%20androidx.work.ExistingPeriodicWorkPolicy,%20androidx.work.PeriodicWorkRequest)).
+[`WorkManager.enqueueUniqueWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniqueWork(kotlin.String,androidx.work.ExistingWorkPolicy,androidx.work.OneTimeWorkRequest)) and
+[`WorkManager.enqueueUniquePeriodicWork()`](https://developer.android.com/reference/androidx/work/WorkManager.md.txt#enqueueUniquePeriodicWork(kotlin.String,androidx.work.ExistingPeriodicWorkPolicy,androidx.work.PeriodicWorkRequest)).
 
 This will look something like:
 
@@ -583,4 +583,5 @@ WorkManager.getInstance(myContext).cancelUniqueWork("my-unique-name");
 
 WorkManager typically initializes itself by using a `ContentProvider`.
 If you require more control over how WorkManager organizes and schedules work, you
-can [customize the WorkManager configuration and initialization](https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration).
+can
+[customize the WorkManager configuration and initialization](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration.md.txt).
