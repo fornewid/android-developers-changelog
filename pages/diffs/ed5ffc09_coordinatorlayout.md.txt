@@ -1,0 +1,49 @@
+diff --git a/docs/jetpack/androidx/releases/coordinatorlayout.md b/docs/jetpack/androidx/releases/coordinatorlayout.md
+index fc3a13be..83766ea4 100644
+--- a/docs/jetpack/androidx/releases/coordinatorlayout.md
++++ b/docs/jetpack/androidx/releases/coordinatorlayout.md
+@@ -15,7 +15,7 @@ Position top-level application widgets, such as AppBarLayout and FloatingActionB
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| December 02, 2026 | [1.3.0](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.3.0) | [1.4.0-rc01](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.4.0-rc01) | - | - |
++| December 16, 2026 | [1.4.0](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout.md.txt#1.4.0) | - | - | - |
+ 
+ ## Declaring dependencies
+ 
+@@ -30,7 +30,7 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.coordinatorlayout:coordinatorlayout:1.3.0"
++    implementation "androidx.coordinatorlayout:coordinatorlayout:1.4.0"
+ }
+ ```
+ 
+@@ -38,7 +38,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.coordinatorlayout:coordinatorlayout:1.3.0")
++    implementation("androidx.coordinatorlayout:coordinatorlayout:1.4.0")
+ }
+ ```
+ 
+@@ -59,6 +59,17 @@ for more information.
+ 
+ ## Version 1.4
+ 
++### Version 1.4.0
++
++December 16, 2026
++
++`androidx.coordinatorlayout:coordinatorlayout:1.4.0` is released. Version 1.4.0 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/c75bdbab8bebc2c00788ed8427172c46b9463345..8d770602fecefb59e89406f6b328c95d5819c750/coordinatorlayout/coordinatorlayout).
++
++**Important changes since 1.3.0:**
++
++- Add a `CoordinatorLayout.Behavior#onRequestChildRectangleOnScreen` overload that provides the request source to Behaviors and updated `compileSdk` to API 36.1 ([Ibddfd](https://android-review.googlesource.com/#/q/Ibddfdf906bc11dfef550688ebbcf9b086be0abf8))
++- Move to default `minSdk` 24 ([07cc6ea](https://android-review.googlesource.com/#/q/07cc6ea9413a439370e4baccae250d842acff222))
++
+ ### Version 1.4.0-rc01
+ 
+ December 02, 2026

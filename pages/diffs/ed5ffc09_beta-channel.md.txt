@@ -1,0 +1,18 @@
+diff --git a/docs/jetpack/androidx/versions/beta-channel.md b/docs/jetpack/androidx/versions/beta-channel.md
+index 3dfa3889..bace2361 100644
+--- a/docs/jetpack/androidx/versions/beta-channel.md
++++ b/docs/jetpack/androidx/versions/beta-channel.md
+@@ -18,6 +18,13 @@ to 2018.
+ To view the current versions for every component,
+ see the [versions page](https://developer.android.com/jetpack/androidx/versions.md.txt).
+ 
++## December 16, 2026
++
++- [Core-pip Version 1.0.0-beta01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-pip-1.0.0-beta01)
++- [Exifinterface Version 1.5.0-beta03](https://developer.android.com/jetpack/androidx/releases/exifinterface.md.txt#1.5.0-beta03)
++- [Games-frame-pacing Version 2.3.0-beta01](https://developer.android.com/jetpack/androidx/releases/games.md.txt#games-frame-pacing-2.3.0-beta01)
++- [Wear Compose Version 1.8.0-beta01](https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt#1.8.0-beta01)
++
+ ## December 02, 2026
+ 
+ - [Photopicker Version 1.0.0-beta01](https://developer.android.com/jetpack/androidx/releases/photopicker.md.txt#1.0.0-beta01)

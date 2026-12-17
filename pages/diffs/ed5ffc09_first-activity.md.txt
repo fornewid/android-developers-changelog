@@ -1,0 +1,22 @@
+diff --git a/docs/develop/xr/jetpack-xr-sdk/glasses/first-activity.md b/docs/develop/xr/jetpack-xr-sdk/glasses/first-activity.md
+index c26380d9..db0f6eff 100644
+--- a/docs/develop/xr/jetpack-xr-sdk/glasses/first-activity.md
++++ b/docs/develop/xr/jetpack-xr-sdk/glasses/first-activity.md
+@@ -43,7 +43,7 @@ Add the following [library dependencies for intelligent eyewear](https://develop
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.xr.runtime:runtime:1.1.0-alpha03"
++    implementation "androidx.xr.runtime:runtime:1.1.0-alpha04"
+     implementation "androidx.xr.projected:projected:1.0.0-alpha14"
+     implementation "androidx.xr.arcore:arcore:1.0.0"
+ }
+@@ -53,7 +53,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.xr.runtime:runtime:1.1.0-alpha03")
++    implementation("androidx.xr.runtime:runtime:1.1.0-alpha04")
+     implementation("androidx.xr.projected:projected:1.0.0-alpha14")
+     implementation("androidx.xr.arcore:arcore:1.0.0")
+ }

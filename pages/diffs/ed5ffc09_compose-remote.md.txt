@@ -1,0 +1,111 @@
+diff --git a/docs/jetpack/androidx/releases/compose-remote.md b/docs/jetpack/androidx/releases/compose-remote.md
+index 5cf59105..aeec248b 100644
+--- a/docs/jetpack/androidx/releases/compose-remote.md
++++ b/docs/jetpack/androidx/releases/compose-remote.md
+@@ -12,7 +12,7 @@ Remote Compose is a framework to create UI for remote surfaces
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| December 02, 2026 | - | - | - | [1.0.0-alpha25](https://developer.android.com/jetpack/androidx/releases/compose-remote.md.txt#1.0.0-alpha25) |
++| December 16, 2026 | - | - | - | [1.0.0-alpha26](https://developer.android.com/jetpack/androidx/releases/compose-remote.md.txt#1.0.0-alpha26) |
+ 
+ ## Declaring dependencies
+ 
+@@ -28,21 +28,21 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.compose.remote:remote-core:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-core:1.0.0-alpha26"
+ 
+     // Use to create Remote Compose documents
+-    implementation "androidx.compose.remote:remote-creation:1.0.0-alpha25"
+-    implementation "androidx.compose.remote:remote-creation-core:1.0.0-alpha25"
+-    implementation "androidx.compose.remote:remote-creation-android:1.0.0-alpha25"
+-    implementation "androidx.compose.remote:remote-creation-jvm:1.0.0-alpha25"
+-    implementation "androidx.compose.remote:remote-creation-compose:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-creation:1.0.0-alpha26"
++    implementation "androidx.compose.remote:remote-creation-core:1.0.0-alpha26"
++    implementation "androidx.compose.remote:remote-creation-android:1.0.0-alpha26"
++    implementation "androidx.compose.remote:remote-creation-jvm:1.0.0-alpha26"
++    implementation "androidx.compose.remote:remote-creation-compose:1.0.0-alpha26"
+ 
+     // Use to render a Remote Compose document
+-    implementation "androidx.compose.remote:remote-player-core:1.0.0-alpha25"
+-    implementation "androidx.compose.remote:remote-player-view:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-player-core:1.0.0-alpha26"
++    implementation "androidx.compose.remote:remote-player-view:1.0.0-alpha26"
+ 
+-    implementation "androidx.compose.remote:remote-tooling-preview:1.0.0-alpha25"
+-    implementation "androidx.compose.remote:remote-generator:1.0.0-alpha25"
++    implementation "androidx.compose.remote:remote-tooling-preview:1.0.0-alpha26"
++    implementation "androidx.compose.remote:remote-generator:1.0.0-alpha26"
+ }
+ ```
+ 
+@@ -50,21 +50,21 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.compose.remote:remote-core:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-core:1.0.0-alpha26")
+ 
+     // Use to create Remote Compose documents
+-    implementation("androidx.compose.remote:remote-creation:1.0.0-alpha25")
+-    implementation("androidx.compose.remote:remote-creation-core:1.0.0-alpha25")
+-    implementation("androidx.compose.remote:remote-creation-android:1.0.0-alpha25")
+-    implementation("androidx.compose.remote:remote-creation-jvm:1.0.0-alpha25")
+-    implementation("androidx.compose.remote:remote-creation-compose:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-creation:1.0.0-alpha26")
++    implementation("androidx.compose.remote:remote-creation-core:1.0.0-alpha26")
++    implementation("androidx.compose.remote:remote-creation-android:1.0.0-alpha26")
++    implementation("androidx.compose.remote:remote-creation-jvm:1.0.0-alpha26")
++    implementation("androidx.compose.remote:remote-creation-compose:1.0.0-alpha26")
+ 
+     // Use to render a Remote Compose document
+-    implementation("androidx.compose.remote:remote-player-core:1.0.0-alpha25")
+-    implementation("androidx.compose.remote:remote-player-view:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-player-core:1.0.0-alpha26")
++    implementation("androidx.compose.remote:remote-player-view:1.0.0-alpha26")
+ 
+-    implementation("androidx.compose.remote:remote-tooling-preview:1.0.0-alpha25")
+-    implementation("androidx.compose.remote:remote-generator:1.0.0-alpha25")
++    implementation("androidx.compose.remote:remote-tooling-preview:1.0.0-alpha26")
++    implementation("androidx.compose.remote:remote-generator:1.0.0-alpha26")
+ }
+ ```
+ 
+@@ -86,6 +86,33 @@ for more information.
+ 
+ ## Version 1.0
+ 
++### Version 1.0.0-alpha26
++
++December 16, 2026
++
++`androidx.compose.remote:remote-*:1.0.0-alpha26` is released. Version 1.0.0-alpha26 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/remote).
++
++**New Features**
++
++- Added Bazel rules to simplify using `remote-generator` in Bazel projects. ([I0b491](https://android-review.googlesource.com/#/q/I0b491a6af88797850cc4ec0c22c7fd64a78ad264))
++- Added 2D spatial focus navigation (left, right, up, down) and hierarchical enter/exit navigation to the Remote Compose focus system, supporting complex layouts and host-view interoperability. ([Ie72027](https://android-review.googlesource.com/q/Ie7202776cdc2bd47710d4e108249f6194f0766f4))
++- Introduced focus property keys (CAN_FOCUS, FOCUS_NEXT_ID, FOCUS_PREVIOUS_ID, FOCUS_LEFT_ID, FOCUS_RIGHT_ID, FOCUS_UP_ID, FOCUS_DOWN_ID) to allow fine-grained control over focusability and custom traversal paths. ([Id2e999](https://android-review.googlesource.com/q/Id2e999d940e1c279db55cc6d5e15e9ebddddf438))
++- Enabled hierarchical focus navigation using property bundles, supporting sequential TAB and Shift+TAB traversal across focusable components. ([I7774bf](https://android-review.googlesource.com/q/I7774bf71168508fb160b8a0f8fcda192f1bef2b5))
++
++**API Changes**
++
++- Added `RemoteColor.createThemedRemoteColor(light, dark)` for platform-agnostic light/dark themed colors. ([I50508](https://android-review.googlesource.com/#/q/I5050821fe2d0b8fa1d08d794b8c2342ea7d5c16b))
++- Exposed `runRemoteDocumentComposeUiTest`, `RemoteDocumentComposeUiTest` (with `ByteArray` `setContent`), and `captureRootToImage()` as public API. ([I30421](https://android-review.googlesource.com/#/q/I304215d9c046fe4729be688154c2780ecce0967a))
++
++**Bug Fixes**
++
++- Fixed late-load named variable overrides in embedded `RcPlayer`. ([I65e40](https://android-review.googlesource.com/#/q/I65e40da546c4dc2142d5ce8b8bf6291cc69395ff))
++- Fixed `StateLayout` partial relayout propagating stale active-pane coordinates during shared-element transitions. ([I4653e](https://android-review.googlesource.com/#/q/I4653ef590b30a5881572d1a4eb521529142360dd))
++- Fixed `DrawTextAnchored` overwriting literal `NaN` `panY` with `0` during variable updates. ([I508e2](https://android-review.googlesource.com/#/q/I508e27952985d7cae2cbade0a12707586d567fc3))
++- Implemented `equals`, `hashCode`, and `toString` on `RemoteOffset` and `RemoteDensity`, and `toString` on `RemoteComponent`. ([I1540e](https://android-review.googlesource.com/#/q/I1540ee417c6c3ce9fd293afe5e2f81788383e35e))
++- Updated `RemoteConfiguration.density` to evaluate using the active `RemoteDensity.density`. ([I50849](https://android-review.googlesource.com/#/q/I508491aa0f7c8bb2ae05530d1cf735d06423911b))
++- Fixed issue preventing 2D focus navigation from capturing initial focus when an enter key press was incorrectly intercepted. ([I86bada](https://android-review.googlesource.com/q/I86badae007691fc3d2f98b9d26f43f98354b66be))
++
+ ### Version 1.0.0-alpha25
+ 
+ December 02, 2026

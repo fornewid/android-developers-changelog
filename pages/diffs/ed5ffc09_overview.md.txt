@@ -1,0 +1,13 @@
+diff --git a/docs/google/play/integrity/overview.md b/docs/google/play/integrity/overview.md
+index d50bc4b8..8306543f 100644
+--- a/docs/google/play/integrity/overview.md
++++ b/docs/google/play/integrity/overview.md
+@@ -92,7 +92,7 @@ requests:
+ 
+ |   | **Standard API request** | **Classic API request** |
+ |---|---|---|
+-| Minimum Android SDK required**\*** | Android 6.0 (API level 23) or higher | Android 6.0 (API level 23) or higher |
++| Minimum Android SDK required**\*** | Android 7.0 (API level 24) or higher | Android 7.0 (API level 24) or higher |
+ | API warm up required | ✔️ (a few seconds) | ❌ |
+ | Typical request latency | A few hundred milliseconds | A few seconds |
+ | Potential request frequency | Frequent (on-demand check for any action or request) | Infrequent (one-off check for highest value actions or most sensitive requests) |

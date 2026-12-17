@@ -1,0 +1,48 @@
+diff --git a/docs/jetpack/androidx/releases/compose-remote-foundation.md b/docs/jetpack/androidx/releases/compose-remote-foundation.md
+index 0bff32de..9cb072fc 100644
+--- a/docs/jetpack/androidx/releases/compose-remote-foundation.md
++++ b/docs/jetpack/androidx/releases/compose-remote-foundation.md
+@@ -12,7 +12,7 @@ TODO
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| December 02, 2026 | - | - | - | [1.0.0-alpha08](https://developer.android.com/jetpack/androidx/releases/compose_remote_foundation#1.0.0-alpha08) |
++| December 16, 2026 | - | - | - | [1.0.0-alpha09](https://developer.android.com/jetpack/androidx/releases/compose_remote_foundation#1.0.0-alpha09) |
+ 
+ ## Declaring dependencies
+ 
+@@ -27,7 +27,7 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.compose.remote.foundation:foundation:1.0.0-alpha08"
++    implementation "androidx.compose.remote.foundation:foundation:1.0.0-alpha09"
+ }
+ ```
+ 
+@@ -35,7 +35,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.compose.remote.foundation:foundation:1.0.0-alpha08")
++    implementation("androidx.compose.remote.foundation:foundation:1.0.0-alpha09")
+ }
+ ```
+ 
+@@ -56,6 +56,16 @@ for more information.
+ 
+ ## Version 1.0
+ 
++### Version 1.0.0-alpha09
++
++December 16, 2026
++
++`androidx.compose.remote.foundation:foundation:1.0.0-alpha09` is released. Version 1.0.0-alpha09 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..6aee5466b10a0604dd0c304ebf81c9687f065931/compose/remote/foundation/foundation).
++
++**Bug Fixes**
++
++- Upgraded the Kotlin compiler to version 2.5.0 to resolve compatibility issues and improve stability. ([I90823f](https://android-review.googlesource.com/q/I90823f90b28b1bce82495a3bb60621618c9e4381)
++
+ ### Version 1.0.0-alpha08
+ 
+ December 02, 2026

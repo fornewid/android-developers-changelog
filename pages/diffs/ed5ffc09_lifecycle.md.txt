@@ -1,0 +1,57 @@
+diff --git a/docs/jetpack/androidx/releases/lifecycle.md b/docs/jetpack/androidx/releases/lifecycle.md
+index d8a0e789..61775207 100644
+--- a/docs/jetpack/androidx/releases/lifecycle.md
++++ b/docs/jetpack/androidx/releases/lifecycle.md
+@@ -15,10 +15,10 @@ This table lists all the artifacts in the `androidx.lifecycle` group.
+ 
+ | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| lifecycle-\* | [2.11.1](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.11.1) | - | - | [2.12.0-alpha07](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.12.0-alpha07) |
+-| lifecycle-viewmodel-navigation3 | [2.11.1](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.11.1) | - | - | [2.12.0-alpha07](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.12.0-alpha07) |
++| lifecycle-\* | [2.11.1](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.11.1) | [2.12.0-rc01](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.12.0-rc01) | - | - |
++| lifecycle-viewmodel-navigation3 | [2.11.1](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.11.1) | [2.12.0-rc01](https://developer.android.com/jetpack/androidx/releases/lifecycle.md.txt#2.12.0-rc01) | - | - |
+ 
+-This library was last updated on: December 02, 2026
++This library was last updated on: December 16, 2026
+ 
+ ## Declaring dependencies
+ 
+@@ -56,7 +56,7 @@ your app or module:
+         implementation "androidx.lifecycle:lifecycle-viewmodel-savedstate:$lifecycle_version"
+ 
+         // ViewModel integration with Navigation3
+-        implementation "androidx.lifecycle:lifecycle-viewmodel-navigation3:2.12.0-alpha07"
++        implementation "androidx.lifecycle:lifecycle-viewmodel-navigation3:2.12.0-rc01"
+ 
+         // Annotation processor
+         kapt "androidx.lifecycle:lifecycle-compiler:$lifecycle_version"
+@@ -103,7 +103,7 @@ your app or module:
+         implementation("androidx.lifecycle:lifecycle-viewmodel-savedstate:$lifecycle_version")
+ 
+         // ViewModel integration with Navigation3
+-        implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3:2.12.0-alpha07")
++        implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3:2.12.0-rc01")
+ 
+         // Annotation processor
+         kapt("androidx.lifecycle:lifecycle-compiler:$lifecycle_version")
+@@ -227,6 +227,20 @@ for more information.
+ 
+ ## Version 2.12
+ 
++### Version 2.12.0-rc01
++
++December 16, 2026
++
++`androidx.lifecycle:lifecycle-*:2.12.0-rc01` is released. Version 2.12.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..766f94db7c5bc26be8dd34b30810728b1d18d088/lifecycle).
++
++**API Changes**
++
++- Reduced `TraceEvent` and serializer allocations by switching to a block-backed list implementation and exposing read-only `List` getters. ([Ib40df](https://android-review.googlesource.com/#/q/Ib40dfef69efd9aa513f94029b17c02814b9ce760))
++
++**Bug Fixes**
++
++- Fixed an `IllegalArgumentException` when saving `SparseArray` values in `SavedStateHandle`. ([Ib958a](https://android-review.googlesource.com/#/q/Ib958ab8e8371197cc733364a7205db6bae45808b), [b/592378586](https://issuetracker.google.com/issues/592378586))
++
+ ### Version 2.12.0-alpha07
+ 
+ December 02, 2026

@@ -1,0 +1,66 @@
+diff --git a/docs/jetpack/androidx/releases/xr-arcore.md b/docs/jetpack/androidx/releases/xr-arcore.md
+index f890710a..99dc29ff 100644
+--- a/docs/jetpack/androidx/releases/xr-arcore.md
++++ b/docs/jetpack/androidx/releases/xr-arcore.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt#1.0.0) | - | - | [1.1.0-alpha02](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt#1.1.0-alpha02) |
++| December 16, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt#1.0.0) | - | - | [1.1.0-alpha03](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt#1.1.0-alpha03) |
+ 
+ ## Declaring dependencies
+ 
+@@ -27,7 +27,7 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.xr.arcore:arcore:1.1.0-alpha02"
++    implementation "androidx.xr.arcore:arcore:1.1.0-alpha03"
+ }
+ ```
+ 
+@@ -35,7 +35,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.xr.arcore:arcore:1.1.0-alpha02")
++    implementation("androidx.xr.arcore:arcore:1.1.0-alpha03")
+ }
+ ```
+ 
+@@ -56,6 +56,34 @@ for more information.
+ 
+ ## Version 1.1
+ 
++### Version 1.1.0-alpha03
++
++December 16, 2026
++
++`androidx.xr.arcore:arcore-*:1.1.0-alpha03` is released. Version 1.1.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/dcd36387a217dbc6835a89e5ffbc212bacf5dcdb..36ecae9d1759cac115438d247a997a0cf4f6aa8d/xr/arcore).
++
++**New Features**
++
++- Introduced the `DepthPoint` internal runtime interface to represent surface points estimated from depth data during `hitTest`. ([Idc5872](https://android-review.googlesource.com/q/Idc587288c4b08e3ddae8bbc2fd3eaa709f5d1585))
++
++**API Changes**
++
++- Add `SpatialAnnotationQuadAlignment.SURFACE`, which aligns the annotation quad to the surface of a planar tracked object. ([I1c9e9](https://android-review.googlesource.com/#/q/I1c9e9fdb8f4d614ccb63bf2fe102db7c89020c10))
++
++- Make `SpatialAnnotationTrackingOptions.Builder` constructor accept `SpatialAnnotationQuadAlignment` as a required parameter. Default is no longer SCREEN. ([I588f5](https://android-review.googlesource.com/#/q/I588f547ce2dc3a9bc74a8dd2890065e598025f4a))
++
++- Deprecated experimental `Tilt`, `TiltGesture`, `TiltGesture.detect`, and `TiltGesture.State`; observe `ArDevice.state` to compute device orientation directly. ([I4027b](https://android-review.googlesource.com/#/q/I4027bafdcf298b8acc2735be8d0c91f2c52f6c11))
++
++- Added documentation parameters to `SpatialAnnotationTrackingOptions.Builder` setters. ([Idd2957](https://android-review.googlesource.com/q/Idd2957b58a1b91a756dbcfd425c9731d2f6eb78b))
++
++- Added a sample for detecting head tilt to `ArDevice.getInstance` to demonstrate deriving yaw-invariant head pitch angles. ([I13499c](https://android-review.googlesource.com/q/I13499cfee9284838c7c75c3fa1dd7262ef05883e))
++
++**Bug Fixes**
++
++- `hitTest` now omits hits on trackables that aren't known to the session yet instead of throwing, and no longer throws `IllegalArgumentException` when the hit trackable isn't `Anchorable`. As documented, `HitResult.trackable` can be any `Trackable`. ([Ib4fa6](https://android-review.googlesource.com/#/q/Ib4fa6f6ab909eb114bf9bbdb9e7eeb6989f8ed59))
++
++- `SpatialAnnotation.startTracking` now fails with `IllegalStateException` instead of hanging when the session is destroyed. ([Ibab57](https://android-review.googlesource.com/#/q/Ibab5748c1e7c2e4615919b4af6979b3dbce20296))
++
+ ### Version 1.1.0-alpha02
+ 
+ November 18, 2026

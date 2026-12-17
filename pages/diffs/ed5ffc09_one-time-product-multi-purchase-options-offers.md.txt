@@ -1,0 +1,13 @@
+diff --git a/docs/google/play/billing/one-time-product-multi-purchase-options-offers.md b/docs/google/play/billing/one-time-product-multi-purchase-options-offers.md
+index 1f132c92..a6f02f89 100644
+--- a/docs/google/play/billing/one-time-product-multi-purchase-options-offers.md
++++ b/docs/google/play/billing/one-time-product-multi-purchase-options-offers.md
+@@ -539,7 +539,7 @@ applied only at the offer level. Here is an example to illustrate:
+ 1. Super screensavers has 2 offers for the screensaver product: purchase option screensaver and discount screensaver.
+    1. The purchase option screensaver doesn't have a limited quantity set up.
+    2. The discount screensaver has the offer level maximum allowed quantity set to 3.
+-2. The screensaver product does not have product level maximum allowed quantity, so users can buy unlimited quantities of this product.
++2. The screensaver product does not have a product-level maximum allowed quantity, so users can make unlimited cumulative purchases of this product across separate transactions. (Individual [multi-quantity purchases](https://developer.android.com/google/play/billing/integrate.md.txt#mq) are capped at 10 units per transaction.)
+ 3. The user owns 1 discount screensaver, and they plan to buy another one with the discount screensaver.
+ 4. When retrieving the available offers, the LimitedQuantityInfo for the purchase option screensaver is null and the remaining quantity value for the discount screensaver is 2.
+ 

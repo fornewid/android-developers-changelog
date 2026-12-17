@@ -1,0 +1,40 @@
+diff --git a/docs/security/fraud-prevention.md b/docs/security/fraud-prevention.md
+index dc8ee31f..39d66e24 100644
+--- a/docs/security/fraud-prevention.md
++++ b/docs/security/fraud-prevention.md
+@@ -88,7 +88,19 @@ quick lock.
+ Grab protection locks the screen when someone has grabbed or taken away a user's phone.
+ Remote quick lock enables a user to easily lock their device remotely, even if they don't
+ remember their Google password.
+-![](http://developer.android.com/static/images/security/fraud-prevention/theft-protections.png)
++![](http://developer.android.com/static/images/security/fraud-prevention/theft-protections.png) ![](http://developer.android.com/static/images/picto-icons/phone.svg)
++
++## Verified financial calls
++
++
++Android helps protect users from caller ID spoofing and impersonation scams by automatically
++ending incoming calls confirmed to be fake.
++
++
++Financial institutions can register inbound-only phone numbers on the Android Do Not
++Originate (DNO) list or integrate the Google Play services Fraud Protect API to verify
++outbound calls in real time without requesting the `READ_CALL_LOG` permission.
++[Learn more](http://developer.android.com/security/fraud-prevention/verified-financial-calls.md.txt)
+ 
+ ## Learn more
+ 
+@@ -96,11 +108,11 @@ For further reading on best practices check out the following resources. [![](ht
+ 
+ ### [Android documentation on security](http://developer.android.com/privacy-and-security/security-tips.md.txt)
+ 
+-Secure by default and private by design, learn Android's security best practices. Design, implement, and distribute safe, secure, and private apps. [Read more](http://developer.android.com/privacy-and-security/security-tips.md.txt) [![](http://developer.android.com/static/images/logos/google-play.svg)](http://developer.android.com/google/play/integrity.md.txt)
++Secure by default and private by design, learn Android's security best practices. Design, implement, and distribute safe, secure, and private apps. [Read more](http://developer.android.com/privacy-and-security/security-tips.md.txt) [![](http://developer.android.com/static/images/logos/google-play.svg)](http://developer.android.com/google/play/integrity)
+ 
+-### [Play integrity documentation](http://developer.android.com/google/play/integrity.md.txt)
++### [Play integrity documentation](http://developer.android.com/google/play/integrity)
+ 
+-The Play Integrity API helps to safeguard apps against fraud and abuse. Verify that your app's interactions stem from authorized devices and apps. [Read more](http://developer.android.com/google/play/integrity.md.txt) [![](http://developer.android.com/static/images/logos/android.svg)](http://developer.android.com/about/versions/15/behavior-changes-15.md.txt)
++The Play Integrity API helps to safeguard apps against fraud and abuse. Verify that your app's interactions stem from authorized devices and apps. [Read more](http://developer.android.com/google/play/integrity) [![](http://developer.android.com/static/images/logos/android.svg)](http://developer.android.com/about/versions/15/behavior-changes-15.md.txt)
+ 
+ ### [Android 15 changes](http://developer.android.com/about/versions/15/behavior-changes-15.md.txt)
+ 

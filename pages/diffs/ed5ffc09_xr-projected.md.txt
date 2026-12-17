@@ -1,0 +1,75 @@
+diff --git a/docs/jetpack/androidx/releases/xr-projected.md b/docs/jetpack/androidx/releases/xr-projected.md
+index 816271c6..0879da10 100644
+--- a/docs/jetpack/androidx/releases/xr-projected.md
++++ b/docs/jetpack/androidx/releases/xr-projected.md
+@@ -12,7 +12,7 @@ Build experiences that leverage the unique capabilities of connected XR devices.
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | - | - | - | [1.0.0-alpha15](https://developer.android.com/jetpack/androidx/releases/xr-projected.md.txt#1.0.0-alpha15) |
++| December 16, 2026 | - | - | - | [1.0.0-alpha16](https://developer.android.com/jetpack/androidx/releases/xr-projected.md.txt#1.0.0-alpha16) |
+ 
+ ## Declaring dependencies
+ 
+@@ -28,7 +28,7 @@ your app or module:
+ ```groovy
+ dependencies {
+     // Use to implement xr projecteds
+-    implementation "androidx.xr.projected:projected:1.0.0-alpha15"
++    implementation "androidx.xr.projected:projected:1.0.0-alpha16"
+ }
+ ```
+ 
+@@ -37,20 +37,20 @@ dependencies {
+ ```kotlin
+ dependencies {
+     // Use to implement xr projecteds
+-    implementation("androidx.xr.projected:projected:1.0.0-alpha15")
++    implementation("androidx.xr.projected:projected:1.0.0-alpha16")
+ 
+     // Use to implement xr projected complications
+-    implementation "androidx.xr.projected:projected-complications-data-source:1.0.0-alpha15"
++    implementation "androidx.xr.projected:projected-complications-data-source:1.0.0-alpha16"
+     // (Kotlin-specific extensions)
+-    implementation "androidx.xr.projected:projected-complications-data-source-ktx:1.0.0-alpha15"
++    implementation "androidx.xr.projected:projected-complications-data-source-ktx:1.0.0-alpha16"
+ 
+     // Use to implement a projected style and complication editor
+-    implementation("androidx.xr.projected:projected-editor:1.0.0-alpha15")
++    implementation("androidx.xr.projected:projected-editor:1.0.0-alpha16")
+ 
+     // Can use to render complications.
+     // This library is optional and projecteds may have custom implementation for rendering
+     // complications.
+-    implementation "androidx.xr.projected:projected-complications-rendering:1.0.0-alpha15"
++    implementation "androidx.xr.projected:projected-complications-rendering:1.0.0-alpha16"
+ }
+ ```
+ 
+@@ -71,6 +71,26 @@ for more information.
+ 
+ ## Version 1.0
+ 
++### Version 1.0.0-alpha16
++
++December 16, 2026
++
++`androidx.xr.projected:projected:1.0.0-alpha16`, `androidx.xr.projected:projected-binding:1.0.0-alpha16`, and `androidx.xr.projected:projected-testing:1.0.0-alpha16` are released. Version 1.0.0-alpha16 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/80754c2dae3e8c65a9b7579c45e56f0e47e38640..0552112544b1ce8afbcdf72a54b98e542547cfe1/xr/projected).
++
++**API Changes**
++
++- Added a `ProjectedDeviceController.addBatteryStateChangedListener` overload that takes only the listener, and deprecated the overload that also takes a `CoroutineContext`. Listeners run on the dispatcher of the optional `CoroutineContext` passed to `ProjectedDeviceController.create`. ([Ie50a3](https://android-review.googlesource.com/#/q/Ie50a36af7be2c3021015e9580bfae7fba35dc927))
++- Added `ProjectedDisplayController.addPresentationModeChangedListener` and `removePresentationModeChangedListener` overloads that take a Kotlin lambda, which runs on the dispatcher of the optional `CoroutineContext` passed to `ProjectedDisplayController.create`, and deprecated the overloads that take a `Consumer`. Behavior change: existing Kotlin code that passes a lambda to `addPresentationModeChangedListener` now calls the new overload without a deprecation warning, so the listener no longer runs on the main thread by default. To keep it on the main thread, pass a main-thread dispatcher such as `Dispatchers.Main` to `create`. Adding the same listener twice is now a no-op, and `close()` removes all presentation mode listeners. ([I794d3](https://android-review.googlesource.com/#/q/I794d341e888a33d5aba5dd2ee8f8645d1eed75d8))
++- Added `ProjectedActivityCompat.addProjectedInputEventListener` and `removeProjectedInputEventListener`, and deprecated `ProjectedActivityCompat.projectedInputEvents`. Listeners run on the dispatcher of the optional `CoroutineContext` passed to `ProjectedActivityCompat.create`. ([Ifcca9](https://android-review.googlesource.com/#/q/Ifcca9acb86ef4183f328dc0a174ea2dcfd1c8cb4))
++
++**Bug Fixes**
++
++- Fixed `ProjectedTestRule` device disconnect and teardown. ([I61429](https://android-review.googlesource.com/#/q/I61429da11b4ef2b15c1e56b2ef14463e3d304ced))
++- Fixed race conditions and dropped updates in `ProjectedContext.isProjectedDeviceConnected()` by synchronizing state evaluation across concurrent callbacks, evaluating initial state after listener registration, and conflating emissions so slow collectors retain the latest connectivity state. ([I347c54](https://android-review.googlesource.com/q/I347c54e0f8841ac292ceed5447f294cbca39a566), [I143c6a](https://android-review.googlesource.com/q/I143c6a2e1056445c0f624fbe2b5be95766c3a3f2))
++- Fixed in-flight host permission dialogs remaining open when the projected device disconnects or changes on API 36+, and preserved permission request state across configuration changes and invalid-device errors. ([I5eee1f](https://android-review.googlesource.com/q/I5eee1f82aaf7255f5c1343016c0bb4c9507aba0c))
++- Fixed race conditions in `ProjectedServiceConnection` by synchronizing state transitions, scoping `linkToDeath`/`unlinkToDeath` lifecycles to the active connection and binder, and ensuring atomic disconnection and cleanup on failures or timeouts. ([Ic6aeee](https://android-review.googlesource.com/q/Ic6aeeef5b9895d079a2451e0b4b70b0fb3e49feb))
++- Upgraded the `com.google.guava:guava` dependency constraint in `projected-testing` to `33.7.2-jre` to remediate `CVE-2026-102554`. ([I6137e2](https://android-review.googlesource.com/q/I6137e2d444fa24d6554f827910e647c0b476d85f))
++
+ ### Version 1.0.0-alpha15
+ 
+ November 18, 2026

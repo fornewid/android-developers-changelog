@@ -1,0 +1,13 @@
+diff --git a/docs/google/play/integrity/setup.md b/docs/google/play/integrity/setup.md
+index d1fb4e81..43198a5d 100644
+--- a/docs/google/play/integrity/setup.md
++++ b/docs/google/play/integrity/setup.md
+@@ -137,7 +137,7 @@ The latest Android library for the Play Integrity API is available from
+ `build.gradle` file:
+ 
+ ```groovy
+-implementation 'com.google.android.play:integrity:1.6.0'
++implementation 'com.google.android.play:integrity:1.7.0'
+ ```
+ 
+ ### Unity

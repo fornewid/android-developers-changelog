@@ -1,0 +1,34 @@
+diff --git a/docs/jetpack/androidx/releases/exifinterface.md b/docs/jetpack/androidx/releases/exifinterface.md
+index 4fb42161..257e73f0 100644
+--- a/docs/jetpack/androidx/releases/exifinterface.md
++++ b/docs/jetpack/androidx/releases/exifinterface.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.4.2](https://developer.android.com/jetpack/androidx/releases/exifinterface.md.txt#1.4.2) | - | [1.5.0-beta02](https://developer.android.com/jetpack/androidx/releases/exifinterface.md.txt#1.5.0-beta02) | - |
++| December 16, 2026 | [1.4.2](https://developer.android.com/jetpack/androidx/releases/exifinterface.md.txt#1.4.2) | - | [1.5.0-beta03](https://developer.android.com/jetpack/androidx/releases/exifinterface.md.txt#1.5.0-beta03) | - |
+ 
+ ## Declaring dependencies
+ 
+@@ -56,6 +56,20 @@ for more information.
+ 
+ ## Version 1.5
+ 
++### Version 1.5.0-beta03
++
++December 16, 2026
++
++`androidx.exifinterface:exifinterface:1.5.0-beta03` is released. Version 1.5.0-beta03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..a0415c0fd665990bb0dd4cbda69be3c6e6ae8357/exifinterface/exifinterface).
++
++**Bug Fixes**
++
++- Fixed `TAG_SCENE_TYPE`, `TAG_FILE_SOURCE`, and `TAG_COMPONENTS_CONFIGURATION` to read and write their `UNDEFINED` payloads as unsigned byte values (an integer `0..255`, or 4 comma-separated unsigned integers for `TAG_COMPONENTS_CONFIGURATION`) instead of ASCII text. ([I26f46](https://android-review.googlesource.com/#/q/I26f462d1b133fb3683cfddfe869b1de625b7593e), [b/455513752](https://issuetracker.google.com/issues/455513752))
++- Read and write XMP data in WebP files using a standalone `'XMP '` RIFF chunk. ([I70c35](https://android-review.googlesource.com/#/q/I70c356d1224019d835986acefcc045e81a668e62), [b/580289629](https://issuetracker.google.com/issues/580289629))
++- Setting `TAG_XMP` to `null` via `setAttribute` now removes XMP from both Exif (tag 700) and any separate XMP segment or chunk. ([I4f1bd](https://android-review.googlesource.com/#/q/I4f1bdaf81d2a30b3056c329030fc680880bf7baf))
++- Fixed a bug where `ExifInterface.saveAttributes()` on a `FileDescriptor` did not truncate trailing bytes when the saved file was smaller than the original. ([Ia3cc0](https://android-review.googlesource.com/#/q/Ia3cc08a3830257a30251239006d66fce8f477484))
++- Fixed `ExifInterface.saveAttributes()` to propagate flush `IOException`s on small (\< 8 KB) images and avoid overwriting the restored file with stale buffered bytes if saving fails. ([Ie5932](https://android-review.googlesource.com/#/q/Ie593290781d9b857e90f9491cfc49986856eba83))
++
+ ### Version 1.5.0-beta02
+ 
+ November 18, 2026

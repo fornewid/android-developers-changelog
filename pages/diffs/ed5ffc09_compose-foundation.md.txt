@@ -1,0 +1,44 @@
+diff --git a/docs/jetpack/androidx/releases/compose-foundation.md b/docs/jetpack/androidx/releases/compose-foundation.md
+index df7123d1..a68edfe4 100644
+--- a/docs/jetpack/androidx/releases/compose-foundation.md
++++ b/docs/jetpack/androidx/releases/compose-foundation.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| December 02, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.1) | - | - | [1.14.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha02) |
++| December 16, 2026 | [1.13.1](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.13.1) | - | - | [1.14.0-alpha03](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt#1.14.0-alpha03) |
+ 
+ ## Structure
+ 
+@@ -104,6 +104,30 @@ for more information.
+ 
+ ## Version 1.14
+ 
++### Version 1.14.0-alpha03
++
++December 16, 2026
++
++`androidx.compose.foundation:foundation-*:1.14.0-alpha03` is released. Version 1.14.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/foundation).
++
++**API Changes**
++
++- Fixed false semantics overflow checks in `BasicText` and added `ComposeFoundationFlags.isParagraphLayoutCacheStaleDirectionFixEnabled` (disabled by default) to guard fixing stale text direction after intrinsic queries. ([I8b9fb](https://android-review.googlesource.com/#/q/I8b9fb74c6993cf15dccbb12154dbe57ab729447a))
++- Added `ComposeFoundationFlags.isBasicTextInlineContentOptimizationEnabled` for `BasicText` inline content layout optimizations. ([I82593](https://android-review.googlesource.com/#/q/I8259309307216bcdfa7485871ee80ed1fe71cb5e))
++- Fixed an issue where dismissing the text selection context menu in `SelectionContainer` or `BasicTextField` could morph its items or disappear without fading. To revert to the previous behavior, set `ComposeFoundationFlags.isTextContextMenuToolbarDismissAnimationFixEnabled` to `false`. ([Ieea0c](https://android-review.googlesource.com/#/q/Ieea0cc4dae306031510fd071d67da24eaa69469c))
++- Added `AndroidExternalSurfaceHostScope`, `ChildSurfaceHostScope`, and `onChildSurfaceHost` on `AndroidExternalSurface` to embed `SurfaceControlViewHost.SurfacePackage` content on Android 11 (API 30) and above. ([Ib99a9](https://android-review.googlesource.com/#/q/Ib99a93ebdedf7bc04ad4f66cbb105050c35a287f))
++- Removed `ComposeFoundationFlags`.`isBasicTextFieldMinSizeOptimizationEnabled`, `ComposeFoundationFlags`.`isBasicTextFieldHeightInLinesOptimizationEnabled`, and `ComposeFoundationFlags`.`isBasicTextFieldSizeOptimizationEnabled`. ([I43a83](https://android-review.googlesource.com/#/q/I43a83ebc6856ee5d5ec8e6c5eb4f00c8283199ff))
++- Added `AndroidComposeFoundationFlags.isActionModeTextSelectionForwardingEnabled` to control forwarding selected text to `ActionMode.setTextSelection` and `ActionMode.clearTextSelection` on Android 17 (API 37.2+) so the system floating toolbar can classify selected text directly. ([I54aa3](https://android-review.googlesource.com/#/q/I54aa3aa8d1ff907bb01fc525c1d0ed709e030299))
++- Made the unreleased `BasicText` `styleProvider` overloads internal. ([I5094b](https://android-review.googlesource.com/#/q/I5094b0cdf4c77e34eb629b6636455434e270537f))
++- Added `Modifier.particles`, `Modifier.simulateParticles`, `drawParticles`, `ParticlesState`, `Particle`, `ParticleEmitter`, `ParticleSpawnScope`, and `ParticleUpdateScope` for animating and drawing 2D particle effects from a `TextureAtlas`. ([I6da81](https://android-review.googlesource.com/#/q/I6da819fa396d0a9e1f8919b6150ca17d5a7310da), [b/559951615](https://issuetracker.google.com/issues/559951615))
++- Added `ComposeUiFlags.isCancelPointerInputOnUnplacedEnabled` (disabled by default) to cancel active pointer input gestures when a Composable is unplaced while remaining attached to the composition. ([I00811](https://android-review.googlesource.com/#/q/I00811f4d738fab4c74eb40cbfa5681fed90ac403))
++- Added `ComposeFoundationFlags.isIndirectPointerRtlScrollDirectionFixEnabled`. ([Ibec07](https://android-review.googlesource.com/#/q/Ibec0744ce983658dc9e8c6f079da26ebe5780f4f))
++
++**Bug Fixes**
++
++- Fixed a security issue where password text fields (`BasicSecureTextField` and text fields with password `VisualTransformation` or password `KeyboardType`) could send text to `TextClassifier` or `ACTION_PROCESS_TEXT` apps. ([If5300](https://android-review.googlesource.com/#/q/If5300c25b8ee673fb8540d5007b34e89481e8d06))
++- Indirect pointer swipes no longer scroll in reverse in RTL layouts. ([Ie2497](https://android-review.googlesource.com/#/q/Ie2497a31b91c324202bd500fd15470365d2fdd6a))
++
+ ### Version 1.14.0-alpha02
+ 
+ December 02, 2026

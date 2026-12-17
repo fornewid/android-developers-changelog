@@ -1,0 +1,15 @@
+diff --git a/docs/develop/ui/compose/notifications/live-update.md b/docs/develop/ui/compose/notifications/live-update.md
+index a0d1b188..303d9479 100644
+--- a/docs/develop/ui/compose/notifications/live-update.md
++++ b/docs/develop/ui/compose/notifications/live-update.md
+@@ -25,8 +25,8 @@ update:
+ 
+ - Must be Standard Style, [`BigTextStyle`](https://developer.android.com/reference/android/app/Notification.BigTextStyle.md.txt), [`CallStyle`](https://developer.android.com/reference/android/app/Notification.CallStyle.md.txt), [`ProgressStyle`](https://developer.android.com/reference/android/app/Notification.ProgressStyle.md.txt), or [`MetricStyle`](https://developer.android.com/reference/android/app/Notification.MetricStyle.md.txt).
+ - Must request the following non-runtime permission in the Android manifest [`android.permission.POST_PROMOTED_NOTIFICATIONS`](https://developer.android.com/reference/android/Manifest.permission.md.txt#POST_PROMOTED_NOTIFICATIONS).
+-- Must request promotion using [`EXTRA_REQUEST_PROMOTED_ONGOING`](https://developer.android.com/reference/android/app/Notification.md.txt#EXTRA_REQUEST_PROMOTED_ONGOING) or [`NotificationCompat.Builder#setRequestPromotedOngoing`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setRequestPromotedOngoing(boolean)).
+-- Must be [`ongoing`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setOngoing(boolean)) (set [`FLAG_ONGOING_EVENT`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setOngoing(boolean))).
++- Must request promotion using [`EXTRA_REQUEST_PROMOTED_ONGOING`](https://developer.android.com/reference/android/app/Notification.md.txt#EXTRA_REQUEST_PROMOTED_ONGOING) or [`NotificationCompat.Builder#setRequestPromotedOngoing`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder.md.txt#setRequestPromotedOngoing(boolean)).
++- Must be [`ongoing`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setOngoing(boolean)) (set [`FLAG_ONGOING_EVENT`](https://developer.android.com/reference/android/app/Notification.md.txt#FLAG_ONGOING_EVENT)).
+ - Must have a `contentTitle` set.
+ - Must **NOT** have any [`customContentView`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setCustomContentView(android.widget.RemoteViews)) set (no `RemoteViews`).
+ - Must **NOT** be the summary of a group using [`setGroupSummary`](https://developer.android.com/reference/android/app/Notification.Builder.md.txt#setGroupSummary(boolean)).

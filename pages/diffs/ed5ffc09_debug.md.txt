@@ -1,0 +1,13 @@
+diff --git a/docs/training/wearables/tiles/debug.md b/docs/training/wearables/tiles/debug.md
+index eb08faab..cb17740c 100644
+--- a/docs/training/wearables/tiles/debug.md
++++ b/docs/training/wearables/tiles/debug.md
+@@ -73,7 +73,7 @@ Include the following dependencies in your app's `build.gradle.kts` or
+ dependencies {
+     implementation("androidx.wear.tiles:tiles-tooling-preview:1.6.2")
+     debugImplementation("androidx.wear.tiles:tiles-tooling:1.6.2")
+-    implementation("androidx.wear:wear-tooling-preview:1.0.0")
++    implementation("androidx.wear:wear-tooling-preview:1.1.0-alpha01")
+ }
+ ```
+ 

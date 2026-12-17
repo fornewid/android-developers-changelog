@@ -1,0 +1,80 @@
+diff --git a/docs/jetpack/androidx/releases/core.md b/docs/jetpack/androidx/releases/core.md
+index 5c7173c2..cc44309e 100644
+--- a/docs/jetpack/androidx/releases/core.md
++++ b/docs/jetpack/androidx/releases/core.md
+@@ -15,7 +15,7 @@ This table lists all the artifacts in the `androidx.core` group.
+ 
+ | Artifact | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| core | [1.19.1](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.19.1) | [1.20.0-rc01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.20.0-rc01) | - | - |
++| core | [1.20.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.20.0) | - | - | - |
+ | core-animation | [1.0.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-animation-1.0.0) | - | - | - |
+ | core-google-shortcuts | [1.1.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-google-shortcuts-1.1.0) | - | - | [1.2.0-alpha01](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-google-shortcuts-1.2.0-alpha01) |
+ | core-performance | [1.0.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#1.0.0) | - | - | - |
+@@ -23,7 +23,7 @@ This table lists all the artifacts in the `androidx.core` group.
+ | core-role | [1.1.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-role-1.1.0) | - | - | - |
+ | core-splashscreen | [1.2.0](https://developer.android.com/jetpack/androidx/releases/core.md.txt#core-splashscreen-1.2.0) | - | - | - |
+ 
+-This library was last updated on: December 02, 2026
++This library was last updated on: December 16, 2026
+ 
+ ## Declaring dependencies
+ 
+@@ -38,7 +38,7 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    def core_version = "1.19.1"
++    def core_version = "1.20.0"
+ 
+     // Java language implementation
+     implementation "androidx.core:core:$core_version"
+@@ -71,7 +71,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    val core_version = "1.19.1"
++    val core_version = "1.20.0"
+ 
+     // Java language implementation
+     implementation("androidx.core:core:$core_version")
+@@ -119,6 +119,18 @@ for more information.
+ 
+ ### Version 1.20
+ 
++#### Version 1.20.0
++
++December 16, 2026
++
++`androidx.core:core:1.20.0`, `androidx.core:core-ktx:1.20.0`, and `androidx.core:core-testing:1.20.0` are released. Version 1.20.0 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/b44a77505e345a9f0af437b0405e3f6cd3b534b2..6f923931901854b1a120d519ead99f00f9bf6ef2/core).
++
++**Important changes since 1.19.0:**
++
++- Added `ViewTreeObserverListeners`
++- Added `FontRequest.Builder`, `FontsContractCompat.getSupplementalDescription`, and `FontsContractCompat.setSupplementalDescription`
++- Added experimental `AccessibilityNodeInfoCompat.PublicationInfoCompat` API
++
+ #### Version 1.20.0-rc01
+ 
+ December 02, 2026
+@@ -2828,6 +2840,20 @@ July 26, 2023
+ 
+ ### Version 1.0
+ 
++#### Version 1.0.0-beta01
++
++December 16, 2026
++
++`androidx.core:core-pip:1.0.0-beta01` is released. This is the first beta release of `core-pip`, featuring a stabilized API surface for Picture-in-Picture (`PiP`) support. Version 1.0.0-beta01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/f3ed195f0c9ef9eafe437351d974c9ec49ecc2ea..51353c915a917f5671d32d3d29dbfa7a078827ed/core/core-pip).
++
++**API Changes**
++
++- `ContentPipCallback` methods are renamed to `onInit`, `onPrepare`, `onAttach` and `onFinish`; `onFinish` now takes a `FinishReason`. Added `onError(Throwable)`, which is called instead of `onFinish` when entering picture-in-picture fails. ([I14b44](https://android-review.googlesource.com/#/q/I14b44a9ff32ed68c5d10d4ef76566731cf7d2751))
++
++**Bug Fixes**
++
++- Hardening the `ContentPipExt` fallback `PiP` solution. ([Id276b](https://android-review.googlesource.com/#/q/Id276b244541f2b43ebfcbd1a7223466c497aef5c))
++
+ #### Version 1.0.0-alpha04
+ 
+ August 26, 2026

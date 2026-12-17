@@ -1,0 +1,22 @@
+diff --git a/docs/guide/fragments/create.md b/docs/guide/fragments/create.md
+index 35eea3c7..5f904a51 100644
+--- a/docs/guide/fragments/create.md
++++ b/docs/guide/fragments/create.md
+@@ -51,7 +51,7 @@ dependencies in your app's `build.gradle` file:
+ 
+ ```groovy
+ dependencies {
+-    def fragment_version = "1.9.1"
++    def fragment_version = "1.9.2"
+ 
+     // Java language implementation
+     implementation "androidx.fragment:fragment:$fragment_version"
+@@ -64,7 +64,7 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    val fragment_version = "1.9.1"
++    val fragment_version = "1.9.2"
+ 
+     // Java language implementation
+     implementation("androidx.fragment:fragment:$fragment_version")

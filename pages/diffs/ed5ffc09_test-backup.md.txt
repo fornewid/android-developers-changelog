@@ -1,0 +1,65 @@
+diff --git a/docs/jetpack/androidx/releases/test-backup.md b/docs/jetpack/androidx/releases/test-backup.md
+index 7e828c72..1fc41ba2 100644
+--- a/docs/jetpack/androidx/releases/test-backup.md
++++ b/docs/jetpack/androidx/releases/test-backup.md
+@@ -12,7 +12,7 @@ Automated testing framework to verify that user data and account credentials saf
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| December 03, 2026 | - | - | - | [1.0.0-alpha06](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha06) |
++| December 16, 2026 | - | - | - | [1.0.0-alpha07](https://developer.android.com/jetpack/androidx/releases/test-backup.md.txt#1.0.0-alpha07) |
+ 
+ ## Declaring dependencies
+ 
+@@ -27,8 +27,8 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.test.backup:backup:1.0.0-alpha06"
+-    implementation "androidx.test.backup:backup-host:1.0.0-alpha06"
++    implementation "androidx.test.backup:backup:1.0.0-alpha07"
++    implementation "androidx.test.backup:backup-host:1.0.0-alpha07"
+ }
+ ```
+ 
+@@ -36,8 +36,8 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.test.backup:backup:1.0.0-alpha06")
+-    implementation("androidx.test.backup:backup-host:1.0.0-alpha06")
++    implementation("androidx.test.backup:backup:1.0.0-alpha07")
++    implementation("androidx.test.backup:backup-host:1.0.0-alpha07")
+ }
+ ```
+ 
+@@ -58,6 +58,29 @@ for more information.
+ 
+ ## Automated Backup Restore Test Version 1.0
+ 
++### Version 1.0.0-alpha07
++
++December 16, 2026
++
++`androidx.test.backup:backup:1.0.0-alpha07` and `androidx.test.backup:backup-host:1.0.0-alpha07` are released. Version 1.0.0-alpha07 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/d41a274a0997f9c58c0a49be06e85e8e21e27be1..7ab99dc77acff2cca1a3f402761942f4ef02536e/test/backup).
++
++**New Features**
++
++- Significantly improved `DEVICE_TO_DEVICE`, `CLOUD_ENCRYPTED`, and `CLOUD_UNENCRYPTED` backup and restore test speed---and added cancellation-safe cleanup---by updating `androidx.test.backup:backup-host` dependencies (`backup-restore`, `adblib`, `adblib-tools`, and `common`) to `32.6.0-alpha09` / `9.6.0-alpha09`, bringing faster device state reads, concurrent file transfers, and reduced `bmgr` wait times. ([I2d5f9](https://android-review.googlesource.com/#/q/I2d5f93b26ca7884a9490023767867122deea58ed))
++- Added `ActivityLifecycleMonitor` support in `BackupRestoreTestRunner` so custom `BackupDeviceAction` implementations can use `ActivityScenario` and Espresso, and listed available `BackupDeviceAction` classes when a requested action class cannot be loaded. ([Id9aa8](https://android-review.googlesource.com/#/q/Id9aa8c926d32dac098a5a8cf400ba753b58c611e))
++- Added device stack traces to `runBackupRestoreFlow` failures, added restore credential byte counts and failure diagnostics to test reports, and omitted verbose `dumpsys package` output from host debug logs. ([I08a60](https://android-review.googlesource.com/#/q/I08a609dc6ca21f82176085545b600430eb2a97c8))
++- Added per-device preflight summaries and prerequisite warnings, warned when `launchApp` stays behind the keyguard, and failed device setup early when the foreground user is not user 0 or user 0 is locked. ([Ib6c18](https://android-review.googlesource.com/#/q/Ib6c189143f00b680c84dd13582ce9dc197af291f))
++
++**Bug Fixes**
++
++- Fixed test isolation races by waiting for task teardown after clearing app data and verifying a per-call `runToken` via `UiAutomation` before running device actions (retrying once if instrumentation fails to attach). Update `androidx.test.backup:backup` and `androidx.test.backup:backup-host` together; `runToken` is now a reserved action argument key, and device actions require exclusive `UiAutomation` access. ([Id13e9](https://android-review.googlesource.com/#/q/Id13e9bb5081d381112c597d743ee1be4f06c53f2))
++- Fixed `IsolationPolicy.AUTOMATIC` data clears to preserve granted runtime permissions and wait out the 10-second post-restore window on API levels 31--34 so restore credentials from earlier tests do not leak. ([I94168](https://android-review.googlesource.com/#/q/I941686d7975871e34aa6312606b53b4e4dec1077))
++- Updated device selection to respect test-runner device serials and `@Device(serial = ...)` precedence without silently falling back to another device, reported unauthorized or offline devices with recovery hints, and serialized concurrent tests targeting the same device serial. ([I354ae](https://android-review.googlesource.com/#/q/I354ae01e8c4223c93db47cc0f5872a327c75635b))
++- Fixed restores to fail when Android skips the package across all transport modes or when `bmgr restore` reports no `onUpdate` in local restores, validated Google Play services restore support before seeding data, and used unique backup archive filenames. ([Id7612](https://android-review.googlesource.com/#/q/Id76121d6c51625de6c5010129630a297ec967ecd))
++- Improved `BackupTransportMode.LOCAL` error messages when `bmgr` rejects a package or reports that backup is not allowed, and added a diagnostic hint when Restore Credentials fail under `BackupTransportMode.LOCAL`. ([I9b8e4](https://android-review.googlesource.com/#/q/I9b8e40dd29fe77e9f9b64f09e0df1bb4fe7e3179), [I28b85](https://android-review.googlesource.com/#/q/I28b8548639b2a13895310d066088d75acc83c927))
++- Added timeouts for ADB shell commands, file transfers, and boot checks; stopped the app before clearing data; retried transient Google Play services permission denials; restored device backup settings after cancellation or local backup and restore; and cached instrumentation runner discovery. ([I59f86](https://android-review.googlesource.com/#/q/I59f860ca13510ca918b6f316d2bb4888fa2de8a8))
++- Restricted host backup archive files to owner-only (`0600`) permissions on POSIX filesystems. ([Ia0599](https://android-review.googlesource.com/#/q/Ia0599e7f931e0334f6831200bbb93ea8c4e79b62))
++
+ ### Version 1.0.0-alpha06
+ 
+ December 03, 2026

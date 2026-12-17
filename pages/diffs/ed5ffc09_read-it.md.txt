@@ -1,0 +1,13 @@
+diff --git a/docs/develop/devices/assistant/read-it.md b/docs/develop/devices/assistant/read-it.md
+index b56ca36b..e911e9d4 100644
+--- a/docs/develop/devices/assistant/read-it.md
++++ b/docs/develop/devices/assistant/read-it.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/devices/assistant/read-it
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/llms.txt
++
+ Read It is a Google Assistant feature available on Android devices that offers
+ another way for users to read long-form web content like news articles and
+ blog posts. Users can say something like *"Hey Google, read it"* to have an app

@@ -1,0 +1,103 @@
+diff --git a/docs/media/platform/xhe-aac-encoding.md b/docs/media/platform/xhe-aac-encoding.md
+index 8d5b5d43..69b2a197 100644
+--- a/docs/media/platform/xhe-aac-encoding.md
++++ b/docs/media/platform/xhe-aac-encoding.md
+@@ -73,7 +73,6 @@ To inspect whether the current device supports xHE-AAC
+ encoding, inspect the `profileLevels` of encoders supporting
+ `MediaFormat.MIMETYPE_AUDIO_AAC`:
+ 
+-### Kotlin
+ 
+ ```kotlin
+ import android.media.MediaCodecInfo.CodecProfileLevel
+@@ -110,43 +109,7 @@ fun isXheAacEncodingSupported(): Boolean {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-import android.media.MediaCodecInfo;
+-import android.media.MediaCodecInfo.CodecProfileLevel;
+-import android.media.MediaCodecList;
+-import android.media.MediaFormat;
+-import android.os.Build;
+-
+-/**
+- * Checks if the current device supports xHE-AAC audio encoding.
+- */
+-public boolean isXheAacEncodingSupported() {
+-    // Verify API Level >= 37.1 (CINNAMON_BUN_1 / SDK 3700001)
+-    if (Build.VERSION.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_1) {
+-        return false;
+-    }
+-
+-    MediaCodecList codecList = new MediaCodecList(MediaCodecList.REGULAR_CODECS);
+-    for (MediaCodecInfo codecInfo : codecList.getCodecInfos()) {
+-        if (!codecInfo.isEncoder()) continue;
+-
+-        for (String type : codecInfo.getSupportedTypes()) {
+-            if (MediaFormat.MIMETYPE_AUDIO_AAC.equals(type)) {
+-                MediaCodecInfo.CodecCapabilities capabilities =
+-                        codecInfo.getCapabilitiesForType(MediaFormat.MIMETYPE_AUDIO_AAC);
+-                for (CodecProfileLevel profileLevel : capabilities.profileLevels) {
+-                    if (profileLevel.profile == CodecProfileLevel.AACObjectXHE) {
+-                        return true;
+-                    }
+-                }
+-            }
+-        }
+-    }
+-    return false;
+-}
+-```
++<br />
+ 
+ ## Configure and instantiate the xHE-AAC encoder
+ 
+@@ -155,7 +118,6 @@ After you have verified xHE-AAC support, configure your `MediaFormat` with
+ [`MediaCodecInfo.CodecProfileLevel.AACObjectXHE`](https://developer.android.com/reference/android/media/MediaCodecInfo.CodecProfileLevel.md.txt#AACObjectXHE)
+ (value `42`).
+ 
+-### Kotlin
+ 
+ ```kotlin
+ fun setupXheAacEncoder(): MediaCodec? {
+@@ -182,36 +144,7 @@ fun setupXheAacEncoder(): MediaCodec? {
+ }
+ ```
+ 
+-### Java
+-
+-```java
+-public MediaCodec setupXheAacEncoder() throws IOException {
+-    if (!isXheAacEncodingSupported()) {
+-        return null;
+-    }
+-
+-    String mimeType = MediaFormat.MIMETYPE_AUDIO_AAC;
+-    int sampleRate = 48000;
+-    int channelCount = 1; // Mono voice recording
+-    int bitRate = 20000;  // 20 kbps delivers superior speech clarity
+-
+-    MediaFormat format = MediaFormat.createAudioFormat(mimeType, sampleRate, channelCount);
+-    format.setInteger(MediaFormat.KEY_BIT_RATE, bitRate);
+-    format.setInteger(MediaFormat.KEY_AAC_PROFILE, CodecProfileLevel.AACObjectXHE);
+-
+-    // Find the hardware or software encoder supporting this format and profile
+-    MediaCodecList codecList =
+-            new MediaCodecList(MediaCodecList.REGULAR_CODECS);
+-    String encoderName = codecList.findEncoderForFormat(format);
+-    if (encoderName == null) {
+-        return null;
+-    }
+-
+-    MediaCodec encoder = MediaCodec.createByCodecName(encoderName);
+-    encoder.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+-    return encoder;
+-}
+-```
++<br />
+ 
+ ### Supported software encoder limits (`c2.android.xheaac.encoder`)
+ 

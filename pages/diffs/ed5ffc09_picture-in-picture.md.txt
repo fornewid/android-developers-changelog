@@ -1,0 +1,104 @@
+diff --git a/docs/develop/ui/views/picture-in-picture.md b/docs/develop/ui/views/picture-in-picture.md
+index 30be1394..23258e38 100644
+--- a/docs/develop/ui/views/picture-in-picture.md
++++ b/docs/develop/ui/views/picture-in-picture.md
+@@ -341,6 +341,99 @@ and pass the params when you enter PiP mode using
+ careful. If you try to add more than [`getMaxNumPictureInPictureActions()`](https://developer.android.com/reference/android/app/Activity.md.txt#getMaxNumPictureInPictureActions()),
+ you'll only get the maximum number.
+ 
++#### Set a primary action in the PiP menu
++
++Starting in Android 17 QPR2 (API level 37.2), you can highlight one action in
++your PiP menu by calling the two-parameter
++[`PictureInPictureParams.Builder.setActions`](https://developer.android.com/reference/android/app/PictureInPictureParams.Builder.md.txt#setActions(java.util.List%3Candroid.app.RemoteAction%3E,%20android.app.RemoteAction)) method and
++passing a `primaryAction`. When you provide a valid `primaryAction`, the system
++displays the updated PiP menu UI with that action emphasized.
++
++A non-null `primaryAction` must be an element of the `actions` list, otherwise
++`setActions` throws an `IllegalArgumentException`. If no primary action applies,
++pass `null`. Place a non-null `primaryAction` within the first
++`getMaxNumPictureInPictureActions` items in the list, because truncation drops
++actions beyond that limit and clears the primary action if it's removed.
++
++To read the configured primary action from a `PictureInPictureParams` instance,
++call [`getPrimaryAction`](https://developer.android.com/reference/android/app/PictureInPictureParams.md.txt#getPrimaryAction()).
++
++The following example configures a primary action in the PiP menu:
++
++
++```kotlin
++val menuActions = listOf(playPauseAction, rewindAction, fastForwardAction)
++val builder = PictureInPictureParams.Builder()
++
++if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
++    Build.VERSION.SDK_INT_FULL >= CINNAMON_BUN_2
++) {
++    // Pass playPauseAction to use the modern PiP menu UI.
++    builder.setActions(menuActions, playPauseAction)
++} else {
++    builder.setActions(menuActions)
++}
++context.findActivity().setPictureInPictureParams(builder.build())
++```
++
++<br />
++
++#### Add overlay actions
++
++Starting in Android 17 QPR2 (API level 37.2), you can display prominent controls
++directly on the PiP window using
++[`PictureInPictureParams.Builder.setOverlayActions`](https://developer.android.com/reference/android/app/PictureInPictureParams.Builder.md.txt#setOverlayActions(java.util.List%3Candroid.app.RemoteAction%3E,%20android.app.RemoteAction)).
++Unlike standard menu actions, overlay actions remain visible without requiring
++the user to tap the PiP window first. For example, a media app can display a
++call-to-action (CTA) button and a **Skip** button while an ad plays, setting the
++CTA button as `primaryOverlayAction` to give it visual emphasis.
++
++Follow these requirements when configuring overlay actions:
++
++- Check [`getMaxNumPictureInPictureOverlayActions`](https://developer.android.com/reference/android/app/Activity.md.txt#getMaxNumPictureInPictureOverlayActions()) before building the list. If you pass more actions than this limit, the system truncates the list and doesn't display the extra actions.
++- Include any non-null `primaryOverlayAction` in `overlayActions`, within the maximum action limit. If a non-null `primaryOverlayAction` isn't in `overlayActions`, `setOverlayActions` throws an `IllegalArgumentException`. When clearing overlay actions or when no primary overlay action applies, pass `null`.
++
++To read the configured overlay actions from a `PictureInPictureParams` instance,
++call [`getOverlayActions`](https://developer.android.com/reference/android/app/PictureInPictureParams.md.txt#getOverlayActions()) and
++[`getPrimaryOverlayAction`](https://developer.android.com/reference/android/app/PictureInPictureParams.md.txt#getPrimaryOverlayAction()).
++
++The following example adds a primary CTA overlay action and a secondary skip
++action while an ad plays:
++
++
++```kotlin
++if (Build.VERSION.SDK_INT_FULL >= CINNAMON_BUN_2) {
++    val maxOverlayActions = context.findActivity().getMaxNumPictureInPictureOverlayActions()
++    val overlayActions = listOf(ctaAction, skipAdAction).take(maxOverlayActions)
++    val primaryOverlay = ctaAction.takeIf { it in overlayActions }
++
++    val params = PictureInPictureParams.Builder()
++        .setOverlayActions(overlayActions, primaryOverlay)
++        .build()
++    context.findActivity().setPictureInPictureParams(params)
++```
++
++<br />
++
++When overlay actions are no longer needed---such as after an ad ends---pass an empty
++list to clear them from the active PiP window:
++
++
++```kotlin
++if (Build.VERSION.SDK_INT_FULL >= CINNAMON_BUN_2) {
++    // Pass an empty list (not null) to clear existing overlay actions.
++    val params = PictureInPictureParams.Builder()
++        .setOverlayActions(emptyList(), null)
++        .build()
++    context.findActivity().setPictureInPictureParams(params)
++}
++```
++
++<br />
++
++> [!NOTE]
++> **Note:** Use overlay actions sparingly for time-sensitive or high-priority controls. Keeping persistent overlays on a small PiP window can obscure video content.
++
+ ## Continuing video playback while in PiP
+ 
+ When your activity switches to PiP, the system places the activity in the paused

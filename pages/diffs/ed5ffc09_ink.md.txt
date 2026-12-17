@@ -1,0 +1,99 @@
+diff --git a/docs/jetpack/androidx/releases/ink.md b/docs/jetpack/androidx/releases/ink.md
+index d85828ff..5f14ddfd 100644
+--- a/docs/jetpack/androidx/releases/ink.md
++++ b/docs/jetpack/androidx/releases/ink.md
+@@ -12,7 +12,7 @@ Inspire best-in-class pen apps. Lower the developer barrier to entry for high pe
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| December 02, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.0.0) | - | - | [1.1.0-alpha13](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.1.0-alpha13) |
++| December 16, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.0.0) | - | - | [1.1.0-alpha14](https://developer.android.com/jetpack/androidx/releases/ink.md.txt#1.1.0-alpha14) |
+ 
+ ## Declaring dependencies
+ 
+@@ -28,16 +28,16 @@ your app or module:
+ ```groovy
+ dependencies {
+   
+-    implementation "androidx.ink:ink-authoring:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-authoring-compose:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-brush:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-brush-compose:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-geometry:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-geometry-compose:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-nativeloader:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-rendering:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-storage:1.1.0-alpha13"
+-    implementation "androidx.ink:ink-strokes:1.1.0-alpha13"
++    implementation "androidx.ink:ink-authoring:1.1.0-alpha14"
++    implementation "androidx.ink:ink-authoring-compose:1.1.0-alpha14"
++    implementation "androidx.ink:ink-brush:1.1.0-alpha14"
++    implementation "androidx.ink:ink-brush-compose:1.1.0-alpha14"
++    implementation "androidx.ink:ink-geometry:1.1.0-alpha14"
++    implementation "androidx.ink:ink-geometry-compose:1.1.0-alpha14"
++    implementation "androidx.ink:ink-nativeloader:1.1.0-alpha14"
++    implementation "androidx.ink:ink-rendering:1.1.0-alpha14"
++    implementation "androidx.ink:ink-storage:1.1.0-alpha14"
++    implementation "androidx.ink:ink-strokes:1.1.0-alpha14"
+     
+ }
+ ```
+@@ -48,16 +48,16 @@ dependencies {
+ dependencies {
+ 
+ 
+-    implementation("androidx.ink:ink-authoring:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-authoring-compose:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-brush:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-brush-compose:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-geometry:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-geometry-compose:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-nativeloader:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-rendering:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-storage:1.1.0-alpha13")
+-    implementation("androidx.ink:ink-strokes:1.1.0-alpha13")
++    implementation("androidx.ink:ink-authoring:1.1.0-alpha14")
++    implementation("androidx.ink:ink-authoring-compose:1.1.0-alpha14")
++    implementation("androidx.ink:ink-brush:1.1.0-alpha14")
++    implementation("androidx.ink:ink-brush-compose:1.1.0-alpha14")
++    implementation("androidx.ink:ink-geometry:1.1.0-alpha14")
++    implementation("androidx.ink:ink-geometry-compose:1.1.0-alpha14")
++    implementation("androidx.ink:ink-nativeloader:1.1.0-alpha14")
++    implementation("androidx.ink:ink-rendering:1.1.0-alpha14")
++    implementation("androidx.ink:ink-storage:1.1.0-alpha14")
++    implementation("androidx.ink:ink-strokes:1.1.0-alpha14")
+ }
+ ```
+ 
+@@ -89,6 +89,31 @@ for more information.
+ 
+ ## Ink Version 1.1
+ 
++### Version 1.1.0-alpha14
++
++December 16, 2026
++
++`androidx.ink:ink-*:1.1.0-alpha14` is released. Version 1.1.0-alpha14 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..7ab99dc77acff2cca1a3f402761942f4ef02536e/ink).
++
++**API Changes**
++
++- Expose experimental `BrushPaint.ColorFunction.HueOffset`, `BrushPaint.ColorFunction.ChromaMultiplier`, and `BrushPaint.ColorFunction.LightnessOffset` APIs along with the `@ExperimentalInkCustomBrushApi` opt-in annotation. ([I1e9c3](https://android-review.googlesource.com/#/q/I1e9c354b57e02fb94b26cef16936cf7f4ec56f04))
++- Expose `Version.V2` for custom brush serialization format version 2 (matching `Version.MAX_SUPPORTED`), which covers `SourceNode.Source.TIME_FROM_INPUT_TO_STROKE_END_IN_SECONDS`, nested `TilingTexture`/`StampingTexture` encoding, and hue offset, chroma multiplier, and lightness offset color functions. ([I79852](https://android-review.googlesource.com/#/q/I79852b7d8b5f43eb2d7deae6d37922733acb0c94))
++- Replace experimental `setPaintAnimator` with `getStrokePaintAnimationClock` and `setStrokePaintAnimationClock` on `InProgressShapesView` and `InProgressStrokesView`. ([I960a3](https://android-review.googlesource.com/#/q/I960a3826d0b4c3b3e73d09e99fc32ac555a409b4))
++- Stabilize custom shape workflow APIs (`InProgressShapesView`, `InProgressShapes`, `InProgressShapesCompletedListener`, `ShapeWorkflow`, `InProgressShape`, `InProgressShapeRenderer`, `CompletedShapeRenderer`, `InkShapeWorkflow`, and `InkInProgressShape`), delete `@ExperimentalInkCustomShapeWorkflowApi`, and annotate `ShapeGestureCallback` with `@ExperimentalInkGestureHandlingApi`. ([I958ba](https://android-review.googlesource.com/#/q/I958ba94052242acd08e5f79ec1004861e200c486))
++- Add experimental Ink API for setting the base animation phase on a stroke input batch ([I76b87](https://android-review.googlesource.com/#/q/I76b875623a723e963542cc5f138acbc7fb497aa3))
++- `PartitionedMesh.encode` and `PartitionedMesh.decode` are now stable APIs. Expose `ExperimentalInkEraserApi` for `Stroke.subtract` and `Stroke.split`. ([I57a68](https://android-review.googlesource.com/#/q/I57a68e6c1f903f412cb9936d2d0514532e0da2b2))
++- `BrushFamily.hasFallbacks`, `encodeMultiple`, `decodeMultiple`, and `getEncodedTextureId` are no longer experimental. `ExperimentalInkBrushCompatibilityApi` has been removed. ([I594ca](https://android-review.googlesource.com/#/q/I594ca1933699d184ceb30ec19325636417484607))
++- Add experimental Ink APIs for authoring animated strokes ([I34294](https://android-review.googlesource.com/#/q/I34294ad16c7aad54d608166c62eeb9ac88612366))
++- Add experimental Ink APIs for rendering animated strokes ([Ib0130](https://android-review.googlesource.com/#/q/Ib0130b233eeb94f59e6b4fd01daaa129714a2dd3))
++- Expose `StrokeGestureCallback` (under new opt-in `@ExperimentalInkGestureHandlingApi`) and `ShapeGestureCallback` (under `@ExperimentalInkCustomShapeWorkflowApi`) ([I9cf82](https://android-review.googlesource.com/#/q/I9cf82ede5ed16abc4686cf94cbc5ad6de53035bb))
++
++**Bug Fixes**
++
++- Copy caller `StrokeInput` instances when starting or finishing in-progress strokes, animate completed time-varying strokes during handoff, enable linear texture filtering for multi-texture brush paints on API 33+, skip redundant `CanvasMeshRenderer` uniform updates on API 35+, fix edge-case `StrokeInputBatch` encoding overflow, graduate `SourceNode.Source.TIME_FROM_INPUT_TO_STROKE_END_IN_SECONDS`, `BrushPaint.ColorFunction` `HueOffset`/`ChromaMultiplier`/`LightnessOffset`, and nested `TilingTexture`/`StampingTexture` serialization encoding from development to brush format version 2 (advancing `Version.MAX_SUPPORTED` to version 2), deprecate legacy `TextureLayer` proto fields (except `blend_mode`) while retaining them for v0/v1 compatibility, and improve KDoc accuracy and links. ([I41fb5](https://android-review.googlesource.com/#/q/I41fb5c3f72c32806c2ce4bce34cb17621039d6d5))
++- Added ink-authoring samples, fixed Compose recomposition handling for animation clocks and textures, and improved hot-path allocations and input validation. ([Iec800](https://android-review.googlesource.com/#/q/Iec8000dc3ff422f0ee33766633a80dca1c0c046a))
++- Several fixes to ink-authoring to fix recomposition gesture cancellations, detached-view flushes, native/brush leaks, draw timestamps, and latency aggregator races; and some additional fixes to make color-space cache thread safe, and reduce per-frame rendering allocations. ([Ic3136](https://android-review.googlesource.com/#/q/Ic313696f3556d72bc284851279faed9a86a0f219))
++
+ ### Version 1.1.0-alpha13
+ 
+ December 02, 2026

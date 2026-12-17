@@ -1,0 +1,64 @@
+diff --git a/docs/jetpack/androidx/releases/appfunctions.md b/docs/jetpack/androidx/releases/appfunctions.md
+index 38679216..78c13ef9 100644
+--- a/docs/jetpack/androidx/releases/appfunctions.md
++++ b/docs/jetpack/androidx/releases/appfunctions.md
+@@ -12,7 +12,7 @@ Allows apps to share functionality and data with AI assistants, enabling them to
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| December 02, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.0.0) | - | - | [1.1.0-alpha01](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.1.0-alpha01) |
++| December 16, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.0.0) | - | - | [1.1.0-alpha02](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.1.0-alpha02) |
+ 
+ ## Declaring dependencies
+ 
+@@ -27,11 +27,11 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.appfunctions:appfunctions:1.1.0-alpha01"
++    implementation "androidx.appfunctions:appfunctions:1.1.0-alpha02"
+     // Use Kotlin Symbol Processing (KSP) for the appfunctions compiler plugin.
+     // See KSP Quickstart to add KSP to your build
+-    ksp "androidx.appfunctions:appfunctions-compiler:1.1.0-alpha01"
+-    implementation "androidx.appfunctions:appfunctions-evaluation:1.1.0-alpha01"
++    ksp "androidx.appfunctions:appfunctions-compiler:1.1.0-alpha02"
++    implementation "androidx.appfunctions:appfunctions-evaluation:1.1.0-alpha02"
+ }
+ ```
+ 
+@@ -39,11 +39,11 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.appfunctions:appfunctions:1.1.0-alpha01")
++    implementation("androidx.appfunctions:appfunctions:1.1.0-alpha02")
+     // Use Kotlin Symbol Processing (KSP) for the appfunctions compiler plugin.
+     // See KSP Quickstart to add KSP to your build
+-    ksp("androidx.appfunctions:appfunctions-compiler:1.1.0-alpha01")
+-    implementation("androidx.appfunctions:appfunctions-evaluation:1.1.0-alpha01")
++    ksp("androidx.appfunctions:appfunctions-compiler:1.1.0-alpha02")
++    implementation("androidx.appfunctions:appfunctions-evaluation:1.1.0-alpha02")
+ }
+ ```
+ 
+@@ -64,6 +64,20 @@ for more information.
+ 
+ ## Version 1.1
+ 
++### Version 1.1.0-alpha02
++
++December 16, 2026
++
++`androidx.appfunctions:appfunctions-*:1.1.0-alpha02` is released. Version 1.1.0-alpha02 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/78e189ed624549d73564036ccc6508810721a3af..22545c33ca723b33a76f5fe589759fc592661ffe/appfunctions).
++
++**API Changes**
++
++- Graduate `@AppFunctionAccessLevel` and `AppFunctionMetadata` access level APIs to non-experimental. ([Ie1173](https://android-review.googlesource.com/#/q/Ie117314b98fa0f51d4bcc363aeeffb64e7bfbdba))
++- Added `isSelfConfirming` property to `AppFunctionBehaviorHints` and `AppFunctionBehaviorHintsMetadata`. ([Id7dd3](https://android-review.googlesource.com/#/q/Id7dd3e1bea7fd405f2e768bb37763a40cff114ed))
++- Added `AppFunctionInputRequiredException` and `AppFunctionElicitationRequest` to support elicitation. ([Iea950](https://android-review.googlesource.com/#/q/Iea9504ab41391412f5048ecfa85e605d0e5a14cc))
++- Added `AppFunctionInputResponse`, `AppFunctionElicitationResponse` for callers to send elicitation responses. ([Ia2e41](https://android-review.googlesource.com/#/q/Ia2e4170a66e537f19b8bee50141fe8fc2c195eac))
++- Added `AppFunctionAgent` and `LlmModel` in `appfunctions-evaluation`.
++
+ ### Version 1.1.0-alpha01
+ 
+ December 02, 2026

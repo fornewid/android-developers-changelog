@@ -1,0 +1,21 @@
+diff --git a/docs/training/wearables/data/transfer-to-new-mobile.md b/docs/training/wearables/data/transfer-to-new-mobile.md
+index df207e90..fb3f6010 100644
+--- a/docs/training/wearables/data/transfer-to-new-mobile.md
++++ b/docs/training/wearables/data/transfer-to-new-mobile.md
+@@ -18,7 +18,7 @@ when it's transferred.
+ > [!NOTE]
+ > **Note:** This process of transferring data to a new mobile device is different from [cloud backup and restore](https://developer.android.com/training/wearables/data/cloud-backup-restore.md.txt), where the user restores data to a new Wear OS device.
+ 
+-When the user requests a transfer, the [Wearable Data Layer](https://developer.android.com/training/wearables/data/data-layer) delivers
++When the user requests a transfer, the [Wearable Data Layer](https://developer.android.com/training/wearables/data/overview.md.txt) delivers
+ [`DataItem`](https://developers.google.com/android/reference/com/google/android/gms/wearable/DataItem) objects, originally stored on one mobile device, to the other
+ mobile device. This allows a seamless experience for users of your app.
+ 
+@@ -149,5 +149,5 @@ steps:
+ ## Recommended for you
+ 
+ - Note: link text is displayed when JavaScript is off
+-- [Integrate a Wear OS module](https://developer.android.com/health-and-fitness/guides/basic-fitness-app/integrate-wear-os)
++- [Integrate a Wear OS module](https://developer.android.com/health-and-fitness/fitness/basic-app/integrate-wear-os.md.txt)
+ - [Conserve power and battery](https://developer.android.com/training/wearables/apps/power.md.txt)
+\ No newline at end of file

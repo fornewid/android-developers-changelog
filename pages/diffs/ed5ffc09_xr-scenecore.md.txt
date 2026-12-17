@@ -1,0 +1,89 @@
+diff --git a/docs/jetpack/androidx/releases/xr-scenecore.md b/docs/jetpack/androidx/releases/xr-scenecore.md
+index 8ad457fa..c763218a 100644
+--- a/docs/jetpack/androidx/releases/xr-scenecore.md
++++ b/docs/jetpack/androidx/releases/xr-scenecore.md
+@@ -12,7 +12,7 @@ source: md.txt
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [1.0.0](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt#1.0.0) | - | - | [1.1.0-alpha02](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt#1.1.0-alpha02) |
++| December 16, 2026 | [1.0.1](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt#1.0.1) | - | - | [1.1.0-alpha03](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt#1.1.0-alpha03) |
+ 
+ ## Declaring dependencies
+ 
+@@ -27,10 +27,10 @@ your app or module:
+ 
+ ```groovy
+ dependencies {
+-    implementation "androidx.xr.scenecore:scenecore:1.1.0-alpha02"
++    implementation "androidx.xr.scenecore:scenecore:1.1.0-alpha03"
+ 
+     // Use to write unit tests
+-    testImplementation "androidx.xr.scenecore:scenecore-testing:1.1.0-alpha02"
++    testImplementation "androidx.xr.scenecore:scenecore-testing:1.1.0-alpha03"
+ }
+ ```
+ 
+@@ -38,10 +38,10 @@ dependencies {
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.xr.scenecore:scenecore:1.1.0-alpha02")
++    implementation("androidx.xr.scenecore:scenecore:1.1.0-alpha03")
+ 
+     // Use to write unit tests
+-    testImplementation("androidx.xr.scenecore:scenecore-testing:1.1.0-alpha02")
++    testImplementation("androidx.xr.scenecore:scenecore-testing:1.1.0-alpha03")
+ }
+ ```
+ 
+@@ -62,6 +62,29 @@ for more information.
+ 
+ ## Version 1.1
+ 
++### Version 1.1.0-alpha03
++
++December 16, 2026
++
++`androidx.xr.scenecore:scenecore-*:1.1.0-alpha03` is released. Version 1.1.0-alpha03 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/583ca0f7692aeccecd394e97332244a2ea533c57..2f558987402f44bd4fd56175d1655de8f6b07794/xr/scenecore).
++
++**API Changes**
++
++- Added `SurfaceEntity.Builder` to create a `SurfaceEntity`. It supports the same options as `SurfaceEntity.create`, and can also set the `SurfaceEntity.BlendingMode` at creation time with `setBlendingMode`, which requires Spatial API version 4 (`SpatialApiVersions.SPATIAL_API_V4`). ([I1a2e7](https://android-review.googlesource.com/#/q/I1a2e7f2cdc87ba8761bad4bf24b83bb6fbd50aff))
++- Added `SurfaceEntity.BlendingMode` and the `SurfaceEntity.blendingMode` property to control how a `SurfaceEntity` blends with the scene. `BlendingMode.TRANSPARENT` (the default) blends the surface with the content behind it, treating its RGB values as not premultiplied by alpha; `BlendingMode.OPAQUE` ignores alpha, so other objects appear in front of or behind the surface based on their actual distance. Setting `blendingMode` requires Spatial API version 4 (`SpatialApiVersions.SPATIAL_API_V4`); on earlier versions `OPAQUE` has no effect. `RequiresSpatialApi` can now be applied to property setters. ([I838d1](https://android-review.googlesource.com/#/q/I838d1a377263926910df4bda7536cea0161c99ca))
++
++**Bug Fixes**
++
++- Fixed a `NullPointerException` crash that could occur when a `Session` is created off the main thread and the initial spatial state is delivered before the session finishes initializing. ([I82519](https://android-review.googlesource.com/#/q/I8251957b08044b7c24fc66b47ca48f9d783f2925))
++- `SceneCore` `InputEvent` coordinates and hit transforms now account for activity-space scale and gravity-aligned rotation. ([I6d2c0](https://android-review.googlesource.com/#/q/I6d2c0ac8120c78d1e29cb7a34aa300aaf68b893f))
++- Fixed an R8 minification crash in release builds using `scenecore-spatial-rendering`. ([I7f728](https://android-review.googlesource.com/#/q/I7f728c52bf14155d19473e55cbca0fae62911885))
++- Fixed `hitTest` on a scaled `Entity` returning a surface normal that was not unit length. ([I131a1](https://android-review.googlesource.com/#/q/I131a107d375c8836a74a4a0cad741288ba489881))
++- `SceneCore` now preserves a stable activity-space heading at vertical scene-parent attitudes. ([I0bdd2](https://android-review.googlesource.com/#/q/I0bdd28ee8268b745a3a4380b6dbae32e881a12ca))
++- `SceneCore` `ActivitySpace.hitTest` queries and results now account for activity-space scale and gravity-aligned rotation. ([I865fd](https://android-review.googlesource.com/#/q/I865fd8d94e674ab333c349908b077e1227eeb81c))
++- Fixed an issue where setting `MainPanelEntity` size back to its initial dimensions after an external window resize did not take effect. ([Ie40be](https://android-review.googlesource.com/#/q/Ie40bec23cc7523fe8add179dedcdd98449792a4e))
++- Updated `scenecore-spatial-rendering` to `com.google.ar:impress:1.1.0-alpha03` to pick up native fixes, including fixing a double-delete crash on texture/material bindings during `DisposeAllResources()` when exiting an XR session, and fixing swapped left/right eyes in top-bottom (`SurfaceEntity.StereoMode.TOP_BOTTOM`) 3D video on Spatial API level 4 and above. ([Ic9bb51](https://android-review.googlesource.com/q/Ic9bb51d3a54e32654381790515ef6eef0533ef32))
++- Upgraded the Guava dependency constraint to `33.7.2-android` to fix `CVE-2026-102554`. ([Ic794b8](https://android-review.googlesource.com/q/Ic794b83db67213f546883f0eab269c6d2cf6c46b), [I2de3c5](https://android-review.googlesource.com/q/I2de3c5536fc8decd10f4f90b3597d4ed900b0947))
++
+ ### Version 1.1.0-alpha02
+ 
+ November 18, 2026
+@@ -108,6 +131,19 @@ October 21, 2026
+ 
+ ## Version 1.0
+ 
++### Version 1.0.1
++
++December 16, 2026
++
++`androidx.xr.scenecore:scenecore-*:1.0.1` is released. Version 1.0.1 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/9b00eff832fffc1d21c92cc05e2dc7fc9fad5072..345da02292dfade977ea418b3dead9650f95d4a7/xr/scenecore).
++
++**Bug Fixes**
++
++- Updated `scenecore-spatial-rendering` to `com.google.ar:impress:1.0.1`, which includes the following fixes:
++  - Fixed a crash that could occur when a `CustomMesh` is released before the `MeshEntity` that renders it.
++  - Fixed swapped left and right eye views during top-bottom (`SurfaceEntity.StereoMode.TOP_BOTTOM`) 3D video playback on Spatial API level 4 and above.
++  - Fixed a memory leak where Split Engine renderer connections and context references were retained after session destruction, preventing GPU and DMA-BUF allocations from being reclaimed.
++
+ ### Version 1.0.0
+ 
+ October 21, 2026
