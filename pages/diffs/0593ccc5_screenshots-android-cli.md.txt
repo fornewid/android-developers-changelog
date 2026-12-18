@@ -1,0 +1,58 @@
+diff --git a/docs/google/play/requirements/screenshots-android-cli.md b/docs/google/play/requirements/screenshots-android-cli.md
+index ec4fcac6..3f4b842b 100644
+--- a/docs/google/play/requirements/screenshots-android-cli.md
++++ b/docs/google/play/requirements/screenshots-android-cli.md
+@@ -116,9 +116,8 @@ screenshots captured from the emulator:
+ ## Capture foldable screenshots
+ 
+ Use the `foldable_1_1` and `foldable_4_3` profiles to capture raw UI
+-screenshots across inner and outer screens. Use `adb shell screencap` with
+-`adb shell dumpsys SurfaceFlinger --display-id` to specify the inner or outer
+-screen.
++screenshots across inner and outer screens. When you fold or unfold the
++emulator, `android screen capture` captures the active display by default.
+ 
+ ### Capture 1:1 unfolded and 9:16 folded screenshots
+ 
+@@ -145,7 +144,7 @@ adb shell settings put system fold_lock_behavior_setting stay_awake_on_fold_key
+ # 1:1 unfolded inner display
+ adb emu unfold
+ sleep 2
+-adb shell screencap -d "$(adb shell dumpsys SurfaceFlinger --display-id | awk 'NR==1 {print $2}')" -p > play_screenshots/foldable/foldable_1_1_unfolded.png
++android screen capture --output=play_screenshots/foldable/foldable_1_1_unfolded.png
+ 
+ # Optional: 9:16 folded outer display - this is suitable for uploading to the
+ # Play Console's Phone section so is saved in the phone/ directory.
+@@ -156,7 +155,7 @@ adb shell input keyevent KEYCODE_WAKEUP
+ adb shell wm dismiss-keyguard
+ 
+ sleep 2
+-adb shell screencap -d "$(adb shell dumpsys SurfaceFlinger --display-id | awk 'NR==2 {print $2}')" -p > play_screenshots/phone/phone_9_16_folded_portrait.png
++android screen capture --output=play_screenshots/phone/phone_9_16_folded_portrait.png
+ 
+ android emulator stop foldable_1_1
+ ```
+@@ -182,7 +181,7 @@ adb shell settings put system fold_lock_behavior_setting stay_awake_on_fold_key
+ adb emu unfold
+ adb shell wm user-rotation lock 0
+ sleep 2
+-adb shell screencap -d "$(adb shell dumpsys SurfaceFlinger --display-id | awk 'NR==1 {print $2}')" -p > play_screenshots/foldable/foldable_4_3_unfolded_landscape.png
++android screen capture --output=play_screenshots/foldable/foldable_4_3_unfolded_landscape.png
+ 
+ # 10:16 folded portrait outer display
+ adb emu fold
+@@ -191,12 +190,12 @@ adb emu fold
+ adb shell input keyevent KEYCODE_WAKEUP
+ adb shell wm dismiss-keyguard
+ sleep 2
+-adb shell screencap -d "$(adb shell dumpsys SurfaceFlinger --display-id | awk 'NR==2 {print $2}')" -p > play_screenshots/foldable/foldable_4_3_folded_portrait.png
++android screen capture --output=play_screenshots/foldable/foldable_4_3_folded_portrait.png
+ 
+ # Optional: 16:10 folded landscape outer display
+ adb shell wm user-rotation lock 1
+ sleep 2
+-adb shell screencap -d "$(adb shell dumpsys SurfaceFlinger --display-id | awk 'NR==2 {print $2}')" -p > play_screenshots/foldable/foldable_4_3_folded_landscape.png
++android screen capture --output=play_screenshots/foldable/foldable_4_3_folded_landscape.png
+ 
+ android emulator stop foldable_4_3
+ ```

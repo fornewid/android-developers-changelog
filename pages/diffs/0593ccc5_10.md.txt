@@ -1,0 +1,66 @@
+diff --git a/docs/blog/latest/10.md b/docs/blog/latest/10.md
+index 469148c8..13cc7900 100644
+--- a/docs/blog/latest/10.md
++++ b/docs/blog/latest/10.md
+@@ -9,6 +9,18 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- [![View Ben Weiss's profile](https://developer.android.com/static/blog/assets/1_1_U4_K_Lr4r_A_Kx_Pq0_Crp_L3vr_Q_a4d1920594_2fRTbq.webp)](https://developer.android.com/blog/authors/ben-weiss.md.txt) 17 Nov 2025 17 Nov 2025 ![](https://developer.android.com/static/blog/assets/REDDIT_casestudy01_1_f3fc4706f3_1O096s.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
++
++  ## [How Reddit used the R8 optimizer for high impact performance improvements](https://developer.android.com/blog/posts/how-reddit-used-the-r8-optimizer-for-high-impact-performance-improvements.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/how-reddit-used-the-r8-optimizer-for-high-impact-performance-improvements.md.txt) During their work with the Android Developer Relations team, the engineering team at Reddit used the App Performance Score to evaluate their app.
++  [Ben Weiss](https://developer.android.com/blog/authors/ben-weiss.md.txt) • 4 min read
++- [![View Scott Nien's profile](https://developer.android.com/static/blog/assets/scottnien_c517be4920_ZaWsTm.webp)](https://developer.android.com/blog/authors/scott-nien.md.txt) 13 Nov 2025 13 Nov 2025 ![](https://developer.android.com/static/blog/assets/camera_X1_5_9f8216fa59_Z1up4QS.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Introducing CameraX 1.5: Powerful Video Recording and Pro-level Image Capture](https://developer.android.com/blog/posts/introducing-camera-x-powerful-video-recording-and-pro-level-image-capture.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/introducing-camera-x-powerful-video-recording-and-pro-level-image-capture.md.txt) The CameraX team is thrilled to announce the release of version 1.5! This latest update focuses on bringing professional-grade capabilities to your fingertips while making the camera session easier to configure than ever before.
++  [Scott Nien](https://developer.android.com/blog/authors/scott-nien.md.txt) • 7 min read
+ - [![View Robbie McLachlan's profile](https://developer.android.com/static/blog/assets/Robbie_280bd4586c_Z1oApYQ.webp)](https://developer.android.com/blog/authors/robbie-mclachlan.md.txt) 13 Nov 2025 13 Nov 2025 ![](https://developer.android.com/static/blog/assets/Android_Devs_Google_Devs_Blog_Header_1200x600_79350b0b52_Z16RxqU.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+ 
+   ## [#WeArePlay: Meet the game creators who entertain, inspire and spark imagination](https://developer.android.com/blog/posts/we-are-play-meet-the-game-creators-who-entertain-inspire-and-spark-imagination.md.txt)
+@@ -118,18 +130,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   [arrow_forward](https://developer.android.com/blog/posts/optimizing-performance-for-android-xr-with-unity.md.txt) Samsung Galaxy XR is here, powered by Android XR! This blog post is part of our Android XR Spotlight Week, where we provide resources---blog posts, videos, sample code, and more---all designed to help you learn, build, and prepare your apps for Android XR.
+   [Luke Hopkins](https://developer.android.com/blog/authors/luke-hopkins.md.txt) • 6 min read
+-- [![View Dereck Bridie's profile](https://developer.android.com/static/blog/assets/unnamed_2fdf36b3fa_ZmA5Q1.webp)](https://developer.android.com/blog/authors/dereck-bridie.md.txt) 22 Oct 2025 22 Oct 2025 ![](https://developer.android.com/static/blog/assets/xr_Week6_1e2e4ab4ae_ZeyaAC.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+-
+-  ## [Bringing Androidify to XR with the Jetpack XR SDK](https://developer.android.com/blog/posts/bringing-androidify-to-xr-with-the-jetpack-xr-sdk.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/bringing-androidify-to-xr-with-the-jetpack-xr-sdk.md.txt) Samsung Galaxy XR is here, powered by Android XR! This blog post is part of our Android XR Spotlight Week, where we provide resources---blog posts, videos, sample code, and more---all designed to help you learn, build, and prepare your apps for Android XR.
+-  [Dereck Bridie](https://developer.android.com/blog/authors/dereck-bridie.md.txt) • 9 min read
+-- [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 22 Oct 2025 22 Oct 2025 ![](https://developer.android.com/static/blog/assets/Galaxy_XR_BLOG_341f1e7643_ZX38cG.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Giving your apps a new home on Samsung Galaxy XR, the first device powered by Android XR](https://developer.android.com/blog/posts/giving-your-apps-a-new-home-on-samsung-galaxy-xr-the-first-device-powered-by-android-xr.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/giving-your-apps-a-new-home-on-samsung-galaxy-xr-the-first-device-powered-by-android-xr.md.txt) The first device powered by Android XR is here: engineered by Samsung, Galaxy XR, is available now, putting the possibilities of immersive experiences directly into users' hands.
+-  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) • 3 min read
+ [arrow_back](https://developer.android.com/blog/latest/9.md.txt)
+ 
+ #### Page 10
+@@ -143,10 +143,10 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+ - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+ - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
+-- [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
+ - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+-- [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
+ - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
++- [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
++- [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
+ - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+ - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
+ - [#Intelligent Apps](https://developer.android.com/blog/topics/intelligent-apps.md.txt)
+@@ -155,9 +155,9 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
+ - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
+ - [#Adaptive development](https://developer.android.com/blog/topics/adaptive-development.md.txt)
++- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#R8](https://developer.android.com/blog/topics/r8.md.txt)
+ - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
+-- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#Mobile App Development](https://developer.android.com/blog/topics/mobile-app-development.md.txt)
+ - [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
+ - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)

@@ -1,0 +1,100 @@
+diff --git a/docs/google/play/billing/getting-ready.md b/docs/google/play/billing/getting-ready.md
+index 7396c8a6..ba560439 100644
+--- a/docs/google/play/billing/getting-ready.md
++++ b/docs/google/play/billing/getting-ready.md
+@@ -210,6 +210,11 @@ To start receiving notifications, you must create a [topic](https://cloud.google
+ Play should publish the notifications. To create a topic, follow the
+ instructions in [Create the topic](https://cloud.google.com/pubsub/docs/quickstart-console#create_a_topic).
+ 
++Optionally, you can create a second topic to receive notifications only for
++purchases made by [license testers](https://developer.android.com/google/play/billing/test/setup.md.txt#license-testers). This keeps notifications for test
++purchases out of your production pipeline. If you create a test topic, follow
++the steps in the following sections for that topic as well.
++
+ ### Create a Pub/Sub subscription
+ 
+ To receive messages published to a topic, you must create a Pub/Sub
+@@ -228,7 +233,8 @@ following:
+ ### Grant publish rights on your topic
+ 
+ [Cloud Pub/Sub](https://cloud.google.com/pubsub/) requires that you grant Google Play privileges to publish
+-notifications to your topic.
++notifications to your topic. If you use a separate topic for license test
++purchases, grant these privileges on both topics.
+ 
+ 1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+ 2. Select your project, and then click **Pub/Sub** in the left-hand navigation.
+@@ -253,20 +259,25 @@ To enable Real-time developer notifications for your app, do the following:
+ 
+ 1. Open the [Google Play Console](https://play.google.com/console/).
+ 2. Select your app.
+-3. Go to **Monetize \> Monetization setup**.
++3. Go to **Monetize with Play \> Monetization setup**.
+ 4. Go to the **Real-time developer notifications** section at the top of
+    the page.
+ 
+    ![Real-time developer notifications section in Play Console.](https://developer.android.com/static/images/google/play/billing/rtdn-section.png) **Figure 4.** Real-time developer notifications section.
+ 5. Select **Enable real-time notifications**.
+ 
+-6. In the **Topic name** field, enter the full Cloud Pub/Sub topic name that
+-   you configured earlier. The topic name should be in the format of
++6. Under **Notification content**, choose which notification types you'd like
++   to receive.
++
++   - **Subscriptions and voided purchases only** - receive real-time developer notifications related to subscriptions and voided purchases. You won't receive notifications for one-time product purchases.
++   - **Subscriptions, voided purchases, and all one-time products** - receive notifications for all subscription and voided purchase events. You'll also receive one-time product events, such as `ONE_TIME_PRODUCT_PURCHASED`, `ONE_TIME_PRODUCT_CANCELED`, and `ONE_TIME_PRODUCT_REWARDED`. See [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time.md.txt) to learn more about these events.
++7. In the **Default topic name** field, enter the full Cloud Pub/Sub topic name
++   that you configured earlier. The topic name should be in the format of
+    `projects/{project_id}/topics/{topic_name}` where `project_id` is the
+    unique identifier for your project, and `topic_name` is the name of the
+    topic created earlier.
+ 
+-7. Click **Send Test Message** to send a test message. Performing a test
++8. Click **Send test notification** to send a test message. Performing a test
+    publish helps to ensure that everything is set up and configured properly.
+    If the test publish succeeds, a message is displayed stating that the test
+ 
+@@ -285,19 +296,37 @@ To enable Real-time developer notifications for your app, do the following:
+    correct and that the
+    `google-play-developer-notifications@system.gserviceaccount.com` service
+    account has **Pub/Sub Publisher** access to the topic.
+-8. Choose which notification types you'd like to receive.
++9. Optional: To send notifications for license test purchases to a separate
++   topic, do the following:
++
++   1. Select **Use the dedicated routing topic below for license test
++      purchases**.
++   2. Enter the full name of your test topic, in the same `projects/{project_id}/topics/{topic_name}` format.
++   3. Click the **Send test notification** button next to the test topic field to verify that Google Play can publish to it.
++10. Click **Save changes**.
++
++#### Notification routing for license test purchases
++
++When you set a dedicated topic for license test purchases, Google Play routes
++notifications as follows:
++
++- Notifications for purchases made by [license testers](https://developer.android.com/google/play/billing/test/setup.md.txt#license-testers) with test payment methods go to the test topic.
++- All other notifications go to the default topic, including purchases that license testers make with [real payment methods](https://developer.android.com/google/play/billing/test/regions-and-promos.md.txt#real-fop-testing).
++- If Google Play can't publish to the test topic, for example because of missing permissions, it retries delivery to the test topic. It doesn't send these notifications to the default topic.
+ 
+-   - **Get notifications for subscriptions and all voided purchases** - receive real-time developer notifications related to subscriptions and voided purchases. You won't receive notifications for one-time product purchases.
+-   - **Get all notifications for subscriptions and one-time products** - receive notifications for all subscription and voided purchase events. You'll also receive one-time product events, such as `ONE_TIME_PRODUCT_PURCHASED`, `ONE_TIME_PRODUCT_CANCELED`, and `ONE_TIME_PRODUCT_REWARDED`. See [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time.md.txt) to learn more about these events.
+-9. Click **Save changes**.
++If you don't set a test topic, all notifications go to the default topic and
++don't include the `is_test_purchase` message attribute. When you set a test
++topic, notifications sent to either topic include the `is_test_purchase`
++attribute, which you can use to tell test purchases apart. For details, see the
++[Real-time developer notifications reference guide](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#attributes).
+ 
+ ### Verifying your configuration
+ 
+ To receive Real-time developer notifications, you should create a secure
+ backend server to consume the messages sent to your Cloud Pub/Sub topic.
+ 
+-You can test your configuration by using the **Send Test Message** button in
+-the Google Play Console as described in the previous section. If you
++You can test your configuration by using the **Send test notification** button
++in the Google Play Console as described in the previous section. If you
+ have not configured a backend server to consume notifications, you can use the
+ `gcloud` command line tool to verify the configuration. For instructions on
+ processing messages using `gcloud`, see

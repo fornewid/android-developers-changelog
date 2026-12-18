@@ -1,0 +1,24 @@
+diff --git a/docs/google/play/billing/lifecycle/one-time.md b/docs/google/play/billing/lifecycle/one-time.md
+index 8adaa135..5474475d 100644
+--- a/docs/google/play/billing/lifecycle/one-time.md
++++ b/docs/google/play/billing/lifecycle/one-time.md
+@@ -16,7 +16,7 @@ to be able to handle properly.
+ After the user completes the billing flow, your app can see information about
+ the new purchase in one of the following ways:
+ 
+-- Setup [`Real-time developer notifications`](https://developer.android.com/google/play/billing/getting-ready.md.txt#enable-rtdn "Real-time developer notifications") and enable `Get all notifications for subscriptions and one-time products` to receive updates on the status of purchases.
++- Setup [`Real-time developer notifications`](https://developer.android.com/google/play/billing/getting-ready.md.txt#enable-rtdn "Real-time developer notifications") and enable **Subscriptions, voided purchases, and all one-time products** to receive updates on the status of purchases.
+ - Implement the [`PurchasesUpdatedListener`](https://developer.android.com/reference/com/android/billingclient/api/PurchasesUpdatedListener.md.txt) interface from `BillingClient` to automatically receive purchase updates.
+ - Call the [`BillingClient.queryPurchasesAsync()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#queryPurchasesAsync(com.android.billingclient.api.QueryPurchasesParams,%20com.android.billingclient.api.PurchasesResponseListener)) method.
+ 
+@@ -60,8 +60,8 @@ one-time product purchases in your backend](https://developer.android.com/google
+ 
+ When Google Play grants a one-time product entitlement through Play Games
+ Rewards, it sends a `OneTimeProductNotification` message with the type
+-`ONE_TIME_PRODUCT_REWARDED` if you've selected **Get all notifications for
+-subscriptions and one-time products** in the Google Play Console.
++`ONE_TIME_PRODUCT_REWARDED` if you've selected **Subscriptions, voided
++purchases, and all one-time products** in the Google Play Console.
+ 
+ When your backend receives `ONE_TIME_PRODUCT_REWARDED`, do the following:
+ 

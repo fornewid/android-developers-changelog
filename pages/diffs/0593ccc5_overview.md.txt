@@ -1,0 +1,13 @@
+diff --git a/docs/ai/overview.md b/docs/ai/overview.md
+index d879492e..37b18aae 100644
+--- a/docs/ai/overview.md
++++ b/docs/ai/overview.md
+@@ -82,7 +82,7 @@ compares the capabilities of on-device versus cloud-based models:
+ | **Input type** | - Text - Image - Audio | - Text - Image - Audio - Video |
+ | **Output type** | - Text | - Text - Image - Audio |
+ | **User data sensitivity** | Higher | Lower |
+-| **Models** | - Gemma - Gemini Nano | - Gemini Flash - Gemini Flash Lite - Gemini Pro |
++| **Models** | - Gemma - Gemini Nano | - Gemini 4 Hydrogen - Gemini 3.8 Flash and Gemini 3.5 Flash-Lite - Gemini Nano Banana 3 - Gemini 4 Live |
+ | **Use cases** | - Process short content, for example summarize, proofread, or rewrite a short chat message or email - Describe images - Personalize output for users based on their interests - Handle sensitive user data - Transcribe a short audio clip | - Build a chatbot - Generate images - Translate conversations real-time - In-app photo editing - Multi-agent tasks |
+ 
+ ### On-device models

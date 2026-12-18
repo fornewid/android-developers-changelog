@@ -1,0 +1,136 @@
+diff --git a/docs/games/pgs/integrate-gamestats.md b/docs/games/pgs/integrate-gamestats.md
+index 12751c45..31122e41 100644
+--- a/docs/games/pgs/integrate-gamestats.md
++++ b/docs/games/pgs/integrate-gamestats.md
+@@ -25,6 +25,7 @@ To create an event for a game, complete these steps:
+ 1. In the [Google Play Console](https://play.google.com/console), select a game.
+ 2. In the **Play Games Services - Game Stats** page (**Grow users \> Play Games Services \> Setup and management \> Game Stats** ), select **Add an event \> Create an event**.
+ 3. In the **Create an event** page, complete the form.
++   - If the event represents a completed game loop (such as a match, race, round, or run), select **Add game loop duration** . This adds the `game_loop_duration` property of type `DURATION` to the event so you can configure per-game-loop limits on competitive stats. This option isn't available for the predefined `progressUpdate` event.
+ 4. Click **Save changes**.
+ 
+ ### Import events
+@@ -52,7 +53,8 @@ To create a stat for a game, complete these steps:
+ 1. In the [Google Play Console](https://play.google.com/console), select a game.
+ 2. In the **Play Games Services - Game Stats** page (**Grow users \> Play Games Services \> Setup and management \> Game Stats** ), select **Add a stat \> Create a stat**.
+ 3. In the **Create a stat** page, complete the form.
+-4. Click **Save changes**.
++   - If you mark a numeric stat (`INT64`, `DOUBLE`, or `DURATION`) as competitive, see [Competitive stats limits](https://developer.android.com/games/pgs/gamestats.md.txt#competitive-stat-limits).
++4. Click **Save as draft**.
+ 5. After you create a stat, publish your game.
+ 
+ ### Import stats
+@@ -114,21 +116,24 @@ To publish, follow these steps:
+ 
+ ## Edit Game Stats
+ 
+-If you already have existing Game Stats and want to edit:
++If you have existing Game Stats that you want to edit, complete these steps:
+ 
+ 1. In the [Google Play Console](https://play.google.com/console), select a game.
+-2. Go to **Play Games Services - Game Stats** page (**Grow users \> Play Games Services \> Setup and management \> Game Stats**).
++2. Go to the **Play Games Services \> Game Stats** page (**Grow users \> Play Games Services \> Setup and management \> Game Stats**).
+ 3. To edit an **Event** :
+    1. In the **Events configuration** section, select an event.
+-   2. You can add or delete **Event properties** .
+-      - You cannot edit the **Event Name**.
++   2. Add or delete **Event properties** , or select **Add game loop duration** to mark a custom event as a game loop event by adding the `game_loop_duration` (`DURATION`) property.
++      - You can't edit the **Event Name**. You cannot delete a published event.
++      - After a game loop event is published, you can't remove `game_loop_duration` or revert it to a regular event.
++      - If you convert an existing event with published competitive stats into a game loop event, all the competitive stats move back to draft state until you explicitly enable or disable game loop limits on each stat and republish.
+    3. Click **Save changes**.
+ 4. To edit a **Stat** :
+    1. In the **Game Stats configuration** section, select a stat.
+-   2. You can edit the **Stat name** , **Stat description** , and **Icon file
+-      name** fields.
+-      - You cannot edit the **Stat ID** , **Progression direction** . **Stat unit** , and **Associated event details**.
+-   3. Click **Save changes**.
++   2. Edit the supported fields:
++      - **Display metadata** : You can edit **Stat name** , **Stat description** , and **Stat icon**.
++      - **Competitive configuration** : For competitive stats, see [Competitive stats limits](https://developer.android.com/games/pgs/gamestats.md.txt#competitive-stat-limits).
++      - **Read-only fields** : You can't edit **Stat ID** , **Progression direction** , **Stat unit** , or **Associated event details**.
++   3. Click **Save as draft**.
+ 5. In the **Play Games Services - Game Stats** page, the edited stat is in the **Available to testers** status.
+ 6. After you test the stat, click **Review and publish**. This republishes your game, along with all your updated stats.
+ 
+@@ -169,8 +174,8 @@ These fields are described in the following table:
+ | CSV column headers | Required or Optional | Accepted values |
+ |---|---|---|
+ | Event Name | Required | Maximum of 50 characters Must consist only of letters, numbers, and underscores. If the special event name `progressUpdate` is used, it must include a property named `currentProgress` of type INT64 or STRING. |
+-| Property Name | Required | Maximum of 50 characters Must consist only of letters, numbers, and underscores. **Unique per Event:** Property names must be unique within the same event. **Don't use the following reserved keywords:** `id`, `count`, `key`, `value`, `where`, `from`, `and`, `or`, `true`, or `false`. |
+-| Property Type | Required | Case-sensitive enum string matching one of the supported data types: `INT64`, `DOUBLE`, `STRING`, `BOOL` |
++| Property Name | Required | Maximum of 50 characters Must consist only of letters, numbers, and underscores. **Unique per Event:** Property names must be unique within the same event. **Don't use the following reserved keywords:** `id`, `count`, `key`, `value`, `where`, `from`, `and`, `or`, `true`, or `false`. **Game loop events** : Include a property named `game_loop_duration` with type `DURATION` to mark an event as a game loop event. You can't add `game_loop_duration` to the predefined `progressUpdate` event. |
++| Property Type | Required | Case-sensitive enum string matching one of the supported data types: `INT64`, `DOUBLE`, `STRING`, `BOOL`, `DURATION`. |
+ 
+ PlayerGameEvent.csv file requirements:
+ 
+@@ -185,6 +190,7 @@ PlayerGameEvent.csv file requirements:
+ | matchCompleted | kills | INT64 |
+ | matchCompleted | isWinner | BOOL |
+ | matchCompleted | matchType | STRING |
++| matchCompleted | game_loop_duration | DURATION |
+ | itemCollected | coinsAmount | INT64 |
+ | itemCollected | weaponType | STRING |
+ | progressUpdate | currentProgress | INT64 |
+@@ -216,10 +222,15 @@ The ZIP file must meet the following requirements:
+ 
+ ### RepetitiveStatsConfig.csv format
+ 
+-The CSV contains declared event and its properties as comma separated values in
+-the following order:
++Play Console matches columns in `RepetitiveStatsConfig.csv` by header name
++(case-insensitive, trimmed whitespace) rather than fixed position. Include all
++required headers; optional headers (`Unit`, `Format`, `Rate Unit`,
++`Game Loop Limits`, `Min Per Game Loop`, and `Max Per Game Loop`) can appear in
++any order or be omitted when not needed.
++
++The default template uses the following header order:
+ 
+-    Stat Id,Event Name,Event Property Name,Aggregation Type,Stat Display Name,Stat Description,Filter Property,Filter Operator,Filter Value,Is Competitive,Min limit,Max limit,Icon File Name,Good value direction,Unit
++    Stat Id,Event Name,Event Property Name,Aggregation Type,Stat Display Name,Stat Description,Filter Property,Filter Operator,Filter Value,Is Competitive,Min limit,Max limit,Icon File Name,Good value direction,Unit,Format,Rate Unit,Game Loop Limits,Min Per Game Loop,Max Per Game Loop
+ 
+ These fields are described in the following table:
+ 
+@@ -231,27 +242,32 @@ These fields are described in the following table:
+ | Event Property Name | Required | Maximum of 50 characters |
+ | Stat Display Name | Required | Maximum of 50 characters Default display name for the stat (default locale). Must be unique across stats. |
+ | Stat Description | Required | Maximum of 500 characters Default description for the stat. |
+-| Aggregation Type | Required | Maximum of 50 characters SUM, MAX, MIN, COUNT. |
++| Aggregation Type | Required | Maximum of 50 characters `SUM`, `MAX`, `MIN`, `COUNT`. |
+ | Filter Property | Optional | Maximum of 50 characters Must be a Property Name defined in the [PlayerGameEvent.csv](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#player-game-event-format). |
+ | Filter Operator | Optional | `=, !=, >, <, >=, <=` Filter comparison operators. |
+ | Filter Value | Optional | Compared with the Filter Property. Filter value must be `INT64, DOUBLE, BOOL, STRING`. |
+-| Is Competitive | Required | `true, false` |
+-| Min limit | Required when Is Competitive is true | Minimum allowable score for competitive stats. |
+-| Max limit | Required when Is Competitive is true | Maximum allowable score for competitive stats. |
++| Is Competitive | Required | `true` or `false`. Only stats backed by numeric properties (`INT64`, `DOUBLE`, or `DURATION`) can be set to `true`. After a competitive stat is published, you can't change it back to `false`. |
++| Min limit | Required when `Is Competitive` is `true` | Finite number specifying the minimum genuine gameplay limit for a competitive stat. Must be strictly less than `Max limit`. For `DURATION` properties, enter this value in seconds, regardless of the configured `Unit`. Leave blank when `Is Competitive` is `false`. |
++| Max limit | Required when `Is Competitive` is `true` | Finite number specifying the maximum genuine gameplay limit for a competitive stat. Must be strictly greater than `Min limit`. For `DURATION` properties, enter this value in seconds, regardless of the configured `Unit`. Leave blank when `Is Competitive` is `false`. |
+ | Icon File Name | Required | Filename of the icon image included in the root of the ZIP file. Can't conflict with icon file names used in repetitive stats. |
+ | Good value direction | Required | Specifies whether higher values `INCREASING` or lower values `DECREASING` are better. |
+ | Unit | Optional | Unit of measurement for raw numerical or duration values. For example, KILOMETER, SECOND, PERCENTAGE, UNITLESS. |
++| Format | Optional (required for `DURATION` properties) | Display format category for `DURATION` stats. Only applicable for `DURATION`, leave blank for all other property types. For more information, see [Unit specification](https://developer.android.com/games/pgs/integrate-gamestats.md.txt#unit-format-spec). |
++| Rate Unit | Optional column; required when column is present and `Is Competitive` is `true` | Case-insensitive unit used to evaluate genuine gameplay limits: - `PER_SECOND` or `PER_HOUR` for `SUM` and `COUNT` aggregations. - `ABSOLUTE` for `MAX` and `MIN` aggregations (bounds the value of a single genuine update rather than a rate over time). Leave blank when `Is Competitive` is `false`. Legacy CSV files that omit the `Rate Unit` column remain valid: `MAX` and `MIN` stats default to `ABSOLUTE`, and `SUM` and `COUNT` stats default to `PER_HOUR`. |
++| Game Loop Limits | Optional column; required when `Is Competitive` is `true` and the event is a game loop event | `true` or `false`, indicating whether to enforce per-game-loop limits for a competitive stat on a game loop event. Leave blank when `Is Competitive` is `false` or when the referenced event isn't a game loop event. |
++| Min Per Game Loop | Optional column; required when `Game Loop Limits` is `true` | Finite number specifying the minimum genuine change allowed in a single game loop. Must be strictly less than `Max Per Game Loop`. For `DURATION` properties, enter this value in seconds, regardless of the configured `Unit`. Leave blank when `Game Loop Limits` is `false` or blank. |
++| Max Per Game Loop | Optional column; required when `Game Loop Limits` is `true` | Finite number specifying the maximum genuine change allowed in a single game loop. Must be strictly greater than `Min Per Game Loop`. For `DURATION` properties, enter this value in seconds, regardless of the configured `Unit`. Leave blank when `Game Loop Limits` is `false` or blank. |
+ 
+ In case you don't want to use the filter condition, keep the cell as blank.
+ 
+ ##### Example table
+ 
+-| Stat ID | Event Name | Property Name | Aggregation | Stat Display Name | Stat Description | Filter Property (optional) | Filter Operator (optional) | Filter Value (optional) | Is Competitive | minLimit | maxLimit | Icon filename | Good value direction | unit |
+-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+-| 1 | matchCompleted | duration | MAX | Longest Match Survival | This denotes the survival time of a player in any match | isWinner | = | TRUE | TRUE | 0 | 50 | stat1.png | Decreasing | seconds |
+-| 2 | matchCompleted | isWinner | COUNT | Matches Won | This denotes the number of matches a player has won | isWinner | = | TRUE | TRUE | 0 | 50 | stat3.png | Increasing |   |
+-| 3 | matchCompleted | kills | SUM | 1-on-1 match kills | Number of kills made across 1-on-1 matches | matchType | = | "1-on-1" | FALSE |   |   | stat4.png | Increasing |   |
+-| 4 | itemCollected | coinsAmount | SUM | Total Gold Collected | Player collects coins while playing in a match | weaponType | = | "sword" | FALSE |   |   | stat2.png | Increasing |   |
++| Stat Id | Event Name | Event Property Name | Aggregation Type | Stat Display Name | Stat Description | Filter Property | Filter Operator | Filter Value | Is Competitive | Min limit | Max limit | Icon File Name | Good value direction | Unit | Format | Rate Unit | Game Loop Limits | Min Per Game Loop | Max Per Game Loop |
++|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
++| 1 | matchCompleted | game_loop_duration | MAX | Longest Match Survival | This denotes the survival time of a player in any match | isWinner | = | TRUE | TRUE | 0 | 3600 | stat1.png | INCREASING | SECOND | UNIT_BASED | ABSOLUTE | FALSE |   |   |
++| 2 | matchCompleted | kills | COUNT | Matches Won | This denotes the number of matches a player has won | isWinner | = | TRUE | TRUE | 0 | 20 | stat3.png | INCREASING |   |   | PER_HOUR | TRUE | 0 | 1 |
++| 3 | matchCompleted | kills | SUM | 1-on-1 match kills | Number of kills made across 1-on-1 matches | matchType | = | "1-on-1" | FALSE |   |   | stat4.png | INCREASING |   |   |   |   |   |   |
++| 4 | itemCollected | coinsAmount | SUM | Total Gold Collected | Player collects coins while playing in a match | weaponType | = | "sword" | TRUE | 0 | 50 | stat2.png | INCREASING |   |   | PER_SECOND |   |   |   |
+ 
+ ### ProgressionStatConfig.csv format
+ 

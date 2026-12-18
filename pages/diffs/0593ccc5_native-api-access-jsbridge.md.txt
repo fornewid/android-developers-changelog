@@ -1,0 +1,129 @@
+diff --git a/docs/develop/ui/views/layout/webapps/native-api-access-jsbridge.md b/docs/develop/ui/views/layout/webapps/native-api-access-jsbridge.md
+index 9aee1e05..dd1348e5 100644
+--- a/docs/develop/ui/views/layout/webapps/native-api-access-jsbridge.md
++++ b/docs/develop/ui/views/layout/webapps/native-api-access-jsbridge.md
+@@ -25,6 +25,11 @@ following are some examples:
+ - **Data persistence**: Accessing local encrypted databases or shared preferences.
+ - **Large data transfers**: Passing media files or complex data structures between the app and the web renderer.
+ 
++Use a bridge only for capabilities that the web platform doesn't provide. If a
++standard web API meets your need, use that API in your web content instead. Each
++message type that you add to a bridge is more surface area that you must secure,
++test, and keep compatible.
++
+ ## Communication mechanisms
+ 
+ Android offers three primary generations of APIs to establish a native bridge.
+@@ -99,6 +104,13 @@ more complicated data structures, such as, JSON objects, you must serialize this
+ to one of those formats and then deserialize on the other side to reconstruct
+ the data structure.
+ 
++**Fallback** : If the `WebViewFeature.WEB_MESSAGE_LISTENER` feature isn't
++supported (for example, on WebView versions lower than 82), the WebView doesn't
++inject the JavaScript object. Handle the missing bridge on both sides:
++
++- **In your app**: Load a version of the experience that works without the bridge, or tell the user that the feature isn't available on their device.
++- **In your web content** : Before you use the injected object, check that it exists, such as with `if (window.myObject)`. If the object is missing, hide or turn off the features that need the app. With this check, the same web content also works when it's loaded outside of your app, such as in a browser.
++
+ **Usage example**:
+ 
+ To understand the full sequence of a bidirectional message exchange, the events
+@@ -158,10 +170,10 @@ myObject.postMessage("Hello world!");
+ Android introduced this to provide an asynchronous, messaging-based alternative
+ similar to the web's `window.postMessage`.
+ 
+-**How it works** : The app uses [`WebViewCompat.postWebMessage`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#postWebMessage(android.webkit.WebView,androidx.webkit.WebMessageCompat,android.net.Uri)) to send a payload
+-to the web page's main frame. To establish a bidirectional communication
+-channel, you can create a [`WebMessageChannel`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#createWebMessageChannel(android.webkit.WebView)) and pass one of its
+-ports with the message to the web content.
++**How it works** : The app uses [`WebViewCompat.postWebMessage`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#postWebMessage(android.webkit.WebView,androidx.webkit.WebMessageCompat,android.net.Uri)) to send a
++payload to the web page's main frame. To establish a bidirectional communication
++channel, you can create a [`WebMessageChannel`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#createWebMessageChannel(android.webkit.WebView)) and pass one of its ports
++with the message to the web content.
+ 
+ **Characteristics**:
+ 
+@@ -183,8 +195,8 @@ The oldest method involves injecting a native object instance directly into the
+ WebView.
+ 
+ **How it works** : You define a Kotlin or Java class, annotate the allowed
+-methods with [`@JavascriptInterface`](https://developer.android.com/reference/android/webkit/JavascriptInterface.md.txt), and add an instance of the class to the
+-WebView using [`addJavascriptInterface(Object, String)`](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,java.lang.String)).
++methods with [`@JavascriptInterface`](https://developer.android.com/reference/android/webkit/JavascriptInterface.md.txt), and add an instance of the class to
++the WebView using [`addJavascriptInterface(Object, String)`](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,java.lang.String)).
+ 
+ **Characteristics**:
+ 
+@@ -278,6 +290,72 @@ bridge implementation mechanisms:
+ | Minimum WebView version | Version 82 (and Jetpack Webkit 1.3.0) | Version 45 (and Jetpack Webkit 1.1.0) | All versions |
+ | Recommended | Yes | No | No |
+ 
++## Manage the bridge lifecycle
++
++A listener that you register with `addWebMessageListener` belongs to one
++`WebView` instance:
++
++- **When you destroy the WebView** : A listener callback can still run after you call [`destroy`](https://developer.android.com/reference/android/webkit/WebView.md.txt#destroy()) if the message arrived before the call. A callback can also arrive late in cases that your app can't detect, such as when the renderer process has exited but `onRenderProcessGone` hasn't run yet, or when the page that sent the message has already navigated away. Whether a late message matters depends on what your app does with the message. For example, an app might still process a late message to avoid losing user data.
++- **When the renderer process exits** : You must destroy the `WebView` and create an instance to replace it, as described in [Handle WebView
++  termination](https://developer.android.com/develop/ui/views/layout/webapps/handle-termination). The replacement instance has no listener. Call `addWebMessageListener` on the replacement instance before you load the page.
++
++The following example shows one way to ignore late messages in a class that
++stays alive after it destroys its `WebView`. It applies only to messages that
++arrive after the app's own `destroy` call, and it isn't suitable for apps that
++need to process late messages:
++
++### Kotlin
++
++```kotlin
++private var webView: WebView? = null
++private var replyProxy: JavaScriptReplyProxy? = null
++
++private val listener =
++    WebViewCompat.WebMessageListener { view, _, _, _, proxy ->
++        if (view !== webView) return@WebMessageListener
++        replyProxy = proxy
++        // Handle the message.
++    }
++
++private fun destroyWebView() {
++    val current = webView ?: return
++    webView = null
++    replyProxy = null
++    current.destroy()
++}
++```
++
++### Java
++
++```java
++private WebView webView;
++private JavaScriptReplyProxy replyProxy;
++
++private final WebViewCompat.WebMessageListener listener =
++    (view, message, sourceOrigin, isMainFrame, proxy) -> {
++        if (view != webView) {
++            return;
++        }
++        replyProxy = proxy;
++        // Handle the message.
++    };
++
++private void destroyWebView() {
++    if (webView == null) {
++        return;
++    }
++    WebView current = webView;
++    webView = null;
++    replyProxy = null;
++    current.destroy();
++}
++```
++
++Key points about the code:
++
++- The listener compares the `view` argument with the `WebView` that the class holds, and returns early when they differ.
++- `destroyWebView` clears the `webView` and `replyProxy` references before it calls `destroy`, so the comparison fails for a late callback.
++
+ ## Handle large data transfers
+ 
+ You must manage memory carefully when transferring large payloads, such as

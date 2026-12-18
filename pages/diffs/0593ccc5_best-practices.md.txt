@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/views/layout/webapps/best-practices.md b/docs/develop/ui/views/layout/webapps/best-practices.md
+index 8991d12f..68f62ec2 100644
+--- a/docs/develop/ui/views/layout/webapps/best-practices.md
++++ b/docs/develop/ui/views/layout/webapps/best-practices.md
+@@ -58,6 +58,8 @@ most effective web application for Android and other mobile devices.
+ 8. **Manage saved state and avoid transaction limits.** If you save your `WebView` state during lifecycle events using `saveState(Bundle)`, enforce payload size limits using [`WebViewCompat.saveState()`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#saveState(android.webkit.WebView,android.os.Bundle,int)) to avoid exceeding Android's 1MB `savedInstanceState` limit. For more information, see [Manage
+    WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state).
+ 9. **Optimize network connections and page loading with speculative loading APIs.** To reduce navigation latency, use Jetpack Webkit APIs to prepare network connections and content in advance. Call [`Profile.preferQuicFor`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#quic-hints) to pre-populate HTTP/3 over QUIC support so WebView can use QUIC immediately on the first connection, and use [`Profile.preconnect`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#preconnect-origins) to pre-warm network sockets. When destination URLs are known or likely, use [`Profile.prefetchUrlAsync`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#prefetching-content) or [`WebViewCompat.prerenderUrlAsync`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#prerendering-pages) to fetch or render pages in the background. For more information, read [Speculative loading in WebView](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt).
++10. **Restrict your JavaScript bridge to trusted origins.** If your web content needs to call your app's code, [`WebViewCompat.addWebMessageListener`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#addWebMessageListener(android.webkit.WebView,java.lang.String,java.util.Set%3Cjava.lang.String%3E,androidx.webkit.WebViewCompat.WebMessageListener)) is the recommended approach, because it requires you to explicitly register a set of allowed origins, unlike `addJavascriptInterface`. For more information, see [Access native APIs with
++    JavaScript bridge](https://developer.android.com/develop/ui/views/layout/webapps/native-api-access-jsbridge).
+ 
+ ## Additional resources
+ 

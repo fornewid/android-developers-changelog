@@ -1,0 +1,44 @@
+diff --git a/docs/games/playgames/development-update.md b/docs/games/playgames/development-update.md
+index e4983b50..e12c37dc 100644
+--- a/docs/games/playgames/development-update.md
++++ b/docs/games/playgames/development-update.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/development-update
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/games/llms.txt
++
+ This guide describes how to update your game after it has been approved to
+ upload to the production track. It lists items to verify before updating your
+ game and publishing tasks to perform on new versions.
+@@ -21,13 +23,13 @@ scenarios:
+   their Google Play Games on PC version after they update the mobile version
+   and/or server's configurations, which causes the server to reject requests for
+   the outdated Google Play Games on PC version.
+-- Use the [link to Google Play](https://developer.android.com/distribute/marketing-tools/linking-to-google-play#OpeningDetails)
++- Use the [link to Google Play](https://developer.android.com/distribute/marketing-tools/linking-to-google-play.md.txt#OpeningDetails)
+   for downloading a new update.
+ 
+   The link on Google Play Games on PC is the same as on mobile. A common
+   mistake in this scenario is that developers use a different link for
+   mobile when they detect the game is running in an emulator. You can
+-  [detect Google Play Games on PC](https://developer.android.com/games/playgames/pc-compatibility#detect-hpe) and then use
++  [detect Google Play Games on PC](https://developer.android.com/games/playgames/pc-compatibility.md.txt#detect-hpe) and then use
+   the correct link.
+ 
+ ## Pre-submit checklist
+@@ -37,12 +39,12 @@ update.
+ 
+ ### Mobile checklist
+ 
+-- [Evaluate your game against the continuity requirements](https://developer.android.com/games/guidelines#cloud-save).
++- [Evaluate your game against the continuity requirements](https://developer.android.com/games/guidelines.md.txt#cloud-save).
+ 
+ ### Google Play Games on PC checklist
+ 
+ - New features are shipped simultaneously with the mobile version.
+-- Verify the [Google Play Games on PC requirements checklist](https://developer.android.com/games/playgames/start#requirements-checklist).
++- Verify the [Google Play Games on PC requirements checklist](https://developer.android.com/games/playgames/start.md.txt#requirements-checklist).
+ 
+ ## Publishing flows
+ 

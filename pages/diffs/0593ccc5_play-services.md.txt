@@ -1,0 +1,12 @@
+diff --git a/docs/agents/skills/device-ai/litert/litert-runtime/references/play-services.md b/docs/agents/skills/device-ai/litert/litert-runtime/references/play-services.md
+index 78c9f2b5..29d7ba4b 100644
+--- a/docs/agents/skills/device-ai/litert/litert-runtime/references/play-services.md
++++ b/docs/agents/skills/device-ai/litert/litert-runtime/references/play-services.md
+@@ -135,6 +135,7 @@ val environment = try {
+     _uiState.value = UiState(error = e.message)
+     return@launch
+ }
++if (classifier != null) return@launch
+ classifier = Classifier(appContext, preferred, environment)
+ ```
+ 

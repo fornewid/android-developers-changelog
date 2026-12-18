@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/compose/modifiers.md b/docs/develop/ui/compose/modifiers.md
+index 1876043c..2eecf39a 100644
+--- a/docs/develop/ui/compose/modifiers.md
++++ b/docs/develop/ui/compose/modifiers.md
+@@ -274,7 +274,7 @@ The `offset` modifier provides two overloads - [`offset`](https://developer.andr
+ offsets as parameters and [`offset`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/offset.modifier.md.txt#(androidx.compose.ui.Modifier).offset(kotlin.Function1)) that takes in a lambda.
+ For more in depth information on when to use each of these and how to optimize
+ for performance, read through the
+-[Compose performance - Defer reads as long as possible](https://developer.android.com/develop/ui/compose/performance.md.txt#defer-reads) section.
++[Compose performance - Defer reads as long as possible](https://developer.android.com/develop/ui/compose/performance/bestpractices.md.txt#defer-reads) section.
+ 
+ ## Scope safety in Compose
+ 

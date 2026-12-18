@@ -1,0 +1,58 @@
+diff --git a/docs/develop/xr/jetpack-xr-sdk/glasses/camera.md b/docs/develop/xr/jetpack-xr-sdk/glasses/camera.md
+index 73bf7cd7..2d225bab 100644
+--- a/docs/develop/xr/jetpack-xr-sdk/glasses/camera.md
++++ b/docs/develop/xr/jetpack-xr-sdk/glasses/camera.md
+@@ -178,6 +178,9 @@ fun bindGlassesImageCapture(
+ 
+ <br />
+ 
++> [!NOTE]
++> **Note:** For brevity, this snippet omits [`setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageCapture.Builder.md.txt#setTargetRotation(int)) on `ImageCapture.Builder`. In production apps, call `.setTargetRotation(Surface.ROTATION_0)` on `ImageCapture.Builder`, `ImageAnalysis.Builder`, and `VideoCapture.Builder` to keep camera rotation independent of the host phone's display rotation. For more information, see the section about [handling camera sensor orientation](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera.md.txt#sensor-orientation).
++
+ ### Key points about the code
+ 
+ - **Per-device `LifecycleCameraProvider`** : Use `LifecycleCameraProvider.createInstance` to create an isolated camera provider scoped to the active projected context. Don't use [`ProcessCameraProvider.getInstance`](https://developer.android.com/reference/kotlin/androidx/camera/lifecycle/ProcessCameraProvider.md.txt#getInstance(android.content.Context)), because its process-wide singleton stays pinned to its initial context and breaks across glasses reconnects. Because the projected context's `deviceId` can change when the glasses disconnect and reconnect while your app process stays alive, creating a per-device provider ensures CameraX binds to the active, connected device.
+@@ -304,6 +307,9 @@ return analysisBuilder.build()
+ This example shows configuration for both `VideoCapture` and `ImageAnalysis`,
+ but you can implement whichever use cases your app supports.
+ 
++> [!NOTE]
++> **Note:** For brevity, this snippet omits [`ImageAnalysis.Builder.setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetRotation(int)) and [`VideoCapture.Builder.setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/video/VideoCapture.Builder.md.txt#setTargetRotation(int)). In production apps, call `.setTargetRotation(Surface.ROTATION_0)` on `ImageAnalysis.Builder`, `ImageCapture.Builder`, and `VideoCapture.Builder` to keep camera rotation and recorded video orientation independent of the host phone's display rotation. For more information, see the section about [handling camera sensor orientation](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera.md.txt#sensor-orientation).
++
+ ### Understand how the stream behaves
+ 
+ Keep the following system behaviors in mind while working with capture streams:
+@@ -316,8 +322,30 @@ Keep the following system behaviors in mind while working with capture streams:
+ > [!IMPORTANT]
+ > **Important:** Because of a known issue where the camera stream is interrupted without phone camera permissions, request phone camera permissions in addition to the glasses' permissions.
+ 
++## Handle camera sensor orientation
++
++Camera sensor orientation varies across intelligent eyewear models. Glasses
++report [`CameraCharacteristics.SENSOR_ORIENTATION`](https://developer.android.com/reference/kotlin/android/hardware/camera2/CameraCharacteristics.md.txt#SENSOR_ORIENTATION:android.hardware.camera2.CameraCharacteristics.Key) (`0`, `90`, `180`, or
++`270` degrees) relative to the wearer's upright point of view, and CameraX
++exposes the clockwise rotation needed to make each frame upright through
++[`imageProxy.imageInfo.rotationDegrees`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageInfo.md.txt#getRotationDegrees()) (or EXIF metadata for saved
++images).
++
++Keep the following guidelines in mind when processing frames or photos from
++glasses:
++
++- **Pin target rotation to `Surface.ROTATION_0`** : Call [`ImageAnalysis.Builder.setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetRotation(int)), [`ImageCapture.Builder.setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageCapture.Builder.md.txt#setTargetRotation(int)), and [`VideoCapture.Builder.setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/video/VideoCapture.Builder.md.txt#setTargetRotation(int)). By default, CameraX derives a use case's target rotation from the host phone's largest display---even when initialized with a [projected context](https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md.txt)---causing `imageProxy.imageInfo.rotationDegrees`, saved EXIF rotation metadata, and recorded video rotation metadata to vary with the phone's orientation. Pinning target rotation to [`Surface.ROTATION_0`](https://developer.android.com/reference/kotlin/android/view/Surface.md.txt#ROTATION_0:kotlin.Int) keeps glasses camera output decoupled from phone rotation.
++- **Read rotation dynamically** : Never hardcode rotation angles for a device model, and don't infer the glasses' camera rotation from the host phone's [`Display.getRotation`](https://developer.android.com/reference/kotlin/android/view/Display.md.txt#getRotation())---the camera is fixed to the eyewear, not the phone.
++- **Keep `ImageAnalysis` buffers unrotated when possible** : By default, CameraX delivers buffers in raw sensor orientation. Pass `imageProxy.imageInfo.rotationDegrees` directly to vision frameworks such as ML Kit, or rotate only when building an upright `Bitmap` (swapping width and height for `90` or `270` degrees). If your analyzer requires already rotated pixel buffers, call [`setOutputImageRotationEnabled`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis.Builder.md.txt#setOutputImageRotationEnabled(boolean)) with `true` (note that `imageProxy.imageInfo.rotationDegrees` then always returns `0`).
++- **Map upright coordinates back to raw sensor space for cropping** : `SENSOR_INFO_ACTIVE_ARRAY_SIZE` and `SCALER_CROP_REGION` remain in raw sensor coordinates, so inverse-rotate upright detection boxes before computing a crop region. Because `imageProxy.imageInfo.rotationDegrees` always returns `0` when `setOutputImageRotationEnabled(true)` is enabled, read [`camera.cameraInfo.sensorRotationDegrees`](https://developer.android.com/reference/kotlin/androidx/camera/core/CameraInfo.md.txt#getSensorRotationDegrees()) or invert [`imageProxy.imageInfo.sensorToBufferTransformMatrix`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageInfo.md.txt#getSensorToBufferTransformMatrix()) instead of reading `imageInfo.rotationDegrees`. For more information, see [Crop the camera sensor on intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera-crop.md.txt).
++
++For more information about how CameraX and Android handle sensor orientation
++across form factors, see [CameraX use case rotations](https://developer.android.com/media/camera/camerax/orientation-rotation.md.txt), [Image analysis
++rotation](https://developer.android.com/media/camera/camerax/analyze#image-rotation), and [Camera preview orientation](https://developer.android.com/media/camera/camera2/camera-preview.md.txt#camera_orientation).
++
+ ## Additional resources
+ 
+ - [Crop the camera sensor on intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera-crop.md.txt)
+ - [Use a projected context to access hardware on intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context.md.txt)
+-- [Request hardware permissions for intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions.md.txt)
+\ No newline at end of file
++- [Request hardware permissions for intelligent eyewear](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions.md.txt)
++- [CameraX use case rotations](https://developer.android.com/media/camera/camerax/orientation-rotation.md.txt)
+\ No newline at end of file

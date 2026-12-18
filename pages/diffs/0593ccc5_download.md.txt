@@ -1,0 +1,338 @@
+diff --git a/docs/about/versions/18/download.md b/docs/about/versions/18/download.md
+index ffdd4eed..a270c612 100644
+--- a/docs/about/versions/18/download.md
++++ b/docs/about/versions/18/download.md
+@@ -63,7 +63,7 @@ documentation](https://source.android.com/setup/contribute/flash).
+ 
+ Connect your device over USB, then navigate to Android Flash Tool using the
+ following link and follow the onscreen guidance:
+-<https://flash.android.com/preview/daifuku-beta1>.
++<https://flash.android.com/preview/daifuku-beta2>.
+ 
+ ## Flash your device manually
+ 
+@@ -84,36 +84,36 @@ time.
+ ### Device factory images
+ 
+ |---|---|
+-| **Release date** | December 3, 2026 |
+-| **Builds** | DP21.261120.006 |
++| **Release date** | December 17, 2026 |
++| **Builds** | DP21.261204.009 |
+ | **Emulator support** | x86 (64-bit), ARM (v8-A) |
+-| **Security patch level** | 2026-11-05 |
++| **Security patch level** | 2026-12-05 |
+ | **Google Play services** | 26.41.31 |
+ 
+ | Device | Download Link and SHA-256 Checksum |
+ |---|---|
+-| Pixel 7 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="panther" data-modal-dialog-id="panther_factory_zip">panther_beta-dp21.261120.006-factory-eb8b517a.zip</button> `eb8b517ac99aacaa0f795f8c49eef8c68ab55d9cb12bd195723a9905812cddb9` |
+-| Pixel 7 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="cheetah" data-modal-dialog-id="cheetah_factory_zip">cheetah_beta-dp21.261120.006-factory-9fb2a325.zip</button> `9fb2a3252bf574d34b1ce7c9e0443839a660dd8fb76db63285210d4a0f5f4d84` |
+-| Pixel 7a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="lynx" data-modal-dialog-id="lynx_factory_zip">lynx_beta-dp21.261120.006-factory-79034124.zip</button> `79034124eebd0beae09dd706ce2e3d0bc1179dbb65fce38abd818fb7e906d85f` |
+-| Pixel Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="felix" data-modal-dialog-id="felix_factory_zip">felix_beta-dp21.261120.006-factory-fba7ef57.zip</button> `fba7ef571b6fea1210dd4f62524267cb7b54e1d698a8bbf31da48d8b0eceb15d` |
+-| Pixel Tablet | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="tangorpro" data-modal-dialog-id="tangorpro_factory_zip">tangorpro_beta-dp21.261120.006-factory-5a3ee1b7.zip</button> `5a3ee1b784302df2419223791de8e66fbfb1ddc9887420291a0e1ae079041154` |
+-| Pixel 8 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="shiba" data-modal-dialog-id="shiba_factory_zip">shiba_beta-dp21.261120.006-factory-9cdc6028.zip</button> `9cdc6028959edf6ee773f7a0a3c657a2ad4312718c2483aa44b779b68c23e3b5` |
+-| Pixel 8 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="husky" data-modal-dialog-id="husky_factory_zip">husky_beta-dp21.261120.006-factory-0ac4da69.zip</button> `0ac4da699498973ad529e0468d3ecf2352a92d8230431dc7fb85d8b5ea239a20` |
+-| Pixel 8a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="akita" data-modal-dialog-id="akita_factory_zip">akita_beta-dp21.261120.006-factory-48d4dbee.zip</button> `48d4dbeefe96abf1b09f077fd7f79d627d400587ca1cbe802e58743b641f5d9c` |
+-| Pixel 9 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="tokay" data-modal-dialog-id="tokay_factory_zip">tokay_beta-dp21.261120.006-factory-96025d2e.zip</button> `96025d2eedccb28c10e35a741bdd7f790e75e9e43275eecd1277125fb740cb65` |
+-| Pixel 9 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="caiman" data-modal-dialog-id="caiman_factory_zip">caiman_beta-dp21.261120.006-factory-49070af1.zip</button> `49070af1b480d5535201bbd1a18abcdbe0fd407d3359afde8b84b7f2cae59a64` |
+-| Pixel 9 Pro XL | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="komodo" data-modal-dialog-id="komodo_factory_zip">komodo_beta-dp21.261120.006-factory-4b66e84b.zip</button> `4b66e84b904c79fb56dc5f0c382051ead5f125c0854bffcab6b5804ec94f1a28` |
+-| Pixel 9 Pro Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="comet" data-modal-dialog-id="comet_factory_zip">comet_beta-dp21.261120.006-factory-892b1f01.zip</button> `892b1f013798c6f44b7524df675b5d732c2ae751c0d0c57a6ad3a3faf4aec0d0` |
+-| Pixel 9a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="tegu" data-modal-dialog-id="tegu_factory_zip">tegu_beta-dp21.261120.006-factory-6f51707d.zip</button> `6f51707d992d668077667485e4b9c1dc6f08081c7c6d2c692b7f7910b4b5dd2c` |
+-| Pixel 10 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="frankel" data-modal-dialog-id="frankel_factory_zip">frankel_beta-dp21.261120.006-factory-ef4746d4.zip</button> `ef4746d462909beb483dea45e463395311471cbfc1dbeb46ca71523e6d414335` |
+-| Pixel 10 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="blazer" data-modal-dialog-id="blazer_factory_zip">blazer_beta-dp21.261120.006-factory-9e1a678c.zip</button> `9e1a678c8b92b8f10b31e376a5730f65431ab60fbb367c372125b9d450aac0d4` |
+-| Pixel 10 Pro XL | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="mustang" data-modal-dialog-id="mustang_factory_zip">mustang_beta-dp21.261120.006-factory-153e4e6f.zip</button> `153e4e6f97ced33a95ab11320cf69599735cd04f45914e11cb49d51a22fb61b0` |
+-| Pixel 10 Pro Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="rango" data-modal-dialog-id="rango_factory_zip">rango_beta-dp21.261120.006-factory-bdc2a8b7.zip</button> `bdc2a8b7a0380ac8fd1d28e4bfc9375c576c943f918e523b475e246d1dab3c44` |
+-| Pixel 10a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="stallion" data-modal-dialog-id="stallion_factory_zip">stallion_beta-dp21.261120.006-factory-f7cb9098.zip</button> `f7cb9098d47cdc99b17b783f2d7fbe53d693b11f3009d443ec3ccb18dad8079d` |
+-| Pixel 11 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="cubs" data-modal-dialog-id="cubs_factory_zip">cubs_beta-dp21.261120.006-factory-68ea7ba2.zip</button> `68ea7ba26fe3d0d6892174f907519e76b99beb734697d6a3cd14cc92834b3dc3` |
+-| Pixel 11 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="grizzly" data-modal-dialog-id="grizzly_factory_zip">grizzly_beta-dp21.261120.006-factory-91b589a8.zip</button> `91b589a80618e3cb24dca1ce14290961162e75c089ca99e0d3ba8f9a322d2a00` |
+-| Pixel 11 Pro XL | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="kodiak" data-modal-dialog-id="kodiak_factory_zip">kodiak_beta-dp21.261120.006-factory-0b25b0fe.zip</button> `0b25b0fefbd81bc003a8ef875ab7ac4b3c226028c1d324e6b2eee63a850fa8ed` |
+-| Pixel 11 Pro Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="yogi" data-modal-dialog-id="yogi_factory_zip">yogi_beta-dp21.261120.006-factory-8facb5a2.zip</button> `8facb5a24e912172ee9f3855f38148a0409310b6ec66ac82adec0af39e4df1e2` |
++| Pixel 7 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="panther" data-modal-dialog-id="panther_factory_zip">panther_beta-dp21.261204.009-factory-e445abdd.zip</button> `e445abddbd056fbb9976f1af36fdedabc62205bc04a19d846959c42d77608936` |
++| Pixel 7 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="cheetah" data-modal-dialog-id="cheetah_factory_zip">cheetah_beta-dp21.261204.009-factory-ff88badd.zip</button> `ff88badda47972274cce67a1ee1896392abe97710d24953e17429e84a262360b` |
++| Pixel 7a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="lynx" data-modal-dialog-id="lynx_factory_zip">lynx_beta-dp21.261204.009-factory-42a2b94b.zip</button> `42a2b94be6774530bbc665c75d55e24d4fa4af316b76b1ccbbdf3033396a5f2f` |
++| Pixel Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="felix" data-modal-dialog-id="felix_factory_zip">felix_beta-dp21.261204.009-factory-0e089997.zip</button> `0e08999781e62e9fe337f29750b22c8873f92ac71b51c1c586c95719b2559507` |
++| Pixel Tablet | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="tangorpro" data-modal-dialog-id="tangorpro_factory_zip">tangorpro_beta-dp21.261204.009-factory-09359f75.zip</button> `09359f75e5631857fb48dcffc1e160bab184747164054d952038522c5a338d2f` |
++| Pixel 8 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="shiba" data-modal-dialog-id="shiba_factory_zip">shiba_beta-dp21.261204.009-factory-a59c7b2d.zip</button> `a59c7b2d122ab6e1c0afb81c1b4ca7a62158d51bdcab1cc3fbc908a0732e16bd` |
++| Pixel 8 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="husky" data-modal-dialog-id="husky_factory_zip">husky_beta-dp21.261204.009-factory-a99cac67.zip</button> `a99cac679fb747caa67f1bb39b98e0bf61935fe99d0896d756a8efe0825e7957` |
++| Pixel 8a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="akita" data-modal-dialog-id="akita_factory_zip">akita_beta-dp21.261204.009-factory-05c99cb8.zip</button> `05c99cb8a096f37808466ad094b49b0ad8637c2ece1c536123769010c471384a` |
++| Pixel 9 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="tokay" data-modal-dialog-id="tokay_factory_zip">tokay_beta-dp21.261204.009-factory-179f7737.zip</button> `179f77372711cb95da60907a21da32865aa243ca8cacf4ecd424cc8eee6d8c50` |
++| Pixel 9 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="caiman" data-modal-dialog-id="caiman_factory_zip">caiman_beta-dp21.261204.009-factory-3f89fdd2.zip</button> `3f89fdd269542c6d5e137b60a1d971fa6089ec49dce1c2eafe98378694d5d04e` |
++| Pixel 9 Pro XL | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="komodo" data-modal-dialog-id="komodo_factory_zip">komodo_beta-dp21.261204.009-factory-f68127be.zip</button> `f68127be1f960ef520c95f5583efc5e3e96d1b28a7a669acc7d0d00dc74b6f39` |
++| Pixel 9 Pro Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="comet" data-modal-dialog-id="comet_factory_zip">comet_beta-dp21.261204.009-factory-04d3dfa8.zip</button> `04d3dfa872aa8e72669ac0bf097ff4a31a3b32c648f68e1599c9e0d1fc4ce54b` |
++| Pixel 9a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="tegu" data-modal-dialog-id="tegu_factory_zip">tegu_beta-dp21.261204.009-factory-d862d06d.zip</button> `d862d06dc5cccc0f5d05af49352c1a45862c1d8cc209c3a3d7337878bb7bff43` |
++| Pixel 10 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="frankel" data-modal-dialog-id="frankel_factory_zip">frankel_beta-dp21.261204.009-factory-71145bc6.zip</button> `71145bc6d351aa669d138e75e04c53f09028b5d3bf71aff5c474d227d2046fa8` |
++| Pixel 10 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="blazer" data-modal-dialog-id="blazer_factory_zip">blazer_beta-dp21.261204.009-factory-ca7d1844.zip</button> `ca7d1844196119de2f5e5e9b2d4f83a1ce49aea7b4f3bcc0179fc32b33b9730f` |
++| Pixel 10 Pro XL | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="mustang" data-modal-dialog-id="mustang_factory_zip">mustang_beta-dp21.261204.009-factory-8324d38f.zip</button> `8324d38f2be35fb370a8406dcf9905129ab058fb9c7f248a4302f5920ba11033` |
++| Pixel 10 Pro Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="rango" data-modal-dialog-id="rango_factory_zip">rango_beta-dp21.261204.009-factory-6f7c8d9d.zip</button> `6f7c8d9d5c1b5c0c5857bd988ff6c805bcacb4f9c662595b021e643c5226c2b6` |
++| Pixel 10a | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="stallion" data-modal-dialog-id="stallion_factory_zip">stallion_beta-dp21.261204.009-factory-f18e1c15.zip</button> `f18e1c152c1f4b970cea462d0d2bb34379b1cdefa72a8caad920c80e49f3dd24` |
++| Pixel 11 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="cubs" data-modal-dialog-id="cubs_factory_zip">cubs_beta-dp21.261204.009-factory-7cc0411d.zip</button> `7cc0411d6f757c07130296789dab71bfd236adf606482e65be92687d2167a32e` |
++| Pixel 11 Pro | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="grizzly" data-modal-dialog-id="grizzly_factory_zip">grizzly_beta-dp21.261204.009-factory-6a174d0b.zip</button> `6a174d0bbacafecda64d8a52674ffae67e3464f0aab3100869508df17ce70ecc` |
++| Pixel 11 Pro XL | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="kodiak" data-modal-dialog-id="kodiak_factory_zip">kodiak_beta-dp21.261204.009-factory-356b0185.zip</button> `356b0185fa5b7bb7288882ab3ef2df0673d6891dd41f177dc053aaddcaa0acc0` |
++| Pixel 11 Pro Fold | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="Android 18 Beta" data-action="download" data-label="yogi" data-modal-dialog-id="yogi_factory_zip">yogi_beta-dp21.261204.009-factory-f69fed43.zip</button> `f69fed43d05df62c3869dc9b0b55d8597791318a7687a9f5966af747f9ca98e5` |
+ 
+ ## Return to a public build
+ 
+@@ -137,9 +137,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/panther_beta-dp21.261120.006-factory-eb8b517a.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/panther_beta-dp21.261204.009-factory-e445abdd.zip)
+ 
+-*panther_beta-dp21.261120.006-factory-eb8b517a.zip*
++*panther_beta-dp21.261204.009-factory-e445abdd.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -153,9 +153,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/cheetah_beta-dp21.261120.006-factory-9fb2a325.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/cheetah_beta-dp21.261204.009-factory-ff88badd.zip)
+ 
+-*cheetah_beta-dp21.261120.006-factory-9fb2a325.zip*
++*cheetah_beta-dp21.261204.009-factory-ff88badd.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -169,9 +169,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/lynx_beta-dp21.261120.006-factory-79034124.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/lynx_beta-dp21.261204.009-factory-42a2b94b.zip)
+ 
+-*lynx_beta-dp21.261120.006-factory-79034124.zip*
++*lynx_beta-dp21.261204.009-factory-42a2b94b.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -185,9 +185,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/felix_beta-dp21.261120.006-factory-fba7ef57.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/felix_beta-dp21.261204.009-factory-0e089997.zip)
+ 
+-*felix_beta-dp21.261120.006-factory-fba7ef57.zip*
++*felix_beta-dp21.261204.009-factory-0e089997.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -201,9 +201,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/tangorpro_beta-dp21.261120.006-factory-5a3ee1b7.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/tangorpro_beta-dp21.261204.009-factory-09359f75.zip)
+ 
+-*tangorpro_beta-dp21.261120.006-factory-5a3ee1b7.zip*
++*tangorpro_beta-dp21.261204.009-factory-09359f75.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -217,9 +217,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/shiba_beta-dp21.261120.006-factory-9cdc6028.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/shiba_beta-dp21.261204.009-factory-a59c7b2d.zip)
+ 
+-*shiba_beta-dp21.261120.006-factory-9cdc6028.zip*
++*shiba_beta-dp21.261204.009-factory-a59c7b2d.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -233,9 +233,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/husky_beta-dp21.261120.006-factory-0ac4da69.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/husky_beta-dp21.261204.009-factory-a99cac67.zip)
+ 
+-*husky_beta-dp21.261120.006-factory-0ac4da69.zip*
++*husky_beta-dp21.261204.009-factory-a99cac67.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -249,9 +249,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/akita_beta-dp21.261120.006-factory-48d4dbee.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/akita_beta-dp21.261204.009-factory-05c99cb8.zip)
+ 
+-*akita_beta-dp21.261120.006-factory-48d4dbee.zip*
++*akita_beta-dp21.261204.009-factory-05c99cb8.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -265,9 +265,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/tokay_beta-dp21.261120.006-factory-96025d2e.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/tokay_beta-dp21.261204.009-factory-179f7737.zip)
+ 
+-*tokay_beta-dp21.261120.006-factory-96025d2e.zip*
++*tokay_beta-dp21.261204.009-factory-179f7737.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -281,9 +281,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/caiman_beta-dp21.261120.006-factory-49070af1.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/caiman_beta-dp21.261204.009-factory-3f89fdd2.zip)
+ 
+-*caiman_beta-dp21.261120.006-factory-49070af1.zip*
++*caiman_beta-dp21.261204.009-factory-3f89fdd2.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -297,9 +297,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/komodo_beta-dp21.261120.006-factory-4b66e84b.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/komodo_beta-dp21.261204.009-factory-f68127be.zip)
+ 
+-*komodo_beta-dp21.261120.006-factory-4b66e84b.zip*
++*komodo_beta-dp21.261204.009-factory-f68127be.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -313,9 +313,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/comet_beta-dp21.261120.006-factory-892b1f01.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/comet_beta-dp21.261204.009-factory-04d3dfa8.zip)
+ 
+-*comet_beta-dp21.261120.006-factory-892b1f01.zip*
++*comet_beta-dp21.261204.009-factory-04d3dfa8.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -329,9 +329,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/tegu_beta-dp21.261120.006-factory-6f51707d.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/tegu_beta-dp21.261204.009-factory-d862d06d.zip)
+ 
+-*tegu_beta-dp21.261120.006-factory-6f51707d.zip*
++*tegu_beta-dp21.261204.009-factory-d862d06d.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -345,9 +345,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/frankel_beta-dp21.261120.006-factory-ef4746d4.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/frankel_beta-dp21.261204.009-factory-71145bc6.zip)
+ 
+-*frankel_beta-dp21.261120.006-factory-ef4746d4.zip*
++*frankel_beta-dp21.261204.009-factory-71145bc6.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -361,9 +361,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/blazer_beta-dp21.261120.006-factory-9e1a678c.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/blazer_beta-dp21.261204.009-factory-ca7d1844.zip)
+ 
+-*blazer_beta-dp21.261120.006-factory-9e1a678c.zip*
++*blazer_beta-dp21.261204.009-factory-ca7d1844.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -377,9 +377,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/mustang_beta-dp21.261120.006-factory-153e4e6f.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/mustang_beta-dp21.261204.009-factory-8324d38f.zip)
+ 
+-*mustang_beta-dp21.261120.006-factory-153e4e6f.zip*
++*mustang_beta-dp21.261204.009-factory-8324d38f.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -393,9 +393,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/rango_beta-dp21.261120.006-factory-bdc2a8b7.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/rango_beta-dp21.261204.009-factory-6f7c8d9d.zip)
+ 
+-*rango_beta-dp21.261120.006-factory-bdc2a8b7.zip*
++*rango_beta-dp21.261204.009-factory-6f7c8d9d.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -409,9 +409,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/stallion_beta-dp21.261120.006-factory-f7cb9098.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/stallion_beta-dp21.261204.009-factory-f18e1c15.zip)
+ 
+-*stallion_beta-dp21.261120.006-factory-f7cb9098.zip*
++*stallion_beta-dp21.261204.009-factory-f18e1c15.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -425,9 +425,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/cubs_beta-dp21.261120.006-factory-68ea7ba2.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/cubs_beta-dp21.261204.009-factory-7cc0411d.zip)
+ 
+-*cubs_beta-dp21.261120.006-factory-68ea7ba2.zip*
++*cubs_beta-dp21.261204.009-factory-7cc0411d.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -441,9 +441,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/grizzly_beta-dp21.261120.006-factory-91b589a8.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/grizzly_beta-dp21.261204.009-factory-6a174d0b.zip)
+ 
+-*grizzly_beta-dp21.261120.006-factory-91b589a8.zip*
++*grizzly_beta-dp21.261204.009-factory-6a174d0b.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -457,9 +457,9 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/kodiak_beta-dp21.261120.006-factory-0b25b0fe.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/kodiak_beta-dp21.261204.009-factory-356b0185.zip)
+ 
+-*kodiak_beta-dp21.261120.006-factory-0b25b0fe.zip*
++*kodiak_beta-dp21.261204.009-factory-356b0185.zip*
+ 
+ ## Download Android 18 factory system image
+ 
+@@ -473,6 +473,6 @@ All use of this development version SDK will be governed by the Android Software
+ 
+ Your testing and feedback are important part of the development process and by using the SDK, you acknowledge that (i) implementation of some features are still under development, (ii) you should not rely on the SDK having the full functionality of a stable release; (iii) you agree not to publicly distribute or ship any application using this SDK as this SDK will no longer be supported after the official Android SDK is released; and (iv) you agree that Google may deliver elements of the SDK to your devices via auto-update (OTA or otherwise, in each case as determined by Google).  
+ 
+-WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/yogi_beta-dp21.261120.006-factory-8facb5a2.zip)
++WITHOUT LIMITING SECTION 10 OF THE ANDROID SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT, YOU UNDERSTAND THAT A DEVELOPMENT VERSION OF A SDK IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE. I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 factory system image </button> [Download Android 18 factory system image](https://dl.google.com/developers/android/daifuku/images/factory/yogi_beta-dp21.261204.009-factory-f69fed43.zip)
+ 
+-*yogi_beta-dp21.261120.006-factory-8facb5a2.zip*
+\ No newline at end of file
++*yogi_beta-dp21.261204.009-factory-f69fed43.zip*
+\ No newline at end of file

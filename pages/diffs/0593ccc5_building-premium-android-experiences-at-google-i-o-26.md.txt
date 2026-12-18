@@ -1,0 +1,36 @@
+diff --git a/docs/blog/posts/building-premium-android-experiences-at-google-i-o-26.md b/docs/blog/posts/building-premium-android-experiences-at-google-i-o-26.md
+index 3bd04ff9..41adb8e3 100644
+--- a/docs/blog/posts/building-premium-android-experiences-at-google-i-o-26.md
++++ b/docs/blog/posts/building-premium-android-experiences-at-google-i-o-26.md
+@@ -68,6 +68,14 @@ Written by:
+   [read_more
+   View profile](https://developer.android.com/blog/authors/ataul-munim) ![View Ataul Munim's profile](https://developer.android.com/static/blog/assets/Ataul_Munim_cf0796f68c_ZXRdHk.webp) ![View Ataul Munim's profile](https://developer.android.com/static/blog/assets/Ataul_Munim_cf0796f68c_ZXRdHk.webp)
+ Continue reading
++- [![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)](https://developer.android.com/blog/authors/richard-uhler.md.txt) 17 Dec 2026 17 Dec 2026 ![](https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [How it works: time-based garbage collection triggering](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt)
++
++  [arrow_forward](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt) Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART).
++  [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt) • 19 min read
++  - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
++  - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [![View Blair Harmon's profile](https://developer.android.com/static/blog/assets/unnamed_16_ca18834db7_27tpBh.webp)](https://developer.android.com/blog/authors/blair-harmon.md.txt) 19 Aug 2026 19 Aug 2026 ![](https://developer.android.com/static/blog/assets/ABL_116_Preparing_your_app_for_expanded_memory_limits_strapi_0aac62fa12_1o8xIO.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Preparing your app for broader memory limits](https://developer.android.com/blog/posts/preparing-your-app-for-broader-memory-limits.md.txt)
+@@ -90,16 +98,6 @@ Continue reading
+   - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
+   - [#pixel watch](https://developer.android.com/blog/topics/pixel-watch.md.txt)
+   - +1 ↩
+-- [![View John Zoeller's profile](https://developer.android.com/static/blog/assets/John_Zoeller_photo_15badd5d35_i6BeP.webp)](https://developer.android.com/blog/authors/john-zoeller.md.txt) 19 May 2026 19 May 2026 ![](https://developer.android.com/static/blog/assets/Developer_Blog_2_1_1440x720_6_64da0326e3_b0x4M.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [What's New in Wear OS 7](https://developer.android.com/blog/posts/what-s-new-in-wear-os-7.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/what-s-new-in-wear-os-7.md.txt) We are excited to introduce Wear OS 7, a major update that brings a new era of power efficiency and intelligence to users and developers alike.
+-  [John Zoeller](https://developer.android.com/blog/authors/john-zoeller.md.txt) • 9 min read
+-  - [#AppFunctions](https://developer.android.com/blog/topics/app-functions.md.txt)
+-  - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
+-  - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
+-  - +1 ↩
+ Stay in the loop
+ 
+ 

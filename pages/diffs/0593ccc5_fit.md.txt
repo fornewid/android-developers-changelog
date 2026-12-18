@@ -1,0 +1,45 @@
+diff --git a/docs/health-and-fitness/health-connect/migration/fit.md b/docs/health-and-fitness/health-connect/migration/fit.md
+index 08811214..8f458346 100644
+--- a/docs/health-and-fitness/health-connect/migration/fit.md
++++ b/docs/health-and-fitness/health-connect/migration/fit.md
+@@ -4,13 +4,15 @@ url: https://developer.android.com/health-and-fitness/health-connect/migration/f
+ source: md.txt
+ ---
+ 
+-The Google Fit APIs will be supported until the end of 2026.
+-Google offers several health and wellness products and services to help
+-your users continue to achieve their goals after deprecation.
+-> **Caution:** The Google Fit API (including the REST API) will only be
+-> supported until the end of 2026. We recommend migrating to the Google Health API
+-> for cloud-based integrations or Health Connect for step tracking and
+-> mobile-first apps.
++> Documentation index: https://developer.android.com/health-and-fitness/health-connect/migration/fit/llms.txt
++
++Over the course of 2027, Google will consolidate its consumer apps around the
++Google Health app. We'll start by launching the ability for Google Fit users to
++migrate to the Google Health app, and we'll give you advance notice of when
++we'll deprecate the Google Fit APIs (including the REST API).
++> **Caution:** As of May 1, 2024, developers cannot sign up to use the Google
++> Fit APIs (including the REST API). We recommend that you start migrating to the
++> Google Health API or Health Connect.
+ 
+ The following guidelines show you which service to migrate to based on how
+ you're using Google Fit APIs.
+@@ -73,7 +75,7 @@ metrics.
+ 
+ The following sections provide guidance on migrating from each of the Google
+ Fit APIs. If your integration also includes UI elements that connect to the
+-Google Fit app, see [Fit app integrations guidelines](https://developer.android.com/health-and-fitness/health-connect/migration/fit#fit-app-integrations)
++Google Fit app, see [Fit app integrations guidelines](https://developer.android.com/health-and-fitness/health-connect/migration/fit.md.txt#fit-app-integrations)
+ for additional guidance.
+ 
+ ### Apps using the Fit Recording API for recording steps
+@@ -116,7 +118,7 @@ Follow these steps to migrate from the Sensor API:
+ 
+ |---|---|
+ | **Phone** | **Wear** |
+-| Use [Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview), [Fused Location Provider API](https://developers.google.com/location-context/fused-location-provider) | Use [Health Services](https://developer.android.com/health-and-fitness/guides/health-services) on Wear OS: - `PassiveMonitoringClient` - `MeasureClient` - `ExerciseClient` Or use `SensorManager`, `FusedLocationProvider` |
++| Use [Sensors](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview.md.txt), [Fused Location Provider API](https://developers.google.com/location-context/fused-location-provider) | Use [Health Services](https://developer.android.com/health-and-fitness/guides/health-services) on Wear OS: - `PassiveMonitoringClient` - `MeasureClient` - `ExerciseClient` Or use `SensorManager`, `FusedLocationProvider` |
+ [*Table 3: Migration steps from Fit Sensor API*]
+ 
+ ### Apps using the Session API to provide activity summaries

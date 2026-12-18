@@ -1,0 +1,88 @@
+diff --git a/docs/topic/generic-system-image/releases.md b/docs/topic/generic-system-image/releases.md
+index c78ab875..f7c1e780 100644
+--- a/docs/topic/generic-system-image/releases.md
++++ b/docs/topic/generic-system-image/releases.md
+@@ -33,8 +33,8 @@ want to flash, navigate to Android Flash Tool using one of the following links
+ and follow the onscreen guidance:
+ 
+ - Android 18 (Beta)
+-  - **ARM64 GSI with GMS** : <https://flash.android.com/preview/daifuku-beta1-gsi-gms>
+-  - **ARM64 GSI** : <https://flash.android.com/preview/daifuku-beta1-gsi>
++  - **ARM64 GSI with GMS** : <https://flash.android.com/preview/daifuku-beta2-gsi-gms>
++  - **ARM64 GSI** : <https://flash.android.com/preview/daifuku-beta2-gsi>
+ - Android 17 QPR3 (Beta)
+   - **ARM64 GSI with GMS** : <https://flash.android.com/preview/cinnamonbun-qpr3-beta6-gsi-gms>
+   - **ARM64 GSI** : <https://flash.android.com/preview/cinnamonbun-qpr3-beta6-gsi>
+@@ -112,17 +112,17 @@ been validated on the following Pixel devices:
+ - Pixel 11 Pro XL
+ - Pixel 11 Pro Fold
+ 
+-    Date: December 3, 2026
+-    Build: DP21.261120.006
+-    Security patch level: November 2026
++    Date: December 17, 2026
++    Build: DP21.261204.009
++    Security patch level: December 2026
+     Google Play Services: 26.41.31
+ 
+ | Type | Download Link and SHA-256 Checksum |
+ |---|---|
+-| ARM64+GMS | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="arm64-gms" data-modal-dialog-id="a18_gms_arm64_GSI_zip">gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip</button> `09c1e9a4de7296a8521619a397412eb54f6625e4b562bd3b0218f6259ce52cf1` |
+-| ARM64 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="arm64" data-modal-dialog-id="a18_aosp_arm64_GSI_zip">aosp_arm64-exp-DP21.261120.006-17058340-99bc845a.zip</button> `99bc845a703ec20671bf2281b60d9b7197eb87d30f045ea7312cb2fc7c069ff1` |
+-| x86_64+GMS | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="x86_64-gms" data-modal-dialog-id="a18_gms_x86_64_GSI_zip">gsi_gms_x86_64-exp-DP21.261120.006-17058340-3fcd41d8.zip</button> `3fcd41d834feae4341f53c7372f2e3421da59de416d96c72791c401e59f5f279` |
+-| x86_64 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="x86_64" data-modal-dialog-id="a18_aosp_x86_64_GSI_zip">aosp_x86_64-exp-DP21.261120.006-17058340-ab9d2830.zip</button> `ab9d283059d19c790dd12ed158c80945cc7b98283ea3da55933c1c818a226b13` |
++| ARM64+GMS | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="arm64-gms" data-modal-dialog-id="a18_gms_arm64_GSI_zip">gsi_gms_arm64-exp-DP21.261204.009-17239458-d83220d6.zip</button> `d83220d60bed1d50fe55edabc26a128b8d7811faced8b8aa35f9db20f2ba4c22` |
++| ARM64 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="arm64" data-modal-dialog-id="a18_aosp_arm64_GSI_zip">aosp_arm64-exp-DP21.261204.009-17239458-b2084319.zip</button> `b20843195a8d28aa117bca314c9df2b660ff1b0b1aeab29e040a3eb9112bcef3` |
++| x86_64+GMS | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="x86_64-gms" data-modal-dialog-id="a18_gms_x86_64_GSI_zip">gsi_gms_x86_64-exp-DP21.261204.009-17239458-93a2a7f2.zip</button> `93a2a7f2442f348823cf9bd2d7f5868a65ff74bb128933fc5774c6145c32cae2` |
++| x86_64 | <button class="devsite-dialog-button button-white button-regular gc-analytics-event" data-category="gsi-release" data-action="download" data-label="x86_64" data-modal-dialog-id="a18_aosp_x86_64_GSI_zip">aosp_x86_64-exp-DP21.261204.009-17239458-490cf264.zip</button> `490cf264adbd68202557a16a9461c7ccd5e092afe778c5baad2149644d91d08e` |
+ 
+ 
+ ### Download Android 18 GSI Beta
+@@ -258,9 +258,9 @@ This is the Early Access Google Mobile Services and Android 18 GSI License Agree
+ 
+ 10.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.  
+ 
+-I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip)
++I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/gsi_gms_arm64-exp-DP21.261204.009-17239458-d83220d6.zip)
+ 
+-*gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip*
++*gsi_gms_arm64-exp-DP21.261204.009-17239458-d83220d6.zip*
+ 
+ ### Download Android 18 GSI Beta
+ 
+@@ -395,9 +395,9 @@ This is the Early Access Google Mobile Services and Android 18 GSI License Agree
+ 
+ 10.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.  
+ 
+-I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/gsi_gms_x86_64-exp-DP21.261120.006-17058340-3fcd41d8.zip)
++I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/gsi_gms_x86_64-exp-DP21.261204.009-17239458-93a2a7f2.zip)
+ 
+-*gsi_gms_x86_64-exp-DP21.261120.006-17058340-3fcd41d8.zip*
++*gsi_gms_x86_64-exp-DP21.261204.009-17239458-93a2a7f2.zip*
+ 
+ ### Download Android 18 GSI Beta
+ 
+@@ -532,9 +532,9 @@ This is the Early Access Google Mobile Services and Android 18 GSI License Agree
+ 
+ 10.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.  
+ 
+-I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/aosp_arm64-exp-DP21.261120.006-17058340-99bc845a.zip)
++I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/aosp_arm64-exp-DP21.261204.009-17239458-b2084319.zip)
+ 
+-*aosp_arm64-exp-DP21.261120.006-17058340-99bc845a.zip*
++*aosp_arm64-exp-DP21.261204.009-17239458-b2084319.zip*
+ 
+ ### Download Android 18 GSI Beta
+ 
+@@ -669,9 +669,9 @@ This is the Early Access Google Mobile Services and Android 18 GSI License Agree
+ 
+ 10.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.  
+ 
+-I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/aosp_x86_64-exp-DP21.261120.006-17058340-ab9d2830.zip)
++I have read and agree with the above terms and conditions <button class="button button-disabled"> Download Android 18 GSI Beta </button> [Download Android 18 GSI Beta](https://dl.google.com/developers/android/daifuku/images/gsi/aosp_x86_64-exp-DP21.261204.009-17239458-490cf264.zip)
+ 
+-*aosp_x86_64-exp-DP21.261120.006-17058340-ab9d2830.zip*
++*aosp_x86_64-exp-DP21.261204.009-17239458-490cf264.zip*
+ 
+ ## Android 17 QPR3 GSIs
+ 

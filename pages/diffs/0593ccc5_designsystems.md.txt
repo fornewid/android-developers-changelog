@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/compose/designsystems.md b/docs/develop/ui/compose/designsystems.md
+index cc8ec950..d9a68541 100644
+--- a/docs/develop/ui/compose/designsystems.md
++++ b/docs/develop/ui/compose/designsystems.md
+@@ -16,7 +16,7 @@ system:
+ - [Migrating from Material 2 to Material 3](https://developer.android.com/develop/ui/compose/designsystems/material2-material3.md.txt): Learn how to migrate your app from Material Design 2 to Material Design 3 in Compose.
+ - [Custom design systems](https://developer.android.com/develop/ui/compose/designsystems/custom.md.txt): Learn how to implement a custom design system in Compose, and how to adapt existing Material Design composables to handle this.
+ - [Anatomy of a theme](https://developer.android.com/develop/ui/compose/designsystems/anatomy.md.txt): Learn about the lower-level constructs and APIs used by `MaterialTheme` and custom design systems.
+-- [Migrating XML themes to Compose](https://developer.android.com/develop/ui/compose/designsystems/views-to-compose): Learn how to migrate your View-based XML themes to Compose.
++- [Migrating XML themes to Compose](https://developer.android.com/develop/ui/compose/designsystems/migrate-xml-theme-to-compose.md.txt): Learn how to migrate your View-based XML themes to Compose.
+ 
+ ### Samples
+ 

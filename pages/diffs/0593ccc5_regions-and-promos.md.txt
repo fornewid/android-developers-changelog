@@ -1,0 +1,12 @@
+diff --git a/docs/google/play/billing/test/regions-and-promos.md b/docs/google/play/billing/test/regions-and-promos.md
+index 097b44b8..2b9163f7 100644
+--- a/docs/google/play/billing/test/regions-and-promos.md
++++ b/docs/google/play/billing/test/regions-and-promos.md
+@@ -37,6 +37,7 @@ forms of payment.
+ >
+ > - You need permission to access this feature. Contact your Google Play Business Development manager to opt in.
+ > - Enabling real payment methods disables all other license tester features and Play Billing Lab configurations. Request a [refund](https://support.google.com/googleplay/android-developer/answer/2741495) for each test purchase, or Google Play charges a [service fee](https://support.google.com/googleplay/android-developer/answer/11131145).
++> - Purchases made with real payment methods aren't test purchases. Their Real-time developer notifications go to your default topic, not your license test topic, and have `is_test_purchase` set to "false" when a test topic is configured.
+ 
+ To test real payment methods:
+ 

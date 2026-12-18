@@ -1,0 +1,45 @@
+diff --git a/docs/blog/authors.md b/docs/blog/authors.md
+index e97324ea..daba9b80 100644
+--- a/docs/blog/authors.md
++++ b/docs/blog/authors.md
+@@ -223,6 +223,15 @@ source: md.txt
+   Technical Writer
+ 
+ 
++  1 post
++- ![](https://developer.android.com/static/blog/assets/bryan_9de7407503_d30Ca.webp)
++
++  ## [Bryan Dellorusso](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt)
++
++
++  Strategic Partner Development Principal Lead
++
++
+   1 post
+ - ![](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)
+ 
+@@ -700,7 +709,7 @@ source: md.txt
+   Product Marketing Manager
+ 
+ 
+-  4 posts
++  5 posts
+ - ![](https://developer.android.com/static/blog/assets/Luke_Hopkins_9c1e15d778_1yXUBh.webp)
+ 
+   ## [Luke Hopkins](https://developer.android.com/blog/authors/luke-hopkins.md.txt)
+@@ -1033,6 +1042,15 @@ source: md.txt
+   Group Product Manager
+ 
+ 
++  1 post
++- ![](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)
++
++  ## [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt)
++
++
++  Staff Software Engineer
++
++
+   1 post
+ - ![](https://developer.android.com/static/blog/assets/Rob_Orgiu_f45ebe80ce_Z2l461S.webp)
+ 

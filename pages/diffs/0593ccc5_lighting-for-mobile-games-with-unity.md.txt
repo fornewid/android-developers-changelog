@@ -1,0 +1,166 @@
+diff --git a/docs/games/optimize/lighting-for-mobile-games-with-unity.md b/docs/games/optimize/lighting-for-mobile-games-with-unity.md
+index 308b8a36..37700ddd 100644
+--- a/docs/games/optimize/lighting-for-mobile-games-with-unity.md
++++ b/docs/games/optimize/lighting-for-mobile-games-with-unity.md
+@@ -99,10 +99,7 @@ Baked lighting does include [Baked Global Illumination](https://docs.unity3d.com
+ for all of the static elements. This means lightmap calculations include
+ indirect light that has bounced off other static objects as well as the baked
+ lights that strike the object directly.
+-
+-![](https://developer.android.com/static/images/games/baked-light-example.png)
+-
+-**Figure 1.** The all-baked lighting setup used in the Armies tech demo.
++![Unity Scene view of the Armies demo arena showing colored light gizmos and baked lighting](https://developer.android.com/static/images/games/baked-light-example.png) **Figure 1.** The all-baked lighting setup used in the Armies tech demo.
+ 
+ To bake your lights, perform the following three steps.
+ 
+@@ -111,10 +108,7 @@ To bake your lights, perform the following three steps.
+ Set the lights' **Mode** to either Mixed or Baked. For mobile titles, it's best
+ to use Baked lights over Mixed. Baked is the least expensive way to render
+ light.
+-
+-![](https://developer.android.com/static/images/games/light-component.png)
+-
+-**Figure 2.** The light's **Mode** setting in Unity.
++![Unity Light component with the Mode menu open and Baked selected](https://developer.android.com/static/images/games/light-component.png) **Figure 2.** The light's **Mode** setting in Unity.
+ 
+ ### Step 2. Make objects static
+ 
+@@ -126,9 +120,7 @@ optimizations for an object marked as static, but usually it's best to select
+ > [!NOTE]
+ > **Note:** If you have **Batching Static** enabled, you can't move or animate objects marked as **Static**. Leave this optimization on wherever possible.
+ 
+-![](https://developer.android.com/static/images/games/static-light-menu.png)
+-
+-**Figure 3.** An example static menu.
++![Unity Inspector Static menu with Everything and all static options selected](https://developer.android.com/static/images/games/static-light-menu.png) **Figure 3.** An example static menu.
+ 
+ ### Step 3. Baking your lights
+ 
+@@ -140,10 +132,7 @@ you started the bake. A folder is generated with the same name as the baked
+ Scene. This folder stores all of the components for the lighting data. If your
+ project loads multiple Scenes at one time, you must bake the lights for each
+ Scene. If you adjust your Scene, you must re-bake the lights.
+-
+-![](https://developer.android.com/static/images/games/scene-maps.png)
+-
+-**Figure 4.** An example of baked lightmaps.
++![Unity Scenes folder containing a main subfolder with LightingData, Lightmap-0_comp_dir, and Lightmap-0_comp_light assets](https://developer.android.com/static/images/games/scene-maps.png) **Figure 4.** An example of baked lightmaps.
+ 
+ ## Optimize lightmaps
+ 
+@@ -154,11 +143,7 @@ You must keep memory usage down on mobile, so lightmap size must be monitored.
+ In the following example from the Armies demo, there are seven 1024x1024 pixel
+ lightmaps. In the preview of the map, you can see meshes laid on the lightmap.
+ Selected meshes are highlighted.
+-
+-![](https://developer.android.com/static/images/games/lightmap.png)
+-
+-**Figure 5.** This is an example of a lightmap. The blue sections are selected
+-meshes.
++![Unity Baked Lightmap preview with selected meshes outlined in blue beside a list of seven 1024x1024 lightmaps](https://developer.android.com/static/images/games/lightmap.png) **Figure 5.** This is an example of a lightmap. The blue sections are selected meshes.
+ 
+ There are many settings in the **Lightmapping Settings**, along with the size
+ of the maps, that determine how much memory and storage space each map uses.
+@@ -172,10 +157,7 @@ Unity offers the following three methods to bake the lights in your Scene:
+ - **Progressive CPU** : Saves a lot of time because it incrementally creates light maps. If **Prioritize View** is selected, areas in the Scene view are prioritized. This can decrease the iteration time to set up your Scene's light.
+ - **Progressive GPU** : This works the same as Progressive CPU, but generates the lightmap on the GPU instead of the CPU. On supported hardware, this method can greatly reduce baking time compared to using the CPU. There are additional requirements to set up Progressive GPU. Learn more about the requirements on [The Progressive GPU Lightmapper](https://docs.unity3d.com/Manual/GPUProgressiveLightmapper.html) page.
+ 
+-![](https://developer.android.com/static/images/games/lightmapper.png)
+-
+-**Figure 6.** The **Lightmapper Settings** let you change the bake method for
+-your Scene.
++![Unity Lightmapping Settings with Lightmapper set to Progressive CPU and Prioritize View checked](https://developer.android.com/static/images/games/lightmapper.png) **Figure 6.** The **Lightmapper Settings** let you change the bake method for your Scene.
+ 
+ ### Texels
+ 
+@@ -186,21 +168,13 @@ the computation time to bake, disk storage costs, and the VRAM cost of your ligh
+ 
+ To reduce the amount of lightmap data required, adjust the number of texels per
+ unit of the bake in **Lightmapping Settings**.
+-
+-![](https://developer.android.com/static/images/games/lightmapping-settings-all.png)
+-
+-**Figure 7.** Available settings for lightmaps.
++![Unity Lightmapping Settings panel with Lightmap Resolution highlighted at 15 texels per unit and Lightmap Size set to 1024](https://developer.android.com/static/images/games/lightmapping-settings-all.png) **Figure 7.** Available settings for lightmaps.
+ 
+ In **Lightmapping Settings** , the **Lightmap Resolution** parameter controls how
+ many texels are used per unit in the lightmap. The following is an example of a
+ cube with different **Lightmap Resolution** settings. You can see how a higher
+ resolution rapidly increases the amount of work needed.
+-
+-![](https://developer.android.com/static/images/games/texel-cube.png)
+-
+-**Figure 8.** The first cube has a **Lightmap Resolution** of `1`. The second
+-cube has a **Lightmap Resolution** of `2`. The third cube has a **Lightmap
+-Resolution** of `5`.
++![Three green cubes showing texel density increasing from 1x1 to 2x2 to 5x5 per face](https://developer.android.com/static/images/games/texel-cube.png) **Figure 8.** The first cube has a **Lightmap Resolution** of `1`. The second cube has a **Lightmap Resolution** of `2`. The third cube has a **Lightmap Resolution** of `5`.
+ 
+ > [!NOTE]
+ > **Note:** We recommend that you start with a low **Lightmap Resolution** . Use an initial setting between `5` and `10` and scale up or down based on your Scene's needs.
+@@ -214,10 +188,7 @@ shows how your texels are distributed when you bake the lights.
+ In the following example, a reduction of the **Lightmap Resolution** from `15`
+ to `12` in the Armies demo reduces the number of lightmaps needed from seven to
+ four.
+-
+-![](https://developer.android.com/static/images/games/number-of-lightmaps.png)
+-
+-**Figure 9.** The Armies demo with a **Lightmap Resolution** of `12`.
++![Unity lightmap bake statistics showing 4 directional 1024x1024px lightmaps totaling 10.7 MB and 2.2M occupied texels](https://developer.android.com/static/images/games/number-of-lightmaps.png) **Figure 9.** The Armies demo with a **Lightmap Resolution** of `12`.
+ 
+ #### Texel usage
+ 
+@@ -232,15 +203,7 @@ In the following example, the cube on the left has five texels of light informat
+ per baking unit. The box on the right has its Scale In Lightmap set to 0.5. That
+ setting scales the texels of light to 2.5, which requires less space in the
+ lightmap than the box on the left.
+-
+-![](https://developer.android.com/static/images/games/lightmap-resolution-comparison.png)
+-
+-**Figure 10.** Two cubes with different lightmap resolutions.
+-
+-![](https://developer.android.com/static/images/games/scale-in-lightmap.png)
+-
+-**Figure 11.** You can change the **Scale In Lightmap** setting so that an
+-object has fewer texels.
++![Two green cubes comparing texel overlays, with denser texels on the left and coarser texels on the right](https://developer.android.com/static/images/games/lightmap-resolution-comparison.png) **Figure 10.** Two cubes with different lightmap resolutions. ![Unity Mesh Renderer properties with Lightmap Static checked and Scale In Lightmap set to 0.5](https://developer.android.com/static/images/games/scale-in-lightmap.png) **Figure 11.** You can change the **Scale In Lightmap** setting so that an object has fewer texels.
+ 
+ Try to avoid spending texels on the following:
+ 
+@@ -269,10 +232,7 @@ dynamic shadows. The following are some ways to implement fake shadows:
+ - You can write your own [custom shader](https://docs.unity3d.com/Manual/ShadersOverview.html) for more sophisticated blob shadows.
+ 
+ The following example shows the result if you use a 3D mesh for a shadow:
+-
+-![](https://developer.android.com/static/images/games/shadow-mesh.png)
+-
+-**Figure 12.** Shadow implementation in the Armies tech demo.
++![Split view of the Armies demo showing a close-up of a blob shadow mesh beneath a character on the left and the full arena on the right](https://developer.android.com/static/images/games/shadow-mesh.png) **Figure 12.** Shadow implementation in the Armies tech demo.
+ 
+ ### Paint light information directly on textures
+ 
+@@ -303,11 +263,7 @@ You can learn more about
+ [Static Lighting with Light Probes](https://blogs.unity3d.com/2019/08/28/static-lighting-with-light-probes/)
+ and [Light Probes](https://docs.unity3d.com/Manual/LightProbes.html)
+ pages.
+-
+-![](https://developer.android.com/static/images/games/light-probes.png)
+-
+-**Figure 13.** Light probes placed to light the dynamic crowd in the Armies tech
+-demo.
++![Unity Scene view of the Armies demo arena displaying yellow Light Probe spheres linked by purple lines](https://developer.android.com/static/images/games/light-probes.png) **Figure 13.** Light probes placed to light the dynamic crowd in the Armies tech demo.
+ 
+ ## Mesh Renderer settings
+ 
+@@ -324,10 +280,7 @@ the nearest Light Probes to the character. As the character moves around the
+ Scene, the Light Probes affecting the character will change. **Cast Shadows** is
+ turned off because the render uses the blob method. **Receive Shadows** is also
+ turned off because the Scene is baked and there are no real-time shadows.
+-
+-![](https://developer.android.com/static/images/games/mesh-renderer.png)
+-
+-**Figure 14.** **Mesh Renderer** settings for the Figure 13 render.
++![Unity Mesh Renderer component with Light Probes set to Blend Probes, Reflection Probes and Cast Shadows off, and Receive Shadows unchecked](https://developer.android.com/static/images/games/mesh-renderer.png) **Figure 14.** **Mesh Renderer** settings for the Figure 13 render.
+ 
+ ## Real-time lights and light types
+ 

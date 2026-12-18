@@ -1,0 +1,16 @@
+diff --git a/docs/agi/sys-trace/texture-memory-bw.md b/docs/agi/sys-trace/texture-memory-bw.md
+index bdfe982b..b9570e10 100644
+--- a/docs/agi/sys-trace/texture-memory-bw.md
++++ b/docs/agi/sys-trace/texture-memory-bw.md
+@@ -4,8 +4,10 @@ url: https://developer.android.com/agi/sys-trace/texture-memory-bw
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/agi/llms.txt
++
+ > [!NOTE]
+-> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the public beta release in the [APA docs](https://developer.android.com/android-performance-analyzer).
++> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the latest release in the [APA docs](https://developer.android.com/android-performance-analyzer).
+ 
+ The memory bandwidth of texture data can be a potential bottleneck for your
+ app's GPU performance. There are some counters in an **AGI System Profile** that can help diagnose texture memory bandwidth issues.

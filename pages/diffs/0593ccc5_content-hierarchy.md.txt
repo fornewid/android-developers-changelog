@@ -1,0 +1,14 @@
+diff --git a/docs/training/cars/media/create-media-browser/content-hierarchy.md b/docs/training/cars/media/create-media-browser/content-hierarchy.md
+index aad167ee..4fb810ac 100644
+--- a/docs/training/cars/media/create-media-browser/content-hierarchy.md
++++ b/docs/training/cars/media/create-media-browser/content-hierarchy.md
+@@ -58,6 +58,9 @@ public BrowserRoot onGetRoot(String clientPackageName, int clientUid,
+ For a detailed example of this method, see [`onGetRoot`](https://github.com/googlesamples/android-UniversalMusicPlayer/blob/47da058112cee0b70442bcd0370c1e46e830c66b/media/src/main/java/com/example/android/uamp/media/MusicService.kt#L189) in the Universal
+ Android Music Player sample app on GitHub.
+ 
++> [!NOTE]
++> **Note:** Some vehicles include the [`EXTRA_RECENT`](https://developer.android.com/reference/android/service/media/MediaBrowserService.BrowserRoot.md.txt#EXTRA_RECENT), [`EXTRA_OFFLINE`](https://developer.android.com/reference/android/service/media/MediaBrowserService.BrowserRoot.md.txt#EXTRA_OFFLINE), and [`EXTRA_SUGGESTED`](https://developer.android.com/reference/android/service/media/MediaBrowserService.BrowserRoot.md.txt#EXTRA_SUGGESTED) keys in `rootHints` with a value of `false`. To decide whether a vehicle is requesting one of these special-purpose roots, read the value of the key, for example with `rootHints?.getBoolean(key, false) == true`, instead of checking whether the key is present with `rootHints.containsKey(key)`.
++
+ ### Add package validation
+ 
+ When a call is made to your service's [`onGetRoot`](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat#onGetRoot(java.lang.String,%20int,%20android.os.Bundle)) method, the calling

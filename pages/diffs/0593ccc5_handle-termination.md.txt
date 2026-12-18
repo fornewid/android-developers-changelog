@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/views/layout/webapps/handle-termination.md b/docs/develop/ui/views/layout/webapps/handle-termination.md
+index 485cc364..988bc9eb 100644
+--- a/docs/develop/ui/views/layout/webapps/handle-termination.md
++++ b/docs/develop/ui/views/layout/webapps/handle-termination.md
+@@ -33,7 +33,7 @@ To keep your app running after a renderer process terminates, each WebView in
+ your app must follow these rules:
+ 
+ - **Don't reuse the WebView instance.** Once the renderer is gone, that specific WebView object is useless. You must remove the WebView object from your view hierarchy, destroy it, and clear any references to it in your Activity or Fragment to avoid accidentally continuing to call methods on the destroyed WebView instance.
+-- **Create a new instance.** If you want to continue showing web content, you need a new WebView instance.
++- **Create a new instance.** If you want to continue showing web content, you need a new WebView instance. Apply your configuration to the new instance again, including any [JavaScript bridge listeners](https://developer.android.com/develop/ui/views/layout/webapps/native-api-access-jsbridge.md.txt#bridge-lifecycle).
+ - **Return true.** Your implementation must return `true` to tell the WebView code you've handled the situation. If any `WebView` using that renderer process doesn't return `true`, WebView will kill or crash your app in correspondence with the renderer process exit reason.
+ 
+ ## Implementation example

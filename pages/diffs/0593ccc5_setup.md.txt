@@ -1,0 +1,12 @@
+diff --git a/docs/google/play/billing/test/setup.md b/docs/google/play/billing/test/setup.md
+index 772a54c5..c292d533 100644
+--- a/docs/google/play/billing/test/setup.md
++++ b/docs/google/play/billing/test/setup.md
+@@ -20,6 +20,7 @@ Using license testers provides the following benefits:
+ - Ordinarily, the Google Play Billing Library is blocked for apps that aren't signed and uploaded to Google Play. License testers can bypass this check, meaning you can sideload apps for testing, even for apps using debug builds with debug signatures without uploading the new version of your app. The package name must match the app configured for Google Play, and the Google Account must be a license tester for the Google Play Console account.
+ - License testers have access to test payment methods that avoid charging testers real money for purchases. You can also use test payment methods to simulate specific situations, such as when a payment is declined. Figure 1 shows these test forms of payment within the purchase flow.
+ - License testers can [rapidly test subscription features](https://developer.android.com/google/play/billing/test/subscriptions.md.txt).
++- Your backend can receive [Real-time developer notifications](https://developer.android.com/google/play/billing/getting-ready.md.txt#configure-rtdn) for license test purchases on a [separate topic](https://developer.android.com/google/play/billing/getting-ready.md.txt#test-topic-routing) and identify them using the [`is_test_purchase`](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#attributes) attribute.
+ 
+ ![Purchase dialog showing test payment methods available to license testers.](https://developer.android.com/static/images/google/play/billing/test-payment-methods.png) **Figure 1.** License testers have access to test payment methods.
+ 

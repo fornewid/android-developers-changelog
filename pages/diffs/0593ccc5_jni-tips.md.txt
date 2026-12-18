@@ -1,0 +1,33 @@
+diff --git a/docs/ndk/guides/jni-tips.md b/docs/ndk/guides/jni-tips.md
+index 484611e6..dc114a9c 100644
+--- a/docs/ndk/guides/jni-tips.md
++++ b/docs/ndk/guides/jni-tips.md
+@@ -28,6 +28,19 @@ the **JNI heap** view in the [Memory Profiler](https://developer.android.com/stu
+ in Android Studio 3.2 and higher.
+ 
+ 
++## Android skills
++
++[View on GitHub](https://github.com/android/skills/tree/main/security/android-jni-security)
++
++### Android JNI security
++
++Use the JNI security [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to audit, detect, and remediate JNI boundary security vulnerabilities in C and C++ code. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
++
++    android skills add android-jni-security
++
++<br />
++
++
+ ## General tips
+ 
+ <br />
+@@ -759,7 +772,7 @@ be aware of:
+   of JNI bugs are undetectable on older releases. See
+   [JNI Local Reference Changes in ICS](http://android-developers.blogspot.com/2011/11/jni-local-reference-changes-in-ics.html) for more details.
+ 
+-  In Android versions prior to [Android 8.0](https://developer.android.com/about/versions/oreo.md.txt), the
++  In Android versions prior to [Android 8.0](https://developer.android.com/about/versions/oreo), the
+   number of local references is capped at a version-specific limit. Beginning in Android 8.0,
+   Android supports unlimited local references.
+ - **Determining reference type with `GetObjectRefType`**
