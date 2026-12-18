@@ -109,7 +109,7 @@ broadcasts:
 
 Also, apps targeting Android 7.0 and higher must register the
 [`CONNECTIVITY_ACTION`](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt#CONNECTIVITY_ACTION) broadcast using
-[`registerReceiver(BroadcastReceiver, IntentFilter)`](https://developer.android.com/reference/androidx/core/content/ContextCompat.md.txt#registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int)). Declaring a receiver
+[`registerReceiver(BroadcastReceiver, IntentFilter)`](https://developer.android.com/reference/android/content/Context.md.txt#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter)). Declaring a receiver
 in the manifest doesn't work.
 
 ## Receive broadcasts
@@ -338,7 +338,7 @@ Your broadcast receiver should only be registered when you're actually
 interested in the result. Choose the smallest possible receiver scope:
 
 - [`LifecycleResumeEffect`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/LifecycleResumeEffect.composable.md.txt#LifecycleResumeEffect(kotlin.Any,androidx.lifecycle.LifecycleOwner,kotlin.Function1)) or activity `onResume`/`onPause` lifecycle methods: The broadcast receiver only receives updates while the app is in its resumed state.
-- [`LifecycleStartEffect`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/LifecycleStartEffect.composable.md.txt#LifecycleStartEffect(kotlin.Any,androidx.lifecycle.LifecycleOwner,kotlin.Function1)) or activity `onStart`/`onStop` lifecycle methods: The broadcast receiver only receives updates while the app is in its resumed state.
+- [`LifecycleStartEffect`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/LifecycleStartEffect.composable.md.txt#LifecycleStartEffect(kotlin.Any,androidx.lifecycle.LifecycleOwner,kotlin.Function1)) or activity `onStart`/`onStop` lifecycle methods: The broadcast receiver only receives updates while the app is in its started state.
 - [`DisposableEffect`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/DisposableEffect.composable.md.txt#DisposableEffect(kotlin.Any,kotlin.Function1)): The broadcast receiver only receives updates while the composable is in the composition tree. This scope is not attached to the activity lifecycle scope. Consider registering the receiver on the application context. This is because the composable could theoretically outlive the activity lifecycle scope and leak the activity.
 - Activity `onCreate`/`onDestroy`: The broadcast receiver receives updates while the activity is in its created state. Make sure to unregister in `onDestroy()` and not `onSaveInstanceState(Bundle)` because this might not be called.
 - A custom scope: For example, you can register a receiver in your `ViewModel` scope, so it survives activity recreation. Make sure to use the application context to register the receiver on, as the receiver can outlive the activity lifecycle scope and leak the activity.
@@ -401,7 +401,8 @@ To declare a broadcast receiver in the manifest, perform the following steps:
    to.
 2. Subclass [`BroadcastReceiver`](https://developer.android.com/reference/android/content/BroadcastReceiver.md.txt) and implement
    [`onReceive(Context, Intent)`](https://developer.android.com/reference/android/content/BroadcastReceiver.md.txt#onReceive(android.content.Context,%20android.content.Intent)). The broadcast receiver in the following
-   example logs and displays the contents of the broadcast:
+   example extracts string data from the broadcast intent and passes it to a
+   data repository:
 
    ### Kotlin
 
@@ -502,7 +503,7 @@ context.sendBroadcast(intent);
 The broadcast message is wrapped in an [`Intent`](https://developer.android.com/reference/android/content/Intent.md.txt) object. The intent's
 `action` string must provide the app's Java package name syntax and uniquely
 identify the broadcast event. You can attach additional information to the
-intent with [`putExtra(String, Bundle)`](https://developer.android.com/reference/androidx/core/content/ContextCompat.md.txt#registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int)). You can also limit a broadcast to
+intent with [`putExtra(String, Bundle)`](https://developer.android.com/reference/android/content/Intent.md.txt#putExtra(java.lang.String,%20android.os.Bundle)). You can also limit a broadcast to
 a set of apps in the same organization by calling [`setPackage(String)`](https://developer.android.com/reference/android/content/Intent.md.txt#setPackage(java.lang.String)) on
 the intent.
 
@@ -519,7 +520,7 @@ receiver of a broadcast.
 
 When you call [`sendBroadcast(Intent, String)`](https://developer.android.com/reference/android/content/Context.md.txt#sendBroadcast(android.content.Intent,%20java.lang.String)) or
 [`sendOrderedBroadcast(Intent, String, BroadcastReceiver, Handler, int, String,
-Bundle)`](https://developer.android.com/reference/android/content/Context#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle))
+Bundle)`](https://developer.android.com/reference/android/content/Context#sendOrderedBroadcast(android.content.Intent,%20java.lang.String,%20android.content.BroadcastReceiver,%20android.os.Handler,%20int,%20java.lang.String,%20android.os.Bundle))
 , you can specify a permission parameter. Only receivers who have requested that
 permission with the `<uses-permission>` tag in their manifest can receive the
 broadcast. If the permission is dangerous, you must grant the permission before

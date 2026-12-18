@@ -102,7 +102,7 @@ user experience of your app).
 
 Android 17 QPR2 includes a minor SDK release. This incremental update has no
 planned behavior changes, minimizing the need for compatibility testing.
-You can the current SDK changes in the
+You can view the current SDK changes in the
 [API diff report](https://developer.android.com/sdk/api_diff/37.2/changes).
 
 #### Hardening against call forwarding fraud

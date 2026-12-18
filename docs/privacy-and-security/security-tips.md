@@ -714,6 +714,19 @@ rather than using native code with the [Android NDK](https://developer.android.c
 with native code are more complex, less portable, and more likely to include
 common memory-corruption errors such as buffer overflows.
 
+
+## Android skills
+
+[View on GitHub](https://github.com/android/skills/tree/main/security/android-jni-security)
+
+### Android JNI security
+
+Use the JNI security [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to audit, detect, and remediate JNI boundary security vulnerabilities in C and C++ code. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
+
+    android skills add android-jni-security
+
+<br />
+
 Android is built using the Linux kernel, and being familiar with Linux
 development security best practices is especially useful if you are using native
 code. Linux security practices are beyond the scope of this document, but one of

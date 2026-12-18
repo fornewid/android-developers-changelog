@@ -65,6 +65,14 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/blair-harmon) ![View Blair Harmon's profile](https://developer.android.com/static/blog/assets/unnamed_16_ca18834db7_27tpBh.webp) ![View Blair Harmon's profile](https://developer.android.com/static/blog/assets/unnamed_16_ca18834db7_27tpBh.webp)
 Continue reading
+- [![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)](https://developer.android.com/blog/authors/richard-uhler.md.txt) 17 Dec 2026 17 Dec 2026 ![](https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [How it works: time-based garbage collection triggering](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt) Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART).
+  [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt) • 19 min read
+  - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
+  - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
 - [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt) 16 Jun 2026 16 Jun 2026 ![](https://developer.android.com/static/blog/assets/Strapi_Hero_White_e4dbee04d8_jD3SM.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Android 17 is Here](https://developer.android.com/blog/posts/android-17-is-here.md.txt)
@@ -85,13 +93,6 @@ Continue reading
   - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
   - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)
   - +4 ↩
-- [![View Robert Clifford's profile](https://developer.android.com/static/blog/assets/robert_clifford_a139ee8d05_Z2wbL3d.webp)](https://developer.android.com/blog/authors/robert-clifford.md.txt) 26 Mar 2026 26 Mar 2026 ![](https://developer.android.com/static/blog/assets/Redefining_Location_5e4a362604_2b67BT.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Redefining Location Privacy: New Tools and Improvements for Android 17](https://developer.android.com/blog/posts/redefining-location-privacy-new-tools-and-improvements-for-android-17.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/redefining-location-privacy-new-tools-and-improvements-for-android-17.md.txt) A pillar of the Android ecosystem is our shared commitment to user trust. As the mobile landscape has evolved, so does our approach to protecting sensitive information.
-  [Robert Clifford](https://developer.android.com/blog/authors/robert-clifford.md.txt) • 3 min read
-  - [#Android 17](https://developer.android.com/blog/topics/android-17.md.txt)
 Stay in the loop
 
 

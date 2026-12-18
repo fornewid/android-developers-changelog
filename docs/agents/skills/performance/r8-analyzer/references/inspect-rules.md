@@ -1,14 +1,8 @@
 ---
-title: Android Developers
+title: https://developer.android.com/agents/skills/performance/r8-analyzer/references/inspect-rules
 url: https://developer.android.com/agents/skills/performance/r8-analyzer/references/inspect-rules
-source: html-scrape
+source: md.txt
 ---
-
-Stay organized with collections
-
-Save and categorize content based on your preferences.
-
-
 
 This document outlines common "bad" or redundant keep rules for standard Android
 development and popular libraries. Current Android toolchains and libraries
@@ -20,14 +14,12 @@ optimization.
 
 **Common mistakes**:
 
-```
--dontshrink
--dontobfuscate
--dontoptimize
--keep class !com.example.** { *; }
-```
+    -dontshrink
+    -dontobfuscate
+    -dontoptimize
+    -keep class !com.example.** { *; }
 
-**The fix**: Global disable flags (`-dontshrink`, `-dontobfuscate`,
+**The fix** : Global disable flags (`-dontshrink`, `-dontobfuscate`,
 `-dontoptimize`) disable R8 optimizations across the entire codebase. Negated
 keep rules that use the `!` inversion operator do the same. For example,
 `-keep class !com.example.ui.** { *; }` matches every class in the app and
@@ -46,12 +38,10 @@ reflection.
 
 **Common mistakes**:
 
-```
--keep public class * extends android.app.Activity
--keep public class * extends android.app.Service
--keep public class * extends android.view.View
--keepclassmembers class * extends android.app.Fragment { public void *(android.view.View); }
-```
+    -keep public class * extends android.app.Activity
+    -keep public class * extends android.app.Service
+    -keep public class * extends android.view.View
+    -keepclassmembers class * extends android.app.Fragment { public void *(android.view.View); }
 
 **The fix**: Delete these manual rules. AAPT2 covers manifest components and
 classes referenced from XML; other classes need a rule only if something
@@ -65,11 +55,9 @@ rules are often broader than what is strictly needed.
 
 **Common mistakes**:
 
-```
--keep class androidx.** { *; }
--keep class kotlinx.** { *; }
--keep class kotlin.** { *; }
-```
+    -keep class androidx.** { *; }
+    -keep class kotlinx.** { *; }
+    -keep class kotlin.** { *; }
 
 **The fix**: Delete these manual rules. Rely on the consumer keep rules packaged
 within these dependencies.
@@ -85,10 +73,8 @@ when the serialized fields use `@SerializedName`. Gson's bundled keep rules
 then remove them. If a class has no no-args constructor, keep a narrow rule for
 it.
 
-```
--keep class com.example.app.models.** { *; }
--keep class com.example.app.package.models.* { *; }
-```
+    -keep class com.example.app.models.** { *; }
+    -keep class com.example.app.package.models.* { *; }
 
 ### Redundant interface and adapter rules
 
@@ -97,53 +83,39 @@ library. They prevent R8 from effectively shrinking and optimizing custom
 adapters. R8 determines if the adapter implementations are used. Keeping them
 globally prevents the removal of unused adapter implementations.
 
-```
--keep class * extends com.google.gson.TypeAdapter
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
-```
+    -keep class * extends com.google.gson.TypeAdapter
+    -keep class * implements com.google.gson.TypeAdapterFactory
+    -keep class * implements com.google.gson.JsonSerializer
+    -keep class * implements com.google.gson.JsonDeserializer
 
 ### Unnecessary TypeToken rules
 
 There is no need to handle generic type erasure; Gson's own rules handle the
 necessary `TypeToken` preservation.
 
-```
--keep class com.google.gson.reflect.TypeToken { *; }
--keep class * extends com.google.gson.reflect.TypeToken
--keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
-```
+    -keep class com.google.gson.reflect.TypeToken { *; }
+    -keep class * extends com.google.gson.reflect.TypeToken
+    -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
 
 ### Internal and example packages
 
 Keeping internal library logic prevents the compiler from stripping away dead
 code within the library.
 
-```
--keep class com.google.gson.internal.** { *; }
--keep class com.google.gson.internal.reflect.** { *; }
--keep class com.google.gson.internal.UnsafeAllocator { *; }
--keep class com.google.gson.stream.** { *; }
-```
+    -keep class com.google.gson.internal.** { *; }
+    -keep class com.google.gson.internal.reflect.** { *; }
+    -keep class com.google.gson.internal.UnsafeAllocator { *; }
+    -keep class com.google.gson.stream.** { *; }
 
-* **Keeps unused code**: Prevents R8 from removing models that are never
-  actually used in the code.
-* **Prevents method stripping**: Keeps all getters, setters, `toString`,
-  `equals`, and `hashCode` methods, even if they are never called.
-* **Blocks obfuscation**: Prevents the class names from being obfuscated, which
-  is unnecessary for Gson if you use `@SerializedName`.
+- **Keeps unused code**: Prevents R8 from removing models that are never actually used in the code.
+- **Prevents method stripping** : Keeps all getters, setters, `toString`, `equals`, and `hashCode` methods, even if they are never called.
+- **Blocks obfuscation** : Prevents the class names from being obfuscated, which is unnecessary for Gson if you use `@SerializedName`.
 
 **The fix**:
 
-1. Use `@SerializedName` on fields in your data classes that are used for
-   serialization and deserialization.
-2. Gson (**2.11.0 and higher**) bundles its own rules ([View Gson's embedded
-   ProGuard rules](https://github.com/google/gson/blob/main/gson/src/main/resources/META-INF/proguard/gson.pro)). The bundled keep rules retain the `@SerializedName`
-   annotated fields. On a version lower than 2.11, upgrade to Gson 2.11 first,
-   because it has the necessary keep rules. Then delete the keep rules that
-   target the classes used for Gson serialization and deserialization. If a class
-   has no no-args constructor, keep a narrow rule for it.
+1. Use `@SerializedName` on fields in your data classes that are used for serialization and deserialization.
+2. Gson (**2.11.0 and higher** ) bundles its own rules ([View Gson's embedded
+   ProGuard rules](https://github.com/google/gson/blob/main/gson/src/main/resources/META-INF/proguard/gson.pro)). The bundled keep rules retain the `@SerializedName` annotated fields. On a version lower than 2.11, upgrade to Gson 2.11 first, because it has the necessary keep rules. Then delete the keep rules that target the classes used for Gson serialization and deserialization. If a class has no no-args constructor, keep a narrow rule for it.
 
 ## Case: Retrofit
 
@@ -156,11 +128,9 @@ classes depending on Retrofit are detrimental to the optimization process.
 This is the most harmful Retrofit rule as it disables any shrinking for the
 entire library.
 
-```
--keep class retrofit2.** { *; }
--keep class retrofit2.api.** { *; }
--keep class com.package.example.retrofit.api.** { *; }
-```
+    -keep class retrofit2.** { *; }
+    -keep class retrofit2.api.** { *; }
+    -keep class com.package.example.retrofit.api.** { *; }
 
 ### Manual annotation keeps
 
@@ -168,22 +138,18 @@ Retrofit's consumer rules automatically keep the interfaces annotated with
 `@GET`, `@POST`, `@DELETE`, `@PUT`, `@HEAD`, `@OPTIONS`, and `@PATCH`. This
 makes these manual rules obsolete.
 
-```
--keepclasseswithmembers class * { @retrofit2.http.* <methods>; }
-```
+    -keepclasseswithmembers class * { @retrofit2.http.* <methods>; }
 
 ### Redundant network response and adapter rules
 
 Network responses and third-party adapter wrappers (like RxJava) are often
 overly preserved by developers out of caution.
 
-```
--keep,allowobfuscation,allowshrinking class retrofit2.Response
--keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
--keep class retrofit2.adapter.rxjava2.Result { *; }
-```
+    -keep,allowobfuscation,allowshrinking class retrofit2.Response
+    -keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
+    -keep class retrofit2.adapter.rxjava2.Result { *; }
 
-**The fix**: Verify you are using Retrofit 2.10.0 and higher. Retrofit from
+**The fix** : Verify you are using Retrofit 2.10.0 and higher. Retrofit from
 2.9.0 bundles rules that detect its own HTTP annotations (`@GET`, `@POST`)
 ([View Retrofit's embedded ProGuard rules](https://github.com/square/retrofit/blob/master/retrofit/src/main/resources/META-INF/proguard/retrofit2.pro)). From 2.10.0, it also keeps
 `retrofit2.Response` and `kotlin.coroutines.Continuation`. It automatically
@@ -200,9 +166,7 @@ rules).
 Keeping everything under `kotlinx.coroutines` is extremely detrimental to app
 size. Coroutines contain a vast amount of internal APIs that aren't used.
 
-```
--keepclassmembers class kotlinx.coroutines.** { *; }
-```
+    -keepclassmembers class kotlinx.coroutines.** { *; }
 
 ### Redundant internal continuations
 
@@ -210,9 +174,7 @@ These low-level coroutine elements are preserved safely by the library's own
 consumer rules. Manually adding these prevents R8 from performing internal
 optimizations (such as removing unused continuations or inlining).
 
-```
--keepclassmembers class kotlin.coroutines.SafeContinuation { *; }
-```
+    -keepclassmembers class kotlin.coroutines.SafeContinuation { *; }
 
 ### Dispatcher and exception handler rules
 
@@ -223,53 +185,43 @@ Kotlin Coroutines, these are handled automatically or aren't an issue.
 `CoroutineExceptionHandler`, and `kotlinx-coroutines-android` keeps
 `AndroidExceptionPreHandler` and `AndroidDispatcherFactory`.
 
-```
--keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
--keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
--keepnames class kotlinx.coroutines.android.AndroidExceptionPreHandler {}
--keepnames class kotlinx.coroutines.android.AndroidDispatcherFactory {}
-```
+    -keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
+    -keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
+    -keepnames class kotlinx.coroutines.android.AndroidExceptionPreHandler {}
+    -keepnames class kotlinx.coroutines.android.AndroidDispatcherFactory {}
 
-**The fix**: Remove any broad `kotlinx` keep rules. Kotlin Coroutines (**1.7.0
-and higher**) bundles the necessary keep rules ([View Coroutines' embedded
+**The fix** : Remove any broad `kotlinx` keep rules. Kotlin Coroutines (**1.7.0
+and higher** ) bundles the necessary keep rules ([View Coroutines' embedded
 ProGuard rules](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/resources/META-INF/proguard/coroutines.pro)).
 
 ## Case: Parcelable and enums
 
-**Common mistakes**: Legacy projects often contain manual `Parcelable` or `enum`
+**Common mistakes** : Legacy projects often contain manual `Parcelable` or `enum`
 keep rules:
 
-```
--keep class * implements android.os.Parcelable { public static final android.os.Parcelable$Creator *; }
--keepclassmembers enum * { *; }
-```
+    -keep class * implements android.os.Parcelable { public static final android.os.Parcelable$Creator *; }
+    -keepclassmembers enum * { *; }
 
 **The fix**:
 
-1. The default ProGuard file `proguard-android-optimize.txt` already includes
-   the necessary keep rules. They cover all `Parcelable` `CREATOR` fields and
-   `enum` methods (`values` and `valueOf`).
-2. **Delete all manual Parcelable and enum rules**: Delete these manual keep
-   rules without proposing any replacement rules.
-3. *(Optional for Parcelable)*: Use the `kotlin-parcelize` plugin and
-   `@Parcelize` annotation to avoid manual `writeToParcel` boilerplate.
-4. **Ideal rule**: **None.** Delete all manual `Parcelable` and `enum` keeps.
+1. The default ProGuard file `proguard-android-optimize.txt` already includes the necessary keep rules. They cover all `Parcelable` `CREATOR` fields and `enum` methods (`values` and `valueOf`).
+2. **Delete all manual Parcelable and enum rules**: Delete these manual keep rules without proposing any replacement rules.
+3. *(Optional for Parcelable)* : Use the `kotlin-parcelize` plugin and `@Parcelize` annotation to avoid manual `writeToParcel` boilerplate.
+4. **Ideal rule** : **None.** Delete all manual `Parcelable` and `enum` keeps.
 
 ## Case: Room database
 
-**Common mistakes**: Keeping DAO interfaces or the generated `_Impl` classes
+**Common mistakes** : Keeping DAO interfaces or the generated `_Impl` classes
 manually.
 
-```
--keep class * extends androidx.room.RoomDatabase
--keep class *_*Impl { *; }
-```
+    -keep class * extends androidx.room.RoomDatabase
+    -keep class *_*Impl { *; }
 
 **The fix**: Room generates its own ProGuard rules for the code it creates.
 Manual rules are redundant and prevent R8 from optimizing the database access
 layers.
 
-* **Ideal rule**: **None.** Delete all manual Room or DAO keeps.
+- **Ideal rule** : **None.** Delete all manual Room or DAO keeps.
 
 ## Summary
 

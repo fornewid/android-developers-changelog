@@ -4,24 +4,26 @@ url: https://developer.android.com/games/playgames/graphics
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Google Play Games on PC requires that you update the graphics capabilities of
 your game and add support for large screens. This document describes those
 requirements and related recommendations.
 
 > [!NOTE]
 > **Note:** For additional requirements, such as the other [PC compatibility
-> requirements](https://developer.android.com/games/playgames/pc-compatibility), see the [get started](https://developer.android.com/games/playgames/start) guide.
+> requirements](https://developer.android.com/games/playgames/pc-compatibility), see the [get started](https://developer.android.com/games/playgames/start.md.txt) guide.
 
 Here's a summary of the requirements and recommendations on this page:
 
-- [Prefer using Vulkan, up to version 1.1](https://developer.android.com/games/playgames/graphics#prefer-vulkan) (recommended)
-- [When possible, use texture compression](https://developer.android.com/games/playgames/graphics#texture-compression) (recommended)
-- [When possible, avoid textures that require transcoding](https://developer.android.com/games/playgames/graphics#transcoding-textures) (recommended)
-- [Increase or remove frame rate limits](https://developer.android.com/games/playgames/graphics#increase-max-frame-rate) (recommended)
-- [Use high resolution assets and textures](https://developer.android.com/games/playgames/graphics#high-resolution-assets) (required)
-- [Adjust UI scaling](https://developer.android.com/games/playgames/graphics#ui-scaling) (required)
-- [Support the required aspect ratios](https://developer.android.com/games/playgames/graphics#aspect-ratios) (required)
-- [Make dynamic display updates](https://developer.android.com/games/playgames/graphics#dynamic-display) (required)
+- [Prefer using Vulkan, up to version 1.1](https://developer.android.com/games/playgames/graphics.md.txt#prefer-vulkan) (recommended)
+- [When possible, use texture compression](https://developer.android.com/games/playgames/graphics.md.txt#texture-compression) (recommended)
+- [When possible, avoid textures that require transcoding](https://developer.android.com/games/playgames/graphics.md.txt#transcoding-textures) (recommended)
+- [Increase or remove frame rate limits](https://developer.android.com/games/playgames/graphics.md.txt#increase-max-frame-rate) (recommended)
+- [Use high resolution assets and textures](https://developer.android.com/games/playgames/graphics.md.txt#high-resolution-assets) (required)
+- [Adjust UI scaling](https://developer.android.com/games/playgames/graphics.md.txt#ui-scaling) (required)
+- [Support the required aspect ratios](https://developer.android.com/games/playgames/graphics.md.txt#aspect-ratios) (required)
+- [Make dynamic display updates](https://developer.android.com/games/playgames/graphics.md.txt#dynamic-display) (required)
 
 ## Prefer Vulkan to OpenGL ES
 
@@ -47,7 +49,7 @@ them, which requires runtime software transcoding to other texture formats.
 
 Texture transcoding has a slight negative impact on performance and texture
 memory usage, so it's better to use one of the desktop-friendly compressed
-texture formats [discussed earlier](https://developer.android.com/games/playgames/graphics#texture-compression).
+texture formats [discussed earlier](https://developer.android.com/games/playgames/graphics.md.txt#texture-compression).
 
 ## Increase maximum frame rate limits
 
@@ -92,7 +94,7 @@ screen.
 ### Aspect ratios
 
 Google Play Games on PC requires support for the 16:9 aspect ratio to be badged
-as an [optimized build](https://developer.android.com/games/playgames/checklist#optimized-requirements). For an ideal player experience, games should also
+as an [optimized build](https://developer.android.com/games/playgames/checklist.md.txt#optimized-requirements). For an ideal player experience, games should also
 support 21:9, 16:10, and 3:2.
 
 #### Portrait mode
@@ -116,7 +118,7 @@ elements.
 
 Google Play Games on PC provides your game with the aspect ratio that is the
 closest match between a player's primary display and the advertised support in
-your [app manifest](https://developer.android.com/guide/topics/manifest/manifest-intro). The default resolution is chosen using internal
+your [app manifest](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt). The default resolution is chosen using internal
 heuristics to give the player the best possible experience.
 
 The player can override the default resolution for your game on their machine.
@@ -131,7 +133,7 @@ you don't have to handle this change at runtime.
 
 To give your players the best experience, do the following:
 
-- If your game plays best in portrait mode and players are likely to play it while multitasking, set [`android:screenOrientation="portrait"`](https://developer.android.com/guide/topics/manifest/activity-element#screen). This ensures a portrait-oriented window for your game.
+- If your game plays best in portrait mode and players are likely to play it while multitasking, set [`android:screenOrientation="portrait"`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#screen). This ensures a portrait-oriented window for your game.
 - Specify supported min and max aspect ratios with `android:minAspectRatio` and `android:maxAspectRatio` to restrict your game to a range of verified aspect ratios. Thoroughly test your game within this range paying special attention to what happens with extremely wide, square, and tall aspect ratios.
 - Although Google Play Games on PC reports DPI, this doesn't change while your game is active. Therefore it's impossible to figure out the physical size of an in-game element and it's best to place game elements based on ratios of the screen size rather than trying to [match a physically based
   size unit](https://developer.android.com/training/multiscreen/screendensities).
@@ -143,11 +145,15 @@ To give your players the best experience, do the following:
 The Google Play Games on PC Developer Emulator doesn't have extensive GUI-based
 controls for verifying every potential combination of resolution and aspect
 ratio. To simulate running your game at a specific resolution, use the
-`wm size` command in your [adb shell](https://developer.android.com/games/playgames/pg-emulator#adb-compatibility). For example, to test a game at
+`wm size` command in your [adb shell](https://developer.android.com/games/playgames/pg-emulator.md.txt#adb-compatibility). For example, to test a game at
 4K, use the following command:
 
-    adb shell wm size 3840x2160
+```bash
+adb shell wm size 3840x2160
+```
 
 You can reset the display scale using the following command:
 
-    adb shell wm size reset
+```bash
+adb shell wm size reset
+```

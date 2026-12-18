@@ -65,28 +65,28 @@ syntax:
     ```
 
 contained in:
-:   `https://developer.android.com/guide/topics/manifest/manifest-element`
+:   `<manifest>`
 
 can contain:
-:   `https://developer.android.com/guide/topics/manifest/activity-element`
+:   `<activity>`
 
-    `https://developer.android.com/guide/topics/manifest/activity-alias-element`
+    `<activity-alias>`
 
-    `https://developer.android.com/guide/topics/manifest/meta-data-element`
+    `<meta-data>`
 
-    `https://developer.android.com/guide/topics/manifest/service-element`
+    `<service>`
 
-    `https://developer.android.com/guide/topics/manifest/receiver-element`
+    `<receiver>`
 
-    `https://developer.android.com/guide/topics/manifest/profileable-element`
+    `<profileable>`
 
-    `https://developer.android.com/guide/topics/manifest/provider-element`
+    `<provider>`
 
-    `https://developer.android.com/guide/topics/manifest/uses-library-element`
+    `<uses-library>`
 
-    `https://developer.android.com/guide/topics/manifest/uses-native-library-element`
+    `<uses-native-library>`
 
-    `https://developer.android.com/guide/topics/manifest/property-element`
+    `<property>`
 
 description:
 
@@ -114,9 +114,9 @@ attributes
 
 
         The
-        `https://developer.android.com/guide/topics/manifest/activity-element`
+        `<activity>`
         element has its own
-        `https://developer.android.com/guide/topics/manifest/activity-element#reparent`
+        `allowTaskReparenting`
         attribute that can override the value set here.
 
     `android:allowBackup`
@@ -128,7 +128,7 @@ attributes
         causes all application data to save using `adb`. The default value of this
         attribute is `"true"`. If your app processes sensitive data, you can keep
         this attribute set to `"true"` and configure
-        [`android:dataExtractionRules`](https://developer.android.com/guide/topics/manifest/application-element#dataExtractionRules) to safely
+        [`android:dataExtractionRules`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#dataExtractionRules) to safely
         exclude sensitive keys or temporary caches while preserving user preferences and
         continuity.
 
@@ -142,7 +142,7 @@ attributes
 
 
         For more information, see the
-        [backup and restore](https://developer.android.com/about/versions/12/behavior-changes-12#backup-restore) section
+        [backup and restore](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt#backup-restore) section
         of the page that describes behavior changes for apps targeting Android 12 (API level 31) or
         higher.
 
@@ -157,7 +157,7 @@ attributes
         declare this attribute explicitly. Third-party apps can't include this
         attribute in their manifest files.
 
-        For more information, see [Data backup overview](https://developer.android.com/guide/topics/data/backup).
+        For more information, see [Data backup overview](https://developer.android.com/identity/data/backup.md.txt).
 
     `android:allowCrossUidActivitySwitchFromBelow`
 
@@ -169,7 +169,7 @@ attributes
         The default value is `"true"`.
 
         For more information, see the guide to
-        [Secure Background Activity Launches](https://developer.android.com/guide/components/activities/secure-bal).
+        [Secure Background Activity Launches](https://developer.android.com/guide/components/activities/secure-bal.md.txt).
 
     `android:allowNativeHeapPointerTagging`
 
@@ -179,7 +179,7 @@ attributes
         **Note:** Disabling this feature **doesn't** address the
         underlying code health issue. Future hardware devices might not support this manifest tag.
 
-        For more information, see [Tagged Pointers](https://source.android.com/devices/tech/debug/tagged-pointers).
+        For more information, see [Tagged Pointers](https://source.android.com/docs/security/test/tagged-pointers).
 
     `android:appCategory`
 
@@ -205,12 +205,12 @@ attributes
 
     `android:backupAgent`
     :   The name of the class that implements the application's backup agent,
-        a subclass of `https://developer.android.com/reference/android/app/backup/BackupAgent`. The attribute value is
+        a subclass of `BackupAgent`. The attribute value is
         a fully qualified class name, such as `"com.example.project.MyBackupAgent"`.
         However, as a shorthand, if the first character of the name is a period,
         for example, `".MyBackupAgent"`, it is appended to the
         package name specified in the
-        `https://developer.android.com/guide/topics/manifest/manifest-element`
+        `<manifest>`
         element.
 
 
@@ -218,7 +218,7 @@ attributes
 
     `android:backupInForeground`
     :   Indicates that
-        [Auto Backup](https://developer.android.com/guide/topics/data/autobackup) operations
+        [Auto Backup](https://developer.android.com/identity/data/autobackup.md.txt) operations
         can be performed on this app even if the app is in a foreground-equivalent
         state. The system shuts down an app during auto backup operation,
         so use this attribute with caution. Setting this flag to `"true"` can impact app
@@ -227,25 +227,25 @@ attributes
         The default value is `"false"`, which means that the OS avoids
         backing up the app while it's running in the foreground, such as a music app
         that is actively playing music using a service in the
-        `https://developer.android.com/reference/android/app/Service#startForeground(int, android.app.Notification)` state.
+        `startForeground()` state.
 
     `android:banner`
-    :   A [drawable resource](https://developer.android.com/guide/topics/resources/drawable-resource)
+    :   A [drawable resource](https://developer.android.com/guide/topics/resources/drawable-resource.md.txt)
         providing an extended graphical banner for its associated item. Use with the
         `<application>` tag to supply a default banner for all application activities or with the
-        [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element)
+        [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt)
         tag to supply a banner for a specific activity.
 
         The system uses the banner to represent an app in
         the Android TV home screen. Therefore, only specify this for applications with an activity that handles the
-        `https://developer.android.com/reference/android/content/Intent#CATEGORY_LEANBACK_LAUNCHER` intent.
+        `CATEGORY_LEANBACK_LAUNCHER` intent.
 
 
         This attribute is set as a reference to a drawable resource containing
         the image, for example `"@drawable/banner"`. There is no default banner.
 
 
-        For more information, see [Provide a home screen banner](https://developer.android.com/training/tv/start/start#banner).
+        For more information, see [Provide a home screen banner](https://developer.android.com/training/tv/get-started/create.md.txt#banner).
 
     `android:dataExtractionRules`
 
@@ -255,7 +255,7 @@ attributes
         transfer operations.
 
 
-        For information about the format of the XML file, see [Backup and restore](https://developer.android.com/about/versions/12/behavior-changes-12#backup-restore).
+        For information about the format of the XML file, see [Backup and restore](https://developer.android.com/about/versions/12/behavior-changes-12.md.txt#backup-restore).
 
     `android:debuggable`
     :   Whether the application can be debugged, even when running
@@ -306,34 +306,34 @@ attributes
         The default value is `"false"`.
 
         For more information, see the guide on
-        [automatic package visibility filtering](https://developer.android.com/training/package-visibility/automatic).
+        [automatic package visibility filtering](https://developer.android.com/training/package-visibility/automatic.md.txt).
 
     `android:fullBackupContent`
     :   This attribute points to an XML file that contains full backup rules for
-        [Auto Backup](https://developer.android.com/guide/topics/data/autobackup).
+        [Auto Backup](https://developer.android.com/identity/data/autobackup.md.txt).
         These rules determine what files get backed up. For more information, see the
-        [XML config syntax](https://developer.android.com/guide/topics/data/autobackup#XMLSyntax)
+        [XML config syntax](https://developer.android.com/identity/data/autobackup.md.txt#XMLSyntax)
         for Auto Backup.
 
 
         This attribute is optional. If it is not specified, by default, Auto Backup
         includes most of your app's files. For more information, see
-        [Files that are backed up](https://developer.android.com/guide/topics/data/autobackup#Files).
+        [Files that are backed up](https://developer.android.com/identity/data/autobackup.md.txt#Files).
 
     `android:fullBackupOnly`
     :   This attribute indicates whether to use
-        [Auto Backup](https://developer.android.com/guide/topics/data/autobackup) on devices
+        [Auto Backup](https://developer.android.com/identity/data/autobackup.md.txt) on devices
         where it is available. If set to `"true"`, then your app performs
         Auto Backup when installed on a device running Android 6.0 (API level 23) or
         higher. On older devices, your app ignores this attribute and performs
-        [key/value backups](https://developer.android.com/guide/topics/data/keyvaluebackup).
+        [key/value backups](https://developer.android.com/identity/data/keyvaluebackup.md.txt).
 
 
         The default value is `"false"`.
 
     `android:gwpAsanMode`
     :   This attribute indicates whether to use
-        [GWP-ASan](https://developer.android.com/ndk/guides/gwp-asan), a native memory allocator feature that helps
+        [GWP-ASan](https://developer.android.com/ndk/guides/gwp-asan.md.txt), a native memory allocator feature that helps
         find use-after-free and heap-buffer-overflow bugs.
 
 
@@ -359,7 +359,7 @@ attributes
 
 
         For example, your app might support
-        [Play feature delivery](https://developer.android.com/platform/technology/app-bundle) and include feature
+        [Play feature delivery](https://developer.android.com/guide/playcore/feature-delivery.md.txt) and include feature
         modules that don't generate any DEX files, which is bytecode optimized for the Android
         platform. If so, you need to set this property to `"false"` in the module's manifest
         file to avoid runtime errors.
@@ -372,8 +372,8 @@ attributes
     :   Whether hardware-accelerated rendering is enabled for all
         activities and views in this application. It's `"true"` if it is
         enabled and `"false"` if not. The default value is `"true"` if you set
-        either [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#min)
-        or [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target)
+        either [`minSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#min)
+        or [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target)
         to `"14"` or higher. Otherwise, it's `"false"`.
 
         Starting from Android 3.0 (API level 11), a hardware-accelerated OpenGL renderer is
@@ -393,18 +393,18 @@ attributes
 
 
         For more information, read the
-        [Hardware acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel)
+        [Hardware acceleration](https://developer.android.com/topic/performance/hardware-accel.md.txt)
         guide.
 
     `android:icon`
     :   An icon for the application as whole and the default icon for
         each of the application's components. See the individual
         `icon` attributes for the
-        `https://developer.android.com/guide/topics/manifest/activity-element`,
-        `https://developer.android.com/guide/topics/manifest/activity-alias-element`,
-        `https://developer.android.com/guide/topics/manifest/service-element`,
-        `https://developer.android.com/guide/topics/manifest/receiver-element`, and
-        `https://developer.android.com/guide/topics/manifest/provider-element` elements.
+        `<activity>`,
+        `<activity-alias>`,
+        `<service>`,
+        `<receiver>`, and
+        `<provider>` elements.
 
 
         This attribute is set as a reference to a drawable resource containing
@@ -434,7 +434,7 @@ attributes
         | `allowNullAction` | Relaxes the matching rules to allow intents without an action to match. This flag is used in conjunction with `enforceIntentFilter` to achieve the following behavior: - Explicit intents must match the target component's intent filter. - Intents without an action are allowed to match any intent filter. |
 
         For more information, see the
-        [Safer Intents](https://developer.android.com/about/versions/16/behavior-changes-16#safer-intents)
+        [Safer Intents](https://developer.android.com/about/versions/16/behavior-changes-16.md.txt#safer-intents)
         section in the Android 16 (API level 36) behavior changes.
 
     `android:isGame`
@@ -481,17 +481,17 @@ attributes
         improved performance. Enabling this also doesn't guarantee a fixed increase in available memory,
         because some devices are constrained by their total available memory.
 
-        To query the available memory size at runtime, use the methods `https://developer.android.com/reference/android/app/ActivityManager#getMemoryClass()` or `https://developer.android.com/reference/android/app/ActivityManager#getLargeMemoryClass()`.
+        To query the available memory size at runtime, use the methods `getMemoryClass()` or `getLargeMemoryClass()`.
 
     `android:label`
     :   A user-readable label for the application as a whole and a default
         label for each of the application's components. See the individual
         `label` attributes for the
-        `https://developer.android.com/guide/topics/manifest/activity-element`,
-        `https://developer.android.com/guide/topics/manifest/activity-alias-element`,
-        `https://developer.android.com/guide/topics/manifest/service-element`,
-        `https://developer.android.com/guide/topics/manifest/receiver-element`, and
-        `https://developer.android.com/guide/topics/manifest/provider-element` elements.
+        `<activity>`,
+        `<activity-alias>`,
+        `<service>`,
+        `<receiver>`, and
+        `<provider>` elements.
 
 
         The label is set as a reference to a string resource, so that
@@ -506,7 +506,7 @@ attributes
         language preferences.
 
         For more information, see the guide on
-        [per-app language preferences](https://developer.android.com/guide/topics/resources/app-languages).
+        [per-app language preferences](https://developer.android.com/guide/topics/resources/app-languages.md.txt).
 
     `android:logo`
     :   A logo for the application as whole and the default logo for activities.
@@ -517,10 +517,10 @@ attributes
     :   The fully qualified name of an `Activity` subclass that the system
         launches to let users manage the memory occupied by the application
         on the device. The activity is also declared with an
-        `https://developer.android.com/guide/topics/manifest/activity-element` element.
+        `<activity>` element.
 
     `android:name`
-    :   The fully qualified name of an `https://developer.android.com/reference/android/app/Application`
+    :   The fully qualified name of an `Application`
         subclass implemented for the application. When the application process
         is started, this class is instantiated before any of the application's
         components.
@@ -534,7 +534,7 @@ attributes
 
     :   Specifies the name of the XML file that contains your application's
         [Network security
-        configuration](https://developer.android.com/training/articles/security-config). The value is a reference to the XML resource file
+        configuration](https://developer.android.com/privacy-and-security/security-config). The value is a reference to the XML resource file
         containing the configuration.
 
         This attribute was added in API level 24.
@@ -546,7 +546,7 @@ attributes
         this application.
 
         For more information, see the guide on
-        [supporting 16 KB page sizes](https://developer.android.com/guide/practices/page-sizes).
+        [supporting 16 KB page sizes](https://developer.android.com/guide/practices/page-sizes.md.txt).
 
     `android:permission`
     :   The name of a permission that clients need in order to interact
@@ -557,9 +557,9 @@ attributes
 
 
         For more information about permissions, see the
-        [Permissions](https://developer.android.com/guide/topics/manifest/manifest-intro#perms)
+        [Permissions](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#perms)
         section in the app manifest overview and
-        [Security tips](https://developer.android.com/guide/topics/security/security).
+        [Security tips](https://developer.android.com/privacy-and-security/security-tips.md.txt).
 
     `android:persistent`
     :   Whether the application remains running at all times. It's
@@ -576,7 +576,7 @@ attributes
         By default, Android creates a process for an application when the first
         of its components needs to run. All components then run in that process.
         The name of the default process matches the package name set by the
-        `https://developer.android.com/guide/topics/manifest/manifest-element` element.
+        `<manifest>` element.
 
 
         By setting this attribute to a process name that's shared with another
@@ -603,16 +603,16 @@ attributes
     `android:requestLegacyExternalStorage`
 
     :   Whether the application wants to opt out of
-        [scoped storage](https://developer.android.com/training/data-storage/files/external-scoped).
+        [scoped storage](https://developer.android.com/training/data-storage.md.txt#scoped-storage).
 
         **Note:** Depending on changes related to policy or app
         compatibility, the system might not honor this opt-out request.
 
     `android:requiredAccountType`
     :   Specifies the account type required by the application to function.
-        If your app requires an `https://developer.android.com/reference/android/accounts/Account`, the value for this attribute must
+        If your app requires an `Account`, the value for this attribute must
         correspond to the account authenticator
-        type used by your app, as defined by `https://developer.android.com/reference/android/accounts/AuthenticatorDescription`,
+        type used by your app, as defined by `AuthenticatorDescription`,
         such as `"com.google"`.
 
         The default value is null and indicates that the application
@@ -622,13 +622,13 @@ attributes
         Because restricted profiles
         can't add accounts, specifying this attribute makes your app
         unavailable from a restricted profile unless you also declare
-        [`android:restrictedAccountType`](https://developer.android.com/guide/topics/manifest/application-element#restrictedAccountType) with
+        [`android:restrictedAccountType`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#restrictedAccountType) with
         the same value.
 
 
         **Caution:**
         If the account data might reveal personally identifiable information, it's important
-        that you declare this attribute and leave [`android:restrictedAccountType`](https://developer.android.com/guide/topics/manifest/application-element#restrictedAccountType) null, so that restricted profiles cannot use
+        that you declare this attribute and leave [`android:restrictedAccountType`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#restrictedAccountType) null, so that restricted profiles cannot use
         your app to access personal information that belongs to the owner user.
 
 
@@ -637,13 +637,13 @@ attributes
     `android:resizeableActivity`
 
     :
-        Specifies whether the app supports [multi-window mode](https://developer.android.com/guide/topics/ui/multi-window).
+        Specifies whether the app supports [multi-window mode](https://developer.android.com/develop/ui/compose/layouts/adaptive/support-multi-window-mode.md.txt).
 
         > [!WARNING]
-        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode#android_16).
+        > **Warning:** To improve the layout of apps on form factors with smallest width \>= 600dp, the system ignores this attribute for apps that target Android 16 (API level 36). Your app can opt out of the Android 16 behavior, but the opt out will be eliminated in a future release. See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt#android_16).
 
 
-        You can set this attribute in either the [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element)
+        You can set this attribute in either the [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.md.txt)
         or `<application>` element.
 
 
@@ -675,7 +675,7 @@ attributes
         > - On devices with Android 16 (API level 36) or higher installed, virtual device owners (select trusted and privileged apps) can configure devices they manage to override (ignore) this attribute to improve app layout. See also [Companion app
         >   streaming](https://source.android.com/docs/core/permissions/app-streaming).
         >
-        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode).
+        > See [Device compatibility mode](https://developer.android.com/guide/practices/device-compatibility-mode.md.txt).
 
 
         A task's root activity value is applied to all additional activities launched in the task. That is, if the root
@@ -688,10 +688,10 @@ attributes
     `android:restrictedAccountType`
     :   Specifies the account type required by this application and indicates that restricted profiles
         can access such accounts that belong to the owner user. If your app requires an
-        `https://developer.android.com/reference/android/accounts/Account` and restricted profiles *can*
+        `Account` and restricted profiles *can*
         access the primary user's accounts, the value for this attribute must
         correspond to the account authenticator type used by your app, as
-        defined by `https://developer.android.com/reference/android/accounts/AuthenticatorDescription`, such as `"com.google"`.
+        defined by `AuthenticatorDescription`, such as `"com.google"`.
 
         The default value is null and indicates that the application can work *without* any
         accounts.
@@ -701,7 +701,7 @@ attributes
         Specifying this attribute lets restricted profiles use your
         app with accounts that belong to the owner user, which might reveal personally identifiable
         information. If the account might reveal personal details, *don't*
-        use this attribute. Instead, declare the [`android:requiredAccountType`](https://developer.android.com/guide/topics/manifest/application-element#requiredAccountType) attribute
+        use this attribute. Instead, declare the [`android:requiredAccountType`](https://developer.android.com/guide/topics/manifest/application-element.md.txt#requiredAccountType) attribute
         to make your app unavailable to restricted profiles.
 
 
@@ -712,7 +712,7 @@ attributes
     :   Declares whether your application is willing to support right-to-left (RTL) layouts.
 
         If this is set to `"true"` and
-        [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element#target)
+        [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.md.txt#target)
         is set to 17 or higher, various RTL APIs are
         activated and used by the system so your app can display RTL layouts.
         If this is set to `"false"` or if `targetSdkVersion` is set to 16 or lower, the RTL APIs are ignored
@@ -726,20 +726,20 @@ attributes
     `android:taskAffinity`
     :   An affinity name that applies to all activities within the application,
         except for those that set a different affinity with their own
-        `https://developer.android.com/guide/topics/manifest/activity-element#aff`
+        `taskAffinity`
         attributes. See that attribute for more information.
 
 
         By default, all activities within an application share the same
         affinity. The name of that affinity is the same as the package name
         set by the
-        `https://developer.android.com/guide/topics/manifest/manifest-element` element.
+        `<manifest>` element.
 
     `android:testOnly`
     :   Indicates whether this application is only for testing purposes. For example,
         it might expose functionality or data outside of itself that can cause a security
         hole, but be useful for testing. This kind of APK only installs
-        through `https://developer.android.com/studio/command-line/adb`. You can't publish it to Google Play.
+        through `adb`. You can't publish it to Google Play.
 
         Android Studio automatically adds this attribute when you click **Run**
         ![](https://developer.android.com/static/studio/images/buttons/toolbar-run.png).
@@ -747,8 +747,8 @@ attributes
     `android:theme`
     :   A reference to a style resource defining a default theme for all
         activities in the application. Individual activities can override
-        the default by setting their own `https://developer.android.com/guide/topics/manifest/activity-element#theme`
-        attributes. For more information, see [Styles and themes](https://developer.android.com/guide/topics/ui/themes).
+        the default by setting their own `theme`
+        attributes. For more information, see [Styles and themes](https://developer.android.com/develop/ui/views/theming/themes.md.txt).
 
     `android:uiOptions`
     :   Extra options for an activity's UI. Must be one of the following values:
@@ -759,7 +759,7 @@ attributes
         | `"splitActionBarWhenNarrow"` | Adds a bar at the bottom of the screen to display action items in the *app bar* , also known as the *action bar*, when constrained for horizontal space, such as when in portrait mode on a handset. Instead of a small number of action items appearing in the app bar at the top of the screen, the app bar splits into the top navigation section and the bottom bar for action items. This means a reasonable amount of space is available for the action items and for the navigation and title elements at the top. Menu items aren't split across the two bars. They always appear together. |
 
 
-        For more information about the app bar, see [Add the app bar](https://developer.android.com/training/appbar).
+        For more information about the app bar, see [Add the app bar](https://developer.android.com/develop/ui/views/components/appbar.md.txt).
 
         This attribute was added in API level 14.
 
@@ -770,13 +770,13 @@ attributes
 
         **Note:**
         This attribute is getting deprecated and will be ignored for apps targeting API levels 38 and above.
-        Specify a [Network Security Configuration](https://developer.android.com/training/articles/security-config#CleartextTraffic) to control cleartext traffic for API levels 24 and above.
+        Specify a [Network Security Configuration](https://developer.android.com/privacy-and-security/security-config.md.txt#CleartextTraffic) to control cleartext traffic for API levels 24 and above.
         If your app targets API levels 23 and below, you must specify `android:usesCleartextTraffic` in addition to a Network Security Config.
 
 
         When the attribute is set to `"false"`, platform components, for example, HTTP and FTP
-        stacks, `https://developer.android.com/reference/android/app/DownloadManager`, and
-        `https://developer.android.com/reference/android/media/MediaPlayer`, refuse the
+        stacks, `DownloadManager`, and
+        `MediaPlayer`, refuse the
         app's requests to use cleartext traffic.
 
         Third-party libraries are strongly encouraged to honor this
@@ -787,25 +787,25 @@ attributes
 
         This flag is honored on a best-effort basis because it's impossible to prevent all cleartext
         traffic from Android applications given the level of access provided to them. For example, there's
-        no expectation that the `https://developer.android.com/reference/java/net/Socket` API honors
+        no expectation that the `Socket` API honors
         this flag, because it can't determine whether its traffic is in cleartext.
 
         However, most
         network traffic from applications is handled by higher-level network stacks and components, which can
         honor this flag by either reading it from
-        `https://developer.android.com/reference/android/content/pm/ApplicationInfo#flags`
+        `ApplicationInfo.flags`
         or
-        `https://developer.android.com/reference/android/security/NetworkSecurityPolicy#isCleartextTrafficPermitted()`.
+        `NetworkSecurityPolicy.isCleartextTrafficPermitted()`.
 
 
         **Note:**
-        `https://developer.android.com/reference/android/webkit/WebView` honors this attribute for
+        `WebView` honors this attribute for
         applications targeting API level 26 and higher.
 
 
         During app development, StrictMode can be used to identify any cleartext traffic from the app.
         For more information, see
-        `https://developer.android.com/reference/android/os/StrictMode.VmPolicy.Builder#detectCleartextNetwork()`.
+        `StrictMode.VmPolicy.Builder.detectCleartextNetwork()`.
 
 
         This attribute was added in API level 23.
@@ -829,10 +829,10 @@ introduced in:
 :   API level 1
 
 see also:
-:   `https://developer.android.com/guide/topics/manifest/activity-element`
+:   `<activity>`
 
-    `https://developer.android.com/guide/topics/manifest/service-element`
+    `<service>`
 
-    `https://developer.android.com/guide/topics/manifest/receiver-element`
+    `<receiver>`
 
-    `https://developer.android.com/guide/topics/manifest/provider-element`
+    `<provider>`

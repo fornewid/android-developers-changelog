@@ -1,20 +1,10 @@
 ---
-title: Implement age signals with Android  |  Identity  |  Android Developers
+title: https://developer.android.com/identity/age-signals/implement
 url: https://developer.android.com/identity/age-signals/implement
-source: html-scrape
+source: md.txt
 ---
 
-* [Android Developers](https://developer.android.com/)
-* [Design & Plan](https://developer.android.com/design)
-* [Security](https://developer.android.com/security)
-* [Identity](https://developer.android.com/identity)
-* [Guides](https://developer.android.com/identity/credential-manager)
-
-Send feedback
-
-# Implement age signals with Android Stay organized with collections Save and categorize content based on your preferences.
-
-
+> Documentation index: https://developer.android.com/identity/age-signals/llms.txt
 
 This guide explains how to add the Android Age Signals API to your app, request
 a user's age range, interpret the response, and handle exceptions.
@@ -30,7 +20,7 @@ Add the Android Age Signals Jetpack dependencies to your app module's
 
 ### Groovy
 
-```
+```groovy
 dependencies {
     implementation "androidx.credentials.agesignals:agesignals:1.0.0-alpha01"
     implementation "androidx.credentials.agesignals:agesignals-provider-play-services:1.0.0-alpha01"
@@ -39,53 +29,52 @@ dependencies {
 
 ### Kotlin
 
-```
+```kotlin
 dependencies {
     implementation("androidx.credentials.agesignals:agesignals:1.0.0-alpha01")
     implementation("androidx.credentials.agesignals:agesignals-provider-play-services:1.0.0-alpha01")
 }
 ```
 
-**Note:** On devices where the service isn't available, calling [`getAgeRange`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager#getAgeRange(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest))
-throws [`GetAgeRangeUnavailableException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException) (or
-[`GetAgeRangeProviderConfigurationException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeProviderConfigurationException) if Google Play services is
-missing or outdated). To test end-to-end flows before launch, see
-[Test age signals with Android](/identity/age-signals/test).
+> [!NOTE]
+> **Note:** On devices where the service isn't available, calling [`getAgeRange`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager.md.txt#getAgeRange(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest)) throws [`GetAgeRangeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException.md.txt) (or [`GetAgeRangeProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeProviderConfigurationException.md.txt) if Google Play services is missing or outdated). To test end-to-end flows before launch, see [Test age signals with Android](https://developer.android.com/identity/age-signals/test.md.txt).
 
 ## Create an `AgeSignalManager`
 
-Create an [`AgeSignalManager`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager) instance by calling
-[`AgeSignalManager.create`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager#create(android.content.Context)) with your application `Context`:
+Create an [`AgeSignalManager`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager.md.txt) instance by calling
+[`AgeSignalManager.create`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager.md.txt#create(android.content.Context)) with your application `Context`:
 
-```
+
+```kotlin
 val manager = AgeSignalManager.create(applicationContext)
-
-AgeSignalsImplement.kt
 ```
+
+<br />
 
 ## Request age signals
 
 When calling `getAgeRange`, pass your foreground `Activity` context and launch
-the request from a UI-scoped coroutine such as [`rememberCoroutineScope`](/reference/kotlin/androidx/compose/runtime/rememberCoroutineScope.composable#rememberCoroutineScope(kotlin.Function0)) or
-[`LaunchedEffect`](/reference/kotlin/androidx/compose/runtime/LaunchedEffect.composable#LaunchedEffect(kotlin.Any,kotlin.coroutines.SuspendFunction1)) in Compose, or [`lifecycleScope`](/reference/kotlin/androidx/lifecycle/package-summary#(androidx.lifecycle.LifecycleOwner).lifecycleScope()) in an `Activity`.
+the request from a UI-scoped coroutine such as [`rememberCoroutineScope`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rememberCoroutineScope.composable.md.txt#rememberCoroutineScope(kotlin.Function0)) or
+[`LaunchedEffect`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/LaunchedEffect.composable.md.txt#LaunchedEffect(kotlin.Any,kotlin.coroutines.SuspendFunction1)) in Compose, or [`lifecycleScope`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#(androidx.lifecycle.LifecycleOwner).lifecycleScope()) in an `Activity`.
 
-If you call the API from Java, use [`getAgeRangeAsync`](/reference/androidx/credentials/agesignals/AgeSignalManager#getAgeRangeAsync(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest,android.os.CancellationSignal,java.util.concurrent.Executor,androidx.core.os.OutcomeReceiverCompat)) with an optional
-[`CancellationSignal`](/reference/android/os/CancellationSignal), an [`Executor`](/reference/java/util/concurrent/Executor), and an
-[`OutcomeReceiverCompat`](/reference/androidx/core/os/OutcomeReceiverCompat) callback.
+If you call the API from Java, use [`getAgeRangeAsync`](https://developer.android.com/reference/androidx/credentials/agesignals/AgeSignalManager.md.txt#getAgeRangeAsync(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest,android.os.CancellationSignal,java.util.concurrent.Executor,androidx.core.os.OutcomeReceiverCompat)) with an optional
+[`CancellationSignal`](https://developer.android.com/reference/android/os/CancellationSignal.md.txt), an [`Executor`](https://developer.android.com/reference/java/util/concurrent/Executor.md.txt), and an
+[`OutcomeReceiverCompat`](https://developer.android.com/reference/androidx/core/os/OutcomeReceiverCompat.md.txt) callback.
 
-**Important:** Your app must be in the foreground when making the request;
-otherwise, the API throws `GetAgeRangeUnavailableException`.
+> [!IMPORTANT]
+> **Important:** Your app must be in the foreground when making the request; otherwise, the API throws `GetAgeRangeUnavailableException`.
 
-Don't launch `getAgeRange` from [`viewModelScope`](/reference/kotlin/androidx/lifecycle/package-summary#(androidx.lifecycle.ViewModel).viewModelScope()). Because `viewModelScope`
+Don't launch `getAgeRange` from [`viewModelScope`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#(androidx.lifecycle.ViewModel).viewModelScope()). Because `viewModelScope`
 outlives the `Activity`, the request keeps running after a configuration change
 and holds an `Activity` that has been destroyed. Don't call `getAgeRange` inside
-[`repeatOnLifecycle(RESUMED)`](/reference/kotlin/androidx/lifecycle/package-summary#(androidx.lifecycle.LifecycleOwner).repeatOnLifecycle(androidx.lifecycle.Lifecycle.State,kotlin.coroutines.SuspendFunction1)) or [`onResume`](/reference/kotlin/android/app/Activity#onResume()) either. If an age signal
+[`repeatOnLifecycle(RESUMED)`](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary.md.txt#(androidx.lifecycle.LifecycleOwner).repeatOnLifecycle(androidx.lifecycle.Lifecycle.State,kotlin.coroutines.SuspendFunction1)) or [`onResume`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#onResume()) either. If an age signal
 provider displays system UI, your `Activity` pauses and resumes, which can
 cancel or retrigger the request.
 
 The following example triggers an age-range request from a Compose button:
 
-```
+
+```kotlin
 val activity = checkNotNull(LocalActivity.current)
 val coroutineScope = rememberCoroutineScope()
 
@@ -98,14 +87,15 @@ Button(
 ) {
     Text("Continue")
 }
-
-AgeSignalsImplement.kt
 ```
 
-The [`ViewModel`](/reference/kotlin/androidx/lifecycle/ViewModel) calls `getAgeRange` and maps the response or exception
+<br />
+
+The [`ViewModel`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModel.md.txt) calls `getAgeRange` and maps the response or exception
 into UI state:
 
-```
+
+```kotlin
 // UiState definition omitted for brevity.
 class AgeGateViewModel(
     private val ageSignalManager: AgeSignalManager,
@@ -148,26 +138,20 @@ class AgeGateViewModel(
         }
     }
 }
-
-AgeSignalsImplement.kt
 ```
+
+<br />
 
 ## Interpret results
 
-A successful [`GetAgeRangeResponse`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse) contains the following fields:
+A successful [`GetAgeRangeResponse`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt) contains the following fields:
 
-* [`lowerAgeBound`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#lowerAgeBound()): The inclusive lower bound for the user's age.
-* [`upperAgeBound`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#upperAgeBound()): The inclusive upper bound for the user's age, or
-  `null` when the range is open-ended (for example, 18 and older).
-* [`assuranceTier`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#assuranceTier()): An integer constant defined on `GetAgeRangeResponse`
-  that indicates the assurance level of the age signal:
-  + [`ASSURANCE_TIER_A`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#ASSURANCE_TIER_A()): The user provided their age information to the
-    age provider. The age provider might or might not have confirmed this
-    information.
-  + [`ASSURANCE_TIER_B`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#ASSURANCE_TIER_B()): The user's age is managed by a parent or
-    guardian.
-  + [`ASSURANCE_TIER_UNSPECIFIED`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#ASSURANCE_TIER_UNSPECIFIED()): The assurance tier isn't specified
-    or shared, which can occur due to local regulations.
+- [`lowerAgeBound`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#lowerAgeBound()): The inclusive lower bound for the user's age.
+- [`upperAgeBound`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#upperAgeBound()): The inclusive upper bound for the user's age, or `null` when the range is open-ended (for example, 18 and older).
+- [`assuranceTier`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#assuranceTier()): An integer constant defined on `GetAgeRangeResponse` that indicates the assurance level of the age signal:
+  - [`ASSURANCE_TIER_A`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#ASSURANCE_TIER_A()): The user provided their age information to the age provider. The age provider might or might not have confirmed this information.
+  - [`ASSURANCE_TIER_B`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#ASSURANCE_TIER_B()): The user's age is managed by a parent or guardian.
+  - [`ASSURANCE_TIER_UNSPECIFIED`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#ASSURANCE_TIER_UNSPECIFIED()): The assurance tier isn't specified or shared, which can occur due to local regulations.
 
 By default, the API returns four standard age ranges: 0 to 12, 13 to 15, 16 to
 17, and 18 and older. Because returned ranges can vary by jurisdiction, compare
@@ -179,15 +163,15 @@ additional constants are introduced.
 
 ## Handle exceptions
 
-Calling `getAgeRange` can throw any subclass of [`GetAgeRangeException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeException).
+Calling `getAgeRange` can throw any subclass of [`GetAgeRangeException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeException.md.txt).
 The following table lists each exception and whether you can retry the request:
 
 | Exception | Transient | Description |
-| --- | --- | --- |
-| [`GetAgeRangeUnavailableException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException) | No | The user's age range is unavailable—for example, the primary Google Account is outside a supported jurisdiction, has no date of birth on file, no Google Account is signed in, the app isn't in the foreground, or the device uses an unsupported form factor such as Wear OS, Android TV, or Android Auto. |
-| [`GetAgeRangeInterruptedException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeInterruptedException) | Yes | The retrieval flow was interrupted before completion, such as by a temporary service interruption. |
-| [`GetAgeRangeProviderConfigurationException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeProviderConfigurationException) | No | No active age signal provider is configured or available on the device—for example, a missing Play services provider dependency, outdated Google Play services, or a device without Google Play services. |
-| [`GetAgeRangeUnknownException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnknownException) | No | An unexpected or unrecognized error occurred while retrieving the age range. |
+|---|---|---|
+| [`GetAgeRangeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException.md.txt) | No | The user's age range is unavailable---for example, the primary Google Account is outside a supported jurisdiction, has no date of birth on file, no Google Account is signed in, the app isn't in the foreground, or the device uses an unsupported form factor such as Wear OS, Android TV, or Android Auto. |
+| [`GetAgeRangeInterruptedException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeInterruptedException.md.txt) | Yes | The retrieval flow was interrupted before completion, such as by a temporary service interruption. |
+| [`GetAgeRangeProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeProviderConfigurationException.md.txt) | No | No active age signal provider is configured or available on the device---for example, a missing Play services provider dependency, outdated Google Play services, or a device without Google Play services. |
+| [`GetAgeRangeUnknownException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnknownException.md.txt) | No | An unexpected or unrecognized error occurred while retrieving the age range. |
 
 Because `GetAgeRangeInterruptedException` is transient, you can retry the
 request with a bounded backoff strategy. For all other exceptions, fall back to
@@ -195,27 +179,5 @@ your own mechanisms for verifying that the user meets age requirements.
 
 ## Next steps
 
-* [Use with Play Age Signals](/identity/age-signals/use-with-play): Support both APIs if you distribute your app
-  on Google Play and through other channels.
-* [Test age signals with Android](/identity/age-signals/test): Write unit tests and on-device
-  integration tests for your age-gating logic.
-
-[Previous
-
-arrow\_back
-
-Overview](/identity/age-signals)
-
-[Next
-
-Use with Play Age Signals
-
-arrow\_forward](/identity/age-signals/use-with-play)
-
-
-
-
-
-
-
-Send feedback
+- [Use with Play Age Signals](https://developer.android.com/identity/age-signals/use-with-play.md.txt): Support both APIs if you distribute your app on Google Play and through other channels.
+- [Test age signals with Android](https://developer.android.com/identity/age-signals/test.md.txt): Write unit tests and on-device integration tests for your age-gating logic.

@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/integrity
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Google Play Games on PC supports integrity protection through the Play
 Integrity API and several other Google Play features to help ensure that
 your game hasn't been tampered with or installed from an untrustworthy source.
@@ -34,10 +36,12 @@ The Play Integrity API uses the `deviceRecognitionVerdict` value
 `MEETS_VIRTUAL_INTEGRITY` to indicate that the game is running on Google Play Games on PC. Here's an example of a passing response from
 the Play Integrity API:
 
-    deviceIntegrity: {
-        // "MEETS_VIRTUAL_INTEGRITY" indicates the game is running on Google Play Games on PC
-        deviceRecognitionVerdict: ["MEETS_VIRTUAL_INTEGRITY"]
-    }
+```json
+deviceIntegrity: {
+    // "MEETS_VIRTUAL_INTEGRITY" indicates the game is running on Google Play Games on PC
+    deviceRecognitionVerdict: ["MEETS_VIRTUAL_INTEGRITY"]
+}
+```
 
 If you have a cross-platform game available on both mobile and
 Google Play Games on PC, make sure your

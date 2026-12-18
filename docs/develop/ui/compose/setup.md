@@ -10,7 +10,7 @@ For the best experience developing with Compose, download and install [Android
 Studio](https://developer.android.com/studio). It includes many [smart editor features](https://developer.android.com/develop/ui/compose/tooling.md.txt), such as new project
 templates and the ability to immediately preview your Compose UI and animations.
 
-[Get Android Studio](https://developer.android.com/studio.md.txt)
+[Get Android Studio](https://developer.android.com/studio)
 
 Follow these instructions to create a new Compose app project, set up
 Compose for an existing app project, or import a sample app written in Compose.
@@ -71,7 +71,7 @@ project. You can then inspect `MainActivity.kt` in each of the examples to see
 Jetpack Compose APIs such as crossfade animation, custom components, using
 typography, and displaying light and dark colors in the in-IDE preview.
 
-To use Jetpack Compose for Wear OS, see [Set up Jetpack Compose on Wear OS](https://developer.android.com/training/wearables/compose-setup).
+To use Jetpack Compose for Wear OS, see [Set up Jetpack Compose on Wear OS](https://developer.android.com/training/wearables/compose.md.txt#setup).
 
 ## Recommended for you
 

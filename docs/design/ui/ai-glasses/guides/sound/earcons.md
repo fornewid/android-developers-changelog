@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/ai-glasses/guides/sound/earcons
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/llms.txt
+
 *Earcons*, short for audio icons, provide brief audio cues or feedback to
 the user. Glasses provide earcons for common interactions.
 
@@ -95,5 +97,4 @@ Over-use earcons for experiential alerts. If an experience, like Maps, has semi-
 
 <br />
 
-For more information about creating bespoke earcons, read
-[design custom sounds](https://developer.android.com/design/ui/ai-glasses/guides/sound/create-bespoke-earcons).
+For more information, see [Design custom sounds](https://developer.android.com/design/ui/ai-glasses/guides/sound/bespoke-earcon.md.txt).

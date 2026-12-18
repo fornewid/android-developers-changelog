@@ -139,7 +139,7 @@ Some apps let users switch between multiple active accounts on a single device
 Credentials supports one restore key per app package on a single device. Keep
 these behaviors in mind when supporting multiple accounts or sign-in providers:
 
-- **Single active restore key**: If a user is signed in to multiple accounts simultaneously, create the restore key for the primary or most recently active account.
+- **Single active restore key and overwrite behavior** : Calling `createCredential` again with `CreateRestoreCredentialRequest` overwrites the device's existing local restore key, including an orphaned key that was never registered on your server. Failed `createCredential` calls leave the prior stored entry intact, and cloud backup updates asynchronously on the next periodic sync when `isCloudBackupEnabled` is `true`. If a user is signed in to multiple accounts simultaneously, create the restore key for the primary or most recently active account.
 - **Personal and enterprise accounts**: If your app serves both personal accounts and managed enterprise accounts, inspect the authenticated account type and create restore keys only for personal accounts while skipping corporate accounts that require IT re-authentication. If the user switches to an enterprise-only session or signs out of the personal account, clear the restore key.
 - **Independent of email address or provider** : Restore Credentials is decoupled from the user's in-app email address and primary sign-in provider, so it works even if the user signed in with a non-Google email, a secondary email, or a one-time code. On the new device, check whether your app already has an active local session before calling `getCredential` so a restored key doesn't overwrite a newly signed-in account.
 

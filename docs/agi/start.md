@@ -4,16 +4,18 @@ url: https://developer.android.com/agi/start
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/agi/llms.txt
+
 This topic describes how to perform
-[system profiling](https://developer.android.com/agi/sys-trace/system-profiler) and
-[frame profiling](https://developer.android.com/agi/frame-trace/frame-profiler)
+[system profiling](https://developer.android.com/agi/sys-trace/system-profiler.md.txt) and
+[frame profiling](https://developer.android.com/agi/frame-trace/frame-profiler.md.txt)
 on your Android app using Android GPU Inspector (AGI).
 
 This quickstart is intended for developers that are familiar with graphics
 development on Android.
 
 > [!NOTE]
-> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the public beta release in the [APA docs](https://developer.android.com/android-performance-analyzer).
+> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the latest release in the [APA docs](https://developer.android.com/android-performance-analyzer).
 
 ## Computer requirements
 
@@ -41,53 +43,60 @@ This section describes the requirements for the Android app that is being
 profiled:
 
 - Your Android app must be debuggable; the
-  [debuggable attribute](https://developer.android.com/guide/topics/manifest/application-element#debug)
+  [debuggable attribute](https://developer.android.com/guide/topics/manifest/application-element.md.txt#debug)
   in the Android manifest of the app must be set to `true`. This attribute
   enables proper instrumentations from the graphics driver. For Vulkan
   applications, this attribute enables AGI to add its own Vulkan layer when the
   application starts.
 
-      <application [...] android:debuggable="true">
+  ```xml
+  <application [...] android:debuggable="true">
+  ```
 
 If your app uses Vulkan natively, AGI also requires the following:
 
-- Your app must have [Vulkan validation layers](https://developer.android.com/ndk/guides/graphics/validation-layer)
+- Your app must have [Vulkan validation layers](https://developer.android.com/ndk/guides/graphics/validation-layer.md.txt)
   enabled. If they aren't enabled, you can run the following commands to force
   your app to run with the validation layers that are included in the AGI apk
   (`com.google.android.gapid.<abi>`):
 
-      app_package=<YOUR APP PACKAGE NAME HERE>
-      abi=arm64v8a # Possible values: arm64v8a, armeabi-v7a, x86
+  ```bash
+  app_package=<YOUR APP PACKAGE NAME HERE>
+  abi=arm64v8a # Possible values: arm64v8a, armeabi-v7a, x86
 
-      adb shell settings put global enable_gpu_debug_layers 1
-      adb shell settings put global gpu_debug_app ${app_package}
-      adb shell settings put global gpu_debug_layer_app com.google.android.gapid.${abi}
-      adb shell settings put global gpu_debug_layers VK_LAYER_KHRONOS_validation
+  adb shell settings put global enable_gpu_debug_layers 1
+  adb shell settings put global gpu_debug_app ${app_package}
+  adb shell settings put global gpu_debug_layer_app com.google.android.gapid.${abi}
+  adb shell settings put global gpu_debug_layers VK_LAYER_KHRONOS_validation
+  ```
 
   When you're done profiling can disable these validation layers with the
   following commands:
 
-      adb shell settings delete global enable_gpu_debug_layers
-      adb shell settings delete global gpu_debug_app
-      adb shell settings delete global gpu_debug_layers
-      adb shell settings delete global gpu_debug_layer_app
-
+  ```bash
+  adb shell settings delete global enable_gpu_debug_layers
+  adb shell settings delete global gpu_debug_app
+  adb shell settings delete global gpu_debug_layers
+  adb shell settings delete global gpu_debug_layer_app
+  ```
 - Your app must not report any warnings or errors when it runs with the
-  [Vulkan validation layers](https://developer.android.com/ndk/guides/graphics/validation-layer)
+  [Vulkan validation layers](https://developer.android.com/ndk/guides/graphics/validation-layer.md.txt)
   enabled. Fix any Vulkan validation error before profiling.
 
 - If you are using beta GPU drivers, include the following metadata in the
   `<application>` tag of the Android manifest:
 
-      <meta-data
-                android:name="com.android.graphics.developerdriver.enable"
-                android:value="true" />
+  ```xml
+  <meta-data
+            android:name="com.android.graphics.developerdriver.enable"
+            android:value="true" />
+  ```
 
 ## Android device requirements
 
 AGI has the following Android device requirements:
 
-- A [supported Android device](https://developer.android.com/agi/supported-devices) running
+- A [supported Android device](https://developer.android.com/agi/supported-devices.md.txt) running
   [Android 11 or higher](https://developer.android.com/about/versions).
 
 - A USB cable.
@@ -110,14 +119,14 @@ Validation is a one-time step for a device, and results are cached for future
 use of AGI. However, AGI will run validation again if the device setup changes,
 such as if the GPU driver or Android version is updated.
 
-If a device is listed as a [supported device](https://developer.android.com/agi/supported-devices), you can
+If a device is listed as a [supported device](https://developer.android.com/agi/supported-devices.md.txt), you can
 expect AGI to pass validation. If the device is not listed, its GPU driver is
 most likely incompatible with AGI.
 
 #### If your device is supported but fails validation
 
-Make sure you've met all [Android requirements](https://developer.android.com/agi/start#android-reqs) and
-[computer requirements](https://developer.android.com/agi/start#host-reqs) described in the preceding sections, and
+Make sure you've met all [Android requirements](https://developer.android.com/agi/start.md.txt#android-reqs) and
+[computer requirements](https://developer.android.com/agi/start.md.txt#host-reqs) described in the preceding sections, and
 that the device is properly connected to the computer with a USB cable.
 
 If all of the requirements are met,
@@ -232,10 +241,10 @@ To profile a system, perform these steps:
 
     In addition to the data available in systrace, AGI also shows GPU
     performance information. For more information about viewing system profiling
-    data, see [View an AGI system profile](https://developer.android.com/agi/sys-trace/system-profiler-gui).
+    data, see [View an AGI system profile](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt).
 
 For information about additional settings, see
-[system profiling options](https://developer.android.com/agi/sys-trace/system-profiler#profiling_options).
+[system profiling options](https://developer.android.com/agi/sys-trace/system-profiler.md.txt#profiling_options).
 
 ### Profile a frame
 
@@ -268,7 +277,7 @@ To profile an individual frame from your app, perform these steps:
 
 8. Click **Open Trace** to view the profiling data. For information about each
    pane in the Frame Profiler UI, see the
-   [Frame profiling overview](https://developer.android.com/agi/frame-trace/frame-profiler#frame-views).
+   [Frame profiling overview](https://developer.android.com/agi/frame-trace/frame-profiler.md.txt#frame-views).
 
 For information about additional settings, see
-[frame profiling options](https://developer.android.com/agi/frame-trace/frame-profiler#profiling_options).
+[frame profiling options](https://developer.android.com/agi/frame-trace/frame-profiler.md.txt#profiling_options).

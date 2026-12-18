@@ -1538,7 +1538,7 @@ with a fresh Play Store AVD.
 - Fixed various issues with memory leaks, memory corruption, and CPU usage. If you are experiencing crashes, memory leaks, or other high resource usage, please create an issue in [Issue Tracker](https://issuetracker.google.com/issues/new?component=192727&template=843117).
 - Fixed an issue that reappeared on macOS 10.14 where using Bluetooth headsets with the emulator would degrade audio globally. To prevent this, the emulator now avoids using Bluetooth audio when running on macOS. ([Issue 37070892](https://issuetracker.google.com/issues/37070892))
 - Fixed an issue on Windows where the emulator clock would not be in the correct timezone.
-- Fixed emulator slowness and hangs on Linux systems with spinning harddrives (HDDs).
+- Fixed emulator slowness and hangs on Linux systems with spinning hard drives (HDDs).
 - Fixed some compile warnings that could lead to stack corruption on macOS.
 - Fixed issues that could result in misleading reports of hanging.
 - Fixed an issue with destroying thread pools that could cause a crash if one of the threads was not successfully created.
@@ -1613,7 +1613,8 @@ the `-verbose` flag.
 
 > [!NOTE]
 > **Note:** For users with Hyper-V based setups, you must enable the **Windows
-> Hypervisor Platform** feature before you can activate a WHPX emulator. For more information, see [Configuring VM acceleration with Windows HypervisorPlatform](https://developer.android.com/studio/run/emulator-acceleration.md.txt#vm-windows-hyperv-intel).
+> Hypervisor Platform** feature before you can activate a WHPX emulator. For more information, see [Configuring VM acceleration with Windows Hypervisor
+> Platform](https://developer.android.com/studio/run/emulator-acceleration#vm-windows-hyperv-intel).
 
 ### General fixes
 

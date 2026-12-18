@@ -197,7 +197,7 @@ These fields are described in the following table
 - Each row should have two values.
 - Icons files can only be in PNG or JPEG formats.
 
-A sample`AchievementsIconsMappings.csv` file:
+A sample `AchievementsIconsMappings.csv` file:
 
 ```
 Valid Achievement,valid-achievement-icon.png

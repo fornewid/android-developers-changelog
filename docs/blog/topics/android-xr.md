@@ -8,6 +8,13 @@ source: md.txt
 
 # #Android XR
 
+- [![View Loryn Hairston's profile](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)](https://developer.android.com/blog/authors/loryn-hairston.md.txt)[![View Bryan Dellorusso's profile](https://developer.android.com/static/blog/assets/bryan_9de7407503_d30Ca.webp)](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt) 17 Dec 2026 17 Dec 2026 ![](https://developer.android.com/static/blog/assets/1216_ABL_187_Aura_feature_drop_moment_x_Catalyst_Program_03_b07bcbc389_Z2vv8DY.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+
+  ## [Meet the developers shaping the next wave of Android XR apps](https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026.md.txt)
+
+  [arrow_forward](https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026.md.txt) Google Play now features more than 200 differentiated Made for XR apps and games for immersive experiences, and several Catalyst Program teams are right in the middle of that momentum.
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Bryan Dellorusso](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt) • 3 min read
+  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 - 3 Authors 10 Dec 2026 10 Dec 2026 ![](https://developer.android.com/static/blog/assets/image_7_41c39ddd7d_Z1jLBOK.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Start building audio experiences for intelligent eyewear today](https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today.md.txt)
@@ -49,16 +56,6 @@ source: md.txt
   - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
   - [#intelligent eyewear](https://developer.android.com/blog/topics/intelligent-eyewear.md.txt)
   - [#Wired XR glasses](https://developer.android.com/blog/topics/wired-xr-glasses.md.txt)
-  - +1 ↩
-- [![View Luke Hopkins's profile](https://developer.android.com/static/blog/assets/Luke_Hopkins_9c1e15d778_1yXUBh.webp)](https://developer.android.com/blog/authors/luke-hopkins.md.txt)[![View Ryan Bartley's profile](https://developer.android.com/static/blog/assets/Ryan_Bartley_35cf836cd8_Z1nXWK3.webp)](https://developer.android.com/blog/authors/ryan-bartley.md.txt) 19 May 2026 19 May 2026 ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Combo3_Strapi_2000x1000_56726aebea_2hInNY.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
-
-  ## [Android XR Updates for Unity, Unreal, and Godot](https://developer.android.com/blog/posts/android-xr-updates-for-unity-unreal-and-godot.md.txt)
-
-  [arrow_forward](https://developer.android.com/blog/posts/android-xr-updates-for-unity-unreal-and-godot.md.txt) We are excited to announce that official support for Unreal Engine and Godot has arrived for Android XR. We are also launching new tools designed to boost your productivity and enable new XR capabilities: the Android XR Engine Hub and the Android XR Interaction Framework.
-  [Luke Hopkins](https://developer.android.com/blog/authors/luke-hopkins.md.txt), [Ryan Bartley](https://developer.android.com/blog/authors/ryan-bartley.md.txt) • 4 min read
-  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
-  - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
-  - [#Game engine development](https://developer.android.com/blog/topics/game-engine-development.md.txt)
   - +1 ↩
 <button class="adb--button adb--standard adb--outlined adb--disabled adb--global-hover-button astro-vnzlvqnm" disabled=""> arrow_back </button>
 

@@ -31,7 +31,7 @@ display cutouts. It can be used instead of `WindowInsets`.
 [`Modifier.fitOutside`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).fitOutside(androidx.compose.ui.layout.RectRulers)) is usually the inverse of `Modifier.fitInside`.
 
 For example, to verify that app content avoids the system bars and display
-cutout, you can use `fitInside(WindowInsetsRulers.safeDrawing.current)`.
+cutout, you can use `fitInside(WindowInsetsRulers.SafeDrawing.current)`.
 
 
 ```kotlin
@@ -56,8 +56,8 @@ rulers with either `Modifier.fitInside` or `Modifier.fitOutside`.
 | [`DisplayCutout`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.md.txt#DisplayCutout()) | ![](https://developer.android.com/static/develop/ui/compose/images/system/inside_display_cutout.png) | ![](https://developer.android.com/static/develop/ui/compose/images/system/outside_display_cutout.png) |
 | [`Ime`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.md.txt#Ime()) | ![](https://developer.android.com/static/develop/ui/compose/images/system/inside_ime.png) | N/A |
 | [`NavigationBars`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.md.txt#NavigationBars()) | ![](https://developer.android.com/static/develop/ui/compose/images/system/inside_navigation_bars.png) | ![](https://developer.android.com/static/develop/ui/compose/images/system/outside_navigation_bars.png) |
-| [`SafeDrawing`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.md.txt#SafeDrawing()) | ![](https://developer.android.com/static/develop/ui/compose/images/system/inside_safe_drawing.png) | N/A (use `StatusBar`, `CaptionBar`, `NavigationBar` instead) |
-| [`StatusBar`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.md.txt#StatusBars()) | ![](https://developer.android.com/static/develop/ui/compose/images/system/inside_status_bar.png) | ![](https://developer.android.com/static/develop/ui/compose/images/system/outside_status_bar.png) |
+| [`SafeDrawing`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.md.txt#SafeDrawing()) | ![](https://developer.android.com/static/develop/ui/compose/images/system/inside_safe_drawing.png) | N/A (use `StatusBars`, `CaptionBar`, `NavigationBars` instead) |
+| [`StatusBars`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/WindowInsetsRulers.md.txt#StatusBars()) | ![](https://developer.android.com/static/develop/ui/compose/images/system/inside_status_bar.png) | ![](https://developer.android.com/static/develop/ui/compose/images/system/outside_status_bar.png) |
 
 Using `Modifier.fitInside` and `Modifier.fitOutside` requires that the
 composables are constrained. This means you must define modifiers like
@@ -70,7 +70,7 @@ from left, top, right, bottom.
 ### Avoid the IME with Modifier.fitInside
 
 To handle bottom elements with an IME with `Modifier.fitInside`, pass in a
-`RectRuler` that takes the innermost value of `NavigationBar` and `Ime`.
+`RectRulers` that takes the innermost value of `NavigationBars` and `Ime`.
 
 
 ```kotlin
@@ -100,7 +100,7 @@ fun FitInsideWithImeDemo(modifier: Modifier) {
 ### Avoid the status bar and caption bar with Modifier.fitInside
 
 Similarly, to verify top elements avoid the status bar and caption bar together
-with `Modifier.fitInside`, pass a `RectRuler` that takes the innermost value of
+with `Modifier.fitInside`, pass a `RectRulers` that takes the innermost value of
 `StatusBars` and `CaptionBar`.
 
 

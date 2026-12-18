@@ -38,6 +38,7 @@ on intelligent eyewear:
 - **Align crop coordinates to even YUV bounds** : Every coordinate (`left`, `top`, `right`, and `bottom`) and dimension (`width` and `height`) of the crop [`Rect`](https://developer.android.com/reference/kotlin/android/graphics/Rect.md.txt) must be an even integer so [`YUV_420_888`](https://developer.android.com/reference/kotlin/android/graphics/ImageFormat.md.txt#YUV_420_888:kotlin.Int) chroma subsampling planes align on 2x2 pixel boundaries.
 - **Keep the crop centered on the sensor array** : Glasses cameras support center-only cropping (`SCALER_CROPPING_TYPE_CENTER_ONLY`), meaning the crop rectangle must remain symmetric around the center of `SENSOR_INFO_ACTIVE_ARRAY_SIZE` (`left + right == activeArray.width()` and `top + bottom == activeArray.height()`).
 - **Configure a fixed crop on `ImageAnalysis`** : Set `SCALER_CROP_REGION` on your [`ImageAnalysis`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis.md.txt) configuration before calling `bindToLifecycle`, rather than unbinding and immediately rebinding in a loop to adjust zoom. If your app needs per-request `SCALER_CROP_REGION` updates mid-stream---such as for still or burst captures---configure `SCALER_CROP_REGION` on Camera2 capture requests directly.
+- **Keep dimensions and coordinates in raw sensor space** : `SENSOR_INFO_ACTIVE_ARRAY_SIZE`, `SCALER_CROP_REGION`, and `StreamConfigurationMap` output sizes are always in raw sensor orientation, regardless of [`SENSOR_ORIENTATION`](https://developer.android.com/reference/kotlin/android/hardware/camera2/CameraCharacteristics.md.txt#SENSOR_ORIENTATION:android.hardware.camera2.CameraCharacteristics.Key). Set [`setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetRotation(int)) on `ImageAnalysis.Builder` so `imageInfo.rotationDegrees` stays independent of the host phone's display rotation, and don't pass swapped dimensions from an upright-rotated frame into `ResolutionSelector` or crop calculations. For more information, see the section about [handling camera sensor orientation](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera.md.txt#sensor-orientation).
 
 > [!NOTE]
 > **Note:** Lack of `CameraControl.setZoomRatio` support reflects current device behavior that might change on future devices or platform releases.
@@ -193,6 +194,13 @@ fun bindCroppedAnalysis(
 ```
 
 <br />
+
+For brevity, this code snippet omits
+[`setTargetRotation(Surface.ROTATION_0)`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis.Builder.md.txt#setTargetRotation(int)) on `ImageAnalysis.Builder`. In
+production apps, call `.setTargetRotation(Surface.ROTATION_0)` on
+`ImageAnalysis.Builder` and `ImageCapture.Builder` to keep camera rotation
+independent of the host phone's display rotation. For more information, see
+the section about [handling camera sensor orientation](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/camera.md.txt#sensor-orientation).
 
 > [!NOTE]
 > **Note:** `Camera2CameraInfo` and `Camera2Interop.Extender` are deprecated in CameraX 1.7.0. On CameraX 1.7.0 and higher, read characteristics from [`cameraInfo.cameraCharacteristics`](https://developer.android.com/reference/kotlin/androidx/camera/camera2/interop/package-summary.md.txt#(androidx.camera.core.CameraInfo).cameraCharacteristics()), configure capture request options on [`SessionConfig.Builder(listOf(imageAnalysis))`](https://developer.android.com/reference/kotlin/androidx/camera/core/SessionConfig.Builder.md.txt) using the [`camera2Interop`](https://developer.android.com/reference/kotlin/androidx/camera/core/SessionConfig.Builder.md.txt#(androidx.camera.core.SessionConfig.Builder).camera2Interop(kotlin.Function1)) extension, and pass the resulting `SessionConfig` to `cameraProvider.bindToLifecycle`.

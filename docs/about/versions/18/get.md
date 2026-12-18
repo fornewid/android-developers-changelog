@@ -68,7 +68,7 @@ Android 18 OTAs and downloads are available for the following Pixel devices:
 ### Flash or manually install a system image
 
 Alternatively, if you'd rather flash your device, we recommend using the
-[Android Flash Tool](https://flash.android.com/preview/daifuku-beta1).
+[Android Flash Tool](https://flash.android.com/preview/daifuku-beta2).
 
 If you need to flash your device manually for some other reason, you can get an
 Android 18 system image for your device on the [Pixel downloads page](https://developer.android.com/about/versions/18/download.md.txt). See

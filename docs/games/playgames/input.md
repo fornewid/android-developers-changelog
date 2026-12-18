@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/input
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 This topic covers design considerations and best practices for handling user
 input in Google Play Games on PC.
 
@@ -40,10 +42,10 @@ mobile, many issues in your engine may be hidden by the fact that you're
 receiving text from a virtual keyboard. Common issues on PC include:
 
 - Incorrect handling of "alternative graphic" (AltGr) keycodes. In many locales this is used to type diacritical marks such as accents or special locale-specific symbols such as regional currency glyphs.
-- Incorrect handling of ["input method extension" (IME)](https://developer.android.com/reference/android/view/inputmethod/InputMethodManager) inputs. This method is commonly used to support non-Latin alphabets by allowing users to combine several keystrokes into a single character.
+- Incorrect handling of ["input method extension" (IME)](https://developer.android.com/reference/android/view/inputmethod/InputMethodManager.md.txt) inputs. This method is commonly used to support non-Latin alphabets by allowing users to combine several keystrokes into a single character.
 
-[`GameTextInput`](https://developer.android.com/games/agdk/add-support-for-text-input) and
-[`EditText`](https://developer.android.com/reference/android/widget/EditText) are already aware of
+[`GameTextInput`](https://developer.android.com/games/agdk/add-support-for-text-input.md.txt) and
+[`EditText`](https://developer.android.com/reference/android/widget/EditText.md.txt) are already aware of
 international keyboard layouts and input methods.
 
 ### Recommended input mappings
@@ -59,14 +61,14 @@ implementation developers use on Google Play Games on PC:
 - Use W, A, S, and D navigate around a map that you'd normally use a click and drag motion on.
 
 Even though these actions are common, you should still explicitly present them
-to the player with the [Input SDK](https://developer.android.com/games/playgames/input-sdk) to make sure they're
+to the player with the [Input SDK](https://developer.android.com/games/playgames/input-sdk.md.txt) to make sure they're
 properly discoverable.
 
 ## Compatibility mode
 
 Google Play Games on PC places your game into "input compatibility mode" by
 default. This means that when you press the left mouse button, your game is
-given a touch event. See the [mouse input](https://developer.android.com/games/playgames/input-mouse) guide for more
+given a touch event. See the [mouse input](https://developer.android.com/games/playgames/input-mouse.md.txt) guide for more
 information.
 
 ## Tutorials and user education

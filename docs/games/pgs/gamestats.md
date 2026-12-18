@@ -70,8 +70,8 @@ The integration consists of the following steps:
       - Specify the property label to be used for stat calculation. This must be a property of the specified event.
       - Specify the aggregation type (SUM, MAX, MIN, or COUNT) to determine how to calculate the stat on the selected property label.
       - Specify an optional filter condition to calculate the logic only when the condition is met. Define the property and event label, the operator (=, \<, \<=, \>=, or \>), and the threshold value.
-    - Include a boolean flag to indicate if the stat can be used for competitive features.
-    - If the feature can be used for competitive features then minimum and maximum hourly limits for a genuine player. This will be used for us to identify players who might be misusing when participating in features like leagues and social challenges.
+    - Include a boolean flag to indicate whether the stat can be used for competitive features.
+    - If the stat is competitive, specify genuine gameplay limits (`Min limit`, `Max limit`, and `Rate Unit`) and, for stats targeting a game loop event, specify whether to enforce optional per-game-loop limits (`Game Loop Limits`, `Min Per Game Loop`, and `Max Per Game Loop`). Google Play uses these limits to detect potential abuse in features such as leagues and social challenges. For more information, see [Competitive stat limits](https://developer.android.com/games/pgs/gamestats.md.txt#competitive-stat-limits).
     - Provide a unique display name for the stat that players see.
     - Provide unique text describing the stat. This description should provide details into how the player earns it and will be shown to players in the Gamer Profile UI.
     - Provide a unique icon representing the stat by entering the exact icon filename in the CSV file.
@@ -109,6 +109,18 @@ progression milestones.
   - Since repetitive stats should truly represent repeatable actions by a player, the defined events should be associated with core gameplay.
 - **Add properties** to provide context about the event and its outcomes, such as the level number, match type, weapon type, number of weapons, headshots, coins collected, match result, lap time, or car type.
 - **Send events** within the gameplay session as soon as they occur. For example, send a game loop completion event immediately after the loop completes.
+
+#### Game loop events
+
+A game loop event represents a completed gameplay loop, such as a match, race,
+round, or run. Marking an event as a game loop event lets you configure optional
+per-game-loop limits for competitive stats that use that event.
+
+To define and send a game loop event:
+
+- Add the predefined `game_loop_duration` property of type `DURATION` to the event schema. You can add this property in Google Play Console by selecting **Add game loop duration** , or by including a `game_loop_duration` row with type `DURATION` in `PlayerGameEvent.csv`.
+- Send one event per player each time a game loop completes, with `game_loop_duration` set to the elapsed duration of that loop. The `game_loop_duration` value must be greater than 0.
+- Don't mark the predefined `progressUpdate` event as a game loop event or add `game_loop_duration` to it.
 
 > [!CAUTION]
 > Don't send precomputed lifetime running totals.
@@ -217,6 +229,34 @@ To learn when to use SUM, COUNT, or MAX, see
 | eSports Management Simulation | Highest goal difference win | Goal_difference property of the event match_completed | Max | Result = "Won" |
 | eSports Management Simulation | Total training drills | Drills_done property of the event training_completed | Sum | N/A |
 | eSports Management Simulation | Total trainings completed | Any property of the event training_completed | Count | N/A |
+
+### Competitive stat limits
+
+Competitive stats power features such as leagues and social challenges. Only
+repetitive stats backed by numeric event properties (`INT64`, `DOUBLE`, or
+`DURATION`) can be marked as competitive.
+
+When you mark a stat as competitive, configure limits so Google Play can detect
+anomalous gameplay and exclude players who exceed genuine bounds from
+competitive features:
+
+- **Genuine gameplay limits** : Specify finite numeric minimum and maximum values (where the minimum is less than the maximum), along with a rate unit (`Rate Unit` in `RepetitiveStatsConfig.csv`) that matches the stat's aggregation type:
+  - For `SUM` and `COUNT` aggregations, enter **Min rate limit** and **Max rate limit** , and select **Per second** (`PER_SECOND`) or **Per hour** (`PER_HOUR`) to bound how fast a genuine player's stat value can change over time.
+  - For `MAX` and `MIN` aggregations, enter **Min absolute value** and **Max absolute value** . Play Console sets the unit to **Absolute update
+    value** (`ABSOLUTE` in `RepetitiveStatsConfig.csv`), which bounds the lowest and highest value that a single genuine update can set rather than a rate over time.
+- **Game loop limits** : For competitive stats tied to a [game loop event](https://developer.android.com/games/pgs/gamestats.md.txt#game-loop-events), you can optionally enforce per-game-loop bounds (**Min per game loop limit** and **Max per game loop limit**, both finite numbers where the minimum is strictly less than the maximum) that define how much a genuine player's stat value can change in a single game loop. Before publishing a competitive stat on a game loop event, you must explicitly choose whether to enable or disable game loop limits. Non-competitive stats and stats on non-game-loop events can't configure game loop limits.
+
+> [!NOTE]
+> **Note:** For `DURATION` properties, you must specify both gameplay limits and per-game-loop limits in seconds.
+
+#### Post-publish editability rules
+
+After you publish your events and stats, the following rules apply:
+
+- You can update genuine gameplay limits, the rate unit (within the units supported by the stat's aggregation type), and game loop limits at any time.
+- You can upgrade a published non-competitive stat (backed by a numeric property) to a competitive stat by adding genuine gameplay limits. However, after a competitive stat is published, you can't change it back to non-competitive.
+- After a game loop event is published, you can't remove `game_loop_duration` or revert it to a regular event.
+- If you convert an existing event that has published competitive stats into a game loop event, Google Play moves *all* competitive stats back to draft while keeping their live versions unchanged. You must explicitly enable or disable game loop limits on each affected stat before republishing.
 
 ## Integration details
 
@@ -389,6 +429,9 @@ If successful, returns an HTTP 200 OK status with an empty JSON object.
         },
         "isWinner": {
           "boolValue": true
+        },
+        "game_loop_duration": {
+          "durationValue": "240s"
         }
       }
     }

@@ -224,6 +224,15 @@ source: md.txt
 
 
   1 post
+- ![](https://developer.android.com/static/blog/assets/bryan_9de7407503_d30Ca.webp)
+
+  ## [Bryan Dellorusso](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt)
+
+
+  Strategic Partner Development Principal Lead
+
+
+  1 post
 - ![](https://developer.android.com/static/blog/assets/burak_nehbit_avatar_4bf186d8f0_Glrxx.webp)
 
   ## [Burak Nehbit](https://developer.android.com/blog/authors/burak-nehbit.md.txt)
@@ -700,7 +709,7 @@ source: md.txt
   Product Marketing Manager
 
 
-  4 posts
+  5 posts
 - ![](https://developer.android.com/static/blog/assets/Luke_Hopkins_9c1e15d778_1yXUBh.webp)
 
   ## [Luke Hopkins](https://developer.android.com/blog/authors/luke-hopkins.md.txt)
@@ -1031,6 +1040,15 @@ source: md.txt
 
 
   Group Product Manager
+
+
+  1 post
+- ![](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)
+
+  ## [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt)
+
+
+  Staff Software Engineer
 
 
   1 post

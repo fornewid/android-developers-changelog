@@ -8,7 +8,7 @@ source: md.txt
 
 # Credentials Agesignals
 
---
+[User Guide](https://developer.android.com/identity/age-signals.md.txt) --
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|

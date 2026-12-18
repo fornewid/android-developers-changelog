@@ -4,8 +4,10 @@ url: https://developer.android.com/agi/sys-trace/long
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/agi/llms.txt
+
 > [!NOTE]
-> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the public beta release in the [APA docs](https://developer.android.com/android-performance-analyzer).
+> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the latest release in the [APA docs](https://developer.android.com/android-performance-analyzer).
 
 Estimating CPU and GPU frame processing times (frame times) is essential for
 understanding your app's performance and locating bottlenecks. When you
@@ -20,7 +22,7 @@ In AGI, you can view the total and active CPU frame times in the CPU track of a
 ### Total CPU time
 
 To measure the total CPU time spent,
-[select the time range](https://developer.android.com/agi/sys-trace/system-profiler-gui#select-a-time-range)
+[select the time range](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#select-a-time-range)
 that includes the time between successive frame submission events. The frame
 submission events are `eglSwapBuffers` (for OpenGL) and `vkQueuePresentKHR`
 (for Vulkan).
@@ -147,7 +149,7 @@ measure the GPU frame time.
 #### Adreno devices
 
 On Adreno devices, if the app is not GPU-intensive, you can estimate GPU
-frame times the same way you can with [Mali devices](https://developer.android.com/agi/sys-trace/long#gpu-counters-mali) in the
+frame times the same way you can with [Mali devices](https://developer.android.com/agi/sys-trace/long.md.txt#gpu-counters-mali) in the
 previous section.
 ![A screenshot of the GPU utilization percentage and GPU Queue tracks on an Adreno device.](https://developer.android.com/static/images/agi/long-images/image12.png) **Figure 19.** The GPU utilization percentage and GPU Queue tracks on an Adreno device.
 

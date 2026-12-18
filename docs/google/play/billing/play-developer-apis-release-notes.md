@@ -8,6 +8,21 @@ source: md.txt
 
 This document contains release notes for the Google Play Developer APIs.
 
+## December 17, 2026
+
+### New features
+
+- **Dedicated topic for license test purchases** : You can now
+  [send RTDNs for license test purchases to a separate topic](https://developer.android.com/google/play/billing/getting-ready.md.txt#enable-rtdn) in
+  Google Play Console. This keeps notifications for test purchases
+  out of your production pipeline.
+
+- **Test purchase attribute in real-time developer notifications** : If you
+  set a dedicated topic for license test purchases, RTDN messages include an
+  [`is_test_purchase`](https://developer.android.com/google/play/billing/rtdn-reference.md.txt#attributes) Cloud Pub/Sub message attribute. Use it to
+  identify license test purchases without decoding the message data, or to
+  filter test traffic with Cloud Pub/Sub subscription filters.
+
 ## December 8, 2026
 
 ### New features

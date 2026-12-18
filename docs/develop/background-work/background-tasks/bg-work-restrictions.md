@@ -50,7 +50,8 @@ want your app to accomplish.
 
 ### Schedule work on unmetered connections
 
-When building a `WorkRequest`, add a `NetworkType.UNMETERED` `Constraint`.
+When building a `WorkRequest`, add a `NetworkType.UNMETERED` `Constraints`
+object.
 
 
 ```kotlin
@@ -89,7 +90,7 @@ conditions are met, the app receives a callback to execute the
 [`ConnectivityManager.NetworkCallback`](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback.md.txt) class.
 
 The app continues to receive callbacks until either the app exits or it calls
-[unregisterNetworkCallback()](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt#unregisterNetworkCallback(android.app.PendingIntent)).
+[unregisterNetworkCallback()](https://developer.android.com/reference/android/net/ConnectivityManager.md.txt#unregisterNetworkCallback(android.net.ConnectivityManager.NetworkCallback)).
 
 ## Restrictions on receiving image and video broadcasts
 
@@ -116,7 +117,7 @@ Returns a string list of content authorities that have triggered the work. If
 the returned list is not empty, use `getTriggeredContentUris()` to retrieve
 the details of which URIs have changed.
 
-The following sample code overrides the [`CoroutineWorker.doWork()`](https://developer.android.com/reference/kotlin/androidx/work/CoroutineWorker.md.txt#CoroutineWorker(android.content.Context,androidx.work.WorkerParameters)) method
+The following sample code overrides the [`CoroutineWorker.doWork()`](https://developer.android.com/reference/kotlin/androidx/work/CoroutineWorker.md.txt#doWork()) method
 and records the content authorities and URIs that have triggered the job:
 
 

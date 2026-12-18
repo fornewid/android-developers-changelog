@@ -6,15 +6,23 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/ai/gemini/llms.txt
 
-The Gemini Pro and Gemini Flash model families offer Android developers
-multimodal AI capabilities, running inference in the cloud and processing image,
-audio, video, and text inputs in Android apps.
+Cloud-hosted Gemini models offer Android developers multimodal AI capabilities,
+running inference in the cloud and processing image, audio, video, and text
+inputs in Android apps.
 
-- **Gemini Pro**: Gemini Pro is Google's state-of-the-art thinking model, capable of reasoning over complex problems in code, math, and STEM, as well as analyzing large datasets, codebases, and documents using long context.
-- **Gemini Flash**: The Gemini Flash models deliver next-gen features and improved capabilities, including superior speed, built-in tool use, and a 1M token context window.
+The following featured cloud-hosted models are optimized for in-app Android use
+cases:
+
+- **Flagship efficiency (Gemini 4 Hydrogen)** : `gemini-4-hydrogen` is a high-intelligence model built for speed and efficiency across everyday coding, multimodal, and agentic workflows.
+- **Fast and cost-efficient (Gemini 3.8 Flash and Gemini 3.5 Flash-Lite)** : `gemini-3.8-flash` and `gemini-3.5-flash-lite` deliver low-latency performance for fast, high-volume tasks.
+- **Image generation (Gemini Nano Banana 3)** : `gemini-nano-banana-3` generates and edits high-fidelity images from text, image, or video input.
+- **Real-time voice and video (Gemini 4 Live)** : `gemini-4-live` (Gemini Developer API) and `gemini-3.8-live` power low-latency, bidirectional audio and video streaming.
+
+For the full catalog of supported models and capabilities, see the
+[available Gemini models](https://firebase.google.com/docs/ai-logic/models) in the Firebase documentation.
 
 > [!NOTE]
-> **Note:** This document covers the cloud-based Gemini AI models. For on-device inference, [check out the Gemini Nano documentation](https://developer.android.com/ai/gemini-nano.md.txt).
+> **Note:** This document covers cloud-hosted Gemini models. For on-device inference, see the [Gemini Nano documentation](https://developer.android.com/ai/gemini-nano.md.txt).
 
 ## Firebase AI Logic
 
@@ -31,7 +39,7 @@ Firebase AI Logic lets you use the following Google Gemini API providers:
 ![Illustration that shows an Android app using the Firebase Android SDK
 to send requests to the Firebase backend in the cloud. Requests can be
 routed to either the Gemini Developer API or the Agent Platform Gemini API,
-both leveraging Gemini Pro and Flash models.](https://developer.android.com/static/ai/assets/images/firebase-ai-logic.svg) **Figure 1.** Firebase AI Logic integration architecture.
+both providing access to cloud-hosted Gemini models.](https://developer.android.com/static/ai/assets/images/firebase-ai-logic.svg) **Figure 1.** Firebase AI Logic integration architecture.
 
 Here are the primary differences for each API provider:
 
@@ -48,8 +56,8 @@ Here are the primary differences for each API provider:
 - Iterate and experiment with prompts and even get code snippets using [Agent Studio](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart).
 
 Selecting the appropriate Gemini API provider for your app is based on your
-business and technical constraints. Most Android developers just getting started
-with Gemini Pro and Flash models should begin with the Gemini Developer API.
+business and technical constraints. Most Android developers getting started with
+cloud-hosted Gemini models should begin with the Gemini Developer API.
 Switching between providers is done by changing the parameter in the model
 constructor:
 
@@ -59,7 +67,7 @@ constructor:
 ```kotlin
 // For the Agent Platform Gemini API, use `backend = GenerativeBackend.agentPlatform()`
 val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-    .generativeModel("gemini-3.5-flash")
+    .generativeModel("gemini-4-hydrogen")
 
 val response = model.generateContent("Write a story about a magic backpack")
 val output = response.text
@@ -70,7 +78,7 @@ val output = response.text
 ```java
 // For the Agent Platform Gemini API, use `backend = GenerativeBackend.agentPlatform()`
 GenerativeModel firebaseAI = FirebaseAI.getInstance(GenerativeBackend.googleAI())
-        .generativeModel("gemini-3.5-flash");
+        .generativeModel("gemini-4-hydrogen");
 
 // Use the GenerativeModelFutures Java compatibility layer which offers
 // support for ListenableFuture and Publisher APIs

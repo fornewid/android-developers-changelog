@@ -4,6 +4,8 @@ url: https://developer.android.com/health-and-fitness/health-connect/migration/f
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/health-and-fitness/health-connect/migration/fit/llms.txt
+
 This document provides answers to frequently asked questions about migrating
 from Google Fit APIs to Android Health APIs.
 
@@ -13,8 +15,9 @@ All developers who are using the Google Fit APIs and Google Fit REST APIs.
 
 ## What's changing?
 
-- The Google Fit APIs, including the Google Fit REST API, will be deprecated in 2026.
+- Over the course of 2027, Google will consolidate its consumer apps around the Google Health app. We'll start by launching the ability for Google Fit users to migrate to the Google Health app, and we'll give you advance notice of when we'll deprecate the Google Fit APIs (including the REST API).
 - Developers cannot sign up to use these APIs as of May 1, 2024.
+- We recommend that you start migrating to the Google Health API or Health Connect.
 
 ## How do I get started?
 

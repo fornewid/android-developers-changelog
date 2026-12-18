@@ -11,11 +11,11 @@ recommended [API provider](https://developer.android.com/ai/gemini.md.txt#api-pr
 specific [data location requirements](https://firebase.google.com/docs/ai-logic/locations?api=vertex) or you're already embedded
 in the Google Cloud ecosystem, then you can use the
 Agent Platform Gemini API (formerly Vertex AI) with Firebase AI Logic to access
-Gemini Pro and Flash models.
+cloud-hosted Gemini models.
 ![Illustration that shows an Android app using the Firebase Android SDK
 to send requests to the Firebase backend in the cloud. Requests are
 routed to the Agent Platform Gemini API,
-which can leverage both Gemini Pro and Flash models.](https://developer.android.com/static/ai/assets/images/firebase-ai-logic-agent-platform.svg) **Figure 1.** Firebase AI Logic integration architecture to access the Agent Platform Gemini API.
+which provides access to cloud-hosted Gemini models.](https://developer.android.com/static/ai/assets/images/firebase-ai-logic-agent-platform.svg) **Figure 1.** Firebase AI Logic integration architecture to access the Agent Platform Gemini API.
 
 ## Getting started
 
@@ -131,21 +131,22 @@ check out the [official App Check docs](https://firebase.google.com/docs/app-che
 
 ### Initialize the generative model
 
-Start by instantiating a `GenerativeModel` and specifying the model name:
+Start by instantiating a `GenerativeModel` and specifying a model name, such as
+`gemini-4-hydrogen`:
 
 
 ### Kotlin
 
 ```kotlin
 val model = Firebase.ai(backend = GenerativeBackend.agentPlatform())
-    .generativeModel("gemini-3.5-flash")
+    .generativeModel("gemini-4-hydrogen")
 ```
 
 ### Java
 
 ```java
 GenerativeModel firebaseAI = FirebaseAI.getInstance(GenerativeBackend.agentPlatform())
-        .generativeModel("gemini-3.5-flash");
+        .generativeModel("gemini-4-hydrogen");
 
 GenerativeModelFutures model = GenerativeModelFutures.from(firebaseAI);
 ```

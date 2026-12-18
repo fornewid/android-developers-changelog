@@ -8,7 +8,7 @@ source: md.txt
 
 This page lists the new features introduced in Android Studio preview releases.
 The preview builds provide early access to the latest features and improvements
-in Android Studio. [You can download these preview versions](https://developer.android.com/studio/preview).
+in Android Studio. [You can download these preview versions](https://developer.android.com/studio/preview.md.txt).
 If you encounter any problems using a preview version of Android Studio, [let us
 know](https://developer.android.com/studio/report-bugs). Your bug reports help to make Android Studio better.
 
@@ -35,6 +35,7 @@ respective channels.
 | Android Studio Rabbit 3 | Stable |
 | Android Gradle plugin 9.5.0 | Stable |
 | Android Studio Stingray 1 | RC |
+| Android Studio Stingray 2 | Canary |
 
 <br />
 
@@ -171,3 +172,34 @@ unaffected projects and preserves source roots for partially configured ones.
 You can keep navigating code, using code completion, and editing your IDE
 project while fixing the errors reported in the Sync tool window. Resilient Sync
 requires Gradle 9.7 or higher with Phased Sync enabled.
+
+## Android Studio Stingray 2
+
+The following are new features in Android Studio Stingray 2.
+
+To see what's been fixed in this version of Android Studio, see the [closed
+issues](https://developer.android.com/studio/releases/fixed-bugs/studio/2026.3.2).
+
+### Compose Preview Screenshot Testing tool
+
+Use the Compose Preview Screenshot Testing tool to test your Compose UIs and
+prevent regressions. The new tool helps you generate HTML reports that let you
+visually detect any changes to your app's UI. Learn more at [Compose Preview
+Screenshot Testing](https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites).
+
+### Model Assignment
+
+The Model Assignment feature lets you pick different AI models for different
+types of tasks in Android Studio. For example, you can assign a large, pro-tier
+model for complex reasoning tasks in Agent Mode, and a faster, lightweight model
+for simpler, latency-sensitive tasks like commit message generation or next edit
+prediction. This lets you balance quality, speed, and quota usage across
+features.
+![](https://developer.android.com/static/studio/preview/images/model-assignment.png) Model Assignment settings in Android Studio.
+
+To configure this, go to **File** (**Android Studio** on macOS) **\> Settings \>
+Tools \> AI \> Model Providers** , select the **Model Assignment** tab, and use the
+dropdowns to assign a model to each feature category. You can also change the
+model directly from the model selector drop-down in the Agent Mode panel---the
+Model Assignment settings for **Thinking** features will automatically update to
+reflect your selection.

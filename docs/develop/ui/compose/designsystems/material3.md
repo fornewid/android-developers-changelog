@@ -53,7 +53,7 @@ fun AppComposable() {
 ## Material theming
 
 An M3 theme contains the following subsystems: [color scheme](https://m3.material.io/styles/color/overview),
-[typography](https://m3.material.io/styles/typography/overview) and [shapes](https://m3.material.io/styles/shape/overview). When you customize
+[typography](https://m3.material.io/styles/typography/overview) and [shapes](https://m3.material.io/styles/shape/overview-principles). When you customize
 these values, your changes are automatically reflected in the M3 components you
 use to build your app.
 ![Subsystems of Material design: Color, Typography and Shapes](https://developer.android.com/static/develop/ui/compose/images/m3-theming.png) **Figure 2**. Subsystems of Material Design: color, typography and shapes
@@ -441,7 +441,7 @@ applied to them:
 ![Default shapes values for all Material 3 components.](https://developer.android.com/static/develop/ui/compose/images/m3-shape2.png) **Figure 10**. Default shapes values for all Material 3 components.
 
 You can read more about the Material guidelines on [applying
-shape](https://m3.material.io/styles/shape/overview).
+shape](https://m3.material.io/styles/shape/overview-principles).
 
 ### Emphasis
 
@@ -480,7 +480,7 @@ Elevation overlays in dark themes have also changed to tonal color overlays in
 Material 3. The overlay color comes from the primary color slot.
 ![Shadow elevation vs Tonal elevation in Material Design 3](https://developer.android.com/static/develop/ui/compose/images/m3-surface.png) **Figure 13**. Shadow elevation versus Tonal elevation in Material Design 3
 
-The M3 [Surface](https://developer.android.com/reference/kotlin/androidx/compose/material/Surface.composable.md.txt#Surface(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.foundation.BorderStroke,androidx.compose.ui.unit.Dp,kotlin.Function0)) --- the backing composable behind most M3 components ---
+The M3 [`Surface`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Surface.composable.md.txt) --- the backing composable behind most M3 components ---
 includes support for both tonal and shadow elevation:
 
 
@@ -691,7 +691,7 @@ components.
 
 Overscroll now uses a [stretch effect](https://developer.android.com/about/versions/12/behavior-changes-all.md.txt#overscroll) at the edge of scrolling containers.
 Stretch overscroll is on by default in scrolling container composables --- for
-example, [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#lazycolumn), [`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#lazyrow), and [`LazyVerticalGrid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#lazyverticalgrid) --- in
+example, [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyColumn.composable.md.txt), [`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyRow.composable.md.txt), and [`LazyVerticalGrid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/grid/LazyVerticalGrid.composable.md.txt) --- in
 [Compose Foundation](https://developer.android.com/jetpack/androidx/releases/compose-foundation.md.txt) 1.1.0 and above, regardless of API level.
 ![Overscroll using stretch effect at the edge of the container](https://developer.android.com/static/develop/ui/compose/images/m3-overscroll.gif) **Figure 18**. Overscroll using stretch effect at the edge of the container
 
@@ -768,7 +768,7 @@ accessible and improve the ergonomics of users holding large devices.
 Material provides different kinds of [navigation](https://m3.material.io/components/navigation-bar/overview) to help you
 provide better user experience for large devices.
 
-You can learn more about Android [large screen app quality guidelines](https://developer.android.com/docs/quality-guidelines/large-screen-app-quality) and
+You can learn more about Android [large screen app quality guidelines](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality.md.txt) and
 see our [Reply sample](https://github.com/android/compose-samples/tree/main/Reply) for adaptive and accessible design.
 
 ## Learn more

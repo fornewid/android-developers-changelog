@@ -44,7 +44,7 @@ The memory usage are [broken down by process states in Android Vitals](https://d
 For game developers, third-party SDKs or games can also trigger
 user-perceived services or background services unexpectedly.
 
-- **What it includes**: Foreground, Perceptible services, Background and Cached.
+- **What it includes**: Foreground, User-perceived services, Background and Cached.
 - **Why it matters** : Different process states have different impacts on the Android OS memory management. You might not know your game is running with a sensitive process state if any of the third-party SDK triggers a background task unintentionally. Monitor whether your game is running in the background using [`RunningAppProcessInfo`](https://developer.android.com/reference/android/app/ActivityManager.RunningAppProcessInfo.md.txt).
 
 > [!NOTE]
@@ -332,6 +332,47 @@ on-device.
 
 > [!NOTE]
 > **Note:** **Multi-process games** : UID state reflects the highest-priority process sharing the UID. If your game runs a companion process in the same UID (such as a `:push` or `:remote` service running an active foreground service), `get-uid-state` and `watch-uids` remain in `FOREGROUND_SERVICE` even after the main game activity stops. Use `adb shell dumpsys activity oom` to inspect per-process states and adjustment reasons and verify that your main game process drops to cached when persistent services are isolated into separate processes as described in [Multi-process optimization](https://developer.android.com/games/optimize/memory-reduction.md.txt#multi-process-optimization).
+
+#### Correlate `get-uid-state` output with Android Vitals process states
+
+Because Android Vitals first buckets memory samples by each process's top-level
+**App state** (**Foreground** , **User-perceived services** , **Background** , or
+**Cached** ) based on `oom_score_adj` and then attributes them by aggregate UID
+state, the same `adb shell cmd activity get-uid-state` output has a different
+meaning depending on which App state you are viewing in Play Console.
+
+> [!NOTE]
+> **Note:** Treat `get-uid-state` output and the following table as a local debugging aid to correlate on-device `adb` results with Android Vitals process state reports---it is not a public API. Both the internal Android process state names and their numeric values (such as `15` for `LAST_ACTIVITY` on Android 11 (API level 30) and higher) can change between Android releases, so always match on the state name rather than the raw integer, and don't build runtime app logic or automated production dependencies around these internal values.
+
+The **Process state** breakdown applies only to
+[Memory usage (anonymous RSS + swap)](https://developer.android.com/google/play/vitals/memory-usage.md.txt#identify-high). Because this metric does not have a
+bad behavior threshold in the **Cached** state, the following table covers
+**Foreground** , **User-perceived services** , and **Background** . For details on
+how Android defines process states and bindings, see
+[Processes and app lifecycle](https://developer.android.com/guide/components/activities/process-lifecycle.md.txt) and
+[Service bindings and process states](https://developer.android.com/topic/performance/memory/guide/service-bindings.md.txt).
+
+| [App state](https://developer.android.com/google/play/vitals/memory-usage.md.txt#android-vitals) | `cmd activity get-uid-state` output | Process state | Developer meaning and what to do |
+|---|---|---|---|
+| **Foreground** | `TOP` | **Activity (visible UI)** | Active gameplay on screen. **Focus** : Primary memory footprint (`RssAnon + VmSwap`); optimize scenes and assets here to prevent in-game LMK kills and OOMs. |
+| **Foreground** | `TOP_SLEEPING` | **Screen-off activity** | Game stayed in the foreground when the screen turned off. **Focus** : Pause rendering and trim non-essential caches in `onPause()` and `onStop()`. |
+| **Foreground** | `BOUND_TOP` | **Bound to visible app** | Service bound by another visible app. **Focus**: Audit cross-app bindings and keep bound service memory lean. |
+| **Foreground** | `FOREGROUND_SERVICE` | **Foreground service in foreground state** | Active foreground service promoted into Foreground. **Focus**: Verify the foreground service is intentional; isolate lightweight services into a separate process. |
+| **Foreground** | `BOUND_FOREGROUND_SERVICE` | **Service bound by system** | The system bound to the process and gave it foreground service priority while in Foreground. **Focus**: Audit which system bindings keep your game process at this priority. |
+| **Foreground** | `IMPORTANT_FOREGROUND` | **User-perceptible foreground work** | Visible non-focused UI, overlay, or high-priority foreground work. **Focus**: Keep auxiliary UI and overlays lightweight. |
+| **Foreground** | `SERVICE`, `HEAVY_WEIGHT`, `HOME`, `RECEIVER`, `BACKUP` | **Broadcast receiver or promoted service** | Broadcast receiver or promoted service running in Foreground. **Focus**: Keep receivers and promoted services short-lived. |
+| **Foreground** | Other values | **Unknown** | Samples from another process of your app, or states that can't be reliably identified. These samples still count toward the App state's overall percentiles, though they don't point to a single component to debug directly. |
+| **User-perceived services** | `FOREGROUND_SERVICE` | **Foreground service** | Active foreground service (for example, download, audio, or SDK foreground service). **Focus**: High priority---audit unexpected foreground services (including third-party SDKs) or isolate required work into a lightweight process. |
+| **User-perceived services** | `BOUND_FOREGROUND_SERVICE` | **Service bound by system** | The system bound to the process and gave it foreground service priority. **Focus**: Audit which system bindings keep your process at this priority. |
+| **User-perceived services** | `IMPORTANT_FOREGROUND` | **User-perceptible foreground work** | User-perceptible component placed in this state. **Focus**: Check overlays or perceptible components and trim unused memory. |
+| **User-perceived services** | `IMPORTANT_BACKGROUND` | **User-perceptible background work** | Bound service elevated by an internal system binding flag (shown as `IMPB` in `adb shell dumpsys activity oom` and `adb shell dumpsys activity services`, not a public `Context` API flag). **Focus** : Run `adb shell dumpsys activity oom` to inspect which component or binding keeps the process elevated, isolate bound services into a separate process, or release any app-controlled binding when the player leaves. |
+| **User-perceived services** | `SERVICE`, `HEAVY_WEIGHT`, `HOME`, `LAST_ACTIVITY` | **Promoted background service or transitioning activity** | Brief lifecycle transition (for example, `LAST_ACTIVITY` while `onStop()` finishes) or a promoted background service. **Low priority unless share is high** : Normal when pressing Home; investigate only if `onStop()` is slow or a service lingers. |
+| **User-perceived services** | Other values | **Unknown** | Samples where another process elevated the UID, or cached states and states that can't be reliably identified. These samples still count toward the App state's overall percentiles, though they don't point to a single component to debug directly. |
+| **Background** | `SERVICE`, `HEAVY_WEIGHT`, `HOME` | **Background service** | Standard started or bound background service. **Focus**: Audit SDKs or services keeping your main game process alive in the background; stop services promptly when idle. |
+| **Background** | `TRANSIENT_BACKGROUND` | **Transient background task** | Short-lived background work (such as `WorkManager` or async sync). **Focus**: Keep background tasks brief and avoid loading game engine memory for background jobs. |
+| **Background** | `BOUND_FOREGROUND_SERVICE` | **Service bound by system** | The system bound to the process with foreground service priority while in Background. **Focus**: Audit which system bindings keep your process alive in the background. |
+| **Background** | `IMPORTANT_FOREGROUND` | **User-perceptible work in background state** | Important foreground client placed in Background. **Focus**: Release foreground-priority bindings when backgrounded. |
+| **Background** | Other values | **Unknown** | Samples from a higher-priority sibling process, or cached states and states that can't be reliably identified. These samples still count toward the App state's overall percentiles, though they don't point to a single component to debug directly. |
 
 ### Game engine tools
 

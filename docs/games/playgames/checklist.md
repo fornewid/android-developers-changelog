@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/checklist
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Your game may be badged to users as untested, playable, or optimized in
 Google Play Games on PC based on whether the game has been through our
 review process and what the outcome was.
@@ -52,13 +54,13 @@ To be badged as playable, builds must meet these requirements:
   - FPS is stable and \>= 30fps
   - Supports mouse and / or keyboard
 - The game supports PC Compatibility by:
-  - [Disabling unsupported Android features and permissions](https://developer.android.com/games/playgames/pc-compatibility#unsupported-android-features)
-  - [Disabling unsupported Google APIs](https://developer.android.com/games/playgames/pc-compatibility#unsupported-google-apis)
-  - [Using scoped storage for file system access](https://developer.android.com/games/playgames/pc-compatibility#scoped-storage)
+  - [Disabling unsupported Android features and permissions](https://developer.android.com/games/playgames/pc-compatibility.md.txt#unsupported-android-features)
+  - [Disabling unsupported Google APIs](https://developer.android.com/games/playgames/pc-compatibility.md.txt#unsupported-google-apis)
+  - [Using scoped storage for file system access](https://developer.android.com/games/playgames/pc-compatibility.md.txt#scoped-storage)
 
 Games with ARM-only builds are available on machines Intel- or AMD-based CPUs.
 Providing an x86-64 build is strongly encouraged, but not required
-(See [Include x86-64 ABI architecture](https://developer.android.com/games/playgames/pc-compatibility#x86-requirement)).
+(See [Include x86-64 ABI architecture](https://developer.android.com/games/playgames/pc-compatibility.md.txt#x86-requirement)).
 
 Playable games represented to the users with the following message
 and icon:
@@ -76,16 +78,16 @@ to ensure your game meets our quality standards for the
 best possible gameplay experience.
 
 - PC Compatibility
-  - [Support mouse and keyboard](https://developer.android.com/games/playgames/input#input-support)
-  - [Integrate the Input SDK](https://developer.android.com/games/playgames/input-sdk)
-  - [Disable unsupported Android features and permissions](https://developer.android.com/games/playgames/pc-compatibility#unsupported-android-features)
-  - [Disable unsupported Google APIs](https://developer.android.com/games/playgames/pc-compatibility#unsupported-google-apis)
-  - [Use scoped storage for file system access](https://developer.android.com/games/playgames/pc-compatibility#scoped-storage)
+  - [Support mouse and keyboard](https://developer.android.com/games/playgames/input.md.txt#input-support)
+  - [Integrate the Input SDK](https://developer.android.com/games/playgames/input-sdk.md.txt)
+  - [Disable unsupported Android features and permissions](https://developer.android.com/games/playgames/pc-compatibility.md.txt#unsupported-android-features)
+  - [Disable unsupported Google APIs](https://developer.android.com/games/playgames/pc-compatibility.md.txt#unsupported-google-apis)
+  - [Use scoped storage for file system access](https://developer.android.com/games/playgames/pc-compatibility.md.txt#scoped-storage)
 - Display and Visual Assets
-  - [Use high resolution assets and textures on PC](https://developer.android.com/games/playgames/graphics#high-resolution-assets)
-  - [Support PC-specific aspect ratios](https://developer.android.com/games/playgames/graphics#aspect-ratios)
-  - [Scale UI elements appropriately for a larger screen](https://developer.android.com/games/playgames/graphics#ui-scaling)
-  - [Render at 60Hz](https://developer.android.com/games/playgames/graphics#increase-max-frame-rate)
+  - [Use high resolution assets and textures on PC](https://developer.android.com/games/playgames/graphics.md.txt#high-resolution-assets)
+  - [Support PC-specific aspect ratios](https://developer.android.com/games/playgames/graphics.md.txt#aspect-ratios)
+  - [Scale UI elements appropriately for a larger screen](https://developer.android.com/games/playgames/graphics.md.txt#ui-scaling)
+  - [Render at 60Hz](https://developer.android.com/games/playgames/graphics.md.txt#increase-max-frame-rate)
   - Audio playback is smooth and in sync
 - Game progress sync
   - Implement any cloud sync solution that works across PC, Android, and iOS.

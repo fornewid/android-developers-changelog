@@ -1,61 +1,41 @@
 ---
-title: Test age signals with Android  |  Identity  |  Android Developers
+title: https://developer.android.com/identity/age-signals/test
 url: https://developer.android.com/identity/age-signals/test
-source: html-scrape
+source: md.txt
 ---
 
-* [Android Developers](https://developer.android.com/)
-* [Design & Plan](https://developer.android.com/design)
-* [Security](https://developer.android.com/security)
-* [Identity](https://developer.android.com/identity)
-* [Guides](https://developer.android.com/identity/credential-manager)
-
-Send feedback
-
-# Test age signals with Android Stay organized with collections Save and categorize content based on your preferences.
-
-
+> Documentation index: https://developer.android.com/identity/age-signals/llms.txt
 
 You can test your Android Age Signals integration in two ways:
 
-* **Unit tests**: Inject a fake [`AgeSignalManager`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager) to verify your
-  feature-gating decision logic.
-* **On-device integration tests**: Supply a debug-only
-  [`AgeSignalProvider`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalProvider) to exercise your full runtime flow on a device or
-  emulator without modifying production call sites.
+- **Unit tests** : Inject a fake [`AgeSignalManager`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager.md.txt) to verify your feature-gating decision logic.
+- **On-device integration tests** : Supply a debug-only [`AgeSignalProvider`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalProvider.md.txt) to exercise your full runtime flow on a device or emulator without modifying production call sites.
 
 ## Test decision logic with unit tests
 
-Inject a fake implementation of `AgeSignalManager` into your [`ViewModel`](/reference/kotlin/androidx/lifecycle/ViewModel) or
+Inject a fake implementation of `AgeSignalManager` into your [`ViewModel`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModel.md.txt) or
 repository to verify how your app handles responses and errors.
 
 ### Recommended test cases
 
 Cover the following scenarios in your unit test suite:
 
-* **Age ranges and boundaries**: Test each age range your app gates on (for
-  example, 0 to 12, 13 to 15, 16 to 17, and 18 and older) and boundary ages
-  around every threshold. Verify that `upperAgeBound == null` is handled as an
-  open-ended upper limit without crashing.
-* **Assurance tiers**: Test [`ASSURANCE_TIER_A`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#ASSURANCE_TIER_A()), [`ASSURANCE_TIER_B`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#ASSURANCE_TIER_B()),
-  [`ASSURANCE_TIER_UNSPECIFIED`](/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse#ASSURANCE_TIER_UNSPECIFIED()), and an unrecognized integer value to
-  confirm forward-compatible degradation.
-* **Exceptions**: Test [`GetAgeRangeUnavailableException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException),
-  [`GetAgeRangeProviderConfigurationException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeProviderConfigurationException),
-  [`GetAgeRangeInterruptedException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeInterruptedException) (verifying bounded retries),
-  [`GetAgeRangeUnknownException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnknownException), and an unexpected runtime exception.
+- **Age ranges and boundaries** : Test each age range your app gates on (for example, 0 to 12, 13 to 15, 16 to 17, and 18 and older) and boundary ages around every threshold. Verify that `upperAgeBound == null` is handled as an open-ended upper limit without crashing.
+- **Assurance tiers** : Test [`ASSURANCE_TIER_A`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#ASSURANCE_TIER_A()), [`ASSURANCE_TIER_B`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#ASSURANCE_TIER_B()), [`ASSURANCE_TIER_UNSPECIFIED`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#ASSURANCE_TIER_UNSPECIFIED()), and an unrecognized integer value to confirm forward-compatible degradation.
+- **Exceptions** : Test [`GetAgeRangeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException.md.txt), [`GetAgeRangeProviderConfigurationException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeProviderConfigurationException.md.txt), [`GetAgeRangeInterruptedException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeInterruptedException.md.txt) (verifying bounded retries), [`GetAgeRangeUnknownException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnknownException.md.txt), and an unexpected runtime exception.
 
 ### Implement a fake `AgeSignalManager`
 
-When implementing a fake `AgeSignalManager`, override both [`getAgeRange`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager#getAgeRange(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest))
-and [`getAgeRangeAsync`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager#getAgeRangeAsync(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest,android.os.CancellationSignal,java.util.concurrent.Executor,androidx.core.os.OutcomeReceiverCompat)). The default `getAgeRange` implementation
-instantiates [`CancellationSignal`](/reference/kotlin/android/os/CancellationSignal), which throws a not-mocked error in
+When implementing a fake `AgeSignalManager`, override both [`getAgeRange`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager.md.txt#getAgeRange(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest))
+and [`getAgeRangeAsync`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager.md.txt#getAgeRangeAsync(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest,android.os.CancellationSignal,java.util.concurrent.Executor,androidx.core.os.OutcomeReceiverCompat)). The default `getAgeRange` implementation
+instantiates [`CancellationSignal`](https://developer.android.com/reference/kotlin/android/os/CancellationSignal.md.txt), which throws a not-mocked error in
 local JVM unit tests.
 
 The following example shows a fake `AgeSignalManager` for JVM and instrumented
 unit tests:
 
-```
+
+```kotlin
 import android.content.Context
 import android.os.CancellationSignal
 import androidx.core.os.OutcomeReceiverCompat
@@ -109,13 +89,14 @@ class FakeAgeSignalManager : AgeSignalManager {
         nextResult = Result.failure(ageRangeException)
     }
 }
-
-FakeAgeSignalManager.kt
 ```
+
+<br />
 
 Use the fake in a unit test to verify open-ended adult ranges and other cases:
 
-```
+
+```kotlin
 @RunWith(AndroidJUnit4::class)
 class AgeGateViewModelTest {
     private val fakeAgeSignalManager = FakeAgeSignalManager()
@@ -138,13 +119,13 @@ class AgeGateViewModelTest {
         )
     }
 }
-
-AgeGateViewModelTest.kt
 ```
+
+<br />
 
 ## Run integration tests with a placeholder `AgeSignalProvider`
 
-Because [`AgeSignalManager.create`](/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager#create(android.content.Context)) discovers providers through your app's
+Because [`AgeSignalManager.create`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/AgeSignalManager.md.txt#create(android.content.Context)) discovers providers through your app's
 merged `AndroidManifest.xml`, you can supply a custom `AgeSignalProvider` for
 on-device QA and instrumentation tests without changing your production call
 sites.
@@ -161,7 +142,8 @@ builds.
 Implement `AgeSignalProvider` with a public constructor that accepts a single
 `Context` parameter:
 
-```
+
+```kotlin
 class SimulatedAgeSignalProvider(private val context: Context) : AgeSignalProvider {
     override fun isAvailable(): Boolean = true
 
@@ -184,9 +166,9 @@ class SimulatedAgeSignalProvider(private val context: Context) : AgeSignalProvid
         }
     }
 }
-
-SimulatedAgeSignalProvider.kt
 ```
+
+<br />
 
 ### Register the provider in the manifest
 
@@ -195,17 +177,19 @@ SimulatedAgeSignalProvider.kt
 minimal placeholder `Service` subclass in `:simulated-provider` to hold the
 metadata (it isn't started or bound at runtime):
 
-```
+
+```kotlin
 class SimulatedAgeSignalMetadataHolder : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 }
-
-SimulatedAgeSignalProvider.kt
 ```
+
+<br />
 
 Declare that `<service>` in `:simulated-provider/src/main/AndroidManifest.xml`:
 
-```
+
+```xml
 <service
     android:name="com.example.identity.agesignals.SimulatedAgeSignalMetadataHolder"
     android:enabled="true"
@@ -214,19 +198,16 @@ Declare that `<service>` in `:simulated-provider/src/main/AndroidManifest.xml`:
         android:name="androidx.credentials.agesignals.AGE_SIGNAL_PROVIDER_KEY"
         android:value="com.example.identity.agesignals.SimulatedAgeSignalProvider" />
 </service>
-
-AndroidManifest.xml
 ```
 
-**Important:** Because `AgeSignalManager` instantiates the provider class by name
-using reflection, add an [R8 keep rule](/topic/performance/app-optimization/add-keep-rules) for `SimulatedAgeSignalProvider` if
-you enable R8 optimizations on debug or QA builds:
+<br />
 
-```
--keep class com.example.identity.agesignals.SimulatedAgeSignalProvider {
-    public <init>(android.content.Context);
-}
-```
+> [!IMPORTANT]
+> **Important:** Because `AgeSignalManager` instantiates the provider class by name using reflection, add an [R8 keep rule](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt) for `SimulatedAgeSignalProvider` if you enable R8 optimizations on debug or QA builds:
+
+    -keep class com.example.identity.agesignals.SimulatedAgeSignalProvider {
+        public <init>(android.content.Context);
+    }
 
 ### Swap the provider in `build.gradle.kts`
 
@@ -238,7 +219,7 @@ Use a Gradle property to swap the provider dependency for debug builds and
 disable `release` variants so the placeholder provider can't be shipped to
 production:
 
-```
+```kotlin
 val simulateAgeSignals =
     providers.gradleProperty("simulateAgeSignals").map { it.toBoolean() }.getOrElse(false)
 
@@ -258,17 +239,3 @@ dependencies {
     }
 }
 ```
-
-[Previous
-
-arrow\_back
-
-Use with Play Age Signals](/identity/age-signals/use-with-play)
-
-
-
-
-
-
-
-Send feedback

@@ -1,12 +1,8 @@
 ---
-title: Configuration Analyzer data generation  |  Android Developers
+title: https://developer.android.com/agents/skills/performance/r8-analyzer/references/full-build-config-analyzer
 url: https://developer.android.com/agents/skills/performance/r8-analyzer/references/full-build-config-analyzer
-source: html-scrape
+source: md.txt
 ---
-
-# Configuration Analyzer data generation Stay organized with collections Save and categorize content based on your preferences.
-
-
 
 Short progress updates are fine while Gradle runs; the final message is the
 report only. Run every command from the project root; `<skill_dir>` is this
@@ -14,7 +10,7 @@ skill's directory.
 
 ## 1. Setup
 
-For AGP versions earlier than 9.3.0 (AGP < 9.3.0), update the local copy of R8
+For AGP versions earlier than 9.3.0 (AGP \< 9.3.0), update the local copy of R8
 to the latest version. This enables Configuration Analyzer report generation. If
 `tmp/r8analysis/settings.gradle.kts.orig` (or `settings.gradle.orig`) is left
 over from an earlier run, restore it first (Step 7). If `settings.gradle` or
@@ -31,7 +27,7 @@ Never print `N/A%` as a score.
 
 Back up the file before you edit it (use `settings.gradle` for Groovy):
 
-```
+```bash
 mkdir -p tmp/r8analysis
 cp settings.gradle.kts tmp/r8analysis/settings.gradle.kts.orig
 ```
@@ -39,7 +35,7 @@ cp settings.gradle.kts tmp/r8analysis/settings.gradle.kts.orig
 Add R8 tools to a classpath dependency inside the project's `settings.gradle`
 or `settings.gradle.kts` file.
 
-```
+```kotlin
 pluginManagement {
     buildscript {
         repositories {
@@ -59,7 +55,7 @@ pluginManagement {
 The report and files must be generated at `{project_root}/tmp/r8analysis`. If
 the folder isn't present, create it. For example:
 
-```
+```bash
 mkdir -p "$PWD/tmp/r8analysis"
 ```
 
@@ -69,7 +65,7 @@ Remove `analysis_result.md` and the proto files in the
 `{project_root}/tmp/r8analysis` folder, so this invocation doesn't source data
 from previous runs. Run the following Bash commands:
 
-```
+```bash
 rm -f tmp/r8analysis/analysis_result.md
 find tmp/r8analysis -name '*.pb' -delete
 ```
@@ -83,7 +79,7 @@ input. Use `--rerun` and `--no-build-cache` to make R8 run even when the release
 build is up to date or cached. For example, the task for module `app` and
 variant `release` is `:app:minifyReleaseWithR8`:
 
-```
+```bash
 ./gradlew :<module>:minify<Variant>WithR8 --rerun --no-build-cache \
   -Dcom.android.tools.r8.dumpkeepradiustodirectory=$PWD/tmp/r8analysis
 ```
@@ -95,7 +91,7 @@ the keep rules and sort it. The script reads the newest `.pb` file in
 `{project_root}/tmp/r8analysis` and imports `keep_radius_pb2.py`, which sits
 next to it in `<skill_dir>/scripts/`.
 
-```
+```bash
 python3 <skill_dir>/scripts/analyze.py \
   tmp/r8analysis \
   tmp/r8analysis/analysis_result.md
@@ -118,6 +114,6 @@ If you changed `settings.gradle` or `settings.gradle.kts` in Step 1, restore it
 after Step 5. If any step fails, restore it immediately (use `settings.gradle`
 for Groovy):
 
-```
+```bash
 mv tmp/r8analysis/settings.gradle.kts.orig settings.gradle.kts
 ```

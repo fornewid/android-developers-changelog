@@ -67,9 +67,7 @@ UI elements, and makes it easy to define your own, more-specialized layouts.
 In many cases, you can just use [Compose's standard layout
 elements](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary).
 
-Use
-[`Column`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Column.composable.md.txt#Column(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1)(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1))
-to place items vertically on the screen.
+Use [`Column`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Column.composable.md.txt#Column(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1)) to place items vertically on the screen.
 
 
 ```kotlin
@@ -86,10 +84,9 @@ fun ArtistCardColumn() {
 
 ![Two text elements arranged in a column layout, so the text is readable](https://developer.android.com/static/develop/ui/compose/images/layout-text-in-column.png)
 
-Similarly, use
-[`Row`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Row.composable.md.txt#Row(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,kotlin.Function1)(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,kotlin.Function1))
-to place items horizontally on the screen. Both `Column` and `Row` support
-configuring the alignment of the elements they contain.
+Similarly, use [`Row`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Row.composable.md.txt#Row(androidx.compose.ui.Modifier,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,kotlin.Function1)) to place items horizontally on the screen. Both
+`Column` and `Row` support configuring the alignment of the elements they
+contain.
 
 
 ```kotlin
@@ -368,4 +365,4 @@ fun HomeScreen(/*...*/) {
 - Note: link text is displayed when JavaScript is off
 - [Compose modifiers](https://developer.android.com/develop/ui/compose/modifiers.md.txt)
 - [Kotlin for Jetpack Compose](https://developer.android.com/develop/ui/compose/kotlin.md.txt)
-- [Material Components and layouts](https://developer.android.com/develop/ui/compose/layouts/material)
+- [Material Components and layouts](https://developer.android.com/develop/ui/compose/components)

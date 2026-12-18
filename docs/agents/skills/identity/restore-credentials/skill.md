@@ -163,12 +163,13 @@ Credentials across your client app and backend server:
    1. [**Instantiate Credential Manager**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#implementation-guide): Create a `CredentialManager` object.
    2. [**Get credential creation options from your app server**](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API): Fetch WebAuthn `PublicKeyCredentialCreationOptions` JSON from your server.
    3. [**Create the restore key**](https://w3c.github.io/webauthn/#dictdef-publickeycredentialcreationoptionsjson): Call `createCredential()` (encapsulated in a dedicated helper across sign-in and `Activity.onCreate()`) with `isCloudBackupEnabled = true` and fall back to `isCloudBackupEnabled = false` if `E2eeUnavailableException` is thrown.
-   4. [**Handle the credential creation response**](https://w3c.github.io/webauthn/#dictdef-publickeycredentialrequestoptionsjson): Send `CreateRestoreCredentialResponse.responseJson` to your app server and record your local sync marker in [`Context.getNoBackupFilesDir()`](https://developer.android.com/reference/android/content/Context.md.txt#getNoBackupFilesDir()).
+   4. [**Handle the credential creation response**](https://w3c.github.io/webauthn/#dictdef-publickeycredentialrequestoptionsjson): Send `CreateRestoreCredentialResponse.responseJson` to your app server, and record your local sync marker in [`Context.getNoBackupFilesDir()`](https://developer.android.com/reference/android/content/Context.md.txt#getNoBackupFilesDir()) after your server confirms persistence.
 2. [**Sign in with a restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#sign-restore):
    1. [**Get credential retrieval options from your app server**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#get-credential-retrieval): Fetch unauthenticated WebAuthn `PublicKeyCredentialRequestOptions` JSON from your server.
    2. [**Get the restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#get-restore): Call `getCredential()` through a shared retrieval helper synchronously in `BackupAgent.onRestoreFinished()` (Tier 1, recommended) and as a fallback on first launch in `Activity.onCreate()` (Tier 2).
    3. [**Handle the sign-in response**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#handle-sign-in): Cast the returned credential to `RestoreCredential`, verify `authenticationResponseJson` on your server, and refresh push notification tokens.
-3. [**Delete a restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#delete-restore): Perform a dual clear with `clearCredentialState()` (`ClearCredentialStateRequest()` and `ClearCredentialStateRequest.TYPE_CLEAR_RESTORE_CREDENTIAL`) and delete your local sync marker from `Context.getNoBackupFilesDir()` whenever the user signs out or when a session is invalidated remotely, paired with server-side credential ID deactivation.
+3. [**Delete a restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#delete-restore): Perform a dual clear with `clearCredentialState()` (`ClearCredentialStateRequest()` and `ClearCredentialStateRequest.TYPE_CLEAR_RESTORE_CREDENTIAL`) and delete your local sync marker from `Context.getNoBackupFilesDir()` whenever the user signs out or when a session is invalidated remotely. For security revocations or global sign-out, deactivate the credential ID (`credId`) on your server immediately. For standard single-device sign-out, keep `credId` valid through a transition time to live (TTL) unless your app prioritizes immediate single-device revocation, as described in the [server-side
+   guidelines](https://developer.android.com/agents/skills/identity/restore-credentials/skill#server-side-guidelines).
 4. [**Server-side architecture and key lifecycle guidelines**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#server-side-guidelines): Configure your relying party server to differentiate restore keys from passkeys, support `1:N` multidevice mapping with preserved `credId` rewrapping, and enforce authoritative server-side `credId` revocation.
 
 ## Create a restore key
@@ -297,14 +298,26 @@ val response = try {
   > [!CAUTION]
   > **Caution:** Unless legal or regulatory policies prohibit cloud backup of sign-in keys, try `isCloudBackupEnabled = true` first and fall back to `false` only when `E2eeUnavailableException` is thrown. If cloud backup is disabled unconditionally and the user restores from a cloud backup, the call to retrieve the restore key fails and the user isn't automatically signed in. Apps subject to cloud-backup restrictions can intentionally set `isCloudBackupEnabled = false` so keys transfer strictly over local D2D setup.
 
+- **Single-key overwrite behavior** : Google Play services stores only one
+  restore key per app package on a device at a time. Calling
+  `createCredential()` again with a `CreateRestoreCredentialRequest`
+  overwrites the device's existing local restore key, including an orphaned
+  key that was never registered on your server. If `createCredential()` fails
+  and throws an exception, the prior stored entry remains intact. When
+  `isCloudBackupEnabled` is `true`, cloud backup updates asynchronously on
+  the next periodic sync.
+
 ### Handle the credential creation response
 
 `createCredential()` returns a [`CreateRestoreCredentialResponse`](https://developer.android.com/reference/androidx/credentials/CreateRestoreCredentialResponse.md.txt)
 containing `responseJson` in the standard WebAuthn
 [`AuthenticatorAttestationResponse` JSON format](https://w3c.github.io/webauthn/#authenticatorattestationresponse). Send
 `response.responseJson` to your relying party server to verify and store the
-public key and credential ID (`credId`) associated with the user's account, and
-then record your local sync marker in `context.noBackupFilesDir`. For more
+public key and credential ID (`credId`) associated with the user's account.
+Write your local `has_synced_restore_credential` marker in
+`context.noBackupFilesDir` only after your server confirms persistence. If
+server registration fails, leave the marker unset so a later retry calls
+`createCredential()` again and overwrites the orphaned local key. For more
 information about server-side verification, see [the guidance for passkeys](https://developer.android.com/identity/passkeys/create-passkeys.md.txt).
 
 During the restore key creation process, handle these exceptions:
@@ -442,7 +455,10 @@ background restoration doesn't complete (for example, because the device is
 offline during setup or a server request times out), the key stays on the
 device so Tier 2 can retry on first launch. Catch
 [`NoCredentialException`](https://developer.android.com/reference/androidx/credentials/exceptions/NoCredentialException.md.txt) and transient network or server errors
-quietly, and fall back to your standard sign-in screen without looping.
+quietly, and fall back to your standard sign-in screen instead of running
+immediate in-session retry loops that block sign-in. After a transient error,
+your app can still attempt a single retry with a fresh server challenge on a
+subsequent cold start if no active local session exists.
 
 ### Handle the sign-in response
 
@@ -500,9 +516,18 @@ backups; it only stops future cloud backup syncs from that device. Cloud backup
 copies are deleted only when an online device syncs a
 `clearCredentialState(ClearCredentialStateRequest(ClearCredentialStateRequest.TYPE_CLEAR_RESTORE_CREDENTIAL))`
 call, when the user turns off or deletes backup data in Android settings or
-Google One, or automatically after 57 days of device backup inactivity. Always
-pair client-side deletion with server-side deactivation of the credential ID
-(`credId`).
+Google One, or automatically after 57 days of device backup inactivity.
+
+Calling `clearCredentialState()` with `TYPE_CLEAR_RESTORE_CREDENTIAL` deletes
+the local restore key immediately, even offline. Cloud backup cleanup still
+syncs asynchronously and can't run from an offline, lost, or wiped device, so
+local revocation alone isn't sufficient for immediate revocation. Perform the
+local dual clear and delete `has_synced_restore_credential` on every sign-out,
+and apply the following server-side `credId` policy (see [server-side
+architecture and key lifecycle guidelines](https://developer.android.com/agents/skills/identity/restore-credentials/skill#server-side-guidelines)):
+
+- **Security revocations and global sign-out** : On your server, immediately deactivate the affected `credId` on a lost or stolen device report or when revoking a session (returning HTTP `401 Unauthorized`), and deactivate all `credId` values for the account on a password reset or global sign-out.
+- **Standard single-device sign-out** : Decide based on your app's sign-in model. Because device transfer copies the same `credId` to a new device, signing out on the previous device before restoration completes is ambiguous. If signing out on one device signs the user out everywhere---or if your app prioritizes immediate single-device revocation over post-transfer continuity---deactivate `credId` on your server immediately. Otherwise, keep `credId` valid on your server through a transition TTL that you choose so the restored app on the new device can complete sign-in.
 
 ## Server-side architecture and key lifecycle guidelines
 
@@ -513,10 +538,9 @@ follow these five architectural guidelines:
 2. **Support `1:N` multidevice mapping and preserved `credId` across
    migrations** : Each device holds `0` or `1` active restore key per app package, while a user signed in across multiple devices (such as a phone and a tablet) registers multiple active restore keys under one user account (`1:N`). Restoring to a new device transfers and rewraps the original ECDSA P-256 key pair and credential ID (`credId`) under the destination device's `AndroidKeyStore` rather than minting a new key pair, and the source device's copy remains usable until sign-out, uninstall, or app storage clear. Android doesn't send an automatic sign-out callback to the previous device; if your app enforces a single active device session, invalidate prior device sessions on your server upon destination sign-in so the previous device can no longer sign in.
 3. **Preserve key validity (TTL) during device transitions and enforce session
-   lifetimes**: If a user transfers data to a new phone and immediately signs out of or factory-resets their old phone before opening your app on the new phone, keep the server-side public key valid through a transition TTL so the restored key on the new phone can complete sign-in. When your server verifies a restored assertion, apply your own session-lifetime or inactivity policy to mint fresh short-lived tokens or prompt for step-up verification when required.
+   lifetimes** : Device transfer copies the same `credId` to the new device. After a standard single-device sign-out or factory reset on the previous device, keep the server-side public key valid through a transition TTL. Choose a TTL that lets the restored app on the new device complete sign-in. If your app's sign-in model signs the user out everywhere---or prioritizes immediate single-device revocation over post-transfer continuity---deactivate `credId` on sign-out immediately. In all cases, clear the local restore key on the signed-out device. When your server verifies a restored assertion, apply your own session-lifetime or inactivity policy to mint fresh short-lived tokens or prompt for step-up verification when required.
 4. **Clean up orphaned keys on the server**: Because app uninstalls and system storage clears delete the local restore key without notifying your server, enforce a sliding-window TTL or key-limit rotation policy on your backend.
-5. **Enforce authoritative server-side revocation alongside client cleanup** : Because cloud backup deletion triggered by `clearCredentialState()` syncs asynchronously and can't fire from an offline, lost, or wiped device, deactivate the associated `credId` on your server whenever revoking a session (such as on password reset, global sign-out, or returning HTTP `401
-   Unauthorized`) so stale cloud snapshots can't authenticate later, and instruct active client apps to clear their local restore key.
+5. **Enforce authoritative server-side revocation alongside client cleanup** : Local revocation alone isn't sufficient for immediate revocation. Cloud backup deletion triggered by `clearCredentialState()` syncs asynchronously and can't run on an offline, lost, or wiped device. For security revocations, immediately deactivate the affected `credId` on your server on a lost or stolen device report or when revoking a session (returning HTTP `401 Unauthorized`), and deactivate all `credId` values for the account on a password reset or global sign-out. Don't wait for a transition TTL, so stale cloud snapshots can't authenticate later. Also instruct active client apps to clear their local restore key.
 
 ## Integrate with third-party auth services and cross-platform frameworks
 
@@ -550,14 +574,15 @@ developer as a reminder after the client-side implementation is complete.**
    - Uninstalling the app or clearing details in system settings deletes the local restore credential. Since these local client actions do not notify your backend, stale keys will remain registered on the server.
    - **Guidance:** Establish server-side cleanup policies that delete old restore keys when a new restore token is registered, or clean up inactive keys based on usage patterns. You could, for example, enforce a limit of one key per user per device.
 3. **Balance Key Lifespan and TTL:**
-   - If a user goes through Backup and Restore and then logs out from the old device, the local restore key is deleted from the source device. However, the key must remain valid on the server so the restored application on the destination device can still authenticate.
-   - **Guidance:** Give restore keys sufficient time to live (TTL) to survive manual logouts during transition periods, and establish rules for server-side key deletion based on registration and usage rather than relying on client-side deletion callbacks.
+   - Device transfer copies the same credential ID (`credId`) to the destination device. If a user signs out on the source device after Backup and Restore, the local key is deleted there. Meanwhile, the restored app on the destination device still needs to authenticate.
+   - **Guidance:** Clear the local restore key on the signed-out device. For standard single-device sign-out, keep `credId` valid on the server through a transition time to live (TTL). Choose a TTL long enough for the restored app to complete sign-in. If sign-out signs the user out everywhere, deactivate `credId` on the server immediately. Also deactivate immediately if your app prioritizes immediate single-device revocation over post-transfer continuity.
 4. **Support Multiple Devices:**
    - A user may own multiple active devices and initiate backups or restorations from any of them.
    - **Guidance:** Ensure the backend database schema allows mapping multiple active Restore Credentials to a single user account (e.g., one active restore key per device/device-id) rather than assuming a 1:1 relationship between the user and the restore credential.
 5. **Server-side session invalidation:**
-   - A user's session might be revoked remotely. This could be triggered by user actions such as when a user resets their password on the web or server actions that can cause the API to return HTTP `401 Unauthorized` indicating session expiry.
-   - **Guidance:** If this applies, make sure to clear the user's restore credentials on the phone when it happens.
+   - A user's session might be revoked remotely. Examples include a password reset, global sign-out, a lost or stolen device, or HTTP `401
+     Unauthorized`. Local revocation alone isn't sufficient. Cloud backup deletion syncs asynchronously and can't run on an offline, lost, or wiped device.
+   - **Guidance:** Immediately deactivate the affected `credId` on the server (or all `credId` values for the account on a password reset or global sign-out) instead of waiting for a transition TTL. Clear the user's local restore credential on active devices.
 
 ## References
 

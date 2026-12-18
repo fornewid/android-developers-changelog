@@ -267,7 +267,7 @@ Notice that the `AuthorViewModel` has the attributes outlined previously:
 |---|---|
 | Produces `AuthorScreenUiState` | The `AuthorViewModel` reads data from the `AuthorsRepository` and `NewsRepository` and uses that data to produce `AuthorScreenUiState`. It also applies business logic when the user wants to follow or unfollow an `Author` by delegating to the `AuthorsRepository`. |
 | Has access to the data layer | An instance of `AuthorsRepository` and `NewsRepository` are passed to it in its constructor, allowing it to implement the business logic of following an `Author`. |
-| Survives `Activity` recreation | Because it is implemented with a [`ViewModel`](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt), it will be retained across quick `Activity` recreation. In the case of process death, the [`SavedStateHandle`](https://developer.android.com/topic/libraries/architecture/viewmodel-savedstate) object can be read from to provide the minimum amount of information required to restore the UI state from the data layer. |
+| Survives `Activity` recreation | Because it is implemented with a [`ViewModel`](https://developer.android.com/topic/libraries/architecture/viewmodel.md.txt), it will be retained across quick `Activity` recreation. In the case of process death, the [`SavedStateHandle`](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate.md.txt) object can be read from to provide the minimum amount of information required to restore the UI state from the data layer. |
 | Possesses long lived state | The `ViewModel` is scoped to the navigation graph, therefore unless the author destination is removed from the nav graph, the UI state in the `uiState` `StateFlow` remains in memory. The use of the `StateFlow` also adds the benefit of making the application of the business logic that produces the state lazy because state is only produced if there is a collector of the UI state. |
 | Is unique to its UI | The `AuthorViewModel` is only applicable to the author navigation destination and cannot be reused anywhere else. If there is any business logic that is reused across navigation destinations, that business logic must be encapsulated in a data- or domain-layer-scoped component. |
 
@@ -281,7 +281,7 @@ providing access to the business logic and preparing the application data for
 presentation on the screen. These benefits include the following:
 
 - Operations triggered by ViewModels survive configuration changes.
-- Integration with [Navigation](https://developer.android.com/jetpack/compose/navigation):
+- Integration with [Navigation](https://developer.android.com/guide/navigation.md.txt):
   - Navigation caches ViewModels while the screen is on the back stack. This is important to have your previously loaded data instantly available when you return to your destination. This is something more difficult to do with a state holder that follows the lifecycle of the composable screen.
   - The ViewModel is also cleared when the destination is popped off the back stack, ensuring that your state is automatically cleaned up. This is different from listening for the composable disposal that can happen for multiple reasons such as going to a new screen, due to a configuration change, or other reasons.
 - Integration with other Jetpack libraries such as [Hilt](https://developer.android.com/training/dependency-injection/hilt-jetpack.md.txt#compose).

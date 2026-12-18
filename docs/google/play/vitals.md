@@ -4,19 +4,22 @@ url: https://developer.android.com/google/play/vitals
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/vitals/llms.txt
+
 ![](https://developer.android.com/static/google/play/vitals/images/android-vitals.png)
 
 Android vitals helps Google improve the quality of Android apps on Google Play.
 When a user allows it, their Android-powered device tracks app quality metrics
 such as stability, performance, battery use, and permission issues. Google Play
 collects this data, which can be accessed through the [Android vitals
-dashboard](https://support.google.com/googleplay/android-developer/answer/9844486?visit_id=637804734146240317-4134883661&rd=1) in the [Play Console](https://google.play/business/), and through the [Google Play
+dashboard](https://support.google.com/googleplay/android-developer/answer/9844486) in the [Play Console](https://google.play/business/), and through the [Google Play
 Developer Reporting API](https://developers.google.com/play/developer/reporting).
 
 Developers should monitor Android vitals to improve the user experience,
 especially the core vitals: **user-perceived crash rate** ,
-**user-perceived ANR rate** , **excessive partial wake locks** , **memory usage** ,
-and **bitmap memory usage**.
+**user-perceived ANR rate** , **excessive partial wake locks** , **excessive
+battery usage** (for Wear OS watch face apps), **memory usage** , and **bitmap
+memory usage**.
 
 ## Core vitals and bad behaviors
 
@@ -26,9 +29,9 @@ Optimization that require attention and may also affect your app's visibility on
 Google Play. User-perceived crash rate and user-perceived ANR rate have an
 **overall** bad behavior threshold and a **per-device** bad behavior threshold.
 
-Excessive partial wake locks only has an overall bad behavior threshold and
-excessive battery usage on wear OS has an overall and
-per watch model threshold.
+Excessive partial wake locks has only an overall bad behavior threshold.
+Excessive battery usage for Wear OS watch face apps has an overall and
+per-watch-model threshold.
 
 The memory usage metric has different thresholds for each device RAM tier and
 app state, and differs for apps and games. Bitmap memory usage is the same
@@ -48,10 +51,10 @@ all apps.
 battery usage** for watch face apps.
 
 **Memory:** **Memory usage (Anonymous RSS + Swap)** and **bitmap memory usage**
-for all mobile apps.
+for apps and games on phones, foldables, and tablets.
 
 > [!NOTE]
-> **Note:** Apps exceeding the thresholds for memory usage, bitmap memory usage, or code optimization may see store visibility impact starting from **February 2027** . For specifics on these metrics, see [Memory usage](https://developer.android.com/google/play/vitals/memory-usage), [Bitmap memory usage](https://developer.android.com/google/play/vitals/bitmap-memory-usage), and [Enable app optimization](https://developer.android.com/google/play/vitals/code-optimization).
+> **Note:** Apps and games exceeding the bad behavior thresholds for memory usage, bitmap memory usage, or DEX code optimization may see store visibility impact starting **February 15, 2027** . For specifics on these metrics, see [Memory usage](https://developer.android.com/google/play/vitals/memory-usage.md.txt), [Bitmap memory usage](https://developer.android.com/google/play/vitals/bitmap-memory-usage.md.txt), and [DEX code optimization](https://developer.android.com/google/play/vitals/code-optimization.md.txt).
 
 #### What are the bad behavior thresholds?
 
@@ -67,8 +70,18 @@ for all mobile apps.
 
 ##### Memory Vitals
 
+Memory bad behavior thresholds evaluate daily 90th-percentile (P90) values over
+a rolling 7-day period. The thresholds apply on **Android 13 (API level 33) and
+higher** for memory usage (Anonymous RSS + Swap) and on **Android 16 (API level
+36) and higher** for bitmap memory usage. For full evaluation details, see
+[Preview: Memory Usage Optimization](https://support.google.com/googleplay/android-developer/answer/18852573#Memory).
+
+The Total Memory Range for each tier defines usable memory available to apps.
+Each range includes the lower bound and excludes the upper bound. Tier ranges
+and bad behavior thresholds use binary units where 1 GB = 1,024 MB.
+
 > [!NOTE]
-> **Note:** The Total Memory Range for each tier defines the usable memory available to apps (inclusive of the lowest value). Usable RAM may vary across devices due to hardware carve-outs and discrepancies between advertised physical RAM and actual usable memory available to the Android OS. Query [ActivityManager.MemoryInfo.totalMem](https://developer.android.com/reference/android/app/ActivityManager.MemoryInfo#totalMem) to log device total memory, and associate the value with the user's device profile in your analytics pipeline.
+> **Note:** Usable RAM can be lower than advertised physical RAM due to hardware carve-outs. Query [ActivityManager.MemoryInfo.totalMem](https://developer.android.com/reference/android/app/ActivityManager.MemoryInfo.md.txt#totalMem) to log device total memory in your analytics pipeline.
 
 **Apps**
 
@@ -82,10 +95,13 @@ for all mobile apps.
 | Memory usage (Anonymous RSS + Swap) | 8 GB (6800 - 9216 MB) | 2.25 GB | 1.50 GB | 1.50 GB | - |
 | Memory usage (Anonymous RSS + Swap) | 12 GB (9216 - 14336 MB) | 3.25 GB | 1.75 GB | 1.75 GB | - |
 | Memory usage (Anonymous RSS + Swap) | 16 GB (14336 - 18432 MB) | 4.25 GB | 2.00 GB | 2.00 GB | - |
-| Memory usage (Anonymous RSS + Swap) | 16 GB + (Above 18432 MB) | - | - | - | - |
+| Memory usage (Anonymous RSS + Swap) | 16 GB + (18432 MB or more) | - | - | - | - |
 | Bitmap memory usage | - | - | 200 MB | 200 MB | 400 MB |
 
 **Games**
+
+Bad behavior thresholds for games use the same binary units. For example,
+3.20 GB = 3,277 MB.
 
 | BAD BEHAVIOR THRESHOLD To maximize your title's visibility on Google Play, please keep it under these thresholds. ||||||
 |   | Physical RAM (Total Memory Range) | App State ||||
@@ -97,16 +113,16 @@ for all mobile apps.
 | Memory usage (Anonymous RSS + Swap) | 8 GB (6800 - 9216 MB) | 3.50 GB | 2.75 GB | 2.75 GB | - |
 | Memory usage (Anonymous RSS + Swap) | 12 GB (9216 - 14336 MB) | 4.00 GB | 3.20 GB | 3.20 GB | - |
 | Memory usage (Anonymous RSS + Swap) | 16 GB (14336 - 18432 MB) | 5.00 GB | 3.50 GB | 3.50 GB | - |
-| Memory usage (Anonymous RSS + Swap) | 16 GB + (Above 18432 MB) | - | - | - | - |
+| Memory usage (Anonymous RSS + Swap) | 16 GB + (18432 MB or more) | - | - | - | - |
 | Bitmap memory usage | - | - | 200 MB | 200 MB | 400 MB |
 
 ##### DEX Code Optimization
 
-| **BAD BEHAVIOR THRESHOLD** To maximize your title's visibility on Google Play, please keep it above these thresholds. |||
-| Criteria | Requirement | Minimum threshold |
+| **BAD BEHAVIOR THRESHOLD** To maximize your title's visibility on Google Play, please keep it at or above these thresholds. |||
+| Criteria | Optimization area | Minimum threshold |
 |:---:|---|---|
-| Apps with \> 10 MB DEX code | Optimization, Obfuscation, and Shrinking | 25% |
-| Games with \> 50 MB DEX code | Optimization, Obfuscation, and Shrinking | 25% |
+| Apps with at least 10 MB uncompressed DEX | Optimization, Obfuscation, and Shrinking | 25% |
+| Games with at least 50 MB uncompressed DEX | Optimization, Obfuscation, and Shrinking | 25% |
 
 #### How do core vitals affect my title's visibility on Play?
 
@@ -125,43 +141,46 @@ first on the largest overall crash and ANR clusters.
 
 The following resources are provided to help you understand how Android vitals
 tracks technical issues in your app or game, and you can visit
-[Address common performance issues](https://developer.android.com/topic/performance/issues) for general
+[Address common performance issues](https://developer.android.com/topic/performance/issues.md.txt) for general
 diagnostic and remediation guidance.
 
 ##### Core vitals:
 
-[User-perceived ANR rate](https://developer.android.com/google/play/vitals/anr)  
+[User-perceived ANR rate](https://developer.android.com/google/play/vitals/anr.md.txt)  
 
-[User-perceived crash rate](https://developer.android.com/google/play/vitals/crash)  
+[User-perceived crash rate](https://developer.android.com/google/play/vitals/crash.md.txt)  
 
-[Excessive battery usage](https://developer.android.com/google/play/vitals/excessive-battery-usage)  
+[Excessive battery usage](https://developer.android.com/google/play/vitals/excessive-battery-usage.md.txt)  
 
-[Excessive partial wake locks](https://developer.android.com/google/play/vitals/excessive-wakelock)  
+[Excessive partial wake locks](https://developer.android.com/google/play/vitals/excessive-wakelock.md.txt)  
 
-[Memory usage (Anonymous RSS + swap)](https://developer.android.com/google/play/vitals/memory-usage)  
+[Memory usage (Anonymous RSS + swap)](https://developer.android.com/google/play/vitals/memory-usage.md.txt)  
 
-[Bitmap memory usage](https://developer.android.com/google/play/vitals/bitmap-memory-usage)  
+[Bitmap memory usage](https://developer.android.com/google/play/vitals/bitmap-memory-usage.md.txt)  
 
 ##### All other vitals:
 
-[Excessive wakeups](https://developer.android.com/google/play/vitals/wakeup)  
-[Stuck partial wake locks](https://developer.android.com/google/play/vitals/stuck-wakelock)  
+[Excessive wakeups](https://developer.android.com/google/play/vitals/wakeup.md.txt)  
+[Stuck partial wake locks](https://developer.android.com/google/play/vitals/stuck-wakelock.md.txt)  
 
-[Excessive background Wi-Fi scans](https://developer.android.com/google/play/vitals/bg-wifi)  
+[Excessive background Wi-Fi scans](https://developer.android.com/google/play/vitals/bg-wifi.md.txt)  
 [Excessive background network
 usage](https://developer.android.com/google/play/vitals/bg-network-usage)  
-[App startup time](https://developer.android.com/google/play/vitals/launch-time)  
-[Slow rendering](https://developer.android.com/google/play/vitals/render)  
+[App startup time](https://developer.android.com/google/play/vitals/launch-time.md.txt)  
+[Slow rendering](https://developer.android.com/google/play/vitals/render.md.txt)  
 
-[Slow Sessions](https://developer.android.com/google/play/vitals/slow-session)  
-[Low memory killers (LMKs)](https://developer.android.com/google/play/vitals/lmk)  
+[Slow Sessions](https://developer.android.com/google/play/vitals/slow-session.md.txt)  
+[Low memory killers (LMKs)](https://developer.android.com/google/play/vitals/lmk.md.txt)  
 
-[Permission denials](https://developer.android.com/google/play/vitals/permissions)  
+[Permission denials](https://developer.android.com/google/play/vitals/permissions.md.txt)  
 
 #### I don't want to be surprised by bad behaviors or store listing warnings. How can I get ahead of this?
 
-Play uses the last 28 days of data to assess your app's quality.
-Android vitals warn you about any problems during that period.
+For most Android vitals metrics, Play uses the last 28 days of data to assess
+your app's quality. For memory usage and bitmap memory usage, Play evaluates
+daily 90th-percentile (P90) values over a rolling 7-day period. Android vitals
+warn you about any problems during that period. For full evaluation details, see
+[Preview: Memory Usage Optimization](https://support.google.com/googleplay/android-developer/answer/18852573#Memory).
 
 - Regularly check the UI or use the reporting API to integrate data into your workflow.
 - Set up email alerts in the Play Console for issues.
@@ -180,9 +199,12 @@ panel, so you don't need to leave your current page.
 
 #### If I fix an issue on a device, how long before warnings stop showing?
 
-Play checks your app's key performance indicators daily, using a 28-day average.
-When this average improves, Android vitals warnings disappear. Store listing
-warnings may be removed faster if Play's system detects improvement.
+Play checks your app's key performance indicators daily, using a 28-day average
+for most metrics and daily 90th-percentile (P90) values over a rolling 7-day
+period for memory usage and bitmap memory usage. When these metrics improve,
+Android vitals warnings disappear. Store listing warnings may be removed faster
+if Play's system detects improvement. For full memory evaluation details, see
+[Preview: Memory Usage Optimization](https://support.google.com/googleplay/android-developer/answer/18852573#Memory).
 
 #### What if I can't fix the issue, or I don't want to do so?
 
@@ -210,11 +232,13 @@ Center](https://support.google.com/googleplay/android-developer/answer/9844486).
 
 #### Can I see my ANR and crashes insights in the IDE?
 
-Yes, from [Android Studio Meerkat](https://developer.android.com/studio), when viewing reports in App Quality Insights, click the Insights tab.
-Gemini provides a summary of the crash, generates insights, and links to useful documentation. If
-you also provide Gemini with access to local code context, Gemini can provide more accurate results,
-relevant next steps, and code suggestions. This helps you reduce the time spent diagnosing and resolving issues.
-See the [Android Studio documentation](https://developer.android.com/studio/debug/app-quality-insights) to learn more.
+Yes, from [Android Studio Meerkat](https://developer.android.com/studio), when viewing reports in App
+Quality Insights, click the **Insights** tab. Gemini provides a summary of the
+crash, generates insights, and links to useful documentation. If you also
+provide Gemini with access to local code context, Gemini can provide more
+accurate results, relevant next steps, and code suggestions. This helps you
+reduce the time spent diagnosing and resolving issues. For more information, see
+the [Android Studio documentation](https://developer.android.com/studio/debug/app-quality-insights.md.txt).
 
 #### What is considered a user session and when does it begin and end?
 

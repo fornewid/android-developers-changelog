@@ -4,7 +4,9 @@ url: https://developer.android.com/games/services/management/api/scores/resetAll
 source: md.txt
 ---
 
-**Requires [authorization](https://developer.android.com/games/services/management/api/scores/resetAll#auth)**
+> Documentation index: https://developer.android.com/games/services/management/api/scores/llms.txt
+
+**Requires [authorization](https://developer.android.com/games/services/management/api/scores/resetAll.md.txt#auth)**
 
 Resets all scores for all leaderboards for the currently authenticated players. This method is only accessible to whitelisted tester accounts for your application.
 
@@ -18,7 +20,7 @@ POST https://www.googleapis.com/games/v1management/scores/reset
 
 ### Authorization
 
-This request requires authorization with the following scope ([read more about authentication and authorization](https://developer.android.com/accounts/docs/OAuth2)).
+This request requires authorization with the following scope ([read more about authentication and authorization](https://developers.google.com/identity/protocols/oauth2)).
 
 | Scope |
 |---|

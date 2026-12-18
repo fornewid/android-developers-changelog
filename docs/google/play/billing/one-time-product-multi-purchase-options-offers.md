@@ -120,7 +120,7 @@ see [Integrate rent purchase option with PBL](https://developer.android.com/goog
 ### Rent purchase option
 
 The rent purchase option lets users access the one-time products for a specified
-time duration. You can specify the rental period and it's expiration. This
+time duration. You can specify the rental period and its expiration. This
 document describes the steps to integrate the rent purchase option with the Play
 Billing Library (PBL).
 

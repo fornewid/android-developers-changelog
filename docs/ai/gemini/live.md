@@ -114,13 +114,16 @@ application:
 ```
 
 Initialize the Gemini Developer API backend service and access the `LiveModel`.
-Use a model that supports the Live API, like
-`gemini-2.5-flash-native-audio-preview-12-2025`.
+Use a model that supports the Live API, such as `gemini-4-live`.
 See the Firebase documentation for [available Live API models](https://firebase.google.com/docs/ai-logic/live-api?api=dev#supported-models).
+
+> [!NOTE]
+> **Note:** `gemini-4-live` is available on the Gemini Developer API only. If you use the Agent Platform Gemini API, initialize `gemini-3.8-live` in a supported region (`us`, `eu`, `us-central1`, or `asia-south1`, not `global`). Update to `firebase-ai` v18.2.0 or higher (Firebase BoM v35.2.0 or higher) so the SDK handles server-side `voiceActivity` messages during automatic voice activity detection.
 
 To specify a voice, set the [voice name](https://firebase.google.com/docs/ai-logic/live-api/configuration?api=dev#specify-response-voice) within the
 `speechConfig` object as part of the [model configuration](https://firebase.google.com/docs/ai-logic/model-parameters?api=dev#config-gemini-live-api). If
-you don't specify a voice, the default is `Puck`.
+you don't specify a voice, the default is `Fola` for `gemini-4-live` and `Puck`
+for `gemini-3.8-live`.
 
 ### Kotlin
 
@@ -128,7 +131,7 @@ you don't specify a voice, the default is `Puck`.
 ```kotlin
 // Initialize the `LiveModel`
 val model = Firebase.ai(backend = GenerativeBackend.googleAI()).liveModel(
-    modelName = "gemini-2.5-flash-native-audio-preview-12-2025",
+    modelName = "gemini-4-live",
     generationConfig = liveGenerationConfig {
         responseModality = ResponseModality.AUDIO
         speechConfig = SpeechConfig(voice = Voice("FENRIR"))
@@ -145,7 +148,7 @@ val model = Firebase.ai(backend = GenerativeBackend.googleAI()).liveModel(
 LiveGenerativeModel model = FirebaseAI
        .getInstance(GenerativeBackend.googleAI())
        .liveModel(
-              "gemini-2.5-flash-native-audio-preview-12-2025",
+              "gemini-4-live",
               new LiveGenerationConfig.Builder()
                      .setResponseModality(ResponseModality.AUDIO)
                      .setSpeechConfig(new SpeechConfig(new Voice("FENRIR"))
@@ -167,7 +170,7 @@ val systemInstruction = content {
 }
 
 val model = Firebase.ai(backend = GenerativeBackend.googleAI()).liveModel(
-    modelName = "gemini-2.5-flash-native-audio-preview-12-2025",
+    modelName = "gemini-4-live",
     generationConfig = liveGenerationConfig {
         responseModality = ResponseModality.AUDIO
         speechConfig = SpeechConfig(voice = Voice("FENRIR"))
@@ -188,7 +191,7 @@ Content systemInstruction = new Content.Builder()
 LiveGenerativeModel model = FirebaseAI
        .getInstance(GenerativeBackend.googleAI())
        .liveModel(
-              "gemini-2.5-flash-native-audio-preview-12-2025",
+              "gemini-4-live",
               new LiveGenerationConfig.Builder()
                      .setResponseModality(ResponseModality.AUDIO)
                      .setSpeechConfig(new SpeechConfig(new Voice("FENRIR"))
@@ -318,7 +321,7 @@ instantiate it:
 val addListTool = Tool.functionDeclarations(listOf(addListFunctionDeclaration))
 
 val model = Firebase.ai(backend = GenerativeBackend.googleAI()).liveModel(
-    modelName = "gemini-2.5-flash-native-audio-preview-12-2025",
+    modelName = "gemini-4-live",
     generationConfig = liveGenerationConfig {
         responseModality = ResponseModality.AUDIO
         speechConfig = SpeechConfig(voice = Voice("FENRIR"))
@@ -335,7 +338,7 @@ val model = Firebase.ai(backend = GenerativeBackend.googleAI()).liveModel(
 ```java
 LiveGenerativeModel model = FirebaseAI.getInstance(
     GenerativeBackend.googleAI()).liveModel(
-        "gemini-2.5-flash-native-audio-preview-12-2025",
+        "gemini-4-live",
   new LiveGenerationConfig.Builder()
         .setResponseModality(ResponseModality.AUDIO)
         .setSpeechConfig(new SpeechConfig(new Voice("FENRIR")))

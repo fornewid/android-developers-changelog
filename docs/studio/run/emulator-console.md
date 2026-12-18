@@ -778,8 +778,8 @@ adb shell getevent -lt
 
 - **power present {true\| false}**: Sets battery presence state.
 
-- **power health {unknown\| good\| overheat\| dead\| overvoltage\| failure}**: Sets b
-  attery health state.
+- **power health {unknown\| good\| overheat\| dead\| overvoltage\| failure}**: Sets
+  battery health state.
 
 - **power capacity percent**: Sets remaining battery capacity state as a percent
   from 0 to 100.

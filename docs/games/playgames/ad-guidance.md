@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/ad-guidance
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 Google Play Games on PC allows users to experience Android games on Windows PC
 environments. Many popular Android games are supported by in-app advertising.
 Google Play Games on PC aims to continue supporting in-game advertising without
@@ -37,7 +39,7 @@ on an ad.
 
 ### Identifying requests from games running on Google Play Games on PC
 
-Use the [Play Integrity API](https://developer.android.com/google/play/integrity/setup#sdks) to
+Use the [Play Integrity API](https://developer.android.com/google/play/integrity/setup.md.txt) to
 see whether a requests is coming from a verified instance of
 Google Play Games on PC. Note that they Play Integrity API can also
 be used to verify that the runtime environment is trusted.
@@ -57,7 +59,7 @@ will be reported as 'Windows'.
 
 ### Preparing ad campaigns for Google Play Games on PC
 
-Review the developer's guide for [graphics on Google Play Games on PC](https://developer.android.com/games/playgames/graphics#large-screen-optimization) and consider whether to
+Review the developer's guide for [graphics on Google Play Games on PC](https://developer.android.com/games/playgames/graphics.md.txt#large-screen-optimization) and consider whether to
 add or adjust assets that will bid on this inventory.
 
 ## Frequently Asked Questions

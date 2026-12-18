@@ -6,7 +6,7 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/training/tv/discovery/llms.txt
 
-Android TV uses the Android [search interface](https://developer.android.com/guide/topics/search) to retrieve content data from
+Android TV uses the Android [search interface](https://developer.android.com/develop/ui/views/search.md.txt) to retrieve content data from
 installed apps and deliver search results to the user. Your app's content data
 can be included with these results to give the user instant access to the
 content in your app.
@@ -14,14 +14,14 @@ content in your app.
 Your app must provide Android TV with the data fields from which Android TV can
 generate suggested search results as the user enters characters in the search
 dialog. To do that, your app must implement a [Content Provider](https://developer.android.com/guide/topics/providers/content-providers.md.txt) that serves
-up the suggestions along with a [`searchable.xml`](https://developer.android.com/guide/topics/search/searchable-config) configuration file that
+up the suggestions along with a [`searchable.xml`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt) configuration file that
 describes the content provider and other vital information for Android TV. You
 also need an activity that handles the intent that fires when the user selects a
 suggested search result. For more detail, see [Add custom search
-suggestions](https://developer.android.com/guide/topics/search/adding-custom-suggestions). This guide covers the main points specific to Android TV apps.
+suggestions](https://developer.android.com/develop/ui/views/search/adding-custom-suggestions). This guide covers the main points specific to Android TV apps.
 
 Before reading this guide, make sure you're familiar with the concepts explained
-in the [Search API guide](https://developer.android.com/guide/topics/search). Also, read [Add search functionality](https://developer.android.com/training/search).
+in the [Search API guide](https://developer.android.com/develop/ui/views/search.md.txt). Also, read [Add search functionality](https://developer.android.com/develop/ui/views/search/training.md.txt).
 
 > [!NOTE]
 > **Note:** Android TV's search interface also retrieves content from Google Search servers that has been marked for use with Google *media actions* . If you add your content with media action markup to Google's search index, your content appears in the Android TV search results with a UI that users can use to start viewing the content in your app. For more information about media actions, see [Media Actions](https://developers.google.com/actions/media/).
@@ -32,7 +32,7 @@ The [`SearchManager`](https://developer.android.com/reference/android/app/Search
 them as columns of a local database. Regardless of your data's format, you must
 map your data fields to these columns, usually in the class that accesses your
 content data. For information about building a class that maps your existing
-data to the required fields, see [Building a suggestion table](https://developer.android.com/guide/topics/search/adding-custom-suggestions#SuggestionTable).
+data to the required fields, see [Building a suggestion table](https://developer.android.com/develop/ui/views/search/adding-custom-suggestions.md.txt#SuggestionTable).
 
 The `SearchManager` class includes several columns for Android TV. Some of the
 more important columns are described in the following table:
@@ -56,7 +56,7 @@ The search framework requires the following columns:
 
 When the values of these columns for your content match the values for the same
 content from other providers found by Google servers, the system provides a
-[deep link](https://developer.android.com/training/app-links/deep-linking) to your app in the details view for the content, along with
+[deep link](https://developer.android.com/training/app-links/create-deeplinks.md.txt) to your app in the details view for the content, along with
 links to the apps of other providers. For more information, see [Deep link
 to your app in the details screen](https://developer.android.com/training/tv/discovery/searchable#details).
 
@@ -184,8 +184,8 @@ In the preceding example, notice the mapping to the
 [`SUGGEST_COLUMN_INTENT_DATA_ID`](https://developer.android.com/reference/android/app/SearchManager.md.txt#SUGGEST_COLUMN_INTENT_DATA_ID) field. This is the portion of the URI that
 points to the content unique to the data in this row---the last part of the URI,
 describing where the content is stored. The first part of the URI, when it's
-common to all the rows in the table, is set in the [`searchable.xml`](https://developer.android.com/guide/topics/search/searchable-config) file
-as the [`android:searchSuggestIntentData`](https://developer.android.com/guide/topics/search/searchable-config#searchSuggestIntentData) attribute, as described in the
+common to all the rows in the table, is set in the [`searchable.xml`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt) file
+as the [`android:searchSuggestIntentData`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt#searchSuggestIntentData) attribute, as described in the
 [Handle search suggestions](https://developer.android.com/training/tv/discovery/searchable.md.txt#suggestions) section.
 
 If the first part of the URI is different for each row in the table, map that
@@ -308,40 +308,40 @@ returned from it:
 
 ## Handle search suggestions
 
-Your app must include a [`res/xml/searchable.xml`](https://developer.android.com/guide/topics/search/searchable-config) file to configure the
+Your app must include a [`res/xml/searchable.xml`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt) file to configure the
 search suggestions settings.
 
 In the `res/xml/searchable.xml` file, include the
-[`android:searchSuggestAuthority`](https://developer.android.com/guide/topics/search/searchable-config#searchSuggestAuthority) attribute to tell the system the
+[`android:searchSuggestAuthority`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt#searchSuggestAuthority) attribute to tell the system the
 namespace of your content provider. This must match the string value you specify
 in the [`android:authorities`](https://developer.android.com/guide/topics/manifest/provider-element.md.txt#auth) attribute of the [`<provider>`](https://developer.android.com/guide/topics/manifest/provider-element.md.txt) element
 in your `AndroidManifest.xml` file.
 
-Also include a [label](https://developer.android.com/guide/topics/search/searchable-config#label), which is the name of the app. The system
+Also include a [label](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt#label), which is the name of the app. The system
 search settings use this label when enumerating searchable apps.
 
 The `searchable.xml` file must also include the
-[`android:searchSuggestIntentAction`](https://developer.android.com/guide/topics/search/searchable-config#searchSuggestIntentAction) with the value
+[`android:searchSuggestIntentAction`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt#searchSuggestIntentAction) with the value
 `"android.intent.action.VIEW"` to define the intent action for providing a
 custom suggestion. This is different from the intent action for providing a
 [search term](https://developer.android.com/training/tv/discovery/searchable.md.txt#terms), as described in the following section. For other ways to
 declare the intent action for suggestions, see [Declaring the intent
-action](https://developer.android.com/guide/topics/search/adding-custom-suggestions#IntentAction).
+action](https://developer.android.com/develop/ui/views/search/adding-custom-suggestions#IntentAction).
 
 Along with the intent action, your app must provide the intent data, which you
-specify with the [`android:searchSuggestIntentData`](https://developer.android.com/guide/topics/search/searchable-config#searchSuggestIntentData) attribute. This is the
+specify with the [`android:searchSuggestIntentData`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt#searchSuggestIntentData) attribute. This is the
 first part of the URI that points to the content, which describes the portion of
 the URI common to all rows in the mapping table for that content. The portion of
 the URI that is unique to each row is established with the
 [`SUGGEST_COLUMN_INTENT_DATA_ID`](https://developer.android.com/reference/android/app/SearchManager.md.txt#SUGGEST_COLUMN_INTENT_DATA_ID) field, as described in the [Identify
 columns](https://developer.android.com/training/tv/discovery/searchable#columns) section. For other ways to declare the intent data for suggestions,
-see [Declaring the intent data](https://developer.android.com/guide/topics/search/adding-custom-suggestions#IntentData).
+see [Declaring the intent data](https://developer.android.com/develop/ui/views/search/adding-custom-suggestions.md.txt#IntentData).
 
 The `android:searchSuggestSelection=" ?"` attribute specifies the value passed
 as the `selection` parameter of the [`query`](https://developer.android.com/reference/android/content/ContentProvider.md.txt#query(android.net.Uri,%20java.lang.String%5B%5D,%20java.lang.String,%20java.lang.String%5B%5D,%20java.lang.String))
 method. The question mark (`?`) value is replaced with the query text.
 
-Finally, you must also include the [`android:includeInGlobalSearch`](https://developer.android.com/guide/topics/search/searchable-config#includeInGlobalSearch)
+Finally, you must also include the [`android:includeInGlobalSearch`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt#includeInGlobalSearch)
 attribute with the value `"true"`. Here is an example `searchable.xml` file:
 
 ```xml
@@ -393,7 +393,7 @@ values and returns a list of content items with those columns. In your
 ```
 
 The activity must also describe the searchable configuration with a reference to
-the [`searchable.xml`](https://developer.android.com/guide/topics/search/searchable-config) file. To [use the global search dialog](https://developer.android.com/guide/topics/search/search-dialog), the
+the [`searchable.xml`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt) file. To [use the global search dialog](https://developer.android.com/develop/ui/views/search/search-dialog.md.txt), the
 manifest must describe which activity should receive search queries. The
 manifest must also describe the [`<provider>`](https://developer.android.com/guide/topics/manifest/provider-element.md.txt) element, exactly as it is
 described in the `searchable.xml` file.
@@ -403,14 +403,14 @@ described in the `searchable.xml` file.
 If you set up the search configuration as described in [Handle search
 suggestions](https://developer.android.com/training/tv/discovery/searchable#suggestions) and map the [`SUGGEST_COLUMN_TEXT_1`](https://developer.android.com/reference/android/app/SearchManager.md.txt#SUGGEST_COLUMN_TEXT_1),
 [`SUGGEST_COLUMN_PRODUCTION_YEAR`](https://developer.android.com/reference/android/app/SearchManager.md.txt#SUGGEST_COLUMN_PRODUCTION_YEAR), and [`SUGGEST_COLUMN_DURATION`](https://developer.android.com/reference/android/app/SearchManager.md.txt#SUGGEST_COLUMN_DURATION)
-fields as described in [Identify columns](https://developer.android.com/training/tv/discovery/searchable.md.txt#columns), a [deep link](https://developer.android.com/training/app-links/deep-linking) to a watch
+fields as described in [Identify columns](https://developer.android.com/training/tv/discovery/searchable.md.txt#columns), a [deep link](https://developer.android.com/training/app-links/create-deeplinks.md.txt) to a watch
 action for your content appears in the details screen when a user selects a
 search result.
 
 When the user selects the link for your app in the details screen, the system
 launches the activity that handles the [`ACTION_VIEW`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_VIEW) intent configured as
-[`android:searchSuggestIntentAction`](https://developer.android.com/guide/topics/search/searchable-config#searchSuggestIntentAction) with the value
-`"android.intent.action.VIEW"` in the [`searchable.xml`](https://developer.android.com/guide/topics/search/searchable-config) file.
+[`android:searchSuggestIntentAction`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt#searchSuggestIntentAction) with the value
+`"android.intent.action.VIEW"` in the [`searchable.xml`](https://developer.android.com/develop/ui/views/search/searchable-config.md.txt) file.
 
 You can also set up a custom intent to launch your activity. Launch the activity
 that plays the media immediately to provide a seamless user experience.
@@ -439,4 +439,4 @@ directly within your app's UI.
 ## Learn more
 
 To learn more about searching a TV app, read [Integrate Android search features
-into your app](https://developer.android.com/guide/topics/search) and [Add search functionality](https://developer.android.com/training/search).
+into your app](https://developer.android.com/develop/ui/views/search) and [Add search functionality](https://developer.android.com/develop/ui/views/search/training.md.txt).

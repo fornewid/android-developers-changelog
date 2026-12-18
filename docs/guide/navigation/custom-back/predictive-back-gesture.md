@@ -140,7 +140,7 @@ To migrate unsupported APIs to AndroidX APIs:
 2. Disable the `OnBackPressedCallback` when ready to stop intercepting the
    back gesture.
 
-3. Stop intercepting back events using `OnBackPressed` or
+3. Stop intercepting back events using `onBackPressed` or
    `KeyEvent.KEYCODE_BACK`.
 
 4. Make sure to upgrade to [AndroidX Activity 1.6.0](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.6.0) or higher.

@@ -4,7 +4,9 @@ url: https://developer.android.com/games/services/management/api/applications/li
 source: md.txt
 ---
 
-**Requires [authorization](https://developer.android.com/games/services/management/api/applications/listHidden#auth)**
+> Documentation index: https://developer.android.com/games/services/management/api/applications/llms.txt
+
+**Requires [authorization](https://developer.android.com/games/services/management/api/applications/listHidden.md.txt#auth)**
 
 Get the list of players hidden from the given application. This method is only available to user accounts for your developer console.
 
@@ -28,7 +30,7 @@ GET https://www.googleapis.com/games/v1management/applications/applicationId/pla
 
 ### Authorization
 
-This request requires authorization with the following scope ([read more about authentication and authorization](https://developer.android.com/accounts/docs/OAuth2)).
+This request requires authorization with the following scope ([read more about authentication and authorization](https://developers.google.com/identity/protocols/oauth2)).
 
 | Scope |
 |---|

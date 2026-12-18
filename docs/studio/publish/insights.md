@@ -4,8 +4,10 @@ url: https://developer.android.com/studio/publish/insights
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/studio/publish/llms.txt
+
 > [!NOTE]
-> **Note:** Play Policy Insights is only available in the latest stable channel version of Android Studio and major versions (including their patches) released in the previous 10 months. Currently, the oldest supported version is **Panda 2** . If you are using an older version of Android Studio, you will need to update to access Play Policy Insights. For more information, see [Android Studio and Cloud services compatibility](https://developer.android.com/studio/releases#service-compat).
+> **Note:** Play Policy Insights is only available in the latest stable channel version of Android Studio and major versions (including their patches) released in the previous 10 months. Currently, the oldest supported version is **Panda 3** . If you are using an older version of Android Studio, you will need to update to access Play Policy Insights. For more information, see [Android Studio and Cloud services compatibility](https://developer.android.com/studio/releases.md.txt#service-compat).
 
 Android Studio provides richer insights and
 guidance on Google Play policies that may impact your app. This information
@@ -24,6 +26,19 @@ smoother app submission experiences. It doesn't cover every policy, nor does it
 provide final app review decisions. Always review the full policy in the [Policy
 Center](https://play.google/developer-content-policy/) to ensure compliance.
 
+
+## Android skills
+
+[View on GitHub](https://github.com/android/skills/tree/main/play/play-policy-insights)
+
+### Play Policy Insights
+
+Use the `play-policy-insights` [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to audit your app for Google Play policy compliance. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
+
+    android skills add play-policy-insights
+
+<br />
+
 To see if there are any Play Policy Insights for your project, go to **Code \>
 Inspect for Play Policy Insights** Insights appear in the **Problems** tool
 window and also as lint warnings in the corresponding files.
@@ -36,7 +51,7 @@ to your project dependencies (as a `lintChecks` dependency):
 
     lintChecks("com.google.play.policy.insights:insights-lint:LATEST_VERSION")
 
-and [setting up lint](https://developer.android.com/studio/write/lint#commandline) to run as part of your CI builds.
+and [setting up lint](https://developer.android.com/studio/write/lint.md.txt#commandline) to run as part of your CI builds.
 
 ## Understand Play Policy Insights lint checks
 
@@ -72,4 +87,4 @@ Policy Insights checks under **Android \> Lint \> Play Policy**.
 
 We are continuously working to improve the Play Policy Insights feature. Your
 feedback is valuable in shaping its future development. If you have any
-suggestions or encounter any issues, please [report them](https://developer.android.com/studio/report-bugs).
+suggestions or encounter any issues, please [report them](https://developer.android.com/studio/report-bugs.md.txt).

@@ -36,7 +36,7 @@ recommendations you present to the user and manage them closely.
 ### Types of recommendations
 
 When you create recommendations, you should link users back to incomplete viewing activities or
-suggest activities that extend that to related content. Here are some specific type of
+suggest activities that extend that to related content. Here are some specific types of
 recommendations you should consider:
 
 - **Continuation content** recommendations for the next episode for users to resume watching a series. Or, use continuation recommendations for paused movies, TV shows, or podcasts so users can get back to watching paused content in just a few clicks.

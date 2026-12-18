@@ -11,8 +11,7 @@ architectures and device environments while optimizing power consumption remains
 one of the most daunting challenges for Android game developers.
 
 To solve these developer pain points, Google provides Android Performance
-Analyzer, a GPU performance analysis tool that is available as a beta
-release.
+Analyzer, a GPU performance analysis tool.
 
 ## What is the Android Performance Analyzer?
 
@@ -24,7 +23,7 @@ capabilities include:
 - **Visual screenshot scrubbing:** Rapidly navigate through trace frames visually on the timeline to locate specific rendering events or frame drops.
 - **AI-assisted custom Perfetto SQL queries:** Extract tailored performance metrics (such as ratios, minimum, or maximum values) specific to your game's unique architecture without manual data parsing.
 - **Side-by-side A/B testing:** Compare multiple traces directly within the IDE using side-by-side tabs to seamlessly validate optimization efforts.
-- **Vulkan CPU timing layer integration:** Gain granular insights into CPU execution time of [Vulkan](https://developer.android.com/games/develop/vulkan/overview) API calls.
+- **Vulkan CPU timing layer integration:** Gain granular insights into CPU execution time of [Vulkan](https://developer.android.com/games/develop/vulkan/overview.md.txt) API calls.
 - **In-depth GPU workload profiling:** Conduct sophisticated analysis of GPU loads through a broad range of hardware-level render stage timings and counters for precise performance tuning.
 
 ## Partner case study: Optimizing 'Seven Deadly Sins: Origin'
@@ -75,7 +74,7 @@ significant and immediate decrease.
 Every game requires different metrics to monitor. By using **generic
 Perfetto SQL queries** , the team constructed custom performance data to rapidly
 identify bottleneck areas. This data-oriented approach allowed them to clearly
-validate the efficiency and performance gains of implementing the [Early Z](https://developer.android.com/games/optimize/optimization-tips#early-z-acceleration)
+validate the efficiency and performance gains of implementing the [Early Z](https://developer.android.com/games/optimize/optimization-tips.md.txt#early-z-acceleration)
 pass.
 ![](https://developer.android.com/static/images/cards/distribute/stories/netmarble_apa_early_z_1.png) Netmarble: early-Z #1 ![](https://developer.android.com/static/images/cards/distribute/stories/netmarble_apa_early_z_2.png) Netmarble: early-Z #2
 
@@ -114,6 +113,6 @@ into a highly visual and data-driven experience. As demonstrated by Netmarble's
 game 'Seven Deadly Sins: Origin', Android Performance Analyzer can help
 your game achieve peak performance on target devices.
 
-Experience the Android Performance Analyzer Beta today. For detailed
-installation instructions and a deeper dive key features, check out the official
+Experience Android Performance Analyzer today. For detailed installation
+instructions and key features, see the official
 [Android Developer documentation](https://developer.android.com/android-performance-analyzer).

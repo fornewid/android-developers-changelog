@@ -1,12 +1,8 @@
 ---
-title: Configuration of R8  |  Android Developers
+title: https://developer.android.com/agents/skills/performance/r8-analyzer/references/configuration
 url: https://developer.android.com/agents/skills/performance/r8-analyzer/references/configuration
-source: html-scrape
+source: md.txt
 ---
-
-# Configuration of R8 Stay organized with collections Save and categorize content based on your preferences.
-
-
 
 To achieve maximum utilization of R8, the codebase must be configured correctly.
 The configuration depends on the build script language (Kotlin DSL versus Groovy
@@ -19,7 +15,7 @@ resource shrinking. This applies to the `release` build type or the app's custom
 build type for release and performance testing. The build file must also use the
 optimized default file (`proguard-android-optimize.txt`).
 
-On **AGP 9.3 and higher**, the `optimization { enable = true }` DSL block is a
+On **AGP 9.3 and higher** , the `optimization { enable = true }` DSL block is a
 single setting. It turns on code shrinking (R8), resource shrinking, and
 `proguard-android-optimize.txt`. When `optimization { enable = true }` is
 present in the release build type, all three checks are satisfied. Do **not**
@@ -27,9 +23,9 @@ report minification, resource shrinking, or `proguard-android-optimize.txt` as
 missing. Do **not** recommend switching back to `isMinifyEnabled` or
 `isShrinkResources`.
 
-**Kotlin DSL — AGP 9.3 and higher (`build.gradle.kts`)**:
+**Kotlin DSL --- AGP 9.3 and higher (`build.gradle.kts`)**:
 
-```
+```kotlin
 buildTypes {
    release {
        optimization {
@@ -40,9 +36,9 @@ buildTypes {
 }
 ```
 
-**Kotlin DSL — Legacy or Pre-AGP 9.3 (`build.gradle.kts`)**:
+**Kotlin DSL --- Legacy or Pre-AGP 9.3 (`build.gradle.kts`)**:
 
-```
+```kotlin
 buildTypes {
    release {
        isMinifyEnabled = true
@@ -57,7 +53,7 @@ buildTypes {
 
 **Groovy DSL (`build.gradle`)**:
 
-```
+```groovy
 buildTypes {
    release {
        minifyEnabled = true
@@ -71,15 +67,13 @@ buildTypes {
 
 **Full mode**: R8 full mode enables all optimizations.
 
-* **AGP 8.0 and higher**: Enabled by default. Verify that
-  `android.enableR8.fullMode=false` is **not** present in `gradle.properties`.
-* **Pre-AGP 8.0**: Verify that `android.enableR8.fullMode=true` is set in
-  `gradle.properties`.
+- **AGP 8.0 and higher** : Enabled by default. Verify that `android.enableR8.fullMode=false` is **not** present in `gradle.properties`.
+- **Pre-AGP 8.0** : Verify that `android.enableR8.fullMode=true` is set in `gradle.properties`.
 
-**Optimized resource shrinking**: If AGP is 8.12 or 8.13, verify that
+**Optimized resource shrinking** : If AGP is 8.12 or 8.13, verify that
 `android.r8.optimizedResourceShrinking=true` is set in `gradle.properties`.
 From AGP 9.0 it's on by default.
 
-```
+```properties
 android.r8.optimizedResourceShrinking=true
 ```

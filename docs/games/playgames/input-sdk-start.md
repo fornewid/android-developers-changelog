@@ -557,7 +557,7 @@ different points in your game. To do this:
 1. Group your `InputActions` with logically-related actions using `InputGroups`
 2. Assign these `InputGroups` to an `InputContext` for the different parts of your game
 
-`InputGroups` that belong to the same`InputContext`cannot have conflicting
+`InputGroups` that belong to the same `InputContext` cannot have conflicting
 `InputActions` where the same key is used. It is a good practice to assign each
 `InputGroup` to a single `InputContext`.
 

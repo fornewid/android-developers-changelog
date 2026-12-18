@@ -30,7 +30,7 @@ Ready to get started?
 ## **Step 1**: Add the SDK to your project
 
 > [!NOTE]
-> **Note:** Make sure to use the [latest versions](https://developer.android.com/games/playgames/native-pc/downloads.md.txt) of the Play Games PC SDK, Play Games PC Unity SDK, Play PC developer tool, and Play publishing tool.
+> **Note:** Make sure to use the [latest versions](https://developer.android.com/games/playgames/native-pc/downloads) of the Play Games PC SDK, Play Games PC Unity SDK, Play PC developer tool, and Play publishing tool.
 
 > [!NOTE]
 > **Note:** This page contains instructions for both Native C++ games and Unity C# games. All steps must be completed but watch out for unique steps that apply to only Native C++ project or Unity C# project and follow the steps that are relevant to the language you are using.

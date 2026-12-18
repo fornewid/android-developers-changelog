@@ -61,7 +61,7 @@ To set up a Unity project in player settings, follow these steps:
 
 7. In the **Target architectures** box, select a value.
 
-8. Note the package name <var translate="no">package_name</var>.You can use this information
+8. Note the package name <var translate="no">package_name</var>. You can use this information
    later.
 
 ![The player settings in your Unity project](https://developer.android.com/static/images/games/unity-hub-project-setting.png) The player settings in your Unity project.

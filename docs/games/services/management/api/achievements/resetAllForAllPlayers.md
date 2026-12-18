@@ -4,9 +4,9 @@ url: https://developer.android.com/games/services/management/api/achievements/re
 source: md.txt
 ---
 
-# Achievements: resetAllForAllPlayers
+> Documentation index: https://developer.android.com/games/services/management/api/achievements/llms.txt
 
-**Requires[authorization](https://developer.android.com/games/services/management/api/achievements/resetAllForAllPlayers#auth)**
+**Requires [authorization](https://developer.android.com/games/services/management/api/achievements/resetAllForAllPlayers.md.txt#auth)**
 
 Resets all draft achievements for all players. This method is only available to user accounts for your developer console.
 
@@ -20,10 +20,10 @@ POST https://www.googleapis.com/games/v1management/achievements/resetAllForAllPl
 
 ### Authorization
 
-This request requires authorization with the following scope ([read more about authentication and authorization](https://developer.android.com/accounts/docs/OAuth2)).
+This request requires authorization with the following scope ([read more about authentication and authorization](https://developers.google.com/identity/protocols/oauth2)).
 
-|                  Scope                  |
-|-----------------------------------------|
+| Scope |
+|---|
 | `https://www.googleapis.com/auth/games` |
 
 ### Request body

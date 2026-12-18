@@ -193,9 +193,9 @@ class LocalService : Service() {
 
 The `LocalBinder` provides the `getService()` method for clients to retrieve the
 current instance of `LocalService`. This lets clients call public methods in the
-service. For example, clients can call `getRandomNumber()` from the service.
+service. For example, clients can access `randomNumber` from the service.
 
-Here's an activity that binds to `LocalService` and calls `getRandomNumber()`
+Here's an activity that binds to `LocalService` and accesses `randomNumber`
 when a button is clicked:
 
 ```kotlin
@@ -413,9 +413,9 @@ class ActivityMessenger : Activity() {
 This example doesn't show how the service can respond to the client.
 If you want the
 service to respond, you need to also create a `Messenger` in the client.
-When the client receives the `onServiceConnected()` callback, it sends a `Message` to the service that includes
-the client's `Messenger` in the `replyTo` parameter
-of the `send()` method.
+When the client receives the `onServiceConnected()` callback, it creates a `Message` that includes
+the client's `Messenger` in the `replyTo` field
+and sends it to the service using the `send()` method.
 
 You can see an example of how to provide two-way messaging in the [`MessengerService.java`](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos/src/com/example/android/apis/app/MessengerService.java) (service) and [`MessengerServiceActivities.java`](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos/src/com/example/android/apis/app/MessengerServiceActivities.java) (client) samples.
 

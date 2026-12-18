@@ -4,13 +4,15 @@ url: https://developer.android.com/agi/sys-trace/system-profiler
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/agi/llms.txt
+
 > [!NOTE]
-> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the public beta release in the [APA docs](https://developer.android.com/android-performance-analyzer).
+> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the latest release in the [APA docs](https://developer.android.com/android-performance-analyzer).
 
 With Android GPU Inspector (AGI), you can perform system profiling that includes
 a wide range of tracing options and GPU performance measurements for your
 Android app. In comparison to the
-[Android Studio profiling tools](https://developer.android.com/topic/performance/tracing),
+[Android Studio profiling tools](https://developer.android.com/topic/performance/tracing.md.txt),
 AGI combines many of those capabilities into one tool, and then provides more
 in-depth GPU coverage and analysis. The available system profiling data
 includes the following:
@@ -26,18 +28,18 @@ System Profiler is the AGI component that manages the UI and
 instrumentation for system profiling over multiple app frames. It is built on
 top of the [Perfetto](https://perfetto.dev) tracing system. For
 information about the AGI component for profiling individual app frames, see the
-[Frame profiler](https://developer.android.com/agi/frame-trace/frame-profiler) overview.
+[Frame profiler](https://developer.android.com/agi/frame-trace/frame-profiler.md.txt) overview.
 
 ## Get started
 
-The AGI [quickstart](https://developer.android.com/agi/start) describes how to set up AGI, capture a system
+The AGI [quickstart](https://developer.android.com/agi/start.md.txt) describes how to set up AGI, capture a system
 profile, and then open the resulting trace file. The next section describes the
 configuration options in more detail.
 
 ## Profiling options
 
 This sections describes the main options that are available when you
-[profile an app](https://developer.android.com/agi/start#system-profile).
+[profile an app](https://developer.android.com/agi/start.md.txt#system-profile).
 
 ### Application settings
 
@@ -100,7 +102,7 @@ enabled by function type. You can use this
 data to determine the CPU overhead of Vulkan API calls. The trace records the
 duration of each function call, which is displayed within your app's thread
 slices when you analyze the data in the
-[Vulkan event track](https://developer.android.com/agi/sys-trace/system-profiler-gui#vulkan_event_track).
+[Vulkan event track](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#vulkan_event_track).
 
 #### Other options
 
@@ -131,12 +133,12 @@ that stores your profiling options.
 
 When you open a trace file that contains system profiling data, AGI displays the
 data in the System Profiler UI for analysis. For information
-about viewing the data, see [View a system profile](https://developer.android.com/agi/sys-trace/system-profiler-gui).
+about viewing the data, see [View a system profile](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt).
 
 These topics describe how to analyze system profiling data with AGI:
 
-- [Analyze frame processing times](https://developer.android.com/agi/sys-trace/long)
-- [Analyze memory efficiency](https://developer.android.com/agi/sys-trace/memory-efficiency)
-- [Analyze texture memory bandwidth usage](https://developer.android.com/agi/sys-trace/texture-memory-bw)
-- [Analyze vertex memory bandwidth usage](https://developer.android.com/agi/sys-trace/vertex-memory-bw)
-- [Analyze thread scheduling](https://developer.android.com/agi/sys-trace/threads-scheduling)
+- [Analyze frame processing times](https://developer.android.com/agi/sys-trace/long.md.txt)
+- [Analyze memory efficiency](https://developer.android.com/agi/sys-trace/memory-efficiency.md.txt)
+- [Analyze texture memory bandwidth usage](https://developer.android.com/agi/sys-trace/texture-memory-bw.md.txt)
+- [Analyze vertex memory bandwidth usage](https://developer.android.com/agi/sys-trace/vertex-memory-bw.md.txt)
+- [Analyze thread scheduling](https://developer.android.com/agi/sys-trace/threads-scheduling.md.txt)

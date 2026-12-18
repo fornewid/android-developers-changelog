@@ -94,7 +94,7 @@ For more information about purchase acknowledgment and consumption, see
 To prevent malicious users from redistributing your unlocked content, don't
 bundle it in your APK file. Instead, do one of the following:
 
-- Use a real-time service to deliver your content, such as a content feed. Delivering content through a real-time service also lets you to keep your content fresh.
+- Use a real-time service to deliver your content, such as a content feed. Delivering content through a real-time service also lets you keep your content fresh.
 - Use a remote server to deliver your content. When you deliver content from a remote server or a real-time service, you can store the unlocked content in device memory or store it on the device's SD card. If you store content on an SD card, be sure to encrypt the content and use a device-specific encryption key.
 
 ## Detect and handle voided purchases

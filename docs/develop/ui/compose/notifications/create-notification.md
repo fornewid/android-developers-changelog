@@ -272,7 +272,7 @@ one action button.
 
 <br />
 
-To add an action button, pass a `PendingIntent` to the [`addAction()`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder.md.txt#addAction(androidx.core.app.NotificationCompat.Action))
+To add an action button, pass a `PendingIntent` to the [`addAction()`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder.md.txt#addAction(int,java.lang.CharSequence,android.app.PendingIntent))
 method. This is like setting up the notification's default tap action, except
 instead of launching an activity, you can do other things such as start a
 [`BroadcastReceiver`](https://developer.android.com/reference/android/content/BroadcastReceiver.md.txt) that performs a job in the background so that the
@@ -368,7 +368,7 @@ val replyPendingIntent: PendingIntent =
 <br />
 
 > [!CAUTION]
-> **Caution:** If you reuse a `PendingIntent`, a user might reply to a different conversation than the one they intend. You must provide a request code that is different for each conversation or provide an intent that doesn't return `true` when you call [`equals()`](https://developer.android.com/reference/android/app/PendingIntent.md.txt#equals(java.lang.Object)) on the reply intent of any other conversation. The conversation ID is frequently passed as part of the intent's extras bundle, but is ignored when you call `equals()`.
+> **Caution:** If you reuse a `PendingIntent`, a user might reply to a different conversation than the one they intend. You must provide a request code that is different for each conversation or provide an intent that doesn't return `true` when you call [`filterEquals()`](https://developer.android.com/reference/android/content/Intent.md.txt#filterEquals(android.content.Intent)) on the reply intent of any other conversation. The conversation ID is frequently passed as part of the intent's extras bundle, but is ignored when you call `filterEquals()`.
 
 Attach the [`RemoteInput`](https://developer.android.com/reference/androidx/core/app/RemoteInput.md.txt) object to an action using
 [`addRemoteInput()`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Action.Builder.md.txt#addRemoteInput(androidx.core.app.RemoteInput)).
@@ -625,25 +625,25 @@ notification = NotificationCompat.Builder(context, CHANNEL_ID)
 <br />
 
 Starting in Android 9.0 (API level 28), it is also required to use the
-[`Person`](https://developer.android.com/reference/kotlin/android/app/Person.md.txt) class in order to get an optimal rendering of the notification
+[`Person`](https://developer.android.com/reference/kotlin/androidx/core/app/Person.md.txt) class in order to get an optimal rendering of the notification
 and its avatars.
 
 When using `NotificationCompat.MessagingStyle`, do the following:
 
 - Call [`MessagingStyle.setConversationTitle()`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.MessagingStyle.md.txt#setConversationTitle(java.lang.CharSequence)) to set a title for group chats with more than two people. A good conversation title might be the name of the group chat or, if it doesn't have a name, a list of the participants in the conversation. Without this, the message might be mistaken as belonging to a one-to-one conversation with the sender of the most recent message in the conversation.
-- Use the [`MessagingStyle.setData()`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.MessagingStyle.Message.md.txt#setData(java.lang.String,android.net.Uri)) method to include media messages such as images. MIME types of the pattern image/\* are supported.
+- Use the [`MessagingStyle.Message.setData()`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.MessagingStyle.Message.md.txt#setData(java.lang.String,android.net.Uri)) method to include media messages such as images. MIME types of the pattern image/\* are supported.
 
 #### Use Direct Reply
 
 Direct Reply lets a user reply inline to a message.
 
 - After a user replies with the inline reply action, use [`MessagingStyle.addMessage()`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.MessagingStyle.md.txt#addMessage(androidx.core.app.NotificationCompat.MessagingStyle.Message)) to update the `MessagingStyle` notification, and don't retract or cancel the notification. Not cancelling the notification lets the user send multiple replies from the notification.
-- To make the inline reply action compatible with Wear OS, call [`Action.WearableExtender.setHintDisplayInlineAction(true)`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Action.WearableExtender.md.txt#setHintDisplayActionInline(boolean)).
+- To make the inline reply action compatible with Wear OS, call [`Action.WearableExtender.setHintDisplayActionInline(true)`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Action.WearableExtender.md.txt#setHintDisplayActionInline(boolean)).
 - Use the [`addHistoricMessage()`](https://developer.android.com/reference/android/app/Notification.MessagingStyle.md.txt#addHistoricMessage(android.app.Notification.MessagingStyle.Message)) method to provide context to a direct reply conversation by adding historic messages to the notification.
 
 #### Enable Smart Reply
 
-- To enable Smart Reply, call [`setAllowGeneratedResponses(true)`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Action.Builder.md.txt#setAllowGeneratedReplies(boolean)) on the reply action. This causes Smart Reply responses to be available to users when the notification is bridged to a Wear OS device. Smart Reply responses are generated by an entirely on-watch machine learning model using the context provided by the `NotificationCompat.MessagingStyle` notification, and no data is uploaded to the internet to generate the responses.
+- To enable Smart Reply, call [`setAllowGeneratedReplies(true)`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Action.Builder.md.txt#setAllowGeneratedReplies(boolean)) on the reply action. This causes Smart Reply responses to be available to users when the notification is bridged to a Wear OS device. Smart Reply responses are generated by an entirely on-watch machine learning model using the context provided by the `NotificationCompat.MessagingStyle` notification, and no data is uploaded to the internet to generate the responses.
 
 #### Add notification metadata
 

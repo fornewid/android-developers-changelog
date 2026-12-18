@@ -155,7 +155,7 @@ compatibility on large screens](https://developer.android.com/develop/ui/compose
 ## Enhance user productivity
 
 Connected displays provide a significant opportunity to improve [user
-productivity](https://developer.android.com/large-screens/gallery/productivity). You now have the tools to build mobile apps that can offer
+productivity](https://developer.android.com/design/ui/gallery?keywords=category_productivity). You now have the tools to build mobile apps that can offer
 experiences comparable to desktop applications. Consider implementing the
 following features to [boost user productivity](https://www.youtube.com/watch?v=MmeJSLAnB-M):
 

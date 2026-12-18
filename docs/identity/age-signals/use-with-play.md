@@ -1,55 +1,37 @@
 ---
-title: Use Android Age Signals with Play Age Signals  |  Identity  |  Android Developers
+title: https://developer.android.com/identity/age-signals/use-with-play
 url: https://developer.android.com/identity/age-signals/use-with-play
-source: html-scrape
+source: md.txt
 ---
 
-* [Android Developers](https://developer.android.com/)
-* [Design & Plan](https://developer.android.com/design)
-* [Security](https://developer.android.com/security)
-* [Identity](https://developer.android.com/identity)
-* [Guides](https://developer.android.com/identity/credential-manager)
-
-Send feedback
-
-# Use Android Age Signals with Play Age Signals Stay organized with collections Save and categorize content based on your preferences.
-
-
+> Documentation index: https://developer.android.com/identity/age-signals/llms.txt
 
 If you distribute your app on Google Play and through other distribution
-channels—such as alternative app stores or sideloading—integrate both the [Play
-Age Signals API](/google/play/age-signals/overview) and the [Android Age Signals API](/identity/age-signals).
+channels---such as alternative app stores or sideloading---integrate both the [Play
+Age Signals API](https://developer.android.com/google/play/age-signals/overview) and the [Android Age Signals API](https://developer.android.com/identity/age-signals.md.txt).
 
-**Important:** Don't query both APIs for the same user. For apps installed from
-Google Play, the Play Age Signals API is authoritative and provides
-store-specific signals such as significant change approvals and custom age
-ranges.
+> [!IMPORTANT]
+> **Important:** Don't query both APIs for the same user. For apps installed from Google Play, the Play Age Signals API is authoritative and provides store-specific signals such as significant change approvals and custom age ranges.
 
-If the Play Age Signals API returns a valid response—including
-[`AgeSignalsStatus.NOT_SHARED`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsStatus#NOT_SHARED())—treat that result as final and don't fall
+If the Play Age Signals API returns a valid response---including
+[`AgeSignalsStatus.NOT_SHARED`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsStatus.md.txt#NOT_SHARED())---treat that result as final and don't fall
 back to the Android Age Signals API. Use the Android Age Signals API only when
-Play reports [`AgeSignalsErrorCode.APP_NOT_OWNED`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode#APP_NOT_OWNED()),
-[`AgeSignalsErrorCode.PLAY_STORE_NOT_FOUND`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode#PLAY_STORE_NOT_FOUND()), or
-[`AgeSignalsErrorCode.API_NOT_AVAILABLE`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode#API_NOT_AVAILABLE())—or when it returns
-[`AgeSignalsErrorCode.PLAY_STORE_VERSION_OUTDATED`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode#PLAY_STORE_VERSION_OUTDATED()) for a non-Play install
-on Play Store versions earlier than `52.2.25` (see [Option 2](#universal-apk)).
+Play reports [`AgeSignalsErrorCode.APP_NOT_OWNED`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode.md.txt#APP_NOT_OWNED()),
+[`AgeSignalsErrorCode.PLAY_STORE_NOT_FOUND`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode.md.txt#PLAY_STORE_NOT_FOUND()), or
+[`AgeSignalsErrorCode.API_NOT_AVAILABLE`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode.md.txt#API_NOT_AVAILABLE())---or when it returns
+[`AgeSignalsErrorCode.PLAY_STORE_VERSION_OUTDATED`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode.md.txt#PLAY_STORE_VERSION_OUTDATED()) for a non-Play install
+on Play Store versions earlier than `52.2.25` (see [Option 2](https://developer.android.com/identity/age-signals/use-with-play.md.txt#universal-apk)).
 
 ## Choose an integration approach
 
 You can support both APIs using either of the following approaches:
 
-* **Product flavors**: Build separate APKs for each distribution channel, with
-  each variant compiling only its respective Age Signals library. This
-  approach works well if you already maintain store-based flavor dimensions
-  (for example, for different billing integrations).
-* **Universal APK**: Bundle both libraries in a single APK, call the Play Age
-  Signals API first at runtime, and fall back to the Android Age Signals API
-  only when Play doesn't own the installation or isn't available. This
-  approach avoids doubling your build variants and CI matrix.
+- **Product flavors**: Build separate APKs for each distribution channel, with each variant compiling only its respective Age Signals library. This approach works well if you already maintain store-based flavor dimensions (for example, for different billing integrations).
+- **Universal APK**: Bundle both libraries in a single APK, call the Play Age Signals API first at runtime, and fall back to the Android Age Signals API only when Play doesn't own the installation or isn't available. This approach avoids doubling your build variants and CI matrix.
 
 ## Option 1: Use product flavors
 
-You can use [product flavors](/build/build-variants#product-flavors) to compile only the Play Age Signals SDK for
+You can use [product flavors](https://developer.android.com/build/build-variants.md.txt#product-flavors) to compile only the Play Age Signals SDK for
 your Play variant and only the Android Age Signals library for your non-Play
 variant.
 
@@ -58,7 +40,7 @@ variant.
 Define a flavor dimension and two flavors in your app module's
 `build.gradle.kts` file:
 
-```
+```kotlin
 android {
     // Other Android configuration omitted for brevity.
     flavorDimensions += "provider"
@@ -75,7 +57,7 @@ android {
 
 Assign each library dependency to its matching flavor:
 
-```
+```kotlin
 dependencies {
     "androidAgeSignalsImplementation"("androidx.credentials.agesignals:agesignals:1.0.0-alpha01")
     "androidAgeSignalsImplementation"("androidx.credentials.agesignals:agesignals-provider-play-services:1.0.0-alpha01")
@@ -88,7 +70,8 @@ dependencies {
 Define an SDK-agnostic response type and interface in `src/main` so the rest of
 your app doesn't depend directly on either library:
 
-```
+
+```kotlin
 sealed interface UnifiedAgeSignalsResponse {
     data class AgeRange(
         val lowerAgeBound: Int,
@@ -103,14 +86,15 @@ interface UnifiedAgeSignals {
     val providerName: String
     suspend fun getAgeSignals(activity: Activity): UnifiedAgeSignalsResponse
 }
-
-UseWithPlay.kt
 ```
 
-Implement `UnifiedAgeSignals` and bind it with [Hilt](/training/dependency-injection/hilt-android) in each flavor's
+<br />
+
+Implement `UnifiedAgeSignals` and bind it with [Hilt](https://developer.android.com/training/dependency-injection/hilt-android.md.txt) in each flavor's
 source set. For example, in `src/androidAgeSignals`:
 
-```
+
+```kotlin
 // AndroidUnifiedAgeSignals.kt
 class AndroidUnifiedAgeSignals @Inject constructor(
     @ApplicationContext context: Context,
@@ -144,13 +128,13 @@ abstract class AgeSignalsModule {
     @Singleton
     abstract fun bindAgeSignals(impl: AndroidUnifiedAgeSignals): UnifiedAgeSignals
 }
-
-UseWithPlay.kt
 ```
+
+<br />
 
 Organize your source sets as follows:
 
-```
+```text
 app/src/
 ├── main/java/com/example/agesignals/
 │   └── UnifiedAgeSignals.kt        # Shared interface and response model
@@ -165,40 +149,30 @@ app/src/
 ## Option 2: Build a universal APK
 
 When bundling both APIs in a single APK, follow the flow guidance in [Design the
-age signals flow](/identity/age-signals#design-flow) to keep the user experience consistent regardless of which
+age signals flow](https://developer.android.com/identity/age-signals#design-flow) to keep the user experience consistent regardless of which
 API fulfills the request.
 
 Call the Play Age Signals API first when requesting age signals, and fall back
 to the Android Age Signals API only when Play reports that it can't serve the
 install:
 
-* **No side effects for installs Play doesn't own**: When Play rejects an
-  install it doesn't own, [`requestAgeSignalsAccess`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/AgeSignalsManager#requestAgeSignalsAccess(com.google.android.play.agesignals.AgeSignalsAccessRequest)) returns
-  `APP_NOT_OWNED` before showing consent UI, triggering payload resyncs, or
-  recording in Play Store settings that your app requested the user's age.
-* **Authoritative and always current**: Unlike local installer metadata or a
-  process-lifetime cached decision, evaluating per request reflects live Play
-  library ownership and handles users signing in or out mid-session.
-* **Broad Play Store version support**: Calling `requestAgeSignalsAccess`
-  directly works on Play Store `52.2.25` and later without an extra
-  round-trip.
+- **No side effects for installs Play doesn't own** : When Play rejects an install it doesn't own, [`requestAgeSignalsAccess`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/AgeSignalsManager.md.txt#requestAgeSignalsAccess(com.google.android.play.agesignals.AgeSignalsAccessRequest)) returns `APP_NOT_OWNED` before showing consent UI, triggering payload resyncs, or recording in Play Store settings that your app requested the user's age.
+- **Authoritative and always current**: Unlike local installer metadata or a process-lifetime cached decision, evaluating per request reflects live Play library ownership and handles users signing in or out mid-session.
+- **Broad Play Store version support** : Calling `requestAgeSignalsAccess` directly works on Play Store `52.2.25` and later without an extra round-trip.
 
-**Caution:** Don't use [`PackageManager.getInstallSourceInfo`](/reference/kotlin/android/content/pm/PackageManager#getInstallSourceInfo(kotlin.String)) (such as checking
-whether `installingPackageName == "com.android.vending"`) as your primary
-ownership check. Local installer metadata isn't authoritative—it can misclassify
-OEM preloads updated by Play, device-to-device restores, and Play license-tester
-sideloads.
+> [!CAUTION]
+> **Caution:** Don't use [`PackageManager.getInstallSourceInfo`](https://developer.android.com/reference/kotlin/android/content/pm/PackageManager.md.txt#getInstallSourceInfo(kotlin.String)) (such as checking whether `installingPackageName == "com.android.vending"`) as your primary ownership check. Local installer metadata isn't authoritative---it can misclassify OEM preloads updated by Play, device-to-device restores, and Play license-tester sideloads.
 
-Use `PackageManager.getInstallSourceInfo`—or [`getInstallerPackageName`](/reference/kotlin/android/content/pm/PackageManager#getInstallerPackageName(kotlin.String)) on
-Android 10 (API level 29) and lower—only as a last-resort tiebreaker when
+Use `PackageManager.getInstallSourceInfo`---or [`getInstallerPackageName`](https://developer.android.com/reference/kotlin/android/content/pm/PackageManager.md.txt#getInstallerPackageName(kotlin.String)) on
+Android 10 (API level 29) and lower---only as a last-resort tiebreaker when
 `requestAgeSignalsAccess` returns `PLAY_STORE_VERSION_OUTDATED` on Play Store
 versions earlier than `52.2.25`.
 
 ### Route requests from Play to Android
 
 In your Play implementation (`PlayUnifiedAgeSignals`), call
-`requestAgeSignalsAccess` (followed by [`checkAgeSignals`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/AgeSignalsManager#checkAgeSignals(com.google.android.play.agesignals.AgeSignalsRequest)) when access is
-granted), catch [`AgeSignalsException`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/AgeSignalsException) without swallowing coroutine
+`requestAgeSignalsAccess` (followed by [`checkAgeSignals`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/AgeSignalsManager.md.txt#checkAgeSignals(com.google.android.play.agesignals.AgeSignalsRequest)) when access is
+granted), catch [`AgeSignalsException`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/AgeSignalsException.md.txt) without swallowing coroutine
 cancellation, and return `UnifiedAgeSignalsResponse.Error(e)` with the original
 exception preserved as `cause`.
 
@@ -206,23 +180,12 @@ Bind a stateless `UniversalAgeSignals` wrapper in Hilt that injects both
 implementations using [`dagger.Lazy`](https://dagger.dev/api/latest/dagger/Lazy.html) and delegates to the
 Android provider according to the Play error code:
 
-* **Fall back to Android**: Delegate to `AndroidUnifiedAgeSignals` when Play
-  returns `APP_NOT_OWNED`, `PLAY_STORE_NOT_FOUND`, or `API_NOT_AVAILABLE` (for
-  example, on form factors where the Play Age Signals API isn't enabled).
-* **Handle outdated Play Store versions**: When Play returns
-  `PLAY_STORE_VERSION_OUTDATED` (Play Store earlier than `52.2.25`), check
-  installer metadata (including [`getUpdateOwnerPackageName`](/reference/kotlin/android/content/pm/InstallSourceInfo#getUpdateOwnerPackageName()) on Android
-  14 (API level 34) and higher) only as a tiebreaker—return the Play error for
-  Play-owned installs, and fall back to Android for non-Play installs.
-* **Propagate other Play errors**: Return transient errors (such as
-  [`CANNOT_BIND_TO_SERVICE`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode#CANNOT_BIND_TO_SERVICE())) and non-retryable errors (such as
-  [`DEVICE_NOT_SUPPORTED`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode#DEVICE_NOT_SUPPORTED()) and [`SDK_VERSION_OUTDATED`](/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode#SDK_VERSION_OUTDATED())) as-is so your
-  caller can handle them according to [Play Age Signals error handling](/google/play/age-signals/handle-errors)
-  instead of silently misrouting Play-owned installs. Android Age Signals is
-  also unavailable on unsupported form factors such as Wear OS, Android TV,
-  and Android Auto.
+- **Fall back to Android** : Delegate to `AndroidUnifiedAgeSignals` when Play returns `APP_NOT_OWNED`, `PLAY_STORE_NOT_FOUND`, or `API_NOT_AVAILABLE` (for example, on form factors where the Play Age Signals API isn't enabled).
+- **Handle outdated Play Store versions** : When Play returns `PLAY_STORE_VERSION_OUTDATED` (Play Store earlier than `52.2.25`), check installer metadata (including [`getUpdateOwnerPackageName`](https://developer.android.com/reference/kotlin/android/content/pm/InstallSourceInfo.md.txt#getUpdateOwnerPackageName()) on Android 14 (API level 34) and higher) only as a tiebreaker---return the Play error for Play-owned installs, and fall back to Android for non-Play installs.
+- **Propagate other Play errors** : Return transient errors (such as [`CANNOT_BIND_TO_SERVICE`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode.md.txt#CANNOT_BIND_TO_SERVICE())) and non-retryable errors (such as [`DEVICE_NOT_SUPPORTED`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode.md.txt#DEVICE_NOT_SUPPORTED()) and [`SDK_VERSION_OUTDATED`](https://developer.android.com/google/play/age-signals/reference/kotlin/com/google/android/play/agesignals/model/AgeSignalsErrorCode.md.txt#SDK_VERSION_OUTDATED())) as-is so your caller can handle them according to [Play Age Signals error handling](https://developer.android.com/google/play/age-signals/handle-errors.md.txt) instead of silently misrouting Play-owned installs. Android Age Signals is also unavailable on unsupported form factors such as Wear OS, Android TV, and Android Auto.
 
-```
+
+```kotlin
 import android.app.Activity
 import android.content.Context
 import android.os.Build
@@ -301,44 +264,19 @@ abstract class AgeSignalsModule {
     @Singleton
     abstract fun bindAgeSignals(impl: UniversalAgeSignals): UnifiedAgeSignals
 }
-
-UniversalAgeSignals.kt
 ```
+
+<br />
 
 Injecting both implementations with `dagger.Lazy` defers instantiating either
 SDK manager until the first `getAgeSignals` call, so injecting
 `UniversalAgeSignals` performs no Play Store IPC at startup and avoids
 initializing the Android provider on Play-owned installs.
 
-**Note:** Play can also return `APP_NOT_OWNED` for Play-installed apps when no
-Google Account is signed in. Fall back to the Android Age Signals API (which
-also throws [`GetAgeRangeUnavailableException`](/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException) while signed out) rather
-than prompting the user to reinstall from Google Play; once the user signs in,
-Play-installed apps return to Play on the next request.
+> [!NOTE]
+> **Note:** Play can also return `APP_NOT_OWNED` for Play-installed apps when no Google Account is signed in. Fall back to the Android Age Signals API (which also throws [`GetAgeRangeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException.md.txt) while signed out) rather than prompting the user to reinstall from Google Play; once the user signs in, Play-installed apps return to Play on the next request.
 
 ## Next steps
 
-* [Test age signals with Android](/identity/age-signals/test): Verify both your unit-level gating
-  logic and on-device integration behavior.
-* [Play Age Signals overview](/google/play/age-signals/overview): Review Play-specific features such as
-  significant change notifications and revoked approvals.
-
-[Previous
-
-arrow\_back
-
-Implement age signals with Android](/identity/age-signals/implement)
-
-[Next
-
-Test age signals with Android
-
-arrow\_forward](/identity/age-signals/test)
-
-
-
-
-
-
-
-Send feedback
+- [Test age signals with Android](https://developer.android.com/identity/age-signals/test.md.txt): Verify both your unit-level gating logic and on-device integration behavior.
+- [Play Age Signals overview](https://developer.android.com/google/play/age-signals/overview.md.txt): Review Play-specific features such as significant change notifications and revoked approvals.

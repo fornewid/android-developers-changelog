@@ -4,9 +4,9 @@ url: https://developer.android.com/games/services/publishing/api/achievementConf
 source: md.txt
 ---
 
-# AchievementConfigurations: insert
+> Documentation index: https://developer.android.com/games/services/publishing/api/achievementConfigurations/llms.txt
 
-**Requires[authorization](https://developer.android.com/games/services/publishing/api/achievementConfigurations/insert#auth)**
+**Requires [authorization](https://developer.android.com/games/services/publishing/api/achievementConfigurations/insert.md.txt#auth)**
 
 Insert a new achievement configuration in this application.
 
@@ -20,23 +20,23 @@ POST https://www.googleapis.com/games/v1configuration/applications/applicationId
 
 ### Parameters
 
-| Parameter name  |  Value   |                   Description                    |
-|-----------------|----------|--------------------------------------------------|
-| **Path parameters**                                                         |||
+| Parameter name | Value | Description |
+|---|---|---|
+| **Path parameters** |||
 | `applicationId` | `string` | The application ID from the Google Play Console. |
 
 ### Authorization
 
-This request requires authorization with the following scope ([read more about authentication and authorization](https://developer.android.com/accounts/docs/OAuth2)).
+This request requires authorization with the following scope ([read more about authentication and authorization](https://developers.google.com/identity/protocols/oauth2)).
 
-|                       Scope                        |
-|----------------------------------------------------|
+| Scope |
+|---|
 | `https://www.googleapis.com/auth/androidpublisher` |
 
 ### Request body
 
-In the request body, supply an[AchievementConfigurations resource](https://developer.android.com/games/services/publishing/api/achievementConfigurations#resource).
+In the request body, supply an [AchievementConfigurations resource](https://developer.android.com/games/services/publishing/api/achievementConfigurations.md.txt#resource).
 
 ## Response
 
-If successful, this method returns an[AchievementConfigurations resource](https://developer.android.com/games/services/publishing/api/achievementConfigurations#resource)in the response body.
+If successful, this method returns an [AchievementConfigurations resource](https://developer.android.com/games/services/publishing/api/achievementConfigurations.md.txt#resource) in the response body.

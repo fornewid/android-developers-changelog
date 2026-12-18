@@ -160,9 +160,9 @@ Compose ships with functions to create [`State<T>`](https://developer.android.co
 types used in Android apps. Before using these integrations, add the
 appropriate [artifact(s)](https://developer.android.com/jetpack/androidx/releases/compose-runtime.md.txt#declaring_dependencies) as follows:
 
-- [`Flow`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/index.html): [`collectAsStateWithLifecycle()`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary.md.txt#extension-functions)
+- [`Flow`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/index.html): [`collectAsStateWithLifecycle()`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/collectAsStateWithLifecycle.composable.md.txt)
 
-  [`collectAsStateWithLifecycle()`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/package-summary.md.txt#extension-functions) collects values from a
+  [`collectAsStateWithLifecycle()`](https://developer.android.com/reference/kotlin/androidx/lifecycle/compose/collectAsStateWithLifecycle.composable.md.txt) collects values from a
   [`Flow`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/index.html) in a lifecycle-aware manner, allowing your app to
   conserve app resources. It represents the latest emitted value from the
   Compose [`State`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/State.md.txt). Use this API as the recommended way to collect flows on
@@ -192,7 +192,7 @@ dependencies {
 }
 ```
 
-- [`Flow`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/index.html): [`collectAsState()`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/collectAsState.composable.md.txt#(kotlinx.coroutines.flow.StateFlow).collectAsState(kotlin.coroutines.CoroutineContext))
+- [`Flow`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/index.html): [`collectAsState()`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/collectAsState.composable.md.txt#(kotlinx.coroutines.flow.StateFlow).collectAsState(kotlin.coroutines.CoroutineContext,androidx.compose.runtime.SnapshotMutationPolicy))
 
   `collectAsState` is similar to `collectAsStateWithLifecycle`, because it also
   collects values from a `Flow` and transforms it into Compose [`State`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/State.md.txt).
@@ -227,7 +227,7 @@ dependencies {
 }
 ```
 
-- [`RxJava2`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava2/package-summary.md.txt): [`subscribeAsState()`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava2/package-summary.md.txt#extension-functions)
+- [`RxJava2`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava2/package-summary.md.txt): [`subscribeAsState()`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava2/subscribeAsState.composable.md.txt)
 
   `subscribeAsState()` are extension functions that transform RxJava2's reactive
   streams (e.g. [`Single`](http://reactivex.io/RxJava/2.x/javadoc/2.0.8/io/reactivex/Single.html), [`Observable`](http://reactivex.io/RxJava/2.x/javadoc/2.0.8/io/reactivex/Observable.html),
@@ -253,7 +253,7 @@ dependencies {
 }
 ```
 
-- [`RxJava3`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava3/package-summary.md.txt): [`subscribeAsState()`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava3/package-summary.md.txt#extension-functions)
+- [`RxJava3`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava3/package-summary.md.txt): [`subscribeAsState()`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/rxjava3/subscribeAsState.composable.md.txt)
 
   `subscribeAsState()` are extension functions that transform RxJava3's reactive
   streams (e.g. [`Single`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html), [`Observable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html),
@@ -572,7 +572,7 @@ private fun BackgroundBanner(
 
 <br />
 
-In the next snippet, state is hoisted to a [plain state holder class](https://developer.android.com/topic/architecture/ui-layer/stateholders.md.txt#choose_between_a_viewmodel_and_plain_class_for_a_state_holder)
+In the next snippet, state is hoisted to a [plain state holder class](https://developer.android.com/topic/architecture/ui-layer/stateholders.md.txt#choose-viewmodel)
 `MyAppState`. It exposes a `rememberMyAppState` function to initialize an
 instance of the class using `remember`. Exposing such functions to create an
 instance that survives recompositions is a common pattern in Compose. The
@@ -602,7 +602,7 @@ class MyAppState(
 
 > [!NOTE]
 > **Note:** For more information about plain state holder classes, see the [Plain
-> state holder class as state owner](https://developer.android.com/develop/ui/compose/state-hoisting#plain-state) documentation, or the [State holders and
+> state holder class as state owner](https://developer.android.com/develop/ui/compose/state-hoisting#classes-as-state-owner) documentation, or the [State holders and
 > UI State](https://developer.android.com/topic/architecture/ui-layer/stateholders) documentation in the Architecture guide.
 
 Compose uses the class's [equals](https://developer.android.com/reference/java/lang/Object.md.txt#equals(java.lang.Object)) implementation to decide if a key has

@@ -4,39 +4,41 @@ url: https://developer.android.com/agi/sys-trace/system-profiler-gui
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/agi/llms.txt
+
 > [!NOTE]
-> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the public beta release in the [APA docs](https://developer.android.com/android-performance-analyzer).
+> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the latest release in the [APA docs](https://developer.android.com/android-performance-analyzer).
 
 In Android GPU Inspector (AGI), you can view and analyze a
-[system profile](https://developer.android.com/agi/sys-trace/system-profiler) in the System Profiler UI.
-After you profile a system and [open the trace file](https://developer.android.com/agi/start#system-profile) in
+[system profile](https://developer.android.com/agi/sys-trace/system-profiler.md.txt) in the System Profiler UI.
+After you profile a system and [open the trace file](https://developer.android.com/agi/start.md.txt#system-profile) in
 AGI, System Profiler displays the
-[profiling data](https://developer.android.com/agi/sys-trace/system-profiler-gui#profiling_data) in a timeline with expandable items that
+[profiling data](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#profiling_data) in a timeline with expandable items that
 display additional details.
 
 > [!NOTE]
-> **Note:** For information about performing frame profiling, see the [Frame profiling](https://developer.android.com/agi/frame-trace/frame-profiler) overview.
+> **Note:** For information about performing frame profiling, see the [Frame profiling](https://developer.android.com/agi/frame-trace/frame-profiler.md.txt) overview.
 
 The main elements of the System Profiler UI includes the
 following:
 
 - Toolbar
 
-  - [Navigation mode buttons](https://developer.android.com/agi/sys-trace/system-profiler-gui#navigation_mode)
+  - [Navigation mode buttons](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#navigation_mode)
 
   - Track filter textbox: filters the tracks that are displayed in the
-    [track](https://developer.android.com/agi/sys-trace/system-profiler-gui#profiling_data) pane.
+    [track](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#profiling_data) pane.
 
   - Info button (**i**): displays trace and device metadata.
 
   - Help button (**?** ): displays
-    [keyboard and mouse shortcuts](https://developer.android.com/agi/sys-trace/system-profiler-gui#navigation_shortcuts).
+    [keyboard and mouse shortcuts](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#navigation_shortcuts).
 
-- [Timeline](https://developer.android.com/agi/sys-trace/system-profiler-gui#select_a_time_range): indicates the timespan of trace events.
+- [Timeline](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#select_a_time_range): indicates the timespan of trace events.
 
-- [Track](https://developer.android.com/agi/sys-trace/system-profiler-gui#profiling_data) pane: displays profiling data in relation to the timeline.
+- [Track](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#profiling_data) pane: displays profiling data in relation to the timeline.
 
-- [Details](https://developer.android.com/agi/sys-trace/system-profiler-gui#view_details) pane: an expandable pane that displays
+- [Details](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#view_details) pane: an expandable pane that displays
   details about a selected item.
 
 ## Profiling data
@@ -73,7 +75,7 @@ that represent the period and type of GPU work that was used by your app.
 
 An activity slice contains metadata that you can view, such as the Vulkan
 command buffer, render pass, and frame buffer that initiated the work. The
-Vulkan handles to these objects are displayed in the [details](https://developer.android.com/agi/sys-trace/system-profiler-gui#view_details)
+Vulkan handles to these objects are displayed in the [details](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#view_details)
 pane as follows:
 
 - `VkCommandBuffer`
@@ -117,7 +119,7 @@ acquiring and posting buffers.
 
 ## Interact with profiling data
 
-This section describes how to interact with [profiling data](https://developer.android.com/agi/sys-trace/system-profiler-gui#profiling_data) in
+This section describes how to interact with [profiling data](https://developer.android.com/agi/sys-trace/system-profiler-gui.md.txt#profiling_data) in
 the System Profiler UI.
 
 ### Pin
@@ -133,7 +135,7 @@ the overall CPU usage in a graph.
 ### Zoom
 
 AGI aggregates profiling data based on zoom level. When you first
-[open a trace file](https://developer.android.com/agi/start#system-profile), the System Profiler
+[open a trace file](https://developer.android.com/agi/start.md.txt#system-profile), the System Profiler
 UI displays the entire profile at the maximum zoomed-out level. You can inspect
 the profile by finding areas of interest and then viewing the details.
 

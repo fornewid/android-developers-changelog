@@ -15,13 +15,13 @@ Google Play.
 ## Encoding
 
 Each publish made to a Cloud Pub/Sub topic contains a single base64-encoded data
-field.
+field and a map of message attributes.
 
 ```json
 {
   "message": {
     "attributes": {
-      "key": "value"
+      "is_test_purchase": "false"
     },
     "data": "eyAidmVyc2lvbiI6IHN0cmluZywgInBhY2thZ2VOYW1lIjogc3RyaW5nLCAiZXZlbnRUaW1lTWlsbGlzIjogbG9uZywgIm9uZVRpbWVQcm9kdWN0Tm90aWZpY2F0aW9uIjogT25lVGltZVByb2R1Y3ROb3RpZmljYXRpb24sICJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOiBTdWJzY3JpcHRpb25Ob3RpZmljYXRpb24sICJ0ZXN0Tm90aWZpY2F0aW9uIjogVGVzdE5vdGlmaWNhdGlvbiB9",
     "messageId": "136969346945"
@@ -32,6 +32,30 @@ field.
 
 > [!NOTE]
 > **Note:** The `messageId` field is a unique identifier for the notification. However, it's recommend that you check the uniqueness of these IDs to avoid processing duplicate notifications and making redundant backend API calls, which helps optimize your API quota usage.
+
+> [!CAUTION]
+> **Caution:** Google Play may add new fields to the notification data and new message attributes over time. Don't strictly parse the Cloud Pub/Sub message or the decoded `DeveloperNotification`. Make sure your backend accepts messages that contain fields or attributes it doesn't recognize, for example by configuring your JSON parser to ignore unknown fields.
+
+### Message attributes
+
+If you set a [dedicated topic for license test purchases](https://developer.android.com/google/play/billing/getting-ready.md.txt#test-topic-routing),
+notifications include the following message attribute:
+
+| Attribute | Value | Description |
+|---|---|---|
+| is_test_purchase | string | "true" if the notification relates to a license test purchase (one paid with a test payment method), or "false" otherwise. |
+
+When you set a test topic, this attribute is present on all purchase-related
+notifications sent to either topic. It isn't present on `testNotification`
+messages, or on any notifications if you don't set a test topic.
+
+You can use this attribute to identify test purchases without decoding the
+message data, for example with [Cloud Pub/Sub subscription
+filters](https://cloud.google.com/pubsub/docs/subscription-message-filter). To select test purchases, require
+`attributes.is_test_purchase = "true"`. Because some messages don't include
+the attribute, filters for production traffic should also accept messages
+without it, for example
+`NOT attributes:is_test_purchase OR attributes.is_test_purchase != "true"`.
 
 After you decode the base64-encoded data field, the `DeveloperNotification`
 contains the following fields:
@@ -118,7 +142,7 @@ A `OneTimeProductNotification` contains the following fields:
 | Property Name | Value | Description |
 |---|---|---|
 | version | string | The version of this notification. Initially, this will be "1.0". This version is distinct from other version fields. |
-| notificationType | int | The type of notification. It can have the following values: - (1) ONE_TIME_PRODUCT_PURCHASED - A one-time product was successfully purchased by a user. - (2) ONE_TIME_PRODUCT_CANCELED - A one-time product purchase or granted reward has been canceled or revoked. - (3) ONE_TIME_PRODUCT_REWARDED - A one-time product entitlement was granted to a user through [Play Games Rewards](https://developer.android.com/games/rewards.md.txt). This notification is sent only when you select **Get all notifications for subscriptions and one-time products** in the Google Play Console. If a reward isn't acknowledged within three days, Google Play revokes the entitlement and sends `ONE_TIME_PRODUCT_CANCELED`. |
+| notificationType | int | The type of notification. It can have the following values: - (1) ONE_TIME_PRODUCT_PURCHASED - A one-time product was successfully purchased by a user. - (2) ONE_TIME_PRODUCT_CANCELED - A one-time product purchase or granted reward has been canceled or revoked. - (3) ONE_TIME_PRODUCT_REWARDED - A one-time product entitlement was granted to a user through [Play Games Rewards](https://developer.android.com/games/rewards.md.txt). This notification is sent only when you select **Subscriptions, voided purchases, and all one-time products** in the Google Play Console. If a reward isn't acknowledged within three days, Google Play revokes the entitlement and sends `ONE_TIME_PRODUCT_CANCELED`. |
 | purchaseToken | string | The token provided to the user's device when the user made the purchase or received the reward. |
 | sku | string | The one-time product ID (for example, "sword_001"). |
 
@@ -269,6 +293,11 @@ Here's an example of a pending refund review notification:
 ```
 
 ## TestNotification
+
+Google Play sends a `TestNotification` when you click **Send test
+notification** for the default topic or the license test topic in the
+[Google Play Console](https://developer.android.com/google/play/billing/getting-ready.md.txt#enable-rtdn "Real-time developer notifications"). Test notifications don't include
+the `is_test_purchase` attribute.
 
 A `TestNotification` contains the following fields:
 

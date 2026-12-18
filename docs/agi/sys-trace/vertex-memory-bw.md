@@ -4,8 +4,10 @@ url: https://developer.android.com/agi/sys-trace/vertex-memory-bw
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/agi/llms.txt
+
 > [!NOTE]
-> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the public beta release in the [APA docs](https://developer.android.com/android-performance-analyzer).
+> **Note:** Android Performance Analyzer is the new recommended tool for system profiling. Learn more and get the latest release in the [APA docs](https://developer.android.com/android-performance-analyzer).
 
 The memory bandwidth of vertex data can be a potential bottleneck for your game's GPU performance. There are some counters in an AGI system profile that can help diagnose vertex memory bandwidth issues.
 
@@ -48,4 +50,4 @@ Vertex size issues may also be diagnosed through the **Average Bytes / Vertex**
 track, which we recommend to be no higher than 32 bytes or verteces.
 ![Average vertex size for a single frame, with an average value of 31.3 bytes](https://developer.android.com/static/images/agi/vertex-memory-bw-images/sample_bytes_per_vert.png) **Figure 2:**Average vertex size for a single frame, with an average value of 31.3 bytes
 
-The best way to diagnose which of these problems you may be facing is by taking a frame profile trace to [analyze vertex formats](https://developer.android.com/agi/frame-trace/vertex-formats).
+The best way to diagnose which of these problems you may be facing is by taking a frame profile trace to [analyze vertex formats](https://developer.android.com/agi/frame-trace/vertex-formats.md.txt).

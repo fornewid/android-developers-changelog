@@ -81,8 +81,7 @@ control that you have. If you need more control, you can "drop down" to use a
 lower level component.
 
 For example, if you want to animate the color of a component you might use the
-[`animateColorAsState`](https://developer.android.com/reference/kotlin/androidx/compose/animation/package-summary.md.txt#animateColorAsState(androidx.compose.ui.graphics.Color,androidx.compose.animation.core.AnimationSpec,kotlin.Function1))
-API:
+[`animateColorAsState`](https://developer.android.com/reference/kotlin/androidx/compose/animation/animateColorAsState.composable.md.txt) API:
 
 
 ```kotlin
@@ -255,8 +254,7 @@ components not only offer more functionality but often implement best practices
 such as supporting accessibility.
 
 For example, if you wanted to add gesture support to your custom component, you
-could build this from scratch using
-[`Modifier.pointerInput`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/pointer/package-summary.md.txt#(androidx.compose.ui.Modifier).pointerInput(kotlin.Any,kotlin.coroutines.SuspendFunction1))
+could build this from scratch using [`Modifier.pointerInput`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/pointer/pointerInput.modifier.md.txt)
 but there are other, higher level components built on top of this which may
 offer a better starting point, for example
 [`Modifier.draggable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/gestures/draggable.modifier#(androidx.compose.ui.Modifier).draggable(androidx.compose.foundation.gestures.DraggableState,androidx.compose.foundation.gestures.Orientation,kotlin.Boolean,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Boolean,kotlin.coroutines.SuspendFunction2,kotlin.coroutines.SuspendFunction2,kotlin.Boolean)),

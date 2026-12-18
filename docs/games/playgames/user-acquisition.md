@@ -4,6 +4,8 @@ url: https://developer.android.com/games/playgames/user-acquisition
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/games/llms.txt
+
 With Google Play Games on PC, developers can run User Acquisition (UA) campaigns
 similar to how they do so with mobile Android phones today using the [Google
 Play Install Referrer library](https://developer.android.com/google/play/installreferrer) and linking to the

@@ -6,6 +6,15 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/about/versions/llms.txt
 
+### Beta 2
+
+|---|---|
+| **Release date** | December 17, 2026 |
+| **Builds** | DP21.261204.009 |
+| **Emulator support** | x86 (64-bit), ARM (v8-A) |
+| **Security patch level** | 2026-12-05 |
+| **Google Play services** | 26.41.31 |
+
 ### Beta 1
 
 |---|---|
@@ -15,7 +24,7 @@ source: md.txt
 | **Security patch level** | 2026-11-05 |
 | **Google Play services** | 26.41.31 |
 
-## Android 18 Beta 1 (December 2026)
+## Android 18 Beta 2 (December 2026)
 
 [Android 18 Beta 1](https://developer.android.com/blog/posts/the-first-beta-of-android-18.md.txt) is available with features and system
 changes to try with your apps. This release is suitable for development,
@@ -37,7 +46,31 @@ your device runs Android 17 QPR3 Beta and you want to receive the stable Android
 [Android Beta program](https://www.google.com/android/beta) site, ignore the downgrade OTA
 update, and wait for the stable Android 17 QPR3
 release. To report issues or share feedback on Beta 1, see
-[Feedback and issues](https://developer.android.com/about/versions/18/feedback.md.txt).
+[Feedback and issues](https://developer.android.com/about/versions/18/feedback).
+
+### Known issue with leaving the beta program
+
+Some devices may enter a corrupt screen state after installing the downgrade
+over the air update (OTA) as part of exiting the beta program.
+
+To minimize your chance of being impacted by this problem, manually reboot the
+device at least once before accepting and installing the downgrade OTA.
+
+### Top Issues fixed in Beta 2 (December 2026)
+
+Top issues fixed include:
+
+- *The Microsoft Teams onboarding flow issues in Beta 1 have been resolved. ([**Issue #593604395**](https://issuetracker.google.com/issues/593604395), [**Issue #594093655**](https://issuetracker.google.com/issues/594093655), [**Issue #594507624**](https://issuetracker.google.com/issues/594507624))*
+- *Pixel Launcher crashes to a black screen when moving newly installed app icons across home screen pages. ([**Issue #549750911**](https://issuetracker.google.com/issues/549750911))*
+- *Java class java.lang.invoke.SwitchPoint missing. ([**Issue #441983922**](https://issuetracker.google.com/issues/441983922))*
+- *The on-screen keyboard obscures the inline reply text field in the notification shade when active media playback controls are visible. ([**Issue #505016667**](https://issuetracker.google.com/issues/505016667), [**Issue #506002245**](https://issuetracker.google.com/issues/506002245), [**Issue #530396287**](https://issuetracker.google.com/issues/530396287))*
+- *Circle to search triggers when go back and open recent apps when the app doesnt have predictive back gesture. ([**Issue #488473463**](https://issuetracker.google.com/issues/488473463), [**Issue #528360740**](https://issuetracker.google.com/issues/528360740), [**Issue #530293291**](https://issuetracker.google.com/issues/530293291))*
+- *Replying to messages in the notification shade truncates sent messages when an active media notification is present. ([**Issue #573911016**](https://issuetracker.google.com/issues/573911016))*
+- *Crashing the device on the lock screen (Lock Screen - PIN - SIM PIN). ([**Issue #580090257**](https://issuetracker.google.com/issues/580090257))*
+- *Tapping an app bubble fails to display the app window and causes the device to become unresponsive. ([**Issue #581963895**](https://issuetracker.google.com/issues/581963895))*
+- *The Wi-Fi API ScanResult.getWifiStandard incorrectly returns unknown when supported rates contain a BSS membership selector. ([**Issue #578107710**](https://issuetracker.google.com/issues/578107710))*
+- *System UI crashes and locks the device screen after selecting the Define chip for highlighted text. ([**Issue #585659625**](https://issuetracker.google.com/issues/585659625))*
+- *Health Connect throws a SecurityException despite permissions being granted after unused app permissions are automatically revoked. ([**Issue #554866533**](https://issuetracker.google.com/issues/554866533))*
 
 ### What's new in Beta 1
 

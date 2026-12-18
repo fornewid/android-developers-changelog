@@ -24,7 +24,7 @@ APK files to your ChromeOS devices. If you haven't already done so,
 we recommend that you install one of the following
 tools, which include the latest version of adb:
 
-- [Android Studio](https://developer.android.com/studio.md.txt)
+- [Android Studio](https://developer.android.com/studio)
 
 - [Android SDK Platform tools](https://developer.android.com/studio/releases/platform-tools#downloads)
 

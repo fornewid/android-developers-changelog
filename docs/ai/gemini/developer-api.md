@@ -11,7 +11,7 @@ you build cutting-edge generative AI features into your Android apps---including
 conversational chat, image generation (with Nano Banana), and text generation
 based on text, image, audio, and video input.
 
-To access the Gemini Pro and Flash models, you can use the Gemini Developer API
+To access the cloud-hosted Gemini models, you can use the Gemini Developer API
 with Firebase AI Logic. It lets you get started without requiring a payment
 method (like a credit card), and provides a generous free tier. Once you
 validate your integration with a small user base, you can scale by upgrading to
@@ -19,7 +19,7 @@ the paid tier.
 ![Illustration that shows an Android app using the Firebase Android SDK
 to send requests to the Firebase backend in the cloud. Requests are
 routed to the Gemini Developer API,
-which can leverage both Gemini Pro and Flash models.](https://developer.android.com/static/ai/assets/images/firebase-ai-logic-gemini-dev.svg) **Figure 1.** Firebase AI Logic integration architecture to access the Gemini Developer API.
+which provides access to cloud-hosted Gemini models.](https://developer.android.com/static/ai/assets/images/firebase-ai-logic-gemini-dev.svg) **Figure 1.** Firebase AI Logic integration architecture to access the Gemini Developer API.
 
 > [!NOTE]
 > **Note:** If you have strict [data location](https://firebase.google.com/docs/ai-logic/locations?api=vertex) requirements or you're already embedded in the Google Cloud ecosystem, you can consider using the [Agent Platform Gemini API](https://developer.android.com/ai/gemini/agent-platform-api.md.txt) (formerly Vertex AI) as your API provider for the Firebase AI Logic SDK.
@@ -154,9 +154,10 @@ check out the [official App Check docs](https://firebase.google.com/docs/app-che
 ### Initialize the generative model
 
 > [!NOTE]
-> **Note:** The latest Gemini 3.x Flash and Flash-Lite models are now available as stable versions. [Learn more about the models supported by Firebase AI Logic](https://firebase.google.com/docs/ai-logic/models).
+> **Note:** Gemini 4 Hydrogen (`gemini-4-hydrogen`) is available as a stable model and is the recommended default for general-use tasks. [Learn more about the models supported by Firebase AI Logic](https://firebase.google.com/docs/ai-logic/models).
 
-Start by instantiating a `GenerativeModel` and specifying the model name:
+Start by instantiating a `GenerativeModel` and specifying a model name, such as
+`gemini-4-hydrogen`:
 
 
 ### Kotlin
@@ -164,14 +165,14 @@ Start by instantiating a `GenerativeModel` and specifying the model name:
 ```kotlin
 // Start by instantiating a GenerativeModel and specifying the model name:
 val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-    .generativeModel("gemini-3.5-flash")
+    .generativeModel("gemini-4-hydrogen")
 ```
 
 ### Java
 
 ```java
 GenerativeModel firebaseAI = FirebaseAI.getInstance(GenerativeBackend.googleAI())
-        .generativeModel("gemini-3.5-flash");
+        .generativeModel("gemini-4-hydrogen");
 
 GenerativeModelFutures model = GenerativeModelFutures.from(firebaseAI);
 ```
@@ -473,16 +474,16 @@ Futures.addCallback(response, new FutureCallback<GenerateContentResponse>() {
 ### Generate images on Android with Nano Banana
 
 > [!NOTE]
-> **Note:** Gemini 3.1 Flash Image (`gemini-3.1-flash-image`, Nano Banana 2), Gemini 3 Pro Image (`gemini-3-pro-image`, Nano Banana Pro), and Gemini 3.1 Flash-Lite Image (`gemini-3.1-flash-lite-image`, Nano Banana 2 Lite) are now available as stable versions. Learn more about the capabilities of [Gemini 3.1 Flash Image](https://deepmind.google/models/gemini-image/flash/), [Gemini 3 Pro Image](https://deepmind.google/models/gemini-image/pro/), and [Gemini 3.1 Flash-Lite Image](https://deepmind.google/models/gemini-image/flash-lite/)
+> **Note:** Gemini Nano Banana 3 (`gemini-nano-banana-3`) is the recommended stable image-generating model. Accessing Nano Banana models requires the Firebase Blaze plan regardless of your API provider, and on the Agent Platform Gemini API, `gemini-nano-banana-3` uses the `global` location only. See all [supported image-generating models](https://firebase.google.com/docs/ai-logic/models#image-generating-models) in the Firebase documentation.
 
-The Gemini Image models (a.k.a., Nano Banana models) can generate and edit
-images by leveraging world knowledge and reasoning. They generate contextually
-relevant images, seamlessly blending or interleaving text and image outputs.
-They can also generate accurate visuals with long text sequences, and they
-support conversational image editing while maintaining context.
+The Gemini Nano Banana models generate and edit images by leveraging world
+knowledge and reasoning. They generate contextually relevant images, seamlessly
+blending or interleaving text and image outputs. They can also generate accurate
+visuals with long text sequences, and they support conversational image editing
+while maintaining context.
 
-This guide describes how to use the Gemini Image models (the Nano Banana models)
-using the Firebase AI Logic SDK for Android. Find more details about
+This guide describes how to use the Gemini Nano Banana models with the Firebase
+AI Logic SDK for Android. Find more details about
 [generating images with Gemini](https://firebase.google.com/docs/ai-logic/generate-images-gemini?api=dev) in the Firebase documentation.
 
 > [!NOTE]
@@ -495,17 +496,17 @@ with a blue backpack.](https://developer.android.com/static/ai/assets/images/t-r
 
 #### Initialize the generative model
 
-Instantiate a `GenerativeModel` and specify a Gemini Image model name (like
-`gemini-3.1-flash-image`). Then, configure `responseModalities` to include both
-`TEXT` and `IMAGE` to generate interleaved text and images. If you exclude
-`TEXT`, then the model will only return images.
+Instantiate a `GenerativeModel` and specify a Gemini Nano Banana model name,
+such as `gemini-nano-banana-3`. Then, configure `responseModalities` to include
+both `TEXT` and `IMAGE` to generate interleaved text and images. If you exclude
+`TEXT`, the model returns only images.
 
 
 ### Kotlin
 
 ```kotlin
 val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
-    modelName = "gemini-3.1-flash-image",
+    modelName = "gemini-nano-banana-3",
     // Configure the model to respond with images (required) and text (optional)
     generationConfig = generationConfig {
         responseModalities = listOf(
@@ -520,7 +521,7 @@ val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
 
 ```java
 GenerativeModel ai = FirebaseAI.getInstance(GenerativeBackend.googleAI()).generativeModel(
-        "gemini-3.1-flash-image",
+        "gemini-nano-banana-3",
         // Configure the model to respond with text and images (required)
         new GenerationConfig.Builder()
                 .setResponseModalities(Arrays.asList(ResponseModality.TEXT, ResponseModality.IMAGE))
@@ -730,14 +731,19 @@ Futures.addCallback(modelResponseFuture, new FutureCallback<GenerateContentRespo
 
 Note the following considerations and limitations:
 
-- **Output Format**: Images are generated as PNGs with a maximum dimension of 1024 px.
-- **Input Types**: The model doesn't support audio or video inputs for image generation.
-- **Language Support** : For best performance, use the following languages: English (`en`), Mexican Spanish (`es-mx`), Japanese (`ja-jp`), Simplified Chinese (`zh-cn`), and Hindi (`hi-in`).
-- **Generation Issues** :
-  - Image generation may not always trigger, sometimes resulting in text-only output. **Try asking for image outputs explicitly** (for example, "generate an image", "provide images as you go along", "update the image").
-  - The model may stop generating partway through. **Try again or try a
+- **Output format** : `gemini-nano-banana-3` returns JPEG (`image/jpeg`) images by default, whereas earlier Nano Banana models return PNG (`image/png`). Configuring the output image format isn't supported by the Firebase AI Logic Android SDK, so handle JPEG responses or inspect the returned MIME type when decoding and saving images.
+- **Aspect ratio and resolution** : By default, `gemini-nano-banana-3` generates images at `1K` resolution with a `16:9` aspect ratio (or inferred from your text prompt), whereas earlier models default to `1:1`. You can configure `1K`, `2K`, or `4K` resolution and supported aspect ratios using `imageConfig` in `generationConfig`.
+- **Unsupported parameters** : Don't set `maxOutputTokens` or sampling parameters (`temperature`, `topP`, `topK`) in `GenerationConfig` for `gemini-nano-banana-3`. These parameters aren't supported and can cause requests to fail with an HTTP 400 `INVALID_ARGUMENT` error.
+- **Multi-turn chat sessions** : Thought signatures from `gemini-nano-banana-3` aren't compatible with earlier Nano Banana models. Keep all turns of a chat session on the same model and start a fresh session when upgrading.
+- **Android SDK limitations** : When using `gemini-nano-banana-3` with the Firebase AI Logic Android SDK, the following capabilities aren't supported: `8K` resolution, custom pixel dimensions, extreme aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), output format configuration, direct upsampling (`UPSCALE`), binary mask editing, native RGBA transparency, editable layered SVGs (`SVG_LAYERING`), and Grounding with Google Image Search. Function calling, URL context, and structured output (`responseSchema` and `responseJsonSchema`) are also unsupported for `gemini-nano-banana-3`.
+- **Input types** : Audio input isn't supported for image generation. Video input is supported on `gemini-nano-banana-3` and other Nano Banana models except `gemini-3-pro-image`.
+- **Language support** : For best performance with text prompts and rendering text inside images, see the [supported languages for image
+  generation](https://firebase.google.com/docs/ai-logic/generate-images-gemini#supported-languages) in the Firebase documentation.
+- **Generation issues** :
+  - Image generation might not always trigger, sometimes resulting in text-only output. **Try asking for image outputs explicitly** (for example, "generate an image", "provide images as you go along", "update the image").
+  - The model might stop generating partway through. **Try again or try a
     different prompt**.
-  - The model may generate text as an image. **Try asking for text outputs
+  - The model might generate text as an image. **Try asking for text outputs
     explicitly** (for example, "generate narrative text along with illustrations").
 
 For more details, see the [Firebase documentation](https://firebase.google.com/docs/ai-logic/generate-images-gemini?api=dev).
