@@ -20,7 +20,7 @@ while harnessing the full power of SQLite.
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 18, 2026 | [2.7.1](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt#2.7.1) | - | - | [2.8.0-alpha04](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt#2.8.0-alpha04) |
+| December 18, 2026 | [2.7.1](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt#2.7.1) | [2.8.0-rc01](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt#2.8.0-rc01) | - | - |
 
 ## Declaring dependencies
 
@@ -45,6 +45,24 @@ dependencies {
 
     // Implementation of the AndroidX SQLite interfaces via the Android framework APIs.
     implementation "androidx.sqlite:sqlite-framework:$sqlite_version"
+    implementation "androidx.sqlite:sqlite-async-android:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-iosarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-iossimulatorarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-js:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-jvm:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-linuxarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-linuxx64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-macosarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-tvosarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-tvossimulatorarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-wasm-js:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-watchosarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-watchosdevicearm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-async-watchossimulatorarm64:2.7.1"
+    implementation "androidx.sqlite:sqlite-js:2.7.1"
+    implementation "androidx.sqlite:sqlite-wasm-js:2.7.1"
+    implementation "androidx.sqlite:sqlite-web-js:2.7.1"
+    implementation "androidx.sqlite:sqlite-web-wasm-js:2.7.1"
 }
 ```
 
@@ -62,6 +80,24 @@ dependencies {
 
     // Implementation of the AndroidX SQLite interfaces via the Android framework APIs.
     implementation("androidx.sqlite:sqlite-framework:$sqlite_version")
+    implementation("androidx.sqlite:sqlite-async-android:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-iosarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-iossimulatorarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-js:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-jvm:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-linuxarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-linuxx64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-macosarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-tvosarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-tvossimulatorarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-wasm-js:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-watchosarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-watchosdevicearm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-async-watchossimulatorarm64:2.7.1")
+    implementation("androidx.sqlite:sqlite-js:2.7.1")
+    implementation("androidx.sqlite:sqlite-wasm-js:2.7.1")
+    implementation("androidx.sqlite:sqlite-web-js:2.7.1")
+    implementation("androidx.sqlite:sqlite-web-wasm-js:2.7.1")
 }
 ```
 
@@ -81,6 +117,14 @@ See the [Issue Tracker documentation](https://developers.google.com/issue-tracke
 for more information.
 
 ## Version 2.8
+
+### Version 2.8.0-rc01
+
+December 18, 2026
+
+`androidx.sqlite:sqlite-*:2.8.0-rc01` is released. Version 2.8.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..1cd61b170ef4911c9d2db8d9f9304f0477048cd3/sqlite).
+
+No significant changes since version 2.8.0-alpha04.
 
 ### Version 2.8.0-alpha04
 

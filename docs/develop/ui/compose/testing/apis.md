@@ -18,15 +18,15 @@ Some of these APIs accept a [`SemanticsMatcher`](https://developer.android.com/r
 > [!NOTE]
 > **Note:** Testing a Compose UI is different from testing a view-based UI. The view-based UI toolkit clearly defines what a view is. A view occupies a rectangular space and has properties, like identifiers, position, margin, and padding. In Compose, because only some composables *emit* UI into the UI hierarchy, you need a different approach to matching UI elements.
 
-### Finders
+## Finders
 
 You can use [`onNode`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteractionsProvider.md.txt#onNode(androidx.compose.ui.test.SemanticsMatcher,kotlin.Boolean)) and [`onAllNodes`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteractionsProvider.md.txt#onAllNodes(androidx.compose.ui.test.SemanticsMatcher,kotlin.Boolean)) to select one or multiple nodes
 respectively, but you can also use convenience finders for the most common
 searches, such as [`onNodeWithText`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/package-summary.md.txt#(androidx.compose.ui.test.SemanticsNodeInteractionsProvider).onNodeWithText(kotlin.String,kotlin.Boolean,kotlin.Boolean,kotlin.Boolean)), and
 [`onNodeWithContentDescription`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/package-summary.md.txt#(androidx.compose.ui.test.SemanticsNodeInteractionsProvider).onNodeWithContentDescription(kotlin.String,kotlin.Boolean,kotlin.Boolean,kotlin.Boolean)). You can browse the complete list in the
-[Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing-cheatsheet).
+[Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet.md.txt).
 
-#### Select a single node
+### Select a single node
 
 ```kotlin
 composeTestRule.onNode(<<SemanticsMatcher>>, useUnmergedTree = false): SemanticsNodeInteraction
@@ -41,7 +41,7 @@ composeTestRule
 
 <br />
 
-#### Select multiple nodes
+### Select multiple nodes
 
 ```kotlin
 composeTestRule
@@ -57,7 +57,7 @@ composeTestRule
 
 <br />
 
-#### Unmerged tree
+### Unmerged tree
 
 Some nodes merge the semantics information of their children. For example, a
 button with two text elements merges the text element labels:
@@ -122,7 +122,7 @@ composeTestRule
 
 <br />
 
-### Assertions
+## Assertions
 
 Check assertions by calling `assert()` on the [`SemanticsNodeInteraction`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt)
 returned by a finder with one or multiple matchers:
@@ -142,8 +142,8 @@ composeTestRule
 <br />
 
 You can also use convenience functions for the most common assertions, such as
-[`assertExists`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#assertExists(kotlin.String)), [`assertIsDisplayed`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#(androidx.compose.ui.test.SemanticsNodeInteraction).assertIsDisplayed()), and [`assertTextEquals`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#(androidx.compose.ui.test.SemanticsNodeInteraction).assertTextEquals(kotlin.Array,kotlin.Boolean)).
-You can browse the complete list in the [Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing-cheatsheet).
+[`assertExists`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#assertExists(kotlin.String)), [`assertIsDisplayed`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#(androidx.compose.ui.test.SemanticsNodeInteraction).assertIsDisplayed()), and [`assertTextEquals`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#(androidx.compose.ui.test.SemanticsNodeInteraction).assertTextEquals(kotlin.Array,kotlin.Boolean,kotlin.Boolean)).
+You can browse the complete list in the [Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet.md.txt).
 
 There are also functions to check assertions on a collection of nodes:
 
@@ -162,7 +162,7 @@ composeTestRule
 
 <br />
 
-### Actions
+## Actions
 
 To inject an action on a node, call a `perform...()` function:
 
@@ -179,18 +179,18 @@ Here are some examples of actions:
 performClick(),
 performSemanticsAction(key),
 performKeyPress(keyEvent),
-performGesture { swipeLeft() }
+performTouchInput { swipeLeft() }
 ```
 
 You can browse the complete list in the
-[Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing-cheatsheet).
+[Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet.md.txt).
 
-### Matchers
+## Matchers
 
 A variety of matchers are available for testing your Compose
 code.
 
-#### Hierarchical matchers
+### Hierarchical matchers
 
 Hierarchical matchers let you go up or down the semantics tree and perform
 matching.
@@ -199,7 +199,7 @@ matching.
 fun hasParent(matcher: SemanticsMatcher): SemanticsMatcher
 fun hasAnySibling(matcher: SemanticsMatcher): SemanticsMatcher
 fun hasAnyAncestor(matcher: SemanticsMatcher): SemanticsMatcher
-fun hasAnyDescendant(matcher: SemanticsMatcher):  SemanticsMatcher
+fun hasAnyDescendant(matcher: SemanticsMatcher): SemanticsMatcher
 ```
 
 Here are some examples of these matchers being used:
@@ -212,7 +212,7 @@ composeTestRule.onNode(hasParent(hasText("Button")))
 
 <br />
 
-#### Selectors
+### Selectors
 
 An alternative way to create tests is to use *selectors* which can make some
 tests more readable.
@@ -229,14 +229,14 @@ composeTestRule.onNode(hasTestTag("Players"))
 
 <br />
 
-You can browse the complete list in the [Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing-cheatsheet).
+You can browse the complete list in the [Compose Testing cheat sheet](https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet.md.txt).
 
-## Additional Resources
+## Additional resources
 
 - **[Test apps on Android](https://developer.android.com/training/testing.md.txt)**: The main Android testing landing page provides a broader view of testing fundamentals and techniques.
-- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt):** Learn more about the core concepts behind testing an Android app.
-- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt):** You can run some tests locally, on your own workstation.
-- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt):** It is good practice to also run instrumented tests. That is, tests that run directly on-device.
-- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt):** Continuous integration lets you integrate your tests into your deployment pipeline.
-- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt):** With some many devices available to users, you should test for different screen sizes.
-- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: While intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.
+- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt)**: Learn more about the core concepts behind testing an Android app.
+- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt)**: You can run some tests locally, on your own workstation.
+- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt)**: It's good practice to also run instrumented tests, which run directly on-device.
+- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt)**: Continuous integration lets you integrate your tests into your deployment pipeline.
+- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt)**: With so many devices available to users, you should test for different screen sizes.
+- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: Although intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.

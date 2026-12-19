@@ -6,8 +6,8 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/develop/ui/compose/touch-input/llms.txt
 
-To improve composition performance of interactive components that use
-`Modifier.clickable`, we've introduced new APIs. These APIs allow for more
+Compose introduced new APIs to improve composition performance of interactive
+components that use `Modifier.clickable`. These APIs allow for more
 efficient `Indication` implementations, such as ripples.
 
 `androidx.compose.foundation:foundation:1.7.0+` and
@@ -17,7 +17,7 @@ changes:
 | **Deprecated** | **Replacement** |
 |---|---|
 | `Indication#rememberUpdatedInstance` | `IndicationNodeFactory` |
-| `rememberRipple()` | New `ripple()` APIs provided in Material libraries instead. Note: In this context, "Material libraries" refers to `androidx.compose.material:material`, `androidx.compose.material3:material3`, `androidx.wear.compose:compose-material` and `androidx.wear.compose:compose-material3.` |
+| `rememberRipple` | New `ripple` APIs provided in Material libraries instead. Note: In this context, "Material libraries" refers to `androidx.compose.material:material`, `androidx.compose.material3:material3`, `androidx.wear.compose:compose-material` and `androidx.wear.compose:compose-material3.` |
 | `RippleTheme` | Either: - Use the Material library `RippleConfiguration` APIs, or - Build your own design system ripple implementation |
 
 This page describes the behavior change impact and instructions for migrating to
@@ -31,7 +31,7 @@ The following library versions include a ripple behavior change:
 - `androidx.compose.material3:material3:1.3.0+`
 - `androidx.wear.compose:compose-material:1.4.0+`
 
-These versions of Material libraries no longer use `rememberRipple()`; instead,
+These versions of Material libraries no longer use `rememberRipple`; instead,
 they use the new ripple APIs. As a result, they do not query `LocalRippleTheme`.
 Therefore, if you set `LocalRippleTheme` in your application, **Material
 components will not use these values**.
@@ -42,8 +42,8 @@ The following sections describe how to migrate to the new APIs.
 
 ### Using a Material library
 
-If you are using a Material library, directly replace `rememberRipple()` with a
-call to `ripple()` from the corresponding library. This API creates a ripple
+If you are using a Material library, directly replace `rememberRipple` with a
+call to `ripple` from the corresponding library. This API creates a ripple
 using values derived from the Material theme APIs. Then, pass the returned
 object to `Modifier.clickable` and/or other components.
 
@@ -84,7 +84,7 @@ private fun RippleExample() {
 
 <br />
 
-Note that `ripple()` is no longer a composable function and does not need to be
+Note that `ripple` is no longer a composable function and does not need to be
 remembered. It can also be reused across multiple components, similar to
 modifiers, so consider extracting the ripple creation to a top-level value to
 save allocations.
@@ -92,11 +92,11 @@ save allocations.
 ### Implementing custom design system
 
 If you're implementing your own design system, and you were previously using
-`rememberRipple()` along with a custom `RippleTheme` to configure the ripple,
+`rememberRipple` along with a custom `RippleTheme` to configure the ripple,
 you should instead provide your own ripple API that delegates to the ripple node
 APIs exposed in `material-ripple`. Then, your components can use your own ripple
 that consumes your theme values directly. For more information, see [Migrate
-from`RippleTheme`](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/migrate-indication-ripple#migrate-ripple-theme).
+from `RippleTheme`](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/migrate-indication-ripple#migrate-ripple-theme).
 
 ## Migrate from `RippleTheme`
 
@@ -179,7 +179,6 @@ You should modify the above snippet to:
 
 
 ```kotlin
-@OptIn(ExperimentalMaterialApi::class)
 private val MyRippleConfiguration =
     RippleConfiguration(color = Color.Red, rippleAlpha = MyRippleAlpha)
 
@@ -198,7 +197,7 @@ private val MyRippleConfiguration =
 Previously, you could use `LocalRippleTheme` to define ripple behavior at a
 theme-wide level. This was essentially an integration point between custom
 design system composition locals and ripple. Instead of exposing a generic
-theming primitive, `material-ripple` now exposes a `createRippleModifierNode()`
+theming primitive, `material-ripple` now exposes a `createRippleModifierNode`
 function. This function allows for design system libraries to create higher
 order `wrapper` implementation, that query their theme values and then delegate
 the ripple implementation to the node created by this function.
@@ -281,10 +280,10 @@ You can migrate this in two steps:
 
 1. Migrate `ScaleIndicationInstance` to be a `DrawModifierNode`. The API surface
    for `DrawModifierNode` is very similar to `IndicationInstance`: it exposes a
-   `ContentDrawScope#draw()` function that is functionally equivalent to
-   `IndicationInstance#drawContent()`. You need to change that function, and then
-   implement the `collectLatest` logic inside the node directly, instead of the
-   `Indication`.
+   `ContentDrawScope#draw` function that is functionally equivalent to
+   `IndicationInstance#drawIndication`. You need to change that function, and
+   then implement the `collectLatest` logic inside the node directly, instead of
+   the `Indication`.
 
    For example, the following snippet uses the deprecated APIs:
 

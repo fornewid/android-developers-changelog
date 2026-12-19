@@ -81,7 +81,7 @@ these steps:
    been processed and appears, you should now be able to see the composables in
    the composition trace. You can use the keyboard and mouse to zoom and pan
    around the trace; if you are unfamiliar with navigating a trace, see the
-   [Record traces](https://developer.android.com/studio/profile/record-traces#ui-shortcuts) documentation.
+   [Record traces](https://developer.android.com/studio/profile/cpu-profiler.md.txt#ui-shortcuts) documentation.
 
    ![An example of a system trace visualization in Android Studio.](https://developer.android.com/static/develop/ui/compose/images/performance/tracing-4.png) **Figure 5**. System trace
 
@@ -130,7 +130,7 @@ that the APK being profiled is the same one that the app users run.
 ### Accurate timing
 
 For accurate profiling, like with any performance testing, you need to make the
-app `profileable` and `non-debuggable` as per [Profileable applications](https://developer.android.com/studio/profile.md.txt#profileable-apps).
+app `profileable` and `non-debuggable` as per [Profileable applications](https://developer.android.com/studio/profile.md.txt#profileable-v-debuggable).
 
 ## Capture a trace from terminal
 
@@ -206,7 +206,7 @@ implementation("androidx.tracing:tracing-perfetto-binary:1.0.0")
 
 ## Capture a trace with Jetpack Macrobenchmark
 
-You can measure performance with [Jetpack Macrobenchmark](https://developer.android.com/macrobenchmark),
+You can measure performance with [Jetpack Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt),
 which provides traces as results. To enable composition tracing with
 macrobenchmarks, you need to:
 
@@ -218,7 +218,7 @@ macrobenchmarks, you need to:
    ```
 2. Add `androidx.benchmark.fullTracing.enable=true` instrumentation argument
    before running benchmarks. Check [Macrobenchmark instrumentation
-   arguments](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-instrumentation-args#fulltracing) for more information about Macrobenchmark
+   arguments](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-instrumentation-args#fullTracing) for more information about Macrobenchmark
    instrumentation arguments.
 
 ## Recomposition tracing

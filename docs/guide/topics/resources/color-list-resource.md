@@ -15,7 +15,7 @@ You describe the state list in an XML file. Each color is defined in an `<item>`
 uses various attributes to describe the state in which it is used.
 
 During each state change, the state list is traversed top to bottom, and the first item that
-matches the current state is used. The selection is *isn't* based on the "best"
+matches the current state is used. The selection *isn't* based on the "best"
 match, but rather the first item that meets the minimum criteria of the state.
 
 **Note:** If you want to provide a static color resource, use a
@@ -73,7 +73,7 @@ elements:
         Attributes:
 
         `android:color`
-        :   *Hexadeximal color* . **Required** . The color is specified with an
+        :   *Hexadecimal color* . **Required** . The color is specified with an
             RGB value and optional alpha channel.
 
             The value always begins with a pound (`#`) character, followed by the
@@ -103,7 +103,7 @@ elements:
 
         `android:state_selected`
         :   *Boolean* . `"true"` if this item is used when the object is selected, such as when a
-            tab is opened. It's `"false"` if this item it used when the object isn't selected.
+            tab is opened. It's `"false"` if this item is used when the object isn't selected.
 
         `android:state_checkable`
         :   *Boolean* . `"true"` if this item is used when the object is checkable. It's `"false"` if this

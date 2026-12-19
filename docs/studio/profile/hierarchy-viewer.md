@@ -69,7 +69,7 @@ Otherwise, you need to set up your device as follows.
 
 Hierarchy Viewer provides the following panes, as shown in figure 2:
 
-- **Tree View** (center): Shows a tree view of your view hierarchy. You can drag and zoom the tree using your mouse and the zoom control at the bottom. Each node indicates it's `View` class name and ID name.
+- **Tree View** (center): Shows a tree view of your view hierarchy. You can drag and zoom the tree using your mouse and the zoom control at the bottom. Each node indicates its `View` class name and ID name.
 - **Tree Overview** (top right): Gives you a bird's-eye view of your app's complete view hierarchy. Move the grey rectangle to change the viewport that's visible in the **Tree View**.
 - **Layout View** (bottom right): Shows a wireframe view of your layout. The outline of the currently selected view is red, and its parent view is light red.
 

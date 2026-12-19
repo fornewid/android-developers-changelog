@@ -101,7 +101,7 @@ fun TodoListItem(
   - If the item is swiped from end to start, it calls the `onRemove` lambda, passing the current `todoItem`. This corresponds with deleting the to-do item.
   - `it != StartToEnd`: This line returns `true` if the swipe direction is not `StartToEnd`, and `false` otherwise. Returning `false` prevents the `SwipeToDismissBox` from immediately disappearing after a "toggle done" swipe, allowing for a visual confirmation or animation.
 - `SwipeToDismissBox` enables horizontal swiping interactions on each item. In rest, it shows the inner content of the component, but when a user starts swiping, the content is moved away and the `backgroundContent` appears. Both the normal content and the `backgroundContent` get the full constraints of the parent container to render themselves in. The `content` is drawn on top of the `backgroundContent`. In this case:
-  - `backgroundContent` is implemented as a `Icon` with a background color based on `SwipeToDismissBoxValue`:
+  - `backgroundContent` is implemented as an `Icon` with a background color based on `SwipeToDismissBoxValue`:
   - `Blue` when swiping `StartToEnd` --- toggling a to-do item.
   - `Red` when swiping `EndToStart` --- deleting a to-do item.
   - Nothing is displayed in the background for `Settled` --- when the item is not being swiped, nothing is displayed in the background.
@@ -147,8 +147,8 @@ fun SwipeItemExample() {
 
 - `mutableStateListOf(...)` creates an observable list that can hold `TodoItem` objects. When an item is added or removed from this list, Compose recomposes the parts of the UI that depend on it.
   - Inside `mutableStateListOf()`, four `TodoItem` objects are initialized with their respective descriptions: "Pay bills", "Buy groceries", "Go to gym", and "Get dinner".
-- [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyColumn.composable.md.txt#LazyColumn(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,androidx.compose.foundation.OverscrollEffect,kotlin.Function1)) displays a vertically scrolling list of `todoItems`.
-- `onToggleDone = { todoItem -> ... }` is a callback function invoked from within `TodoListItem` when the user marks an object as done. It updates the `isItemDone` property of the `todoItem`. Because `todoItems` is a `mutableStateListOf`, this change triggers a recomposition, updating the UI.
+- [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyColumn.composable.md.txt) displays a vertically scrolling list of `todoItems`.
+- `onToggleDone = { todoItem -> ... }` is a callback function invoked from within `TodoListItem` when the user marks an object as done. It updates the `isItemDone` property of the `todoItem`. Because `mutableStateListOf` only observes structural changes to the list (adding, removing, or replacing items), replace the element in `todoItems` or make `isItemDone` observable state to trigger recomposition.
 - `onRemove = { todoItem -> ... }` is a callback function triggered when the user removes the item. It removes the specific `todoItem` from the `todoItems` list. This also causes a recomposition, and the item will be removed from the displayed list.
 - An [`animateItem`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyItemScope.md.txt#(androidx.compose.ui.Modifier).animateItem(androidx.compose.animation.core.FiniteAnimationSpec,androidx.compose.animation.core.FiniteAnimationSpec,androidx.compose.animation.core.FiniteAnimationSpec)) modifier is applied to each `TodoListItem` so that the modifier's `placementSpec` is called when the item has been dismissed. This animates the removal of the item, as well as the reordering of other items in the list.
 
@@ -158,12 +158,11 @@ The following video demonstrates the basic swipe-to-dismiss functionality from
 the preceding snippets:
 **Figure 1**. A basic implementation of swipe-to-dismiss that can both mark an item as complete and show a dismiss animation for an item in a list.
 
-See the [GitHub source file](https://github.com/android/snippets/blob/d2ccac0e57f635b49aea57804c3ff6ab3ddafd15/compose/snippets/src/main/java/com/example/compose/snippets/components/SwipeToDismissBox.kt) for the full sample code.
+See the [GitHub source file](https://github.com/android/snippets/blob/main/compose/snippets/src/main/java/com/example/compose/snippets/components/SwipeToDismissBox.kt) for the full sample code.
 
 ## Advanced example: Animate background color on swipe
 
-The following snippets show how to incorporate a positional threshold to animate
-an item's background color on swipe.
+The following snippets show how to animate an item's background color on swipe.
 
 
 ```kotlin
@@ -292,9 +291,9 @@ fun SwipeItemWithAnimationExample() {
 
 The following video shows the advanced functionality with animated background
 color:
-**Figure 2**. An implementation of swiping to reveal or delete, with animated background colors and a longer threshold before the action registers.
+**Figure 2**. An implementation of swiping to reveal or delete, with animated background colors.
 
-See the [GitHub source file](https://github.com/android/snippets/blob/d2ccac0e57f635b49aea57804c3ff6ab3ddafd15/compose/snippets/src/main/java/com/example/compose/snippets/components/SwipeToDismissBox.kt) for the full sample code.
+See the [GitHub source file](https://github.com/android/snippets/blob/main/compose/snippets/src/main/java/com/example/compose/snippets/components/SwipeToDismissBox.kt) for the full sample code.
 
 ## Additional resources
 

@@ -37,7 +37,7 @@ Card(onClick = { /* Third card action */ }) {
 
 <br />
 
-You can make the second card a focus target by providing an [`onClick`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#Card(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.material3.CardColors,androidx.compose.material3.CardElevation,androidx.compose.foundation.BorderStroke,kotlin.Function1))
+You can make the second card a focus target by providing an [`onClick`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Card.composable.md.txt#Card(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.CardColors,androidx.compose.material3.CardElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1))
 parameter:
 
 
@@ -49,7 +49,7 @@ Card(onClick = { /* Second card action */ }) {
 
 <br />
 
-The [`clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,kotlin.Function0)) modifier also turns custom or standard UI elements into
+The [`clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function0)) modifier also turns custom or standard UI elements into
 focus targets. Refer to [Tap and press](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press.md.txt) for details.
 
 > [!WARNING]
@@ -72,8 +72,8 @@ Box(
 The [`focusable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#(androidx.compose.ui.Modifier).focusable(kotlin.Boolean,androidx.compose.foundation.interaction.MutableInteractionSource)) modifier makes a composable a focus target without requiring
 click semantics. Users can move keyboard focus to the modified composable (for
 example, to inspect content with accessibility tools or scroll the viewport),
-but pressing <kbd>Enter</kbd> or <kbd>Space</kbd> keys
-don't trigger a click action:
+but pressing the <kbd>Enter</kbd> or <kbd>Space</kbd> key
+doesn't trigger a click action:
 
 
 ```kotlin

@@ -30,7 +30,6 @@ the `pointerInteropFilter` modifier:
 
 ```kotlin
 @Composable
-@OptIn(ExperimentalComposeUiApi::class)
 fun DrawArea(modifier: Modifier = Modifier) {
     Canvas(
         modifier = modifier
@@ -38,7 +37,6 @@ fun DrawArea(modifier: Modifier = Modifier) {
             .pointerInteropFilter {
                 viewModel.processMotionEvent(it)
             }
-
     ) {
         // Drawing code here.
     }
@@ -69,11 +67,11 @@ events. The most important actions for stylus include the following:
 |---|---|
 | ACTION_DOWN ACTION_POINTER_DOWN | Pointer has made contact with the screen. |
 | ACTION_MOVE | Pointer is moving on the screen. |
-| ACTION_UP ACTION_POINTER_UP | Pointer is not in contact with the screen anymore |
+| ACTION_UP ACTION_POINTER_UP | Pointer is not in contact with the screen anymore. |
 | ACTION_CANCEL | When previous or current motion set should be canceled. |
 
 Your app can perform tasks like starting a new stroke when `ACTION_DOWN`
-happens, drawing the stroke with `ACTION_MOVE,` and finishing the stroke when
+happens, drawing the stroke with `ACTION_MOVE`, and finishing the stroke when
 `ACTION_UP` is triggered.
 
 The set of `MotionEvent` actions from `ACTION_DOWN` to `ACTION_UP` for a given
@@ -87,19 +85,16 @@ index enables you to get axis information for a specific pointer, like the
 position of the first finger touching the screen or the second.
 
 Pointer indexes range from zero to the number of pointers returned by
-[`MotionEvent#pointerCount()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getpointercount)
-minus 1.
+[`MotionEvent#getPointerCount()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getPointerCount()) minus 1.
 
 Axis values of the pointers can be accessed with the [`getAxisValue(axis,
-pointerIndex)`](https://developer.android.com/reference/kotlin/android/view/MotionEvent#getaxisvalue) method.
-When the pointer index is omitted, the system returns the value for the first
-pointer, pointer zero (0).
+pointerIndex)`](https://developer.android.com/reference/kotlin/android/view/MotionEvent#getAxisValue(kotlin.Int,%20kotlin.Int)) method. When the pointer index
+is omitted, the system returns the value for the first pointer, pointer zero
+(0).
 
 `MotionEvent` objects contain information about the type of pointer in use. You
 can get the pointer type by iterating through the pointer indexes and calling
-the
-[`getToolType(pointerIndex)`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#gettooltype)
-method.
+the [`getToolType(pointerIndex)`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getToolType(kotlin.Int)) method.
 
 > [!NOTE]
 > **Note:** A pointer is a way to interact with the screen---finger, stylus, capacitive stylus, mouse. Since most screens support multi-touch, a `MotionEvent` object can contain multiple pointers (one for each object in contact with the screen).
@@ -110,14 +105,14 @@ gestures](https://developer.android.com/develop/ui/views/touch-and-input/gesture
 ### Stylus inputs
 
 You can filter for stylus inputs with
-[`TOOL_TYPE_STYLUS`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#tool_type_stylus):
+[`TOOL_TYPE_STYLUS`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#TOOL_TYPE_STYLUS:kotlin.Int):
 
 ```kotlin
 val isStylus = TOOL_TYPE_STYLUS == event.getToolType(pointerIndex)
 ```
 
 The stylus can also report that it is used as an eraser with
-[`TOOL_TYPE_ERASER`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#tool_type_eraser):
+[`TOOL_TYPE_ERASER`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#TOOL_TYPE_ERASER:kotlin.Int):
 
 ```kotlin
 val isEraser = TOOL_TYPE_ERASER == event.getToolType(pointerIndex)
@@ -129,17 +124,17 @@ val isEraser = TOOL_TYPE_ERASER == event.getToolType(pointerIndex)
 y coordinates, pressure, orientation, tilt, and hover.
 
 To enable access to this data, the `MotionEvent` API provides
-[`getAxisValue(int)`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getaxisvalue),
-where the parameter is any of the following axis identifiers:
+[`getAxisValue(int)`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getAxisValue(kotlin.Int)), where the parameter is any of
+the following axis identifiers:
 
 | Axis | Return value of `getAxisValue()` |
 |---|---|
-| [`AXIS_X`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_x) | X coordinate of a motion event. |
-| [`AXIS_Y`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_y) | Y coordinate of a motion event. |
-| [`AXIS_PRESSURE`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_pressure) | For a touchscreen or touchpad, the pressure applied by a finger, stylus, or other pointer. For a mouse or trackball, 1 if the primary button is pressed, 0 otherwise. |
-| [`AXIS_ORIENTATION`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_pressure) | For a touchscreen or touchpad, the orientation of a finger, stylus, or other pointer relative to the vertical plane of the device. |
-| [`AXIS_TILT`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_tilt) | The tilt angle of the stylus in radians. |
-| [`AXIS_DISTANCE`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_distance) | The distance of the stylus from the screen. |
+| [`AXIS_X`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_X:kotlin.Int) | X coordinate of a motion event. |
+| [`AXIS_Y`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_Y:kotlin.Int) | Y coordinate of a motion event. |
+| [`AXIS_PRESSURE`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_PRESSURE:kotlin.Int) | For a touchscreen or touchpad, the pressure applied by a finger, stylus, or other pointer. For a mouse or trackball, 1 if the primary button is pressed, 0 otherwise. |
+| [`AXIS_ORIENTATION`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_ORIENTATION:kotlin.Int) | For a touchscreen or touchpad, the orientation of a finger, stylus, or other pointer relative to the vertical plane of the device. |
+| [`AXIS_TILT`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_TILT:kotlin.Int) | The tilt angle of the stylus in radians. |
+| [`AXIS_DISTANCE`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_DISTANCE:kotlin.Int) | The distance of the stylus from the screen. |
 
 For example, `MotionEvent.getAxisValue(AXIS_X)` returns the x coordinate for the
 first pointer.
@@ -154,8 +149,8 @@ gestures](https://developer.android.com/develop/ui/views/touch-and-input/gesture
 
 You can retrieve the x and y coordinates of a pointer with the following calls:
 
-- `MotionEvent#getAxisValue(AXIS_X)` or [`MotionEvent#getX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getx_1)
-- `MotionEvent#getAxisValue(AXIS_Y)` or [`MotionEvent#getY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#gety)
+- `MotionEvent#getAxisValue(AXIS_X)` or [`MotionEvent#getX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getX())
+- `MotionEvent#getAxisValue(AXIS_Y)` or [`MotionEvent#getY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getY())
 
 ![Stylus drawing on screen with x and y coordinates mapped.](https://developer.android.com/static/images/develop/ui/compose/touch-input/stylus-input/advanced-stylus/stylus_x_y_coordinates.png) **Figure 1.** X and y screen coordinates of a stylus pointer.
 
@@ -163,7 +158,7 @@ You can retrieve the x and y coordinates of a pointer with the following calls:
 
 You can retrieve the pointer pressure with
 `MotionEvent#getAxisValue(AXIS_PRESSURE)` or, for the first pointer,
-[`MotionEvent#getPressure()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getpressure).
+[`MotionEvent#getPressure()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getPressure()).
 
 The pressure value for touchscreens or touchpads is a value between 0 (no
 pressure) and 1, but higher values can be returned depending on the screen
@@ -178,8 +173,7 @@ calibration.
 Orientation indicates which direction the stylus is pointing.
 
 Pointer orientation can be retrieved using `getAxisValue(AXIS_ORIENTATION)` or
-[`getOrientation()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getorientation)
-(for the first pointer).
+[`getOrientation()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getOrientation()) (for the first pointer).
 
 For a stylus, the orientation is returned as a radian value between 0 to pi (𝛑)
 clockwise or 0 to -pi counterclockwise.
@@ -187,7 +181,7 @@ clockwise or 0 to -pi counterclockwise.
 Orientation enables you to implement a real-life brush. For example, if the
 stylus represents a flat brush, the width of the flat brush depends on the
 stylus orientation.
-![](https://developer.android.com/static/images/develop/ui/compose/touch-input/stylus-input/advanced-stylus/stylus_orientation.png) **Figure 3.** Stylus pointing to the left about minus .57 radians.
+![Stylus pointing to the left at about minus 0.57 radians relative to the vertical axis.](https://developer.android.com/static/images/develop/ui/compose/touch-input/stylus-input/advanced-stylus/stylus_orientation.png) **Figure 3.** Stylus pointing to the left about minus .57 radians.
 
 #### Tilt
 
@@ -217,7 +211,7 @@ vary, don't rely on precise values for app-critical functionality.
 
 Stylus hover can be used to preview the size of the brush or indicate that a
 button is going to be selected.
-![](https://developer.android.com/static/images/develop/ui/compose/touch-input/stylus-input/advanced-stylus/stylus_hover.png) **Figure 5.** Stylus hovering over a screen. App reacts even though stylus doesn't touch the screen surface. **Note:** Compose provides modifiers that affect the interactive state of UI elements:
+![Stylus hovering above a screen while the app highlights an element without screen contact.](https://developer.android.com/static/images/develop/ui/compose/touch-input/stylus-input/advanced-stylus/stylus_hover.png) **Figure 5.** Stylus hovering over a screen. App reacts even though stylus doesn't touch the screen surface. **Note:** Compose provides modifiers that affect the interactive state of UI elements:
 
 - [`hoverable`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).hoverable(androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Boolean)): Configure component to be hoverable using pointer enter and exit events.
 - [`indication`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).indication(androidx.compose.foundation.interaction.InteractionSource,androidx.compose.foundation.Indication)): Draws visual effects for this component when interactions occur.
@@ -235,8 +229,8 @@ re-rendered.
 
 ### ACTION_CANCEL and FLAG_CANCELED
 
-[`ACTION_CANCEL`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_cancel) and
-[`FLAG_CANCELED`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#flag_canceled) are
+[`ACTION_CANCEL`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#ACTION_CANCEL:kotlin.Int) and
+[`FLAG_CANCELED`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#FLAG_CANCELED:kotlin.Int) are
 both designed to inform you that the previous `MotionEvent` set should be
 canceled from the last `ACTION_DOWN`, so you can, for example, undo the last
 stroke for a drawing app for a given pointer.
@@ -252,14 +246,16 @@ Added in Android 1.0 (API level 1)
 - Navigation gestures
 - Palm rejection
 
-When `ACTION_CANCEL` is triggered, you should identify the active pointer with
-`getPointerId(getActionIndex())`. Then remove the stroke created with that pointer from the input history, and re-render the scene.
+When `ACTION_CANCEL` is triggered, identify the active pointer by passing
+[`getActionIndex()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getActionIndex()) to
+[`getPointerId()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getPointerId(kotlin.Int)). Then remove the stroke created
+with that pointer from the input history, and re-render the scene.
 
 #### FLAG_CANCELED
 
 Added in Android 13 (API level 33)
 
-[`FLAG_CANCELED`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#flag_canceled)
+[`FLAG_CANCELED`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#FLAG_CANCELED:kotlin.Int)
 indicates that the pointer going up was an unintentional user touch. The flag is
 typically set when the user accidentally touches the screen, such as by gripping
 the device or placing the palm of the hand on the screen.
@@ -292,9 +288,9 @@ See also the [Palm rejection, navigation, and unwanted inputs](https://developer
 section.
 
 Use the
-[`setSystemBarsBehavior()`](https://developer.android.com/reference/kotlin/android/view/WindowInsetsController.md.txt#setsystembarsbehavior)
+[`setSystemBarsBehavior()`](https://developer.android.com/reference/kotlin/android/view/WindowInsetsController.md.txt#setSystemBarsBehavior(kotlin.Int))
 method and
-[`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE`](https://developer.android.com/reference/kotlin/android/view/WindowInsetsController.md.txt#behavior_show_transient_bars_by_swipe)
+[`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE`](https://developer.android.com/reference/kotlin/android/view/WindowInsetsController.md.txt#BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE:kotlin.Int)
 of
 [`WindowInsetsController`](https://developer.android.com/reference/kotlin/android/view/WindowInsetsController.md.txt)
 to prevent navigation gestures from causing unwanted touch events:
@@ -318,10 +314,8 @@ To learn more about inset and gesture management, see:
 Latency is the time required by the hardware, system, and application to process
 and render user input.
 
-Latency = hardware and OS input processing + app processing + system compositing
-
-- hardware rendering
-
+Latency = hardware and OS input processing + app processing + system
+compositing + hardware rendering
 ![Latency causes the rendered stroke to lag behind the stylus position. The gap between the stroke rendered and the stylus position represents the latency.](https://developer.android.com/static/images/develop/ui/compose/touch-input/stylus-input/advanced-stylus/stylus_latency.png) **Figure 8.** Latency causes the rendered stroke to lag behind the stylus position.
 
 ### Source of latency
@@ -356,7 +350,7 @@ While front-buffer rendering is a great technique to render a small area of the
 screen, it is not designed to be used for refreshing the entire screen. With
 front-buffer rendering, the app is rendering content into a buffer from which
 the display is reading. As a result, there is the possibility of rendering
-artifacts or [tearing](https://developer.android.com/develop/ui/compose/touch-input/stylus-input/advanced-stylus-features.md.txt#tearing)(see below).
+artifacts or [tearing](https://developer.android.com/develop/ui/compose/touch-input/stylus-input/advanced-stylus-features.md.txt#tearing) (see below).
 
 The low-latency library is available from Android 10 (API level 29) and higher
 and on ChromeOS devices running Android 10 (API level 29) and higher.
@@ -368,20 +362,20 @@ implementation. The library is added as a dependency in the app's module
 `build.gradle` file:
 
     dependencies {
-        implementation "androidx.graphics:graphics-core:1.0.0-alpha03"
+        implementation "androidx.graphics:graphics-core:1.0.4"
     }
 
-#### GLFrontBufferRenderer callbacks
+#### GLFrontBufferedRenderer callbacks
 
 The low-latency library includes the
-[`GLFrontBufferRenderer.Callback`](https://developer.android.com/reference/kotlin/androidx/graphics/lowlatency/GLFrontBufferedRenderer.Callback.md.txt)
+[`GLFrontBufferedRenderer.Callback`](https://developer.android.com/reference/kotlin/androidx/graphics/lowlatency/GLFrontBufferedRenderer.Callback.md.txt)
 interface, which defines the following methods:
 
-- [`onDrawFrontBufferedLayer()`](https://developer.android.com/reference/kotlin/androidx/graphics/lowlatency/GLFrontBufferedRenderer.Callback.md.txt#onDrawFrontBufferedLayer(androidx.graphics.opengl.egl.EGLManager,androidx.graphics.lowlatency.BufferInfo,kotlin.FloatArray,kotlin.Any))
-  - [`onDrawDoubleBufferedLayer()`](https://developer.android.com/reference/kotlin/androidx/graphics/lowlatency/GLFrontBufferedRenderer.Callback.md.txt#onDrawDoubleBufferedLayer(androidx.graphics.opengl.egl.EGLManager,androidx.graphics.lowlatency.BufferInfo,kotlin.FloatArray,kotlin.collections.Collection))
+- [`onDrawFrontBufferedLayer()`](https://developer.android.com/reference/kotlin/androidx/graphics/lowlatency/GLFrontBufferedRenderer.Callback.md.txt#onDrawFrontBufferedLayer(androidx.graphics.opengl.egl.EGLManager,kotlin.Int,kotlin.Int,androidx.graphics.lowlatency.BufferInfo,kotlin.FloatArray,kotlin.Any))
+- [`onDrawMultiBufferedLayer()`](https://developer.android.com/reference/kotlin/androidx/graphics/lowlatency/GLFrontBufferedRenderer.Callback.md.txt#onDrawMultiBufferedLayer(androidx.graphics.opengl.egl.EGLManager,kotlin.Int,kotlin.Int,androidx.graphics.lowlatency.BufferInfo,kotlin.FloatArray,kotlin.collections.Collection))
 
 The low-latency library is not opinionated about the type of data you use with
-`GLFrontBufferRenderer`.
+`GLFrontBufferedRenderer`.
 
 However, the library processes the data as a stream of hundreds of data points;
 and so, design your data to optimize memory usage and allocation.
@@ -389,31 +383,45 @@ and so, design your data to optimize memory usage and allocation.
 ##### Callbacks
 
 To enable rendering callbacks, implement `GLFrontBufferedRenderer.Callback` and
-override `onDrawFrontBufferedLayer()` and `onDrawDoubleBufferedLayer()`.
+override `onDrawFrontBufferedLayer()` and `onDrawMultiBufferedLayer()`.
 `GLFrontBufferedRenderer` uses the callbacks to render your data in the most
 optimized way possible.
 
 <br />
 
 ```kotlin
-val callback = object: GLFrontBufferedRenderer.Callback<DATA_TYPE> {
-   override fun onDrawFrontBufferedLayer(
-       eglManager: EGLManager,
-       bufferInfo: BufferInfo,
-       transform: FloatArray,
-       param: DATA_TYPE
-   ) {
-       // OpenGL for front buffer, short, affecting small area of the screen.
-   }
-   override fun onDrawMultiDoubleBufferedLayer(
-       eglManager: EGLManager,
-       bufferInfo: BufferInfo,
-       transform: FloatArray,
-       params: Collection<DATA_TYPE>
-   ) {
-       // OpenGL full scene rendering.
-   }
-}
+val callbacks = object : GLFrontBufferedRenderer.Callback<DATA_TYPE> {
+    override fun onDrawFrontBufferedLayer(
+        eglManager: EGLManager,
+        width: Int,
+        height: Int,
+        bufferInfo: BufferInfo,
+        transform: FloatArray,
+        param: DATA_TYPE
+    ) {
+        // OpenGL for front buffer, short, affecting small area of the screen.
+    }
+
+<br />
+
+
+
+
+    override fun onDrawMultiBufferedLayer(
+        eglManager: EGLManager,
+        width: Int,
+        height: Int,
+        bufferInfo: BufferInfo,
+        transform: FloatArray,
+        params: Collection&lt;DATA_TYPE&gt;
+    ) {
+        // OpenGL full scene rendering.
+    }
+
+
+
+`}
+`
 ```
 
 ##### Declare an instance of GLFrontBufferedRenderer
@@ -434,17 +442,16 @@ method, which triggers the `onDrawFrontBufferedLayer()` callback.
 
 Double-buffer rendering resumes when you call the
 [`commit()`](https://developer.android.com/reference/kotlin/androidx/graphics/lowlatency/GLFrontBufferedRenderer.md.txt#commit())
-function, which triggers the `onDrawMultiDoubleBufferedLayer()` callback.
+function, which triggers the `onDrawMultiBufferedLayer()` callback.
 
 In the example that follows, the process renders to the front buffer (fast
 rendering) when the user starts drawing on the screen (`ACTION_DOWN`) and moves
 the pointer around (`ACTION_MOVE`). The process renders to the double buffer
 when the pointer leaves the surface of the screen (`ACTION_UP`).
 
-You can use
-[`requestUnbufferedDispatch()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#requestunbuffereddispatch)
-to ask that the input system doesn't batch motion events but instead delivers
-them as soon as they're available:
+You can use [`requestUnbufferedDispatch()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#requestUnbufferedDispatch(android.view.MotionEvent)) to
+ask that the input system doesn't batch motion events but instead delivers them
+as soon as they're available:
 
 <br />
 
@@ -461,10 +468,10 @@ when (motionEvent.action) {
        glFrontBufferRenderer.renderFrontBufferedLayer(DATA_TYPE)
    }
    MotionEvent.ACTION_UP -> {
-       // Pointer is not in contact in the screen.
+       // Pointer is not in contact with the screen.
        glFrontBufferRenderer.commit()
    }
-   MotionEvent.CANCEL -> {
+   MotionEvent.ACTION_CANCEL -> {
        // Cancel front buffer; remove last motion set from the screen.
        glFrontBufferRenderer.cancel()
    }
@@ -503,7 +510,7 @@ Predicted `MotionEvent` objects are only estimates. Predicted events can reduce
 perceived latency, but predicted data must be replaced with actual `MotionEvent`
 data once it is received.
 
-The motion prediction library is available from Android 4.4 (API level 19) and
+The motion prediction library is available from Android 6.0 (API level 23) and
 higher and on ChromeOS devices running Android 9 (API level 28) and higher.
 ![Latency causes the rendered stroke to lag behind the stylus position. The gap between the stroke and stylus is filled with prediction points. The remaining gap is the perceived latency.](https://developer.android.com/static/images/develop/ui/compose/touch-input/stylus-input/advanced-stylus/stylus_reduced_latency.png) **Figure 12.** Latency reduced by motion prediction.
 
@@ -513,7 +520,7 @@ The motion prediction library provides the implementation of prediction. The
 library is added as a dependency in the app's module `build.gradle` file:
 
     dependencies {
-        implementation "androidx.input:input-motionprediction:1.0.0-beta01"
+        implementation "androidx.input:input-motionprediction:1.0.1"
     }
 
 #### Implementation
@@ -570,11 +577,9 @@ ChromeOS enables your app to declare some note-taking actions.
 
 To register an app as a note-taking app on ChromeOS, see [Input
 compatibility](https://chromeos.dev/en/android/input-compatibility#note-taking-apps).
+To register an app as a note-taking app on Android, see [Create a note-taking app](https://developer.android.com/develop/ui/compose/touch-input/stylus-input/create-a-note-taking-app.md.txt#app_manifest).
 
-To register an app as a note-taking on Android, see [Create a note-taking
-app](https://developer.android.com/guide/topics/large-screens/create-a-note-taking-app#app_manifest).
-
-Android 14 (API level 34), introduced the
+Android 14 (API level 34) introduced the
 [`ACTION_CREATE_NOTE`](https://developer.android.com/reference/android/content/Intent.md.txt#ACTION_CREATE_NOTE)
 intent, which enables your app to start a note-taking activity on the lock
 screen.

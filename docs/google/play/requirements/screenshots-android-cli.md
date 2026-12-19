@@ -220,7 +220,7 @@ screenshots:
    android emulator stop medium_tablet
    ```
 2. Capture 16:9 Chromebook and desktop screenshots on `desktop_large`
-   (1920 x 1080 px), created from the `large_desktop` profile):
+   (1920 x 1080 px), created from the `large_desktop` profile:
 
    ```bash
    android emulator start desktop_large

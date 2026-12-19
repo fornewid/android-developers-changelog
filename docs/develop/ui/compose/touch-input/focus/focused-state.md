@@ -15,7 +15,7 @@ provide built-in focus indications by default.
 
 ## Material theme focus indication
 
-Material components use the [`ripple`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#ripple(kotlin.Boolean,androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Color)) function and [`LocalIndication`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#LocalIndication())
+Material components use the [`ripple`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#ripple) function and [`LocalIndication`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#LocalIndication())
 to draw visual state changes.
 To attach standard Material focus feedback to a custom component:
 
@@ -47,28 +47,81 @@ Box(
 
 For custom visual cues (such as scaling, borders, or glowing effects):
 
-1. Create an [`IndicationNodeFactory`](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/migrate-indication-ripple.md.txt#create-an-indicationnodefactory).
-2. Observe focus interactions emitted by the element's `InteractionSource`.
-3. Apply the custom indication using the `indication` modifier.
+1. Create a `DrawModifierNode` that observes focus interactions emitted by the
+   element's `InteractionSource`:
 
 
-```kotlin
-var interactionSource = remember { MutableInteractionSource() }
+   ```kotlin
+   private class MyHighlightIndicationNode(private val interactionSource: InteractionSource) :
+       Modifier.Node(), DrawModifierNode {
+       private var isFocused = false
 
-Card(
-    modifier = Modifier
-        .clickable(
-            interactionSource = interactionSource,
-            indication = MyHighlightIndication,
-            enabled = true,
-            onClick = { }
-        )
-) {
-    Text("hello")
-}
-```
+       override fun onAttach() {
+           coroutineScope.launch {
+               var focusCount = 0
+               interactionSource.interactions.collect { interaction ->
+                   when (interaction) {
+                       is FocusInteraction.Focus -> focusCount++
+                       is FocusInteraction.Unfocus -> focusCount--
+                   }
+                   val focused = focusCount > 0
+                   if (isFocused != focused) {
+                       isFocused = focused
+                       invalidateDraw()
+                   }
+               }
+           }
+       }
 
-<br />
+       override fun ContentDrawScope.draw() {
+           drawContent()
+           if (isFocused) {
+               drawRect(size = size, color = Color.White, alpha = 0.2f)
+           }
+       }
+   }
+   ```
+
+   <br />
+
+2. Create an [`IndicationNodeFactory`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/IndicationNodeFactory.md.txt) that returns the node:
+
+
+   ```kotlin
+   object MyHighlightIndication : IndicationNodeFactory {
+       override fun create(interactionSource: InteractionSource): DelegatableNode {
+           return MyHighlightIndicationNode(interactionSource)
+       }
+
+       override fun hashCode(): Int = -1
+
+       override fun equals(other: Any?) = other === this
+   }
+   ```
+
+   <br />
+
+3. Apply the custom indication by passing it to a modifier such as `clickable`
+   or `indication`:
+
+
+   ```kotlin
+   var interactionSource = remember { MutableInteractionSource() }
+
+   Card(
+       modifier = Modifier
+           .clickable(
+               interactionSource = interactionSource,
+               indication = MyHighlightIndication,
+               enabled = true,
+               onClick = { }
+           )
+   ) {
+       Text("hello")
+   }
+   ```
+
+   <br />
 
 ## Recommended for you
 

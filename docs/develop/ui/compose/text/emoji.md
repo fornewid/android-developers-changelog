@@ -221,4 +221,4 @@ your specific test device. There are a few main things you can check:
 - Note: link text is displayed when JavaScript is off
 - [Other considerations](https://developer.android.com/develop/ui/compose/migrate/other-considerations.md.txt)
 - [Text in Compose](https://developer.android.com/develop/ui/compose/text.md.txt)
-- [Scroll](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/scroll)
+- [Scroll](https://developer.android.com/develop/ui/compose/touch-input/scroll/scroll-modifiers.md.txt)

@@ -21,6 +21,10 @@ see the [versions page](https://developer.android.com/jetpack/androidx/versions.
 The first stable release of AndroidX 1.0.0 suitable for use in
 production was released on September 21, 2018.
 
+## December 18, 2026
+
+- [Activity Version 1.13.1](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.13.1)
+
 ## December 16, 2026
 
 - [Car App Version 1.8.0](https://developer.android.com/jetpack/androidx/releases/car-app.md.txt#1.8.0)

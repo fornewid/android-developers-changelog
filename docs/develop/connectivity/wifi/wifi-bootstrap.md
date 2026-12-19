@@ -19,8 +19,8 @@ To use this API, do the following:
 2. Set a network filter to match networks to connect to, along with required
    credentials.
 
-3. Decide on a combination of [`SSID`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setssid), [`SSID pattern`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setssidpattern), [`BSSID`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setbssid),
-   and [`BSSID pattern`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setbssidpattern) to set the network filter in each request, subject
+3. Decide on a combination of [`SSID`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setSsid(java.lang.String)), [`SSID pattern`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setSsidPattern(android.os.PatternMatcher)), [`BSSID`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setBssid(android.net.MacAddress)),
+   and [`BSSID pattern`](https://developer.android.com/reference/android/net/wifi/WifiNetworkSpecifier.Builder.md.txt#setBssidPattern(android.net.MacAddress,%20android.net.MacAddress)) to set the network filter in each request, subject
    to the following requirements:
 
    - Each request should provide at least one of `SSID`, `SSID pattern`, `BSSID`, or `BSSID pattern`

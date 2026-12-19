@@ -77,8 +77,8 @@ class MyGlanceComposableTest {
 
 ## Set context and size for the test
 
-If your composable function reads context using the `LocalContext.current()`
-method, you must set a context using `setContext()`. Otherwise, this step is
+If your composable function reads context using the `LocalContext.current`
+property, you must set a context using `setContext`. Otherwise, this step is
 optional.
 
 You can use any JVM-based Android unit testing framework, such as Robolectric,

@@ -148,3 +148,9 @@ fun playDynamicHaptic(context: Context, inputStream: InputStream) {
 ```
 
 <br />
+
+## Tools
+
+To convert raw pulse-code modulation (PCM) haptic waveforms into Android Haptic
+File Format XML files, use the open-source [`pcm2pwle` command-line
+tool](https://github.com/android/haptics-tools).

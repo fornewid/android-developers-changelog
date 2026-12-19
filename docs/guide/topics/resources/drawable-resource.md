@@ -905,7 +905,7 @@ file location:
     The filename is the resource ID
 
 compiled resource data type:
-:   Resource pointer to a `InsetDrawable`
+:   Resource pointer to an `InsetDrawable`
 
 resource reference:
 :

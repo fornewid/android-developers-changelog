@@ -427,7 +427,7 @@ Also note the following:
 > **Note:** Caching [`ProductDetails`](https://developer.android.com/reference/com/android/billingclient/api/ProductDetails.md.txt) objects is **not** recommended, as stale objects can cause [`launchBillingFlow()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#launchbillingflow) failures.
 
 > [!NOTE]
-> **Note:** Some Android devices might have an older version of the Google Play Store app that doesn't support certain products types, such as subscriptions. Before your app enters the billing flow, you can call [`isFeatureSupported()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#isfeaturesupported) to determine whether the device supports the products you want to sell. For a list of product types that can be supported, see [`BillingClient.FeatureType`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.FeatureType.md.txt).
+> **Note:** Some Android devices might have an older version of the Google Play Store app that doesn't support certain product types, such as subscriptions. Before your app enters the billing flow, you can call [`isFeatureSupported()`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.md.txt#isfeaturesupported) to determine whether the device supports the products you want to sell. For a list of product types that can be supported, see [`BillingClient.FeatureType`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.FeatureType.md.txt).
 
 ## Launch the purchase flow
 

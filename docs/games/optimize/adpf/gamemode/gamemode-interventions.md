@@ -66,7 +66,7 @@ information, see the [FPS throttling overview](https://developer.android.com/gam
 
 ## Evaluate Game Mode interventions
 
-This sections uses the [adb](https://developer.android.com/studio/command-line/adb) command.
+This section uses the [adb](https://developer.android.com/studio/command-line/adb) command.
 
 ## Set up the modes
 

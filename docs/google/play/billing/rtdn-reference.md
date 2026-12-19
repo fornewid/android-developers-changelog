@@ -31,7 +31,7 @@ field and a map of message attributes.
 ```
 
 > [!NOTE]
-> **Note:** The `messageId` field is a unique identifier for the notification. However, it's recommend that you check the uniqueness of these IDs to avoid processing duplicate notifications and making redundant backend API calls, which helps optimize your API quota usage.
+> **Note:** The `messageId` field is a unique identifier for the notification. However, it's recommended that you check the uniqueness of these IDs to avoid processing duplicate notifications and making redundant backend API calls, which helps optimize your API quota usage.
 
 > [!CAUTION]
 > **Caution:** Google Play may add new fields to the notification data and new message attributes over time. Don't strictly parse the Cloud Pub/Sub message or the decoded `DeveloperNotification`. Make sure your backend accepts messages that contain fields or attributes it doesn't recognize, for example by configuring your JSON parser to ignore unknown fields.

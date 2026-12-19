@@ -14,7 +14,7 @@ AI-assisted software engineering has seen the emergence of several benchmarks to
 
 All agents antigravity-cli antigravity-sdk claude-code codex kimi-code muse-code opencode pi qwen-coder All models Open weights models Closed weights models
 
-| Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+| Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
 |---|---|---|---|---|---|
 | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-fable-5-2"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5.2 (max) claude-code chevron_right | **40.0** | 24.0 --- 54.7 | **87.7** | 84.3 | $2989.6 |
 | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-sonnet-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5.5 (max) claude-code chevron_right | **40.0** | 24.0 --- 56.0 | **80.9** | 70.7 | $1574.9 |
@@ -1081,7 +1081,7 @@ View [**archived leaderboards**](https://developer.android.com/bench/archive.md.
 
 All models Open weights models Closed weights models
 
-| Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+| Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
 |---|---|---|---|---|
 | ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5 | **91.8** | 87.4 --- 95.7 | 13.2 | $175.4 |
 | ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5 | **90.9** | 86.2 --- 95.4 | 8.7 | $144.3 |

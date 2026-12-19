@@ -19,9 +19,9 @@ when focus re-enters the container.
 
 ## Restore focus in scrollable containers
 
-In Jetpack Compose, scrollable containers such as [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#LazyColumn(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,androidx.compose.foundation.OverscrollEffect,kotlin.Function1)), [`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,androidx.compose.foundation.OverscrollEffect,kotlin.Function1)),
-and [`LazyVerticalGrid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/grid/package-summary.md.txt#LazyVerticalGrid(androidx.compose.foundation.lazy.grid.GridCells,androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.grid.LazyGridState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,androidx.compose.foundation.OverscrollEffect,kotlin.Function1)) automatically act as focus groups. To enable focus
-restoration on a lazy list or grid, attach the [`focusRestorer`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/package-summary.md.txt#(androidx.compose.ui.Modifier).focusRestorer(kotlin.Function0)) modifier:
+In Jetpack Compose, scrollable containers such as [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyColumn.composable.md.txt), [`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyRow.composable.md.txt),
+and [`LazyVerticalGrid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/grid/LazyVerticalGrid.composable.md.txt) automatically act as focus groups. To enable focus
+restoration on a lazy list or grid, attach the [`focusRestorer`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/focusRestorer.modifier.md.txt#(androidx.compose.ui.Modifier).focusRestorer(androidx.compose.ui.focus.FocusRequester)) modifier:
 
 
 ```kotlin
@@ -56,8 +56,8 @@ To enable focus restoration on `Row` or `Column`, combine [`focusGroup`](https:/
 ```kotlin
 Row(
     modifier = Modifier
-        .focusGroup()
         .focusRestorer()
+        .focusGroup()
 ) {
     Button(onClick = { /* Action 1 */ }) {
         Text("First item")
@@ -77,7 +77,7 @@ Row(
 
 When focus enters a container for the first time,
 no previously focused child exists.
-Compose follows the default focus order to determine which child to focuses.
+Compose follows the default focus order to determine which child to focus.
 
 You can customize which child receives focus on the first entry by passing a
 fallback [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt) to `focusRestorer` (or a lambda returning a
@@ -114,12 +114,12 @@ Compose moves focus to the associated fallback target.
 ## Direct focus to the selected item in navigation components
 
 In navigation components such as [`NavigationRail`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#NavigationRail(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,kotlin.Function1,androidx.compose.foundation.layout.WindowInsets,kotlin.Function1)), [`NavigationBar`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#NavigationBar(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.Dp,androidx.compose.foundation.layout.WindowInsets,kotlin.Function1)),
-[`NavigationDrawer`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#ModalNavigationDrawer(kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.material3.DrawerState,kotlin.Boolean,androidx.compose.ui.graphics.Color,kotlin.Function0)), or [`TabRow`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary.md.txt#TabRow(kotlin.Int,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,kotlin.Function1,kotlin.Function0,kotlin.Function0)), users expect focus to land on the
-currently selected destination when entering the component from the content
-area.
+[`ModalNavigationDrawer`](https://developer.android.com/reference/kotlin/androidx/compose/material3/ModalNavigationDrawer.composable.md.txt), [`PrimaryTabRow`](https://developer.android.com/reference/kotlin/androidx/compose/material3/PrimaryTabRow.composable.md.txt), or [`SecondaryTabRow`](https://developer.android.com/reference/kotlin/androidx/compose/material3/SecondaryTabRow.composable.md.txt), users
+expect focus to land on the currently selected destination when entering the
+component from the content area.
 
 You can direct focus to the active destination by combining
-`Modifier.focusGroup()` with [`focusProperties`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusProperties.md.txt) and setting the [`onEnter`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusProperties.md.txt#onEnter())
+`Modifier.focusGroup()` with [`focusProperties`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/focusProperties.modifier.md.txt#(androidx.compose.ui.Modifier).focusProperties(kotlin.Function1)) and setting the [`onEnter`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusProperties.md.txt#onEnter())
 property (or `enter` on earlier Compose versions):
 
 

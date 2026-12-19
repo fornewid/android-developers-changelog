@@ -139,7 +139,7 @@ vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex
 ```java
 long[] timings = new long[] { 50, 50, 50, 50, 50, 100, 350, 250 };
 int[] amplitudes = new int[] { 77, 79, 84, 99, 143, 255, 0, 255 };
-int repeatIndex = -1 // Don't repeat.
+int repeatIndex = -1; // Don't repeat.
 
 vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, repeatIndex));
 ```

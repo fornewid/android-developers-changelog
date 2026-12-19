@@ -40,7 +40,7 @@ In particular, a good place to start is the [Automate UI tests](https://develope
 lays out how you can automate tests that run on-device, including when using
 views.
 
-## Key Concepts
+## Key concepts
 
 The following are some key concepts for testing your Compose code:
 
@@ -72,8 +72,8 @@ debugImplementation("androidx.compose.ui:ui-test-manifest:$compose_version")
 This module includes a [`ComposeTestRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule.md.txt) and an implementation for Android
 called [`AndroidComposeTestRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/AndroidComposeTestRule.md.txt). Through this rule you can set Compose
 content or access the activity. You construct the rules using factory functions,
-either [`createComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/package-summary.md.txt#createComposeRule()) or, if you need access to an activity,
-[`createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/package-summary.md.txt#createAndroidComposeRule()). A typical UI test for Compose looks like this:
+either [`createComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createComposeRule()) or, if you need access to an activity,
+[`createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createAndroidComposeRule()). A typical UI test for Compose looks like this:
 
 ```kotlin
 // file: app/src/androidTest/java/com/package/MyComposeTest.kt
@@ -100,25 +100,25 @@ class MyComposeTest {
 }
 ```
 
-## Additional Resources
+## Additional resources
 
 - **[Test apps on Android](https://developer.android.com/training/testing.md.txt)**: The main Android testing landing page provides a broader view of testing fundamentals and techniques.
-- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt):** Learn more about the core concepts behind testing an Android app.
-- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt):** You can run some tests locally, on your own workstation.
-- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt):** It is good practice to also run instrumented tests. That is, tests that run directly on-device.
-- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt):** Continuous integration lets you integrate your tests into your deployment pipeline.
-- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt):** With some many devices available to users, you should test for different screen sizes.
-- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: While intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.
+- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt)**: Learn more about the core concepts behind testing an Android app.
+- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt)**: You can run some tests locally, on your own workstation.
+- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt)**: It's good practice to also run instrumented tests, which run directly on-device.
+- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt)**: Continuous integration lets you integrate your tests into your deployment pipeline.
+- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt)**: With so many devices available to users, you should test for different screen sizes.
+- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: Although intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.
 
 ## Codelab
 
 To learn more, try the [Jetpack Compose Testing codelab](https://developer.android.com/codelabs/jetpack-compose-testing).
 
-### Samples
+## Samples
 
 ## Recommended for you
 
 - Note: link text is displayed when JavaScript is off
-- [Semantics in Compose](https://developer.android.com/develop/ui/compose/semantics)
-- [Window insets in Compose](https://developer.android.com/develop/ui/compose/layouts/insets)
+- [Semantics in Compose](https://developer.android.com/develop/ui/compose/accessibility/semantics.md.txt)
+- [Window insets in Compose](https://developer.android.com/develop/ui/compose/system/insets.md.txt)
 - [Other considerations](https://developer.android.com/develop/ui/compose/migrate/other-considerations.md.txt)

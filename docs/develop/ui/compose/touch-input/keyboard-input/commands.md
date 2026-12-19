@@ -99,7 +99,6 @@ such as the <kbd>Shift</kbd> key, the app does not call the function.
 ```kotlin
 Box(
     modifier = Modifier
-        .focusable()
         .onKeyEvent {
             if (
                 it.type == KeyEventType.KeyUp &&
@@ -115,6 +114,7 @@ Box(
                 false
             }
         }
+        .focusable()
 ) {
     Text("Press S key with a modifier key")
 }
@@ -136,7 +136,7 @@ MediaPlayer(modifier = Modifier.clickable { togglePausePlay() })
 
 <br />
 
-The [`clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,kotlin.Function0)) modifier intercepts key events
+The [`clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function0)) modifier intercepts key events
 and calls the `onClick()` callback when the <kbd>Spacebar</kbd> or
 <kbd>Enter</kbd> key is pressed.
 That's why the `togglePausePlay()` function is called
@@ -191,13 +191,13 @@ OuterComponent(
 
 <br />
 
-## `onKeyPreviewEvent` modifier
+## `onPreviewKeyEvent` modifier
 
 In some use cases, you want to intercept a key event
 before it triggers the default action.
 Adding custom shortcuts to a `TextField` is a typical one.
 The following snippet enables users to move to the next focusable component by
-pressing the <kbd>tab</kbd> key.
+pressing the <kbd>Tab</kbd> key.
 
 
 ```kotlin
@@ -210,7 +210,7 @@ TextField(
         textFieldValue = it
     },
     modifier = Modifier.onPreviewKeyEvent {
-        if (it.type == KeyEventType.KeyUp && it.key == Key.Tab) {
+        if (it.type == KeyEventType.KeyDown && it.key == Key.Tab) {
             focusManager.moveFocus(FocusDirection.Next)
             true
         } else {
@@ -228,7 +228,7 @@ even if the key event is handled with the `onKeyEvent` modifier.
 To move the keyboard focus without adding any tab characters,
 handle the key event
 before triggering the actions associated with the key event, as in the snippet.
-The [`onKeyPreviewEvent()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/key/package-summary.md.txt#(androidx.compose.ui.Modifier).onPreviewKeyEvent(kotlin.Function1)) lambda intercepts the key event
+The [`onPreviewKeyEvent()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/key/onPreviewKeyEvent.modifier.md.txt#(androidx.compose.ui.Modifier).onPreviewKeyEvent(kotlin.Function1)) lambda intercepts the key event
 by returning `true`.
 
 The parent component can intercept the key event happening on its children.
@@ -250,7 +250,6 @@ Column(
 ) {
     Box(
         modifier = Modifier
-            .focusable()
             .onPreviewKeyEvent {
                 actionForPreview(it)
                 false
@@ -259,6 +258,7 @@ Column(
                 actionForKeyEvent(it)
                 true
             }
+            .focusable()
     ) {
         Text("Press any key")
     }
@@ -267,8 +267,8 @@ Column(
 
 <br />
 
-The `onPreviewKeyEvent()` lambda for the `Box` component is not triggered
-when users press the <kbd>Tab</kbd> key either.
+The `onPreviewKeyEvent()` and `onKeyEvent()` lambdas for the `Box` component
+aren't triggered when users press the <kbd>S</kbd> key.
 The `onPreviewKeyEvent()` lambda is called on the parent component first,
 then `onPreviewKeyEvent()` in the child component is called.
 You can implement screen-wide keyboard shortcuts by utilizing this behavior.

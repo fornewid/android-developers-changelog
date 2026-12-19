@@ -6,9 +6,9 @@ source: md.txt
 
 > Documentation index: https://developer.android.com/develop/ui/compose/testing/llms.txt
 
-v2 versions of the Compose testing APIs ([`createComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createComposeRule()),
-[`createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createAndroidComposeRule(java.lang.Class,androidx.compose.ui.test.ComposeUiTestConfig)), [`runComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runComposeUiTest(kotlin.coroutines.SuspendFunction1)),
-[`runAndroidComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runAndroidComposeUiTest(java.lang.Class,androidx.compose.ui.test.ComposeUiTestConfig,kotlin.coroutines.SuspendFunction1)), etc) are now available to improve control over
+v2 versions of the Compose testing APIs (such as [`createComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createComposeRule()),
+[`createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createAndroidComposeRule(java.lang.Class,androidx.compose.ui.test.ComposeUiTestConfig)), [`runComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runComposeUiTest(kotlin.coroutines.SuspendFunction1)), and
+[`runAndroidComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/v2/package-summary.md.txt#runAndroidComposeUiTest(java.lang.Class,androidx.compose.ui.test.ComposeUiTestConfig,kotlin.coroutines.SuspendFunction1))) are now available to improve control over
 coroutine execution. This update does not duplicate the entire API surface;
 only the APIs that establish the test environment have been updated.
 
@@ -46,8 +46,8 @@ see [Migrate to v2 testing APIs](https://developer.android.com/develop/ui/compos
 ## Migrate to `ComposeUiTestConfig`
 
 Within the overloads for creating setup functions in tests, several overloads
-that accept individual configuration parameters -- such as `effectContext`,
-`runTestContext`, or `testTimeout` -- are deprecated. Update your tests to use
+that accept individual configuration parameters, such as `effectContext`,
+`runTestContext`, or `testTimeout`, are deprecated. Update your tests to use
 `ComposeUiTestConfig` instead, as shown in the following example:
 
 
@@ -247,7 +247,7 @@ composeTestRule.runOnIdle {
 In scenarios involving manual synchronization, such as when auto-advancing is
 disabled, launching a coroutine does not result in immediate execution because
 the test clock is paused. To execute coroutines in the queue without
-advancing the virtual clock, use the [`runCurrent()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-current.html) API. This runs tasks
+advancing the virtual clock, use the [`runCurrent()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/-test-coroutine-scheduler/run-current.html) API. This runs tasks
 scheduled for the current virtual time.
 
 
@@ -316,22 +316,31 @@ you no longer need to manage the scheduler manually.
 
 
 ```kotlin
-    @Test
-    fun testWithCoroutines() = runComposeUiTest {
-        setContent {
-            var status by remember { mutableStateOf("Loading...") }
-            LaunchedEffect(Unit) {
-                delay(1000)
-                status = "Done!"
-            }
-            Text(text = status)
+@Test
+fun testWithCoroutines() = runComposeUiTest {
+    setContent {
+        var status by remember { mutableStateOf("Loading...") }
+        LaunchedEffect(Unit) {
+            delay(1000)
+            status = "Done!"
         }
-
-        onNodeWithText("Loading...").assertIsDisplayed()
-        mainClock.advanceTimeBy(1000 + 16 /* Frame buffer */)
-        onNodeWithText("Done!").assertIsDisplayed()
+        Text(text = status)
     }
+
+    onNodeWithText("Loading...").assertIsDisplayed()
+    mainClock.advanceTimeBy(1000 + 16 /* Frame buffer */)
+    onNodeWithText("Done!").assertIsDisplayed()
 }
 ```
 
 <br />
+
+## Additional resources
+
+- **[Test apps on Android](https://developer.android.com/training/testing.md.txt)**: The main Android testing landing page provides a broader view of testing fundamentals and techniques.
+- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt)**: Learn more about the core concepts behind testing an Android app.
+- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt)**: You can run some tests locally, on your own workstation.
+- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt)**: It's good practice to also run instrumented tests, which run directly on-device.
+- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt)**: Continuous integration lets you integrate your tests into your deployment pipeline.
+- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt)**: With so many devices available to users, you should test for different screen sizes.
+- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: Although intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.

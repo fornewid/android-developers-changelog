@@ -42,6 +42,7 @@ import androidx.wear.compose.material3.IconButtonDefaults
 import androidx.wear.compose.material3.IconButtonShapes
 import androidx.wear.compose.material3.OutlinedIconButton
 
+@WearComponentPreview
 @Composable
 @Sampled
 fun IconButtonSample() {
@@ -50,6 +51,7 @@ fun IconButtonSample() {
     }
 }
 
+@WearComponentPreview
 @Composable
 @Sampled
 fun FilledIconButtonSample() {
@@ -58,6 +60,7 @@ fun FilledIconButtonSample() {
     }
 }
 
+@WearComponentPreview
 @Composable
 @Sampled
 fun FilledVariantIconButtonSample() {
@@ -69,6 +72,7 @@ fun FilledVariantIconButtonSample() {
     }
 }
 
+@WearComponentPreview
 @Composable
 @Sampled
 fun FilledTonalIconButtonSample() {
@@ -77,6 +81,7 @@ fun FilledTonalIconButtonSample() {
     }
 }
 
+@WearComponentPreview
 @Composable
 @Sampled
 fun OutlinedIconButtonSample() {
@@ -85,9 +90,10 @@ fun OutlinedIconButtonSample() {
     }
 }
 
+@WearComponentPreview
 @Sampled
 @Composable
-fun IconButtonWithOnLongClickSample(onLongClick: () -> Unit) {
+fun IconButtonWithOnLongClickSample(onLongClick: () -> Unit = {}) {
     IconButton(
         onClick = { /* Do something for onClick*/ },
         onLongClick = onLongClick,
@@ -97,6 +103,7 @@ fun IconButtonWithOnLongClickSample(onLongClick: () -> Unit) {
     }
 }
 
+@WearComponentPreview
 @Composable
 @Sampled
 fun IconButtonWithCornerAnimationSample(
@@ -111,6 +118,7 @@ fun IconButtonWithCornerAnimationSample(
     }
 }
 
+@WearComponentPreview
 @Composable
 @Sampled
 fun IconButtonWithImageSample(

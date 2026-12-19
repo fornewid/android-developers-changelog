@@ -45,7 +45,7 @@ fun counterTest() {
 Note that this requirement only applies to Compose hierarchies and not to the
 rest of the app.
 
-### Disable automatic synchronization
+## Disable automatic synchronization
 
 When you call an assertion or action through the `ComposeTestRule` such as
 `assertExists()`, your test is synchronized with the Compose UI. In some cases
@@ -77,7 +77,7 @@ composeTestRule.mainClock.advanceTimeBy(milliseconds)
 > **Note:** [`MainTestClock`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/MainTestClock.md.txt) is responsible for driving all the recompositions, animations, and gestures. The API doesn't control [Android's measure and draw
 > passes](https://developer.android.com/guide/topics/ui/how-android-draws).
 
-### Idle resources
+## Idle resources
 
 Compose can synchronize tests and the UI so that every action and assertion is
 done in an idle state, waiting or advancing the clock as needed. However, some
@@ -102,7 +102,7 @@ composeTestRule.unregisterIdlingResource(idlingResource)
 
 <br />
 
-### Manual synchronization
+## Manual synchronization
 
 In certain cases, you have to synchronize the Compose UI with other parts of
 your test or the app you're testing.
@@ -122,7 +122,7 @@ composeTestRule.waitForIdle() // Only waits for idling resources to become idle.
 <br />
 
 Note that in both cases, `waitForIdle()` also waits for pending [draw and layout
-passes](https://developer.android.com/guide/topics/ui/how-android-draws#:%7E:text=When%20an%20Activity%20receives%20focus,and%20draw%20the%20layout%20tree.).
+passes](https://developer.android.com/guide/topics/ui/how-android-draws).
 
 Also, you can advance the clock until a certain condition is met with
 [`advanceTimeUntil()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/MainTestClock.md.txt#advanceTimeUntil(kotlin.Long,kotlin.Function0)).
@@ -137,7 +137,7 @@ composeTestRule.mainClock.advanceTimeUntil(timeoutMs) { condition }
 Note that the given condition should be checking the state that can be affected
 by this clock (it only works with Compose state).
 
-### Optimize animation tests
+## Optimize animation tests
 
 > [!NOTE]
 > **Note:** The `runWithoutImplicitWait` API is included in [`androidx.compose.ui:ui-test-junit4:1.12.0-alpha03+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.0-alpha03) and [`androidx.compose.ui:ui-test:1.12.0-alpha03+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.0-alpha03).
@@ -146,20 +146,20 @@ When testing high-fidelity animations, you often need to disable auto-advance
 and manually step through frames to assert intermediate UI states. For these
 specific frame-by-frame loops, use the [`runWithoutImplicitWait`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTest.md.txt#runWithoutImplicitWait(kotlin.Function0)) method to
 execute your assertions. Standard node queries (like [`onNodeWithTag`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteractionsProvider.md.txt#(androidx.compose.ui.test.SemanticsNodeInteractionsProvider).onNodeWithTag(kotlin.String,kotlin.Boolean)) or
-[`fetchSemanticsNode`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#fetchSemanticsNode(kotlin.String)))) trigger implicit synchronizations that are redundant
+[`fetchSemanticsNode`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/SemanticsNodeInteraction.md.txt#fetchSemanticsNode(kotlin.String))) trigger implicit synchronizations that are redundant
 when you are manually controlling the clock, so bypassing them significantly
 speeds up your test runtimes.
 
 > [!NOTE]
 > **Note:** This API is a specialized performance optimization designed strictly for manual frame-by-frame animation testing. It is not intended for general-purpose UI tests and won't provide meaningful performance improvements outside of manual clock advancement loops.
 
-#### Usage guidelines
+### Usage guidelines
 
 - **Manual clock management** : Use this API when [`mainClock.autoAdvance`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/MainTestClock.md.txt#autoAdvance()) is set to `false` and the UI is in a known, stable state for the current frame.
 - **UI thread execution** : To ensure the stability of the UI tree, call [`runWithoutImplicitWait`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTest.md.txt#runWithoutImplicitWait(kotlin.Function0)) on the UI thread, such as with [`runOnUiThread`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTest.md.txt#runOnUiThread(kotlin.Function0)). Running it off the UI thread exposes your test to race conditions and stale state reads.
 - **Read-only assertions**: The block should strictly contain read-only assertions. Any actions that mutate state should be performed outside of this block.
 
-#### Example
+### Example
 
 
 ```kotlin
@@ -194,14 +194,14 @@ fun runWithoutImplicitWaitSample() = runComposeUiTest {
 
 <br />
 
-### Main thread synchronization
+## Main thread synchronization
 
 > [!NOTE]
 > **Note:** Changes to support main thread synchronization are included in [`androidx.compose.ui:ui-test-junit4:1.13.0-alpha01+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.0-alpha01) and [`androidx.compose.ui:ui-test:1.13.0-alpha01+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.13.0-alpha01).
 
 Compose testing now supports main thread synchronization, allowing you to safely
-call `waitForIdle`--- and by extension, Compose UI actions and
-assertions --- directly from the main thread.
+call `waitForIdle`---and by extension, Compose UI actions and
+assertions---directly from the main thread.
 
 Previously, Compose testing strictly enforced a two-thread model: test execution
 occurred on a background test thread, while UI updates happened on the main
@@ -214,7 +214,7 @@ With main thread synchronization enabled, the Compose test framework can now
 advance the clock and process pending work even when blocking calls are made on
 the main thread.
 
-#### When to use main thread synchronization
+### When to use main thread synchronization
 
 While keeping tests on the background thread remains the standard for pure
 Compose tests, main thread synchronization is highly advantageous in a few
@@ -227,7 +227,7 @@ specific scenarios:
 > [!NOTE]
 > **Note:** For standard, Compose-only tests, you don't need to change your existing test code. The default background-thread execution remains fully supported and performant.
 
-#### Example
+### Example
 
 Historically, because synchronization was strictly prohibited on the main
 thread, developers had to bounce back-and-forth between the background test
@@ -278,7 +278,7 @@ fun testBidirectionalInteropUIUpdates_new() {
 
 <br />
 
-### Wait for conditions
+## Wait for conditions
 
 Any condition that depends on external work, such as data loading or Android's
 measure or draw (that is, measure or draw external to Compose), should use a
@@ -292,7 +292,7 @@ composeTestRule.waitUntil(timeoutMs) { condition }
 <br />
 
 You can also use any of the
-[`waitUntil` helpers](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule.md.txt#waitUntilAtLeastOneExists(androidx.compose.ui.test.SemanticsMatcher,kotlin.Long)):
+[`waitUntil` helpers](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule.md.txt#waitUntilAtLeastOneExists(androidx.compose.ui.test.SemanticsMatcher,kotlin.Long,kotlin.Boolean)):
 
 
 ```kotlin
@@ -310,12 +310,12 @@ composeTestRule.waitUntilNodeCount(matcher, count, timeoutMs)
 > [!WARNING]
 > **Warning:** In some cases, using mechanisms in a test like an external `CountDownLatch` instead of the `waitUntil` APIs could behave unexpectedly, since the test clock won't be advanced.
 
-## Additional Resources
+## Additional resources
 
 - **[Test apps on Android](https://developer.android.com/training/testing.md.txt)**: The main Android testing landing page provides a broader view of testing fundamentals and techniques.
-- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt):** Learn more about the core concepts behind testing an Android app.
-- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt):** You can run some tests locally, on your own workstation.
-- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt):** It is good practice to also run instrumented tests. That is, tests that run directly on-device.
-- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt):** Continuous integration lets you integrate your tests into your deployment pipeline.
-- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt):** With some many devices available to users, you should test for different screen sizes.
-- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: While intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.
+- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt)**: Learn more about the core concepts behind testing an Android app.
+- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt)**: You can run some tests locally, on your own workstation.
+- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt)**: It's good practice to also run instrumented tests, which run directly on-device.
+- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt)**: Continuous integration lets you integrate your tests into your deployment pipeline.
+- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt)**: With so many devices available to users, you should test for different screen sizes.
+- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: Although intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.

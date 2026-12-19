@@ -33,6 +33,12 @@ To get the latest product updates delivered to you in an RSS feed, add the URL o
 
 These Jetpack libraries have been recently updated.
 
+## December 18, 2026
+
+- [Activity Version 1.13.1](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.13.1)
+- [Room3 Version 3.1.0-rc01](https://developer.android.com/jetpack/androidx/releases/room3.md.txt#3.1.0-rc01)
+- [Sqlite Version 2.8.0-rc01](https://developer.android.com/jetpack/androidx/releases/sqlite.md.txt#2.8.0-rc01)
+
 ## December 16, 2026
 
 - [Appfunctions Version 1.1.0-alpha02](https://developer.android.com/jetpack/androidx/releases/appfunctions.md.txt#1.1.0-alpha02)

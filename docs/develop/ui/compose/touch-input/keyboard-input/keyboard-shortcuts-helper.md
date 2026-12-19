@@ -21,9 +21,9 @@ available on [Android 7.0](https://developer.android.com/about/versions/nougat/a
 
 You can provide available keyboard shortcut lists to
 Keyboard Shortcuts Helper by overriding the
-[`onProvideKeyboardShortcuts()`](https://developer.android.com/reference/kotlin/android/view/Window.Callback.md.txt#onprovidekeyboardshortcuts) window callback.
+[`onProvideKeyboardShortcuts`](https://developer.android.com/reference/kotlin/android/view/Window.Callback.md.txt#onProvideKeyboardShortcuts(kotlin.collections.MutableList,%20android.view.Menu,%20kotlin.Int)) window callback.
 The following snippet demonstrates an implementation of
-`onProvideKeyboardShortcuts()` to add a group of four shortcuts:
+`onProvideKeyboardShortcuts` to add a group of four shortcuts:
 
 
 ```kotlin
@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
 <br />
 
 [`KeyboardShortcutInfo`](https://developer.android.com/reference/kotlin/android/view/KeyboardShortcutInfo.md.txt) describes a keyboard shortcut.
-The list of keyboard shortcuts are wrapped as a
+The list of keyboard shortcuts is wrapped as a
 [`KeyboardShortcutGroup`](https://developer.android.com/reference/kotlin/android/view/KeyboardShortcutGroup.md.txt) object.
 Apps notify available keyboard shortcuts to Keyboard Shortcuts Helper by adding
 the `KeyboardShortcutGroup` objects to the mutable list passed
@@ -63,16 +63,16 @@ as the first parameter of the method.
 
 Keyboard Shortcuts Helper displays keyboard shortcuts in separate groups
 so users can find shortcuts by use case or for screens of
-your app. [Figure 2](https://developer.android.com/static/images/develop/ui/touch-input/keyboard-input/keyboard_shortcut_group.png) shows the keyboard shortcuts
+your app. [Figure 2](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/keyboard-shortcuts-helper.md.txt#figure-2) shows the keyboard shortcuts
 categorized into two groups: cursor movement and message editing.
 ![Application open on a device showing shortcut groups.](https://developer.android.com/static/images/develop/ui/touch-input/keyboard-input/keyboard_shortcut_group.png) **Figure 2.** Categories in Keyboard Shortcuts Helper.
 
 Your app registers two or more groups of keyboard shortcuts by creating a
 `KeyboardShortcutGroup` object for each group.
-In the following snippet, two `KeyboardShortCutGroup` objects are added to the
-mutable list passed to the `onProvideKeyboardShortcuts()` method.
+In the following snippet, two `KeyboardShortcutGroup` objects are added to the
+mutable list passed to the `onProvideKeyboardShortcuts` method.
 The objects are displayed as categories in Keyboard Shortcuts Helper as
-[figure 2](https://developer.android.com/static/images/develop/ui/touch-input/keyboard-input/keyboard_shortcut_group.png) shows.
+[Figure 2](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/keyboard-shortcuts-helper.md.txt#figure-2) shows.
 
 
 ```kotlin
@@ -113,7 +113,7 @@ override fun onProvideKeyboardShortcuts(
 ## Open Keyboard Shortcuts Helper from code
 
 Apps display the keyboard shortcuts screen by
-calling the [`requestShowKeyboardShortcuts()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#requestshowkeyboardshortcuts)
+calling the [`requestShowKeyboardShortcuts`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#requestShowKeyboardShortcuts())
 method. In the following snippet, Keyboard Shortcuts Helper opens when users tap
 or click the button or press the <kbd>Enter</kbd> key.
 

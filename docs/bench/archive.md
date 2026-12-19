@@ -13,7 +13,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### November 25th 2026 Android LLM Benchmark 2.0
 
-  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|---|
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-fable-5-2"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5.2 (max) claude-code chevron_right | **40.0** | 24.0 --- 54.7 | **87.7** | 84.3 | $2989.6 |
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-sonnet-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5.5 (max) claude-code chevron_right | **40.0** | 24.0 --- 56.0 | **80.9** | 70.7 | $1574.9 |
@@ -988,7 +988,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### November 18th 2026 Android LLM Benchmark 2.0
 
-  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|---|
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-fable-5-2"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5.2 (max) claude-code chevron_right | **40.0** | 24.0 --- 54.7 | **87.7** | 84.3 | $2989.6 |
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-sonnet-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5.5 (max) claude-code chevron_right | **40.0** | 24.0 --- 56.0 | **80.9** | 70.7 | $1574.9 |
@@ -1787,7 +1787,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### November 11th 2026 Android LLM Benchmark 2.0
 
-  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|---|
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-sonnet-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5.5 (max) claude-code chevron_right | **40.0** | 24.0 --- 56.0 | **80.9** | 70.7 | $1574.9 |
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-opus-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5.5 (max) claude-code chevron_right | **37.3** | 22.0 --- 52.0 | **85.6** | 56.6 | $1150.3 |
@@ -2542,7 +2542,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### November 4th 2026 Android LLM Benchmark 2.0
 
-  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|---|
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-sonnet-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5.5 (max) claude-code chevron_right | **40.0** | 24.0 --- 56.0 | **80.9** | 70.7 | $1574.9 |
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-opus-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5.5 (max) claude-code chevron_right | **37.3** | 22.0 --- 52.0 | **85.6** | 56.6 | $1150.3 |
@@ -3165,7 +3165,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### October 26th 2026 Android LLM Benchmark 2.0
 
-  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|---|
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-sonnet-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Sonnet 5.5 (max) claude-code chevron_right | **40.0** | 24.0 --- 56.0 | **80.9** | 70.7 | $1574.9 |
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-opus-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5.5 (max) claude-code chevron_right | **37.3** | 22.0 --- 52.0 | **85.6** | 56.6 | $1150.3 |
@@ -3656,7 +3656,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### October 6th 2026 Android LLM Benchmark 2.0
 
-  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|---|
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-opus-5-5"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 5.5 claude-code chevron_right | **32.7** | 18.7 --- 47.3 | **84.7** | 15.2 | $215.4 |
   | <button data-modal-dialog-id="android-bench-score-model-dialog-openai/gpt-6-astra"> </button> ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Astra codex chevron_right | **28.0** | 13.3 --- 42.0 | **82.2** | 7.9 | $375.7 |
@@ -4103,7 +4103,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### September 17th 2026 Android LLM Benchmark 2.0
 
-  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model - Agent | Pass rate (%) info Average percentage of 30 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Completion rate (%) info How close each run got to a complete solution, even when the task failed | Avg latency (h) info Average time taken to solve 30 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|---|
   | <button data-modal-dialog-id="android-bench-score-model-dialog-openai/gpt-6-astra"> </button> ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 6 Astra codex chevron_right | **28.0** | 13.3 --- 42.0 | **82.2** | 7.9 | $375.7 |
   | <button data-modal-dialog-id="android-bench-score-model-dialog-anthropic/claude-fable-5-1"> </button> ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5 1 claude-code chevron_right | **22.7** | 10.7 --- 36.0 | **82.4** | 22.2 | $492.6 |
@@ -4594,7 +4594,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### July 8th 2026 Android LLM Benchmark 1.0
 
-  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|
   | ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Fable 5 | **84.5** | 79.9 --- 88.8 | 8.0 | $133.2 |
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.5 | **80.2** | 73.5 --- 86.6 | 11.4 | $138.3 |
@@ -4626,7 +4626,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### June 9th 2026 Android LLM Benchmark 1.0
 
-  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.5 | **74.0** | 66.9 --- 80.6 | 15.7 | $134.2 |
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.4 | **72.4** | 65.4 --- 79.0 | 21.2 | $91.7 |
@@ -4656,7 +4656,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### May 18th 2026 Android LLM Benchmark 1.0
 
-  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
+  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) | Avg latency (h) info Average time taken to solve 100 tasks across all runs | Avg cost ($) info Average cost per full benchmark run |
   |---|---|---|---|---|
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.5 | **74.0** | 66.8 --- 80.5 | 15.5 | $133.9 |
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.4 | **72.4** | 65.4 --- 79.3 | 21.2 | $91.7 |
@@ -4691,7 +4691,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### May 5th 2026 Android LLM Benchmark 1.0
 
-  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) |
+  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) |
   |---|---|---|
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.5 | **74.0** | 66.8 --- 80.5 |
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT 5.4 | **72.4** | 65.4 --- 79.3 |
@@ -4711,7 +4711,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### April 7th 2026 Android LLM Benchmark 1.0
 
-  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) |
+  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) |
   |---|---|---|
   | ![](https://developer.android.com/static/images/bench/icons/openai.png) GPT-5.4 | **72.4** | 65.1 --- 79.3 |
   | :gemini: Gemini 3.1 Pro Preview | **72.4** | 64.8 --- 79.3 |
@@ -4729,7 +4729,7 @@ To view historical performance data for previous models, **select a version belo
 
   #### March 5th 2026 Android LLM Benchmark 1.0
 
-  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range Cl range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) |
+  | Model | Score (%) info Average percentage of 100 tasks successfully resolved across all runs for each model | arrow_range CI range (%) info Expected performance range, reflecting the results' statistical reliability (p-value \< 0.05) |
   |---|---|---|
   | :gemini: Gemini 3.1 Pro Preview | **72.4** | 65.3 --- 79.8 |
   | ![](https://developer.android.com/static/images/bench/icons/anthropic.png) Claude Opus 4.6 | **66.6** | 58.9 --- 73.9 |

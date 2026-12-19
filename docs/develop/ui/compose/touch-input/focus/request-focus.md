@@ -16,7 +16,7 @@ To explicitly request focus:
 
 1. Create and remember a [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt) instance: `val focusRequester = remember { FocusRequester() }`.
 2. Attach the `FocusRequester` to the target composable using the [`focusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).focusRequester(androidx.compose.ui.focus.FocusRequester)) modifier.
-3. Call [`requestFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt#requestFocus()) inside an event callback (such as `onClick`) or a coroutine scope.
+3. Call [`requestFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt#requestFocus(androidx.compose.ui.focus.FocusDirection)) inside an event callback (such as `onClick`) or a coroutine scope.
 
 
 ```kotlin

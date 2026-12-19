@@ -28,7 +28,7 @@ of these differences include:
 As an ad provider with an Android SDK, you may see incoming ad requests from
 Android apps published on Google Play Games on PC. As documented in the
 [Developer's Guide](https://developer.android.com/games/playgames/overview), Google Play Games on PC
-emulator Android environments. Existing SDKs that function in Android today
+emulates Android environments. Existing SDKs that function in Android today
 should continue to function in Google Play Games on PC without changes.
 However, because users will be experiencing your ads on a desktop PC, you may
 want to consider changes to how ads display or what happens when a user clicks
@@ -40,15 +40,15 @@ on an ad.
 ### Identifying requests from games running on Google Play Games on PC
 
 Use the [Play Integrity API](https://developer.android.com/google/play/integrity/setup.md.txt) to
-see whether a requests is coming from a verified instance of
-Google Play Games on PC. Note that they Play Integrity API can also
+see whether a request is coming from a verified instance of
+Google Play Games on PC. Note that the Play Integrity API can also
 be used to verify that the runtime environment is trusted.
 
 ## Ad buyers
 
 As an ad buyer considering purchasing Android game inventory, you may want to
 target, exclude or alter your bidding strategies for inventory that is
-experiences on Google Play Games on PC, which runs on Windows PCs.
+experienced on Google Play Games on PC, which runs on Windows PCs.
 
 ### Identifying inventory from apps running on Google Play Games on PC
 

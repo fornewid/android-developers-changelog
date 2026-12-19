@@ -33,11 +33,11 @@ for:
 
 Refer to the following related resources:
 
-- [Pixel-Perfect UI in the WebView](https://developers.google.com/chrome/mobile/docs/webview/pixelperfect)
+- [Pixel-Perfect UI in the WebView](https://developer.chrome.com/docs/webview/pixel-perfect)
 - [Learn
-  Responsive Design](http://www.html5rocks.com/en/mobile/responsivedesign/)
+  Responsive Design](https://web.dev/learn/design)
 - [High
-  DPI images for variable pixel densities](http://www.html5rocks.com/en/mobile/high-dpi/)
+  DPI images for variable pixel densities](https://web.dev/articles/high-dpi)
 
 ## Specify viewport properties
 
@@ -129,7 +129,7 @@ Or specify the different styles in one stylesheet:
 
 For more information about handling different screen densities, especially images, see
 [High DPI images for
-variable pixel densities](http://www.html5rocks.com/en/mobile/high-dpi/).
+variable pixel densities](https://web.dev/articles/high-dpi).
 
 ## Target device density with JavaScript
 

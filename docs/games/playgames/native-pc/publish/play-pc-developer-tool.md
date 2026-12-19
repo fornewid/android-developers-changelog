@@ -86,7 +86,7 @@ Instead of manually typing registry paths, you can visually explore Windows
 registries to locate your game's installation folder, your launcher's relative
 path, and registry indicators for an uninstaller executable.
 
-- **Structure Value Display**: Structured Value Display: Enter a top-level registry path to view a complete list of subkeys and their values.
+- **Structure Value Display**: Enter a top-level registry path to view a complete list of subkeys and their values.
 
 ### Executable elevation verification
 

@@ -48,16 +48,16 @@ button bar from a form field:
 
 Other common use cases include:
 
-- Moving focus directly to the currently selected tab when entering a `TabRow`.
+- Moving focus directly to the currently selected tab when entering a `PrimaryTabRow` or `SecondaryTabRow`.
 - Moving focus directly to the "Play / Pause" control when entering a media playback bar.
 
 ### Implementation with onEnter and FocusRequester
 
 To redirect focus upon entering a focus group:
 
-1. Apply the `focusGroup` modifier to the parent container enclosing the related focus targets.
-2. Apply the [`focusProperties`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusProperties.md.txt)modifier to the container, and configure the [`onEnter`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusProperties.md.txt#onEnter()) callback.
-3. In the `onEnter` callback (scoped to [`FocusEnterExitScope`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusEnterExitScope.md.txt)), call [`requestFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt#requestFocus()) on a [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt) associated with the preferred default child using [`focusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).focusRequester(androidx.compose.ui.focus.FocusRequester)).
+1. Apply the [`focusProperties`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/focusProperties.modifier.md.txt#(androidx.compose.ui.Modifier).focusProperties(kotlin.Function1)) modifier to the parent container before `focusGroup`, and configure the [`onEnter`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusProperties.md.txt#onEnter()) callback.
+2. Apply the `focusGroup` modifier to the container enclosing the related focus targets.
+3. In the `onEnter` callback (scoped to [`FocusEnterExitScope`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusEnterExitScope.md.txt)), call [`requestFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt#requestFocus(androidx.compose.ui.focus.FocusDirection)) on a [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt) associated with the preferred default child using [`focusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).focusRequester(androidx.compose.ui.focus.FocusRequester)).
 
 
 ```kotlin
@@ -65,13 +65,13 @@ val defaultChildRequester = remember { FocusRequester() }
 
 Row(
     modifier = Modifier
-        .focusGroup()
         .focusProperties {
             // Intercept entry into this group and redirect focus to the primary action
             onEnter = {
                 defaultChildRequester.requestFocus()
             }
         }
+        .focusGroup()
 ) {
     Button(onClick = { /* Cancel action */ }) {
         Text("Cancel")
@@ -94,8 +94,8 @@ navigated using <kbd>Tab</kbd>, <kbd>Down</kbd>, or <kbd>Left</kbd>.
 
 ## Scrollable containers are focus groups by default
 
-In Jetpack Compose, scrollable containers such as [`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,androidx.compose.foundation.OverscrollEffect,kotlin.Function1)), [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary.md.txt#LazyColumn(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.ui.Alignment.Horizontal,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,androidx.compose.foundation.OverscrollEffect,kotlin.Function1)),
-and [`LazyVerticalGrid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/grid/package-summary.md.txt#LazyVerticalGrid(androidx.compose.foundation.lazy.grid.GridCells,androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.grid.LazyGridState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Vertical,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,androidx.compose.foundation.OverscrollEffect,kotlin.Function1)) automatically act as focus groups.
+In Jetpack Compose, scrollable containers such as [`LazyRow`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyRow.composable.md.txt), [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyColumn.composable.md.txt),
+and [`LazyVerticalGrid`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/grid/LazyVerticalGrid.composable.md.txt) automatically act as focus groups.
 You don't need to explicitly apply the `focusGroup` modifier
 to them to set `onEnter` or `onExit` callbacks.
 

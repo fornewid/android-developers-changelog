@@ -22,6 +22,9 @@ library:
 class FocusNavigationTest {
     @get:Rule
     val composeTestRule = createComposeRule()
+
+    // Focus tests go here
+}
 ```
 
 <br />

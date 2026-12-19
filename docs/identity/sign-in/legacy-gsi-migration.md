@@ -4,11 +4,13 @@ url: https://developer.android.com/identity/sign-in/legacy-gsi-migration
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/sign-in/llms.txt
+
 To streamline your app's authentication experience and future-proof your
-development practices, migrate from the legacy [Google Sign-In for Android](https://developer.android.com/identity/legacy/gsi)
-to Android Credential Manager. Google Sign-In for Android (as part of
-[`com.google.android.gms:play-services-auth`](https://maven.google.com/web/index.html?q=play-services-auth#com.google.android.gms:play-services-auth)) is deprecated and will be
-removed from the Google Play services Auth SDK in a future release.
+development practices, migrate from the legacy [Google Sign-In for Android](https://developer.android.com/identity/legacy/gsi.md.txt)
+to Android Credential Manager. Google Sign-In for Android was removed from the
+Google Play services Auth SDK ([`com.google.android.gms:play-services-auth`](https://maven.google.com/web/index.html?q=play-services-auth#com.google.android.gms:play-services-auth))
+in version 22.0.0.
 
 This guide explains the following areas:
 
@@ -20,7 +22,7 @@ This guide explains the following areas:
 Credential Manager offers several key advantages over legacy Google Sign-In for
 Android. It provides a streamlined, unified API that supports modern features
 and practices while improving the authentication experience for your users. To
-learn more about Credential Manager, see [Credential Manager features](https://developer.android.com/identity/credential-manager#features) and
+learn more about Credential Manager, see [Credential Manager features](https://developer.android.com/identity/credential-manager.md.txt#features) and
 the [blog post](https://android-developers.googleblog.com/2024/09/streamlining-android-authentication-credential-manager-replaces-legacy-apis.html).
 
 Key advantages for Sign in with Google implementations include the following:
@@ -36,7 +38,7 @@ The differences between the legacy and updated Credential Manager experience for
 Sign in with Google are as follows:
 
 - If you previously used `silentSignIn` with legacy Google Sign-in, the Credential Manager behavior for automatic sign-in has a slight difference in user experience.
-  - With Credential Manager, you request [authentication](https://developer.android.com/identity/sign-in/credential-manager-siwg) with `filterByAuthorizedAccounts` set to `true` and `setAutoSelectEnabled` set to `true`. This displays a bottom sheet for a short duration that requires no interaction from the user.
+  - With Credential Manager, you request [authentication](https://developer.android.com/identity/sign-in/credential-manager-siwg.md.txt) with `filterByAuthorizedAccounts` set to `true` and `setAutoSelectEnabled` set to `true`. This displays a bottom sheet for a short duration that requires no interaction from the user.
   - The result is similar to `silentSignIn`.
 - Unlike the legacy Google Sign-In SDK, which could handle both authentication and authorization in one API call, the updated Credential Manager implementation treats these as distinct actions:
   - **Authentication:** Use Credential Manager to sign the user into your app.

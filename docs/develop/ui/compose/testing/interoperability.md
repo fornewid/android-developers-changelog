@@ -34,7 +34,7 @@ fun androidViewInteropTest() {
 ## Add View-scoped semantics for Compose interop testing
 
 > [!NOTE]
-> **Note:** The `onRootWithViewInteraction` API is included in [`androidx.compose.ui:ui-test-junit4:1.12.0-alpha01+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.0-alpha01) and [`androidx.compose.ui:ui-test:1.12.0-alpha01+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.0-alpha01). This API is experimental and subject to change.
+> **Note:** The `onRootWithViewInteraction` API is included in [`androidx.compose.ui:ui-test-junit4:1.12.0-alpha01+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.0-alpha01) and [`androidx.compose.ui:ui-test:1.12.0-alpha01+`](https://developer.android.com/jetpack/androidx/releases/compose-ui.md.txt#1.12.0-alpha01).
 
 ### Scope Compose searches to specific Views
 
@@ -47,10 +47,10 @@ Instead of modifying your production code to inject dynamic test tags to
 distinguish these elements, you can scope your Compose test directly to a
 specific Android View.
 
-Use the `onRootWithViewInteraction` API on your test rule. This function accepts
-an Espresso `ViewInteraction`, allowing you to leverage Espresso to isolate a
-specific container View and perform Compose interactions exclusively within
-that scoped hierarchy.
+Use the [`onRootWithViewInteraction`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/package-summary.md.txt#(androidx.compose.ui.test.junit4.ComposeTestRule).onRootWithViewInteraction(androidx.test.espresso.ViewInteraction)) API on your test rule or on
+[`ComposeUiTest`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/ComposeUiTest.md.txt). This function accepts an Espresso `ViewInteraction`, so
+you can use Espresso to isolate a specific container View and perform Compose
+interactions exclusively within that scoped hierarchy.
 
 > [!NOTE]
 > **Note:** This API is specifically designed for testing Compose components nested inside Views. To test Views nested inside Compose, continue using standard Espresso interactions.
@@ -114,11 +114,12 @@ fun testComposeButtonInsideViewPagerItem() = runComposeUiTest {
 ## Interoperability with UiAutomator
 
 By default, composables are accessible from [UiAutomator](https://developer.android.com/training/testing/other-components/ui-automator.md.txt) only by their
-convenient descriptors (displayed text, content description, etc.). If you want
-to access any composable that uses [`Modifier.testTag`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).testTag(kotlin.String)), you need to enable
-the semantic property `testTagsAsResourceId` for the particular composable's
-subtree. Enabling this behavior is useful for composables that don't have any
-other unique handle, such as scrollable composables (for example, `LazyColumn`).
+convenient descriptors (such as displayed text and content description). If you
+want to access any composable that uses [`Modifier.testTag`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).testTag(kotlin.String)), you need to
+enable the semantic property `testTagsAsResourceId` for the particular
+composable's subtree. Enabling this behavior is useful for composables that
+don't have any other unique handle, such as scrollable composables (for example,
+`LazyColumn`).
 
 > [!NOTE]
 > **Note:** This feature is available in Jetpack Compose version 1.2.0-alpha08 and higher.
@@ -134,11 +135,11 @@ Scaffold(
     modifier = Modifier.semantics {
         testTagsAsResourceId = true
     }
-){
+) {
     // Modifier.testTag is accessible from UiAutomator for composables nested here.
     LazyColumn(
         modifier = Modifier.testTag("myLazyColumn")
-    ){
+    ) {
         // Content
     }
 }
@@ -147,10 +148,10 @@ Scaffold(
 <br />
 
 Any composable with the `Modifier.testTag(tag)` can be accessible with the use
-of [`By.res(resourceName)`](https://developer.android.com/reference/androidx/test/uiautomator/BySelector.md.txt#res) using the same `tag` as the `resourceName`.
+of [`By.res(resourceName)`](https://developer.android.com/reference/androidx/test/uiautomator/By.md.txt#res(java.lang.String)) using the same `tag` as the `resourceName`.
 
 > [!CAUTION]
-> **Caution:** Make sure you don't use [`By.res(resourcePackage, resourceId)`](https://developer.android.com/reference/androidx/test/uiautomator/BySelector.md.txt#res(java.lang.String,java.lang.String)) as this formats the argument as `$resourcePackage:id/$resourceId`, which is different from `Modifier.testTag`.
+> **Caution:** Make sure you don't use [`By.res(resourcePackage, resourceId)`](https://developer.android.com/reference/androidx/test/uiautomator/By.md.txt#res(java.lang.String,java.lang.String)) as this formats the argument as `$resourcePackage:id/$resourceId`, which is different from `Modifier.testTag`.
 
 
 ```kotlin
@@ -162,12 +163,12 @@ val lazyColumn: UiObject2 = device.findObject(By.res("myLazyColumn"))
 
 <br />
 
-## Additional Resources
+## Additional resources
 
 - **[Test apps on Android](https://developer.android.com/training/testing.md.txt)**: The main Android testing landing page provides a broader view of testing fundamentals and techniques.
-- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt):** Learn more about the core concepts behind testing an Android app.
-- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt):** You can run some tests locally, on your own workstation.
-- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt):** It is good practice to also run instrumented tests. That is, tests that run directly on-device.
-- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt):** Continuous integration lets you integrate your tests into your deployment pipeline.
-- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt):** With some many devices available to users, you should test for different screen sizes.
-- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: While intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.
+- **[Fundamentals of testing](https://developer.android.com/training/testing/fundamentals.md.txt)**: Learn more about the core concepts behind testing an Android app.
+- **[Local tests](https://developer.android.com/training/testing/local-tests.md.txt)**: You can run some tests locally, on your own workstation.
+- **[Instrumented tests](https://developer.android.com/training/testing/instrumented-tests.md.txt)**: It's good practice to also run instrumented tests, which run directly on-device.
+- **[Continuous integration](https://developer.android.com/training/testing/continuous-integration.md.txt)**: Continuous integration lets you integrate your tests into your deployment pipeline.
+- **[Test different screen sizes](https://developer.android.com/training/testing/different-screens.md.txt)**: With so many devices available to users, you should test for different screen sizes.
+- **[Espresso](https://developer.android.com/training/testing/espresso.md.txt)**: Although intended for View-based UIs, Espresso knowledge can still be helpful for some aspects of Compose testing.

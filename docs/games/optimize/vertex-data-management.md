@@ -251,7 +251,13 @@ vec3 oct_to_vec(vec2 e):
   return v;
 ```
 
-This approach can also be used to store the entire tangent space, using this technique to store the normal and tangent vector using vec2\<`SNORM8`\> but you will need to find a way to store the direction of the bitangent (needed for the common scenario where you have mirrored UV coordinates on a model). One way to implement this is to map a component of your tangent vector encoding to always be positive, then flip it's sign if you need to flip the bitangent direction and check for that in the vertex shader:
+This approach can also be used to store the entire tangent space, using this
+technique to store the normal and tangent vector using vec2\<`SNORM8`\> but you
+will need to find a way to store the direction of the bitangent (needed for the
+common scenario where you have mirrored UV coordinates on a model). One way to
+implement this is to map a component of your tangent vector encoding to always
+be positive, then flip its sign if you need to flip the bitangent direction and
+check for that in the vertex shader:
 
 ```c++
 const int BITS = 8

@@ -70,7 +70,7 @@ When switching between a physical keyboard and a mouse or touchpad on desktop
 or large-screen devices:
 
 - **Clear focus on tap or click**: Clicking or tapping on non-interactive space with a mouse or touchpad releases focus from the active element.
-- **Restart traversal** : After focus is cleared, the next <kbd>Tab</kbd> key press restarts one-dimensional traversal at the **first focus target** in visual appearance order, rather than resuming from the previously active element. It is same to the two-dimensional focus traversal. The directional keys moves keyboard focus to the closest focus target in the requested direction.
+- **Restart traversal** : After focus is cleared, the next <kbd>Tab</kbd> key press restarts one-dimensional traversal at the **first focus target** in visual appearance order, rather than resuming from the previously active element. The same applies to two-dimensional focus traversal. The directional keys move keyboard focus to the closest focus target in the requested direction.
 
 For details on programmatically clearing focus, see [Move and clear focus](https://developer.android.com/develop/ui/compose/touch-input/focus/move-focus.md.txt).
 

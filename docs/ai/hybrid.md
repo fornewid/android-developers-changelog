@@ -60,7 +60,7 @@ In your app, you define the `onDeviceConfig` parameter to control the
 ```kotlin
 val model = Firebase.ai(backend = GenerativeBackend.Companion.googleAI())
     .generativeModel(
-        modelName = "gemini-3.5-flash",
+        modelName = "gemini-4-hydrogen",
         onDeviceConfig = OnDeviceConfig(mode = InferenceMode.Companion.PREFER_ON_DEVICE)
     )
 

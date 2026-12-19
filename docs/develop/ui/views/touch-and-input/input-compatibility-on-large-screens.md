@@ -10,7 +10,7 @@ On large screen devices, users often interact with apps using a keyboard, mouse,
 trackpad, stylus, or gamepad. To enable your app to accept input from external
 devices, do the following:
 
-- **Test basic keyboard support** , such as <kbd>Ctrl+Z</kbd> for undo, <kbd>Ctrl+C</kbd> for copy, and <kbd>Ctrl+S</kbd> for save. See [Handle keyboard actions](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands.md.txt) for a list of default keyboard shortcuts.
+- **Test basic keyboard support** , such as <kbd>Ctrl+Z</kbd> for undo, <kbd>Ctrl+C</kbd> for copy, and <kbd>Ctrl+S</kbd> for save. See [Handle keyboard actions](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands.md.txt#default_keyboard_shortcuts) for a list of default keyboard shortcuts.
 - **Test advanced keyboard support** , for example, <kbd>Tab</kbd> key and arrow key keyboard navigation, <kbd>Enter</kbd> key text entry confirmation, and <kbd>Spacebar</kbd> play and pause in media apps.
 - **Test basic mouse interactions**, including right-click for context menu, icon changes on hover, and mouse wheel or trackpad scroll events on custom components.
 - **Test app-specific input devices** such as a stylus, game controllers, and music app MIDI controllers.
@@ -77,9 +77,9 @@ yourView.nextFocusForwardId = R.id.next_view
 ```java
 // Arrow keys
 yourView.setNextFocusLeftId(R.id.view_to_left);
-yourView.setNextFocusRightId(R.id.view_to_left);
-yourView.setNextFocusTopId(R.id.view_to_left);
-yourView.setNextFocusBottomId(R.id.view_to_left);
+yourView.setNextFocusRightId(R.id.view_to_right);
+yourView.setNextFocusTopId(R.id.view_above);
+yourView.setNextFocusBottomId(R.id.view_below);
 // Tab key
 yourView.setNextFocusForwardId(R.id.next_view);
 ```
@@ -92,7 +92,7 @@ needs.
 
 ### Keystrokes
 
-For text input that would be handled by an on screen virtual keyboard ([IME](https://developer.android.com/guide/topics/text/creating-input-method)),
+For text input that would be handled by an on screen virtual keyboard ([IME](https://developer.android.com/develop/ui/views/touch-and-input/creating-input-method.md.txt)),
 such as for
 
 an [`EditText`](https://developer.android.com/reference/android/widget/EditText.md.txt)
@@ -107,7 +107,7 @@ media apps that start and stop playback with the <kbd>Spacebar</kbd>, and games
 that control movement with the <kbd>w</kbd>, <kbd>a</kbd>, <kbd>s</kbd>, and
 <kbd>d</kbd> keys.
 
-Most apps override the [`onKeyUp()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.Callback.md.txt#onKeyUp(int,%20android.view.KeyEvent)) callback and add the expected behavior
+Most apps override the [`onKeyUp()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.Callback.md.txt#onKeyUp(kotlin.Int,%20android.view.KeyEvent)) callback and add the expected behavior
 for each received keycode:
 
 ### Kotlin
@@ -136,7 +136,7 @@ public boolean onKeyUp(int keyCode, KeyEvent event) {
     if (keyCode == KeyEvent.KEYCODE_ENTER) {
         sendMessage();
         return true;
-    } else if (KeyEvent.KEYCODE_SPACE){
+    } else if (keyCode == KeyEvent.KEYCODE_SPACE) {
         playOrPauseMedia();
         return true;
     } else {
@@ -145,16 +145,16 @@ public boolean onKeyUp(int keyCode, KeyEvent event) {
 }
 ```
 
-An [`onKeyUp`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.Callback.md.txt#onKeyUp(int,%20android.view.KeyEvent)) event occurs when a key is released. Using the callback
-prevents apps from needing to process multiple [`onKeyDown`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.Callback.md.txt#onKeyDown(int,%20android.view.KeyEvent)) events if a key
+An [`onKeyUp`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.Callback.md.txt#onKeyUp(kotlin.Int,%20android.view.KeyEvent)) event occurs when a key is released. Using the callback
+prevents apps from needing to process multiple [`onKeyDown`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.Callback.md.txt#onKeyDown(kotlin.Int,%20android.view.KeyEvent)) events if a key
 is held down or released slowly. Games and apps that need to detect the moment a
 key is pressed or whether the user is holding a key down can listen for the
 `onKeyDown` event and handle repeated `onKeyDown` events themselves.
 
 > [!NOTE]
-> **Note:** Depending on your app's needs, you can override `onKeyUp()` for the entire activity, or you can add an [`OnKeyListener`](https://developer.android.com/reference/kotlin/android/view/View.OnKeyListener.md.txt) to a specific view. With an `OnKeyListener`, you app can, for example, listen for the <kbd>Enter</kbd> key in a specific `EditText` to implement *send* functionality only when the user is typing in a chat box.
+> **Note:** Depending on your app's needs, you can override `onKeyUp()` for the entire activity, or you can add an [`OnKeyListener`](https://developer.android.com/reference/kotlin/android/view/View.OnKeyListener.md.txt) to a specific view. With an `OnKeyListener`, your app can, for example, listen for the <kbd>Enter</kbd> key in a specific `EditText` to implement *send* functionality only when the user is typing in a chat box.
 
-For more information, see [Handle keyboard actions](https://developer.android.com/training/keyboard-input/commands).
+For more information, see [Handle keyboard actions](https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/commands.md.txt).
 
 ### Shortcuts
 
@@ -170,9 +170,9 @@ differentiate it from apps that don't have shortcuts.
 
 Some common shortcuts include <kbd>Ctrl+S</kbd> (save), <kbd>Ctrl+Z</kbd>
 (undo), and <kbd>Ctrl+Shift+Z</kbd> (redo). For a list of default shortcuts, see
-[Handle keyboard actions](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands.md.txt).
+[Handle keyboard actions](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands.md.txt#default_keyboard_shortcuts).
 
-Shortcuts can be enabled by implementing [`dispatchKeyShortcutEvent()`](https://developer.android.com/reference/kotlin/android/view/Window.Callback.md.txt#dispatchkeyshortcutevent) to
+Shortcuts can be enabled by implementing [`dispatchKeyShortcutEvent()`](https://developer.android.com/reference/kotlin/android/view/Window.Callback.md.txt#dispatchKeyShortcutEvent(android.view.KeyEvent)) to
 intercept all key combinations (<kbd>Alt</kbd>,
 <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, and <kbd>Meta</kbd>) for a given keycode.
 To check for a specific modifier key, use:
@@ -180,8 +180,8 @@ To check for a specific modifier key, use:
 - [`KeyEvent.isCtrlPressed()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.md.txt#isCtrlPressed()),
 - [`KeyEvent.isShiftPressed()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.md.txt#isShiftPressed()),
 - [`KeyEvent.isAltPressed()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.md.txt#isAltPressed()),
-- [`KeyEvent.isMetaPressed()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.md.txt#ismetapressed), or
-- [`KeyEvent.hasModifiers()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.md.txt#hasmodifiers).
+- [`KeyEvent.isMetaPressed()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.md.txt#isMetaPressed()), or
+- [`KeyEvent.hasModifiers()`](https://developer.android.com/reference/kotlin/android/view/KeyEvent.md.txt#hasModifiers(kotlin.Int)).
 
 ### Kotlin
 
@@ -192,7 +192,7 @@ override fun dispatchKeyShortcutEvent(event: KeyEvent): Boolean {
       openFile() // Ctrl+O, Shift+O, Alt+O
       true
     }
-    KeyEvent.KEYCODE_Z-> {
+    KeyEvent.KEYCODE_Z -> {
       if (event.isCtrlPressed) {
         if (event.isShiftPressed) {
           redoLastAction() // Ctrl+Shift+Z pressed
@@ -201,11 +201,11 @@ override fun dispatchKeyShortcutEvent(event: KeyEvent): Boolean {
           undoLastAction() // Ctrl+Z pressed
           true
         }
+      } else {
+        super.dispatchKeyShortcutEvent(event)
       }
     }
-    else -> {
-      return super.dispatchKeyShortcutEvent(event)
-    }
+    else -> super.dispatchKeyShortcutEvent(event)
   }
 }
 ```
@@ -300,18 +300,18 @@ See also [Keyboard Shortcuts Helper](https://developer.android.com/develop/ui/co
 
 Many large screen devices come with a stylus. Android apps handle styluses as
 touchscreen input. Some devices might also have a USB or Bluetooth drawing
-table, like the [Wacom Intuos](https://www.wacom.com/en-us/products/pen-tablets/wacom-intuos). Android apps can receive bluetooth
-input but not USB input.
+tablet, like the [Wacom Intuos](https://www.wacom.com/en-us/products/pen-tablets/wacom-intuos). Android apps can receive
+Bluetooth input but not USB input.
 
-A stylus event is reported as a touchscreen event by [`View#onTouchEvent()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#ontouchevent)
-or [`View#onGenericMotionEvent()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#ongenericmotionevent) and contains a
-[`MotionEvent#getSource()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getsource) of type [`SOURCE_STYLUS`](https://developer.android.com/reference/kotlin/android/view/InputDevice.md.txt#SOURCE_STYLUS).
+A stylus event is reported as a touchscreen event by [`View#onTouchEvent()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#onTouchEvent(android.view.MotionEvent))
+or [`View#onGenericMotionEvent()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#onGenericMotionEvent(android.view.MotionEvent)) and contains a
+[`MotionEvent#getSource()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getSource()) of type [`SOURCE_STYLUS`](https://developer.android.com/reference/kotlin/android/view/InputDevice.md.txt#SOURCE_STYLUS:kotlin.Int).
 
 The `MotionEvent` object contains information about the event:
 
-- [`MotionEvent#getToolType()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getToolType(kotlin.Int)) returns [`TOOL_TYPE_FINGER`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#tool_type_finger), [`TOOL_TYPE_STYLUS`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#tool_type_stylus), or [`TOOL_TYPE_ERASER`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#tool_type_eraser) depending on the tool that made contact with the display
-- [`MotionEvent#getPressure()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getpressure) reports the physical pressure applied to the stylus pen (if supported)
-- [`MotionEvent#getAxisValue()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getaxisvalue) with [`MotionEvent.AXIS_TILT`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_tilt) and [`MotionEvent.AXIS_ORIENTATION`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#axis_orientation) provide the physical tilt and orientation of the stylus (if supported)
+- [`MotionEvent#getToolType()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getToolType(kotlin.Int)) returns [`TOOL_TYPE_FINGER`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#TOOL_TYPE_FINGER:kotlin.Int), [`TOOL_TYPE_STYLUS`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#TOOL_TYPE_STYLUS:kotlin.Int), or [`TOOL_TYPE_ERASER`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#TOOL_TYPE_ERASER:kotlin.Int) depending on the tool that made contact with the display
+- [`MotionEvent#getPressure()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getPressure()) reports the physical pressure applied to the stylus pen (if supported)
+- [`MotionEvent#getAxisValue()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getAxisValue(kotlin.Int)) with [`MotionEvent.AXIS_TILT`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_TILT:kotlin.Int) and [`MotionEvent.AXIS_ORIENTATION`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#AXIS_ORIENTATION:kotlin.Int) provide the physical tilt and orientation of the stylus (if supported)
 
 ### Historical points
 
@@ -320,21 +320,21 @@ report events at much higher frequencies than the display. When creating drawing
 apps, check for events that may be in the recent past by using the
 `getHistorical` APIs:
 
-- [`MotionEvent#getHistoricalX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#gethistoricalx)
-- [`MotionEvent#getHistoricalY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#gethistoricaly)
-- [`MotionEvent#getHistoricalPressure()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#gethistoricalpressure)
-- [`MotionEvent#getHistoricalAxisValue()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#gethistoricalaxisvalue)
+- [`MotionEvent#getHistoricalX()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getHistoricalX(kotlin.Int))
+- [`MotionEvent#getHistoricalY()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getHistoricalY(kotlin.Int))
+- [`MotionEvent#getHistoricalPressure()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getHistoricalPressure(kotlin.Int))
+- [`MotionEvent#getHistoricalAxisValue()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getHistoricalAxisValue(kotlin.Int,%20kotlin.Int))
 
 ### Palm rejection
 
 When users draw, write, or interact with your app using a stylus, they sometimes
 touch the screen with the palm of their hands. The touch event (set to
-[`ACTION_DOWN`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_down) or [`ACTION_POINTER_DOWN`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_pointer_down)) can be reported to your app
+[`ACTION_DOWN`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#ACTION_DOWN:kotlin.Int) or [`ACTION_POINTER_DOWN`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#ACTION_POINTER_DOWN:kotlin.Int)) can be reported to your app
 before the system recognizes and disregards the inadvertent palm touch.
 
 Android cancels palm touch events by dispatching a [`MotionEvent`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt). If your
-app receives [`ACTION_CANCEL`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_cancel), cancel the gesture. If your app receives
-[`ACTION_POINTER_UP`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#action_pointer_up), check whether [`FLAG_CANCELED`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#flag_canceled) is set. If so, cancel
+app receives [`ACTION_CANCEL`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#ACTION_CANCEL:kotlin.Int), cancel the gesture. If your app receives
+[`ACTION_POINTER_UP`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#ACTION_POINTER_UP:kotlin.Int), check whether [`FLAG_CANCELED`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#FLAG_CANCELED:kotlin.Int) is set. If so, cancel
 the gesture.
 
 Do not check for just `FLAG_CANCELED`. On Android 13 (API level 33) and higher,
@@ -390,7 +390,7 @@ To test whether an app responds correctly to note‑taking intents without
 an active stylus, use the following method to display the note‑taking
 options on ChromeOS:
 
-1. [Switch to dev mode and make the device writable](https://developer.android.com/topic/arc/development-environment)
+1. [Switch to dev mode and make the device writable](https://developer.android.com/develop/devices/chromeos/learn/development-environment.md.txt)
 2. Press <kbd>Ctrl+Alt+F2</kbd> to open a terminal
 3. Run the command `sudo vi /etc/chrome_dev.conf`
 4. Press `i` to edit and add `--ash-enable-palette` to a new line at the end of the file
@@ -438,7 +438,7 @@ yourView.setOnContextClickListener(v -> {
 > [!NOTE]
 > **Note:** any views that have been registered for a context menu using [`Activity.registerForContextMenu()`](https://developer.android.com/reference/android/app/Activity.md.txt#registerForContextMenu(android.view.View)) should automatically work with both touch \& hold and right‑click without the need to register a context click listener.
 
-For details on constructing context menus, see [Create a contextual menu](https://developer.android.com/guide/topics/ui/menus#context-menu).
+For details on constructing context menus, see [Create a contextual menu](https://developer.android.com/develop/ui/views/components/menus.md.txt#context-menu).
 
 ### Hover
 
@@ -491,15 +491,15 @@ receive audio files, and drawing programs should expect to receive photos.
 
 To add drag and drop support, see
 
-[Enable drag and drop](https://developer.android.com/guide/topics/ui/drag-drop)
+[Enable drag and drop](https://developer.android.com/develop/ui/views/touch-and-input/drag-drop.md.txt)
 
 , and take a look at the [Android on ChromeOS --- Implementing Drag \&
 Drop](https://medium.com/androiddevelopers/android-on-chrome-os-implementing-drag-drop-2cc2bdcdc621) blog post.
 
 **Special considerations for ChromeOS**
 
-- Remember to request permission with [`requestDragAndDropPermissions()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#requestdraganddroppermissions) to access items dragged in from outside the app
-- An item must have the [`View.DRAG_FLAG_GLOBAL`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#drag_flag_global) flag in order to be
+- Remember to request permission with [`requestDragAndDropPermissions()`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#requestDragAndDropPermissions(android.view.DragEvent)) to access items dragged in from outside the app
+- An item must have the [`View.DRAG_FLAG_GLOBAL`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#DRAG_FLAG_GLOBAL:kotlin.Int) flag in order to be
   dragged out to other applications
 
   <br />
@@ -508,25 +508,25 @@ Drop](https://medium.com/androiddevelopers/android-on-chrome-os-implementing-dra
 
 Apps that do advanced handling of mouse and touchpad input should implement a
 
-[`View#onGenericMotionEvent()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#ongenericmotionevent) and use \[`MotionEvent.getSource()`\]\[\] to
-distinguish between [`SOURCE_MOUSE`](https://developer.android.com/reference/kotlin/android/view/InputDevice.md.txt#source_mouse) and [`SOURCE_TOUCHSCREEN`](https://developer.android.com/reference/kotlin/android/view/InputDevice.md.txt#source_touchscreen).
+[`View#onGenericMotionEvent()`](https://developer.android.com/reference/kotlin/android/view/View.md.txt#onGenericMotionEvent(android.view.MotionEvent)) and use [`MotionEvent#getSource()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getSource()) to
+distinguish between [`SOURCE_MOUSE`](https://developer.android.com/reference/kotlin/android/view/InputDevice.md.txt#SOURCE_MOUSE:kotlin.Int) and [`SOURCE_TOUCHSCREEN`](https://developer.android.com/reference/kotlin/android/view/InputDevice.md.txt#SOURCE_TOUCHSCREEN:kotlin.Int).
 
 Examine the `MotionEvent` object to implement the required behavior:
 
 - Movement generates `ACTION_HOVER_MOVE` events.
-- Buttons generate `ACTION_BUTTON_PRESS` and `ACTION_BUTTON_RELEASE` events. You can also check the current state of all mouse and trackpad buttons using [`getButtonState()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getbuttonstate).
+- Buttons generate `ACTION_BUTTON_PRESS` and `ACTION_BUTTON_RELEASE` events. You can also check the current state of all mouse and trackpad buttons using [`getButtonState()`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt#getButtonState()).
 - Mouse wheel scrolling generates `ACTION_SCROLL` events.
 
 ## Game controllers
 
 Some large screen Android devices support up to four game controllers. Use the
 standard Android game controller APIs to handle game controllers (see [Support
-game controllers](https://developer.android.com/training/game-controllers)).
+game controllers](https://developer.android.com/games/sdk/game-controller/overview)).
 
 Game controller buttons are mapped to common values following a common mapping.
 But not all game controller manufacturers follow the same mapping conventions.
 You can provide a much better experience if you allow users to select different
-popular controller mappings. See [Process gamepad button presses](https://developer.android.com/training/game-controllers/controller-input#button) for more
+popular controller mappings. See [Process gamepad button presses](https://developer.android.com/games/sdk/game-controller/controller-input.md.txt#handle-button-presses) for more
 information.
 
 ## Input translation mode

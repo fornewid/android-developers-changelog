@@ -240,7 +240,7 @@ changes size based on the scroll position.
 
 ### Resize an image based on scroll position
 
-This snippet demonstrates resizing an image within a [`LazyColumn`](https://developer.android.com/develop/ui/compose/lists.md.txt) based on
+This snippet demonstrates resizing an image within a [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyColumn.composable.md.txt) based on
 vertical scroll position. The image shrinks as the user scrolls down, and grows
 as they scroll up, remaining within the defined minimum and maximum size bounds:
 
@@ -315,11 +315,11 @@ fun ImageResizeOnScrollExample(
 
 ### Key points about the code
 
-- This code uses a [`NestedScrollConnection`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/verticalScroll.modifier.md.txt#(androidx.compose.ui.Modifier).verticalScroll(androidx.compose.foundation.ScrollState,kotlin.Boolean,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean)) to intercept scroll events.
-- [`onPreScroll`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/horizontalScroll.modifier.md.txt#(androidx.compose.ui.Modifier).horizontalScroll(androidx.compose.foundation.ScrollState,kotlin.Boolean,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean)) calculates the change in image size based on the scroll delta.
-- The `currentImageSize` state variable stores the current size of the image, constrained between `minImageSize` and `maxImageSize. imageScale` derives from the `currentImageSize`.
-- The [`LazyColumn`](https://developer.android.com/develop/ui/compose/lists.md.txt) offsets based on the `currentImageSize`.
-- The [`Image`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/ScrollState.md.txt) uses a [`graphicsLayer`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/rememberScrollState.composable.md.txt#rememberScrollState(kotlin.Int)) modifier to apply the calculated scale.
+- This code uses a [`NestedScrollConnection`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/nestedscroll/NestedScrollConnection.md.txt) to intercept scroll events.
+- [`onPreScroll`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/nestedscroll/NestedScrollConnection.md.txt#onPreScroll(androidx.compose.ui.geometry.Offset,androidx.compose.ui.input.nestedscroll.NestedScrollSource)) calculates the change in image size based on the scroll delta.
+- The `currentImageSize` state variable stores the current size of the image, constrained between `minImageSize` and `maxImageSize`. `imageScale` derives from the `currentImageSize`.
+- The [`LazyColumn`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/LazyColumn.composable.md.txt) offsets based on the `currentImageSize`.
+- The [`Image`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/Image.composable.md.txt) uses a [`graphicsLayer`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/graphicsLayer.modifier.md.txt#(androidx.compose.ui.Modifier).graphicsLayer(kotlin.Function1)) modifier to apply the calculated scale.
 - The `translationY` within the `graphicsLayer` ensures the image remains centered vertically as it scales.
 
 ### Result
@@ -366,9 +366,9 @@ One example of a cooperating parent is
 
 If you need nested scrolling interoperability between scrollable `View` parent
 containers and nested scrollable child composables, you can use
-[`rememberNestedScrollInteropConnection()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/package-summary.md.txt#rememberNestedScrollInteropConnection()).
+[`rememberNestedScrollInteropConnection()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/rememberNestedScrollInteropConnection.composable.md.txt#rememberNestedScrollInteropConnection(android.view.View)).
 
-[`rememberNestedScrollInteropConnection()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/package-summary.md.txt#rememberNestedScrollInteropConnection())
+[`rememberNestedScrollInteropConnection()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/rememberNestedScrollInteropConnection.composable.md.txt#rememberNestedScrollInteropConnection(android.view.View))
 allows and remembers the
 [`NestedScrollConnection`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/nestedscroll/NestedScrollConnection.md.txt)
 that enables nested scroll interoperability between a `View` parent that
@@ -630,7 +630,7 @@ class BottomSheetFragment : BottomSheetDialogFragment() {
 <br />
 
 Note that
-[`rememberNestedScrollInteropConnection()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/package-summary.md.txt#rememberNestedScrollInteropConnection())
+[`rememberNestedScrollInteropConnection()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/rememberNestedScrollInteropConnection.composable.md.txt#rememberNestedScrollInteropConnection(android.view.View))
 will install a
 [`NestedScrollConnection`](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/nestedscroll/NestedScrollConnection.md.txt)
 in the element you attach it to. `NestedScrollConnection` is responsible for
@@ -643,7 +643,7 @@ propagate in the nested scroll system and the deltas won't reach the
 therefore those deltas won't reach the parent `View` component. To resolve this,
 make sure you also set scrollable modifiers to these types of nested
 composables. You can refer to the previous section on [nested
-scrolling](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/scroll#nestedscroll-modifier) for more detailed
+scrolling](https://developer.android.com/develop/ui/compose/touch-input/scroll/nested-scroll-modifiers#nestedscroll-modifier) for more detailed
 information.
 
 ### A non-cooperating parent `View` containing a child `ComposeView`

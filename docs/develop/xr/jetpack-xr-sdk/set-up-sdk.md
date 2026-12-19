@@ -20,34 +20,45 @@ steps in each section to set up your development environment with the SDK.
 ## Check Android SDK compatibility
 
 The Jetpack XR SDK requires your app to use an Android [`minSdk`](https://developer.android.com/build.md.txt#min-sdk) of 24 and a
-[`compileSdk`](https://developer.android.com/build.md.txt#compile-sdk) of 34 or higher.
+[`compileSdk`](https://developer.android.com/build.md.txt#compile-sdk) of 36 or higher.
 
 ## Add library dependencies
 
 The dependencies that your app requires depend on the types of experiences and
 XR devices that you are building for. See the following sections for more
-information about adding the dependencies for your app.
+information about adding the dependencies to your app. Make sure to check the
+reference guides to understand necessary dependencies and compatibility issues
+for each of the libraries.
 
 ### Add library dependencies for immersive experiences (XR headsets and XR glasses)
 
-First, see the following reference guides to understand necessary dependencies
-and compatibility issues for each of the required libraries:
+| Library | Add it when |
+|---|---|
+| [Jetpack Compose for XR](https://developer.android.com/jetpack/androidx/releases/xr-compose.md.txt) | You want to place your UI in Compose [spatial layouts](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose.md.txt) declaratively, such as spatial panels, orbiters, and spatial rows and columns. |
+| [Jetpack SceneCore](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt) | Your code works with the scene graph directly, using [entities](https://developer.android.com/develop/xr/jetpack-xr-sdk/work-with-entities.md.txt), spatial environments, spatial audio, or `session.scene`. |
+| [XR Runtime](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt) | Your code calls `Session` or `XrDevice` directly. |
+| [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt) | Your app uses perception features such as [planes](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/planes.md.txt), [anchors](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/anchors.md.txt), [hand tracking](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/hands.md.txt), or [depth](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/depth.md.txt). |
+| Android Extensions for XR | Your build enables code shrinking with R8. For more information, see [Add Android Extensions for XR for minified builds](https://developer.android.com/develop/xr/jetpack-xr-sdk/set-up-sdk.md.txt#enable-minification). |
 
-- [XR Runtime](https://developer.android.com/jetpack/androidx/releases/xr-runtime.md.txt)
-- [Jetpack SceneCore](https://developer.android.com/jetpack/androidx/releases/xr-scenecore.md.txt)
-- [Jetpack Compose for XR](https://developer.android.com/jetpack/androidx/releases/xr-compose.md.txt)
-- [ARCore for Jetpack XR](https://developer.android.com/jetpack/androidx/releases/xr-arcore.md.txt)
-
-Then, add the necessary dependencies to your app's `build.gradle.kts` file:
+Then, add the dependencies to your app's `build.gradle.kts` file. The following
+example lists every immersive library; remove the ones that your app doesn't
+use:
 
 ### Groovy
 
 ```groovy
 dependencies {
-    implementation "androidx.xr.runtime:runtime:1.1.0-alpha04"
-    implementation "androidx.xr.scenecore:scenecore:1.1.0-alpha03"
+    // Declarative spatial layouts.
     implementation "androidx.xr.compose:compose:1.1.0-alpha01"
+    // Entities, spatial environments, spatial audio, and session.scene.
+    implementation "androidx.xr.scenecore:scenecore:1.1.0-alpha03"
+    // Session and XrDevice.
+    implementation "androidx.xr.runtime:runtime:1.1.0-alpha04"
+    // Planes, anchors, hand tracking, and depth.
     implementation "androidx.xr.arcore:arcore:1.1.0-alpha03"
+
+    // Required when code shrinking is enabled.
+    compileOnly "com.android.extensions.xr:extensions-xr:1.5.0"
 }
 ```
 
@@ -55,39 +66,27 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("androidx.xr.runtime:runtime:1.1.0-alpha04")
-    implementation("androidx.xr.scenecore:scenecore:1.1.0-alpha03")
+    // Declarative spatial layouts.
     implementation("androidx.xr.compose:compose:1.1.0-alpha01")
+    // Entities, spatial environments, spatial audio, and session.scene.
+    implementation("androidx.xr.scenecore:scenecore:1.1.0-alpha03")
+    // Session and XrDevice.
+    implementation("androidx.xr.runtime:runtime:1.1.0-alpha04")
+    // Planes, anchors, hand tracking, and depth.
     implementation("androidx.xr.arcore:arcore:1.1.0-alpha03")
+
+    // Required when code shrinking is enabled.
+    compileOnly("com.android.extensions.xr:extensions-xr:1.5.0")
 }
 ```
 
-#### Enable code minification (optional)
+#### Add Android Extensions for XR for minified builds
 
-If you want to enable code minification and obfuscation using ProGuard for your
-builds, you must also add a dependency on the Android Extensions for XR library.
-This is required for projects using Jetpack XR `alpha05` or newer.
-
-Add the following `compileOnly` dependency to your module's `build.gradle.kts`
-file:
-
-### Groovy
-
-```groovy
-dependencies {
-    // ... other dependencies
-    compileOnly "com.android.extensions.xr:extensions-xr:1.4.0"
-}
-```
-
-### Kotlin
-
-```kotlin
-dependencies {
-    // ... other dependencies
-    compileOnly("com.android.extensions.xr:extensions-xr:1.4.0")
-}
-```
+If your build enables code shrinking and obfuscation with R8
+(`isMinifyEnabled = true`), add a `compileOnly` dependency on the Android
+Extensions for XR library, as shown in the previous example. Without it, R8
+fails the build with missing class errors for `com.android.extensions.xr`
+classes.
 
 > [!CAUTION]
 > **Caution:** You must use `compileOnly` for this dependency. Using `implementation` or `api` causes your app to break at runtime.

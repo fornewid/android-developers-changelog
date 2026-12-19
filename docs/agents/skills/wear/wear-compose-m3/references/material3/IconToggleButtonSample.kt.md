@@ -41,7 +41,9 @@ import androidx.wear.compose.material3.IconToggleButton
 import androidx.wear.compose.material3.IconToggleButtonDefaults
 import androidx.wear.compose.material3.samples.icons.WifiOffIcon
 import androidx.wear.compose.material3.samples.icons.WifiOnIcon
+import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
 
+@WearPreviewSmallRound
 @Sampled
 @Composable
 fun IconToggleButtonSample() {
@@ -81,6 +83,7 @@ fun IconToggleButtonSample() {
     }
 }
 
+@WearPreviewSmallRound
 @Sampled
 @Composable
 fun IconToggleButtonVariantSample() {

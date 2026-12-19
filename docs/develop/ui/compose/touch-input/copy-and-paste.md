@@ -36,9 +36,9 @@ the following table.
 | SelectionContainer | ✅ |   |
 
 For example, you can copy the text in the card to the clipboard
-in the following snippet and paste the copied text to the `TextField`.
+in the following snippet and paste the copied text to the `BasicTextField`.
 You display the menu to paste the text by a
-touch \& hold on the `TextField`, or by tapping the cursor handle.
+touch \& hold on the `BasicTextField`, or by tapping the cursor handle.
 
 
 ```kotlin
@@ -89,8 +89,8 @@ Button(
 The following snippet does the same thing, but gives you more granular control.
 A common use case is [copying sensitive content](https://developer.android.com/develop/ui/compose/touch-input/copy-and-paste.md.txt#sensitive_content),
 such as password. [`ClipEntry`](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/ClipEntry.md.txt) describes an item on the clipboard.
-It contains a [`ClipData`](https://developer.android.com/reference/android/content/ClipData.md.txt) object that describes data on the clipboard.
-[`ClipData.newPlainText()`](https://developer.android.com/reference/android/content/ClipData.md.txt#newPlainText(java.lang.CharSequence,%20java.lang.CharSequence)) method is a convenience method to
+It contains a [`ClipData`](https://developer.android.com/reference/kotlin/android/content/ClipData.md.txt) object that describes data on the clipboard.
+[`ClipData.newPlainText()`](https://developer.android.com/reference/kotlin/android/content/ClipData.md.txt#newPlainText(kotlin.CharSequence,%20kotlin.CharSequence)) method is a convenience method to
 create a `ClipData` object from a String object.
 You can set the created `ClipEntry` object to clipboard
 by calling the [setClip()](https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/ClipboardManager.md.txt#setClip(androidx.compose.ui.platform.ClipEntry)) method
@@ -129,6 +129,7 @@ to the text in the `TextField`.
 
 
 ```kotlin
+val clipboardManager = LocalClipboardManager.current
 val textFieldState = rememberTextFieldState()
 
 Column {
@@ -170,6 +171,7 @@ Refer to [Copy data streams](https://developer.android.com/develop/ui/views/touc
 
 
 ```kotlin
+val clipboardManager = LocalClipboardManager.current
 // Get a reference to the context
 val context = LocalContext.current
 
@@ -192,12 +194,15 @@ Button(
 
 <br />
 
-## Paste a rich content
+### Paste rich content
 
 With the [`contentReceiver`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier.md.txt#(androidx.compose.ui.Modifier).contentReceiver(androidx.compose.foundation.content.ReceiveContentListener)) modifier, you can handle pasting rich content
 to [`BasicTextField`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/BasicTextField.composable.md.txt) in the modified component.
 The following code snippet adds the pasted URI of an image data
 to a list of [`Uri`](https://developer.android.com/reference/android/net/Uri.md.txt) objects.
+
+> [!NOTE]
+> **Note:** The `contentReceiver` modifier is an experimental API and requires `@OptIn(ExperimentalFoundationApi::class)`.
 
 
 ```kotlin
@@ -212,7 +217,7 @@ val receiveContentListener = remember {
             // Check if the pasted data is an image or not
             transferableContent.hasMediaType(MediaType.Image) -> {
                 // Handle for each ClipData.Item object
-                // The consume() method returns a new TransferableContent object containging ignored ClipData.Item objects
+                // The consume() method returns a new TransferableContent object containing ignored ClipData.Item objects
                 transferableContent.consume { item ->
                     val uri = item.uri
                     if (uri != null) {
@@ -284,7 +289,7 @@ You can receive a URI of the pasted data.
 The actual data can be retrieved from a [`ContentProvider`](https://developer.android.com/reference/android/content/ContentProvider.md.txt).
 Refer to [Retrieve data from the provider](https://developer.android.com/guide/topics/providers/content-provider-basics.md.txt#SimpleQuery) for more information.
 
-## Feedback to copying content
+## Feedback when copying content
 
 Users expect feedback when they copy content to the clipboard,
 so in addition to the framework that powers copy and paste,
@@ -302,7 +307,7 @@ See the [recommendation](https://developer.android.com/develop/ui/views/touch-an
 If you choose to have your app let the user copy sensitive content to clipboard,
 such as passwords, your app must let the system know
 so that the system can avoid displaying the copied sensitive content
-in the UI (figure 2).
+in the UI (Figure 2).
 ![Copied text preview flagging sensitive content.](https://developer.android.com/static/images/about/versions/13/sensitive-content-after.png) **Figure 2.** Copied text preview with a sensitive content flag.
 
 You must add a flag to [`ClipDescription`](https://developer.android.com/reference/android/content/ClipDescription.md.txt) in `ClipData`

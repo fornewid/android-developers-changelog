@@ -25,7 +25,7 @@ In one-dimensional focus traversal,
 the behavior of the <kbd>Tab</kbd> key depends on the
 `lineLimits` configured on the text field:
 
-- **Single-line text fields ([`TextFieldLineLimits.SingleLine`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/TextFieldLineLimits.SingleLine.md.txt))** Pressing the <kbd>Tab</kbd> key moves focus to the next focus target in the UI.
+- **Single-line text fields ([`TextFieldLineLimits.SingleLine`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/TextFieldLineLimits.SingleLine.md.txt))** : Pressing the <kbd>Tab</kbd> key moves focus to the next focus target in the UI.
 - **Multi-line text fields ([`TextFieldLineLimits.MultiLine`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/TextFieldLineLimits.MultiLine.md.txt)`()` or
   default)** : Pressing the <kbd>Tab</kbd> key inserts a tab character (`\t`) into the text buffer instead of moving focus.
 - **Reverse navigation (<kbd>Shift+Tab</kbd>)** : Pressing <kbd>Shift+Tab</kbd> unconditionally moves focus backward to the previous focus target in both single-line and multi-line text fields.
@@ -55,7 +55,7 @@ When using arrow keys (or a D-pad),
 directional keys first move the text cursor (caret)
 within the text field:
 
-- **Vertical navigation (up / down)** : Pressing the `Down` key moves the caret downward line by line. When the caret reaches the last line, pressing the <kbd>Down</kbd> key again transfers focus to the adjacent focus target below the text field. Pressing the <kbd>Up</kbd> key on the first line moves focus to the preceding focus target.
+- **Vertical navigation (up / down)** : Pressing the <kbd>Down</kbd> key moves the caret downward line by line. When the caret reaches the last line, pressing the <kbd>Down</kbd> key again transfers focus to the adjacent focus target below the text field. Pressing the <kbd>Up</kbd> key on the first line moves focus to the preceding focus target.
 - **Horizontal navigation (left / right / start / end)**: Pressing horizontal arrow keys moves the caret through the characters. When the caret reaches the start or end of the text buffer, pressing the directional key again transfers focus to the adjacent focus target in that direction.
 
 ## Text fields on Android TV

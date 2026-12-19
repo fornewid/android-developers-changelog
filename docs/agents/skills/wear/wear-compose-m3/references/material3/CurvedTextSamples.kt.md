@@ -45,7 +45,9 @@ import androidx.wear.compose.material3.CurvedTextDefaults
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.curvedText
+import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
 
+@WearPreviewSmallRound
 @Sampled
 @Composable
 fun CurvedTextTop() {
@@ -60,6 +62,7 @@ fun CurvedTextTop() {
     }
 }
 
+@WearPreviewSmallRound
 @Sampled
 @Composable
 fun CurvedTextBottom() {

@@ -126,6 +126,7 @@ which interacts with Restore Credentials in the following ways:
 
 - **Restore key transfer (`allowBackup` independent)** : Google Play services transfers the `RestoreCredential` key pair using end-to-end encrypted cloud backup or local D2D transfer regardless of whether `android:allowBackup` is `true` or `false`. For D2D transfers, the restore key always transfers; for cloud backups, the only condition under which it doesn't transfer is when the user has opted out of cloud backup in Android Settings or lacks encrypted backup enrollment.
 - **Android Studio Backup and Restore testing** : Testing the **Cloud** backup type in Android Studio's Backup and Restore tool requires `android:allowBackup="true"`, whereas **Device to Device** testing works regardless of `allowBackup`.
+- **Excluding raw auth tokens from backup and transfer** : Exclude files containing raw session tokens or hardware-bound `AndroidKeyStore` ciphertext so stale or undecryptable tokens aren't copied to the new device. Store them in [`Context.getNoBackupFilesDir()`](https://developer.android.com/reference/android/content/Context.md.txt#getNoBackupFilesDir()), or configure `<exclude>` rules. On Android 12 (API level 31) and higher, add them under both `<cloud-backup>` and `<device-transfer>` in the XML file referenced by `android:dataExtractionRules`. On Android 11 (API level 30) and lower, add them in the XML file referenced by `android:fullBackupContent`. For apps targeting Android 12 and higher, `android:allowBackup="false"` disables cloud backup without disabling D2D transfers on devices from some manufacturers. See [Auto Backup exclusions](https://developer.android.com/identity/data/autobackup.md.txt).
 
 ## Overview
 
@@ -247,13 +248,16 @@ a knowledge-factor screen lock:
 // requestJson contains the credential creation options sent by the server
 val createRestoreRequest = CreateRestoreCredentialRequest(requestJson)
 val response = try {
-    credentialManager.createCredential(context, createRestoreRequest)
+    credentialManager.createCredential(
+        context,
+        createRestoreRequest,
+    ) as CreateRestoreCredentialResponse
 } catch (e: E2eeUnavailableException) {
     // Fall back to local device-to-device (D2D) restore if cloud E2EE is unavailable
     credentialManager.createCredential(
         context,
         CreateRestoreCredentialRequest(requestJson, isCloudBackupEnabled = false),
-    )
+    ) as CreateRestoreCredentialResponse
 }
 ```
 
@@ -344,43 +348,79 @@ Encapsulate credential retrieval in a shared `suspend` function (such as
 `Activity.onCreate()` (Tier 2):
 
 ```kotlin
-    suspend fun getRestoreKey(
-        fetchAuthenticationJson: () -> String,
-    ) {
-        // Fetch the options required to get the restore key
-        val authenticationJson = fetchAuthenticationJson()
+suspend fun getRestoreKey(
+    context: Context,
+    credentialManager: CredentialManager,
+    fetchAuthenticationJson: suspend () -> String,
+): String? {
+    // Fetch the options required to get the restore key
+    val authenticationJson = fetchAuthenticationJson()
 
-        // Create the GetRestoreCredentialOption object
-        val options = GetRestoreCredentialOption(authenticationJson)
-        val getRequest = GetCredentialRequest(listOf(options))
+    // Create the GetRestoreCredentialOption object
+    val options = GetRestoreCredentialOption(authenticationJson)
+    val getRequest = GetCredentialRequest(listOf(options))
 
-        try {
-            val response = credentialManager.getCredential(context, getRequest)
+    return try {
+        val response = credentialManager.getCredential(context, getRequest)
 
-            // Type-check and extract the restore credential
-            val credential = response.credential
-            if (credential is RestoreCredential) {
-                val responseJson = credential.authenticationResponseJson
-            }
-        } catch (e: NoCredentialException) {
-            // No restore key is present on this device
+        // Type-check and extract the restore credential
+        val credential = response.credential
+        if (credential is RestoreCredential) {
+            credential.authenticationResponseJson
+        } else {
+            null
         }
+    } catch (e: NoCredentialException) {
+        // No restore key is present on this device
+        null
     }
+}
 
 class MyBackupAgent : BackupAgent() {
+    // Required abstract methods; unused when android:fullBackupOnly="true"
+    override fun onBackup(
+        oldState: ParcelFileDescriptor?,
+        data: BackupDataOutput?,
+        newState: ParcelFileDescriptor?,
+    ) = Unit
+
+    override fun onRestore(
+        data: BackupDataInput?,
+        appVersionCode: Int,
+        newState: ParcelFileDescriptor?,
+    ) = Unit
 
     override fun onRestoreFinished() {
         super.onRestoreFinished()
         val credentialManager = CredentialManager.create(this)
-        val restoreFunctions = RestoreCredentialsFunctions(this, credentialManager)
 
         runBlocking(Dispatchers.IO) {
-            restoreFunctions.getRestoreKey(
-                fetchAuthenticationJson = {
-                    /* Fetch challenge JSON from server */ ""
+            try {
+                // Stay well under Android's 30-second restoreFinished timeout;
+                // use cancellable suspend calls or <= 15-second HTTP client timeouts
+                withTimeoutOrNull(15_000L) {
+                    val responseJson = getRestoreKey(
+                        context = this@MyBackupAgent,
+                        credentialManager = credentialManager,
+                        fetchAuthenticationJson = { fetchAuthenticationJsonFromServer() },
+                    )
+                    if (responseJson != null) {
+                        verifyRestoreResponseOnServer(responseJson)
+                    }
                 }
-            )
+            } catch (e: Exception) {
+                // Log and let Tier 2 foreground fallback retry on first app launch
+            }
         }
+    }
+
+    private suspend fun fetchAuthenticationJsonFromServer(): String {
+        // Replace with a call to your backend for WebAuthn request options JSON
+        return ""
+    }
+
+    private suspend fun verifyRestoreResponseOnServer(responseJson: String) {
+        // Replace with a call to verify the assertion and persist the session
     }
 }
 ```
@@ -405,24 +445,47 @@ val responseJson: String? = when (val credential = response.credential) {
 #### Tier 1: Background restoration in BackupAgent.onRestoreFinished
 
 If `android:allowBackup="true"` (recommended), implement [`BackupAgent`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt)
-(such as `MyBackupAgent` in the preceding snippet) and invoke `getRestoreKey()`
+(such as `MyBackupAgent` in the preceding snippet) and call `getRestoreKey()`
 inside [`onRestoreFinished()`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt#onRestoreFinished()). Don't put Restore Credentials retrieval
-inside `onRestore()`, which runs only for legacy key-value backups, whereas
-`onRestoreFinished()` runs reliably after any backup restore.
+inside `onRestore()`, which runs only for legacy key-value backups.
 
-> [!IMPORTANT]
-> **Important:** `BackupAgent.onRestoreFinished()` is a synchronous lifecycle callback. Because `credentialManager.getCredential()` is a `suspend` function, you must block synchronously (for example, using `runBlocking(Dispatchers.IO)` with a timeout) until credential retrieval, backend verification, and push token registration complete. Don't launch an asynchronous fire-and-forget coroutine, because Android can destroy the `BackupAgent` process as soon as `onRestoreFinished()` returns.
+Account for the following `onRestoreFinished()` requirements:
 
-If you add a new `BackupAgent` for Auto Backup (including when switching `android:allowBackup` from `"false"` to `"true"`), configure `<application>` in `AndroidManifest.xml` as follows:
+- **Block synchronously within the 30-second timeout** : `onRestoreFinished()` is a synchronous callback with a default 30-second system timeout; exceeding it can cancel restore and clear restored app data. Because `credentialManager.getCredential()` is a `suspend` function, block synchronously with a shorter timeout (for example, `runBlocking(Dispatchers.IO)` with `withTimeoutOrNull(15_000L)`) until credential retrieval, backend verification, session persistence, and push token registration complete. Don't launch fire-and-forget coroutines, because Android can destroy the `BackupAgent` process as soon as `onRestoreFinished()` returns.
+- **Empty app backups can skip `onRestoreFinished()`** : Android invokes `onRestoreFinished()` only when a non-empty app backup is restored. If `data_extraction_rules.xml` excludes all files or a custom key-value `BackupAgent` has no backed-up entities, Android can skip restoring app data and calling `onRestoreFinished()`. Your restore key still transfers through Google Play services, so implement Tier 2 (`Activity.onCreate()`) as a fallback.
+- **Don't initialize `WebView` or `CookieManager` here** : Restore and persist your native app session inside `onRestoreFinished()`, and inject fresh web cookies through `CookieManager` right before calling `webView.loadUrl()` in your foreground UI.
 
-<br />
+If you add a new `BackupAgent` for Auto Backup (including
+when switching `android:allowBackup` from `"false"` to `"true"`),
+configure `<application>` in `AndroidManifest.xml` as follows:
+
+```xml
+<application
+    android:allowBackup="true"
+    android:backupAgent=".MyBackupAgent"
+    android:fullBackupOnly="true">
+    <property
+        android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE"
+        android:value="false" />
+</application>
+```
 
 - Set `android:fullBackupOnly="true"` so Android continues performing file Auto Backup rather than switching to legacy key-value backup (don't set this attribute if your app already had an existing custom key-value `BackupAgent`).
-- Set [`PackageManager.PROPERTY_USE_RESTRICTED_BACKUP_MODE`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#PROPERTY_USE_RESTRICTED_BACKUP_MODE) to `"false"` inside `<application>` (`android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE"` and `android:value="false"`) so Android 16 (API level 36) and higher opts your app out of restricted backup mode and instantiates your declared `Application` subclass rather than the base `Application` class.
+- Add a `<property>` element (not `<meta-data>`, which the system ignores) for [`PackageManager.PROPERTY_USE_RESTRICTED_BACKUP_MODE`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#PROPERTY_USE_RESTRICTED_BACKUP_MODE) set to `"false"` so Android 16 (API level 36) and higher opts your app out of restricted backup mode, instantiating your declared `Application` subclass and initializing content providers. Verify that your `Application.onCreate()` logic and background tasks don't modify files being backed up or fail on partially restored state.
 - If you switched `android:allowBackup` from `"false"` to `"true"`, also test your app data backup and restore behavior alongside Restore Credentials.
 
-> [!IMPORTANT]
-> **Important:** Push notifications aren't automatically restored when a restore key is retrieved. Inside `BackupAgent.onRestoreFinished()` (or immediately after Tier 2 sign-in), fetch a fresh Firebase Cloud Messaging (FCM) registration token (for example, `FirebaseMessaging.getInstance().token.await()`) and register it with your backend so background notifications resume before the user opens the app.
+> [!CAUTION]
+> **Caution:** On Android 15 (API level 35) and lower, Auto Backup always runs in restricted backup mode even when `PROPERTY_USE_RESTRICTED_BACKUP_MODE` is `"false"`. On those API levels, the system instantiates the base `Application` class and skips `ContentProvider` initialization (including Firebase and Jetpack App Startup). Inside `BackupAgent.onRestoreFinished()`, check the instance type before casting `applicationContext` to your custom `Application` subclass (for example, `applicationContext as? MyApplication`) and avoid relying on same-app content providers.
+
+Push notifications aren't automatically restored when a restore key is
+retrieved. Inside `BackupAgent.onRestoreFinished()` (or immediately after Tier 2
+sign-in), fetch a fresh Firebase Cloud Messaging (FCM) registration token and
+register it with your backend so background notifications resume before the user
+opens the app. When Auto Backup runs on Android 15 and lower---or on Android 16
+and higher without opting out of restricted mode---`FirebaseInitProvider` doesn't
+run automatically. Call `FirebaseApp.initializeApp(this)` before
+`FirebaseMessaging.getInstance().token.await()`. The `.await()` extension
+requires `kotlinx-coroutines-play-services`.
 
 #### Tier 2: Foreground fallback in launcher Activity.onCreate
 
@@ -483,11 +546,21 @@ clear** on sign-out:
 
 ```kotlin
 // Clear active credential provider session state
-credentialManager.clearCredentialState(ClearCredentialStateRequest())
+try {
+    credentialManager.clearCredentialState(ClearCredentialStateRequest())
+} catch (e: ClearCredentialException) {
+    // Log or handle if no credential provider is active; still clear the restore key below
+}
 
 // When the user logs out, delete the restore key
-val clearRequest = ClearCredentialStateRequest(TYPE_CLEAR_RESTORE_CREDENTIAL)
-val response = credentialManager.clearCredentialState(clearRequest)
+try {
+    val clearRequest = ClearCredentialStateRequest(
+        ClearCredentialStateRequest.TYPE_CLEAR_RESTORE_CREDENTIAL,
+    )
+    credentialManager.clearCredentialState(clearRequest)
+} catch (e: ClearCredentialException) {
+    // Log or handle failure to clear the restore key
+}
 ```
 
 Removing a Google Account from Android system settings doesn't clear your app's
@@ -567,6 +640,33 @@ challenge without sending `CreateRestoreCredentialResponse` to a backend
 WebAuthn verifier:
 
 ```kotlin
+// Use this helper if your app doesn't have a WebAuthn server and builds creation JSON locally.
+fun buildLocalLargeBlobCreationOptions(
+    rpId: String,
+    rpName: String,
+    userId: ByteArray,
+    userName: String,
+    userDisplayName: String = userName,
+): JSONObject {
+    require(userId.size in 1..64) { "user.id must be 1 to 64 bytes." }
+    val base64UrlFlags = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
+    val challengeBytes = ByteArray(32).also { SecureRandom().nextBytes(it) }
+    return JSONObject()
+        .put("challenge", Base64.encodeToString(challengeBytes, base64UrlFlags))
+        .put("rp", JSONObject().put("id", rpId).put("name", rpName))
+        .put(
+            "user",
+            JSONObject()
+                .put("id", Base64.encodeToString(userId, base64UrlFlags))
+                .put("name", userName)
+                .put("displayName", userDisplayName),
+        )
+        .put(
+            "pubKeyCredParams",
+            JSONArray().put(JSONObject().put("type", "public-key").put("alg", -7)),
+        )
+}
+
 suspend fun createRestoreKeyWithLargeBlobSupport(
     creationOptionsJson: JSONObject,
 ): CreateRestoreCredentialResponse {
@@ -684,6 +784,15 @@ class RestoredCredentialPayload(
     val largeBlobBytes: ByteArray?,
 )
 
+// Use this helper if your app doesn't have a WebAuthn server and builds read JSON locally.
+fun buildLocalLargeBlobReadOptions(rpId: String): JSONObject {
+    val base64UrlFlags = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
+    val challengeBytes = ByteArray(32).also { SecureRandom().nextBytes(it) }
+    return JSONObject()
+        .put("challenge", Base64.encodeToString(challengeBytes, base64UrlFlags))
+        .put("rpId", rpId)
+}
+
 suspend fun getRestoreKeyAndLargeBlob(
     authenticationOptionsJson: JSONObject,
 ): RestoredCredentialPayload {
@@ -704,6 +813,7 @@ suspend fun getRestoreKeyAndLargeBlob(
     val blobBase64Url = JSONObject(responseJson)
         .optJSONObject("clientExtensionResults")
         ?.optJSONObject("largeBlob")
+        ?.takeUnless { it.isNull("blob") }
         ?.optString("blob", "")
         .orEmpty()
 
